@@ -31,6 +31,19 @@ from novelwriter.models import (
     ProvenanceSource,
 )
 
+from enum import Enum
+
+
+class NarrativeFailureCategory(str, Enum):
+    """Codified narrative failure taxonomy."""
+    timeline_plot_logic = "timeline_plot_logic"
+    characterization = "characterization"
+    world_building = "world_building"
+    factual_detail_consistency = "factual_detail_consistency"
+    narrative_style = "narrative_style"
+    inter_agent_coordination = "inter_agent_coordination"
+    semantic_collapse_cliche = "semantic_collapse_cliche"
+
 
 def _generate_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
@@ -677,6 +690,613 @@ class PlanFollowingEvaluator(Evaluator):
         return self._build_result(target_id, score, issues)
 
 
+class TimelineConsistencyEvaluator(Evaluator):
+    """Checks for timeline consistency issues - events in wrong order, impossible timing."""
+
+    family = EvalFamily.narrative_consistency
+    evaluator_id = "timeline_consistency"
+
+    _TEMPORAL_MARKERS = [
+        (r"\bbefore dawn\b", "before_dawn", 0.1),
+        (r"\bat dawn\b", "dawn", 0.15),
+        (r"\bthat morning\b", "morning", 0.25),
+        (r"\bthat same morning\b", "morning", 0.25),
+        (r"\bthe next morning\b", "next_morning", 0.5),
+        (r"\bthat same afternoon\b", "afternoon", 0.55),
+        (r"\bthat afternoon\b", "afternoon", 0.55),
+        (r"\bat dusk\b", "dusk", 0.75),
+        (r"\bthat evening\b", "evening", 0.8),
+        (r"\bearlier that evening\b", "earlier_evening", 0.7),
+        (r"\bthat same evening\b", "evening", 0.8),
+        (r"\bthat night\b", "night", 0.9),
+        (r"\bthe previous night\b", "prev_night", -0.1),
+        (r"\byesterday\b", "yesterday", -0.5),
+        (r"\btwo days later\b", "two_days_later", 2.0),
+        (r"\bhours later\b", "hours_later", 0.3),
+    ]
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
+        contradiction_count = 0
+
+        prev_markers: list[tuple[str, float, str]] = []
+        for para_idx, para in enumerate(paragraphs):
+            para_lower = para.lower()
+            current_markers: list[tuple[str, float, str]] = []
+            for pattern, label, time_order in self._TEMPORAL_MARKERS:
+                match = re.search(pattern, para_lower)
+                if match:
+                    span = para[max(0, match.start() - 20):match.end() + 20]
+                    current_markers.append((label, time_order, span))
+
+            # Check within same paragraph for contradictions
+            for i in range(len(current_markers)):
+                for j in range(i + 1, len(current_markers)):
+                    _, t1, span1 = current_markers[i]
+                    _, t2, span2 = current_markers[j]
+                    if t1 > t2 + 0.3:
+                        contradiction_count += 1
+                        issues.append(
+                            EvalIssue(
+                                issue_id=_generate_id("TMLN"),
+                                family=EvalFamily.narrative_consistency,
+                                severity=EvalSeverity.high,
+                                description=(
+                                    f"[{NarrativeFailureCategory.timeline_plot_logic.value}] "
+                                    f"Timeline contradiction in paragraph {para_idx + 1}: "
+                                    f"temporal markers suggest impossible ordering."
+                                ),
+                                evidence=f'"{span1}" vs "{span2}"',
+                                location_ref=f"paragraph:{para_idx + 1}",
+                                repair_hint="Reorder temporal references to maintain chronological consistency.",
+                            )
+                        )
+
+            # Check adjacent paragraphs for contradictions
+            if prev_markers and current_markers:
+                for _, t_prev, span_prev in prev_markers:
+                    for _, t_curr, span_curr in current_markers:
+                        if t_prev > t_curr + 0.3:
+                            contradiction_count += 1
+                            issues.append(
+                                EvalIssue(
+                                    issue_id=_generate_id("TMLN"),
+                                    family=EvalFamily.narrative_consistency,
+                                    severity=EvalSeverity.medium,
+                                    description=(
+                                        f"[{NarrativeFailureCategory.timeline_plot_logic.value}] "
+                                        f"Timeline contradiction between paragraphs "
+                                        f"{para_idx} and {para_idx + 1}."
+                                    ),
+                                    evidence=f'"{span_prev}" then "{span_curr}"',
+                                    location_ref=f"paragraph:{para_idx}-{para_idx + 1}",
+                                    repair_hint="Fix temporal flow between adjacent paragraphs.",
+                                )
+                            )
+
+            prev_markers = current_markers
+
+        score = max(0.0, 1.0 - contradiction_count * 0.2)
+        return self._build_result(target_id, score, issues)
+
+
+class CharacterKnowledgeEvaluator(Evaluator):
+    """Checks that characters don't reference information they shouldn't know."""
+
+    family = EvalFamily.character_coherence
+    evaluator_id = "character_knowledge"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        character_scenes: dict[str, list[str]] = context.get("character_scenes", {})
+        scene_secrets: list[dict] = context.get("scene_secrets", [])
+        content_lower = content.lower()
+
+        if not character_scenes or not scene_secrets:
+            return self._build_result(target_id, 1.0, [])
+
+        violations = 0
+        total_checks = 0
+        for char_name, present_scenes in character_scenes.items():
+            char_lower = char_name.lower()
+            # Find paragraphs mentioning this character
+            char_paras = [
+                p for p in content.split("\n\n")
+                if char_lower in p.lower()
+            ]
+            for secret in scene_secrets:
+                secret_scene = secret["scene_id"]
+                if secret_scene in present_scenes:
+                    continue
+                keywords = secret.get("keywords", [])
+                for kw in keywords:
+                    total_checks += 1
+                    kw_lower = kw.lower()
+                    for para in char_paras:
+                        if kw_lower in para.lower():
+                            violations += 1
+                            snippet = para[:120]
+                            issues.append(
+                                EvalIssue(
+                                    issue_id=_generate_id("CHRK"),
+                                    family=EvalFamily.character_coherence,
+                                    severity=EvalSeverity.high,
+                                    description=(
+                                        f"[{NarrativeFailureCategory.characterization.value}] "
+                                        f"Character '{char_name}' references '{kw}' from scene "
+                                        f"'{secret_scene}' they were not present in."
+                                    ),
+                                    evidence=f'"{snippet}..."',
+                                    location_ref=f"character:{char_name}",
+                                    repair_hint=(
+                                        f"Remove or justify how {char_name} learned "
+                                        f"about '{kw}'."
+                                    ),
+                                )
+                            )
+                            break
+
+        score = max(0.0, 1.0 - violations / max(total_checks, 1))
+        return self._build_result(target_id, score, issues)
+
+
+class ObjectCustodyEvaluator(Evaluator):
+    """Checks that objects are consistently tracked - can't use what you don't have."""
+
+    family = EvalFamily.continuity_integrity
+    evaluator_id = "object_custody"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        transfers: list[dict] = context.get("object_transfers", [])
+
+        if not transfers:
+            return self._build_result(target_id, 1.0, [])
+
+        # Track who holds what
+        holders: dict[str, str | None] = {}
+        violations = 0
+        total_transfers = len(transfers)
+
+        for i, transfer in enumerate(transfers):
+            obj = transfer["object"]
+            holder = transfer["holder"]
+            action = transfer["action"]
+
+            current_holder = holders.get(obj)
+
+            if action == "pickup":
+                holders[obj] = holder
+            elif action == "drop":
+                if current_holder != holder:
+                    violations += 1
+                    issues.append(
+                        EvalIssue(
+                            issue_id=_generate_id("OBJC"),
+                            family=EvalFamily.continuity_integrity,
+                            severity=EvalSeverity.high,
+                            description=(
+                                f"[{NarrativeFailureCategory.factual_detail_consistency.value}] "
+                                f"'{holder}' drops '{obj}' but doesn't hold it "
+                                f"(held by '{current_holder}')."
+                            ),
+                            evidence=f"Transfer #{i + 1}: {holder} drop {obj}",
+                            location_ref=f"transfer:{i + 1}",
+                            repair_hint=f"Ensure {holder} picks up '{obj}' before dropping it.",
+                        )
+                    )
+                else:
+                    holders[obj] = None
+            elif action == "give":
+                if current_holder != holder:
+                    violations += 1
+                    issues.append(
+                        EvalIssue(
+                            issue_id=_generate_id("OBJC"),
+                            family=EvalFamily.continuity_integrity,
+                            severity=EvalSeverity.high,
+                            description=(
+                                f"[{NarrativeFailureCategory.factual_detail_consistency.value}] "
+                                f"'{holder}' gives '{obj}' but doesn't hold it "
+                                f"(held by '{current_holder}')."
+                            ),
+                            evidence=f"Transfer #{i + 1}: {holder} give {obj}",
+                            location_ref=f"transfer:{i + 1}",
+                            repair_hint=f"Ensure {holder} possesses '{obj}' before giving it.",
+                        )
+                    )
+                else:
+                    holders[obj] = None
+
+        score = max(0.0, 1.0 - violations / max(total_transfers, 1))
+        return self._build_result(target_id, score, issues)
+
+
+class WorldRuleEvaluator(Evaluator):
+    """Checks for violations of established world rules."""
+
+    family = EvalFamily.continuity_integrity
+    evaluator_id = "world_rule"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        world_rules: list[dict] = context.get("world_rules", [])
+
+        if not world_rules:
+            return self._build_result(target_id, 1.0, [])
+
+        content_lower = content.lower()
+        violation_count = 0
+        total_rules = len(world_rules)
+
+        for rule_def in world_rules:
+            rule_text = rule_def["rule"]
+            forbidden = rule_def.get("forbidden_phrases", [])
+            for phrase in forbidden:
+                pattern = re.compile(re.escape(phrase.lower()))
+                for match in pattern.finditer(content_lower):
+                    violation_count += 1
+                    start = max(0, match.start() - 30)
+                    end = min(len(content), match.end() + 30)
+                    span = content[start:end]
+                    issues.append(
+                        EvalIssue(
+                            issue_id=_generate_id("WRLD"),
+                            family=EvalFamily.continuity_integrity,
+                            severity=EvalSeverity.high,
+                            description=(
+                                f"[{NarrativeFailureCategory.world_building.value}] "
+                                f"World rule violated: '{rule_text}'. "
+                                f"Forbidden phrase '{phrase}' found."
+                            ),
+                            evidence=f'"...{span}..."',
+                            location_ref=f"char:{match.start()}-{match.end()}",
+                            repair_hint=f"Remove or replace '{phrase}' to comply with: {rule_text}.",
+                        )
+                    )
+
+        score = max(0.0, 1.0 - violation_count / max(total_rules, 1))
+        return self._build_result(target_id, score, issues)
+
+
+class SetupPayoffEvaluator(Evaluator):
+    """Checks for dangling setups and missing payoffs."""
+
+    family = EvalFamily.arc_progression
+    evaluator_id = "setup_payoff"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        setups: list[dict] = context.get("setups", [])
+
+        if not setups:
+            return self._build_result(target_id, 1.0, [])
+
+        content_lower = content.lower()
+        fulfilled = 0
+
+        for setup in setups:
+            setup_id = setup["setup_id"]
+            description = setup["description"]
+            payoff_keywords = setup.get("payoff_keywords", [])
+            found = any(kw.lower() in content_lower for kw in payoff_keywords)
+            if found:
+                fulfilled += 1
+            else:
+                issues.append(
+                    EvalIssue(
+                        issue_id=_generate_id("STPF"),
+                        family=EvalFamily.arc_progression,
+                        severity=EvalSeverity.medium,
+                        description=(
+                            f"[{NarrativeFailureCategory.timeline_plot_logic.value}] "
+                            f"Setup '{setup_id}' has no payoff: {description}. "
+                            f"Expected keywords: {payoff_keywords[:5]}"
+                        ),
+                        evidence=f"No payoff keywords found for setup '{setup_id}'.",
+                        location_ref="document:global",
+                        repair_hint=(
+                            f"Add payoff for setup '{description}' using keywords: "
+                            f"{', '.join(payoff_keywords[:3])}."
+                        ),
+                    )
+                )
+
+        score = fulfilled / max(len(setups), 1)
+        return self._build_result(target_id, score, issues)
+
+
+class RevealTimingEvaluator(Evaluator):
+    """Checks for reveal timing issues - too early, clustered, missing."""
+
+    family = EvalFamily.reveal_timing
+    evaluator_id = "reveal_timing"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        reveals: list[dict] = context.get("reveals", [])
+
+        if not reveals:
+            return self._build_result(target_id, 1.0, [])
+
+        content_lower = content.lower()
+        content_len = max(len(content_lower), 1)
+
+        early_penalty = 0.0
+        reveal_positions: list[float] = []
+
+        for reveal in reveals:
+            reveal_id = reveal["reveal_id"]
+            keywords = reveal.get("keywords", [])
+            earliest = reveal.get("earliest_position", 0.0)
+
+            # Find the earliest occurrence of any keyword
+            first_pos: float | None = None
+            matched_kw = ""
+            for kw in keywords:
+                idx = content_lower.find(kw.lower())
+                if idx != -1:
+                    pos = idx / content_len
+                    if first_pos is None or pos < first_pos:
+                        first_pos = pos
+                        matched_kw = kw
+
+            if first_pos is not None:
+                reveal_positions.append(first_pos)
+                if first_pos < earliest:
+                    early_penalty += 0.2
+                    snippet_start = max(0, int(first_pos * content_len) - 30)
+                    snippet_end = min(len(content), int(first_pos * content_len) + 50)
+                    span = content[snippet_start:snippet_end]
+                    issues.append(
+                        EvalIssue(
+                            issue_id=_generate_id("RVTM"),
+                            family=EvalFamily.reveal_timing,
+                            severity=EvalSeverity.high,
+                            description=(
+                                f"[{NarrativeFailureCategory.timeline_plot_logic.value}] "
+                                f"Reveal '{reveal_id}' appears at position {first_pos:.0%} "
+                                f"but should not appear before {earliest:.0%}."
+                            ),
+                            evidence=f'"...{span}..." (keyword: {matched_kw})',
+                            location_ref=f"position:{first_pos:.2f}",
+                            repair_hint=(
+                                f"Move reveal '{reveal_id}' later in the text, "
+                                f"after the {earliest:.0%} mark."
+                            ),
+                        )
+                    )
+
+        # Check clustering: multiple reveals in same 10% window
+        cluster_penalty = 0.0
+        if len(reveal_positions) >= 2:
+            reveal_positions.sort()
+            for i in range(len(reveal_positions)):
+                window_count = sum(
+                    1 for p in reveal_positions
+                    if abs(p - reveal_positions[i]) <= 0.10
+                )
+                if window_count >= 3:
+                    cluster_penalty = max(cluster_penalty, 0.15)
+                elif window_count >= 2:
+                    cluster_penalty = max(cluster_penalty, 0.1)
+
+            if cluster_penalty > 0:
+                issues.append(
+                    EvalIssue(
+                        issue_id=_generate_id("RVTM"),
+                        family=EvalFamily.reveal_timing,
+                        severity=EvalSeverity.medium,
+                        description=(
+                            f"[{NarrativeFailureCategory.timeline_plot_logic.value}] "
+                            f"Reveals are clustered too closely together."
+                        ),
+                        evidence=f"Reveal positions: {[f'{p:.0%}' for p in reveal_positions]}",
+                        location_ref="document:global",
+                        repair_hint="Spread reveals more evenly throughout the narrative.",
+                    )
+                )
+
+        score = max(0.0, 1.0 - early_penalty - cluster_penalty)
+        return self._build_result(target_id, score, issues)
+
+
+class ChapterEndingEvaluator(Evaluator):
+    """Evaluates chapter ending effectiveness - hook quality, cliffhanger strength."""
+
+    family = EvalFamily.chapter_effectiveness
+    evaluator_id = "chapter_ending"
+
+    _HOOK_PATTERNS = [
+        r"\?",
+        r"\.{3}",
+        r"\u2026",
+        r"\bbut\b",
+        r"\bhowever\b",
+        r"\bsuddenly\b",
+        r"\bunless\b",
+        r"\bwhat if\b",
+        r"!",
+    ]
+
+    _WEAK_ENDINGS = [
+        r"\band they all\b",
+        r"\bthe end\b",
+        r"\beverything was fine\b",
+        r"\band so\b",
+        r"\bhappily ever after\b",
+    ]
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+
+        ending = content.strip()[-200:] if len(content.strip()) > 200 else content.strip()
+        ending_lower = ending.lower()
+
+        hook_count = sum(
+            1 for pat in self._HOOK_PATTERNS if re.search(pat, ending_lower)
+        )
+        weak_count = sum(
+            1 for pat in self._WEAK_ENDINGS if re.search(pat, ending_lower)
+        )
+
+        if weak_count > 0:
+            issues.append(
+                EvalIssue(
+                    issue_id=_generate_id("CHPE"),
+                    family=EvalFamily.chapter_effectiveness,
+                    severity=EvalSeverity.medium,
+                    description=(
+                        f"[{NarrativeFailureCategory.narrative_style.value}] "
+                        f"Weak chapter ending detected ({weak_count} weak pattern(s))."
+                    ),
+                    evidence=f'"...{ending[-80:]}"',
+                    location_ref="document:ending",
+                    repair_hint="Replace weak ending with a hook, question, or unresolved tension.",
+                )
+            )
+
+        if hook_count == 0:
+            issues.append(
+                EvalIssue(
+                    issue_id=_generate_id("CHPE"),
+                    family=EvalFamily.chapter_effectiveness,
+                    severity=EvalSeverity.low,
+                    description=(
+                        f"[{NarrativeFailureCategory.narrative_style.value}] "
+                        f"Chapter ending lacks hook indicators."
+                    ),
+                    evidence=f'"...{ending[-80:]}"',
+                    location_ref="document:ending",
+                    repair_hint=(
+                        "Add a question, cliffhanger, or unresolved tension "
+                        "to the chapter ending."
+                    ),
+                )
+            )
+
+        # Score: hooks give up to 0.6, absence of weak patterns gives up to 0.4
+        hook_score = min(hook_count / 3.0, 1.0) * 0.6
+        weak_score = (1.0 - min(weak_count / 2.0, 1.0)) * 0.4
+        score = hook_score + weak_score
+        return self._build_result(target_id, score, issues)
+
+
+class PlanAdherenceEvaluator(Evaluator):
+    """Checks that draft content follows the scene/chapter plan."""
+
+    family = EvalFamily.plan_following
+    evaluator_id = "plan_adherence"
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        plan_beats: list[dict] = context.get("plan_beats", [])
+
+        if not plan_beats:
+            return self._build_result(target_id, 1.0, [])
+
+        content_lower = content.lower()
+        beats_met = 0
+        total_beats = len(plan_beats)
+
+        for beat in plan_beats:
+            beat_desc = beat["beat"]
+            keywords = beat.get("keywords", [])
+            if not keywords:
+                beats_met += 1
+                continue
+            matched = sum(1 for kw in keywords if kw.lower() in content_lower)
+            fraction = matched / len(keywords)
+            if fraction >= 0.5:
+                beats_met += 1
+            else:
+                issues.append(
+                    EvalIssue(
+                        issue_id=_generate_id("PLNA"),
+                        family=EvalFamily.plan_following,
+                        severity=EvalSeverity.medium if fraction > 0 else EvalSeverity.high,
+                        description=(
+                            f"[{NarrativeFailureCategory.inter_agent_coordination.value}] "
+                            f"Plan beat not met: '{beat_desc}' "
+                            f"({fraction:.0%} keyword coverage)."
+                        ),
+                        evidence=(
+                            f"Matched {matched}/{len(keywords)} keywords. "
+                            f"Missing: {[k for k in keywords if k.lower() not in content_lower][:5]}"
+                        ),
+                        location_ref="document:global",
+                        repair_hint=(
+                            f"Revise content to address beat: '{beat_desc}'. "
+                            f"Include: {', '.join(keywords[:3])}."
+                        ),
+                    )
+                )
+
+        score = beats_met / max(total_beats, 1)
+        return self._build_result(target_id, score, issues)
+
+
+class ClicheSmooothingEvaluator(Evaluator):
+    """Detects semantic-space collapse / cliché smoothing in prose."""
+
+    family = EvalFamily.novelty_cliche
+    evaluator_id = "cliche_smoothing"
+
+    _CLICHES = [
+        "dark and stormy night",
+        "heart skipped a beat",
+        "blood ran cold",
+        "time stood still",
+        "breath caught in her throat",
+        "silence was deafening",
+        "eyes widened in shock",
+        "a chill ran down",
+        "butterflies in stomach",
+        "light at the end of the tunnel",
+        "tip of the iceberg",
+        "crystal clear",
+        "in the blink of an eye",
+        "better late than never",
+        "last but not least",
+        "it was a matter of time",
+        "send shivers down",
+        "took a deep breath",
+        "let out a sigh",
+        "heart pounded in",
+    ]
+
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
+        issues: list[EvalIssue] = []
+        content_lower = content.lower()
+        cliche_count = 0
+
+        for cliche in self._CLICHES:
+            pattern = re.compile(re.escape(cliche))
+            for match in pattern.finditer(content_lower):
+                cliche_count += 1
+                start = max(0, match.start() - 20)
+                end = min(len(content), match.end() + 20)
+                span = content[start:end]
+                issues.append(
+                    EvalIssue(
+                        issue_id=_generate_id("CLCH"),
+                        family=EvalFamily.novelty_cliche,
+                        severity=_severity_for_ratio(cliche_count * 0.1),
+                        description=(
+                            f"[{NarrativeFailureCategory.semantic_collapse_cliche.value}] "
+                            f"Cliché detected: '{cliche}'."
+                        ),
+                        evidence=f'"...{span}..."',
+                        location_ref=f"char:{match.start()}-{match.end()}",
+                        repair_hint=f"Replace cliché '{cliche}' with original phrasing.",
+                    )
+                )
+
+        score = max(0.0, 1.0 - cliche_count * 0.1)
+        return self._build_result(target_id, score, issues)
+
+
 # ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
@@ -715,6 +1335,15 @@ class EvaluatorRegistry:
         registry.register(StyleDriftEvaluator())
         registry.register(ObligationFulfillmentEvaluator())
         registry.register(PlanFollowingEvaluator())
+        registry.register(TimelineConsistencyEvaluator())
+        registry.register(CharacterKnowledgeEvaluator())
+        registry.register(ObjectCustodyEvaluator())
+        registry.register(WorldRuleEvaluator())
+        registry.register(SetupPayoffEvaluator())
+        registry.register(RevealTimingEvaluator())
+        registry.register(ChapterEndingEvaluator())
+        registry.register(PlanAdherenceEvaluator())
+        registry.register(ClicheSmooothingEvaluator())
         return registry
 
 
@@ -908,6 +1537,66 @@ class BenchmarkFixtures:
         )
 
     @classmethod
+    def timeline_contradiction_scenario(cls) -> BenchmarkScenario:
+        return BenchmarkScenario(
+            scenario_id=_generate_id("BSCN"),
+            name="Timeline Contradiction",
+            description="Text with temporal markers that contradict each other.",
+            stress_type="timeline_contradiction",
+            fixture_path="inline:timeline_contradiction",
+            expected_issues=["timeline_contradiction"],
+            expected_families=["narrative_consistency"],
+        )
+
+    @classmethod
+    def dropped_setup_payoff_scenario(cls) -> BenchmarkScenario:
+        return BenchmarkScenario(
+            scenario_id=_generate_id("BSCN"),
+            name="Dropped Setup Payoff",
+            description="Content that sets up things but never pays them off.",
+            stress_type="dropped_setup_payoff",
+            fixture_path="inline:dropped_setup_payoff",
+            expected_issues=["missing_payoff"],
+            expected_families=["arc_progression"],
+        )
+
+    @classmethod
+    def location_impossibility_scenario(cls) -> BenchmarkScenario:
+        return BenchmarkScenario(
+            scenario_id=_generate_id("BSCN"),
+            name="Location Impossibility",
+            description="Content with world rule violations.",
+            stress_type="location_impossibility",
+            fixture_path="inline:location_impossibility",
+            expected_issues=["world_rule_violation"],
+            expected_families=["continuity_integrity"],
+        )
+
+    @classmethod
+    def style_flattening_scenario(cls) -> BenchmarkScenario:
+        return BenchmarkScenario(
+            scenario_id=_generate_id("BSCN"),
+            name="Style Flattening",
+            description="Content full of clichés exhibiting semantic collapse.",
+            stress_type="style_flattening",
+            fixture_path="inline:style_flattening",
+            expected_issues=["cliche_density"],
+            expected_families=["novelty_cliche"],
+        )
+
+    @classmethod
+    def reveal_timing_failure_scenario(cls) -> BenchmarkScenario:
+        return BenchmarkScenario(
+            scenario_id=_generate_id("BSCN"),
+            name="Reveal Timing Failure",
+            description="Content where reveals happen too early.",
+            stress_type="reveal_timing_failure",
+            fixture_path="inline:reveal_timing_failure",
+            expected_issues=["premature_reveal"],
+            expected_families=["reveal_timing"],
+        )
+
+    @classmethod
     def all_scenarios(cls) -> list[BenchmarkScenario]:
         return [
             cls.contradiction_stress(),
@@ -915,6 +1604,11 @@ class BenchmarkFixtures:
             cls.repetition_stress(),
             cls.pacing_stress(),
             cls.timeline_drift_stress(),
+            cls.timeline_contradiction_scenario(),
+            cls.dropped_setup_payoff_scenario(),
+            cls.location_impossibility_scenario(),
+            cls.style_flattening_scenario(),
+            cls.reveal_timing_failure_scenario(),
         ]
 
     @classmethod
@@ -926,6 +1620,11 @@ class BenchmarkFixtures:
             "inline:repetition_stress": cls._fixture_repetition,
             "inline:pacing_stress": cls._fixture_pacing,
             "inline:timeline_drift_stress": cls._fixture_timeline_drift,
+            "inline:timeline_contradiction": cls._fixture_timeline_contradiction,
+            "inline:dropped_setup_payoff": cls._fixture_dropped_setup_payoff,
+            "inline:location_impossibility": cls._fixture_location_impossibility,
+            "inline:style_flattening": cls._fixture_style_flattening,
+            "inline:reveal_timing_failure": cls._fixture_reveal_timing_failure,
         }
         loader = loaders.get(scenario.fixture_path)
         if loader is None:
@@ -1030,5 +1729,121 @@ class BenchmarkFixtures:
                 {"event": "king had died", "order": 3},
                 {"event": "coronation", "order": 4},
             ],
+        }
+        return content, context
+
+    @staticmethod
+    def _fixture_timeline_contradiction() -> tuple[str, dict]:
+        content = (
+            "Before dawn she set out on the long road, the stars still visible above. "
+            "The chill of night clung to her cloak as she walked in silence.\n\n"
+            "That same morning, before she had left, the innkeeper had warned her "
+            "about the bandits on the northern road. She had ignored his advice.\n\n"
+            "The next morning she arrived at the village gates. Earlier that evening "
+            "she had stopped by the river to rest and refill her waterskin.\n\n"
+            "At dusk the village elders greeted her. That afternoon, before she had "
+            "arrived, they had prepared a feast in her honor."
+        )
+        return content, {}
+
+    @staticmethod
+    def _fixture_dropped_setup_payoff() -> tuple[str, dict]:
+        content = (
+            "The old wizard handed her a mysterious sealed letter. 'Do not open this "
+            "until you reach the Crystal Tower,' he warned. She tucked it safely "
+            "into her satchel and set off.\n\n"
+            "Along the way she discovered a strange glowing stone embedded in the "
+            "hillside. It pulsed with an eerie green light that matched nothing "
+            "she had seen before.\n\n"
+            "She arrived at the Crystal Tower after three days of travel. The tower "
+            "was magnificent, its spires reaching into the clouds. She entered and "
+            "spoke with the guardian, who directed her to the upper chamber.\n\n"
+            "In the upper chamber she found the ancient tome she had been seeking. "
+            "She copied the passage she needed and left the tower before nightfall."
+        )
+        context = {
+            "setups": [
+                {
+                    "setup_id": "sealed_letter",
+                    "description": "The sealed letter from the wizard",
+                    "payoff_keywords": ["opened the letter", "read the letter", "unsealed"],
+                },
+                {
+                    "setup_id": "glowing_stone",
+                    "description": "The mysterious glowing stone",
+                    "payoff_keywords": ["glowing stone revealed", "stone's power", "stone activated"],
+                },
+            ]
+        }
+        return content, context
+
+    @staticmethod
+    def _fixture_location_impossibility() -> tuple[str, dict]:
+        content = (
+            "In this world, magic had been forbidden since the Great Purge three "
+            "centuries ago. Anyone caught practising the old arts was exiled to "
+            "the Wastes beyond the mountains.\n\n"
+            "Elena raised her hand and cast a fireball at the approaching soldiers. "
+            "The flames engulfed the front rank, sending them scattering. She then "
+            "summoned a shield of pure energy to protect her companions.\n\n"
+            "Meanwhile, across the city, Thomas used a teleportation spell to "
+            "escape the guards. He materialized in the market square, startling "
+            "the merchants and their customers."
+        )
+        context = {
+            "world_rules": [
+                {
+                    "rule": "Magic is forbidden and impossible after the Great Purge",
+                    "forbidden_phrases": [
+                        "cast a fireball",
+                        "summoned a shield",
+                        "teleportation spell",
+                    ],
+                }
+            ]
+        }
+        return content, context
+
+    @staticmethod
+    def _fixture_style_flattening() -> tuple[str, dict]:
+        content = (
+            "It was a dark and stormy night when she arrived at the old mansion. "
+            "Her heart skipped a beat as she saw the shadow in the window. "
+            "Her blood ran cold and time stood still.\n\n"
+            "She took a deep breath and stepped inside. Her breath caught in her "
+            "throat as the silence was deafening. Her eyes widened in shock at "
+            "the scene before her. A chill ran down her spine.\n\n"
+            "It was crystal clear that something terrible had happened here. "
+            "In the blink of an eye she understood everything. She let out a sigh "
+            "and took a deep breath before proceeding further into the darkness."
+        )
+        return content, {}
+
+    @staticmethod
+    def _fixture_reveal_timing_failure() -> tuple[str, dict]:
+        content = (
+            "The detective examined the crime scene carefully. The murderer was "
+            "obviously Colonel Ashford, whose monogrammed handkerchief lay beside "
+            "the victim. The colonel's betrayal was complete and undeniable.\n\n"
+            "Inspector Graves arrived and began his investigation. He interviewed "
+            "the household staff one by one, searching for clues and motives.\n\n"
+            "Over the following days, the inspector uncovered a web of lies and "
+            "deceit among the manor's residents. Each person had something to hide.\n\n"
+            "Finally, after weeks of investigation, Inspector Graves gathered "
+            "everyone in the drawing room to announce his findings."
+        )
+        context = {
+            "reveals": [
+                {
+                    "reveal_id": "killer_identity",
+                    "keywords": ["colonel ashford", "murderer"],
+                    "earliest_position": 0.7,
+                },
+                {
+                    "reveal_id": "betrayal_motive",
+                    "keywords": ["betrayal"],
+                    "earliest_position": 0.5,
+                },
+            ]
         }
         return content, context
