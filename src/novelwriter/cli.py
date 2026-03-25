@@ -239,7 +239,7 @@ def list_providers() -> None:
 
     reg = ProviderRegistry()
     mock = MockProvider()
-    reg.register(mock.config.provider_id, mock)
+    reg.register(mock.get_config().provider_id, mock)
     typer.echo("Registered providers:")
     for pid in reg.list_providers():
         prov = reg.get(pid)
@@ -267,7 +267,7 @@ def run_pipeline(
 
     reg = ProviderRegistry()
     mock = MockProvider()
-    reg.register(mock.config.provider_id, mock)
+    reg.register(mock.get_config().provider_id, mock)
 
     engine = ExecutionEngine(provider_registry=reg, checkpoint_dir=checkpoint_dir)
 
@@ -309,10 +309,10 @@ def run_research(
 
     reg = ProviderRegistry()
     mock = MockProvider()
-    reg.register(mock.config.provider_id, mock)
+    reg.register(mock.get_config().provider_id, mock)
 
     runner = ResearchRunner(provider_registry=reg, output_dir=output_dir)
-    result = runner.run_benchmark_suite(provider_ids=[mock.config.provider_id])
+    result = runner.run_benchmark_suite(provider_ids=[mock.get_config().provider_id])
 
     typer.echo(f"Research run complete: {len(result.benchmark_runs)} benchmark runs")
     typer.echo(f"Best provider per task: {result.best_provider_per_task}")

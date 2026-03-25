@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -52,7 +52,7 @@ def _new_id(prefix: str) -> str:
 def _make_engine() -> ExecutionEngine:
     reg = ProviderRegistry()
     mock = MockProvider()
-    reg.register(mock.config.provider_id, mock)
+    reg.register(mock.get_config().provider_id, mock)
     return ExecutionEngine(provider_registry=reg, checkpoint_dir=CHECKPOINT_DIR)
 
 
@@ -85,7 +85,7 @@ def create_app() -> FastAPI:
     def health() -> dict:
         return {
             "ok": True,
-            "timestamp": datetime.now(tz=timezone.utc).isoformat(),
+            "timestamp": datetime.now(tz=UTC).isoformat(),
         }
 
     @app.get("/api/examples/novel-spec")
@@ -104,7 +104,7 @@ def create_app() -> FastAPI:
             ProvenanceSource,
         )
 
-        now = datetime.now(tz=timezone.utc).date()
+        now = datetime.now(tz=UTC).date()
         bundle = ContextBundle(
             metadata=BaseMetadata(
                 id="CTX-EXAMPLE",
@@ -145,7 +145,7 @@ def create_app() -> FastAPI:
             ],
             total_tokens_estimated=1400,
             assembly_strategy="priority-ordered:drafting",
-            assembled_at=datetime.now(tz=timezone.utc).isoformat(),
+            assembled_at=datetime.now(tz=UTC).isoformat(),
         )
         return bundle.model_dump(mode="json")
 
@@ -173,7 +173,11 @@ def create_app() -> FastAPI:
                 status_counts["running"] += 1
             else:
                 status_counts["completed"] += 1
-            continuity_warnings += sum(1 for s in cp.step_records if "continuity" in s.step_id and s.status.value != "completed")
+            continuity_warnings += sum(
+                1
+                for s in cp.step_records
+                if "continuity" in s.step_id and s.status.value != "completed"
+            )
             repair_candidates += sum(1 for s in cp.step_records if "repair" in s.step_id)
 
         bench_files = sorted(BENCHMARK_DIR.glob("benchmark_*.json"))
@@ -229,7 +233,9 @@ def create_app() -> FastAPI:
                 {
                     **row,
                     "status": run_status,
-                    "providers": sorted({s.provider_used for s in cp.step_records if s.provider_used}),
+                    "providers": sorted(
+                        {s.provider_used for s in cp.step_records if s.provider_used}
+                    ),
                     "token_total": sum(s.token_count or 0 for s in cp.step_records),
                     "cost_total": round(sum(s.cost_estimate or 0.0 for s in cp.step_records), 4),
                 }
@@ -261,7 +267,11 @@ def create_app() -> FastAPI:
             {
                 "id": _new_id("ISSUE"),
                 "severity": "medium" if "qa" in s.step_id else "low",
-                "description": f"{s.step_id} requires review" if s.status.value != "completed" else "",
+                "description": (
+                    f"{s.step_id} requires review"
+                    if s.status.value != "completed"
+                    else ""
+                ),
             }
             for s in cp.step_records
             if s.status.value != "completed"
@@ -338,7 +348,10 @@ def create_app() -> FastAPI:
                     "path": str(f.relative_to(REPO_ROOT)),
                 }
             )
-        return {"scenarios": [s.model_dump(mode="json") for s in BenchmarkFixtures.all_scenarios()], "runs": runs}
+        return {
+            "scenarios": [s.model_dump(mode="json") for s in BenchmarkFixtures.all_scenarios()],
+            "runs": runs,
+        }
 
     @app.post("/api/context/inspect")
     def context_inspect(request: ContextSummaryRequest) -> dict:
@@ -347,7 +360,7 @@ def create_app() -> FastAPI:
         try:
             bundle = ContextBundle.model_validate_json(request.bundle_json)
         except Exception as exc:  # noqa: BLE001
-            raise HTTPException(status_code=400, detail=f"Invalid ContextBundle JSON: {exc}") from exc
+            raise HTTPException(status_code=400, detail="Invalid ContextBundle JSON payload.") from exc
 
         inspector = ContextBundleInspector()
         return {
@@ -376,7 +389,7 @@ def create_app() -> FastAPI:
         try:
             parsed = EvalReport.model_validate(report)
         except Exception as exc:  # noqa: BLE001
-            raise HTTPException(status_code=400, detail=f"Invalid EvalReport payload: {exc}") from exc
+            raise HTTPException(status_code=400, detail="Invalid EvalReport payload.") from exc
 
         EDITORIAL_DIR.mkdir(parents=True, exist_ok=True)
         filename = f"qa_report_{parsed.metadata.id}.html"
@@ -388,7 +401,7 @@ def create_app() -> FastAPI:
     def providers() -> dict:
         reg = ProviderRegistry()
         mock = MockProvider()
-        reg.register(mock.config.provider_id, mock)
+        reg.register(mock.get_config().provider_id, mock)
         data = []
         for pid in reg.list_providers():
             cfg = reg.get(pid).get_config()

@@ -27,6 +27,15 @@ const COMMANDS = [
   { id: "export", label: "Open Export Center" },
 ];
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 async function api(path, options = {}) {
   const resp = await fetch(path, {
     headers: { "Content-Type": "application/json" },
@@ -280,7 +289,7 @@ async function loadSpecWorkspace() {
     ),
     card(
       "Editor",
-      `<textarea id="spec-editor">${specText.replaceAll("<", "&lt;")}</textarea>`,
+      `<textarea id="spec-editor">${escapeHtml(specText)}</textarea>`,
       8,
     ),
     card(
@@ -377,7 +386,9 @@ async function loadQa() {
       }),
     });
     setInspector("Eval Report", result.report);
-    showToast(`Evaluator score: ${result.report.overall_score.toFixed(2)}`);
+    const score = result.report?.overall_score;
+    const prettyScore = typeof score === "number" ? score.toFixed(2) : "n/a";
+    showToast(`Evaluator score: ${prettyScore}`);
   });
 }
 
@@ -418,7 +429,7 @@ async function loadContextInspector() {
 
   viewRoot.innerHTML = [
     card("Context Inspector", `<p class="muted">Inspect assembled context, budget utilization, and source inclusion rationale.</p>`, 12),
-    card("Bundle JSON", `<textarea id="context-json">${sample.replaceAll("<", "&lt;")}</textarea>`, 8),
+    card("Bundle JSON", `<textarea id="context-json">${escapeHtml(sample)}</textarea>`, 8),
     card("Analysis", `<pre id="context-result" class="muted">Run inspection to view budget and source stats.</pre><button class="pill-button accent" id="inspect-context">Inspect Context</button>`, 4),
   ].join("");
 

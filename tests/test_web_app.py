@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -10,13 +10,16 @@ from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web import app as web_app_module
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
+
 
 def _build_client(tmp_path: Path) -> TestClient:
     web_app_module.CHECKPOINT_DIR = tmp_path / "checkpoints"
     web_app_module.EDITORIAL_DIR = tmp_path / "editorial"
     web_app_module.BENCHMARK_DIR = tmp_path / "benchmarks"
     web_app_module.REPO_ROOT = tmp_path
-    web_app_module.EXAMPLE_DIR = Path(__file__).resolve().parents[1] / "03_PIPELINE" / "schemas" / "examples"
+    web_app_module.EXAMPLE_DIR = EXAMPLE_DIR
 
     web_app_module.CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     web_app_module.EDITORIAL_DIR.mkdir(parents=True, exist_ok=True)
@@ -29,7 +32,7 @@ def _build_client(tmp_path: Path) -> TestClient:
 def _seed_checkpoint(checkpoint_dir: Path) -> None:
     reg = ProviderRegistry()
     mock = MockProvider()
-    reg.register(mock.config.provider_id, mock)
+    reg.register(mock.get_config().provider_id, mock)
     engine = ExecutionEngine(provider_registry=reg, checkpoint_dir=checkpoint_dir)
     graph = PipelineFactory.benchmark_pipeline()
     engine.execute(graph=graph, project_id="TEST-PROJ", initial_context={})
@@ -100,7 +103,7 @@ def test_search_and_export_center(tmp_path: Path):
     client = _build_client(tmp_path)
     _seed_checkpoint(web_app_module.CHECKPOINT_DIR)
 
-    stamp = datetime.now(tz=timezone.utc).isoformat()
+    stamp = datetime.now(tz=UTC).isoformat()
     (web_app_module.BENCHMARK_DIR / "benchmark_test.json").write_text(
         json.dumps(
             {

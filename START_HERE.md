@@ -55,6 +55,21 @@ This repository now includes a working MVP scaffold for the **variable-first nov
 5. Inspect editorial control plane:
    - `novelwriter editorial-checkpoints`
    - `novelwriter editorial-run-report --checkpoint-id <checkpoint_id>`
+6. Run the local web control plane:
+   - `python -m pip install -e ".[dev,web]"`
+   - `novelwriter serve --host 127.0.0.1 --port 8000`
+   - open `http://127.0.0.1:8000`
+
+## Web control plane architecture (local-first)
+
+- Backend: `src/novelwriter/web/app.py` (FastAPI app wrapping existing runtime modules).
+- Frontend shell: `src/novelwriter/web/static/` (`index.html`, `style.css`, `app.js`).
+- Runtime integration points:
+  - orchestrator execution (`ExecutionEngine`, `PipelineFactory`)
+  - evaluator/benchmark (`EvalHarness`, `BenchmarkFixtures`)
+  - editorial/reporting (`RunInspector`, `ContextBundleInspector`, `HTMLReportGenerator`)
+- Tests:
+  - `tests/test_web_app.py` for API routes and control-plane surface smoke coverage.
 
 ## Navigation
 
