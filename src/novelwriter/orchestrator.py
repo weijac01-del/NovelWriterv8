@@ -89,6 +89,9 @@ class AgentRole(str, Enum):
     repair_planner = "repair_planner"
     editorial_summarizer = "editorial_summarizer"
     export_packager = "export_packager"
+    arc_planner = "arc_planner"
+    beat_planner = "beat_planner"
+    continuity_updater = "continuity_updater"
 
 
 # ---------------------------------------------------------------------------
@@ -149,8 +152,19 @@ class ExecutionEngine:
         self._deterministic = deterministic
         self._fixed_counter = 0
         self._checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        self.human_approval_steps: set[str] = set()
 
     # -- public API ---------------------------------------------------------
+
+    def mark_for_approval(self, step_id: str) -> None:
+        """Mark a step as requiring human approval before execution.
+
+        Currently records approval metadata only.  In deterministic / test
+        mode the step is auto-approved and ``StepRecord.human_approval_required``
+        is set to ``True`` so downstream consumers can detect steps that would
+        need manual sign-off in a production interactive run.
+        """
+        self.human_approval_steps.add(step_id)
 
     def execute(
         self,
@@ -183,6 +197,7 @@ class ExecutionEngine:
         total_tokens = 0
         total_cost = 0.0
         failure_step: Optional[str] = None
+        step_snapshots: dict[str, dict] = {}
 
         for step_id in order:
             if step_id in completed_ids:
@@ -201,7 +216,13 @@ class ExecutionEngine:
                 step_records.append(rec)
                 continue
 
+            needs_approval = step_id in self.human_approval_steps
+
             record = self._execute_step(step_def, context)
+
+            if needs_approval:
+                record = record.model_copy(update={"human_approval_required": True})
+
             step_records.append(record)
 
             if record.status == StepStatus.completed:
@@ -214,6 +235,9 @@ class ExecutionEngine:
                 }
             else:
                 failure_step = step_id
+
+            step_snapshots[step_id] = dict(self._serialisable_context(context))
+            context["step_snapshots"] = step_snapshots
 
             self._save_checkpoint(
                 CheckpointState(
@@ -261,6 +285,231 @@ class ExecutionEngine:
             success=success,
             failure_step=failure_step,
         )
+
+    def rerun_steps(
+        self,
+        graph: GraphDefinition,
+        project_id: str,
+        step_ids: list[str],
+        context: dict,
+        checkpoint: Optional[CheckpointState] = None,
+    ) -> RunTrace:
+        """Rerun only the specified steps, using existing checkpoint data for others.
+
+        Steps not in *step_ids* use cached results from the checkpoint.
+        """
+        run_id = self._next_id("RUN")
+        started_at = self._timestamp()
+        ctx: dict = dict(context)
+        step_index = {s.step_id: s for s in graph.steps}
+
+        completed_ids: set[str] = set()
+        step_records: list[StepRecord] = []
+
+        if checkpoint is not None:
+            ctx.update(checkpoint.graph_state)
+            for rec in checkpoint.step_records:
+                if rec.status == StepStatus.completed and rec.step_id not in step_ids:
+                    completed_ids.add(rec.step_id)
+                    step_records.append(rec)
+
+        order = self._topological_sort(graph)
+        total_tokens = 0
+        total_cost = 0.0
+        failure_step: Optional[str] = None
+        step_snapshots: dict[str, dict] = {}
+
+        for step_id in order:
+            if step_id in completed_ids:
+                continue
+
+            step_def = step_index[step_id]
+
+            deps_met = all(d in completed_ids for d in step_def.dependencies)
+            if not deps_met:
+                step_records.append(
+                    StepRecord(
+                        step_id=step_id,
+                        step_type=step_def.step_type,
+                        status=StepStatus.skipped,
+                        error_message="Dependencies not met (upstream failure).",
+                    ),
+                )
+                continue
+
+            record = self._execute_step(step_def, ctx)
+            step_records.append(record)
+
+            if record.status == StepStatus.completed:
+                completed_ids.add(step_id)
+                total_tokens += record.token_count or 0
+                total_cost += record.cost_estimate or 0.0
+                ctx[step_id] = {
+                    "output_artifact_ids": record.output_artifact_ids,
+                    "provider_used": record.provider_used,
+                }
+            else:
+                failure_step = step_id
+
+            step_snapshots[step_id] = dict(self._serialisable_context(ctx))
+            ctx["step_snapshots"] = step_snapshots
+
+            self._save_checkpoint(
+                CheckpointState(
+                    checkpoint_id=self._next_id("CHKPT"),
+                    run_id=run_id,
+                    project_id=project_id,
+                    created_at=self._timestamp(),
+                    step_records=list(step_records),
+                    current_step=step_id,
+                    graph_state=self._serialisable_context(ctx),
+                    resume_from=step_id if record.status != StepStatus.completed else None,
+                ),
+            )
+
+            if failure_step is not None:
+                break
+
+        trace_id = self._next_id("TRACE")
+        completed_at = self._timestamp()
+
+        return RunTrace(
+            metadata=_make_metadata(trace_id, "run_trace", f"Trace for rerun {run_id}"),
+            run_id=run_id,
+            project_id=project_id,
+            pipeline_version="v1.0",
+            provider_id="multi",
+            started_at=started_at,
+            completed_at=completed_at,
+            steps=step_records,
+            total_tokens=total_tokens,
+            total_cost_estimate=total_cost,
+            success=failure_step is None,
+            failure_step=failure_step,
+        )
+
+    def execute_branch(
+        self,
+        graph: GraphDefinition,
+        project_id: str,
+        branch_id: str,
+        initial_context: dict,
+        diverge_from_step: Optional[str] = None,
+        checkpoint: Optional[CheckpointState] = None,
+    ) -> RunTrace:
+        """Execute a branch of the graph, optionally diverging from a specific step.
+
+        Uses checkpoint data for steps before *diverge_from_step*.
+        """
+        run_id = self._next_id("RUN")
+        started_at = self._timestamp()
+        ctx: dict = dict(initial_context)
+        ctx["branch_id"] = branch_id
+        step_index = {s.step_id: s for s in graph.steps}
+
+        completed_ids: set[str] = set()
+        step_records: list[StepRecord] = []
+
+        if checkpoint is not None and diverge_from_step is not None:
+            order = self._topological_sort(graph)
+            for rec in checkpoint.step_records:
+                if rec.status == StepStatus.completed:
+                    if rec.step_id == diverge_from_step:
+                        break
+                    completed_ids.add(rec.step_id)
+                    step_records.append(rec)
+            ctx.update(checkpoint.graph_state)
+        elif checkpoint is not None:
+            ctx.update(checkpoint.graph_state)
+
+        order = self._topological_sort(graph)
+        total_tokens = 0
+        total_cost = 0.0
+        failure_step: Optional[str] = None
+        step_snapshots: dict[str, dict] = {}
+
+        for step_id in order:
+            if step_id in completed_ids:
+                continue
+
+            step_def = step_index[step_id]
+
+            deps_met = all(d in completed_ids for d in step_def.dependencies)
+            if not deps_met:
+                step_records.append(
+                    StepRecord(
+                        step_id=step_id,
+                        step_type=step_def.step_type,
+                        status=StepStatus.skipped,
+                        error_message="Dependencies not met (upstream failure).",
+                    ),
+                )
+                continue
+
+            record = self._execute_step(step_def, ctx)
+            step_records.append(record)
+
+            if record.status == StepStatus.completed:
+                completed_ids.add(step_id)
+                total_tokens += record.token_count or 0
+                total_cost += record.cost_estimate or 0.0
+                ctx[step_id] = {
+                    "output_artifact_ids": record.output_artifact_ids,
+                    "provider_used": record.provider_used,
+                }
+            else:
+                failure_step = step_id
+
+            step_snapshots[step_id] = dict(self._serialisable_context(ctx))
+            ctx["step_snapshots"] = step_snapshots
+
+            self._save_checkpoint(
+                CheckpointState(
+                    checkpoint_id=self._next_id("CHKPT"),
+                    run_id=run_id,
+                    project_id=project_id,
+                    created_at=self._timestamp(),
+                    step_records=list(step_records),
+                    current_step=step_id,
+                    graph_state=self._serialisable_context(ctx),
+                    resume_from=step_id if record.status != StepStatus.completed else None,
+                ),
+            )
+
+            if failure_step is not None:
+                break
+
+        trace_id = self._next_id("TRACE")
+        completed_at = self._timestamp()
+
+        return RunTrace(
+            metadata=_make_metadata(trace_id, "run_trace", f"Trace for branch {branch_id}"),
+            run_id=run_id,
+            project_id=project_id,
+            pipeline_version="v1.0",
+            provider_id="multi",
+            started_at=started_at,
+            completed_at=completed_at,
+            steps=step_records,
+            total_tokens=total_tokens,
+            total_cost_estimate=total_cost,
+            success=failure_step is None,
+            failure_step=failure_step,
+        )
+
+    def get_state_at_step(
+        self,
+        checkpoint: CheckpointState,
+        step_id: str,
+    ) -> dict:
+        """Return the graph state as it was after the given step completed.
+
+        Useful for time-travel debugging.
+        """
+        snapshots = checkpoint.graph_state.get("step_snapshots", {})
+        if step_id in snapshots:
+            return dict(snapshots[step_id])
+        return dict(checkpoint.graph_state)
 
     # -- step execution -----------------------------------------------------
 
@@ -682,4 +931,153 @@ class PipelineFactory:
             steps=steps,
             entry_steps=["bench_concept"],
             terminal_steps=["bench_eval_a", "bench_eval_b"],
+        )
+
+    @staticmethod
+    def narrative_runtime_pipeline() -> GraphDefinition:
+        """Full narrative runtime pipeline with arc/scene hierarchy."""
+        steps = [
+            StepDefinition(
+                step_id="packet_ingestion",
+                step_type="ingest_packet",
+                agent_role=AgentRole.concept_strategist,
+                dependencies=[],
+                task_type="concept_generation",
+                prompt_template="Ingest source packet: {seed}",
+            ),
+            StepDefinition(
+                step_id="concept_generation",
+                step_type="generate_concept",
+                agent_role=AgentRole.concept_strategist,
+                dependencies=["packet_ingestion"],
+                task_type="concept_generation",
+                prompt_template="Generate novel concept from packet: {packet_ingestion}",
+            ),
+            StepDefinition(
+                step_id="concept_scoring",
+                step_type="score_concept",
+                agent_role=AgentRole.market_analyst,
+                dependencies=["concept_generation"],
+                task_type="concept_generation",
+                prompt_template="Score concept viability: {concept_generation}",
+            ),
+            StepDefinition(
+                step_id="spec_generation",
+                step_type="draft_spec",
+                agent_role=AgentRole.narrative_architect,
+                dependencies=["concept_scoring"],
+                task_type="spec_drafting",
+                prompt_template="Generate spec from scored concept: {concept_scoring}",
+            ),
+            StepDefinition(
+                step_id="spec_validation",
+                step_type="validate_spec",
+                agent_role=AgentRole.qa_critic,
+                dependencies=["spec_generation"],
+                task_type="evaluation_judging",
+                prompt_template="Validate spec completeness: {spec_generation}",
+            ),
+            StepDefinition(
+                step_id="spec_lock",
+                step_type="lock_spec",
+                agent_role=AgentRole.narrative_architect,
+                dependencies=["spec_validation"],
+                task_type="spec_drafting",
+                prompt_template="Lock validated spec: {spec_validation}",
+            ),
+            StepDefinition(
+                step_id="arc_planning",
+                step_type="plan_arcs",
+                agent_role=AgentRole.arc_planner,
+                dependencies=["spec_lock"],
+                task_type="spec_drafting",
+                prompt_template="Plan narrative arcs from locked spec: {spec_lock}",
+            ),
+            StepDefinition(
+                step_id="chapter_planning",
+                step_type="plan_chapters",
+                agent_role=AgentRole.chapter_planner,
+                dependencies=["arc_planning"],
+                task_type="spec_drafting",
+                prompt_template="Plan chapters from arc plan: {arc_planning}",
+            ),
+            StepDefinition(
+                step_id="scene_planning",
+                step_type="plan_scenes",
+                agent_role=AgentRole.scene_planner,
+                dependencies=["chapter_planning"],
+                task_type="spec_drafting",
+                prompt_template="Plan scenes from chapter plan: {chapter_planning}",
+            ),
+            StepDefinition(
+                step_id="scene_drafting",
+                step_type="draft_scene",
+                agent_role=AgentRole.drafter,
+                dependencies=["scene_planning"],
+                task_type="scene_drafting",
+                prompt_template="Draft scenes from plan: {scene_planning}",
+            ),
+            StepDefinition(
+                step_id="scene_qa",
+                step_type="qa_review",
+                agent_role=AgentRole.qa_critic,
+                dependencies=["scene_drafting"],
+                task_type="evaluation_judging",
+                prompt_template="QA review drafted scenes: {scene_drafting}",
+            ),
+            StepDefinition(
+                step_id="continuity_update",
+                step_type="update_continuity",
+                agent_role=AgentRole.continuity_updater,
+                dependencies=["scene_drafting"],
+                task_type="continuity_summary",
+                prompt_template="Update continuity ledger for: {scene_drafting}",
+            ),
+            StepDefinition(
+                step_id="repair_planning",
+                step_type="plan_repairs",
+                agent_role=AgentRole.repair_planner,
+                dependencies=["scene_qa", "continuity_update"],
+                task_type="repair_planning",
+                prompt_template="Plan repairs from QA: {scene_qa} and continuity: {continuity_update}",
+            ),
+            StepDefinition(
+                step_id="repair_execution",
+                step_type="draft_scene",
+                agent_role=AgentRole.drafter,
+                dependencies=["repair_planning"],
+                task_type="scene_drafting",
+                prompt_template="Execute repair plan: {repair_planning}",
+            ),
+            StepDefinition(
+                step_id="chapter_assembly",
+                step_type="assemble_chapter",
+                agent_role=AgentRole.editorial_summarizer,
+                dependencies=["repair_execution"],
+                task_type="continuity_summary",
+                prompt_template="Assemble chapters from repaired scenes: {repair_execution}",
+            ),
+            StepDefinition(
+                step_id="project_qa",
+                step_type="qa_review",
+                agent_role=AgentRole.qa_critic,
+                dependencies=["chapter_assembly"],
+                task_type="evaluation_judging",
+                prompt_template="Final QA review of assembled project: {chapter_assembly}",
+            ),
+            StepDefinition(
+                step_id="export",
+                step_type="package_export",
+                agent_role=AgentRole.export_packager,
+                dependencies=["project_qa"],
+                task_type="spec_drafting",
+                prompt_template="Package final export: {project_qa}",
+            ),
+        ]
+        return GraphDefinition(
+            graph_id=_make_id("GRAPH"),
+            name="narrative_runtime_pipeline",
+            steps=steps,
+            entry_steps=["packet_ingestion"],
+            terminal_steps=["export"],
         )

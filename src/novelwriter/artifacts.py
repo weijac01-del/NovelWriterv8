@@ -364,6 +364,7 @@ class StepRecord(BaseModel):
     token_count: Optional[int] = None
     cost_estimate: Optional[float] = None
     error_message: Optional[str] = None
+    human_approval_required: bool = False
 
 
 class CheckpointState(BaseModel):
