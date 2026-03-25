@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
 # ---------------------------------------------------------------------------
 # Provider tests (Program G)
@@ -73,6 +74,62 @@ class TestProviders:
         assert len(results) == 1
         scorecard = benchmarker.build_scorecard(mock.get_config().provider_id, results)
         assert scorecard.provider_id == mock.get_config().provider_id
+
+
+class TestEditorialCli:
+    def test_editorial_checkpoints_command(self):
+        from novelwriter.cli import app
+
+        runner = CliRunner()
+        with tempfile.TemporaryDirectory() as tmp:
+            result = runner.invoke(app, ["editorial-checkpoints", "--checkpoint-dir", tmp])
+            assert result.exit_code == 0
+            assert result.stdout.strip() == "[]"
+
+    def test_editorial_qa_report_command(self):
+        from novelwriter.cli import app
+        from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
+
+        runner = CliRunner()
+        registry = EvaluatorRegistry.create_default_registry()
+        harness = EvalHarness(registry)
+        report = harness.evaluate_target("CLI-TARGET-001", "Test content.", {})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            in_file = Path(tmp) / "eval_report.json"
+            out_file = Path(tmp) / "qa_report.html"
+            in_file.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+
+            result = runner.invoke(
+                app,
+                [
+                    "editorial-qa-report",
+                    "--input-file",
+                    str(in_file),
+                    "--output-path",
+                    str(out_file),
+                ],
+            )
+
+            assert result.exit_code == 0
+            assert out_file.exists()
+            assert "<html" in out_file.read_text(encoding="utf-8")
+
+    def test_editorial_context_summary_rejects_invalid_file(self):
+        from novelwriter.cli import app
+
+        runner = CliRunner()
+        with tempfile.TemporaryDirectory() as tmp:
+            invalid_file = Path(tmp) / "invalid.json"
+            invalid_file.write_text('{"not":"a_context_bundle"}', encoding="utf-8")
+
+            result = runner.invoke(
+                app,
+                ["editorial-context-summary", "--input-file", str(invalid_file)],
+            )
+
+            assert result.exit_code == 1
+            assert "Failed to parse ContextBundle JSON" in result.stdout
 
 
 # ---------------------------------------------------------------------------

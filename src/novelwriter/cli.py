@@ -320,5 +320,110 @@ def run_research(
     typer.echo(f"Results saved to {path}")
 
 
+# ---------------------------------------------------------------------------
+# Program 7 – Editorial control plane commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("editorial-checkpoints")
+def editorial_checkpoints(
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+    ),
+) -> None:
+    """List available checkpoint snapshots for inspection."""
+    from novelwriter.editorial import RunInspector
+
+    inspector = RunInspector(checkpoint_dir)
+    typer.echo(json.dumps(inspector.list_checkpoints(), indent=2, default=str))
+
+
+@app.command("editorial-run-report")
+def editorial_run_report(
+    checkpoint_id: str = typer.Option(..., help="Checkpoint ID to render."),
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+    ),
+    output_path: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "editorial" / "run_report.html",
+        help="Output HTML report path.",
+    ),
+) -> None:
+    """Generate an HTML run report from a checkpoint snapshot."""
+    from novelwriter.editorial import HTMLReportGenerator, RunInspector
+
+    inspector = RunInspector(checkpoint_dir)
+    checkpoint = inspector.load_checkpoint(checkpoint_id)
+    if checkpoint is None:
+        typer.echo(f"Checkpoint '{checkpoint_id}' not found in {checkpoint_dir}.")
+        raise typer.Exit(code=1)
+
+    report_path = HTMLReportGenerator().generate_run_report(checkpoint, output_path)
+    typer.echo(f"Run report written to {report_path}")
+
+
+@app.command("editorial-qa-report")
+def editorial_qa_report(
+    input_file: Path = typer.Option(..., exists=True, readable=True, help="EvalReport JSON file."),
+    output_path: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "editorial" / "qa_report.html",
+        help="Output HTML report path.",
+    ),
+) -> None:
+    """Generate an HTML QA report from an EvalReport JSON artifact."""
+    from novelwriter.artifacts import EvalReport
+    from novelwriter.editorial import HTMLReportGenerator
+
+    try:
+        report = EvalReport.model_validate_json(input_file.read_text())
+    except ValidationError as exc:
+        typer.echo(f"Failed to parse EvalReport JSON from {input_file}: {exc}")
+        raise typer.Exit(code=1)
+    report_path = HTMLReportGenerator().generate_qa_report(report, output_path)
+    typer.echo(f"QA report written to {report_path}")
+
+
+@app.command("editorial-ledger-report")
+def editorial_ledger_report(
+    input_file: Path = typer.Option(..., exists=True, readable=True, help="LedgerVersion JSON file."),
+    output_path: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "editorial" / "ledger_report.html",
+        help="Output HTML report path.",
+    ),
+) -> None:
+    """Generate an HTML continuity ledger report from a LedgerVersion JSON artifact."""
+    from novelwriter.artifacts import LedgerVersion
+    from novelwriter.editorial import HTMLReportGenerator
+
+    try:
+        ledger = LedgerVersion.model_validate_json(input_file.read_text())
+    except ValidationError as exc:
+        typer.echo(f"Failed to parse LedgerVersion JSON from {input_file}: {exc}")
+        raise typer.Exit(code=1)
+    report_path = HTMLReportGenerator().generate_ledger_report(ledger, output_path)
+    typer.echo(f"Ledger report written to {report_path}")
+
+
+@app.command("editorial-context-summary")
+def editorial_context_summary(
+    input_file: Path = typer.Option(..., exists=True, readable=True, help="ContextBundle JSON file."),
+) -> None:
+    """Summarize context bundle composition and budget utilization."""
+    from novelwriter.artifacts import ContextBundle
+    from novelwriter.editorial import ContextBundleInspector
+
+    try:
+        bundle = ContextBundle.model_validate_json(input_file.read_text())
+    except ValidationError as exc:
+        typer.echo(f"Failed to parse ContextBundle JSON from {input_file}: {exc}")
+        raise typer.Exit(code=1)
+    inspector = ContextBundleInspector()
+    payload = {
+        "summary": inspector.summarize_bundle(bundle),
+        "budget": inspector.check_budget_utilization(bundle),
+    }
+    typer.echo(json.dumps(payload, indent=2))
+
+
 if __name__ == "__main__":
     sys.exit(app())

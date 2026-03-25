@@ -34,6 +34,14 @@ This repository now includes a working MVP scaffold for the **variable-first nov
 - **M0 schema foundation** (Pydantic models + JSON Schema exports + golden examples + tests).
 - **CLI entrypoint** (`novelwriter`) with a smoke run command to validate basic wiring.
 - **Automation stubs** for schema export and manifest regeneration (documented).
+- **Narrative Runtime Core** across:
+  - context engineering runtime (`src/novelwriter/context_engine.py`)
+  - durable graph orchestration (`src/novelwriter/orchestrator.py`)
+  - hierarchical arc/chapter/scene/beat execution (`src/novelwriter/scene_engine.py`)
+  - evidence-grounded QA evaluators (`src/novelwriter/eval_engine.py`)
+  - bounded repair and regression checks (`src/novelwriter/repair_engine.py`)
+  - continuity ledger v2 with propose→validate→commit (`src/novelwriter/continuity_ledger.py`)
+  - editorial control plane inspectors/reporting (`src/novelwriter/editorial.py`)
 
 ## Quickstart
 
@@ -42,6 +50,11 @@ This repository now includes a working MVP scaffold for the **variable-first nov
    - `pytest`
 3. Run a smoke run:
    - `novelwriter smoke`
+4. Run narrative runtime pipeline:
+   - `novelwriter run-pipeline --pipeline full --project-id PROJ-001`
+5. Inspect editorial control plane:
+   - `novelwriter editorial-checkpoints`
+   - `novelwriter editorial-run-report --checkpoint-id <checkpoint_id>`
 
 ## Navigation
 
