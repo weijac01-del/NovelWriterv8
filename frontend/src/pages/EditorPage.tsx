@@ -45,18 +45,43 @@ function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
   }, obj);
 }
 
+const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 function setNestedValue(obj: Record<string, unknown>, path: string, value: unknown): Record<string, unknown> {
   const clone = JSON.parse(JSON.stringify(obj)) as Record<string, unknown>;
   const keys = path.split('.');
-  let current: Record<string, unknown> = clone;
-  for (let i = 0; i < keys.length - 1; i++) {
-    const key = keys[i];
-    if (!(key in current) || typeof current[key] !== 'object' || current[key] === null) {
-      current[key] = {};
-    }
-    current = current[key] as Record<string, unknown>;
+  if (keys.some((k) => DANGEROUS_KEYS.has(k))) return clone;
+
+  if (keys.length === 1) {
+    clone[keys[0]] = value;
+    return clone;
   }
-  current[keys[keys.length - 1]] = value;
+
+  if (keys.length === 2) {
+    const parent = clone[keys[0]];
+    if (parent && typeof parent === 'object' && !Array.isArray(parent)) {
+      (parent as Record<string, unknown>)[keys[1]] = value;
+    }
+    return clone;
+  }
+
+  // For deeper paths, use reduce to traverse safely
+  const parentKeys = keys.slice(0, -1);
+  const finalKey = keys[keys.length - 1];
+  const target = parentKeys.reduce<Record<string, unknown> | null>((acc, key) => {
+    if (acc === null) return null;
+    if (!Object.prototype.hasOwnProperty.call(acc, key)) {
+      acc[key] = Object.create(null) as Record<string, unknown>;
+    }
+    const next = acc[key];
+    if (typeof next === 'object' && next !== null && !Array.isArray(next)) {
+      return next as Record<string, unknown>;
+    }
+    return null;
+  }, clone);
+  if (target) {
+    target[finalKey] = value;
+  }
   return clone;
 }
 
