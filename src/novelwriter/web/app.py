@@ -2,17 +2,21 @@ from __future__ import annotations
 
 import json
 import secrets
+import threading
+import time
 from datetime import UTC, datetime
+from difflib import unified_diff
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from novelwriter.artifacts import EvalReport
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
+from novelwriter.models import NovelSpec
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 
@@ -20,6 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 CHECKPOINT_DIR = REPO_ROOT / "06_EXPORTS" / "checkpoints"
 EDITORIAL_DIR = REPO_ROOT / "06_EXPORTS" / "editorial"
 BENCHMARK_DIR = REPO_ROOT / "06_EXPORTS" / "benchmarks"
+ARTIFACT_DIR = REPO_ROOT / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
 EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
 
@@ -45,6 +50,15 @@ class ContextSummaryRequest(BaseModel):
     bundle_json: str
 
 
+class ArtifactSaveRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    payload: dict
+    editor: str = "control-plane"
+    parent_revision: str | None = None
+    create_revision: bool = False
+
+
 def _new_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
 
@@ -54,6 +68,36 @@ def _make_engine() -> ExecutionEngine:
     mock = MockProvider()
     reg.register(mock.get_config().provider_id, mock)
     return ExecutionEngine(provider_registry=reg, checkpoint_dir=CHECKPOINT_DIR)
+
+
+class EventBus:
+    def __init__(self) -> None:
+        self._events: dict[str, list[dict]] = {}
+        self._conds: dict[str, threading.Condition] = {}
+        self._lock = threading.Lock()
+
+    def publish(self, run_id: str, event: dict) -> None:
+        with self._lock:
+            self._events.setdefault(run_id, []).append(event)
+            cond = self._conds.setdefault(run_id, threading.Condition())
+        with cond:
+            cond.notify_all()
+
+    def get_since(self, run_id: str, index: int) -> tuple[list[dict], int]:
+        with self._lock:
+            events = self._events.get(run_id, [])
+            new_events = events[index:]
+            new_index = len(events)
+        return new_events, new_index
+
+    def wait(self, run_id: str, timeout: float = 5.0) -> None:
+        with self._lock:
+            cond = self._conds.setdefault(run_id, threading.Condition())
+        with cond:
+            cond.wait(timeout=timeout)
+
+
+EVENT_BUS = EventBus()
 
 
 def _load_graph(pipeline: str):
@@ -66,6 +110,52 @@ def _load_graph(pipeline: str):
     if pipeline == "benchmark":
         return PipelineFactory.benchmark_pipeline()
     raise HTTPException(status_code=400, detail=f"Unknown pipeline: {pipeline}")
+
+
+def _artifact_path(artifact_id: str) -> Path:
+    return ARTIFACT_DIR / f"{artifact_id}.json"
+
+
+def _write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _seed_artifact_if_missing(artifact_id: str) -> dict:
+    path = _artifact_path(artifact_id)
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    if artifact_id == "SPEC-000001":
+        payload = json.loads((EXAMPLE_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+        payload["metadata"]["id"] = artifact_id
+        payload["revision_id"] = artifact_id
+        payload["parent_revision"] = None
+        payload["revision_history"] = [artifact_id]
+        payload["updated_by"] = "system-seed"
+        _write_json(path, payload)
+        return payload
+
+    raise HTTPException(status_code=404, detail="Artifact not found")
+
+
+def _validate_novel_spec(payload: dict) -> NovelSpec:
+    schema_payload = {
+        key: value
+        for key, value in payload.items()
+        if key
+        not in {
+            "revision_id",
+            "parent_revision",
+            "revision_history",
+            "updated_by",
+            "updated_at",
+        }
+    }
+    try:
+        return NovelSpec.model_validate(schema_payload)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail="Invalid NovelSpec payload.") from exc
 
 
 def create_app() -> FastAPI:
@@ -246,14 +336,74 @@ def create_app() -> FastAPI:
     @app.post("/api/runs")
     def create_run(request: RunRequest) -> dict:
         graph = _load_graph(request.pipeline)
-        engine = _make_engine()
-        trace = engine.execute(
-            graph=graph,
-            project_id=request.project_id,
-            initial_context={},
-            resume_from=request.resume_from,
+        run_id = _new_id("RUN")
+        EVENT_BUS.publish(
+            run_id,
+            {
+                "type": "run_queued",
+                "run_id": run_id,
+                "pipeline": request.pipeline,
+                "project_id": request.project_id,
+                "timestamp": datetime.now(tz=UTC).isoformat(),
+            },
         )
-        return {"trace": trace.model_dump(mode="json")}
+
+        def _execute() -> None:
+            EVENT_BUS.publish(
+                run_id,
+                {"type": "run_started", "run_id": run_id, "timestamp": datetime.now(tz=UTC).isoformat()},
+            )
+            engine = _make_engine()
+            trace = engine.execute(
+                graph=graph,
+                project_id=request.project_id,
+                initial_context={},
+                resume_from=request.resume_from,
+            )
+            for step in trace.steps:
+                EVENT_BUS.publish(
+                    run_id,
+                    {
+                        "type": "step_status",
+                        "run_id": run_id,
+                        "step_id": step.step_id,
+                        "status": step.status.value,
+                        "tokens": step.token_count,
+                        "cost": step.cost_estimate,
+                        "timestamp": datetime.now(tz=UTC).isoformat(),
+                    },
+                )
+            EVENT_BUS.publish(
+                run_id,
+                {
+                    "type": "run_completed",
+                    "run_id": run_id,
+                    "success": trace.success,
+                    "failure_step": trace.failure_step,
+                    "timestamp": datetime.now(tz=UTC).isoformat(),
+                },
+            )
+
+        threading.Thread(target=_execute, daemon=True).start()
+        return {"run_id": run_id, "status": "queued"}
+
+    @app.get("/api/runs/{run_id}/events")
+    def run_events_stream(run_id: str) -> StreamingResponse:
+        def event_gen():
+            index = 0
+            keepalive_start = time.monotonic()
+            while True:
+                events, index = EVENT_BUS.get_since(run_id, index)
+                for event in events:
+                    yield f"data: {json.dumps(event)}\n\n"
+                if events and any(e.get("type") == "run_completed" for e in events):
+                    break
+                if time.monotonic() - keepalive_start > 15:
+                    yield "event: keepalive\ndata: {}\n\n"
+                    keepalive_start = time.monotonic()
+                EVENT_BUS.wait(run_id, timeout=1.0)
+
+        return StreamingResponse(event_gen(), media_type="text/event-stream")
 
     @app.get("/api/runs/{checkpoint_id}")
     def run_detail(checkpoint_id: str) -> dict:
@@ -287,11 +437,15 @@ def create_app() -> FastAPI:
             }
             for s in cp.step_records
         ]
+        graph_edges = [
+            {"source": cp.step_records[idx - 1].step_id, "target": cp.step_records[idx].step_id}
+            for idx in range(1, len(cp.step_records))
+        ]
 
         return {
             "checkpoint": cp.model_dump(mode="json"),
             "timeline": timeline,
-            "graph": {"nodes": graph_nodes},
+            "graph": {"nodes": graph_nodes, "edges": graph_edges},
             "issues": issues,
             "continuity": [n for n in graph_nodes if "continuity" in n["id"]],
             "artifacts": [a for s in cp.step_records for a in s.output_artifact_ids],
@@ -324,6 +478,97 @@ def create_app() -> FastAPI:
 
         artifacts.sort(key=lambda a: (a["checkpoint_id"], a["artifact_id"]), reverse=True)
         return {"artifacts": artifacts[:300]}
+
+    @app.get("/api/artifacts/{artifact_id}")
+    def artifact_detail(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        return {"artifact": artifact}
+
+    @app.post("/api/artifacts/{artifact_id}/validate")
+    def artifact_validate(artifact_id: str, request: ArtifactSaveRequest) -> dict:
+        if artifact_id.startswith("SPEC-"):
+            validated = _validate_novel_spec(request.payload)
+            return {"ok": True, "artifact": validated.model_dump(mode="json")}
+        return {"ok": True}
+
+    @app.post("/api/artifacts/{artifact_id}/lock")
+    def artifact_lock(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact["lock_status"] = "locked"
+        artifact["updated_by"] = "control-plane"
+        artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        _write_json(_artifact_path(artifact_id), artifact)
+        return {"artifact": artifact}
+
+    @app.post("/api/artifacts/{artifact_id}/unlock")
+    def artifact_unlock(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact["lock_status"] = "unlocked"
+        artifact["updated_by"] = "control-plane"
+        artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        _write_json(_artifact_path(artifact_id), artifact)
+        return {"artifact": artifact}
+
+    @app.get("/api/artifacts/{artifact_id}/history")
+    def artifact_history(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        history = artifact.get("revision_history", [artifact_id])
+        return {"artifact_id": artifact_id, "revisions": history}
+
+    @app.get("/api/artifacts/{artifact_id}/lineage")
+    def artifact_lineage(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        return {
+            "artifact_id": artifact_id,
+            "parent_revision": artifact.get("parent_revision"),
+            "children": [],
+            "revision_history": artifact.get("revision_history", [artifact_id]),
+        }
+
+    @app.get("/api/artifacts/{artifact_id}/diff/{other_revision}")
+    def artifact_diff(artifact_id: str, other_revision: str) -> dict:
+        current = _seed_artifact_if_missing(artifact_id)
+        other = _seed_artifact_if_missing(other_revision)
+        current_text = json.dumps(current, indent=2).splitlines()
+        other_text = json.dumps(other, indent=2).splitlines()
+        diff = "\n".join(
+            unified_diff(other_text, current_text, fromfile=other_revision, tofile=artifact_id, lineterm="")
+        )
+        return {"diff": diff}
+
+    @app.post("/api/artifacts/{artifact_id}")
+    def artifact_save(artifact_id: str, request: ArtifactSaveRequest) -> dict:
+        existing = _seed_artifact_if_missing(artifact_id)
+
+        if existing.get("lock_status") == "locked" and not request.create_revision:
+            raise HTTPException(
+                status_code=409,
+                detail="Artifact is locked. Create a revision or unlock before editing.",
+            )
+        _validate_novel_spec(request.payload)
+
+        target_id = artifact_id
+        parent_revision = request.parent_revision or artifact_id
+        revision_history = list(existing.get("revision_history", [artifact_id]))
+
+        if request.create_revision:
+            target_id = _new_id("SPEC")
+            revision_history.append(target_id)
+
+        payload = dict(request.payload)
+        payload["metadata"]["id"] = target_id
+        payload["revision_id"] = target_id
+        payload["parent_revision"] = parent_revision
+        payload["revision_history"] = revision_history
+        payload["updated_by"] = request.editor
+        payload["updated_at"] = datetime.now(tz=UTC).isoformat()
+
+        _write_json(_artifact_path(target_id), payload)
+        if request.create_revision:
+            existing["revision_history"] = revision_history
+            _write_json(_artifact_path(artifact_id), existing)
+
+        return {"artifact_id": target_id, "artifact": payload}
 
     @app.post("/api/eval")
     def run_eval(request: EvalRequest) -> dict:

@@ -1,6 +1,7 @@
 const state = {
   view: localStorage.getItem("nw_view") || "dashboard",
   selectedCheckpoint: null,
+  activeRunId: null,
   runs: [],
   artifacts: [],
   searchResults: [],
@@ -184,7 +185,9 @@ async function loadRuns() {
       method: "POST",
       body: JSON.stringify({ pipeline, project_id: projectId }),
     });
-    showToast(`Run complete: ${result.trace.run_id}`);
+    state.activeRunId = result.run_id;
+    subscribeRunEvents(result.run_id);
+    showToast(`Run queued: ${result.run_id}`);
     await loadRuns();
   });
 }
@@ -278,13 +281,14 @@ async function loadArtifacts() {
 }
 
 async function loadSpecWorkspace() {
-  const specResp = await api("/api/examples/novel-spec");
-  const specText = JSON.stringify(specResp, null, 2);
+  const specResp = await api("/api/artifacts/SPEC-000001");
+  const spec = specResp.artifact;
+  const specText = JSON.stringify(spec, null, 2);
 
   viewRoot.innerHTML = [
     card(
       "Packet / Spec Workspace",
-      `<div class="panel-actions"><span class="badge ${state.lockMode === "locked" ? "warn" : "ok"}">Lock: ${state.lockMode}</span><button class="pill-button" id="toggle-lock">${state.lockMode === "locked" ? "Unlock" : "Lock"}</button><button class="pill-button" id="validate-spec">Validate JSON</button><button class="pill-button accent" id="save-spec">Save</button></div><p class="muted">Inline editing with lock guardrails and validation.</p>`,
+      `<div class="panel-actions"><span class="badge ${spec.lock_status === "locked" ? "warn" : "ok"}">Lock: ${spec.lock_status}</span><button class="pill-button" id="toggle-lock">${spec.lock_status === "locked" ? "Unlock" : "Lock"}</button><label class="muted"><input id="create-revision" type="checkbox" /> Create revision</label><button class="pill-button" id="validate-spec">Validate JSON</button><button class="pill-button accent" id="save-spec">Save</button></div><p class="muted">Validated edits with persisted revisions and lock semantics.</p>`,
       12,
     ),
     card(
@@ -299,29 +303,46 @@ async function loadSpecWorkspace() {
     ),
   ].join("");
 
-  document.getElementById("toggle-lock").addEventListener("click", () => {
-    state.lockMode = state.lockMode === "locked" ? "unlocked" : "locked";
-    loadSpecWorkspace();
+  document.getElementById("toggle-lock").addEventListener("click", async () => {
+    const action = spec.lock_status === "locked" ? "unlock" : "lock";
+    await api(`/api/artifacts/SPEC-000001/${action}`, { method: "POST" });
+    await loadSpecWorkspace();
   });
 
-  document.getElementById("validate-spec").addEventListener("click", () => {
+  document.getElementById("validate-spec").addEventListener("click", async () => {
     const value = document.getElementById("spec-editor").value;
     try {
       const parsed = JSON.parse(value);
+      await api("/api/artifacts/SPEC-000001/validate", {
+        method: "POST",
+        body: JSON.stringify({ payload: parsed }),
+      });
       const lock = parsed.lock_status;
-      document.getElementById("spec-validation").textContent = `Valid JSON ✅\nlock_status=${lock}`;
+      document.getElementById("spec-validation").textContent = `Valid NovelSpec JSON ✅\nlock_status=${lock}`;
       setInspector("Spec Packet", parsed);
     } catch (err) {
       document.getElementById("spec-validation").textContent = `Validation failed ❌\n${err.message}`;
     }
   });
 
-  document.getElementById("save-spec").addEventListener("click", () => {
-    if (state.lockMode === "locked") {
-      showToast("Spec is locked. Unlock to apply edits.");
-      return;
+  document.getElementById("save-spec").addEventListener("click", async () => {
+    const value = document.getElementById("spec-editor").value;
+    const createRevision = document.getElementById("create-revision").checked;
+    try {
+      const parsed = JSON.parse(value);
+      const result = await api("/api/artifacts/SPEC-000001", {
+        method: "POST",
+        body: JSON.stringify({
+          payload: parsed,
+          editor: "control-plane-ui",
+          create_revision: createRevision,
+        }),
+      });
+      showToast(`Spec saved: ${result.artifact_id}`);
+      await loadSpecWorkspace();
+    } catch (err) {
+      showToast(err.message);
     }
-    showToast("Spec changes staged locally (demo workspace).");
   });
 }
 
@@ -342,13 +363,18 @@ async function loadGraph() {
   viewRoot.innerHTML = [
     card("Workflow Graph", `<div class="panel-actions"><button class="pill-button" id="zoom-in">Zoom +</button><button class="pill-button" id="zoom-out">Zoom -</button><button class="pill-button" id="active-path">Highlight Active Path</button></div><p class="muted">Node inspection with status color coding and metadata panel.</p>`, 12),
     card(
+      "Graph Topology",
+      `<div class="muted">${(data.graph?.edges || []).map((e) => `${e.source} → ${e.target}`).join("<br>") || "No edges available"}</div>`,
+      4,
+    ),
+    card(
       "Graph Nodes",
       `<div class="graph-grid">${nodes
         .map(
           (n) => `<button class="graph-node ${n.status}" data-node="${n.id}"><strong>${n.id}</strong><div class="muted">${n.label}</div><div>${badge(n.status)}</div></button>`,
         )
         .join("")}</div>`,
-      12,
+      8,
     ),
   ].join("");
 
@@ -523,13 +549,33 @@ function initSearch() {
 function initTopbarActions() {
   document.getElementById("refresh").addEventListener("click", () => render());
   document.getElementById("run-full").addEventListener("click", async () => {
-    await api("/api/runs", {
+    const result = await api("/api/runs", {
       method: "POST",
       body: JSON.stringify({ pipeline: "full", project_id: "PROJ-001" }),
     });
-    showToast("Full pipeline run completed");
+    state.activeRunId = result.run_id;
+    subscribeRunEvents(result.run_id);
+    showToast(`Full pipeline queued: ${result.run_id}`);
     setView("runs");
   });
+}
+
+function subscribeRunEvents(runId) {
+  const stream = new EventSource(`/api/runs/${runId}/events`);
+  stream.onmessage = async (event) => {
+    const payload = JSON.parse(event.data);
+    if (payload.type === "step_status") {
+      showToast(`Step ${payload.step_id}: ${payload.status}`);
+    }
+    if (payload.type === "run_completed") {
+      showToast(`Run ${runId} ${payload.success ? "completed" : "failed"}`);
+      stream.close();
+      await loadRuns();
+      if (state.view === "run-detail") {
+        await loadRunDetail();
+      }
+    }
+  };
 }
 
 document.querySelectorAll(".nav-item").forEach((btn) => {

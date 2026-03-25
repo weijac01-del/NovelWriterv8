@@ -14,3 +14,4 @@ venv/
 .ruff_cache/
 *.log
 runs/
+06_EXPORTS/artifacts/

@@ -68,6 +68,8 @@ This repository now includes a working MVP scaffold for the **variable-first nov
   - orchestrator execution (`ExecutionEngine`, `PipelineFactory`)
   - evaluator/benchmark (`EvalHarness`, `BenchmarkFixtures`)
   - editorial/reporting (`RunInspector`, `ContextBundleInspector`, `HTMLReportGenerator`)
+  - live run updates via SSE (`GET /api/runs/{run_id}/events`)
+  - persisted packet/spec artifact editing with lock/revision APIs (`/api/artifacts/*`)
 - Tests:
   - `tests/test_web_app.py` for API routes and control-plane surface smoke coverage.
 

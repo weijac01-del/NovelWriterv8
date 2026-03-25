@@ -18,12 +18,14 @@ def _build_client(tmp_path: Path) -> TestClient:
     web_app_module.CHECKPOINT_DIR = tmp_path / "checkpoints"
     web_app_module.EDITORIAL_DIR = tmp_path / "editorial"
     web_app_module.BENCHMARK_DIR = tmp_path / "benchmarks"
+    web_app_module.ARTIFACT_DIR = tmp_path / "artifacts"
     web_app_module.REPO_ROOT = tmp_path
     web_app_module.EXAMPLE_DIR = EXAMPLE_DIR
 
     web_app_module.CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     web_app_module.EDITORIAL_DIR.mkdir(parents=True, exist_ok=True)
     web_app_module.BENCHMARK_DIR.mkdir(parents=True, exist_ok=True)
+    web_app_module.ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
 
     app = web_app_module.create_app()
     return TestClient(app)
@@ -69,12 +71,17 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
         json={"pipeline": "chapter", "project_id": "TEST-PROJ"},
     )
     assert created.status_code == 200
-    trace = created.json()["trace"]
-    assert trace["success"] is True
+    assert created.json()["status"] == "queued"
+    run_id = created.json()["run_id"]
+    assert run_id.startswith("RUN-")
 
     artifacts = client.get("/api/artifacts")
     assert artifacts.status_code == 200
     assert isinstance(artifacts.json()["artifacts"], list)
+
+    events = client.get(f"/api/runs/{run_id}/events")
+    assert events.status_code == 200
+    assert "run_completed" in events.text
 
 
 def test_context_inspector_and_examples(tmp_path: Path):
@@ -140,3 +147,57 @@ def test_index_html_contains_major_surfaces(tmp_path: Path):
     assert "Run Workstation" in html
     assert "Artifact Explorer" in html
     assert "Command palette" in html or "⌘K" in html
+
+
+def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    base = client.get("/api/artifacts/SPEC-000001")
+    assert base.status_code == 200
+    artifact = base.json()["artifact"]
+    assert artifact["lock_status"] == "locked"
+
+    blocked = client.post(
+        "/api/artifacts/SPEC-000001",
+        json={"payload": artifact, "editor": "tester"},
+    )
+    assert blocked.status_code == 409
+
+    saved = client.post(
+        "/api/artifacts/SPEC-000001",
+        json={"payload": artifact, "editor": "tester", "create_revision": True},
+    )
+    assert saved.status_code == 200
+    revision_id = saved.json()["artifact_id"]
+    assert revision_id.startswith("SPEC-")
+    assert revision_id != "SPEC-000001"
+
+    history = client.get("/api/artifacts/SPEC-000001/history")
+    assert history.status_code == 200
+    assert revision_id in history.json()["revisions"]
+
+    lineage = client.get("/api/artifacts/SPEC-000001/lineage")
+    assert lineage.status_code == 200
+    assert lineage.json()["revision_history"]
+
+    diff = client.get(f"/api/artifacts/{revision_id}/diff/SPEC-000001")
+    assert diff.status_code == 200
+    assert isinstance(diff.json()["diff"], str)
+
+
+def test_artifact_validate_and_lock_unlock(tmp_path: Path):
+    client = _build_client(tmp_path)
+    base = client.get("/api/artifacts/SPEC-000001")
+    artifact = base.json()["artifact"]
+
+    valid = client.post("/api/artifacts/SPEC-000001/validate", json={"payload": artifact})
+    assert valid.status_code == 200
+    assert valid.json()["ok"] is True
+
+    unlocked = client.post("/api/artifacts/SPEC-000001/unlock")
+    assert unlocked.status_code == 200
+    assert unlocked.json()["artifact"]["lock_status"] == "unlocked"
+
+    locked = client.post("/api/artifacts/SPEC-000001/lock")
+    assert locked.status_code == 200
+    assert locked.json()["artifact"]["lock_status"] == "locked"
