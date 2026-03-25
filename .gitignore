@@ -15,3 +15,8 @@ venv/
 *.log
 runs/
 06_EXPORTS/artifacts/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/

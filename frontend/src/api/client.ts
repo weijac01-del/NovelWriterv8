@@ -1,0 +1,131 @@
+import type {
+  ArtifactDetailResponse,
+  ArtifactListResponse,
+  ArtifactSaveRequest,
+  ArtifactSaveResponse,
+  DashboardResponse,
+  DiffResponse,
+  HealthResponse,
+  HistoryResponse,
+  LineageResponse,
+  SearchResponse,
+  ValidationResponse,
+  RunDetail,
+  RunSummary,
+  ProviderConfig,
+  BenchmarkRun,
+  ExportFile,
+} from '../types/api';
+
+class ApiError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const resp = await fetch(path, {
+    headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
+    ...options,
+  });
+  const data = await resp.json();
+  if (!resp.ok) {
+    throw new ApiError(resp.status, data.error || data.detail || 'Request failed');
+  }
+  return data as T;
+}
+
+// Health
+export const getHealth = () => request<HealthResponse>('/api/health');
+
+// Dashboard
+export const getDashboard = () => request<DashboardResponse>('/api/dashboard');
+
+// Runs
+export const getRuns = (params?: { status?: string; project_id?: string }) => {
+  const qs = new URLSearchParams();
+  if (params?.status) qs.set('status', params.status);
+  if (params?.project_id) qs.set('project_id', params.project_id);
+  const q = qs.toString();
+  return request<{ runs: RunSummary[] }>(`/api/runs${q ? '?' + q : ''}`);
+};
+
+export const createRun = (pipeline: string, projectId: string) =>
+  request<{ run_id: string; status: string }>('/api/runs', {
+    method: 'POST',
+    body: JSON.stringify({ pipeline, project_id: projectId }),
+  });
+
+export const getRunDetail = (checkpointId: string) =>
+  request<RunDetail>(`/api/runs/${encodeURIComponent(checkpointId)}`);
+
+// Artifacts
+export const getArtifacts = (params?: { query?: string; artifact_type?: string }) => {
+  const qs = new URLSearchParams();
+  if (params?.query) qs.set('query', params.query);
+  if (params?.artifact_type) qs.set('artifact_type', params.artifact_type);
+  const q = qs.toString();
+  return request<ArtifactListResponse>(`/api/artifacts${q ? '?' + q : ''}`);
+};
+
+export const getArtifactDetail = (id: string) =>
+  request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}`);
+
+export const saveArtifact = (id: string, body: ArtifactSaveRequest) =>
+  request<ArtifactSaveResponse>(`/api/artifacts/${encodeURIComponent(id)}`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+
+export const validateArtifact = (id: string, payload: Record<string, unknown>) =>
+  request<ValidationResponse>(`/api/artifacts/${encodeURIComponent(id)}/validate`, {
+    method: 'POST',
+    body: JSON.stringify({ payload }),
+  });
+
+export const lockArtifact = (id: string) =>
+  request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}/lock`, {
+    method: 'POST',
+  });
+
+export const unlockArtifact = (id: string) =>
+  request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}/unlock`, {
+    method: 'POST',
+  });
+
+export const getArtifactHistory = (id: string) =>
+  request<HistoryResponse>(`/api/artifacts/${encodeURIComponent(id)}/history`);
+
+export const getArtifactLineage = (id: string) =>
+  request<LineageResponse>(`/api/artifacts/${encodeURIComponent(id)}/lineage`);
+
+export const getArtifactDiff = (id: string, otherRevision: string) =>
+  request<DiffResponse>(
+    `/api/artifacts/${encodeURIComponent(id)}/diff/${encodeURIComponent(otherRevision)}`,
+  );
+
+// Search
+export const globalSearch = (q: string) =>
+  request<SearchResponse>(`/api/search?q=${encodeURIComponent(q)}`);
+
+// Providers
+export const getProviders = () =>
+  request<{ providers: ProviderConfig[] }>('/api/providers');
+
+// Benchmarks
+export const getBenchmarks = () =>
+  request<{ scenarios: Record<string, unknown>[]; runs: BenchmarkRun[] }>('/api/benchmarks');
+
+// Export center
+export const getExportCenter = () =>
+  request<{ exports: ExportFile[] }>('/api/export-center');
+
+// Examples
+export const getExampleNovelSpec = () =>
+  request<Record<string, unknown>>('/api/examples/novel-spec');
+
+export { ApiError };
