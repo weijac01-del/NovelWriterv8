@@ -7,6 +7,7 @@ const state = {
   searchResults: [],
   dashboard: null,
   lockMode: "locked",
+  activeRunStream: null,
 };
 
 const viewRoot = document.getElementById("view-root");
@@ -83,6 +84,14 @@ function highlightNav() {
 }
 
 function setView(view) {
+  if (
+    state.activeRunStream &&
+    (state.activeRunStream.readyState === EventSource.OPEN ||
+      state.activeRunStream.readyState === EventSource.CONNECTING)
+  ) {
+    state.activeRunStream.close();
+    state.activeRunStream = null;
+  }
   state.view = view;
   localStorage.setItem("nw_view", view);
   highlightNav();
@@ -327,7 +336,7 @@ async function loadSpecWorkspace() {
 
   document.getElementById("save-spec").addEventListener("click", async () => {
     const value = document.getElementById("spec-editor").value;
-    const createRevision = document.getElementById("create-revision").checked;
+    const shouldCreateRevision = document.getElementById("create-revision").checked;
     try {
       const parsed = JSON.parse(value);
       const result = await api("/api/artifacts/SPEC-000001", {
@@ -335,7 +344,7 @@ async function loadSpecWorkspace() {
         body: JSON.stringify({
           payload: parsed,
           editor: "control-plane-ui",
-          create_revision: createRevision,
+          create_revision: shouldCreateRevision,
         }),
       });
       showToast(`Spec saved: ${result.artifact_id}`);
@@ -561,7 +570,15 @@ function initTopbarActions() {
 }
 
 function subscribeRunEvents(runId) {
+  if (
+    state.activeRunStream &&
+    (state.activeRunStream.readyState === EventSource.OPEN ||
+      state.activeRunStream.readyState === EventSource.CONNECTING)
+  ) {
+    state.activeRunStream.close();
+  }
   const stream = new EventSource(`/api/runs/${runId}/events`);
+  state.activeRunStream = stream;
   stream.onmessage = async (event) => {
     const payload = JSON.parse(event.data);
     if (payload.type === "step_status") {
@@ -570,10 +587,18 @@ function subscribeRunEvents(runId) {
     if (payload.type === "run_completed") {
       showToast(`Run ${runId} ${payload.success ? "completed" : "failed"}`);
       stream.close();
+      state.activeRunStream = null;
       await loadRuns();
       if (state.view === "run-detail") {
         await loadRunDetail();
       }
+    }
+  };
+  stream.onerror = () => {
+    showToast(`Live stream disconnected for ${runId}`);
+    stream.close();
+    if (state.activeRunStream === stream) {
+      state.activeRunStream = null;
     }
   };
 }

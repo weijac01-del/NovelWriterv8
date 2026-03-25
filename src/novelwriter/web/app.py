@@ -4,6 +4,8 @@ import json
 import secrets
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from difflib import unified_diff
 from pathlib import Path
@@ -11,7 +13,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from novelwriter.artifacts import EvalReport
 from novelwriter.editorial import ContextBundleInspector, RunInspector
@@ -98,6 +100,7 @@ class EventBus:
 
 
 EVENT_BUS = EventBus()
+RUN_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="novelwriter-runner")
 
 
 def _load_graph(pipeline: str):
@@ -154,15 +157,23 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
     }
     try:
         return NovelSpec.model_validate(schema_payload)
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=400, detail="Invalid NovelSpec payload.") from exc
+    except ValidationError as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid NovelSpec payload: {exc}") from exc
 
 
 def create_app() -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        try:
+            yield
+        finally:
+            RUN_EXECUTOR.shutdown(wait=False, cancel_futures=True)
+
     app = FastAPI(
         title="NovelWriter Control Plane",
         version="0.1.0",
         description="Local-first control plane for NovelWriter runtime.",
+        lifespan=lifespan,
     )
 
     app.mount("/assets", StaticFiles(directory=WEB_STATIC_DIR), name="assets")
@@ -384,7 +395,7 @@ def create_app() -> FastAPI:
                 },
             )
 
-        threading.Thread(target=_execute, daemon=True).start()
+        RUN_EXECUTOR.submit(_execute)
         return {"run_id": run_id, "status": "queued"}
 
     @app.get("/api/runs/{run_id}/events")
@@ -392,11 +403,15 @@ def create_app() -> FastAPI:
         def event_gen():
             index = 0
             keepalive_start = time.monotonic()
+            stream_started = time.monotonic()
             while True:
                 events, index = EVENT_BUS.get_since(run_id, index)
                 for event in events:
                     yield f"data: {json.dumps(event)}\n\n"
                 if events and any(e.get("type") == "run_completed" for e in events):
+                    break
+                if time.monotonic() - stream_started > 120:
+                    yield "event: timeout\ndata: {\"reason\":\"stream_timeout\"}\n\n"
                     break
                 if time.monotonic() - keepalive_start > 15:
                     yield "event: keepalive\ndata: {}\n\n"
@@ -545,7 +560,7 @@ def create_app() -> FastAPI:
                 status_code=409,
                 detail="Artifact is locked. Create a revision or unlock before editing.",
             )
-        _validate_novel_spec(request.payload)
+        validated = _validate_novel_spec(request.payload)
 
         target_id = artifact_id
         parent_revision = request.parent_revision or artifact_id
@@ -555,7 +570,7 @@ def create_app() -> FastAPI:
             target_id = _new_id("SPEC")
             revision_history.append(target_id)
 
-        payload = dict(request.payload)
+        payload = validated.model_dump(mode="json")
         payload["metadata"]["id"] = target_id
         payload["revision_id"] = target_id
         payload["parent_revision"] = parent_revision

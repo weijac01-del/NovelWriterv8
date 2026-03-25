@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+import time
 
 from fastapi.testclient import TestClient
 
@@ -79,9 +80,15 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     assert artifacts.status_code == 200
     assert isinstance(artifacts.json()["artifacts"], list)
 
-    events = client.get(f"/api/runs/{run_id}/events")
-    assert events.status_code == 200
-    assert "run_completed" in events.text
+    events = ""
+    for _ in range(20):
+        response = client.get(f"/api/runs/{run_id}/events")
+        assert response.status_code == 200
+        events = response.text
+        if "run_completed" in events:
+            break
+        time.sleep(0.05)
+    assert "run_completed" in events
 
 
 def test_context_inspector_and_examples(tmp_path: Path):
