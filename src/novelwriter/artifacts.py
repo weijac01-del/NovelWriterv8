@@ -207,6 +207,38 @@ class BeatCoverageReport(BaseModel):
     coverage_rate: float = Field(ge=0.0, le=1.0)
 
 
+class BeatPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    scene_id: str
+    beats: list[dict]  # Each beat: {beat_id, type, description, target_emotion, word_budget}
+    total_word_budget: int
+    pacing_strategy: str
+
+
+class RevealPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    spec_id: str
+    reveals: list[dict]  # Each: {reveal_id, content, planned_scene, actual_scene, status}
+    total_reveals: int
+    reveals_delivered: int
+    reveals_pending: int
+
+
+class SetupPayoffRegistry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    spec_id: str
+    entries: list[dict]  # Each: {entry_id, setup_text, payoff_text, setup_scene, payoff_scene, status}
+    total_setups: int
+    resolved_count: int
+    dangling_count: int
+
+
 # ---------------------------------------------------------------------------
 # Program D – Evaluation
 # ---------------------------------------------------------------------------
@@ -432,6 +464,44 @@ class RepairExecutionReport(BaseModel):
     success: bool
 
 
+class IssueReport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    target_id: str
+    issues: list[EvalIssue]
+    total_issues: int
+    critical_count: int
+    requires_structural_repair: bool
+    summary_text: str
+
+
+class CandidatePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    issue_id: str
+    target_scene_id: str
+    original_span: str
+    replacement_span: str
+    patch_type: Literal["span", "scene", "chapter"]
+    confidence: float = Field(ge=0.0, le=1.0)
+    rationale: str
+
+
+class RegressionCheckReport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    repair_plan_id: str
+    checks_run: int
+    checks_passed: int
+    checks_failed: int
+    new_issues: list[str]
+    regression_detected: bool
+    summary: str
+
+
 # ---------------------------------------------------------------------------
 # Program G – Provider Benchmarking
 # ---------------------------------------------------------------------------
@@ -495,6 +565,66 @@ class ProviderScorecard(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Program 6 – Continuity Ledger
+# ---------------------------------------------------------------------------
+
+
+class LedgerEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    entry_id: str
+    entry_type: str  # "location", "knowledge", "custody", "relationship", "obligation", "timeline", "reveal", "conflict", "emotional"
+    entity_id: str
+    key: str
+    value: str
+    scene_ref: str
+    chapter_ref: str
+    version: int = 1
+    supersedes: Optional[str] = None
+    validated: bool = False
+
+
+class LedgerVersion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    ledger_id: str
+    version: int
+    entries: list[LedgerEntry]
+    entry_count: int
+    last_scene_processed: str
+    last_chapter_processed: str
+
+
+class LedgerUpdateCandidate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    candidate_id: str
+    source_scene_id: str
+    proposed_entries: list[LedgerEntry]
+    extraction_confidence: float = Field(ge=0.0, le=1.0)
+    validated: bool = False
+    validation_notes: str = ""
+
+
+# ---------------------------------------------------------------------------
+# Program 8 – Research / Comparison
+# ---------------------------------------------------------------------------
+
+
+class ComparisonReport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    run_ids: list[str]
+    dimensions: list[str]  # quality, consistency, cost, latency, repair_burden
+    scores_by_run: dict[str, dict[str, float]]
+    winner_by_dimension: dict[str, str]
+    overall_winner: str
+    summary: str
+
+
+# ---------------------------------------------------------------------------
 # Program J – Commercial / Style Intelligence
 # ---------------------------------------------------------------------------
 
@@ -542,6 +672,9 @@ ARTIFACT_MODEL_REGISTRY: dict[str, type[BaseModel]] = {
     "assembly_report": AssemblyReport,
     "revelation_ledger": RevelationLedger,
     "beat_coverage_report": BeatCoverageReport,
+    "beat_plan": BeatPlan,
+    "reveal_plan": RevealPlan,
+    "setup_payoff_registry": SetupPayoffRegistry,
     "eval_result": EvalResult,
     "eval_report": EvalReport,
     "benchmark_run": BenchmarkRun,
@@ -549,7 +682,13 @@ ARTIFACT_MODEL_REGISTRY: dict[str, type[BaseModel]] = {
     "run_trace": RunTrace,
     "repair_plan": RepairPlan,
     "repair_execution_report": RepairExecutionReport,
+    "issue_report": IssueReport,
+    "candidate_patch": CandidatePatch,
+    "regression_check_report": RegressionCheckReport,
     "provider_scorecard": ProviderScorecard,
+    "ledger_version": LedgerVersion,
+    "ledger_update_candidate": LedgerUpdateCandidate,
+    "comparison_report": ComparisonReport,
     "trope_mix_report": TropeMixReport,
     "commercial_profile": CommercialProfile,
 }
