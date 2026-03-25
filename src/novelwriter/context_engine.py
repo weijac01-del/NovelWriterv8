@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import secrets
 from datetime import date, datetime, timezone
+from itertools import groupby
 from pathlib import Path
 from typing import Optional
 
@@ -18,6 +19,7 @@ from novelwriter.artifacts import (
     NarrativeObligationSet,
     RetrievalTrace,
 )
+from novelwriter.continuity_ledger import NarrativePresentGate
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
@@ -131,10 +133,24 @@ class ContextAssembler:
         task_type: str,
         artifact_ids: list[str],
         context_overrides: Optional[dict] = None,
+        current_scene: Optional[str] = None,
+        scene_order: Optional[list[str]] = None,
+        artifact_scene_map: Optional[dict[str, str]] = None,
     ) -> ContextBundle:
-        """Build a ContextBundle for a given task respecting token budget."""
+        """Build a ContextBundle for a given task respecting token budget.
+
+        When *current_scene* and *scene_order* are provided the assembler
+        applies narrative-present gating so that only artifacts from scenes
+        at or before *current_scene* are included.
+        """
         overrides = context_overrides or {}
         source_order = _TASK_SOURCE_ORDER.get(task_type, list(_SOURCE_PRIORITY.keys()))
+
+        if current_scene is not None and scene_order is not None:
+            gate = NarrativePresentGate(scene_order)
+            artifact_ids = gate.filter_artifacts(
+                artifact_ids, artifact_scene_map or {}, current_scene
+            )
 
         entries: list[ContextEntry] = []
         total_tokens = 0
@@ -266,4 +282,265 @@ class ContextAssembler:
                     strategy="priority-ordered",
                 )
             ],
+        )
+
+    # ------------------------------------------------------------------
+    # Episode compression
+    # ------------------------------------------------------------------
+
+    def compress_episodes(self, scene_summaries: list[dict]) -> list[dict]:
+        """Compress a list of scene summaries into episodes.
+
+        Each scene_summary: {scene_id, chapter_id, summary_text, word_count}
+        Groups consecutive scenes from the same chapter into episodes.
+        Returns list of: {episode_id, chapter_id, scene_ids,
+                          compressed_summary, total_words}
+        """
+        episodes: list[dict] = []
+        for chapter_id, group in groupby(scene_summaries, key=lambda s: s["chapter_id"]):
+            scenes = list(group)
+            episode_id = _new_id("EP")
+            compressed_summary = " ".join(s["summary_text"] for s in scenes)
+            total_words = sum(s.get("word_count", 0) for s in scenes)
+            episodes.append(
+                {
+                    "episode_id": episode_id,
+                    "chapter_id": chapter_id,
+                    "scene_ids": [s["scene_id"] for s in scenes],
+                    "compressed_summary": compressed_summary,
+                    "total_words": total_words,
+                }
+            )
+        return episodes
+
+    # ------------------------------------------------------------------
+    # State-separation views
+    # ------------------------------------------------------------------
+
+    def build_canonical_view(
+        self, spec_id: str, concept_id: str, style_id: str
+    ) -> list[ContextEntry]:
+        """Build canonical state entries (locked spec, concept, style controls)."""
+        items = [
+            (spec_id, ContextSource.canonical, "Locked narrative spec"),
+            (concept_id, ContextSource.canonical, "Concept document"),
+            (style_id, ContextSource.style, "Style palette controls"),
+        ]
+        return [
+            ContextEntry(
+                source=source,
+                artifact_id=aid,
+                content_key=f"{source.value}::{aid}",
+                priority=_SOURCE_PRIORITY[source],
+                token_estimate=_DEFAULT_TOKEN_ESTIMATES[source],
+                compressed=False,
+                rationale=rationale,
+            )
+            for aid, source, rationale in items
+        ]
+
+    def build_dynamic_view(
+        self, ledger_entries: list[dict], obligation_ids: list[str]
+    ) -> list[ContextEntry]:
+        """Build dynamic state entries (continuity ledger, obligations, execution status)."""
+        entries: list[ContextEntry] = []
+        for le in ledger_entries:
+            aid = le.get("id", _new_id("DYN"))
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.continuity,
+                    artifact_id=aid,
+                    content_key=f"continuity::{aid}",
+                    priority=_SOURCE_PRIORITY[ContextSource.continuity],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.continuity],
+                    compressed=False,
+                    rationale="Continuity ledger entry for dynamic state.",
+                )
+            )
+        for oid in obligation_ids:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.obligations,
+                    artifact_id=oid,
+                    content_key=f"obligations::{oid}",
+                    priority=_SOURCE_PRIORITY[ContextSource.obligations],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.obligations],
+                    compressed=False,
+                    rationale="Obligation tracker for dynamic state.",
+                )
+            )
+        return entries
+
+    def build_history_view(
+        self, episode_summaries: list[dict], repair_history: list[str]
+    ) -> list[ContextEntry]:
+        """Build compressed history entries."""
+        entries: list[ContextEntry] = []
+        for ep in episode_summaries:
+            eid = ep.get("episode_id", _new_id("HIST"))
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.compressed_history,
+                    artifact_id=eid,
+                    content_key=f"compressed_history::{eid}",
+                    priority=_SOURCE_PRIORITY[ContextSource.compressed_history],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.compressed_history],
+                    compressed=True,
+                    rationale="Compressed episode summary.",
+                )
+            )
+        for rid in repair_history:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.prior_failures,
+                    artifact_id=rid,
+                    content_key=f"prior_failures::{rid}",
+                    priority=_SOURCE_PRIORITY[ContextSource.prior_failures],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.prior_failures],
+                    compressed=False,
+                    rationale="Prior repair record.",
+                )
+            )
+        return entries
+
+    def build_task_local_view(
+        self,
+        task_type: str,
+        scene_id: Optional[str] = None,
+        chapter_id: Optional[str] = None,
+        qa_findings: Optional[list[str]] = None,
+        repair_instructions: Optional[list[str]] = None,
+    ) -> list[ContextEntry]:
+        """Build task-local context entries."""
+        entries: list[ContextEntry] = []
+        if scene_id is not None:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.scene_local,
+                    artifact_id=scene_id,
+                    content_key=f"scene_local::{scene_id}",
+                    priority=_SOURCE_PRIORITY[ContextSource.scene_local],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.scene_local],
+                    compressed=False,
+                    rationale=f"Scene-local context for {task_type} task.",
+                )
+            )
+        if chapter_id is not None:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.chapter_local,
+                    artifact_id=chapter_id,
+                    content_key=f"chapter_local::{chapter_id}",
+                    priority=_SOURCE_PRIORITY[ContextSource.chapter_local],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.chapter_local],
+                    compressed=False,
+                    rationale=f"Chapter-local context for {task_type} task.",
+                )
+            )
+        for qf in qa_findings or []:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.editorial,
+                    artifact_id=qf,
+                    content_key=f"editorial::{qf}",
+                    priority=_SOURCE_PRIORITY[ContextSource.editorial],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.editorial],
+                    compressed=False,
+                    rationale=f"QA finding for {task_type} task.",
+                )
+            )
+        for ri in repair_instructions or []:
+            entries.append(
+                ContextEntry(
+                    source=ContextSource.prior_failures,
+                    artifact_id=ri,
+                    content_key=f"prior_failures::{ri}",
+                    priority=_SOURCE_PRIORITY[ContextSource.prior_failures],
+                    token_estimate=_DEFAULT_TOKEN_ESTIMATES[ContextSource.prior_failures],
+                    compressed=False,
+                    rationale=f"Repair instruction for {task_type} task.",
+                )
+            )
+        return entries
+
+    # ------------------------------------------------------------------
+    # Full state-separated assembly
+    # ------------------------------------------------------------------
+
+    def assemble_full(
+        self,
+        task_type: str,
+        canonical_ids: list[str],
+        dynamic_ids: list[str],
+        history_ids: list[str],
+        task_local_ids: list[str],
+        budget: Optional[int] = None,
+        current_scene: Optional[str] = None,
+        scene_order: Optional[list[str]] = None,
+    ) -> ContextBundle:
+        """Assemble a context bundle with explicit state separation.
+
+        Prioritises canonical > task_local > dynamic > history within budget.
+        """
+        effective_budget = budget if budget is not None else self.budget
+
+        # Map each layer to (ids, source, priority-rank for ordering)
+        layers: list[tuple[list[str], ContextSource]] = [
+            (canonical_ids, ContextSource.canonical),
+            (task_local_ids, ContextSource.scene_local),
+            (dynamic_ids, ContextSource.dynamic),
+            (history_ids, ContextSource.compressed_history),
+        ]
+
+        # Apply narrative-present gating across all id lists if requested.
+        if current_scene is not None and scene_order is not None:
+            gate = NarrativePresentGate(scene_order)
+            # Gating uses a simple identity map (artifact_id == scene_id)
+            # for callers that don't pass a separate artifact_scene_map.
+            all_ids = canonical_ids + dynamic_ids + history_ids + task_local_ids
+            id_scene_map = {aid: aid for aid in all_ids}
+            layers = [
+                (gate.filter_artifacts(ids, id_scene_map, current_scene), src)
+                for ids, src in layers
+            ]
+
+        entries: list[ContextEntry] = []
+        total_tokens = 0
+
+        for ids, source in layers:
+            priority = _SOURCE_PRIORITY.get(source, 1)
+            token_est = _DEFAULT_TOKEN_ESTIMATES.get(source, 200)
+            for aid in ids:
+                if total_tokens + token_est > effective_budget:
+                    half = token_est // 2
+                    if total_tokens + half > effective_budget:
+                        continue
+                    token_est = half
+                    compressed = True
+                else:
+                    compressed = False
+                entries.append(
+                    ContextEntry(
+                        source=source,
+                        artifact_id=aid,
+                        content_key=f"{source.value}::{aid}",
+                        priority=priority,
+                        token_estimate=token_est,
+                        compressed=compressed,
+                        rationale=f"State-separated {source.value} entry for {task_type}.",
+                    )
+                )
+                total_tokens += token_est
+
+        bundle_id = _new_id("CTX")
+        return ContextBundle(
+            metadata=_make_metadata(
+                bundle_id, "context_bundle", f"State-separated bundle for {task_type}"
+            ),
+            task_type=task_type,
+            context_budget=effective_budget,
+            entries=entries,
+            total_tokens_estimated=total_tokens,
+            assembly_strategy=f"state-separated:{task_type}",
+            assembled_at=_now_iso(),
         )
