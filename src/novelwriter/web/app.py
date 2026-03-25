@@ -28,6 +28,7 @@ EDITORIAL_DIR = REPO_ROOT / "06_EXPORTS" / "editorial"
 BENCHMARK_DIR = REPO_ROOT / "06_EXPORTS" / "benchmarks"
 ARTIFACT_DIR = REPO_ROOT / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
+FRONTEND_DIST_DIR = REPO_ROOT / "frontend" / "dist"
 EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
 
 
@@ -161,6 +162,34 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
         raise HTTPException(status_code=400, detail=f"Invalid NovelSpec payload: {exc}") from exc
 
 
+def _structured_validation_errors(payload: dict) -> list[dict]:
+    """Return structured validation errors instead of raising."""
+    schema_payload = {
+        key: value
+        for key, value in payload.items()
+        if key
+        not in {
+            "revision_id",
+            "parent_revision",
+            "revision_history",
+            "updated_by",
+            "updated_at",
+        }
+    }
+    try:
+        NovelSpec.model_validate(schema_payload)
+        return []
+    except ValidationError as exc:
+        errors = []
+        for err in exc.errors():
+            errors.append({
+                "field": ".".join(str(x) for x in err.get("loc", [])),
+                "message": err.get("msg", "Validation error"),
+                "type": err.get("type", "value_error"),
+            })
+        return errors
+
+
 def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -176,10 +205,21 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    frontend_dist = REPO_ROOT / "frontend" / "dist"
+
     app.mount("/assets", StaticFiles(directory=WEB_STATIC_DIR), name="assets")
+
+    if frontend_dist.exists() and (frontend_dist / "assets").exists():
+        app.mount(
+            "/static",
+            StaticFiles(directory=frontend_dist / "assets"),
+            name="frontend-assets",
+        )
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
+        if frontend_dist.exists() and (frontend_dist / "index.html").exists():
+            return (frontend_dist / "index.html").read_text(encoding="utf-8")
         return (WEB_STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
     @app.get("/api/health")
@@ -502,9 +542,12 @@ def create_app() -> FastAPI:
     @app.post("/api/artifacts/{artifact_id}/validate")
     def artifact_validate(artifact_id: str, request: ArtifactSaveRequest) -> dict:
         if artifact_id.startswith("SPEC-"):
+            errors = _structured_validation_errors(request.payload)
+            if errors:
+                return {"ok": False, "errors": errors}
             validated = _validate_novel_spec(request.payload)
-            return {"ok": True, "artifact": validated.model_dump(mode="json")}
-        return {"ok": True}
+            return {"ok": True, "artifact": validated.model_dump(mode="json"), "errors": []}
+        return {"ok": True, "errors": []}
 
     @app.post("/api/artifacts/{artifact_id}/lock")
     def artifact_lock(artifact_id: str) -> dict:
@@ -708,6 +751,15 @@ def create_app() -> FastAPI:
                         "format": p.suffix.lstrip("."),
                     })
         return {"exports": files[:500]}
+
+    # SPA catch-all: serve React app for client-side routes
+    @app.get("/{full_path:path}", response_class=HTMLResponse)
+    def spa_catchall(full_path: str) -> str:
+        if full_path.startswith(("api/", "assets/", "static/")):
+            raise HTTPException(status_code=404, detail="Not found")
+        if frontend_dist.exists() and (frontend_dist / "index.html").exists():
+            return (frontend_dist / "index.html").read_text(encoding="utf-8")
+        return (WEB_STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
     @app.exception_handler(HTTPException)
     async def http_error_handler(_, exc: HTTPException):

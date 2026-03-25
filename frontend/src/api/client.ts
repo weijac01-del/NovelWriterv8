@@ -18,12 +18,14 @@ import type {
 } from '../types/api';
 
 class ApiError extends Error {
+  status: number;
   constructor(
-    public status: number,
+    status: number,
     message: string,
   ) {
     super(message);
     this.name = 'ApiError';
+    this.status = status;
   }
 }
 
