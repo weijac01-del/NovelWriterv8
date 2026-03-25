@@ -735,7 +735,7 @@ class TimelineConsistencyEvaluator(Evaluator):
                 for j in range(i + 1, len(current_markers)):
                     _, t1, span1 = current_markers[i]
                     _, t2, span2 = current_markers[j]
-                    if t1 > t2 + 0.3:
+                    if t1 > t2 + 0.15:
                         contradiction_count += 1
                         issues.append(
                             EvalIssue(
@@ -757,7 +757,7 @@ class TimelineConsistencyEvaluator(Evaluator):
             if prev_markers and current_markers:
                 for _, t_prev, span_prev in prev_markers:
                     for _, t_curr, span_curr in current_markers:
-                        if t_prev > t_curr + 0.3:
+                        if t_prev > t_curr + 0.15:
                             contradiction_count += 1
                             issues.append(
                                 EvalIssue(
@@ -1735,14 +1735,14 @@ class BenchmarkFixtures:
     @staticmethod
     def _fixture_timeline_contradiction() -> tuple[str, dict]:
         content = (
-            "Before dawn she set out on the long road, the stars still visible above. "
-            "The chill of night clung to her cloak as she walked in silence.\n\n"
-            "That same morning, before she had left, the innkeeper had warned her "
-            "about the bandits on the northern road. She had ignored his advice.\n\n"
-            "The next morning she arrived at the village gates. Earlier that evening "
-            "she had stopped by the river to rest and refill her waterskin.\n\n"
-            "At dusk the village elders greeted her. That afternoon, before she had "
-            "arrived, they had prepared a feast in her honor."
+            "That evening the travelers gathered around the fire and shared stories "
+            "of the road. The flames crackled as the stars appeared overhead.\n\n"
+            "That morning they had set out from the inn at first light. "
+            "The innkeeper had warned them about bandits on the northern road.\n\n"
+            "That night she finally fell asleep under the oak tree. "
+            "That morning she was already riding hard toward the coast.\n\n"
+            "At dusk the village elders greeted her. That same morning "
+            "she had not yet departed from the capital."
         )
         return content, {}
 
