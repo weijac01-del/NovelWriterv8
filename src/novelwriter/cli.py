@@ -121,5 +121,204 @@ def ingest(
     typer.echo(f"Ingested metadata to {record_path}.")
 
 
+# ---------------------------------------------------------------------------
+# Program D / L – Eval & Benchmark commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("eval")
+def run_eval(
+    content_file: Path = typer.Option(..., exists=True, readable=True, help="Text file to evaluate."),
+    target_id: str = typer.Option("TARGET-001", help="Artifact ID for the evaluation target."),
+    output_dir: Path = typer.Option(None, help="Directory for eval report output."),
+) -> None:
+    """Run the full evaluation harness on a text file."""
+    from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
+
+    content = content_file.read_text()
+    registry = EvaluatorRegistry.create_default_registry()
+    harness = EvalHarness(registry)
+    report = harness.evaluate_target(target_id=target_id, content=content, context={})
+
+    typer.echo(f"Overall score: {report.overall_score:.2f}  passed: {report.overall_passed}")
+    typer.echo(f"Issues by severity: {report.issue_count_by_severity}")
+    if report.repair_recommendations:
+        typer.echo("Repair recommendations:")
+        for rec in report.repair_recommendations:
+            typer.echo(f"  - {rec}")
+
+    if output_dir:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        out_path = output_dir / f"eval_report_{target_id}.json"
+        out_path.write_text(report.model_dump_json(indent=2))
+        typer.echo(f"Report saved to {out_path}")
+
+
+@app.command("benchmark")
+def run_benchmark(
+    output_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "benchmarks", help="Directory for benchmark output."
+    ),
+) -> None:
+    """Run the built-in benchmark stress-test suite."""
+    from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
+
+    registry = EvaluatorRegistry.create_default_registry()
+    harness = EvalHarness(registry)
+    scenarios = BenchmarkFixtures.all_scenarios()
+    run = harness.run_benchmark(scenarios=scenarios, provider_id="builtin-heuristic")
+
+    typer.echo(f"Benchmark complete: {run.passed_count} passed, {run.failed_count} failed")
+    typer.echo(f"Aggregate score: {run.aggregate_score:.2f}")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    out_path = output_dir / f"benchmark_{run.metadata.id}.json"
+    out_path.write_text(run.model_dump_json(indent=2))
+    typer.echo(f"Results saved to {out_path}")
+
+
+# ---------------------------------------------------------------------------
+# Program K – Export commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("export")
+def export_artifacts(
+    input_dir: Path = typer.Option(..., exists=True, help="Directory with JSON artifacts."),
+    output_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS", help="Export output directory."
+    ),
+    fmt: str = typer.Option("json", help="Export format: json, markdown, or html."),
+    project_id: str = typer.Option("default", help="Project identifier."),
+) -> None:
+    """Export artifacts from a directory in the chosen format."""
+    from pydantic import BaseModel as PydanticBase
+
+    from novelwriter.export_engine import ExportEngine, ExportFormat
+
+    artifacts: list[PydanticBase] = []
+    for p in sorted(input_dir.glob("*.json")):
+        try:
+            data = json.loads(p.read_text())
+            if isinstance(data, dict) and "metadata" in data:
+                art_type = data["metadata"].get("type", "")
+                from novelwriter.artifacts import ARTIFACT_MODEL_REGISTRY
+
+                model_cls = ARTIFACT_MODEL_REGISTRY.get(art_type) or SCHEMA_MODEL_REGISTRY.get(
+                    art_type
+                )
+                if model_cls:
+                    artifacts.append(model_cls.model_validate(data))
+        except Exception:
+            pass
+
+    if not artifacts:
+        typer.echo("No valid artifacts found.")
+        raise typer.Exit(code=1)
+
+    try:
+        export_fmt = ExportFormat(fmt)
+    except ValueError:
+        typer.echo(f"Unknown format '{fmt}'. Use json, markdown, or html.")
+        raise typer.Exit(code=1)
+
+    engine = ExportEngine(output_base=output_dir)
+    manifest = engine.export(artifacts=artifacts, format=export_fmt, project_id=project_id)
+    typer.echo(f"Exported {len(manifest.artifacts_exported)} artifacts → {manifest.output_dir}")
+
+
+# ---------------------------------------------------------------------------
+# Program G – Provider commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("providers")
+def list_providers() -> None:
+    """List registered providers and their configurations."""
+    from novelwriter.providers import MockProvider, ProviderRegistry
+
+    reg = ProviderRegistry()
+    mock = MockProvider()
+    reg.register(mock.config.provider_id, mock)
+    typer.echo("Registered providers:")
+    for pid in reg.list_providers():
+        prov = reg.get(pid)
+        cfg = prov.get_config()
+        typer.echo(f"  {pid}: {cfg.provider_type.value} / {cfg.model_name}")
+
+
+# ---------------------------------------------------------------------------
+# Program B – Orchestrator commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("run-pipeline")
+def run_pipeline(
+    pipeline: str = typer.Option("full", help="Pipeline: full, chapter, repair, benchmark."),
+    project_id: str = typer.Option("PROJ-001", help="Project identifier."),
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+    ),
+    resume_from: Optional[str] = typer.Option(None, help="Checkpoint ID to resume from."),
+) -> None:
+    """Execute a pipeline using the graph orchestrator with mock provider."""
+    from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
+    from novelwriter.providers import MockProvider, ProviderRegistry
+
+    reg = ProviderRegistry()
+    mock = MockProvider()
+    reg.register(mock.config.provider_id, mock)
+
+    engine = ExecutionEngine(provider_registry=reg, checkpoint_dir=checkpoint_dir)
+
+    if pipeline == "full":
+        graph = PipelineFactory.full_novel_pipeline()
+    elif pipeline == "chapter":
+        graph = PipelineFactory.chapter_pipeline("CH-001")
+    elif pipeline == "repair":
+        graph = PipelineFactory.repair_pipeline()
+    elif pipeline == "benchmark":
+        graph = PipelineFactory.benchmark_pipeline()
+    else:
+        typer.echo(f"Unknown pipeline '{pipeline}'.")
+        raise typer.Exit(code=1)
+
+    trace = engine.execute(graph=graph, project_id=project_id, initial_context={},
+                           resume_from=resume_from)
+    typer.echo(f"Pipeline '{pipeline}' complete. Success: {trace.success}")
+    typer.echo(f"Steps: {len(trace.steps)}  Tokens: {trace.total_tokens}  "
+               f"Cost: ${trace.total_cost_estimate:.4f}")
+    if trace.failure_step:
+        typer.echo(f"Failed at step: {trace.failure_step}")
+
+
+# ---------------------------------------------------------------------------
+# Program L – Research commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("research")
+def run_research(
+    output_dir: Path = typer.Option(
+        REPO_ROOT / "06_EXPORTS" / "research", help="Research output directory."
+    ),
+) -> None:
+    """Run a full provider benchmark suite in research mode."""
+    from novelwriter.providers import MockProvider, ProviderRegistry
+    from novelwriter.research import ResearchRunner
+
+    reg = ProviderRegistry()
+    mock = MockProvider()
+    reg.register(mock.config.provider_id, mock)
+
+    runner = ResearchRunner(provider_registry=reg, output_dir=output_dir)
+    result = runner.run_benchmark_suite(provider_ids=[mock.config.provider_id])
+
+    typer.echo(f"Research run complete: {len(result.benchmark_runs)} benchmark runs")
+    typer.echo(f"Best provider per task: {result.best_provider_per_task}")
+    path = runner.save_results(result)
+    typer.echo(f"Results saved to {path}")
+
+
 if __name__ == "__main__":
     sys.exit(app())

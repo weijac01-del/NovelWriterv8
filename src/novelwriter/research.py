@@ -328,7 +328,7 @@ class ResearchRunner:
         bench_results: list[ProviderBenchmarkResult] = []
         for run in runs:
             for idx, report in enumerate(run.results):
-                sid = run.scenario_ids[idx] if idx < len(run.scenario_ids) else _generate_id("SCN")
+                sid = run.scenario_ids[idx] if idx < len(run.scenario_ids) else run.scenario_ids[-1] if run.scenario_ids else provider_id
                 bench_results.append(
                     ProviderBenchmarkResult(
                         scenario_id=sid,
