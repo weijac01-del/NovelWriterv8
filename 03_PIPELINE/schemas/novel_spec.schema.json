@@ -1,0 +1,632 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "ChapterPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "chapter_count": {
+          "title": "Chapter Count",
+          "type": "integer"
+        },
+        "chapter_targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chapter Targets",
+          "type": "array"
+        },
+        "cliffhanger_cadence": {
+          "title": "Cliffhanger Cadence",
+          "type": "string"
+        },
+        "pov_plan": {
+          "title": "Pov Plan",
+          "type": "string"
+        },
+        "target_word_count": {
+          "title": "Target Word Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "chapter_count",
+        "target_word_count",
+        "chapter_targets",
+        "pov_plan",
+        "cliffhanger_cadence"
+      ],
+      "title": "ChapterPlan",
+      "type": "object"
+    },
+    "CharacterProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "arc": {
+          "title": "Arc",
+          "type": "string"
+        },
+        "character_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Character Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "needs": {
+          "title": "Needs",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "wants": {
+          "title": "Wants",
+          "type": "string"
+        },
+        "wound": {
+          "title": "Wound",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_id",
+        "name",
+        "role",
+        "wants",
+        "needs",
+        "wound",
+        "arc"
+      ],
+      "title": "CharacterProfile",
+      "type": "object"
+    },
+    "CommercialPositioning": {
+      "additionalProperties": false,
+      "properties": {
+        "audience_segment": {
+          "title": "Audience Segment",
+          "type": "string"
+        },
+        "comps_shape": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Comps Shape",
+          "type": "array"
+        },
+        "genre": {
+          "title": "Genre",
+          "type": "string"
+        },
+        "promise_statement": {
+          "title": "Promise Statement",
+          "type": "string"
+        },
+        "series_strategy": {
+          "title": "Series Strategy",
+          "type": "string"
+        },
+        "subgenre": {
+          "title": "Subgenre",
+          "type": "string"
+        },
+        "trope_bundle": {
+          "$ref": "#/$defs/TropeBundle"
+        }
+      },
+      "required": [
+        "genre",
+        "subgenre",
+        "audience_segment",
+        "promise_statement",
+        "trope_bundle",
+        "comps_shape",
+        "series_strategy"
+      ],
+      "title": "CommercialPositioning",
+      "type": "object"
+    },
+    "ContinuityPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Canonical Facts",
+          "type": "array"
+        },
+        "setup_payoff_pairs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Setup Payoff Pairs",
+          "type": "array"
+        },
+        "unresolved_threads": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Threads",
+          "type": "array"
+        }
+      },
+      "required": [
+        "canonical_facts",
+        "setup_payoff_pairs",
+        "unresolved_threads"
+      ],
+      "title": "ContinuityPlan",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        },
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    },
+    "SettingPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "locations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "setting_overview": {
+          "title": "Setting Overview",
+          "type": "string"
+        }
+      },
+      "required": [
+        "setting_overview",
+        "rules",
+        "locations"
+      ],
+      "title": "SettingPlan",
+      "type": "object"
+    },
+    "StoryArchitecture": {
+      "additionalProperties": false,
+      "properties": {
+        "act_summaries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Act Summaries",
+          "type": "array"
+        },
+        "beat_model": {
+          "title": "Beat Model",
+          "type": "string"
+        },
+        "climax_design": {
+          "title": "Climax Design",
+          "type": "string"
+        },
+        "midpoint_turn": {
+          "title": "Midpoint Turn",
+          "type": "string"
+        },
+        "theme_statement": {
+          "title": "Theme Statement",
+          "type": "string"
+        },
+        "twist_budget": {
+          "title": "Twist Budget",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "beat_model",
+        "act_summaries",
+        "midpoint_turn",
+        "climax_design",
+        "theme_statement",
+        "twist_budget"
+      ],
+      "title": "StoryArchitecture",
+      "type": "object"
+    },
+    "StyleControls": {
+      "additionalProperties": false,
+      "properties": {
+        "banned_moves": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Banned Moves",
+          "type": "array"
+        },
+        "content_intensity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Content Intensity",
+          "type": "number"
+        },
+        "diction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Diction",
+          "type": "number"
+        },
+        "narration_distance": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Narration Distance",
+          "type": "number"
+        },
+        "palette_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Palette Id",
+          "type": "string"
+        },
+        "rhythm": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rhythm",
+          "type": "number"
+        },
+        "tone": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Tone",
+          "type": "number"
+        }
+      },
+      "required": [
+        "palette_id",
+        "tone",
+        "diction",
+        "rhythm",
+        "narration_distance",
+        "content_intensity",
+        "banned_moves"
+      ],
+      "title": "StyleControls",
+      "type": "object"
+    },
+    "TropeBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "avoid": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoid",
+          "type": "array"
+        },
+        "must": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Must",
+          "type": "array"
+        },
+        "prefer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prefer",
+          "type": "array"
+        }
+      },
+      "required": [
+        "must",
+        "prefer",
+        "avoid"
+      ],
+      "title": "TropeBundle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "novel_spec",
+  "examples": [
+    {
+      "chapter_plan": {
+        "chapter_count": 24,
+        "chapter_targets": [
+          "Hook",
+          "Escalation"
+        ],
+        "cliffhanger_cadence": "Every 3 chapters",
+        "pov_plan": "Single POV",
+        "target_word_count": 80000
+      },
+      "characters": [
+        {
+          "arc": "Isolation to collaboration",
+          "character_id": "CHAR-000001",
+          "name": "Dr. Lane",
+          "needs": "Learn to trust",
+          "role": "protagonist",
+          "wants": "Get the team home",
+          "wound": "Past betrayal"
+        }
+      ],
+      "commercial_positioning": {
+        "audience_segment": "Adult",
+        "comps_shape": [
+          "High-tension survival"
+        ],
+        "genre": "Thriller",
+        "promise_statement": "A desperate survival mystery.",
+        "series_strategy": "Standalone",
+        "subgenre": "Survival",
+        "trope_bundle": {
+          "avoid": [
+            "aliens"
+          ],
+          "must": [
+            "isolated setting"
+          ],
+          "prefer": []
+        }
+      },
+      "continuity_plan": {
+        "canonical_facts": [
+          "Storm begins day 3"
+        ],
+        "setup_payoff_pairs": [
+          "Signal glitch/payoff decode"
+        ],
+        "unresolved_threads": [
+          "Who sent the signal?"
+        ]
+      },
+      "lock_status": "locked",
+      "metadata": {
+        "created": "2025-01-28",
+        "depends_on": [
+          "CPT-000001"
+        ],
+        "id": "SPEC-000001",
+        "provenance": {
+          "rights": "owned",
+          "source": "generated"
+        },
+        "status": "locked",
+        "summary": "Locked Novel Spec.",
+        "tags": [
+          "spec"
+        ],
+        "type": "novel_spec",
+        "updated": "2025-01-28",
+        "version": "v1.0"
+      },
+      "qa_expectations": [
+        "No POV shifts",
+        "Keep intensity under 0.6"
+      ],
+      "setting_plan": {
+        "locations": [
+          "Comms room",
+          "Generator bay"
+        ],
+        "rules": [
+          "Whiteout conditions"
+        ],
+        "setting_overview": "Remote arctic station"
+      },
+      "story_architecture": {
+        "act_summaries": [
+          "Act 1 setup",
+          "Act 2 escalation",
+          "Act 3 resolution"
+        ],
+        "beat_model": "3-act",
+        "climax_design": "Signal decoded under whiteout.",
+        "midpoint_turn": "Signal reveals betrayal.",
+        "theme_statement": "Trust under pressure.",
+        "twist_budget": 2
+      },
+      "style_controls": {
+        "banned_moves": [
+          "purple prose"
+        ],
+        "content_intensity": 0.4,
+        "diction": 0.5,
+        "narration_distance": 0.5,
+        "palette_id": "STYLE-000001",
+        "rhythm": 0.6,
+        "tone": 0.4
+      }
+    }
+  ],
+  "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
+  "properties": {
+    "chapter_plan": {
+      "$ref": "#/$defs/ChapterPlan"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/CharacterProfile"
+      },
+      "title": "Characters",
+      "type": "array"
+    },
+    "commercial_positioning": {
+      "$ref": "#/$defs/CommercialPositioning"
+    },
+    "continuity_plan": {
+      "$ref": "#/$defs/ContinuityPlan"
+    },
+    "lock_status": {
+      "enum": [
+        "locked",
+        "unlocked"
+      ],
+      "title": "Lock Status",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "qa_expectations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Qa Expectations",
+      "type": "array"
+    },
+    "setting_plan": {
+      "$ref": "#/$defs/SettingPlan"
+    },
+    "story_architecture": {
+      "$ref": "#/$defs/StoryArchitecture"
+    },
+    "style_controls": {
+      "$ref": "#/$defs/StyleControls"
+    }
+  },
+  "required": [
+    "metadata",
+    "lock_status",
+    "commercial_positioning",
+    "story_architecture",
+    "characters",
+    "setting_plan",
+    "chapter_plan",
+    "style_controls",
+    "continuity_plan",
+    "qa_expectations"
+  ],
+  "title": "novel_spec",
+  "type": "object",
+  "version": "v1.0"
+}

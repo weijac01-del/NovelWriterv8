@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        },
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "seed_packet",
+  "examples": [
+    {
+      "characters": [
+        "Dr. Lane",
+        "Kai"
+      ],
+      "content_summary": "Short outline of the seed story.",
+      "extraction_notes": "Themes inferred from synopsis.",
+      "metadata": {
+        "created": "2025-01-28",
+        "depends_on": [],
+        "id": "PKT-000001",
+        "provenance": {
+          "rights": "owned",
+          "source": "user"
+        },
+        "status": "active",
+        "summary": "Initial seed upload.",
+        "tags": [
+          "seed"
+        ],
+        "type": "seed_packet",
+        "updated": "2025-01-28",
+        "version": "v1.0"
+      },
+      "premise": "A stranded team discovers a signal in the blizzard.",
+      "setting": "Remote research station",
+      "source_notes": "Uploaded by user.",
+      "themes": [
+        "survival",
+        "trust"
+      ],
+      "title": "Snowbound Signal"
+    }
+  ],
+  "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
+  "properties": {
+    "characters": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Characters",
+      "type": "array"
+    },
+    "content_summary": {
+      "title": "Content Summary",
+      "type": "string"
+    },
+    "extraction_notes": {
+      "title": "Extraction Notes",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "premise": {
+      "title": "Premise",
+      "type": "string"
+    },
+    "setting": {
+      "title": "Setting",
+      "type": "string"
+    },
+    "source_notes": {
+      "title": "Source Notes",
+      "type": "string"
+    },
+    "themes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Themes",
+      "type": "array"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "metadata",
+    "title",
+    "premise",
+    "content_summary",
+    "themes",
+    "characters",
+    "setting",
+    "source_notes",
+    "extraction_notes"
+  ],
+  "title": "seed_packet",
+  "type": "object",
+  "version": "v1.0"
+}
