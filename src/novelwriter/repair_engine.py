@@ -11,14 +11,19 @@ import secrets
 from collections import defaultdict
 from datetime import UTC, date, datetime
 
+import re
+
 from novelwriter.artifacts import (
     BlastRadiusEstimate,
     CandidateFixSet,
+    CandidatePatch,
     EvalFamily,
     EvalIssue,
     EvalReport,
     EvalSeverity,
     IssueCluster,
+    IssueReport,
+    RegressionCheckReport,
     RepairExecutionReport,
     RepairPlan,
     RepairStrategy,
@@ -446,6 +451,91 @@ class RepairPlanner:
             for i in issues
         )
 
+    def estimate_escalation_level(self, clusters: list[IssueCluster]) -> str:
+        """Determine the repair escalation level based on issue severity.
+
+        Returns one of ``"span"``, ``"scene"``, ``"chapter"``, or ``"arc"``.
+        """
+        if not clusters:
+            return "span"
+
+        all_issues: list[EvalIssue] = []
+        for c in clusters:
+            all_issues.extend(c.issues)
+
+        if not all_issues:
+            return "span"
+
+        max_sev = max(_SEVERITY_RANK.get(i.severity, 0) for i in all_issues)
+
+        # Structural families that indicate arc-level problems
+        structural_families = {
+            EvalFamily.arc_progression,
+            EvalFamily.structure_quality,
+            EvalFamily.chapter_effectiveness,
+        }
+        has_structural = any(i.family in structural_families for i in all_issues)
+
+        if max_sev >= _SEVERITY_RANK[EvalSeverity.critical] or has_structural:
+            return "arc"
+
+        # Multiple scenes affected → chapter-level
+        affected_scenes: set[str] = set()
+        for c in clusters:
+            for ref in c.affected_artifacts:
+                affected_scenes.add(ref)
+
+        if max_sev >= _SEVERITY_RANK[EvalSeverity.high] or len(affected_scenes) > 2:
+            return "chapter"
+
+        # Clustered issues in a single scene → scene-level
+        if len(clusters) > 1 or len(all_issues) > 3:
+            return "scene"
+
+        return "span"
+
+    def prioritize_repairs(self, plan: RepairPlan) -> list[str]:
+        """Return cluster_ids in optimal repair order.
+
+        Priority:
+        1. Structural/foundational issues (continuity, timeline)
+        2. Characterisation issues
+        3. Style/prose issues
+        4. Within each category, highest severity first
+        """
+        structural_families = {
+            EvalFamily.continuity_integrity,
+            EvalFamily.contradiction_detection,
+            EvalFamily.narrative_consistency,
+            EvalFamily.reveal_timing,
+            EvalFamily.plan_following,
+        }
+        character_families = {
+            EvalFamily.character_coherence,
+            EvalFamily.pov_consistency,
+        }
+
+        def _category(cluster: IssueCluster) -> int:
+            families = {i.family for i in cluster.issues}
+            if families & structural_families:
+                return 0
+            if families & character_families:
+                return 1
+            return 2
+
+        def _max_severity(cluster: IssueCluster) -> int:
+            return max(
+                (_SEVERITY_RANK.get(i.severity, 0) for i in cluster.issues),
+                default=0,
+            )
+
+        cluster_map = {c.cluster_id: c for c in plan.issue_clusters}
+        sorted_ids = sorted(
+            cluster_map,
+            key=lambda cid: (_category(cluster_map[cid]), -_max_severity(cluster_map[cid])),
+        )
+        return sorted_ids
+
     def _empty_plan(self, eval_report: EvalReport) -> RepairPlan:
         """Return a no-op plan when repair is unnecessary."""
         plan_id = _make_id("RPLAN")
@@ -734,3 +824,299 @@ class BoundedRegenerator:
             "duration_seconds": response.latency_ms / 1000.0,
             "original_chapter_id": chapter_id,
         }
+
+
+# ---------------------------------------------------------------------------
+# 7. Span-level repair
+# ---------------------------------------------------------------------------
+
+
+class SpanRepairEngine:
+    """Handles span-level (sentence/paragraph) repairs rather than full scene
+    regeneration."""
+
+    def identify_repair_spans(
+        self, content: str, issues: list[EvalIssue]
+    ) -> list[dict]:
+        """Identify specific text spans that need repair based on issue evidence.
+
+        Uses case-insensitive search on ``issue.evidence`` to locate spans.
+        Falls back to sentence-level extraction when evidence is not found
+        verbatim.
+
+        Returns a list of dicts with keys: ``span_start``, ``span_end``,
+        ``original_text``, ``issue_id``, ``issue_description``.
+        """
+        spans: list[dict] = []
+        for issue in issues:
+            evidence = issue.evidence.strip()
+            if not evidence:
+                continue
+
+            # Try case-insensitive literal match first
+            idx = content.lower().find(evidence.lower())
+            if idx != -1:
+                spans.append(
+                    {
+                        "span_start": idx,
+                        "span_end": idx + len(evidence),
+                        "original_text": content[idx : idx + len(evidence)],
+                        "issue_id": issue.issue_id,
+                        "issue_description": issue.description,
+                    }
+                )
+                continue
+
+            # Fallback: find the sentence containing first few words of evidence
+            first_words = " ".join(evidence.split()[:4])
+            idx = content.lower().find(first_words.lower())
+            if idx == -1:
+                continue
+
+            # Expand to sentence boundaries
+            sent_start = content.rfind(".", 0, idx)
+            sent_start = 0 if sent_start == -1 else sent_start + 1
+            sent_end = content.find(".", idx)
+            sent_end = len(content) if sent_end == -1 else sent_end + 1
+
+            spans.append(
+                {
+                    "span_start": sent_start,
+                    "span_end": sent_end,
+                    "original_text": content[sent_start:sent_end],
+                    "issue_id": issue.issue_id,
+                    "issue_description": issue.description,
+                }
+            )
+        return spans
+
+    def generate_patch(
+        self,
+        content: str,
+        span: dict,
+        provider_registry: ProviderRegistry,
+        context: dict,
+    ) -> CandidatePatch:
+        """Generate a candidate patch for a specific span using the provider."""
+        provider = provider_registry.get_best_for_task("span_repair")
+        prompt = (
+            f"Repair the following text span to fix: {span['issue_description']}\n\n"
+            f"Original span:\n{span['original_text']}\n\n"
+            f"Surrounding context:\n{context.get('surrounding', '')}\n\n"
+            f"Return ONLY the corrected replacement text."
+        )
+        response = provider.generate(prompt, task_type="span_repair")
+
+        patch_id = _make_id("PATCH")
+        return CandidatePatch(
+            metadata=_make_metadata(
+                patch_id,
+                "candidate_patch",
+                f"Span patch for issue {span['issue_id']}",
+            ),
+            issue_id=span["issue_id"],
+            target_scene_id=context.get("scene_id", "UNKNOWN"),
+            original_span=span["original_text"],
+            replacement_span=response.text,
+            patch_type="span",
+            confidence=0.8,
+            rationale=(
+                f"Span repair for: {span['issue_description']}"
+            ),
+        )
+
+    def apply_patches(self, content: str, patches: list[CandidatePatch]) -> str:
+        """Apply patches to content in reverse offset order to preserve positions."""
+        # Build (start, end, replacement) tuples by locating each original_span
+        located: list[tuple[int, int, str]] = []
+        for patch in patches:
+            idx = content.find(patch.original_span)
+            if idx == -1:
+                idx = content.lower().find(patch.original_span.lower())
+            if idx != -1:
+                located.append((idx, idx + len(patch.original_span), patch.replacement_span))
+
+        # Sort by start descending so earlier offsets stay valid
+        located.sort(key=lambda t: t[0], reverse=True)
+        for start, end, replacement in located:
+            content = content[:start] + replacement + content[end:]
+        return content
+
+
+# ---------------------------------------------------------------------------
+# 8. Regression checker
+# ---------------------------------------------------------------------------
+
+
+class RegressionChecker:
+    """Checks that repairs don't introduce new issues."""
+
+    def __init__(self, evaluator_registry=None):
+        self._evaluator_registry = evaluator_registry
+
+    def check_regression(
+        self,
+        original_content: str,
+        repaired_content: str,
+        original_issues: list[EvalIssue],
+        repair_plan_id: str,
+    ) -> RegressionCheckReport:
+        """Compare original and repaired content to detect regressions."""
+        checks_run = 0
+        checks_passed = 0
+        checks_failed = 0
+        new_issues: list[str] = []
+
+        # 1. Word count stability
+        checks_run += 1
+        orig_wc = len(original_content.split())
+        new_wc = len(repaired_content.split())
+        if orig_wc > 0:
+            ratio = abs(new_wc - orig_wc) / orig_wc
+            if ratio <= 0.3:
+                checks_passed += 1
+            else:
+                checks_failed += 1
+                new_issues.append(
+                    f"Word count changed by {ratio:.0%} "
+                    f"(original {orig_wc}, repaired {new_wc})"
+                )
+        else:
+            checks_passed += 1
+
+        # 2. Character consistency – names present in original should remain
+        checks_run += 1
+        # Extract capitalised names (simple heuristic: 2+ char capitalised words)
+        orig_names = set(re.findall(r"\b[A-Z][a-z]{2,}\b", original_content))
+        new_names = set(re.findall(r"\b[A-Z][a-z]{2,}\b", repaired_content))
+        missing_names = orig_names - new_names
+        if len(missing_names) <= 1:
+            checks_passed += 1
+        else:
+            checks_failed += 1
+            new_issues.append(
+                f"Characters possibly dropped: {', '.join(sorted(missing_names))}"
+            )
+
+        # 3. Timeline integrity – temporal markers should not decrease
+        checks_run += 1
+        time_pattern = r"\b(morning|afternoon|evening|night|dawn|dusk|noon|midnight)\b"
+        orig_markers = re.findall(time_pattern, original_content, re.IGNORECASE)
+        new_markers = re.findall(time_pattern, repaired_content, re.IGNORECASE)
+        if len(new_markers) >= len(orig_markers) * 0.5:
+            checks_passed += 1
+        else:
+            checks_failed += 1
+            new_issues.append("Temporal markers reduced significantly after repair")
+
+        # 4. New contradictions – check original issue evidence doesn't reappear
+        checks_run += 1
+        reintroduced = []
+        for issue in original_issues:
+            if (
+                issue.evidence
+                and issue.evidence.lower() in repaired_content.lower()
+            ):
+                reintroduced.append(issue.issue_id)
+        if not reintroduced:
+            checks_passed += 1
+        else:
+            checks_failed += 1
+            new_issues.append(
+                f"Original issue evidence still present: {', '.join(reintroduced)}"
+            )
+
+        # 5. Style consistency – average sentence length should be similar
+        checks_run += 1
+        orig_sents = [s.strip() for s in original_content.split(".") if s.strip()]
+        new_sents = [s.strip() for s in repaired_content.split(".") if s.strip()]
+        orig_avg = (
+            sum(len(s.split()) for s in orig_sents) / len(orig_sents)
+            if orig_sents
+            else 0
+        )
+        new_avg = (
+            sum(len(s.split()) for s in new_sents) / len(new_sents)
+            if new_sents
+            else 0
+        )
+        if orig_avg == 0 or abs(new_avg - orig_avg) / max(orig_avg, 1) <= 0.5:
+            checks_passed += 1
+        else:
+            checks_failed += 1
+            new_issues.append(
+                f"Average sentence length shifted from {orig_avg:.1f} to {new_avg:.1f} words"
+            )
+
+        report_id = _make_id("REGCK")
+        return RegressionCheckReport(
+            metadata=_make_metadata(
+                report_id,
+                "regression_check_report",
+                f"Regression check for plan {repair_plan_id}",
+                depends_on=[repair_plan_id],
+            ),
+            repair_plan_id=repair_plan_id,
+            checks_run=checks_run,
+            checks_passed=checks_passed,
+            checks_failed=checks_failed,
+            new_issues=new_issues,
+            regression_detected=checks_failed > 0,
+            summary=(
+                f"{checks_passed}/{checks_run} checks passed"
+                + (f"; regressions: {'; '.join(new_issues)}" if new_issues else "")
+            ),
+        )
+
+
+# ---------------------------------------------------------------------------
+# 9. Issue report builder
+# ---------------------------------------------------------------------------
+
+
+class IssueReportBuilder:
+    """Builds structured :class:`IssueReport` artifacts from eval results."""
+
+    def build_from_eval(self, eval_report: EvalReport) -> IssueReport:
+        """Build an :class:`IssueReport` from an :class:`EvalReport`.
+
+        Aggregates all issues, counts by severity, and determines whether
+        structural repair is needed.
+        """
+        all_issues: list[EvalIssue] = []
+        for result in eval_report.evaluator_results:
+            all_issues.extend(result.issues)
+
+        critical_count = sum(
+            1 for i in all_issues if i.severity == EvalSeverity.critical
+        )
+
+        structural_families = {
+            EvalFamily.arc_progression,
+            EvalFamily.structure_quality,
+            EvalFamily.chapter_effectiveness,
+        }
+        requires_structural = critical_count > 0 or any(
+            i.family in structural_families
+            and _SEVERITY_RANK.get(i.severity, 0) >= _SEVERITY_RANK[EvalSeverity.high]
+            for i in all_issues
+        )
+
+        report_id = _make_id("IRPT")
+        return IssueReport(
+            metadata=_make_metadata(
+                report_id,
+                "issue_report",
+                f"Issue report from eval {eval_report.metadata.id}",
+                depends_on=[eval_report.metadata.id],
+            ),
+            target_id=eval_report.target_id,
+            issues=all_issues,
+            total_issues=len(all_issues),
+            critical_count=critical_count,
+            requires_structural_repair=requires_structural,
+            summary_text=(
+                f"{len(all_issues)} issue(s) found, {critical_count} critical. "
+                f"Structural repair {'required' if requires_structural else 'not required'}."
+            ),
+        )
