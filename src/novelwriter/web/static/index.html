@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovelWriter Control Plane</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-kicker">NovelWriter</div>
+          <h1>Control Plane</h1>
+          <p>AI-native narrative workstation</p>
+        </div>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="runs">Projects & Runs</button>
+          <button class="nav-item" data-view="run-detail">Run Workstation</button>
+          <button class="nav-item" data-view="artifacts">Artifact Explorer</button>
+          <button class="nav-item" data-view="spec">Packet / Spec IDE</button>
+          <button class="nav-item" data-view="graph">Workflow Graph</button>
+          <button class="nav-item" data-view="qa">QA / Repair</button>
+          <button class="nav-item" data-view="continuity">Continuity</button>
+          <button class="nav-item" data-view="benchmarks">Benchmarks</button>
+          <button class="nav-item" data-view="context">Context Inspector</button>
+          <button class="nav-item" data-view="export">Export Center</button>
+        </nav>
+        <div class="saved-views card" id="saved-views"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <input id="global-search" type="search" placeholder="Global search (runs, artifacts, issues)" />
+            <button id="command-palette-button" class="pill-button">⌘K</button>
+          </div>
+          <div class="topbar-right">
+            <button id="run-full" class="pill-button accent">Run Full Pipeline</button>
+            <button id="refresh" class="pill-button">Refresh</button>
+          </div>
+        </header>
+
+        <section class="view-grid" id="view-root"></section>
+      </main>
+
+      <aside class="inspector" id="inspector">
+        <h2>Inspector</h2>
+        <div id="inspector-content" class="card">Select an item to inspect metadata, lineage, and diffs.</div>
+      </aside>
+    </div>
+
+    <div class="palette hidden" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-panel card">
+        <input id="palette-input" type="text" placeholder="Type a command…" />
+        <ul id="palette-results"></ul>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <template id="skeleton-template">
+      <div class="skeleton card">
+        <div class="skeleton-line lg"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+      </div>
+    </template>
+
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>

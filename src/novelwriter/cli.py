@@ -425,5 +425,16 @@ def editorial_context_summary(
     typer.echo(json.dumps(payload, indent=2))
 
 
+@app.command("serve")
+def serve_control_plane(
+    host: str = typer.Option("127.0.0.1", help="Host interface."),
+    port: int = typer.Option(8000, help="Port to bind."),
+) -> None:
+    """Launch the NovelWriter local web control plane."""
+    import uvicorn
+
+    uvicorn.run("novelwriter.web.app:app", host=host, port=port, reload=False)
+
+
 if __name__ == "__main__":
     sys.exit(app())
