@@ -1,9 +1,155 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect, useCallback } from 'react';
+import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { useAppStore } from '../../store/appStore';
+
+const NAV_ITEMS = [
+  { to: '/dashboard', icon: '📊', label: 'Dashboard' },
+  { to: '/runs', icon: '🚀', label: 'Runs' },
+  { to: '/artifacts', icon: '📦', label: 'Artifacts' },
+  { to: '/settings', icon: '⚙️', label: 'Settings' },
+] as const;
 
 export function AppLayout() {
+  const navigate = useNavigate();
+  const sidebarCollapsed = useAppStore((s) => s.sidebarCollapsed);
+  const toggleSidebar = useAppStore((s) => s.toggleSidebar);
+  const inspectorOpen = useAppStore((s) => s.inspectorOpen);
+  const inspectorTitle = useAppStore((s) => s.inspectorTitle);
+  const inspectorContent = useAppStore((s) => s.inspectorContent);
+  const closeInspector = useAppStore((s) => s.closeInspector);
+  const toasts = useAppStore((s) => s.toasts);
+  const removeToast = useAppStore((s) => s.removeToast);
+  const searchQuery = useAppStore((s) => s.searchQuery);
+  const setSearchQuery = useAppStore((s) => s.setSearchQuery);
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const input = document.querySelector<HTMLInputElement>('.topbar-search-input');
+        input?.focus();
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/artifacts?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
+  const toastIcon = (type: string) => {
+    switch (type) {
+      case 'success': return '✓';
+      case 'error': return '✕';
+      case 'warning': return '⚠';
+      default: return 'ℹ';
+    }
+  };
+
   return (
-    <div>
-      <Outlet />
+    <div className="app-layout">
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarCollapsed ? 'collapsed' : ''}`}>
+        <div className="sidebar-header">
+          <span className="sidebar-logo-icon">📝</span>
+          {!sidebarCollapsed && <span className="sidebar-logo">NovelWriter</span>}
+        </div>
+        <nav className="sidebar-nav">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? 'active' : ''}`
+              }
+            >
+              <span className="sidebar-link-icon">{item.icon}</span>
+              {!sidebarCollapsed && <span>{item.label}</span>}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-toggle">
+          <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
+            {sidebarCollapsed ? '→' : '← Collapse'}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main wrapper */}
+      <div className="main-wrapper">
+        {/* Topbar */}
+        <header className="topbar">
+          <form className="topbar-search" onSubmit={handleSearchSubmit}>
+            <span className="topbar-search-icon">🔍</span>
+            <input
+              type="text"
+              className="topbar-search-input"
+              placeholder="Search artifacts, runs…"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <span className="topbar-search-hint">⌘K</span>
+          </form>
+          <div className="topbar-actions">
+            <button
+              className="btn btn-primary"
+              onClick={() => navigate('/runs')}
+            >
+              🚀 Run Pipeline
+            </button>
+          </div>
+        </header>
+
+        {/* Content area */}
+        <div className="content-area">
+          <main className="main-content">
+            <Outlet />
+          </main>
+
+          {/* Inspector panel */}
+          {inspectorOpen && (
+            <aside className="inspector-panel">
+              <div className="inspector-header">
+                <h3 className="inspector-title">{inspectorTitle}</h3>
+                <button className="inspector-close" onClick={closeInspector}>
+                  ✕
+                </button>
+              </div>
+              <div className="inspector-body">
+                <pre className="code-block">
+                  {typeof inspectorContent === 'string'
+                    ? inspectorContent
+                    : JSON.stringify(inspectorContent, null, 2)}
+                </pre>
+              </div>
+            </aside>
+          )}
+        </div>
+      </div>
+
+      {/* Toast container */}
+      <div className="toast-container">
+        {toasts.map((toast) => (
+          <div key={toast.id} className={`toast toast-${toast.type}`}>
+            <span className="toast-icon">{toastIcon(toast.type)}</span>
+            <span className="toast-message">{toast.message}</span>
+            <button
+              className="toast-dismiss"
+              onClick={() => removeToast(toast.id)}
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

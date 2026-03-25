@@ -1,3 +1,166 @@
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { getRunDetail } from '../api/client';
+import { Card } from '../components/shared/Card';
+import { Badge } from '../components/shared/Badge';
+import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import type { GraphNode, Issue } from '../types/api';
+
+function statusVariant(status?: string) {
+  switch (status) {
+    case 'completed': case 'success': return 'success' as const;
+    case 'running': return 'info' as const;
+    case 'failed': case 'error': return 'error' as const;
+    case 'pending': case 'waiting': return 'warning' as const;
+    default: return 'neutral' as const;
+  }
+}
+
+function severityVariant(severity: string) {
+  switch (severity) {
+    case 'error': case 'critical': return 'error' as const;
+    case 'warning': return 'warning' as const;
+    case 'info': return 'info' as const;
+    default: return 'neutral' as const;
+  }
+}
+
 export function RunDetailPage() {
-  return <div>Run Detail</div>;
+  const { checkpointId } = useParams<{ checkpointId: string }>();
+  const navigate = useNavigate();
+
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ['run', checkpointId],
+    queryFn: () => getRunDetail(checkpointId!),
+    enabled: !!checkpointId,
+  });
+
+  if (isLoading) return <LoadingSpinner message="Loading run details…" />;
+
+  if (isError || !data) {
+    return (
+      <div className="error-state">
+        <div className="error-state-icon">⚠️</div>
+        <p className="error-state-message">Failed to load run detail.</p>
+        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
+      </div>
+    );
+  }
+
+  const checkpoint = data.checkpoint;
+  const runStatus = (checkpoint['status'] as string) ?? 'unknown';
+
+  return (
+    <div>
+      {/* Breadcrumb */}
+      <div className="breadcrumb">
+        <Link to="/runs">Runs</Link>
+        <span className="breadcrumb-separator">/</span>
+        <span>{checkpointId}</span>
+      </div>
+
+      {/* Header */}
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">{checkpointId}</h1>
+          <div className="flex items-center gap-3 mt-2">
+            <Badge label={runStatus} variant={statusVariant(runStatus)} />
+            {checkpoint['created_at'] ? (
+              <span className="text-sm text-muted">
+                {new Date(checkpoint['created_at'] as string).toLocaleString()}
+              </span>
+            ) : null}
+          </div>
+        </div>
+        <div className="page-actions">
+          <button className="btn btn-secondary" onClick={() => navigate('/runs')}>
+            ← Back to Runs
+          </button>
+        </div>
+      </div>
+
+      {/* Timeline */}
+      {data.timeline.length > 0 && (
+        <div className="mb-6">
+          <Card title="Timeline" subtitle="Step-by-step execution">
+            <div className="revision-timeline">
+              {data.timeline.map((step, i) => (
+                <div key={i} className="revision-item">
+                  <span className="revision-dot" />
+                  <div>
+                    <div className="font-semibold text-sm">
+                      {(step['step'] as string) ?? (step['name'] as string) ?? `Step ${i + 1}`}
+                    </div>
+                    <div className="text-xs text-muted">
+                      {(step['status'] as string) ?? ''} — {(step['duration'] as string) ?? ''}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* Graph visualization */}
+      {data.graph.nodes.length > 0 && (
+        <div className="mb-6">
+          <Card title="Pipeline Graph" subtitle="Node execution overview">
+            <div className="graph-node-list">
+              {data.graph.nodes.map((node: GraphNode, i: number) => (
+                <div key={node.id}>
+                  <div className="graph-node">
+                    <Badge label={node.status} variant={statusVariant(node.status)} />
+                    <div className="graph-node-info">
+                      <div className="graph-node-label">{node.label}</div>
+                      <div className="graph-node-meta">
+                        Tokens: {node.tokens.toLocaleString()} · Cost: ${node.cost.toFixed(4)}
+                      </div>
+                    </div>
+                  </div>
+                  {i < data.graph.nodes.length - 1 && (
+                    <div className="graph-node-connector">↓</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* Issues */}
+      {data.issues.length > 0 && (
+        <div className="mb-6">
+          <Card title="Issues" subtitle={`${data.issues.length} issue${data.issues.length !== 1 ? 's' : ''} found`}>
+            <div className="flex flex-col gap-2">
+              {data.issues.map((issue: Issue) => (
+                <div key={issue.id} className="flex items-center gap-3">
+                  <Badge label={issue.severity} variant={severityVariant(issue.severity)} />
+                  <span className="text-sm">{issue.description}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* Artifacts */}
+      {data.artifacts.length > 0 && (
+        <Card title="Artifacts" subtitle="Produced by this run">
+          <div className="flex flex-col gap-2">
+            {data.artifacts.map((artifactId: string) => (
+              <Link
+                key={artifactId}
+                to={`/artifacts/${encodeURIComponent(artifactId)}`}
+                className="graph-node"
+              >
+                <span>📦</span>
+                <span className="text-mono text-sm">{artifactId}</span>
+              </Link>
+            ))}
+          </div>
+        </Card>
+      )}
+    </div>
+  );
 }

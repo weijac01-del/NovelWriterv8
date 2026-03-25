@@ -1,3 +1,477 @@
+import { useState, useEffect, useCallback } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import {
+  getArtifactDetail,
+  saveArtifact,
+  validateArtifact,
+  unlockArtifact,
+} from '../api/client';
+import { useEditorStore } from '../store/editorStore';
+import { useAppStore } from '../store/appStore';
+import { Badge } from '../components/shared/Badge';
+import { SaveStateIndicator } from '../components/shared/SaveStateIndicator';
+import { ValidationCallout } from '../components/shared/ValidationCallout';
+import { ConfirmDialog } from '../components/shared/ConfirmDialog';
+import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+
+interface EditorSectionProps {
+  title: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}
+
+function EditorSection({ title, children, defaultOpen = true }: EditorSectionProps) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="editor-section">
+      <div className="editor-section-header" onClick={() => setOpen(!open)}>
+        <h3 className="editor-section-title">{title}</h3>
+        <span className={`editor-section-toggle ${open ? '' : 'collapsed'}`}>▾</span>
+      </div>
+      <div className={`editor-section-body ${open ? '' : 'collapsed'}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
+  return path.split('.').reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === 'object' && key in (acc as Record<string, unknown>)) {
+      return (acc as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, obj);
+}
+
+function setNestedValue(obj: Record<string, unknown>, path: string, value: unknown): Record<string, unknown> {
+  const clone = JSON.parse(JSON.stringify(obj)) as Record<string, unknown>;
+  const keys = path.split('.');
+  let current: Record<string, unknown> = clone;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const key = keys[i];
+    if (!(key in current) || typeof current[key] !== 'object' || current[key] === null) {
+      current[key] = {};
+    }
+    current = current[key] as Record<string, unknown>;
+  }
+  current[keys[keys.length - 1]] = value;
+  return clone;
+}
+
 export function EditorPage() {
-  return <div>Editor</div>;
+  const { artifactId } = useParams<{ artifactId: string }>();
+  const navigate = useNavigate();
+  const addToast = useAppStore((s) => s.addToast);
+
+  const artifact = useEditorStore((s) => s.artifact);
+  const mode = useEditorStore((s) => s.mode);
+  const setMode = useEditorStore((s) => s.setMode);
+  const editedPayload = useEditorStore((s) => s.editedPayload);
+  const isDirty = useEditorStore((s) => s.isDirty);
+  const saveState = useEditorStore((s) => s.saveState);
+  const saveError = useEditorStore((s) => s.saveError);
+  const validationErrors = useEditorStore((s) => s.validationErrors);
+  const isValidating = useEditorStore((s) => s.isValidating);
+  const isLocked = useEditorStore((s) => s.isLocked);
+  const loadArtifact = useEditorStore((s) => s.loadArtifact);
+  const updatePayload = useEditorStore((s) => s.updatePayload);
+  const markSaving = useEditorStore((s) => s.markSaving);
+  const markSaved = useEditorStore((s) => s.markSaved);
+  const markSaveError = useEditorStore((s) => s.markSaveError);
+  const setValidationErrors = useEditorStore((s) => s.setValidationErrors);
+  const setValidating = useEditorStore((s) => s.setValidating);
+  const resetDirty = useEditorStore((s) => s.resetDirty);
+  const discardChanges = useEditorStore((s) => s.discardChanges);
+
+  const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
+  const [jsonError, setJsonError] = useState<string | null>(null);
+
+  const { isLoading, isError, refetch } = useQuery({
+    queryKey: ['artifact-editor', artifactId],
+    queryFn: () => getArtifactDetail(artifactId!),
+    enabled: !!artifactId,
+    select: (data) => data.artifact,
+    placeholderData: undefined,
+  });
+
+  const artifactData = useQuery({
+    queryKey: ['artifact-editor', artifactId],
+    queryFn: () => getArtifactDetail(artifactId!),
+    enabled: !!artifactId,
+  });
+
+  useEffect(() => {
+    if (artifactData.data?.artifact) {
+      loadArtifact(artifactData.data.artifact);
+    }
+  }, [artifactData.data, loadArtifact]);
+
+  const validateMutation = useMutation({
+    mutationFn: () => {
+      setValidating(true);
+      const parsed = getParsedPayload();
+      if (!parsed) return Promise.reject(new Error('Invalid JSON'));
+      return validateArtifact(artifactId!, parsed);
+    },
+    onSuccess: (result) => {
+      setValidationErrors(result.errors ?? []);
+      setValidating(false);
+      if (result.ok) {
+        addToast('Validation passed', 'success');
+      } else {
+        addToast(`Validation failed: ${result.errors?.length ?? 0} errors`, 'warning');
+      }
+    },
+    onError: () => {
+      setValidating(false);
+      addToast('Validation failed', 'error');
+    },
+  });
+
+  const saveMutation = useMutation({
+    mutationFn: (createRevision: boolean) => {
+      markSaving();
+      const parsed = getParsedPayload();
+      if (!parsed) return Promise.reject(new Error('Invalid JSON'));
+      return saveArtifact(artifactId!, {
+        payload: parsed,
+        editor: 'web-ui',
+        parent_revision: artifact?.revision_id ?? null,
+        create_revision: createRevision,
+      });
+    },
+    onSuccess: (result) => {
+      markSaved();
+      resetDirty();
+      if (result.artifact) {
+        loadArtifact(result.artifact);
+      }
+      addToast('Saved successfully', 'success');
+      setConfirmDialog(null);
+    },
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : 'Save failed';
+      markSaveError(message);
+      addToast(`Save failed: ${message}`, 'error');
+      setConfirmDialog(null);
+    },
+  });
+
+  const unlockMutation = useMutation({
+    mutationFn: () => unlockArtifact(artifactId!),
+    onSuccess: () => {
+      refetch();
+      addToast('Artifact unlocked', 'success');
+      setConfirmDialog(null);
+    },
+    onError: () => {
+      addToast('Failed to unlock artifact', 'error');
+      setConfirmDialog(null);
+    },
+  });
+
+  const getParsedPayload = useCallback((): Record<string, unknown> | null => {
+    try {
+      const parsed = JSON.parse(editedPayload) as Record<string, unknown>;
+      setJsonError(null);
+      return parsed;
+    } catch {
+      setJsonError('Invalid JSON syntax');
+      return null;
+    }
+  }, [editedPayload]);
+
+  const handleStructuredChange = useCallback(
+    (path: string, value: unknown) => {
+      try {
+        const current = JSON.parse(editedPayload) as Record<string, unknown>;
+        const updated = setNestedValue(current, path, value);
+        updatePayload(JSON.stringify(updated, null, 2));
+      } catch {
+        addToast('Failed to update field', 'error');
+      }
+    },
+    [editedPayload, updatePayload, addToast],
+  );
+
+  const handleSave = useCallback(() => {
+    if (isLocked) {
+      setConfirmDialog('save-revision');
+    } else {
+      saveMutation.mutate(false);
+    }
+  }, [isLocked, saveMutation]);
+
+  if (isLoading) return <LoadingSpinner message="Loading editor…" />;
+
+  if (isError || !artifact) {
+    return (
+      <div className="error-state">
+        <div className="error-state-icon">⚠️</div>
+        <p className="error-state-message">Failed to load artifact for editing.</p>
+        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
+      </div>
+    );
+  }
+
+  let parsedPayload: Record<string, unknown> = {};
+  try {
+    parsedPayload = JSON.parse(editedPayload) as Record<string, unknown>;
+  } catch {
+    // handled by jsonError state
+  }
+
+  const renderStructuredField = (label: string, path: string, multiline = false) => {
+    const value = getNestedValue(parsedPayload, path);
+    const strValue = typeof value === 'object' && value !== null
+      ? JSON.stringify(value, null, 2)
+      : String(value ?? '');
+
+    const fieldErrors = validationErrors.filter((e) => e.field === path || e.field.startsWith(path + '.'));
+
+    return (
+      <div className="form-group">
+        <label className="form-label">{label}</label>
+        {multiline || (typeof value === 'object' && value !== null) ? (
+          <textarea
+            className={`textarea ${fieldErrors.length > 0 ? 'input-error' : ''}`}
+            value={strValue}
+            onChange={(e) => {
+              let newValue: unknown = e.target.value;
+              if (typeof value === 'object' && value !== null) {
+                try { newValue = JSON.parse(e.target.value); } catch { newValue = e.target.value; }
+              }
+              handleStructuredChange(path, newValue);
+            }}
+            rows={typeof value === 'object' ? 6 : 3}
+          />
+        ) : (
+          <input
+            type="text"
+            className={`input ${fieldErrors.length > 0 ? 'input-error' : ''}`}
+            value={strValue}
+            onChange={(e) => handleStructuredChange(path, e.target.value)}
+          />
+        )}
+        {fieldErrors.map((err, i) => (
+          <span key={i} className="form-error">{err.message}</span>
+        ))}
+      </div>
+    );
+  };
+
+  const renderStructuredEditor = () => {
+    const meta = parsedPayload['metadata'] as Record<string, unknown> | undefined;
+    const isNovelSpec = meta?.type === 'novel_spec' || !!parsedPayload['story_architecture'];
+
+    return (
+      <div className="editor-body">
+        {/* Metadata section */}
+        <EditorSection title="Metadata">
+          {renderStructuredField('Summary', 'metadata.summary', true)}
+          {renderStructuredField('Status', 'metadata.status')}
+          {renderStructuredField('Version', 'metadata.version')}
+          {renderStructuredField('Tags', 'metadata.tags')}
+        </EditorSection>
+
+        {isNovelSpec && (
+          <>
+            {/* Story Architecture */}
+            <EditorSection title="Story Architecture">
+              {renderStructuredField('Genre', 'story_architecture.genre')}
+              {renderStructuredField('Theme', 'story_architecture.theme')}
+              {renderStructuredField('Tone', 'story_architecture.tone')}
+              {renderStructuredField('Point of View', 'story_architecture.point_of_view')}
+              {renderStructuredField('Narrative Structure', 'story_architecture.narrative_structure')}
+              {renderStructuredField('Conflict', 'story_architecture.conflict', true)}
+              {renderStructuredField('Resolution', 'story_architecture.resolution', true)}
+            </EditorSection>
+
+            {/* Characters */}
+            <EditorSection title="Characters">
+              {renderStructuredField('Characters', 'characters', true)}
+            </EditorSection>
+
+            {/* Settings */}
+            <EditorSection title="Settings">
+              {renderStructuredField('Settings', 'settings', true)}
+            </EditorSection>
+
+            {/* Chapter Plan */}
+            <EditorSection title="Chapter Plan">
+              {renderStructuredField('Chapter Plan', 'chapter_plan', true)}
+            </EditorSection>
+
+            {/* Style Controls */}
+            <EditorSection title="Style Controls">
+              {renderStructuredField('Voice', 'style_controls.voice')}
+              {renderStructuredField('Pacing', 'style_controls.pacing')}
+              {renderStructuredField('Prose Style', 'style_controls.prose_style')}
+              {renderStructuredField('Dialogue Style', 'style_controls.dialogue_style')}
+              {renderStructuredField('Description Density', 'style_controls.description_density')}
+            </EditorSection>
+          </>
+        )}
+
+        {/* Generic payload fields for non-novel-spec */}
+        {!isNovelSpec && (
+          <EditorSection title="Payload">
+            {Object.keys(parsedPayload)
+              .filter(
+                (k) =>
+                  k !== 'metadata' && k !== 'revision_id' && k !== 'parent_revision' &&
+                  k !== 'revision_history' && k !== 'updated_by' && k !== 'updated_at' &&
+                  k !== 'lock_status',
+              )
+              .map((key) => renderStructuredField(key.replace(/_/g, ' '), key, true))}
+          </EditorSection>
+        )}
+
+        {/* Validation errors */}
+        {validationErrors.length > 0 && (
+          <div className="mt-4">
+            <ValidationCallout errors={validationErrors} isValid={false} />
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderRawEditor = () => (
+    <div className="editor-body">
+      <textarea
+        className="editor-raw"
+        value={editedPayload}
+        onChange={(e) => {
+          updatePayload(e.target.value);
+          try {
+            JSON.parse(e.target.value);
+            setJsonError(null);
+          } catch {
+            setJsonError('Invalid JSON syntax');
+          }
+        }}
+        spellCheck={false}
+      />
+      {jsonError && <p className="form-error mt-2">{jsonError}</p>}
+    </div>
+  );
+
+  return (
+    <div className="editor-wrapper">
+      {/* Editor header */}
+      <div className="editor-header">
+        <div className="editor-header-left">
+          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-ghost btn-sm">
+            ← Back
+          </Link>
+          <span className="font-semibold">{artifactId}</span>
+          <Badge
+            label={isLocked ? 'Locked' : 'Unlocked'}
+            variant={isLocked ? 'locked' : 'unlocked'}
+          />
+          <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
+          {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
+        </div>
+
+        <div className="editor-header-right">
+          {/* Mode toggle */}
+          <div className="toolbar">
+            <button
+              className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
+              onClick={() => setMode('structured')}
+            >
+              Structured
+            </button>
+            <button
+              className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
+              onClick={() => setMode('raw')}
+            >
+              Raw
+            </button>
+          </div>
+
+          <div className="toolbar-divider" />
+
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => validateMutation.mutate()}
+            disabled={isValidating}
+          >
+            {isValidating ? '…' : '✓'} Validate
+          </button>
+          <button
+            className="btn btn-primary btn-sm"
+            onClick={handleSave}
+            disabled={!isDirty || saveMutation.isPending}
+          >
+            💾 Save
+          </button>
+          {isLocked && (
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => setConfirmDialog('save-revision')}
+              disabled={!isDirty || saveMutation.isPending}
+            >
+              📋 Save as Revision
+            </button>
+          )}
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => {
+              if (isDirty) {
+                setConfirmDialog('discard');
+              } else {
+                navigate(`/artifacts/${encodeURIComponent(artifactId!)}`);
+              }
+            }}
+          >
+            Discard
+          </button>
+        </div>
+      </div>
+
+      {/* Lock banner */}
+      {isLocked && (
+        <div className="lock-banner">
+          <span>🔒</span>
+          <span>This artifact is locked. Direct saves are disabled — use &quot;Save as Revision&quot; instead.</span>
+          <button className="btn btn-ghost btn-sm" onClick={() => setConfirmDialog('unlock')}>
+            Unlock
+          </button>
+        </div>
+      )}
+
+      {/* Editor body */}
+      {mode === 'structured' ? renderStructuredEditor() : renderRawEditor()}
+
+      {/* Confirm dialogs */}
+      <ConfirmDialog
+        open={confirmDialog === 'save-revision'}
+        title="Save as New Revision"
+        message="This will create a new revision of the artifact. The current revision will be preserved in history."
+        onConfirm={() => saveMutation.mutate(true)}
+        onCancel={() => setConfirmDialog(null)}
+      />
+      <ConfirmDialog
+        open={confirmDialog === 'discard'}
+        title="Discard Changes"
+        message="You have unsaved changes. Are you sure you want to discard them?"
+        onConfirm={() => {
+          discardChanges();
+          setConfirmDialog(null);
+        }}
+        onCancel={() => setConfirmDialog(null)}
+      />
+      <ConfirmDialog
+        open={confirmDialog === 'unlock'}
+        title="Unlock Artifact"
+        message="Unlocking this artifact will allow direct edits. Are you sure?"
+        onConfirm={() => unlockMutation.mutate()}
+        onCancel={() => setConfirmDialog(null)}
+      />
+    </div>
+  );
 }
