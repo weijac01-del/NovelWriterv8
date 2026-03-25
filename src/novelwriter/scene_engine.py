@@ -31,6 +31,25 @@ from novelwriter.artifacts import (
 )
 from novelwriter.providers import ProviderRegistry
 
+# ---------------------------------------------------------------------------
+# Tuneable constants
+# ---------------------------------------------------------------------------
+
+_WORDS_PER_SCENE = 1500
+"""Target words per scene used to decide how many scenes a chapter gets."""
+
+_SEAM_OVERLAP_THRESHOLD = 3
+"""Maximum shared words at a scene boundary before flagging a seam issue."""
+
+_SEAM_INTENSITY_THRESHOLD = 2
+"""Maximum difference in punctuation intensity across a scene boundary."""
+
+_BEAT_MIN_WORD_LENGTH = 3
+"""Minimum word length considered meaningful when matching beats to corpus."""
+
+_BEAT_MATCH_RATIO = 0.4
+"""Fraction of significant beat words that must appear in the corpus to count as covered."""
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -268,7 +287,7 @@ class SceneDecomposer:
 
     @staticmethod
     def _scene_count_for(chapter_word_target: int) -> int:
-        raw = math.ceil(chapter_word_target / 1500)
+        raw = math.ceil(chapter_word_target / _WORDS_PER_SCENE)
         return min(4, max(2, raw))
 
     @staticmethod
@@ -491,12 +510,12 @@ class ChapterAssembler:
             head_words = {
                 w.lower().strip(".,!?;:'\"") for w in head.split()[:6]
             }
-            if len(tail_words & head_words) > 3:
+            if len(tail_words & head_words) > _SEAM_OVERLAP_THRESHOLD:
                 issues += 1
 
             tail_intensity = tail.count("!") + tail.count("?")
             head_intensity = head.count("!") + head.count("?")
-            if abs(tail_intensity - head_intensity) > 2:
+            if abs(tail_intensity - head_intensity) > _SEAM_INTENSITY_THRESHOLD:
                 issues += 1
 
         total_seams = len(texts) - 1
@@ -606,12 +625,12 @@ class BeatTracker:
 
         covered: list[str] = []
         for beat in planned:
-            words = [w.lower() for w in beat.split() if len(w) > 3]
+            words = [w.lower() for w in beat.split() if len(w) > _BEAT_MIN_WORD_LENGTH]
             if not words:
                 covered.append(beat)
                 continue
             matches = sum(1 for w in words if w in corpus)
-            if matches / len(words) >= 0.4:
+            if matches / len(words) >= _BEAT_MATCH_RATIO:
                 covered.append(beat)
         return covered
 
