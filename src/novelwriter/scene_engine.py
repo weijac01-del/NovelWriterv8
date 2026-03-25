@@ -28,6 +28,9 @@ from novelwriter.artifacts import (
     AssemblyReport,
     RevelationLedger,
     BeatCoverageReport,
+    BeatPlan,
+    RevealPlan,
+    SetupPayoffRegistry,
 )
 from novelwriter.providers import ProviderRegistry
 
@@ -375,6 +378,57 @@ class SceneDecomposer:
             )
         return revelations
 
+    def regenerate_scene(
+        self,
+        scene: ScenePacket,
+        feedback: list[str],
+        preserve_objectives: bool = True,
+    ) -> ScenePacket:
+        """Regenerate a scene packet incorporating feedback while preserving
+        validated neighbouring scenes.  Returns a new ScenePacket with updated
+        metadata."""
+        new_id = _make_id("SCN")
+        feedback_note = "; ".join(feedback)
+
+        if preserve_objectives:
+            objectives = list(scene.scene_objectives)
+        else:
+            objectives = [
+                SceneObjective(
+                    type="revision",
+                    description=f"Revised per feedback: {feedback_note[:120]}",
+                )
+            ]
+
+        pacing = scene.pacing_notes
+        if any("pacing" in f.lower() for f in feedback):
+            pacing = f"revised-pacing: {pacing}"
+
+        emotional_out = scene.emotional_state_out
+        if any("emotion" in f.lower() or "tone" in f.lower() for f in feedback):
+            emotional_out = f"adjusted-{emotional_out}"
+
+        return ScenePacket(
+            metadata=_make_metadata(
+                new_id,
+                "scene_packet",
+                f"Regenerated from {scene.metadata.id}: {feedback_note[:40]}",
+                depends_on=[scene.metadata.id],
+            ),
+            arc_id=scene.arc_id,
+            chapter_id=scene.chapter_id,
+            scene_number=scene.scene_number,
+            scene_objectives=objectives,
+            pov_character=scene.pov_character,
+            setting_snapshot=scene.setting_snapshot,
+            emotional_state_in=scene.emotional_state_in,
+            emotional_state_out=emotional_out,
+            conflict_type=scene.conflict_type,
+            information_revealed=list(scene.information_revealed),
+            pacing_notes=pacing,
+            word_count_target=scene.word_count_target,
+        )
+
 
 # ---------------------------------------------------------------------------
 # SceneDrafter
@@ -663,3 +717,396 @@ class NovelDecomposer:
                 global_chapter_idx += 1
 
         return arcs, all_scenes
+
+    def replan_from_scene(
+        self,
+        spec: NovelSpec,
+        completed_scenes: list[ScenePacket],
+        deviation_notes: list[str],
+    ) -> tuple[list[ArcPacket], list[list[ScenePacket]]]:
+        """Re-plan remaining arcs/scenes when actual generated state deviates.
+
+        *completed_scenes* are kept as-is.  Returns ``(new_arcs,
+        new_scenes_by_arc)`` where the first entries correspond to already-
+        completed work and later entries are freshly planned.
+        """
+        arc_decomposer = ArcDecomposer()
+        scene_decomposer = SceneDecomposer()
+
+        new_arcs = arc_decomposer.decompose(spec)
+
+        completed_ids = {s.metadata.id for s in completed_scenes}
+        completed_chapter_ids = {s.chapter_id for s in completed_scenes}
+
+        all_scenes: list[list[ScenePacket]] = []
+        global_chapter_idx = 0
+        for arc in new_arcs:
+            for chapter_id in arc.chapter_ids:
+                chapter_completed = [
+                    s for s in completed_scenes if s.chapter_id == chapter_id
+                ]
+                if chapter_completed:
+                    all_scenes.append(chapter_completed)
+                else:
+                    chapter_scenes = scene_decomposer.decompose_chapter(
+                        global_chapter_idx, arc, spec
+                    )
+                    if deviation_notes:
+                        deviation_summary = "; ".join(deviation_notes)
+                        adjusted: list[ScenePacket] = []
+                        for sc in chapter_scenes:
+                            objectives = list(sc.scene_objectives) + [
+                                SceneObjective(
+                                    type="deviation_adjustment",
+                                    description=f"Adjust for: {deviation_summary[:120]}",
+                                )
+                            ]
+                            adjusted.append(
+                                ScenePacket(
+                                    metadata=sc.metadata,
+                                    arc_id=sc.arc_id,
+                                    chapter_id=sc.chapter_id,
+                                    scene_number=sc.scene_number,
+                                    scene_objectives=objectives,
+                                    pov_character=sc.pov_character,
+                                    setting_snapshot=sc.setting_snapshot,
+                                    emotional_state_in=sc.emotional_state_in,
+                                    emotional_state_out=sc.emotional_state_out,
+                                    conflict_type=sc.conflict_type,
+                                    information_revealed=sc.information_revealed,
+                                    pacing_notes=sc.pacing_notes,
+                                    word_count_target=sc.word_count_target,
+                                )
+                            )
+                        all_scenes.append(adjusted)
+                    else:
+                        all_scenes.append(chapter_scenes)
+                global_chapter_idx += 1
+
+        return new_arcs, all_scenes
+
+
+# ---------------------------------------------------------------------------
+# BeatPlanner
+# ---------------------------------------------------------------------------
+
+_FINAL_BEAT_MAP: dict[str, str] = {
+    "resolved": "resolution",
+    "tense": "cliffhanger",
+    "heightened": "turn",
+    "curious": "turn",
+}
+
+
+class BeatPlanner:
+    """Derives beat-level micro-goals from scene packets."""
+
+    def plan_beats(self, scene: ScenePacket, target_beats: int = 4) -> BeatPlan:
+        """Create a beat plan from a scene packet.
+
+        Each beat gets a *type* (setup, escalation, turn, resolution, reveal),
+        *description*, *target_emotion*, and *word_budget* proportional to the
+        scene's word-count target.
+        """
+        target_beats = max(2, target_beats)
+        total_budget = scene.word_count_target
+        beats: list[dict] = []
+
+        # --- word budget distribution ---
+        # setup 20%, middle beats split 50%, final beat 30%
+        setup_budget = int(total_budget * 0.20)
+        final_budget = int(total_budget * 0.30)
+        middle_count = target_beats - 2
+        if middle_count > 0:
+            middle_each = int(total_budget * 0.50) // middle_count
+        else:
+            middle_each = 0
+            setup_budget = int(total_budget * 0.50)
+            final_budget = total_budget - setup_budget
+
+        has_reveal = bool(scene.information_revealed)
+        objective_types = {o.type for o in scene.scene_objectives}
+
+        # Beat 1: setup
+        beats.append(
+            {
+                "beat_id": _make_id("BT"),
+                "type": "setup",
+                "description": f"Establish scene: {scene.setting_snapshot[:60]}",
+                "target_emotion": scene.emotional_state_in,
+                "word_budget": setup_budget,
+            }
+        )
+
+        # Middle beats
+        reveal_placed = False
+        for m_idx in range(middle_count):
+            if has_reveal and not reveal_placed and m_idx == middle_count - 1:
+                beat_type = "reveal"
+                desc = f"Reveal: {scene.information_revealed[0][:80]}"
+                reveal_placed = True
+            elif "tension" in objective_types or "arc_goal" in objective_types:
+                beat_type = "escalation"
+                desc = f"Escalate conflict ({scene.conflict_type})"
+            else:
+                beat_type = "development"
+                desc = "Develop character/plot"
+
+            beats.append(
+                {
+                    "beat_id": _make_id("BT"),
+                    "type": beat_type,
+                    "description": desc,
+                    "target_emotion": scene.emotional_state_out
+                    if m_idx == middle_count - 1
+                    else scene.emotional_state_in,
+                    "word_budget": middle_each,
+                }
+            )
+
+        # Final beat
+        final_type = _FINAL_BEAT_MAP.get(scene.emotional_state_out, "turn")
+        beats.append(
+            {
+                "beat_id": _make_id("BT"),
+                "type": final_type,
+                "description": f"Scene conclusion ({final_type})",
+                "target_emotion": scene.emotional_state_out,
+                "word_budget": final_budget,
+            }
+        )
+
+        plan_id = _make_id("BP")
+        return BeatPlan(
+            metadata=_make_metadata(
+                plan_id,
+                "beat_plan",
+                f"Beat plan for {scene.metadata.id}",
+                depends_on=[scene.metadata.id],
+            ),
+            scene_id=scene.metadata.id,
+            beats=beats,
+            total_word_budget=total_budget,
+            pacing_strategy=scene.pacing_notes,
+        )
+
+
+# ---------------------------------------------------------------------------
+# RevealTracker
+# ---------------------------------------------------------------------------
+
+
+class RevealTracker:
+    """Tracks information revelation across the narrative."""
+
+    def __init__(self, spec: NovelSpec) -> None:
+        self._spec = spec
+        self._planned = list(spec.continuity_plan.unresolved_threads)
+
+    def build_reveal_plan(self, scene_packets: list[ScenePacket]) -> RevealPlan:
+        """Build a reveal plan by mapping *information_revealed* in scenes to
+        planned revelations from the spec."""
+        reveals: list[dict] = []
+        delivered = 0
+
+        for planned_item in self._planned:
+            actual_scene: Optional[str] = None
+            status = "pending"
+            for scene in scene_packets:
+                for info in scene.information_revealed:
+                    if self._matches(planned_item, info):
+                        actual_scene = scene.metadata.id
+                        status = "delivered"
+                        delivered += 1
+                        break
+                if actual_scene:
+                    break
+            reveals.append(
+                {
+                    "reveal_id": _make_id("RV"),
+                    "content": planned_item,
+                    "planned_scene": None,
+                    "actual_scene": actual_scene,
+                    "status": status,
+                }
+            )
+
+        plan_id = _make_id("RP")
+        return RevealPlan(
+            metadata=_make_metadata(
+                plan_id,
+                "reveal_plan",
+                f"Reveal plan for {self._spec.metadata.id}",
+                depends_on=[self._spec.metadata.id],
+            ),
+            spec_id=self._spec.metadata.id,
+            reveals=reveals,
+            total_reveals=len(reveals),
+            reveals_delivered=delivered,
+            reveals_pending=len(reveals) - delivered,
+        )
+
+    def check_reveal_timing(self, reveal_plan: RevealPlan) -> list[dict]:
+        """Check for reveal timing issues.
+
+        Returns a list of ``{reveal_id, issue, severity}`` dicts for:
+        - Reveals too early in the narrative (first 10%)
+        - Reveals too close together
+        - Reveals missing from any scene
+        """
+        issues: list[dict] = []
+        total = reveal_plan.total_reveals
+        if total == 0:
+            return issues
+
+        delivered_indices: list[int] = []
+        for idx, reveal in enumerate(reveal_plan.reveals):
+            if reveal["status"] == "pending":
+                issues.append(
+                    {
+                        "reveal_id": reveal["reveal_id"],
+                        "issue": "Reveal not assigned to any scene",
+                        "severity": "warning",
+                    }
+                )
+            else:
+                delivered_indices.append(idx)
+
+        # Check for reveals too early
+        for idx in delivered_indices:
+            if total > 1 and idx == 0:
+                position = idx / max(total - 1, 1)
+                if position < 0.1:
+                    issues.append(
+                        {
+                            "reveal_id": reveal_plan.reveals[idx]["reveal_id"],
+                            "issue": "Reveal placed very early in narrative",
+                            "severity": "info",
+                        }
+                    )
+
+        # Check for reveals too close together
+        for i in range(len(delivered_indices) - 1):
+            if delivered_indices[i + 1] - delivered_indices[i] <= 1:
+                issues.append(
+                    {
+                        "reveal_id": reveal_plan.reveals[delivered_indices[i + 1]][
+                            "reveal_id"
+                        ],
+                        "issue": "Reveal too close to preceding reveal",
+                        "severity": "warning",
+                    }
+                )
+
+        return issues
+
+    @staticmethod
+    def _matches(planned: str, actual: str) -> bool:
+        """Fuzzy match: check if significant words from the planned item
+        appear in the actual revelation string."""
+        planned_words = {
+            w.lower() for w in planned.split() if len(w) > _BEAT_MIN_WORD_LENGTH
+        }
+        if not planned_words:
+            return False
+        actual_lower = actual.lower()
+        hits = sum(1 for w in planned_words if w in actual_lower)
+        return hits / len(planned_words) >= _BEAT_MATCH_RATIO
+
+
+# ---------------------------------------------------------------------------
+# SetupPayoffTracker
+# ---------------------------------------------------------------------------
+
+
+class SetupPayoffTracker:
+    """Tracks setup/payoff pairs across the narrative."""
+
+    def __init__(self, spec: NovelSpec) -> None:
+        self._spec = spec
+        self._pairs = list(spec.continuity_plan.setup_payoff_pairs)
+
+    def build_registry(
+        self, scene_packets: list[ScenePacket]
+    ) -> SetupPayoffRegistry:
+        """Build a setup/payoff registry from scene packets.
+
+        Match scene objectives and *information_revealed* against planned
+        setup/payoff pairs.
+        """
+        entries: list[dict] = []
+        resolved = 0
+
+        for pair_text in self._pairs:
+            entry_id = _make_id("SP")
+            setup_scene: Optional[str] = None
+            payoff_scene: Optional[str] = None
+
+            parts = pair_text.split("/")
+            setup_text = parts[0].strip() if parts else pair_text
+            payoff_text = parts[1].strip() if len(parts) > 1 else ""
+
+            for scene in scene_packets:
+                scene_corpus = self._scene_corpus(scene)
+                if not setup_scene and self._text_in_corpus(setup_text, scene_corpus):
+                    setup_scene = scene.metadata.id
+                if payoff_text and not payoff_scene and self._text_in_corpus(
+                    payoff_text, scene_corpus
+                ):
+                    payoff_scene = scene.metadata.id
+
+            status = "dangling"
+            if setup_scene and payoff_scene:
+                status = "resolved"
+                resolved += 1
+            elif setup_scene:
+                status = "setup_only"
+
+            entries.append(
+                {
+                    "entry_id": entry_id,
+                    "setup_text": setup_text,
+                    "payoff_text": payoff_text,
+                    "setup_scene": setup_scene,
+                    "payoff_scene": payoff_scene,
+                    "status": status,
+                }
+            )
+
+        dangling = len(entries) - resolved
+        registry_id = _make_id("SPR")
+        return SetupPayoffRegistry(
+            metadata=_make_metadata(
+                registry_id,
+                "setup_payoff_registry",
+                f"Setup/payoff registry for {self._spec.metadata.id}",
+                depends_on=[self._spec.metadata.id],
+            ),
+            spec_id=self._spec.metadata.id,
+            entries=entries,
+            total_setups=len(entries),
+            resolved_count=resolved,
+            dangling_count=dangling,
+        )
+
+    def find_dangling_setups(self, registry: SetupPayoffRegistry) -> list[str]:
+        """Return *entry_id* values of setups that haven't been paid off."""
+        return [
+            e["entry_id"]
+            for e in registry.entries
+            if e["status"] != "resolved"
+        ]
+
+    @staticmethod
+    def _scene_corpus(scene: ScenePacket) -> str:
+        parts = [o.description.lower() for o in scene.scene_objectives]
+        parts.extend(i.lower() for i in scene.information_revealed)
+        return " ".join(parts)
+
+    @staticmethod
+    def _text_in_corpus(text: str, corpus: str) -> bool:
+        words = {w.lower() for w in text.split() if len(w) > _BEAT_MIN_WORD_LENGTH}
+        if not words:
+            return False
+        hits = sum(1 for w in words if w in corpus)
+        return hits / len(words) >= _BEAT_MATCH_RATIO
