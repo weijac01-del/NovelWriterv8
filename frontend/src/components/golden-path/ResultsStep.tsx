@@ -57,8 +57,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       !qaArtifacts.includes(a),
   );
 
-  // Derive spec lock and QA status from run data
-  const specLocked = specArtifacts.length > 0;
+  // Derive spec and QA status from run data
+  const hasSpecArtifacts = specArtifacts.length > 0;
   const qaStatus = issues.length === 0 && !isFailed ? 'passed' : issues.length > 0 ? 'issues' : 'unknown';
 
   return (
