@@ -1,5 +1,6 @@
 {
   "batch_id": "agent_character_dialogue_batch",
+  "batch_root": ".",
   "sources_handled": [
     {
       "source_id": "character_codex",
@@ -8,7 +9,13 @@
       "source_file_path": "inputs/raw/character_codex.json",
       "source_size_bytes": 11218135,
       "source_sha1": "503734032059c4ada90a936bc6519462bf6f172e",
-      "source_mode": "persona_dataset"
+      "source_mode": "persona_dataset",
+      "authoritative_source_path": "Source Material/Raw Data/character_codex.json",
+      "other_repo_copies": [
+        "Source Material/Raw Data/character_codex.json",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/character_codex.json",
+        "character_codex.json"
+      ]
     },
     {
       "source_id": "coser_test_set",
@@ -17,7 +24,13 @@
       "source_file_path": "inputs/raw/test_set.json",
       "source_size_bytes": 2567567,
       "source_sha1": "036aaba2ac0f7925af21725b85a711190ae01ec0",
-      "source_mode": "structured_dialogue_dataset"
+      "source_mode": "structured_dialogue_dataset",
+      "authoritative_source_path": "Source Material/Raw Data/test_set.json",
+      "other_repo_copies": [
+        "Source Material/Raw Data/test_set.json",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/test_set.json",
+        "Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/test_set.json"
+      ]
     },
     {
       "source_id": "dialogue_train_2",
@@ -26,7 +39,12 @@
       "source_file_path": "inputs/raw/train 2.csv",
       "source_size_bytes": 11321474,
       "source_sha1": "ca32425a6a8d8e3fd94e618a180b898de0069f4b",
-      "source_mode": "speaker_tagged_dialogue"
+      "source_mode": "speaker_tagged_dialogue",
+      "authoritative_source_path": "Source Material/Raw Data/train 2.csv",
+      "other_repo_copies": [
+        "Source Material/Raw Data/train 2.csv",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/train 2.csv"
+      ]
     },
     {
       "source_id": "dialogue_test_2",
@@ -35,30 +53,180 @@
       "source_file_path": "inputs/raw/test 2.csv",
       "source_size_bytes": 1353147,
       "source_sha1": "35797753a07509c8bdc01d323c9b1bb3ba54bee8",
-      "source_mode": "speaker_tagged_dialogue"
+      "source_mode": "speaker_tagged_dialogue",
+      "authoritative_source_path": "Source Material/Raw Data/test 2.csv",
+      "other_repo_copies": [
+        "Source Material/Raw Data/test 2.csv"
+      ]
     }
   ],
   "outputs_created": {
-    "raw_character_record": "normalized/raw_character_record.jsonl.gz",
-    "raw_scenario_record": "normalized/raw_scenario_record.jsonl.gz",
-    "raw_summary_record": "normalized/raw_summary_record.jsonl.gz",
-    "raw_metadata_record": "normalized/raw_metadata_record.jsonl.gz",
-    "raw_dialogue_turn": "normalized/raw_dialogue_turn.jsonl.gz",
-    "raw_relation_record": "normalized/raw_relation_record.jsonl.gz",
-    "character_voice_candidate": "evidence/character_voice_candidate.jsonl.gz",
-    "dialogue_behavior_candidate": "evidence/dialogue_behavior_candidate.jsonl.gz",
-    "character_archetype_candidate": "evidence/character_archetype_candidate.jsonl.gz",
-    "character_trait_candidate": "evidence/character_trait_candidate.jsonl.gz",
-    "character_role_candidate": "evidence/character_role_candidate.jsonl.gz",
-    "continuity_signal_candidate": "evidence/continuity_signal_candidate.jsonl.gz",
-    "scene_function_candidate": "evidence/scene_function_candidate.jsonl.gz",
-    "scene_diction_signal": "evidence/scene_diction_signal.jsonl.gz",
-    "scene_syntax_signal": "evidence/scene_syntax_signal.jsonl.gz",
-    "scenario_prompt_candidate": "evidence/scenario_prompt_candidate.jsonl.gz",
-    "voice_pack_precursor_bundles.json.gz": "bundles/voice_pack_precursor_bundles.json.gz",
-    "dialogue_behavior_bundles.json.gz": "bundles/dialogue_behavior_bundles.json.gz",
-    "persona_system_precursor_bundles.json.gz": "bundles/persona_system_precursor_bundles.json.gz",
-    "scene_lexicon_evidence_bundles.json.gz": "bundles/scene_lexicon_evidence_bundles.json.gz"
+    "raw_normalized": {
+      "raw_character_record": {
+        "path": "normalized/raw_character_record.jsonl.gz",
+        "record_count": 16403,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_scenario_record": {
+        "path": "normalized/raw_scenario_record.jsonl.gz",
+        "record_count": 30099,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_summary_record": {
+        "path": "normalized/raw_summary_record.jsonl.gz",
+        "record_count": 14160,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_metadata_record": {
+        "path": "normalized/raw_metadata_record.jsonl.gz",
+        "record_count": 14160,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_dialogue_turn": {
+        "path": "normalized/raw_dialogue_turn.jsonl.gz",
+        "record_count": 2578,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_relation_record": {
+        "path": "normalized/raw_relation_record.jsonl.gz",
+        "record_count": 373,
+        "allowed_downstream_use": "abstraction_only"
+      }
+    },
+    "evidence_candidates": {
+      "character_voice_candidate": {
+        "path": "evidence/character_voice_candidate.jsonl.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "voice_pack",
+        "target_later_wave_families": [
+          "voice_pack"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "dialogue_behavior_candidate": {
+        "path": "evidence/dialogue_behavior_candidate.jsonl.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "dialogue_behavior",
+        "target_later_wave_families": [
+          "dialogue_behavior"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "character_archetype_candidate": {
+        "path": "evidence/character_archetype_candidate.jsonl.gz",
+        "record_count": 19290,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "character_trait_candidate": {
+        "path": "evidence/character_trait_candidate.jsonl.gz",
+        "record_count": 25214,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "character_role_candidate": {
+        "path": "evidence/character_role_candidate.jsonl.gz",
+        "record_count": 19551,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "continuity_signal_candidate": {
+        "path": "evidence/continuity_signal_candidate.jsonl.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "continuity",
+        "target_later_wave_families": [
+          "continuity"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_function_candidate": {
+        "path": "evidence/scene_function_candidate.jsonl.gz",
+        "record_count": 8467,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_diction_signal": {
+        "path": "evidence/scene_diction_signal.jsonl.gz",
+        "record_count": 8467,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_syntax_signal": {
+        "path": "evidence/scene_syntax_signal.jsonl.gz",
+        "record_count": 43,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scenario_prompt_candidate": {
+        "path": "evidence/scenario_prompt_candidate.jsonl.gz",
+        "record_count": 30099,
+        "target_later_wave_family": "mixed",
+        "target_later_wave_families": [
+          "dialogue_behavior",
+          "persona_system",
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      }
+    },
+    "synthesis_bundles": {
+      "voice_pack_precursor_bundles.json.gz": {
+        "path": "bundles/voice_pack_precursor_bundles.json.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "voice_pack",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "dialogue_behavior_bundles.json.gz": {
+        "path": "bundles/dialogue_behavior_bundles.json.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "dialogue_behavior",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "persona_system_precursor_bundles.json.gz": {
+        "path": "bundles/persona_system_precursor_bundles.json.gz",
+        "record_count": 16100,
+        "target_later_wave_family": "persona_system",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "scene_lexicon_evidence_bundles.json.gz": {
+        "path": "bundles/scene_lexicon_evidence_bundles.json.gz",
+        "record_count": 100,
+        "target_later_wave_family": "scene_lexicon",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      }
+    }
   },
   "safe_use_posture": {
     "default_allowed_downstream_use": "abstraction_only",
@@ -72,5 +240,9 @@
   "unresolved_issues": [
     "CSV dialogue datasets use transient speaker labels like Person1/Person2, so character persistence is role-slot based rather than identity based.",
     "Source licensing is not explicit in the landing zone and remains marked unknown_needs_review or unknown_ip_heavy."
-  ]
+  ],
+  "rerun_command": "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py",
+  "production_manifest_path": "production_manifest.json",
+  "validation_report_path": "validation_report.json",
+  "canonical_notes_path": "implementation_notes.md"
 }

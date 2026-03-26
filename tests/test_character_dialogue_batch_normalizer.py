@@ -112,6 +112,7 @@ def test_normalizer_generates_expected_outputs_for_small_fixture(tmp_path):
     assert result["validation_errors"] == []
     assert result["raw_counts"]["raw_character_record"] >= 2
     assert result["evidence_counts"]["character_voice_candidate"] >= 2
+    assert result["production_manifest_path"] == "production_manifest.json"
 
     raw_turn_path = batch_dir / "normalized" / "raw_dialogue_turn.jsonl.gz"
     with gzip.open(raw_turn_path, "rt", encoding="utf-8") as handle:
@@ -119,12 +120,49 @@ def test_normalizer_generates_expected_outputs_for_small_fixture(tmp_path):
     assert first_turn["record_type"] == "raw_dialogue_turn"
     assert "message_hash" in first_turn["raw_payload"]
 
+    voice_candidate_path = batch_dir / "evidence" / "character_voice_candidate.jsonl.gz"
+    with gzip.open(voice_candidate_path, "rt", encoding="utf-8") as handle:
+        first_voice_candidate = json.loads(next(handle))
+    assert first_voice_candidate["allowed_downstream_use"] == "abstraction_only"
+    assert first_voice_candidate["source_mode"] in {
+        "persona_dataset",
+        "structured_dialogue_dataset",
+        "speaker_tagged_dialogue",
+    }
+    assert first_voice_candidate["candidate_payload"] == first_voice_candidate["payload"]
+    assert first_voice_candidate["notes"]
+
     voice_bundle_path = batch_dir / "bundles" / "voice_pack_precursor_bundles.json.gz"
     with gzip.open(voice_bundle_path, "rt", encoding="utf-8") as handle:
         voice_bundles = json.load(handle)
     assert voice_bundles
     assert "idiolect_summary" in voice_bundles[0]
     assert "candidate_voice_label" in voice_bundles[0]
+    assert voice_bundles[0]["allowed_downstream_use"] == "abstraction_only"
+    assert voice_bundles[0]["target_later_wave_family"] == "voice_pack"
+    assert voice_bundles[0]["target_character_id"] == "CHARACTER-CODEX-CAPTAIN-MIRA"
 
     manifest = json.loads((batch_dir / "batch_manifest.json").read_text(encoding="utf-8"))
     assert manifest["safe_use_posture"]["default_allowed_downstream_use"] == "abstraction_only"
+    assert set(manifest["outputs_created"]) == {
+        "raw_normalized",
+        "evidence_candidates",
+        "synthesis_bundles",
+    }
+    assert manifest["outputs_created"]["synthesis_bundles"]["voice_pack_precursor_bundles.json.gz"][
+        "target_later_wave_family"
+    ] == "voice_pack"
+
+    production_manifest = json.loads(
+        (batch_dir / "production_manifest.json").read_text(encoding="utf-8")
+    )
+    assert production_manifest["production_status"] == "canonical_production_ready"
+    assert production_manifest["downstream_mappings"]["voice_pack"]["bundle_file"] == (
+        "voice_pack_precursor_bundles.json.gz"
+    )
+    assert production_manifest["intentionally_excluded"]["copied_raw_inputs"]["paths"]
+
+    validation_report = json.loads(
+        (batch_dir / "validation_report.json").read_text(encoding="utf-8")
+    )
+    assert "voice_pack_precursor_bundle" in validation_report["checked_bundle_types"]

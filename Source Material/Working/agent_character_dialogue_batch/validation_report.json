@@ -20,5 +20,16 @@
     "scene_function_candidate",
     "scene_syntax_signal"
   ],
+  "checked_bundle_types": [
+    "dialogue_behavior_bundle",
+    "persona_system_precursor_bundle",
+    "scene_lexicon_evidence_bundle",
+    "voice_pack_precursor_bundle"
+  ],
+  "checked_manifest_files": [
+    "batch_manifest.json",
+    "production_manifest.json",
+    "implementation_notes.md"
+  ],
   "validation_errors": []
 }
