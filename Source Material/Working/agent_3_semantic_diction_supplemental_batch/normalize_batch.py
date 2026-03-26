@@ -319,6 +319,7 @@ def relative(path: Path) -> str:
 
 
 def reset_directory(path: Path) -> None:
+    """Remove and recreate a generated output directory before repopulating it."""
     if path.exists():
         shutil.rmtree(path)
     path.mkdir(parents=True, exist_ok=True)
@@ -495,9 +496,9 @@ def write_jsonl_gz(path: Path, records: list[dict]) -> int:
     return writer.count
 
 
-def evidence_partition_metadata(source_path: Path, output_path: Path, records: list[dict], classification: str) -> dict:
+def evidence_partition_metadata(source_path: Path, output_path: Path, records: list[dict], production_status: str) -> dict:
     return {
-        "classification": classification,
+        "classification": production_status,
         "output_kind": "evidence_candidate",
         "path": relative(output_path),
         "source_path": relative(source_path),
@@ -510,9 +511,9 @@ def evidence_partition_metadata(source_path: Path, output_path: Path, records: l
     }
 
 
-def bundle_partition_metadata(source_path: Path, output_path: Path, bundle: dict, classification: str) -> dict:
+def bundle_partition_metadata(source_path: Path, output_path: Path, bundle: dict, production_status: str) -> dict:
     return {
-        "classification": classification,
+        "classification": production_status,
         "output_kind": "synthesis_bundle",
         "path": relative(output_path),
         "source_path": relative(source_path),
@@ -528,6 +529,7 @@ def bundle_partition_metadata(source_path: Path, output_path: Path, bundle: dict
 
 
 def build_pack_map(canonical_outputs: list[dict], gated_outputs: list[dict]) -> dict:
+    """Group canonical and gated output paths by target pack family for downstream consumers."""
     pack_map: dict[str, dict[str, list[str] | str]] = {}
     for classification, outputs in (("canonical", canonical_outputs), ("gated", gated_outputs)):
         for output in outputs:

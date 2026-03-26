@@ -76,7 +76,7 @@ def _read_first_jsonl_gz(path: Path):
         return json.loads(handle.readline())
 
 
-def _read_all_jsonl_gz(path: Path):
+def _read_jsonl_gz_records(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
@@ -160,7 +160,7 @@ def test_semantic_batch_production_manifest_separates_canonical_and_gated_output
         path = BATCH_ROOT / output["path"]
         assert path.exists()
         if output["output_kind"] == "evidence_candidate":
-            records = _read_all_jsonl_gz(path)
+            records = _read_jsonl_gz_records(path)
             assert records
             assert all(
                 record["allowed_downstream_use"] == "direct_structured_ingestion"
@@ -176,7 +176,7 @@ def test_semantic_batch_production_manifest_separates_canonical_and_gated_output
         path = BATCH_ROOT / output["path"]
         assert path.exists()
         if output["output_kind"] == "evidence_candidate":
-            records = _read_all_jsonl_gz(path)
+            records = _read_jsonl_gz_records(path)
             assert records
             assert all(
                 record["allowed_downstream_use"] != "direct_structured_ingestion"
