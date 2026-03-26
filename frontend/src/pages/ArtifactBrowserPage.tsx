@@ -1,17 +1,33 @@
-import { useState, useCallback } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMemo, useState, useCallback, useEffect } from 'react';
+import { useQuery, useQueries } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { getArtifacts } from '../api/client';
+import { getArtifacts, getArtifactDetail } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
 import { FilterBar } from '../components/shared/FilterBar';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
+import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
+
+const SORT_OPTIONS = [
+  { label: 'Artifact ID (A-Z)', value: 'id-asc' },
+  { label: 'Artifact ID (Z-A)', value: 'id-desc' },
+  { label: 'Type', value: 'type' },
+  { label: 'Project', value: 'project' },
+];
 
 export function ArtifactBrowserPage() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const openInspector = useAppStore((s) => s.openInspector);
+
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
-  const [typeFilter, setTypeFilter] = useState('');
+  const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
+  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? '');
+  const [runFilter, setRunFilter] = useState(() => searchParams.get('run') ?? '');
+  const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
+  const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
+  const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['artifacts', search, typeFilter],
@@ -22,51 +38,153 @@ export function ArtifactBrowserPage() {
       }),
   });
 
-  const handleFilterChange = useCallback((_label: string, value: string) => {
-    setTypeFilter(value);
+  const artifacts = data?.artifacts ?? [];
+
+  const detailQueries = useQueries({
+    queries: artifacts.slice(0, 30).map((artifact) => ({
+      queryKey: ['artifact-quick-meta', artifact.artifact_id],
+      queryFn: () => getArtifactDetail(artifact.artifact_id),
+      staleTime: 60_000,
+    })),
+  });
+
+  const detailMap = useMemo(() => {
+    const map = new Map<string, { lockStatus: string; hasRevision: boolean; revisionId: string }>();
+    detailQueries.forEach((query) => {
+      const artifact = query.data?.artifact;
+      if (!artifact?.metadata?.id) return;
+      map.set(artifact.metadata.id, {
+        lockStatus: artifact.lock_status ?? 'unknown',
+        hasRevision: !!artifact.revision_id,
+        revisionId: artifact.revision_id ?? '—',
+      });
+    });
+    return map;
+  }, [detailQueries]);
+
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (search) next.set('q', search);
+    if (typeFilter) next.set('type', typeFilter);
+    if (projectFilter) next.set('project', projectFilter);
+    if (runFilter) next.set('run', runFilter);
+    if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
+    if (lockFilter) next.set('lock', lockFilter);
+    if (revisionFilter) next.set('revision', revisionFilter);
+    setSearchParams(next, { replace: true });
+  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, setSearchParams]);
+
+  const projectOptions = useMemo(
+    () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
+    [artifacts],
+  );
+
+  const runOptions = useMemo(
+    () => Array.from(new Set(artifacts.map((a) => a.checkpoint_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
+    [artifacts],
+  );
+
+  const filteredArtifacts = useMemo(() => {
+    const result = artifacts.filter((artifact) => {
+      if (projectFilter && artifact.project_id !== projectFilter) return false;
+      if (runFilter && artifact.checkpoint_id !== runFilter) return false;
+
+      const details = detailMap.get(artifact.artifact_id);
+      if (lockFilter === 'locked' && details?.lockStatus !== 'locked') return false;
+      if (lockFilter === 'unlocked' && details?.lockStatus === 'locked') return false;
+      if (revisionFilter === 'has-revision' && !details?.hasRevision) return false;
+      if (revisionFilter === 'missing-revision' && details?.hasRevision) return false;
+      return true;
+    });
+
+    result.sort((a, b) => {
+      if (sortBy === 'id-desc') return b.artifact_id.localeCompare(a.artifact_id);
+      if (sortBy === 'type') return a.type.localeCompare(b.type);
+      if (sortBy === 'project') return (a.project_id ?? '').localeCompare(b.project_id ?? '');
+      return a.artifact_id.localeCompare(b.artifact_id);
+    });
+
+    return result;
+  }, [artifacts, projectFilter, runFilter, detailMap, lockFilter, revisionFilter, sortBy]);
+
+  const handleFilterChange = useCallback((label: string, value: string) => {
+    if (label === 'Type') setTypeFilter(value);
+    if (label === 'Project') setProjectFilter(value);
+    if (label === 'Run') setRunFilter(value);
+    if (label === 'Lock') setLockFilter(value);
+    if (label === 'Revision') setRevisionFilter(value);
   }, []);
 
   const handleClear = useCallback(() => {
     setSearch('');
     setTypeFilter('');
+    setProjectFilter('');
+    setRunFilter('');
+    setLockFilter('');
+    setRevisionFilter('');
+    setSortBy('id-asc');
   }, []);
-
-  const artifacts = data?.artifacts ?? [];
 
   const columns = [
     {
       key: 'artifact_id',
       label: 'Artifact ID',
-      render: (row: ArtifactSummary) => (
-        <span className="text-mono text-sm truncate">{row.artifact_id}</span>
-      ),
+      render: (row: ArtifactSummary) => <span className="text-mono text-sm truncate">{row.artifact_id}</span>,
     },
     {
       key: 'type',
       label: 'Type',
-      render: (row: ArtifactSummary) => (
-        <span className="badge badge-neutral">{row.type}</span>
-      ),
-    },
-    {
-      key: 'producer_step',
-      label: 'Producer',
-      render: (row: ArtifactSummary) => (
-        <span className="text-sm">{row.producer_step || '—'}</span>
-      ),
+      render: (row: ArtifactSummary) => <span className="badge badge-neutral">{row.type}</span>,
     },
     {
       key: 'project_id',
       label: 'Project',
-      render: (row: ArtifactSummary) => (
-        <span className="text-sm">{row.project_id || '—'}</span>
-      ),
+      render: (row: ArtifactSummary) => <span className="text-sm">{row.project_id || '—'}</span>,
+    },
+    {
+      key: 'checkpoint_id',
+      label: 'Run',
+      render: (row: ArtifactSummary) => <span className="text-sm text-mono">{row.checkpoint_id || '—'}</span>,
+    },
+    {
+      key: 'revision',
+      label: 'Revision',
+      render: (row: ArtifactSummary) => {
+        const meta = detailMap.get(row.artifact_id);
+        return <span className="text-sm text-mono">{meta?.revisionId ?? 'Loading…'}</span>;
+      },
+    },
+    {
+      key: 'lock',
+      label: 'Lock',
+      render: (row: ArtifactSummary) => {
+        const lockStatus = detailMap.get(row.artifact_id)?.lockStatus;
+        if (!lockStatus) return <span className="badge badge-neutral">…</span>;
+        return <span className={`badge ${lockStatus === 'locked' ? 'badge-warning' : 'badge-success'}`}>{lockStatus}</span>;
+      },
     },
     {
       key: '_actions',
       label: 'Actions',
       render: (row: ArtifactSummary) => (
         <div className="flex gap-2">
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              openInspector('Artifact Quick View', {
+                artifact_id: row.artifact_id,
+                type: row.type,
+                project_id: row.project_id,
+                checkpoint_id: row.checkpoint_id,
+                producer_step: row.producer_step,
+                lock_status: detailMap.get(row.artifact_id)?.lockStatus ?? 'loading',
+                revision_id: detailMap.get(row.artifact_id)?.revisionId ?? 'loading',
+              });
+            }}
+          >
+            👁 Quick Open
+          </button>
           <button
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
@@ -98,7 +216,14 @@ export function ArtifactBrowserPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Artifacts</h1>
-          <p className="page-subtitle">{artifacts.length} artifact{artifacts.length !== 1 ? 's' : ''}</p>
+          <p className="page-subtitle">{filteredArtifacts.length} visible / {artifacts.length} total</p>
+        </div>
+        <div>
+          <select className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -117,6 +242,24 @@ export function ArtifactBrowserPage() {
                 { label: 'Plot Outline', value: 'plot_outline' },
               ],
             },
+            { label: 'Project', value: projectFilter, options: projectOptions },
+            { label: 'Run', value: runFilter, options: runOptions },
+            {
+              label: 'Lock',
+              value: lockFilter,
+              options: [
+                { label: 'Locked', value: 'locked' },
+                { label: 'Unlocked', value: 'unlocked' },
+              ],
+            },
+            {
+              label: 'Revision',
+              value: revisionFilter,
+              options: [
+                { label: 'Has Revision', value: 'has-revision' },
+                { label: 'No Revision', value: 'missing-revision' },
+              ],
+            },
           ]}
           searchValue={search}
           onSearchChange={setSearch}
@@ -126,14 +269,19 @@ export function ArtifactBrowserPage() {
       </div>
 
       <div className="card">
-        <DataTable<ArtifactSummary>
-          columns={columns}
-          data={artifacts}
-          onRowClick={(row) =>
-            navigate(`/artifacts/${encodeURIComponent(row.artifact_id)}`)
-          }
-          emptyMessage="No artifacts found"
-        />
+        {filteredArtifacts.length === 0 ? (
+          <EmptyState
+            message="No artifacts match the active filters."
+            action={{ label: 'Clear Filters', onClick: handleClear }}
+          />
+        ) : (
+          <DataTable<ArtifactSummary>
+            columns={columns}
+            data={filteredArtifacts}
+            onRowClick={(row) => navigate(`/artifacts/${encodeURIComponent(row.artifact_id)}`)}
+            emptyMessage="No artifacts found"
+          />
+        )}
       </div>
     </div>
   );

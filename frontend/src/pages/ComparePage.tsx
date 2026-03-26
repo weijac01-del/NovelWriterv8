@@ -1,20 +1,24 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { getArtifactDetail, getArtifactDiff } from '../api/client';
+import { getArtifactDetail, getArtifactDiff, getArtifactHistory } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { MetadataRow } from '../components/shared/MetadataRow';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 
 export function ComparePage() {
-  const { artifactId, otherRevision } = useParams<{
-    artifactId: string;
-    otherRevision: string;
-  }>();
+  const { artifactId, otherRevision } = useParams<{ artifactId: string; otherRevision: string }>();
+  const navigate = useNavigate();
 
   const artifactQuery = useQuery({
     queryKey: ['artifact', artifactId],
     queryFn: () => getArtifactDetail(artifactId!),
+    enabled: !!artifactId,
+  });
+
+  const historyQuery = useQuery({
+    queryKey: ['artifact-history', artifactId],
+    queryFn: () => getArtifactHistory(artifactId!),
     enabled: !!artifactId,
   });
 
@@ -24,31 +28,36 @@ export function ComparePage() {
     enabled: !!artifactId && !!otherRevision,
   });
 
-  if (artifactQuery.isLoading || diffQuery.isLoading) {
-    return <LoadingSpinner message="Loading comparison…" />;
-  }
+  if (artifactQuery.isLoading || diffQuery.isLoading) return <LoadingSpinner message="Loading comparison…" />;
 
   if (artifactQuery.isError || diffQuery.isError) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
         <p className="error-state-message">Failed to load comparison data.</p>
-        <button className="btn btn-secondary" onClick={() => {
-          artifactQuery.refetch();
-          diffQuery.refetch();
-        }}>
-          Retry
-        </button>
+        <button className="btn btn-secondary" onClick={() => { artifactQuery.refetch(); diffQuery.refetch(); }}>Retry</button>
       </div>
     );
   }
 
   const artifact = artifactQuery.data?.artifact;
   const diff = diffQuery.data?.diff ?? '';
+  const revisions = historyQuery.data?.revisions ?? artifact?.revision_history ?? [];
+
+  const comparableMetadata: Array<[string, string]> = !artifact
+    ? []
+    : [
+      ['Artifact ID', artifactId ?? '—'],
+      ['Type', artifact.metadata.type ?? '—'],
+      ['Status', artifact.metadata.status ?? '—'],
+      ['Current Revision', artifact.revision_id ?? '—'],
+      ['Compared Revision', otherRevision ?? '—'],
+      ['Lock State', artifact.lock_status ?? '—'],
+      ['Updated', (artifact.updated_at ?? artifact.metadata.updated ?? '—') as string],
+    ];
 
   return (
     <div>
-      {/* Breadcrumb */}
       <div className="breadcrumb">
         <Link to="/artifacts">Artifacts</Link>
         <span className="breadcrumb-separator">/</span>
@@ -60,33 +69,29 @@ export function ComparePage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Compare Revisions</h1>
-          <p className="page-subtitle">
-            {artifact?.revision_id ?? 'current'} ↔ {otherRevision}
-          </p>
+          <p className="page-subtitle">{artifact?.revision_id ?? 'current'} ↔ {otherRevision}</p>
         </div>
         <div className="page-actions">
-          <Link
-            to={`/artifacts/${encodeURIComponent(artifactId!)}`}
-            className="btn btn-secondary"
+          <select
+            className="select"
+            value={otherRevision}
+            onChange={(e) => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(e.target.value)}`)}
           >
-            ← Back to Artifact
-          </Link>
+            {(revisions.length > 0 ? revisions : [otherRevision ?? '']).map((rev) => (
+              <option key={rev} value={rev}>{rev}</option>
+            ))}
+          </select>
+          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-secondary">← Back to Artifact</Link>
         </div>
       </div>
 
-      {/* Metadata comparison */}
       <div className="mb-6">
-        <Card title="Metadata">
-          <MetadataRow label="Artifact ID" value={artifactId ?? '—'} />
-          <MetadataRow label="Type" value={artifact?.metadata.type ?? '—'} />
-          <MetadataRow label="Current Revision" value={artifact?.revision_id ?? '—'} />
-          <MetadataRow label="Comparing To" value={otherRevision ?? '—'} />
-          <MetadataRow label="Status" value={artifact?.metadata.status ?? '—'} />
+        <Card title="Metadata Comparison">
+          {comparableMetadata.map(([label, value]) => <MetadataRow key={label} label={label} value={value} />)}
         </Card>
       </div>
 
-      {/* Diff */}
-      <Card title="Payload Diff">
+      <Card title="Raw Diff">
         <DiffPanel diff={diff} />
       </Card>
     </div>

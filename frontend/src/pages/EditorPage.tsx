@@ -14,6 +14,7 @@ import { SaveStateIndicator } from '../components/shared/SaveStateIndicator';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { DiffPanel } from '../components/shared/DiffPanel';
 
 interface EditorSectionProps {
   title: string;
@@ -85,12 +86,28 @@ function setNestedValue(obj: Record<string, unknown>, path: string, value: unkno
   return clone;
 }
 
+function createLocalDiff(original: string, edited: string): string {
+  const oldLines = original.split('\n');
+  const newLines = edited.split('\n');
+  const max = Math.max(oldLines.length, newLines.length);
+  const out: string[] = [];
+  for (let i = 0; i < max; i++) {
+    const oldLine = oldLines[i];
+    const newLine = newLines[i];
+    if (oldLine === newLine) continue;
+    if (oldLine !== undefined) out.push(`- ${oldLine}`);
+    if (newLine !== undefined) out.push(`+ ${newLine}`);
+  }
+  return out.join('\n');
+}
+
 export function EditorPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
   const navigate = useNavigate();
   const addToast = useAppStore((s) => s.addToast);
 
   const artifact = useEditorStore((s) => s.artifact);
+  const originalPayload = useEditorStore((s) => s.originalPayload);
   const mode = useEditorStore((s) => s.mode);
   const setMode = useEditorStore((s) => s.setMode);
   const editedPayload = useEditorStore((s) => s.editedPayload);
@@ -132,6 +149,16 @@ export function EditorPage() {
       loadArtifact(artifactData.data.artifact);
     }
   }, [artifactData.data, loadArtifact]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (!isDirty) return;
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
 
   const validateMutation = useMutation({
     mutationFn: () => {
@@ -381,6 +408,12 @@ export function EditorPage() {
         spellCheck={false}
       />
       {jsonError && <p className="form-error mt-2">{jsonError}</p>}
+      {isDirty && (
+        <div className="mt-4">
+          <h4 className="mb-2">Unsaved vs Saved</h4>
+          <DiffPanel diff={createLocalDiff(originalPayload, editedPayload)} />
+        </div>
+      )}
     </div>
   );
 
