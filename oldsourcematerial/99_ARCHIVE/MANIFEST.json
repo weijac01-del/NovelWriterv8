@@ -1,0 +1,13 @@
+{
+  "id": "MANIFEST-99_ARCHIVE",
+  "type": "manifest",
+  "status": "active",
+  "version": "v1.0",
+  "created": "2025-01-28",
+  "updated": "2025-01-28",
+  "summary": "Manifest for 99_ARCHIVE.",
+  "entries": [
+    {"path": "README.md", "type": "doc", "id": "DOC-99_ARCHIVE-README"},
+    {"path": "INDEX.md", "type": "doc", "id": "DOC-99_ARCHIVE-INDEX"}
+  ]
+}
