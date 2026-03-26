@@ -10,6 +10,7 @@ import { EditorPage } from './pages/EditorPage';
 import { ComparePage } from './pages/ComparePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { GoldenPathPage } from './pages/GoldenPathPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
         </Routes>

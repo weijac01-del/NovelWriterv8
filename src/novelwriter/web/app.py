@@ -52,6 +52,8 @@ class GoldenPathRequest(BaseModel):
     enable_revision: bool = False
     max_revision_cycles: int = Field(default=3, ge=1, le=10)
     use_ai_spec_builder: bool = False
+    enable_enhanced_qa: bool = False
+    narrative_pass_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
 
 
 class EvalRequest(BaseModel):
@@ -995,6 +997,8 @@ def create_app() -> FastAPI:
             use_ai_spec_builder=request.use_ai_spec_builder,
             enable_revision=request.enable_revision,
             max_revision_cycles=request.max_revision_cycles,
+            enable_enhanced_qa=request.enable_enhanced_qa,
+            narrative_pass_threshold=request.narrative_pass_threshold,
         )
 
         output_dir = CHECKPOINT_DIR / f"golden-path-{_new_id('GP')}"
@@ -1138,6 +1142,39 @@ def create_app() -> FastAPI:
 
         return {"results": results[:100]}
 
+    # -- Pipeline Analytics --------------------------------------------------
+
+    @app.get("/api/analytics/pipeline")
+    def get_pipeline_analytics() -> dict:
+        """Return aggregate pipeline analytics across all recorded runs."""
+        from novelwriter.pipeline_analytics import PipelineAnalytics
+
+        analytics = PipelineAnalytics(data_dir=CHECKPOINT_DIR)
+        summary = analytics.get_summary()
+        return summary.model_dump(mode="json")
+
+    @app.get("/api/analytics/runs")
+    def get_analytics_runs() -> dict:
+        """Return all recorded run metrics."""
+        from novelwriter.pipeline_analytics import PipelineAnalytics
+
+        analytics = PipelineAnalytics(data_dir=CHECKPOINT_DIR)
+        runs = analytics.get_runs()
+        return {"runs": [r.model_dump(mode="json") for r in runs]}
+
+    @app.get("/api/analytics/qa-trends")
+    def get_qa_trends() -> dict:
+        """Return QA trend data for charting."""
+        from novelwriter.pipeline_analytics import PipelineAnalytics
+
+        analytics = PipelineAnalytics(data_dir=CHECKPOINT_DIR)
+        summary = analytics.get_summary()
+        return {
+            "trends": [t.model_dump(mode="json") for t in summary.qa_trends],
+            "overall_pass_rate": summary.qa_pass_rate,
+            "revision_rate": summary.revision_rate,
+        }
+
     @app.get("/api/export-center")
     def export_center() -> dict:
         paths = [
@@ -1151,7 +1188,7 @@ def create_app() -> FastAPI:
             if not base.exists():
                 continue
             for p in sorted(base.glob("**/*")):
-                if p.is_file() and p.suffix in {".json", ".md", ".html"}:
+                if p.is_file() and p.suffix in {".json", ".md", ".html", ".epub"}:
                     files.append({
                         "name": p.name,
                         "path": str(p.relative_to(REPO_ROOT)),

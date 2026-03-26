@@ -168,3 +168,44 @@ export interface ExportFile {
   size: number;
   format: string;
 }
+
+// Pipeline Analytics types
+export interface StageAggregate {
+  stage: string;
+  total_runs: number;
+  pass_count: number;
+  fail_count: number;
+  pass_rate: number;
+  avg_duration_ms: number;
+  min_duration_ms: number;
+  max_duration_ms: number;
+  p95_duration_ms: number;
+}
+
+export interface QATrend {
+  run_id: string;
+  recorded_at: string;
+  overall_status: string;
+  checks_passed: number;
+  checks_total: number;
+  pass_rate: number;
+  narrative_score: number | null;
+  revision_applied: boolean;
+}
+
+export interface AnalyticsSummary {
+  total_runs: number;
+  successful_runs: number;
+  failed_runs: number;
+  success_rate: number;
+  avg_word_count: number;
+  avg_chapter_count: number;
+  avg_total_duration_ms: number;
+  qa_pass_rate: number;
+  revision_rate: number;
+  stage_aggregates: StageAggregate[];
+  qa_trends: QATrend[];
+  genre_distribution: Record<string, number>;
+  most_common_failure_stage: string | null;
+  last_updated: string;
+}

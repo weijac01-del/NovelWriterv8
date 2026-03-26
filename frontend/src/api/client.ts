@@ -3,11 +3,13 @@ import type {
   ArtifactListResponse,
   ArtifactSaveRequest,
   ArtifactSaveResponse,
+  AnalyticsSummary,
   DashboardResponse,
   DiffResponse,
   HealthResponse,
   HistoryResponse,
   LineageResponse,
+  QATrend,
   SearchResponse,
   ValidationResponse,
   RunDetail,
@@ -129,5 +131,14 @@ export const getExportCenter = () =>
 // Examples
 export const getExampleNovelSpec = () =>
   request<Record<string, unknown>>('/api/examples/novel-spec');
+
+// Pipeline Analytics
+export const getPipelineAnalytics = () =>
+  request<AnalyticsSummary>('/api/analytics/pipeline');
+
+export const getQATrends = () =>
+  request<{ trends: QATrend[]; overall_pass_rate: number; revision_rate: number }>(
+    '/api/analytics/qa-trends',
+  );
 
 export { ApiError };

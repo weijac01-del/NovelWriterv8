@@ -1,0 +1,209 @@
+import { useQuery } from '@tanstack/react-query';
+import { getPipelineAnalytics, getQATrends } from '../api/client';
+import { Card } from '../components/shared/Card';
+import { Badge } from '../components/shared/Badge';
+import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+
+function formatDuration(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)}ms`;
+  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
+  return `${(ms / 60_000).toFixed(1)}m`;
+}
+
+function formatPercent(rate: number): string {
+  return `${(rate * 100).toFixed(1)}%`;
+}
+
+function passRateVariant(rate: number) {
+  if (rate >= 0.9) return 'success' as const;
+  if (rate >= 0.7) return 'warning' as const;
+  return 'error' as const;
+}
+
+export function AnalyticsPage() {
+  const analyticsQuery = useQuery({
+    queryKey: ['pipeline-analytics'],
+    queryFn: getPipelineAnalytics,
+  });
+
+  const trendsQuery = useQuery({
+    queryKey: ['qa-trends'],
+    queryFn: getQATrends,
+  });
+
+  if (analyticsQuery.isLoading) {
+    return <LoadingSpinner message="Loading analytics…" />;
+  }
+
+  if (analyticsQuery.isError) {
+    return (
+      <div className="error-state">
+        <div className="error-state-icon">⚠️</div>
+        <p className="error-state-message">Failed to load analytics data.</p>
+        <button className="btn btn-secondary" onClick={() => analyticsQuery.refetch()}>
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  const data = analyticsQuery.data;
+  const trends = trendsQuery.data;
+
+  if (!data || data.total_runs === 0) {
+    return (
+      <div className="analytics-page">
+        <div className="page-header">
+          <h1 className="page-title">📈 Pipeline Analytics</h1>
+          <p className="page-subtitle">Performance metrics and QA trends across pipeline runs</p>
+        </div>
+        <Card title="No Data Yet">
+          <p className="analytics-empty">
+            Run the Golden Path pipeline to start collecting analytics data.
+            Metrics are recorded automatically for every run.
+          </p>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="analytics-page">
+      <div className="page-header">
+        <h1 className="page-title">📈 Pipeline Analytics</h1>
+        <p className="page-subtitle">
+          {data.total_runs} run{data.total_runs !== 1 ? 's' : ''} recorded
+          {data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}
+        </p>
+      </div>
+
+      {/* Summary Cards */}
+      <div className="analytics-summary-grid">
+        <div className="stat-card">
+          <div className="stat-card-label">Total Runs</div>
+          <div className="stat-card-value">{data.total_runs}</div>
+          <div className="stat-card-meta">
+            {data.successful_runs} passed • {data.failed_runs} failed
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-label">Success Rate</div>
+          <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
+          <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-label">QA Pass Rate</div>
+          <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
+          <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-label">Avg Word Count</div>
+          <div className="stat-card-value">{Math.round(data.avg_word_count).toLocaleString()}</div>
+          <div className="stat-card-meta">
+            Avg {Math.round(data.avg_chapter_count)} chapters
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-label">Revision Rate</div>
+          <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
+          <div className="stat-card-meta">Runs requiring revision</div>
+        </div>
+        {data.most_common_failure_stage ? (
+          <div className="stat-card">
+            <div className="stat-card-label">Top Failure Stage</div>
+            <div className="stat-card-value analytics-failure-stage">
+              {data.most_common_failure_stage}
+            </div>
+            <Badge label="Attention" variant="warning" />
+          </div>
+        ) : null}
+      </div>
+
+      {/* Stage Performance Table */}
+      {data.stage_aggregates.length > 0 && (
+        <Card title="Stage Performance" subtitle="Per-stage pass rates and timing">
+          <div className="analytics-table-wrapper">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Runs</th>
+                  <th>Pass Rate</th>
+                  <th>Avg Duration</th>
+                  <th>P95 Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.stage_aggregates.map((stage) => (
+                  <tr key={stage.stage}>
+                    <td className="analytics-stage-name">{stage.stage.replace(/_/g, ' ')}</td>
+                    <td>{stage.total_runs}</td>
+                    <td>{formatPercent(stage.pass_rate)}</td>
+                    <td>{formatDuration(stage.avg_duration_ms)}</td>
+                    <td>{formatDuration(stage.p95_duration_ms)}</td>
+                    <td>
+                      <Badge
+                        label={stage.pass_rate >= 0.9 ? 'Healthy' : stage.pass_rate >= 0.7 ? 'Warning' : 'Critical'}
+                        variant={passRateVariant(stage.pass_rate)}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* QA Trends */}
+      {trends && trends.trends.length > 0 && (
+        <Card
+          title="QA Trends"
+          subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Revision rate: ${formatPercent(trends.revision_rate)}`}
+        >
+          <div className="analytics-trends">
+            {trends.trends.map((trend, idx) => (
+              <div key={`${trend.run_id}-${idx}`} className="analytics-trend-item">
+                <div className="analytics-trend-header">
+                  <span className="analytics-trend-run">{trend.run_id}</span>
+                  <Badge
+                    label={trend.overall_status.toUpperCase()}
+                    variant={trend.overall_status === 'pass' ? 'success' : 'error'}
+                  />
+                </div>
+                <div className="analytics-trend-bar-container">
+                  <div
+                    className={`analytics-trend-bar ${trend.overall_status === 'pass' ? 'analytics-trend-bar--pass' : 'analytics-trend-bar--fail'}`}
+                    style={{ width: `${trend.pass_rate * 100}%` }}
+                  />
+                </div>
+                <div className="analytics-trend-meta">
+                  {trend.checks_passed}/{trend.checks_total} checks
+                  {trend.narrative_score != null ? ` • Narrative: ${(trend.narrative_score * 100).toFixed(0)}%` : ''}
+                  {trend.revision_applied ? ' • 🔄 Revised' : ''}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* Genre Distribution */}
+      {Object.keys(data.genre_distribution).length > 0 && (
+        <Card title="Genre Distribution">
+          <div className="analytics-genre-grid">
+            {Object.entries(data.genre_distribution)
+              .sort(([, a], [, b]) => b - a)
+              .map(([genre, count]) => (
+                <div key={genre} className="analytics-genre-item">
+                  <span className="analytics-genre-name">{genre}</span>
+                  <span className="analytics-genre-count">{count}</span>
+                </div>
+              ))}
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
