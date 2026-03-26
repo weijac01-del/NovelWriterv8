@@ -1,0 +1,516 @@
+{
+  "canonical_output_layer_root": "outputs/production_ready",
+  "canonical_outputs": [
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/lexicon_band_candidate.jsonl.gz",
+      "record_count": 40,
+      "record_types": [
+        "lexicon_band_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "semantic_backbone"
+      ],
+      "source_path": "outputs/evidence_candidates/lexicon_band_candidate.jsonl.gz",
+      "target_pack_families": [
+        "diction_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/term_cluster_candidate.jsonl.gz",
+      "record_count": 40,
+      "record_types": [
+        "term_cluster_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "semantic_backbone"
+      ],
+      "source_path": "outputs/evidence_candidates/term_cluster_candidate.jsonl.gz",
+      "target_pack_families": [
+        "diction_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/support_term_candidate.jsonl.gz",
+      "record_count": 11,
+      "record_types": [
+        "support_term_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "diction_support"
+      ],
+      "source_path": "outputs/evidence_candidates/support_term_candidate.jsonl.gz",
+      "target_pack_families": [
+        "diction_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/taboo_or_confusable_term_candidate.jsonl.gz",
+      "record_count": 27,
+      "record_types": [
+        "taboo_or_confusable_term_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "diction_support"
+      ],
+      "source_path": "outputs/evidence_candidates/taboo_or_confusable_term_candidate.jsonl.gz",
+      "target_pack_families": [
+        "diction_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/semantic_relation_candidate.jsonl.gz",
+      "record_count": 37,
+      "record_types": [
+        "semantic_relation_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "semantic_backbone"
+      ],
+      "source_path": "outputs/evidence_candidates/semantic_relation_candidate.jsonl.gz",
+      "target_pack_families": [
+        "scene_lexicon_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/narrative_graph_candidate.jsonl.gz",
+      "record_count": 12,
+      "record_types": [
+        "narrative_graph_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "narrative_graph"
+      ],
+      "source_path": "outputs/evidence_candidates/narrative_graph_candidate.jsonl.gz",
+      "target_pack_families": [
+        "narrative_graph"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "direct_structured_ingestion"
+      ],
+      "classification": "canonical",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/production_ready/evidence_candidates/qa_check_candidate.jsonl.gz",
+      "record_count": 2,
+      "record_types": [
+        "qa_check_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "narrative_graph",
+        "semantic_backbone"
+      ],
+      "source_path": "outputs/evidence_candidates/qa_check_candidate.jsonl.gz",
+      "target_pack_families": [
+        "qa_gate"
+      ]
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "bundle_id": "diction_pack_enrichment_bundle",
+      "bundle_kind": "enrichment_bundle",
+      "classification": "canonical",
+      "evidence_tables": [
+        "lexicon_band_candidate",
+        "term_cluster_candidate",
+        "support_term_candidate",
+        "taboo_or_confusable_term_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/production_ready/synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "requires_human_review": false,
+      "source_modes": [
+        "diction_support",
+        "semantic_backbone"
+      ],
+      "source_path": "outputs/synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "target_pack_family": "diction_pack",
+      "text_handling_policy": "direct_structured_summary_only"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "bundle_id": "narrative_graph_precursor_bundle",
+      "bundle_kind": "precursor_bundle",
+      "classification": "canonical",
+      "evidence_tables": [
+        "narrative_graph_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/production_ready/synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "requires_human_review": false,
+      "source_modes": [
+        "narrative_graph"
+      ],
+      "source_path": "outputs/synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "target_pack_family": "narrative_graph",
+      "text_handling_policy": "graph_structure_direct_text_abstracted"
+    }
+  ],
+  "downstream_pack_map": {
+    "diction_pack": {
+      "canonical_outputs": [
+        "outputs/production_ready/evidence_candidates/lexicon_band_candidate.jsonl.gz",
+        "outputs/production_ready/evidence_candidates/term_cluster_candidate.jsonl.gz",
+        "outputs/production_ready/evidence_candidates/support_term_candidate.jsonl.gz",
+        "outputs/production_ready/evidence_candidates/taboo_or_confusable_term_candidate.jsonl.gz",
+        "outputs/production_ready/synthesis_bundles/diction_pack_enrichment_bundle.json"
+      ],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz"
+      ],
+      "notes": "Use canonical outputs directly for downstream pack-building."
+    },
+    "narrative_graph": {
+      "canonical_outputs": [
+        "outputs/production_ready/evidence_candidates/narrative_graph_candidate.jsonl.gz",
+        "outputs/production_ready/synthesis_bundles/narrative_graph_precursor_bundle.json"
+      ],
+      "gated_outputs": [],
+      "notes": "Use canonical outputs directly for downstream pack-building."
+    },
+    "omnibus_scene_database": {
+      "canonical_outputs": [],
+      "gated_outputs": [
+        "outputs/gated/synthesis_bundles/omnibus_scene_database_precursor_bundle.json"
+      ],
+      "notes": "No canonical production-ready outputs yet; use gated assets only after review."
+    },
+    "persona_system": {
+      "canonical_outputs": [],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/persona_system_candidate.jsonl.gz",
+        "outputs/gated/synthesis_bundles/persona_system_precursor_bundle.json"
+      ],
+      "notes": "No canonical production-ready outputs yet; use gated assets only after review."
+    },
+    "phrase_pattern_pack": {
+      "canonical_outputs": [],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/phrase_pattern_candidate.jsonl.gz",
+        "outputs/gated/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json"
+      ],
+      "notes": "No canonical production-ready outputs yet; use gated assets only after review."
+    },
+    "qa_gate": {
+      "canonical_outputs": [
+        "outputs/production_ready/evidence_candidates/qa_check_candidate.jsonl.gz"
+      ],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/qa_check_candidate.jsonl.gz"
+      ],
+      "notes": "Use canonical outputs directly for downstream pack-building."
+    },
+    "scene_lexicon_pack": {
+      "canonical_outputs": [
+        "outputs/production_ready/evidence_candidates/semantic_relation_candidate.jsonl.gz"
+      ],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/scene_database_candidate.jsonl.gz",
+        "outputs/gated/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json"
+      ],
+      "notes": "Use canonical outputs directly for downstream pack-building."
+    },
+    "voice_pack": {
+      "canonical_outputs": [],
+      "gated_outputs": [
+        "outputs/gated/evidence_candidates/voice_pattern_candidate.jsonl.gz",
+        "outputs/gated/synthesis_bundles/voice_pack_precursor_bundle.json"
+      ],
+      "notes": "No canonical production-ready outputs yet; use gated assets only after review."
+    }
+  },
+  "gated_output_layer_root": "outputs/gated",
+  "gated_outputs": [
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz",
+      "record_count": 5,
+      "record_types": [
+        "diction_pack_enrichment_candidate"
+      ],
+      "requires_human_review": true,
+      "source_modes": [
+        "diction_support"
+      ],
+      "source_path": "outputs/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz",
+      "target_pack_families": [
+        "diction_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/voice_pattern_candidate.jsonl.gz",
+      "record_count": 7,
+      "record_types": [
+        "voice_pattern_candidate"
+      ],
+      "requires_human_review": true,
+      "source_modes": [
+        "voice_support"
+      ],
+      "source_path": "outputs/evidence_candidates/voice_pattern_candidate.jsonl.gz",
+      "target_pack_families": [
+        "voice_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/phrase_pattern_candidate.jsonl.gz",
+      "record_count": 5,
+      "record_types": [
+        "phrase_pattern_candidate"
+      ],
+      "requires_human_review": false,
+      "source_modes": [
+        "phrase_pattern_support"
+      ],
+      "source_path": "outputs/evidence_candidates/phrase_pattern_candidate.jsonl.gz",
+      "target_pack_families": [
+        "phrase_pattern_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/persona_system_candidate.jsonl.gz",
+      "record_count": 7,
+      "record_types": [
+        "persona_system_candidate"
+      ],
+      "requires_human_review": true,
+      "source_modes": [
+        "persona_system"
+      ],
+      "source_path": "outputs/evidence_candidates/persona_system_candidate.jsonl.gz",
+      "target_pack_families": [
+        "persona_system"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/scene_database_candidate.jsonl.gz",
+      "record_count": 6,
+      "record_types": [
+        "scene_database_candidate"
+      ],
+      "requires_human_review": true,
+      "source_modes": [
+        "scene_database"
+      ],
+      "source_path": "outputs/evidence_candidates/scene_database_candidate.jsonl.gz",
+      "target_pack_families": [
+        "scene_lexicon_pack"
+      ]
+    },
+    {
+      "allowed_downstream_uses": [
+        "abstraction_only"
+      ],
+      "classification": "gated",
+      "output_kind": "evidence_candidate",
+      "path": "outputs/gated/evidence_candidates/qa_check_candidate.jsonl.gz",
+      "record_count": 2,
+      "record_types": [
+        "qa_check_candidate"
+      ],
+      "requires_human_review": true,
+      "source_modes": [
+        "persona_system",
+        "scene_database"
+      ],
+      "source_path": "outputs/evidence_candidates/qa_check_candidate.jsonl.gz",
+      "target_pack_families": [
+        "qa_gate"
+      ]
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "bundle_id": "scene_lexicon_pack_enrichment_bundle",
+      "bundle_kind": "enrichment_bundle",
+      "classification": "gated",
+      "evidence_tables": [
+        "semantic_relation_candidate",
+        "scene_database_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/gated/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+      "requires_human_review": true,
+      "source_modes": [
+        "narrative_graph",
+        "scene_database"
+      ],
+      "source_path": "outputs/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+      "target_pack_family": "scene_lexicon_pack",
+      "text_handling_policy": "abstraction_only_summary_no_expressive_text"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "bundle_id": "voice_pack_precursor_bundle",
+      "bundle_kind": "precursor_bundle",
+      "classification": "gated",
+      "evidence_tables": [
+        "voice_pattern_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/gated/synthesis_bundles/voice_pack_precursor_bundle.json",
+      "requires_human_review": true,
+      "source_modes": [
+        "persona_system"
+      ],
+      "source_path": "outputs/synthesis_bundles/voice_pack_precursor_bundle.json",
+      "target_pack_family": "voice_pack",
+      "text_handling_policy": "abstraction_only_summary_no_direct_dialogue"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "bundle_id": "phrase_pattern_pack_precursor_bundle",
+      "bundle_kind": "precursor_bundle",
+      "classification": "gated",
+      "evidence_tables": [
+        "phrase_pattern_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/gated/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json",
+      "requires_human_review": false,
+      "source_modes": [
+        "narrative_graph",
+        "phrase_pattern_support",
+        "scene_database"
+      ],
+      "source_path": "outputs/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json",
+      "target_pack_family": "phrase_pattern_pack",
+      "text_handling_policy": "abstraction_only_pattern_shapes"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "bundle_id": "persona_system_precursor_bundle",
+      "bundle_kind": "precursor_bundle",
+      "classification": "gated",
+      "evidence_tables": [
+        "persona_system_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/gated/synthesis_bundles/persona_system_precursor_bundle.json",
+      "requires_human_review": true,
+      "source_modes": [
+        "persona_system"
+      ],
+      "source_path": "outputs/synthesis_bundles/persona_system_precursor_bundle.json",
+      "target_pack_family": "persona_system",
+      "text_handling_policy": "abstraction_only_profile_summary"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "bundle_id": "omnibus_scene_database_precursor_bundle",
+      "bundle_kind": "precursor_bundle",
+      "classification": "gated",
+      "evidence_tables": [
+        "scene_database_candidate",
+        "narrative_graph_candidate"
+      ],
+      "output_kind": "synthesis_bundle",
+      "path": "outputs/gated/synthesis_bundles/omnibus_scene_database_precursor_bundle.json",
+      "requires_human_review": true,
+      "source_modes": [
+        "narrative_graph",
+        "scene_database"
+      ],
+      "source_path": "outputs/synthesis_bundles/omnibus_scene_database_precursor_bundle.json",
+      "target_pack_family": "omnibus_scene_database",
+      "text_handling_policy": "abstraction_only_scene_and_graph_summary"
+    }
+  ],
+  "intentionally_excluded_from_direct_downstream": [
+    {
+      "path": "raw_inputs",
+      "reason": "Copied source materials are preserved for reproducibility and provenance, not for pack-building consumption."
+    },
+    {
+      "path": "outputs/raw_normalized",
+      "reason": "Raw normalized tables remain source-facing support data; downstream pack-building should use the canonical production or gated layers instead."
+    },
+    {
+      "path": "outputs/evidence_candidates",
+      "reason": "The working evidence layer is retained for traceability, but the partitioned production/gated copies are the source of truth for downstream use."
+    },
+    {
+      "path": "outputs/synthesis_bundles",
+      "reason": "The working bundle layer is retained for traceability, but the partitioned production/gated copies are the source of truth for downstream use."
+    }
+  ],
+  "manifest_id": "agent_3_semantic_diction_supplemental_batch_production_layer",
+  "manifest_version": "v1.0",
+  "supporting_source_layers": [
+    {
+      "downstream_policy": "supporting_reference_only",
+      "path": "outputs/raw_normalized",
+      "role": "source_facing_normalized_tables"
+    },
+    {
+      "downstream_policy": "superseded_by_partitioned_production_and_gated_outputs",
+      "path": "outputs/evidence_candidates",
+      "role": "working_evidence_layer"
+    },
+    {
+      "downstream_policy": "superseded_by_partitioned_production_and_gated_outputs",
+      "path": "outputs/synthesis_bundles",
+      "role": "working_bundle_layer"
+    }
+  ]
+}

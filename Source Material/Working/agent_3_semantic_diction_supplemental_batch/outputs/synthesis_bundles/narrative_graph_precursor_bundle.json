@@ -1,7 +1,12 @@
 {
   "allowed_downstream_use": "direct_structured_ingestion",
   "bundle_id": "narrative_graph_precursor_bundle",
+  "bundle_kind": "precursor_bundle",
   "bundle_version": "v1.0",
+  "downstream_use_notes": "Use graph topology and anonymized interaction motifs directly; keep any text-bearing evidence abstracted.",
+  "evidence_tables": [
+    "narrative_graph_candidate"
+  ],
   "interaction_motifs": [
     {
       "count": 56321,
@@ -44,8 +49,14 @@
       "motif": "Person3->Person2"
     }
   ],
+  "production_status": "canonical",
   "requires_human_review": false,
   "risk_flags": [
     "Only graph structure is pack-ready; any text-bearing evidence remains abstracted."
-  ]
+  ],
+  "source_modes": [
+    "narrative_graph"
+  ],
+  "target_pack_family": "narrative_graph",
+  "text_handling_policy": "graph_structure_direct_text_abstracted"
 }

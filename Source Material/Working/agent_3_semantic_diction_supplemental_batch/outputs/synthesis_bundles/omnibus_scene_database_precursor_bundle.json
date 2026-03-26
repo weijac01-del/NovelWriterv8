@@ -1,7 +1,13 @@
 {
   "allowed_downstream_use": "abstraction_only",
   "bundle_id": "omnibus_scene_database_precursor_bundle",
+  "bundle_kind": "precursor_bundle",
   "bundle_version": "v1.0",
+  "downstream_use_notes": "Keep this omnibus precursor gated; downstream pack authoring should use only reviewed abstractions.",
+  "evidence_tables": [
+    "scene_database_candidate",
+    "narrative_graph_candidate"
+  ],
   "interaction_motifs": [
     {
       "count": 56321,
@@ -36,7 +42,11 @@
       "motif": "Person1->Person3"
     }
   ],
+  "production_status": "gated",
   "requires_human_review": true,
+  "risk_flags": [
+    "Scene-database abstractions remain gated because the upstream corpus is IP-bearing."
+  ],
   "scene_families": [
     {
       "scene_family": "dialogue_exchange",
@@ -58,5 +68,11 @@
       "scene_family": "consultation_scene",
       "support_count": 16
     }
-  ]
+  ],
+  "source_modes": [
+    "narrative_graph",
+    "scene_database"
+  ],
+  "target_pack_family": "omnibus_scene_database",
+  "text_handling_policy": "abstraction_only_scene_and_graph_summary"
 }

@@ -25,8 +25,17 @@ The script reads only from this batch's `raw_inputs/` folder and rewrites only t
 - normalized raw tables under `outputs/raw_normalized/`
 - evidence / candidate tables under `outputs/evidence_candidates/`
 - synthesis-ready precursor bundles under `outputs/synthesis_bundles/`
+- canonical downstream-safe copies under `outputs/production_ready/`
+- gated downstream copies under `outputs/gated/`
 - `manifests/source_registry.json`
 - `manifests/batch_manifest.json`
+- `manifests/production_manifest.json`
+
+## Canonical production output layer
+- `outputs/production_ready/` is the canonical downstream source-of-truth layer for this lane. It contains only production-ready evidence tables and bundles that are labeled `direct_structured_ingestion` and do not require human review.
+- `outputs/gated/` contains the governed supplemental outputs that remain `abstraction_only` and/or require human review before any downstream promotion.
+- `manifests/production_manifest.json` is the authoritative map for future maintainers. It explicitly separates canonical outputs, gated outputs, and intentionally excluded working layers.
+- The original `outputs/evidence_candidates/` and `outputs/synthesis_bundles/` directories remain as reproducible working layers, but they are no longer the canonical downstream consumption surface.
 
 ## Assumptions
 1. Semantic backbone and dictionary index files are treated as `direct_structured_ingestion`, but still flagged for attribution / license confirmation before wider promotion.
@@ -37,4 +46,4 @@ The script reads only from this batch's `raw_inputs/` folder and rewrites only t
 ## Remaining integration work
 - Confirm the precise license posture for the semantic and entry-index sources before promoting them into shared registries.
 - Human-review the persona, scene, and voice precursor bundles before any downstream pack authoring.
-- Decide which diction / scene / voice candidates should graduate into the shared fixed packet families after editorial review.
+- Decide which gated diction / scene / voice candidates should graduate into the shared fixed packet families after editorial review.

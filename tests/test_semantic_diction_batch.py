@@ -10,6 +10,22 @@ RAW_INPUTS = BATCH_ROOT / "raw_inputs"
 RAW_DATA = REPO_ROOT / "Source Material" / "Raw Data"
 MANIFEST_PATH = BATCH_ROOT / "manifests" / "batch_manifest.json"
 REGISTRY_PATH = BATCH_ROOT / "manifests" / "source_registry.json"
+PRODUCTION_MANIFEST_PATH = BATCH_ROOT / "manifests" / "production_manifest.json"
+
+BUNDLE_REQUIRED_FIELDS = {
+    "bundle_id",
+    "bundle_version",
+    "target_pack_family",
+    "bundle_kind",
+    "production_status",
+    "allowed_downstream_use",
+    "requires_human_review",
+    "source_modes",
+    "evidence_tables",
+    "text_handling_policy",
+    "downstream_use_notes",
+    "risk_flags",
+}
 
 RAW_REQUIRED_FIELDS = {
     "source_id",
@@ -58,6 +74,11 @@ def _load_json(path: Path):
 def _read_first_jsonl_gz(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         return json.loads(handle.readline())
+
+
+def _read_all_jsonl_gz(path: Path):
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
 
 
 def test_semantic_batch_copies_are_isolated_and_complete():
@@ -114,3 +135,77 @@ def test_semantic_batch_supplemental_outputs_stay_abstracted():
     motifs = [entry["motif"] for entry in graph_bundle["interaction_motifs"]]
     assert any(motif.startswith("Person1->") for motif in motifs)
     assert any(motif.startswith("SPEAKER_1->") for motif in motifs)
+
+
+def test_semantic_batch_production_manifest_separates_canonical_and_gated_outputs():
+    production_manifest = _load_json(PRODUCTION_MANIFEST_PATH)
+
+    assert production_manifest["canonical_output_layer_root"] == "outputs/production_ready"
+    assert production_manifest["gated_output_layer_root"] == "outputs/gated"
+    assert production_manifest["canonical_outputs"]
+    assert production_manifest["gated_outputs"]
+
+    excluded_paths = {
+        entry["path"]
+        for entry in production_manifest["intentionally_excluded_from_direct_downstream"]
+    }
+    assert {
+        "raw_inputs",
+        "outputs/raw_normalized",
+        "outputs/evidence_candidates",
+        "outputs/synthesis_bundles",
+    } <= excluded_paths
+
+    for output in production_manifest["canonical_outputs"]:
+        path = BATCH_ROOT / output["path"]
+        assert path.exists()
+        if output["output_kind"] == "evidence_candidate":
+            records = _read_all_jsonl_gz(path)
+            assert records
+            assert all(
+                record["allowed_downstream_use"] == "direct_structured_ingestion"
+                for record in records
+            )
+            assert all(record["requires_human_review"] is False for record in records)
+        else:
+            bundle = _load_json(path)
+            assert bundle["allowed_downstream_use"] == "direct_structured_ingestion"
+            assert bundle["requires_human_review"] is False
+
+    for output in production_manifest["gated_outputs"]:
+        path = BATCH_ROOT / output["path"]
+        assert path.exists()
+        if output["output_kind"] == "evidence_candidate":
+            records = _read_all_jsonl_gz(path)
+            assert records
+            assert all(
+                record["allowed_downstream_use"] != "direct_structured_ingestion"
+                or record["requires_human_review"] is True
+                for record in records
+            )
+        else:
+            bundle = _load_json(path)
+            assert (
+                bundle["allowed_downstream_use"] != "direct_structured_ingestion"
+                or bundle["requires_human_review"] is True
+            )
+
+
+def test_semantic_batch_production_bundles_carry_downstream_metadata():
+    production_manifest = _load_json(PRODUCTION_MANIFEST_PATH)
+    bundle_outputs = [
+        output
+        for output in (
+            production_manifest["canonical_outputs"]
+            + production_manifest["gated_outputs"]
+        )
+        if output["output_kind"] == "synthesis_bundle"
+    ]
+
+    assert bundle_outputs
+    for output in bundle_outputs:
+        bundle = _load_json(BATCH_ROOT / output["path"])
+        assert BUNDLE_REQUIRED_FIELDS <= set(bundle)
+        assert bundle["production_status"] == output["classification"]
+        assert bundle["source_modes"]
+        assert bundle["evidence_tables"]

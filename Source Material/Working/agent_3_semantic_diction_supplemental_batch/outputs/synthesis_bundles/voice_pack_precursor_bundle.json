@@ -1,11 +1,22 @@
 {
   "allowed_downstream_use": "abstraction_only",
   "bundle_id": "voice_pack_precursor_bundle",
+  "bundle_kind": "precursor_bundle",
   "bundle_version": "v1.0",
+  "downstream_use_notes": "Preserve only abstract cadence and idiolect traits; do not use for direct expressive generation.",
+  "evidence_tables": [
+    "voice_pattern_candidate"
+  ],
+  "production_status": "gated",
   "requires_human_review": true,
   "risk_flags": [
     "No direct dialogue reuse permitted; preserve only abstract traits and cadence signals."
   ],
+  "source_modes": [
+    "persona_system"
+  ],
+  "target_pack_family": "voice_pack",
+  "text_handling_policy": "abstraction_only_summary_no_direct_dialogue",
   "voice_labels": [
     {
       "focus_terms": [

@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -17,6 +18,12 @@ RAW_INPUTS = BATCH_ROOT / "raw_inputs"
 RAW_OUTPUTS = BATCH_ROOT / "outputs" / "raw_normalized"
 EVIDENCE_OUTPUTS = BATCH_ROOT / "outputs" / "evidence_candidates"
 BUNDLE_OUTPUTS = BATCH_ROOT / "outputs" / "synthesis_bundles"
+PRODUCTION_OUTPUTS = BATCH_ROOT / "outputs" / "production_ready"
+PRODUCTION_EVIDENCE_OUTPUTS = PRODUCTION_OUTPUTS / "evidence_candidates"
+PRODUCTION_BUNDLE_OUTPUTS = PRODUCTION_OUTPUTS / "synthesis_bundles"
+GATED_OUTPUTS = BATCH_ROOT / "outputs" / "gated"
+GATED_EVIDENCE_OUTPUTS = GATED_OUTPUTS / "evidence_candidates"
+GATED_BUNDLE_OUTPUTS = GATED_OUTPUTS / "synthesis_bundles"
 MANIFEST_OUTPUTS = BATCH_ROOT / "manifests"
 
 SEMANTIC_PREFIXES = ("noun.", "verb.", "adj.", "adv.")
@@ -311,6 +318,12 @@ def relative(path: Path) -> str:
     return path.relative_to(BATCH_ROOT).as_posix()
 
 
+def reset_directory(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(path)
+    path.mkdir(parents=True, exist_ok=True)
+
+
 def source_family(path: Path) -> str:
     name = path.name
     if name.startswith(SEMANTIC_PREFIXES):
@@ -434,6 +447,111 @@ def build_candidate_record(
     }
 
 
+def build_bundle(
+    *,
+    bundle_id: str,
+    target_pack_family: str,
+    bundle_kind: str,
+    production_status: str,
+    allowed_downstream_use: str,
+    requires_human_review: bool,
+    source_modes: list[str],
+    evidence_tables: list[str],
+    text_handling_policy: str,
+    downstream_use_notes: str,
+    risk_flags: list[str],
+    payload: dict,
+) -> dict:
+    return {
+        "bundle_id": bundle_id,
+        "bundle_version": "v1.0",
+        "target_pack_family": target_pack_family,
+        "bundle_kind": bundle_kind,
+        "production_status": production_status,
+        "allowed_downstream_use": allowed_downstream_use,
+        "requires_human_review": requires_human_review,
+        "source_modes": sorted(source_modes),
+        "evidence_tables": evidence_tables,
+        "text_handling_policy": text_handling_policy,
+        "downstream_use_notes": downstream_use_notes,
+        **payload,
+        "risk_flags": risk_flags,
+    }
+
+
+def read_jsonl_gz(path: Path) -> list[dict]:
+    records = []
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            records.append(json.loads(line))
+    return records
+
+
+def write_jsonl_gz(path: Path, records: list[dict]) -> int:
+    writer = JsonlGzWriter(path)
+    for record in records:
+        writer.write(record)
+    writer.close()
+    return writer.count
+
+
+def evidence_partition_metadata(source_path: Path, output_path: Path, records: list[dict], classification: str) -> dict:
+    return {
+        "classification": classification,
+        "output_kind": "evidence_candidate",
+        "path": relative(output_path),
+        "source_path": relative(source_path),
+        "record_count": len(records),
+        "record_types": sorted({record["record_type"] for record in records}),
+        "target_pack_families": sorted({record["target_pack_family"] for record in records}),
+        "allowed_downstream_uses": sorted({record["allowed_downstream_use"] for record in records}),
+        "requires_human_review": any(record["requires_human_review"] for record in records),
+        "source_modes": sorted({record["source_mode"] for record in records}),
+    }
+
+
+def bundle_partition_metadata(source_path: Path, output_path: Path, bundle: dict, classification: str) -> dict:
+    return {
+        "classification": classification,
+        "output_kind": "synthesis_bundle",
+        "path": relative(output_path),
+        "source_path": relative(source_path),
+        "bundle_id": bundle["bundle_id"],
+        "bundle_kind": bundle["bundle_kind"],
+        "target_pack_family": bundle["target_pack_family"],
+        "allowed_downstream_use": bundle["allowed_downstream_use"],
+        "requires_human_review": bundle["requires_human_review"],
+        "source_modes": bundle["source_modes"],
+        "evidence_tables": bundle["evidence_tables"],
+        "text_handling_policy": bundle["text_handling_policy"],
+    }
+
+
+def build_pack_map(canonical_outputs: list[dict], gated_outputs: list[dict]) -> dict:
+    pack_map: dict[str, dict[str, list[str] | str]] = {}
+    for classification, outputs in (("canonical", canonical_outputs), ("gated", gated_outputs)):
+        for output in outputs:
+            families = output.get("target_pack_families") or [output.get("target_pack_family")]
+            for family in families:
+                if family is None:
+                    continue
+                family_map = pack_map.setdefault(
+                    family,
+                    {
+                        "canonical_outputs": [],
+                        "gated_outputs": [],
+                        "notes": "",
+                    },
+                )
+                family_map[f"{classification}_outputs"].append(output["path"])
+    for _family, family_map in pack_map.items():
+        if family_map["canonical_outputs"]:
+            family_map["notes"] = "Use canonical outputs directly for downstream pack-building."
+        else:
+            family_map["notes"] = "No canonical production-ready outputs yet; use gated assets only after review."
+    return pack_map
+
+
 def parse_train_dialogue(dialogue: str) -> list[dict]:
     turns = []
     for chunk in dialogue.splitlines():
@@ -500,6 +618,8 @@ def main() -> None:
     EVIDENCE_OUTPUTS.mkdir(parents=True, exist_ok=True)
     BUNDLE_OUTPUTS.mkdir(parents=True, exist_ok=True)
     MANIFEST_OUTPUTS.mkdir(parents=True, exist_ok=True)
+    reset_directory(PRODUCTION_OUTPUTS)
+    reset_directory(GATED_OUTPUTS)
 
     raw_writer_names = [
         "raw_synset_record",
@@ -1273,90 +1393,151 @@ def main() -> None:
             )
         )
 
-    scene_bundle = {
-        "bundle_id": "scene_lexicon_pack_enrichment_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": ABSTRACTION_ONLY,
-        "requires_human_review": True,
-        "scene_families": [
-            {"scene_family": family, "support_count": count}
-            for family, count in scene_families.most_common(5)
+    scene_bundle = build_bundle(
+        bundle_id="scene_lexicon_pack_enrichment_bundle",
+        target_pack_family="scene_lexicon_pack",
+        bundle_kind="enrichment_bundle",
+        production_status="gated",
+        allowed_downstream_use=ABSTRACTION_ONLY,
+        requires_human_review=True,
+        source_modes=["scene_database", "narrative_graph"],
+        evidence_tables=["semantic_relation_candidate", "scene_database_candidate"],
+        text_handling_policy="abstraction_only_summary_no_expressive_text",
+        downstream_use_notes="Keep this bundle gated until editorial review approves scene-function abstractions for promotion.",
+        risk_flags=["Derived from IP-bearing scene corpora; keep only scene-function abstractions."],
+        payload={
+            "scene_families": [
+                {"scene_family": family, "support_count": count}
+                for family, count in scene_families.most_common(5)
+            ],
+        },
+    )
+    diction_bundle = build_bundle(
+        bundle_id="diction_pack_enrichment_bundle",
+        target_pack_family="diction_pack",
+        bundle_kind="enrichment_bundle",
+        production_status="canonical",
+        allowed_downstream_use=SEMANTIC_ALLOWED_USE,
+        requires_human_review=False,
+        source_modes=["diction_support", "semantic_backbone"],
+        evidence_tables=[
+            "lexicon_band_candidate",
+            "term_cluster_candidate",
+            "support_term_candidate",
+            "taboo_or_confusable_term_candidate",
         ],
-        "risk_flags": [
-            "Derived from IP-bearing scene corpora; keep only scene-function abstractions.",
-        ],
-    }
-    diction_bundle = {
-        "bundle_id": "diction_pack_enrichment_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": SEMANTIC_ALLOWED_USE,
-        "requires_human_review": False,
-        "domains": [
-            {
-                "domain": domain,
-                "core_terms": top_terms(counter, 10),
-                "secondary_terms": top_terms(counter, 20)[10:20],
-            }
-            for domain, counter in sorted(lemma_domains.items())[:8]
-        ],
-        "risk_flags": ["Verify attribution and license posture before promoting to shared packs."],
-    }
-    voice_bundle = {
-        "bundle_id": "voice_pack_precursor_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": ABSTRACTION_ONLY,
-        "requires_human_review": True,
-        "voice_labels": [
-            {
-                "voice_label": archetype,
-                "support_count": count,
-                "focus_terms": top_terms(voice_terms[archetype], 8),
-            }
-            for archetype, count in persona_archetypes.most_common(5)
-        ],
-        "risk_flags": ["No direct dialogue reuse permitted; preserve only abstract traits and cadence signals."],
-    }
-    phrase_bundle = {
-        "bundle_id": "phrase_pattern_pack_precursor_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": ABSTRACTION_ONLY,
-        "requires_human_review": False,
-        "pattern_families": [
-            {"pattern_family": family, "support_count": count}
-            for family, count in phrase_pattern_counts.most_common(5)
-        ],
-        "originality_rules": [
-            "Store abstract shapes, not memorable phrasing.",
-            "Forbid quote-bank or signature-phrase extraction.",
-        ],
-    }
-    persona_bundle = {
-        "bundle_id": "persona_system_precursor_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": ABSTRACTION_ONLY,
-        "requires_human_review": True,
-        "archetypes": [
-            {"archetype": archetype, "support_count": count}
-            for archetype, count in persona_archetypes.most_common(6)
-        ],
-        "risk_flags": ["Character-specific traces remain quarantined to raw records; bundles stay archetypal only."],
-    }
-    scene_db_bundle = {
-        "bundle_id": "omnibus_scene_database_precursor_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": ABSTRACTION_ONLY,
-        "requires_human_review": True,
-        "scene_families": scene_bundle["scene_families"],
-        "interaction_motifs": [{"motif": motif, "count": count} for motif, count in graph_motifs.most_common(8)],
-    }
-    graph_bundle = {
-        "bundle_id": "narrative_graph_precursor_bundle",
-        "bundle_version": "v1.0",
-        "allowed_downstream_use": GRAPH_ALLOWED_USE,
-        "requires_human_review": False,
-        "interaction_motifs": [{"motif": motif, "count": count} for motif, count in graph_motifs.most_common(10)],
-        "risk_flags": ["Only graph structure is pack-ready; any text-bearing evidence remains abstracted."],
-    }
+        text_handling_policy="direct_structured_summary_only",
+        downstream_use_notes="Use this bundle directly for diction-pack enrichment after attribution review of the underlying lexicon sources.",
+        risk_flags=["Verify attribution and license posture before promoting to shared packs."],
+        payload={
+            "domains": [
+                {
+                    "domain": domain,
+                    "core_terms": top_terms(counter, 10),
+                    "secondary_terms": top_terms(counter, 20)[10:20],
+                }
+                for domain, counter in sorted(lemma_domains.items())[:8]
+            ],
+        },
+    )
+    voice_bundle = build_bundle(
+        bundle_id="voice_pack_precursor_bundle",
+        target_pack_family="voice_pack",
+        bundle_kind="precursor_bundle",
+        production_status="gated",
+        allowed_downstream_use=ABSTRACTION_ONLY,
+        requires_human_review=True,
+        source_modes=["persona_system"],
+        evidence_tables=["voice_pattern_candidate"],
+        text_handling_policy="abstraction_only_summary_no_direct_dialogue",
+        downstream_use_notes="Preserve only abstract cadence and idiolect traits; do not use for direct expressive generation.",
+        risk_flags=["No direct dialogue reuse permitted; preserve only abstract traits and cadence signals."],
+        payload={
+            "voice_labels": [
+                {
+                    "voice_label": archetype,
+                    "support_count": count,
+                    "focus_terms": top_terms(voice_terms[archetype], 8),
+                }
+                for archetype, count in persona_archetypes.most_common(5)
+            ],
+        },
+    )
+    phrase_bundle = build_bundle(
+        bundle_id="phrase_pattern_pack_precursor_bundle",
+        target_pack_family="phrase_pattern_pack",
+        bundle_kind="precursor_bundle",
+        production_status="gated",
+        allowed_downstream_use=ABSTRACTION_ONLY,
+        requires_human_review=False,
+        source_modes=["phrase_pattern_support", "scene_database", "narrative_graph"],
+        evidence_tables=["phrase_pattern_candidate"],
+        text_handling_policy="abstraction_only_pattern_shapes",
+        downstream_use_notes="Use only abstract pattern families and originality rules; do not promote as direct wording templates.",
+        risk_flags=["Pattern families remain abstraction-only until reviewed against originality-safe authoring rules."],
+        payload={
+            "pattern_families": [
+                {"pattern_family": family, "support_count": count}
+                for family, count in phrase_pattern_counts.most_common(5)
+            ],
+            "originality_rules": [
+                "Store abstract shapes, not memorable phrasing.",
+                "Forbid quote-bank or signature-phrase extraction.",
+            ],
+        },
+    )
+    persona_bundle = build_bundle(
+        bundle_id="persona_system_precursor_bundle",
+        target_pack_family="persona_system",
+        bundle_kind="precursor_bundle",
+        production_status="gated",
+        allowed_downstream_use=ABSTRACTION_ONLY,
+        requires_human_review=True,
+        source_modes=["persona_system"],
+        evidence_tables=["persona_system_candidate"],
+        text_handling_policy="abstraction_only_profile_summary",
+        downstream_use_notes="Treat this as an archetype-only precursor bundle until legal and editorial review approve later-wave use.",
+        risk_flags=["Character-specific traces remain quarantined to raw records; bundles stay archetypal only."],
+        payload={
+            "archetypes": [
+                {"archetype": archetype, "support_count": count}
+                for archetype, count in persona_archetypes.most_common(6)
+            ],
+        },
+    )
+    scene_db_bundle = build_bundle(
+        bundle_id="omnibus_scene_database_precursor_bundle",
+        target_pack_family="omnibus_scene_database",
+        bundle_kind="precursor_bundle",
+        production_status="gated",
+        allowed_downstream_use=ABSTRACTION_ONLY,
+        requires_human_review=True,
+        source_modes=["scene_database", "narrative_graph"],
+        evidence_tables=["scene_database_candidate", "narrative_graph_candidate"],
+        text_handling_policy="abstraction_only_scene_and_graph_summary",
+        downstream_use_notes="Keep this omnibus precursor gated; downstream pack authoring should use only reviewed abstractions.",
+        risk_flags=["Scene-database abstractions remain gated because the upstream corpus is IP-bearing."],
+        payload={
+            "scene_families": scene_bundle["scene_families"],
+            "interaction_motifs": [{"motif": motif, "count": count} for motif, count in graph_motifs.most_common(8)],
+        },
+    )
+    graph_bundle = build_bundle(
+        bundle_id="narrative_graph_precursor_bundle",
+        target_pack_family="narrative_graph",
+        bundle_kind="precursor_bundle",
+        production_status="canonical",
+        allowed_downstream_use=GRAPH_ALLOWED_USE,
+        requires_human_review=False,
+        source_modes=["narrative_graph"],
+        evidence_tables=["narrative_graph_candidate"],
+        text_handling_policy="graph_structure_direct_text_abstracted",
+        downstream_use_notes="Use graph topology and anonymized interaction motifs directly; keep any text-bearing evidence abstracted.",
+        risk_flags=["Only graph structure is pack-ready; any text-bearing evidence remains abstracted."],
+        payload={
+            "interaction_motifs": [{"motif": motif, "count": count} for motif, count in graph_motifs.most_common(10)],
+        },
+    )
 
     bundle_map = {
         "scene_lexicon_pack_enrichment_bundle.json": scene_bundle,
@@ -1374,6 +1555,94 @@ def main() -> None:
         writer.close()
     for writer in evidence_writers.values():
         writer.close()
+
+    canonical_outputs = []
+    gated_outputs = []
+    for writer in evidence_writers.values():
+        source_path = writer.path
+        records = read_jsonl_gz(source_path)
+        canonical_records = [
+            record
+            for record in records
+            if record["allowed_downstream_use"] == SEMANTIC_ALLOWED_USE and not record["requires_human_review"]
+        ]
+        gated_records = [record for record in records if record not in canonical_records]
+        if canonical_records:
+            output_path = PRODUCTION_EVIDENCE_OUTPUTS / source_path.name
+            write_jsonl_gz(output_path, canonical_records)
+            canonical_outputs.append(
+                evidence_partition_metadata(source_path, output_path, canonical_records, "canonical")
+            )
+        if gated_records:
+            output_path = GATED_EVIDENCE_OUTPUTS / source_path.name
+            write_jsonl_gz(output_path, gated_records)
+            gated_outputs.append(
+                evidence_partition_metadata(source_path, output_path, gated_records, "gated")
+            )
+
+    for filename, bundle in bundle_map.items():
+        source_path = BUNDLE_OUTPUTS / filename
+        is_canonical = (
+            bundle["allowed_downstream_use"] == SEMANTIC_ALLOWED_USE
+            and bundle["requires_human_review"] is False
+        )
+        output_path = (
+            PRODUCTION_BUNDLE_OUTPUTS / filename if is_canonical else GATED_BUNDLE_OUTPUTS / filename
+        )
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(bundle, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+        metadata = bundle_partition_metadata(
+            source_path, output_path, bundle, "canonical" if is_canonical else "gated"
+        )
+        if is_canonical:
+            canonical_outputs.append(metadata)
+        else:
+            gated_outputs.append(metadata)
+
+    production_manifest = {
+        "manifest_id": "agent_3_semantic_diction_supplemental_batch_production_layer",
+        "manifest_version": "v1.0",
+        "canonical_output_layer_root": relative(PRODUCTION_OUTPUTS),
+        "gated_output_layer_root": relative(GATED_OUTPUTS),
+        "canonical_outputs": canonical_outputs,
+        "gated_outputs": gated_outputs,
+        "supporting_source_layers": [
+            {
+                "path": relative(RAW_OUTPUTS),
+                "role": "source_facing_normalized_tables",
+                "downstream_policy": "supporting_reference_only",
+            },
+            {
+                "path": relative(EVIDENCE_OUTPUTS),
+                "role": "working_evidence_layer",
+                "downstream_policy": "superseded_by_partitioned_production_and_gated_outputs",
+            },
+            {
+                "path": relative(BUNDLE_OUTPUTS),
+                "role": "working_bundle_layer",
+                "downstream_policy": "superseded_by_partitioned_production_and_gated_outputs",
+            },
+        ],
+        "intentionally_excluded_from_direct_downstream": [
+            {
+                "path": relative(RAW_INPUTS),
+                "reason": "Copied source materials are preserved for reproducibility and provenance, not for pack-building consumption.",
+            },
+            {
+                "path": relative(RAW_OUTPUTS),
+                "reason": "Raw normalized tables remain source-facing support data; downstream pack-building should use the canonical production or gated layers instead.",
+            },
+            {
+                "path": relative(EVIDENCE_OUTPUTS),
+                "reason": "The working evidence layer is retained for traceability, but the partitioned production/gated copies are the source of truth for downstream use.",
+            },
+            {
+                "path": relative(BUNDLE_OUTPUTS),
+                "reason": "The working bundle layer is retained for traceability, but the partitioned production/gated copies are the source of truth for downstream use.",
+            },
+        ],
+        "downstream_pack_map": build_pack_map(canonical_outputs, gated_outputs),
+    }
 
     batch_manifest = {
         "batch_id": "agent_3_semantic_diction_supplemental_batch",
@@ -1401,10 +1670,15 @@ def main() -> None:
             "scene_database": ABSTRACTION_ONLY,
             "narrative_graph": GRAPH_ALLOWED_USE,
         },
+        "production_output_layers": {
+            "canonical": relative(PRODUCTION_OUTPUTS),
+            "gated": relative(GATED_OUTPUTS),
+        },
+        "canonical_output_manifest": relative(MANIFEST_OUTPUTS / "production_manifest.json"),
         "unresolved_issues": [
             "Source licenses should be confirmed before promoting any semantic or diction outputs into shared pack registries.",
             "Persona, scene, and voice precursors require human review because the upstream corpora are IP-bearing and abstraction-only.",
-            "This first pass focuses on structure, evidence, and precursor bundles; final shared-pack authoring still needs human curation.",
+            "This batch now exposes a canonical production-ready layer and a separate gated layer, but final shared-pack authoring still needs human curation.",
         ],
         "rerun_command": "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/normalize_batch.py",
     }
@@ -1414,6 +1688,9 @@ def main() -> None:
     )
     (MANIFEST_OUTPUTS / "batch_manifest.json").write_text(
         json.dumps(batch_manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    )
+    (MANIFEST_OUTPUTS / "production_manifest.json").write_text(
+        json.dumps(production_manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     )
 
 

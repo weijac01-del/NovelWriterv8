@@ -1,7 +1,12 @@
 {
   "allowed_downstream_use": "abstraction_only",
   "bundle_id": "phrase_pattern_pack_precursor_bundle",
+  "bundle_kind": "precursor_bundle",
   "bundle_version": "v1.0",
+  "downstream_use_notes": "Use only abstract pattern families and originality rules; do not promote as direct wording templates.",
+  "evidence_tables": [
+    "phrase_pattern_candidate"
+  ],
   "originality_rules": [
     "Store abstract shapes, not memorable phrasing.",
     "Forbid quote-bank or signature-phrase extraction."
@@ -28,5 +33,16 @@
       "support_count": 58
     }
   ],
-  "requires_human_review": false
+  "production_status": "gated",
+  "requires_human_review": false,
+  "risk_flags": [
+    "Pattern families remain abstraction-only until reviewed against originality-safe authoring rules."
+  ],
+  "source_modes": [
+    "narrative_graph",
+    "phrase_pattern_support",
+    "scene_database"
+  ],
+  "target_pack_family": "phrase_pattern_pack",
+  "text_handling_policy": "abstraction_only_pattern_shapes"
 }

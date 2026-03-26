@@ -1,6 +1,7 @@
 {
   "allowed_downstream_use": "direct_structured_ingestion",
   "bundle_id": "diction_pack_enrichment_bundle",
+  "bundle_kind": "enrichment_bundle",
   "bundle_version": "v1.0",
   "domains": [
     {
@@ -220,8 +221,22 @@
       ]
     }
   ],
+  "downstream_use_notes": "Use this bundle directly for diction-pack enrichment after attribution review of the underlying lexicon sources.",
+  "evidence_tables": [
+    "lexicon_band_candidate",
+    "term_cluster_candidate",
+    "support_term_candidate",
+    "taboo_or_confusable_term_candidate"
+  ],
+  "production_status": "canonical",
   "requires_human_review": false,
   "risk_flags": [
     "Verify attribution and license posture before promoting to shared packs."
-  ]
+  ],
+  "source_modes": [
+    "diction_support",
+    "semantic_backbone"
+  ],
+  "target_pack_family": "diction_pack",
+  "text_handling_policy": "direct_structured_summary_only"
 }

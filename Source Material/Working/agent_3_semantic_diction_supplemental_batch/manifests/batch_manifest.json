@@ -1,6 +1,7 @@
 {
   "batch_id": "agent_3_semantic_diction_supplemental_batch",
   "batch_root": ".",
+  "canonical_output_manifest": "manifests/production_manifest.json",
   "outputs_created": {
     "evidence_candidates": {
       "diction_pack_enrichment_candidate": {
@@ -107,6 +108,10 @@
       "scene_lexicon_pack_enrichment_bundle.json": "outputs/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
       "voice_pack_precursor_bundle.json": "outputs/synthesis_bundles/voice_pack_precursor_bundle.json"
     }
+  },
+  "production_output_layers": {
+    "canonical": "outputs/production_ready",
+    "gated": "outputs/gated"
   },
   "rerun_command": "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/normalize_batch.py",
   "safe_use_posture": {
@@ -1805,6 +1810,6 @@
   "unresolved_issues": [
     "Source licenses should be confirmed before promoting any semantic or diction outputs into shared pack registries.",
     "Persona, scene, and voice precursors require human review because the upstream corpora are IP-bearing and abstraction-only.",
-    "This first pass focuses on structure, evidence, and precursor bundles; final shared-pack authoring still needs human curation."
+    "This batch now exposes a canonical production-ready layer and a separate gated layer, but final shared-pack authoring still needs human curation."
   ]
 }
