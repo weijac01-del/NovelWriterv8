@@ -1,32 +1,40 @@
 # Final MVP Completion Report
 
 **Project:** NovelWriter v2
-**Date:** 2025
-**Scope:** MVP milestone assessment and deliverable completion
+**Date:** 2026-03-26
+**Scope:** MVP milestone assessment and corrective completion
 
 ---
 
 ## Executive Summary
 
-NovelWriter MVP is at **~85% completion**. The Golden Path pipeline works end-to-end with 13 implemented stages covering the full canonical workflow: research → concept → spec → lock → draft → continuity → QA → revision → export. **298 backend tests** and **26 frontend tests** pass. CI is green. All major subsystems — AI execution, evaluation, revision, export, and the frontend control surface — are operational.
+NovelWriter MVP is at **~90% completion** after a corrective completion pass. The Golden Path pipeline works end-to-end with 13 implemented stages covering the full canonical workflow: research → concept → spec → lock → draft → continuity → QA → revision → export. **298 backend tests** pass (1 skipped) and **26 frontend tests** pass. The TypeScript type-check and production build both pass. CI includes backend tests (Python 3.11, 3.12), frontend tests, TypeScript type-check, and production build.
 
 The product-theory-first architecture is intact: spec lock is enforced before drafting, QA gates are blocking, continuity ledgers receive canonical updates, and traceability metadata flows through every stage.
 
 ---
 
-## What Was Completed (This Session)
+## Corrective Completion Pass (This Session)
 
-### Code Fixes
-- **Fixed TypeScript compilation errors:** Resolved `ValidateAndLockResponse` interface conflict and removed unused imports in the frontend codebase.
-- **Auto-fixed 154 ruff lint issues:** Applied automated formatting and lint corrections across the Python backend.
+### Critical Bug Fixed
+- **`specLocked` undefined in ResultsStep.tsx:** The Golden Path results step referenced an undeclared `specLocked` variable (lines 82-83), causing a runtime `ReferenceError` whenever the results view rendered. This caused 7 frontend tests to fail and CI to be red on main. Fixed by deriving `specLocked` from `runDetail.checkpoint['spec_locked']` and passing `spec_locked` through the `sessionToRunDetail` converter.
+- **Unused `hasSpecArtifacts` variable:** Removed dead declaration that triggered TS6133.
 
-### Documentation Deliverables
-- Created **13 required deliverable documents** (see Documentation Changes below).
+### CI Strengthened
+- Added TypeScript type-check (`tsc -b --noEmit`) to CI workflow.
+- Added production build (`vite build`) to CI workflow.
+- Previously, CI only ran vitest; TypeScript errors could ship undetected.
 
-### Verification
-- Verified all **298 backend tests** pass (`pytest tests/ -v`).
-- Verified all **26 frontend tests** pass (`cd frontend && npm test`).
-- Verified **CI workflow** is functional and green.
+### Prior Session Work (Preserved)
+- Fixed `ValidateAndLockResponse` interface conflict.
+- Auto-fixed 154 ruff lint issues.
+- Created 13 deliverable documents.
+
+### Verification (Measured)
+- **298 backend tests** pass, 1 skipped (`pytest -q` from repo root).
+- **26 frontend tests** pass (`npx vitest run` in frontend/).
+- **TypeScript type-check** passes (`npx tsc -b --noEmit`).
+- **Production build** passes (`npx vite build` — 355 KB JS, 43 KB CSS).
 
 ---
 
@@ -150,20 +158,24 @@ The following items are outside MVP scope and tracked for future development:
 
 ## MVP Confidence Rating
 
-### 85%
+### 90%
 
 **Justification:**
 
 - ✅ All 13 Golden Path stages execute end-to-end
 - ✅ Core invariants enforced (spec lock, greenlight, QA gates)
-- ✅ 298 + 26 tests passing with CI green
+- ✅ 298 backend tests + 26 frontend tests passing
+- ✅ TypeScript type-check and production build pass
+- ✅ CI includes backend tests, frontend tests, type-check, and build
 - ✅ Frontend provides functional control surface for the pipeline
-- ✅ Documentation suite complete (13 deliverables)
+- ✅ Golden Path results step renders correctly with spec-locked badge and QA status
+- ✅ Documentation suite complete (13+ deliverables)
 - ⚠️ Drafting is template-based, not AI-powered (acceptable for MVP demo)
-- ⚠️ Some frontend polish items remain (style wizard, export button, SSE)
+- ⚠️ Some frontend polish items remain (style wizard, in-UI export download, SSE progress)
 - ⚠️ Persistence is filesystem-only (acceptable for single-user MVP)
+- ⚠️ No production auth/security layer (acceptable for local-first MVP)
 
-The MVP demonstrates the complete NovelWriter product model — from seed idea through concept evaluation, specification, planning, drafting, continuity checking, QA, revision, and export — with enforced quality gates at every critical transition point.
+The MVP demonstrates the complete NovelWriter product model — from seed idea through concept evaluation, specification, planning, drafting, continuity checking, QA, revision, and export — with enforced quality gates at every critical transition point. The corrective pass fixed a critical runtime bug in the results view and strengthened CI to prevent similar regressions.
 
 ---
 

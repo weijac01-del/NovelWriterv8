@@ -35,8 +35,8 @@ jobs:
       - name: Run frontend tests
         run: npm test --prefix frontend
       - name: TypeScript type-check
-        run: npx --prefix frontend tsc -b --noEmit
+        run: npx tsc -b --noEmit
         working-directory: frontend
       - name: Production build
-        run: npx --prefix frontend vite build
+        run: npx vite build
         working-directory: frontend
