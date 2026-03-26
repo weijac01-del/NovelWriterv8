@@ -56,13 +56,6 @@
       "name": "qa_results",
       "schema_path": "03_PIPELINE/schemas/qa_results.schema.json",
       "version": "v1.0"
-    },
-    {
-      "description": "revision_packet",
-      "forward_compat_notes": "Diff summaries and automated quality metrics may be added.",
-      "name": "revision_packet",
-      "schema_path": "03_PIPELINE/schemas/revision_packet.schema.json",
-      "version": "v1.0"
     }
   ],
   "id": "REG-SCHEMA",

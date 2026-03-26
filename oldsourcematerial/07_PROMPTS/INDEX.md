@@ -18,4 +18,4 @@ summary: Table of contents for 07_PROMPTS.
 | Path | ID | Summary |
 | --- | --- | --- |
 | README.md | DOC-07_PROMPTS-README | Purpose and invariants. |
-| revision_packet_prompt.md | PROMPT-REVISION-PACKET | Prompt for Revision Packet generation. |
+

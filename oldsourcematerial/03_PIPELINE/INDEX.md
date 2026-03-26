@@ -28,7 +28,6 @@ summary: Table of contents for 03_PIPELINE.
 | schemas/continuity_ledger.schema.json | SCHEMA-CONTINUITY-LEDGER | Continuity Ledger schema. |
 | schemas/style_palette.schema.json | SCHEMA-STYLE-PALETTE | Style Palette schema. |
 | schemas/qa_results.schema.json | SCHEMA-QA-RESULTS | QA Results schema. |
-| schemas/revision_packet.schema.json | SCHEMA-REVISION-PACKET | Revision Packet schema. |
 | schemas/examples/seed_packet.json | EX-SEED-PACKET | Seed packet example. |
 | schemas/examples/concept_packet.json | EX-CONCEPT-PACKET | Concept packet example. |
 | schemas/examples/research_packet.json | EX-RESEARCH-PACKET | Research packet example. |

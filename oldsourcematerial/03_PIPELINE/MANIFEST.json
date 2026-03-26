@@ -19,7 +19,6 @@
     {"path": "schemas/continuity_ledger.schema.json", "type": "schema", "id": "SCHEMA-CONTINUITY-LEDGER"},
     {"path": "schemas/style_palette.schema.json", "type": "schema", "id": "SCHEMA-STYLE-PALETTE"},
     {"path": "schemas/qa_results.schema.json", "type": "schema", "id": "SCHEMA-QA-RESULTS"},
-    {"path": "schemas/revision_packet.schema.json", "type": "schema", "id": "SCHEMA-REVISION-PACKET"},
     {"path": "schemas/examples/seed_packet.json", "type": "example", "id": "EX-SEED-PACKET"},
     {"path": "schemas/examples/concept_packet.json", "type": "example", "id": "EX-CONCEPT-PACKET"},
     {"path": "schemas/examples/research_packet.json", "type": "example", "id": "EX-RESEARCH-PACKET"},

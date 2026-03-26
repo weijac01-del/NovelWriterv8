@@ -8,7 +8,6 @@
   "summary": "Manifest for 07_PROMPTS.",
   "entries": [
     {"path": "README.md", "type": "doc", "id": "DOC-07_PROMPTS-README"},
-    {"path": "INDEX.md", "type": "doc", "id": "DOC-07_PROMPTS-INDEX"},
-    {"path": "revision_packet_prompt.md", "type": "prompt", "id": "PROMPT-REVISION-PACKET"}
+    {"path": "INDEX.md", "type": "doc", "id": "DOC-07_PROMPTS-INDEX"}
   ]
 }
