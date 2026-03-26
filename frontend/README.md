@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# NovelWriter Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This frontend is the **user control surface** for the NovelWriter pipeline.
 
-Currently, two official plugins are available:
+It is not the product definition layer by itself.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## What This Frontend Is For
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend exists to help users:
+- view and manage pipeline artifacts,
+- review/edit/approve Novel Spec variables,
+- inspect continuity and QA outputs,
+- operate drafting/revision workflows through a usable interface.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## What This Frontend Does Not Own
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The frontend does **not** own:
+- product architecture,
+- pipeline stage definitions,
+- governance policies,
+- QA rules,
+- schema truth.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Those are defined in root docs and workflow/governance/qa artifacts.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Relationship to Backend / Runtime
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Backend/runtime enforce orchestration, data contracts, locking, and QA logic.
+- Frontend presents and captures user decisions against those constraints.
+- If frontend UX and canonical workflow conflict, canonical workflow wins.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## Where This Fits in Product Workflow
+
+The frontend supports the pipeline:
+
+**research → concept → spec → lock → draft → continuity → QA → revision → export**
+
+Most critical frontend responsibility: make spec review/edit/lock and QA visibility clear and hard to bypass.
+
+---
+
+## Required Context Before Frontend Changes
+
+Read first:
+1. `../README.md`
+2. `../PRODUCT_FOUNDATION.md`
+3. `../SYSTEM_WORKFLOW.md`
+4. `../Development_Tracker_MVP.md`

@@ -1,21 +1,20 @@
-# Instructions for Documentation
+# Documentation Instructions
 
-When working on files in `workflows/`, `governance/`, `qa/`, `rubrics/`, `indexes/`, `templates/`, `schemas/`, or root-level `.md` files:
+Documentation is a first-class product layer in this repository.
 
-## Context
-Documentation in this repository is not supplementary — it is the primary product-definition layer. The workflow definitions, governance policies, QA suites, and schema specifications define the system architecture. Code implements what the docs specify.
+## Mandatory context before doc edits
+Read, in order:
+1. `README.md`
+2. `AI_AGENT_START_HERE.md`
+3. `PRODUCT_FOUNDATION.md`
+4. `SYSTEM_WORKFLOW.md`
+5. `Project Instructions/Project Overview.md`
+6. `Development_Tracker_MVP.md`
+7. `Development_Tracker_Perfect.md`
 
 ## Rules
-- Do not weaken or dilute the pipeline architecture described in `PRODUCT_FOUNDATION.md` and `SYSTEM_WORKFLOW.md`.
-- Do not merge the MVP and Perfect distinctions. Both `Development_Tracker_MVP.md` and `Development_Tracker_Perfect.md` must remain separate.
-- Do not delete or archive planning documents from `Project Instructions/`. They are the original authoritative source material.
-- Workflow documents must maintain their Data Dictionary tables, Validation Rules, Invariants, and Common Failure Modes sections.
-- Governance policies must remain enforceable and explicit.
-- QA suites must maintain their pass/fail structure with severity levels.
-- All new documentation must include provenance metadata where applicable.
-
-## Required Reading
-Before editing documentation, read:
-1. `PRODUCT_FOUNDATION.md` (canonical product thesis)
-2. `Project Instructions/START HERE README.md` (operating rules for artifact creation)
-3. `Project Instructions/File Management System (AI-Optimized).md` (metadata and governance conventions)
+- Preserve pipeline-first framing over app-shell framing.
+- Preserve writer-downstream framing.
+- Preserve distinction between vision, current reality, MVP, and Perfect.
+- Do not weaken lock-before-draft, QA gating, continuity, or revision language.
+- Do not remove or demote foundational planning docs in `Project Instructions/`.

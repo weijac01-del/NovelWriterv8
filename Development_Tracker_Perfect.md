@@ -5,6 +5,12 @@
 
 ---
 
+## Interpretation Guardrail
+
+This tracker describes the **north-star destination** only. It is not a statement of what is currently implemented and it is not the MVP bar. Read alongside `Development_Tracker_MVP.md` and `Project Instructions/Checklist and Status.md`.
+
+---
+
 ## Perfect Definition
 
 The Perfect state is the fully automated, end-to-end novel generation pipeline where every stage from market research through export runs with minimal human intervention, all QA gates are enforced, all governance policies are automated, and the system consistently produces commercially viable, human-feeling novels from structured specifications.

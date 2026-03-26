@@ -1,0 +1,37 @@
+name: Product Alignment Check
+about: Report repo/product framing drift or architecture misalignment.
+title: "[Product Alignment] "
+labels: ["product-alignment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when docs, implementation, or proposals drift from NovelWriter's canonical pipeline model.
+  - type: checkboxes
+    id: first_read
+    attributes:
+      label: Required reading completed
+      options:
+        - label: I reviewed README.md, AI_AGENT_START_HERE.md, PRODUCT_FOUNDATION.md, and SYSTEM_WORKFLOW.md.
+          required: true
+  - type: textarea
+    id: drift
+    attributes:
+      label: Where is the drift?
+      description: Describe what appears app-first or otherwise misaligned.
+      placeholder: "Example: A proposal bypasses spec-lock before drafting..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected canonical behavior
+      description: Reference the correct pipeline stage/order and invariant.
+      placeholder: "Drafting should be blocked until spec lock is complete..."
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Supporting references
+      description: Link docs/files supporting your claim.
