@@ -293,6 +293,56 @@ def run_pipeline(
 
 
 # ---------------------------------------------------------------------------
+# Program S – Spec builder commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("spec-build")
+def spec_build(
+    concept_json: Path = typer.Argument(..., help="Path to a ConceptPacket JSON file."),
+    seed_json: Path = typer.Argument(..., help="Path to a SeedPacket JSON file."),
+    genre: str = typer.Option("Fiction", help="Primary genre label."),
+    chapter_count: int = typer.Option(24, min=3, max=60, help="Number of chapters."),
+    target_word_count: int = typer.Option(80000, min=10000, help="Target word count."),
+    output: Optional[Path] = typer.Option(None, help="Output path for the generated NovelSpec JSON."),
+    ai_mode: str = typer.Option("mock", help="AI mode: mock, real, offline."),
+) -> None:
+    """Build a NovelSpec from a concept and seed using the AI spec builder."""
+    from novelwriter.ai import AILayerConfig, AIMode
+    from novelwriter.models import ConceptPacket, SeedPacket
+    from novelwriter.spec_builder import SpecBuilder
+
+    concept = ConceptPacket.model_validate_json(concept_json.read_text(encoding="utf-8"))
+    seed = SeedPacket.model_validate_json(seed_json.read_text(encoding="utf-8"))
+
+    mode_map = {"mock": AIMode.mock, "real": AIMode.real, "offline": AIMode.offline}
+    mode = mode_map.get(ai_mode, AIMode.mock)
+    config = AILayerConfig(mode=mode, persist_records=False)
+
+    builder = SpecBuilder(ai_config=config)
+    result = builder.build(
+        concept, seed,
+        genre=genre,
+        chapter_count=chapter_count,
+        target_word_count=target_word_count,
+    )
+
+    spec_json = result.spec.model_dump_json(indent=2)
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(spec_json, encoding="utf-8")
+        typer.echo(f"NovelSpec written to {output}")
+    else:
+        typer.echo(spec_json)
+
+    method = "AI" if result.ai_used else "procedural fallback"
+    typer.echo(f"\nSpec built via {method}.", err=True)
+    if result.issues:
+        for issue in result.issues:
+            typer.echo(f"  ⚠ {issue}", err=True)
+
+
+# ---------------------------------------------------------------------------
 # Program L – Research commands
 # ---------------------------------------------------------------------------
 

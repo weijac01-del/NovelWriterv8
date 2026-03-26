@@ -200,6 +200,10 @@ class GoldenPathInput(BaseModel):
         le=60,
         description="Number of chapters.",
     )
+    use_ai_spec_builder: bool = Field(
+        default=False,
+        description="Use the AI-driven spec builder instead of procedural generation.",
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1619,8 +1623,26 @@ class GoldenPathRunner:
             )
 
             # ---- Stage 5-6: Spec generation ----
-            spec_gen = SpecGenerator()
-            spec = spec_gen.generate(selected.concept, seed, user_input)
+            ai_spec_used = False
+            if user_input.use_ai_spec_builder:
+                from novelwriter.spec_builder import SpecBuilder
+
+                builder = SpecBuilder()
+                build_result = builder.build(
+                    selected.concept,
+                    seed,
+                    genre=user_input.genre,
+                    chapter_count=user_input.chapter_count,
+                    target_word_count=user_input.target_word_count,
+                    run_id=run_id,
+                )
+                spec = build_result.spec
+                ai_spec_used = build_result.ai_used
+            else:
+                spec_gen = SpecGenerator()
+                spec = spec_gen.generate(selected.concept, seed, user_input)
+
+            spec_method = "AI spec builder" if ai_spec_used else "procedural"
             stages.append(
                 StageResult(
                     stage="spec_generation",
@@ -1628,7 +1650,8 @@ class GoldenPathRunner:
                     artifact_ids=[spec.metadata.id],
                     summary=(
                         f"Generated NovelSpec ({spec.metadata.id}) "
-                        f"with {spec.chapter_plan.chapter_count} chapters."
+                        f"with {spec.chapter_plan.chapter_count} chapters "
+                        f"via {spec_method} generation."
                     ),
                 )
             )
