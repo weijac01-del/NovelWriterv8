@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from difflib import unified_diff
 from pathlib import Path
+from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
@@ -60,6 +61,14 @@ class ArtifactSaveRequest(BaseModel):
     editor: str = "control-plane"
     parent_revision: str | None = None
     create_revision: bool = False
+    revision_note: str | None = None
+
+
+class ArtifactLockRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    editor: str = "control-plane"
+    reason: str | None = None
 
 
 def _new_id(prefix: str) -> str:
@@ -160,6 +169,195 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
         return NovelSpec.model_validate(schema_payload)
     except ValidationError as exc:
         raise HTTPException(status_code=400, detail=f"Invalid NovelSpec payload: {exc}") from exc
+
+
+def _parse_datetime(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        normalized = value.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(normalized)
+    except ValueError:
+        return None
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=UTC)
+
+
+def _all_artifact_ids() -> set[str]:
+    artifact_ids = {path.stem for path in ARTIFACT_DIR.glob("*.json")}
+    artifact_ids.add("SPEC-000001")
+    return artifact_ids
+
+
+def _get_artifact_refs() -> dict[str, list[dict]]:
+    inspector = RunInspector(CHECKPOINT_DIR)
+    refs: dict[str, list[dict]] = {}
+    for row in inspector.list_checkpoints():
+        cp = inspector.load_checkpoint(row["checkpoint_id"])
+        if cp is None:
+            continue
+        for step in cp.step_records:
+            for out_id in step.output_artifact_ids:
+                refs.setdefault(out_id, []).append(
+                    {
+                        "checkpoint_id": row["checkpoint_id"],
+                        "project_id": cp.project_id,
+                        "producer_step": step.step_id,
+                        "producer_type": step.step_type,
+                    }
+                )
+    return refs
+
+
+def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
+    warnings: list[dict] = []
+    if not isinstance(payload, dict):
+        return {
+            "ok": False,
+            "status": "failed",
+            "errors": [
+                {
+                    "field": "payload",
+                    "message": "Payload must be a JSON object.",
+                    "type": "type_error.dict",
+                    "severity": "error",
+                }
+            ],
+            "warnings": warnings,
+            "summary": {"error_count": 1, "warning_count": len(warnings)},
+        }
+
+    if "metadata" not in payload:
+        warnings.append(
+            {
+                "field": "metadata",
+                "message": "Payload does not include metadata; validation is limited.",
+                "type": "missing_metadata",
+                "severity": "warning",
+            }
+        )
+
+    if artifact_id.startswith("SPEC-"):
+        errors = _structured_validation_errors(payload)
+        return {
+            "ok": not errors,
+            "status": "passed" if not errors else "failed",
+            "errors": [{**err, "severity": "error"} for err in errors],
+            "warnings": warnings,
+            "summary": {"error_count": len(errors), "warning_count": len(warnings)},
+        }
+
+    return {
+        "ok": True,
+        "status": "passed_with_warnings" if warnings else "passed",
+        "errors": [],
+        "warnings": warnings,
+        "summary": {"error_count": 0, "warning_count": len(warnings)},
+    }
+
+
+def _artifact_related_ids(payload: dict) -> list[str]:
+    related = set()
+    metadata = payload.get("metadata", {})
+    if isinstance(metadata, dict):
+        for dep in metadata.get("depends_on", []) or []:
+            if isinstance(dep, str):
+                related.add(dep)
+    parent_revision = payload.get("parent_revision")
+    if isinstance(parent_revision, str):
+        related.add(parent_revision)
+    return sorted(related)
+
+
+def _artifact_children(artifact_id: str) -> list[str]:
+    children = []
+    for candidate_id in _all_artifact_ids():
+        if candidate_id == artifact_id:
+            continue
+        candidate = _seed_artifact_if_missing(candidate_id)
+        if candidate.get("parent_revision") == artifact_id:
+            children.append(candidate_id)
+    return sorted(children)
+
+
+def _artifact_revision_entries(revision_ids: list[str]) -> list[dict]:
+    entries = []
+    current_id = revision_ids[-1] if revision_ids else None
+    for rid in revision_ids:
+        payload = _seed_artifact_if_missing(rid)
+        entries.append(
+            {
+                "revision_id": rid,
+                "parent_revision": payload.get("parent_revision"),
+                "updated_at": payload.get("updated_at"),
+                "updated_by": payload.get("updated_by"),
+                "lock_status": payload.get("lock_status", "unlocked"),
+                "is_current": rid == current_id,
+            }
+        )
+    return entries
+
+
+def _artifact_detail_payload(
+    artifact_id: str, include_raw: bool = True, refs_by_artifact: dict[str, list[dict]] | None = None
+) -> dict:
+    artifact = _seed_artifact_if_missing(artifact_id)
+    refs = (refs_by_artifact or _get_artifact_refs()).get(artifact_id, [])
+    revision_history = artifact.get("revision_history", [artifact_id])
+    validation = _artifact_validation_result(artifact_id, artifact)
+    detail = {
+        "artifact_id": artifact_id,
+        "type": artifact.get("metadata", {}).get("type"),
+        "project_links": sorted({ref["project_id"] for ref in refs}),
+        "run_links": sorted({ref["checkpoint_id"] for ref in refs}),
+        "producer_steps": sorted({ref["producer_step"] for ref in refs}),
+        "lock": {
+            "status": artifact.get("lock_status", "unlocked"),
+            "locked_by": artifact.get("lock_owner"),
+            "locked_at": artifact.get("lock_updated_at"),
+        },
+        "timestamps": {
+            "created": artifact.get("metadata", {}).get("created"),
+            "updated": artifact.get("metadata", {}).get("updated"),
+            "updated_at": artifact.get("updated_at"),
+        },
+        "revision": {
+            "revision_id": artifact.get("revision_id", artifact_id),
+            "parent_revision": artifact.get("parent_revision"),
+            "history": revision_history,
+            "children": _artifact_children(artifact_id),
+        },
+        "provenance": artifact.get("metadata", {}).get("provenance"),
+        "validation": validation,
+        "related_artifacts": _artifact_related_ids(artifact),
+    }
+    if include_raw:
+        detail["artifact"] = artifact
+    return detail
+
+
+def _flatten_paths(value: Any, prefix: str = "") -> dict[str, Any]:
+    flattened: dict[str, Any] = {}
+    if isinstance(value, dict):
+        for key, nested in value.items():
+            next_prefix = f"{prefix}.{key}" if prefix else str(key)
+            flattened.update(_flatten_paths(nested, next_prefix))
+        return flattened
+    if isinstance(value, list):
+        for idx, nested in enumerate(value):
+            next_prefix = f"{prefix}[{idx}]"
+            flattened.update(_flatten_paths(nested, next_prefix))
+        return flattened
+    return {prefix or "$": value}
+
+
+def _apply_lock_metadata(artifact: dict, editor: str, reason: str | None, status: str) -> None:
+    stamp = datetime.now(tz=UTC).isoformat()
+    artifact["lock_status"] = status
+    artifact["lock_owner"] = editor if status == "locked" else None
+    artifact["lock_reason"] = reason
+    artifact["lock_updated_at"] = stamp
+    artifact["updated_by"] = editor
+    artifact["updated_at"] = stamp
 
 
 def _structured_validation_errors(payload: dict) -> list[dict]:
@@ -507,80 +705,179 @@ def create_app() -> FastAPI:
         }
 
     @app.get("/api/artifacts")
-    def artifacts(query: str | None = None, artifact_type: str | None = None) -> dict:
-        inspector = RunInspector(CHECKPOINT_DIR)
+    def artifacts(
+        query: str | None = None,
+        artifact_type: str | None = None,
+        project_id: str | None = None,
+        run_id: str | None = None,
+        lock_status: str | None = None,
+        has_revisions: bool | None = None,
+        updated_after: str | None = None,
+        updated_before: str | None = None,
+    ) -> dict:
         artifacts: list[dict] = []
+        refs = _get_artifact_refs()
+        after_dt = _parse_datetime(updated_after)
+        before_dt = _parse_datetime(updated_before)
 
-        for row in inspector.list_checkpoints():
-            cp = inspector.load_checkpoint(row["checkpoint_id"])
-            if cp is None:
+        for artifact_id in sorted(_all_artifact_ids()):
+            artifact = _seed_artifact_if_missing(artifact_id)
+            artifact_dt = _parse_datetime(artifact.get("updated_at"))
+            artifact_refs = refs.get(artifact_id, [])
+            item = {
+                "artifact_id": artifact_id,
+                "type": artifact.get("metadata", {}).get("type"),
+                "lock_status": artifact.get("lock_status", "unlocked"),
+                "project_ids": sorted({ref["project_id"] for ref in artifact_refs}),
+                "run_ids": sorted({ref["checkpoint_id"] for ref in artifact_refs}),
+                "revision_id": artifact.get("revision_id", artifact_id),
+                "revision_count": len(artifact.get("revision_history", [artifact_id])),
+                "updated_at": artifact.get("updated_at"),
+                "updated_by": artifact.get("updated_by"),
+            }
+
+            if artifact_type and artifact_type != item["type"]:
                 continue
-            for step in cp.step_records:
-                for out_id in step.output_artifact_ids:
-                    guessed_type = step.step_type
-                    item = {
-                        "artifact_id": out_id,
-                        "type": guessed_type,
-                        "producer_step": step.step_id,
-                        "checkpoint_id": row["checkpoint_id"],
-                        "project_id": cp.project_id,
-                    }
-                    if artifact_type and artifact_type != guessed_type:
-                        continue
-                    if query and query.lower() not in json.dumps(item).lower():
-                        continue
-                    artifacts.append(item)
+            if project_id and project_id not in item["project_ids"]:
+                continue
+            if run_id and run_id not in item["run_ids"]:
+                continue
+            if lock_status and lock_status != item["lock_status"]:
+                continue
+            if has_revisions is True and item["revision_count"] <= 1:
+                continue
+            if has_revisions is False and item["revision_count"] > 1:
+                continue
+            if after_dt and (artifact_dt is None or artifact_dt < after_dt):
+                continue
+            if before_dt and (artifact_dt is None or artifact_dt > before_dt):
+                continue
+            if query:
+                search_blob = json.dumps({**item, "refs": artifact_refs}).lower()
+                if query.lower() not in search_blob:
+                    continue
+            artifacts.append(item)
 
-        artifacts.sort(key=lambda a: (a["checkpoint_id"], a["artifact_id"]), reverse=True)
+        artifacts.sort(key=lambda a: (a.get("updated_at") or "", a["artifact_id"]), reverse=True)
         return {"artifacts": artifacts[:300]}
 
+    @app.get("/api/artifacts/search")
+    def artifact_search(
+        q: str | None = None,
+        artifact_id: str | None = None,
+        artifact_type: str | None = None,
+        project_id: str | None = None,
+        run_id: str | None = None,
+        lock_status: str | None = None,
+        has_revisions: bool | None = None,
+        updated_after: str | None = None,
+        updated_before: str | None = None,
+    ) -> dict:
+        params = {
+            "query": q,
+            "artifact_type": artifact_type,
+            "project_id": project_id,
+            "run_id": run_id,
+            "lock_status": lock_status,
+            "has_revisions": has_revisions,
+            "updated_after": updated_after,
+            "updated_before": updated_before,
+        }
+        rows = artifacts(**params).get("artifacts", [])
+        if artifact_id:
+            rows = [row for row in rows if row["artifact_id"] == artifact_id]
+        return {"results": rows, "count": len(rows)}
+
     @app.get("/api/artifacts/{artifact_id}")
-    def artifact_detail(artifact_id: str) -> dict:
-        artifact = _seed_artifact_if_missing(artifact_id)
-        return {"artifact": artifact}
+    def artifact_detail(artifact_id: str, include_raw: bool = True) -> dict:
+        return _artifact_detail_payload(artifact_id, include_raw=include_raw, refs_by_artifact=_get_artifact_refs())
 
     @app.post("/api/artifacts/{artifact_id}/validate")
     def artifact_validate(artifact_id: str, request: ArtifactSaveRequest) -> dict:
-        if artifact_id.startswith("SPEC-"):
-            errors = _structured_validation_errors(request.payload)
-            if errors:
-                return {"ok": False, "errors": errors}
+        result = _artifact_validation_result(artifact_id, request.payload)
+        if result["ok"] and artifact_id.startswith("SPEC-"):
             validated = _validate_novel_spec(request.payload)
-            return {"ok": True, "artifact": validated.model_dump(mode="json"), "errors": []}
-        return {"ok": True, "errors": []}
+            result["artifact"] = validated.model_dump(mode="json")
+        return result
 
     @app.post("/api/artifacts/{artifact_id}/lock")
-    def artifact_lock(artifact_id: str) -> dict:
+    def artifact_lock(artifact_id: str, request: ArtifactLockRequest | None = None) -> dict:
+        request = request or ArtifactLockRequest()
         artifact = _seed_artifact_if_missing(artifact_id)
-        artifact["lock_status"] = "locked"
-        artifact["updated_by"] = "control-plane"
-        artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        lock_owner = artifact.get("lock_owner")
+        if artifact.get("lock_status") == "locked":
+            if lock_owner and lock_owner != request.editor:
+                raise HTTPException(status_code=409, detail="Artifact is already locked by another editor.")
+            if not lock_owner:
+                _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
+                _write_json(_artifact_path(artifact_id), artifact)
+            return {
+                "ok": True,
+                "artifact": artifact,
+                "lock": {
+                    "status": "locked",
+                    "locked_by": artifact.get("lock_owner"),
+                    "locked_at": artifact.get("lock_updated_at"),
+                },
+            }
+        _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
         _write_json(_artifact_path(artifact_id), artifact)
-        return {"artifact": artifact}
+        return {
+            "ok": True,
+            "artifact": artifact,
+            "lock": {
+                "status": "locked",
+                "locked_by": artifact.get("lock_owner"),
+                "locked_at": artifact.get("lock_updated_at"),
+            },
+        }
 
     @app.post("/api/artifacts/{artifact_id}/unlock")
-    def artifact_unlock(artifact_id: str) -> dict:
+    def artifact_unlock(artifact_id: str, request: ArtifactLockRequest | None = None) -> dict:
+        request = request or ArtifactLockRequest()
         artifact = _seed_artifact_if_missing(artifact_id)
-        artifact["lock_status"] = "unlocked"
-        artifact["updated_by"] = "control-plane"
-        artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        lock_owner = artifact.get("lock_owner")
+        if artifact.get("lock_status") == "locked" and lock_owner and lock_owner != request.editor:
+            raise HTTPException(
+                status_code=409,
+                detail="Artifact is locked by another editor.",
+            )
+        _apply_lock_metadata(artifact, request.editor, request.reason, "unlocked")
         _write_json(_artifact_path(artifact_id), artifact)
-        return {"artifact": artifact}
+        return {
+            "ok": True,
+            "artifact": artifact,
+            "lock": {"status": "unlocked", "locked_by": None, "locked_at": artifact.get("lock_updated_at")},
+        }
 
     @app.get("/api/artifacts/{artifact_id}/history")
     def artifact_history(artifact_id: str) -> dict:
         artifact = _seed_artifact_if_missing(artifact_id)
         history = artifact.get("revision_history", [artifact_id])
-        return {"artifact_id": artifact_id, "revisions": history}
+        return {
+            "artifact_id": artifact_id,
+            "current_revision": artifact.get("revision_id", artifact_id),
+            "revisions": _artifact_revision_entries(history),
+        }
 
     @app.get("/api/artifacts/{artifact_id}/lineage")
     def artifact_lineage(artifact_id: str) -> dict:
         artifact = _seed_artifact_if_missing(artifact_id)
+        history = artifact.get("revision_history", [artifact_id])
+        revision_payloads = {rid: _seed_artifact_if_missing(rid) for rid in history}
         return {
             "artifact_id": artifact_id,
             "parent_revision": artifact.get("parent_revision"),
-            "children": [],
-            "revision_history": artifact.get("revision_history", [artifact_id]),
+            "children": _artifact_children(artifact_id),
+            "revision_history": history,
+            "lineage": {
+                "nodes": _artifact_revision_entries(history),
+                "edges": [
+                    {"from": revision_payloads[rid].get("parent_revision"), "to": rid}
+                    for rid in history
+                    if revision_payloads[rid].get("parent_revision")
+                ],
+            },
         }
 
     @app.get("/api/artifacts/{artifact_id}/diff/{other_revision}")
@@ -592,7 +889,30 @@ def create_app() -> FastAPI:
         diff = "\n".join(
             unified_diff(other_text, current_text, fromfile=other_revision, tofile=artifact_id, lineterm="")
         )
-        return {"diff": diff}
+        current_flat = _flatten_paths(current)
+        other_flat = _flatten_paths(other)
+        all_keys = sorted(set(current_flat) | set(other_flat))
+        changed_fields = []
+        for key in all_keys:
+            if current_flat.get(key) != other_flat.get(key):
+                changed_fields.append(
+                    {
+                        "field": key,
+                        "from": other_flat.get(key),
+                        "to": current_flat.get(key),
+                    }
+                )
+        return {
+            "artifact_id": artifact_id,
+            "other_revision": other_revision,
+            "diff": diff,
+            "metadata": {
+                "changed_field_count": len(changed_fields),
+                "left_revision": other.get("revision_id", other_revision),
+                "right_revision": current.get("revision_id", artifact_id),
+            },
+            "changed_fields": changed_fields,
+        }
 
     @app.post("/api/artifacts/{artifact_id}")
     def artifact_save(artifact_id: str, request: ArtifactSaveRequest) -> dict:
@@ -603,7 +923,12 @@ def create_app() -> FastAPI:
                 status_code=409,
                 detail="Artifact is locked. Create a revision or unlock before editing.",
             )
-        validated = _validate_novel_spec(request.payload)
+        validation_result = _artifact_validation_result(artifact_id, request.payload)
+        if not validation_result["ok"]:
+            raise HTTPException(status_code=400, detail={"message": "Validation failed.", **validation_result})
+        validated_payload = request.payload
+        if artifact_id.startswith("SPEC-"):
+            validated_payload = _validate_novel_spec(request.payload).model_dump(mode="json")
 
         target_id = artifact_id
         parent_revision = request.parent_revision or artifact_id
@@ -613,20 +938,35 @@ def create_app() -> FastAPI:
             target_id = _new_id("SPEC")
             revision_history.append(target_id)
 
-        payload = validated.model_dump(mode="json")
+        payload = validated_payload
         payload["metadata"]["id"] = target_id
         payload["revision_id"] = target_id
         payload["parent_revision"] = parent_revision
         payload["revision_history"] = revision_history
         payload["updated_by"] = request.editor
         payload["updated_at"] = datetime.now(tz=UTC).isoformat()
+        payload["lock_status"] = existing.get("lock_status", "unlocked") if not request.create_revision else "unlocked"
+        payload["lock_owner"] = None
+        payload["lock_updated_at"] = payload["updated_at"]
+        payload["revision_note"] = request.revision_note
 
         _write_json(_artifact_path(target_id), payload)
         if request.create_revision:
             existing["revision_history"] = revision_history
             _write_json(_artifact_path(artifact_id), existing)
 
-        return {"artifact_id": target_id, "artifact": payload}
+        return {
+            "ok": True,
+            "artifact_id": target_id,
+            "artifact": payload,
+            "save": {
+                "created_revision": request.create_revision,
+                "parent_revision": parent_revision,
+                "new_revision_id": target_id if request.create_revision else None,
+            },
+            "validation": validation_result,
+            "lock_conflict": None,
+        }
 
     @app.post("/api/eval")
     def run_eval(request: EvalRequest) -> dict:

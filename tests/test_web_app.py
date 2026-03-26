@@ -181,15 +181,18 @@ def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
 
     history = client.get("/api/artifacts/SPEC-000001/history")
     assert history.status_code == 200
-    assert revision_id in history.json()["revisions"]
+    assert revision_id in [entry["revision_id"] for entry in history.json()["revisions"]]
+    assert history.json()["current_revision"] == "SPEC-000001"
 
     lineage = client.get("/api/artifacts/SPEC-000001/lineage")
     assert lineage.status_code == 200
     assert lineage.json()["revision_history"]
+    assert any(edge["from"] == "SPEC-000001" and edge["to"] == revision_id for edge in lineage.json()["lineage"]["edges"])
 
     diff = client.get(f"/api/artifacts/{revision_id}/diff/SPEC-000001")
     assert diff.status_code == 200
     assert isinstance(diff.json()["diff"], str)
+    assert "changed_fields" in diff.json()
 
 
 def test_artifact_validate_and_lock_unlock(tmp_path: Path):
@@ -200,11 +203,50 @@ def test_artifact_validate_and_lock_unlock(tmp_path: Path):
     valid = client.post("/api/artifacts/SPEC-000001/validate", json={"payload": artifact})
     assert valid.status_code == 200
     assert valid.json()["ok"] is True
+    assert valid.json()["status"] == "passed"
+    assert valid.json()["summary"]["error_count"] == 0
 
     unlocked = client.post("/api/artifacts/SPEC-000001/unlock")
     assert unlocked.status_code == 200
     assert unlocked.json()["artifact"]["lock_status"] == "unlocked"
+    assert unlocked.json()["lock"]["status"] == "unlocked"
 
-    locked = client.post("/api/artifacts/SPEC-000001/lock")
+    locked = client.post("/api/artifacts/SPEC-000001/lock", json={"editor": "tester-a"})
     assert locked.status_code == 200
     assert locked.json()["artifact"]["lock_status"] == "locked"
+    assert locked.json()["lock"]["locked_by"] == "tester-a"
+
+
+def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
+    client = _build_client(tmp_path)
+    artifact_id = "SPEC-000001"
+
+    detail = client.get(f"/api/artifacts/{artifact_id}")
+    assert detail.status_code == 200
+    body = detail.json()
+    assert body["artifact_id"] == artifact_id
+    assert "lock" in body
+    assert "revision" in body
+    assert "validation" in body
+
+    detail_without_raw = client.get(f"/api/artifacts/{artifact_id}", params={"include_raw": False})
+    assert detail_without_raw.status_code == 200
+    assert "artifact" not in detail_without_raw.json()
+
+    lock = client.post(f"/api/artifacts/{artifact_id}/lock", json={"editor": "alpha"})
+    assert lock.status_code == 200
+    conflict = client.post(f"/api/artifacts/{artifact_id}/unlock", json={"editor": "beta"})
+    assert conflict.status_code == 409
+
+    results = client.get("/api/artifacts/search", params={"artifact_id": artifact_id, "lock_status": "locked"})
+    assert results.status_code == 200
+    assert results.json()["count"] >= 1
+    assert any(row["artifact_id"] == artifact_id for row in results.json()["results"])
+
+    invalid = client.post(
+        f"/api/artifacts/{artifact_id}/validate",
+        json={"payload": {"metadata": {"id": artifact_id}}},
+    )
+    assert invalid.status_code == 200
+    assert invalid.json()["ok"] is False
+    assert invalid.json()["summary"]["error_count"] > 0
