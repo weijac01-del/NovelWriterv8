@@ -537,6 +537,89 @@ def run_golden_path(
         raise typer.Exit(code=1)
 
 
+@app.command("source-registry")
+def source_registry_cmd(
+    batch_dir: Path = typer.Option(
+        ..., exists=True, readable=True,
+        help="Path to a batch directory containing batch_manifest.json.",
+    ),
+    output: Path = typer.Option(
+        REPO_ROOT / "workstreams" / "source_intelligence_retrieval" / "staging"
+        / "source_registry.json",
+        help="Output path for the registry JSON file.",
+    ),
+) -> None:
+    """Build the source registry from a batch directory."""
+    from novelwriter.source_registry import SourceRegistry
+
+    registry = SourceRegistry()
+    for manifest_name in ("batch_manifest.json", "production_manifest.json"):
+        manifest_path = batch_dir / manifest_name
+        if manifest_path.exists():
+            entries = registry.ingest_batch_manifest(manifest_path)
+            typer.echo(f"Ingested {len(entries)} sources from {manifest_name}.")
+    if registry.violations:
+        typer.echo(f"  {len(registry.violations)} gating violation(s) recorded.")
+    registry.save(output)
+    typer.echo(f"Registry saved to {output} ({len(registry)} entries).")
+
+
+@app.command("source-retrieve")
+def source_retrieve_cmd(
+    batch_dir: Path = typer.Option(
+        ..., exists=True, readable=True,
+        help="Path to a batch directory with outputs/ subdirectory.",
+    ),
+    record_type: str | None = typer.Option(None, help="Filter by record type."),
+    pack_family: str | None = typer.Option(None, help="Filter by pack family."),
+    min_confidence: float | None = typer.Option(None, help="Minimum extraction confidence."),
+    limit: int = typer.Option(20, help="Maximum results."),
+) -> None:
+    """Query the source/evidence layer from a batch directory."""
+    from novelwriter.source_retrieval import SourceRetriever, load_batch_outputs
+
+    registry, store = load_batch_outputs(batch_dir)
+    retriever = SourceRetriever(registry, store)
+    result = retriever.retrieve(
+        record_type=record_type,
+        pack_family=pack_family,
+        min_confidence=min_confidence,
+        limit=limit,
+    )
+    typer.echo(f"Retrieved {result.count} records.")
+    typer.echo(f"  Governance: {result.source_governance}")
+    for rec in result.records[:5]:
+        typer.echo(
+            f"  - {rec.record_id} type={rec.record_type} "
+            f"conf={rec.extraction_confidence:.2f}"
+        )
+    if result.count > 5:
+        typer.echo(f"  ... and {result.count - 5} more.")
+
+
+@app.command("source-stats")
+def source_stats_cmd(
+    batch_dir: Path = typer.Option(
+        ..., exists=True, readable=True,
+        help="Path to a batch directory with outputs/ subdirectory.",
+    ),
+) -> None:
+    """Show statistics for the source/evidence layer."""
+    from novelwriter.source_retrieval import load_batch_outputs
+
+    registry, store = load_batch_outputs(batch_dir)
+    typer.echo(f"Registry: {len(registry)} sources")
+    violations = registry.validate_all()
+    if violations:
+        typer.echo(f"  {len(violations)} gating violation(s)")
+    stats = store.stats()
+    typer.echo(f"Record store: {stats['total_records']} records from {stats['loaded_files']} files")
+    for rtype, count in sorted(stats["record_type_counts"].items()):
+        typer.echo(f"  {rtype}: {count}")
+    for family, count in sorted(stats["pack_family_counts"].items()):
+        typer.echo(f"  [pack] {family}: {count}")
+
+
 @app.command("serve")
 def serve_control_plane(
     host: str = typer.Option("127.0.0.1", help="Host interface."),

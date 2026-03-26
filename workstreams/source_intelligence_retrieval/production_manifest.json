@@ -1,0 +1,106 @@
+{
+  "workstream_id": "source_intelligence_retrieval",
+  "version": "v1.0",
+  "status": "production_ready",
+  "description": "Source Intelligence and Retrieval layer for NovelWriter MVP. Consolidates source governance, evidence retrieval, and promotion workflows.",
+  "modules": [
+    {
+      "module": "source_registry",
+      "path": "src/novelwriter/source_registry.py",
+      "purpose": "Canonical source registry with provenance enforcement and gating rules",
+      "exports": [
+        "SourceRegistry",
+        "SourceEntry",
+        "GatingViolation",
+        "validate_downstream_use",
+        "check_transition",
+        "DOWNSTREAM_USE_CLASSES"
+      ]
+    },
+    {
+      "module": "source_retrieval",
+      "path": "src/novelwriter/source_retrieval.py",
+      "purpose": "Evidence record store and governed retrieval engine",
+      "exports": [
+        "RecordStore",
+        "EvidenceRecord",
+        "SourceRetriever",
+        "RetrievalResult",
+        "load_batch_outputs"
+      ]
+    },
+    {
+      "module": "source_promotion",
+      "path": "src/novelwriter/source_promotion.py",
+      "purpose": "Evidence promotion pipeline with review and gating gates",
+      "exports": [
+        "PromotionPipeline",
+        "PromotionRecord",
+        "PromotionDecision",
+        "PROMOTION_TIERS",
+        "SAFE_TRANSFORMATIONS",
+        "FORBIDDEN_TRANSFORMATIONS"
+      ]
+    }
+  ],
+  "tests": {
+    "path": "tests/test_source_intelligence.py",
+    "count": 68,
+    "coverage": [
+      "SourceEntry creation and validation",
+      "Gating rule enforcement (6 rules)",
+      "Downstream-use transition checking",
+      "Registry CRUD, persistence, batch manifest ingestion",
+      "JSONL and JSONL.gz record loading",
+      "Multi-dimension query with composite filters",
+      "Governed retrieval with quarantine exclusion",
+      "Context engine integration format",
+      "Promotion lifecycle (intake/review/promote/canonicalize)",
+      "Forbidden transformation blocking",
+      "End-to-end integration pipeline"
+    ]
+  },
+  "cli_commands": [
+    "source-registry",
+    "source-retrieve",
+    "source-stats"
+  ],
+  "governance_rules_enforced": {
+    "downstream_use_classes": [
+      "direct_structured_ingestion",
+      "abstraction_only",
+      "qa_only",
+      "quarantined",
+      "do_not_use_for_generation"
+    ],
+    "gating_rules": [
+      "unknown_license_blocks_direct_ingestion",
+      "restricted_license_requires_quarantine",
+      "evaluation_class_requires_qa_only",
+      "forbidden_transitions_enforced",
+      "forbidden_transformations_blocked"
+    ],
+    "promotion_tiers": [
+      "candidate",
+      "reviewed",
+      "promoted",
+      "canonical"
+    ],
+    "min_confidence_for_promotion": 0.6
+  },
+  "integration_points": {
+    "context_engine": "SourceRetriever.retrieve_for_context() returns entries for ContextSource.retrieved",
+    "pack_authoring": "SourceRetriever.retrieve_for_pack() provides filtered evidence for pack population",
+    "batch_normalizers": [
+      "book_batch_normalizer.py",
+      "character_dialogue_batch_normalizer.py",
+      "semantic_diction_batch.py"
+    ]
+  },
+  "reference_inputs": [
+    "reference/rights_provenance.md",
+    "reference/policy_matrix.md",
+    "reference/04_SUPPLEMENTAL_EXTRACTION_TARGET_MODEL.md",
+    "reference/06_GATING_AND_SAFE_USE_RULES.md"
+  ]
+}
