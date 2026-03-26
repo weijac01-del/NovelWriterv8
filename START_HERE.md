@@ -2,9 +2,9 @@
 id: DOC-START-HERE
 type: policy
 status: active
-version: v1.0
+version: v1.1
 created: 2025-01-28
-updated: 2025-01-28
+updated: 2026-03-26
 depends_on:
   - DOC-PROJECT-INSTRUCTIONS
   - DOC-PROJECT-OVERVIEW
@@ -14,14 +14,17 @@ tags: [entrypoint, overview]
 provenance:
   source: generated
   rights: owned
-summary: Root entrypoint for the NovelWriter MVP implementation and how it maps to the project instructions.
+summary: Root entrypoint for the current NovelWriter MVP, including the gated Golden Path and control-plane reality.
 ---
 
 # START HERE (Repository Entry)
 
-This repository now includes a working MVP scaffold for the **variable-first novel-generation pipeline** described in `/Project Instructions`. The original project documents remain intact and authoritative.
+This repo now contains a **real MVP implementation surface** for the NovelWriter pipeline described in `/Project Instructions`.
 
-## Canonical references (unchanged)
+The original project documents remain authoritative for long-term vision.
+This file exists to orient a contributor or AI agent to **current repo reality**.
+
+## Canonical references
 
 - `/Project Instructions/START HERE README.md`
 - `/Project Instructions/Project Overview.md`
@@ -30,59 +33,110 @@ This repository now includes a working MVP scaffold for the **variable-first nov
 
 ## What exists now
 
-- **Canonical folder structure** (00–99) with README/INDEX/MANIFEST files per folder.
-- **M0 schema foundation** (Pydantic models + JSON Schema exports + golden examples + tests).
-- **CLI entrypoint** (`novelwriter`) with a smoke run command to validate basic wiring.
-- **Automation stubs** for schema export and manifest regeneration (documented).
-- **Narrative Runtime Core** across:
-  - context engineering runtime (`src/novelwriter/context_engine.py`)
-  - durable graph orchestration (`src/novelwriter/orchestrator.py`)
-  - hierarchical arc/chapter/scene/beat execution (`src/novelwriter/scene_engine.py`)
-  - evidence-grounded QA evaluators (`src/novelwriter/eval_engine.py`)
-  - bounded repair and regression checks (`src/novelwriter/repair_engine.py`)
-  - continuity ledger v2 with propose→validate→commit (`src/novelwriter/continuity_ledger.py`)
-  - editorial control plane inspectors/reporting (`src/novelwriter/editorial.py`)
+### Product and workflow layer
+- Root product-definition docs and MVP docs.
+- Canonical staged lifecycle centered on research, concept, greenlight, spec, lock, plan, draft, continuity, QA, revision, and export.
+- Explicit separation between current reality, MVP, and Perfect.
+
+### Runtime layer
+- `src/novelwriter/golden_path.py` implements the MVP Golden Path.
+- The Golden Path now supports a **two-phase flow**:
+  - prepare concepts,
+  - then continue from a human concept greenlight.
+- CLI support exists for smoke runs, pipeline execution, Golden Path execution, evaluation, benchmarking, export, provider listing, research, ingest, and editorial reporting.
+
+### Control-plane layer
+- FastAPI backend in `src/novelwriter/web/app.py`.
+- React frontend in `frontend/`.
+- Golden Path web flow with:
+  - launch,
+  - concept greenlight,
+  - progress view,
+  - results view.
+- Artifact surfaces for:
+  - browse,
+  - detail,
+  - edit,
+  - validate,
+  - validate-lock,
+  - lock/unlock,
+  - history,
+  - lineage,
+  - diff.
+- Analytics pages and endpoints.
+
+### Evaluation and export layer
+- QA and evaluator infrastructure in `src/novelwriter/eval_engine.py`.
+- Export support including EPUB packaging.
+- Pipeline analytics and QA trend tracking.
+
+## What the MVP currently proves
+
+NovelWriter currently proves that a user can:
+1. start a Golden Path run,
+2. get multiple concept candidates,
+3. greenlight one concept,
+4. continue into spec generation,
+5. validate and lock a spec,
+6. draft under locked constraints,
+7. produce continuity and QA artifacts,
+8. optionally run revision,
+9. and export a traceable bundle.
+
+## What is still incomplete or partial
+
+The repo is materially stronger than an early scaffold, but it is not the finished product.
+The most important remaining gaps visible in the current repo are:
+
+- the Golden Path wizard still lacks a true **spec review/edit step before downstream execution**,
+- live progress updating in the frontend is still incomplete,
+- export download behavior from the UI is still incomplete,
+- planning visibility inside the run flow is still limited,
+- AI-powered drafting is not yet the standard default drafting path,
+- some top-level onboarding docs still lag behind implementation reality.
 
 ## Quickstart
 
-1. Install dependencies (see `pyproject.toml`).
-2. Run tests:
-   - `pytest`
-3. Run a smoke run:
-   - `novelwriter smoke`
-4. Run narrative runtime pipeline:
-   - `novelwriter run-pipeline --pipeline full --project-id PROJ-001`
-5. Inspect editorial control plane:
-   - `novelwriter editorial-checkpoints`
-   - `novelwriter editorial-run-report --checkpoint-id <checkpoint_id>`
-6. Run the local web control plane:
-   - `python -m pip install -e ".[dev,web]"`
-   - `novelwriter serve --host 127.0.0.1 --port 8000`
-   - open `http://127.0.0.1:8000`
+1. Read `README.md`.
+2. Read `AI_AGENT_START_HERE.md`.
+3. Read `MVP_GOLDEN_PATH.md` and `MVP_ACCEPTANCE_CRITERIA.md`.
+4. Use `canonical_quickstart.md` for install, run, and test instructions.
 
-## Web control plane architecture (local-first)
+## Current control-plane reality
 
-- Backend: `src/novelwriter/web/app.py` (FastAPI app wrapping existing runtime modules).
-- Frontend shell: `src/novelwriter/web/static/` (`index.html`, `style.css`, `app.js`).
-- Runtime integration points:
-  - orchestrator execution (`ExecutionEngine`, `PipelineFactory`)
-  - evaluator/benchmark (`EvalHarness`, `BenchmarkFixtures`)
-  - editorial/reporting (`RunInspector`, `ContextBundleInspector`, `HTMLReportGenerator`)
-  - live run updates via SSE (`GET /api/runs/{run_id}/events`)
-  - persisted packet/spec artifact editing with lock/revision APIs (`/api/artifacts/*`)
-- Tests:
-  - `tests/test_web_app.py` for API routes and control-plane surface smoke coverage.
+### Backend
+- FastAPI app: `src/novelwriter/web/app.py`
+- Golden Path session endpoints:
+  - `POST /api/golden-path/runs`
+  - `GET /api/golden-path/runs/{run_id}`
+  - `POST /api/golden-path/runs/{run_id}/greenlight`
+- One-shot endpoint still exists:
+  - `POST /api/golden-path`
+
+### Frontend
+- React/Vite app in `frontend/`
+- Main workflow route is `/new-run`
+- Additional surfaces include dashboard, runs, run detail, artifacts, editor, compare, analytics, and settings
+
+### Artifact governance
+- Spec artifacts can be validated before lock
+- Locking is explicit, not implied
+- Revision history, lineage, and compare views exist in the current repo
 
 ## Navigation
 
-- `INDEX.md` — root navigation map.
-- `03_PIPELINE/schemas/` — canonical schemas + examples.
-- `08_AUTOMATIONS/` — scripts and workflow notes.
-- `00_ADMIN/` — decisions, changelog, policies.
+- `README.md` — high-level product orientation
+- `AI_AGENT_START_HERE.md` — mandatory agent guardrails
+- `MVP_GOLDEN_PATH.md` — official current MVP sequence
+- `Development_Tracker_MVP.md` — current near-term status tracking
+- `canonical_quickstart.md` — install/run/test path
+- `frontend_workstation_audit.md` — current workstation assessment
+- `updated_mvp_execution_plan.md` — practical next-step plan
 
-## Non-negotiables enforced
+## Non-negotiables
 
-- Variable-first: Novel Spec is locked before drafts.
-- Traceability: all artifacts include provenance + version metadata.
-- Versioning: immutable outputs and pointer files.
-- Originality-safe: style is parameterized, no author imitation.
+- Variable-first: drafting is downstream of control.
+- Artifact-first: decisions should survive as durable artifacts.
+- Greenlight before commitment: concept choice is governed.
+- Lock before drafting: no draft generation without validated lock.
+- Originality-safe style: parameterized, not imitative.
