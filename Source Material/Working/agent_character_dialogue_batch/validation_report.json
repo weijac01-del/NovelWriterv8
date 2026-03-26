@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "checked_raw_record_types": [
+    "raw_character_record",
+    "raw_dialogue_turn",
+    "raw_metadata_record",
+    "raw_relation_record",
+    "raw_scenario_record",
+    "raw_summary_record"
+  ],
+  "checked_evidence_record_types": [
+    "character_archetype_candidate",
+    "character_role_candidate",
+    "character_trait_candidate",
+    "character_voice_candidate",
+    "continuity_signal_candidate",
+    "dialogue_behavior_candidate",
+    "scenario_prompt_candidate",
+    "scene_diction_signal",
+    "scene_function_candidate",
+    "scene_syntax_signal"
+  ],
+  "validation_errors": []
+}

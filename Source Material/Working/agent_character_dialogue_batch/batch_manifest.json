@@ -1,0 +1,76 @@
+{
+  "batch_id": "agent_character_dialogue_batch",
+  "sources_handled": [
+    {
+      "source_id": "character_codex",
+      "source_name": "CharacterCodex",
+      "source_file_name": "character_codex.json",
+      "source_file_path": "inputs/raw/character_codex.json",
+      "source_size_bytes": 11218135,
+      "source_sha1": "503734032059c4ada90a936bc6519462bf6f172e",
+      "source_mode": "persona_dataset"
+    },
+    {
+      "source_id": "coser_test_set",
+      "source_name": "CoSER Test Set",
+      "source_file_name": "test_set.json",
+      "source_file_path": "inputs/raw/test_set.json",
+      "source_size_bytes": 2567567,
+      "source_sha1": "036aaba2ac0f7925af21725b85a711190ae01ec0",
+      "source_mode": "structured_dialogue_dataset"
+    },
+    {
+      "source_id": "dialogue_train_2",
+      "source_name": "Dialogue Train Split",
+      "source_file_name": "train 2.csv",
+      "source_file_path": "inputs/raw/train 2.csv",
+      "source_size_bytes": 11321474,
+      "source_sha1": "ca32425a6a8d8e3fd94e618a180b898de0069f4b",
+      "source_mode": "speaker_tagged_dialogue"
+    },
+    {
+      "source_id": "dialogue_test_2",
+      "source_name": "Dialogue Test Split",
+      "source_file_name": "test 2.csv",
+      "source_file_path": "inputs/raw/test 2.csv",
+      "source_size_bytes": 1353147,
+      "source_sha1": "35797753a07509c8bdc01d323c9b1bb3ba54bee8",
+      "source_mode": "speaker_tagged_dialogue"
+    }
+  ],
+  "outputs_created": {
+    "raw_character_record": "normalized/raw_character_record.jsonl.gz",
+    "raw_scenario_record": "normalized/raw_scenario_record.jsonl.gz",
+    "raw_summary_record": "normalized/raw_summary_record.jsonl.gz",
+    "raw_metadata_record": "normalized/raw_metadata_record.jsonl.gz",
+    "raw_dialogue_turn": "normalized/raw_dialogue_turn.jsonl.gz",
+    "raw_relation_record": "normalized/raw_relation_record.jsonl.gz",
+    "character_voice_candidate": "evidence/character_voice_candidate.jsonl.gz",
+    "dialogue_behavior_candidate": "evidence/dialogue_behavior_candidate.jsonl.gz",
+    "character_archetype_candidate": "evidence/character_archetype_candidate.jsonl.gz",
+    "character_trait_candidate": "evidence/character_trait_candidate.jsonl.gz",
+    "character_role_candidate": "evidence/character_role_candidate.jsonl.gz",
+    "continuity_signal_candidate": "evidence/continuity_signal_candidate.jsonl.gz",
+    "scene_function_candidate": "evidence/scene_function_candidate.jsonl.gz",
+    "scene_diction_signal": "evidence/scene_diction_signal.jsonl.gz",
+    "scene_syntax_signal": "evidence/scene_syntax_signal.jsonl.gz",
+    "scenario_prompt_candidate": "evidence/scenario_prompt_candidate.jsonl.gz",
+    "voice_pack_precursor_bundles.json.gz": "bundles/voice_pack_precursor_bundles.json.gz",
+    "dialogue_behavior_bundles.json.gz": "bundles/dialogue_behavior_bundles.json.gz",
+    "persona_system_precursor_bundles.json.gz": "bundles/persona_system_precursor_bundles.json.gz",
+    "scene_lexicon_evidence_bundles.json.gz": "bundles/scene_lexicon_evidence_bundles.json.gz"
+  },
+  "safe_use_posture": {
+    "default_allowed_downstream_use": "abstraction_only",
+    "raw_layer_policy": "raw source files copied locally; normalized outputs retain hashes/stats instead of expressive text",
+    "human_review_triggers": [
+      "ip_heavy literary characters",
+      "voice behavior tied to recognizable characters",
+      "unclear licensing for copied dialogue datasets"
+    ]
+  },
+  "unresolved_issues": [
+    "CSV dialogue datasets use transient speaker labels like Person1/Person2, so character persistence is role-slot based rather than identity based.",
+    "Source licensing is not explicit in the landing zone and remains marked unknown_needs_review or unknown_ip_heavy."
+  ]
+}
