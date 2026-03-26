@@ -13,6 +13,7 @@ import type {
   SearchResponse,
   ValidationResponse,
   RunDetail,
+  GoldenPathRunDetail,
   RunSummary,
   ProviderConfig,
   BenchmarkRun,
@@ -62,6 +63,27 @@ export const createRun = (pipeline: string, projectId: string) =>
   request<{ run_id: string; status: string }>('/api/runs', {
     method: 'POST',
     body: JSON.stringify({ pipeline, project_id: projectId }),
+  });
+
+export const createGoldenPathRun = (body: {
+  seed_idea: string;
+  title: string;
+  genre: string;
+  chapter_count: number;
+  target_word_count: number;
+}) =>
+  request<GoldenPathRunDetail>('/api/golden-path/runs', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+
+export const getGoldenPathRun = (runId: string) =>
+  request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}`);
+
+export const greenlightGoldenPathConcept = (runId: string, conceptId: string) =>
+  request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}/greenlight`, {
+    method: 'POST',
+    body: JSON.stringify({ concept_id: conceptId }),
   });
 
 export const getRunDetail = (checkpointId: string) =>

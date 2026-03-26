@@ -22,11 +22,15 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exports = exportQuery.data?.exports ?? [];
 
   // Group artifacts by likely type based on ID patterns
-  const conceptArtifacts = artifacts.filter((a) => a.toLowerCase().includes('concept'));
-  const specArtifacts = artifacts.filter((a) => a.toLowerCase().includes('spec'));
-  const draftArtifacts = artifacts.filter(
+  const conceptArtifacts = [...new Set(artifacts.filter(
+    (a) => a.toLowerCase().includes('concept') || a.toLowerCase().startsWith('cpt-'),
+  ))];
+  const specArtifacts = [...new Set(artifacts.filter(
+    (a) => a.toLowerCase().includes('spec') || a.toLowerCase().startsWith('spec-'),
+  ))];
+  const draftArtifacts = [...new Set(artifacts.filter(
     (a) => a.toLowerCase().includes('draft') || a.toLowerCase().includes('chapter'),
-  );
+  ))];
   const qaArtifacts = artifacts.filter(
     (a) => a.toLowerCase().includes('qa') || a.toLowerCase().includes('evaluation') || a.toLowerCase().includes('quality'),
   );

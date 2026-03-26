@@ -66,6 +66,23 @@ class GoldenPathRequest(BaseModel):
     narrative_pass_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
 
 
+class GoldenPathGreenlightRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    concept_id: str
+
+
+class GoldenPathSessionState(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: str
+    status: str
+    created_at: str
+    updated_at: str
+    prepared: dict
+    result: dict | None = None
+
+
 class EvalRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -133,6 +150,55 @@ def _lock_payload(
 
 def _new_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
+
+
+def _golden_path_session_path(run_id: str) -> Path:
+    return CHECKPOINT_DIR / f"golden-path-session-{run_id}.json"
+
+
+def _save_golden_path_session(session: GoldenPathSessionState) -> None:
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    _golden_path_session_path(session.run_id).write_text(
+        session.model_dump_json(indent=2),
+        encoding="utf-8",
+    )
+
+
+def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
+    path = _golden_path_session_path(run_id)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Golden Path run not found")
+    return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
+    prepared = session.prepared
+    result = session.result or {}
+    active = result if result else prepared
+    stages = active.get("stages", [])
+    artifact_ids = [
+        artifact_id
+        for stage in stages
+        for artifact_id in stage.get("artifact_ids", [])
+    ]
+    return {
+        "run_id": session.run_id,
+        "status": session.status,
+        "created_at": session.created_at,
+        "updated_at": session.updated_at,
+        "input": prepared.get("input"),
+        "stages": stages,
+        "concept_candidates": prepared.get("concept_candidates", []),
+        "auto_selected_concept_id": prepared.get("auto_selected_concept_id"),
+        "selected_concept_id": result.get("selected_concept_id"),
+        "artifact_ids": artifact_ids,
+        "spec_id": result.get("spec_id"),
+        "spec_locked": result.get("spec_locked", False),
+        "qa_passed": result.get("qa_passed"),
+        "revision_applied": result.get("revision_applied", False),
+        "error": result.get("error"),
+        "success": result.get("success", False),
+    }
 
 
 def _make_engine() -> ExecutionEngine:
@@ -1062,6 +1128,62 @@ def create_app() -> FastAPI:
             response["error"] = result.error
 
         return response
+
+    @app.post("/api/golden-path/runs")
+    def create_golden_path_run(request: GoldenPathRequest) -> dict:
+        from novelwriter.golden_path import GoldenPathInput, GoldenPathRunner
+
+        run_id = _new_id("GPRUN")
+        user_input = GoldenPathInput(
+            seed_idea=request.seed_idea,
+            title=request.title,
+            inspiration_text=request.seed_idea,
+            genre=request.genre,
+            chapter_count=request.chapter_count,
+            target_word_count=request.target_word_count,
+            use_ai_spec_builder=request.use_ai_spec_builder,
+            enable_revision=request.enable_revision,
+            max_revision_cycles=request.max_revision_cycles,
+            enable_enhanced_qa=request.enable_enhanced_qa,
+            narrative_pass_threshold=request.narrative_pass_threshold,
+        )
+        output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
+        runner = GoldenPathRunner(output_dir=output_dir)
+        prepared = runner.prepare_concepts(user_input, run_id=run_id)
+        stamp = datetime.now(tz=UTC).isoformat()
+        session = GoldenPathSessionState(
+            run_id=run_id,
+            status="awaiting_concept_greenlight",
+            created_at=stamp,
+            updated_at=stamp,
+            prepared=prepared.model_dump(mode="json"),
+        )
+        _save_golden_path_session(session)
+        return _golden_path_detail_payload(session)
+
+    @app.get("/api/golden-path/runs/{run_id}")
+    def golden_path_run_detail(run_id: str) -> dict:
+        session = _load_golden_path_session(run_id)
+        return _golden_path_detail_payload(session)
+
+    @app.post("/api/golden-path/runs/{run_id}/greenlight")
+    def greenlight_golden_path_concept(run_id: str, request: GoldenPathGreenlightRequest) -> dict:
+        from novelwriter.golden_path import GoldenPathRunner, PreparedConceptRun
+
+        session = _load_golden_path_session(run_id)
+        prepared = PreparedConceptRun.model_validate(session.prepared)
+        output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
+        runner = GoldenPathRunner(output_dir=output_dir)
+        result = runner.complete_from_greenlight(prepared, request.concept_id)
+        session = session.model_copy(
+            update={
+                "status": "completed" if result.success else "failed",
+                "updated_at": datetime.now(tz=UTC).isoformat(),
+                "result": result.model_dump(mode="json"),
+            }
+        )
+        _save_golden_path_session(session)
+        return _golden_path_detail_payload(session)
 
     @app.post("/api/eval")
     def run_eval(request: EvalRequest) -> dict:

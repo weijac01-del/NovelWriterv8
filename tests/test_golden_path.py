@@ -25,6 +25,7 @@ from novelwriter.golden_path import (
     DraftingEngine,
     ExportBundler,
     GoldenPathInput,
+    PreparedConceptRun,
     GoldenPathResult,
     GoldenPathRunner,
     InputNormalizer,
@@ -172,6 +173,33 @@ class TestGoldenPathInput:
                 seed_idea="A detective investigates an impossible crime.", style_preset=preset
             )
             assert inp.style_preset == preset
+
+
+class TestPreparedConceptRun:
+    def test_prepare_concepts_pauses_after_evaluation(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input, run_id="RUN-PREP-001")
+
+        assert isinstance(prepared, PreparedConceptRun)
+        assert prepared.run_id == "RUN-PREP-001"
+        assert len(prepared.concept_candidates) == 3
+        assert [stage.stage for stage in prepared.stages] == [
+            "input_normalization",
+            "concept_generation",
+            "concept_evaluation",
+        ]
+        assert prepared.auto_selected_concept_id is not None
+
+    def test_complete_from_greenlight_uses_selected_concept(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input, run_id="RUN-PREP-002")
+        chosen = prepared.concept_candidates[-1].concept.metadata.id
+
+        result = runner.complete_from_greenlight(prepared, chosen)
+
+        assert result.selected_concept_id == chosen
+        assert any(stage.stage == "concept_greenlight" for stage in result.stages)
+        assert result.spec_locked is True
 
 
 # ---------------------------------------------------------------------------

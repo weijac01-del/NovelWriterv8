@@ -355,6 +355,20 @@ class GoldenPathResult(BaseModel):
     error: str | None = None
 
 
+class PreparedConceptRun(BaseModel):
+    """Paused Golden Path state after concept evaluation, before human greenlight."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: str
+    input: GoldenPathInput
+    stages: list[StageResult]
+    seed: SeedPacket
+    research: ResearchPacket
+    concept_candidates: list[ConceptCandidate]
+    auto_selected_concept_id: str | None = None
+
+
 # ---------------------------------------------------------------------------
 # Stage implementations
 # ---------------------------------------------------------------------------
@@ -1773,69 +1787,108 @@ class GoldenPathRunner:
     def __init__(self, output_dir: Path | None = None) -> None:
         self.output_dir = output_dir
 
-    def run(self, user_input: GoldenPathInput) -> GoldenPathResult:
-        """Execute the complete Golden Path pipeline."""
-        run_id = _make_id("RUN")
+    def prepare_concepts(
+        self,
+        user_input: GoldenPathInput,
+        *,
+        run_id: str | None = None,
+    ) -> PreparedConceptRun:
+        """Run the pipeline through concept evaluation and pause for human choice."""
+        run_id = run_id or _make_id("RUN")
         stages: list[StageResult] = []
-        result = GoldenPathResult(run_id=run_id, input=user_input, stages=stages)
+
+        normalizer = InputNormalizer()
+        seed, research = normalizer.normalize(user_input)
+        stages.append(
+            StageResult(
+                stage="input_normalization",
+                status=StageStatus.success,
+                artifact_ids=[seed.metadata.id, research.metadata.id],
+                summary=(
+                    f"Created SeedPacket ({seed.metadata.id}) "
+                    f"and ResearchPacket ({research.metadata.id})."
+                ),
+            )
+        )
+
+        generator = ConceptGenerator()
+        concepts = generator.generate(seed, research, user_input.genre, count=3)
+        stages.append(
+            StageResult(
+                stage="concept_generation",
+                status=StageStatus.success,
+                artifact_ids=[c.metadata.id for c in concepts],
+                summary=f"Generated {len(concepts)} concept candidates.",
+            )
+        )
+
+        evaluator = ConceptEvaluator()
+        ranked = evaluator.evaluate(concepts)
+        selected = evaluator.select(ranked)
+        stages.append(
+            StageResult(
+                stage="concept_evaluation",
+                status=StageStatus.success,
+                artifact_ids=[c.concept.metadata.id for c in ranked],
+                summary=(
+                    f"Evaluated {len(ranked)} concepts. "
+                    f"Auto-pick would be '{selected.concept.metadata.summary}' "
+                    f"(score={selected.total_score:.3f}), awaiting human greenlight."
+                ),
+            )
+        )
+        return PreparedConceptRun(
+            run_id=run_id,
+            input=user_input,
+            stages=stages,
+            seed=seed,
+            research=research,
+            concept_candidates=ranked,
+            auto_selected_concept_id=selected.concept.metadata.id,
+        )
+
+    def complete_from_greenlight(
+        self,
+        prepared: PreparedConceptRun,
+        selected_concept_id: str,
+    ) -> GoldenPathResult:
+        """Continue a prepared run after the user greenlights a concept."""
+        run_id = prepared.run_id
+        user_input = prepared.input
+        stages = list(prepared.stages)
+        result = GoldenPathResult(
+            run_id=run_id,
+            input=user_input,
+            stages=stages,
+            seed_packet_id=prepared.seed.metadata.id,
+            research_packet_id=prepared.research.metadata.id,
+            concept_candidates=prepared.concept_candidates,
+        )
 
         try:
-            # ---- Stage 1-2: Input normalization ----
-            normalizer = InputNormalizer()
-            seed, research = normalizer.normalize(user_input)
-            stages.append(
-                StageResult(
-                    stage="input_normalization",
-                    status=StageStatus.success,
-                    artifact_ids=[seed.metadata.id, research.metadata.id],
-                    summary=(
-                        f"Created SeedPacket ({seed.metadata.id}) "
-                        f"and ResearchPacket ({research.metadata.id})."
-                    ),
-                )
+            selected = next(
+                candidate
+                for candidate in prepared.concept_candidates
+                if candidate.concept.metadata.id == selected_concept_id
             )
-            result = result.model_copy(
-                update={
-                    "seed_packet_id": seed.metadata.id,
-                    "research_packet_id": research.metadata.id,
-                }
-            )
+        except StopIteration as exc:
+            raise ValueError(f"Unknown concept id: {selected_concept_id}") from exc
 
-            # ---- Stage 3: Concept generation ----
-            generator = ConceptGenerator()
-            concepts = generator.generate(seed, research, user_input.genre, count=3)
-            stages.append(
-                StageResult(
-                    stage="concept_generation",
-                    status=StageStatus.success,
-                    artifact_ids=[c.metadata.id for c in concepts],
-                    summary=f"Generated {len(concepts)} concept candidates.",
-                )
+        greenlight_summary = (
+            f"Human greenlight selected '{selected.concept.metadata.summary}' "
+            f"(score={selected.total_score:.3f})."
+        )
+        stages.append(
+            StageResult(
+                stage="concept_greenlight",
+                status=StageStatus.success,
+                artifact_ids=[selected.concept.metadata.id],
+                summary=greenlight_summary,
             )
+        )
+        result = result.model_copy(update={"selected_concept_id": selected.concept.metadata.id})
 
-            # ---- Stage 4: Concept evaluation ----
-            evaluator = ConceptEvaluator()
-            ranked = evaluator.evaluate(concepts)
-            selected = evaluator.select(ranked)
-            stages.append(
-                StageResult(
-                    stage="concept_evaluation",
-                    status=StageStatus.success,
-                    artifact_ids=[selected.concept.metadata.id],
-                    summary=(
-                        f"Selected concept '{selected.concept.metadata.summary}' "
-                        f"(score={selected.total_score:.3f}). "
-                        f"Reason: {selected.selection_reason}"
-                    ),
-                )
-            )
-            result = result.model_copy(
-                update={
-                    "concept_candidates": ranked,
-                    "selected_concept_id": selected.concept.metadata.id,
-                }
-            )
-
+        try:
             # ---- Stage 5-6: Spec generation ----
             ai_spec_used = False
             if user_input.use_ai_spec_builder:
@@ -1844,7 +1897,7 @@ class GoldenPathRunner:
                 builder = SpecBuilder()
                 build_result = builder.build(
                     selected.concept,
-                    seed,
+                    prepared.seed,
                     genre=user_input.genre,
                     chapter_count=user_input.chapter_count,
                     target_word_count=user_input.target_word_count,
@@ -1854,7 +1907,7 @@ class GoldenPathRunner:
                 ai_spec_used = build_result.ai_used
             else:
                 spec_gen = SpecGenerator()
-                spec = spec_gen.generate(selected.concept, seed, user_input)
+                spec = spec_gen.generate(selected.concept, prepared.seed, user_input)
 
             spec_method = "AI spec builder" if ai_spec_used else "procedural"
             stages.append(
@@ -2081,3 +2134,11 @@ class GoldenPathRunner:
             pass
 
         return result
+
+    def run(self, user_input: GoldenPathInput) -> GoldenPathResult:
+        """Execute the complete Golden Path pipeline."""
+        prepared = self.prepare_concepts(user_input)
+        selected_id = prepared.auto_selected_concept_id
+        if selected_id is None:
+            raise ValueError("Concept evaluation produced no selectable concept.")
+        return self.complete_from_greenlight(prepared, selected_id)

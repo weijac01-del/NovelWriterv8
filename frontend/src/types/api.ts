@@ -37,6 +37,55 @@ export interface RunDetail {
   artifacts: string[];
 }
 
+export interface GoldenPathStage {
+  stage: string;
+  status: string;
+  artifact_ids: string[];
+  summary: string;
+  error?: string | null;
+  duration_ms?: number;
+}
+
+export interface GoldenPathConceptCandidate {
+  concept: {
+    metadata: {
+      id: string;
+      summary: string;
+    };
+    logline: string;
+    target_audience: string;
+    differentiation: string;
+    risk_flags: string[];
+    trope_bundle: {
+      must: string[];
+      prefer: string[];
+      avoid: string[];
+    };
+  };
+  scores: Record<string, number>;
+  total_score: number;
+  selection_reason: string;
+}
+
+export interface GoldenPathRunDetail {
+  run_id: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+  input: Record<string, unknown>;
+  stages: GoldenPathStage[];
+  concept_candidates: GoldenPathConceptCandidate[];
+  auto_selected_concept_id?: string | null;
+  selected_concept_id?: string | null;
+  artifact_ids: string[];
+  spec_id?: string | null;
+  spec_locked: boolean;
+  qa_passed?: boolean | null;
+  revision_applied: boolean;
+  error?: string | null;
+  success: boolean;
+}
+
 export interface GraphNode {
   id: string;
   label: string;

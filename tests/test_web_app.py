@@ -113,6 +113,36 @@ def test_context_inspector_and_examples(tmp_path: Path):
     assert bad.status_code == 400
 
 
+def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A small-town archivist discovers the town's history is being rewritten in real time.",
+            "title": "Archive Siege",
+            "genre": "Speculative Thriller",
+            "chapter_count": 6,
+            "target_word_count": 30000,
+        },
+    )
+    assert created.status_code == 200
+    body = created.json()
+    assert body["status"] == "awaiting_concept_greenlight"
+    assert len(body["concept_candidates"]) == 3
+
+    run_id = body["run_id"]
+    choice = body["concept_candidates"][1]["concept"]["metadata"]["id"]
+    greenlit = client.post(
+        f"/api/golden-path/runs/{run_id}/greenlight",
+        json={"concept_id": choice},
+    )
+    assert greenlit.status_code == 200
+    completed = greenlit.json()
+    assert completed["status"] == "completed"
+    assert completed["selected_concept_id"] == choice
+    assert completed["spec_locked"] is True
+
+
 def test_search_and_export_center(tmp_path: Path):
     client = _build_client(tmp_path)
     _seed_checkpoint(web_app_module.CHECKPOINT_DIR)

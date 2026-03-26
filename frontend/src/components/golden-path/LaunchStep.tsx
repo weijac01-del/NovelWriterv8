@@ -10,6 +10,7 @@ export interface LaunchInput {
   genre: string;
   themes: string;
   seed: string;
+  chapterCount: number;
 }
 
 const GENRE_OPTIONS = [
@@ -29,6 +30,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
   const [genre, setGenre] = useState('');
   const [themes, setThemes] = useState('');
   const [seed, setSeed] = useState('');
+  const [chapterCount, setChapterCount] = useState(12);
 
   const canLaunch = projectName.trim().length > 0;
 
@@ -40,6 +42,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
       genre,
       themes: themes.trim(),
       seed: seed.trim(),
+      chapterCount,
     });
   };
 
@@ -124,6 +127,23 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
             disabled={isSubmitting}
           />
           <span className="gp-field-hint">Free-form text the system will use as creative input. Completely optional.</span>
+        </div>
+
+        <div className="gp-field">
+          <label className="gp-field-label" htmlFor="gp-chapter-count">
+            Chapter Count <span className="gp-field-optional">optional</span>
+          </label>
+          <input
+            id="gp-chapter-count"
+            type="number"
+            min={3}
+            max={60}
+            className="gp-field-input"
+            value={chapterCount}
+            onChange={(e) => setChapterCount(Number(e.target.value || 12))}
+            disabled={isSubmitting}
+          />
+          <span className="gp-field-hint">Controls the scope of the generated chapter plan and draft.</span>
         </div>
       </div>
 

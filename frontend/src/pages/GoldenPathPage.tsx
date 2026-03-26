@@ -1,13 +1,51 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { createRun, getRunDetail } from '../api/client';
+import { createGoldenPathRun, greenlightGoldenPathConcept } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { StepIndicator } from '../components/golden-path/StepIndicator';
 import { LaunchStep } from '../components/golden-path/LaunchStep';
 import type { LaunchInput } from '../components/golden-path/LaunchStep';
 import { ProgressStep } from '../components/golden-path/ProgressStep';
 import { ResultsStep } from '../components/golden-path/ResultsStep';
+import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
+import type { GoldenPathRunDetail, RunDetail } from '../types/api';
+
+function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
+  if (!session) return undefined;
+  return {
+    checkpoint: {
+      status:
+        session.status === 'completed'
+          ? 'completed'
+          : session.status === 'failed'
+            ? 'failed'
+            : 'running',
+    },
+    timeline: session.stages.map((stage) => ({
+      step: stage.stage,
+      status: stage.status === 'success' ? 'completed' : stage.status,
+    })),
+    graph: {
+      nodes: session.stages.map((stage) => ({
+        id: stage.stage,
+        label: stage.stage,
+        status: stage.status === 'success' ? 'completed' : stage.status,
+        tokens: 0,
+        cost: 0,
+      })),
+      edges: session.stages.slice(1).map((stage, index) => ({
+        source: session.stages[index].stage,
+        target: stage.stage,
+      })),
+    },
+    issues: session.error
+      ? [{ id: `${session.run_id}-error`, severity: 'error', description: session.error }]
+      : [],
+    continuity: [],
+    artifacts: session.artifact_ids,
+  };
+}
 
 export function GoldenPathPage() {
   const addToast = useAppStore((s) => s.addToast);
@@ -15,15 +53,23 @@ export function GoldenPathPage() {
 
   const [step, setStep] = useState<GoldenPathStep>('launch');
   const [runId, setRunId] = useState<string | null>(null);
+  const [session, setSession] = useState<GoldenPathRunDetail | null>(null);
 
   // Create run mutation
   const createRunMutation = useMutation({
     mutationFn: (input: LaunchInput) =>
-      createRun('novel_pipeline', input.projectName),
+      createGoldenPathRun({
+        seed_idea: input.seed || `${input.projectName}. ${input.themes || input.genre || 'Novel premise.'}`,
+        title: input.projectName,
+        genre: input.genre || 'Literary Fiction',
+        chapter_count: input.chapterCount,
+        target_word_count: Math.max(input.chapterCount * 5000, 30000),
+      }),
     onSuccess: (data) => {
       setRunId(data.run_id);
-      setStep('progress');
-      addToast('Run launched successfully!', 'success');
+      setSession(data);
+      setStep('concepts');
+      addToast('Concept evaluation complete. Choose a concept to greenlight.', 'success');
       queryClient.invalidateQueries({ queryKey: ['runs'] });
     },
     onError: (error: Error) => {
@@ -31,22 +77,21 @@ export function GoldenPathPage() {
     },
   });
 
-  // Poll run detail when we have a runId and are on progress step
-  const runDetailQuery = useQuery({
-    queryKey: ['run', runId],
-    queryFn: () => getRunDetail(runId!),
-    enabled: !!runId && (step === 'progress' || step === 'results'),
-    refetchInterval:
-      step === 'progress' ? 3000 : false,
-  });
-
-  // Transition to results when run completes or fails
-  const runStatus = (runDetailQuery.data?.checkpoint['status'] as string) ?? 'unknown';
-  useEffect(() => {
-    if (step === 'progress' && (runStatus === 'completed' || runStatus === 'failed')) {
+  const greenlightMutation = useMutation({
+    mutationFn: (conceptId: string) => greenlightGoldenPathConcept(runId!, conceptId),
+    onMutate: () => {
+      setStep('progress');
+    },
+    onSuccess: (data) => {
+      setSession(data);
       setStep('results');
-    }
-  }, [step, runStatus]);
+      addToast('Concept greenlit. Golden path completed through export.', 'success');
+    },
+    onError: (error: Error) => {
+      setStep('concepts');
+      addToast(`Failed to greenlight concept: ${error.message}`, 'error');
+    },
+  });
 
   const handleLaunch = useCallback(
     (input: LaunchInput) => {
@@ -55,9 +100,14 @@ export function GoldenPathPage() {
     [createRunMutation],
   );
 
-  const handleRetryFetch = useCallback(() => {
-    runDetailQuery.refetch();
-  }, [runDetailQuery]);
+  const handleGreenlight = useCallback(
+    (conceptId: string) => {
+      greenlightMutation.mutate(conceptId);
+    },
+    [greenlightMutation],
+  );
+
+  const runDetail = sessionToRunDetail(session);
 
   return (
     <div className="gp-page">
@@ -71,20 +121,31 @@ export function GoldenPathPage() {
           />
         )}
 
-        {step === 'progress' && runId && (
-          <ProgressStep
+        {step === 'concepts' && runId && session && (
+          <ConceptSelectionStep
             runId={runId}
-            runDetail={runDetailQuery.data}
-            isLoading={runDetailQuery.isFetching}
-            isError={runDetailQuery.isError}
-            onRetry={handleRetryFetch}
+            concepts={session.concept_candidates}
+            autoSelectedConceptId={session.auto_selected_concept_id}
+            selectedConceptId={session.selected_concept_id}
+            isSubmitting={greenlightMutation.isPending}
+            onGreenlight={handleGreenlight}
           />
         )}
 
-        {step === 'results' && runId && runDetailQuery.data && (
+        {step === 'progress' && runId && (
+          <ProgressStep
+            runId={runId}
+            runDetail={runDetail}
+            isLoading={greenlightMutation.isPending}
+            isError={false}
+            onRetry={() => undefined}
+          />
+        )}
+
+        {step === 'results' && runId && runDetail && (
           <ResultsStep
             runId={runId}
-            runDetail={runDetailQuery.data}
+            runDetail={runDetail}
           />
         )}
       </div>
