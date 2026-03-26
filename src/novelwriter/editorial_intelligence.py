@@ -30,6 +30,16 @@ from novelwriter.ai.models import AILayerConfig, StageConfig
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+# Number of characters to sample from each chapter for style analysis
+STYLE_ANALYSIS_SAMPLE_LENGTH = 500
+
+# Number of characters to sample from each chapter for narrative analysis
+NARRATIVE_ANALYSIS_SAMPLE_LENGTH = 300
+
+# ---------------------------------------------------------------------------
 # Enums
 # ---------------------------------------------------------------------------
 
@@ -447,8 +457,7 @@ class StyleConsistencyAnalyzer:
             num = ch.get("chapter_number", "?")
             text = ch.get("text", "")
             word_count = len(text.split())
-            # Take first 500 chars as representative sample
-            sample = text[:500] if text else "(empty)"
+            sample = text[:STYLE_ANALYSIS_SAMPLE_LENGTH] if text else "(empty)"
             chapter_summaries.append(
                 f"Chapter {num} ({word_count} words): {sample}..."
             )
@@ -823,7 +832,7 @@ class EditorialIntelligenceEngine:
             num = ch.get("chapter_number", "?")
             text = ch.get("text", "")
             word_count = len(text.split())
-            sample = text[:300] if text else "(empty)"
+            sample = text[:NARRATIVE_ANALYSIS_SAMPLE_LENGTH] if text else "(empty)"
             summaries.append(f"Chapter {num} ({word_count} words): {sample}")
 
         chapters_summary = "\n".join(summaries) if summaries else "No chapters provided."

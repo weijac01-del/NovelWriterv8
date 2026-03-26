@@ -456,7 +456,7 @@ class TestStyleConsistencyAnalyzer:
         assert isinstance(score, StyleConsistencyScore)
         # Verify executor recorded the call with correct run_id
         records = mock_executor.records
-        assert len(records) > 0
+        assert len(records) == 1
         assert records[-1].run_id == "run-test"
 
     def test_analyze_produces_findings(
