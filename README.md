@@ -1,18 +1,18 @@
 # NovelWriter
 
-**NovelWriter is a product-theory-first novel production system, not a single AI writing tool.**
+**NovelWriter is a product-theory-first, variable-first, artifact-first novel production system, not a single AI writing tool.**
 
-It is built around a canonical pipeline:
+It is built around a canonical lifecycle:
 
-**research → concept → spec → lock → draft → continuity → QA → revision → export**
+**research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export**
 
-The AI writer is downstream of this pipeline. It is important, but it is not the product by itself.
+The writer is downstream of this lifecycle. It matters, but it is not the product by itself.
 
 ---
 
-## MVP Golden Path (Official, Current Reality)
+## Official Current MVP Layer
 
-If you need the **single official way NovelWriter works today**, start here:
+If you need the **single official way NovelWriter works today**, start with these files:
 
 1. [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md)
 2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](MVP_INPUT_OUTPUT_CONTRACT.md)
@@ -21,100 +21,136 @@ If you need the **single official way NovelWriter works today**, start here:
 5. [`EXAMPLE_MVP_RUN.md`](EXAMPLE_MVP_RUN.md)
 6. [`MVP_KNOWN_LIMITATIONS.md`](MVP_KNOWN_LIMITATIONS.md)
 
-These files are the canonical MVP layer for demo, review, QA, and implementation alignment.
+These files are the canonical interpretation layer for **demo, review, QA, and MVP pass/fail**.
 
 ---
 
 ## What NovelWriter Is
 
-NovelWriter is a **variable-first, artifact-first system** that turns research and structured decisions into novel-length manuscripts.
+NovelWriter is a **controlled fiction-production pipeline** that turns research and structured editorial decisions into novel-length outputs.
 
-Core idea: strong novels come from a controlled process, not from one-shot prompting.
+Strong novels are treated as the result of:
+- commercially aware and craft-aware upstream thinking,
+- explicit artifact generation,
+- locked control surfaces,
+- governed downstream drafting,
+- continuity tracking,
+- blocking QA,
+- structured revision,
+- and export with audit evidence.
 
-NovelWriter therefore emphasizes:
-- market and inspiration research,
-- concept generation and scoring,
-- comprehensive **Novel Spec** creation,
-- mandatory **spec validation and lock** before prose generation,
-- chapter-level continuity and QA,
-- structured revision before export.
+Core implications:
+- research is not decorative,
+- concept choice is not casual,
+- the Novel Spec is not optional,
+- draft generation is not phase zero,
+- and revision is a system stage, not an afterthought.
 
 ---
 
 ## What NovelWriter Is Not
 
 NovelWriter is **not**:
-- just a chat interface that writes chapters from ad-hoc prompts,
-- a frontend-only product with “AI writing” bolted on,
+- a generic chatbot for fiction,
+- a one-shot prompt-to-prose tool,
+- a frontend shell with AI bolted on,
 - an author-imitation engine,
-- a system where drafting starts before requirements are stable.
+- or a system where drafting begins before the governing requirements are stable.
 
-If you treat this repo as “web app first, product model second,” you will make incorrect decisions.
+If you read this repo as “web app first, product model second,” you will make bad decisions.
 
 ---
 
 ## Canonical Workflow (Plain Language)
 
 1. **Research / inspiration gathering** identifies commercially relevant signals and constraints.
-2. **Input collection + normalization** converts user and corpus inputs into traceable packets.
-3. **Concept generation + evaluation** creates and scores candidate novel concepts.
-4. **Novel Spec creation** builds the full control surface (market, story, characters, style, continuity rules).
-5. **Validation and lock** enforces consistency and freezes the spec.
-6. **Planning + drafting** generates chapters within locked constraints.
-7. **Continuity + QA** checks facts, structure, and style compliance.
-8. **Repair / revision** runs structured corrective passes.
-9. **Export** produces publish-ready output plus audit artifacts.
+2. **Input collection + normalization** turns user and system inputs into structured packets.
+3. **Concept generation + evaluation** produces multiple candidate concepts with explicit scoring.
+4. **Human greenlight** selects the concept the downstream pipeline is allowed to use.
+5. **Novel Spec creation** builds the full control surface for story, cast, world, style, and continuity.
+6. **Validation + lock** enforces consistency and blocks drafting until the spec is locked.
+7. **Planning** turns the locked spec into executable chapter and scene structure.
+8. **Drafting** generates prose under locked constraints.
+9. **Continuity + QA** checks facts, structure, and narrative quality.
+10. **Revision** applies structured fixes.
+11. **Export** produces publishable output plus trace artifacts.
 
-For stage-by-stage details, read [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md).
+For lifecycle detail, read [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md).
 
 ---
 
-## Product Reality vs. Product Vision
+## Current Reality vs MVP vs Perfect
 
-Keep these four frames separate:
+Keep these separate.
 
-- **Long-term product vision:** full end-to-end automated system design (see `Project Instructions/Project Overview.md`).
-- **Current product reality:** what is implemented right now in docs/runtime/tooling.
-- **MVP target:** minimum end-to-end proof bar (see `Development_Tracker_MVP.md`).
-- **Perfect / north-star target:** fully realized destination (see `Development_Tracker_Perfect.md`).
+- **Current reality:** what the repo actually implements now.
+- **MVP:** the minimum end-to-end proof bar the system must satisfy now.
+- **Perfect / north star:** the fuller target state.
+- **Long-term vision:** the broadest product ambition.
 
-Do **not** collapse these into one list.
+Do not collapse those into one status statement.
+
+---
+
+## Current Reality (Repo Snapshot)
+
+Based on the current repo contents, NovelWriter now has:
+- a real backend Golden Path implementation,
+- a gated concept-selection flow,
+- a FastAPI control plane,
+- a React workstation frontend,
+- artifact browser, editor, revision history, lineage, diff, and lock surfaces,
+- validate-lock behavior for spec artifacts,
+- QA and analytics endpoints,
+- a working CLI,
+- and broad backend/frontend test coverage.
+
+It also still has important gaps and partial areas:
+- the web Golden Path does **not yet** include an explicit spec review step before drafting,
+- progress updates are not yet fully live-consumed in the frontend,
+- export download behavior is still incomplete,
+- planning visibility in the run wizard is limited,
+- AI-powered drafting is not yet the standard MVP drafting path,
+- and some top-level docs still lag behind implementation reality.
 
 ---
 
 ## Required Reading Order (Humans and AI)
 
-Before proposing architecture changes or editing runtime code, read in this exact order:
+Before proposing architecture changes or making implementation claims, read in this order:
 
-1. `README.md` (this file)
+1. `README.md`
 2. `AI_AGENT_START_HERE.md`
 3. `PRODUCT_FOUNDATION.md`
 4. `SYSTEM_WORKFLOW.md`
-5. `Project Instructions/Project Overview.md`
-6. `Development_Tracker_MVP.md`
-7. `Development_Tracker_Perfect.md`
-8. `Project Instructions/Checklist and Status.md`
+5. `MVP_GOLDEN_PATH.md`
+6. `MVP_ACCEPTANCE_CRITERIA.md`
+7. `Development_Tracker_MVP.md`
+8. `Development_Tracker_Perfect.md`
+9. `Project Instructions/Project Overview.md`
+10. `Project Instructions/Checklist and Status.md`
 
-The documentation layer defines the product. Code is an implementation subset.
+The docs define the product model. The code is an implementation subset of that model.
 
 ---
 
 ## Canonical Documents
 
-- **AI onboarding rules:** [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
+- **AI onboarding:** [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
 - **Product thesis:** [`PRODUCT_FOUNDATION.md`](PRODUCT_FOUNDATION.md)
 - **Lifecycle reference:** [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md)
-- **Canonical MVP path:** [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md)
-- **Original vision source:** [`Project Instructions/Project Overview.md`](Project%20Instructions/Project%20Overview.md)
+- **Official MVP path:** [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](MVP_KNOWN_LIMITATIONS.md)
 - **Execution status:** [`Development_Tracker_MVP.md`](Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](Development_Tracker_Perfect.md)
+- **Developer startup:** [`canonical_quickstart.md`](canonical_quickstart.md)
 
 ---
 
 ## Non-Negotiable Invariants
 
 1. **Research/specification precede drafting.**
-2. **Novel Spec is the control surface.**
-3. **No drafting without validated, locked spec.**
-4. **Style is parameterized, not imitated.**
-5. **Continuity, QA, and revision are first-class.**
-6. **Artifacts are traceable and versioned.**
+2. **Concept selection is a governed decision, not an implicit side effect.**
+3. **Novel Spec is the control surface.**
+4. **No drafting without validated, locked spec.**
+5. **Style is parameterized, not imitated.**
+6. **Continuity, QA, and revision are first-class.**
+7. **Artifacts are durable, traceable, and versioned.**
