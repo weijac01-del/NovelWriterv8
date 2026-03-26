@@ -41,6 +41,19 @@ class RunRequest(BaseModel):
     resume_from: str | None = None
 
 
+class GoldenPathRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    seed_idea: str = Field(min_length=10)
+    title: str = "Untitled Novel"
+    genre: str = "Literary Fiction"
+    chapter_count: int = Field(default=12, ge=3, le=60)
+    target_word_count: int = Field(default=60000, ge=10000, le=200000)
+    enable_revision: bool = False
+    max_revision_cycles: int = Field(default=3, ge=1, le=10)
+    use_ai_spec_builder: bool = False
+
+
 class EvalRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -967,6 +980,61 @@ def create_app() -> FastAPI:
             "validation": validation_result,
             "lock_conflict": None,
         }
+
+    @app.post("/api/golden-path")
+    def run_golden_path(request: GoldenPathRequest) -> dict:
+        """Execute the full Golden Path pipeline, optionally with revision."""
+        from novelwriter.golden_path import GoldenPathInput, GoldenPathRunner
+
+        user_input = GoldenPathInput(
+            seed_idea=request.seed_idea,
+            title=request.title,
+            genre=request.genre,
+            chapter_count=request.chapter_count,
+            target_word_count=request.target_word_count,
+            use_ai_spec_builder=request.use_ai_spec_builder,
+            enable_revision=request.enable_revision,
+            max_revision_cycles=request.max_revision_cycles,
+        )
+
+        output_dir = CHECKPOINT_DIR / f"golden-path-{_new_id('GP')}"
+        runner = GoldenPathRunner(output_dir=output_dir)
+        result = runner.run(user_input)
+
+        response: dict[str, Any] = {
+            "run_id": result.run_id,
+            "success": result.success,
+            "stages": [s.model_dump(mode="json") for s in result.stages],
+            "spec_id": result.spec_id,
+            "spec_locked": result.spec_locked,
+            "qa_passed": result.qa_passed,
+            "revision_applied": result.revision_applied,
+        }
+
+        if result.revision_log:
+            response["revision_summary"] = {
+                "total_passes": result.revision_log.total_passes,
+                "total_issues_found": result.revision_log.total_issues_found,
+                "total_issues_resolved": result.revision_log.total_issues_resolved,
+                "revision_complete": result.revision_log.revision_complete,
+                "initial_qa_status": result.revision_log.initial_qa_status,
+                "final_qa_status": result.revision_log.final_qa_status,
+                "summary": result.revision_log.summary,
+            }
+
+        if result.export:
+            response["export"] = {
+                "export_id": result.export.export_id,
+                "chapter_count": result.export.chapter_count,
+                "total_word_count": result.export.total_word_count,
+                "qa_passed": result.export.qa_passed,
+                "files_written": result.export.files_written,
+            }
+
+        if result.error:
+            response["error"] = result.error
+
+        return response
 
     @app.post("/api/eval")
     def run_eval(request: EvalRequest) -> dict:

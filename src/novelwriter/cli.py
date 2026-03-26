@@ -475,6 +475,69 @@ def editorial_context_summary(
     typer.echo(json.dumps(payload, indent=2))
 
 
+@app.command("run-golden-path")
+def run_golden_path(
+    seed_idea: str = typer.Argument(..., help="Core story idea / premise."),
+    title: str = typer.Option("Untitled Novel", help="Working title."),
+    genre: str = typer.Option("Literary Fiction", help="Primary genre."),
+    chapter_count: int = typer.Option(12, min=3, max=60, help="Number of chapters."),
+    target_word_count: int = typer.Option(60000, min=10000, help="Target word count."),
+    enable_revision: bool = typer.Option(False, help="Enable automated revision when QA fails."),
+    max_revision_cycles: int = typer.Option(3, min=1, max=10, help="Max revision cycles."),
+    output_dir: Optional[Path] = typer.Option(None, help="Output directory for export bundle."),
+    ai_spec: bool = typer.Option(False, help="Use AI-driven spec builder."),
+) -> None:
+    """Run the complete Golden Path pipeline from seed idea to export.
+
+    Optionally enables automated multi-pass revision when QA fails.
+    """
+    from novelwriter.golden_path import GoldenPathInput, GoldenPathRunner
+
+    user_input = GoldenPathInput(
+        seed_idea=seed_idea,
+        title=title,
+        genre=genre,
+        chapter_count=chapter_count,
+        target_word_count=target_word_count,
+        use_ai_spec_builder=ai_spec,
+        enable_revision=enable_revision,
+        max_revision_cycles=max_revision_cycles,
+    )
+
+    out = Path(output_dir) if output_dir else None
+    runner = GoldenPathRunner(output_dir=out)
+    result = runner.run(user_input)
+
+    typer.echo(f"\n{'='*60}")
+    typer.echo(f"Golden Path Run: {result.run_id}")
+    typer.echo(f"{'='*60}")
+    typer.echo(f"Success: {result.success}")
+    typer.echo(f"Stages completed: {len(result.stages)}")
+    for stage in result.stages:
+        emoji = "✅" if stage.status.value == "success" else "❌"
+        typer.echo(f"  {emoji} {stage.stage}: {stage.summary}")
+
+    if result.revision_applied and result.revision_log:
+        typer.echo(f"\n--- Revision Summary ---")
+        typer.echo(f"  Passes: {result.revision_log.total_passes}")
+        typer.echo(f"  Issues found: {result.revision_log.total_issues_found}")
+        typer.echo(f"  Issues resolved: {result.revision_log.total_issues_resolved}")
+        typer.echo(f"  Complete: {result.revision_log.revision_complete}")
+
+    if result.export:
+        typer.echo(f"\n--- Export ---")
+        typer.echo(f"  ID: {result.export.export_id}")
+        typer.echo(f"  Chapters: {result.export.chapter_count}")
+        typer.echo(f"  Words: {result.export.total_word_count:,}")
+        typer.echo(f"  QA: {'PASSED' if result.export.qa_passed else 'FAILED'}")
+        if result.export.files_written:
+            typer.echo(f"  Files: {len(result.export.files_written)}")
+
+    if result.error:
+        typer.echo(f"\nError: {result.error}", err=True)
+        raise typer.Exit(code=1)
+
+
 @app.command("serve")
 def serve_control_plane(
     host: str = typer.Option("127.0.0.1", help="Host interface."),

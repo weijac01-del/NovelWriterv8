@@ -42,6 +42,7 @@ from novelwriter.models import (
     QaResults,
     ResearchPacket,
     ResearchSource,
+    RevisionLog,
     SeedPacket,
     SettingPlan,
     SetupPayoff,
@@ -204,6 +205,16 @@ class GoldenPathInput(BaseModel):
         default=False,
         description="Use the AI-driven spec builder instead of procedural generation.",
     )
+    enable_revision: bool = Field(
+        default=False,
+        description="Enable automated multi-pass revision when QA fails.",
+    )
+    max_revision_cycles: int = Field(
+        default=3,
+        ge=1,
+        le=10,
+        description="Maximum number of revision cycles (1-10).",
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -324,6 +335,8 @@ class GoldenPathResult(BaseModel):
     continuity_ledger_id: str | None = None
     qa_results_id: str | None = None
     qa_passed: bool | None = None
+    revision_log: RevisionLog | None = None
+    revision_applied: bool = False
     export: ExportBundle | None = None
     success: bool = False
     error: str | None = None
@@ -1439,6 +1452,7 @@ class ExportBundler:
         planning: PlanningArtifact,
         ledger: ContinuityLedger,
         output_dir: Path | None = None,
+        revision_log: RevisionLog | None = None,
     ) -> ExportBundle:
         """Write export files and return an ExportBundle."""
         export_id = _make_id("EXPORT")
@@ -1505,7 +1519,16 @@ class ExportBundler:
             )
             files_written.append(str(ledger_path))
 
-            # 6. Write run manifest
+            # 6. Write revision log (if revision was applied)
+            if revision_log is not None:
+                revision_path = output_dir / "revision_log.json"
+                revision_path.write_text(
+                    json.dumps(revision_log.model_dump(mode="json"), indent=2, default=str),
+                    encoding="utf-8",
+                )
+                files_written.append(str(revision_path))
+
+            # 7. Write run manifest
             manifest_path = output_dir / "manifest.json"
             manifest = {
                 "export_id": export_id,
@@ -1515,6 +1538,7 @@ class ExportBundler:
                 "chapter_count": len(draft.chapters),
                 "total_word_count": draft.total_word_count,
                 "qa_passed": qa.overall_status == "pass",
+                "revision_applied": revision_log is not None,
                 "files": [str(p) for p in files_written],
             }
             manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -1776,9 +1800,46 @@ class GoldenPathRunner:
                 }
             )
 
+            # ---- Stage 12b: Revision (if enabled and QA failed) ----
+            if user_input.enable_revision and qa.overall_status != "pass":
+                from novelwriter.revision_engine import RevisionPipeline
+
+                revision_pipeline = RevisionPipeline(
+                    max_cycles=user_input.max_revision_cycles,
+                )
+                draft, ledger, qa, revision_log = revision_pipeline.run(
+                    spec, draft, planning, ledger, qa,
+                )
+                stages.append(
+                    StageResult(
+                        stage="revision",
+                        status=(
+                            StageStatus.success
+                            if revision_log.revision_complete
+                            else StageStatus.failed
+                        ),
+                        artifact_ids=[revision_log.metadata.id],
+                        summary=revision_log.summary,
+                    )
+                )
+                result = result.model_copy(
+                    update={
+                        "revision_log": revision_log,
+                        "revision_applied": True,
+                        "qa_results_id": qa.metadata.id,
+                        "qa_passed": qa.overall_status == "pass",
+                        "draft": draft,
+                        "continuity_ledger_id": ledger.metadata.id,
+                    }
+                )
+
             # ---- Stage 13: Export ----
             bundler = ExportBundler()
-            export = bundler.export(user_input, spec, draft, qa, planning, ledger, self.output_dir)
+            export = bundler.export(
+                user_input, spec, draft, qa, planning, ledger,
+                self.output_dir,
+                revision_log=result.revision_log,
+            )
             stages.append(
                 StageResult(
                     stage="export",

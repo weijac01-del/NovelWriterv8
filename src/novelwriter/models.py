@@ -575,6 +575,92 @@ class QaResults(BaseModel):
     checks: list[QaCheckResult]
 
 
+class RevisionIssue(BaseModel):
+    """A single issue identified during QA that needs revision."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    issue_id: str
+    check: str
+    severity: Literal["low", "medium", "high"]
+    description: str
+    location: str = ""
+    remediation: str = ""
+
+
+class RevisionChange(BaseModel):
+    """A single change applied during a revision pass."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    change_id: str
+    issue_id: str
+    chapter_number: int
+    change_type: Literal["rewrite", "patch", "insert", "delete"]
+    description: str
+    original_snippet: str = ""
+    revised_snippet: str = ""
+
+
+class RevisionPassResult(BaseModel):
+    """Result of a single revision pass (developmental, continuity, or line)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pass_type: Literal["developmental", "continuity", "line"]
+    pass_number: int
+    issues_addressed: int
+    issues_resolved: int
+    changes_applied: list[RevisionChange]
+    qa_before: Literal["pass", "fail"]
+    qa_after: Literal["pass", "fail"]
+    summary: str
+
+
+class RevisionLog(BaseModel):
+    """Complete record of a multi-pass revision cycle."""
+
+    model_config = ConfigDict(extra="forbid", json_schema_extra={
+        "examples": [
+            {
+                "metadata": {
+                    "id": "REV-000001",
+                    "type": "revision_log",
+                    "status": "active",
+                    "version": "v1.0",
+                    "created": "2025-01-28",
+                    "updated": "2025-01-28",
+                    "depends_on": ["QA-000001"],
+                    "tags": ["revision"],
+                    "provenance": {"source": "generated", "rights": "owned"},
+                    "summary": "Revision log for spec SPEC-000001."
+                },
+                "target_id": "SPEC-000001",
+                "initial_qa_status": "fail",
+                "final_qa_status": "pass",
+                "total_passes": 2,
+                "total_issues_found": 3,
+                "total_issues_resolved": 3,
+                "passes": [],
+                "revision_complete": True,
+                "summary": "All issues resolved in 2 passes."
+            }
+        ],
+        "forward_compat_notes": "May add per-chapter revision granularity."
+    })
+
+    metadata: BaseMetadata
+    target_id: StableId
+    initial_qa_status: Literal["pass", "fail"]
+    final_qa_status: Literal["pass", "fail"]
+    total_passes: int
+    total_issues_found: int
+    total_issues_resolved: int
+    passes: list[RevisionPassResult]
+    revision_complete: bool
+    summary: str
+
+
 SCHEMA_MODEL_REGISTRY = {
     "seed_packet": SeedPacket,
     "concept_packet": ConceptPacket,
@@ -584,4 +670,5 @@ SCHEMA_MODEL_REGISTRY = {
     "continuity_ledger": ContinuityLedger,
     "style_palette": StylePalette,
     "qa_results": QaResults,
+    "revision_log": RevisionLog,
 }
