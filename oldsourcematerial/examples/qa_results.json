@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "id": "QA-000001",
+    "type": "qa_results",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": ["CH-0001"],
+    "tags": ["qa"],
+    "provenance": {"source": "generated", "rights": "owned"},
+    "summary": "QA results for chapter 1."
+  },
+  "target_id": "CH-0001",
+  "overall_status": "pass",
+  "checks": [
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single POV maintained.",
+      "remediation": ""
+    }
+  ]
+}

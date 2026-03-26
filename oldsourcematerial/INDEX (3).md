@@ -1,21 +1,21 @@
 ---
-id: DOC-02_CORPUS_RUNS-INDEX
+id: DOC-07_PROMPTS-INDEX
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
 type: index
 depends_on: []
-tags: [index, 02_CORPUS_RUNS]
+tags: [index, 07_PROMPTS]
 provenance:
   source: generated
   rights: owned
-summary: Table of contents for 02_CORPUS_RUNS.
+summary: Table of contents for 07_PROMPTS.
 ---
 
-# 02_CORPUS_RUNS Index
+# 07_PROMPTS Index
 
 | Path | ID | Summary |
 | --- | --- | --- |
-| README.md | DOC-02_CORPUS_RUNS-README | Purpose and invariants. |
-
+| README.md | DOC-07_PROMPTS-README | Purpose and invariants. |
+| revision_packet_prompt.md | PROMPT-REVISION-PACKET | Prompt for Revision Packet generation. |

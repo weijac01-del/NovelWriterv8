@@ -1,45 +1,21 @@
 ---
-id: DOC-INDEX
-type: policy
+id: DOC-04_SPECS-INDEX
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
+type: index
 depends_on: []
-tags: [navigation, index]
+tags: [index, 04_SPECS]
 provenance:
   source: generated
   rights: owned
-summary: Root navigation for the NovelWriter MVP repository.
+summary: Table of contents for 04_SPECS.
 ---
 
-# Repository Index
+# 04_SPECS Index
 
-## Authoritative project instructions
+| Path | ID | Summary |
+| --- | --- | --- |
+| README.md | DOC-04_SPECS-README | Purpose and invariants. |
 
-- `/Project Instructions/START HERE README.md`
-- `/Project Instructions/Project Overview.md`
-- `/Project Instructions/File Management System (AI-Optimized).md`
-- `/Project Instructions/Checklist and Status.md`
-
-## Implementation structure
-
-- `00_ADMIN/` — governance, policies, decision log.
-- `01_CORPUS_STATIC/` — static corpora vault (metadata-only in MVP).
-- `02_CORPUS_RUNS/` — run-specific packets and inputs.
-- `03_PIPELINE/` — schema registry, rubrics, validators.
-- `04_SPECS/` — Novel Specs (locked, versioned).
-- `05_DRAFTS/` — drafts and chapter packets.
-- `06_EXPORTS/` — export bundles.
-- `07_PROMPTS/` — prompt library.
-- `08_AUTOMATIONS/` — scripts and workflows.
-- `09_TESTS/` — acceptance and regression notes.
-- `99_ARCHIVE/` — deprecated artifacts.
-
-## Root docs
-
-- `START_HERE.md`
-- `CHANGELOG.md`
-- `DECISIONS.md`
-- `CONTRIBUTING.md`
-- `SAFETY_ORIGINALITY.md`

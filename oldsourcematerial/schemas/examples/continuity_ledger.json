@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "id": "LEDGER-000001",
+    "type": "continuity_ledger",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": ["SPEC-000001"],
+    "tags": ["continuity"],
+    "provenance": {"source": "generated", "rights": "owned"},
+    "summary": "Continuity ledger for draft."
+  },
+  "entities": [
+    {
+      "entity_id": "CHAR-000001",
+      "entity_type": "character",
+      "name": "Dr. Lane",
+      "details": "Team lead."
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": "EVT-000001",
+      "summary": "Signal detected",
+      "chapter_ref": "CH-0001"
+    }
+  ],
+  "setup_payoff": [
+    {"setup": "Signal glitch", "payoff": "Decoded in climax"}
+  ],
+  "unresolved_threads": ["Who sent the signal?"]
+}

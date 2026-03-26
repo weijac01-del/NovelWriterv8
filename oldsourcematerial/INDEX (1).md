@@ -1,21 +1,21 @@
 ---
-id: DOC-00_ADMIN-INDEX
+id: DOC-05_DRAFTS-INDEX
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
 type: index
 depends_on: []
-tags: [index, 00_ADMIN]
+tags: [index, 05_DRAFTS]
 provenance:
   source: generated
   rights: owned
-summary: Table of contents for 00_ADMIN.
+summary: Table of contents for 05_DRAFTS.
 ---
 
-# 00_ADMIN Index
+# 05_DRAFTS Index
 
 | Path | ID | Summary |
 | --- | --- | --- |
-| README.md | DOC-00_ADMIN-README | Purpose and invariants. |
+| README.md | DOC-05_DRAFTS-README | Purpose and invariants. |
 

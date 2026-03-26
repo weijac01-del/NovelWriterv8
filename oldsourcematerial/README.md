@@ -1,22 +1,25 @@
 ---
-id: DOC-SCHEMAS-README
+id: DOC-04_SPECS-README
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
 type: policy
 depends_on: []
-tags: [schemas, pipeline]
+tags: [folder, 04_SPECS]
 provenance:
   source: generated
   rights: owned
-summary: Canonical schema exports for NovelWriter artifacts.
+summary: Purpose and invariants for 04_SPECS.
 ---
 
-# Schema Registry
+# 04_SPECS
 
-This folder contains JSON Schema exports for the canonical artifact models.
+## Purpose
 
-- Export command: `novelwriter export-schemas`
-- Examples: `03_PIPELINE/schemas/examples/`
+Locked Novel Specs and spec templates, versioned and immutable.
 
+## Invariants
+
+- Files in this folder must be indexed in 04_SPECS/INDEX.md.
+- Machine-readable entries go in 04_SPECS/MANIFEST.json.

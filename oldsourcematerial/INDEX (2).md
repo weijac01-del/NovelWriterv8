@@ -1,21 +1,21 @@
 ---
-id: DOC-01_CORPUS_STATIC-INDEX
+id: DOC-06_EXPORTS-INDEX
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
 type: index
 depends_on: []
-tags: [index, 01_CORPUS_STATIC]
+tags: [index, 06_EXPORTS]
 provenance:
   source: generated
   rights: owned
-summary: Table of contents for 01_CORPUS_STATIC.
+summary: Table of contents for 06_EXPORTS.
 ---
 
-# 01_CORPUS_STATIC Index
+# 06_EXPORTS Index
 
 | Path | ID | Summary |
 | --- | --- | --- |
-| README.md | DOC-01_CORPUS_STATIC-README | Purpose and invariants. |
+| README.md | DOC-06_EXPORTS-README | Purpose and invariants. |
 

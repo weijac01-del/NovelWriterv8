@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "id": "PKT-000001",
+    "type": "seed_packet",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": [],
+    "tags": ["seed"],
+    "provenance": {"source": "user", "rights": "owned"},
+    "summary": "Initial seed upload."
+  },
+  "title": "Snowbound Signal",
+  "premise": "A stranded team discovers a signal in the blizzard.",
+  "content_summary": "Short outline of the seed story.",
+  "themes": ["survival", "trust"],
+  "characters": ["Dr. Lane", "Kai"],
+  "setting": "Remote research station",
+  "source_notes": "Uploaded by user.",
+  "extraction_notes": "Themes inferred from synopsis."
+}

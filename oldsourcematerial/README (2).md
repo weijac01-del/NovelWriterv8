@@ -1,25 +1,25 @@
 ---
-id: DOC-01_CORPUS_STATIC-README
+id: DOC-06_EXPORTS-README
 status: active
 version: v1.0
 created: 2025-01-28
 updated: 2025-01-28
 type: policy
 depends_on: []
-tags: [folder, 01_CORPUS_STATIC]
+tags: [folder, 06_EXPORTS]
 provenance:
   source: generated
   rights: owned
-summary: Purpose and invariants for 01_CORPUS_STATIC.
+summary: Purpose and invariants for 06_EXPORTS.
 ---
 
-# 01_CORPUS_STATIC
+# 06_EXPORTS
 
 ## Purpose
 
-Static, versioned corpora (craft, style, commercial variables). PDFs are stored as-is with metadata entries.
+Publish-ready exports and metadata bundles.
 
 ## Invariants
 
-- Files in this folder must be indexed in 01_CORPUS_STATIC/INDEX.md.
-- Machine-readable entries go in 01_CORPUS_STATIC/MANIFEST.json.
+- Files in this folder must be indexed in 06_EXPORTS/INDEX.md.
+- Machine-readable entries go in 06_EXPORTS/MANIFEST.json.

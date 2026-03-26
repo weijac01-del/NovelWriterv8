@@ -1,13 +1,13 @@
 {
-  "id": "MANIFEST-00_ADMIN",
+  "id": "MANIFEST-09_TESTS",
   "type": "manifest",
   "status": "active",
   "version": "v1.0",
   "created": "2025-01-28",
   "updated": "2025-01-28",
-  "summary": "Manifest for 00_ADMIN.",
+  "summary": "Manifest for 09_TESTS.",
   "entries": [
-    {"path": "README.md", "type": "doc", "id": "DOC-00_ADMIN-README"},
-    {"path": "INDEX.md", "type": "doc", "id": "DOC-00_ADMIN-INDEX"}
+    {"path": "README.md", "type": "doc", "id": "DOC-09_TESTS-README"},
+    {"path": "INDEX.md", "type": "doc", "id": "DOC-09_TESTS-INDEX"}
   ]
 }

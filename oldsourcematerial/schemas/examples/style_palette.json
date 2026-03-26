@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "id": "STYLE-000001",
+    "type": "style_palette",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": [],
+    "tags": ["style"],
+    "provenance": {"source": "generated", "rights": "owned"},
+    "summary": "Clean, tense thriller style."
+  },
+  "parameters": {
+    "tone": 0.4,
+    "diction": 0.5,
+    "rhythm": 0.6,
+    "narration_distance": 0.5,
+    "content_intensity": 0.4
+  },
+  "constraints": [
+    {"rule": "Avoid author mimicry", "rationale": "Originality-safe"}
+  ],
+  "qa_checks": [
+    {"check": "No living-author cues", "expectation": "Pass"}
+  ]
+}
