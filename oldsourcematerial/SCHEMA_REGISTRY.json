@@ -1,0 +1,73 @@
+{
+  "created": "2025-01-28",
+  "entries": [
+    {
+      "description": "seed_packet",
+      "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
+      "name": "seed_packet",
+      "schema_path": "03_PIPELINE/schemas/seed_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "concept_packet",
+      "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
+      "name": "concept_packet",
+      "schema_path": "03_PIPELINE/schemas/concept_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "research_packet",
+      "forward_compat_notes": "Topic signal scores can be linked here as sources expand.",
+      "name": "research_packet",
+      "schema_path": "03_PIPELINE/schemas/research_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "feedback_packet",
+      "forward_compat_notes": "Structured sentiment metrics may be added.",
+      "name": "feedback_packet",
+      "schema_path": "03_PIPELINE/schemas/feedback_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "novel_spec",
+      "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
+      "name": "novel_spec",
+      "schema_path": "03_PIPELINE/schemas/novel_spec.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "continuity_ledger",
+      "forward_compat_notes": "Entity relationship graphs may be added later.",
+      "name": "continuity_ledger",
+      "schema_path": "03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "style_palette",
+      "forward_compat_notes": "Palette mappings to genre bands may be added.",
+      "name": "style_palette",
+      "schema_path": "03_PIPELINE/schemas/style_palette.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "qa_results",
+      "forward_compat_notes": "Automated metrics can extend check payloads.",
+      "name": "qa_results",
+      "schema_path": "03_PIPELINE/schemas/qa_results.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "revision_packet",
+      "forward_compat_notes": "Diff summaries and automated quality metrics may be added.",
+      "name": "revision_packet",
+      "schema_path": "03_PIPELINE/schemas/revision_packet.schema.json",
+      "version": "v1.0"
+    }
+  ],
+  "id": "REG-SCHEMA",
+  "status": "active",
+  "type": "schema_registry",
+  "updated": "2026-01-28",
+  "version": "v1.0"
+}
