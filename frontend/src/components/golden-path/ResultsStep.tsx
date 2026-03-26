@@ -1,0 +1,241 @@
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { getExportCenter } from '../../api/client';
+import type { RunDetail } from '../../types/api';
+
+interface ResultsStepProps {
+  runId: string;
+  runDetail: RunDetail;
+}
+
+export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
+  const exportQuery = useQuery({
+    queryKey: ['exports'],
+    queryFn: getExportCenter,
+  });
+
+  const overallStatus = (runDetail.checkpoint['status'] as string) ?? 'unknown';
+  const isFailed = overallStatus === 'failed';
+  const artifacts = runDetail.artifacts ?? [];
+  const issues = runDetail.issues ?? [];
+  const continuity = runDetail.continuity ?? [];
+  const exports = exportQuery.data?.exports ?? [];
+
+  // Group artifacts by likely type based on ID patterns
+  const conceptArtifacts = artifacts.filter((a) => a.toLowerCase().includes('concept'));
+  const specArtifacts = artifacts.filter((a) => a.toLowerCase().includes('spec'));
+  const draftArtifacts = artifacts.filter(
+    (a) => a.toLowerCase().includes('draft') || a.toLowerCase().includes('chapter'),
+  );
+  const qaArtifacts = artifacts.filter(
+    (a) => a.toLowerCase().includes('qa') || a.toLowerCase().includes('evaluation') || a.toLowerCase().includes('quality'),
+  );
+  const otherArtifacts = artifacts.filter(
+    (a) =>
+      !conceptArtifacts.includes(a) &&
+      !specArtifacts.includes(a) &&
+      !draftArtifacts.includes(a) &&
+      !qaArtifacts.includes(a),
+  );
+
+  return (
+    <div className="gp-results">
+      <div className="gp-results-header">
+        <h2 className="gp-results-title">
+          {isFailed ? '⚠️ Partial Results' : '📖 Your Novel Output'}
+        </h2>
+        <p className="gp-results-subtitle">
+          {isFailed
+            ? 'The run did not complete fully. Here is what was produced before the error.'
+            : 'Your novel run is complete. Below are all the outputs organized by stage.'}
+        </p>
+        <p className="gp-results-run-id">
+          Run: <Link to={`/runs/${encodeURIComponent(runId)}`}><code>{runId}</code></Link>
+        </p>
+      </div>
+
+      {/* Results cards */}
+      <div className="gp-results-grid">
+        {/* Concept */}
+        <div className="gp-result-card">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">💡</span>
+            <h3 className="gp-result-card-title">Concept</h3>
+          </div>
+          <p className="gp-result-card-description">
+            The selected story concept that drives the entire novel.
+          </p>
+          {conceptArtifacts.length > 0 ? (
+            <ul className="gp-result-artifact-list">
+              {conceptArtifacts.map((id) => (
+                <li key={id}>
+                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="gp-result-empty">No concept artifacts found</p>
+          )}
+        </div>
+
+        {/* Novel Spec */}
+        <div className="gp-result-card">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">📋</span>
+            <h3 className="gp-result-card-title">Novel Spec</h3>
+          </div>
+          <p className="gp-result-card-description">
+            The locked specification: characters, plot, world, structure.
+          </p>
+          {specArtifacts.length > 0 ? (
+            <ul className="gp-result-artifact-list">
+              {specArtifacts.map((id) => (
+                <li key={id}>
+                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="gp-result-empty">No spec artifacts found</p>
+          )}
+        </div>
+
+        {/* Draft */}
+        <div className="gp-result-card">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">📝</span>
+            <h3 className="gp-result-card-title">Draft</h3>
+          </div>
+          <p className="gp-result-card-description">
+            The full chapter drafts written by the system.
+          </p>
+          {draftArtifacts.length > 0 ? (
+            <ul className="gp-result-artifact-list">
+              {draftArtifacts.map((id) => (
+                <li key={id}>
+                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="gp-result-empty">No draft artifacts found</p>
+          )}
+        </div>
+
+        {/* QA / Continuity */}
+        <div className="gp-result-card">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">🔍</span>
+            <h3 className="gp-result-card-title">Quality &amp; Continuity</h3>
+          </div>
+          <p className="gp-result-card-description">
+            Continuity checks, evaluation results, and any issues found.
+          </p>
+          {(qaArtifacts.length > 0 || continuity.length > 0 || issues.length > 0) ? (
+            <div className="gp-result-qa-summary">
+              {issues.length > 0 && (
+                <div className="gp-result-issues">
+                  <span className="gp-result-issues-count">
+                    {issues.length} issue{issues.length !== 1 ? 's' : ''} found
+                  </span>
+                  <ul className="gp-result-issues-list">
+                    {issues.slice(0, 5).map((issue) => (
+                      <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity}`}>
+                        <span className="gp-result-issue-severity">{issue.severity}</span>
+                        <span>{issue.description}</span>
+                      </li>
+                    ))}
+                    {issues.length > 5 && (
+                      <li className="gp-result-issue-more">
+                        <Link to={`/runs/${encodeURIComponent(runId)}`}>
+                          View all {issues.length} issues →
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
+              {continuity.length > 0 && (
+                <p className="text-sm text-muted mt-2">
+                  {continuity.length} continuity check{continuity.length !== 1 ? 's' : ''} completed
+                </p>
+              )}
+              {qaArtifacts.map((id) => (
+                <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  {id}
+                </Link>
+              ))}
+              {qaArtifacts.length === 0 && issues.length === 0 && continuity.length === 0 && (
+                <p className="gp-result-empty">No QA data available</p>
+              )}
+            </div>
+          ) : (
+            <p className="gp-result-empty">No QA data available</p>
+          )}
+        </div>
+      </div>
+
+      {/* Export section */}
+      <div className="gp-results-export">
+        <div className="gp-result-card gp-result-card--wide">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">📦</span>
+            <h3 className="gp-result-card-title">Export</h3>
+          </div>
+          <p className="gp-result-card-description">
+            Download your finished novel files.
+          </p>
+          {exports.length > 0 ? (
+            <ul className="gp-result-export-list">
+              {exports.map((file) => (
+                <li key={file.path} className="gp-result-export-item">
+                  <span className="gp-result-export-name">{file.name}</span>
+                  <span className="gp-result-export-meta">
+                    {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="gp-result-empty">No export files available yet</p>
+          )}
+        </div>
+      </div>
+
+      {/* Other artifacts */}
+      {otherArtifacts.length > 0 && (
+        <div className="gp-results-other">
+          <h3 className="gp-results-other-title">Other Artifacts</h3>
+          <ul className="gp-result-artifact-list">
+            {otherArtifacts.map((id) => (
+              <li key={id}>
+                <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  {id}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Actions */}
+      <div className="gp-results-actions">
+        <Link to={`/runs/${encodeURIComponent(runId)}`} className="btn btn-secondary">
+          View Full Run Details
+        </Link>
+        <Link to="/artifacts" className="btn btn-secondary">
+          Browse All Artifacts
+        </Link>
+        <Link to="/new-run" className="btn btn-primary">
+          🚀 Start Another Run
+        </Link>
+      </div>
+    </div>
+  );
+}

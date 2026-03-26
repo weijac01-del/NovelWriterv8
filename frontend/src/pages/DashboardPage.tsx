@@ -91,6 +91,18 @@ export function DashboardPage() {
         </div>
       </div>
 
+      {/* Golden Path CTA */}
+      <div className="gp-dashboard-cta" onClick={() => navigate('/new-run')}>
+        <div className="gp-dashboard-cta-content">
+          <h2 className="gp-dashboard-cta-title">✨ Ready to write a novel?</h2>
+          <p className="gp-dashboard-cta-text">
+            Start a new run and let NovelWriter generate concepts, build a spec,
+            write chapters, and package your novel — all in one guided flow.
+          </p>
+          <button className="btn btn-primary">Start a New Run →</button>
+        </div>
+      </div>
+
       {/* Stats grid */}
       <div className="grid-stats">
         <div className="card stat-card">

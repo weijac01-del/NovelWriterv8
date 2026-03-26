@@ -3,6 +3,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 
 const NAV_ITEMS = [
+  { to: '/new-run', icon: '✨', label: 'New Run' },
   { to: '/dashboard', icon: '📊', label: 'Dashboard' },
   { to: '/runs', icon: '🚀', label: 'Runs' },
   { to: '/artifacts', icon: '📦', label: 'Artifacts' },
@@ -101,9 +102,9 @@ export function AppLayout() {
           <div className="topbar-actions">
             <button
               className="btn btn-primary"
-              onClick={() => navigate('/runs')}
+              onClick={() => navigate('/new-run')}
             >
-              🚀 Run Pipeline
+              ✨ New Run
             </button>
           </div>
         </header>

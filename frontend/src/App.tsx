@@ -9,6 +9,7 @@ import { ArtifactDetailPage } from './pages/ArtifactDetailPage';
 import { EditorPage } from './pages/EditorPage';
 import { ComparePage } from './pages/ComparePage';
 import { SettingsPage } from './pages/SettingsPage';
+import { GoldenPathPage } from './pages/GoldenPathPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +26,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/" element={<Navigate to="/new-run" replace />} />
+            <Route path="/new-run" element={<GoldenPathPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/runs" element={<RunsPage />} />
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
