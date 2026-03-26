@@ -31,6 +31,7 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
           : session.status === 'failed'
             ? 'failed'
             : 'running',
+      spec_locked: session.spec_locked ?? false,
     },
     timeline: session.stages.map((stage) => ({
       step: stage.stage,
