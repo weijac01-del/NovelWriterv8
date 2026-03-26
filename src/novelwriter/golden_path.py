@@ -24,6 +24,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from novelwriter.pipeline_analytics import PipelineAnalytics
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
@@ -2058,5 +2059,13 @@ class GoldenPathRunner:
                     "stages": stages,
                 }
             )
+
+        # Record pipeline analytics (non-blocking)
+        try:
+            analytics_dir = self.output_dir or Path.cwd()
+            analytics = PipelineAnalytics(data_dir=analytics_dir)
+            analytics.record_run(result)
+        except Exception:
+            pass  # Analytics recording is non-blocking
 
         return result
