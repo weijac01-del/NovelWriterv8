@@ -12,16 +12,29 @@ Currently, two official plugins are available:
 From the repository root:
 
 ```bash
-python -m pip install -e ".[dev,web]"
-cd frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+python -m pip install -r requirements-dev.txt
+npm ci --prefix frontend
 ```
 
-The backend control plane is started separately from repo root:
+Start services:
 
 ```bash
-novelwriter serve --host 127.0.0.1 --port 8000
+# backend
+make backend
+
+# frontend
+make frontend
+
+# both at once
+make dev
+```
+
+Direct script equivalents:
+
+```bash
+./scripts/run/backend.sh
+./scripts/run/frontend.sh
+./scripts/dev/up.sh
 ```
 
 ## React Compiler

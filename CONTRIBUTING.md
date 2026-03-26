@@ -2,9 +2,9 @@
 id: DOC-CONTRIBUTING
 type: policy
 status: active
-version: v1.0
+version: v1.1
 created: 2025-01-28
-updated: 2025-01-28
+updated: 2026-03-26
 depends_on:
   - DOC-FILE-MANAGEMENT
 tags: [contributing, governance]
@@ -61,28 +61,27 @@ This reading ensures your contribution aligns with the product architecture and 
 
 ```bash
 # from repository root
-python -m pip install -e ".[dev,web]"
-cd frontend && npm ci && cd ..
+python -m pip install -r requirements-dev.txt
+npm ci --prefix frontend
 ```
 
 ### Canonical commands
 
 ```bash
 # backend web control plane
-novelwriter serve --host 127.0.0.1 --port 8000
+make backend
 
 # frontend dev server (new terminal)
-cd frontend && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+make frontend
+
+# run both backend + frontend together
+make dev
 
 # tests
-pytest
-```
-
-If you prefer make targets, use:
-
-```bash
-make install
-make backend
-make frontend
 make test
+
+# frontend tests
+make test-frontend
 ```
+
+Equivalent direct commands are available via scripts under `scripts/run`, `scripts/dev`, and `scripts/test`.

@@ -19,11 +19,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+  "httpx>=0.28.1",
+]
 dev = [
   "pytest>=8.0",
   "httpx>=0.28.1",
   "ruff>=0.6.0",
   "black>=24.0.0",
+  "tox>=4.16.0",
 ]
 web = [
   "uvicorn>=0.34.0",
@@ -38,6 +43,10 @@ package-dir = {"" = "src"}
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"novelwriter.web" = ["static/*"]
+
+
 [tool.black]
 line-length = 100
 
@@ -46,4 +55,5 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
+addopts = "-ra"
 testpaths = ["tests"]

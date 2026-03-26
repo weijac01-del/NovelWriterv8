@@ -2,29 +2,30 @@ PYTHON ?= python
 PIP ?= $(PYTHON) -m pip
 NPM ?= npm
 
-.PHONY: install install-backend install-frontend backend frontend dev test smoke lint clean
+.PHONY: install install-backend install-frontend backend frontend dev test test-frontend smoke lint clean
 
 install: install-backend install-frontend
 
 install-backend:
-	$(PIP) install -e ".[dev,web]"
+	$(PIP) install -r requirements-dev.txt
 
 install-frontend:
 	cd frontend && $(NPM) ci
 
 backend:
-	novelwriter serve --host 127.0.0.1 --port 8000
+	./scripts/run/backend.sh
 
 frontend:
-	cd frontend && $(NPM) run dev -- --host 127.0.0.1 --port 5173 --strictPort
+	./scripts/run/frontend.sh
 
 dev:
-	@echo "Run backend and frontend in separate terminals:"
-	@echo "  make backend"
-	@echo "  make frontend"
+	./scripts/dev/up.sh
 
 test:
-	pytest
+	./scripts/test/python.sh
+
+test-frontend:
+	cd frontend && $(NPM) test
 
 smoke:
 	novelwriter smoke
@@ -34,5 +35,5 @@ lint:
 	black --check src tests
 
 clean:
-	rm -rf .pytest_cache .ruff_cache build dist *.egg-info
+	rm -rf .pytest_cache .ruff_cache .tox build dist *.egg-info
 	rm -rf frontend/dist frontend/node_modules
