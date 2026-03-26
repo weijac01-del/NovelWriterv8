@@ -25,6 +25,7 @@ class ExportFormat(str, Enum):
     json = "json"
     markdown = "markdown"
     html = "html"
+    epub = "epub"
 
 
 class ExportManifest(BaseModel):
@@ -810,6 +811,250 @@ class HtmlReportExporter:
 
 
 # ---------------------------------------------------------------------------
+# EPUB 3.0 exporter
+# ---------------------------------------------------------------------------
+
+
+class EpubExporter:
+    """Produces EPUB 3.0 packages from artifact sets.
+
+    Creates valid EPUB files using only the standard library.
+    Supports title, author metadata, multiple chapters, and
+    a generated table of contents.
+    """
+
+    MIMETYPE = "application/epub+zip"
+    CONTAINER_XML = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
+        '  <rootfiles>\n'
+        '    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n'
+        '  </rootfiles>\n'
+        '</container>'
+    )
+    _CSS = (
+        "body { font-family: Georgia, serif; margin: 1em; line-height: 1.6; }\n"
+        "h1 { text-align: center; margin-bottom: 1em; }\n"
+        "h2 { margin-top: 2em; }\n"
+        "p { text-indent: 1.5em; margin: 0.3em 0; }\n"
+        ".title-page { text-align: center; margin-top: 30%; }\n"
+        ".title-page h1 { font-size: 2em; }\n"
+        ".title-page .author { font-size: 1.2em; margin-top: 1em; color: #666; }\n"
+    )
+
+    def export(
+        self,
+        artifacts: list[BaseModel],
+        output_dir: Path,
+        *,
+        title: str = "Untitled",
+        author: str = "NovelWriter",
+    ) -> list[Path]:
+        """Create an EPUB file from artifacts and return the list of created paths."""
+        import uuid
+        import zipfile
+
+        chapters = self._extract_chapters(artifacts)
+        book_id = f"urn:uuid:{uuid.uuid4()}"
+        epub_path = output_dir / f"{_safe_filename(title)}.epub"
+
+        with zipfile.ZipFile(epub_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            # mimetype must be first and uncompressed
+            zf.writestr("mimetype", self.MIMETYPE, compress_type=zipfile.ZIP_STORED)
+
+            # META-INF/container.xml
+            zf.writestr("META-INF/container.xml", self.CONTAINER_XML)
+
+            # Stylesheet
+            zf.writestr("OEBPS/style.css", self._CSS)
+
+            # Title page
+            title_xhtml = self._make_title_page(title, author)
+            zf.writestr("OEBPS/title.xhtml", title_xhtml)
+
+            # Chapter files
+            chapter_ids: list[tuple[str, str, str]] = []  # (file, id, title)
+            for i, (ch_title, ch_text) in enumerate(chapters, 1):
+                ch_id = f"chapter{i:03d}"
+                ch_file = f"{ch_id}.xhtml"
+                xhtml = self._make_chapter_xhtml(ch_title, ch_text)
+                zf.writestr(f"OEBPS/{ch_file}", xhtml)
+                chapter_ids.append((ch_file, ch_id, ch_title))
+
+            # content.opf (package document)
+            opf = self._make_content_opf(book_id, title, author, chapter_ids)
+            zf.writestr("OEBPS/content.opf", opf)
+
+            # toc.xhtml (EPUB 3 navigation document)
+            toc = self._make_toc_xhtml(title, chapter_ids)
+            zf.writestr("OEBPS/toc.xhtml", toc)
+
+        return [epub_path]
+
+    @staticmethod
+    def _extract_chapters(artifacts: list[BaseModel]) -> list[tuple[str, str]]:
+        """Extract (title, text) pairs from artifacts."""
+        chapters: list[tuple[str, str]] = []
+        for art in artifacts:
+            # Handle DraftBundle-like objects
+            if hasattr(art, "chapters"):
+                for ch in art.chapters:
+                    ch_title = getattr(ch, "title", f"Chapter {getattr(ch, 'chapter_number', '?')}")
+                    ch_text = getattr(ch, "draft_text", "")
+                    chapters.append((str(ch_title), str(ch_text)))
+            # Handle NovelSpec (add as front matter)
+            elif hasattr(art, "story_architecture"):
+                meta = getattr(art, "metadata", None)
+                summary = getattr(meta, "summary", "") if meta else ""
+                arch = art.story_architecture
+                text = f"{summary}\n\nTheme: {arch.theme_statement}\n\nMidpoint: {arch.midpoint_turn}"
+                chapters.append(("Novel Specification", text))
+            # Handle plain text content
+            elif hasattr(art, "content") and isinstance(art.content, str):
+                title = getattr(getattr(art, "metadata", None), "summary", "Content")
+                chapters.append((str(title), str(art.content)))
+
+        if not chapters:
+            chapters.append(("(Empty)", "No chapter content found in artifacts."))
+        return chapters
+
+    @staticmethod
+    def _escape_xml(text: str) -> str:
+        """Escape text for XML content."""
+        return (
+            text.replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace('"', "&quot;")
+        )
+
+    def _text_to_xhtml_body(self, text: str) -> str:
+        """Convert plain text to XHTML paragraphs."""
+        paragraphs = text.split("\n\n")
+        parts: list[str] = []
+        for para in paragraphs:
+            para = para.strip()
+            if not para:
+                continue
+            if para.startswith("# "):
+                parts.append(f"<h1>{self._escape_xml(para[2:])}</h1>")
+            elif para.startswith("## "):
+                parts.append(f"<h2>{self._escape_xml(para[3:])}</h2>")
+            elif para.startswith("### "):
+                parts.append(f"<h3>{self._escape_xml(para[4:])}</h3>")
+            else:
+                for line in para.split("\n"):
+                    line = line.strip()
+                    if line:
+                        parts.append(f"<p>{self._escape_xml(line)}</p>")
+        return "\n".join(parts)
+
+    def _make_title_page(self, title: str, author: str) -> str:
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n'
+            "<head>\n"
+            f"  <title>{self._escape_xml(title)}</title>\n"
+            '  <link rel="stylesheet" type="text/css" href="style.css"/>\n'
+            "</head>\n"
+            "<body>\n"
+            '  <div class="title-page">\n'
+            f"    <h1>{self._escape_xml(title)}</h1>\n"
+            f'    <p class="author">{self._escape_xml(author)}</p>\n'
+            "  </div>\n"
+            "</body>\n"
+            "</html>"
+        )
+
+    def _make_chapter_xhtml(self, title: str, text: str) -> str:
+        body = self._text_to_xhtml_body(text)
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n'
+            "<head>\n"
+            f"  <title>{self._escape_xml(title)}</title>\n"
+            '  <link rel="stylesheet" type="text/css" href="style.css"/>\n'
+            "</head>\n"
+            "<body>\n"
+            f"  <h2>{self._escape_xml(title)}</h2>\n"
+            f"  {body}\n"
+            "</body>\n"
+            "</html>"
+        )
+
+    def _make_content_opf(
+        self,
+        book_id: str,
+        title: str,
+        author: str,
+        chapter_ids: list[tuple[str, str, str]],
+    ) -> str:
+        items = [
+            '    <item id="style" href="style.css" media-type="text/css"/>',
+            '    <item id="titlepage" href="title.xhtml" media-type="application/xhtml+xml"/>',
+            '    <item id="toc" href="toc.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        ]
+        spine_refs = ['    <itemref idref="titlepage"/>', '    <itemref idref="toc"/>']
+
+        for ch_file, ch_id, _ in chapter_ids:
+            items.append(
+                f'    <item id="{ch_id}" href="{ch_file}" media-type="application/xhtml+xml"/>'
+            )
+            spine_refs.append(f'    <itemref idref="{ch_id}"/>')
+
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BookId">\n'
+            '  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+            f'    <dc:identifier id="BookId">{self._escape_xml(book_id)}</dc:identifier>\n'
+            f"    <dc:title>{self._escape_xml(title)}</dc:title>\n"
+            f"    <dc:creator>{self._escape_xml(author)}</dc:creator>\n"
+            "    <dc:language>en</dc:language>\n"
+            f'    <meta property="dcterms:modified">'
+            f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</meta>\n"
+            "  </metadata>\n"
+            "  <manifest>\n"
+            + "\n".join(items)
+            + "\n  </manifest>\n"
+            "  <spine>\n"
+            + "\n".join(spine_refs)
+            + "\n  </spine>\n"
+            "</package>"
+        )
+
+    def _make_toc_xhtml(
+        self,
+        title: str,
+        chapter_ids: list[tuple[str, str, str]],
+    ) -> str:
+        nav_items: list[str] = []
+        for ch_file, _, ch_title in chapter_ids:
+            nav_items.append(
+                f'      <li><a href="{ch_file}">{self._escape_xml(ch_title)}</a></li>'
+            )
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"'
+            ' xml:lang="en" lang="en">\n'
+            "<head>\n"
+            f"  <title>{self._escape_xml(title)} — Table of Contents</title>\n"
+            "</head>\n"
+            "<body>\n"
+            '  <nav epub:type="toc" id="toc">\n'
+            "    <h1>Table of Contents</h1>\n"
+            "    <ol>\n"
+            + "\n".join(nav_items)
+            + "\n    </ol>\n"
+            "  </nav>\n"
+            "</body>\n"
+            "</html>"
+        )
+
+
+# ---------------------------------------------------------------------------
 # Export Engine (orchestrator)
 # ---------------------------------------------------------------------------
 
@@ -822,6 +1067,7 @@ class ExportEngine:
         self._json_exporter = JsonExporter()
         self._md_exporter = MarkdownExporter()
         self._html_exporter = HtmlReportExporter()
+        self._epub_exporter = EpubExporter()
 
     def _make_output_dir(self, fmt: ExportFormat, project_id: str) -> Path:
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -843,6 +1089,8 @@ class ExportEngine:
         elif format == ExportFormat.html:
             html_path = self._html_exporter.export(artifacts, out_dir)
             created = [html_path]
+        elif format == ExportFormat.epub:
+            created = self._epub_exporter.export(artifacts, out_dir)
         else:
             created = []
 

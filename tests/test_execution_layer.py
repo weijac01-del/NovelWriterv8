@@ -630,7 +630,7 @@ class TestExport:
 
             engine = ExportEngine(output_base=Path(tmp))
             manifests = engine.export_all_formats([bundle], project_id="TEST")
-            assert len(manifests) == 3
+            assert len(manifests) == 4
 
 
 # ---------------------------------------------------------------------------
