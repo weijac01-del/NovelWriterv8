@@ -1,58 +1,31 @@
 ---
-id: DOC-START-HERE
-type: policy
-status: active
-version: v1.0
-created: 2025-01-28
-updated: 2025-01-28
-depends_on:
-  - DOC-PROJECT-INSTRUCTIONS
-  - DOC-PROJECT-OVERVIEW
-  - DOC-FILE-MANAGEMENT
-  - DOC-CHECKLIST
-tags: [entrypoint, overview]
-provenance:
-  source: generated
-  rights: owned
-summary: Root entrypoint for the NovelWriter MVP implementation and how it maps to the project instructions.
+title: "START HERE"
+version: "1.0.0"
+source: "M6 Prompt Pack"
+status: "active"
+updated_at: "2026-01-28"
 ---
 
-# START HERE (Repository Entry)
+# START HERE
 
-This repository now includes a working MVP scaffold for the **variable-first novel-generation pipeline** described in `/Project Instructions`. The original project documents remain intact and authoritative.
+## Purpose
+Provide a top-level entry point to the AI Story Generator documentation and indexes.
 
-## Canonical references (unchanged)
+## Data Dictionary
+| Field | Type | Allowed Values | Required? | Default | Validation Rules | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| index_id | string | `index_start_here` | yes | index_start_here | Must be constant | Index ID |
+| read_order | array | paths | yes | [] | Non-empty | Ordered index list |
+| updated_at | datetime | ISO-8601 | yes | auto | Valid date | Index update |
 
-- `/Project Instructions/START HERE README.md`
-- `/Project Instructions/Project Overview.md`
-- `/Project Instructions/File Management System (AI-Optimized).md`
-- `/Project Instructions/Checklist and Status.md`
+## Read Order
+1. `/indexes/MASTER_INDEX.md`
+2. `/indexes/SCHEMAS_INDEX.md`
+3. `/indexes/VAULT_INDEX.md`
+4. `/indexes/TRENDS_INDEX.md`
+5. `/indexes/STYLE_SYSTEM_INDEX.md`
+6. `/indexes/SPEC_SYSTEM_INDEX.md`
+7. `/indexes/DRAFT_ENGINE_INDEX.md`
 
-## What exists now
-
-- **Canonical folder structure** (00–99) with README/INDEX/MANIFEST files per folder.
-- **M0 schema foundation** (Pydantic models + JSON Schema exports + golden examples + tests).
-- **CLI entrypoint** (`novelwriter`) with a smoke run command to validate basic wiring.
-- **Automation stubs** for schema export and manifest regeneration (documented).
-
-## Quickstart
-
-1. Install dependencies (see `pyproject.toml`).
-2. Run tests:
-   - `pytest`
-3. Run a smoke run:
-   - `novelwriter smoke`
-
-## Navigation
-
-- `INDEX.md` — root navigation map.
-- `03_PIPELINE/schemas/` — canonical schemas + examples.
-- `08_AUTOMATIONS/` — scripts and workflow notes.
-- `00_ADMIN/` — decisions, changelog, policies.
-
-## Non-negotiables enforced
-
-- Variable-first: Novel Spec is locked before drafts.
-- Traceability: all artifacts include provenance + version metadata.
-- Versioning: immutable outputs and pointer files.
-- Originality-safe: style is parameterized, no author imitation.
+## Change Log
+- 2026-01-28: Initial START HERE index created.

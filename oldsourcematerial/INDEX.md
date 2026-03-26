@@ -1,21 +1,33 @@
----
-id: DOC-04_SPECS-INDEX
-status: active
-version: v1.0
-created: 2025-01-28
-updated: 2025-01-28
-type: index
-depends_on: []
-tags: [index, 04_SPECS]
-provenance:
-  source: generated
-  rights: owned
-summary: Table of contents for 04_SPECS.
----
+# Genre Bundles Index
 
-# 04_SPECS Index
 
-| Path | ID | Summary |
-| --- | --- | --- |
-| README.md | DOC-04_SPECS-README | Purpose and invariants. |
-
+- `gb_mystery_cozy_v1.md` → Mystery / Cozy Mystery bundle.
+- `gb_mystery_classical_whodunit_v1.md` → Mystery / Classical Whodunit bundle.
+- `gb_thriller_psychological_v1.md` → Thriller / Psychological Thriller bundle.
+- `gb_thriller_domestic_v1.md` → Thriller / Domestic Thriller bundle.
+- `gb_thriller_espionage_v1.md` → Thriller / Espionage Thriller bundle.
+- `gb_fantasy_epic_v1.md` → Fantasy / Epic Fantasy bundle.
+- `gb_fantasy_urban_v1.md` → Fantasy / Urban Fantasy bundle.
+- `gb_fantasy_dark_v1.md` → Fantasy / Dark Fantasy bundle.
+- `gb_scifi_space_opera_v1.md` → Science Fiction / Space Opera bundle.
+- `gb_scifi_near_future_v1.md` → Science Fiction / Near-Future Tech bundle.
+- `gb_scifi_dystopian_v1.md` → Science Fiction / Dystopian bundle.
+- `gb_romance_contemporary_v1.md` → Romance / Contemporary Romance bundle.
+- `gb_romance_historical_v1.md` → Romance / Historical Romance bundle.
+- `gb_romance_paranormal_v1.md` → Romance / Paranormal Romance bundle.
+- `gb_horror_gothic_v1.md` → Horror / Gothic Horror bundle.
+- `gb_horror_supernatural_v1.md` → Horror / Supernatural Horror bundle.
+- `gb_historical_saga_v1.md` → Historical / Historical Saga bundle.
+- `gb_literary_character_v1.md` → Literary / Character-Driven Literary bundle.
+- `gb_adventure_action_v1.md` → Adventure / Action Adventure bundle.
+- `gb_ya_fantasy_v1.md` → Fantasy / YA Fantasy bundle.
+- `gb_romance_romcom_v1.md` → Romance / Romantic Comedy bundle.
+- `gb_crime_police_procedural_v1.md` → Crime / Police Procedural bundle.
+- `gb_fantasy_fairytale_v1.md` → Fantasy / Fairy Tale Retelling bundle.
+- `gb_scifi_military_v1.md` → Science Fiction / Military SF bundle.
+- `gb_fantasy_sword_sorcery_v1.md` → Fantasy / Sword & Sorcery bundle.
+- `gb_scifi_first_contact_v1.md` → Science Fiction / First Contact bundle.
+- `gb_mystery_noir_v1.md` → Mystery / Noir bundle.
+- `gb_romance_suspense_v1.md` → Romance / Romantic Suspense bundle.
+- `gb_scifi_hard_v1.md` → Science Fiction / Hard SF bundle.
+- `gb_fantasy_romantic_v1.md` → Fantasy / Romantic Fantasy bundle.
