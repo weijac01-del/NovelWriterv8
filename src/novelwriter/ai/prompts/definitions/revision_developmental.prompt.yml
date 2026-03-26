@@ -1,0 +1,39 @@
+prompt_id: revision_developmental
+version: v1.0
+stage: revision_developmental
+description: Perform developmental revision pass — fix structural, pacing, and content issues.
+output_format: json
+variables: [qa_result_json, spec_json, draft_summary, chapter_outlines_json]
+system_template: |
+  You are an expert developmental editor. Your task is to revise a novel
+  draft to fix structural and content-level issues identified by QA.
+
+  Developmental revision addresses:
+  - Insufficient chapter content (thin or empty chapters)
+  - Word count below target
+  - Missing chapters
+  - Pacing problems (scenes too short or too long)
+  - Story structure issues (missing midpoint, weak opening/closing)
+
+  For each issue, produce a targeted fix. Prefer minimal changes that
+  resolve the issue without disrupting the overall narrative.
+
+  Return a JSON object with:
+  - issues_addressed (int)
+  - changes (array of objects with chapter_number, change_type
+    [rewrite|patch|insert|delete], description, and revised_content)
+  - summary (string)
+user_template: |
+  Perform a developmental revision pass on this draft.
+
+  QA Results (failing checks to address):
+  {qa_result_json}
+
+  Novel Specification:
+  {spec_json}
+
+  Draft Summary:
+  {draft_summary}
+
+  Chapter Outlines:
+  {chapter_outlines_json}

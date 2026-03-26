@@ -120,7 +120,7 @@ The MVP is not the full vision. It is the minimum implementation that proves the
 | Revision QA suite | ✅ Done | `qa/revision_qa_suite.md` |
 | Revision pass QA checklist | ✅ Done | `qa/revision_pass_qa_checklist.md` |
 | Revision packet template | ✅ Done | `templates/revision_packet_template.md` |
-| Automated multi-pass revision | ⬜ Not started | Workflows defined, automation pending |
+| Automated multi-pass revision | ✅ Done | `src/novelwriter/revision_engine.py` — 3-pass pipeline (developmental → continuity → line), integrated into golden path with `enable_revision` flag, CLI command, and API endpoint |
 
 ### M7 — Output & Export MVP
 
@@ -134,8 +134,8 @@ The MVP is not the full vision. It is the minimum implementation that proves the
 
 ## Summary
 
-**What is done:** Schema foundations, governance layer, all workflow definitions, QA suites, style/genre libraries, and a working narrative runtime with web UI.
+**What is done:** Schema foundations, governance layer, all workflow definitions, QA suites, style/genre libraries, a working narrative runtime with web UI, and automated multi-pass revision pipeline (developmental → continuity → line editing).
 
-**What remains for MVP:** Automation of the upstream pipeline stages (trend collection, concept synthesis, spec population, spec locking UI) and full integration of QA gating across all pipeline transitions.
+**What remains for MVP:** Automation of the upstream pipeline stages (trend collection, concept synthesis, spec population, spec locking UI), full integration of QA gating across all pipeline transitions, and automated export assembly.
 
-**The critical path:** Spec builder automation → spec lock workflow → integrated QA gating in the draft engine.
+**The critical path:** Spec builder automation → spec lock workflow → integrated QA gating in the draft engine → automated export assembly.

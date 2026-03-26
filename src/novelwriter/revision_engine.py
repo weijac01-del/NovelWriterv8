@@ -578,7 +578,7 @@ class LineReviser:
         new_chapters: list[ChapterDraft] = []
 
         for ch in chapters:
-            if pov_name.lower() in ch.draft_text.lower() or ch.chapter_number == 0:
+            if pov_name.lower() in ch.draft_text.lower():
                 new_chapters.append(ch)
                 continue
 
@@ -691,9 +691,13 @@ class RevisionPipeline:
                 ledger = updater.update(spec, draft)
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
+                # Count how many originally-failing checks now pass
+                addressed_checks = {
+                    iss.check for iss in categories["developmental"]
+                }
                 resolved = sum(
-                    1 for ch in dev_changes
-                    if any(c.status == "pass" for c in qa.checks if c.check in _CHECK_TO_PASS)
+                    1 for c in qa.checks
+                    if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(
@@ -721,9 +725,12 @@ class RevisionPipeline:
                 )
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
+                addressed_checks = {
+                    iss.check for iss in categories["continuity"]
+                }
                 resolved = sum(
-                    1 for ch in cont_changes
-                    if any(c.status == "pass" for c in qa.checks if c.check in _CHECK_TO_PASS)
+                    1 for c in qa.checks
+                    if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(
@@ -753,9 +760,12 @@ class RevisionPipeline:
                 ledger = updater.update(spec, draft)
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
+                addressed_checks = {
+                    iss.check for iss in categories["line"]
+                }
                 resolved = sum(
-                    1 for ch in line_changes
-                    if any(c.status == "pass" for c in qa.checks if c.check in _CHECK_TO_PASS)
+                    1 for c in qa.checks
+                    if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(
