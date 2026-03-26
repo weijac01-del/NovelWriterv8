@@ -14,13 +14,25 @@ from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
-REPO_ROOT = BASE_DIR.parents[2]
+
+
+def find_repo_root(start: Path) -> Path:
+    for candidate in (start, *start.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    msg = f"Could not locate repository root (no .git directory found) starting from {start}"
+    raise RuntimeError(msg)
+
+
+REPO_ROOT = find_repo_root(BASE_DIR)
+AUTHORITATIVE_RAW_DATA_DIR = REPO_ROOT / "Source Material" / "Raw Data"
 INPUT_DIR = BASE_DIR / "inputs" / "raw"
 NORMALIZED_DIR = BASE_DIR / "normalized"
 EVIDENCE_DIR = BASE_DIR / "evidence"
 BUNDLES_DIR = BASE_DIR / "bundles"
 
 ABSTRACTION_ONLY = "abstraction_only"
+MULTI_SOURCE = "multi_source"
 RAW_REQUIRED_FIELDS = {
     "source_id",
     "source_name",
@@ -268,6 +280,7 @@ def write_gzip_text_if_changed(path: Path, content: str) -> None:
             if handle.read() == content:
                 return
     buffer = io.BytesIO()
+    # Use a fixed mtime so regenerated gzip artifacts stay byte-stable when content is unchanged.
     with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, mtime=0) as handle:
         handle.write(content.encode("utf-8"))
     path.write_bytes(buffer.getvalue())
@@ -420,7 +433,7 @@ def ensure_directories() -> None:
 def source_manifest_entry(
     path: Path, source_id: str, source_name: str, source_mode: str
 ) -> dict[str, Any]:
-    authoritative_copy = REPO_ROOT / "Source Material" / "Raw Data" / path.name
+    authoritative_copy = AUTHORITATIVE_RAW_DATA_DIR / path.name
     other_repo_copies = sorted(
         str(match.relative_to(REPO_ROOT))
         for match in REPO_ROOT.rglob(path.name)
@@ -551,7 +564,7 @@ def build_bundle_record(
     compatibility_candidates: list[str] | None = None,
 ) -> dict[str, Any]:
     return {
-        "source_id": source_ids[0] if len(source_ids) == 1 else "multi_source",
+        "source_id": source_ids[0] if len(source_ids) == 1 else MULTI_SOURCE,
         "source_ids": source_ids,
         "license_status": license_status,
         "provenance_source": "derived_from_evidence_candidates",
@@ -607,6 +620,9 @@ def accumulate_character_stats(character: CharacterStats, text: str) -> None:
 
 def normalize_batch(batch_dir: Path = BASE_DIR) -> dict[str, Any]:
     ensure_directories()
+    script_path = Path(__file__).resolve()
+    repo_relative_script_path = script_path.relative_to(REPO_ROOT)
+    rerun_command = f"python '{repo_relative_script_path}'"
 
     raw_outputs: dict[str, list[dict[str, Any]]] = defaultdict(list)
     evidence_outputs: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -1498,7 +1514,8 @@ def normalize_batch(batch_dir: Path = BASE_DIR) -> dict[str, Any]:
                 risk_flags=["human_review_recommended_for_ip_recognition"],
                 compatibility_candidates=sorted(payload["compatibility_candidates"]),
                 notes=(
-                    "Canonical persona-system precursor bundle built from deduplicated trait, "
+                    "Canonical persona-system precursor bundle built from "
+                    "deduplicated archetype, trait, "
                     "and role evidence."
                 ),
                 payload={
@@ -1625,10 +1642,7 @@ def normalize_batch(batch_dir: Path = BASE_DIR) -> dict[str, Any]:
                 "unknown_ip_heavy."
             ),
         ],
-        "rerun_command": (
-            "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/"
-            "agent_character_dialogue_batch/normalize_character_dialogue_batch.py"
-        ),
+        "rerun_command": rerun_command,
         "production_manifest_path": "production_manifest.json",
         "validation_report_path": "validation_report.json",
         "canonical_notes_path": "implementation_notes.md",
@@ -1709,14 +1723,12 @@ def normalize_batch(batch_dir: Path = BASE_DIR) -> dict[str, Any]:
             "status": "pass" if not validation_errors else "needs_review",
             "checked_raw_record_types": sorted(raw_outputs),
             "checked_evidence_record_types": sorted(evidence_outputs),
-            "checked_bundle_types": sorted(
-                sorted_unique(
-                    [
-                        bundle["record_type"]
-                        for payload in bundle_payloads.values()
-                        for bundle in payload
-                    ]
-                )
+            "checked_bundle_types": sorted_unique(
+                [
+                    bundle["record_type"]
+                    for payload in bundle_payloads.values()
+                    for bundle in payload
+                ]
             ),
             "checked_manifest_files": [
                 "batch_manifest.json",
@@ -1736,11 +1748,7 @@ def normalize_batch(batch_dir: Path = BASE_DIR) -> dict[str, Any]:
                 "From repo root:",
                 "",
                 "```bash",
-                (
-                    "python "
-                    "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/"
-                    "agent_character_dialogue_batch/normalize_character_dialogue_batch.py"
-                ),
+                rerun_command,
                 "```",
                 "",
                 "## Canonical production outputs",

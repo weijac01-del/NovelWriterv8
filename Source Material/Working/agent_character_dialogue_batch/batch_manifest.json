@@ -241,7 +241,7 @@
     "CSV dialogue datasets use transient speaker labels like Person1/Person2, so character persistence is role-slot based rather than identity based.",
     "Source licensing is not explicit in the landing zone and remains marked unknown_needs_review or unknown_ip_heavy."
   ],
-  "rerun_command": "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py",
+  "rerun_command": "python 'Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py'",
   "production_manifest_path": "production_manifest.json",
   "validation_report_path": "validation_report.json",
   "canonical_notes_path": "implementation_notes.md"

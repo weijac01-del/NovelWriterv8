@@ -5,7 +5,7 @@
 From repo root:
 
 ```bash
-python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py
+python 'Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py'
 ```
 
 ## Canonical production outputs

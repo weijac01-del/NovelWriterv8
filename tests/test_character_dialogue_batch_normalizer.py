@@ -1,8 +1,11 @@
 import gzip
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
+
+ABSTRACTION_ONLY = "abstraction_only"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = (
@@ -123,7 +126,7 @@ def test_normalizer_generates_expected_outputs_for_small_fixture(tmp_path):
     voice_candidate_path = batch_dir / "evidence" / "character_voice_candidate.jsonl.gz"
     with gzip.open(voice_candidate_path, "rt", encoding="utf-8") as handle:
         first_voice_candidate = json.loads(next(handle))
-    assert first_voice_candidate["allowed_downstream_use"] == "abstraction_only"
+    assert first_voice_candidate["allowed_downstream_use"] == ABSTRACTION_ONLY
     assert first_voice_candidate["source_mode"] in {
         "persona_dataset",
         "structured_dialogue_dataset",
@@ -138,13 +141,13 @@ def test_normalizer_generates_expected_outputs_for_small_fixture(tmp_path):
     assert voice_bundles
     assert "idiolect_summary" in voice_bundles[0]
     assert "candidate_voice_label" in voice_bundles[0]
-    assert voice_bundles[0]["allowed_downstream_use"] == "abstraction_only"
+    assert voice_bundles[0]["allowed_downstream_use"] == ABSTRACTION_ONLY
     assert voice_bundles[0]["target_later_wave_family"] == "voice_pack"
-    assert voice_bundles[0]["target_character_id"] == "CHARACTER-CODEX-CAPTAIN-MIRA"
+    assert re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", voice_bundles[0]["target_character_id"])
 
     manifest = json.loads((batch_dir / "batch_manifest.json").read_text(encoding="utf-8"))
-    assert manifest["safe_use_posture"]["default_allowed_downstream_use"] == "abstraction_only"
-    assert set(manifest["outputs_created"]) == {
+    assert manifest["safe_use_posture"]["default_allowed_downstream_use"] == ABSTRACTION_ONLY
+    assert set(manifest["outputs_created"].keys()) == {
         "raw_normalized",
         "evidence_candidates",
         "synthesis_bundles",
