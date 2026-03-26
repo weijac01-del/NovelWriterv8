@@ -1,12 +1,11 @@
-# Edge Case Fixtures
+# Golden Fixtures
 
-These fixtures intentionally violate schema requirements or documented constraints. They are designed to trigger ingestion, validation, or QA failures aligned to repo schemas.
+These fixtures are canonical, schema-aligned examples for NovelWriter artifacts. Each fixture is a markdown wrapper containing a JSON payload that should validate against the referenced schema (or explicit assumptions when schemas are missing).
 
 ## Structure
-- **Artifact**: The artifact name and intended invalidation.
-- **Payload (JSON)**: The JSON object that should fail validation.
-- **Expected Failure**: The schema rule or constraint that should be triggered.
-- **Repo Basis**: Schema fields and constraints targeted.
+- **Artifact**: The artifact name and intended use.
+- **Payload (JSON)**: The JSON object intended to validate against the schema.
+- **Repo Basis**: Schema fields and constraints this fixture targets.
 - **Assumptions**: Only present when the repo has no schema; otherwise `None`.
 
 ## Repo Basis
@@ -17,3 +16,4 @@ These fixtures intentionally violate schema requirements or documented constrain
 - QA Results: `03_PIPELINE/schemas/qa_results.schema.json`
 - Topic Signal: _Assumed stub_ (no schema found in repo).
 - Chapter Packet: _Assumed stub_ (no schema found in repo).
+- Revision Packet: `03_PIPELINE/schemas/revision_packet.schema.json`

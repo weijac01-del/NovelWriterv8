@@ -1,25 +1,19 @@
----
-id: DOC-99_ARCHIVE-README
-status: active
-version: v1.0
-created: 2025-01-28
-updated: 2025-01-28
-type: policy
-depends_on: []
-tags: [folder, 99_ARCHIVE]
-provenance:
-  source: generated
-  rights: owned
-summary: Purpose and invariants for 99_ARCHIVE.
----
+# Edge Case Fixtures
 
-# 99_ARCHIVE
+These fixtures intentionally violate schema requirements or documented constraints. They are designed to trigger ingestion, validation, or QA failures aligned to repo schemas.
 
-## Purpose
+## Structure
+- **Artifact**: The artifact name and intended invalidation.
+- **Payload (JSON)**: The JSON object that should fail validation.
+- **Expected Failure**: The schema rule or constraint that should be triggered.
+- **Repo Basis**: Schema fields and constraints targeted.
+- **Assumptions**: Only present when the repo has no schema; otherwise `None`.
 
-Archived or superseded materials retained for traceability.
-
-## Invariants
-
-- Files in this folder must be indexed in 99_ARCHIVE/INDEX.md.
-- Machine-readable entries go in 99_ARCHIVE/MANIFEST.json.
+## Repo Basis
+- Seed Packet: `03_PIPELINE/schemas/seed_packet.schema.json`
+- Concept Packet: `03_PIPELINE/schemas/concept_packet.schema.json`
+- Research Packet: `03_PIPELINE/schemas/research_packet.schema.json`
+- Feedback Packet: `03_PIPELINE/schemas/feedback_packet.schema.json`
+- QA Results: `03_PIPELINE/schemas/qa_results.schema.json`
+- Topic Signal: _Assumed stub_ (no schema found in repo).
+- Chapter Packet: _Assumed stub_ (no schema found in repo).
