@@ -1,182 +1,674 @@
 {
   "batch_id": "agent_book_chunk_relation_evaluation_batch",
-  "created_at": "2026-03-26T21:11:20.964143+00:00",
+  "created_at": "2026-03-26T21:33:46.163282+00:00",
+  "production_status": "canonical_production_ready",
   "sources_handled": [
     {
+      "source_id": "2001_a_space_odyssey_space_odyssey_1",
       "source_name": "2001_%20A%20Space%20Odyssey%20%28Space%20Odyssey%2C%20%231%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/2001_%20A%20Space%20Odyssey%20%28Space%20Odyssey%2C%20%231%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/2001_%20A%20Space%20Odyssey%20%28Space%20Odyssey%2C%20%231%29.json",
+      "source_size_bytes": 174374,
+      "source_sha1": "30cb03e4d723bc1bd54ce98c9f63ac5ebf9a83d0",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 17,
+        "dialogue_summary_benchmark": 17,
+        "raw_book_chunk": 17,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 54,
+        "raw_scene_record": 17,
+        "raw_summary_record": 17,
+        "scene_diction_signal": 17,
+        "scene_function_candidate": 17,
+        "scene_move_pattern_candidate": 17,
+        "scene_sensory_signal": 17,
+        "scene_syntax_signal": 17,
+        "semantic_relation_candidate": 34
+      }
     },
     {
+      "source_id": "a_bend_in_the_road",
       "source_name": "A%20Bend%20in%20the%20Road.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Bend%20in%20the%20Road.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Bend%20in%20the%20Road.json",
+      "source_size_bytes": 465918,
+      "source_sha1": "c846f94d24f309f3246b5a46f6e4793349a0d43f",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 38,
+        "dialogue_summary_benchmark": 36,
+        "raw_book_chunk": 38,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 145,
+        "raw_scene_record": 36,
+        "raw_summary_record": 38,
+        "scene_diction_signal": 36,
+        "scene_function_candidate": 36,
+        "scene_move_pattern_candidate": 36,
+        "scene_sensory_signal": 36,
+        "scene_syntax_signal": 36,
+        "semantic_relation_candidate": 46
+      }
     },
     {
+      "source_id": "a_breath_of_snow_and_ashes_outlander_6",
       "source_name": "A%20Breath%20of%20Snow%20and%20Ashes%20%28Outlander%2C%20%236%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Breath%20of%20Snow%20and%20Ashes%20%28Outlander%2C%20%236%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Breath%20of%20Snow%20and%20Ashes%20%28Outlander%2C%20%236%29.json",
+      "source_size_bytes": 1066163,
+      "source_sha1": "0b2ec5054d675ac58a394977685e74ff8217647d",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 79,
+        "dialogue_summary_benchmark": 79,
+        "raw_book_chunk": 79,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 512,
+        "raw_scene_record": 79,
+        "raw_summary_record": 79,
+        "scene_diction_signal": 79,
+        "scene_function_candidate": 79,
+        "scene_move_pattern_candidate": 79,
+        "scene_sensory_signal": 79,
+        "scene_syntax_signal": 79,
+        "semantic_relation_candidate": 274
+      }
     },
     {
+      "source_id": "a_canticle_for_leibowitz_st_leibowitz_1",
       "source_name": "A%20Canticle%20for%20Leibowitz%20%28St%20%20Leibowitz%2C%20%231%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Canticle%20for%20Leibowitz%20%28St%20%20Leibowitz%2C%20%231%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Canticle%20for%20Leibowitz%20%28St%20%20Leibowitz%2C%20%231%29.json",
+      "source_size_bytes": 451663,
+      "source_sha1": "fde624e66e43c9aae8fc2076f2031c4bf7cfda10",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 33,
+        "dialogue_summary_benchmark": 33,
+        "raw_book_chunk": 34,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 127,
+        "raw_scene_record": 33,
+        "raw_summary_record": 34,
+        "scene_diction_signal": 33,
+        "scene_function_candidate": 33,
+        "scene_move_pattern_candidate": 33,
+        "scene_sensory_signal": 33,
+        "scene_syntax_signal": 33,
+        "semantic_relation_candidate": 47
+      }
     },
     {
+      "source_id": "a_christmas_carol",
       "source_name": "A%20Christmas%20Carol.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Christmas%20Carol.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Christmas%20Carol.json",
+      "source_size_bytes": 54093,
+      "source_sha1": "558fcfc21979b79ca43cb401c872a21c6c5cb2e7",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 4,
+        "dialogue_summary_benchmark": 4,
+        "raw_book_chunk": 4,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 18,
+        "raw_scene_record": 4,
+        "raw_summary_record": 4,
+        "scene_diction_signal": 4,
+        "scene_function_candidate": 4,
+        "scene_move_pattern_candidate": 4,
+        "scene_sensory_signal": 4,
+        "scene_syntax_signal": 4,
+        "semantic_relation_candidate": 4
+      }
     },
     {
+      "source_id": "a_clash_of_kings_a_song_of_ice_and_fire_2",
       "source_name": "A%20Clash%20of%20Kings%20%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%232%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Clash%20of%20Kings%20%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%232%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Clash%20of%20Kings%20%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%232%29.json",
+      "source_size_bytes": 903252,
+      "source_sha1": "f43a8ca63ca65394c526f0eb9dfb0e8cfd09710d",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 63,
+        "dialogue_summary_benchmark": 63,
+        "raw_book_chunk": 63,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 488,
+        "raw_scene_record": 63,
+        "raw_summary_record": 63,
+        "scene_diction_signal": 63,
+        "scene_function_candidate": 63,
+        "scene_move_pattern_candidate": 63,
+        "scene_sensory_signal": 63,
+        "scene_syntax_signal": 63,
+        "semantic_relation_candidate": 305
+      }
     },
     {
+      "source_id": "a_clockwork_orange",
       "source_name": "A%20Clockwork%20Orange.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Clockwork%20Orange.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Clockwork%20Orange.json",
+      "source_size_bytes": 174691,
+      "source_sha1": "e5fe3fa311fb598e778fccc99f59ae6a1bbb1d38",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 13,
+        "dialogue_summary_benchmark": 13,
+        "raw_book_chunk": 13,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 85,
+        "raw_scene_record": 13,
+        "raw_summary_record": 13,
+        "scene_diction_signal": 13,
+        "scene_function_candidate": 13,
+        "scene_move_pattern_candidate": 13,
+        "scene_sensory_signal": 13,
+        "scene_syntax_signal": 13,
+        "semantic_relation_candidate": 50
+      }
     },
     {
+      "source_id": "a_confederacy_of_dunces",
       "source_name": "A%20Confederacy%20of%20Dunces.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Confederacy%20of%20Dunces.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Confederacy%20of%20Dunces.json",
+      "source_size_bytes": 426446,
+      "source_sha1": "ee4eef05381c46b9318de9e610a119b8e6f1ce50",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 29,
+        "dialogue_summary_benchmark": 30,
+        "raw_book_chunk": 29,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 150,
+        "raw_scene_record": 30,
+        "raw_summary_record": 29,
+        "scene_diction_signal": 30,
+        "scene_function_candidate": 30,
+        "scene_move_pattern_candidate": 30,
+        "scene_sensory_signal": 30,
+        "scene_syntax_signal": 30,
+        "semantic_relation_candidate": 67
+      }
     },
     {
+      "source_id": "a_connecticut_yankee_in_king_arthur_s_court",
       "source_name": "A%20Connecticut%20Yankee%20in%20King%20Arthur%27s%20Court.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Connecticut%20Yankee%20in%20King%20Arthur%27s%20Court.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Connecticut%20Yankee%20in%20King%20Arthur%27s%20Court.json",
+      "source_size_bytes": 476400,
+      "source_sha1": "f295ec163fb11d0e05d06752b20cfaaa86ed0289",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 46,
+        "dialogue_summary_benchmark": 46,
+        "raw_book_chunk": 46,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 211,
+        "raw_scene_record": 46,
+        "raw_summary_record": 46,
+        "scene_diction_signal": 46,
+        "scene_function_candidate": 46,
+        "scene_move_pattern_candidate": 46,
+        "scene_sensory_signal": 46,
+        "scene_syntax_signal": 46,
+        "semantic_relation_candidate": 141
+      }
     },
     {
+      "source_id": "a_court_of_mist_and_fury_a_court_of_thorns_and_roses_2",
       "source_name": "A%20Court%20of%20Mist%20and%20Fury%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%232%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Mist%20and%20Fury%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%232%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Mist%20and%20Fury%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%232%29.json",
+      "source_size_bytes": 562962,
+      "source_sha1": "fa1bfd1d712da0a6e5df8eaaa364721db8f47c09",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 46,
+        "dialogue_summary_benchmark": 46,
+        "raw_book_chunk": 46,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 200,
+        "raw_scene_record": 46,
+        "raw_summary_record": 46,
+        "scene_diction_signal": 46,
+        "scene_function_candidate": 46,
+        "scene_move_pattern_candidate": 46,
+        "scene_sensory_signal": 46,
+        "scene_syntax_signal": 46,
+        "semantic_relation_candidate": 102
+      }
     },
     {
+      "source_id": "a_court_of_thorns_and_roses_a_court_of_thorns_and_roses_1",
       "source_name": "A%20Court%20of%20Thorns%20and%20Roses%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%231%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Thorns%20and%20Roses%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%231%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Thorns%20and%20Roses%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%231%29.json",
+      "source_size_bytes": 546151,
+      "source_sha1": "b5f9e32cee2ddcd8e13994f8def1012ad9cf7f0c",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 44,
+        "dialogue_summary_benchmark": 45,
+        "raw_book_chunk": 44,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 224,
+        "raw_scene_record": 45,
+        "raw_summary_record": 44,
+        "scene_diction_signal": 45,
+        "scene_function_candidate": 45,
+        "scene_move_pattern_candidate": 45,
+        "scene_sensory_signal": 45,
+        "scene_syntax_signal": 45,
+        "semantic_relation_candidate": 102
+      }
     },
     {
+      "source_id": "a_court_of_wings_and_ruin_a_court_of_thorns_and_roses_3",
       "source_name": "A%20Court%20of%20Wings%20and%20Ruin%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%233%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Wings%20and%20Ruin%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%233%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Court%20of%20Wings%20and%20Ruin%20%28A%20Court%20of%20Thorns%20and%20Roses%2C%20%233%29.json",
+      "source_size_bytes": 531666,
+      "source_sha1": "191ddfe4cb502aafc4a8cf9dfd551eef7f5b7cb7",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 44,
+        "dialogue_summary_benchmark": 44,
+        "raw_book_chunk": 44,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 228,
+        "raw_scene_record": 44,
+        "raw_summary_record": 44,
+        "scene_diction_signal": 44,
+        "scene_function_candidate": 44,
+        "scene_move_pattern_candidate": 44,
+        "scene_sensory_signal": 44,
+        "scene_syntax_signal": 44,
+        "semantic_relation_candidate": 135
+      }
     },
     {
+      "source_id": "a_dance_with_dragons_a_song_of_ice_and_fire_5",
       "source_name": "A%20Dance%20with%20Dragons%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%235%29.json",
       "source_kind": "book_plot_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Dance%20with%20Dragons%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%235%29.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/A%20Dance%20with%20Dragons%20%28A%20Song%20of%20Ice%20and%20Fire%2C%20%235%29.json",
+      "source_size_bytes": 901050,
+      "source_sha1": "c0cd101d6c63844208ef6412e1c7a74530beaf1c",
+      "source_surface": "book_plot_corpus",
+      "source_mode": "book_plot_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 61,
+        "dialogue_summary_benchmark": 62,
+        "raw_book_chunk": 61,
+        "raw_book_record": 1,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 386,
+        "raw_scene_record": 62,
+        "raw_summary_record": 61,
+        "scene_diction_signal": 62,
+        "scene_function_candidate": 62,
+        "scene_move_pattern_candidate": 62,
+        "scene_sensory_signal": 62,
+        "scene_syntax_signal": 62,
+        "semantic_relation_candidate": 212
+      }
     },
     {
+      "source_id": "ood_books_for_coser_models",
       "source_name": "ood_books_for_coser_models.txt",
       "source_kind": "evaluation_book_manifest",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/ood_books_for_coser_models.txt"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/ood_books_for_coser_models.txt",
+      "source_size_bytes": 2451,
+      "source_sha1": "c2fb247a7156240b49fafac3f68c54d17214ebb2",
+      "source_surface": "evaluation_book_manifest",
+      "source_mode": "book_list_txt",
+      "supplement_class": "qa_evaluation_catalogue",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "raw_metadata_record": 1,
+        "story_comprehension_benchmark": 1
+      }
     },
     {
+      "source_id": "test_set",
       "source_name": "test_set.json",
       "source_kind": "scene_benchmark_corpus",
-      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/test_set.json"
+      "source_file_path": "/home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/test_set.json",
+      "source_size_bytes": 2567567,
+      "source_sha1": "036aaba2ac0f7925af21725b85a711190ae01ec0",
+      "source_surface": "scene_benchmark_corpus",
+      "source_mode": "benchmark_scene_json",
+      "supplement_class": "omnibus_scene_database",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown",
+      "generated_record_counts": {
+        "continuity_eval_case": 200,
+        "dialogue_summary_benchmark": 200,
+        "raw_book_chunk": 200,
+        "raw_book_record": 101,
+        "raw_metadata_record": 1,
+        "raw_relation_record": 418,
+        "raw_scene_record": 200,
+        "raw_summary_record": 200,
+        "scene_function_candidate": 200,
+        "story_comprehension_benchmark": 200
+      }
     }
   ],
   "outputs_created": [
     {
       "record_type": "continuity_eval_case",
-      "relative_path": "outputs/evidence/continuity_eval_case.jsonl",
-      "record_count": 717
+      "output_layer": "evaluation",
+      "relative_path": "outputs/evaluation/continuity_eval_case.jsonl",
+      "record_count": 717,
+      "allowed_downstream_use": "qa_only"
     },
     {
       "record_type": "dialogue_summary_benchmark",
-      "relative_path": "outputs/evidence/dialogue_summary_benchmark.jsonl",
-      "record_count": 718
+      "output_layer": "evaluation",
+      "relative_path": "outputs/evaluation/dialogue_summary_benchmark.jsonl",
+      "record_count": 718,
+      "allowed_downstream_use": "qa_only"
     },
     {
       "record_type": "raw_book_chunk",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_book_chunk.jsonl",
-      "record_count": 718
+      "record_count": 718,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "raw_book_record",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_book_record.jsonl",
-      "record_count": 114
+      "record_count": 114,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "raw_metadata_record",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_metadata_record.jsonl",
-      "record_count": 15
+      "record_count": 15,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "raw_relation_record",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_relation_record.jsonl",
-      "record_count": 3246
+      "record_count": 3246,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "raw_scene_record",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_scene_record.jsonl",
-      "record_count": 718
+      "record_count": 718,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "raw_summary_record",
+      "output_layer": "raw_normalized",
       "relative_path": "outputs/raw_normalized/raw_summary_record.jsonl",
-      "record_count": 718
+      "record_count": 718,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "scene_diction_signal",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/scene_diction_signal.jsonl",
-      "record_count": 518
+      "record_count": 518,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "scene_function_candidate",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/scene_function_candidate.jsonl",
-      "record_count": 718
+      "record_count": 718,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "scene_move_pattern_candidate",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/scene_move_pattern_candidate.jsonl",
-      "record_count": 518
+      "record_count": 518,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "scene_sensory_signal",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/scene_sensory_signal.jsonl",
-      "record_count": 518
+      "record_count": 518,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "scene_syntax_signal",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/scene_syntax_signal.jsonl",
-      "record_count": 518
+      "record_count": 518,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "semantic_relation_candidate",
+      "output_layer": "evidence",
       "relative_path": "outputs/evidence/semantic_relation_candidate.jsonl",
-      "record_count": 1519
+      "record_count": 1519,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "story_comprehension_benchmark",
-      "relative_path": "outputs/evidence/story_comprehension_benchmark.jsonl",
-      "record_count": 201
+      "output_layer": "evaluation",
+      "relative_path": "outputs/evaluation/story_comprehension_benchmark.jsonl",
+      "record_count": 201,
+      "allowed_downstream_use": "qa_only"
     },
     {
       "record_type": "continuity_checkpoint_bundle",
+      "output_layer": "synthesis",
       "relative_path": "outputs/synthesis/continuity_checkpoint_bundle.json",
-      "record_count": 1
+      "record_count": 1,
+      "allowed_downstream_use": "qa_only"
     },
     {
       "record_type": "diction_pack_evidence_bundle",
+      "output_layer": "synthesis",
       "relative_path": "outputs/synthesis/diction_pack_evidence_bundle.json",
-      "record_count": 1
+      "record_count": 1,
+      "allowed_downstream_use": "abstraction_only"
     },
     {
       "record_type": "qa_evaluation_fixture_bundle",
+      "output_layer": "synthesis",
       "relative_path": "outputs/synthesis/qa_evaluation_fixture_bundle.json",
-      "record_count": 1
+      "record_count": 1,
+      "allowed_downstream_use": "qa_only"
     },
     {
       "record_type": "scene_lexicon_evidence_bundle",
+      "output_layer": "synthesis",
       "relative_path": "outputs/synthesis/scene_lexicon_evidence_bundle.json",
-      "record_count": 1
+      "record_count": 1,
+      "allowed_downstream_use": "abstraction_only"
     }
   ],
+  "canonical_output_roots": {
+    "raw_normalized": "outputs/raw_normalized",
+    "evidence": "outputs/evidence",
+    "evaluation": "outputs/evaluation",
+    "synthesis": "outputs/synthesis",
+    "validation": "validation"
+  },
+  "canonical_outputs": {
+    "raw_normalized": {
+      "raw_book_chunk": {
+        "path": "outputs/raw_normalized/raw_book_chunk.jsonl",
+        "record_count": 718
+      },
+      "raw_book_record": {
+        "path": "outputs/raw_normalized/raw_book_record.jsonl",
+        "record_count": 114
+      },
+      "raw_metadata_record": {
+        "path": "outputs/raw_normalized/raw_metadata_record.jsonl",
+        "record_count": 15
+      },
+      "raw_relation_record": {
+        "path": "outputs/raw_normalized/raw_relation_record.jsonl",
+        "record_count": 3246
+      },
+      "raw_scene_record": {
+        "path": "outputs/raw_normalized/raw_scene_record.jsonl",
+        "record_count": 718
+      },
+      "raw_summary_record": {
+        "path": "outputs/raw_normalized/raw_summary_record.jsonl",
+        "record_count": 718
+      }
+    },
+    "evidence": {
+      "scene_diction_signal": {
+        "path": "outputs/evidence/scene_diction_signal.jsonl",
+        "record_count": 518,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "scene_function_candidate": {
+        "path": "outputs/evidence/scene_function_candidate.jsonl",
+        "record_count": 718,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "scene_move_pattern_candidate": {
+        "path": "outputs/evidence/scene_move_pattern_candidate.jsonl",
+        "record_count": 518,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "scene_sensory_signal": {
+        "path": "outputs/evidence/scene_sensory_signal.jsonl",
+        "record_count": 518,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "scene_syntax_signal": {
+        "path": "outputs/evidence/scene_syntax_signal.jsonl",
+        "record_count": 518,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "semantic_relation_candidate": {
+        "path": "outputs/evidence/semantic_relation_candidate.jsonl",
+        "record_count": 1519,
+        "allowed_downstream_use": "abstraction_only"
+      }
+    },
+    "evaluation": {
+      "continuity_eval_case": {
+        "path": "outputs/evaluation/continuity_eval_case.jsonl",
+        "record_count": 717,
+        "allowed_downstream_use": "qa_only"
+      },
+      "dialogue_summary_benchmark": {
+        "path": "outputs/evaluation/dialogue_summary_benchmark.jsonl",
+        "record_count": 718,
+        "allowed_downstream_use": "qa_only"
+      },
+      "story_comprehension_benchmark": {
+        "path": "outputs/evaluation/story_comprehension_benchmark.jsonl",
+        "record_count": 201,
+        "allowed_downstream_use": "qa_only"
+      }
+    },
+    "synthesis": {
+      "continuity_checkpoint_bundle": {
+        "path": "outputs/synthesis/continuity_checkpoint_bundle.json",
+        "allowed_downstream_use": "qa_only"
+      },
+      "diction_pack_evidence_bundle": {
+        "path": "outputs/synthesis/diction_pack_evidence_bundle.json",
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "qa_evaluation_fixture_bundle": {
+        "path": "outputs/synthesis/qa_evaluation_fixture_bundle.json",
+        "allowed_downstream_use": "qa_only"
+      },
+      "scene_lexicon_evidence_bundle": {
+        "path": "outputs/synthesis/scene_lexicon_evidence_bundle.json",
+        "allowed_downstream_use": "abstraction_only"
+      }
+    }
+  },
+  "downstream_entrypoints": {
+    "scene_lexicon_pack": "outputs/synthesis/scene_lexicon_evidence_bundle.json",
+    "diction_pack": "outputs/synthesis/diction_pack_evidence_bundle.json",
+    "qa_evaluation_fixture_bundle": "outputs/synthesis/qa_evaluation_fixture_bundle.json",
+    "continuity_checkpoint_bundle": "outputs/synthesis/continuity_checkpoint_bundle.json"
+  },
   "safe_use_posture": {
     "default_allowed_downstream_use": "abstraction_only",
+    "evaluation_record_posture": "qa_only",
     "qa_bundle_posture": "qa_only",
     "license_status": "unknown",
     "requires_human_review": true,
@@ -185,6 +677,12 @@
       "Outputs are restricted to summaries, counts, abstractions, and benchmark fixtures."
     ]
   },
+  "intentionally_excluded": [
+    {
+      "path": "raw_inputs",
+      "reason": "Copied working inputs remain non-canonical source material and are excluded from downstream retrieval or generation."
+    }
+  ],
   "unresolved_issues": [
     "Source licenses are not declared inside the raw batch and remain unknown.",
     "Scene-function labels are heuristic and require editorial review before pack population.",

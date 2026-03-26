@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import shutil
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from itertools import combinations
@@ -17,17 +19,38 @@ DEFAULT_BATCH_DIR = (
     / "agent_book_chunk_relation_evaluation_batch"
 )
 
+RAW_RECORD_TYPES = {
+    "raw_book_record",
+    "raw_book_chunk",
+    "raw_scene_record",
+    "raw_relation_record",
+    "raw_summary_record",
+    "raw_metadata_record",
+}
+
+EVALUATION_RECORD_TYPES = {
+    "continuity_eval_case",
+    "dialogue_summary_benchmark",
+    "story_comprehension_benchmark",
+}
+
 SOURCE_FIELDS = {
     "source_id",
     "source_name",
     "source_url",
     "source_surface",
+    "source_type",
     "source_split",
     "source_config",
     "source_file_path",
+    "provenance_source",
     "license_status",
     "provenance_posture",
     "allowed_downstream_use",
+    "supplement_class",
+    "target_later_wave_family",
+    "compatibility_candidates",
+    "production_layer",
     "source_mode",
     "record_type",
     "record_id",
@@ -308,6 +331,7 @@ def source_defaults(
     *,
     source_split: str,
     source_surface: str,
+    supplement_class: str,
     source_mode: str,
     source_config: dict[str, Any],
 ) -> dict[str, Any]:
@@ -316,12 +340,18 @@ def source_defaults(
         "source_name": source_name,
         "source_url": None,
         "source_surface": source_surface,
+        "source_type": source_surface,
         "source_split": source_split,
         "source_config": source_config,
         "source_file_path": str(source_path.resolve()),
+        "provenance_source": "working_copy_batch_input",
         "license_status": "unknown",
         "provenance_posture": "imported_expressive_text",
         "allowed_downstream_use": "abstraction_only",
+        "supplement_class": supplement_class,
+        "target_later_wave_family": "raw_normalized_layer",
+        "compatibility_candidates": [],
+        "production_layer": "raw_normalized",
         "source_mode": source_mode,
         "text_handling_policy": "summary_and_signal_extraction_only",
         "notes": "Derived from isolated working-copy inputs. No direct retrieval use allowed.",
@@ -335,6 +365,8 @@ def build_raw_record(
     record_id: str,
     raw_payload: dict[str, Any],
     notes: str | None = None,
+    target_later_wave_family: str | None = None,
+    compatibility_candidates: list[str] | None = None,
 ) -> dict[str, Any]:
     record = dict(base)
     record.update(
@@ -342,6 +374,9 @@ def build_raw_record(
             "record_type": record_type,
             "record_id": record_id,
             "raw_payload": raw_payload,
+            "target_later_wave_family": target_later_wave_family or "raw_normalized_layer",
+            "compatibility_candidates": compatibility_candidates or [],
+            "production_layer": "raw_normalized",
         }
     )
     if notes:
@@ -363,15 +398,20 @@ def build_evidence_record(
     aggregation_method: str,
     support_count: int,
     requires_human_review: bool,
+    allowed_downstream_use: str = "abstraction_only",
+    compatibility_candidates: list[str] | None = None,
 ) -> dict[str, Any]:
     record = build_raw_record(
         base,
         record_type=record_type,
         record_id=record_id,
         raw_payload=raw_payload,
+        target_later_wave_family=target_pack_family,
+        compatibility_candidates=compatibility_candidates or [target_pack_family],
     )
     record.update(
         {
+            "allowed_downstream_use": allowed_downstream_use,
             "target_pack_family": target_pack_family,
             "target_pack_id_candidate": target_pack_id_candidate,
             "target_field": target_field,
@@ -380,6 +420,9 @@ def build_evidence_record(
             "aggregation_method": aggregation_method,
             "support_count": support_count,
             "requires_human_review": requires_human_review,
+            "production_layer": (
+                "evaluation" if record_type in EVALUATION_RECORD_TYPES else "evidence"
+            ),
         }
     )
     return record
@@ -397,6 +440,7 @@ def normalize_book_source(
         path,
         source_split="full",
         source_surface="book_plot_corpus",
+        supplement_class="omnibus_scene_database",
         source_mode="book_plot_json",
         source_config={
             "top_level_keys": sorted(payload.keys()),
@@ -511,6 +555,11 @@ def normalize_book_source(
                     aggregation_method="chapter_character_presence",
                     support_count=len(plot_characters),
                     requires_human_review=True,
+                    allowed_downstream_use="qa_only",
+                    compatibility_candidates=[
+                        "continuity_checkpoint_bundle",
+                        "qa_evaluation_fixture_bundle",
+                    ],
                 )
             )
 
@@ -709,6 +758,7 @@ def normalize_book_source(
                     aggregation_method="source_aligned_reference_summary",
                     support_count=max(len(dialogues), 1),
                     requires_human_review=True,
+                    allowed_downstream_use="qa_only",
                 )
             )
             scene_aggregate.append(
@@ -725,6 +775,7 @@ def normalize_book_source(
 
     bundle = {
         "source_id": source_id,
+        "source_base": source_base,
         "book_title": decoded_name,
         "scene_count": len(scene_aggregate),
         "scene_function_counts": Counter(item["scene_function"] for item in scene_aggregate),
@@ -762,6 +813,7 @@ def normalize_test_set(
         path,
         source_split="test",
         source_surface="scene_benchmark_corpus",
+        supplement_class="omnibus_scene_database",
         source_mode="benchmark_scene_json",
         source_config={"entry_count": len(payload)},
     )
@@ -884,6 +936,7 @@ def normalize_test_set(
                 aggregation_method="evaluation_fixture_alignment",
                 support_count=max(len(speakers), 1),
                 requires_human_review=True,
+                allowed_downstream_use="qa_only",
             )
         )
         outputs["scene_function_candidate"].append(
@@ -930,6 +983,7 @@ def normalize_test_set(
                     aggregation_method="evaluation_fixture_alignment",
                     support_count=len(dialogues),
                     requires_human_review=True,
+                    allowed_downstream_use="qa_only",
                 )
             )
         if speakers:
@@ -952,6 +1006,11 @@ def normalize_test_set(
                     aggregation_method="benchmark_character_presence",
                     support_count=len(speakers),
                     requires_human_review=True,
+                    allowed_downstream_use="qa_only",
+                    compatibility_candidates=[
+                        "continuity_checkpoint_bundle",
+                        "qa_evaluation_fixture_bundle",
+                    ],
                 )
             )
 
@@ -973,6 +1032,7 @@ def normalize_test_set(
 
     bundle = {
         "source_id": source_id,
+        "source_base": source_base,
         "entry_count": len(payload),
         "book_count": len(per_book_entries),
         "dialogue_summary_benchmark_count": dialogue_benchmark_count,
@@ -993,6 +1053,7 @@ def normalize_ood_manifest(path: Path) -> tuple[dict[str, list[dict[str, Any]]],
         path,
         source_split="ood_reference",
         source_surface="evaluation_book_manifest",
+        supplement_class="qa_evaluation_catalogue",
         source_mode="book_list_txt",
         source_config={"entry_count": len(books)},
     )
@@ -1027,15 +1088,73 @@ def normalize_ood_manifest(path: Path) -> tuple[dict[str, list[dict[str, Any]]],
             aggregation_method="manifest_copy",
             support_count=len(books),
             requires_human_review=False,
+            allowed_downstream_use="qa_only",
         )
     )
-    bundle = {"source_id": source_id, "book_count": len(books), "sample_titles": books[:20]}
+    bundle = {
+        "source_id": source_id,
+        "source_base": source_base,
+        "book_count": len(books),
+        "sample_titles": books[:20],
+    }
     return outputs, bundle
 
 
 def merge_outputs(target: RecordListMap, addition: RecordListMap) -> None:
     for key, value in addition.items():
         target.setdefault(key, []).extend(value)
+
+
+def output_layer_for_record_type(record_type: str) -> str:
+    if record_type in RAW_RECORD_TYPES:
+        return "raw_normalized"
+    if record_type in EVALUATION_RECORD_TYPES:
+        return "evaluation"
+    return "evidence"
+
+
+def expected_downstream_use(record_type: str) -> str:
+    return "qa_only" if record_type in EVALUATION_RECORD_TYPES else "abstraction_only"
+
+
+def sha1_for_path(path: Path) -> str:
+    digest = hashlib.sha1()
+    with path.open("rb") as handle:
+        while chunk := handle.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def source_manifest_entry(
+    *,
+    path: Path,
+    source_kind: str,
+    source_base: dict[str, Any],
+    outputs: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    return {
+        "source_id": source_base["source_id"],
+        "source_name": path.name,
+        "source_kind": source_kind,
+        "source_file_path": str(path.resolve()),
+        "source_size_bytes": path.stat().st_size,
+        "source_sha1": sha1_for_path(path),
+        "source_surface": source_base["source_surface"],
+        "source_mode": source_base["source_mode"],
+        "supplement_class": source_base["supplement_class"],
+        "allowed_downstream_use": source_base["allowed_downstream_use"],
+        "license_status": source_base["license_status"],
+        "generated_record_counts": {
+            record_type: len(records)
+            for record_type, records in sorted(outputs.items())
+        },
+    }
+
+
+def remove_generated_outputs(*paths: Path) -> None:
+    for path in paths:
+        if path.exists():
+            shutil.rmtree(path)
 
 
 def serialise_counter(counter: Counter[str]) -> dict[str, int]:
@@ -1151,6 +1270,7 @@ def build_synthesis_bundle(
 
 def validate_outputs(outputs: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     failures: list[dict[str, Any]] = []
+    downstream_use_failures: list[dict[str, Any]] = []
     for record_type, records in outputs.items():
         for index, record in enumerate(records):
             missing_source = sorted(field for field in SOURCE_FIELDS if field not in record)
@@ -1182,14 +1302,33 @@ def validate_outputs(outputs: dict[str, list[dict[str, Any]]]) -> dict[str, Any]
                             "missing_fields": missing_evidence,
                         }
                     )
+            expected_use = expected_downstream_use(record_type)
+            if record.get("allowed_downstream_use") != expected_use:
+                downstream_use_failures.append(
+                    {
+                        "record_type": record_type,
+                        "index": index,
+                        "expected_allowed_downstream_use": expected_use,
+                        "actual_allowed_downstream_use": record.get("allowed_downstream_use"),
+                    }
+                )
     return {
-        "status": "pass" if not failures else "fail",
+        "status": "pass" if not failures and not downstream_use_failures else "fail",
         "checked_at": datetime.now(UTC).isoformat(),
         "record_counts": {
             record_type: len(records)
             for record_type, records in sorted(outputs.items())
         },
         "missing_field_failures": failures,
+        "downstream_use_failures": downstream_use_failures,
+        "layer_record_counts": {
+            layer: sum(
+                len(records)
+                for record_type, records in outputs.items()
+                if output_layer_for_record_type(record_type) == layer
+            )
+            for layer in ("raw_normalized", "evidence", "evaluation")
+        },
         "requires_human_review_counts": {
             record_type: sum(1 for record in records if record.get("requires_human_review"))
             for record_type, records in sorted(outputs.items())
@@ -1215,8 +1354,11 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
     output_dir = batch_dir / "outputs"
     raw_output_dir = output_dir / "raw_normalized"
     evidence_output_dir = output_dir / "evidence"
+    evaluation_output_dir = output_dir / "evaluation"
     synthesis_output_dir = output_dir / "synthesis"
     validation_dir = batch_dir / "validation"
+
+    remove_generated_outputs(output_dir, validation_dir)
 
     outputs: dict[str, list[dict[str, Any]]] = {}
     source_manifests: list[dict[str, Any]] = []
@@ -1241,26 +1383,25 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
         merge_outputs(outputs, addition)
         source_bundles.append(bundle)
         source_manifests.append(
-            {
-                "source_name": path.name,
-                "source_kind": source_kind,
-                "source_file_path": str(path.resolve()),
-            }
+            source_manifest_entry(
+                path=path,
+                source_kind=source_kind,
+                source_base=bundle["source_base"],
+                outputs=addition,
+            )
         )
 
     validation_report = validate_outputs(outputs)
     synthesis_bundle = build_synthesis_bundle(source_bundles, outputs)
 
-    raw_record_types = {
-        "raw_book_record",
-        "raw_book_chunk",
-        "raw_scene_record",
-        "raw_relation_record",
-        "raw_summary_record",
-        "raw_metadata_record",
-    }
     for record_type, records in sorted(outputs.items()):
-        target_dir = raw_output_dir if record_type in raw_record_types else evidence_output_dir
+        layer = output_layer_for_record_type(record_type)
+        if layer == "raw_normalized":
+            target_dir = raw_output_dir
+        elif layer == "evaluation":
+            target_dir = evaluation_output_dir
+        else:
+            target_dir = evidence_output_dir
         write_jsonl(target_dir / f"{record_type}.jsonl", records)
 
     for bundle_name, bundle_payload in synthesis_bundle.items():
@@ -1271,31 +1412,102 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
     manifest = {
         "batch_id": "agent_book_chunk_relation_evaluation_batch",
         "created_at": datetime.now(UTC).isoformat(),
+        "production_status": "canonical_production_ready",
         "sources_handled": source_manifests,
         "outputs_created": [
             {
                 "record_type": record_type,
+                "output_layer": output_layer_for_record_type(record_type),
                 "relative_path": str(
-                    (raw_output_dir if record_type in raw_record_types else evidence_output_dir)
+                    (
+                        raw_output_dir
+                        if output_layer_for_record_type(record_type) == "raw_normalized"
+                        else evaluation_output_dir
+                        if output_layer_for_record_type(record_type) == "evaluation"
+                        else evidence_output_dir
+                    )
                     .joinpath(f"{record_type}.jsonl")
                     .relative_to(batch_dir)
                 ),
                 "record_count": len(records),
+                "allowed_downstream_use": expected_downstream_use(record_type),
             }
             for record_type, records in sorted(outputs.items())
         ]
         + [
             {
                 "record_type": bundle_name,
+                "output_layer": "synthesis",
                 "relative_path": str(
                     synthesis_output_dir.joinpath(f"{bundle_name}.json").relative_to(batch_dir)
                 ),
                 "record_count": 1,
+                "allowed_downstream_use": (
+                    "qa_only"
+                    if bundle_name
+                    in {"qa_evaluation_fixture_bundle", "continuity_checkpoint_bundle"}
+                    else "abstraction_only"
+                ),
             }
             for bundle_name in sorted(synthesis_bundle)
         ],
+        "canonical_output_roots": {
+            "raw_normalized": "outputs/raw_normalized",
+            "evidence": "outputs/evidence",
+            "evaluation": "outputs/evaluation",
+            "synthesis": "outputs/synthesis",
+            "validation": "validation",
+        },
+        "canonical_outputs": {
+            "raw_normalized": {
+                record_type: {
+                    "path": str(raw_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)),
+                    "record_count": len(records),
+                }
+                for record_type, records in sorted(outputs.items())
+                if output_layer_for_record_type(record_type) == "raw_normalized"
+            },
+            "evidence": {
+                record_type: {
+                    "path": str(
+                        evidence_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)
+                    ),
+                    "record_count": len(records),
+                    "allowed_downstream_use": "abstraction_only",
+                }
+                for record_type, records in sorted(outputs.items())
+                if output_layer_for_record_type(record_type) == "evidence"
+            },
+            "evaluation": {
+                record_type: {
+                    "path": str(
+                        evaluation_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)
+                    ),
+                    "record_count": len(records),
+                    "allowed_downstream_use": "qa_only",
+                }
+                for record_type, records in sorted(outputs.items())
+                if output_layer_for_record_type(record_type) == "evaluation"
+            },
+            "synthesis": {
+                bundle_name: {
+                    "path": str(
+                        synthesis_output_dir.joinpath(f"{bundle_name}.json").relative_to(batch_dir)
+                    ),
+                    "allowed_downstream_use": payload["safe_use_posture"],
+                }
+                for bundle_name, payload in sorted(synthesis_bundle.items())
+            },
+        },
+        "downstream_entrypoints": {
+            "scene_lexicon_pack": "outputs/synthesis/scene_lexicon_evidence_bundle.json",
+            "diction_pack": "outputs/synthesis/diction_pack_evidence_bundle.json",
+            "qa_evaluation_fixture_bundle": "outputs/synthesis/qa_evaluation_fixture_bundle.json",
+            "continuity_checkpoint_bundle": "outputs/synthesis/continuity_checkpoint_bundle.json",
+        },
         "safe_use_posture": {
             "default_allowed_downstream_use": "abstraction_only",
+            "evaluation_record_posture": "qa_only",
             "qa_bundle_posture": "qa_only",
             "license_status": "unknown",
             "requires_human_review": True,
@@ -1307,6 +1519,15 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
                 ),
             ],
         },
+        "intentionally_excluded": [
+            {
+                "path": "raw_inputs",
+                "reason": (
+                    "Copied working inputs remain non-canonical source material and are excluded "
+                    "from downstream retrieval or generation."
+                ),
+            }
+        ],
         "unresolved_issues": [
             "Source licenses are not declared inside the raw batch and remain unknown.",
             (
@@ -1331,14 +1552,29 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
             "",
             f"- Batch folder: `{batch_dir}`",
             f"- Rerun command: `{manifest['rerun_command']}`",
+            "- Canonical production outputs:",
+            "  - `outputs/raw_normalized/` for source-facing normalized tables",
+            "  - `outputs/evidence/` for abstraction-only promotion candidates",
+            "  - `outputs/evaluation/` for QA-only benchmark and continuity fixtures",
+            "  - `outputs/synthesis/` for downstream-ready bundle entrypoints",
             (
-                "- Safe-use posture: raw and evidence outputs are abstraction-only; "
-                "QA bundles are QA-only."
+                "- Safe-use posture: raw/evidence outputs are abstraction-only, while "
+                "evaluation records and QA bundles are QA-only."
             ),
             (
-                "- Remaining integration: a later integration pass can fold these "
-                "JSONL outputs into shared pack-population tooling once human "
-                "review confirms scene-function and diction abstractions."
+                "- Downstream entrypoints: use `scene_lexicon_evidence_bundle.json` and "
+                "`diction_pack_evidence_bundle.json` for editorial pack authoring, and "
+                "use `qa_evaluation_fixture_bundle.json` plus "
+                "`continuity_checkpoint_bundle.json` only for QA/evaluation tooling."
+            ),
+            (
+                "- Intentionally excluded: `raw_inputs/` stays as copied source material "
+                "for provenance only and is not part of the canonical downstream asset layer."
+            ),
+            (
+                "- Remaining integration: pack-population should consume the synthesis "
+                "bundles directly after human review confirms the heuristic scene-function "
+                "and diction abstractions."
             ),
             "- Validation: inspect `validation/validation_report.json` after every rerun.",
         ]

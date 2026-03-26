@@ -99,6 +99,8 @@ def test_run_batch_creates_structured_outputs(tmp_path: Path):
     assert result["validation_report"]["record_counts"]["raw_book_record"] >= 2
     assert result["validation_report"]["record_counts"]["scene_function_candidate"] >= 2
     assert result["validation_report"]["record_counts"]["story_comprehension_benchmark"] >= 2
+    assert result["validation_report"]["layer_record_counts"]["evaluation"] >= 2
+    assert result["validation_report"]["downstream_use_failures"] == []
 
     raw_book_records = (
         batch_dir / "outputs" / "raw_normalized" / "raw_book_record.jsonl"
@@ -106,6 +108,8 @@ def test_run_batch_creates_structured_outputs(tmp_path: Path):
     first_book_record = json.loads(raw_book_records[0])
     assert first_book_record["allowed_downstream_use"] == "abstraction_only"
     assert first_book_record["record_type"] == "raw_book_record"
+    assert first_book_record["source_type"] == first_book_record["source_surface"]
+    assert first_book_record["target_later_wave_family"] == "raw_normalized_layer"
 
     scene_bundle = json.loads(
         (batch_dir / "outputs" / "synthesis" / "scene_lexicon_evidence_bundle.json").read_text(
@@ -115,13 +119,26 @@ def test_run_batch_creates_structured_outputs(tmp_path: Path):
     assert scene_bundle["safe_use_posture"] == "abstraction_only"
     assert "investigation" in scene_bundle["scene_function_counts"]
 
+    story_benchmarks = (
+        batch_dir / "outputs" / "evaluation" / "story_comprehension_benchmark.jsonl"
+    ).read_text(encoding="utf-8").splitlines()
+    first_story_benchmark = json.loads(story_benchmarks[0])
+    assert first_story_benchmark["allowed_downstream_use"] == "qa_only"
+    assert first_story_benchmark["production_layer"] == "evaluation"
+    assert first_story_benchmark["target_later_wave_family"] == "qa_evaluation_fixture_bundle"
+
     batch_manifest = json.loads(
         (batch_dir / "batch_manifest.json").read_text(encoding="utf-8")
     )
+    assert batch_manifest["production_status"] == "canonical_production_ready"
     assert (
         batch_manifest["safe_use_posture"]["default_allowed_downstream_use"]
         == "abstraction_only"
     )
+    assert batch_manifest["safe_use_posture"]["evaluation_record_posture"] == "qa_only"
+    assert "evaluation" in batch_manifest["canonical_output_roots"]
+    assert "story_comprehension_benchmark" in batch_manifest["canonical_outputs"]["evaluation"]
+    assert batch_manifest["intentionally_excluded"][0]["path"] == "raw_inputs"
     assert any(
         item["record_type"] == "qa_evaluation_fixture_bundle"
         for item in batch_manifest["outputs_created"]

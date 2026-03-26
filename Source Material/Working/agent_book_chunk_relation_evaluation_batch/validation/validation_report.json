@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "checked_at": "2026-03-26T21:11:20.804777+00:00",
+  "checked_at": "2026-03-26T21:33:45.961123+00:00",
   "record_counts": {
     "continuity_eval_case": 717,
     "dialogue_summary_benchmark": 718,
@@ -19,6 +19,12 @@
     "story_comprehension_benchmark": 201
   },
   "missing_field_failures": [],
+  "downstream_use_failures": [],
+  "layer_record_counts": {
+    "raw_normalized": 5529,
+    "evidence": 4309,
+    "evaluation": 1636
+  },
   "requires_human_review_counts": {
     "continuity_eval_case": 717,
     "dialogue_summary_benchmark": 718,
