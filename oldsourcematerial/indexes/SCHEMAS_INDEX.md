@@ -29,7 +29,6 @@ Provide a centralized index of canonical schemas and their roles in the AI Story
 - `/schemas/qa_results.md` — QA Results schema for all QA suites.
 - `/schemas/topic_signal.md` — Trend Topic Signal schema for market intelligence.
 - `/schemas/chapter_packet.md` — Chapter Packet schema for draft engine inputs.
-- `/schemas/revision_packet.md` — Revision Packet schema for pass-based edits.
 
 ## Validation Rules
 - Index must include all schema files with brief descriptions.
