@@ -16,4 +16,3 @@ These fixtures are canonical, schema-aligned examples for NovelWriter artifacts.
 - QA Results: `03_PIPELINE/schemas/qa_results.schema.json`
 - Topic Signal: _Assumed stub_ (no schema found in repo).
 - Chapter Packet: _Assumed stub_ (no schema found in repo).
-- Revision Packet: `03_PIPELINE/schemas/revision_packet.schema.json`
