@@ -1527,19 +1527,31 @@ class EnhancedQAGate:
         ledger: ContinuityLedger,
     ) -> dict[str, Any]:
         """Build context dict for the EvalHarness evaluators."""
-        facts = list(spec.continuity_plan.canonical_facts)
+        # Structured facts for ContradictionDetector (expects entity/attribute/value dicts)
+        structured_facts: list[dict[str, str]] = []
         for entity in ledger.entities:
-            facts.append(f"{entity.name}: {entity.details}")
+            structured_facts.append({
+                "entity": entity.name,
+                "attribute": "description",
+                "value": entity.details,
+            })
 
         obligations: list[dict[str, str]] = []
         for sp in ledger.setup_payoff:
             obligations.append({"setup": sp.setup, "payoff": sp.payoff})
 
+        # Flat string facts for informational context
+        canonical_facts = list(spec.continuity_plan.canonical_facts)
+        for entity in ledger.entities:
+            canonical_facts.append(f"{entity.name}: {entity.details}")
+
         return {
-            "facts": facts,
+            "facts": structured_facts,
+            "canonical_facts": canonical_facts,
             "obligations": obligations,
             "pov_mode": spec.chapter_plan.pov_plan,
-            "entities": [
+            "entities": [e.name for e in ledger.entities],
+            "entity_details": [
                 {"name": e.name, "type": e.entity_type, "details": e.details}
                 for e in ledger.entities
             ],
