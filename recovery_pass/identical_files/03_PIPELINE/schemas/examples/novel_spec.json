@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "id": "SPEC-000001",
+    "type": "novel_spec",
+    "status": "locked",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": ["CPT-000001"],
+    "tags": ["spec"],
+    "provenance": {"source": "generated", "rights": "owned"},
+    "summary": "Locked Novel Spec."
+  },
+  "lock_status": "locked",
+  "commercial_positioning": {
+    "genre": "Thriller",
+    "subgenre": "Survival",
+    "audience_segment": "Adult",
+    "promise_statement": "A desperate survival mystery.",
+    "trope_bundle": {"must": ["isolated setting"], "prefer": [], "avoid": ["aliens"]},
+    "comps_shape": ["High-tension survival"],
+    "series_strategy": "Standalone"
+  },
+  "story_architecture": {
+    "beat_model": "3-act",
+    "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
+    "midpoint_turn": "Signal reveals betrayal.",
+    "climax_design": "Signal decoded under whiteout.",
+    "theme_statement": "Trust under pressure.",
+    "twist_budget": 2
+  },
+  "characters": [
+    {
+      "character_id": "CHAR-000001",
+      "name": "Dr. Lane",
+      "role": "protagonist",
+      "wants": "Get the team home",
+      "needs": "Learn to trust",
+      "wound": "Past betrayal",
+      "arc": "Isolation to collaboration"
+    }
+  ],
+  "setting_plan": {
+    "setting_overview": "Remote arctic station",
+    "rules": ["Whiteout conditions"],
+    "locations": ["Comms room", "Generator bay"]
+  },
+  "chapter_plan": {
+    "chapter_count": 24,
+    "target_word_count": 80000,
+    "chapter_targets": ["Hook", "Escalation"],
+    "pov_plan": "Single POV",
+    "cliffhanger_cadence": "Every 3 chapters"
+  },
+  "style_controls": {
+    "palette_id": "STYLE-000001",
+    "tone": 0.4,
+    "diction": 0.5,
+    "rhythm": 0.6,
+    "narration_distance": 0.5,
+    "content_intensity": 0.4,
+    "banned_moves": ["purple prose"]
+  },
+  "continuity_plan": {
+    "canonical_facts": ["Storm begins day 3"],
+    "setup_payoff_pairs": ["Signal glitch/payoff decode"],
+    "unresolved_threads": ["Who sent the signal?"]
+  },
+  "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"]
+}

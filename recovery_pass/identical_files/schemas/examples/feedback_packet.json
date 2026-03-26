@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "id": "PKT-000200",
+    "type": "feedback_packet",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2025-01-28",
+    "updated": "2025-01-28",
+    "depends_on": ["DRAFT-000001"],
+    "tags": ["feedback"],
+    "provenance": {"source": "user", "rights": "owned"},
+    "summary": "Beta reader notes."
+  },
+  "feedback_source": "Beta Reader A",
+  "feedback_items": [
+    {
+      "category": "pacing",
+      "severity": "medium",
+      "note": "Chapter 2 slows down.",
+      "recommendation": "Tighten exposition."
+    }
+  ]
+}

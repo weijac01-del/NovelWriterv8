@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-03-26T04:19:10.567395+00:00",
+  "analyzed_files": 14,
+  "materially_richer_old_versions": 0,
+  "entries": [
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/INDEX.md",
+      "live_file_path": "03_PIPELINE/INDEX.md",
+      "similarity_assessment": 0.976,
+      "old_length": 1876,
+      "live_length": 1967,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 1607,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_full_file",
+      "rationale": "Large proportion of old content appears unique.",
+      "unique_paragraphs_preview": [
+        "| Path | ID | Summary |\n| --- | --- | --- |\n| README.md | DOC-03_PIPELINE-README | Purpose and invariants. |\n| SCHEMA_REGISTRY.json | REG-SCHEMA | Canonical schema registry. |\n| schemas/README.md | DOC-SCHEMAS-README | Schema exports and examples. |\n| schemas/seed_packet.schema.json | SCHEMA-SEED-PACKET | Seed Packet schema. |\n| schemas/concept_packet.schema.json | SCHEMA-CONCEPT-PACKET | Concept Packet schema. |\n| schemas/research_packet.schema.json | SCHEMA-RESEARCH-PACKET | Research Packet schema. |\n| schemas/feedback_packet.schema.json | SCHEMA-FEEDBACK-PACKET | Feedback Packet schema. |\n| schemas/novel_spec.schema.json | SCHEMA-NOVEL-SPEC | Novel Spec schema. |\n| schemas/continuity_ledger.schema.json | SCHEMA-CONTINUITY-LEDGER | Continuity Ledger schema. |\n| schemas/style_palette.schema.json | SCHEMA-STYLE-PALETTE | Style Palette schema. |\n| schemas/qa_results.schema.json | SCHEMA-QA-RESULTS | QA Results schema. |\n| schemas/examples/seed_packet.json | EX-SEED-PACKET | Seed packet example. |\n| schemas/examples/concept_packet.json | EX-CONCEPT-PACKET | Concept packet example. |\n| schemas/examples/research_packet.json | EX-RESEARCH-PACKET | Research packet example. |\n| schemas/examples/feedback_packet.json | EX-FEEDBACK-PACKET | Feedback packet example. |\n| schemas/examples/novel_spec.json | EX-NOVEL-SPEC | Novel spec example. |\n| schemas/examples/continuity_ledger.json | EX-CONTINUITY-LEDGER | Continuity ledger example. |\n| schemas/examples/style_palette.json | EX-STYLE-PALETTE | Style palette example. |\n| schemas/examples/qa_results.json | EX-QA-RESULTS | QA results example. |"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/MANIFEST.json",
+      "live_file_path": "03_PIPELINE/MANIFEST.json",
+      "similarity_assessment": 0.976,
+      "old_length": 2027,
+      "live_length": 2127,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 2096,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_full_file",
+      "rationale": "Large proportion of old content appears unique.",
+      "unique_paragraphs_preview": [
+        "{\n  \"id\": \"MANIFEST-03_PIPELINE\",\n  \"type\": \"manifest\",\n  \"status\": \"active\",\n  \"version\": \"v1.0\",\n  \"created\": \"2025-01-28\",\n  \"updated\": \"2025-01-28\",\n  \"summary\": \"Manifest for 03_PIPELINE.\",\n  \"entries\": [\n    {\"path\": \"README.md\", \"type\": \"doc\", \"id\": \"DOC-03_PIPELINE-README\"},\n    {\"path\": \"INDEX.md\", \"type\": \"doc\", \"id\": \"DOC-03_PIPELINE-INDEX\"},\n    {\"path\": \"SCHEMA_REGISTRY.json\", \"type\": \"registry\", \"id\": \"REG-SCHEMA\"},\n    {\"path\": \"schemas/README.md\", \"type\": \"doc\", \"id\": \"DOC-SCHEMAS-README\"},\n    {\"path\": \"schemas/seed_packet.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-SEED-PACKET\"},\n    {\"path\": \"schemas/concept_packet.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-CONCEPT-PACKET\"},\n    {\"path\": \"schemas/research_packet.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-RESEARCH-PACKET\"},\n    {\"path\": \"schemas/feedback_packet.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-FEEDBACK-PACKET\"},\n    {\"path\": \"schemas/novel_spec.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-NOVEL-SPEC\"},\n    {\"path\": \"schemas/continuity_ledger.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-CONTINUITY-LEDGER\"},\n    {\"path\": \"schemas/style_palette.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-STYLE-PALETTE\"},\n    {\"path\": \"schemas/qa_results.schema.json\", \"type\": \"schema\", \"id\": \"SCHEMA-QA-RESULTS\"},\n    {\"path\": \"schemas/examples/seed_packet.json\", \"type\": \"example\", \"id\": \"EX-SEED-PACKET\"},\n    {\"path\": \"schemas/examples/concept_packet.json\", \"type\": \"example\", \"id\": \"EX-CONCEPT-PACKET\"},\n    {\"path\": \"schemas/examples/research_packet.json\", \"type\": \"example\", \"id\": \"EX-RESEARCH-PACKET\"},\n    {\"path\": \"schemas/examples/feedback_packet.json\", \"type\": \"example\", \"id\": \"EX-FEEDBACK-PACKET\"},\n    {\"path\": \"schemas/examples/novel_spec.json\", \"type\": \"example\", \"id\": \"EX-NOVEL-SPEC\"},\n    {\"path\": \"schemas/examples/continuity_ledger.json\", \"type\": \"example\", \"id\": \"EX-CONTINUITY-LEDGER\"},\n    {\"path\": \"schemas/examples/style_palette.json\", \"type\": \"example\", \"id\": \"EX-STYLE-PALETTE\"},\n    {\"path\": \"schemas/examples/qa_results.json\", \"type\": \"example\", \"id\": \"EX-QA-RESULTS\"}\n  ]\n}"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/SCHEMA_REGISTRY.json",
+      "live_file_path": "03_PIPELINE/SCHEMA_REGISTRY.json",
+      "similarity_assessment": 0.943,
+      "old_length": 2020,
+      "live_length": 2263,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 2276,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_full_file",
+      "rationale": "Large proportion of old content appears unique.",
+      "unique_paragraphs_preview": [
+        "{\n  \"created\": \"2025-01-28\",\n  \"entries\": [\n    {\n      \"description\": \"seed_packet\",\n      \"forward_compat_notes\": \"Additional extraction fields may be added for richer seed analysis.\",\n      \"name\": \"seed_packet\",\n      \"schema_path\": \"03_PIPELINE/schemas/seed_packet.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"concept_packet\",\n      \"forward_compat_notes\": \"Scoring fields may be appended as the assessment module matures.\",\n      \"name\": \"concept_packet\",\n      \"schema_path\": \"03_PIPELINE/schemas/concept_packet.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"research_packet\",\n      \"forward_compat_notes\": \"Topic signal scores can be linked here as sources expand.\",\n      \"name\": \"research_packet\",\n      \"schema_path\": \"03_PIPELINE/schemas/research_packet.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"feedback_packet\",\n      \"forward_compat_notes\": \"Structured sentiment metrics may be added.\",\n      \"name\": \"feedback_packet\",\n      \"schema_path\": \"03_PIPELINE/schemas/feedback_packet.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"novel_spec\",\n      \"forward_compat_notes\": \"Additional submodels may be introduced for deeper planning.\",\n      \"name\": \"novel_spec\",\n      \"schema_path\": \"03_PIPELINE/schemas/novel_spec.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"continuity_ledger\",\n      \"forward_compat_notes\": \"Entity relationship graphs may be added later.\",\n      \"name\": \"continuity_ledger\",\n      \"schema_path\": \"03_PIPELINE/schemas/continuity_ledger.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"style_palette\",\n      \"forward_compat_notes\": \"Palette mappings to genre bands may be added.\",\n      \"name\": \"style_palette\",\n      \"schema_path\": \"03_PIPELINE/schemas/style_palette.schema.json\",\n      \"version\": \"v1.0\"\n    },\n    {\n      \"description\": \"qa_results\",\n      \"forward_compat_notes\": \"Automated metrics can extend check payloads.\",\n      \"name\": \"qa_results\",\n      \"schema_path\": \"03_PIPELINE/schemas/qa_results.schema.json\",\n      \"version\": \"v1.0\"\n    }\n  ],\n  \"id\": \"REG-SCHEMA\",\n  \"status\": \"active\",\n  \"type\": \"schema_registry\",\n  \"updated\": \"2026-01-28\",\n  \"version\": \"v1.0\"\n}"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/INDEX.md",
+      "live_file_path": "07_PROMPTS/INDEX.md",
+      "similarity_assessment": 0.886,
+      "old_length": 372,
+      "live_length": 468,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/MANIFEST.json",
+      "live_file_path": "07_PROMPTS/MANIFEST.json",
+      "similarity_assessment": 0.883,
+      "old_length": 341,
+      "live_length": 431,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 356,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_full_file",
+      "rationale": "Large proportion of old content appears unique.",
+      "unique_paragraphs_preview": [
+        "{\n  \"id\": \"MANIFEST-07_PROMPTS\",\n  \"type\": \"manifest\",\n  \"status\": \"active\",\n  \"version\": \"v1.0\",\n  \"created\": \"2025-01-28\",\n  \"updated\": \"2025-01-28\",\n  \"summary\": \"Manifest for 07_PROMPTS.\",\n  \"entries\": [\n    {\"path\": \"README.md\", \"type\": \"doc\", \"id\": \"DOC-07_PROMPTS-README\"},\n    {\"path\": \"INDEX.md\", \"type\": \"doc\", \"id\": \"DOC-07_PROMPTS-INDEX\"}\n  ]\n}"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/CONTRIBUTING.md",
+      "live_file_path": "CONTRIBUTING.md",
+      "similarity_assessment": 0.529,
+      "old_length": 1044,
+      "live_length": 2888,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 304,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_extracts",
+      "rationale": "Partially overlapping file with meaningful unique sections.",
+      "unique_paragraphs_preview": [
+        "---\nid: DOC-CONTRIBUTING\ntype: policy\nstatus: active\nversion: v1.0\ncreated: 2025-01-28\nupdated: 2025-01-28\ndepends_on:\n  - DOC-FILE-MANAGEMENT\ntags: [contributing, governance]\nprovenance:\n  source: generated\n  rights: owned\nsummary: Contribution guidelines for ingesting corpora and creating packets.\n---"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/START_HERE.md",
+      "live_file_path": "START_HERE.md",
+      "similarity_assessment": 0.686,
+      "old_length": 1864,
+      "live_length": 3567,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/README.md",
+      "live_file_path": "fixtures/golden/README.md",
+      "similarity_assessment": 0.967,
+      "old_length": 1015,
+      "live_length": 1084,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/SCHEMAS_INDEX.md",
+      "live_file_path": "indexes/SCHEMAS_INDEX.md",
+      "similarity_assessment": 0.976,
+      "old_length": 1617,
+      "live_length": 1696,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/__init__.py",
+      "live_file_path": "src/novelwriter/__init__.py",
+      "similarity_assessment": 0.751,
+      "old_length": 80,
+      "live_length": 109,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/cli.py",
+      "live_file_path": "src/novelwriter/cli.py",
+      "similarity_assessment": 0.389,
+      "old_length": 3782,
+      "live_length": 15448,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/pyproject.toml",
+      "live_file_path": "pyproject.toml",
+      "similarity_assessment": 0.737,
+      "old_length": 586,
+      "live_length": 1005,
+      "unique_old_paragraphs": 1,
+      "unique_old_chars": 293,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": true,
+      "recommended_action": "preserve_full_file",
+      "rationale": "Large proportion of old content appears unique.",
+      "unique_paragraphs_preview": [
+        "[project]\nname = \"novelwriter\"\nversion = \"0.1.0\"\ndescription = \"Variable-first novel generation pipeline MVP.\"\nreadme = \"START_HERE.md\"\nrequires-python = \">=3.11\"\nlicense = { text = \"Proprietary\" }\nauthors = [\n  { name = \"NovelWriter\" }\n]\ndependencies = [\n  \"pydantic>=2.6\",\n  \"typer>=0.12\",\n]"
+      ]
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/__init__.py",
+      "live_file_path": "src/novelwriter/__init__.py",
+      "similarity_assessment": 0.751,
+      "old_length": 80,
+      "live_length": 109,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/cli.py",
+      "live_file_path": "src/novelwriter/cli.py",
+      "similarity_assessment": 0.389,
+      "old_length": 3782,
+      "live_length": 15448,
+      "unique_old_paragraphs": 0,
+      "unique_old_chars": 0,
+      "materially_richer_old": false,
+      "contains_meaningful_new_material": false,
+      "recommended_action": "ignore",
+      "rationale": "Differences appear cosmetic/minor.",
+      "unique_paragraphs_preview": []
+    }
+  ]
+}

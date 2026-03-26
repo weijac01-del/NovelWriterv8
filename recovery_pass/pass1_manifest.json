@@ -1,0 +1,4296 @@
+{
+  "generated_at": "2026-03-26T04:19:10.407160+00:00",
+  "total_old_files": 612,
+  "counts": {
+    "identical_files": 596,
+    "present_but_not_identical_files": 12,
+    "entirely_new_files": 2,
+    "unmatched_or_uncertain_files": 2
+  },
+  "entries": [
+    {
+      "old_file_path": "oldsourcematerial/00_ADMIN/INDEX.md",
+      "matched_live_file_path": "00_ADMIN/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/00_ADMIN/MANIFEST.json",
+      "matched_live_file_path": "00_ADMIN/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/00_ADMIN/README.md",
+      "matched_live_file_path": "00_ADMIN/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/01_CORPUS_STATIC/INDEX.md",
+      "matched_live_file_path": "01_CORPUS_STATIC/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/01_CORPUS_STATIC/MANIFEST.json",
+      "matched_live_file_path": "01_CORPUS_STATIC/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/01_CORPUS_STATIC/README.md",
+      "matched_live_file_path": "01_CORPUS_STATIC/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/02_CORPUS_RUNS/INDEX.md",
+      "matched_live_file_path": "02_CORPUS_RUNS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/02_CORPUS_RUNS/MANIFEST.json",
+      "matched_live_file_path": "02_CORPUS_RUNS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/02_CORPUS_RUNS/README.md",
+      "matched_live_file_path": "02_CORPUS_RUNS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/INDEX.md",
+      "matched_live_file_path": "03_PIPELINE/INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.991,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.98)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/MANIFEST.json",
+      "matched_live_file_path": "03_PIPELINE/MANIFEST.json",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.99,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.98)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/README.md",
+      "matched_live_file_path": "03_PIPELINE/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/SCHEMA_REGISTRY.json",
+      "matched_live_file_path": "03_PIPELINE/SCHEMA_REGISTRY.json",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.977,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.94)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/README.md",
+      "matched_live_file_path": "03_PIPELINE/schemas/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/concept_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/concept_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/concept_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/concept_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/continuity_ledger.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/continuity_ledger.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/feedback_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/feedback_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/novel_spec.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/novel_spec.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/qa_results.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/qa_results.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/research_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/research_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/seed_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/seed_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/examples/style_palette.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/style_palette.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/feedback_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/feedback_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/novel_spec.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/novel_spec.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/qa_results.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/qa_results.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/research_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/research_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/revision_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/revision_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/seed_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/seed_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/schemas/style_palette.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/style_palette.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/04_SPECS/INDEX.md",
+      "matched_live_file_path": "04_SPECS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/04_SPECS/MANIFEST.json",
+      "matched_live_file_path": "04_SPECS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/04_SPECS/README.md",
+      "matched_live_file_path": "04_SPECS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/05_DRAFTS/INDEX.md",
+      "matched_live_file_path": "05_DRAFTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/05_DRAFTS/MANIFEST.json",
+      "matched_live_file_path": "05_DRAFTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/05_DRAFTS/README.md",
+      "matched_live_file_path": "05_DRAFTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/06_EXPORTS/INDEX.md",
+      "matched_live_file_path": "06_EXPORTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/06_EXPORTS/MANIFEST.json",
+      "matched_live_file_path": "06_EXPORTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/06_EXPORTS/README.md",
+      "matched_live_file_path": "06_EXPORTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/INDEX.md",
+      "matched_live_file_path": "07_PROMPTS/INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.954,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.89)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/MANIFEST.json",
+      "matched_live_file_path": "07_PROMPTS/MANIFEST.json",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.953,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.88)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/README.md",
+      "matched_live_file_path": "07_PROMPTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/revision_packet_prompt.md",
+      "matched_live_file_path": "07_PROMPTS/revision_packet_prompt.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/08_AUTOMATIONS/INDEX.md",
+      "matched_live_file_path": "08_AUTOMATIONS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/08_AUTOMATIONS/MANIFEST.json",
+      "matched_live_file_path": "08_AUTOMATIONS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/08_AUTOMATIONS/README.md",
+      "matched_live_file_path": "08_AUTOMATIONS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/09_TESTS/INDEX.md",
+      "matched_live_file_path": "09_TESTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/09_TESTS/MANIFEST.json",
+      "matched_live_file_path": "09_TESTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/09_TESTS/README.md",
+      "matched_live_file_path": "09_TESTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/1) Author-to-Style Palettes (Originality-safe).pdf",
+      "matched_live_file_path": "Source Material/1) Author-to-Style Palettes (Originality-safe).pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/99_ARCHIVE/INDEX.md",
+      "matched_live_file_path": "99_ARCHIVE/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/99_ARCHIVE/MANIFEST.json",
+      "matched_live_file_path": "99_ARCHIVE/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/99_ARCHIVE/README.md",
+      "matched_live_file_path": "99_ARCHIVE/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/A) DEFINITIONS & SCOPE.pdf",
+      "matched_live_file_path": "Source Material/A) DEFINITIONS & SCOPE.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Academic Novel Architecture Guide.pdf",
+      "matched_live_file_path": "Source Material/Academic Novel Architecture Guide.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Add AI Story Generator ArtifactSchemaWorkflow Build Pack (7-in-1 Documentation Set).txt",
+      "matched_live_file_path": null,
+      "classification": "entirely_new_files",
+      "confidence": 0.7,
+      "rationale": "No candidate counterpart discovered."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Add preset libraries genre bundles + style presets.txt",
+      "matched_live_file_path": null,
+      "classification": "entirely_new_files",
+      "confidence": 0.752,
+      "rationale": "No meaningful counterpart found after similarity sweep."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Author Style Variable Universe Design.pdf",
+      "matched_live_file_path": "Source Material/Author Style Variable Universe Design.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Blueprint for High-Potential eBook Topics.pdf",
+      "matched_live_file_path": "Source Material/Blueprint for High-Potential eBook Topics.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/CHANGELOG.md",
+      "matched_live_file_path": "CHANGELOG.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/CONTRIBUTING.md",
+      "matched_live_file_path": "CONTRIBUTING.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.812,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.53)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Checklist and Status.md",
+      "matched_live_file_path": "Project Instructions/Checklist and Status.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Custom GPT Ebook Research.pdf",
+      "matched_live_file_path": "Source Material/Custom GPT Ebook Research.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Custom GPT Spec_ Ebook Generation.pdf",
+      "matched_live_file_path": "Source Material/Custom GPT Spec_ Ebook Generation.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/DECISIONS.md",
+      "matched_live_file_path": "DECISIONS.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/DRAFT_ENGINE_INDEX.md",
+      "matched_live_file_path": "indexes/DRAFT_ENGINE_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/File Management System (AI-Optimized).md",
+      "matched_live_file_path": "Project Instructions/File Management System (AI-Optimized).md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf",
+      "matched_live_file_path": "Source Material/Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX (1).md",
+      "matched_live_file_path": "05_DRAFTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX (2).md",
+      "matched_live_file_path": "06_EXPORTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX (3).md",
+      "matched_live_file_path": "07_PROMPTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX (4).md",
+      "matched_live_file_path": "08_AUTOMATIONS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX (5).md",
+      "matched_live_file_path": "09_TESTS/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/INDEX.md",
+      "matched_live_file_path": "INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/M0_SCHEMA_BLUEPRINT.md",
+      "matched_live_file_path": "M0_SCHEMA_BLUEPRINT.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST (1).json",
+      "matched_live_file_path": "04_SPECS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST (2).json",
+      "matched_live_file_path": "05_DRAFTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST (3).json",
+      "matched_live_file_path": "06_EXPORTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST (4).json",
+      "matched_live_file_path": "07_PROMPTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST (5).json",
+      "matched_live_file_path": "08_AUTOMATIONS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST.json",
+      "matched_live_file_path": "09_TESTS/MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MANIFEST_SPEC.md",
+      "matched_live_file_path": "indexes/MANIFEST_SPEC.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MASTER_INDEX.md",
+      "matched_live_file_path": "indexes/MASTER_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/MASTER_MANIFEST.json",
+      "matched_live_file_path": "MASTER_MANIFEST.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Master Storyteller GPT Specifications.pdf",
+      "matched_live_file_path": "Source Material/Master Storyteller GPT Specifications.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Instructions/Checklist and Status.md",
+      "matched_live_file_path": "Project Instructions/Checklist and Status.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Instructions/File Management System (AI-Optimized).md",
+      "matched_live_file_path": "Project Instructions/File Management System (AI-Optimized).md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Instructions/Project Overview.md",
+      "matched_live_file_path": "Project Instructions/Project Overview.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Instructions/START HERE README.md",
+      "matched_live_file_path": "Project Instructions/START HERE README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Overview.md",
+      "matched_live_file_path": "Project Instructions/Project Overview.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Project Overview_ Variable-first Novel Generation System (tech-agnostic).pdf",
+      "matched_live_file_path": "Source Material/Project Overview_ Variable-first Novel Generation System (tech-agnostic).pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/README (1).md",
+      "matched_live_file_path": "fixtures/golden/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/README (2).md",
+      "matched_live_file_path": "06_EXPORTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/README (3).md",
+      "matched_live_file_path": "07_PROMPTS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/README (4).md",
+      "matched_live_file_path": "08_AUTOMATIONS/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/README.md",
+      "matched_live_file_path": "fixtures/edge_cases/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/SAFETY_ORIGINALITY.md",
+      "matched_live_file_path": "SAFETY_ORIGINALITY.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/SCHEMAS_INDEX.md",
+      "matched_live_file_path": "indexes/SCHEMAS_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/SCHEMA_REGISTRY.json",
+      "matched_live_file_path": "03_PIPELINE/SCHEMA_REGISTRY.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/SPEC_SYSTEM_INDEX.md",
+      "matched_live_file_path": "indexes/SPEC_SYSTEM_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/START HERE README.md",
+      "matched_live_file_path": "Project Instructions/START HERE README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/START_HERE.md",
+      "matched_live_file_path": "START_HERE.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.875,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.69)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/STYLE_SYSTEM_INDEX.md",
+      "matched_live_file_path": "indexes/STYLE_SYSTEM_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/1) Author-to-Style Palettes (Originality-safe).pdf",
+      "matched_live_file_path": "Source Material/1) Author-to-Style Palettes (Originality-safe).pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/A) DEFINITIONS & SCOPE.pdf",
+      "matched_live_file_path": "Source Material/A) DEFINITIONS & SCOPE.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Academic Novel Architecture Guide.pdf",
+      "matched_live_file_path": "Source Material/Academic Novel Architecture Guide.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Author Style Variable Universe Design.pdf",
+      "matched_live_file_path": "Source Material/Author Style Variable Universe Design.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Blueprint for High-Potential eBook Topics.pdf",
+      "matched_live_file_path": "Source Material/Blueprint for High-Potential eBook Topics.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Custom GPT Ebook Research.pdf",
+      "matched_live_file_path": "Source Material/Custom GPT Ebook Research.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Custom GPT Spec_ Ebook Generation.pdf",
+      "matched_live_file_path": "Source Material/Custom GPT Spec_ Ebook Generation.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf",
+      "matched_live_file_path": "Source Material/Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Master Storyteller GPT Specifications.pdf",
+      "matched_live_file_path": "Source Material/Master Storyteller GPT Specifications.pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/Source Material/Project Overview_ Variable-first Novel Generation System (tech-agnostic).pdf",
+      "matched_live_file_path": "Source Material/Project Overview_ Variable-first Novel Generation System (tech-agnostic).pdf",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/TRENDS_INDEX.md",
+      "matched_live_file_path": "indexes/TRENDS_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/VAULT_INDEX.md",
+      "matched_live_file_path": "indexes/VAULT_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/agent_governance_notes.md",
+      "matched_live_file_path": "proposals/agent_governance_notes.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/agent_qa_notes.md",
+      "matched_live_file_path": "proposals/agent_qa_notes.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/change_log_template.md",
+      "matched_live_file_path": "templates/logging/change_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet.md",
+      "matched_live_file_path": "schemas/chapter_packet.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet_invalid_chapter_number_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_chapter_number_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet_invalid_missing_content_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_missing_content_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet_invalid_qa_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/chapter_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/concept_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/concept_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet_invalid_missing_trope_bundle_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet_invalid_style_id_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_style_id_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/concept_pipeline.md",
+      "matched_live_file_path": "workflows/concept_pipeline.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/continuity_ledger.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/continuity_ledger.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/continuity_ledger.md",
+      "matched_live_file_path": "schemas/continuity_ledger.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/continuity_ledger.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/continuity_update_rules.md",
+      "matched_live_file_path": "workflows/continuity_update_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/decision_log_template.md",
+      "matched_live_file_path": "templates/logging/decision_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/draft_engine_chapter_loop.md",
+      "matched_live_file_path": "workflows/draft_engine_chapter_loop.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/draft_engine_qa_suite.md",
+      "matched_live_file_path": "qa/draft_engine_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/draft_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/draft_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/drafting_logging_and_traceability.md",
+      "matched_live_file_path": "governance/drafting_logging_and_traceability.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/README.md",
+      "matched_live_file_path": "fixtures/edge_cases/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/chapter_packet_invalid_chapter_number_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_chapter_number_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/chapter_packet_invalid_missing_content_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_missing_content_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/concept_packet_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/concept_packet_invalid_style_id_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_style_id_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/feedback_packet_invalid_item_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_item_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/feedback_packet_invalid_items_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_items_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/feedback_packet_invalid_missing_source_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_missing_source_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/qa_results_invalid_check_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_check_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/qa_results_invalid_overall_status_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_overall_status_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/qa_results_invalid_target_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_target_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/research_packet_invalid_citations_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_citations_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/research_packet_invalid_missing_sources_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_missing_sources_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/research_packet_invalid_source_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_source_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/seed_packet_invalid_metadata_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_metadata_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/seed_packet_invalid_missing_fields_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_missing_fields_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/seed_packet_invalid_provenance_rights_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_provenance_rights_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/topic_signal_invalid_missing_summary_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_missing_summary_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/topic_signal_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/edge_cases/topic_signal_invalid_score_range_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_score_range_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/concept_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/concept_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/continuity_ledger.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/continuity_ledger.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/feedback_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/feedback_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/novel_spec.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/novel_spec.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/qa_results.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/qa_results.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/research_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/research_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/seed_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/seed_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/examples/style_palette.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/style_palette.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/export_packaging.md",
+      "matched_live_file_path": "workflows/export_packaging.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/feedback_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/feedback_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet_invalid_item_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_item_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet_invalid_items_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_items_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet_invalid_missing_source_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_missing_source_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/feedback_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/README.md",
+      "matched_live_file_path": "fixtures/edge_cases/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/chapter_packet_invalid_chapter_number_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_chapter_number_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/chapter_packet_invalid_missing_content_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_missing_content_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/concept_packet_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/concept_packet_invalid_style_id_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/concept_packet_invalid_style_id_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/feedback_packet_invalid_item_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_item_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/feedback_packet_invalid_items_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_items_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/feedback_packet_invalid_missing_source_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/feedback_packet_invalid_missing_source_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/qa_results_invalid_check_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_check_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/qa_results_invalid_overall_status_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_overall_status_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/qa_results_invalid_target_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_target_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/research_packet_invalid_citations_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_citations_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/research_packet_invalid_missing_sources_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_missing_sources_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/research_packet_invalid_source_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_source_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/seed_packet_invalid_metadata_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_metadata_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/seed_packet_invalid_missing_fields_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_missing_fields_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/seed_packet_invalid_provenance_rights_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_provenance_rights_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/topic_signal_invalid_missing_summary_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_missing_summary_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/topic_signal_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/edge_cases/topic_signal_invalid_score_range_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_score_range_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/README.md",
+      "matched_live_file_path": "fixtures/golden/README.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.987,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.97)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/chapter_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/chapter_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/concept_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/concept_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/feedback_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/feedback_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/qa_results_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/qa_results_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/research_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/research_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/revision_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/revision_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/seed_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/seed_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/topic_signal_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/topic_signal_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_adventure_action_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_adventure_action_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_crime_police_procedural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_crime_police_procedural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_dark_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_dark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_epic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_epic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_fairytale_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_romantic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_romantic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_sword_sorcery_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_fantasy_urban_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_urban_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_historical_saga_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_historical_saga_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_horror_gothic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_horror_supernatural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_supernatural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_literary_character_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_literary_character_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_mystery_classical_whodunit_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_mystery_cozy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_cozy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_mystery_noir_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_noir_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_romance_contemporary_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_contemporary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_romance_historical_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_historical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_romance_paranormal_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_paranormal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_romance_romcom_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_romcom_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_romance_suspense_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_suspense_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_dystopian_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_dystopian_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_first_contact_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_hard_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_hard_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_military_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_military_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_near_future_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_near_future_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_scifi_space_opera_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_thriller_domestic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_domestic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_thriller_espionage_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_espionage_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_thriller_psychological_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_psychological_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/gb_ya_fantasy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_ya_fantasy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/INDEX.md",
+      "matched_live_file_path": "libraries/genre_bundles/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_adventure_action_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_adventure_action_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_crime_police_procedural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_crime_police_procedural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_dark_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_dark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_epic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_epic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_romantic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_romantic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_fantasy_urban_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_urban_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_historical_saga_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_historical_saga_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_horror_gothic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_horror_supernatural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_supernatural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_literary_character_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_literary_character_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_mystery_cozy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_cozy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_mystery_noir_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_noir_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_romance_contemporary_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_contemporary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_romance_historical_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_historical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_romance_paranormal_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_paranormal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_romance_romcom_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_romcom_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_romance_suspense_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_suspense_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_dystopian_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_dystopian_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_first_contact_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_hard_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_hard_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_military_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_military_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_near_future_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_near_future_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_scifi_space_opera_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_thriller_domestic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_domestic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_thriller_espionage_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_espionage_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_thriller_psychological_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_psychological_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/genre_bundles/gb_ya_fantasy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_ya_fantasy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/README.md",
+      "matched_live_file_path": "fixtures/golden/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/chapter_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/chapter_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/chapter_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/concept_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/concept_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/concept_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/feedback_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/feedback_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/feedback_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/qa_results_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/qa_results_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/research_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/research_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/revision_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/revision_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/seed_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/seed_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/topic_signal_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/golden/topic_signal_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/drafting_logging_and_traceability.md",
+      "matched_live_file_path": "governance/drafting_logging_and_traceability.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/ids_and_versioning.md",
+      "matched_live_file_path": "governance/ids_and_versioning.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/originality_safe_style_policy.md",
+      "matched_live_file_path": "governance/originality_safe_style_policy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/policy_matrix.md",
+      "matched_live_file_path": "governance/policy_matrix.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/rights_provenance.md",
+      "matched_live_file_path": "governance/rights_provenance.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/risk_register.md",
+      "matched_live_file_path": "governance/risk_register.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/tag_taxonomy.md",
+      "matched_live_file_path": "governance/tag_taxonomy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/governance/trend_sources_policy.md",
+      "matched_live_file_path": "governance/trend_sources_policy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/ids_and_versioning.md",
+      "matched_live_file_path": "governance/ids_and_versioning.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/DRAFT_ENGINE_INDEX.md",
+      "matched_live_file_path": "indexes/DRAFT_ENGINE_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/MANIFEST_SPEC.md",
+      "matched_live_file_path": "indexes/MANIFEST_SPEC.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/MASTER_INDEX.md",
+      "matched_live_file_path": "indexes/MASTER_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/SCHEMAS_INDEX.md",
+      "matched_live_file_path": "indexes/SCHEMAS_INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.99,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.98)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/SPEC_SYSTEM_INDEX.md",
+      "matched_live_file_path": "indexes/SPEC_SYSTEM_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/START_HERE.md",
+      "matched_live_file_path": "indexes/START_HERE.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/STYLE_SYSTEM_INDEX.md",
+      "matched_live_file_path": "indexes/STYLE_SYSTEM_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/TRENDS_INDEX.md",
+      "matched_live_file_path": "indexes/TRENDS_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/VAULT_INDEX.md",
+      "matched_live_file_path": "indexes/VAULT_INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/ingestion_playbook.md",
+      "matched_live_file_path": "workflows/ingestion_playbook.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/ingestion_qa_checklist.md",
+      "matched_live_file_path": "qa/ingestion_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/ingestion_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/ingestion_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/INDEX.md",
+      "matched_live_file_path": "libraries/genre_bundles/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_adventure_action_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_adventure_action_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_crime_police_procedural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_crime_police_procedural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_dark_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_dark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_epic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_epic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_romantic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_romantic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_fantasy_urban_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_fantasy_urban_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_historical_saga_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_historical_saga_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_horror_gothic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_horror_supernatural_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_horror_supernatural_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_literary_character_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_literary_character_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_mystery_cozy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_cozy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_mystery_noir_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_mystery_noir_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_romance_contemporary_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_contemporary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_romance_historical_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_historical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_romance_paranormal_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_paranormal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_romance_romcom_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_romcom_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_romance_suspense_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_romance_suspense_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_dystopian_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_dystopian_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_hard_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_hard_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_military_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_military_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_near_future_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_near_future_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_thriller_domestic_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_domestic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_thriller_espionage_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_espionage_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_thriller_psychological_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_thriller_psychological_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/genre_bundles/gb_ya_fantasy_v1.md",
+      "matched_live_file_path": "libraries/genre_bundles/gb_ya_fantasy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/INDEX.md",
+      "matched_live_file_path": "libraries/style_presets/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_adventurous_swift_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_adventurous_swift_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_bleak_stark_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_bleak_stark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_calm_assured_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_calm_assured_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_cinematic_fast_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cinematic_fast_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_cozy_warm_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cozy_warm_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_dark_elegant_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dark_elegant_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_deep_pov_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_deep_pov_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_dialogue_forward_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dialogue_forward_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_distant_observational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_distant_observational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_epic_lyrical_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_epic_lyrical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_genteel_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_genteel_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_heroic_classic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_heroic_classic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_highstakes_pulsing_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_highstakes_pulsing_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_historical_formal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_historical_formal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_hopeful_inspiring_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_hopeful_inspiring_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_introspective_literary_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_introspective_literary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_lively_conversational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_lively_conversational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_meditative_poetic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_meditative_poetic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_moody_gothic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_moody_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_mystic_shimmering_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_mystic_shimmering_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_noir_gritty_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_noir_gritty_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_occult_eerie_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_occult_eerie_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_reportorial_clear_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_reportorial_clear_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_rich_barroque_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rich_barroque_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_romcom_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_romcom_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_rugged_pragmatic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rugged_pragmatic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_satirical_breezy_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_satirical_breezy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_sparse_minimal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sparse_minimal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_speculative_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_speculative_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_sultry_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sultry_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_suspense_clipped_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_suspense_clipped_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_tense_lean_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_tense_lean_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_whimsical_singsong_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_whimsical_singsong_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/libraries/style_presets/sp_wonder_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_wonder_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/INDEX.md",
+      "matched_live_file_path": "templates/logging/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/change_log_template.md",
+      "matched_live_file_path": "templates/logging/change_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/decision_log_template.md",
+      "matched_live_file_path": "templates/logging/decision_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/qa_summary_template.md",
+      "matched_live_file_path": "templates/logging/qa_summary_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/run_manifest_template.md",
+      "matched_live_file_path": "templates/logging/run_manifest_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/logging/spec_lock_certificate_template.md",
+      "matched_live_file_path": "templates/logging/spec_lock_certificate_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/normalization_rules.md",
+      "matched_live_file_path": "workflows/normalization_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novel_spec.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/novel_spec.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novel_spec.md",
+      "matched_live_file_path": "schemas/novel_spec.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novel_spec.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/novel_spec.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/__init__.py",
+      "matched_live_file_path": "src/novelwriter/__init__.py",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.873,
+      "rationale": "Likely counterpart via path/name/content similarity (path=0.92, name=1.00, content=0.75)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/cli.py",
+      "matched_live_file_path": "src/novelwriter/cli.py",
+      "classification": "unmatched_or_uncertain_files",
+      "confidence": 0.721,
+      "rationale": "Possible counterpart but uncertain (path=0.90, name=1.00, content=0.39)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/models.py",
+      "matched_live_file_path": "src/novelwriter/models.py",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/originality_safe_style_policy.md",
+      "matched_live_file_path": "governance/originality_safe_style_policy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/packet_concept.md",
+      "matched_live_file_path": "schemas/packet_concept.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/packet_feedback.md",
+      "matched_live_file_path": "schemas/packet_feedback.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/packet_research.md",
+      "matched_live_file_path": "schemas/packet_research.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/packet_seed.md",
+      "matched_live_file_path": "schemas/packet_seed.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/placeholder",
+      "matched_live_file_path": "src/novelwriter.egg-info/dependency_links.txt",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/policy_matrix.md",
+      "matched_live_file_path": "governance/policy_matrix.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/proposals/agent_governance_notes.md",
+      "matched_live_file_path": "proposals/agent_governance_notes.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/proposals/agent_qa_notes.md",
+      "matched_live_file_path": "proposals/agent_qa_notes.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/publish_package_manifest.md",
+      "matched_live_file_path": "templates/publish_package_manifest.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/pyproject.toml",
+      "matched_live_file_path": "pyproject.toml",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.895,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.74)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/draft_engine_qa_suite.md",
+      "matched_live_file_path": "qa/draft_engine_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/ingestion_qa_checklist.md",
+      "matched_live_file_path": "qa/ingestion_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/revision_pass_qa_checklist.md",
+      "matched_live_file_path": "qa/revision_pass_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/revision_qa_suite.md",
+      "matched_live_file_path": "qa/revision_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/spec_pipeline_qa_checklist.md",
+      "matched_live_file_path": "qa/spec_pipeline_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/style_qa_suite.md",
+      "matched_live_file_path": "qa/style_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/INDEX.md",
+      "matched_live_file_path": "qa/test_cases/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/draft_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/draft_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/ingestion_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/ingestion_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/revision_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/revision_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/spec_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/spec_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/style_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/style_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/test_cases/trend_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/trend_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa/trend_harvester_qa_checklist.md",
+      "matched_live_file_path": "qa/trend_harvester_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/qa_results.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results.md",
+      "matched_live_file_path": "schemas/qa_results.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/qa_results.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results_invalid_check_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_check_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results_invalid_overall_status_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_overall_status_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results_invalid_target_id_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/qa_results_invalid_target_id_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_results_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/qa_results_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/qa_summary_template.md",
+      "matched_live_file_path": "templates/logging/qa_summary_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/research_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/research_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet_invalid_citations_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_citations_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet_invalid_missing_sources_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_missing_sources_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet_invalid_source_missing_field_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/research_packet_invalid_source_missing_field_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/research_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/research_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet.md",
+      "matched_live_file_path": "schemas/revision_packet.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/revision_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet_prompt.md",
+      "matched_live_file_path": "07_PROMPTS/revision_packet_prompt.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet_template.md",
+      "matched_live_file_path": "templates/revision_packet_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/revision_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_packet_workflow.md",
+      "matched_live_file_path": "workflows/revision_packet_workflow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_pass_qa_checklist.md",
+      "matched_live_file_path": "qa/revision_pass_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_pipeline.md",
+      "matched_live_file_path": "workflows/revision_pipeline.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_qa_suite.md",
+      "matched_live_file_path": "qa/revision_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/revision_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/revision_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/rights_provenance.md",
+      "matched_live_file_path": "governance/rights_provenance.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/risk_register.md",
+      "matched_live_file_path": "governance/risk_register.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/rubrics/vcp_scoring_rubric.md",
+      "matched_live_file_path": "rubrics/vcp_scoring_rubric.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/run_manifest_template.md",
+      "matched_live_file_path": "templates/logging/run_manifest_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/README.md",
+      "matched_live_file_path": "03_PIPELINE/schemas/README.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/chapter_packet.md",
+      "matched_live_file_path": "schemas/chapter_packet.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/concept_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/concept_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/continuity_ledger.md",
+      "matched_live_file_path": "schemas/continuity_ledger.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/continuity_ledger.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/concept_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/concept_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/continuity_ledger.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/continuity_ledger.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/feedback_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/feedback_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/novel_spec.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/novel_spec.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/qa_results.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/qa_results.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/research_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/research_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/seed_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/seed_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/examples/style_palette.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/style_palette.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/feedback_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/feedback_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/novel_spec.md",
+      "matched_live_file_path": "schemas/novel_spec.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/novel_spec.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/novel_spec.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/packet_concept.md",
+      "matched_live_file_path": "schemas/packet_concept.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/packet_feedback.md",
+      "matched_live_file_path": "schemas/packet_feedback.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/packet_research.md",
+      "matched_live_file_path": "schemas/packet_research.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/packet_seed.md",
+      "matched_live_file_path": "schemas/packet_seed.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/qa_results.md",
+      "matched_live_file_path": "schemas/qa_results.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/qa_results.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/qa_results.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/research_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/research_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/revision_packet.md",
+      "matched_live_file_path": "schemas/revision_packet.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/revision_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/revision_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/seed_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/seed_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/style_palette.md",
+      "matched_live_file_path": "schemas/style_palette.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/style_palette.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/style_palette.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/schemas/topic_signal.md",
+      "matched_live_file_path": "schemas/topic_signal.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/seed_packet.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/seed_packet.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet_invalid_metadata_pattern_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_metadata_pattern_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet_invalid_missing_fields_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_missing_fields_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet_invalid_provenance_rights_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/seed_packet_invalid_provenance_rights_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/seed_packet_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/seed_packet_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_adventurous_swift_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_adventurous_swift_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_bleak_stark_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_bleak_stark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_calm_assured_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_calm_assured_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_cinematic_fast_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cinematic_fast_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_cozy_warm_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cozy_warm_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_dark_elegant_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dark_elegant_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_deep_pov_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_deep_pov_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_dialogue_forward_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dialogue_forward_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_distant_observational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_distant_observational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_epic_lyrical_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_epic_lyrical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_genteel_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_genteel_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_heroic_classic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_heroic_classic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_highstakes_pulsing_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_highstakes_pulsing_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_historical_formal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_historical_formal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_hopeful_inspiring_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_hopeful_inspiring_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_introspective_literary_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_introspective_literary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_lively_conversational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_lively_conversational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_meditative_poetic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_meditative_poetic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_moody_gothic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_moody_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_mystic_shimmering_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_mystic_shimmering_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_noir_gritty_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_noir_gritty_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_occult_eerie_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_occult_eerie_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_reportorial_clear_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_reportorial_clear_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_rich_barroque_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rich_barroque_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_romcom_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_romcom_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_rugged_pragmatic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rugged_pragmatic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_satirical_breezy_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_satirical_breezy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_sparse_minimal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sparse_minimal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_speculative_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_speculative_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_sultry_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sultry_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_suspense_clipped_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_suspense_clipped_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_tense_lean_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_tense_lean_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_whimsical_singsong_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_whimsical_singsong_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/sp_wonder_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_wonder_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_builder_rules.md",
+      "matched_live_file_path": "workflows/spec_builder_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_lock_and_change_control.md",
+      "matched_live_file_path": "workflows/spec_lock_and_change_control.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_lock_certificate_template.md",
+      "matched_live_file_path": "templates/logging/spec_lock_certificate_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_pipeline_qa_checklist.md",
+      "matched_live_file_path": "qa/spec_pipeline_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/spec_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/spec_validation_rules.md",
+      "matched_live_file_path": "workflows/spec_validation_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/__init__.py",
+      "matched_live_file_path": "src/novelwriter/__init__.py",
+      "classification": "present_but_not_identical_files",
+      "confidence": 0.901,
+      "rationale": "Likely counterpart via path/name/content similarity (path=1.00, name=1.00, content=0.75)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/cli.py",
+      "matched_live_file_path": "src/novelwriter/cli.py",
+      "classification": "unmatched_or_uncertain_files",
+      "confidence": 0.756,
+      "rationale": "Possible counterpart but uncertain (path=1.00, name=1.00, content=0.39)."
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/models.py",
+      "matched_live_file_path": "src/novelwriter/models.py",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_capture_workflow.md",
+      "matched_live_file_path": "workflows/style_capture_workflow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_palette.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/examples/style_palette.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_palette.md",
+      "matched_live_file_path": "schemas/style_palette.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_palette.schema.json",
+      "matched_live_file_path": "03_PIPELINE/schemas/style_palette.schema.json",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/INDEX.md",
+      "matched_live_file_path": "libraries/style_presets/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_adventurous_swift_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_adventurous_swift_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_bleak_stark_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_bleak_stark_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_calm_assured_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_calm_assured_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_cinematic_fast_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cinematic_fast_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_cozy_warm_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_cozy_warm_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_dark_elegant_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dark_elegant_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_deep_pov_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_deep_pov_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_dialogue_forward_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_dialogue_forward_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_distant_observational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_distant_observational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_epic_lyrical_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_epic_lyrical_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_genteel_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_genteel_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_heroic_classic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_heroic_classic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_highstakes_pulsing_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_highstakes_pulsing_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_historical_formal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_historical_formal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_hopeful_inspiring_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_hopeful_inspiring_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_introspective_literary_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_introspective_literary_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_lively_conversational_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_lively_conversational_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_meditative_poetic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_meditative_poetic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_moody_gothic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_moody_gothic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_mystic_shimmering_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_mystic_shimmering_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_noir_gritty_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_noir_gritty_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_occult_eerie_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_occult_eerie_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_reportorial_clear_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_reportorial_clear_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_rich_barroque_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rich_barroque_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_romcom_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_romcom_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_rugged_pragmatic_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_rugged_pragmatic_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_satirical_breezy_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_satirical_breezy_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_sparse_minimal_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sparse_minimal_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_speculative_precise_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_speculative_precise_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_sultry_intimate_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_sultry_intimate_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_suspense_clipped_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_suspense_clipped_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_tense_lean_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_tense_lean_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_whimsical_singsong_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_whimsical_singsong_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_presets/sp_wonder_bright_v1.md",
+      "matched_live_file_path": "libraries/style_presets/sp_wonder_bright_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_qa_suite.md",
+      "matched_live_file_path": "qa/style_qa_suite.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/style_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/style_wizard_flow.md",
+      "matched_live_file_path": "workflows/style_wizard_flow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/tag_taxonomy.md",
+      "matched_live_file_path": "governance/tag_taxonomy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/INDEX.md",
+      "matched_live_file_path": "templates/logging/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/change_log_template.md",
+      "matched_live_file_path": "templates/logging/change_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/decision_log_template.md",
+      "matched_live_file_path": "templates/logging/decision_log_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/qa_summary_template.md",
+      "matched_live_file_path": "templates/logging/qa_summary_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/run_manifest_template.md",
+      "matched_live_file_path": "templates/logging/run_manifest_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/logging/spec_lock_certificate_template.md",
+      "matched_live_file_path": "templates/logging/spec_lock_certificate_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/publish_package_manifest.md",
+      "matched_live_file_path": "templates/publish_package_manifest.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/templates/revision_packet_template.md",
+      "matched_live_file_path": "templates/revision_packet_template.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/INDEX.md",
+      "matched_live_file_path": "qa/test_cases/INDEX.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/draft_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/draft_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/ingestion_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/ingestion_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/revision_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/revision_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/spec_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/spec_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/style_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/style_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/test_cases/trend_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/trend_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/tests/test_schemas.py",
+      "matched_live_file_path": "tests/test_schemas.py",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal.md",
+      "matched_live_file_path": "schemas/topic_signal.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal_invalid_missing_summary_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_missing_summary_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal_invalid_risk_flags_type_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_risk_flags_type_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal_invalid_score_range_01.md",
+      "matched_live_file_path": "fixtures/edge_cases/topic_signal_invalid_score_range_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal_valid_01.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_01.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/topic_signal_valid_02.md",
+      "matched_live_file_path": "fixtures/golden/topic_signal_valid_02.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/trend_harvester_qa_checklist.md",
+      "matched_live_file_path": "qa/trend_harvester_qa_checklist.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/trend_harvester_workflow.md",
+      "matched_live_file_path": "workflows/trend_harvester_workflow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/trend_qa_test_cases_v1.md",
+      "matched_live_file_path": "qa/test_cases/trend_qa_test_cases_v1.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/trend_sources_policy.md",
+      "matched_live_file_path": "governance/trend_sources_policy.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/vcp_scoring_rubric.md",
+      "matched_live_file_path": "rubrics/vcp_scoring_rubric.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/concept_pipeline.md",
+      "matched_live_file_path": "workflows/concept_pipeline.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/continuity_update_rules.md",
+      "matched_live_file_path": "workflows/continuity_update_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/draft_engine_chapter_loop.md",
+      "matched_live_file_path": "workflows/draft_engine_chapter_loop.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/export_packaging.md",
+      "matched_live_file_path": "workflows/export_packaging.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/ingestion_playbook.md",
+      "matched_live_file_path": "workflows/ingestion_playbook.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/normalization_rules.md",
+      "matched_live_file_path": "workflows/normalization_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/revision_pipeline.md",
+      "matched_live_file_path": "workflows/revision_pipeline.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/spec_builder_rules.md",
+      "matched_live_file_path": "workflows/spec_builder_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/spec_lock_and_change_control.md",
+      "matched_live_file_path": "workflows/spec_lock_and_change_control.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/spec_validation_rules.md",
+      "matched_live_file_path": "workflows/spec_validation_rules.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/style_capture_workflow.md",
+      "matched_live_file_path": "workflows/style_capture_workflow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/style_wizard_flow.md",
+      "matched_live_file_path": "workflows/style_wizard_flow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    },
+    {
+      "old_file_path": "oldsourcematerial/workflows/trend_harvester_workflow.md",
+      "matched_live_file_path": "workflows/trend_harvester_workflow.md",
+      "classification": "identical_files",
+      "confidence": 1.0,
+      "rationale": "Exact content hash match."
+    }
+  ]
+}
