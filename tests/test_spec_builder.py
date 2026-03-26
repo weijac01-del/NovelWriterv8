@@ -463,6 +463,9 @@ class TestGoldenPathIntegration:
         spec_stage = next(s for s in result.stages if s.stage == "spec_generation")
         assert spec_stage.status.value == "success"
         assert "procedural" in spec_stage.summary
+        # Verify key spec fields are populated
+        assert result.spec_locked is True
+        assert result.spec_id is not None
 
     def test_golden_path_ai_spec_builder(self) -> None:
         inp = GoldenPathInput(

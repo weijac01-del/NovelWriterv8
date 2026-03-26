@@ -94,7 +94,7 @@ The MVP is not the full vision. It is the minimum implementation that proves the
 | Spec lock and change control defined | ✅ Done | `workflows/spec_lock_and_change_control.md` |
 | Spec pipeline QA checklist | ✅ Done | `qa/spec_pipeline_qa_checklist.md` |
 | Novel Spec schema | ✅ Done | `03_PIPELINE/schemas/novel_spec.schema.json` |
-| Automated concept → spec population | ⬜ Not started | Mapping rules defined, automation pending |
+| Automated concept → spec population | ✅ Done | `src/novelwriter/spec_builder.py` — AI-driven SpecBuilder with fallback, integrated into golden path and CLI |
 | Spec review/edit/lock UI | ⬜ Not started | Workflow defined, frontend pending |
 
 ### M5 — Draft Engine MVP

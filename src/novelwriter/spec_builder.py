@@ -67,6 +67,18 @@ def _today() -> date:
     return date.today()
 
 
+def _genre_from_trope_bundle(trope_bundle: Any) -> str:
+    """Derive a genre label from a trope bundle's ``must`` list.
+
+    When the caller does not provide an explicit genre, the first
+    required trope is used as a proxy.  This is an approximation —
+    trope labels (e.g. "isolated setting") are not always genre names —
+    but it keeps the pipeline moving when no genre is supplied.
+    """
+    must = getattr(trope_bundle, "must", None) or []
+    return must[0] if must else "Fiction"
+
+
 def _metadata(
     prefix: str,
     artifact_type: str,
@@ -225,9 +237,7 @@ class SpecBuilder:
         run_id:
             Optional pipeline run ID for traceability.
         """
-        genre = genre or (
-            concept.trope_bundle.must[0] if concept.trope_bundle.must else "Fiction"
-        )
+        genre = genre or _genre_from_trope_bundle(concept.trope_bundle)
         palette_id = style_palette_id or concept.recommended_style_palette_id
 
         # Attempt AI inference
