@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-03-26T04:19:10.572131+00:00",
+  "total_old_files_processed": 612,
+  "pass1_counts": {
+    "identical_files": 596,
+    "present_but_not_identical_files": 12,
+    "entirely_new_files": 2,
+    "unmatched_or_uncertain_files": 2
+  },
+  "pass2_counts": {
+    "preserve_full_file": 5,
+    "ignore": 8,
+    "preserve_extracts": 1
+  },
+  "files_with_meaningful_recovered_content": 8,
+  "new_full_files_count": 7,
+  "selected_extracts_count": 1,
+  "entirely_new_preserved": [
+    {
+      "old_file_path": "oldsourcematerial/Add AI Story Generator ArtifactSchemaWorkflow Build Pack (7-in-1 Documentation Set).txt",
+      "source_classification": "entirely_new_files"
+    },
+    {
+      "old_file_path": "oldsourcematerial/Add preset libraries genre bundles + style presets.txt",
+      "source_classification": "entirely_new_files"
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/INDEX.md",
+      "source_classification": "present_or_uncertain_preserve_full"
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/MANIFEST.json",
+      "source_classification": "present_or_uncertain_preserve_full"
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/SCHEMA_REGISTRY.json",
+      "source_classification": "present_or_uncertain_preserve_full"
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/MANIFEST.json",
+      "source_classification": "present_or_uncertain_preserve_full"
+    },
+    {
+      "old_file_path": "oldsourcematerial/pyproject.toml",
+      "source_classification": "present_or_uncertain_preserve_full"
+    }
+  ],
+  "selected_extracts": [
+    {
+      "source_old_file": "oldsourcematerial/CONTRIBUTING.md",
+      "matching_live_file": "CONTRIBUTING.md",
+      "extract_file": "recovery_pass/final_recovered/selected_extracts/CONTRIBUTING.md.md",
+      "unique_chars": 304,
+      "reason": "Partially overlapping file with meaningful unique sections."
+    }
+  ],
+  "not_preserved": [],
+  "top_20_high_value_items": [
+    {
+      "old_file_path": "oldsourcematerial/Add AI Story Generator ArtifactSchemaWorkflow Build Pack (7-in-1 Documentation Set).txt",
+      "classification": "entirely_new_files",
+      "matched_live_file_path": null,
+      "score": 39,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/Add preset libraries genre bundles + style presets.txt",
+      "classification": "entirely_new_files",
+      "matched_live_file_path": null,
+      "score": 39,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/SCHEMA_REGISTRY.json",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "03_PIPELINE/SCHEMA_REGISTRY.json",
+      "score": 27,
+      "unique_old_chars": 2276
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/MANIFEST.json",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "03_PIPELINE/MANIFEST.json",
+      "score": 26,
+      "unique_old_chars": 2096
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/MANIFEST.json",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "07_PROMPTS/MANIFEST.json",
+      "score": 17,
+      "unique_old_chars": 356
+    },
+    {
+      "old_file_path": "oldsourcematerial/03_PIPELINE/INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "03_PIPELINE/INDEX.md",
+      "score": 16,
+      "unique_old_chars": 1607
+    },
+    {
+      "old_file_path": "oldsourcematerial/indexes/SCHEMAS_INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "indexes/SCHEMAS_INDEX.md",
+      "score": 16,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/CONTRIBUTING.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "CONTRIBUTING.md",
+      "score": 9,
+      "unique_old_chars": 304
+    },
+    {
+      "old_file_path": "oldsourcematerial/pyproject.toml",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "pyproject.toml",
+      "score": 9,
+      "unique_old_chars": 293
+    },
+    {
+      "old_file_path": "oldsourcematerial/07_PROMPTS/INDEX.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "07_PROMPTS/INDEX.md",
+      "score": 8,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/START_HERE.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "START_HERE.md",
+      "score": 8,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/fixtures/golden/README.md",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "fixtures/golden/README.md",
+      "score": 8,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/__init__.py",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "src/novelwriter/__init__.py",
+      "score": 8,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/__init__.py",
+      "classification": "present_but_not_identical_files",
+      "matched_live_file_path": "src/novelwriter/__init__.py",
+      "score": 8,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/novelwriter/cli.py",
+      "classification": "unmatched_or_uncertain_files",
+      "matched_live_file_path": "src/novelwriter/cli.py",
+      "score": 0,
+      "unique_old_chars": 0
+    },
+    {
+      "old_file_path": "oldsourcematerial/src/novelwriter/cli.py",
+      "classification": "unmatched_or_uncertain_files",
+      "matched_live_file_path": "src/novelwriter/cli.py",
+      "score": 0,
+      "unique_old_chars": 0
+    }
+  ],
+  "copy_stats": {
+    "copied": 599,
+    "pointer": 20
+  },
+  "most_compressed_or_lost_candidates": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "MANIFEST-03_PIPELINE",
+  "type": "manifest",
+  "status": "active",
+  "version": "v1.0",
+  "created": "2025-01-28",
+  "updated": "2025-01-28",
+  "summary": "Manifest for 03_PIPELINE.",
+  "entries": [
+    {"path": "README.md", "type": "doc", "id": "DOC-03_PIPELINE-README"},
+    {"path": "INDEX.md", "type": "doc", "id": "DOC-03_PIPELINE-INDEX"},
+    {"path": "SCHEMA_REGISTRY.json", "type": "registry", "id": "REG-SCHEMA"},
+    {"path": "schemas/README.md", "type": "doc", "id": "DOC-SCHEMAS-README"},
+    {"path": "schemas/seed_packet.schema.json", "type": "schema", "id": "SCHEMA-SEED-PACKET"},
+    {"path": "schemas/concept_packet.schema.json", "type": "schema", "id": "SCHEMA-CONCEPT-PACKET"},
+    {"path": "schemas/research_packet.schema.json", "type": "schema", "id": "SCHEMA-RESEARCH-PACKET"},
+    {"path": "schemas/feedback_packet.schema.json", "type": "schema", "id": "SCHEMA-FEEDBACK-PACKET"},
+    {"path": "schemas/novel_spec.schema.json", "type": "schema", "id": "SCHEMA-NOVEL-SPEC"},
+    {"path": "schemas/continuity_ledger.schema.json", "type": "schema", "id": "SCHEMA-CONTINUITY-LEDGER"},
+    {"path": "schemas/style_palette.schema.json", "type": "schema", "id": "SCHEMA-STYLE-PALETTE"},
+    {"path": "schemas/qa_results.schema.json", "type": "schema", "id": "SCHEMA-QA-RESULTS"},
+    {"path": "schemas/examples/seed_packet.json", "type": "example", "id": "EX-SEED-PACKET"},
+    {"path": "schemas/examples/concept_packet.json", "type": "example", "id": "EX-CONCEPT-PACKET"},
+    {"path": "schemas/examples/research_packet.json", "type": "example", "id": "EX-RESEARCH-PACKET"},
+    {"path": "schemas/examples/feedback_packet.json", "type": "example", "id": "EX-FEEDBACK-PACKET"},
+    {"path": "schemas/examples/novel_spec.json", "type": "example", "id": "EX-NOVEL-SPEC"},
+    {"path": "schemas/examples/continuity_ledger.json", "type": "example", "id": "EX-CONTINUITY-LEDGER"},
+    {"path": "schemas/examples/style_palette.json", "type": "example", "id": "EX-STYLE-PALETTE"},
+    {"path": "schemas/examples/qa_results.json", "type": "example", "id": "EX-QA-RESULTS"}
+  ]
+}
