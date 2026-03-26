@@ -217,6 +217,31 @@ def test_artifact_validate_and_lock_unlock(tmp_path: Path):
     assert locked.json()["lock"]["locked_by"] == "tester-a"
 
 
+def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
+    client = _build_client(tmp_path)
+    artifact_path = web_app_module.ARTIFACT_DIR / "SPEC-000001.json"
+    client.post("/api/artifacts/SPEC-000001/unlock")
+    seeded = client.get("/api/artifacts/SPEC-000001")
+    artifact = seeded.json()["artifact"]
+    valid_artifact = json.loads(json.dumps(artifact))
+    artifact.pop("story_architecture", None)
+    artifact_path.write_text(json.dumps(artifact), encoding="utf-8")
+
+    blocked = client.post("/api/artifacts/SPEC-000001/validate-lock", json={"editor": "tester-a"})
+    assert blocked.status_code == 200
+    assert blocked.json()["ok"] is False
+    assert blocked.json()["lock"]["status"] == "unlocked"
+    assert blocked.json()["summary"]["error_count"] > 0
+
+    artifact_path.write_text(json.dumps(valid_artifact), encoding="utf-8")
+
+    locked = client.post("/api/artifacts/SPEC-000001/validate-lock", json={"editor": "tester-a"})
+    assert locked.status_code == 200
+    assert locked.json()["ok"] is True
+    assert locked.json()["artifact"]["lock_status"] == "locked"
+    assert locked.json()["lock"]["locked_by"] == "tester-a"
+
+
 def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
     client = _build_client(tmp_path)
     artifact_id = "SPEC-000001"

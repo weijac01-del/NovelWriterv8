@@ -121,6 +121,7 @@ export function ArtifactDetailPage() {
 
   const artifact = artifactQuery.data.artifact;
   const isLocked = artifact.lock_status === 'locked';
+  const isNovelSpec = artifact.metadata.type === 'novel_spec' || 'story_architecture' in artifact;
   const revisions = historyQuery.data?.revisions ?? artifact.revision_history ?? [];
 
   const meaningfulPayload = Object.fromEntries(
@@ -279,6 +280,14 @@ export function ArtifactDetailPage() {
 
         <div className="page-actions">
           <button className="btn btn-primary" onClick={() => navigate(`/editor/${encodeURIComponent(artifactId!)}`)}>✏️ Edit</button>
+          {isNovelSpec && (
+            <button
+              className="btn btn-secondary"
+              onClick={() => navigate(`/editor/${encodeURIComponent(artifactId!)}?workflow=spec-review`)}
+            >
+              📋 Review &amp; Lock Spec
+            </button>
+          )}
           <button className="btn btn-secondary" onClick={() => setConfirmLock(isLocked ? 'unlock' : 'lock')}>
             {isLocked ? '🔓 Unlock' : '🔒 Lock'}
           </button>

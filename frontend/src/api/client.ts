@@ -96,6 +96,14 @@ export const lockArtifact = (id: string) =>
     method: 'POST',
   });
 
+export const validateAndLockArtifact = (id: string) =>
+  request<ValidationResponse & ArtifactDetailResponse & { lock: { status: string; locked_by?: string; locked_at?: string } }>(
+    `/api/artifacts/${encodeURIComponent(id)}/validate-lock`,
+    {
+      method: 'POST',
+    },
+  );
+
 export const unlockArtifact = (id: string) =>
   request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}/unlock`, {
     method: 'POST',

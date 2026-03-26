@@ -86,6 +86,40 @@ class ArtifactLockRequest(BaseModel):
     reason: str | None = None
 
 
+def _lock_payload(
+    artifact_id: str,
+    artifact: dict,
+    request: ArtifactLockRequest,
+) -> dict:
+    lock_owner = artifact.get("lock_owner")
+    if artifact.get("lock_status") == "locked":
+        if lock_owner and lock_owner != request.editor:
+            raise HTTPException(status_code=409, detail="Artifact is already locked by another editor.")
+        if not lock_owner:
+            _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
+            _write_json(_artifact_path(artifact_id), artifact)
+        return {
+            "ok": True,
+            "artifact": artifact,
+            "lock": {
+                "status": "locked",
+                "locked_by": artifact.get("lock_owner"),
+                "locked_at": artifact.get("lock_updated_at"),
+            },
+        }
+    _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
+    _write_json(_artifact_path(artifact_id), artifact)
+    return {
+        "ok": True,
+        "artifact": artifact,
+        "lock": {
+            "status": "locked",
+            "locked_by": artifact.get("lock_owner"),
+            "locked_at": artifact.get("lock_updated_at"),
+        },
+    }
+
+
 def _new_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
 
@@ -173,6 +207,9 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
         for key, value in payload.items()
         if key
         not in {
+            "lock_owner",
+            "lock_reason",
+            "lock_updated_at",
             "revision_id",
             "parent_revision",
             "revision_history",
@@ -382,6 +419,9 @@ def _structured_validation_errors(payload: dict) -> list[dict]:
         for key, value in payload.items()
         if key
         not in {
+            "lock_owner",
+            "lock_reason",
+            "lock_updated_at",
             "revision_id",
             "parent_revision",
             "revision_history",
@@ -819,32 +859,28 @@ def create_app() -> FastAPI:
     def artifact_lock(artifact_id: str, request: ArtifactLockRequest | None = None) -> dict:
         request = request or ArtifactLockRequest()
         artifact = _seed_artifact_if_missing(artifact_id)
-        lock_owner = artifact.get("lock_owner")
-        if artifact.get("lock_status") == "locked":
-            if lock_owner and lock_owner != request.editor:
-                raise HTTPException(status_code=409, detail="Artifact is already locked by another editor.")
-            if not lock_owner:
-                _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
-                _write_json(_artifact_path(artifact_id), artifact)
+        return _lock_payload(artifact_id, artifact, request)
+
+    @app.post("/api/artifacts/{artifact_id}/validate-lock")
+    def artifact_validate_lock(artifact_id: str, request: ArtifactLockRequest | None = None) -> dict:
+        request = request or ArtifactLockRequest()
+        artifact = _seed_artifact_if_missing(artifact_id)
+        validation = _artifact_validation_result(artifact_id, artifact)
+        if not validation["ok"]:
             return {
-                "ok": True,
+                **validation,
                 "artifact": artifact,
                 "lock": {
-                    "status": "locked",
+                    "status": artifact.get("lock_status", "unlocked"),
                     "locked_by": artifact.get("lock_owner"),
                     "locked_at": artifact.get("lock_updated_at"),
                 },
             }
-        _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
-        _write_json(_artifact_path(artifact_id), artifact)
+        lock_result = _lock_payload(artifact_id, artifact, request)
         return {
-            "ok": True,
-            "artifact": artifact,
-            "lock": {
-                "status": "locked",
-                "locked_by": artifact.get("lock_owner"),
-                "locked_at": artifact.get("lock_updated_at"),
-            },
+            **validation,
+            "artifact": lock_result["artifact"],
+            "lock": lock_result["lock"],
         }
 
     @app.post("/api/artifacts/{artifact_id}/unlock")

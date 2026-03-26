@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   getArtifactDetail,
   saveArtifact,
   validateArtifact,
+  validateAndLockArtifact,
   unlockArtifact,
 } from '../api/client';
 import { useEditorStore } from '../store/editorStore';
@@ -104,6 +105,7 @@ function createLocalDiff(original: string, edited: string): string {
 export function EditorPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const addToast = useAppStore((s) => s.addToast);
 
   const artifact = useEditorStore((s) => s.artifact);
@@ -224,6 +226,22 @@ export function EditorPage() {
     },
   });
 
+  const validateAndLockMutation = useMutation({
+    mutationFn: () => validateAndLockArtifact(artifactId!),
+    onSuccess: (result) => {
+      setValidationErrors(result.errors ?? []);
+      if (!result.ok) {
+        addToast(`Spec not locked: ${result.errors?.length ?? 0} validation errors`, 'warning');
+        return;
+      }
+      refetch();
+      addToast('Spec validated and locked. Drafting is now unlocked.', 'success');
+    },
+    onError: () => {
+      addToast('Failed to validate and lock spec', 'error');
+    },
+  });
+
   const getParsedPayload = useCallback((): Record<string, unknown> | null => {
     try {
       const parsed = JSON.parse(editedPayload) as Record<string, unknown>;
@@ -275,6 +293,10 @@ export function EditorPage() {
     // handled by jsonError state
   }
 
+  const meta = parsedPayload['metadata'] as Record<string, unknown> | undefined;
+  const isNovelSpec = meta?.type === 'novel_spec' || !!parsedPayload['story_architecture'];
+  const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
+
   const renderStructuredField = (label: string, path: string, multiline = false) => {
     const value = getNestedValue(parsedPayload, path);
     const strValue = typeof value === 'object' && value !== null
@@ -315,9 +337,6 @@ export function EditorPage() {
   };
 
   const renderStructuredEditor = () => {
-    const meta = parsedPayload['metadata'] as Record<string, unknown> | undefined;
-    const isNovelSpec = meta?.type === 'novel_spec' || !!parsedPayload['story_architecture'];
-
     return (
       <div className="editor-body">
         {/* Metadata section */}
@@ -419,6 +438,37 @@ export function EditorPage() {
 
   return (
     <div className="editor-wrapper">
+      {isSpecReviewFlow && (
+        <div className="card editor-spec-review-card">
+          <div className="card-header">
+            <div className="card-header-text">
+              <h2 className="card-title">MVP Spec Review Gate</h2>
+              <p className="card-subtitle">
+                Review the control surface, validate it, then lock it before drafting.
+              </p>
+            </div>
+            <Badge label={isLocked ? 'Drafting unlocked' : 'Awaiting lock'} variant={isLocked ? 'success' : 'warning'} />
+          </div>
+          <div className="card-body">
+            <ol className="editor-spec-review-checklist">
+              <li>Confirm the story architecture, character roster, chapter plan, and style controls.</li>
+              <li>Save any edits to the current spec revision.</li>
+              <li>Run the blocking validation-and-lock gate to unlock downstream drafting.</li>
+            </ol>
+            {isDirty && (
+              <p className="text-muted text-sm">
+                Save your edits before locking so the validated artifact exactly matches the reviewed spec.
+              </p>
+            )}
+            {isLocked && (
+              <p className="text-muted text-sm">
+                This spec is locked. You can return to the artifact detail page or create a new revision if changes are needed.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Editor header */}
       <div className="editor-header">
         <div className="editor-header-left">
@@ -460,6 +510,15 @@ export function EditorPage() {
           >
             {isValidating ? '…' : '✓'} Validate
           </button>
+          {isNovelSpec && !isLocked && (
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={() => validateAndLockMutation.mutate()}
+              disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
+            >
+              {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Validate & Lock Spec'}
+            </button>
+          )}
           <button
             className="btn btn-primary btn-sm"
             onClick={handleSave}

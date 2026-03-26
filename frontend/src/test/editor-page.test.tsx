@@ -8,10 +8,11 @@ vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
   saveArtifact: vi.fn(),
   validateArtifact: vi.fn(),
+  validateAndLockArtifact: vi.fn(),
   unlockArtifact: vi.fn(),
 }));
 
-import { getArtifactDetail, validateArtifact } from '../api/client';
+import { getArtifactDetail, validateArtifact, validateAndLockArtifact } from '../api/client';
 
 describe('editor page', () => {
   beforeEach(() => {
@@ -23,6 +24,16 @@ describe('editor page', () => {
       },
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
+    vi.mocked(validateAndLockArtifact).mockResolvedValue({
+      ok: true,
+      errors: [],
+      artifact: {
+        metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02', summary: 'Summary' },
+        story_architecture: { genre: 'fantasy' },
+        lock_status: 'locked',
+      },
+      lock: { status: 'locked', locked_by: 'control-plane' },
+    } as never);
   });
 
   it('tracks dirty state and supports validation', async () => {
@@ -36,7 +47,20 @@ describe('editor page', () => {
 
     expect(screen.getByText('Unsaved changes')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /validate/i }));
+    await userEvent.click(screen.getAllByRole('button', { name: /validate/i })[0]);
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
+  });
+
+  it('exposes a spec review validate-and-lock gate', async () => {
+    renderWithRoute(
+      <EditorPage />,
+      '/editor/:artifactId',
+      '/editor/artifact-a?workflow=spec-review',
+    );
+
+    await waitFor(() => expect(screen.getByText('MVP Spec Review Gate')).toBeInTheDocument());
+
+    await userEvent.click(screen.getByRole('button', { name: /validate & lock spec/i }));
+    await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
 });
