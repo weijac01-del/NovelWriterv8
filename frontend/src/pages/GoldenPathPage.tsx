@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { createRun, getRunDetail } from '../api/client';
 import { useAppStore } from '../store/appStore';
@@ -42,10 +42,11 @@ export function GoldenPathPage() {
 
   // Transition to results when run completes or fails
   const runStatus = (runDetailQuery.data?.checkpoint['status'] as string) ?? 'unknown';
-  if (step === 'progress' && (runStatus === 'completed' || runStatus === 'failed')) {
-    // Use setTimeout to avoid setState during render
-    setTimeout(() => setStep('results'), 0);
-  }
+  useEffect(() => {
+    if (step === 'progress' && (runStatus === 'completed' || runStatus === 'failed')) {
+      setStep('results');
+    }
+  }, [step, runStatus]);
 
   const handleLaunch = useCallback(
     (input: LaunchInput) => {

@@ -36,8 +36,11 @@ function resolveStageStatuses(
   for (const node of runDetail.graph.nodes) {
     const normalizedLabel = node.label.toLowerCase().replace(/[\s_-]+/g, '_');
     nodeMap.set(normalizedLabel, node.status);
-    // Also store by id
-    nodeMap.set(node.id.toLowerCase().replace(/[\s_-]+/g, '_'), node.status);
+    // Also store by id if different from label
+    const normalizedId = node.id.toLowerCase().replace(/[\s_-]+/g, '_');
+    if (!nodeMap.has(normalizedId)) {
+      nodeMap.set(normalizedId, node.status);
+    }
   }
 
   // Try timeline steps too
