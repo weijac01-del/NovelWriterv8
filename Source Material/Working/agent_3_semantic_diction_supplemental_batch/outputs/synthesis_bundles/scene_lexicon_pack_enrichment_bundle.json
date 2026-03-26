@@ -1,0 +1,31 @@
+{
+  "allowed_downstream_use": "abstraction_only",
+  "bundle_id": "scene_lexicon_pack_enrichment_bundle",
+  "bundle_version": "v1.0",
+  "requires_human_review": true,
+  "risk_flags": [
+    "Derived from IP-bearing scene corpora; keep only scene-function abstractions."
+  ],
+  "scene_families": [
+    {
+      "scene_family": "dialogue_exchange",
+      "support_count": 88
+    },
+    {
+      "scene_family": "investigation_or_explanation",
+      "support_count": 33
+    },
+    {
+      "scene_family": "revelation_exchange",
+      "support_count": 26
+    },
+    {
+      "scene_family": "interpersonal_confrontation",
+      "support_count": 25
+    },
+    {
+      "scene_family": "consultation_scene",
+      "support_count": 16
+    }
+  ]
+}

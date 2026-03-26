@@ -1,0 +1,32 @@
+{
+  "allowed_downstream_use": "abstraction_only",
+  "bundle_id": "phrase_pattern_pack_precursor_bundle",
+  "bundle_version": "v1.0",
+  "originality_rules": [
+    "Store abstract shapes, not memorable phrasing.",
+    "Forbid quote-bank or signature-phrase extraction."
+  ],
+  "pattern_families": [
+    {
+      "pattern_family": "question_answer_pressure",
+      "support_count": 12067
+    },
+    {
+      "pattern_family": "statement_exchange",
+      "support_count": 219
+    },
+    {
+      "pattern_family": "instruction_guidance",
+      "support_count": 197
+    },
+    {
+      "pattern_family": "reassurance_or_compliance",
+      "support_count": 158
+    },
+    {
+      "pattern_family": "disclosure_or_update",
+      "support_count": 58
+    }
+  ],
+  "requires_human_review": false
+}

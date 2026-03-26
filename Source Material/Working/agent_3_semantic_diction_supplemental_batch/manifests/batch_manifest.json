@@ -1,0 +1,1810 @@
+{
+  "batch_id": "agent_3_semantic_diction_supplemental_batch",
+  "batch_root": ".",
+  "outputs_created": {
+    "evidence_candidates": {
+      "diction_pack_enrichment_candidate": {
+        "path": "outputs/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz",
+        "record_count": 5
+      },
+      "lexicon_band_candidate": {
+        "path": "outputs/evidence_candidates/lexicon_band_candidate.jsonl.gz",
+        "record_count": 40
+      },
+      "narrative_graph_candidate": {
+        "path": "outputs/evidence_candidates/narrative_graph_candidate.jsonl.gz",
+        "record_count": 12
+      },
+      "persona_system_candidate": {
+        "path": "outputs/evidence_candidates/persona_system_candidate.jsonl.gz",
+        "record_count": 7
+      },
+      "phrase_pattern_candidate": {
+        "path": "outputs/evidence_candidates/phrase_pattern_candidate.jsonl.gz",
+        "record_count": 5
+      },
+      "qa_check_candidate": {
+        "path": "outputs/evidence_candidates/qa_check_candidate.jsonl.gz",
+        "record_count": 4
+      },
+      "scene_database_candidate": {
+        "path": "outputs/evidence_candidates/scene_database_candidate.jsonl.gz",
+        "record_count": 6
+      },
+      "semantic_relation_candidate": {
+        "path": "outputs/evidence_candidates/semantic_relation_candidate.jsonl.gz",
+        "record_count": 37
+      },
+      "support_term_candidate": {
+        "path": "outputs/evidence_candidates/support_term_candidate.jsonl.gz",
+        "record_count": 11
+      },
+      "taboo_or_confusable_term_candidate": {
+        "path": "outputs/evidence_candidates/taboo_or_confusable_term_candidate.jsonl.gz",
+        "record_count": 27
+      },
+      "term_cluster_candidate": {
+        "path": "outputs/evidence_candidates/term_cluster_candidate.jsonl.gz",
+        "record_count": 40
+      },
+      "voice_pattern_candidate": {
+        "path": "outputs/evidence_candidates/voice_pattern_candidate.jsonl.gz",
+        "record_count": 7
+      }
+    },
+    "raw_normalized": {
+      "raw_domain_term_record": {
+        "path": "outputs/raw_normalized/raw_domain_term_record.jsonl.gz",
+        "record_count": 135969
+      },
+      "raw_example_record": {
+        "path": "outputs/raw_normalized/raw_example_record.jsonl.gz",
+        "record_count": 49596
+      },
+      "raw_graph_record": {
+        "path": "outputs/raw_normalized/raw_graph_record.jsonl.gz",
+        "record_count": 12660
+      },
+      "raw_lemma_record": {
+        "path": "outputs/raw_normalized/raw_lemma_record.jsonl.gz",
+        "record_count": 321098
+      },
+      "raw_metadata_record": {
+        "path": "outputs/raw_normalized/raw_metadata_record.jsonl.gz",
+        "record_count": 76
+      },
+      "raw_persona_record": {
+        "path": "outputs/raw_normalized/raw_persona_record.jsonl.gz",
+        "record_count": 15939
+      },
+      "raw_phrase_pattern_record": {
+        "path": "outputs/raw_normalized/raw_phrase_pattern_record.jsonl.gz",
+        "record_count": 12699
+      },
+      "raw_scene_database_record": {
+        "path": "outputs/raw_normalized/raw_scene_database_record.jsonl.gz",
+        "record_count": 200
+      },
+      "raw_semantic_relation_record": {
+        "path": "outputs/raw_normalized/raw_semantic_relation_record.jsonl.gz",
+        "record_count": 88075
+      },
+      "raw_synset_record": {
+        "path": "outputs/raw_normalized/raw_synset_record.jsonl.gz",
+        "record_count": 107519
+      },
+      "raw_voice_pattern_record": {
+        "path": "outputs/raw_normalized/raw_voice_pattern_record.jsonl.gz",
+        "record_count": 15939
+      }
+    },
+    "synthesis_bundles": {
+      "diction_pack_enrichment_bundle.json": "outputs/synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "narrative_graph_precursor_bundle.json": "outputs/synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "omnibus_scene_database_precursor_bundle.json": "outputs/synthesis_bundles/omnibus_scene_database_precursor_bundle.json",
+      "persona_system_precursor_bundle.json": "outputs/synthesis_bundles/persona_system_precursor_bundle.json",
+      "phrase_pattern_pack_precursor_bundle.json": "outputs/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json",
+      "scene_lexicon_pack_enrichment_bundle.json": "outputs/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+      "voice_pack_precursor_bundle.json": "outputs/synthesis_bundles/voice_pack_precursor_bundle.json"
+    }
+  },
+  "rerun_command": "python /home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/normalize_batch.py",
+  "safe_use_posture": {
+    "diction_support": "direct_structured_ingestion",
+    "narrative_graph": "direct_structured_ingestion",
+    "persona_system": "abstraction_only",
+    "phrase_pattern_support": "abstraction_only",
+    "scene_database": "abstraction_only",
+    "semantic_backbone": "direct_structured_ingestion",
+    "voice_support": "abstraction_only"
+  },
+  "sources_handled": [
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 4773741,
+      "generated_record_counts": {
+        "raw_example_record": 17964,
+        "raw_lemma_record": 25353,
+        "raw_synset_record": 14496
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/adj.all.json",
+      "source_id": "AGENT3::ADJ_ALL",
+      "source_mode": "semantic_backbone",
+      "source_name": "adj.all.json",
+      "source_sha1": "d49249c9cb22142d27cc348ebe601426f7a50518",
+      "source_split": "adj.all",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/adj.all.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 855635,
+      "generated_record_counts": {
+        "raw_example_record": 2164,
+        "raw_lemma_record": 4750,
+        "raw_synset_record": 3663
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/adj.pert.json",
+      "source_id": "AGENT3::ADJ_PERT",
+      "source_mode": "semantic_backbone",
+      "source_name": "adj.pert.json",
+      "source_sha1": "cd45028b0f311ee1aa8318b1a3706da9a9b726cb",
+      "source_split": "adj.pert",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/adj.pert.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 14465,
+      "generated_record_counts": {
+        "raw_example_record": 49,
+        "raw_lemma_record": 76,
+        "raw_synset_record": 60
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/adj.ppl.json",
+      "source_id": "AGENT3::ADJ_PPL",
+      "source_mode": "semantic_backbone",
+      "source_name": "adj.ppl.json",
+      "source_sha1": "e90583b54e559b0068e954d10f33b459a03baa77",
+      "source_split": "adj.ppl",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/adj.ppl.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 955610,
+      "generated_record_counts": {
+        "raw_example_record": 4171,
+        "raw_lemma_record": 5601,
+        "raw_synset_record": 3615
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/adv.all.json",
+      "source_id": "AGENT3::ADV_ALL",
+      "source_mode": "semantic_backbone",
+      "source_name": "adv.all.json",
+      "source_sha1": "4352b5d82f58217cfbe549be2d17474eed88368f",
+      "source_split": "adv.all",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/adv.all.json"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "file_size_bytes": 11218135,
+      "generated_record_counts": {
+        "raw_persona_record": 15939,
+        "raw_voice_pattern_record": 15939
+      },
+      "license_status": "unknown",
+      "provenance_posture": "third_party_ip_requires_abstraction_only_gating",
+      "source_config": {
+        "family": "persona_system"
+      },
+      "source_file_path": "raw_inputs/character_codex.json",
+      "source_id": "AGENT3::CHARACTER_CODEX",
+      "source_mode": "persona_system",
+      "source_name": "character_codex.json",
+      "source_sha1": "503734032059c4ada90a936bc6519462bf6f172e",
+      "source_split": "character_codex",
+      "source_surface": "persona_system",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/character_codex.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 56930,
+      "generated_record_counts": {
+        "raw_domain_term_record": 352,
+        "raw_lemma_record": 352
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-0.json",
+      "source_id": "AGENT3::ENTRIES_0",
+      "source_mode": "diction_support",
+      "source_name": "entries-0.json",
+      "source_sha1": "9ca207d302aa4e9abbe43d504c7de5fdc7bf13a6",
+      "source_split": "entries-0",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-0.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2727267,
+      "generated_record_counts": {
+        "raw_domain_term_record": 9363,
+        "raw_lemma_record": 9363
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-a.json",
+      "source_id": "AGENT3::ENTRIES_A",
+      "source_mode": "diction_support",
+      "source_name": "entries-a.json",
+      "source_sha1": "59a08b2ff689e5e28d59c64b615810cf057e855a",
+      "source_split": "entries-a",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-a.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2294615,
+      "generated_record_counts": {
+        "raw_domain_term_record": 8376,
+        "raw_lemma_record": 8376
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-b.json",
+      "source_id": "AGENT3::ENTRIES_B",
+      "source_mode": "diction_support",
+      "source_name": "entries-b.json",
+      "source_sha1": "7b3c801ece5b257dc2554ee783d9cabe433cd66f",
+      "source_split": "entries-b",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-b.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 4094117,
+      "generated_record_counts": {
+        "raw_domain_term_record": 13625,
+        "raw_lemma_record": 13625
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-c.json",
+      "source_id": "AGENT3::ENTRIES_C",
+      "source_mode": "diction_support",
+      "source_name": "entries-c.json",
+      "source_sha1": "0854eb3068d975904bd5a91ee157d9c166196416",
+      "source_split": "entries-c",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-c.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2315940,
+      "generated_record_counts": {
+        "raw_domain_term_record": 6821,
+        "raw_lemma_record": 6821
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-d.json",
+      "source_id": "AGENT3::ENTRIES_D",
+      "source_mode": "diction_support",
+      "source_name": "entries-d.json",
+      "source_sha1": "3b00409f1f4cb50f3f08518441e503b70ff93ac7",
+      "source_split": "entries-d",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-d.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1516248,
+      "generated_record_counts": {
+        "raw_domain_term_record": 4918,
+        "raw_lemma_record": 4918
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-e.json",
+      "source_id": "AGENT3::ENTRIES_E",
+      "source_mode": "diction_support",
+      "source_name": "entries-e.json",
+      "source_sha1": "46123b50a953f18d5c017869e04bb58d8cc39662",
+      "source_split": "entries-e",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-e.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1745498,
+      "generated_record_counts": {
+        "raw_domain_term_record": 5786,
+        "raw_lemma_record": 5786
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-f.json",
+      "source_id": "AGENT3::ENTRIES_F",
+      "source_mode": "diction_support",
+      "source_name": "entries-f.json",
+      "source_sha1": "b18965d77597016383246abba785f6333ffbd82a",
+      "source_split": "entries-f",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-f.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1299441,
+      "generated_record_counts": {
+        "raw_domain_term_record": 4673,
+        "raw_lemma_record": 4673
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-g.json",
+      "source_id": "AGENT3::ENTRIES_G",
+      "source_mode": "diction_support",
+      "source_name": "entries-g.json",
+      "source_sha1": "ce466c19838c7abc9a3c9312f12f4072633eafe6",
+      "source_split": "entries-g",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-g.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1454547,
+      "generated_record_counts": {
+        "raw_domain_term_record": 5378,
+        "raw_lemma_record": 5378
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-h.json",
+      "source_id": "AGENT3::ENTRIES_H",
+      "source_mode": "diction_support",
+      "source_name": "entries-h.json",
+      "source_sha1": "aaae539a744d90afa1b9d711f14f07be51b2b489",
+      "source_split": "entries-h",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-h.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1481680,
+      "generated_record_counts": {
+        "raw_domain_term_record": 4489,
+        "raw_lemma_record": 4489
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-i.json",
+      "source_id": "AGENT3::ENTRIES_I",
+      "source_mode": "diction_support",
+      "source_name": "entries-i.json",
+      "source_sha1": "9d79bc94c29c0982ea62e0105cd6e1d20651c530",
+      "source_split": "entries-i",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-i.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 331034,
+      "generated_record_counts": {
+        "raw_domain_term_record": 1170,
+        "raw_lemma_record": 1170
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-j.json",
+      "source_id": "AGENT3::ENTRIES_J",
+      "source_mode": "diction_support",
+      "source_name": "entries-j.json",
+      "source_sha1": "a9587e211c7b6ae5526d4d4695cf2fa082538d9a",
+      "source_split": "entries-j",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-j.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 325774,
+      "generated_record_counts": {
+        "raw_domain_term_record": 1324,
+        "raw_lemma_record": 1324
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-k.json",
+      "source_id": "AGENT3::ENTRIES_K",
+      "source_mode": "diction_support",
+      "source_name": "entries-k.json",
+      "source_sha1": "84c44704f784a30ae37534c8433c46953005176d",
+      "source_split": "entries-k",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-k.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1373188,
+      "generated_record_counts": {
+        "raw_domain_term_record": 5092,
+        "raw_lemma_record": 5092
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-l.json",
+      "source_id": "AGENT3::ENTRIES_L",
+      "source_mode": "diction_support",
+      "source_name": "entries-l.json",
+      "source_sha1": "45341ced4cad12f1490d83d2bf44312505ebad8c",
+      "source_split": "entries-l",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-l.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2065744,
+      "generated_record_counts": {
+        "raw_domain_term_record": 7531,
+        "raw_lemma_record": 7531
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-m.json",
+      "source_id": "AGENT3::ENTRIES_M",
+      "source_mode": "diction_support",
+      "source_name": "entries-m.json",
+      "source_sha1": "9409c577d92f93f67fc05b133044235a8f99439e",
+      "source_split": "entries-m",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-m.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 852323,
+      "generated_record_counts": {
+        "raw_domain_term_record": 3309,
+        "raw_lemma_record": 3309
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-n.json",
+      "source_id": "AGENT3::ENTRIES_N",
+      "source_mode": "diction_support",
+      "source_name": "entries-n.json",
+      "source_sha1": "5d51991ee8144bed7bd121a6e758d5f3443b920e",
+      "source_split": "entries-n",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-n.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 953874,
+      "generated_record_counts": {
+        "raw_domain_term_record": 3266,
+        "raw_lemma_record": 3266
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-o.json",
+      "source_id": "AGENT3::ENTRIES_O",
+      "source_mode": "diction_support",
+      "source_name": "entries-o.json",
+      "source_sha1": "ec6df22e5179920d502dec84e1f67a1274667cce",
+      "source_split": "entries-o",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-o.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 3247589,
+      "generated_record_counts": {
+        "raw_domain_term_record": 11067,
+        "raw_lemma_record": 11067
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-p.json",
+      "source_id": "AGENT3::ENTRIES_P",
+      "source_mode": "diction_support",
+      "source_name": "entries-p.json",
+      "source_sha1": "a50db8f7b84ad7978610326edc470c30cfb389db",
+      "source_split": "entries-p",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-p.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 180729,
+      "generated_record_counts": {
+        "raw_domain_term_record": 601,
+        "raw_lemma_record": 601
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-q.json",
+      "source_id": "AGENT3::ENTRIES_Q",
+      "source_mode": "diction_support",
+      "source_name": "entries-q.json",
+      "source_sha1": "1959e96475a2e577f4220f9ea07ded56da915a1f",
+      "source_split": "entries-q",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-q.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1976136,
+      "generated_record_counts": {
+        "raw_domain_term_record": 5950,
+        "raw_lemma_record": 5950
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-r.json",
+      "source_id": "AGENT3::ENTRIES_R",
+      "source_mode": "diction_support",
+      "source_name": "entries-r.json",
+      "source_sha1": "34293c57ee5a146ecea9264e880cc054fa846d55",
+      "source_split": "entries-r",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-r.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 4714509,
+      "generated_record_counts": {
+        "raw_domain_term_record": 15582,
+        "raw_lemma_record": 15582
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-s.json",
+      "source_id": "AGENT3::ENTRIES_S",
+      "source_mode": "diction_support",
+      "source_name": "entries-s.json",
+      "source_sha1": "7b8c9f099e599103827573fc3ce8961c710b83bf",
+      "source_split": "entries-s",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-s.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2052533,
+      "generated_record_counts": {
+        "raw_domain_term_record": 7104,
+        "raw_lemma_record": 7104
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-t.json",
+      "source_id": "AGENT3::ENTRIES_T",
+      "source_mode": "diction_support",
+      "source_name": "entries-t.json",
+      "source_sha1": "ad183d7d1bb96b038d79113958f5f8522b169608",
+      "source_split": "entries-t",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-t.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 920636,
+      "generated_record_counts": {
+        "raw_domain_term_record": 3286,
+        "raw_lemma_record": 3286
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-u.json",
+      "source_id": "AGENT3::ENTRIES_U",
+      "source_mode": "diction_support",
+      "source_name": "entries-u.json",
+      "source_sha1": "4e291c1bb50602ac55793f7949e5c33982161320",
+      "source_split": "entries-u",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-u.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 633130,
+      "generated_record_counts": {
+        "raw_domain_term_record": 2203,
+        "raw_lemma_record": 2203
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-v.json",
+      "source_id": "AGENT3::ENTRIES_V",
+      "source_mode": "diction_support",
+      "source_name": "entries-v.json",
+      "source_sha1": "171b047ec01ccd4271415b888dca3d6c6dcff08b",
+      "source_split": "entries-v",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-v.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1013971,
+      "generated_record_counts": {
+        "raw_domain_term_record": 3663,
+        "raw_lemma_record": 3663
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-w.json",
+      "source_id": "AGENT3::ENTRIES_W",
+      "source_mode": "diction_support",
+      "source_name": "entries-w.json",
+      "source_sha1": "d5176d1864c6d0bd077593c3b625d991449d841f",
+      "source_split": "entries-w",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-w.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 35899,
+      "generated_record_counts": {
+        "raw_domain_term_record": 191,
+        "raw_lemma_record": 191
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-x.json",
+      "source_id": "AGENT3::ENTRIES_X",
+      "source_mode": "diction_support",
+      "source_name": "entries-x.json",
+      "source_sha1": "6c2e0735f1824b4bbed45079a69548d565fd9c2e",
+      "source_split": "entries-x",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-x.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 118738,
+      "generated_record_counts": {
+        "raw_domain_term_record": 495,
+        "raw_lemma_record": 495
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-y.json",
+      "source_id": "AGENT3::ENTRIES_Y",
+      "source_mode": "diction_support",
+      "source_name": "entries-y.json",
+      "source_sha1": "31281e7c3a9c8675b757efb33fa8245c99467c48",
+      "source_split": "entries-y",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-y.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 84849,
+      "generated_record_counts": {
+        "raw_domain_term_record": 354,
+        "raw_lemma_record": 354
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "diction_support"
+      },
+      "source_file_path": "raw_inputs/entries-z.json",
+      "source_id": "AGENT3::ENTRIES_Z",
+      "source_mode": "diction_support",
+      "source_name": "entries-z.json",
+      "source_sha1": "979d8be699965f6911462e3cbc7c9dba02f7bd0a",
+      "source_split": "entries-z",
+      "source_surface": "diction_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/entries-z.json"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "file_size_bytes": 1803,
+      "generated_record_counts": {
+        "raw_phrase_pattern_record": 39
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "phrase_pattern_support"
+      },
+      "source_file_path": "raw_inputs/frames.json",
+      "source_id": "AGENT3::FRAMES",
+      "source_mode": "phrase_pattern_support",
+      "source_name": "frames.json",
+      "source_sha1": "fd7b8d3cb3033b15c6e5d2b179a4ca2a6a7c631c",
+      "source_split": "frames",
+      "source_surface": "phrase_pattern_support",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/frames.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 16255,
+      "generated_record_counts": {
+        "raw_example_record": 28,
+        "raw_lemma_record": 85,
+        "raw_semantic_relation_record": 52,
+        "raw_synset_record": 51
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.Tops.json",
+      "source_id": "AGENT3::NOUN_TOPS",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.Tops.json",
+      "source_sha1": "6158c4dcf3709a2b2383519f3c8e5d7c42c9b9cc",
+      "source_split": "noun.Tops",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.Tops.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1971406,
+      "generated_record_counts": {
+        "raw_example_record": 2055,
+        "raw_lemma_record": 10889,
+        "raw_semantic_relation_record": 6658,
+        "raw_synset_record": 6566
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.act.json",
+      "source_id": "AGENT3::NOUN_ACT",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.act.json",
+      "source_sha1": "ab84023abd9793aa599fa52ac2e06cee87620698",
+      "source_split": "noun.act",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.act.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1392156,
+      "generated_record_counts": {
+        "raw_example_record": 56,
+        "raw_lemma_record": 9071,
+        "raw_semantic_relation_record": 4700,
+        "raw_synset_record": 4654
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.animal.json",
+      "source_id": "AGENT3::NOUN_ANIMAL",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.animal.json",
+      "source_sha1": "666fd864101f6c5172e800120a6faa2705a5fc89",
+      "source_split": "noun.animal",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.animal.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 3503064,
+      "generated_record_counts": {
+        "raw_example_record": 1176,
+        "raw_lemma_record": 19372,
+        "raw_semantic_relation_record": 12351,
+        "raw_synset_record": 11985
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.artifact.json",
+      "source_id": "AGENT3::NOUN_ARTIFACT",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.artifact.json",
+      "source_sha1": "cdfad9b3691f7b9525ce118c7e498627c2b18004",
+      "source_split": "noun.artifact",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.artifact.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1027528,
+      "generated_record_counts": {
+        "raw_example_record": 1429,
+        "raw_lemma_record": 6019,
+        "raw_semantic_relation_record": 3384,
+        "raw_synset_record": 3329
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.attribute.json",
+      "source_id": "AGENT3::NOUN_ATTRIBUTE",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.attribute.json",
+      "source_sha1": "37ec182b2d5f2eccba0b243ecf9e633d37439dd9",
+      "source_split": "noun.attribute",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.attribute.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 638425,
+      "generated_record_counts": {
+        "raw_example_record": 162,
+        "raw_lemma_record": 3697,
+        "raw_semantic_relation_record": 2078,
+        "raw_synset_record": 2036
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.body.json",
+      "source_id": "AGENT3::NOUN_BODY",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.body.json",
+      "source_sha1": "5af665c40f24987107f1c75d189786d93bea37b1",
+      "source_split": "noun.body",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.body.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1029526,
+      "generated_record_counts": {
+        "raw_example_record": 1164,
+        "raw_lemma_record": 5105,
+        "raw_semantic_relation_record": 3196,
+        "raw_synset_record": 3148
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.cognition.json",
+      "source_id": "AGENT3::NOUN_COGNITION",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.cognition.json",
+      "source_sha1": "f5f93ad4e60f8c1e6949c756482a7fc8a41287c8",
+      "source_split": "noun.cognition",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.cognition.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1773073,
+      "generated_record_counts": {
+        "raw_example_record": 1466,
+        "raw_lemma_record": 9995,
+        "raw_semantic_relation_record": 5796,
+        "raw_synset_record": 5714
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.communication.json",
+      "source_id": "AGENT3::NOUN_COMMUNICATION",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.communication.json",
+      "source_sha1": "b19c8ad2f84b47a5ea735b773255804160b33e57",
+      "source_split": "noun.communication",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.communication.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 320639,
+      "generated_record_counts": {
+        "raw_example_record": 483,
+        "raw_lemma_record": 1842,
+        "raw_semantic_relation_record": 1091,
+        "raw_synset_record": 1078
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.event.json",
+      "source_id": "AGENT3::NOUN_EVENT",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.event.json",
+      "source_sha1": "00149eecc7f5f29844282ee22b14d5e167e8d9f4",
+      "source_split": "noun.event",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.event.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 121892,
+      "generated_record_counts": {
+        "raw_example_record": 171,
+        "raw_lemma_record": 821,
+        "raw_semantic_relation_record": 443,
+        "raw_synset_record": 432
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.feeling.json",
+      "source_id": "AGENT3::NOUN_FEELING",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.feeling.json",
+      "source_sha1": "4405072f076dc89dec208a848f394b8d24d28252",
+      "source_split": "noun.feeling",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.feeling.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 714792,
+      "generated_record_counts": {
+        "raw_example_record": 133,
+        "raw_lemma_record": 3866,
+        "raw_semantic_relation_record": 2730,
+        "raw_synset_record": 2670
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.food.json",
+      "source_id": "AGENT3::NOUN_FOOD",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.food.json",
+      "source_sha1": "cc3dcaa01e5fcffc1b9a9713da5c3032368a9d44",
+      "source_split": "noun.food",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.food.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 825659,
+      "generated_record_counts": {
+        "raw_example_record": 617,
+        "raw_lemma_record": 4117,
+        "raw_semantic_relation_record": 2618,
+        "raw_synset_record": 2579
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.group.json",
+      "source_id": "AGENT3::NOUN_GROUP",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.group.json",
+      "source_sha1": "c61b51f519e421c90c83c0bba254324efd9955b4",
+      "source_split": "noun.group",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.group.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 259452,
+      "generated_record_counts": {
+        "raw_example_record": 302,
+        "raw_lemma_record": 1394,
+        "raw_semantic_relation_record": 883,
+        "raw_synset_record": 875
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.location.json",
+      "source_id": "AGENT3::NOUN_LOCATION",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.location.json",
+      "source_sha1": "68c64adfd709d5286f4bfd28bd624a5340e0ff61",
+      "source_split": "noun.location",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.location.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 12230,
+      "generated_record_counts": {
+        "raw_example_record": 14,
+        "raw_lemma_record": 79,
+        "raw_semantic_relation_record": 41,
+        "raw_synset_record": 41
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.motive.json",
+      "source_id": "AGENT3::NOUN_MOTIVE",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.motive.json",
+      "source_sha1": "72f5e29e8d5b6e709263f65fc91cff97671b44f0",
+      "source_split": "noun.motive",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.motive.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 233534,
+      "generated_record_counts": {
+        "raw_example_record": 214,
+        "raw_lemma_record": 1194,
+        "raw_semantic_relation_record": 819,
+        "raw_synset_record": 809
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.object.json",
+      "source_id": "AGENT3::NOUN_OBJECT",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.object.json",
+      "source_sha1": "d3df67ff73af419a5954929da36e59aad68ba6a8",
+      "source_split": "noun.object",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.object.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 2151749,
+      "generated_record_counts": {
+        "raw_example_record": 773,
+        "raw_lemma_record": 12484,
+        "raw_semantic_relation_record": 8833,
+        "raw_synset_record": 7848
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.person.json",
+      "source_id": "AGENT3::NOUN_PERSON",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.person.json",
+      "source_sha1": "0414ecb817887d3dd182d5bb745a7eeae062248b",
+      "source_split": "noun.person",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.person.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 203090,
+      "generated_record_counts": {
+        "raw_example_record": 130,
+        "raw_lemma_record": 1034,
+        "raw_semantic_relation_record": 663,
+        "raw_synset_record": 653
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.phenomenon.json",
+      "source_id": "AGENT3::NOUN_PHENOMENON",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.phenomenon.json",
+      "source_sha1": "5acc2ce8f58d79be599392636058e41506c0930f",
+      "source_split": "noun.phenomenon",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.phenomenon.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1933213,
+      "generated_record_counts": {
+        "raw_example_record": 26,
+        "raw_lemma_record": 13773,
+        "raw_semantic_relation_record": 5599,
+        "raw_synset_record": 5588
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.plant.json",
+      "source_id": "AGENT3::NOUN_PLANT",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.plant.json",
+      "source_sha1": "e3c639aecc1646ed9d1dc4fd4d054bb63edc8e2e",
+      "source_split": "noun.plant",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.plant.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 336809,
+      "generated_record_counts": {
+        "raw_example_record": 223,
+        "raw_lemma_record": 1700,
+        "raw_semantic_relation_record": 1135,
+        "raw_synset_record": 1118
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.possession.json",
+      "source_id": "AGENT3::NOUN_POSSESSION",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.possession.json",
+      "source_sha1": "2d8144d54ed6cac2271f7610ee52774be03c72ba",
+      "source_split": "noun.possession",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.possession.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 252872,
+      "generated_record_counts": {
+        "raw_example_record": 163,
+        "raw_lemma_record": 1248,
+        "raw_semantic_relation_record": 810,
+        "raw_synset_record": 799
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.process.json",
+      "source_id": "AGENT3::NOUN_PROCESS",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.process.json",
+      "source_sha1": "5e0bf9db11c06814aa565b2074c0211ac4ef7893",
+      "source_split": "noun.process",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.process.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 393082,
+      "generated_record_counts": {
+        "raw_example_record": 241,
+        "raw_lemma_record": 2342,
+        "raw_semantic_relation_record": 1369,
+        "raw_synset_record": 1340
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.quantity.json",
+      "source_id": "AGENT3::NOUN_QUANTITY",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.quantity.json",
+      "source_sha1": "2d676013f251a6f96350763586f735e993523743",
+      "source_split": "noun.quantity",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.quantity.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 143327,
+      "generated_record_counts": {
+        "raw_example_record": 134,
+        "raw_lemma_record": 747,
+        "raw_semantic_relation_record": 458,
+        "raw_synset_record": 455
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.relation.json",
+      "source_id": "AGENT3::NOUN_RELATION",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.relation.json",
+      "source_sha1": "f708fc3725cc0a3e4c3627d021d1d941df347b1d",
+      "source_split": "noun.relation",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.relation.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 109021,
+      "generated_record_counts": {
+        "raw_example_record": 107,
+        "raw_lemma_record": 594,
+        "raw_semantic_relation_record": 374,
+        "raw_synset_record": 367
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.shape.json",
+      "source_id": "AGENT3::NOUN_SHAPE",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.shape.json",
+      "source_sha1": "1d6ff756844199f5af2a3f5c5a92ea0601fb7651",
+      "source_split": "noun.shape",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.shape.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 1099211,
+      "generated_record_counts": {
+        "raw_example_record": 905,
+        "raw_lemma_record": 5989,
+        "raw_semantic_relation_record": 3716,
+        "raw_synset_record": 3593
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.state.json",
+      "source_id": "AGENT3::NOUN_STATE",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.state.json",
+      "source_sha1": "dc59d7108a7e8459cc06aa1b7b1c119cb8a8823e",
+      "source_split": "noun.state",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.state.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 953901,
+      "generated_record_counts": {
+        "raw_example_record": 219,
+        "raw_lemma_record": 5007,
+        "raw_semantic_relation_record": 3413,
+        "raw_synset_record": 3142
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.substance.json",
+      "source_id": "AGENT3::NOUN_SUBSTANCE",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.substance.json",
+      "source_sha1": "178000f7cce83c40a32aa6a234edb4a371aa2882",
+      "source_split": "noun.substance",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.substance.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 305442,
+      "generated_record_counts": {
+        "raw_example_record": 318,
+        "raw_lemma_record": 1738,
+        "raw_semantic_relation_record": 1014,
+        "raw_synset_record": 994
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/noun.time.json",
+      "source_id": "AGENT3::NOUN_TIME",
+      "source_mode": "semantic_backbone",
+      "source_name": "noun.time.json",
+      "source_sha1": "d3503d64d142bb5aac6569cde471880c5cc73f7d",
+      "source_split": "noun.time",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/noun.time.json"
+    },
+    {
+      "allowed_downstream_use": "abstraction_only",
+      "file_size_bytes": 2567567,
+      "generated_record_counts": {
+        "raw_graph_record": 200,
+        "raw_phrase_pattern_record": 200,
+        "raw_scene_database_record": 200
+      },
+      "license_status": "unknown",
+      "provenance_posture": "third_party_ip_requires_abstraction_only_gating",
+      "source_config": {
+        "family": "scene_database"
+      },
+      "source_file_path": "raw_inputs/test_set.json",
+      "source_id": "AGENT3::TEST_SET",
+      "source_mode": "scene_database",
+      "source_name": "test_set.json",
+      "source_sha1": "036aaba2ac0f7925af21725b85a711190ae01ec0",
+      "source_split": "test_set",
+      "source_surface": "scene_database",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/test_set.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 11321474,
+      "generated_record_counts": {
+        "raw_graph_record": 12460,
+        "raw_phrase_pattern_record": 12460
+      },
+      "license_status": "unknown",
+      "provenance_posture": "third_party_ip_requires_abstraction_only_gating",
+      "source_config": {
+        "family": "narrative_graph"
+      },
+      "source_file_path": "raw_inputs/train 2.csv",
+      "source_id": "AGENT3::TRAIN_2",
+      "source_mode": "narrative_graph",
+      "source_name": "train 2.csv",
+      "source_sha1": "ca32425a6a8d8e3fd94e618a180b898de0069f4b",
+      "source_split": "train 2",
+      "source_surface": "narrative_graph",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/train 2.csv"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 165966,
+      "generated_record_counts": {
+        "raw_example_record": 447,
+        "raw_lemma_record": 1139,
+        "raw_semantic_relation_record": 551,
+        "raw_synset_record": 550
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.body.json",
+      "source_id": "AGENT3::VERB_BODY",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.body.json",
+      "source_sha1": "55517a88ce9d078598d5eeda734e6b882ed98839",
+      "source_split": "verb.body",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.body.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 733864,
+      "generated_record_counts": {
+        "raw_example_record": 2316,
+        "raw_lemma_record": 4175,
+        "raw_semantic_relation_record": 2393,
+        "raw_synset_record": 2389
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.change.json",
+      "source_id": "AGENT3::VERB_CHANGE",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.change.json",
+      "source_sha1": "11f49f6741d9151b9150bb25c79e78c91759ec1a",
+      "source_split": "verb.change",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.change.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 222470,
+      "generated_record_counts": {
+        "raw_example_record": 699,
+        "raw_lemma_record": 1406,
+        "raw_semantic_relation_record": 698,
+        "raw_synset_record": 697
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.cognition.json",
+      "source_id": "AGENT3::VERB_COGNITION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.cognition.json",
+      "source_sha1": "7ae546cc34118e81ca17fafabc457c495b6decab",
+      "source_split": "verb.cognition",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.cognition.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 480907,
+      "generated_record_counts": {
+        "raw_example_record": 1334,
+        "raw_lemma_record": 3127,
+        "raw_semantic_relation_record": 1567,
+        "raw_synset_record": 1564
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.communication.json",
+      "source_id": "AGENT3::VERB_COMMUNICATION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.communication.json",
+      "source_sha1": "31fa654b71e206cfc63671c6c74b22d12021c27c",
+      "source_split": "verb.communication",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.communication.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 134126,
+      "generated_record_counts": {
+        "raw_example_record": 314,
+        "raw_lemma_record": 732,
+        "raw_semantic_relation_record": 461,
+        "raw_synset_record": 460
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.competition.json",
+      "source_id": "AGENT3::VERB_COMPETITION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.competition.json",
+      "source_sha1": "a0385687aea0accfd40721f2bfebcda2ba4c0b7e",
+      "source_split": "verb.competition",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.competition.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 75768,
+      "generated_record_counts": {
+        "raw_example_record": 235,
+        "raw_lemma_record": 484,
+        "raw_semantic_relation_record": 246,
+        "raw_synset_record": 246
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.consumption.json",
+      "source_id": "AGENT3::VERB_CONSUMPTION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.consumption.json",
+      "source_sha1": "2a4ad61cf8326b4f0f4488e8281e6efae90f7190",
+      "source_split": "verb.consumption",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.consumption.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 640729,
+      "generated_record_counts": {
+        "raw_example_record": 1896,
+        "raw_lemma_record": 3687,
+        "raw_semantic_relation_record": 2209,
+        "raw_synset_record": 2202
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.contact.json",
+      "source_id": "AGENT3::VERB_CONTACT",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.contact.json",
+      "source_sha1": "8ecdb1a76ad2afd504bb6bbfc526bb4a2295b52b",
+      "source_split": "verb.contact",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.contact.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 216174,
+      "generated_record_counts": {
+        "raw_example_record": 590,
+        "raw_lemma_record": 1158,
+        "raw_semantic_relation_record": 703,
+        "raw_synset_record": 698
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.creation.json",
+      "source_id": "AGENT3::VERB_CREATION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.creation.json",
+      "source_sha1": "68048226c0dd3ca3b04d9cef2283e67b83d65ec2",
+      "source_split": "verb.creation",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.creation.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 107080,
+      "generated_record_counts": {
+        "raw_example_record": 310,
+        "raw_lemma_record": 758,
+        "raw_semantic_relation_record": 346,
+        "raw_synset_record": 345
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.emotion.json",
+      "source_id": "AGENT3::VERB_EMOTION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.emotion.json",
+      "source_sha1": "97b2612bfa78456d9820e3ded76689ce5d8ade25",
+      "source_split": "verb.emotion",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.emotion.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 423309,
+      "generated_record_counts": {
+        "raw_example_record": 1213,
+        "raw_lemma_record": 2483,
+        "raw_semantic_relation_record": 1412,
+        "raw_synset_record": 1409
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.motion.json",
+      "source_id": "AGENT3::VERB_MOTION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.motion.json",
+      "source_sha1": "0462ce22ccdc939d4a0e4de29a6a28153911cd36",
+      "source_split": "verb.motion",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.motion.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 142552,
+      "generated_record_counts": {
+        "raw_example_record": 447,
+        "raw_lemma_record": 821,
+        "raw_semantic_relation_record": 465,
+        "raw_synset_record": 464
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.perception.json",
+      "source_id": "AGENT3::VERB_PERCEPTION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.perception.json",
+      "source_sha1": "debaf3c5c20136134cb2a7f07a1db60d5b815ac9",
+      "source_split": "verb.perception",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.perception.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 257216,
+      "generated_record_counts": {
+        "raw_example_record": 723,
+        "raw_lemma_record": 1430,
+        "raw_semantic_relation_record": 849,
+        "raw_synset_record": 847
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.possession.json",
+      "source_id": "AGENT3::VERB_POSSESSION",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.possession.json",
+      "source_sha1": "0815e04ae264bf80272834f39e298ecde311b9ab",
+      "source_split": "verb.possession",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.possession.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 349074,
+      "generated_record_counts": {
+        "raw_example_record": 1068,
+        "raw_lemma_record": 2194,
+        "raw_semantic_relation_record": 1115,
+        "raw_synset_record": 1112
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.social.json",
+      "source_id": "AGENT3::VERB_SOCIAL",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.social.json",
+      "source_sha1": "3b78f8507416cd3ac3d9d2e57a47193b6d0c90f4",
+      "source_split": "verb.social",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.social.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 240816,
+      "generated_record_counts": {
+        "raw_example_record": 861,
+        "raw_lemma_record": 1408,
+        "raw_semantic_relation_record": 756,
+        "raw_synset_record": 758
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.stative.json",
+      "source_id": "AGENT3::VERB_STATIVE",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.stative.json",
+      "source_sha1": "1e3f1b68b28b81f3d778c129900c2671ff657a05",
+      "source_split": "verb.stative",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.stative.json"
+    },
+    {
+      "allowed_downstream_use": "direct_structured_ingestion",
+      "file_size_bytes": 25043,
+      "generated_record_counts": {
+        "raw_example_record": 86,
+        "raw_lemma_record": 145,
+        "raw_semantic_relation_record": 80,
+        "raw_synset_record": 80
+      },
+      "license_status": "licensed",
+      "provenance_posture": "structured_import_requires_attribution_check",
+      "source_config": {
+        "family": "semantic_backbone"
+      },
+      "source_file_path": "raw_inputs/verb.weather.json",
+      "source_id": "AGENT3::VERB_WEATHER",
+      "source_mode": "semantic_backbone",
+      "source_name": "verb.weather.json",
+      "source_sha1": "56e1515c322da2aedd02ccbb281b0c9f50b6b9b4",
+      "source_split": "verb.weather",
+      "source_surface": "semantic_backbone",
+      "source_url": "file:///home/runner/work/NovelWriterv2/NovelWriterv2/Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/verb.weather.json"
+    }
+  ],
+  "unresolved_issues": [
+    "Source licenses should be confirmed before promoting any semantic or diction outputs into shared pack registries.",
+    "Persona, scene, and voice precursors require human review because the upstream corpora are IP-bearing and abstraction-only.",
+    "This first pass focuses on structure, evidence, and precursor bundles; final shared-pack authoring still needs human curation."
+  ]
+}

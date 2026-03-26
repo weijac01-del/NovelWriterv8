@@ -1,0 +1,81 @@
+{
+  "allowed_downstream_use": "abstraction_only",
+  "bundle_id": "voice_pack_precursor_bundle",
+  "bundle_version": "v1.0",
+  "requires_human_review": true,
+  "risk_flags": [
+    "No direct dialogue reuse permitted; preserve only abstract traits and cadence signals."
+  ],
+  "voice_labels": [
+    {
+      "focus_terms": [
+        "known",
+        "character",
+        "protagonist",
+        "american",
+        "series",
+        "mythology",
+        "often",
+        "main"
+      ],
+      "support_count": 11706,
+      "voice_label": "grounded_operator"
+    },
+    {
+      "focus_terms": [
+        "known",
+        "mythology",
+        "often",
+        "mother",
+        "character",
+        "fierce",
+        "goddess",
+        "protagonist"
+      ],
+      "support_count": 1139,
+      "voice_label": "protective_guide"
+    },
+    {
+      "focus_terms": [
+        "leader",
+        "known",
+        "captain",
+        "character",
+        "series",
+        "protagonist",
+        "mythology",
+        "game"
+      ],
+      "support_count": 1048,
+      "voice_label": "duty_bound_authority"
+    },
+    {
+      "focus_terms": [
+        "known",
+        "cunning",
+        "character",
+        "game",
+        "series",
+        "mythology",
+        "often",
+        "powerful"
+      ],
+      "support_count": 830,
+      "voice_label": "cunning_operator"
+    },
+    {
+      "focus_terms": [
+        "known",
+        "character",
+        "mythology",
+        "series",
+        "protagonist",
+        "often",
+        "main",
+        "manga"
+      ],
+      "support_count": 670,
+      "voice_label": "gentle_confidant"
+    }
+  ]
+}
