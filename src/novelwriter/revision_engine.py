@@ -48,6 +48,32 @@ if TYPE_CHECKING:
     from novelwriter.models import ContinuityLedger
 
 # ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+MIN_CHAPTER_LENGTH = 50
+"""Minimum character count for a chapter to be considered substantive."""
+
+WORD_COUNT_THRESHOLD_RATIO = 0.3
+"""Draft must reach at least this ratio of the target word count."""
+
+TEMPORAL_KEYWORDS = [
+    "morning", "evening", "day", "night", "week",
+    "hour", "dawn", "dusk",
+]
+"""Keywords used to detect temporal anchors in chapter text."""
+
+TIME_MARKERS = [
+    "That morning", "By afternoon", "As evening fell",
+    "The following day", "Later that week",
+    "In the days that followed",
+    "When dawn broke", "By midday", "As night descended",
+    "The next morning", "Two days later",
+    "By the end of the week",
+]
+"""Temporal markers inserted during continuity revision."""
+
+# ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
@@ -194,7 +220,7 @@ class DevelopmentalReviser:
         """Expand chapters with insufficient content."""
         from novelwriter.golden_path import ChapterDraft
 
-        min_length = 50
+        min_length = MIN_CHAPTER_LENGTH
         changes: list[RevisionChange] = []
         new_chapters: list[ChapterDraft] = []
 
@@ -270,7 +296,7 @@ class DevelopmentalReviser:
         current = sum(ch.word_count for ch in chapters)
         changes: list[RevisionChange] = []
 
-        if current >= target * 0.3:
+        if current >= target * WORD_COUNT_THRESHOLD_RATIO:
             return chapters, changes
 
         protagonist = spec.characters[0] if spec.characters else None
@@ -489,23 +515,16 @@ class ContinuityReviser:
         changes: list[RevisionChange] = []
         chapters: list[ChapterDraft] = []
 
-        time_markers = [
-            "That morning", "By afternoon", "As evening fell",
-            "The following day", "Later that week", "In the days that followed",
-            "When dawn broke", "By midday", "As night descended",
-            "The next morning", "Two days later", "By the end of the week",
-        ]
-
         for i, ch in enumerate(draft.chapters):
             has_time = any(
-                marker.lower() in ch.draft_text.lower()
-                for marker in ["morning", "evening", "day", "night", "week", "hour", "dawn", "dusk"]
+                kw.lower() in ch.draft_text.lower()
+                for kw in TEMPORAL_KEYWORDS
             )
             if has_time:
                 chapters.append(ch)
                 continue
 
-            marker = time_markers[i % len(time_markers)]
+            marker = TIME_MARKERS[i % len(TIME_MARKERS)]
             insertion = (
                 f"\n\n{marker}, the situation had evolved "
                 f"in ways no one could have predicted."
