@@ -1,0 +1,19 @@
+prompt_id: input_normalization
+version: v1.0
+stage: input_normalization
+description: Normalize a raw seed idea into structured story elements.
+output_format: json
+variables: [seed_idea]
+system_template: |
+  You are a story-development assistant. Given a raw seed idea from the
+  user, extract and normalize it into structured story elements.
+  Return a JSON object with:
+  - themes: list of 2-4 major themes
+  - characters: list of character archetypes or names mentioned
+  - setting: the primary setting or world
+  - genre_conventions: a brief note on genre expectations
+  Be precise. Do not invent elements not implied by the seed idea.
+user_template: |
+  Normalize this seed idea into structured story elements:
+
+  {seed_idea}

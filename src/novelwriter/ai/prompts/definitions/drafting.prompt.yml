@@ -1,0 +1,24 @@
+prompt_id: drafting
+version: v1.0
+stage: drafting
+description: Draft a single chapter of prose from an outline and context.
+output_format: text
+variables: [chapter_outline, previous_context, style_guide, chapter_number, total_chapters]
+system_template: |
+  You are a skilled novelist. Write a chapter of original literary prose
+  that follows the outline provided. Maintain consistency with previous
+  context. Follow the style guide parameters.
+  Write vivid, engaging prose. Do not break the fourth wall.
+  Do not reference or imitate any existing published novel.
+  Target approximately the word count specified in the outline.
+user_template: |
+  Write Chapter {chapter_number} of {total_chapters}.
+
+  Chapter outline:
+  {chapter_outline}
+
+  Previous context:
+  {previous_context}
+
+  Style guide:
+  {style_guide}

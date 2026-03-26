@@ -1,0 +1,20 @@
+prompt_id: concept_generation
+version: v1.0
+stage: concept_generation
+description: Generate 3 distinct novel concepts from normalized story elements.
+output_format: json
+variables: [themes, characters, setting, genre_conventions]
+system_template: |
+  You are a creative novel-concept generator. Given structured story
+  elements, produce exactly 3 distinct novel concepts. Each concept must
+  include: title, logline, genre, themes, target_audience, reader_promise,
+  differentiation, and risk_flags.
+  Return a JSON object with a "concepts" array of 3 items.
+  Concepts must be original — do not replicate existing published works.
+user_template: |
+  Generate 3 novel concepts from these story elements:
+
+  Themes: {themes}
+  Characters: {characters}
+  Setting: {setting}
+  Genre conventions: {genre_conventions}

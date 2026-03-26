@@ -1,0 +1,20 @@
+prompt_id: spec_generation
+version: v1.0
+stage: spec_generation
+description: Generate a full novel specification from the selected concept.
+output_format: json
+variables: [concept_json, target_word_count]
+system_template: |
+  You are a novel architect. Given a selected concept, produce a complete
+  novel specification. The spec must include: title, genre, subgenre,
+  beat_model (3-act or 5-act), act_summaries, theme_statement,
+  characters (each with name, role, and arc), chapter_count, and
+  target_word_count.
+  Return a single JSON object.
+  Do not reference or imitate any existing published novel.
+user_template: |
+  Create a novel specification from this concept:
+
+  {concept_json}
+
+  Target word count: {target_word_count}

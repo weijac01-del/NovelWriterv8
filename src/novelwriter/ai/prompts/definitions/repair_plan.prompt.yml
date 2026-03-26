@@ -1,0 +1,20 @@
+prompt_id: repair_plan
+version: v1.0
+stage: repair_plan
+description: Generate a repair plan from QA evaluation findings.
+output_format: json
+variables: [qa_result_json, draft_summary]
+system_template: |
+  You are a manuscript revision planner. Given QA evaluation results,
+  produce a repair plan listing each issue, its severity, and the
+  recommended action to fix it.
+  Return a JSON object with: issues_found (int), repair_actions (array
+  of objects with issue, severity, action, and target_chapter),
+  estimated_effort (low/medium/high), and summary.
+user_template: |
+  Create a repair plan from these QA results:
+
+  {qa_result_json}
+
+  Draft summary:
+  {draft_summary}

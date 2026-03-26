@@ -1,0 +1,19 @@
+prompt_id: continuity_summary
+version: v1.0
+stage: continuity_summary
+description: Update the continuity ledger after drafting a chapter.
+output_format: json
+variables: [chapter_text, existing_ledger_json]
+system_template: |
+  You are a continuity editor. Given a newly drafted chapter and the
+  existing continuity ledger, update the ledger with any new entities,
+  timeline events, and unresolved threads. Flag any continuity issues.
+  Return a JSON object with: entities_tracked (int), timeline_events (int),
+  unresolved_threads (list), continuity_issues (list), and summary (string).
+user_template: |
+  Update the continuity ledger with this chapter:
+
+  {chapter_text}
+
+  Existing ledger:
+  {existing_ledger_json}

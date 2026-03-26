@@ -9,6 +9,7 @@ Provides stage-aware AI inference with:
 - Fallback and failure handling
 """
 
+from novelwriter.ai.executor import AIExecutor
 from novelwriter.ai.models import (
     AILayerConfig,
     AIMode,
@@ -16,7 +17,6 @@ from novelwriter.ai.models import (
     InferenceStatus,
     StageConfig,
 )
-from novelwriter.ai.executor import AIExecutor
 
 __all__ = [
     "AIExecutor",
