@@ -56,3 +56,33 @@ This reading ensures your contribution aligns with the product architecture and 
 - Verify your change does not bypass spec locking, QA gates, or traceability requirements.
 - Run `pytest` before submitting.
 - Reference the relevant milestone (M0–M7) and workflow document for your change.
+
+## Local Development Setup
+
+```bash
+# from repository root
+python -m pip install -e ".[dev,web]"
+cd frontend && npm ci && cd ..
+```
+
+### Canonical commands
+
+```bash
+# backend web control plane
+novelwriter serve --host 127.0.0.1 --port 8000
+
+# frontend dev server (new terminal)
+cd frontend && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+
+# tests
+pytest
+```
+
+If you prefer make targets, use:
+
+```bash
+make install
+make backend
+make frontend
+make test
+```
