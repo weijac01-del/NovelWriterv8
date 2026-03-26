@@ -1,37 +1,45 @@
-# Style Presets Index
+---
+id: LOGGING-TEMPLATES-INDEX
+type: policy
+status: draft
+version: v1.0
+created: 2026-01-28
+updated: 2026-01-28
+depends_on:
+  - GOV-RISK-REGISTER
+  - GOV-POLICY-MATRIX
+tags: [logging, templates, governance]
+provenance:
+  source: generated
+  rights: owned
+summary: Index of governance logging templates for run manifests, decision logs, change logs, spec locks, and QA summaries.
+---
 
+# Logging Templates Index
 
-- `sp_genteel_precise_v1.md` → Polished, observational prose with restrained emotion and puzzle clarity.
-- `sp_tense_lean_v1.md` → Lean, high-velocity thriller prose with tight sentences and urgent pacing.
-- `sp_sultry_intimate_v1.md` → Intimate, high-heat romance voice with close emotional access.
-- `sp_whimsical_singsong_v1.md` → Playful, rhythmic prose with light diction and gentle humor.
-- `sp_wonder_bright_v1.md` → Bright, adventurous YA voice with immediacy and emotional clarity.
-- `sp_noir_gritty_v1.md` → Hard-edged, moody prose with cynical undercurrent and punchy rhythm.
-- `sp_epic_lyrical_v1.md` → Elevated, expansive prose with measured rhythm and mythic resonance.
-- `sp_cinematic_fast_v1.md` → Scene-forward, visual prose with quick cuts and kinetic pacing.
-- `sp_introspective_literary_v1.md` → Close, reflective narration with nuanced emotional texture.
-- `sp_satirical_breezy_v1.md` → Light, witty narration with playful critique and brisk pacing.
-- `sp_cozy_warm_v1.md` → Inviting, comfortable prose with gentle pacing and warmth.
-- `sp_moody_gothic_v1.md` → Atmospheric, shadowed prose with slow-burn dread.
-- `sp_sparse_minimal_v1.md` → Minimalist, clean prose with low ornamentation and direct clarity.
-- `sp_rich_barroque_v1.md` → Lush, ornate prose with layered imagery and slower rhythm.
-- `sp_reportorial_clear_v1.md` → Plainspoken, factual prose with journalistic clarity.
-- `sp_romcom_bright_v1.md` → Upbeat, witty narration with light banter and emotional warmth.
-- `sp_highstakes_pulsing_v1.md` → Urgent, high-stakes voice with strong momentum and tension.
-- `sp_meditative_poetic_v1.md` → Reflective, lyrical voice with careful cadence and emotional depth.
-- `sp_heroic_classic_v1.md` → Steady, confident narration with timeless heroic tone.
-- `sp_adventurous_swift_v1.md` → Energetic, forward-driving voice with clear, punchy sentences.
-- `sp_speculative_precise_v1.md` → Clear, analytical prose with controlled tone and measured pacing.
-- `sp_occult_eerie_v1.md` → Unsettling, atmospheric voice with controlled dread and eerie imagery.
-- `sp_historical_formal_v1.md` → Measured, formal narration with period-appropriate diction and pacing.
-- `sp_suspense_clipped_v1.md` → Taut, clipped prose with sharp scene turns and steady tension.
-- `sp_hopeful_inspiring_v1.md` → Warm, optimistic voice with clear emotional uplift.
-- `sp_bleak_stark_v1.md` → Stark, emotionally restrained voice with high darkness.
-- `sp_dialogue_forward_v1.md` → Conversation-led scenes with minimal narration and brisk rhythm.
-- `sp_deep_pov_intimate_v1.md` → Deep POV narration with high emotional access and close sensory detail.
-- `sp_distant_observational_v1.md` → Observational narration with cooler distance and wider lens.
-- `sp_calm_assured_v1.md` → Steady, confident prose with moderate rhythm and clear tone.
-- `sp_dark_elegant_v1.md` → Dark, refined voice with controlled intensity and stylish restraint.
-- `sp_lively_conversational_v1.md` → Conversational narration with quick rhythm and approachable diction.
-- `sp_mystic_shimmering_v1.md` → Ethereal, luminous prose with soft rhythm and imaginative imagery.
-- `sp_rugged_pragmatic_v1.md` → Direct, grounded narration with utilitarian diction and sturdy rhythm.
+## Purpose
+Provide a single index for the governance logging templates required to support auditability, traceability, and QA reporting.
+
+## Definitions
+Definitions for required metadata fields, stable IDs, and provenance are defined in the repository's file management and schema conventions.
+
+## Control Rules
+- Each run must use the run manifest, decision log, change log, spec lock certificate, and QA summary templates.
+- Template IDs and metadata fields must remain consistent with the repository's stable ID and metadata rules.
+
+## Templates
+- `run_manifest_template.md`
+- `decision_log_template.md`
+- `change_log_template.md`
+- `spec_lock_certificate_template.md`
+- `qa_summary_template.md`
+
+## Escalation Rules
+- Missing required logs for a run block downstream approvals until logs are completed.
+
+## Repo Basis
+- Metadata template and logging expectations from `Project Instructions/File Management System (AI-Optimized).md`.
+- Stable ID conventions from `M0_SCHEMA_BLUEPRINT.md`.
+
+## Assumptions
+None.
