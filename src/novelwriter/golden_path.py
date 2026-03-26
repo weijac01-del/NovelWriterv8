@@ -630,6 +630,21 @@ class ConceptEvaluator:
         "risk_profile": 0.15,
     }
 
+    # Scoring thresholds
+    MIN_LOGLINE_LENGTH = 20
+    IDEAL_LOGLINE_LENGTH = 120
+    MIN_CLARITY_SCORE = 0.3
+    MIN_AUDIENCE_LENGTH = 10
+    HIGH_AUDIENCE_SCORE = 0.8
+    LOW_AUDIENCE_SCORE = 0.5
+    MIN_DIFF_LENGTH = 10
+    IDEAL_DIFF_LENGTH = 80
+    MIN_DIFF_SCORE = 0.3
+    RISK_PENALTY = 0.2
+    MIN_FEASIBILITY_SCORE = 0.3
+    BASE_RISK_SCORE = 0.5
+    AVOID_BONUS = 0.15
+
     def evaluate(self, candidates: list[ConceptPacket]) -> list[ConceptCandidate]:
         """Score all candidates and return them ranked best-first."""
         scored: list[ConceptCandidate] = []
@@ -669,23 +684,40 @@ class ConceptEvaluator:
 
         # Premise clarity: logline length and structure
         logline_len = len(concept.logline)
-        scores["premise_clarity"] = min(1.0, logline_len / 120) if logline_len > 20 else 0.3
+        scores["premise_clarity"] = (
+            min(1.0, logline_len / self.IDEAL_LOGLINE_LENGTH)
+            if logline_len > self.MIN_LOGLINE_LENGTH
+            else self.MIN_CLARITY_SCORE
+        )
 
         # Audience fit: target audience specificity
         audience_len = len(concept.target_audience)
-        scores["audience_fit"] = 0.8 if audience_len > 10 else 0.5
+        scores["audience_fit"] = (
+            self.HIGH_AUDIENCE_SCORE
+            if audience_len > self.MIN_AUDIENCE_LENGTH
+            else self.LOW_AUDIENCE_SCORE
+        )
 
-        # Differentiation: length and specificity of differentiation text
+        # Differentiation: length and specificity
         diff_len = len(concept.differentiation)
-        scores["differentiation"] = min(1.0, diff_len / 80) if diff_len > 10 else 0.3
+        scores["differentiation"] = (
+            min(1.0, diff_len / self.IDEAL_DIFF_LENGTH)
+            if diff_len > self.MIN_DIFF_LENGTH
+            else self.MIN_DIFF_SCORE
+        )
 
         # Execution feasibility: inversely related to risk flags
         risk_count = len(concept.risk_flags)
-        scores["execution_feasibility"] = max(0.3, 1.0 - (risk_count * 0.2))
+        scores["execution_feasibility"] = max(
+            self.MIN_FEASIBILITY_SCORE,
+            1.0 - (risk_count * self.RISK_PENALTY),
+        )
 
-        # Risk profile: based on trope avoid list size (more avoids = more aware)
+        # Risk profile: based on trope avoid list size
         avoid_count = len(concept.trope_bundle.avoid)
-        scores["risk_profile"] = min(1.0, 0.5 + avoid_count * 0.15)
+        scores["risk_profile"] = min(
+            1.0, self.BASE_RISK_SCORE + avoid_count * self.AVOID_BONUS
+        )
 
         return {k: round(v, 3) for k, v in scores.items()}
 
@@ -1242,6 +1274,10 @@ class ContinuityUpdater:
 class QAEvaluator:
     """Stage 12: Run quality assessment on draft + continuity."""
 
+    MIN_WORD_COUNT_RATIO = 0.3
+    MAX_WORD_COUNT_RATIO = 2.0
+    MIN_CHAPTER_CONTENT_LENGTH = 50
+
     def evaluate(
         self,
         spec: NovelSpec,
@@ -1255,13 +1291,14 @@ class QAEvaluator:
         target = spec.chapter_plan.target_word_count
         actual = draft.total_word_count
         ratio = actual / target if target > 0 else 0
+        wc_ok = self.MIN_WORD_COUNT_RATIO <= ratio <= self.MAX_WORD_COUNT_RATIO
         checks.append(
             QaCheckResult(
                 check="Word count target",
-                status="pass" if 0.3 <= ratio <= 2.0 else "fail",
+                status="pass" if wc_ok else "fail",
                 severity="medium",
                 notes=f"Target: {target}, Actual: {actual} ({ratio:.1%})",
-                remediation="" if 0.3 <= ratio <= 2.0 else "Adjust chapter lengths.",
+                remediation="" if wc_ok else "Adjust chapter lengths.",
             )
         )
 
@@ -1338,7 +1375,11 @@ class QAEvaluator:
         )
 
         # 6. Draft non-empty check
-        empty_chapters = [ch for ch in draft.chapters if len(ch.draft_text.strip()) < 50]
+        empty_chapters = [
+            ch
+            for ch in draft.chapters
+            if len(ch.draft_text.strip()) < self.MIN_CHAPTER_CONTENT_LENGTH
+        ]
         checks.append(
             QaCheckResult(
                 check="Draft content quality",
