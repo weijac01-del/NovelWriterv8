@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createGoldenPathRun, greenlightGoldenPathConcept } from '../api/client';
+import { createGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { StepIndicator } from '../components/golden-path/StepIndicator';
 import { LaunchStep } from '../components/golden-path/LaunchStep';
@@ -8,6 +8,7 @@ import type { LaunchInput } from '../components/golden-path/LaunchStep';
 import { ProgressStep } from '../components/golden-path/ProgressStep';
 import { ResultsStep } from '../components/golden-path/ResultsStep';
 import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
+import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 import type { GoldenPathRunDetail, RunDetail } from '../types/api';
 
@@ -32,6 +33,7 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
             ? 'failed'
             : 'running',
       spec_locked: session.spec_locked ?? false,
+      revision_applied: session.revision_applied ?? false,
     },
     timeline: session.stages.map((stage) => ({
       step: stage.stage,
@@ -90,17 +92,30 @@ export function GoldenPathPage() {
 
   const greenlightMutation = useMutation({
     mutationFn: (conceptId: string) => greenlightGoldenPathConcept(runId!, conceptId),
+    onSuccess: (data) => {
+      setSession(data);
+      setStep('spec-review');
+      addToast('Spec generated. Review and lock it to continue.', 'success');
+    },
+    onError: (error: Error) => {
+      setStep('concepts');
+      addToast(`Failed to greenlight concept: ${error.message}`, 'error');
+    },
+  });
+
+  const lockMutation = useMutation({
+    mutationFn: () => lockAndContinueGoldenPath(runId!),
     onMutate: () => {
       setStep('progress');
     },
     onSuccess: (data) => {
       setSession(data);
       setStep('results');
-      addToast('Concept greenlit. Golden path completed through export.', 'success');
+      addToast('Spec locked. Pipeline completed through export.', 'success');
     },
     onError: (error: Error) => {
-      setStep('concepts');
-      addToast(`Failed to greenlight concept: ${error.message}`, 'error');
+      setStep('spec-review');
+      addToast(`Pipeline failed: ${error.message}`, 'error');
     },
   });
 
@@ -117,6 +132,10 @@ export function GoldenPathPage() {
     },
     [greenlightMutation],
   );
+
+  const handleLockAndContinue = useCallback(() => {
+    lockMutation.mutate();
+  }, [lockMutation]);
 
   const runDetail = sessionToRunDetail(session);
 
@@ -143,11 +162,21 @@ export function GoldenPathPage() {
           />
         )}
 
+        {step === 'spec-review' && runId && session && session.spec_summary && (
+          <SpecReviewStep
+            runId={runId}
+            specSummary={session.spec_summary}
+            specId={session.spec_id}
+            isSubmitting={lockMutation.isPending}
+            onLockAndContinue={handleLockAndContinue}
+          />
+        )}
+
         {step === 'progress' && runId && (
           <ProgressStep
             runId={runId}
             runDetail={runDetail}
-            isLoading={greenlightMutation.isPending}
+            isLoading={lockMutation.isPending}
             isError={false}
             onRetry={() => undefined}
           />

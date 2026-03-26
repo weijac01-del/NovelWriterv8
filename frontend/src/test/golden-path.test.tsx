@@ -8,13 +8,15 @@ import { GoldenPathPage } from '../pages/GoldenPathPage';
 vi.mock('../api/client', () => ({
   createGoldenPathRun: vi.fn(),
   greenlightGoldenPathConcept: vi.fn(),
+  lockAndContinueGoldenPath: vi.fn(),
   getExportCenter: vi.fn(),
 }));
 
-import { createGoldenPathRun, greenlightGoldenPathConcept, getExportCenter } from '../api/client';
+import { createGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter } from '../api/client';
 
 const mockCreateRun = vi.mocked(createGoldenPathRun);
 const mockGreenlight = vi.mocked(greenlightGoldenPathConcept);
+const mockLockAndContinue = vi.mocked(lockAndContinueGoldenPath);
 const mockGetExportCenter = vi.mocked(getExportCenter);
 
 function renderGoldenPath() {
@@ -67,6 +69,48 @@ const awaitingResponse = {
   success: false,
 };
 
+const specReviewResponse = {
+  ...awaitingResponse,
+  status: 'awaiting_spec_review',
+  selected_concept_id: 'CPT-001',
+  spec_id: 'SPEC-001',
+  spec_summary: {
+    spec_id: 'SPEC-001',
+    lock_status: 'unlocked',
+    genre: 'Speculative Thriller',
+    audience: 'Adult',
+    promise: 'A desperate conspiracy thriller.',
+    beat_model: '3-act',
+    theme: 'Trust under pressure.',
+    chapter_count: 6,
+    target_word_count: 30000,
+    characters: [{ name: 'Emma', role: 'protagonist', arc: 'Naive to determined' }],
+    setting: 'Small town archive',
+    valid: true,
+    issues: [],
+  },
+};
+
+const completedResponse = {
+  run_id: 'test-run-002',
+  status: 'completed',
+  created_at: '2026-01-01',
+  updated_at: '2026-01-01',
+  input: {},
+  stages: [],
+  concept_candidates: [],
+  auto_selected_concept_id: 'CPT-001',
+  selected_concept_id: 'CPT-001',
+  artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
+  spec_id: 'SPEC-001',
+  spec_locked: true,
+  spec_summary: null,
+  qa_passed: true,
+  revision_applied: false,
+  error: null,
+  success: true,
+};
+
 describe('Golden Path — Launch Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -89,6 +133,7 @@ describe('Golden Path — Launch Step', () => {
 
     expect(screen.getByText('Set Up Your Run')).toBeInTheDocument();
     expect(screen.getByText('Greenlight a Concept')).toBeInTheDocument();
+    expect(screen.getByText('Review & Lock Spec')).toBeInTheDocument();
     expect(screen.getByText('Writing in Progress')).toBeInTheDocument();
     expect(screen.getByText('Your Novel Output')).toBeInTheDocument();
   });
@@ -164,14 +209,7 @@ describe('Golden Path — Concept Selection', () => {
 
   it('calls greenlight endpoint when a concept is chosen', async () => {
     const user = userEvent.setup();
-    mockGreenlight.mockResolvedValue({
-      ...awaitingResponse,
-      status: 'completed',
-      selected_concept_id: 'CPT-002',
-      artifact_ids: ['CPT-001', 'CPT-002', 'SPEC-001', 'EXPORT-001'],
-      spec_locked: true,
-      success: true,
-    } as never);
+    mockGreenlight.mockResolvedValue(specReviewResponse as never);
 
     renderGoldenPath();
 
@@ -190,80 +228,13 @@ describe('Golden Path — Results Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
-    mockGreenlight.mockResolvedValue({
-      run_id: 'default-run',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
-      artifact_ids: ['CPT-001', 'SPEC-001'],
-      spec_id: 'SPEC-001',
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
-    } as never);
+    mockGreenlight.mockResolvedValue(specReviewResponse as never);
+    mockLockAndContinue.mockResolvedValue(completedResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
-  it('transitions to results when run completes', async () => {
+  it('transitions to spec review then results', async () => {
     const user = userEvent.setup();
-    mockCreateRun.mockResolvedValue({
-      run_id: 'test-run-done',
-      status: 'awaiting_concept_greenlight',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [
-        {
-          concept: {
-            metadata: { id: 'CPT-001', summary: 'Archive Siege' },
-            logline: 'A memory-market conspiracy.',
-            target_audience: 'Adults',
-            differentiation: 'Conspiracy archive thriller',
-            risk_flags: [],
-            trope_bundle: { must: ['conspiracy'], prefer: [], avoid: [] },
-          },
-          scores: {},
-          total_score: 0.9,
-          selection_reason: 'Top score',
-        },
-      ],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: null,
-      artifact_ids: ['CPT-001'],
-      spec_id: null,
-      spec_locked: false,
-      qa_passed: null,
-      revision_applied: false,
-      error: null,
-      success: false,
-    } as never);
-    mockGreenlight.mockResolvedValue({
-      run_id: 'test-run-done',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
-      artifact_ids: ['CPT-001', 'SPEC-001', 'draft-chapter-1'],
-      spec_id: 'SPEC-001',
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
-    } as never);
-    mockGetExportCenter.mockResolvedValue({ exports: [] });
 
     renderGoldenPath();
 
@@ -271,68 +242,36 @@ describe('Golden Path — Results Step', () => {
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
 
+    // Should transition to spec review
     await waitFor(() => {
-      expect(screen.getByText('Your Novel Output')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+
+    // Lock and continue
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('📖 Your Novel Output')).toBeInTheDocument();
     });
   });
 
   it('displays categorized artifacts in results', async () => {
     const user = userEvent.setup();
-    mockCreateRun.mockResolvedValue({
+    mockLockAndContinue.mockResolvedValue({
+      ...completedResponse,
       run_id: 'test-run-arts',
-      status: 'awaiting_concept_greenlight',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [{
-        concept: {
-          metadata: { id: 'CPT-001', summary: 'Archive Siege' },
-          logline: 'A concept.',
-          target_audience: 'Adults',
-          differentiation: 'Fresh',
-          risk_flags: [],
-          trope_bundle: { must: ['conspiracy'], prefer: [], avoid: [] },
-        },
-        scores: {},
-        total_score: 0.9,
-        selection_reason: 'Top',
-      }],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: null,
-      artifact_ids: ['CPT-001'],
-      spec_id: null,
-      spec_locked: false,
-      qa_passed: null,
-      revision_applied: false,
-      error: null,
-      success: false,
-    } as never);
-    mockGreenlight.mockResolvedValue({
-      run_id: 'test-run-arts',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
       artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
-      spec_id: 'SPEC-001',
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
     } as never);
-    mockGetExportCenter.mockResolvedValue({ exports: [] });
 
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Project Name/), 'Artifacts Test');
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('CPT-001')).toBeInTheDocument();
@@ -344,30 +283,16 @@ describe('Golden Path — Results Step', () => {
 
   it('shows result section headers', async () => {
     const user = userEvent.setup();
-    mockGreenlight.mockResolvedValue({
-      run_id: 'test-run-headers',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
-      artifact_ids: [],
-      spec_id: null,
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
-    } as never);
 
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Project Name/), 'Headers Test');
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Concept')).toBeInTheDocument();
@@ -379,24 +304,6 @@ describe('Golden Path — Results Step', () => {
 
   it('shows export section', async () => {
     const user = userEvent.setup();
-    mockGreenlight.mockResolvedValue({
-      run_id: 'test-run-export',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
-      artifact_ids: [],
-      spec_id: null,
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
-    } as never);
     mockGetExportCenter.mockResolvedValue({
       exports: [
         { name: 'novel.epub', path: '/exports/novel.epub', size: 51200, format: 'epub' },
@@ -408,6 +315,10 @@ describe('Golden Path — Results Step', () => {
     await user.type(screen.getByLabelText(/Project Name/), 'Export Test');
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('novel.epub')).toBeInTheDocument();
@@ -417,30 +328,16 @@ describe('Golden Path — Results Step', () => {
 
   it('shows action buttons on results page', async () => {
     const user = userEvent.setup();
-    mockGreenlight.mockResolvedValue({
-      run_id: 'test-run-actions',
-      status: 'completed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
-      artifact_ids: [],
-      spec_id: null,
-      spec_locked: true,
-      qa_passed: true,
-      revision_applied: false,
-      error: null,
-      success: true,
-    } as never);
 
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Project Name/), 'Actions Test');
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('View Full Run Details')).toBeInTheDocument();
@@ -454,6 +351,7 @@ describe('Golden Path — Error States', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
+    mockGreenlight.mockResolvedValue(specReviewResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
@@ -474,31 +372,26 @@ describe('Golden Path — Error States', () => {
 
   it('shows partial results banner when run fails', async () => {
     const user = userEvent.setup();
-    mockGreenlight.mockResolvedValue({
+    mockLockAndContinue.mockResolvedValue({
+      ...completedResponse,
       run_id: 'test-run-fail',
       status: 'failed',
-      created_at: '2026-01-01',
-      updated_at: '2026-01-01',
-      input: {},
-      stages: [],
-      concept_candidates: [],
-      auto_selected_concept_id: 'CPT-001',
-      selected_concept_id: 'CPT-001',
       artifact_ids: ['CPT-001'],
-      spec_id: null,
       spec_locked: false,
       qa_passed: false,
-      revision_applied: false,
       error: 'Pipeline crashed',
       success: false,
     } as never);
-    mockGetExportCenter.mockResolvedValue({ exports: [] });
 
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Project Name/), 'Fail Test');
     await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
     await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Partial Results/)).toBeInTheDocument();

@@ -48,17 +48,23 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const qaArtifacts = artifacts.filter(
     (a) => a.toLowerCase().includes('qa') || a.toLowerCase().includes('evaluation') || a.toLowerCase().includes('quality'),
   );
+  const revisionArtifacts = filterArtifactsByType(
+    artifacts,
+    (a) => a.toLowerCase().includes('revision') || a.toLowerCase().includes('rev-'),
+  );
   const otherArtifacts = artifacts.filter(
     (a) =>
       !conceptArtifacts.includes(a) &&
       !specArtifacts.includes(a) &&
       !planningArtifacts.includes(a) &&
       !draftArtifacts.includes(a) &&
-      !qaArtifacts.includes(a),
+      !qaArtifacts.includes(a) &&
+      !revisionArtifacts.includes(a),
   );
 
   // Derive spec and QA status from run data
   const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
+  const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
   const qaStatus = issues.length === 0 && !isFailed ? 'passed' : issues.length > 0 ? 'issues' : 'unknown';
 
   return (
@@ -88,6 +94,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         {continuity.length > 0 && (
           <span className="gp-status-badge gp-status-badge--info">
             📊 {continuity.length} Continuity Check{continuity.length !== 1 ? 's' : ''}
+          </span>
+        )}
+        {revisionApplied && (
+          <span className="gp-status-badge gp-status-badge--info">
+            🔄 Revision Applied
           </span>
         )}
       </div>
@@ -250,6 +261,30 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           )}
         </div>
       </div>
+
+      {/* Revision section */}
+      {revisionArtifacts.length > 0 && (
+        <div className="gp-results-revision">
+          <div className="gp-result-card gp-result-card--wide">
+            <div className="gp-result-card-header">
+              <span className="gp-result-card-icon">🔄</span>
+              <h3 className="gp-result-card-title">Revision</h3>
+            </div>
+            <p className="gp-result-card-description">
+              Structured revision applied to address QA findings.
+            </p>
+            <ul className="gp-result-artifact-list">
+              {revisionArtifacts.map((id) => (
+                <li key={id}>
+                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       {/* Export section */}
       <div className="gp-results-export">

@@ -87,6 +87,11 @@ export const greenlightGoldenPathConcept = (runId: string, conceptId: string) =>
     body: JSON.stringify({ concept_id: conceptId }),
   });
 
+export const lockAndContinueGoldenPath = (runId: string) =>
+  request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}/lock-and-continue`, {
+    method: 'POST',
+  });
+
 export const getRunDetail = (checkpointId: string) =>
   request<RunDetail>(`/api/runs/${encodeURIComponent(checkpointId)}`);
 

@@ -80,10 +80,27 @@ export interface GoldenPathRunDetail {
   artifact_ids: string[];
   spec_id?: string | null;
   spec_locked: boolean;
+  spec_summary?: GoldenPathSpecSummary | null;
   qa_passed?: boolean | null;
   revision_applied: boolean;
   error?: string | null;
   success: boolean;
+}
+
+export interface GoldenPathSpecSummary {
+  spec_id: string | null;
+  lock_status: string;
+  genre: string | null;
+  audience: string | null;
+  promise: string | null;
+  beat_model: string | null;
+  theme: string | null;
+  chapter_count: number | null;
+  target_word_count: number | null;
+  characters: { name: string; role: string; arc: string }[];
+  setting: string | null;
+  valid: boolean;
+  issues: string[];
 }
 
 export interface GraphNode {

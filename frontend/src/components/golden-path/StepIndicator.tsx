@@ -1,4 +1,4 @@
-export type GoldenPathStep = 'launch' | 'concepts' | 'progress' | 'results';
+export type GoldenPathStep = 'launch' | 'concepts' | 'spec-review' | 'progress' | 'results';
 
 interface StepIndicatorProps {
   current: GoldenPathStep;
@@ -7,8 +7,9 @@ interface StepIndicatorProps {
 const STEPS: { key: GoldenPathStep; label: string; number: number }[] = [
   { key: 'launch', label: 'Set Up Your Run', number: 1 },
   { key: 'concepts', label: 'Greenlight a Concept', number: 2 },
-  { key: 'progress', label: 'Writing in Progress', number: 3 },
-  { key: 'results', label: 'Your Novel Output', number: 4 },
+  { key: 'spec-review', label: 'Review & Lock Spec', number: 3 },
+  { key: 'progress', label: 'Writing in Progress', number: 4 },
+  { key: 'results', label: 'Your Novel Output', number: 5 },
 ];
 
 function stepIndex(step: GoldenPathStep) {
