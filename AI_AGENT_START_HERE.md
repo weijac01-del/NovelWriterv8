@@ -2,17 +2,17 @@
 
 > If you are an AI agent, this file is required reading before you inspect or change code.
 
-NovelWriter is **product-theory-first**. The app shell (frontend/backend/CLI) is implementation, not product definition.
+NovelWriter is **product-theory-first**. The app shell, API, CLI, and runtime are implementation layers of a larger controlled-fiction pipeline.
 
 ---
 
 ## Core Truth You Must Preserve
 
-NovelWriter is a pipeline system:
+NovelWriter is a governed lifecycle:
 
-**research → concept → spec → lock → draft → continuity → QA → revision → export**
+**research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export**
 
-The writer is downstream. If you optimize UI/runtime convenience while weakening upstream research/spec intent, you are breaking product architecture.
+The writer is downstream. If you optimize convenience while weakening upstream control, you are damaging the product.
 
 ---
 
@@ -21,68 +21,124 @@ The writer is downstream. If you optimize UI/runtime convenience while weakening
 Read these in order before making implementation proposals:
 
 1. `README.md`
-2. `AI_AGENT_START_HERE.md` (this file)
+2. `AI_AGENT_START_HERE.md`
 3. `PRODUCT_FOUNDATION.md`
 4. `SYSTEM_WORKFLOW.md`
-5. `Project Instructions/Project Overview.md`
-6. `Development_Tracker_MVP.md`
-7. `Development_Tracker_Perfect.md`
-8. `Project Instructions/Checklist and Status.md`
+5. `MVP_GOLDEN_PATH.md`
+6. `MVP_ACCEPTANCE_CRITERIA.md`
+7. `Development_Tracker_MVP.md`
+8. `Development_Tracker_Perfect.md`
+9. `Project Instructions/Project Overview.md`
+10. `Project Instructions/Checklist and Status.md`
 
-Only after this sequence may you inspect runtime/app code for implementation work.
+Only after this sequence may you make implementation claims about frontend, backend, runtime, or CLI work.
 
 ---
 
 ## Required Behaviors
 
-### 1) Preserve Product-Theory-First Interpretation
-- Do not treat the repository as “primarily a web app.”
-- Do not prioritize local app polish over pipeline correctness.
-- Do not reframe docs as optional; docs are source-of-truth architecture.
+### 1) Preserve product-theory-first interpretation
+- Do not treat the repo as “primarily a web app.”
+- Do not flatten the product into a chatbot workflow.
+- Do not prioritize local polish over pipeline correctness.
+- Do not treat root docs as optional commentary.
 
-### 2) Preserve Writer-Downstream Architecture
+### 2) Preserve writer-downstream architecture
 - Draft generation is not phase zero.
-- Concept and spec stages determine drafting constraints.
-- Spec lock is mandatory before draft generation.
+- Concepts are evaluated before commitment.
+- Human greenlight is a meaningful control point in the current web flow.
+- Spec validation and lock are mandatory before drafting.
 
-### 3) Preserve Reality Separation
-You must keep these distinct:
-- **Current reality** (what exists now),
-- **MVP** (near-term execution bar),
-- **Perfect** (north-star target),
-- **Long-term vision** (original architecture intent).
+### 3) Preserve reality separation
+Always distinguish:
+- **current reality**,
+- **MVP**,
+- **Perfect**,
+- and **long-term vision**.
 
-### 4) Protect Non-Negotiables
-- No draft without locked spec.
-- No removal/weakening of QA gates.
-- No style imitation framing.
-- No loss of traceability/provenance expectations.
+Do not report a planned feature as implemented.
+Do not report an implemented but partial feature as complete without qualification.
+
+### 4) Preserve artifact-first reasoning
+Important decisions should surface as artifacts, records, states, manifests, or reports.
+You should prefer:
+- explicit packets,
+- lock states,
+- validation results,
+- revision history,
+- lineage,
+- diffs,
+- and checkpointed run state
+
+over hidden context assumptions.
+
+### 5) Preserve governed pipeline control
+The current repo already contains meaningful control-plane behavior.
+When proposing changes, do not remove or bypass:
+- concept greenlight,
+- validate-lock behavior,
+- artifact revision/history,
+- or QA/revision gates.
 
 ---
 
-## Failure Modes to Avoid
+## Current Repo Reality You Must Not Misstate
 
-- Over-focusing on frontend/backend structure and underweighting pipeline stages.
-- Proposing drafting improvements that bypass concept/spec stages.
-- Treating planning documents as stale because implementation is partial.
-- Claiming unbuilt capabilities are currently implemented.
+The current repo includes:
+- a backend Golden Path implementation,
+- a two-phase concept-preparation and greenlight flow,
+- a FastAPI control plane,
+- a React workstation frontend,
+- artifact browser and editor surfaces,
+- artifact validate-lock behavior,
+- revision history, lineage, and compare flows,
+- QA, benchmark, and analytics surfaces.
+
+It also still has meaningful gaps. Do not overclaim.
+The visible gaps in the current repo include:
+- no full spec review/edit checkpoint embedded in the Golden Path wizard before downstream execution,
+- incomplete live progress UX,
+- incomplete export-download UX,
+- limited planning visibility in the run flow,
+- AI drafting not yet the standard default Golden Path drafting mode,
+- and documentation drift in some onboarding files.
 
 ---
 
-## Decision Rule
+## Implementation Guidance
 
-If there is a conflict between “local implementation convenience” and “documented product architecture,” choose documented product architecture.
+### Safe priorities
+High-value work typically falls into one of these buckets:
+1. docs truth-alignment,
+2. pipeline/workstation alignment,
+3. artifact governance surfaces,
+4. evaluation/repair integration,
+5. upstream automation,
+6. controlled AI execution improvements.
 
+### Dangerous mistakes
+Do not:
+- bypass the greenlight gate because it feels slower,
+- auto-draft from an unlocked spec,
+- collapse artifact editing into freeform text blobs,
+- replace explicit QA with vague model commentary,
+- or describe template-backed behavior as deeply AI-native if it is not.
 
-## MVP Canonical Layer (Required for Product Proposals)
+---
 
-Before proposing any product-flow change, read these files after the strict reading order above:
+## How to Describe Status Correctly
 
-1. `MVP_GOLDEN_PATH.md`
-2. `MVP_INPUT_OUTPUT_CONTRACT.md`
-3. `MVP_ACCEPTANCE_CRITERIA.md`
-4. `MVP_DEMO_SCRIPT.md`
-5. `EXAMPLE_MVP_RUN.md`
-6. `MVP_KNOWN_LIMITATIONS.md`
+Use language like:
+- **implemented**,
+- **implemented with caveats**,
+- **partial**,
+- **planned**,
+- **not started**.
 
-Treat these as the source-of-truth for **current MVP reality**. Do not substitute aspirational Perfect-state assumptions.
+That is the standard expected in this repo.
+
+---
+
+## One-Sentence Working Model
+
+Treat NovelWriter as a **controlled fiction-generation operating system with durable artifacts, a gated Golden Path, explicit lock discipline, continuity and QA enforcement, and an implementation surface that is real but still incomplete in polish and upstream automation.**
