@@ -12,6 +12,7 @@ import type {
   QATrend,
   SearchResponse,
   ValidationResponse,
+  ValidateAndLockResponse,
   RunDetail,
   GoldenPathRunDetail,
   RunSummary,
@@ -119,7 +120,7 @@ export const lockArtifact = (id: string) =>
   });
 
 export const validateAndLockArtifact = (id: string) =>
-  request<ValidationResponse & ArtifactDetailResponse & { lock: { status: string; locked_by?: string; locked_at?: string } }>(
+  request<ValidateAndLockResponse>(
     `/api/artifacts/${encodeURIComponent(id)}/validate-lock`,
     {
       method: 'POST',

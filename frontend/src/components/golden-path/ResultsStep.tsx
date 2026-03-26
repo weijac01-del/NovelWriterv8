@@ -8,6 +8,13 @@ interface ResultsStepProps {
   runDetail: RunDetail;
 }
 
+function filterArtifactsByType(
+  artifacts: string[],
+  matcher: (artifactId: string) => boolean,
+): string[] {
+  return [...new Set(artifacts.filter(matcher))];
+}
+
 export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exportQuery = useQuery({
     queryKey: ['exports'],
@@ -22,15 +29,18 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exports = exportQuery.data?.exports ?? [];
 
   // Group artifacts by likely type based on ID patterns
-  const conceptArtifacts = [...new Set(artifacts.filter(
+  const conceptArtifacts = filterArtifactsByType(
+    artifacts,
     (a) => a.toLowerCase().includes('concept') || a.toLowerCase().startsWith('cpt-'),
-  ))];
-  const specArtifacts = [...new Set(artifacts.filter(
+  );
+  const specArtifacts = filterArtifactsByType(
+    artifacts,
     (a) => a.toLowerCase().includes('spec') || a.toLowerCase().startsWith('spec-'),
-  ))];
-  const draftArtifacts = [...new Set(artifacts.filter(
+  );
+  const draftArtifacts = filterArtifactsByType(
+    artifacts,
     (a) => a.toLowerCase().includes('draft') || a.toLowerCase().includes('chapter'),
-  ))];
+  );
   const qaArtifacts = artifacts.filter(
     (a) => a.toLowerCase().includes('qa') || a.toLowerCase().includes('evaluation') || a.toLowerCase().includes('quality'),
   );

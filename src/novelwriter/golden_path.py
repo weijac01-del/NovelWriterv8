@@ -1872,7 +1872,9 @@ class GoldenPathRunner:
                 if candidate.concept.metadata.id == selected_concept_id
             )
         except StopIteration as exc:
-            raise ValueError(f"Unknown concept id: {selected_concept_id}") from exc
+            raise ValueError(
+                f"Unknown concept id '{selected_concept_id}' for prepared run {prepared.run_id}"
+            ) from exc
 
         greenlight_summary = (
             f"Human greenlight selected '{selected.concept.metadata.summary}' "

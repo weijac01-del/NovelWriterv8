@@ -31,7 +31,7 @@ ARTIFACT_DIR = REPO_ROOT / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
 FRONTEND_DIST_DIR = REPO_ROOT / "frontend" / "dist"
 EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
-NON_SCHEMA_ARTIFACT_FIELDS = {
+ARTIFACT_METADATA_FIELDS = {
     "lock_owner",
     "lock_reason",
     "lock_updated_at",
@@ -113,7 +113,7 @@ class ArtifactLockRequest(BaseModel):
     reason: str | None = None
 
 
-def _lock_response(artifact: dict) -> dict:
+def _build_lock_success_response(artifact: dict) -> dict:
     lock = {
         "status": "locked",
         "locked_by": artifact.get("lock_owner"),
@@ -145,7 +145,7 @@ def _lock_payload(
     if artifact.get("lock_status") != "locked" or not lock_owner:
         _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
         _write_json(_artifact_path(artifact_id), artifact)
-    return _lock_response(artifact)
+    return _build_lock_success_response(artifact)
 
 
 def _new_id(prefix: str) -> str:
@@ -282,7 +282,7 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
     schema_payload = {
         key: value
         for key, value in payload.items()
-        if key not in NON_SCHEMA_ARTIFACT_FIELDS
+        if key not in ARTIFACT_METADATA_FIELDS
     }
     try:
         return NovelSpec.model_validate(schema_payload)
@@ -484,7 +484,7 @@ def _structured_validation_errors(payload: dict) -> list[dict]:
     schema_payload = {
         key: value
         for key, value in payload.items()
-        if key not in NON_SCHEMA_ARTIFACT_FIELDS
+        if key not in ARTIFACT_METADATA_FIELDS
     }
     try:
         NovelSpec.model_validate(schema_payload)
@@ -1137,7 +1137,7 @@ def create_app() -> FastAPI:
         user_input = GoldenPathInput(
             seed_idea=request.seed_idea,
             title=request.title,
-            inspiration_text=request.seed_idea,
+            inspiration_text="",
             genre=request.genre,
             chapter_count=request.chapter_count,
             target_word_count=request.target_word_count,

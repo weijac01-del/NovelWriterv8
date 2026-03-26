@@ -238,8 +238,9 @@ export function EditorPage() {
       refetch();
       addToast('Spec validated and locked. Drafting is now unlocked.', 'success');
     },
-    onError: () => {
-      addToast('Failed to validate and lock spec', 'error');
+    onError: (error) => {
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      addToast(`Failed to validate and lock spec: ${message}`, 'error');
     },
   });
 

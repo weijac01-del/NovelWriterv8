@@ -57,11 +57,19 @@ export function ConceptSelectionStep({
                 </div>
                 <div>
                   <dt>Must-use tropes</dt>
-                  <dd>{candidate.concept.trope_bundle.must.join(', ') || '—'}</dd>
+                  <dd>
+                    {candidate.concept.trope_bundle.must.length > 0
+                      ? candidate.concept.trope_bundle.must.join(', ')
+                      : '—'}
+                  </dd>
                 </div>
                 <div>
                   <dt>Avoid</dt>
-                  <dd>{candidate.concept.trope_bundle.avoid.join(', ') || '—'}</dd>
+                  <dd>
+                    {candidate.concept.trope_bundle.avoid.length > 0
+                      ? candidate.concept.trope_bundle.avoid.join(', ')
+                      : '—'}
+                  </dd>
                 </div>
               </dl>
 

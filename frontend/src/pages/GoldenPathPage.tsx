@@ -11,7 +11,17 @@ import { ConceptSelectionStep } from '../components/golden-path/ConceptSelection
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 import type { GoldenPathRunDetail, RunDetail } from '../types/api';
 
-function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
+export function buildSeedIdea(input: LaunchInput): string {
+  const seedParts = [
+    input.seed.trim(),
+    input.themes.trim(),
+    input.genre.trim(),
+    input.projectName.trim(),
+  ].filter(Boolean);
+  return seedParts.join('. ') || `${input.projectName.trim()} novel premise.`;
+}
+
+export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
   if (!session) return undefined;
   return {
     checkpoint: {
@@ -59,7 +69,7 @@ export function GoldenPathPage() {
   const createRunMutation = useMutation({
     mutationFn: (input: LaunchInput) =>
       createGoldenPathRun({
-        seed_idea: input.seed || `${input.projectName}. ${input.themes || input.genre || 'Novel premise.'}`,
+        seed_idea: buildSeedIdea(input),
         title: input.projectName,
         genre: input.genre || 'Literary Fiction',
         chapter_count: input.chapterCount,

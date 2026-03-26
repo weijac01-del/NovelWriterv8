@@ -261,6 +261,7 @@ def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
     assert blocked.status_code == 200
     assert blocked.json()["ok"] is False
     assert blocked.json()["lock"]["status"] == "unlocked"
+    assert blocked.json()["lock"]["locked_by"] is None
     assert blocked.json()["summary"]["error_count"] > 0
 
     artifact_path.write_text(json.dumps(valid_artifact), encoding="utf-8")
