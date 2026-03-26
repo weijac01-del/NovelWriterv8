@@ -21,6 +21,7 @@ import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError } from '../types/api';
+import { isNovelSpecArtifact } from '../utils/artifacts';
 
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
@@ -121,7 +122,7 @@ export function ArtifactDetailPage() {
 
   const artifact = artifactQuery.data.artifact;
   const isLocked = artifact.lock_status === 'locked';
-  const isNovelSpec = artifact.metadata.type === 'novel_spec' || 'story_architecture' in artifact;
+  const isNovelSpec = isNovelSpecArtifact(artifact);
   const revisions = historyQuery.data?.revisions ?? artifact.revision_history ?? [];
 
   const meaningfulPayload = Object.fromEntries(

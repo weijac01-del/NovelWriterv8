@@ -29,7 +29,9 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByRole('link', { name: /review & lock/i })).toHaveAttribute(
+    const reviewLinks = await screen.findAllByRole('link', { name: /review & lock/i });
+    expect(reviewLinks).toHaveLength(1);
+    expect(reviewLinks[0]).toHaveAttribute(
       'href',
       '/editor/SPEC-000001?workflow=spec-review',
     );

@@ -31,6 +31,16 @@ ARTIFACT_DIR = REPO_ROOT / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
 FRONTEND_DIST_DIR = REPO_ROOT / "frontend" / "dist"
 EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
+NON_SCHEMA_ARTIFACT_FIELDS = {
+    "lock_owner",
+    "lock_reason",
+    "lock_updated_at",
+    "revision_id",
+    "parent_revision",
+    "revision_history",
+    "updated_by",
+    "updated_at",
+}
 
 
 class RunRequest(BaseModel):
@@ -86,38 +96,39 @@ class ArtifactLockRequest(BaseModel):
     reason: str | None = None
 
 
+def _lock_response(artifact: dict) -> dict:
+    lock = {
+        "status": "locked",
+        "locked_by": artifact.get("lock_owner"),
+        "locked_at": artifact.get("lock_updated_at"),
+    }
+    return {
+        "ok": True,
+        "artifact": artifact,
+        "lock": lock,
+    }
+
+
+def _lock_state(artifact: dict) -> dict:
+    return {
+        "status": artifact.get("lock_status", "unlocked"),
+        "locked_by": artifact.get("lock_owner"),
+        "locked_at": artifact.get("lock_updated_at"),
+    }
+
+
 def _lock_payload(
     artifact_id: str,
     artifact: dict,
     request: ArtifactLockRequest,
 ) -> dict:
     lock_owner = artifact.get("lock_owner")
-    if artifact.get("lock_status") == "locked":
-        if lock_owner and lock_owner != request.editor:
-            raise HTTPException(status_code=409, detail="Artifact is already locked by another editor.")
-        if not lock_owner:
-            _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
-            _write_json(_artifact_path(artifact_id), artifact)
-        return {
-            "ok": True,
-            "artifact": artifact,
-            "lock": {
-                "status": "locked",
-                "locked_by": artifact.get("lock_owner"),
-                "locked_at": artifact.get("lock_updated_at"),
-            },
-        }
-    _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
-    _write_json(_artifact_path(artifact_id), artifact)
-    return {
-        "ok": True,
-        "artifact": artifact,
-        "lock": {
-            "status": "locked",
-            "locked_by": artifact.get("lock_owner"),
-            "locked_at": artifact.get("lock_updated_at"),
-        },
-    }
+    if artifact.get("lock_status") == "locked" and lock_owner and lock_owner != request.editor:
+        raise HTTPException(status_code=409, detail="Artifact is already locked by another editor.")
+    if artifact.get("lock_status") != "locked" or not lock_owner:
+        _apply_lock_metadata(artifact, request.editor, request.reason, "locked")
+        _write_json(_artifact_path(artifact_id), artifact)
+    return _lock_response(artifact)
 
 
 def _new_id(prefix: str) -> str:
@@ -205,17 +216,7 @@ def _validate_novel_spec(payload: dict) -> NovelSpec:
     schema_payload = {
         key: value
         for key, value in payload.items()
-        if key
-        not in {
-            "lock_owner",
-            "lock_reason",
-            "lock_updated_at",
-            "revision_id",
-            "parent_revision",
-            "revision_history",
-            "updated_by",
-            "updated_at",
-        }
+        if key not in NON_SCHEMA_ARTIFACT_FIELDS
     }
     try:
         return NovelSpec.model_validate(schema_payload)
@@ -417,17 +418,7 @@ def _structured_validation_errors(payload: dict) -> list[dict]:
     schema_payload = {
         key: value
         for key, value in payload.items()
-        if key
-        not in {
-            "lock_owner",
-            "lock_reason",
-            "lock_updated_at",
-            "revision_id",
-            "parent_revision",
-            "revision_history",
-            "updated_by",
-            "updated_at",
-        }
+        if key not in NON_SCHEMA_ARTIFACT_FIELDS
     }
     try:
         NovelSpec.model_validate(schema_payload)
@@ -870,11 +861,7 @@ def create_app() -> FastAPI:
             return {
                 **validation,
                 "artifact": artifact,
-                "lock": {
-                    "status": artifact.get("lock_status", "unlocked"),
-                    "locked_by": artifact.get("lock_owner"),
-                    "locked_at": artifact.get("lock_updated_at"),
-                },
+                "lock": _lock_state(artifact),
             }
         lock_result = _lock_payload(artifact_id, artifact, request)
         return {

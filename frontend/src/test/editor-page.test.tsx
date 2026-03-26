@@ -60,7 +60,7 @@ describe('editor page', () => {
 
     await waitFor(() => expect(screen.getByText('MVP Spec Review Gate')).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: /validate & lock spec/i }));
+    await userEvent.click(screen.getByRole('button', { name: /validate and lock spec/i }));
     await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
 });

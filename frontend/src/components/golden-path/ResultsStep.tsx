@@ -96,12 +96,14 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                   <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
                     {id}
                   </Link>
-                  <Link
-                    to={`/editor/${encodeURIComponent(id)}?workflow=spec-review`}
-                    className="gp-result-review-link"
-                  >
-                    Review &amp; Lock →
-                  </Link>
+                  {id.startsWith('SPEC-') && (
+                    <Link
+                      to={`/editor/${encodeURIComponent(id)}?workflow=spec-review`}
+                      className="gp-result-review-link"
+                    >
+                      Review &amp; Lock →
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

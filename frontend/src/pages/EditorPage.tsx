@@ -16,6 +16,7 @@ import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DiffPanel } from '../components/shared/DiffPanel';
+import { isNovelSpecArtifact } from '../utils/artifacts';
 
 interface EditorSectionProps {
   title: string;
@@ -293,8 +294,7 @@ export function EditorPage() {
     // handled by jsonError state
   }
 
-  const meta = parsedPayload['metadata'] as Record<string, unknown> | undefined;
-  const isNovelSpec = meta?.type === 'novel_spec' || !!parsedPayload['story_architecture'];
+  const isNovelSpec = isNovelSpecArtifact(parsedPayload);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
 
   const renderStructuredField = (label: string, path: string, multiline = false) => {
@@ -456,7 +456,7 @@ export function EditorPage() {
               <li>Run the blocking validation-and-lock gate to unlock downstream drafting.</li>
             </ol>
             {isDirty && (
-              <p className="text-muted text-sm">
+              <p className="text-muted text-sm" role="status">
                 Save your edits before locking so the validated artifact exactly matches the reviewed spec.
               </p>
             )}
@@ -510,11 +510,18 @@ export function EditorPage() {
           >
             {isValidating ? '…' : '✓'} Validate
           </button>
-          {isNovelSpec && !isLocked && (
+          {isSpecReviewFlow && !isLocked && (
             <button
               className="btn btn-primary btn-sm"
               onClick={() => validateAndLockMutation.mutate()}
               disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
+              aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
+              aria-label={
+                isDirty
+                  ? 'Validate and lock spec disabled until edits are saved'
+                  : 'Validate and lock spec'
+              }
+              title={isDirty ? 'Save your edits before locking the spec.' : undefined}
             >
               {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Validate & Lock Spec'}
             </button>
