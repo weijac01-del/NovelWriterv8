@@ -4,6 +4,19 @@
 
 NovelWriter is designed so upstream decisions constrain downstream generation.
 
+
+## MVP Alignment (Official Canonical Path)
+
+For current MVP expectations, this lifecycle is operationalized by:
+- `MVP_GOLDEN_PATH.md` (official stage-by-stage path),
+- `MVP_INPUT_OUTPUT_CONTRACT.md` (required inputs/outputs),
+- `MVP_ACCEPTANCE_CRITERIA.md` (pass/fail gate),
+- `MVP_DEMO_SCRIPT.md` and `EXAMPLE_MVP_RUN.md` (demoable reference behavior).
+
+When evaluating "does NovelWriter work today?", use the MVP documents above as the canonical interpretation layer.
+
+---
+
 **Canonical order:**
 
 1. Market research / inspiration gathering

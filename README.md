@@ -10,6 +10,21 @@ The AI writer is downstream of this pipeline. It is important, but it is not the
 
 ---
 
+## MVP Golden Path (Official, Current Reality)
+
+If you need the **single official way NovelWriter works today**, start here:
+
+1. [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md)
+2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](MVP_INPUT_OUTPUT_CONTRACT.md)
+3. [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md)
+4. [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md)
+5. [`EXAMPLE_MVP_RUN.md`](EXAMPLE_MVP_RUN.md)
+6. [`MVP_KNOWN_LIMITATIONS.md`](MVP_KNOWN_LIMITATIONS.md)
+
+These files are the canonical MVP layer for demo, review, QA, and implementation alignment.
+
+---
+
 ## What NovelWriter Is
 
 NovelWriter is a **variable-first, artifact-first system** that turns research and structured decisions into novel-length manuscripts.
@@ -89,6 +104,7 @@ The documentation layer defines the product. Code is an implementation subset.
 - **AI onboarding rules:** [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
 - **Product thesis:** [`PRODUCT_FOUNDATION.md`](PRODUCT_FOUNDATION.md)
 - **Lifecycle reference:** [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md)
+- **Canonical MVP path:** [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md)
 - **Original vision source:** [`Project Instructions/Project Overview.md`](Project%20Instructions/Project%20Overview.md)
 - **Execution status:** [`Development_Tracker_MVP.md`](Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](Development_Tracker_Perfect.md)
 

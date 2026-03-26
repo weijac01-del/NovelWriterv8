@@ -72,3 +72,17 @@ You must keep these distinct:
 ## Decision Rule
 
 If there is a conflict between “local implementation convenience” and “documented product architecture,” choose documented product architecture.
+
+
+## MVP Canonical Layer (Required for Product Proposals)
+
+Before proposing any product-flow change, read these files after the strict reading order above:
+
+1. `MVP_GOLDEN_PATH.md`
+2. `MVP_INPUT_OUTPUT_CONTRACT.md`
+3. `MVP_ACCEPTANCE_CRITERIA.md`
+4. `MVP_DEMO_SCRIPT.md`
+5. `EXAMPLE_MVP_RUN.md`
+6. `MVP_KNOWN_LIMITATIONS.md`
+
+Treat these as the source-of-truth for **current MVP reality**. Do not substitute aspirational Perfect-state assumptions.

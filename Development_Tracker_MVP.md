@@ -11,6 +11,21 @@ This tracker describes the **near-term execution bar** only. It does not redefin
 
 ---
 
+
+## Canonical MVP Evaluation Layer
+
+The official MVP pass/fail and demo interpretation lives in:
+- `MVP_GOLDEN_PATH.md`
+- `MVP_INPUT_OUTPUT_CONTRACT.md`
+- `MVP_ACCEPTANCE_CRITERIA.md`
+- `MVP_DEMO_SCRIPT.md`
+- `EXAMPLE_MVP_RUN.md`
+- `MVP_KNOWN_LIMITATIONS.md`
+
+Use these files to judge whether the MVP is "real" end-to-end. This tracker remains status-oriented, while acceptance criteria remain gate-oriented.
+
+---
+
 ## MVP Definition
 
 The MVP demonstrates that the **research → concept → spec → lock → draft → QA → revise** pipeline works end-to-end, even if individual stages are simplified or partially manual.
