@@ -2224,6 +2224,44 @@ img, svg {
   border-radius: var(--radius-sm);
 }
 
+.gp-results-status-bar {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: var(--space-4) 0;
+}
+
+.gp-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.gp-status-badge--success {
+  background: var(--color-bg-success, #dcfce7);
+  color: var(--color-text-success, #166534);
+}
+
+.gp-status-badge--warning {
+  background: var(--color-bg-warning, #fef3c7);
+  color: var(--color-text-warning, #92400e);
+}
+
+.gp-status-badge--pending {
+  background: var(--color-bg-muted, #f1f5f9);
+  color: var(--color-text-secondary, #64748b);
+}
+
+.gp-status-badge--info {
+  background: var(--color-bg-info, #dbeafe);
+  color: var(--color-text-info, #1e40af);
+}
+
 .gp-results-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

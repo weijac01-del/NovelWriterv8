@@ -37,6 +37,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     artifacts,
     (a) => a.toLowerCase().includes('spec') || a.toLowerCase().startsWith('spec-'),
   );
+  const planningArtifacts = filterArtifactsByType(
+    artifacts,
+    (a) => a.toLowerCase().includes('plan') || a.toLowerCase().includes('outline') || a.toLowerCase().includes('beat'),
+  );
   const draftArtifacts = filterArtifactsByType(
     artifacts,
     (a) => a.toLowerCase().includes('draft') || a.toLowerCase().includes('chapter'),
@@ -48,9 +52,14 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     (a) =>
       !conceptArtifacts.includes(a) &&
       !specArtifacts.includes(a) &&
+      !planningArtifacts.includes(a) &&
       !draftArtifacts.includes(a) &&
       !qaArtifacts.includes(a),
   );
+
+  // Derive spec lock and QA status from run data
+  const specLocked = specArtifacts.length > 0;
+  const qaStatus = issues.length === 0 && !isFailed ? 'passed' : issues.length > 0 ? 'issues' : 'unknown';
 
   return (
     <div className="gp-results">
@@ -66,6 +75,21 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <p className="gp-results-run-id">
           Run: <Link to={`/runs/${encodeURIComponent(runId)}`}><code>{runId}</code></Link>
         </p>
+      </div>
+
+      {/* Pipeline status badges */}
+      <div className="gp-results-status-bar">
+        <span className={`gp-status-badge ${specLocked ? 'gp-status-badge--success' : 'gp-status-badge--pending'}`}>
+          {specLocked ? '🔒 Spec Locked' : '📋 Spec Pending'}
+        </span>
+        <span className={`gp-status-badge ${qaStatus === 'passed' ? 'gp-status-badge--success' : qaStatus === 'issues' ? 'gp-status-badge--warning' : 'gp-status-badge--pending'}`}>
+          {qaStatus === 'passed' ? '✅ QA Passed' : qaStatus === 'issues' ? `⚠️ ${issues.length} QA Issue${issues.length !== 1 ? 's' : ''}` : '🔍 QA Pending'}
+        </span>
+        {continuity.length > 0 && (
+          <span className="gp-status-badge gp-status-badge--info">
+            📊 {continuity.length} Continuity Check{continuity.length !== 1 ? 's' : ''}
+          </span>
+        )}
       </div>
 
       {/* Results cards */}
@@ -123,6 +147,30 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </ul>
           ) : (
             <p className="gp-result-empty">No spec artifacts found</p>
+          )}
+        </div>
+
+        {/* Draft */}
+        <div className="gp-result-card">
+          <div className="gp-result-card-header">
+            <span className="gp-result-card-icon">🗺️</span>
+            <h3 className="gp-result-card-title">Planning</h3>
+          </div>
+          <p className="gp-result-card-description">
+            Chapter outlines, beat sheets, and narrative arc plans.
+          </p>
+          {planningArtifacts.length > 0 ? (
+            <ul className="gp-result-artifact-list">
+              {planningArtifacts.map((id) => (
+                <li key={id}>
+                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    {id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="gp-result-empty">Planning artifacts included in run details</p>
           )}
         </div>
 
