@@ -369,6 +369,28 @@ class PreparedConceptRun(BaseModel):
     auto_selected_concept_id: str | None = None
 
 
+class PreparedSpecRun(BaseModel):
+    """Paused Golden Path state after spec build/validation, before user review + lock.
+
+    This is the second human decision gate in the Golden Path.  The user
+    reviews the generated spec, optionally edits it, and then explicitly
+    locks it to proceed with planning/drafting.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: str
+    input: GoldenPathInput
+    stages: list[StageResult]
+    seed: SeedPacket
+    research: ResearchPacket
+    concept_candidates: list[ConceptCandidate]
+    selected_concept_id: str
+    spec: NovelSpec
+    spec_valid: bool
+    spec_issues: list[str] = Field(default_factory=list)
+
+
 # ---------------------------------------------------------------------------
 # Stage implementations
 # ---------------------------------------------------------------------------
@@ -1846,6 +1868,319 @@ class GoldenPathRunner:
             concept_candidates=ranked,
             auto_selected_concept_id=selected.concept.metadata.id,
         )
+
+    # ------------------------------------------------------------------
+    # Phase 2 (new): Build spec from greenlit concept — pauses for
+    # user review before locking.
+    # ------------------------------------------------------------------
+
+    def build_spec(
+        self,
+        prepared: PreparedConceptRun,
+        selected_concept_id: str,
+    ) -> PreparedSpecRun:
+        """Build + validate a spec from the greenlit concept, then pause.
+
+        Returns a ``PreparedSpecRun`` that the caller can present to the
+        user for review.  Call ``complete_from_locked_spec`` to lock the
+        spec and continue the pipeline.
+        """
+        run_id = prepared.run_id
+        user_input = prepared.input
+        stages = list(prepared.stages)
+
+        # Resolve selected concept
+        try:
+            selected = next(
+                c for c in prepared.concept_candidates
+                if c.concept.metadata.id == selected_concept_id
+            )
+        except StopIteration as exc:
+            raise ValueError(
+                f"Unknown concept id '{selected_concept_id}' "
+                f"for prepared run {prepared.run_id}"
+            ) from exc
+
+        # ---- Concept greenlight stage ----
+        stages.append(
+            StageResult(
+                stage="concept_greenlight",
+                status=StageStatus.success,
+                artifact_ids=[selected.concept.metadata.id],
+                summary=(
+                    f"Human greenlight selected "
+                    f"'{selected.concept.metadata.summary}' "
+                    f"(score={selected.total_score:.3f})."
+                ),
+            )
+        )
+
+        # ---- Spec generation ----
+        ai_spec_used = False
+        if user_input.use_ai_spec_builder:
+            from novelwriter.spec_builder import SpecBuilder
+
+            builder = SpecBuilder()
+            build_result = builder.build(
+                selected.concept,
+                prepared.seed,
+                genre=user_input.genre,
+                chapter_count=user_input.chapter_count,
+                target_word_count=user_input.target_word_count,
+                run_id=run_id,
+            )
+            spec = build_result.spec
+            ai_spec_used = build_result.ai_used
+        else:
+            spec_gen = SpecGenerator()
+            spec = spec_gen.generate(selected.concept, prepared.seed, user_input)
+
+        spec_method = "AI spec builder" if ai_spec_used else "procedural"
+        stages.append(
+            StageResult(
+                stage="spec_generation",
+                status=StageStatus.success,
+                artifact_ids=[spec.metadata.id],
+                summary=(
+                    f"Generated NovelSpec ({spec.metadata.id}) "
+                    f"with {spec.chapter_plan.chapter_count} chapters "
+                    f"via {spec_method} generation."
+                ),
+            )
+        )
+
+        # ---- Spec validation ----
+        validator = SpecValidator()
+        is_valid, issues = validator.validate(spec)
+        stages.append(
+            StageResult(
+                stage="spec_validation",
+                status=StageStatus.success if is_valid else StageStatus.failed,
+                artifact_ids=[spec.metadata.id],
+                summary=(
+                    "Spec passed all validation checks."
+                    if is_valid
+                    else f"Validation failed: {'; '.join(issues)}"
+                ),
+                error=None if is_valid else "; ".join(issues),
+            )
+        )
+
+        return PreparedSpecRun(
+            run_id=run_id,
+            input=user_input,
+            stages=stages,
+            seed=prepared.seed,
+            research=prepared.research,
+            concept_candidates=prepared.concept_candidates,
+            selected_concept_id=selected.concept.metadata.id,
+            spec=spec,
+            spec_valid=is_valid,
+            spec_issues=issues,
+        )
+
+    # ------------------------------------------------------------------
+    # Phase 3 (new): Lock spec and complete remaining pipeline stages.
+    # ------------------------------------------------------------------
+
+    def complete_from_locked_spec(
+        self,
+        prepared_spec: PreparedSpecRun,
+    ) -> GoldenPathResult:
+        """Lock the spec and run planning → drafting → continuity → QA → revision → export."""
+        run_id = prepared_spec.run_id
+        user_input = prepared_spec.input
+        stages = list(prepared_spec.stages)
+        spec = prepared_spec.spec
+
+        result = GoldenPathResult(
+            run_id=run_id,
+            input=user_input,
+            stages=stages,
+            seed_packet_id=prepared_spec.seed.metadata.id,
+            research_packet_id=prepared_spec.research.metadata.id,
+            concept_candidates=prepared_spec.concept_candidates,
+            selected_concept_id=prepared_spec.selected_concept_id,
+            spec_id=spec.metadata.id,
+        )
+
+        try:
+            # ---- Spec lock ----
+            locker = SpecLocker()
+            spec = locker.lock(spec)
+            stages.append(
+                StageResult(
+                    stage="spec_lock",
+                    status=StageStatus.success,
+                    artifact_ids=[spec.metadata.id],
+                    summary=f"Spec {spec.metadata.id} LOCKED. This is the control point.",
+                )
+            )
+            result = result.model_copy(update={"spec_locked": True})
+
+            # ---- Planning ----
+            planner = PlanningEngine()
+            planning = planner.plan(spec)
+            stages.append(
+                StageResult(
+                    stage="planning",
+                    status=StageStatus.success,
+                    artifact_ids=[planning.spec_id],
+                    summary=(
+                        f"Planned {len(planning.chapter_outlines)} chapters, "
+                        f"{planning.total_planned_words:,} words."
+                    ),
+                )
+            )
+            result = result.model_copy(update={"planning": planning})
+
+            # ---- Drafting ----
+            drafter = DraftingEngine()
+            draft = drafter.draft(spec, planning)
+            stages.append(
+                StageResult(
+                    stage="drafting",
+                    status=StageStatus.success,
+                    artifact_ids=[draft.spec_id],
+                    summary=(
+                        f"Drafted {len(draft.chapters)} chapters, "
+                        f"{draft.total_word_count:,} words total."
+                    ),
+                )
+            )
+            result = result.model_copy(update={"draft": draft})
+
+            # ---- Continuity update ----
+            continuity_updater = ContinuityUpdater()
+            ledger = continuity_updater.update(spec, draft)
+            stages.append(
+                StageResult(
+                    stage="continuity_update",
+                    status=StageStatus.success,
+                    artifact_ids=[ledger.metadata.id],
+                    summary=(
+                        f"Continuity ledger updated: {len(ledger.entities)} entities, "
+                        f"{len(ledger.timeline)} timeline events, "
+                        f"{len(ledger.unresolved_threads)} unresolved threads."
+                    ),
+                )
+            )
+            result = result.model_copy(update={"continuity_ledger_id": ledger.metadata.id})
+
+            # ---- QA evaluation ----
+            if user_input.enable_enhanced_qa:
+                qa_gate = EnhancedQAGate(
+                    narrative_pass_threshold=user_input.narrative_pass_threshold,
+                )
+                qa = qa_gate.evaluate(spec, draft, ledger)
+            else:
+                qa_evaluator = QAEvaluator()
+                qa = qa_evaluator.evaluate(spec, draft, ledger)
+            stages.append(
+                StageResult(
+                    stage="qa_evaluation",
+                    status=StageStatus.success,
+                    artifact_ids=[qa.metadata.id],
+                    summary=(
+                        f"QA {qa.overall_status.upper()}: "
+                        f"{sum(1 for c in qa.checks if c.status == 'pass')}"
+                        f"/{len(qa.checks)} checks passed."
+                    ),
+                )
+            )
+            result = result.model_copy(
+                update={
+                    "qa_results_id": qa.metadata.id,
+                    "qa_passed": qa.overall_status == "pass",
+                }
+            )
+
+            # ---- Revision (MVP requires at least one revision pass) ----
+            if user_input.enable_revision and qa.overall_status != "pass":
+                from novelwriter.revision_engine import RevisionPipeline
+
+                revision_pipeline = RevisionPipeline(
+                    max_cycles=user_input.max_revision_cycles,
+                )
+                draft, ledger, qa, revision_log = revision_pipeline.run(
+                    spec, draft, planning, ledger, qa,
+                )
+                stages.append(
+                    StageResult(
+                        stage="revision",
+                        status=(
+                            StageStatus.success
+                            if revision_log.revision_complete
+                            else StageStatus.failed
+                        ),
+                        artifact_ids=[revision_log.metadata.id],
+                        summary=revision_log.summary,
+                    )
+                )
+                result = result.model_copy(
+                    update={
+                        "revision_log": revision_log,
+                        "revision_applied": True,
+                        "qa_results_id": qa.metadata.id,
+                        "qa_passed": qa.overall_status == "pass",
+                        "draft": draft,
+                        "continuity_ledger_id": ledger.metadata.id,
+                    }
+                )
+
+            # ---- Export ----
+            bundler = ExportBundler()
+            export = bundler.export(
+                user_input, spec, draft, qa, planning, ledger,
+                self.output_dir,
+                revision_log=result.revision_log,
+            )
+            stages.append(
+                StageResult(
+                    stage="export",
+                    status=StageStatus.success,
+                    artifact_ids=[export.export_id],
+                    summary=(
+                        f"Export bundle '{export.export_id}' created. "
+                        f"{export.chapter_count} chapters, "
+                        f"{export.total_word_count:,} words. "
+                        f"QA: {'PASSED' if export.qa_passed else 'FAILED'}."
+                    ),
+                )
+            )
+            result = result.model_copy(
+                update={
+                    "export": export,
+                    "success": True,
+                    "stages": stages,
+                }
+            )
+
+        except Exception as exc:
+            stages.append(
+                StageResult(
+                    stage="error",
+                    status=StageStatus.failed,
+                    summary=str(exc),
+                    error=str(exc),
+                )
+            )
+            result = result.model_copy(
+                update={
+                    "error": str(exc),
+                    "stages": stages,
+                }
+            )
+
+        # Record pipeline analytics (best-effort)
+        try:
+            analytics_dir = self.output_dir or Path.cwd()
+            analytics = PipelineAnalytics(data_dir=analytics_dir)
+            analytics.record_run(result)
+        except Exception:  # noqa: BLE001
+            pass
+
+        return result
 
     def complete_from_greenlight(
         self,

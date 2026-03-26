@@ -80,6 +80,7 @@ class GoldenPathSessionState(BaseModel):
     created_at: str
     updated_at: str
     prepared: dict
+    spec_review: dict | None = None
     result: dict | None = None
 
 
@@ -173,14 +174,39 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
 
 def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
     prepared = session.prepared
+    spec_review = session.spec_review or {}
     result = session.result or {}
-    active = result if result else prepared
+    # Resolve the most advanced state for stages/artifacts
+    active = result if result else spec_review if spec_review else prepared
     stages = active.get("stages", [])
     artifact_ids = [
         artifact_id
         for stage in stages
         for artifact_id in stage.get("artifact_ids", [])
     ]
+    # Build spec summary from spec_review data when available
+    spec_summary: dict | None = None
+    if spec_review:
+        raw_spec = spec_review.get("spec", {})
+        spec_summary = {
+            "spec_id": raw_spec.get("metadata", {}).get("id"),
+            "lock_status": raw_spec.get("lock_status", "unlocked"),
+            "genre": raw_spec.get("commercial_positioning", {}).get("genre"),
+            "audience": raw_spec.get("commercial_positioning", {}).get("audience_segment"),
+            "promise": raw_spec.get("commercial_positioning", {}).get("promise_statement"),
+            "beat_model": raw_spec.get("story_architecture", {}).get("beat_model"),
+            "theme": raw_spec.get("story_architecture", {}).get("theme_statement"),
+            "chapter_count": raw_spec.get("chapter_plan", {}).get("chapter_count"),
+            "target_word_count": raw_spec.get("chapter_plan", {}).get("target_word_count"),
+            "characters": [
+                {"name": ch.get("name"), "role": ch.get("role"), "arc": ch.get("arc")}
+                for ch in raw_spec.get("characters", [])
+            ],
+            "setting": raw_spec.get("setting_plan", {}).get("setting_overview"),
+            "valid": spec_review.get("spec_valid", False),
+            "issues": spec_review.get("spec_issues", []),
+        }
+
     return {
         "run_id": session.run_id,
         "status": session.status,
@@ -190,10 +216,17 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         "stages": stages,
         "concept_candidates": prepared.get("concept_candidates", []),
         "auto_selected_concept_id": prepared.get("auto_selected_concept_id"),
-        "selected_concept_id": result.get("selected_concept_id"),
+        "selected_concept_id": (
+            spec_review.get("selected_concept_id")
+            or result.get("selected_concept_id")
+        ),
         "artifact_ids": artifact_ids,
-        "spec_id": result.get("spec_id"),
+        "spec_id": result.get("spec_id") or (
+            spec_review.get("spec", {}).get("metadata", {}).get("id")
+            if spec_review else None
+        ),
         "spec_locked": result.get("spec_locked", False),
+        "spec_summary": spec_summary,
         "qa_passed": result.get("qa_passed"),
         "revision_applied": result.get("revision_applied", False),
         "error": result.get("error"),
@@ -1174,7 +1207,39 @@ def create_app() -> FastAPI:
         prepared = PreparedConceptRun.model_validate(session.prepared)
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
-        result = runner.complete_from_greenlight(prepared, request.concept_id)
+        spec_run = runner.build_spec(prepared, request.concept_id)
+        session = session.model_copy(
+            update={
+                "status": "awaiting_spec_review",
+                "updated_at": datetime.now(tz=UTC).isoformat(),
+                "spec_review": spec_run.model_dump(mode="json"),
+            }
+        )
+        _save_golden_path_session(session)
+        return _golden_path_detail_payload(session)
+
+    @app.post("/api/golden-path/runs/{run_id}/lock-and-continue")
+    def lock_and_continue_golden_path(run_id: str) -> dict:
+        from novelwriter.golden_path import GoldenPathRunner, PreparedSpecRun
+
+        session = _load_golden_path_session(run_id)
+        if session.status != "awaiting_spec_review" or not session.spec_review:
+            raise HTTPException(
+                status_code=409,
+                detail="Run is not in spec-review state.",
+            )
+        spec_run = PreparedSpecRun.model_validate(session.spec_review)
+        if not spec_run.spec_valid:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Cannot lock: spec validation failed — {'; '.join(spec_run.spec_issues)}",
+            )
+        output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
+        runner = GoldenPathRunner(output_dir=output_dir)
+        # Force enable_revision for MVP compliance (at least one revision pass)
+        patched_input = spec_run.input.model_copy(update={"enable_revision": True})
+        spec_run = spec_run.model_copy(update={"input": patched_input})
+        result = runner.complete_from_locked_spec(spec_run)
         session = session.model_copy(
             update={
                 "status": "completed" if result.success else "failed",

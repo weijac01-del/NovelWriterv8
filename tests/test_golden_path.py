@@ -703,3 +703,133 @@ class TestGoldenPathEndToEnd:
         assert len(result.concept_candidates) == 3
         scores = [c.total_score for c in result.concept_candidates]
         assert scores == sorted(scores, reverse=True)
+
+
+# ---------------------------------------------------------------------------
+# New: Tests for the 3-phase Golden Path (spec review pause)
+# ---------------------------------------------------------------------------
+
+
+class TestBuildSpec:
+    """Tests for GoldenPathRunner.build_spec() — concept→spec pause."""
+
+    def test_build_spec_produces_prepared_spec_run(self, demo_input: GoldenPathInput):
+        from novelwriter.golden_path import PreparedSpecRun
+
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        assert concept_id is not None
+
+        spec_run = runner.build_spec(prepared, concept_id)
+        assert isinstance(spec_run, PreparedSpecRun)
+        assert spec_run.run_id == prepared.run_id
+        assert spec_run.selected_concept_id == concept_id
+        assert spec_run.spec is not None
+        assert spec_run.spec.lock_status == "unlocked"
+        assert spec_run.spec_valid is True
+        assert len(spec_run.spec_issues) == 0
+
+    def test_build_spec_stages_include_greenlight_and_spec(self, demo_input: GoldenPathInput):
+        from novelwriter.golden_path import PreparedSpecRun
+
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+
+        stage_names = [s.stage for s in spec_run.stages]
+        assert "input_normalization" in stage_names
+        assert "concept_generation" in stage_names
+        assert "concept_evaluation" in stage_names
+        assert "concept_greenlight" in stage_names
+        assert "spec_generation" in stage_names
+        assert "spec_validation" in stage_names
+
+    def test_build_spec_rejects_unknown_concept(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        with pytest.raises(ValueError, match="Unknown concept"):
+            runner.build_spec(prepared, "BOGUS-ID")
+
+    def test_build_spec_serialization(self, demo_input: GoldenPathInput):
+        from novelwriter.golden_path import PreparedSpecRun
+
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+
+        data = spec_run.model_dump(mode="json")
+        assert isinstance(data, dict)
+        reparsed = PreparedSpecRun.model_validate(data)
+        assert reparsed.spec.metadata.id == spec_run.spec.metadata.id
+
+
+class TestCompleteFromLockedSpec:
+    """Tests for GoldenPathRunner.complete_from_locked_spec()."""
+
+    def test_completes_full_pipeline(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+        result = runner.complete_from_locked_spec(spec_run)
+
+        assert isinstance(result, GoldenPathResult)
+        assert result.success is True
+        assert result.spec_locked is True
+        assert result.export is not None
+        assert result.error is None
+
+    def test_spec_locked_in_result(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+        result = runner.complete_from_locked_spec(spec_run)
+
+        assert result.spec_locked is True
+        stage_names = [s.stage for s in result.stages]
+        assert "spec_lock" in stage_names
+
+    def test_all_mvp_stages_present(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+        result = runner.complete_from_locked_spec(spec_run)
+
+        stage_names = [s.stage for s in result.stages]
+        required = [
+            "input_normalization",
+            "concept_generation",
+            "concept_evaluation",
+            "concept_greenlight",
+            "spec_generation",
+            "spec_validation",
+            "spec_lock",
+            "planning",
+            "drafting",
+            "continuity_update",
+            "qa_evaluation",
+            "export",
+        ]
+        for req in required:
+            assert req in stage_names, f"Missing stage: {req}"
+
+    def test_three_phase_equals_one_shot(self, demo_input: GoldenPathInput):
+        """Three-phase split pipeline should produce same stages as one-shot."""
+        runner = GoldenPathRunner()
+        # One-shot
+        one_shot = runner.run(demo_input)
+        one_shot_stages = {s.stage for s in one_shot.stages}
+
+        # Three-phase
+        prepared = runner.prepare_concepts(demo_input)
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+        result = runner.complete_from_locked_spec(spec_run)
+        three_phase_stages = {s.stage for s in result.stages}
+
+        assert one_shot_stages == three_phase_stages

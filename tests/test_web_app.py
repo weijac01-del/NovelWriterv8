@@ -138,9 +138,17 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
     )
     assert greenlit.status_code == 200
     completed = greenlit.json()
-    assert completed["status"] == "completed"
+    assert completed["status"] == "awaiting_spec_review"
     assert completed["selected_concept_id"] == choice
-    assert completed["spec_locked"] is True
+    assert completed["spec_summary"] is not None
+    assert completed["spec_summary"]["valid"] is True
+
+    # Lock the spec and continue the pipeline
+    locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+    assert locked.status_code == 200
+    final = locked.json()
+    assert final["status"] == "completed"
+    assert final["spec_locked"] is True
 
 
 def test_search_and_export_center(tmp_path: Path):
