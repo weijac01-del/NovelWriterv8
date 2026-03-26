@@ -5,6 +5,12 @@
 
 ---
 
+## Interpretation Guardrail
+
+This tracker describes the **near-term execution bar** only. It does not redefine long-term product vision or current implementation reality. Use this with `README.md`, `PRODUCT_FOUNDATION.md`, and `Development_Tracker_Perfect.md` to preserve all three distinctions.
+
+---
+
 ## MVP Definition
 
 The MVP demonstrates that the **research → concept → spec → lock → draft → QA → revise** pipeline works end-to-end, even if individual stages are simplified or partially manual.
