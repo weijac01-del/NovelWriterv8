@@ -2095,7 +2095,7 @@ class GoldenPathRunner:
                 }
             )
 
-            # ---- Revision (MVP requires at least one revision pass) ----
+            # ---- Revision (runs when enabled and QA reports issues) ----
             if user_input.enable_revision and qa.overall_status != "pass":
                 from novelwriter.revision_engine import RevisionPipeline
 
