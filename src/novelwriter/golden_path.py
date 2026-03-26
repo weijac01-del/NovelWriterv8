@@ -2072,12 +2072,12 @@ class GoldenPathRunner:
                 }
             )
 
-        # Record pipeline analytics (non-blocking)
+        # Record pipeline analytics (best-effort, never blocks the pipeline)
         try:
             analytics_dir = self.output_dir or Path.cwd()
             analytics = PipelineAnalytics(data_dir=analytics_dir)
             analytics.record_run(result)
-        except Exception:
-            pass  # Analytics recording is non-blocking
+        except Exception:  # noqa: BLE001 — analytics must not break the pipeline
+            pass
 
         return result

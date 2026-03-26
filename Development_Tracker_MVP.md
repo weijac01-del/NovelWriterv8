@@ -109,7 +109,7 @@ The MVP is not the full vision. It is the minimum implementation that proves the
 | Continuity ledger v2 | ✅ Done | Propose → validate → commit model |
 | Editorial control plane | ✅ Done | Inspectors, reporting, CLI commands |
 | Web control plane | ✅ Done | FastAPI backend + React frontend |
-| End-to-end drafting with QA gating | 🔶 Partial | Runtime exists, full QA gating integration in progress |
+| End-to-end drafting with QA gating | ✅ Done | `EnhancedQAGate` integrates 17 EvalHarness evaluators (POV, pacing, repetition, style drift, continuity, etc.) as blocking QA gate in golden path. Enabled via `enable_enhanced_qa` flag. |
 
 ### M6 — Revision Pipeline MVP
 
@@ -128,14 +128,15 @@ The MVP is not the full vision. It is the minimum implementation that proves the
 |------|--------|-------|
 | Export packaging workflow defined | ✅ Done | `workflows/export_packaging.md` |
 | Publish package manifest template | ✅ Done | `templates/publish_package_manifest.md` |
-| Automated export assembly | ⬜ Not started | Workflow defined, automation pending |
+| Automated export assembly | ✅ Done | `ExportEngine` supports JSON, Markdown, HTML, and EPUB formats. `EpubExporter` produces EPUB 3.0 packages with title page, styled chapters, TOC. Golden path auto-exports. |
+| Pipeline analytics | ✅ Done | `PipelineAnalytics` tracks stage-level metrics, QA trends, genre distribution. Web API endpoints + React analytics dashboard. |
 
 ---
 
 ## Summary
 
-**What is done:** Schema foundations, governance layer, all workflow definitions, QA suites, style/genre libraries, a working narrative runtime with web UI, and automated multi-pass revision pipeline (developmental → continuity → line editing).
+**What is done:** Schema foundations, governance layer, all workflow definitions, QA suites, style/genre libraries, a working narrative runtime with web UI, automated multi-pass revision pipeline, full EvalHarness QA gating integration, EPUB export, and pipeline analytics.
 
-**What remains for MVP:** Automation of the upstream pipeline stages (trend collection, concept synthesis, spec population, spec locking UI), full integration of QA gating across all pipeline transitions, and automated export assembly.
+**What remains for MVP:** Automation of the upstream pipeline stages (trend collection, concept synthesis, spec population, spec locking UI).
 
-**The critical path:** Spec builder automation → spec lock workflow → integrated QA gating in the draft engine → automated export assembly.
+**The critical path:** Spec builder automation → spec lock workflow → upstream pipeline automation.

@@ -156,7 +156,7 @@ class PipelineAnalytics:
         try:
             raw = json.loads(self._data_path.read_text(encoding="utf-8"))
             return [RunMetrics.model_validate(r) for r in raw]
-        except (json.JSONDecodeError, Exception):
+        except (json.JSONDecodeError, ValueError, OSError):
             return []
 
     def _save(self) -> None:
@@ -321,7 +321,9 @@ class PipelineAnalytics:
             for s in r.stage_metrics:
                 if s.status == "failed":
                     failure_stages[s.stage] = failure_stages.get(s.stage, 0) + 1
-        most_common_failure = max(failure_stages, key=failure_stages.get) if failure_stages else None
+        most_common_failure = (
+            max(failure_stages, key=lambda s: failure_stages[s]) if failure_stages else None
+        )
 
         return AnalyticsSummary(
             total_runs=total,
