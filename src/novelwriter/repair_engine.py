@@ -7,11 +7,10 @@ minimal-scope fixes via the provider layer.
 
 from __future__ import annotations
 
+import re
 import secrets
 from collections import defaultdict
 from datetime import UTC, date, datetime
-
-import re
 
 from novelwriter.artifacts import (
     BlastRadiusEstimate,

@@ -164,7 +164,8 @@ export interface ValidationResponse {
   errors?: ValidationError[];
 }
 
-export interface ValidateAndLockResponse extends ValidationResponse, ArtifactDetailResponse {
+export interface ValidateAndLockResponse extends Omit<ValidationResponse, 'artifact'> {
+  artifact: Artifact;
   lock: {
     status: string;
     locked_by?: string;

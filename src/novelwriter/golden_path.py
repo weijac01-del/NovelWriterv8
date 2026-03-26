@@ -24,7 +24,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from novelwriter.pipeline_analytics import PipelineAnalytics
+from novelwriter.artifacts import EvalReport
+from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
@@ -52,8 +53,7 @@ from novelwriter.models import (
     TimelineEvent,
     TropeBundle,
 )
-from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
-from novelwriter.artifacts import EvalReport
+from novelwriter.pipeline_analytics import PipelineAnalytics
 
 # ---------------------------------------------------------------------------
 # Helpers

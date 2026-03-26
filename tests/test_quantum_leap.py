@@ -8,34 +8,24 @@ Covers:
 
 from __future__ import annotations
 
-import json
 import zipfile
 from datetime import date
 from pathlib import Path
 
 import pytest
 
-from novelwriter.golden_path import (
-    ChapterDraft,
-    ContinuityUpdater,
-    DraftBundle,
-    DraftingEngine,
-    EnhancedQAGate,
-    GoldenPathInput,
-    GoldenPathRunner,
-    InputNormalizer,
-    PlanningEngine,
-    QAEvaluator,
-    SpecGenerator,
-    SpecLocker,
-    StageStatus,
-    ConceptGenerator,
-    ConceptEvaluator,
-)
 from novelwriter.export_engine import (
     EpubExporter,
     ExportEngine,
     ExportFormat,
+)
+from novelwriter.golden_path import (
+    ChapterDraft,
+    DraftBundle,
+    EnhancedQAGate,
+    GoldenPathInput,
+    GoldenPathRunner,
+    QAEvaluator,
 )
 from novelwriter.models import (
     ArtifactStatus,
@@ -50,10 +40,9 @@ from novelwriter.models import (
     Provenance,
     ProvenanceRights,
     ProvenanceSource,
-    QaCheckResult,
     QaResults,
-    SetupPayoff,
     SettingPlan,
+    SetupPayoff,
     StoryArchitecture,
     StyleControls,
     TimelineEvent,
@@ -62,11 +51,8 @@ from novelwriter.models import (
 from novelwriter.pipeline_analytics import (
     AnalyticsSummary,
     PipelineAnalytics,
-    QAMetric,
     RunMetrics,
-    StageMetric,
 )
-
 
 # ---------------------------------------------------------------------------
 # Inline fixture helpers
@@ -316,7 +302,13 @@ class TestEnhancedQAGate:
             assert "setup" in ob and "payoff" in ob
 
     def test_enhanced_qa_gate_report_conversion(self):
-        from novelwriter.artifacts import EvalFamily, EvalIssue, EvalReport, EvalResult, EvalSeverity
+        from novelwriter.artifacts import (
+            EvalFamily,
+            EvalIssue,
+            EvalReport,
+            EvalResult,
+            EvalSeverity,
+        )
 
         eval_result = EvalResult(
             metadata=_make_metadata("EVAL", "eval_result", summary="Test eval"),

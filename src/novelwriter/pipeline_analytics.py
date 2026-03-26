@@ -16,12 +16,11 @@ from __future__ import annotations
 
 import json
 import statistics
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
-
 
 # ---------------------------------------------------------------------------
 # Analytics data models
@@ -207,7 +206,7 @@ class PipelineAnalytics:
 
         metrics = RunMetrics(
             run_id=getattr(result, "run_id", "unknown"),
-            recorded_at=datetime.now(timezone.utc).isoformat(),
+            recorded_at=datetime.now(UTC).isoformat(),
             success=getattr(result, "success", False),
             total_stages=len(stage_metrics),
             stages_passed=stages_passed,
@@ -288,7 +287,7 @@ class PipelineAnalytics:
     def get_summary(self) -> AnalyticsSummary:
         """Compute aggregate analytics across all recorded runs."""
         if not self._runs:
-            return AnalyticsSummary(last_updated=datetime.now(timezone.utc).isoformat())
+            return AnalyticsSummary(last_updated=datetime.now(UTC).isoformat())
 
         total = len(self._runs)
         successful = sum(1 for r in self._runs if r.success)
@@ -339,7 +338,7 @@ class PipelineAnalytics:
             qa_trends=qa_trends,
             genre_distribution=genre_dist,
             most_common_failure_stage=most_common_failure,
-            last_updated=datetime.now(timezone.utc).isoformat(),
+            last_updated=datetime.now(UTC).isoformat(),
         )
 
     def _compute_stage_aggregates(self) -> list[StageAggregate]:

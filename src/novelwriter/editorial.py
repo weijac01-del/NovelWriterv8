@@ -6,10 +6,9 @@ and generating self-contained HTML reports.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html import escape
 from pathlib import Path
-from typing import Optional
 
 from novelwriter.artifacts import (
     CheckpointState,
@@ -19,7 +18,6 @@ from novelwriter.artifacts import (
     LedgerVersion,
     StepRecord,
 )
-
 
 # ---------------------------------------------------------------------------
 # RunInspector
@@ -58,7 +56,7 @@ class RunInspector:
                 continue
         return results
 
-    def load_checkpoint(self, checkpoint_id: str) -> Optional[CheckpointState]:
+    def load_checkpoint(self, checkpoint_id: str) -> CheckpointState | None:
         """Load a specific checkpoint by ID."""
         if not self.checkpoint_dir.exists():
             return None
@@ -74,7 +72,7 @@ class RunInspector:
 
     def inspect_step(
         self, checkpoint: CheckpointState, step_id: str
-    ) -> Optional[StepRecord]:
+    ) -> StepRecord | None:
         """Get details of a specific step from a checkpoint."""
         for step in checkpoint.step_records:
             if step.step_id == step_id:
@@ -258,7 +256,7 @@ def _severity_badge(severity: str) -> str:
 
 
 def _html_skeleton(title: str, body: str) -> str:
-    now = datetime.now(tz=timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(tz=UTC).isoformat(timespec="seconds")
     return (
         "<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
         f"<title>{escape(title)}</title>"

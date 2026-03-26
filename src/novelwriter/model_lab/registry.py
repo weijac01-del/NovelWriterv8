@@ -7,8 +7,6 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from novelwriter.scoring.metrics import Stage
-
 
 class ModelConfig(BaseModel):
     """A registered model configuration."""

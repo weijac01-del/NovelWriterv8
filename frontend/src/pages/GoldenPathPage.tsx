@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useState, useCallback } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createGoldenPathRun, greenlightGoldenPathConcept } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { StepIndicator } from '../components/golden-path/StepIndicator';

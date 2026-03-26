@@ -11,8 +11,8 @@ import re
 import secrets
 from abc import ABC, abstractmethod
 from collections import Counter
-from datetime import date, datetime, timezone
-from typing import Optional
+from datetime import UTC, date, datetime
+from enum import Enum
 
 from novelwriter.artifacts import (
     BenchmarkRun,
@@ -31,8 +31,6 @@ from novelwriter.models import (
     ProvenanceSource,
 )
 
-from enum import Enum
-
 
 class NarrativeFailureCategory(str, Enum):
     """Codified narrative failure taxonomy."""
@@ -50,7 +48,7 @@ def _generate_id(prefix: str) -> str:
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _today() -> date:
@@ -1363,7 +1361,7 @@ class EvalHarness:
         target_id: str,
         content: str,
         context: dict,
-        families: Optional[list[EvalFamily]] = None,
+        families: list[EvalFamily] | None = None,
     ) -> EvalReport:
         evaluators: list[Evaluator] = []
         if families is not None:

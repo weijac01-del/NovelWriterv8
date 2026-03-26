@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from enum import Enum
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from novelwriter.models import BaseMetadata, StableId
-
 
 # ---------------------------------------------------------------------------
 # Program A – Context Engineering
@@ -355,15 +353,15 @@ class StepRecord(BaseModel):
     step_id: str
     step_type: str
     status: StepStatus
-    started_at: Optional[str] = None
-    completed_at: Optional[str] = None
-    duration_seconds: Optional[float] = None
+    started_at: str | None = None
+    completed_at: str | None = None
+    duration_seconds: float | None = None
     input_artifact_ids: list[str] = Field(default_factory=list)
     output_artifact_ids: list[str] = Field(default_factory=list)
-    provider_used: Optional[str] = None
-    token_count: Optional[int] = None
-    cost_estimate: Optional[float] = None
-    error_message: Optional[str] = None
+    provider_used: str | None = None
+    token_count: int | None = None
+    cost_estimate: float | None = None
+    error_message: str | None = None
     human_approval_required: bool = False
 
 
@@ -375,9 +373,9 @@ class CheckpointState(BaseModel):
     project_id: str
     created_at: str
     step_records: list[StepRecord] = Field(default_factory=list)
-    current_step: Optional[str] = None
+    current_step: str | None = None
     graph_state: dict = Field(default_factory=dict)
-    resume_from: Optional[str] = None
+    resume_from: str | None = None
 
 
 class RunTrace(BaseModel):
@@ -389,12 +387,12 @@ class RunTrace(BaseModel):
     pipeline_version: str
     provider_id: str
     started_at: str
-    completed_at: Optional[str] = None
+    completed_at: str | None = None
     steps: list[StepRecord] = Field(default_factory=list)
     total_tokens: int = 0
     total_cost_estimate: float = 0.0
     success: bool = False
-    failure_step: Optional[str] = None
+    failure_step: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -450,7 +448,7 @@ class RepairPlan(BaseModel):
     candidate_fixes: list[CandidateFixSet]
     blast_radius: BlastRadiusEstimate
     approved: bool = False
-    approved_by: Optional[str] = None
+    approved_by: str | None = None
 
 
 class RepairExecutionReport(BaseModel):
@@ -523,7 +521,7 @@ class ProviderConfig(BaseModel):
     provider_id: str
     provider_type: ProviderType
     model_name: str
-    api_endpoint: Optional[str] = None
+    api_endpoint: str | None = None
     max_tokens: int = 4096
     temperature: float = 0.7
     supports_structured_output: bool = True
@@ -581,7 +579,7 @@ class LedgerEntry(BaseModel):
     scene_ref: str
     chapter_ref: str
     version: int = 1
-    supersedes: Optional[str] = None
+    supersedes: str | None = None
     validated: bool = False
 
 

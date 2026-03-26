@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from novelwriter.scoring.metrics import StageScoreResult
+
 from .framework import EvalRun
 from .regression import RegressionReport
 

@@ -10,10 +10,9 @@ from __future__ import annotations
 import json
 import secrets
 import time
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,7 +25,6 @@ from novelwriter.models import (
     ProvenanceSource,
 )
 from novelwriter.providers import ProviderRegistry, ProviderResponse
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -42,7 +40,7 @@ def _make_id(prefix: str) -> str:
 
 def _now_iso() -> str:
     """Return the current UTC time as an ISO-8601 string."""
-    return datetime.now(tz=timezone.utc).isoformat()
+    return datetime.now(tz=UTC).isoformat()
 
 
 def _make_metadata(artifact_id: str, artifact_type: str, summary: str) -> BaseMetadata:
@@ -108,7 +106,7 @@ class StepDefinition(BaseModel):
     step_type: str
     agent_role: AgentRole
     dependencies: list[str] = Field(default_factory=list)
-    provider_preference: Optional[str] = None
+    provider_preference: str | None = None
     task_type: str
     prompt_template: str
     retry_limit: int = 2
@@ -171,7 +169,7 @@ class ExecutionEngine:
         graph: GraphDefinition,
         project_id: str,
         initial_context: dict,
-        resume_from: Optional[str] = None,
+        resume_from: str | None = None,
     ) -> RunTrace:
         """Execute *graph* end-to-end, returning a complete ``RunTrace``."""
         run_id = self._next_id("RUN")
@@ -196,7 +194,7 @@ class ExecutionEngine:
         order = self._topological_sort(graph)
         total_tokens = 0
         total_cost = 0.0
-        failure_step: Optional[str] = None
+        failure_step: str | None = None
         step_snapshots: dict[str, dict] = {}
 
         for step_id in order:
@@ -292,7 +290,7 @@ class ExecutionEngine:
         project_id: str,
         step_ids: list[str],
         context: dict,
-        checkpoint: Optional[CheckpointState] = None,
+        checkpoint: CheckpointState | None = None,
     ) -> RunTrace:
         """Rerun only the specified steps, using existing checkpoint data for others.
 
@@ -316,7 +314,7 @@ class ExecutionEngine:
         order = self._topological_sort(graph)
         total_tokens = 0
         total_cost = 0.0
-        failure_step: Optional[str] = None
+        failure_step: str | None = None
         step_snapshots: dict[str, dict] = {}
 
         for step_id in order:
@@ -394,8 +392,8 @@ class ExecutionEngine:
         project_id: str,
         branch_id: str,
         initial_context: dict,
-        diverge_from_step: Optional[str] = None,
-        checkpoint: Optional[CheckpointState] = None,
+        diverge_from_step: str | None = None,
+        checkpoint: CheckpointState | None = None,
     ) -> RunTrace:
         """Execute a branch of the graph, optionally diverging from a specific step.
 
@@ -425,7 +423,7 @@ class ExecutionEngine:
         order = self._topological_sort(graph)
         total_tokens = 0
         total_cost = 0.0
-        failure_step: Optional[str] = None
+        failure_step: str | None = None
         step_snapshots: dict[str, dict] = {}
 
         for step_id in order:
@@ -516,7 +514,7 @@ class ExecutionEngine:
     def _execute_step(self, step_def: StepDefinition, context: dict) -> StepRecord:
         """Run a single step with retries, returning a ``StepRecord``."""
         attempts = 0
-        last_error: Optional[str] = None
+        last_error: str | None = None
         step_started = self._timestamp()
 
         while attempts <= step_def.retry_limit:
@@ -623,7 +621,7 @@ class ExecutionEngine:
         path.write_text(json.dumps(state.model_dump(), indent=2), encoding="utf-8")
         return path
 
-    def _load_checkpoint(self, checkpoint_id: str) -> Optional[CheckpointState]:
+    def _load_checkpoint(self, checkpoint_id: str) -> CheckpointState | None:
         """Load a ``CheckpointState`` from disk, or ``None`` if missing."""
         path = self._checkpoint_dir / f"{checkpoint_id}.json"
         if not path.exists():

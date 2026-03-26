@@ -4,28 +4,21 @@ from __future__ import annotations
 
 import json
 import secrets
-from datetime import date, datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from novelwriter.models import (
-    BaseMetadata,
-    ArtifactStatus,
-    Provenance,
-    ProvenanceSource,
-    ProvenanceRights,
-)
 from novelwriter.artifacts import (
-    BenchmarkScenario,
     BenchmarkRun,
-    ProviderScorecard,
+    BenchmarkScenario,
     ProviderBenchmarkResult,
+    ProviderScorecard,
 )
-from novelwriter.providers import ProviderRegistry, ProviderBenchmarker
-from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry, BenchmarkFixtures
+from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
 from novelwriter.export_engine import ExportEngine, ExportFormat
+from novelwriter.providers import ProviderBenchmarker, ProviderRegistry
 
 
 def _generate_id(prefix: str) -> str:
@@ -226,7 +219,7 @@ class ResearchRunner:
             provider_scorecards=all_scorecards,
             comparison_summary=comparison,
             best_provider_per_task=best_per_task,
-            completed_at=datetime.now(timezone.utc).isoformat(),
+            completed_at=datetime.now(UTC).isoformat(),
         )
 
     def run_benchmark_suite(self, provider_ids: list[str]) -> ExperimentResult:
@@ -238,7 +231,7 @@ class ResearchRunner:
             provider_ids=provider_ids,
             scenario_ids=[s.scenario_id for s in scenarios],
             output_dir=str(self._output_dir),
-            created_at=datetime.now(timezone.utc).isoformat(),
+            created_at=datetime.now(UTC).isoformat(),
         )
         return self.run_experiment(config)
 
@@ -279,7 +272,7 @@ class ResearchRunner:
             provider_ids=provider_ids,
             scenario_ids=[s.scenario_id for s in filtered],
             output_dir=str(self._output_dir),
-            created_at=datetime.now(timezone.utc).isoformat(),
+            created_at=datetime.now(UTC).isoformat(),
         )
         return self.run_experiment(config)
 

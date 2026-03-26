@@ -9,28 +9,27 @@ from __future__ import annotations
 
 import math
 import secrets
-from datetime import date, datetime, timezone
-from typing import Optional
+from datetime import UTC, date, datetime
 
-from novelwriter.models import (
-    BaseMetadata,
-    NovelSpec,
-    ArtifactStatus,
-    Provenance,
-    ProvenanceSource,
-    ProvenanceRights,
-)
 from novelwriter.artifacts import (
-    ScenePacket,
-    SceneObjective,
-    SceneDraft,
     ArcPacket,
     AssemblyReport,
-    RevelationLedger,
     BeatCoverageReport,
     BeatPlan,
     RevealPlan,
+    RevelationLedger,
+    SceneDraft,
+    SceneObjective,
+    ScenePacket,
     SetupPayoffRegistry,
+)
+from novelwriter.models import (
+    ArtifactStatus,
+    BaseMetadata,
+    NovelSpec,
+    Provenance,
+    ProvenanceRights,
+    ProvenanceSource,
 )
 from novelwriter.providers import ProviderRegistry
 
@@ -68,7 +67,7 @@ def _make_metadata(
     artifact_id: str,
     artifact_type: str,
     summary: str,
-    depends_on: Optional[list[str]] = None,
+    depends_on: list[str] | None = None,
 ) -> BaseMetadata:
     """Create a standard :class:`BaseMetadata` for generated artifacts."""
     today = date.today()
@@ -461,7 +460,7 @@ class SceneDrafter:
             draft_text=response.text,
             word_count=word_count,
             provider_used=response.provider_id,
-            generation_timestamp=datetime.now(tz=timezone.utc).isoformat(),
+            generation_timestamp=datetime.now(tz=UTC).isoformat(),
             quality_flags=quality_flags,
         )
 
@@ -910,7 +909,7 @@ class RevealTracker:
         delivered = 0
 
         for planned_item in self._planned:
-            actual_scene: Optional[str] = None
+            actual_scene: str | None = None
             status = "pending"
             for scene in scene_packets:
                 for info in scene.information_revealed:
@@ -1039,8 +1038,8 @@ class SetupPayoffTracker:
 
         for pair_text in self._pairs:
             entry_id = _make_id("SP")
-            setup_scene: Optional[str] = None
-            payoff_scene: Optional[str] = None
+            setup_scene: str | None = None
+            payoff_scene: str | None = None
 
             parts = pair_text.split("/")
             setup_text = parts[0].strip() if parts else pair_text

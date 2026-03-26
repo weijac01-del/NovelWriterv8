@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-
 # ---------------------------------------------------------------------------
 # Program 1 – Context Engineering Runtime
 # ---------------------------------------------------------------------------
@@ -172,13 +171,24 @@ class TestOrchestratorEnhanced:
 
 class TestSceneEngineEnhanced:
     def _make_spec(self):
-        from novelwriter.models import (
-            NovelSpec, BaseMetadata, ArtifactStatus, Provenance,
-            ProvenanceSource, ProvenanceRights, CommercialPositioning,
-            StoryArchitecture, CharacterProfile, SettingPlan, ChapterPlan,
-            StyleControls, ContinuityPlan, TropeBundle,
-        )
         from datetime import date
+
+        from novelwriter.models import (
+            ArtifactStatus,
+            BaseMetadata,
+            ChapterPlan,
+            CharacterProfile,
+            CommercialPositioning,
+            ContinuityPlan,
+            NovelSpec,
+            Provenance,
+            ProvenanceRights,
+            ProvenanceSource,
+            SettingPlan,
+            StoryArchitecture,
+            StyleControls,
+            TropeBundle,
+        )
 
         return NovelSpec(
             metadata=BaseMetadata(
@@ -232,7 +242,7 @@ class TestSceneEngineEnhanced:
         assert beat_plan.total_word_budget > 0
 
     def test_reveal_tracker(self):
-        from novelwriter.scene_engine import RevealTracker, NovelDecomposer
+        from novelwriter.scene_engine import NovelDecomposer, RevealTracker
 
         spec = self._make_spec()
         arcs, scenes_by_arc = NovelDecomposer().decompose(spec)
@@ -243,7 +253,7 @@ class TestSceneEngineEnhanced:
         assert plan.total_reveals >= 0
 
     def test_setup_payoff_tracker(self):
-        from novelwriter.scene_engine import SetupPayoffTracker, NovelDecomposer
+        from novelwriter.scene_engine import NovelDecomposer, SetupPayoffTracker
 
         spec = self._make_spec()
         arcs, scenes_by_arc = NovelDecomposer().decompose(spec)
@@ -253,7 +263,7 @@ class TestSceneEngineEnhanced:
         assert registry.metadata.type == "setup_payoff_registry"
 
     def test_scene_regeneration(self):
-        from novelwriter.scene_engine import SceneDecomposer, ArcDecomposer
+        from novelwriter.scene_engine import ArcDecomposer, SceneDecomposer
 
         spec = self._make_spec()
         arcs = ArcDecomposer().decompose(spec)
@@ -329,7 +339,7 @@ class TestEvalEngineEnhanced:
 
 class TestRepairEngineEnhanced:
     def test_span_repair_identify(self):
-        from novelwriter.artifacts import EvalIssue, EvalFamily, EvalSeverity
+        from novelwriter.artifacts import EvalFamily, EvalIssue, EvalSeverity
         from novelwriter.repair_engine import SpanRepairEngine
 
         engine = SpanRepairEngine()
@@ -346,7 +356,7 @@ class TestRepairEngineEnhanced:
         assert spans[0]["original_text"] == "The sky was green"
 
     def test_regression_checker(self):
-        from novelwriter.artifacts import EvalIssue, EvalFamily, EvalSeverity
+        from novelwriter.artifacts import EvalFamily, EvalIssue, EvalSeverity
         from novelwriter.repair_engine import RegressionChecker
 
         checker = RegressionChecker()

@@ -5,9 +5,10 @@ improvements, and significant deltas.
 """
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from novelwriter.scoring.metrics import Stage
+
 from .framework import EvalRun
 
 

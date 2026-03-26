@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from novelwriter.scoring.metrics import Stage
 from novelwriter.evals.framework import EvalRun, EvalRunner, EvalSuite
+from novelwriter.scoring.metrics import Stage
 
 from .registry import PromptRegistry
 

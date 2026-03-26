@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 def _generate_id(prefix: str) -> str:
@@ -45,7 +45,7 @@ class ExportManifest(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-def _artifact_id(artifact: BaseModel) -> Optional[str]:
+def _artifact_id(artifact: BaseModel) -> str | None:
     """Extract the metadata.id from an artifact if present."""
     meta = getattr(artifact, "metadata", None)
     if meta is not None:
@@ -787,7 +787,7 @@ class HtmlReportExporter:
         for artifact in artifacts:
             sections.append(_html_artifact_section(artifact))
 
-        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        timestamp = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
         html = (
             "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
@@ -1013,7 +1013,7 @@ class EpubExporter:
             f"    <dc:creator>{self._escape_xml(author)}</dc:creator>\n"
             "    <dc:language>en</dc:language>\n"
             f'    <meta property="dcterms:modified">'
-            f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</meta>\n"
+            f"{datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}</meta>\n"
             "  </metadata>\n"
             "  <manifest>\n"
             + "\n".join(items)
@@ -1070,7 +1070,7 @@ class ExportEngine:
         self._epub_exporter = EpubExporter()
 
     def _make_output_dir(self, fmt: ExportFormat, project_id: str) -> Path:
-        ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         dirname = f"{project_id}_{fmt.value}_{ts}"
         return _ensure_dir(self._output_base / dirname)
 
@@ -1101,7 +1101,7 @@ class ExportEngine:
             project_id=project_id,
             format=format,
             artifacts_exported=artifact_ids,
-            exported_at=datetime.now(timezone.utc).isoformat(),
+            exported_at=datetime.now(UTC).isoformat(),
             output_dir=str(out_dir),
             files_created=[str(p) for p in created],
         )

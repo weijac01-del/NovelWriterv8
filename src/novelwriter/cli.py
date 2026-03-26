@@ -5,7 +5,6 @@ import secrets
 import sys
 from datetime import date
 from pathlib import Path
-from typing import Optional
 
 import typer
 from pydantic import ValidationError
@@ -90,7 +89,7 @@ def smoke() -> None:
 def ingest(
     source: Path = typer.Option(..., exists=True, readable=True, help="Path to source file."),
     corpus: str = typer.Option("static", help="Target corpus: static or run."),
-    tags: Optional[str] = typer.Option(None, help="Comma-separated tags."),
+    tags: str | None = typer.Option(None, help="Comma-separated tags."),
     summary: str = typer.Option("Ingested corpus item.", help="Short summary."),
     rights: str = typer.Option("unknown", help="Rights classification."),
 ) -> None:
@@ -259,7 +258,7 @@ def run_pipeline(
     checkpoint_dir: Path = typer.Option(
         REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
     ),
-    resume_from: Optional[str] = typer.Option(None, help="Checkpoint ID to resume from."),
+    resume_from: str | None = typer.Option(None, help="Checkpoint ID to resume from."),
 ) -> None:
     """Execute a pipeline using the graph orchestrator with mock provider."""
     from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
@@ -304,7 +303,7 @@ def spec_build(
     genre: str = typer.Option("Fiction", help="Primary genre label."),
     chapter_count: int = typer.Option(24, min=3, max=60, help="Number of chapters."),
     target_word_count: int = typer.Option(80000, min=10000, help="Target word count."),
-    output: Optional[Path] = typer.Option(None, help="Output path for the generated NovelSpec JSON."),
+    output: Path | None = typer.Option(None, help="Output path for the generated NovelSpec JSON."),
     ai_mode: str = typer.Option("mock", help="AI mode: mock, real, offline."),
 ) -> None:
     """Build a NovelSpec from a concept and seed using the AI spec builder."""
@@ -484,7 +483,7 @@ def run_golden_path(
     target_word_count: int = typer.Option(60000, min=10000, help="Target word count."),
     enable_revision: bool = typer.Option(False, help="Enable automated revision when QA fails."),
     max_revision_cycles: int = typer.Option(3, min=1, max=10, help="Max revision cycles."),
-    output_dir: Optional[Path] = typer.Option(None, help="Output directory for export bundle."),
+    output_dir: Path | None = typer.Option(None, help="Output directory for export bundle."),
     ai_spec: bool = typer.Option(False, help="Use AI-driven spec builder."),
 ) -> None:
     """Run the complete Golden Path pipeline from seed idea to export.
@@ -518,14 +517,14 @@ def run_golden_path(
         typer.echo(f"  {emoji} {stage.stage}: {stage.summary}")
 
     if result.revision_applied and result.revision_log:
-        typer.echo(f"\n--- Revision Summary ---")
+        typer.echo("\n--- Revision Summary ---")
         typer.echo(f"  Passes: {result.revision_log.total_passes}")
         typer.echo(f"  Issues found: {result.revision_log.total_issues_found}")
         typer.echo(f"  Issues resolved: {result.revision_log.total_issues_resolved}")
         typer.echo(f"  Complete: {result.revision_log.revision_complete}")
 
     if result.export:
-        typer.echo(f"\n--- Export ---")
+        typer.echo("\n--- Export ---")
         typer.echo(f"  ID: {result.export.export_id}")
         typer.echo(f"  Chapters: {result.export.chapter_count}")
         typer.echo(f"  Words: {result.export.total_word_count:,}")

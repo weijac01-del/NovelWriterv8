@@ -10,8 +10,7 @@ from __future__ import annotations
 
 import re
 import secrets
-from datetime import date, datetime, timezone
-from typing import Optional
+from datetime import UTC, date, datetime
 
 from novelwriter.artifacts import (
     LedgerEntry,
@@ -21,7 +20,6 @@ from novelwriter.artifacts import (
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
-    ContinuityLedger,
     Provenance,
     ProvenanceRights,
     ProvenanceSource,
@@ -61,7 +59,7 @@ def _make_id(prefix: str) -> str:
 
 def _now_iso() -> str:
     """Return the current UTC time as an ISO-8601 string."""
-    return datetime.now(tz=timezone.utc).isoformat()
+    return datetime.now(tz=UTC).isoformat()
 
 
 def _make_metadata(artifact_id: str, artifact_type: str, summary: str) -> BaseMetadata:
@@ -185,7 +183,7 @@ class NarrativePresentGate:
             sid: idx for idx, sid in enumerate(self._scene_order)
         }
 
-    def _cutoff_index(self, current_scene: str) -> Optional[int]:
+    def _cutoff_index(self, current_scene: str) -> int | None:
         """Return the index of *current_scene* in the order, or None if unknown."""
         return self._index_map.get(current_scene)
 

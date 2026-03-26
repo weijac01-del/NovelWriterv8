@@ -368,10 +368,8 @@ class TestSceneEngine:
         assert len(scene_groups) == sample_spec.chapter_plan.chapter_count
 
     def test_chapter_assembler(self):
-        from novelwriter.scene_engine import ChapterAssembler
-
         from novelwriter.artifacts import SceneDraft
-        from novelwriter.models import ArtifactStatus, Provenance, ProvenanceRights, ProvenanceSource
+        from novelwriter.scene_engine import ChapterAssembler
 
         drafts = []
         for i in range(3):

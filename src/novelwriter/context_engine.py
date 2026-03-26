@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import secrets
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from itertools import groupby
 from pathlib import Path
-from typing import Optional
 
 from novelwriter.artifacts import (
     ContextAssemblyReport,
@@ -94,7 +93,7 @@ _DEFAULT_TOKEN_ESTIMATES: dict[ContextSource, int] = {
 
 
 def _now_iso() -> str:
-    return datetime.now(tz=timezone.utc).isoformat()
+    return datetime.now(tz=UTC).isoformat()
 
 
 def _make_metadata(artifact_id: str, artifact_type: str, summary: str) -> BaseMetadata:
@@ -132,10 +131,10 @@ class ContextAssembler:
         self,
         task_type: str,
         artifact_ids: list[str],
-        context_overrides: Optional[dict] = None,
-        current_scene: Optional[str] = None,
-        scene_order: Optional[list[str]] = None,
-        artifact_scene_map: Optional[dict[str, str]] = None,
+        context_overrides: dict | None = None,
+        current_scene: str | None = None,
+        scene_order: list[str] | None = None,
+        artifact_scene_map: dict[str, str] | None = None,
     ) -> ContextBundle:
         """Build a ContextBundle for a given task respecting token budget.
 
@@ -406,10 +405,10 @@ class ContextAssembler:
     def build_task_local_view(
         self,
         task_type: str,
-        scene_id: Optional[str] = None,
-        chapter_id: Optional[str] = None,
-        qa_findings: Optional[list[str]] = None,
-        repair_instructions: Optional[list[str]] = None,
+        scene_id: str | None = None,
+        chapter_id: str | None = None,
+        qa_findings: list[str] | None = None,
+        repair_instructions: list[str] | None = None,
     ) -> list[ContextEntry]:
         """Build task-local context entries."""
         entries: list[ContextEntry] = []
@@ -474,9 +473,9 @@ class ContextAssembler:
         dynamic_ids: list[str],
         history_ids: list[str],
         task_local_ids: list[str],
-        budget: Optional[int] = None,
-        current_scene: Optional[str] = None,
-        scene_order: Optional[list[str]] = None,
+        budget: int | None = None,
+        current_scene: str | None = None,
+        scene_order: list[str] | None = None,
     ) -> ContextBundle:
         """Assemble a context bundle with explicit state separation.
 
