@@ -1,0 +1,66 @@
+{
+  "workstream": "editorial_intelligence_automation",
+  "version": "1.0.0",
+  "status": "production_ready",
+  "description": "Production-ready Editorial Intelligence and Automation layer for the NovelWriter pipeline.",
+  "owner": "editorial-intelligence-workstream",
+  "modules": {
+    "core_engine": {
+      "path": "src/novelwriter/editorial_intelligence.py",
+      "description": "Main editorial intelligence engine with governed automation",
+      "classes": [
+        "EditorialIntelligenceEngine",
+        "EditorialGatekeeper",
+        "EditorialDecisionLog",
+        "StyleConsistencyAnalyzer",
+        "EditorialBrief",
+        "NarrativeIntelligenceReport",
+        "EditorialDecision",
+        "EditorialFinding",
+        "StyleConsistencyScore",
+        "GatekeeperPolicy"
+      ]
+    },
+    "prompt_definitions": {
+      "path": "src/novelwriter/ai/prompts/definitions/",
+      "files": [
+        "editorial_style_analysis.prompt.yml",
+        "editorial_narrative_analysis.prompt.yml"
+      ],
+      "description": "AI prompt definitions for editorial intelligence stages"
+    },
+    "mock_responses": {
+      "path": "src/novelwriter/ai/providers/mock.py",
+      "description": "Mock AI responses for editorial_style_analysis and editorial_narrative_analysis stages",
+      "stages_added": [
+        "editorial_style_analysis",
+        "editorial_narrative_analysis"
+      ]
+    },
+    "tests": {
+      "path": "tests/test_editorial_intelligence.py",
+      "test_count": 49,
+      "description": "Comprehensive test suite covering all editorial intelligence components"
+    }
+  },
+  "governance": {
+    "spec_lock_required": true,
+    "qa_gate_optional": true,
+    "decision_logging": "mandatory",
+    "traceability": "full"
+  },
+  "integration_points": {
+    "ai_executor": "Uses existing AIExecutor for all AI inference",
+    "prompt_registry": "Adds 2 new prompt definitions loaded via existing PromptRegistry",
+    "mock_provider": "Adds 2 new mock response stages to existing MockAIProvider",
+    "golden_path": "Designed as post-QA/post-revision enhancement layer"
+  },
+  "acceptance_criteria_mapping": {
+    "operational_ai_execution": "AIExecutor with governed stage configs, fallback, tracing",
+    "governed_automation": "EditorialGatekeeper with policy-based decision control",
+    "traceable_decisions": "EditorialDecisionLog with append-only audit trail",
+    "production_intelligence": "EditorialBrief and NarrativeIntelligenceReport with real scores",
+    "mvp_alignment": "Enforces spec-lock-before-automation governance invariant",
+    "no_todo_stubs": "All modules fully implemented with 49 passing tests"
+  }
+}

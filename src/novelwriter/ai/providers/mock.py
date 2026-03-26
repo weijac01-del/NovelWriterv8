@@ -174,6 +174,92 @@ _MOCK_RESPONSES: dict[str, str] = {
         "setting": "A coastal studio town",
         "genre_conventions": "Literary fiction emphasizing internal conflict and prose quality.",
     }),
+    "editorial_style_analysis": json.dumps({
+        "overall_score": 0.82,
+        "voice_consistency": 0.85,
+        "tone_consistency": 0.80,
+        "pacing_consistency": 0.78,
+        "diction_consistency": 0.84,
+        "findings": [
+            {
+                "finding_id": "style-001",
+                "severity": "medium",
+                "title": "Tone shift in middle chapters",
+                "description": "Chapters 4-6 shift to a more detached tone compared to the intimate voice established in chapters 1-3.",
+                "evidence": "Chapter 1 uses 'she felt' constructions; chapters 4-6 use more distant 'one might observe' phrasing.",
+                "location": "Chapters 4-6",
+                "recommendation": "Revise middle chapters to maintain the intimate narrative distance established early.",
+            },
+            {
+                "finding_id": "style-002",
+                "severity": "low",
+                "title": "Diction level variation",
+                "description": "Minor vocabulary sophistication fluctuation between chapters.",
+                "evidence": "Chapter 2 uses simpler vocabulary than chapters 1 and 3.",
+                "location": "Chapter 2",
+                "recommendation": "Review chapter 2 for vocabulary consistency with surrounding chapters.",
+            },
+        ],
+    }),
+    "editorial_narrative_analysis": json.dumps({
+        "continuity_score": 0.88,
+        "engagement_score": 0.82,
+        "structure_score": 0.85,
+        "character_depth_score": 0.79,
+        "strengths": [
+            "Strong emotional core with compelling protagonist arc",
+            "Effective use of setting as metaphor for internal state",
+            "Well-paced opening that hooks the reader",
+        ],
+        "weaknesses": [
+            "Supporting characters need deeper motivation",
+            "Middle section pacing could be tightened",
+            "Theme of creation vs destruction underexplored in Act 2",
+        ],
+        "recommendations": [
+            "Expand David Chen's backstory in chapters 3-4 to deepen mentor relationship",
+            "Tighten pacing in chapters 5-7 by cutting repetitive introspection",
+            "Add a scene in Act 2 that directly confronts the creation/destruction theme",
+            "Strengthen the setup/payoff chain for the maps' power revelation",
+        ],
+        "tension_arc": {
+            "chapter_1": 0.4,
+            "chapter_2": 0.5,
+            "chapter_3": 0.65,
+        },
+        "theme_tracking": {
+            "grief": {"present_in": ["chapter_1", "chapter_2", "chapter_3"], "strength": "strong"},
+            "creation": {"present_in": ["chapter_2", "chapter_3"], "strength": "moderate"},
+            "healing": {"present_in": ["chapter_3"], "strength": "emerging"},
+        },
+        "pacing_analysis": {
+            "chapter_1": "Measured, contemplative — effective for setup",
+            "chapter_2": "Slightly slow — could benefit from earlier inciting tension",
+            "chapter_3": "Good acceleration — mentor arrival drives momentum",
+        },
+        "findings": [
+            {
+                "finding_id": "narr-001",
+                "category": "character_depth",
+                "severity": "medium",
+                "title": "Underdeveloped supporting character",
+                "description": "David Chen lacks clear personal motivation beyond mentor archetype.",
+                "evidence": "No scenes showing David's own stakes or vulnerabilities.",
+                "location": "Chapters 3-6",
+                "recommendation": "Add a scene revealing David's personal connection to cartography.",
+            },
+            {
+                "finding_id": "narr-002",
+                "category": "pacing",
+                "severity": "low",
+                "title": "Repetitive introspection in middle chapters",
+                "description": "Elena's internal monologue repeats similar grief themes without progression.",
+                "evidence": "Chapters 5 and 6 contain nearly identical reflections on loss.",
+                "location": "Chapters 5-6",
+                "recommendation": "Vary the emotional register of introspective passages.",
+            },
+        ],
+    }),
 }
 
 
