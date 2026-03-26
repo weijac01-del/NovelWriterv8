@@ -51,6 +51,8 @@ from novelwriter.models import (
     TimelineEvent,
     TropeBundle,
 )
+from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
+from novelwriter.artifacts import EvalReport
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -214,6 +216,16 @@ class GoldenPathInput(BaseModel):
         ge=1,
         le=10,
         description="Maximum number of revision cycles (1-10).",
+    )
+    enable_enhanced_qa: bool = Field(
+        default=False,
+        description="Use full EvalHarness-backed QA gate with 17 narrative evaluators.",
+    )
+    narrative_pass_threshold: float = Field(
+        default=0.6,
+        ge=0.0,
+        le=1.0,
+        description="Minimum narrative quality score (0.0-1.0) for enhanced QA to pass.",
     )
 
 
@@ -1440,6 +1452,171 @@ class QAEvaluator:
         )
 
 
+class EnhancedQAGate:
+    """Enhanced QA gate that combines structural checks with professional narrative evaluation.
+
+    Wraps the basic QAEvaluator structural checks and augments them with
+    the full EvalHarness narrative quality assessment pipeline.
+    """
+
+    def __init__(
+        self,
+        *,
+        narrative_pass_threshold: float = 0.6,
+        fail_on_narrative: bool = True,
+    ) -> None:
+        self._basic_evaluator = QAEvaluator()
+        self._narrative_pass_threshold = narrative_pass_threshold
+        self._fail_on_narrative = fail_on_narrative
+        self._registry = EvaluatorRegistry.create_default_registry()
+        self._harness = EvalHarness(self._registry)
+
+    def evaluate(
+        self,
+        spec: NovelSpec,
+        draft: DraftBundle,
+        ledger: ContinuityLedger,
+    ) -> QaResults:
+        """Run both structural and narrative evaluation."""
+        # Phase 1: Run basic structural checks
+        basic_qa = self._basic_evaluator.evaluate(spec, draft, ledger)
+        checks = list(basic_qa.checks)
+
+        # Phase 2: Run EvalHarness against full manuscript text
+        full_text = "\n\n".join(ch.draft_text for ch in draft.chapters)
+        context = self._build_eval_context(spec, ledger)
+
+        report = self._harness.evaluate_target(
+            target_id=spec.metadata.id,
+            content=full_text,
+            context=context,
+        )
+
+        # Phase 3: Convert EvalHarness results to QaCheckResults
+        narrative_checks = self._convert_eval_report(report)
+        checks.extend(narrative_checks)
+
+        # Phase 4: Determine overall status
+        structural_pass = all(
+            c.status == "pass" for c in basic_qa.checks
+        )
+        narrative_pass = report.overall_score >= self._narrative_pass_threshold
+
+        if self._fail_on_narrative:
+            overall = "pass" if (structural_pass and narrative_pass) else "fail"
+        else:
+            overall = "pass" if structural_pass else "fail"
+
+        return QaResults(
+            metadata=_metadata(
+                "QA",
+                "qa_results",
+                f"Enhanced QA for spec {spec.metadata.id} "
+                f"(narrative score: {report.overall_score:.2f})",
+                depends_on=[spec.metadata.id],
+            ),
+            target_id=spec.metadata.id,
+            overall_status=overall,
+            checks=checks,
+        )
+
+    @staticmethod
+    def _build_eval_context(
+        spec: NovelSpec,
+        ledger: ContinuityLedger,
+    ) -> dict[str, Any]:
+        """Build context dict for the EvalHarness evaluators."""
+        facts = list(spec.continuity_plan.canonical_facts)
+        for entity in ledger.entities:
+            facts.append(f"{entity.name}: {entity.details}")
+
+        obligations: list[dict[str, str]] = []
+        for sp in ledger.setup_payoff:
+            obligations.append({"setup": sp.setup, "payoff": sp.payoff})
+
+        return {
+            "facts": facts,
+            "obligations": obligations,
+            "pov_mode": spec.chapter_plan.pov_plan,
+            "entities": [
+                {"name": e.name, "type": e.entity_type, "details": e.details}
+                for e in ledger.entities
+            ],
+            "timeline": [
+                {"event": t.summary, "chapter": t.chapter_ref}
+                for t in ledger.timeline
+            ],
+        }
+
+    @staticmethod
+    def _convert_eval_report(report: EvalReport) -> list[QaCheckResult]:
+        """Convert an EvalReport into QaCheckResult entries."""
+        results: list[QaCheckResult] = []
+
+        for eval_result in report.evaluator_results:
+            severity_map = {"critical": "high", "high": "high", "medium": "medium",
+                            "low": "low", "info": "low"}
+
+            # Determine worst severity from issues
+            worst_severity = "low"
+            if eval_result.issues:
+                for issue in eval_result.issues:
+                    sev = severity_map.get(issue.severity.value, "low")
+                    if sev == "high":
+                        worst_severity = "high"
+                        break
+                    if sev == "medium":
+                        worst_severity = "medium"
+
+            issue_summary = ""
+            if eval_result.issues:
+                top_issues = eval_result.issues[:3]
+                issue_summary = "; ".join(i.description for i in top_issues)
+                if len(eval_result.issues) > 3:
+                    issue_summary += f" (+{len(eval_result.issues) - 3} more)"
+
+            results.append(
+                QaCheckResult(
+                    check=f"Narrative: {eval_result.family.value}",
+                    status="pass" if eval_result.passed else "fail",
+                    severity=worst_severity,
+                    notes=(
+                        f"Score: {eval_result.score:.2f} "
+                        f"(threshold: {eval_result.pass_threshold:.2f}). "
+                        f"{len(eval_result.issues)} issue(s) found."
+                        + (f" {issue_summary}" if issue_summary else "")
+                    ),
+                    remediation=(
+                        ""
+                        if eval_result.passed
+                        else "; ".join(
+                            i.repair_hint for i in eval_result.issues[:3] if i.repair_hint
+                        )
+                    ),
+                )
+            )
+
+        # Add overall narrative quality check
+        results.append(
+            QaCheckResult(
+                check="Narrative quality (overall)",
+                status="pass" if report.overall_passed else "fail",
+                severity="high" if not report.overall_passed else "low",
+                notes=(
+                    f"Overall narrative score: {report.overall_score:.2f}. "
+                    f"Issues by severity: {report.issue_count_by_severity}."
+                ),
+                remediation=(
+                    ""
+                    if report.overall_passed
+                    else "; ".join(report.repair_recommendations[:5])
+                ),
+            )
+        )
+
+        return results
+
+
 class ExportBundler:
     """Stage 13: Produce a usable export bundle."""
 
@@ -1779,8 +1956,14 @@ class GoldenPathRunner:
             result = result.model_copy(update={"continuity_ledger_id": ledger.metadata.id})
 
             # ---- Stage 12: QA evaluation ----
-            qa_evaluator = QAEvaluator()
-            qa = qa_evaluator.evaluate(spec, draft, ledger)
+            if user_input.enable_enhanced_qa:
+                qa_gate = EnhancedQAGate(
+                    narrative_pass_threshold=user_input.narrative_pass_threshold,
+                )
+                qa = qa_gate.evaluate(spec, draft, ledger)
+            else:
+                qa_evaluator = QAEvaluator()
+                qa = qa_evaluator.evaluate(spec, draft, ledger)
             stages.append(
                 StageResult(
                     stage="qa_evaluation",
