@@ -12,6 +12,8 @@ import { SettingsPage } from './pages/SettingsPage';
 import { GoldenPathPage } from './pages/GoldenPathPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { WorkstationPage } from './pages/WorkstationPage';
+import { PlanningHubPage } from './pages/PlanningHubPage';
+import { PlanningWorkspacePage } from './pages/PlanningWorkspacePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {

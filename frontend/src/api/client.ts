@@ -1,5 +1,6 @@
 import type {
   ArtifactDetailResponse,
+  ArtifactEditorProfile,
   ArtifactListResponse,
   ArtifactSaveRequest,
   ArtifactSaveResponse,
@@ -20,7 +21,10 @@ import type {
   BenchmarkRun,
   ExportFile,
   PlanningGridResponse,
+  PlanningBoardIndexEntry,
+  PlanningBoardState,
   WorkstationGraphResponse,
+  WorkflowState,
 } from '../types/api';
 
 class ApiError extends Error {
