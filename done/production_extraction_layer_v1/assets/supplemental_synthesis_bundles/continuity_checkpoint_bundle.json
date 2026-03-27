@@ -1,0 +1,89 @@
+{
+  "bundle_id": "continuity_checkpoint_bundle__agent_book_chunk_relation_evaluation_batch",
+  "target_pack_family": "continuity_checkpoint_bundle",
+  "safe_use_posture": "qa_only",
+  "continuity_case_count": 717,
+  "top_relation_pairs": [
+    {
+      "pair": "Feyre ↔ Tamlin",
+      "support_count": 65
+    },
+    {
+      "pair": "Feyre ↔ Lucien",
+      "support_count": 33
+    },
+    {
+      "pair": "Claire Fraser ↔ James Fraser",
+      "support_count": 31
+    },
+    {
+      "pair": "Feyre ↔ Rhysand",
+      "support_count": 26
+    },
+    {
+      "pair": "Lucien ↔ Tamlin",
+      "support_count": 21
+    },
+    {
+      "pair": "Amarantha ↔ Feyre",
+      "support_count": 15
+    },
+    {
+      "pair": "Amarantha ↔ Tamlin",
+      "support_count": 14
+    },
+    {
+      "pair": "Feyre ↔ Nesta",
+      "support_count": 13
+    },
+    {
+      "pair": "James Fraser ↔ Roger MacKenzie",
+      "support_count": 12
+    },
+    {
+      "pair": "Rhysand ↔ Tamlin",
+      "support_count": 12
+    },
+    {
+      "pair": "Miles Ryan ↔ Sarah Andrews",
+      "support_count": 11
+    },
+    {
+      "pair": "Brianna Fraser MacKenzie ↔ Roger MacKenzie",
+      "support_count": 11
+    },
+    {
+      "pair": "Jonah Ryan ↔ Miles Ryan",
+      "support_count": 9
+    },
+    {
+      "pair": "Amarantha ↔ Rhysand",
+      "support_count": 9
+    },
+    {
+      "pair": "Brianna Fraser MacKenzie ↔ James Fraser",
+      "support_count": 8
+    },
+    {
+      "pair": "Claire Fraser ↔ Roger MacKenzie",
+      "support_count": 8
+    },
+    {
+      "pair": "Elain ↔ Feyre",
+      "support_count": 8
+    },
+    {
+      "pair": "Brianna Fraser MacKenzie ↔ Claire Fraser",
+      "support_count": 7
+    },
+    {
+      "pair": "Hank Morgan ↔ King Arthur",
+      "support_count": 7
+    },
+    {
+      "pair": "Lucien ↔ Rhysand",
+      "support_count": 7
+    }
+  ],
+  "notes": "Character co-presence and benchmark scene coverage support continuity QA, not direct generation."
+}

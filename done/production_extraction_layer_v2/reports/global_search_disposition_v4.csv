@@ -1,0 +1,539 @@
+file_path,decision,reason_code,rationale
+.github/instructions/research.instructions.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/1) Author-to-Style Palettes (Originality-safe).pdf,disregard,binary_source_not_parsed,Binary source requires OCR/rights review pipeline before structured extraction.
+Source Material/Author Style Variable Universe Design.pdf,disregard,binary_source_not_parsed,Binary source requires OCR/rights review pipeline before structured extraction.
+Source Material/Custom GPT Ebook Research.pdf,disregard,binary_source_not_parsed,Binary source requires OCR/rights review pipeline before structured extraction.
+"Source Material/Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf",disregard,binary_source_not_parsed,Binary source requires OCR/rights review pipeline before structured extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/manifests/batch_manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/manifests/source_registry.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/lexicon_band_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/narrative_graph_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/persona_system_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/phrase_pattern_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/qa_check_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/scene_database_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/semantic_relation_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/support_term_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/taboo_or_confusable_term_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/term_cluster_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/evidence_candidates/voice_pattern_candidate.jsonl.gz,disregard,non_production_layer_candidate,Candidate evidence outside production_ready layer; keep as optional follow-on source.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/diction_pack_enrichment_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/persona_system_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/phrase_pattern_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/qa_check_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/scene_database_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/evidence_candidates/voice_pattern_candidate.jsonl.gz,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/synthesis_bundles/omnibus_scene_database_precursor_bundle.json,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/synthesis_bundles/persona_system_precursor_bundle.json,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/gated/synthesis_bundles/voice_pack_precursor_bundle.json,disregard,gated_not_promoted,Explicitly gated layer; requires human promotion before production extraction.
+Source Material/Working/agent_book_chunk_relation_evaluation_batch/batch_manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evaluation/dialogue_summary_benchmark.jsonl,disregard,evaluation_benchmark_only,"Benchmark/evaluation asset, not framework population source."
+Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_syntax_signal.jsonl,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/semantic_relation_candidate.jsonl,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/batch_manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+Source Material/Working/agent_character_dialogue_batch/bundles/dialogue_behavior_bundles.json.gz,disregard,high_volume_bundle_duplicate,High-volume bundle duplicates candidate evidence already abstracted in populated packs.
+Source Material/Working/agent_character_dialogue_batch/bundles/persona_system_precursor_bundles.json.gz,disregard,high_volume_bundle_duplicate,High-volume bundle duplicates candidate evidence already abstracted in populated packs.
+Source Material/Working/agent_character_dialogue_batch/bundles/scene_lexicon_evidence_bundles.json.gz,disregard,high_volume_bundle_duplicate,High-volume bundle duplicates candidate evidence already abstracted in populated packs.
+Source Material/Working/agent_character_dialogue_batch/bundles/voice_pack_precursor_bundles.json.gz,disregard,high_volume_bundle_duplicate,High-volume bundle duplicates candidate evidence already abstracted in populated packs.
+Source Material/Working/agent_character_dialogue_batch/evidence/character_archetype_candidate.jsonl.gz,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/evidence/character_role_candidate.jsonl.gz,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/evidence/character_trait_candidate.jsonl.gz,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/evidence/continuity_signal_candidate.jsonl.gz,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/evidence/scenario_prompt_candidate.jsonl.gz,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/implementation_notes.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+Source Material/Working/agent_character_dialogue_batch/inputs/raw/character_codex.json,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/inputs/raw/ood_books_for_coser_models.txt,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/inputs/raw/test 2.csv,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/inputs/raw/test_set.json,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/inputs/raw/train 2.csv,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py,disregard,code_not_content,"Executable code/runtime artifact, not reusable writing-content substrate."
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_character_record.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_dialogue_turn.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_metadata_record.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_relation_record.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_scenario_record.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/normalized/raw_summary_record.jsonl.gz,disregard,raw_or_normalized_intermediate,Raw/intermediate pipeline layer; not direct canonical extraction target.
+Source Material/Working/agent_character_dialogue_batch/validation_report.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+docs/MASTER_MANIFEST.json,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/00_READ_ME_FIRST.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/01_PACK_CONSTRUCTION_SPEC.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/02_SEED_PACK_PLAN.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/03_SOURCE_TO_PACK_MAP.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/04_PACK_AUTHORING_RULES.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/05_MVP_BUILD_SEQUENCE.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/00_READ_ME_FIRST.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/01_SUPPLEMENT_POSITION_AND_SCOPE.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/02_LATER_WAVE_ASSET_FAMILIES.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/03_LARGE_SOURCE_CLASS_MAP.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/04_SUPPLEMENTAL_EXTRACTION_TARGET_MODEL.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/05_AGENT_EXTRACTION_GUIDE.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/build-packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/governance/originality_safe_style_policy.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/indexes/MANIFEST_SPEC.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/indexes/STYLE_SYSTEM_INDEX.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/qa/style_qa_suite.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/qa/test_cases/style_qa_test_cases_v1.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schema-skeletons/02_scene_lexicon_pack_schema.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schema-skeletons/04_editorial_rule_pack_schema.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schema-skeletons/05_voice_pack_schema.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schema-skeletons/06_phrase_pattern_pack_schema.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/chapter_packet.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/packet_concept.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/packet_feedback.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/packet_research.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/packet_seed.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/revision_packet.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/schemas/style_palette.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/templates/logging/run_manifest_template.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/templates/publish_package_manifest.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/templates/revision_packet_template.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/workflows/export_packaging.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/workflows/revision_packet_workflow.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/workflows/style_capture_workflow.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+docs/workflows/style_wizard_flow.md,disregard,framework_doc_reference,"Instruction/schema document already used as framework reference, not extraction substrate."
+fixtures/edge_cases/chapter_packet_invalid_chapter_number_type_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/chapter_packet_invalid_missing_content_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/chapter_packet_invalid_qa_id_pattern_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/concept_packet_invalid_missing_trope_bundle_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/concept_packet_invalid_risk_flags_type_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/concept_packet_invalid_style_id_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/feedback_packet_invalid_item_missing_field_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/feedback_packet_invalid_items_type_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/feedback_packet_invalid_missing_source_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/research_packet_invalid_citations_type_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/research_packet_invalid_missing_sources_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/research_packet_invalid_source_missing_field_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/seed_packet_invalid_metadata_pattern_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/seed_packet_invalid_missing_fields_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/edge_cases/seed_packet_invalid_provenance_rights_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/chapter_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/chapter_packet_valid_02.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/concept_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/concept_packet_valid_02.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/feedback_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/feedback_packet_valid_02.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/research_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/research_packet_valid_02.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/revision_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/seed_packet_valid_01.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+fixtures/golden/seed_packet_valid_02.md,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+frontend/node_modules/.package-lock.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@adobe/css-tools/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/css-color/node_modules/lru-cache/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/css-color/node_modules/lru-cache/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/css-color/node_modules/lru-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/css-color/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/dom-selector/node_modules/lru-cache/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/dom-selector/node_modules/lru-cache/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/dom-selector/node_modules/lru-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/dom-selector/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@asamuzakjp/nwsapi/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/code-frame/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/compat-data/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/core/lib/config/files/package.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/core/lib/config/files/package.js.map,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/generator/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-compilation-targets/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-globals/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-module-imports/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-module-transforms/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-string-parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-validator-identifier/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helper-validator-option/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/helpers/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/runtime/helpers/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/runtime/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/template/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/traverse/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@babel/types/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@bramus/specificity/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/color-helpers/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/css-calc/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/css-color-parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/css-parser-algorithms/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/css-syntax-patches-for-csstree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@csstools/css-tokenizer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint-community/eslint-utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint-community/regexpp/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/config-array/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/config-helpers/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/eslintrc/node_modules/globals/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/eslintrc/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/js/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/object-schema/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@eslint/plugin-kit/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@exodus/bytes/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@humanfs/core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@humanfs/node/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@humanwhocodes/module-importer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@humanwhocodes/retry/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@jridgewell/gen-mapping/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@jridgewell/remapping/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@jridgewell/resolve-uri/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@jridgewell/sourcemap-codec/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@jridgewell/trace-mapping/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@oxc-project/types/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@rolldown/binding-linux-x64-gnu/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@rolldown/binding-linux-x64-musl/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@rolldown/pluginutils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@standard-schema/spec/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@tanstack/query-core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@tanstack/react-query/build/query-codemods/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@tanstack/react-query/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/dom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/jest-dom/node_modules/dom-accessibility-api/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/jest-dom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/react/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/user-event/dist/cjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/user-event/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@testing-library/user-event/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/aria-query/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/chai/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/deep-eql/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/estree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/json-schema/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/node/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/react-dom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@types/react/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/class-literal-property-style.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/class-literal-property-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/consistent-indexed-object-style.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/consistent-indexed-object-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/method-signature-style.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/method-signature-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/non-nullable-type-assertion-style.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/dist/rules/non-nullable-type-assertion-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/eslint-plugin/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/project-service/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/scope-manager/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/tsconfig-utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/type-utils/dist/typeOrValueSpecifiers/typeDeclaredInPackageDeclarationFile.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/type-utils/dist/typeOrValueSpecifiers/typeDeclaredInPackageDeclarationFile.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/type-utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/types/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/node_modules/semver/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/typescript-estree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/visitor-keys/node_modules/eslint-visitor-keys/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@typescript-eslint/visitor-keys/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitejs/plugin-react/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/expect/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/mocker/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/pretty-format/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/runner/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/snapshot/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/spy/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/@vitest/utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/acorn-jsx/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/acorn/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ajv/dist/ajv.bundle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ajv/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ajv/scripts/bundle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-regex/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-styles/index.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-styles/index.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-styles/license,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-styles/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ansi-styles/readme.md,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/argparse/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/aria-query/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/assertion-error/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/balanced-match/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/baseline-browser-mapping/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/bidi-js/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/brace-expansion/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/browserslist/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/callsites/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/alternate-stylesheet.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/css-at-counter-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/css-container-queries-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/getcomputedstyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/mdn-text-decoration-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/speech-synthesis.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/style-scoped.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/data/features/web-app-manifest.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/agents.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/browserVersions.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/browsers.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/feature.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/features.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/index.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/dist/unpacker/region.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/caniuse-lite/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/chai/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/chalk/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/color-convert/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/color-name/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/concat-map/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/convert-source-map/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/cookie/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/cross-spawn/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css-tree/cjs/syntax/atrule/starting-style.cjs,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css-tree/cjs/syntax/node/StyleSheet.cjs,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css-tree/lib/syntax/atrule/starting-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css-tree/lib/syntax/node/StyleSheet.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css-tree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/css.escape/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/csstype/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/data-urls/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/debug/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/decimal.js/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/deep-is/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/dequal/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/detect-libc/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/dom-accessibility-api/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/electron-to-chromium/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/entities/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/entities/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/entities/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/es-module-lexer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/escalade/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/escape-string-regexp/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint-plugin-react-hooks/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint-plugin-react-refresh/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint-scope/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint-visitor-keys/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/arrow-body-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/brace-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/comma-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/func-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/linebreak-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/multiline-comment-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/lib/rules/semi-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/eslint/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/espree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/esquery/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/esrecurse/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/estraverse/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/estree-walker/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/esutils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/expect-type/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/fast-deep-equal/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/fast-json-stable-stringify/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/fast-levenshtein/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/fdir/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/file-entry-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/find-up/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/flat-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/flatted/cjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/flatted/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/gensync/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/glob-parent/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/globals/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/has-flag/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/hermes-estree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/hermes-parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/html-encoding-sniffer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ignore/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/import-fresh/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/imurmurhash/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/indent-string/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/is-extglob/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/is-glob/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/is-potential-custom-element-name/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/isexe/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/js-tokens/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/js-yaml/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSCounterStyleRule.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSStyleDeclaration.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSStyleProperties.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSStyleRule.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSStyleSheet.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/CSSStyleSheetInit.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/HTMLStyleElement.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/StyleSheet.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/generated/idl/StyleSheetList.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/browser/default-stylesheet.css,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/CSSCounterStyleRule-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/CSSStyleDeclaration-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/CSSStyleProperties-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/CSSStyleRule-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/CSSStyleSheet-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/ElementCSSInlineStyle-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/StyleSheet-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/StyleSheetList-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/helpers/computed-style.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/helpers/stylesheets.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/borderBottomStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/borderLeftStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/borderRightStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/borderStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/borderTopStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/css/properties/fontStyle.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/lib/jsdom/living/nodes/LinkStyle-impl.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/node_modules/lru-cache/dist/commonjs/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/node_modules/lru-cache/dist/esm/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/node_modules/lru-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsdom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/jsesc/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/json-buffer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/json-schema-traverse/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/json-stable-stringify-without-jsonify/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/json5/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/keyv/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/levn/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lightningcss-linux-x64-gnu/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lightningcss-linux-x64-musl/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lightningcss/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/locate-path/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lodash.merge/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lru-cache/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/lz-string/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/magic-string/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/mdn-data/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/min-indent/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/minimatch/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ms/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/nanoid/async/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/nanoid/non-secure/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/nanoid/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/nanoid/url-alphabet/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/natural-compare/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/node-releases/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/obug/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/optionator/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/p-limit/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/p-locate/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/parent-module/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/parse5/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/path-exists/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/path-key/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pathe/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/picocolors/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/picomatch/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/postcss/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/prelude-ls/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/node_modules/ansi-styles/index.d.ts,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/node_modules/ansi-styles/index.js,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/node_modules/ansi-styles/license,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/node_modules/ansi-styles/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/node_modules/ansi-styles/readme.md,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/pretty-format/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/punycode/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/react-dom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/react-is/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/react-router-dom/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/react-router/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/react/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/redent/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/require-from-string/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/resolve-from/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/rolldown/node_modules/@rolldown/pluginutils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/rolldown/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/saxes/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/scheduler/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/semver/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/set-cookie-parser/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/shebang-command/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/shebang-regex/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/siginfo/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/source-map-js/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/stackback/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/std-env/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/strip-indent/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/strip-json-comments/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/supports-color/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/symbol-tree/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tinybench/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tinyexec/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tinyglobby/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tinyrainbow/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tldts-core/dist/es6/tsconfig.bundle.tsbuildinfo,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tldts-core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tldts/dist/es6/tsconfig.bundle.tsbuildinfo,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tldts/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tough-cookie/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/tr46/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/ts-api-utils/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/type-check/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/typescript-eslint/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/typescript/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/undici-types/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/undici/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/update-browserslist-db/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/uri-js/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/vite/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/vitest/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/w3c-xmlserializer/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/webidl-conversions/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/whatwg-mimetype/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/whatwg-url/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/which/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/why-is-node-running/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/word-wrap/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/xml-name-validator/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/xmlchars/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/yallist/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/yocto-queue/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod-validation-error/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/locales/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/mini/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v3/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4-mini/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4/classic/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4/core/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4/locales/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4/mini/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zod/v4/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/node_modules/zustand/package.json,disregard,dependency_runtime_noise,Third-party dependency metadata; not product content/framework source.
+frontend/package-lock.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+frontend/package.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+frontend/src/styles/global.css,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+libraries/genre_bundles/INDEX.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+libraries/style_presets/INDEX.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/00_ADMIN/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/01_CORPUS_STATIC/INDEX.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/01_CORPUS_STATIC/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/01_CORPUS_STATIC/README.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/02_CORPUS_RUNS/INDEX.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/02_CORPUS_RUNS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/02_CORPUS_RUNS/README.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/03_PIPELINE/schemas/concept_packet.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/examples/concept_packet.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/examples/feedback_packet.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/examples/research_packet.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/examples/seed_packet.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/examples/style_palette.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/feedback_packet.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/research_packet.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/revision_packet.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/seed_packet.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/03_PIPELINE/schemas/style_palette.schema.json,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/04_SPECS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/05_DRAFTS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/06_EXPORTS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/07_PROMPTS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/07_PROMPTS/revision_packet_prompt.md,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+pipeline/08_AUTOMATIONS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/09_TESTS/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+pipeline/99_ARCHIVE/MANIFEST.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+src/novelwriter/ai/prompts/definitions/editorial_style_analysis.prompt.yml,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+src/novelwriter/research.py,disregard,code_not_content,"Executable code/runtime artifact, not reusable writing-content substrate."
+src/novelwriter/web/static/style.css,disregard,out_of_scope_for_v2,Candidate retained for future work but not used in current production extraction pass.
+tests/test_character_dialogue_batch_normalizer.py,disregard,code_not_content,"Executable code/runtime artifact, not reusable writing-content substrate."
+workstreams/editorial_intelligence_automation/manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+workstreams/platform_reliability_governance/manifest_validator.py,disregard,code_not_content,"Executable code/runtime artifact, not reusable writing-content substrate."
+workstreams/platform_reliability_governance/production_manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.
+workstreams/platform_reliability_governance/tests/test_manifest_validator.py,disregard,test_fixture_only,Fixture/test artifact not intended for production content extraction.
+workstreams/source_intelligence_retrieval/production_manifest.json,disregard,control_metadata_only,Manifest/control metadata informs provenance but does not itself populate framework fields.

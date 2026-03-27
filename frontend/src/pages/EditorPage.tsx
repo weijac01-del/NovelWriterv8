@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   getArtifactDetail,
+  getArtifactEditorProfile,
   saveArtifact,
   validateArtifact,
   validateAndLockArtifact,
@@ -17,6 +18,8 @@ import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { isNovelSpecArtifact } from '../utils/artifacts';
+import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
+import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 
 interface EditorSectionProps {
   title: string;
@@ -132,6 +135,7 @@ export function EditorPage() {
 
   const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
   const [jsonError, setJsonError] = useState<string | null>(null);
+  const initializedModeArtifactRef = useRef<string | null>(null);
 
   const { isLoading, isError, refetch } = useQuery({
     queryKey: ['artifact-editor', artifactId],
@@ -139,6 +143,11 @@ export function EditorPage() {
     enabled: !!artifactId,
     select: (data) => data.artifact,
     placeholderData: undefined,
+  });
+  const editorProfileQuery = useQuery({
+    queryKey: ['artifact-editor-profile', artifactId],
+    queryFn: () => getArtifactEditorProfile(artifactId!),
+    enabled: !!artifactId,
   });
 
   const artifactData = useQuery({
@@ -152,6 +161,13 @@ export function EditorPage() {
       loadArtifact(artifactData.data.artifact);
     }
   }, [artifactData.data, loadArtifact]);
+  useEffect(() => {
+    const canonicalMode = editorProfileQuery.data?.canonical_mode;
+    if (canonicalMode && artifactId && initializedModeArtifactRef.current !== artifactId) {
+      setMode(canonicalMode);
+      initializedModeArtifactRef.current = artifactId;
+    }
+  }, [artifactId, editorProfileQuery.data?.canonical_mode, setMode]);
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -338,6 +354,21 @@ export function EditorPage() {
   };
 
   const renderStructuredEditor = () => {
+    const schema = editorProfileQuery.data?.json_schema as Record<string, unknown> | undefined;
+    const uiSchema = editorProfileQuery.data?.ui_schema as Record<string, unknown> | undefined;
+    if (schema && uiSchema) {
+      return (
+        <div className="editor-body">
+          <JsonFormsArtifactEditor
+            data={parsedPayload}
+            schema={schema}
+            uiSchema={uiSchema}
+            readonly={isLocked}
+            onChange={(next) => updatePayload(JSON.stringify(next, null, 2))}
+          />
+        </div>
+      );
+    }
     return (
       <div className="editor-body">
         {/* Metadata section */}
@@ -430,6 +461,20 @@ export function EditorPage() {
     );
   };
 
+  const renderManuscriptEditor = () => {
+    const manuscriptField = editorProfileQuery.data?.manuscript_field ?? 'draft_text';
+    const manuscriptContent = getNestedValue(parsedPayload, manuscriptField);
+    return (
+      <div className="editor-body">
+        <TiptapManuscriptEditor
+          content={typeof manuscriptContent === 'string' ? manuscriptContent : ''}
+          disabled={isLocked}
+          onChange={(nextContent) => handleStructuredChange(manuscriptField, nextContent)}
+        />
+      </div>
+    );
+  };
+
   const renderRawEditor = () => (
     <div className="editor-body">
       <textarea
@@ -507,17 +552,27 @@ export function EditorPage() {
         <div className="editor-header-right">
           {/* Mode toggle */}
           <div className="toolbar">
-            <button
-              className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
-              onClick={() => setMode('structured')}
-            >
-              Structured
-            </button>
+            {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('structured') && (
+              <button
+                className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setMode('structured')}
+              >
+                Guided
+              </button>
+            )}
+            {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('manuscript') && (
+              <button
+                className={`btn btn-sm ${mode === 'manuscript' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setMode('manuscript')}
+              >
+                Manuscript
+              </button>
+            )}
             <button
               className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
               onClick={() => setMode('raw')}
             >
-              Raw
+              Raw JSON
             </button>
           </div>
 
@@ -589,7 +644,11 @@ export function EditorPage() {
       )}
 
       {/* Editor body */}
-      {mode === 'structured' ? renderStructuredEditor() : renderRawEditor()}
+      {mode === 'raw'
+        ? renderRawEditor()
+        : mode === 'manuscript'
+          ? renderManuscriptEditor()
+          : renderStructuredEditor()}
 
       {/* Confirm dialogs */}
       <ConfirmDialog

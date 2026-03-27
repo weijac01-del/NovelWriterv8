@@ -1,0 +1,34 @@
+{
+  "asset_id": "sp_sparse_minimal_v1",
+  "asset_type": "style_preset",
+  "summary": "Minimalist, clean prose with low ornamentation and direct clarity.",
+  "intended_reader_promise": "Readers get sharp, uncluttered language and fast comprehension.",
+  "parameters": {
+    "tone": "0.35–0.50",
+    "diction": "0.40–0.55",
+    "rhythm": "0.65–0.80",
+    "narration_distance": "0.45–0.60",
+    "content_intensity": "0.30–0.50"
+  },
+  "constraints": [
+    "Avoid ornate metaphors",
+    "Keep sentence length tight"
+  ],
+  "qa_targets": [
+    "Sentence economy check",
+    "Clarity over flourish"
+  ],
+  "risks_and_safety_flags": [
+    "May feel emotionally distant"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_sparse_minimal_v1.md",
+    "repo_basis": [
+      "Author Style Variable Universe Design.pdf: sentence length and diction variables",
+      "Project Overview.md: rhythm slider"
+    ],
+    "assumptions": [
+      "None."
+    ]
+  }
+}

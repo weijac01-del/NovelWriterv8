@@ -455,3 +455,55 @@ def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
     assert invalid.status_code == 200
     assert invalid.json()["ok"] is False
     assert invalid.json()["summary"]["error_count"] > 0
+
+
+def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    spec_profile = client.get("/api/artifacts/SPEC-000001/editor-profile")
+    assert spec_profile.status_code == 200
+    assert spec_profile.json()["canonical_mode"] == "structured"
+    assert "json_schema" in spec_profile.json()
+    assert spec_profile.json()["supported_modes"] == ["structured", "raw"]
+    style_palette_enum = (
+        spec_profile.json()["json_schema"]["properties"]["style_controls"]["properties"]["palette_id"]["enum"]
+    )
+    assert isinstance(style_palette_enum, list)
+    assert len(style_palette_enum) > 0
+
+    manuscript = client.get("/api/artifacts/MANU-000001")
+    assert manuscript.status_code == 200
+    body = manuscript.json()["artifact"]
+    assert body["metadata"]["type"] == "manuscript"
+
+    manuscript_profile = client.get("/api/artifacts/MANU-000001/editor-profile")
+    assert manuscript_profile.status_code == 200
+    assert manuscript_profile.json()["canonical_mode"] == "manuscript"
+    assert manuscript_profile.json()["manuscript_field"] == "manuscript_html"
+
+    invalid_payload = json.loads(json.dumps(body))
+    invalid_payload["manuscript_html"] = "   "
+    invalid = client.post("/api/artifacts/MANU-000001/validate", json={"payload": invalid_payload})
+    assert invalid.status_code == 200
+    assert invalid.json()["ok"] is False
+
+    saved = client.post(
+        "/api/artifacts/MANU-000001",
+        json={"payload": body, "editor": "tester", "create_revision": True},
+    )
+    assert saved.status_code == 200
+    assert saved.json()["artifact_id"].startswith("MANU-")
+
+    rewrite_payload = json.loads(json.dumps(body))
+    rewrite_payload.pop("manuscript_html", None)
+    rewrite_payload["manuscript"] = {"html": "<p>Rewritten chapter prose.</p>"}
+    canonicalized = client.post(
+        "/api/artifacts/MANU-000001",
+        json={"payload": rewrite_payload, "editor": "tester", "create_revision": False},
+    )
+    assert canonicalized.status_code == 200
+    persisted = canonicalized.json()["artifact"]
+    assert "draft_text" not in persisted
+    assert persisted["manuscript_html"] == "<p>Rewritten chapter prose.</p>"
+    assert persisted["metadata"]["type"] == "manuscript"
+    assert persisted["word_count_estimate"] >= 3

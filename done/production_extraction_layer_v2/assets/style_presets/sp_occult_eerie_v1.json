@@ -1,0 +1,34 @@
+{
+  "asset_id": "sp_occult_eerie_v1",
+  "asset_type": "style_preset",
+  "summary": "Unsettling, atmospheric voice with controlled dread and eerie imagery.",
+  "intended_reader_promise": "Readers experience mounting unease without losing clarity.",
+  "parameters": {
+    "tone": "0.80–0.92",
+    "diction": "0.50–0.65",
+    "rhythm": "0.40–0.55",
+    "narration_distance": "0.35–0.50",
+    "content_intensity": "0.60–0.75"
+  },
+  "constraints": [
+    "Keep dread escalating",
+    "Avoid comedic relief"
+  ],
+  "qa_targets": [
+    "Atmosphere remains consistent",
+    "Dread escalates"
+  ],
+  "risks_and_safety_flags": [
+    "Too much ambiguity can blunt payoff"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_occult_eerie_v1.md",
+    "repo_basis": [
+      "Project Overview.md: tone sliders",
+      "Author Style Variable Universe Design.pdf: sensory modality variables"
+    ],
+    "assumptions": [
+      "None."
+    ]
+  }
+}

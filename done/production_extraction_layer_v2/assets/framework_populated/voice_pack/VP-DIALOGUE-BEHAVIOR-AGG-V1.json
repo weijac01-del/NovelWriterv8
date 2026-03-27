@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+    "type": "voice_pack",
+    "status": "draft",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Global-search enrichment from character dialogue evidence candidates."
+    }
+  },
+  "voice_model_type": "archetype",
+  "target_character_id": null,
+  "voice_label": "dialogue_behavior_aggregate",
+  "idiolect": {
+    "formality": "mid",
+    "verbosity": "mid",
+    "directness": "mid",
+    "metaphor_tendency": "low",
+    "hedging_rate": "mid"
+  },
+  "cadence_profile": {
+    "sentence_shape": "short_to_medium",
+    "pause_style": "{\"interruption_style\": \"rare\", \"pause_style\": \"clean\", \"sentence_shape\": \"long\"}; {\"interruption_style\": \"frequent\", \"pause_style\": \"hesitant\", \"sentence_shape\": \"long\"}",
+    "interruption_style": "moderate"
+  },
+  "lexical_preferences": {
+    "preferred_terms": [],
+    "avoided_terms": [
+      "unattributed quoted text reuse"
+    ],
+    "taboo_phrases": [
+      "signature dialogue replay"
+    ]
+  },
+  "emotional_leakage": {
+    "baseline_masking": "mid",
+    "stress_shift": "Question/directive ratios rise during conflict-heavy exchanges."
+  },
+  "dialogue_markers": [
+    "higher question ratio under pressure",
+    "directive bursts in escalation"
+  ],
+  "interiority_markers": [
+    "self-correction traces",
+    "constraint-aware reflection"
+  ],
+  "source_trace": [
+    "Source Material/Working/agent_character_dialogue_batch/evidence/character_voice_candidate.jsonl.gz",
+    "Source Material/Working/agent_character_dialogue_batch/evidence/dialogue_behavior_candidate.jsonl.gz"
+  ]
+}

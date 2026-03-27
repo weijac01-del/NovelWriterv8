@@ -1,0 +1,46 @@
+{
+  "allowed_downstream_use": "abstraction_only",
+  "archetypes": [
+    {
+      "archetype": "grounded_operator",
+      "support_count": 11706
+    },
+    {
+      "archetype": "protective_guide",
+      "support_count": 1139
+    },
+    {
+      "archetype": "duty_bound_authority",
+      "support_count": 1048
+    },
+    {
+      "archetype": "cunning_operator",
+      "support_count": 830
+    },
+    {
+      "archetype": "gentle_confidant",
+      "support_count": 670
+    },
+    {
+      "archetype": "haunted_survivor",
+      "support_count": 382
+    }
+  ],
+  "bundle_id": "persona_system_precursor_bundle",
+  "bundle_kind": "precursor_bundle",
+  "bundle_version": "v1.0",
+  "downstream_use_notes": "Treat this as an archetype-only precursor bundle until legal and editorial review approve later-wave use.",
+  "evidence_tables": [
+    "persona_system_candidate"
+  ],
+  "production_status": "gated",
+  "requires_human_review": true,
+  "risk_flags": [
+    "Character-specific traces remain quarantined to raw records; bundles stay archetypal only."
+  ],
+  "source_modes": [
+    "persona_system"
+  ],
+  "target_pack_family": "persona_system",
+  "text_handling_policy": "abstraction_only_profile_summary"
+}

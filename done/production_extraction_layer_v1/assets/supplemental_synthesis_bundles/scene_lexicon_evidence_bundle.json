@@ -1,0 +1,87 @@
+{
+  "bundle_id": "scene_lexicon_evidence_bundle__agent_book_chunk_relation_evaluation_batch",
+  "target_pack_family": "scene_lexicon_pack",
+  "safe_use_posture": "abstraction_only",
+  "scene_function_counts": {
+    "aftermath": 40,
+    "confrontation": 126,
+    "investigation": 80,
+    "planning": 75,
+    "revelation": 200,
+    "romantic_exchange": 16,
+    "scene_progression": 39,
+    "transition": 123,
+    "trial": 19
+  },
+  "register_counts": {
+    "high": 144,
+    "low": 50,
+    "mid": 324
+  },
+  "density_counts": {
+    "balanced": 409,
+    "lean": 109
+  },
+  "sentence_length_bias_counts": {
+    "medium": 37,
+    "medium_to_long": 1,
+    "short_to_medium": 465,
+    "very_short": 15
+  },
+  "sensory_channel_counts": {
+    "auditory": 166,
+    "gustatory": 33,
+    "kinesthetic": 257,
+    "olfactory": 126,
+    "tactile": 209,
+    "visual": 300
+  },
+  "move_pattern_counts": {
+    "establish_context > situate_characters > confrontation": 1,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat": 11,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > confrontation": 2,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > confrontation > exit_shift": 1,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > exit_shift": 3,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > investigation > exit_shift": 1,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe": 77,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > confrontation": 42,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > confrontation > exit_shift": 20,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > exit_shift": 36,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > investigation": 26,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > investigation > exit_shift": 10,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > revelation": 68,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > question_or_probe > revelation > exit_shift": 34,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > revelation": 2,
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > revelation > exit_shift": 1,
+    "establish_context > situate_characters > dialogue_exchange > exit_shift": 4,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe": 57,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > confrontation": 15,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > confrontation > exit_shift": 15,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > exit_shift": 36,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > investigation": 10,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > investigation > exit_shift": 9,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > revelation": 22,
+    "establish_context > situate_characters > dialogue_exchange > question_or_probe > revelation > exit_shift": 15
+  },
+  "representative_sources": [
+    "2001_a_space_odyssey_space_odyssey_1",
+    "a_bend_in_the_road",
+    "a_breath_of_snow_and_ashes_outlander_6",
+    "a_canticle_for_leibowitz_st_leibowitz_1",
+    "a_christmas_carol",
+    "a_clash_of_kings_a_song_of_ice_and_fire_2",
+    "a_clockwork_orange",
+    "a_confederacy_of_dunces",
+    "a_connecticut_yankee_in_king_arthur_s_court",
+    "a_court_of_mist_and_fury_a_court_of_thorns_and_roses_2",
+    "a_court_of_thorns_and_roses_a_court_of_thorns_and_roses_1",
+    "a_court_of_wings_and_ruin_a_court_of_thorns_and_roses_3",
+    "a_dance_with_dragons_a_song_of_ice_and_fire_5",
+    "ood_books_for_coser_models",
+    "test_set"
+  ],
+  "risk_flags": [
+    "copyrighted_expressive_text_present_in_raw_inputs",
+    "human_review_required_before_pack_population"
+  ]
+}

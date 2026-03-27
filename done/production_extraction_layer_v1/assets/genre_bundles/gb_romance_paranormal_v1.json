@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_romance_paranormal_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Romance / Paranormal Romance bundle focused on an intense supernatural romance with clear rules and a satisfying hea/hfn.",
+  "intended_reader_promise": "An intense supernatural romance with clear rules and a satisfying HEA/HFN.",
+  "style_controls": {
+    "tone": "0.50–0.70",
+    "diction": "0.45–0.60",
+    "rhythm": "0.55–0.70",
+    "narration_distance": "0.35–0.50",
+    "content_intensity": "0.55–0.75",
+    "banned_moves": "Magic fixes relationship conflict, Random supernatural retcons"
+  },
+  "chapter_targets": {
+    "chapter_count": "30–40",
+    "target_word_count": "85k–100k"
+  },
+  "qa_targets": [
+    "Romance arc resolves clearly",
+    "Magic rules stay consistent"
+  ],
+  "risks_and_safety_flags": [
+    "Overpowered supernatural abilities",
+    "Heat overwhelms plot"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_romance_paranormal_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Heat level aligns to higher content intensity."
+    ]
+  }
+}

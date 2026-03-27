@@ -195,6 +195,17 @@ export interface ArtifactDetailResponse {
   artifact: Artifact;
 }
 
+export interface ArtifactEditorProfile {
+  artifact_id: string;
+  artifact_type: string;
+  canonical_mode: 'structured' | 'manuscript';
+  supported_modes: Array<'structured' | 'manuscript' | 'raw'>;
+  json_schema?: Record<string, unknown> | null;
+  ui_schema?: Record<string, unknown> | null;
+  guided_label?: string;
+  manuscript_field?: string | null;
+}
+
 export interface ArtifactSaveRequest {
   payload: Record<string, unknown>;
   editor: string;

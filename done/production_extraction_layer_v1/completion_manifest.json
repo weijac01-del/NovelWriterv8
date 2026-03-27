@@ -1,0 +1,720 @@
+{
+  "generated_on": "2026-03-27",
+  "done_folder": "done/production_extraction_layer_v1",
+  "summary": {
+    "style_presets_extracted": 34,
+    "genre_bundles_extracted": 30,
+    "supplemental_bundles_extracted": 13,
+    "blocked_items": 1
+  },
+  "entries": [
+    {
+      "source_file": "libraries/style_presets/sp_adventurous_swift_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_adventurous_swift_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_bleak_stark_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_bleak_stark_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_calm_assured_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_calm_assured_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_cinematic_fast_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_cinematic_fast_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_cozy_warm_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_cozy_warm_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_dark_elegant_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_dark_elegant_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_deep_pov_intimate_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_deep_pov_intimate_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_dialogue_forward_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_dialogue_forward_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_distant_observational_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_distant_observational_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_epic_lyrical_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_epic_lyrical_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_genteel_precise_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_genteel_precise_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_heroic_classic_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_heroic_classic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_highstakes_pulsing_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_highstakes_pulsing_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_historical_formal_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_historical_formal_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_hopeful_inspiring_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_hopeful_inspiring_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_introspective_literary_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_introspective_literary_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_lively_conversational_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_lively_conversational_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_meditative_poetic_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_meditative_poetic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_moody_gothic_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_moody_gothic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_mystic_shimmering_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_mystic_shimmering_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_noir_gritty_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_noir_gritty_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_occult_eerie_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_occult_eerie_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_reportorial_clear_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_reportorial_clear_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_rich_barroque_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_rich_barroque_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_romcom_bright_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_romcom_bright_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_rugged_pragmatic_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_rugged_pragmatic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_satirical_breezy_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_satirical_breezy_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_sparse_minimal_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_sparse_minimal_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_speculative_precise_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_speculative_precise_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_sultry_intimate_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_sultry_intimate_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_suspense_clipped_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_suspense_clipped_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_tense_lean_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_tense_lean_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_whimsical_singsong_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_whimsical_singsong_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/style_presets/sp_wonder_bright_v1.md",
+      "source_classification": "content",
+      "target_framework": "docs/schema-skeletons + runtime style controls",
+      "output_file_path": "done/production_extraction_layer_v1/assets/style_presets/sp_wonder_bright_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_adventure_action_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_adventure_action_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_crime_police_procedural_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_crime_police_procedural_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_dark_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_dark_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_epic_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_epic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_fairytale_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_fairytale_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_romantic_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_romantic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_sword_sorcery_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_sword_sorcery_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_fantasy_urban_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_fantasy_urban_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_historical_saga_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_historical_saga_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_horror_gothic_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_horror_gothic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_horror_supernatural_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_horror_supernatural_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_literary_character_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_literary_character_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_mystery_classical_whodunit_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_mystery_cozy_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_mystery_cozy_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_mystery_noir_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_mystery_noir_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_romance_contemporary_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_romance_contemporary_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_romance_historical_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_romance_historical_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_romance_paranormal_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_romance_paranormal_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_romance_romcom_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_romance_romcom_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_romance_suspense_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_romance_suspense_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_dystopian_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_dystopian_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_first_contact_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_hard_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_hard_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_military_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_military_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_near_future_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_near_future_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_scifi_space_opera_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_thriller_domestic_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_thriller_domestic_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_thriller_espionage_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_thriller_espionage_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_thriller_psychological_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_thriller_psychological_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "libraries/genre_bundles/gb_ya_fantasy_v1.md",
+      "source_classification": "content",
+      "target_framework": "runtime novel spec controls + bundle mapping",
+      "output_file_path": "done/production_extraction_layer_v1/assets/genre_bundles/gb_ya_fantasy_v1.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/production_ready/synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/production_ready/synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/diction_pack_enrichment_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/narrative_graph_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/omnibus_scene_database_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/omnibus_scene_database_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/persona_system_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/persona_system_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/phrase_pattern_pack_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/phrase_pattern_pack_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/synthesis_bundles/voice_pack_precursor_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/voice_pack_precursor_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/synthesis/continuity_checkpoint_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/continuity_checkpoint_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/synthesis/diction_pack_evidence_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/diction_pack_evidence_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/synthesis/qa_evaluation_fixture_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/qa_evaluation_fixture_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/synthesis/scene_lexicon_evidence_bundle.json",
+      "source_classification": "content",
+      "target_framework": "docs/build-packet/extraction_supplement target model",
+      "output_file_path": "done/production_extraction_layer_v1/assets/supplemental_synthesis_bundles/scene_lexicon_evidence_bundle.json",
+      "completion_status": "complete",
+      "missing_fields": [],
+      "result": "fully extracted"
+    },
+    {
+      "source_file": "docs/schema-skeletons/03_diction_pack_schema.md",
+      "source_classification": "framework",
+      "target_framework": "diction_pack.schema.json full population",
+      "output_file_path": "done/production_extraction_layer_v1/assets/UNBUILT_diction_pack_instances.json",
+      "completion_status": "partial",
+      "missing_fields": [
+        "domain",
+        "subdomain",
+        "register_model",
+        "term_bands",
+        "authenticity_rules"
+      ],
+      "result": "blocked by ambiguity"
+    }
+  ]
+}
