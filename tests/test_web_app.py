@@ -13,6 +13,8 @@ from novelwriter.web import app as web_app_module
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
+MAX_GOLDEN_PATH_POLL_ITERATIONS = 40
+GOLDEN_PATH_POLL_INTERVAL_SECONDS = 0.05
 
 
 def _build_client(tmp_path: Path) -> TestClient:
@@ -151,8 +153,8 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
     assert initial["planning_summary"] is None
 
     final = initial
-    for _ in range(40):
-        time.sleep(0.05)
+    for _ in range(MAX_GOLDEN_PATH_POLL_ITERATIONS):
+        time.sleep(GOLDEN_PATH_POLL_INTERVAL_SECONDS)
         polled = client.get(f"/api/golden-path/runs/{run_id}")
         assert polled.status_code == 200
         final = polled.json()
@@ -202,7 +204,8 @@ def test_search_and_export_center(tmp_path: Path):
 
     export_center = client.get("/api/export-center")
     exports = export_center.json()["exports"]
-    match = next(file for file in exports if file["name"] == "novel.epub")
+    match = next((file for file in exports if file["name"] == "novel.epub"), None)
+    assert match is not None
     assert match["download_url"].startswith("/api/export-center/download?path=")
 
     download = client.get(match["download_url"])

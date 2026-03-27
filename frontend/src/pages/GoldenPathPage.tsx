@@ -12,6 +12,8 @@ import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 import type { GoldenPathRunDetail, RunDetail } from '../types/api';
 
+const POLL_INTERVAL_MS = 1500;
+
 export function buildSeedIdea(input: LaunchInput): string {
   const seedParts = [
     input.seed.trim(),
@@ -75,8 +77,10 @@ export function GoldenPathPage() {
     enabled: step === 'progress' && !!runId,
     refetchInterval: (query) => {
       const nextSession = query.state.data as GoldenPathRunDetail | undefined;
-      if (!nextSession) return 1500;
-      return nextSession.status === 'completed' || nextSession.status === 'failed' ? false : 1500;
+      if (!nextSession) return POLL_INTERVAL_MS;
+      return nextSession.status === 'completed' || nextSession.status === 'failed'
+        ? false
+        : POLL_INTERVAL_MS;
     },
   });
 

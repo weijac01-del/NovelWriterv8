@@ -58,8 +58,7 @@ function resolveStageStatuses(
   const isCompleted = overallStatus === 'completed';
   const isFailed = overallStatus === 'failed';
 
-  let firstUpcomingIndex = -1;
-  const resolvedStatuses = PIPELINE_STAGES.map((stage) => {
+  const resolvedStatuses: { key: string; status: StageStatus }[] = PIPELINE_STAGES.map((stage) => {
     // Try to find a matching node
     const match = nodeMap.get(stage.key);
     if (match) {
@@ -91,7 +90,7 @@ function resolveStageStatuses(
   }
 
   if (overallStatus === 'running' || overallStatus === 'pending') {
-    firstUpcomingIndex = resolvedStatuses.findIndex((stage) => stage.status === 'upcoming');
+    const firstUpcomingIndex = resolvedStatuses.findIndex((stage) => stage.status === 'upcoming');
     if (firstUpcomingIndex >= 0) {
       resolvedStatuses[firstUpcomingIndex] = { ...resolvedStatuses[firstUpcomingIndex], status: 'running' };
     }
