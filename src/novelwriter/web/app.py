@@ -56,6 +56,16 @@ def _library_ids(path: Path, prefix: str) -> list[str]:
     return values
 
 
+def _interim_story_framework_values() -> list[str]:
+    """
+    INTERIM framework registry seam.
+
+    This list is intentionally isolated from `_artifact_editor_profile()` so we can
+    migrate to a canonical spec-framework registry once one exists in repo assets.
+    """
+    return ["3-act", "4-act", "hero-journey", "save-the-cat", "snowflake"]
+
+
 class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -445,18 +455,35 @@ def _looks_like_manuscript_artifact(payload: dict) -> bool:
     artifact_type = metadata.get("type") if isinstance(metadata, dict) else None
     if artifact_type in MANUSCRIPT_ARTIFACT_TYPES:
         return True
-    for key in ("draft_text", "manuscript_html", "content"):
+    # Tight detection: only explicit manuscript-oriented fields should trigger manuscript mode.
+    for key in ("draft_text", "manuscript_html"):
         if isinstance(payload.get(key), str):
             return True
+    manuscript_block = payload.get("manuscript")
+    if isinstance(manuscript_block, dict) and isinstance(manuscript_block.get("html"), str):
+        return True
     return False
 
 
 def _manuscript_text_field(payload: dict) -> str:
     if isinstance(payload.get("manuscript_html"), str):
         return "manuscript_html"
-    if isinstance(payload.get("content"), str):
-        return "content"
+    manuscript_block = payload.get("manuscript")
+    if isinstance(manuscript_block, dict) and isinstance(manuscript_block.get("html"), str):
+        return "manuscript.html"
     return "draft_text"
+
+
+def _read_manuscript_text(payload: dict) -> str | None:
+    text_field = _manuscript_text_field(payload)
+    if text_field == "manuscript.html":
+        manuscript_block = payload.get("manuscript")
+        if isinstance(manuscript_block, dict):
+            text = manuscript_block.get("html")
+            return text if isinstance(text, str) else None
+        return None
+    text = payload.get(text_field)
+    return text if isinstance(text, str) else None
 
 
 def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
@@ -496,7 +523,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
         base = NovelSpec.model_json_schema()
         properties = dict(base.get("properties", {}))
         palette_ids = _library_ids(REPO_ROOT / "libraries" / "style_presets", "sp")
-        beat_model_values = ["3-act", "4-act", "hero-journey", "save-the-cat", "snowflake"]
+        beat_model_values = _interim_story_framework_values()
         properties["metadata"] = {
             "type": "object",
             "properties": {
@@ -623,7 +650,7 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
         }
     if _looks_like_manuscript_artifact(payload):
         text_field = _manuscript_text_field(payload)
-        text = payload.get(text_field, "")
+        text = _read_manuscript_text(payload) or ""
         manuscript_errors: list[dict] = []
         if not isinstance(text, str) or not text.strip():
             manuscript_errors.append(
@@ -660,6 +687,12 @@ def _next_revision_id(existing: dict, artifact_id: str) -> str:
 
 
 def _canonicalize_manuscript_payload(payload: dict, existing: dict | None = None) -> dict:
+    """
+    Canonical manuscript artifact contract:
+    - metadata.type == "manuscript"
+    - prose persisted in `manuscript_html`
+    - manuscript-oriented stable fields retained (`chapter_number`, `title`, `word_count_estimate`)
+    """
     normalized = json.loads(json.dumps(payload))
     metadata = normalized.setdefault("metadata", {})
     if not isinstance(metadata, dict):
@@ -670,10 +703,21 @@ def _canonicalize_manuscript_payload(payload: dict, existing: dict | None = None
     metadata.setdefault("summary", "Manuscript artifact")
 
     text_field = _manuscript_text_field(normalized)
-    text = normalized.get(text_field)
-    if text_field != "manuscript_html":
+    text: str | None = None
+    if text_field == "manuscript.html":
+        manuscript_block = normalized.get("manuscript")
+        if isinstance(manuscript_block, dict):
+            text = manuscript_block.get("html")
+    else:
+        text = normalized.get(text_field)
+
+    if isinstance(text, str):
         normalized["manuscript_html"] = text
-        normalized.pop(text_field, None)
+
+    normalized.pop("draft_text", None)
+    if "manuscript" in normalized and isinstance(normalized["manuscript"], dict):
+        normalized["manuscript"].pop("html", None)
+
     normalized.setdefault("chapter_number", (existing or {}).get("chapter_number", 1))
     normalized.setdefault("title", (existing or {}).get("title", "Untitled Chapter"))
     if isinstance(normalized.get("manuscript_html"), str):

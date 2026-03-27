@@ -393,14 +393,14 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
 
     rewrite_payload = json.loads(json.dumps(body))
     rewrite_payload.pop("manuscript_html", None)
-    rewrite_payload["content"] = "<p>Rewritten chapter prose.</p>"
+    rewrite_payload["manuscript"] = {"html": "<p>Rewritten chapter prose.</p>"}
     canonicalized = client.post(
         "/api/artifacts/MANU-000001",
         json={"payload": rewrite_payload, "editor": "tester", "create_revision": False},
     )
     assert canonicalized.status_code == 200
     persisted = canonicalized.json()["artifact"]
-    assert "content" not in persisted
+    assert "draft_text" not in persisted
     assert persisted["manuscript_html"] == "<p>Rewritten chapter prose.</p>"
     assert persisted["metadata"]["type"] == "manuscript"
     assert persisted["word_count_estimate"] >= 3

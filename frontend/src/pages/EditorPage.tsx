@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
@@ -135,6 +135,7 @@ export function EditorPage() {
 
   const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
   const [jsonError, setJsonError] = useState<string | null>(null);
+  const initializedModeArtifactRef = useRef<string | null>(null);
 
   const { isLoading, isError, refetch } = useQuery({
     queryKey: ['artifact-editor', artifactId],
@@ -162,10 +163,11 @@ export function EditorPage() {
   }, [artifactData.data, loadArtifact]);
   useEffect(() => {
     const canonicalMode = editorProfileQuery.data?.canonical_mode;
-    if (canonicalMode) {
+    if (canonicalMode && artifactId && initializedModeArtifactRef.current !== artifactId) {
       setMode(canonicalMode);
+      initializedModeArtifactRef.current = artifactId;
     }
-  }, [editorProfileQuery.data?.canonical_mode, setMode]);
+  }, [artifactId, editorProfileQuery.data?.canonical_mode, setMode]);
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
