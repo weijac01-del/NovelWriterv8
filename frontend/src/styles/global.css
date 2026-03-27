@@ -2675,3 +2675,56 @@ img, svg {
   font-weight: 600;
   color: var(--color-primary);
 }
+
+.cork-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cork-card {
+  border: 1px solid var(--border-color, #d9dde3);
+  background: #fffdf5;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+}
+
+.cork-card.selected {
+  outline: 2px solid #3b82f6;
+}
+
+.cork-card-kicker {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cork-meta {
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin: 0.35rem 0;
+}
+
+.binder-row {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.binder-row.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.outline-item {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 0;
+}

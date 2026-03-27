@@ -16,16 +16,20 @@ dependencies = [
   "pydantic>=2.6",
   "typer>=0.12",
   "fastapi>=0.115.0",
+  "rq>=1.16.2",
+  "redis>=5.2.1",
 ]
 
 [project.optional-dependencies]
 test = [
   "pytest>=8.0",
   "httpx>=0.28.1",
+  "fakeredis>=2.30.0",
 ]
 dev = [
   "pytest>=8.0",
   "httpx>=0.28.1",
+  "fakeredis>=2.30.0",
   "ruff>=0.6.0",
   "black>=24.0.0",
   "tox>=4.16.0",

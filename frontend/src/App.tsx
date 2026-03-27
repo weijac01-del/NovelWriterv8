@@ -39,6 +39,8 @@ export default function App() {
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/planning" element={<PlanningHubPage />} />
+            <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
         </Routes>

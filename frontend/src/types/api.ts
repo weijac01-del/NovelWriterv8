@@ -124,6 +124,53 @@ export interface GoldenPathPlanningSummary {
   chapters: GoldenPathPlanningChapter[];
 }
 
+export interface PlanningBoardChapter extends GoldenPathPlanningChapter {}
+
+export interface PlanningBoardState {
+  run_id: string;
+  spec_id: string;
+  artifact_id: string;
+  variant_key: string;
+  branch_label: string;
+  truth_status?: string;
+  source_model?: string;
+  selected_chapter_id: string | null;
+  chapter_order: string[];
+  chapters: PlanningBoardChapter[];
+}
+
+export interface WorkflowSemanticStage {
+  id: string;
+  label: string;
+  status: 'completed' | 'running' | 'pending' | 'failed';
+  summary: string;
+}
+
+export interface WorkflowState {
+  run_id: string;
+  job_id?: string;
+  status: string;
+  execution_mode?: 'required' | 'degraded_threadpool';
+  queue_error?: string | null;
+  semantic_stages: WorkflowSemanticStage[];
+  stage_completion: { completed: number; total: number };
+  artifact_links: { label: string; artifact_id: string; route?: string }[];
+  warnings: string[];
+  next_required_action: string;
+  updated_at: string;
+}
+
+export interface PlanningBoardIndexEntry {
+  artifact_id: string;
+  run_id: string;
+  spec_id: string;
+  variant_key: string;
+  branch_label: string;
+  chapter_count: number;
+  updated_at: string;
+  summary: string;
+}
+
 export interface GraphNode {
   id: string;
   label: string;
