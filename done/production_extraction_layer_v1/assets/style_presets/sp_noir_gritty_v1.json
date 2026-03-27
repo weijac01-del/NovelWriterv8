@@ -1,0 +1,34 @@
+{
+  "asset_id": "sp_noir_gritty_v1",
+  "asset_type": "style_preset",
+  "summary": "Hard-edged, moody prose with cynical undercurrent and punchy rhythm.",
+  "intended_reader_promise": "Readers get grit, atmosphere, and moral ambiguity without sentimentality.",
+  "parameters": {
+    "tone": "0.75–0.85",
+    "diction": "0.40–0.55",
+    "rhythm": "0.55–0.70",
+    "narration_distance": "0.30–0.45",
+    "content_intensity": "0.60–0.75"
+  },
+  "constraints": [
+    "Keep metaphors sharp and grounded",
+    "Avoid tidy optimism"
+  ],
+  "qa_targets": [
+    "Voice stays hard-edged",
+    "Atmosphere remains consistent"
+  ],
+  "risks_and_safety_flags": [
+    "Too much cynicism can flatten emotional arcs"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_noir_gritty_v1.md",
+    "repo_basis": [
+      "Project Overview.md: tone sliders (cozy↔gritty, sincere↔cynical)",
+      "Author Style Variable Universe Design.pdf: tone and diction variables"
+    ],
+    "assumptions": [
+      "ASSUMPTION: Noir tone emphasizes higher darkness and grit."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_scifi_space_opera_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Science Fiction / Space Opera bundle focused on a high-adventure sci-fi epic with sweeping conflict and heroic stakes.",
+  "intended_reader_promise": "A high-adventure sci-fi epic with sweeping conflict and heroic stakes.",
+  "style_controls": {
+    "tone": "0.45–0.60",
+    "diction": "0.45–0.60",
+    "rhythm": "0.55–0.70",
+    "narration_distance": "0.45–0.60",
+    "content_intensity": "0.50–0.65",
+    "banned_moves": "Tech deus ex machina, Unclear spatial action"
+  },
+  "chapter_targets": {
+    "chapter_count": "35–50",
+    "target_word_count": "100k–130k"
+  },
+  "qa_targets": [
+    "World rules stay consistent",
+    "Action scenes remain legible"
+  ],
+  "risks_and_safety_flags": [
+    "Scale overwhelms character depth",
+    "Technobabble density"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_scifi_space_opera_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Word-count range for space opera is 100k+."
+    ]
+  }
+}

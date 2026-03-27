@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_thriller_domestic_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Thriller / Domestic Thriller bundle focused on a high-stakes thriller rooted in family/relationship secrets and escalating trust fractures.",
+  "intended_reader_promise": "A high-stakes thriller rooted in family/relationship secrets and escalating trust fractures.",
+  "style_controls": {
+    "tone": "0.60–0.75",
+    "diction": "0.40–0.55",
+    "rhythm": "0.60–0.75",
+    "narration_distance": "0.25–0.40",
+    "content_intensity": "0.55–0.70",
+    "banned_moves": "Melodramatic coincidence, Unearned villain monologue"
+  },
+  "chapter_targets": {
+    "chapter_count": "35–45",
+    "target_word_count": "85k–100k"
+  },
+  "qa_targets": [
+    "Every twist recontextualizes prior scenes",
+    "Pacing remains urgent"
+  ],
+  "risks_and_safety_flags": [
+    "Overreliance on shock twists",
+    "Characters feel implausible"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_thriller_domestic_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Chapter pacing favors short, hooky endings."
+    ]
+  }
+}
