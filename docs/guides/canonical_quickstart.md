@@ -148,11 +148,11 @@ frontend/
 ## Recommended Reading After Setup
 
 1. `README.md`
-2. `AI_AGENT_START_HERE.md`
-3. `MVP_GOLDEN_PATH.md`
-4. `MVP_ACCEPTANCE_CRITERIA.md`
-5. `Development_Tracker_MVP.md`
-6. `updated_mvp_execution_plan.md`
+2. `docs/guides/AI_AGENT_START_HERE.md`
+3. `docs/mvp/MVP_GOLDEN_PATH.md`
+4. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+5. `docs/mvp/Development_Tracker_MVP.md`
+6. `docs/mvp/updated_mvp_execution_plan.md`
 
 ---
 
