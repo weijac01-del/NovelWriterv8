@@ -145,6 +145,34 @@ The docs define the product model. The code is an implementation subset of that 
 
 ---
 
+## Repository Structure
+
+```
+├── src/                 # Python backend source code
+├── frontend/            # React/TypeScript frontend
+├── tests/               # Backend test suite
+├── fixtures/            # Test fixtures (golden samples, edge cases)
+├── workstreams/         # Active workstream modules and tests
+├── scripts/             # Dev, run, and test scripts
+├── pipeline/            # Numbered pipeline stage directories (schemas, exports, etc.)
+├── libraries/           # Genre bundles and style presets
+├── Source Material/     # Research data, raw data, working batches
+├── docs/                # All project documentation (see docs/README.md)
+│   ├── product/         #   Core product vision and architecture
+│   ├── mvp/             #   MVP tracking and execution plans
+│   ├── guides/          #   Getting started and onboarding
+│   ├── architecture/    #   Technical architecture specs
+│   ├── governance/      #   Governance policies
+│   ├── workflows/       #   Pipeline workflow docs
+│   ├── schemas/         #   Schema documentation
+│   ├── qa/              #   QA checklists, rubrics, test cases
+│   └── ...              #   (proposals, templates, indexes, etc.)
+├── archive/             # Legacy/recovery files (historical reference)
+└── .github/             # CI/CD, PR templates, copilot instructions
+```
+
+---
+
 ## Non-Negotiable Invariants
 
 1. **Research/specification precede drafting.**
