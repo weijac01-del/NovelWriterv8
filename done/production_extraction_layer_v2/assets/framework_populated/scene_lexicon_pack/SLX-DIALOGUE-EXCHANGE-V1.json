@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "id": "SLX-DIALOGUE-EXCHANGE-V1",
+    "type": "scene_lexicon_pack",
+    "status": "draft",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Populated from scene lexicon enrichment + phrase pattern candidates."
+    }
+  },
+  "scene_function": "dialogue_exchange",
+  "emotional_target": "rising_tension_with_information_gain",
+  "narrative_purpose": "Advance conflict through constrained dialogue and reveal.",
+  "diction_profile": {
+    "register": "mid",
+    "density": "balanced",
+    "preferred_word_classes": [
+      "verbs",
+      "concrete_nouns"
+    ],
+    "avoid_word_classes": [
+      "ornamental_adjectives"
+    ]
+  },
+  "syntax_profile": {
+    "sentence_length_bias": "short_to_medium",
+    "fragment_tolerance": "moderate",
+    "interruption_rate": "moderate",
+    "rhetorical_question_rate": "low"
+  },
+  "sensory_profile": {
+    "preferred_channels": [
+      "audio",
+      "kinetic"
+    ],
+    "deprioritized_channels": [
+      "ornamental_visuals"
+    ]
+  },
+  "move_patterns": [
+    {
+      "name": "question_answer_pressure",
+      "description": "Each exchange increases stakes or narrows options.",
+      "priority": "primary"
+    },
+    {
+      "name": "statement_exchange",
+      "description": "Counter-claims force local decision point.",
+      "priority": "secondary"
+    }
+  ],
+  "lexicon_bands": {
+    "anchor_terms": [
+      "substance",
+      "nutrient",
+      "whole",
+      "unit",
+      "time",
+      "thing",
+      "state",
+      "space"
+    ],
+    "support_terms": [
+      "heavy",
+      "light",
+      "open",
+      "hot",
+      "good",
+      "soft",
+      "clean",
+      "dead"
+    ],
+    "taboo_terms": [
+      "quoted source line reuse"
+    ],
+    "cliche_terms": [
+      "as you know exposition"
+    ]
+  },
+  "source_trace": [
+    "done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json",
+    "done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/phrase_pattern_pack_precursor_bundle.json"
+  ]
+}

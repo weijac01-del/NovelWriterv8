@@ -1,0 +1,35 @@
+{
+  "asset_id": "sp_introspective_literary_v1",
+  "asset_type": "style_preset",
+  "summary": "Close, reflective narration with nuanced emotional texture.",
+  "intended_reader_promise": "Readers receive deep interiority and thematic resonance.",
+  "parameters": {
+    "tone": "0.40–0.55",
+    "diction": "0.65–0.80",
+    "rhythm": "0.35–0.50",
+    "narration_distance": "0.20–0.35",
+    "content_intensity": "0.30–0.50"
+  },
+  "constraints": [
+    "Sustain interior perspective",
+    "Avoid plot-forward shortcuts"
+  ],
+  "qa_targets": [
+    "Voice remains consistent",
+    "Theme emerges across acts"
+  ],
+  "risks_and_safety_flags": [
+    "Pacing may slow if reflection dominates"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_introspective_literary_v1.md",
+    "repo_basis": [
+      "Guide to Writing a Fiction Novel.pdf: narrative time and interiority",
+      "Project Overview.md: tone/diction sliders",
+      "Author Style Variable Universe Design.pdf: interiority depth"
+    ],
+    "assumptions": [
+      "None."
+    ]
+  }
+}

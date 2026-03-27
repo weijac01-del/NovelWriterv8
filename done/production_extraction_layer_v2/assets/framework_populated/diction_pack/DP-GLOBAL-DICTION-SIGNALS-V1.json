@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+    "type": "diction_pack",
+    "status": "draft",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Global-search enrichment from scene diction + semantic evidence signals."
+    }
+  },
+  "domain": "cross_corpus_scene_language",
+  "subdomain": "dialogue_scene_registers",
+  "reader_facing_goal": "Preserve scene-appropriate register and density while keeping exposition readable.",
+  "register_model": {
+    "insider_register": "mid",
+    "narrator_register": "mid",
+    "dialogue_register": "low",
+    "translation_required": false,
+    "translation_strategy": "none"
+  },
+  "term_bands": {
+    "core_terms": [
+      "claire",
+      "about",
+      "miles",
+      "jamie",
+      "brianna",
+      "sarah",
+      "roger",
+      "brother",
+      "discovery",
+      "potential",
+      "abbey",
+      "mysterious",
+      "chapter",
+      "death",
+      "family",
+      "francis",
+      "room",
+      "missy",
+      "jonah",
+      "sarah's"
+    ],
+    "secondary_terms": [
+      "topic-labeled conversational language",
+      "mid",
+      "high",
+      "low"
+    ],
+    "rare_terms": [],
+    "terms_to_translate_for_reader": [],
+    "terms_to_avoid_or_limit": [
+      "uncontextualized proper-noun stacks",
+      "opaque acronym chains"
+    ]
+  },
+  "speech_habits": {
+    "what_insiders_say": [
+      "claire",
+      "about",
+      "miles",
+      "jamie",
+      "brianna",
+      "sarah",
+      "roger",
+      "brother",
+      "discovery",
+      "potential"
+    ],
+    "what_narrators_say": [
+      "state transitions",
+      "goal statements"
+    ],
+    "false_notes": [
+      "copying scenario excerpts",
+      "raw quote lifting"
+    ]
+  },
+  "scene_contexts": [
+    {
+      "context": "dialogue_exchange",
+      "recommended_density": "lean",
+      "warnings": [
+        "favor clarity over domain flourish"
+      ]
+    },
+    {
+      "context": "investigation_or_explanation",
+      "recommended_density": "balanced",
+      "warnings": [
+        "introduce specialized terms with inline cues"
+      ]
+    }
+  ],
+  "authenticity_rules": [
+    {
+      "rule_id": "DP-GLB-01",
+      "rule": "Align register to evidence-backed scene signal distributions.",
+      "rationale": "Supports consistency with extracted scene data."
+    }
+  ],
+  "source_trace": [
+    "Source Material/Working/agent_character_dialogue_batch/evidence/scene_diction_signal.jsonl.gz",
+    "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_diction_signal.jsonl"
+  ]
+}

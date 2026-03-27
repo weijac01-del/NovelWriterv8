@@ -1,0 +1,34 @@
+{
+  "asset_id": "sp_dark_elegant_v1",
+  "asset_type": "style_preset",
+  "summary": "Dark, refined voice with controlled intensity and stylish restraint.",
+  "intended_reader_promise": "Readers get sophistication without losing dread and menace.",
+  "parameters": {
+    "tone": "0.75–0.90",
+    "diction": "0.60–0.75",
+    "rhythm": "0.35–0.50",
+    "narration_distance": "0.40–0.55",
+    "content_intensity": "0.60–0.75"
+  },
+  "constraints": [
+    "Keep horror elegant, not lurid",
+    "Avoid shock-for-shock content"
+  ],
+  "qa_targets": [
+    "Tone remains poised",
+    "Menace remains palpable"
+  ],
+  "risks_and_safety_flags": [
+    "May feel too restrained for horror expectations"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_dark_elegant_v1.md",
+    "repo_basis": [
+      "Project Overview.md: tone sliders",
+      "Author Style Variable Universe Design.pdf: darkness level"
+    ],
+    "assumptions": [
+      "None."
+    ]
+  }
+}

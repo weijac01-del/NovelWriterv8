@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_scifi_first_contact_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Science Fiction / First Contact bundle focused on a thoughtful encounter with the unknown that balances wonder and conflict.",
+  "intended_reader_promise": "A thoughtful encounter with the unknown that balances wonder and conflict.",
+  "style_controls": {
+    "tone": "0.40–0.60",
+    "diction": "0.50–0.70",
+    "rhythm": "0.40–0.60",
+    "narration_distance": "0.45–0.60",
+    "content_intensity": "0.35–0.55",
+    "banned_moves": "Alien motives unexplained, Convenient translation magic"
+  },
+  "chapter_targets": {
+    "chapter_count": "30–40",
+    "target_word_count": "90k–110k"
+  },
+  "qa_targets": [
+    "Wonder remains present",
+    "Ethical stakes explored"
+  ],
+  "risks_and_safety_flags": [
+    "Pacing too slow",
+    "Info-heavy exposition"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_scifi_first_contact_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: First-contact stories favor mid-to-long word counts."
+    ]
+  }
+}

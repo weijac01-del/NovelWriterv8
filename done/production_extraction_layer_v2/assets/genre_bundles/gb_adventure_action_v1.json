@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_adventure_action_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Adventure / Action Adventure bundle focused on a propulsive adventure with escalating set pieces and clear stakes.",
+  "intended_reader_promise": "A propulsive adventure with escalating set pieces and clear stakes.",
+  "style_controls": {
+    "tone": "0.45–0.65",
+    "diction": "0.40–0.55",
+    "rhythm": "0.70–0.85",
+    "narration_distance": "0.40–0.55",
+    "content_intensity": "0.55–0.75",
+    "banned_moves": "Overly complex action choreography, Implausible luck streaks"
+  },
+  "chapter_targets": {
+    "chapter_count": "35–45",
+    "target_word_count": "85k–105k"
+  },
+  "qa_targets": [
+    "Action clarity check",
+    "Escalation ladder present"
+  ],
+  "risks_and_safety_flags": [
+    "Character depth sacrificed for pace",
+    "Repetitive set pieces"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_adventure_action_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: High cliffhanger cadence fits action adventure."
+    ]
+  }
+}

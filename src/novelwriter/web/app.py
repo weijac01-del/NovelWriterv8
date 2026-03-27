@@ -52,6 +52,27 @@ ARTIFACT_METADATA_FIELDS = {
     "updated_by",
     "updated_at",
 }
+MANUSCRIPT_ARTIFACT_TYPES = {"chapter_draft", "scene_draft", "manuscript"}
+
+
+def _library_ids(path: Path, prefix: str) -> list[str]:
+    if not path.exists():
+        return []
+    values = []
+    for entry in sorted(path.glob(f"{prefix}_*.md")):
+        stem = entry.stem
+        values.append(stem.upper().replace("_", "-"))
+    return values
+
+
+def _interim_story_framework_values() -> list[str]:
+    """
+    INTERIM framework registry seam.
+
+    This list is intentionally isolated from `_artifact_editor_profile()` so we can
+    migrate to a canonical spec-framework registry once one exists in repo assets.
+    """
+    return ["3-act", "4-act", "hero-journey", "save-the-cat", "snowflake"]
 
 
 class RunRequest(BaseModel):
@@ -139,6 +160,40 @@ class ArtifactLockRequest(BaseModel):
 
     editor: str = "control-plane"
     reason: str | None = None
+
+
+class BinderRenameRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    node_id: str
+    title: str = Field(min_length=1, max_length=200)
+
+
+class BinderReorderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    parent_id: str
+    ordered_ids: list[str]
+    sorted_mode: bool = False
+    filtered_mode: bool = False
+
+
+class PlanningRowUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    structure_role: str | None = None
+    pov: str | None = None
+    target_words: int | None = Field(default=None, ge=0)
+    status: str | None = None
+    notes: str | None = None
+
+
+class PlanningReorderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ordered_ids: list[str]
+    sorted_mode: bool = False
+    filtered_mode: bool = False
 
 
 def _build_lock_success_response(artifact: dict) -> dict:
@@ -679,6 +734,32 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
         payload["updated_by"] = "system-seed"
         _write_json(path, payload)
         return payload
+    if artifact_id == "MANU-000001":
+        payload = {
+            "metadata": {
+                "id": artifact_id,
+                "type": "manuscript",
+                "status": "active",
+                "version": "v1.0",
+                "created": "2026-01-01",
+                "updated": "2026-01-01",
+                "depends_on": ["SPEC-000001"],
+                "tags": ["manuscript", "chapter"],
+                "provenance": {"source": "generated", "rights": "owned"},
+                "summary": "Opening chapter manuscript artifact.",
+            },
+            "chapter_number": 1,
+            "title": "Chapter One",
+            "manuscript_html": "<p>Rain found the station long before dawn.</p>",
+            "lock_status": "unlocked",
+            "revision_id": artifact_id,
+            "parent_revision": None,
+            "revision_history": [artifact_id],
+            "updated_by": "system-seed",
+            "updated_at": datetime.now(tz=UTC).isoformat(),
+        }
+        _write_json(path, payload)
+        return payload
 
     raise HTTPException(status_code=404, detail="Artifact not found")
 
@@ -709,7 +790,148 @@ def _parse_datetime(value: str | None) -> datetime | None:
 def _all_artifact_ids() -> set[str]:
     artifact_ids = {path.stem for path in ARTIFACT_DIR.glob("*.json")}
     artifact_ids.add("SPEC-000001")
+    artifact_ids.add("MANU-000001")
     return artifact_ids
+
+
+def _looks_like_manuscript_artifact(payload: dict) -> bool:
+    metadata = payload.get("metadata", {})
+    artifact_type = metadata.get("type") if isinstance(metadata, dict) else None
+    if artifact_type in MANUSCRIPT_ARTIFACT_TYPES:
+        return True
+    # Tight detection: only explicit manuscript-oriented fields should trigger manuscript mode.
+    for key in ("draft_text", "manuscript_html"):
+        if isinstance(payload.get(key), str):
+            return True
+    manuscript_block = payload.get("manuscript")
+    if isinstance(manuscript_block, dict) and isinstance(manuscript_block.get("html"), str):
+        return True
+    return False
+
+
+def _manuscript_text_field(payload: dict) -> str:
+    if isinstance(payload.get("manuscript_html"), str):
+        return "manuscript_html"
+    manuscript_block = payload.get("manuscript")
+    if isinstance(manuscript_block, dict) and isinstance(manuscript_block.get("html"), str):
+        return "manuscript.html"
+    return "draft_text"
+
+
+def _read_manuscript_text(payload: dict) -> str | None:
+    text_field = _manuscript_text_field(payload)
+    if text_field == "manuscript.html":
+        manuscript_block = payload.get("manuscript")
+        if isinstance(manuscript_block, dict):
+            text = manuscript_block.get("html")
+            return text if isinstance(text, str) else None
+        return None
+    text = payload.get(text_field)
+    return text if isinstance(text, str) else None
+
+
+def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
+    def novel_spec_ui_schema(schema_properties: dict[str, Any]) -> dict:
+        section_scopes: dict[str, list[str]] = {
+            "Positioning": ["commercial_positioning"],
+            "Story & Planning": ["story_architecture", "chapter_plan"],
+            "Characters & Continuity": ["characters", "continuity_plan", "setting_plan"],
+            "Style Controls": ["style_controls"],
+            "Metadata": ["metadata", "lock_status"],
+        }
+        consumed: set[str] = set()
+        categories = []
+        for label, keys in section_scopes.items():
+            elements = []
+            for key in keys:
+                if key not in schema_properties:
+                    continue
+                consumed.add(key)
+                elements.append({"type": "Control", "scope": f"#/properties/{key}"})
+            if elements:
+                categories.append({"type": "Category", "label": label, "elements": elements})
+
+        # Future-proof fallback: expose any newly added schema sections automatically.
+        remaining_keys = [key for key in schema_properties if key not in consumed]
+        for key in remaining_keys:
+            categories.append(
+                {
+                    "type": "Category",
+                    "label": key.replace("_", " ").title(),
+                    "elements": [{"type": "Control", "scope": f"#/properties/{key}"}],
+                }
+            )
+        return {"type": "Categorization", "elements": categories}
+
+    def novel_spec_editor_schema() -> dict:
+        base = NovelSpec.model_json_schema()
+        properties = dict(base.get("properties", {}))
+        palette_ids = _library_ids(REPO_ROOT / "libraries" / "style_presets", "sp")
+        beat_model_values = _interim_story_framework_values()
+        properties["metadata"] = {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"},
+                "status": {"type": "string"},
+                "version": {"type": "string"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+            },
+            "additionalProperties": True,
+        }
+        properties["lock_status"] = {"type": "string"}
+        if "story_architecture" in properties:
+            architecture_props = properties["story_architecture"].setdefault("properties", {})
+            architecture_props["beat_model"] = {
+                "type": "string",
+                "enum": beat_model_values,
+            }
+        if "style_controls" in properties:
+            style_props = properties["style_controls"].setdefault("properties", {})
+            style_props["palette_id"] = {
+                "type": "string",
+                "enum": palette_ids or ["STYLE-000001"],
+            }
+        return {
+            "type": "object",
+            "properties": properties,
+            "required": ["metadata", "commercial_positioning", "story_architecture", "chapter_plan", "style_controls"],
+            "additionalProperties": True,
+        }
+
+    artifact_type = artifact.get("metadata", {}).get("type")
+    if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
+        schema = novel_spec_editor_schema()
+        return {
+            "artifact_id": artifact_id,
+            "artifact_type": artifact.get("metadata", {}).get("type", "novel_spec"),
+            "canonical_mode": "structured",
+            "supported_modes": ["structured", "raw"],
+            "guided_label": "Novel Spec Guided Editor",
+            "json_schema": schema,
+            "ui_schema": novel_spec_ui_schema(schema.get("properties", {})),
+            "manuscript_field": None,
+        }
+    if _looks_like_manuscript_artifact(artifact):
+        return {
+            "artifact_id": artifact_id,
+            "artifact_type": artifact.get("metadata", {}).get("type", "manuscript"),
+            "canonical_mode": "manuscript",
+            "supported_modes": ["manuscript", "raw"],
+            "guided_label": "Manuscript Editor",
+            "json_schema": None,
+            "ui_schema": None,
+            "manuscript_field": _manuscript_text_field(artifact),
+        }
+    return {
+        "artifact_id": artifact_id,
+        "artifact_type": artifact.get("metadata", {}).get("type", "artifact"),
+        "canonical_mode": "structured",
+        "supported_modes": ["structured", "raw"],
+        "guided_label": "Structured Artifact Editor",
+        "json_schema": None,
+        "ui_schema": None,
+        "manuscript_field": None,
+    }
 
 
 def _get_artifact_refs() -> dict[str, list[dict]]:
@@ -760,7 +982,8 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
             }
         )
 
-    if artifact_id.startswith("SPEC-"):
+    artifact_type = payload.get("metadata", {}).get("type")
+    if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
         errors = _structured_validation_errors(payload)
         return {
             "ok": not errors,
@@ -768,6 +991,25 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
             "errors": [{**err, "severity": "error"} for err in errors],
             "warnings": warnings,
             "summary": {"error_count": len(errors), "warning_count": len(warnings)},
+        }
+    if _looks_like_manuscript_artifact(payload):
+        text_field = _manuscript_text_field(payload)
+        text = _read_manuscript_text(payload) or ""
+        manuscript_errors: list[dict] = []
+        if not isinstance(text, str) or not text.strip():
+            manuscript_errors.append(
+                {
+                    "field": text_field,
+                    "message": "Manuscript content cannot be empty.",
+                    "type": "value_error.empty",
+                }
+            )
+        return {
+            "ok": not manuscript_errors,
+            "status": "passed" if not manuscript_errors else "failed",
+            "errors": [{**err, "severity": "error"} for err in manuscript_errors],
+            "warnings": warnings,
+            "summary": {"error_count": len(manuscript_errors), "warning_count": len(warnings)},
         }
 
     return {
@@ -777,6 +1019,58 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
         "warnings": warnings,
         "summary": {"error_count": 0, "warning_count": len(warnings)},
     }
+
+
+def _next_revision_id(existing: dict, artifact_id: str) -> str:
+    artifact_type = existing.get("metadata", {}).get("type")
+    if artifact_type == "novel_spec" or artifact_id.startswith("SPEC-"):
+        return _new_id("SPEC")
+    if artifact_type in MANUSCRIPT_ARTIFACT_TYPES or _looks_like_manuscript_artifact(existing):
+        return _new_id("MANU")
+    return _new_id("ART")
+
+
+def _canonicalize_manuscript_payload(payload: dict, existing: dict | None = None) -> dict:
+    """
+    Canonical manuscript artifact contract:
+    - metadata.type == "manuscript"
+    - prose persisted in `manuscript_html`
+    - manuscript-oriented stable fields retained (`chapter_number`, `title`, `word_count_estimate`)
+    """
+    normalized = json.loads(json.dumps(payload))
+    metadata = normalized.setdefault("metadata", {})
+    if not isinstance(metadata, dict):
+        metadata = {}
+        normalized["metadata"] = metadata
+    metadata.setdefault("type", "manuscript")
+    metadata["type"] = "manuscript"
+    metadata.setdefault("summary", "Manuscript artifact")
+
+    text_field = _manuscript_text_field(normalized)
+    text: str | None = None
+    if text_field == "manuscript.html":
+        manuscript_block = normalized.get("manuscript")
+        if isinstance(manuscript_block, dict):
+            text = manuscript_block.get("html")
+    else:
+        text = normalized.get(text_field)
+
+    if isinstance(text, str):
+        normalized["manuscript_html"] = text
+
+    normalized.pop("draft_text", None)
+    if "manuscript" in normalized and isinstance(normalized["manuscript"], dict):
+        normalized["manuscript"].pop("html", None)
+
+    normalized.setdefault("chapter_number", (existing or {}).get("chapter_number", 1))
+    normalized.setdefault("title", (existing or {}).get("title", "Untitled Chapter"))
+    if isinstance(normalized.get("manuscript_html"), str):
+        plain = normalized["manuscript_html"]
+        normalized["word_count_estimate"] = max(
+            0,
+            len([token for token in plain.replace("<", " ").replace(">", " ").split() if token.strip()]),
+        )
+    return normalized
 
 
 def _artifact_related_ids(payload: dict) -> list[str]:
@@ -801,6 +1095,113 @@ def _artifact_children(artifact_id: str) -> list[str]:
         if candidate.get("parent_revision") == artifact_id:
             children.append(candidate_id)
     return sorted(children)
+
+
+def _workstation_state_path(project_id: str) -> Path:
+    return CHECKPOINT_DIR / f"workstation-state-{project_id}.json"
+
+
+def _load_workstation_state(project_id: str) -> dict:
+    path = _workstation_state_path(project_id)
+    if not path.exists():
+        return {
+            "project_id": project_id,
+            "revision": 0,
+            "binder_order": [],
+            "binder_titles": {},
+            "planning": {},
+        }
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _save_workstation_state(project_id: str, state: dict) -> None:
+    state["revision"] = int(state.get("revision", 0)) + 1
+    _write_json(_workstation_state_path(project_id), state)
+
+
+def _artifact_kind(artifact: dict) -> str:
+    artifact_type = artifact.get("metadata", {}).get("type", "")
+    mapping = {
+        "novel_spec": "spec",
+        "chapter_draft": "scene",
+        "continuity_ledger": "note",
+        "context_bundle": "research",
+        "qa_report": "snapshot",
+    }
+    return mapping.get(artifact_type, "artifact")
+
+
+def _coerce_planning_rows(spec_id: str, spec_payload: dict, existing_rows: list[dict] | None = None) -> list[dict]:
+    chapter_plan = spec_payload.get("chapter_plan", {})
+    chapter_count = int(chapter_plan.get("chapter_count") or 0)
+    target_total_words = int(chapter_plan.get("target_word_count") or 0)
+    targets = chapter_plan.get("chapter_targets") or []
+    existing_by_id = {row["id"]: row for row in (existing_rows or []) if isinstance(row, dict) and row.get("id")}
+    rows: list[dict] = []
+    for index in range(max(chapter_count, 1)):
+        row_id = f"PLAN-{spec_id}-{index + 1:03d}"
+        existing = existing_by_id.get(row_id, {})
+        role = targets[index % len(targets)] if targets else f"Chapter {index + 1}"
+        target_words = target_total_words // chapter_count if chapter_count else target_total_words
+        rows.append(
+            {
+                "id": row_id,
+                "order": index,
+                "spec_id": spec_id,
+                "chapter_number": index + 1,
+                "title": existing.get("title") or f"Chapter {index + 1}",
+                "structure_role": existing.get("structure_role") or role,
+                "pov": existing.get("pov") or chapter_plan.get("pov_plan") or "Unassigned",
+                "target_words": int(existing.get("target_words") or target_words),
+                "status": existing.get("status") or "planned",
+                "notes": existing.get("notes") or "",
+            }
+        )
+    return rows
+
+
+def _planning_artifact_id(spec_id: str) -> str:
+    # Migration seam: stable ID prefix isolates interim planning-board storage so a
+    # future first-class planning artifact can coexist/migrate cleanly.
+    return f"PLAN-{spec_id}"
+
+
+def _seed_planning_artifact(spec_id: str) -> dict:
+    planning_id = _planning_artifact_id(spec_id)
+    path = _artifact_path(planning_id)
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    spec = _seed_artifact_if_missing(spec_id)
+    rows = _coerce_planning_rows(spec_id, spec)
+    stamp = datetime.now(tz=UTC).isoformat()
+    payload = {
+        "metadata": {
+            "id": planning_id,
+            "type": "interim_planning_board",
+            "status": "active",
+            "version": "v1.0",
+            "created": stamp,
+            "updated": stamp,
+            "depends_on": [spec_id],
+            "tags": ["planning", "workstation"],
+            "provenance": {"source": "generated", "rights": "owned"},
+            "summary": f"Planning board for {spec_id}",
+        },
+        "spec_id": spec_id,
+        "rows": rows,
+        "canonical_order": [row["id"] for row in rows],
+        "revision_id": planning_id,
+        "parent_revision": None,
+        "revision_history": [planning_id],
+        "updated_by": "workstation-bootstrap",
+        "updated_at": stamp,
+        "lock_status": "unlocked",
+        "lock_owner": None,
+        "lock_updated_at": stamp,
+    }
+    _write_json(path, payload)
+    return payload
 
 
 def _artifact_revision_entries(revision_ids: list[str]) -> list[dict]:
@@ -1343,6 +1744,11 @@ def create_app() -> FastAPI:
     def artifact_detail(artifact_id: str, include_raw: bool = True) -> dict:
         return _artifact_detail_payload(artifact_id, include_raw=include_raw, refs_by_artifact=_get_artifact_refs())
 
+    @app.get("/api/artifacts/{artifact_id}/editor-profile")
+    def artifact_editor_profile(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        return _artifact_editor_profile(artifact_id, artifact)
+
     @app.post("/api/artifacts/{artifact_id}/validate")
     def artifact_validate(artifact_id: str, request: ArtifactSaveRequest) -> dict:
         result = _artifact_validation_result(artifact_id, request.payload)
@@ -1470,15 +1876,18 @@ def create_app() -> FastAPI:
         if not validation_result["ok"]:
             raise HTTPException(status_code=400, detail={"message": "Validation failed.", **validation_result})
         validated_payload = request.payload
-        if artifact_id.startswith("SPEC-"):
+        artifact_type = existing.get("metadata", {}).get("type")
+        if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
             validated_payload = _validate_novel_spec(request.payload).model_dump(mode="json")
+        elif artifact_type == "manuscript" or artifact_id.startswith("MANU-"):
+            validated_payload = _canonicalize_manuscript_payload(request.payload, existing)
 
         target_id = artifact_id
         parent_revision = request.parent_revision or artifact_id
         revision_history = list(existing.get("revision_history", [artifact_id]))
 
         if request.create_revision:
-            target_id = _new_id("SPEC")
+            target_id = _next_revision_id(existing, artifact_id)
             revision_history.append(target_id)
 
         payload = validated_payload
@@ -1510,6 +1919,203 @@ def create_app() -> FastAPI:
             "validation": validation_result,
             "lock_conflict": None,
         }
+
+    @app.get("/api/workstation/project-graph")
+    def workstation_project_graph(project_id: str = "PROJ-001") -> dict:
+        state = _load_workstation_state(project_id)
+        artifact_ids = sorted(_all_artifact_ids())
+        order = [item for item in state.get("binder_order", []) if item in artifact_ids]
+        order.extend([item for item in artifact_ids if item not in order])
+
+        nodes: dict[str, dict] = {}
+        root_id = f"project::{project_id}"
+        nodes[root_id] = {
+            "id": root_id,
+            "parent_id": None,
+            "title": state.get("binder_titles", {}).get(root_id, project_id),
+            "kind": "folder",
+            "status": "active",
+            "lock_status": "unlocked",
+            "artifact_id": None,
+            "editor_route": None,
+        }
+
+        for artifact_id in order:
+            artifact = _seed_artifact_if_missing(artifact_id)
+            kind = _artifact_kind(artifact)
+            node_id = f"artifact::{artifact_id}"
+            nodes[node_id] = {
+                "id": node_id,
+                "parent_id": root_id,
+                "title": state.get("binder_titles", {}).get(node_id, artifact_id),
+                "kind": kind,
+                "status": artifact.get("metadata", {}).get("status", "active"),
+                "lock_status": artifact.get("lock_status", "unlocked"),
+                "artifact_id": artifact_id,
+                "editor_route": f"/editor/{quote(artifact_id)}",
+                "metadata": {
+                    "type": artifact.get("metadata", {}).get("type"),
+                    "revision_id": artifact.get("revision_id", artifact_id),
+                },
+            }
+            if artifact.get("metadata", {}).get("type") == "novel_spec":
+                planning_artifact = _seed_planning_artifact(artifact_id)
+                rows = planning_artifact.get("rows", [])
+                row_map = {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
+                ordered_row_ids = [
+                    row_id
+                    for row_id in planning_artifact.get("canonical_order", [])
+                    if row_id in row_map
+                ]
+                ordered_row_ids.extend([row_id for row_id in row_map if row_id not in ordered_row_ids])
+                for row_id in ordered_row_ids:
+                    row = row_map[row_id]
+                    scene_node_id = f"plan::{row_id}"
+                    nodes[scene_node_id] = {
+                        "id": scene_node_id,
+                        "parent_id": node_id,
+                        "title": state.get("binder_titles", {}).get(scene_node_id, row["title"]),
+                        "kind": "planning_row",
+                        "status": row.get("status", "planned"),
+                        "lock_status": planning_artifact.get("lock_status", "unlocked"),
+                        "artifact_id": artifact_id,
+                        "planning_row_id": row_id,
+                        "editor_route": f"/workstation?artifact_id={quote(artifact_id)}&row_id={quote(row_id)}",
+                    }
+
+        return {
+            "project_id": project_id,
+            "root_id": root_id,
+            "nodes": list(nodes.values()),
+            "canonical_order": order,
+            "revision": state.get("revision", 0),
+            "ambiguities": [
+                "Interim planning model: planning rows are seeded from NovelSpec.chapter_plan and persisted in an interim planning board contract.",
+                "Future migration path: replace PLAN-* interim boards with first-class planning artifacts without changing binder node IDs.",
+            ],
+        }
+
+    @app.patch("/api/workstation/project-graph/rename")
+    def workstation_rename_node(request: BinderRenameRequest, project_id: str = "PROJ-001") -> dict:
+        state = _load_workstation_state(project_id)
+        titles = state.setdefault("binder_titles", {})
+        titles[request.node_id] = request.title.strip()
+        _save_workstation_state(project_id, state)
+        return {"ok": True, "node_id": request.node_id, "title": titles[request.node_id], "revision": state["revision"]}
+
+    @app.patch("/api/workstation/project-graph/reorder")
+    def workstation_reorder_nodes(request: BinderReorderRequest, project_id: str = "PROJ-001") -> dict:
+        if request.sorted_mode or request.filtered_mode:
+            raise HTTPException(
+                status_code=409,
+                detail="Canonical reorder is disabled while sorted or filtered mode is active.",
+            )
+        state = _load_workstation_state(project_id)
+        if request.parent_id.startswith("project::"):
+            known_artifacts = sorted(_all_artifact_ids())
+            ordered_artifacts = [
+                item.replace("artifact::", "", 1)
+                for item in request.ordered_ids
+                if item.startswith("artifact::")
+            ]
+            ordered_artifacts = [artifact_id for artifact_id in ordered_artifacts if artifact_id in known_artifacts]
+            ordered_artifacts.extend([artifact_id for artifact_id in known_artifacts if artifact_id not in ordered_artifacts])
+            state["binder_order"] = ordered_artifacts
+        elif request.parent_id.startswith("artifact::"):
+            spec_id = request.parent_id.replace("artifact::", "", 1)
+            planning_artifact = _seed_planning_artifact(spec_id)
+            requested_order = [
+                item.replace("plan::", "", 1)
+                for item in request.ordered_ids
+                if item.startswith("plan::")
+            ]
+            known_row_ids = [row["id"] for row in planning_artifact.get("rows", []) if isinstance(row, dict) and row.get("id")]
+            requested_order = [row_id for row_id in requested_order if row_id in known_row_ids]
+            requested_order.extend([row_id for row_id in known_row_ids if row_id not in requested_order])
+            planning_artifact["canonical_order"] = requested_order
+            planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+            planning_artifact["updated_by"] = "workstation-binder-reorder"
+            _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        _save_workstation_state(project_id, state)
+        return {"ok": True, "revision": state["revision"]}
+
+    @app.get("/api/workstation/planning-grid")
+    def workstation_planning_grid(
+        project_id: str = "PROJ-001",
+        spec_id: str = "SPEC-000001",
+        sort_by: str | None = None,
+        filter_status: str | None = None,
+    ) -> dict:
+        planning_artifact = _seed_planning_artifact(spec_id)
+        rows = planning_artifact.get("rows", [])
+        rows_by_id = {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
+        canonical_order = [row_id for row_id in planning_artifact.get("canonical_order", []) if row_id in rows_by_id]
+        canonical_order.extend([row_id for row_id in rows_by_id if row_id not in canonical_order])
+        ordered_rows = [rows_by_id[row_id] for row_id in canonical_order]
+
+        filtered_rows = ordered_rows
+        if filter_status:
+            filtered_rows = [row for row in filtered_rows if row.get("status") == filter_status]
+        if sort_by == "target_words":
+            filtered_rows = sorted(filtered_rows, key=lambda row: int(row.get("target_words") or 0))
+        elif sort_by == "chapter_number":
+            filtered_rows = sorted(filtered_rows, key=lambda row: int(row.get("chapter_number") or 0))
+        reorder_enabled = sort_by is None and filter_status is None
+        return {
+            "project_id": project_id,
+            "spec_id": spec_id,
+            "planning_artifact_id": planning_artifact.get("metadata", {}).get("id"),
+            "planning_model": "interim_spec_seeded",
+            "planning_source": "NovelSpec.chapter_plan",
+            "rows": filtered_rows,
+            "canonical_order": canonical_order,
+            "reorder_enabled": reorder_enabled,
+            "reorder_disabled_reason": None if reorder_enabled else "Disable sorting/filtering to edit canonical manuscript order.",
+            "lock_status": planning_artifact.get("lock_status", "unlocked"),
+            "revision_id": planning_artifact.get("revision_id"),
+            "ambiguities": [
+                "Interim planning model: this board is seeded from NovelSpec.chapter_plan and is not yet the final planning source-of-truth artifact family.",
+                "Migration seam: planning_artifact_id is stable so future first-class planning artifacts can replace interim board internals.",
+            ],
+        }
+
+    @app.patch("/api/workstation/planning-grid/{row_id}")
+    def workstation_update_planning_row(row_id: str, request: PlanningRowUpdateRequest, project_id: str = "PROJ-001", spec_id: str = "SPEC-000001") -> dict:
+        planning_artifact = _seed_planning_artifact(spec_id)
+        if planning_artifact.get("lock_status") == "locked":
+            raise HTTPException(status_code=409, detail="Planning artifact is locked. Create a revision or unlock before editing.")
+        rows = planning_artifact.get("rows", [])
+        row = next((candidate for candidate in rows if candidate["id"] == row_id), None)
+        if row is None:
+            raise HTTPException(status_code=404, detail="Planning row not found.")
+        updates = request.model_dump(exclude_none=True)
+        row.update(updates)
+        planning_artifact["rows"] = rows
+        planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        planning_artifact["updated_by"] = "workstation-planning-grid"
+        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        return {"ok": True, "row": row, "revision_id": planning_artifact.get("revision_id")}
+
+    @app.post("/api/workstation/planning-grid/reorder")
+    def workstation_reorder_planning(request: PlanningReorderRequest, project_id: str = "PROJ-001", spec_id: str = "SPEC-000001") -> dict:
+        if request.sorted_mode or request.filtered_mode:
+            raise HTTPException(
+                status_code=409,
+                detail="Canonical reorder is disabled while sorted or filtered mode is active.",
+            )
+        planning_artifact = _seed_planning_artifact(spec_id)
+        if planning_artifact.get("lock_status") == "locked":
+            raise HTTPException(status_code=409, detail="Planning artifact is locked. Create a revision or unlock before reordering.")
+        rows = planning_artifact.get("rows", [])
+        row_map = {row["id"]: row for row in rows}
+        ordered_ids = [row_id for row_id in request.ordered_ids if row_id in row_map]
+        ordered_ids.extend([row["id"] for row in rows if row["id"] not in ordered_ids])
+        planning_artifact["rows"] = [row_map[row_id] for row_id in ordered_ids]
+        planning_artifact["canonical_order"] = ordered_ids
+        planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        planning_artifact["updated_by"] = "workstation-planning-reorder"
+        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        return {"ok": True, "canonical_order": ordered_ids, "revision_id": planning_artifact.get("revision_id")}
 
     @app.post("/api/golden-path")
     def run_golden_path(request: GoldenPathRequest) -> dict:

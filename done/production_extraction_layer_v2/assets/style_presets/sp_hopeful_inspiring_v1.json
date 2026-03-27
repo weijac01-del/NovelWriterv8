@@ -1,0 +1,34 @@
+{
+  "asset_id": "sp_hopeful_inspiring_v1",
+  "asset_type": "style_preset",
+  "summary": "Warm, optimistic voice with clear emotional uplift.",
+  "intended_reader_promise": "Readers feel encouraged and emotionally satisfied.",
+  "parameters": {
+    "tone": "0.20–0.35",
+    "diction": "0.45–0.60",
+    "rhythm": "0.40–0.55",
+    "narration_distance": "0.40–0.55",
+    "content_intensity": "0.20–0.40"
+  },
+  "constraints": [
+    "Avoid cynicism",
+    "Emphasize resilience"
+  ],
+  "qa_targets": [
+    "Uplift remains consistent",
+    "Emotional payoff clear"
+  ],
+  "risks_and_safety_flags": [
+    "Stakes may feel too soft if conflict is light"
+  ],
+  "provenance": {
+    "source_file": "libraries/style_presets/sp_hopeful_inspiring_v1.md",
+    "repo_basis": [
+      "Project Overview.md: tone sliders",
+      "Author Style Variable Universe Design.pdf: affect variables"
+    ],
+    "assumptions": [
+      "None."
+    ]
+  }
+}

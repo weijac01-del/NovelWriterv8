@@ -319,6 +319,109 @@ def test_search_and_export_center(tmp_path: Path):
     assert blocked.status_code == 404
 
 
+def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    graph = client.get("/api/workstation/project-graph")
+    assert graph.status_code == 200
+    body = graph.json()
+    assert body["nodes"]
+    assert body["ambiguities"]
+    artifact_nodes = [node for node in body["nodes"] if node["id"].startswith("artifact::")]
+    assert artifact_nodes
+    node_id = artifact_nodes[0]["id"]
+    assert any(node["kind"] == "spec" for node in artifact_nodes)
+
+    renamed = client.patch(
+        "/api/workstation/project-graph/rename",
+        json={"node_id": node_id, "title": "Renamed Node"},
+    )
+    assert renamed.status_code == 200
+    reread = client.get("/api/workstation/project-graph")
+    renamed_node = next(node for node in reread.json()["nodes"] if node["id"] == node_id)
+    assert renamed_node["title"] == "Renamed Node"
+
+    ordered_ids = [node["id"] for node in artifact_nodes][::-1]
+    reordered = client.patch(
+        "/api/workstation/project-graph/reorder",
+        json={
+            "parent_id": "project::PROJ-001",
+            "ordered_ids": ordered_ids,
+            "sorted_mode": False,
+            "filtered_mode": False,
+        },
+    )
+    assert reordered.status_code == 200
+    reread = client.get("/api/workstation/project-graph")
+    expected_prefix = [node_id.replace("artifact::", "", 1) for node_id in ordered_ids]
+    assert reread.json()["canonical_order"][:len(expected_prefix)] == expected_prefix
+
+
+def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    planning = client.get("/api/workstation/planning-grid")
+    assert planning.status_code == 200
+    assert planning.json()["planning_artifact_id"] == "PLAN-SPEC-000001"
+    assert planning.json()["planning_model"] == "interim_spec_seeded"
+    assert planning.json()["planning_source"] == "NovelSpec.chapter_plan"
+    assert planning.json()["ambiguities"]
+    rows = planning.json()["rows"]
+    assert rows
+    row_id = rows[0]["id"]
+
+    edited = client.patch(
+        f"/api/workstation/planning-grid/{row_id}",
+        params={"spec_id": "SPEC-000001"},
+        json={"status": "drafting", "target_words": 1200},
+    )
+    assert edited.status_code == 200
+    refreshed = client.get("/api/workstation/planning-grid")
+    updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
+    assert updated_row["status"] == "drafting"
+    assert updated_row["target_words"] == 1200
+
+    blocked = client.post(
+        "/api/workstation/planning-grid/reorder",
+        params={"spec_id": "SPEC-000001"},
+        json={"ordered_ids": [row["id"] for row in rows], "sorted_mode": True, "filtered_mode": False},
+    )
+    assert blocked.status_code == 409
+
+    state_file = web_app_module.CHECKPOINT_DIR / "workstation-state-PROJ-001.json"
+    # Read-only planning request should not mutate persistent state.
+    if state_file.exists():
+        prior = state_file.read_text(encoding="utf-8")
+        readonly = client.get("/api/workstation/planning-grid", params={"sort_by": "target_words"})
+        assert readonly.status_code == 200
+        assert state_file.read_text(encoding="utf-8") == prior
+
+    planning_artifact_path = web_app_module.ARTIFACT_DIR / "PLAN-SPEC-000001.json"
+    assert planning_artifact_path.exists()
+
+
+def test_artifact_lock_conflict_and_revision_safe_save(tmp_path: Path):
+    client = _build_client(tmp_path)
+    detail = client.get("/api/artifacts/SPEC-000001")
+    artifact = detail.json()["artifact"]
+
+    lock = client.post("/api/artifacts/SPEC-000001/lock", json={"editor": "editor-a"})
+    assert lock.status_code == 200
+
+    blocked = client.post(
+        "/api/artifacts/SPEC-000001",
+        json={"payload": artifact, "editor": "editor-b", "create_revision": False},
+    )
+    assert blocked.status_code == 409
+
+    revision = client.post(
+        "/api/artifacts/SPEC-000001",
+        json={"payload": artifact, "editor": "editor-b", "create_revision": True, "parent_revision": "SPEC-000001"},
+    )
+    assert revision.status_code == 200
+    assert revision.json()["save"]["created_revision"] is True
+
+
 def test_index_html_contains_major_surfaces(tmp_path: Path):
     client = _build_client(tmp_path)
     page = client.get("/")
@@ -451,3 +554,55 @@ def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
     assert invalid.status_code == 200
     assert invalid.json()["ok"] is False
     assert invalid.json()["summary"]["error_count"] > 0
+
+
+def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    spec_profile = client.get("/api/artifacts/SPEC-000001/editor-profile")
+    assert spec_profile.status_code == 200
+    assert spec_profile.json()["canonical_mode"] == "structured"
+    assert "json_schema" in spec_profile.json()
+    assert spec_profile.json()["supported_modes"] == ["structured", "raw"]
+    style_palette_enum = (
+        spec_profile.json()["json_schema"]["properties"]["style_controls"]["properties"]["palette_id"]["enum"]
+    )
+    assert isinstance(style_palette_enum, list)
+    assert len(style_palette_enum) > 0
+
+    manuscript = client.get("/api/artifacts/MANU-000001")
+    assert manuscript.status_code == 200
+    body = manuscript.json()["artifact"]
+    assert body["metadata"]["type"] == "manuscript"
+
+    manuscript_profile = client.get("/api/artifacts/MANU-000001/editor-profile")
+    assert manuscript_profile.status_code == 200
+    assert manuscript_profile.json()["canonical_mode"] == "manuscript"
+    assert manuscript_profile.json()["manuscript_field"] == "manuscript_html"
+
+    invalid_payload = json.loads(json.dumps(body))
+    invalid_payload["manuscript_html"] = "   "
+    invalid = client.post("/api/artifacts/MANU-000001/validate", json={"payload": invalid_payload})
+    assert invalid.status_code == 200
+    assert invalid.json()["ok"] is False
+
+    saved = client.post(
+        "/api/artifacts/MANU-000001",
+        json={"payload": body, "editor": "tester", "create_revision": True},
+    )
+    assert saved.status_code == 200
+    assert saved.json()["artifact_id"].startswith("MANU-")
+
+    rewrite_payload = json.loads(json.dumps(body))
+    rewrite_payload.pop("manuscript_html", None)
+    rewrite_payload["manuscript"] = {"html": "<p>Rewritten chapter prose.</p>"}
+    canonicalized = client.post(
+        "/api/artifacts/MANU-000001",
+        json={"payload": rewrite_payload, "editor": "tester", "create_revision": False},
+    )
+    assert canonicalized.status_code == 200
+    persisted = canonicalized.json()["artifact"]
+    assert "draft_text" not in persisted
+    assert persisted["manuscript_html"] == "<p>Rewritten chapter prose.</p>"
+    assert persisted["metadata"]["type"] == "manuscript"
+    assert persisted["word_count_estimate"] >= 3
