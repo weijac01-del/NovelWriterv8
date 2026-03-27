@@ -350,15 +350,24 @@ export function EditorPage() {
 
         {isNovelSpec && (
           <>
+            <EditorSection title="Commercial Positioning">
+              {renderStructuredField('Genre', 'commercial_positioning.genre')}
+              {renderStructuredField('Subgenre', 'commercial_positioning.subgenre')}
+              {renderStructuredField('Audience Segment', 'commercial_positioning.audience_segment')}
+              {renderStructuredField('Promise Statement', 'commercial_positioning.promise_statement', true)}
+              {renderStructuredField('Trope Bundle', 'commercial_positioning.trope_bundle', true)}
+              {renderStructuredField('Comps Shape', 'commercial_positioning.comps_shape', true)}
+              {renderStructuredField('Series Strategy', 'commercial_positioning.series_strategy', true)}
+            </EditorSection>
+
             {/* Story Architecture */}
             <EditorSection title="Story Architecture">
-              {renderStructuredField('Genre', 'story_architecture.genre')}
-              {renderStructuredField('Theme', 'story_architecture.theme')}
-              {renderStructuredField('Tone', 'story_architecture.tone')}
-              {renderStructuredField('Point of View', 'story_architecture.point_of_view')}
-              {renderStructuredField('Narrative Structure', 'story_architecture.narrative_structure')}
-              {renderStructuredField('Conflict', 'story_architecture.conflict', true)}
-              {renderStructuredField('Resolution', 'story_architecture.resolution', true)}
+              {renderStructuredField('Beat Model', 'story_architecture.beat_model')}
+              {renderStructuredField('Act Summaries', 'story_architecture.act_summaries', true)}
+              {renderStructuredField('Midpoint Turn', 'story_architecture.midpoint_turn', true)}
+              {renderStructuredField('Climax Design', 'story_architecture.climax_design', true)}
+              {renderStructuredField('Theme Statement', 'story_architecture.theme_statement', true)}
+              {renderStructuredField('Twist Budget', 'story_architecture.twist_budget')}
             </EditorSection>
 
             {/* Characters */}
@@ -367,8 +376,10 @@ export function EditorPage() {
             </EditorSection>
 
             {/* Settings */}
-            <EditorSection title="Settings">
-              {renderStructuredField('Settings', 'settings', true)}
+            <EditorSection title="Setting Plan">
+              {renderStructuredField('Setting Overview', 'setting_plan.setting_overview', true)}
+              {renderStructuredField('Rules', 'setting_plan.rules', true)}
+              {renderStructuredField('Locations', 'setting_plan.locations', true)}
             </EditorSection>
 
             {/* Chapter Plan */}
@@ -378,11 +389,19 @@ export function EditorPage() {
 
             {/* Style Controls */}
             <EditorSection title="Style Controls">
-              {renderStructuredField('Voice', 'style_controls.voice')}
-              {renderStructuredField('Pacing', 'style_controls.pacing')}
-              {renderStructuredField('Prose Style', 'style_controls.prose_style')}
-              {renderStructuredField('Dialogue Style', 'style_controls.dialogue_style')}
-              {renderStructuredField('Description Density', 'style_controls.description_density')}
+              {renderStructuredField('Palette ID', 'style_controls.palette_id')}
+              {renderStructuredField('Tone', 'style_controls.tone')}
+              {renderStructuredField('Diction', 'style_controls.diction')}
+              {renderStructuredField('Rhythm', 'style_controls.rhythm')}
+              {renderStructuredField('Narration Distance', 'style_controls.narration_distance')}
+              {renderStructuredField('Content Intensity', 'style_controls.content_intensity')}
+              {renderStructuredField('Banned Moves', 'style_controls.banned_moves', true)}
+            </EditorSection>
+
+            <EditorSection title="Continuity Plan">
+              {renderStructuredField('Canonical Facts', 'continuity_plan.canonical_facts', true)}
+              {renderStructuredField('Setup / Payoff Pairs', 'continuity_plan.setup_payoff_pairs', true)}
+              {renderStructuredField('Unresolved Threads', 'continuity_plan.unresolved_threads', true)}
             </EditorSection>
           </>
         )}

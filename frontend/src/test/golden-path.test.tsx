@@ -7,14 +7,16 @@ import { GoldenPathPage } from '../pages/GoldenPathPage';
 // Mock the API client
 vi.mock('../api/client', () => ({
   createGoldenPathRun: vi.fn(),
+  getGoldenPathRun: vi.fn(),
   greenlightGoldenPathConcept: vi.fn(),
   lockAndContinueGoldenPath: vi.fn(),
   getExportCenter: vi.fn(),
 }));
 
-import { createGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter } from '../api/client';
+import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter } from '../api/client';
 
 const mockCreateRun = vi.mocked(createGoldenPathRun);
+const mockGetGoldenPathRun = vi.mocked(getGoldenPathRun);
 const mockGreenlight = vi.mocked(greenlightGoldenPathConcept);
 const mockLockAndContinue = vi.mocked(lockAndContinueGoldenPath);
 const mockGetExportCenter = vi.mocked(getExportCenter);
@@ -105,16 +107,43 @@ const completedResponse = {
   spec_id: 'SPEC-001',
   spec_locked: true,
   spec_summary: null,
+  planning_summary: {
+    spec_id: 'SPEC-001',
+    arc_summary: 'Emma turns the archive into a public memory trial.',
+    total_planned_words: 30000,
+    chapter_count: 6,
+    narrative_beats: ['inciting incident', 'midpoint reversal'],
+    chapters: [
+      {
+        chapter_id: 'CH-001',
+        chapter_number: 1,
+        title: 'Static in the Stacks',
+        summary: 'Emma discovers the first altered record.',
+        pov_character: 'Emma',
+        word_count_target: 5000,
+        key_events: ['altered archive found'],
+        emotional_arc: 'Unease to resolve',
+      },
+    ],
+  },
   qa_passed: true,
   revision_applied: false,
   error: null,
   success: true,
 };
 
+const runningResponse = {
+  ...specReviewResponse,
+  status: 'running',
+  spec_locked: false,
+  planning_summary: null,
+};
+
 describe('Golden Path — Launch Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockGetExportCenter.mockResolvedValue({ exports: [] });
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
   });
 
@@ -187,6 +216,7 @@ describe('Golden Path — Concept Selection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
@@ -229,7 +259,8 @@ describe('Golden Path — Results Step', () => {
     vi.clearAllMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
-    mockLockAndContinue.mockResolvedValue(completedResponse as never);
+    mockLockAndContinue.mockResolvedValue(runningResponse as never);
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
@@ -251,6 +282,10 @@ describe('Golden Path — Results Step', () => {
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
+      expect(mockGetGoldenPathRun).toHaveBeenCalledWith('test-run-002');
+    });
+
+    await waitFor(() => {
       expect(screen.getByText('📖 Your Novel Output')).toBeInTheDocument();
     });
   });
@@ -258,6 +293,11 @@ describe('Golden Path — Results Step', () => {
   it('displays categorized artifacts in results', async () => {
     const user = userEvent.setup();
     mockLockAndContinue.mockResolvedValue({
+      ...runningResponse,
+      run_id: 'test-run-arts',
+      artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
+    } as never);
+    mockGetGoldenPathRun.mockResolvedValue({
       ...completedResponse,
       run_id: 'test-run-arts',
       artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
@@ -306,7 +346,13 @@ describe('Golden Path — Results Step', () => {
     const user = userEvent.setup();
     mockGetExportCenter.mockResolvedValue({
       exports: [
-        { name: 'novel.epub', path: '/exports/novel.epub', size: 51200, format: 'epub' },
+        {
+          name: 'novel.epub',
+          path: '06_EXPORTS/novel.epub',
+          size: 51200,
+          format: 'epub',
+          download_url: '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+        },
       ],
     });
 
@@ -321,7 +367,10 @@ describe('Golden Path — Results Step', () => {
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('novel.epub')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'novel.epub' })).toHaveAttribute(
+        'href',
+        '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+      );
       expect(screen.getByText(/EPUB/)).toBeInTheDocument();
     });
   });
@@ -352,6 +401,7 @@ describe('Golden Path — Error States', () => {
     vi.clearAllMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
@@ -373,6 +423,10 @@ describe('Golden Path — Error States', () => {
   it('shows partial results banner when run fails', async () => {
     const user = userEvent.setup();
     mockLockAndContinue.mockResolvedValue({
+      ...runningResponse,
+      run_id: 'test-run-fail',
+    } as never);
+    mockGetGoldenPathRun.mockResolvedValue({
       ...completedResponse,
       run_id: 'test-run-fail',
       status: 'failed',

@@ -14,24 +14,73 @@ vi.mock('../api/client', () => ({
 
 import { getArtifactDetail, validateArtifact, validateAndLockArtifact } from '../api/client';
 
+const novelSpecArtifact = {
+  metadata: {
+    id: 'artifact-a',
+    type: 'novel_spec',
+    status: 'ready',
+    version: '1',
+    created: '2026-01-01',
+    updated: '2026-01-02',
+    summary: 'Summary',
+  },
+  commercial_positioning: {
+    genre: 'fantasy',
+    subgenre: 'epic fantasy',
+    audience_segment: 'adult',
+    promise_statement: 'A grand fantasy about inherited duty.',
+    trope_bundle: { must: ['quest'], prefer: ['found family'], avoid: ['grimdark'] },
+    comps_shape: ['sweeping', 'character-forward'],
+    series_strategy: 'planned trilogy',
+  },
+  story_architecture: {
+    beat_model: 'three-act',
+    act_summaries: ['Act I', 'Act II', 'Act III'],
+    midpoint_turn: 'The map reveals the traitor.',
+    climax_design: 'Siege at the mountain gate.',
+    theme_statement: 'Mercy is harder than conquest.',
+    twist_budget: 2,
+  },
+  characters: [],
+  setting_plan: {
+    setting_overview: 'A mountain kingdom on the verge of civil war.',
+    rules: ['Magic binds rulers to the land'],
+    locations: ['Northwatch'],
+  },
+  chapter_plan: {
+    chapter_count: 12,
+    target_word_count: 90000,
+    chapter_targets: ['Opening hook'],
+    pov_plan: 'single POV',
+    cliffhanger_cadence: 'every chapter',
+  },
+  style_controls: {
+    palette_id: 'STYLE-001',
+    tone: 0.7,
+    diction: 0.5,
+    rhythm: 0.6,
+    narration_distance: 0.4,
+    content_intensity: 0.3,
+    banned_moves: ['head hopping'],
+  },
+  continuity_plan: {
+    canonical_facts: ['The crown is cursed'],
+    setup_payoff_pairs: ['Crown omen -> final betrayal'],
+    unresolved_threads: ['Missing envoy'],
+  },
+  lock_status: 'unlocked',
+};
+
 describe('editor page', () => {
   beforeEach(() => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
-      artifact: {
-        metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02', summary: 'Summary' },
-        story_architecture: { genre: 'fantasy' },
-        lock_status: 'unlocked',
-      },
+      artifact: novelSpecArtifact,
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
       ok: true,
       errors: [],
-      artifact: {
-        metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02', summary: 'Summary' },
-        story_architecture: { genre: 'fantasy' },
-        lock_status: 'locked',
-      },
+      artifact: { ...novelSpecArtifact, lock_status: 'locked' },
       lock: { status: 'locked', locked_by: 'control-plane' },
     } as never);
   });
@@ -40,6 +89,9 @@ describe('editor page', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
+    expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('three-act')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('STYLE-001')).toBeInTheDocument();
 
     const summaryInput = screen.getByDisplayValue('Summary');
     await userEvent.clear(summaryInput);

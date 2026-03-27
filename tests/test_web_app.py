@@ -146,9 +146,22 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
     # Lock the spec and continue the pipeline
     locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
     assert locked.status_code == 200
-    final = locked.json()
+    initial = locked.json()
+    assert initial["status"] == "running"
+    assert initial["planning_summary"] is None
+
+    final = initial
+    for _ in range(40):
+        time.sleep(0.05)
+        polled = client.get(f"/api/golden-path/runs/{run_id}")
+        assert polled.status_code == 200
+        final = polled.json()
+        if final["status"] in {"completed", "failed"}:
+            break
     assert final["status"] == "completed"
     assert final["spec_locked"] is True
+    assert final["planning_summary"] is not None
+    assert final["planning_summary"]["chapter_count"] == 6
 
 
 def test_search_and_export_center(tmp_path: Path):
@@ -179,7 +192,26 @@ def test_search_and_export_center(tmp_path: Path):
 
     export_center = client.get("/api/export-center")
     assert export_center.status_code == 200
-    assert isinstance(export_center.json()["exports"], list)
+    exports = export_center.json()["exports"]
+    assert isinstance(exports, list)
+
+    export_root = web_app_module.REPO_ROOT / "06_EXPORTS"
+    export_root.mkdir(parents=True, exist_ok=True)
+    export_path = export_root / "novel.epub"
+    export_path.write_text("fake epub bytes", encoding="utf-8")
+
+    export_center = client.get("/api/export-center")
+    exports = export_center.json()["exports"]
+    match = next(file for file in exports if file["name"] == "novel.epub")
+    assert match["download_url"].startswith("/api/export-center/download?path=")
+
+    download = client.get(match["download_url"])
+    assert download.status_code == 200
+    assert download.content == b"fake epub bytes"
+    assert "attachment" in download.headers["content-disposition"]
+
+    blocked = client.get("/api/export-center/download", params={"path": "../secrets.txt"})
+    assert blocked.status_code == 404
 
 
 def test_index_html_contains_major_surfaces(tmp_path: Path):

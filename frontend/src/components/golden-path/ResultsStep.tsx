@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getExportCenter } from '../../api/client';
-import type { RunDetail } from '../../types/api';
+import type { GoldenPathPlanningSummary, RunDetail } from '../../types/api';
 
 interface ResultsStepProps {
   runId: string;
@@ -27,6 +27,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const issues = runDetail.issues ?? [];
   const continuity = runDetail.continuity ?? [];
   const exports = exportQuery.data?.exports ?? [];
+  const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -170,7 +171,30 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           <p className="gp-result-card-description">
             Chapter outlines, beat sheets, and narrative arc plans.
           </p>
-          {planningArtifacts.length > 0 ? (
+          {planningSummary ? (
+            <div className="gp-result-planning-summary">
+              {planningSummary.arc_summary && (
+                <p className="text-sm text-muted">{planningSummary.arc_summary}</p>
+              )}
+              <p className="text-sm text-muted">
+                {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} ·{' '}
+                {(planningSummary.total_planned_words ?? 0).toLocaleString()} planned words
+              </p>
+              <ul className="gp-result-artifact-list">
+                {planningSummary.chapters.slice(0, 4).map((chapter) => (
+                  <li key={chapter.chapter_id}>
+                    <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
+                    <div className="text-sm text-muted">{chapter.summary}</div>
+                  </li>
+                ))}
+              </ul>
+              {planningSummary.narrative_beats.length > 0 && (
+                <p className="text-sm text-muted">
+                  Beats: {planningSummary.narrative_beats.slice(0, 3).join(' · ')}
+                </p>
+              )}
+            </div>
+          ) : planningArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
               {planningArtifacts.map((id) => (
                 <li key={id}>
@@ -300,7 +324,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-export-list">
               {exports.map((file) => (
                 <li key={file.path} className="gp-result-export-item">
-                  <span className="gp-result-export-name">{file.name}</span>
+                  <a
+                    href={file.download_url ?? `/api/export-center/download?path=${encodeURIComponent(file.path)}`}
+                    className="gp-result-export-name"
+                    download={file.name}
+                  >
+                    {file.name}
+                  </a>
                   <span className="gp-result-export-meta">
                     {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
                   </span>

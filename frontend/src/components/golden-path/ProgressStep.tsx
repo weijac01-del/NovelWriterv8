@@ -1,4 +1,4 @@
-import type { RunDetail } from '../../types/api';
+import type { GoldenPathPlanningSummary, RunDetail } from '../../types/api';
 
 interface ProgressStepProps {
   runId: string;
@@ -58,35 +58,46 @@ function resolveStageStatuses(
   const isCompleted = overallStatus === 'completed';
   const isFailed = overallStatus === 'failed';
 
-  let foundRunning = false;
-
-  return PIPELINE_STAGES.map((stage) => {
+  let firstUpcomingIndex = -1;
+  const resolvedStatuses = PIPELINE_STAGES.map((stage) => {
     // Try to find a matching node
     const match = nodeMap.get(stage.key);
     if (match) {
       const s = match.toLowerCase();
-      if (s === 'completed' || s === 'success') return { key: stage.key, status: 'completed' };
+      if (s === 'completed' || s === 'success') return { key: stage.key, status: 'completed' as StageStatus };
       if (s === 'running' || s === 'in_progress') {
-        foundRunning = true;
         return { key: stage.key, status: 'running' };
       }
       if (s === 'failed' || s === 'error') return { key: stage.key, status: 'failed' };
     }
 
     // If overall run is completed, all stages are completed
-    if (isCompleted) return { key: stage.key, status: 'completed' };
+    if (isCompleted) return { key: stage.key, status: 'completed' as StageStatus };
 
-    // If overall run is failed and we haven't found running, first unknown is failed
-    if (isFailed && !foundRunning) {
-      foundRunning = true;
-      return { key: stage.key, status: 'failed' };
-    }
-
-    // If a running stage was already found, everything after is upcoming
-    if (foundRunning) return { key: stage.key, status: 'upcoming' };
-
-    return { key: stage.key, status: 'upcoming' };
+    return { key: stage.key, status: 'upcoming' as StageStatus };
   });
+
+  const explicitRunningIndex = resolvedStatuses.findIndex((stage) => stage.status === 'running');
+  if (explicitRunningIndex >= 0) {
+    return resolvedStatuses;
+  }
+
+  if (isFailed) {
+    const failedIndex = resolvedStatuses.findIndex((stage) => stage.status === 'upcoming');
+    if (failedIndex >= 0) {
+      resolvedStatuses[failedIndex] = { ...resolvedStatuses[failedIndex], status: 'failed' };
+    }
+    return resolvedStatuses;
+  }
+
+  if (overallStatus === 'running' || overallStatus === 'pending') {
+    firstUpcomingIndex = resolvedStatuses.findIndex((stage) => stage.status === 'upcoming');
+    if (firstUpcomingIndex >= 0) {
+      resolvedStatuses[firstUpcomingIndex] = { ...resolvedStatuses[firstUpcomingIndex], status: 'running' };
+    }
+  }
+
+  return resolvedStatuses;
 }
 
 function stageIcon(status: StageStatus) {
@@ -104,6 +115,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
   const isRunning = overallStatus === 'running' || overallStatus === 'pending';
   const isCompleted = overallStatus === 'completed';
   const isFailed = overallStatus === 'failed';
+  const planningSummary = (runDetail?.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
 
   const completedCount = stageStatuses.filter((s) => s.status === 'completed').length;
   const progressPercent = Math.round((completedCount / PIPELINE_STAGES.length) * 100);
@@ -178,8 +190,31 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
         })}
       </div>
 
+      {planningSummary && (
+        <div className="gp-progress-planning card">
+          <div className="card-header">
+            <h3 className="card-title">Planning Output</h3>
+            <p className="card-subtitle">
+              {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
+              {(planningSummary.total_planned_words ?? 0).toLocaleString()} words targeted
+            </p>
+          </div>
+          <div className="card-body">
+            {planningSummary.arc_summary && <p>{planningSummary.arc_summary}</p>}
+            <ul className="gp-result-artifact-list">
+              {planningSummary.chapters.slice(0, 3).map((chapter) => (
+                <li key={chapter.chapter_id}>
+                  <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
+                  <div className="text-sm text-muted">{chapter.summary}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
       {isRunning && isLoading && (
-        <p className="gp-progress-polling text-sm text-muted">Checking for updates…</p>
+        <p className="gp-progress-polling text-sm text-muted">Refreshing live stage status…</p>
       )}
     </div>
   );

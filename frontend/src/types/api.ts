@@ -81,6 +81,7 @@ export interface GoldenPathRunDetail {
   spec_id?: string | null;
   spec_locked: boolean;
   spec_summary?: GoldenPathSpecSummary | null;
+  planning_summary?: GoldenPathPlanningSummary | null;
   qa_passed?: boolean | null;
   revision_applied: boolean;
   error?: string | null;
@@ -101,6 +102,26 @@ export interface GoldenPathSpecSummary {
   setting: string | null;
   valid: boolean;
   issues: string[];
+}
+
+export interface GoldenPathPlanningChapter {
+  chapter_id: string;
+  chapter_number: number;
+  title: string;
+  summary: string;
+  pov_character: string;
+  word_count_target: number;
+  key_events: string[];
+  emotional_arc: string;
+}
+
+export interface GoldenPathPlanningSummary {
+  spec_id: string | null;
+  arc_summary: string | null;
+  total_planned_words: number | null;
+  chapter_count: number;
+  narrative_beats: string[];
+  chapters: GoldenPathPlanningChapter[];
 }
 
 export interface GraphNode {
@@ -242,6 +263,7 @@ export interface ExportFile {
   path: string;
   size: number;
   format: string;
+  download_url?: string;
 }
 
 // Pipeline Analytics types

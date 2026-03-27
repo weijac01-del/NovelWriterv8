@@ -1,6 +1,6 @@
-import { useState, useCallback } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
+import { useState, useCallback, useEffect } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { StepIndicator } from '../components/golden-path/StepIndicator';
 import { LaunchStep } from '../components/golden-path/LaunchStep';
@@ -34,6 +34,7 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
             : 'running',
       spec_locked: session.spec_locked ?? false,
       revision_applied: session.revision_applied ?? false,
+      planning_summary: session.planning_summary ?? null,
     },
     timeline: session.stages.map((stage) => ({
       step: stage.stage,
@@ -67,6 +68,17 @@ export function GoldenPathPage() {
   const [step, setStep] = useState<GoldenPathStep>('launch');
   const [runId, setRunId] = useState<string | null>(null);
   const [session, setSession] = useState<GoldenPathRunDetail | null>(null);
+
+  const progressQuery = useQuery({
+    queryKey: ['golden-path-run', runId],
+    queryFn: () => getGoldenPathRun(runId!),
+    enabled: step === 'progress' && !!runId,
+    refetchInterval: (query) => {
+      const nextSession = query.state.data as GoldenPathRunDetail | undefined;
+      if (!nextSession) return 1500;
+      return nextSession.status === 'completed' || nextSession.status === 'failed' ? false : 1500;
+    },
+  });
 
   // Create run mutation
   const createRunMutation = useMutation({
@@ -110,14 +122,27 @@ export function GoldenPathPage() {
     },
     onSuccess: (data) => {
       setSession(data);
-      setStep('results');
-      addToast('Spec locked. Pipeline completed through export.', 'success');
+      setStep('progress');
+      addToast('Spec locked. Continuing through planning, drafting, QA, revision, and export.', 'success');
     },
     onError: (error: Error) => {
       setStep('spec-review');
       addToast(`Pipeline failed: ${error.message}`, 'error');
     },
   });
+
+  useEffect(() => {
+    if (!progressQuery.data) return;
+    setSession(progressQuery.data);
+    if (step !== 'progress') return;
+    if (progressQuery.data.status === 'completed') {
+      setStep('results');
+      addToast('Pipeline completed through export.', 'success');
+    } else if (progressQuery.data.status === 'failed') {
+      setStep('results');
+      addToast('Pipeline failed. Review the partial results for details.', 'warning');
+    }
+  }, [progressQuery.data, step, addToast]);
 
   const handleLaunch = useCallback(
     (input: LaunchInput) => {

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import secrets
 import threading
 import time
@@ -10,9 +11,10 @@ from datetime import UTC, datetime
 from difflib import unified_diff
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -172,6 +174,53 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
     return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
 
 
+def _golden_path_planning_summary(result: dict) -> dict | None:
+    planning = result.get("planning") if result else None
+    if not planning:
+        return None
+    chapter_outlines = planning.get("chapter_outlines", [])
+    return {
+        "spec_id": planning.get("spec_id"),
+        "arc_summary": planning.get("arc_summary"),
+        "total_planned_words": planning.get("total_planned_words"),
+        "chapter_count": len(chapter_outlines),
+        "narrative_beats": planning.get("narrative_beats", []),
+        "chapters": [
+            {
+                "chapter_id": outline.get("chapter_id"),
+                "chapter_number": outline.get("chapter_number"),
+                "title": outline.get("title"),
+                "summary": outline.get("summary"),
+                "pov_character": outline.get("pov_character"),
+                "word_count_target": outline.get("word_count_target"),
+                "key_events": outline.get("key_events", []),
+                "emotional_arc": outline.get("emotional_arc"),
+            }
+            for outline in chapter_outlines
+        ],
+    }
+
+
+def _export_roots() -> tuple[Path, ...]:
+    return (
+        REPO_ROOT / "06_EXPORTS",
+        REPO_ROOT / "06_EXPORTS" / "editorial",
+        REPO_ROOT / "06_EXPORTS" / "benchmarks",
+        REPO_ROOT / "06_EXPORTS" / "research",
+    )
+
+
+def _resolve_export_path(relative_path: str) -> Path:
+    candidate = (REPO_ROOT / relative_path).resolve()
+    for base in _export_roots():
+        if not base.exists():
+            continue
+        resolved_base = base.resolve()
+        if candidate.is_relative_to(resolved_base) and candidate.is_file():
+            return candidate
+    raise HTTPException(status_code=404, detail="Export file not found")
+
+
 def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
     prepared = session.prepared
     spec_review = session.spec_review or {}
@@ -227,6 +276,7 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         ),
         "spec_locked": result.get("spec_locked", False),
         "spec_summary": spec_summary,
+        "planning_summary": _golden_path_planning_summary(result),
         "qa_passed": result.get("qa_passed"),
         "revision_applied": result.get("revision_applied", False),
         "error": result.get("error"),
@@ -1233,6 +1283,10 @@ def create_app() -> FastAPI:
         from novelwriter.golden_path import GoldenPathRunner, PreparedSpecRun
 
         session = _load_golden_path_session(run_id)
+        if session.status == "running":
+            return _golden_path_detail_payload(session)
+        if session.status in {"completed", "failed"} and session.result:
+            return _golden_path_detail_payload(session)
         if session.status != "awaiting_spec_review" or not session.spec_review:
             raise HTTPException(
                 status_code=409,
@@ -1249,15 +1303,42 @@ def create_app() -> FastAPI:
         # Force enable_revision for MVP compliance (at least one revision pass)
         patched_input = spec_run.input.model_copy(update={"enable_revision": True})
         spec_run = spec_run.model_copy(update={"input": patched_input})
-        result = runner.complete_from_locked_spec(spec_run)
         session = session.model_copy(
             update={
-                "status": "completed" if result.success else "failed",
+                "status": "running",
                 "updated_at": datetime.now(tz=UTC).isoformat(),
-                "result": result.model_dump(mode="json"),
+                "result": None,
             }
         )
         _save_golden_path_session(session)
+
+        def _persist_progress(progress_result) -> None:
+            current_session = _load_golden_path_session(run_id)
+            updated_session = current_session.model_copy(
+                update={
+                    "status": "running",
+                    "updated_at": datetime.now(tz=UTC).isoformat(),
+                    "result": progress_result.model_dump(mode="json"),
+                }
+            )
+            _save_golden_path_session(updated_session)
+
+        def _execute() -> None:
+            result = runner.complete_from_locked_spec(
+                spec_run,
+                progress_callback=_persist_progress,
+            )
+            current_session = _load_golden_path_session(run_id)
+            updated_session = current_session.model_copy(
+                update={
+                    "status": "completed" if result.success else "failed",
+                    "updated_at": datetime.now(tz=UTC).isoformat(),
+                    "result": result.model_dump(mode="json"),
+                }
+            )
+            _save_golden_path_session(updated_session)
+
+        RUN_EXECUTOR.submit(_execute)
         return _golden_path_detail_payload(session)
 
     @app.post("/api/eval")
@@ -1397,25 +1478,31 @@ def create_app() -> FastAPI:
 
     @app.get("/api/export-center")
     def export_center() -> dict:
-        paths = [
-            REPO_ROOT / "06_EXPORTS",
-            REPO_ROOT / "06_EXPORTS" / "editorial",
-            REPO_ROOT / "06_EXPORTS" / "benchmarks",
-            REPO_ROOT / "06_EXPORTS" / "research",
-        ]
         files = []
-        for base in paths:
+        for base in _export_roots():
             if not base.exists():
                 continue
             for p in sorted(base.glob("**/*")):
+                relative_path = str(p.relative_to(REPO_ROOT))
                 if p.is_file() and p.suffix in {".json", ".md", ".html", ".epub"}:
                     files.append({
                         "name": p.name,
-                        "path": str(p.relative_to(REPO_ROOT)),
+                        "path": relative_path,
                         "size": p.stat().st_size,
                         "format": p.suffix.lstrip("."),
+                        "download_url": f"/api/export-center/download?path={quote(relative_path)}",
                     })
         return {"exports": files[:500]}
+
+    @app.get("/api/export-center/download")
+    def export_download(path: str) -> FileResponse:
+        export_path = _resolve_export_path(path)
+        media_type, _ = mimetypes.guess_type(export_path.name)
+        return FileResponse(
+            export_path,
+            media_type=media_type or "application/octet-stream",
+            filename=export_path.name,
+        )
 
     # SPA catch-all: serve React app for client-side routes
     @app.get("/{full_path:path}", response_class=HTMLResponse)

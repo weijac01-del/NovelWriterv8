@@ -20,7 +20,7 @@ import secrets
 from datetime import UTC, date, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -1986,6 +1986,7 @@ class GoldenPathRunner:
     def complete_from_locked_spec(
         self,
         prepared_spec: PreparedSpecRun,
+        progress_callback: Callable[[GoldenPathResult], None] | None = None,
     ) -> GoldenPathResult:
         """Lock the spec and run planning → drafting → continuity → QA → revision → export."""
         run_id = prepared_spec.run_id
@@ -2004,6 +2005,10 @@ class GoldenPathRunner:
             spec_id=spec.metadata.id,
         )
 
+        def publish_progress() -> None:
+            if progress_callback is not None:
+                progress_callback(result)
+
         try:
             # ---- Spec lock ----
             locker = SpecLocker()
@@ -2016,7 +2021,8 @@ class GoldenPathRunner:
                     summary=f"Spec {spec.metadata.id} LOCKED. This is the control point.",
                 )
             )
-            result = result.model_copy(update={"spec_locked": True})
+            result = result.model_copy(update={"spec_locked": True, "stages": stages})
+            publish_progress()
 
             # ---- Planning ----
             planner = PlanningEngine()
@@ -2032,7 +2038,8 @@ class GoldenPathRunner:
                     ),
                 )
             )
-            result = result.model_copy(update={"planning": planning})
+            result = result.model_copy(update={"planning": planning, "stages": stages})
+            publish_progress()
 
             # ---- Drafting ----
             drafter = DraftingEngine()
@@ -2048,7 +2055,8 @@ class GoldenPathRunner:
                     ),
                 )
             )
-            result = result.model_copy(update={"draft": draft})
+            result = result.model_copy(update={"draft": draft, "stages": stages})
+            publish_progress()
 
             # ---- Continuity update ----
             continuity_updater = ContinuityUpdater()
@@ -2065,7 +2073,10 @@ class GoldenPathRunner:
                     ),
                 )
             )
-            result = result.model_copy(update={"continuity_ledger_id": ledger.metadata.id})
+            result = result.model_copy(
+                update={"continuity_ledger_id": ledger.metadata.id, "stages": stages}
+            )
+            publish_progress()
 
             # ---- QA evaluation ----
             if user_input.enable_enhanced_qa:
@@ -2092,8 +2103,10 @@ class GoldenPathRunner:
                 update={
                     "qa_results_id": qa.metadata.id,
                     "qa_passed": qa.overall_status == "pass",
+                    "stages": stages,
                 }
             )
+            publish_progress()
 
             # ---- Revision (runs when enabled and QA reports issues) ----
             if user_input.enable_revision and qa.overall_status != "pass":
@@ -2125,8 +2138,10 @@ class GoldenPathRunner:
                         "qa_passed": qa.overall_status == "pass",
                         "draft": draft,
                         "continuity_ledger_id": ledger.metadata.id,
+                        "stages": stages,
                     }
                 )
+                publish_progress()
 
             # ---- Export ----
             bundler = ExportBundler()
@@ -2155,6 +2170,7 @@ class GoldenPathRunner:
                     "stages": stages,
                 }
             )
+            publish_progress()
 
         except Exception as exc:
             stages.append(
@@ -2171,6 +2187,7 @@ class GoldenPathRunner:
                     "stages": stages,
                 }
             )
+            publish_progress()
 
         # Record pipeline analytics (best-effort)
         try:
