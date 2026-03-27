@@ -26,13 +26,13 @@ from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CHECKPOINT_DIR = REPO_ROOT / "06_EXPORTS" / "checkpoints"
-EDITORIAL_DIR = REPO_ROOT / "06_EXPORTS" / "editorial"
-BENCHMARK_DIR = REPO_ROOT / "06_EXPORTS" / "benchmarks"
-ARTIFACT_DIR = REPO_ROOT / "06_EXPORTS" / "artifacts"
+CHECKPOINT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints"
+EDITORIAL_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial"
+BENCHMARK_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "benchmarks"
+ARTIFACT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
 FRONTEND_DIST_DIR = REPO_ROOT / "frontend" / "dist"
-EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
+EXAMPLE_DIR = REPO_ROOT / "pipeline" / "03_PIPELINE" / "schemas" / "examples"
 ARTIFACT_METADATA_FIELDS = {
     "lock_owner",
     "lock_reason",
@@ -203,10 +203,10 @@ def _golden_path_planning_summary(result: dict) -> dict | None:
 
 def _export_roots() -> tuple[Path, ...]:
     return (
-        REPO_ROOT / "06_EXPORTS",
-        REPO_ROOT / "06_EXPORTS" / "editorial",
-        REPO_ROOT / "06_EXPORTS" / "benchmarks",
-        REPO_ROOT / "06_EXPORTS" / "research",
+        REPO_ROOT / "pipeline" / "06_EXPORTS",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "benchmarks",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "research",
     )
 
 

@@ -14,9 +14,9 @@ from novelwriter.models import SCHEMA_MODEL_REGISTRY
 app = typer.Typer(add_completion=False)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCHEMA_DIR = REPO_ROOT / "03_PIPELINE" / "schemas"
+SCHEMA_DIR = REPO_ROOT / "pipeline" / "03_PIPELINE" / "schemas"
 SCHEMA_EXAMPLES_DIR = SCHEMA_DIR / "examples"
-SCHEMA_REGISTRY_PATH = REPO_ROOT / "03_PIPELINE" / "SCHEMA_REGISTRY.json"
+SCHEMA_REGISTRY_PATH = REPO_ROOT / "pipeline" / "03_PIPELINE" / "SCHEMA_REGISTRY.json"
 
 
 def _generate_id(prefix: str) -> str:
@@ -95,7 +95,7 @@ def ingest(
 ) -> None:
     """Ingest a corpus file as metadata-only entry."""
     target_root = (
-        REPO_ROOT / "01_CORPUS_STATIC" if corpus == "static" else REPO_ROOT / "02_CORPUS_RUNS"
+        REPO_ROOT / "pipeline" / "01_CORPUS_STATIC" if corpus == "static" else REPO_ROOT / "pipeline" / "02_CORPUS_RUNS"
     )
     ingest_dir = target_root / "ingested"
     ingest_dir.mkdir(parents=True, exist_ok=True)
@@ -156,7 +156,7 @@ def run_eval(
 @app.command("benchmark")
 def run_benchmark(
     output_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "benchmarks", help="Directory for benchmark output."
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "benchmarks", help="Directory for benchmark output."
     ),
 ) -> None:
     """Run the built-in benchmark stress-test suite."""
@@ -185,7 +185,7 @@ def run_benchmark(
 def export_artifacts(
     input_dir: Path = typer.Option(..., exists=True, help="Directory with JSON artifacts."),
     output_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS", help="Export output directory."
+        REPO_ROOT / "pipeline" / "06_EXPORTS", help="Export output directory."
     ),
     fmt: str = typer.Option("json", help="Export format: json, markdown, or html."),
     project_id: str = typer.Option("default", help="Project identifier."),
@@ -256,7 +256,7 @@ def run_pipeline(
     pipeline: str = typer.Option("full", help="Pipeline: full, chapter, repair, benchmark."),
     project_id: str = typer.Option("PROJ-001", help="Project identifier."),
     checkpoint_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
     ),
     resume_from: str | None = typer.Option(None, help="Checkpoint ID to resume from."),
 ) -> None:
@@ -349,7 +349,7 @@ def spec_build(
 @app.command("research")
 def run_research(
     output_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "research", help="Research output directory."
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "research", help="Research output directory."
     ),
 ) -> None:
     """Run a full provider benchmark suite in research mode."""
@@ -377,7 +377,7 @@ def run_research(
 @app.command("editorial-checkpoints")
 def editorial_checkpoints(
     checkpoint_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
     ),
 ) -> None:
     """List available checkpoint snapshots for inspection."""
@@ -391,10 +391,10 @@ def editorial_checkpoints(
 def editorial_run_report(
     checkpoint_id: str = typer.Option(..., help="Checkpoint ID to render."),
     checkpoint_dir: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
     ),
     output_path: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "editorial" / "run_report.html",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial" / "run_report.html",
         help="Output HTML report path.",
     ),
 ) -> None:
@@ -415,7 +415,7 @@ def editorial_run_report(
 def editorial_qa_report(
     input_file: Path = typer.Option(..., exists=True, readable=True, help="EvalReport JSON file."),
     output_path: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "editorial" / "qa_report.html",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial" / "qa_report.html",
         help="Output HTML report path.",
     ),
 ) -> None:
@@ -436,7 +436,7 @@ def editorial_qa_report(
 def editorial_ledger_report(
     input_file: Path = typer.Option(..., exists=True, readable=True, help="LedgerVersion JSON file."),
     output_path: Path = typer.Option(
-        REPO_ROOT / "06_EXPORTS" / "editorial" / "ledger_report.html",
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial" / "ledger_report.html",
         help="Output HTML report path.",
     ),
 ) -> None:

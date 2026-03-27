@@ -3,9 +3,9 @@
 Runtime code must implement the product architecture defined in root docs.
 
 ## Read first
-1. `PRODUCT_FOUNDATION.md`
-2. `SYSTEM_WORKFLOW.md`
-3. `Development_Tracker_MVP.md`
+1. `docs/product/PRODUCT_FOUNDATION.md`
+2. `docs/product/SYSTEM_WORKFLOW.md`
+3. `docs/mvp/Development_Tracker_MVP.md`
 
 ## Rules
 - Enforce lock-before-draft checks.

@@ -21,15 +21,15 @@ The writer is downstream. If you optimize convenience while weakening upstream c
 Read these in order before making implementation proposals:
 
 1. `README.md`
-2. `AI_AGENT_START_HERE.md`
-3. `PRODUCT_FOUNDATION.md`
-4. `SYSTEM_WORKFLOW.md`
-5. `MVP_GOLDEN_PATH.md`
-6. `MVP_ACCEPTANCE_CRITERIA.md`
-7. `Development_Tracker_MVP.md`
-8. `Development_Tracker_Perfect.md`
-9. `Project Instructions/Project Overview.md`
-10. `Project Instructions/Checklist and Status.md`
+2. `docs/guides/AI_AGENT_START_HERE.md` (this file)
+3. `docs/product/PRODUCT_FOUNDATION.md`
+4. `docs/product/SYSTEM_WORKFLOW.md`
+5. `docs/mvp/MVP_GOLDEN_PATH.md`
+6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+7. `docs/mvp/Development_Tracker_MVP.md`
+8. `docs/mvp/Development_Tracker_Perfect.md`
+9. `docs/project-instructions/Project Overview.md`
+10. `docs/project-instructions/Checklist and Status.md`
 
 Only after this sequence may you make implementation claims about frontend, backend, runtime, or CLI work.
 

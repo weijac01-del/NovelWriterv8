@@ -17,13 +17,13 @@ The AI writer is downstream of research/specification. Preserve that ordering.
 Complete in order before inspecting or changing runtime/app code:
 
 1. `README.md`
-2. `AI_AGENT_START_HERE.md`
-3. `PRODUCT_FOUNDATION.md`
-4. `SYSTEM_WORKFLOW.md`
-5. `Project Instructions/Project Overview.md`
-6. `Development_Tracker_MVP.md`
-7. `Development_Tracker_Perfect.md`
-8. `Project Instructions/Checklist and Status.md`
+2. `docs/guides/AI_AGENT_START_HERE.md`
+3. `docs/product/PRODUCT_FOUNDATION.md`
+4. `docs/product/SYSTEM_WORKFLOW.md`
+5. `docs/project-instructions/Project Overview.md`
+6. `docs/mvp/Development_Tracker_MVP.md`
+7. `docs/mvp/Development_Tracker_Perfect.md`
+8. `docs/project-instructions/Checklist and Status.md`
 
 ---
 

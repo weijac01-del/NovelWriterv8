@@ -2,7 +2,7 @@
 
 Governs the lifecycle of evidence records from candidate status through human
 review to promotion-ready / production-canonical status.  Enforces the gating
-rules from ``11_Build_Packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md``
+rules from ``docs/build-packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md``
 and integrates with :class:`~novelwriter.source_registry.SourceRegistry` for
 provenance enforcement.
 

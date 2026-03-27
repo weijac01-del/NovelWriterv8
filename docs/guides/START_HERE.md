@@ -19,17 +19,17 @@ summary: Root entrypoint for the current NovelWriter MVP, including the gated Go
 
 # START HERE (Repository Entry)
 
-This repo now contains a **real MVP implementation surface** for the NovelWriter pipeline described in `/Project Instructions`.
+This repo now contains a **real MVP implementation surface** for the NovelWriter pipeline described in `docs/project-instructions/`.
 
 The original project documents remain authoritative for long-term vision.
 This file exists to orient a contributor or AI agent to **current repo reality**.
 
 ## Canonical references
 
-- `/Project Instructions/START HERE README.md`
-- `/Project Instructions/Project Overview.md`
-- `/Project Instructions/File Management System (AI-Optimized).md`
-- `/Project Instructions/Checklist and Status.md`
+- `docs/project-instructions/START HERE README.md`
+- `docs/project-instructions/Project Overview.md`
+- `docs/project-instructions/File Management System (AI-Optimized).md`
+- `docs/project-instructions/Checklist and Status.md`
 
 ## What exists now
 
@@ -98,9 +98,9 @@ The most important remaining gaps visible in the current repo are:
 ## Quickstart
 
 1. Read `README.md`.
-2. Read `AI_AGENT_START_HERE.md`.
-3. Read `MVP_GOLDEN_PATH.md` and `MVP_ACCEPTANCE_CRITERIA.md`.
-4. Use `canonical_quickstart.md` for install, run, and test instructions.
+2. Read `docs/guides/AI_AGENT_START_HERE.md`.
+3. Read `docs/mvp/MVP_GOLDEN_PATH.md` and `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`.
+4. Use `docs/guides/canonical_quickstart.md` for install, run, and test instructions.
 
 ## Current control-plane reality
 
@@ -126,12 +126,12 @@ The most important remaining gaps visible in the current repo are:
 ## Navigation
 
 - `README.md` — high-level product orientation
-- `AI_AGENT_START_HERE.md` — mandatory agent guardrails
-- `MVP_GOLDEN_PATH.md` — official current MVP sequence
-- `Development_Tracker_MVP.md` — current near-term status tracking
-- `canonical_quickstart.md` — install/run/test path
-- `frontend_workstation_audit.md` — current workstation assessment
-- `updated_mvp_execution_plan.md` — practical next-step plan
+- `docs/guides/AI_AGENT_START_HERE.md` — mandatory agent guardrails
+- `docs/mvp/MVP_GOLDEN_PATH.md` — official current MVP sequence
+- `docs/mvp/Development_Tracker_MVP.md` — current near-term status tracking
+- `docs/guides/canonical_quickstart.md` — install/run/test path
+- `docs/architecture/frontend_workstation_audit.md` — current workstation assessment
+- `docs/mvp/updated_mvp_execution_plan.md` — practical next-step plan
 
 ## Non-negotiables
 

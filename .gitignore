@@ -14,7 +14,7 @@ venv/
 .ruff_cache/
 *.log
 runs/
-06_EXPORTS/artifacts/
+pipeline/06_EXPORTS/artifacts/
 
 # Frontend
 frontend/node_modules/

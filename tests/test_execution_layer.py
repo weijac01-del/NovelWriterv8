@@ -335,7 +335,7 @@ class TestSceneEngine:
             json.loads(
                 (
                     Path(__file__).resolve().parents[1]
-                    / "03_PIPELINE"
+                    / "pipeline" / "03_PIPELINE"
                     / "schemas"
                     / "examples"
                     / "novel_spec.json"

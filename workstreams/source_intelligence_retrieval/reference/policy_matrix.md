@@ -47,10 +47,10 @@ Definitions for QA status, severity levels, provenance/rights, and artifact vers
 - Repeated medium-severity failures across two consecutive QA cycles escalate to high severity and require review.
 
 ## Repo Basis
-- Pipeline phases and gating expectations from `Project Instructions/Project Overview.md`.
-- Traceability, metadata, and immutable artifact rules from `Project Instructions/File Management System (AI-Optimized).md`.
+- Pipeline phases and gating expectations from `docs/project-instructions/Project Overview.md`.
+- Traceability, metadata, and immutable artifact rules from `docs/project-instructions/File Management System (AI-Optimized).md`.
 - Safety and originality constraints from `SAFETY_ORIGINALITY.md`.
-- Stable ID conventions and QA severity levels from `M0_SCHEMA_BLUEPRINT.md` and `03_PIPELINE/schemas/qa_results.schema.json`.
+- Stable ID conventions and QA severity levels from `docs/product/M0_SCHEMA_BLUEPRINT.md` and `pipeline/03_PIPELINE/schemas/qa_results.schema.json`.
 
 ## Assumptions
 ASSUMPTION: QA gates align to the pipeline phases (ingestion, concept assessment, spec lock, drafting QA, export QA) described in the project overview.

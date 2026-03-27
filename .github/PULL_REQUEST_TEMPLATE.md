@@ -12,7 +12,7 @@
 ## Documentation / Behavior Impact
 
 - [ ] No runtime behavior changed.
-- [ ] Runtime behavior changed intentionally and aligns with `SYSTEM_WORKFLOW.md`.
+- [ ] Runtime behavior changed intentionally and aligns with `docs/product/SYSTEM_WORKFLOW.md`.
 - [ ] Docs updated to remain consistent with product foundation.
 
 ## Validation

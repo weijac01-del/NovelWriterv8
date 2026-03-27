@@ -12,7 +12,7 @@ from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web import app as web_app_module
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE_DIR = REPO_ROOT / "03_PIPELINE" / "schemas" / "examples"
+EXAMPLE_DIR = REPO_ROOT / "pipeline" / "03_PIPELINE" / "schemas" / "examples"
 MAX_GOLDEN_PATH_POLL_ITERATIONS = 40
 GOLDEN_PATH_POLL_INTERVAL_SECONDS = 0.05
 
@@ -200,7 +200,7 @@ def test_search_and_export_center(tmp_path: Path):
     exports = export_center.json()["exports"]
     assert isinstance(exports, list)
 
-    export_root = web_app_module.REPO_ROOT / "06_EXPORTS"
+    export_root = web_app_module.REPO_ROOT / "pipeline" / "06_EXPORTS"
     export_root.mkdir(parents=True, exist_ok=True)
     export_path = export_root / "novel.epub"
     export_path.write_text("fake epub bytes", encoding="utf-8")

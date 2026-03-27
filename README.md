@@ -14,12 +14,12 @@ The writer is downstream of this lifecycle. It matters, but it is not the produc
 
 If you need the **single official way NovelWriter works today**, start with these files:
 
-1. [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md)
-2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](MVP_INPUT_OUTPUT_CONTRACT.md)
-3. [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md)
-4. [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md)
-5. [`EXAMPLE_MVP_RUN.md`](EXAMPLE_MVP_RUN.md)
-6. [`MVP_KNOWN_LIMITATIONS.md`](MVP_KNOWN_LIMITATIONS.md)
+1. [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
+2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](docs/mvp/MVP_INPUT_OUTPUT_CONTRACT.md)
+3. [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md)
+4. [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md)
+5. [`EXAMPLE_MVP_RUN.md`](docs/mvp/EXAMPLE_MVP_RUN.md)
+6. [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
 
 These files are the canonical interpretation layer for **demo, review, QA, and MVP pass/fail**.
 
@@ -75,7 +75,7 @@ If you read this repo as “web app first, product model second,” you will mak
 10. **Revision** applies structured fixes.
 11. **Export** produces publishable output plus trace artifacts.
 
-For lifecycle detail, read [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md).
+For lifecycle detail, read [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md).
 
 ---
 
@@ -120,15 +120,15 @@ It also still has important gaps and partial areas:
 Before proposing architecture changes or making implementation claims, read in this order:
 
 1. `README.md`
-2. `AI_AGENT_START_HERE.md`
-3. `PRODUCT_FOUNDATION.md`
-4. `SYSTEM_WORKFLOW.md`
-5. `MVP_GOLDEN_PATH.md`
-6. `MVP_ACCEPTANCE_CRITERIA.md`
-7. `Development_Tracker_MVP.md`
-8. `Development_Tracker_Perfect.md`
-9. `Project Instructions/Project Overview.md`
-10. `Project Instructions/Checklist and Status.md`
+2. `docs/guides/AI_AGENT_START_HERE.md`
+3. `docs/product/PRODUCT_FOUNDATION.md`
+4. `docs/product/SYSTEM_WORKFLOW.md`
+5. `docs/mvp/MVP_GOLDEN_PATH.md`
+6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+7. `docs/mvp/Development_Tracker_MVP.md`
+8. `docs/mvp/Development_Tracker_Perfect.md`
+9. `docs/project-instructions/Project Overview.md`
+10. `docs/project-instructions/Checklist and Status.md`
 
 The docs define the product model. The code is an implementation subset of that model.
 
@@ -136,12 +136,12 @@ The docs define the product model. The code is an implementation subset of that 
 
 ## Canonical Documents
 
-- **AI onboarding:** [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
-- **Product thesis:** [`PRODUCT_FOUNDATION.md`](PRODUCT_FOUNDATION.md)
-- **Lifecycle reference:** [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md)
-- **Official MVP path:** [`MVP_GOLDEN_PATH.md`](MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](MVP_KNOWN_LIMITATIONS.md)
-- **Execution status:** [`Development_Tracker_MVP.md`](Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](Development_Tracker_Perfect.md)
-- **Developer startup:** [`canonical_quickstart.md`](canonical_quickstart.md)
+- **AI onboarding:** [`AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
+- **Product thesis:** [`PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md)
+- **Lifecycle reference:** [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
+- **Official MVP path:** [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
+- **Execution status:** [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
+- **Developer startup:** [`canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
 
 ---
 

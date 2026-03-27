@@ -164,7 +164,7 @@ class AILayerConfig(BaseModel):
         description="Whether to persist inference records to disk.",
     )
     records_dir: str = Field(
-        default="06_EXPORTS/inference_records",
+        default="pipeline/06_EXPORTS/inference_records",
         description="Directory for persisted inference records.",
     )
     timeout_seconds: int = Field(default=120, ge=1)

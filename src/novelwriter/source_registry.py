@@ -4,7 +4,7 @@ Maintains a canonical registry of all source materials with provenance metadata,
 downstream-use permissions, and gating enforcement. Consolidates manifests from
 all extraction batches into a single queryable registry that enforces governance
 rules from ``governance/rights_provenance.md`` and the extraction-supplement
-gating rules in ``11_Build_Packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md``.
+gating rules in ``docs/build-packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md``.
 """
 
 from __future__ import annotations
