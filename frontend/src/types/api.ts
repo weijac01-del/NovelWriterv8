@@ -149,6 +149,13 @@ export interface ArtifactSummary {
   producer_step: string;
   checkpoint_id: string;
   project_id: string;
+  project_ids?: string[];
+  run_ids?: string[];
+  lock_status?: string;
+  revision_id?: string;
+  revision_count?: number;
+  updated_at?: string;
+  updated_by?: string;
 }
 
 export interface Artifact {
@@ -181,6 +188,10 @@ export interface ArtifactListResponse {
 }
 
 export interface ArtifactDetailResponse {
+  artifact_id?: string;
+  lock?: { status: string; locked_by?: string | null; locked_at?: string | null };
+  revision?: { revision_id: string; parent_revision?: string | null; history: string[]; children?: string[] };
+  validation?: ValidationResponse;
   artifact: Artifact;
 }
 
@@ -230,7 +241,59 @@ export interface LineageResponse {
 }
 
 export interface DiffResponse {
+  artifact_id?: string;
+  other_revision?: string;
   diff: string;
+}
+
+export interface WorkstationBinderNode {
+  id: string;
+  parent_id: string | null;
+  title: string;
+  kind: string;
+  status: string;
+  lock_status: string;
+  artifact_id?: string | null;
+  planning_row_id?: string;
+  editor_route?: string | null;
+  metadata?: Record<string, unknown>;
+}
+
+export interface WorkstationGraphResponse {
+  project_id: string;
+  root_id: string;
+  nodes: WorkstationBinderNode[];
+  canonical_order: string[];
+  revision: number;
+  ambiguities?: string[];
+}
+
+export interface PlanningRow {
+  id: string;
+  order: number;
+  spec_id: string;
+  chapter_number: number;
+  title: string;
+  structure_role: string;
+  pov: string;
+  target_words: number;
+  status: string;
+  notes: string;
+}
+
+export interface PlanningGridResponse {
+  project_id: string;
+  spec_id: string;
+  planning_artifact_id?: string;
+  planning_model?: string;
+  planning_source?: string;
+  rows: PlanningRow[];
+  canonical_order: string[];
+  reorder_enabled: boolean;
+  reorder_disabled_reason?: string | null;
+  lock_status?: string;
+  revision_id?: string;
+  ambiguities?: string[];
 }
 
 export interface SearchResult {

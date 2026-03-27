@@ -19,6 +19,8 @@ import type {
   ProviderConfig,
   BenchmarkRun,
   ExportFile,
+  PlanningGridResponse,
+  WorkstationGraphResponse,
 } from '../types/api';
 
 class ApiError extends Error {
@@ -136,6 +138,77 @@ export const unlockArtifact = (id: string) =>
   request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}/unlock`, {
     method: 'POST',
   });
+
+// Workstation
+export const getWorkstationGraph = (projectId = 'PROJ-001') =>
+  request<WorkstationGraphResponse>(`/api/workstation/project-graph?project_id=${encodeURIComponent(projectId)}`);
+
+export const renameBinderNode = (nodeId: string, title: string, projectId = 'PROJ-001') =>
+  request<{ ok: boolean; node_id: string; title: string }>(
+    `/api/workstation/project-graph/rename?project_id=${encodeURIComponent(projectId)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ node_id: nodeId, title }),
+    },
+  );
+
+export const reorderBinderNodes = (
+  parentId: string,
+  orderedIds: string[],
+  options?: { projectId?: string; sortedMode?: boolean; filteredMode?: boolean },
+) =>
+  request<{ ok: boolean }>(
+    `/api/workstation/project-graph/reorder?project_id=${encodeURIComponent(options?.projectId ?? 'PROJ-001')}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({
+        parent_id: parentId,
+        ordered_ids: orderedIds,
+        sorted_mode: options?.sortedMode ?? false,
+        filtered_mode: options?.filteredMode ?? false,
+      }),
+    },
+  );
+
+export const getPlanningGrid = (params?: { projectId?: string; specId?: string; sortBy?: string; filterStatus?: string }) => {
+  const query = new URLSearchParams();
+  query.set('project_id', params?.projectId ?? 'PROJ-001');
+  if (params?.specId) query.set('spec_id', params.specId);
+  if (params?.sortBy) query.set('sort_by', params.sortBy);
+  if (params?.filterStatus) query.set('filter_status', params.filterStatus);
+  return request<PlanningGridResponse>(`/api/workstation/planning-grid?${query.toString()}`);
+};
+
+export const updatePlanningRow = (
+  rowId: string,
+  payload: Record<string, unknown>,
+  params?: { projectId?: string; specId?: string },
+) => {
+  const query = new URLSearchParams();
+  query.set('project_id', params?.projectId ?? 'PROJ-001');
+  if (params?.specId) query.set('spec_id', params.specId);
+  return request<{ ok: boolean }>(`/api/workstation/planning-grid/${encodeURIComponent(rowId)}?${query.toString()}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+};
+
+export const reorderPlanningRows = (
+  orderedIds: string[],
+  options?: { projectId?: string; specId?: string; sortedMode?: boolean; filteredMode?: boolean },
+) => {
+  const query = new URLSearchParams();
+  query.set('project_id', options?.projectId ?? 'PROJ-001');
+  if (options?.specId) query.set('spec_id', options.specId);
+  return request<{ ok: boolean }>(`/api/workstation/planning-grid/reorder?${query.toString()}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      ordered_ids: orderedIds,
+      sorted_mode: options?.sortedMode ?? false,
+      filtered_mode: options?.filteredMode ?? false,
+    }),
+  });
+};
 
 export const getArtifactHistory = (id: string) =>
   request<HistoryResponse>(`/api/artifacts/${encodeURIComponent(id)}/history`);

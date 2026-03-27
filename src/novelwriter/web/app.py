@@ -116,6 +116,40 @@ class ArtifactLockRequest(BaseModel):
     reason: str | None = None
 
 
+class BinderRenameRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    node_id: str
+    title: str = Field(min_length=1, max_length=200)
+
+
+class BinderReorderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    parent_id: str
+    ordered_ids: list[str]
+    sorted_mode: bool = False
+    filtered_mode: bool = False
+
+
+class PlanningRowUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    structure_role: str | None = None
+    pov: str | None = None
+    target_words: int | None = Field(default=None, ge=0)
+    status: str | None = None
+    notes: str | None = None
+
+
+class PlanningReorderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ordered_ids: list[str]
+    sorted_mode: bool = False
+    filtered_mode: bool = False
+
+
 def _build_lock_success_response(artifact: dict) -> dict:
     lock = {
         "status": "locked",
@@ -491,6 +525,113 @@ def _artifact_children(artifact_id: str) -> list[str]:
         if candidate.get("parent_revision") == artifact_id:
             children.append(candidate_id)
     return sorted(children)
+
+
+def _workstation_state_path(project_id: str) -> Path:
+    return CHECKPOINT_DIR / f"workstation-state-{project_id}.json"
+
+
+def _load_workstation_state(project_id: str) -> dict:
+    path = _workstation_state_path(project_id)
+    if not path.exists():
+        return {
+            "project_id": project_id,
+            "revision": 0,
+            "binder_order": [],
+            "binder_titles": {},
+            "planning": {},
+        }
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _save_workstation_state(project_id: str, state: dict) -> None:
+    state["revision"] = int(state.get("revision", 0)) + 1
+    _write_json(_workstation_state_path(project_id), state)
+
+
+def _artifact_kind(artifact: dict) -> str:
+    artifact_type = artifact.get("metadata", {}).get("type", "")
+    mapping = {
+        "novel_spec": "spec",
+        "chapter_draft": "scene",
+        "continuity_ledger": "note",
+        "context_bundle": "research",
+        "qa_report": "snapshot",
+    }
+    return mapping.get(artifact_type, "artifact")
+
+
+def _coerce_planning_rows(spec_id: str, spec_payload: dict, existing_rows: list[dict] | None = None) -> list[dict]:
+    chapter_plan = spec_payload.get("chapter_plan", {})
+    chapter_count = int(chapter_plan.get("chapter_count") or 0)
+    target_total_words = int(chapter_plan.get("target_word_count") or 0)
+    targets = chapter_plan.get("chapter_targets") or []
+    existing_by_id = {row["id"]: row for row in (existing_rows or []) if isinstance(row, dict) and row.get("id")}
+    rows: list[dict] = []
+    for index in range(max(chapter_count, 1)):
+        row_id = f"PLAN-{spec_id}-{index + 1:03d}"
+        existing = existing_by_id.get(row_id, {})
+        role = targets[index % len(targets)] if targets else f"Chapter {index + 1}"
+        target_words = target_total_words // chapter_count if chapter_count else target_total_words
+        rows.append(
+            {
+                "id": row_id,
+                "order": index,
+                "spec_id": spec_id,
+                "chapter_number": index + 1,
+                "title": existing.get("title") or f"Chapter {index + 1}",
+                "structure_role": existing.get("structure_role") or role,
+                "pov": existing.get("pov") or chapter_plan.get("pov_plan") or "Unassigned",
+                "target_words": int(existing.get("target_words") or target_words),
+                "status": existing.get("status") or "planned",
+                "notes": existing.get("notes") or "",
+            }
+        )
+    return rows
+
+
+def _planning_artifact_id(spec_id: str) -> str:
+    # Migration seam: stable ID prefix isolates interim planning-board storage so a
+    # future first-class planning artifact can coexist/migrate cleanly.
+    return f"PLAN-{spec_id}"
+
+
+def _seed_planning_artifact(spec_id: str) -> dict:
+    planning_id = _planning_artifact_id(spec_id)
+    path = _artifact_path(planning_id)
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    spec = _seed_artifact_if_missing(spec_id)
+    rows = _coerce_planning_rows(spec_id, spec)
+    stamp = datetime.now(tz=UTC).isoformat()
+    payload = {
+        "metadata": {
+            "id": planning_id,
+            "type": "interim_planning_board",
+            "status": "active",
+            "version": "v1.0",
+            "created": stamp,
+            "updated": stamp,
+            "depends_on": [spec_id],
+            "tags": ["planning", "workstation"],
+            "provenance": {"source": "generated", "rights": "owned"},
+            "summary": f"Planning board for {spec_id}",
+        },
+        "spec_id": spec_id,
+        "rows": rows,
+        "canonical_order": [row["id"] for row in rows],
+        "revision_id": planning_id,
+        "parent_revision": None,
+        "revision_history": [planning_id],
+        "updated_by": "workstation-bootstrap",
+        "updated_at": stamp,
+        "lock_status": "unlocked",
+        "lock_owner": None,
+        "lock_updated_at": stamp,
+    }
+    _write_json(path, payload)
+    return payload
 
 
 def _artifact_revision_entries(revision_ids: list[str]) -> list[dict]:
@@ -1176,6 +1317,203 @@ def create_app() -> FastAPI:
             "validation": validation_result,
             "lock_conflict": None,
         }
+
+    @app.get("/api/workstation/project-graph")
+    def workstation_project_graph(project_id: str = "PROJ-001") -> dict:
+        state = _load_workstation_state(project_id)
+        artifact_ids = sorted(_all_artifact_ids())
+        order = [item for item in state.get("binder_order", []) if item in artifact_ids]
+        order.extend([item for item in artifact_ids if item not in order])
+
+        nodes: dict[str, dict] = {}
+        root_id = f"project::{project_id}"
+        nodes[root_id] = {
+            "id": root_id,
+            "parent_id": None,
+            "title": state.get("binder_titles", {}).get(root_id, project_id),
+            "kind": "folder",
+            "status": "active",
+            "lock_status": "unlocked",
+            "artifact_id": None,
+            "editor_route": None,
+        }
+
+        for artifact_id in order:
+            artifact = _seed_artifact_if_missing(artifact_id)
+            kind = _artifact_kind(artifact)
+            node_id = f"artifact::{artifact_id}"
+            nodes[node_id] = {
+                "id": node_id,
+                "parent_id": root_id,
+                "title": state.get("binder_titles", {}).get(node_id, artifact_id),
+                "kind": kind,
+                "status": artifact.get("metadata", {}).get("status", "active"),
+                "lock_status": artifact.get("lock_status", "unlocked"),
+                "artifact_id": artifact_id,
+                "editor_route": f"/editor/{quote(artifact_id)}",
+                "metadata": {
+                    "type": artifact.get("metadata", {}).get("type"),
+                    "revision_id": artifact.get("revision_id", artifact_id),
+                },
+            }
+            if artifact.get("metadata", {}).get("type") == "novel_spec":
+                planning_artifact = _seed_planning_artifact(artifact_id)
+                rows = planning_artifact.get("rows", [])
+                row_map = {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
+                ordered_row_ids = [
+                    row_id
+                    for row_id in planning_artifact.get("canonical_order", [])
+                    if row_id in row_map
+                ]
+                ordered_row_ids.extend([row_id for row_id in row_map if row_id not in ordered_row_ids])
+                for row_id in ordered_row_ids:
+                    row = row_map[row_id]
+                    scene_node_id = f"plan::{row_id}"
+                    nodes[scene_node_id] = {
+                        "id": scene_node_id,
+                        "parent_id": node_id,
+                        "title": state.get("binder_titles", {}).get(scene_node_id, row["title"]),
+                        "kind": "planning_row",
+                        "status": row.get("status", "planned"),
+                        "lock_status": planning_artifact.get("lock_status", "unlocked"),
+                        "artifact_id": artifact_id,
+                        "planning_row_id": row_id,
+                        "editor_route": f"/workstation?artifact_id={quote(artifact_id)}&row_id={quote(row_id)}",
+                    }
+
+        return {
+            "project_id": project_id,
+            "root_id": root_id,
+            "nodes": list(nodes.values()),
+            "canonical_order": order,
+            "revision": state.get("revision", 0),
+            "ambiguities": [
+                "Interim planning model: planning rows are seeded from NovelSpec.chapter_plan and persisted in an interim planning board contract.",
+                "Future migration path: replace PLAN-* interim boards with first-class planning artifacts without changing binder node IDs.",
+            ],
+        }
+
+    @app.patch("/api/workstation/project-graph/rename")
+    def workstation_rename_node(request: BinderRenameRequest, project_id: str = "PROJ-001") -> dict:
+        state = _load_workstation_state(project_id)
+        titles = state.setdefault("binder_titles", {})
+        titles[request.node_id] = request.title.strip()
+        _save_workstation_state(project_id, state)
+        return {"ok": True, "node_id": request.node_id, "title": titles[request.node_id], "revision": state["revision"]}
+
+    @app.patch("/api/workstation/project-graph/reorder")
+    def workstation_reorder_nodes(request: BinderReorderRequest, project_id: str = "PROJ-001") -> dict:
+        if request.sorted_mode or request.filtered_mode:
+            raise HTTPException(
+                status_code=409,
+                detail="Canonical reorder is disabled while sorted or filtered mode is active.",
+            )
+        state = _load_workstation_state(project_id)
+        if request.parent_id.startswith("project::"):
+            known_artifacts = sorted(_all_artifact_ids())
+            ordered_artifacts = [
+                item.replace("artifact::", "", 1)
+                for item in request.ordered_ids
+                if item.startswith("artifact::")
+            ]
+            ordered_artifacts = [artifact_id for artifact_id in ordered_artifacts if artifact_id in known_artifacts]
+            ordered_artifacts.extend([artifact_id for artifact_id in known_artifacts if artifact_id not in ordered_artifacts])
+            state["binder_order"] = ordered_artifacts
+        elif request.parent_id.startswith("artifact::"):
+            spec_id = request.parent_id.replace("artifact::", "", 1)
+            planning_artifact = _seed_planning_artifact(spec_id)
+            requested_order = [
+                item.replace("plan::", "", 1)
+                for item in request.ordered_ids
+                if item.startswith("plan::")
+            ]
+            known_row_ids = [row["id"] for row in planning_artifact.get("rows", []) if isinstance(row, dict) and row.get("id")]
+            requested_order = [row_id for row_id in requested_order if row_id in known_row_ids]
+            requested_order.extend([row_id for row_id in known_row_ids if row_id not in requested_order])
+            planning_artifact["canonical_order"] = requested_order
+            planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+            planning_artifact["updated_by"] = "workstation-binder-reorder"
+            _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        _save_workstation_state(project_id, state)
+        return {"ok": True, "revision": state["revision"]}
+
+    @app.get("/api/workstation/planning-grid")
+    def workstation_planning_grid(
+        project_id: str = "PROJ-001",
+        spec_id: str = "SPEC-000001",
+        sort_by: str | None = None,
+        filter_status: str | None = None,
+    ) -> dict:
+        planning_artifact = _seed_planning_artifact(spec_id)
+        rows = planning_artifact.get("rows", [])
+        rows_by_id = {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
+        canonical_order = [row_id for row_id in planning_artifact.get("canonical_order", []) if row_id in rows_by_id]
+        canonical_order.extend([row_id for row_id in rows_by_id if row_id not in canonical_order])
+        ordered_rows = [rows_by_id[row_id] for row_id in canonical_order]
+
+        filtered_rows = ordered_rows
+        if filter_status:
+            filtered_rows = [row for row in filtered_rows if row.get("status") == filter_status]
+        if sort_by == "target_words":
+            filtered_rows = sorted(filtered_rows, key=lambda row: int(row.get("target_words") or 0))
+        elif sort_by == "chapter_number":
+            filtered_rows = sorted(filtered_rows, key=lambda row: int(row.get("chapter_number") or 0))
+        reorder_enabled = sort_by is None and filter_status is None
+        return {
+            "project_id": project_id,
+            "spec_id": spec_id,
+            "planning_artifact_id": planning_artifact.get("metadata", {}).get("id"),
+            "planning_model": "interim_spec_seeded",
+            "planning_source": "NovelSpec.chapter_plan",
+            "rows": filtered_rows,
+            "canonical_order": canonical_order,
+            "reorder_enabled": reorder_enabled,
+            "reorder_disabled_reason": None if reorder_enabled else "Disable sorting/filtering to edit canonical manuscript order.",
+            "lock_status": planning_artifact.get("lock_status", "unlocked"),
+            "revision_id": planning_artifact.get("revision_id"),
+            "ambiguities": [
+                "Interim planning model: this board is seeded from NovelSpec.chapter_plan and is not yet the final planning source-of-truth artifact family.",
+                "Migration seam: planning_artifact_id is stable so future first-class planning artifacts can replace interim board internals.",
+            ],
+        }
+
+    @app.patch("/api/workstation/planning-grid/{row_id}")
+    def workstation_update_planning_row(row_id: str, request: PlanningRowUpdateRequest, project_id: str = "PROJ-001", spec_id: str = "SPEC-000001") -> dict:
+        planning_artifact = _seed_planning_artifact(spec_id)
+        if planning_artifact.get("lock_status") == "locked":
+            raise HTTPException(status_code=409, detail="Planning artifact is locked. Create a revision or unlock before editing.")
+        rows = planning_artifact.get("rows", [])
+        row = next((candidate for candidate in rows if candidate["id"] == row_id), None)
+        if row is None:
+            raise HTTPException(status_code=404, detail="Planning row not found.")
+        updates = request.model_dump(exclude_none=True)
+        row.update(updates)
+        planning_artifact["rows"] = rows
+        planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        planning_artifact["updated_by"] = "workstation-planning-grid"
+        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        return {"ok": True, "row": row, "revision_id": planning_artifact.get("revision_id")}
+
+    @app.post("/api/workstation/planning-grid/reorder")
+    def workstation_reorder_planning(request: PlanningReorderRequest, project_id: str = "PROJ-001", spec_id: str = "SPEC-000001") -> dict:
+        if request.sorted_mode or request.filtered_mode:
+            raise HTTPException(
+                status_code=409,
+                detail="Canonical reorder is disabled while sorted or filtered mode is active.",
+            )
+        planning_artifact = _seed_planning_artifact(spec_id)
+        if planning_artifact.get("lock_status") == "locked":
+            raise HTTPException(status_code=409, detail="Planning artifact is locked. Create a revision or unlock before reordering.")
+        rows = planning_artifact.get("rows", [])
+        row_map = {row["id"]: row for row in rows}
+        ordered_ids = [row_id for row_id in request.ordered_ids if row_id in row_map]
+        ordered_ids.extend([row["id"] for row in rows if row["id"] not in ordered_ids])
+        planning_artifact["rows"] = [row_map[row_id] for row_id in ordered_ids]
+        planning_artifact["canonical_order"] = ordered_ids
+        planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        planning_artifact["updated_by"] = "workstation-planning-reorder"
+        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
+        return {"ok": True, "canonical_order": ordered_ids, "revision_id": planning_artifact.get("revision_id")}
 
     @app.post("/api/golden-path")
     def run_golden_path(request: GoldenPathRequest) -> dict:
