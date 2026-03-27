@@ -43,6 +43,17 @@ ARTIFACT_METADATA_FIELDS = {
     "updated_by",
     "updated_at",
 }
+MANUSCRIPT_ARTIFACT_TYPES = {"chapter_draft", "scene_draft", "manuscript"}
+
+
+def _library_ids(path: Path, prefix: str) -> list[str]:
+    if not path.exists():
+        return []
+    values = []
+    for entry in sorted(path.glob(f"{prefix}_*.md")):
+        stem = entry.stem
+        values.append(stem.upper().replace("_", "-"))
+    return values
 
 
 class RunRequest(BaseModel):
@@ -369,6 +380,32 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
         payload["updated_by"] = "system-seed"
         _write_json(path, payload)
         return payload
+    if artifact_id == "MANU-000001":
+        payload = {
+            "metadata": {
+                "id": artifact_id,
+                "type": "manuscript",
+                "status": "active",
+                "version": "v1.0",
+                "created": "2026-01-01",
+                "updated": "2026-01-01",
+                "depends_on": ["SPEC-000001"],
+                "tags": ["manuscript", "chapter"],
+                "provenance": {"source": "generated", "rights": "owned"},
+                "summary": "Opening chapter manuscript artifact.",
+            },
+            "chapter_number": 1,
+            "title": "Chapter One",
+            "manuscript_html": "<p>Rain found the station long before dawn.</p>",
+            "lock_status": "unlocked",
+            "revision_id": artifact_id,
+            "parent_revision": None,
+            "revision_history": [artifact_id],
+            "updated_by": "system-seed",
+            "updated_at": datetime.now(tz=UTC).isoformat(),
+        }
+        _write_json(path, payload)
+        return payload
 
     raise HTTPException(status_code=404, detail="Artifact not found")
 
@@ -399,7 +436,131 @@ def _parse_datetime(value: str | None) -> datetime | None:
 def _all_artifact_ids() -> set[str]:
     artifact_ids = {path.stem for path in ARTIFACT_DIR.glob("*.json")}
     artifact_ids.add("SPEC-000001")
+    artifact_ids.add("MANU-000001")
     return artifact_ids
+
+
+def _looks_like_manuscript_artifact(payload: dict) -> bool:
+    metadata = payload.get("metadata", {})
+    artifact_type = metadata.get("type") if isinstance(metadata, dict) else None
+    if artifact_type in MANUSCRIPT_ARTIFACT_TYPES:
+        return True
+    for key in ("draft_text", "manuscript_html", "content"):
+        if isinstance(payload.get(key), str):
+            return True
+    return False
+
+
+def _manuscript_text_field(payload: dict) -> str:
+    if isinstance(payload.get("manuscript_html"), str):
+        return "manuscript_html"
+    if isinstance(payload.get("content"), str):
+        return "content"
+    return "draft_text"
+
+
+def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
+    def novel_spec_ui_schema(schema_properties: dict[str, Any]) -> dict:
+        section_scopes: dict[str, list[str]] = {
+            "Positioning": ["commercial_positioning"],
+            "Story & Planning": ["story_architecture", "chapter_plan"],
+            "Characters & Continuity": ["characters", "continuity_plan", "setting_plan"],
+            "Style Controls": ["style_controls"],
+            "Metadata": ["metadata", "lock_status"],
+        }
+        consumed: set[str] = set()
+        categories = []
+        for label, keys in section_scopes.items():
+            elements = []
+            for key in keys:
+                if key not in schema_properties:
+                    continue
+                consumed.add(key)
+                elements.append({"type": "Control", "scope": f"#/properties/{key}"})
+            if elements:
+                categories.append({"type": "Category", "label": label, "elements": elements})
+
+        # Future-proof fallback: expose any newly added schema sections automatically.
+        remaining_keys = [key for key in schema_properties if key not in consumed]
+        for key in remaining_keys:
+            categories.append(
+                {
+                    "type": "Category",
+                    "label": key.replace("_", " ").title(),
+                    "elements": [{"type": "Control", "scope": f"#/properties/{key}"}],
+                }
+            )
+        return {"type": "Categorization", "elements": categories}
+
+    def novel_spec_editor_schema() -> dict:
+        base = NovelSpec.model_json_schema()
+        properties = dict(base.get("properties", {}))
+        palette_ids = _library_ids(REPO_ROOT / "libraries" / "style_presets", "sp")
+        beat_model_values = ["3-act", "4-act", "hero-journey", "save-the-cat", "snowflake"]
+        properties["metadata"] = {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"},
+                "status": {"type": "string"},
+                "version": {"type": "string"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+            },
+            "additionalProperties": True,
+        }
+        properties["lock_status"] = {"type": "string"}
+        if "story_architecture" in properties:
+            architecture_props = properties["story_architecture"].setdefault("properties", {})
+            architecture_props["beat_model"] = {
+                "type": "string",
+                "enum": beat_model_values,
+            }
+        if "style_controls" in properties:
+            style_props = properties["style_controls"].setdefault("properties", {})
+            style_props["palette_id"] = {
+                "type": "string",
+                "enum": palette_ids or ["STYLE-000001"],
+            }
+        return {
+            "type": "object",
+            "properties": properties,
+            "required": ["metadata", "commercial_positioning", "story_architecture", "chapter_plan", "style_controls"],
+            "additionalProperties": True,
+        }
+
+    artifact_type = artifact.get("metadata", {}).get("type")
+    if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
+        schema = novel_spec_editor_schema()
+        return {
+            "artifact_id": artifact_id,
+            "artifact_type": artifact.get("metadata", {}).get("type", "novel_spec"),
+            "canonical_mode": "structured",
+            "supported_modes": ["structured", "raw"],
+            "guided_label": "Novel Spec Guided Editor",
+            "json_schema": schema,
+            "ui_schema": novel_spec_ui_schema(schema.get("properties", {})),
+            "manuscript_field": None,
+        }
+    if _looks_like_manuscript_artifact(artifact):
+        return {
+            "artifact_id": artifact_id,
+            "artifact_type": artifact.get("metadata", {}).get("type", "manuscript"),
+            "canonical_mode": "manuscript",
+            "supported_modes": ["manuscript", "raw"],
+            "guided_label": "Manuscript Editor",
+            "json_schema": None,
+            "ui_schema": None,
+            "manuscript_field": _manuscript_text_field(artifact),
+        }
+    return {
+        "artifact_id": artifact_id,
+        "artifact_type": artifact.get("metadata", {}).get("type", "artifact"),
+        "canonical_mode": "structured",
+        "supported_modes": ["structured", "raw"],
+        "guided_label": "Structured Artifact Editor",
+        "json_schema": None,
+        "ui_schema": None,
+        "manuscript_field": None,
+    }
 
 
 def _get_artifact_refs() -> dict[str, list[dict]]:
@@ -450,7 +611,8 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
             }
         )
 
-    if artifact_id.startswith("SPEC-"):
+    artifact_type = payload.get("metadata", {}).get("type")
+    if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
         errors = _structured_validation_errors(payload)
         return {
             "ok": not errors,
@@ -458,6 +620,25 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
             "errors": [{**err, "severity": "error"} for err in errors],
             "warnings": warnings,
             "summary": {"error_count": len(errors), "warning_count": len(warnings)},
+        }
+    if _looks_like_manuscript_artifact(payload):
+        text_field = _manuscript_text_field(payload)
+        text = payload.get(text_field, "")
+        manuscript_errors: list[dict] = []
+        if not isinstance(text, str) or not text.strip():
+            manuscript_errors.append(
+                {
+                    "field": text_field,
+                    "message": "Manuscript content cannot be empty.",
+                    "type": "value_error.empty",
+                }
+            )
+        return {
+            "ok": not manuscript_errors,
+            "status": "passed" if not manuscript_errors else "failed",
+            "errors": [{**err, "severity": "error"} for err in manuscript_errors],
+            "warnings": warnings,
+            "summary": {"error_count": len(manuscript_errors), "warning_count": len(warnings)},
         }
 
     return {
@@ -467,6 +648,41 @@ def _artifact_validation_result(artifact_id: str, payload: dict) -> dict:
         "warnings": warnings,
         "summary": {"error_count": 0, "warning_count": len(warnings)},
     }
+
+
+def _next_revision_id(existing: dict, artifact_id: str) -> str:
+    artifact_type = existing.get("metadata", {}).get("type")
+    if artifact_type == "novel_spec" or artifact_id.startswith("SPEC-"):
+        return _new_id("SPEC")
+    if artifact_type in MANUSCRIPT_ARTIFACT_TYPES or _looks_like_manuscript_artifact(existing):
+        return _new_id("MANU")
+    return _new_id("ART")
+
+
+def _canonicalize_manuscript_payload(payload: dict, existing: dict | None = None) -> dict:
+    normalized = json.loads(json.dumps(payload))
+    metadata = normalized.setdefault("metadata", {})
+    if not isinstance(metadata, dict):
+        metadata = {}
+        normalized["metadata"] = metadata
+    metadata.setdefault("type", "manuscript")
+    metadata["type"] = "manuscript"
+    metadata.setdefault("summary", "Manuscript artifact")
+
+    text_field = _manuscript_text_field(normalized)
+    text = normalized.get(text_field)
+    if text_field != "manuscript_html":
+        normalized["manuscript_html"] = text
+        normalized.pop(text_field, None)
+    normalized.setdefault("chapter_number", (existing or {}).get("chapter_number", 1))
+    normalized.setdefault("title", (existing or {}).get("title", "Untitled Chapter"))
+    if isinstance(normalized.get("manuscript_html"), str):
+        plain = normalized["manuscript_html"]
+        normalized["word_count_estimate"] = max(
+            0,
+            len([token for token in plain.replace("<", " ").replace(">", " ").split() if token.strip()]),
+        )
+    return normalized
 
 
 def _artifact_related_ids(payload: dict) -> list[str]:
@@ -1009,6 +1225,11 @@ def create_app() -> FastAPI:
     def artifact_detail(artifact_id: str, include_raw: bool = True) -> dict:
         return _artifact_detail_payload(artifact_id, include_raw=include_raw, refs_by_artifact=_get_artifact_refs())
 
+    @app.get("/api/artifacts/{artifact_id}/editor-profile")
+    def artifact_editor_profile(artifact_id: str) -> dict:
+        artifact = _seed_artifact_if_missing(artifact_id)
+        return _artifact_editor_profile(artifact_id, artifact)
+
     @app.post("/api/artifacts/{artifact_id}/validate")
     def artifact_validate(artifact_id: str, request: ArtifactSaveRequest) -> dict:
         result = _artifact_validation_result(artifact_id, request.payload)
@@ -1136,15 +1357,18 @@ def create_app() -> FastAPI:
         if not validation_result["ok"]:
             raise HTTPException(status_code=400, detail={"message": "Validation failed.", **validation_result})
         validated_payload = request.payload
-        if artifact_id.startswith("SPEC-"):
+        artifact_type = existing.get("metadata", {}).get("type")
+        if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
             validated_payload = _validate_novel_spec(request.payload).model_dump(mode="json")
+        elif artifact_type == "manuscript" or artifact_id.startswith("MANU-"):
+            validated_payload = _canonicalize_manuscript_payload(request.payload, existing)
 
         target_id = artifact_id
         parent_revision = request.parent_revision or artifact_id
         revision_history = list(existing.get("revision_history", [artifact_id]))
 
         if request.create_revision:
-            target_id = _new_id("SPEC")
+            target_id = _next_revision_id(existing, artifact_id)
             revision_history.append(target_id)
 
         payload = validated_payload

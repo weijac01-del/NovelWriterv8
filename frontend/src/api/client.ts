@@ -19,6 +19,7 @@ import type {
   ProviderConfig,
   BenchmarkRun,
   ExportFile,
+  ArtifactEditorProfile,
 } from '../types/api';
 
 class ApiError extends Error {
@@ -106,6 +107,8 @@ export const getArtifacts = (params?: { query?: string; artifact_type?: string }
 
 export const getArtifactDetail = (id: string) =>
   request<ArtifactDetailResponse>(`/api/artifacts/${encodeURIComponent(id)}`);
+export const getArtifactEditorProfile = (id: string) =>
+  request<ArtifactEditorProfile>(`/api/artifacts/${encodeURIComponent(id)}/editor-profile`);
 
 export const saveArtifact = (id: string, body: ArtifactSaveRequest) =>
   request<ArtifactSaveResponse>(`/api/artifacts/${encodeURIComponent(id)}`, {

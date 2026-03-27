@@ -6,13 +6,14 @@ import { renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
+  getArtifactEditorProfile: vi.fn(),
   saveArtifact: vi.fn(),
   validateArtifact: vi.fn(),
   validateAndLockArtifact: vi.fn(),
   unlockArtifact: vi.fn(),
 }));
 
-import { getArtifactDetail, validateArtifact, validateAndLockArtifact } from '../api/client';
+import { getArtifactDetail, getArtifactEditorProfile, saveArtifact, validateArtifact, validateAndLockArtifact } from '../api/client';
 
 const novelSpecArtifact = {
   metadata: {
@@ -77,11 +78,25 @@ describe('editor page', () => {
       artifact: novelSpecArtifact,
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Novel Spec Guided Editor',
+      json_schema: null,
+      ui_schema: null,
+      manuscript_field: null,
+    } as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
       ok: true,
       errors: [],
       artifact: { ...novelSpecArtifact, lock_status: 'locked' },
       lock: { status: 'locked', locked_by: 'control-plane' },
+    } as never);
+    vi.mocked(saveArtifact).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact: novelSpecArtifact,
     } as never);
   });
 
@@ -89,6 +104,7 @@ describe('editor page', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
+    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
     expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
     expect(screen.getByDisplayValue('three-act')).toBeInTheDocument();
     expect(screen.getByDisplayValue('STYLE-001')).toBeInTheDocument();
@@ -101,6 +117,67 @@ describe('editor page', () => {
 
     await userEvent.click(screen.getAllByRole('button', { name: /validate/i })[0]);
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
+  });
+
+  it('shows manuscript mode when editor profile is manuscript-first', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        ...novelSpecArtifact,
+        metadata: { ...novelSpecArtifact.metadata, id: 'MANU-001', type: 'manuscript' },
+        manuscript_html: '<p>Opening line.</p>',
+      },
+    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'MANU-001',
+      artifact_type: 'manuscript',
+      canonical_mode: 'manuscript',
+      supported_modes: ['manuscript', 'raw'],
+      guided_label: 'Manuscript Editor',
+      manuscript_field: 'manuscript_html',
+      json_schema: null,
+      ui_schema: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/MANU-001');
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument());
+    expect(screen.getByRole('toolbar', { name: /manuscript formatting controls/i })).toBeInTheDocument();
+  });
+
+  it('keeps guided and raw views synchronized over one payload', async () => {
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Novel Spec Guided Editor',
+      json_schema: {
+        type: 'object',
+        properties: {
+          metadata: {
+            type: 'object',
+            properties: { summary: { type: 'string' } },
+          },
+        },
+      },
+      ui_schema: {
+        type: 'Control',
+        scope: '#/properties/metadata/properties/summary',
+      },
+      manuscript_field: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(screen.getByDisplayValue('Summary')).toBeInTheDocument());
+
+    const summaryInput = screen.getByDisplayValue('Summary');
+    await userEvent.clear(summaryInput);
+    await userEvent.type(summaryInput, 'Guided change');
+
+    await userEvent.click(screen.getByRole('button', { name: /raw json/i }));
+    const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
+    expect(rawEditor).not.toBeNull();
+    expect(rawEditor?.value).toContain('Guided change');
   });
 
   it('exposes a spec review validate-and-lock gate', async () => {

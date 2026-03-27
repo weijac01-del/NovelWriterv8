@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Artifact, ValidationError } from '../types/api';
 
-export type EditorMode = 'structured' | 'raw';
+export type EditorMode = 'structured' | 'manuscript' | 'raw';
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface EditorState {
