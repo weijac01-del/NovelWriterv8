@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_mystery_classical_whodunit_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Mystery / Classical Whodunit bundle focused on a puzzle-first mystery with clean prose, intellectual suspense, and a surprise that plays fair.",
+  "intended_reader_promise": "A puzzle-first mystery with clean prose, intellectual suspense, and a surprise that plays fair.",
+  "style_controls": {
+    "tone": "0.35–0.50",
+    "diction": "0.55–0.70",
+    "rhythm": "0.40–0.55",
+    "narration_distance": "0.60–0.75",
+    "content_intensity": "0.25–0.40",
+    "banned_moves": "Random culprit reveal, Explicit gore"
+  },
+  "chapter_targets": {
+    "chapter_count": "22–30",
+    "target_word_count": "65k–85k"
+  },
+  "qa_targets": [
+    "Fair-play clue audit passes",
+    "Solution aligns with established evidence"
+  ],
+  "risks_and_safety_flags": [
+    "Overly slow pacing",
+    "Too many red herrings without payoff"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_mystery_classical_whodunit_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Chapter/word ranges reflect standard puzzle-mystery lengths."
+    ]
+  }
+}

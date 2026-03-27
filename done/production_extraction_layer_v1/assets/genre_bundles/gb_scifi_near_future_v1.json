@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_scifi_near_future_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Science Fiction / Near-Future Tech bundle focused on a grounded speculation on near-future tech with urgent personal and societal consequences.",
+  "intended_reader_promise": "A grounded speculation on near-future tech with urgent personal and societal consequences.",
+  "style_controls": {
+    "tone": "0.45–0.60",
+    "diction": "0.50–0.65",
+    "rhythm": "0.45–0.60",
+    "narration_distance": "0.40–0.55",
+    "content_intensity": "0.40–0.60",
+    "banned_moves": "Unexplained tech leaps, Excessive jargon"
+  },
+  "chapter_targets": {
+    "chapter_count": "28–36",
+    "target_word_count": "80k–95k"
+  },
+  "qa_targets": [
+    "Tech premise remains coherent",
+    "Ethical stakes clear"
+  ],
+  "risks_and_safety_flags": [
+    "Didactic tone",
+    "Worldbuilding overwhelms plot"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_scifi_near_future_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Near-future novels trend toward 80–95k words."
+    ]
+  }
+}

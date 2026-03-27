@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_thriller_espionage_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Thriller / Espionage Thriller bundle focused on a high-velocity espionage plot with credible tradecraft and layered betrayals.",
+  "intended_reader_promise": "A high-velocity espionage plot with credible tradecraft and layered betrayals.",
+  "style_controls": {
+    "tone": "0.55–0.70",
+    "diction": "0.45–0.60",
+    "rhythm": "0.65–0.80",
+    "narration_distance": "0.40–0.55",
+    "content_intensity": "0.60–0.75",
+    "banned_moves": "Info-dump overload, Implausible gadget deus ex machina"
+  },
+  "chapter_targets": {
+    "chapter_count": "35–45",
+    "target_word_count": "90k–110k"
+  },
+  "qa_targets": [
+    "Tradecraft steps are coherent",
+    "Action beats remain clear"
+  ],
+  "risks_and_safety_flags": [
+    "Overcomplicated geopolitics",
+    "Thin character arcs"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_thriller_espionage_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Word-count range matches commercial spy thrillers."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "asset_id": "gb_mystery_noir_v1",
+  "asset_type": "genre_bundle",
+  "summary": "Mystery / Noir bundle focused on a hard-edged investigation where the truth costs the protagonist.",
+  "intended_reader_promise": "A hard-edged investigation where the truth costs the protagonist.",
+  "style_controls": {
+    "tone": "0.70–0.85",
+    "diction": "0.45–0.60",
+    "rhythm": "0.55–0.70",
+    "narration_distance": "0.25–0.40",
+    "content_intensity": "0.60–0.80",
+    "banned_moves": "Sunny optimism, Clean resolutions"
+  },
+  "chapter_targets": {
+    "chapter_count": "26–34",
+    "target_word_count": "70k–85k"
+  },
+  "qa_targets": [
+    "Voice stays hard-edged",
+    "Cost of truth is evident"
+  ],
+  "risks_and_safety_flags": [
+    "Overly bleak tone",
+    "Clichéd noir beats"
+  ],
+  "provenance": {
+    "source_file": "libraries/genre_bundles/gb_mystery_noir_v1.md",
+    "repo_basis": [
+      "Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).",
+      "Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).",
+      "Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).",
+      "Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.",
+      "Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency)."
+    ],
+    "assumptions": [
+      "ASSUMPTION: Noir uses higher darkness and content intensity."
+    ]
+  }
+}

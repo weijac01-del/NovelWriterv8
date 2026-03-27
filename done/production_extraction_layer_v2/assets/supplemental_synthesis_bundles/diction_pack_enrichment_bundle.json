@@ -1,0 +1,242 @@
+{
+  "allowed_downstream_use": "direct_structured_ingestion",
+  "bundle_id": "diction_pack_enrichment_bundle",
+  "bundle_kind": "enrichment_bundle",
+  "bundle_version": "v1.0",
+  "domains": [
+    {
+      "core_terms": [
+        "substance",
+        "nutrient",
+        "whole",
+        "unit",
+        "time",
+        "thing",
+        "state",
+        "space",
+        "soul",
+        "someone"
+      ],
+      "domain": "Tops",
+      "secondary_terms": [
+        "somebody",
+        "social relation",
+        "shape",
+        "relation",
+        "quantity",
+        "psychological feature",
+        "process",
+        "possession",
+        "plant life",
+        "plant"
+      ]
+    },
+    {
+      "core_terms": [
+        "service",
+        "play",
+        "cut",
+        "shot",
+        "break",
+        "withdrawal",
+        "return",
+        "operation",
+        "exchange",
+        "cutting"
+      ],
+      "domain": "act",
+      "secondary_terms": [
+        "turn",
+        "run",
+        "release",
+        "pass",
+        "job",
+        "drive",
+        "attack",
+        "walk",
+        "violation",
+        "twist"
+      ]
+    },
+    {
+      "core_terms": [
+        "heavy",
+        "light",
+        "right",
+        "good",
+        "hard",
+        "open",
+        "hot",
+        "soft",
+        "clean",
+        "dead"
+      ],
+      "domain": "all",
+      "secondary_terms": [
+        "clear",
+        "straight",
+        "short",
+        "deep",
+        "flat",
+        "close",
+        "big",
+        "well",
+        "tight",
+        "rough"
+      ]
+    },
+    {
+      "core_terms": [
+        "anteater",
+        "jackal",
+        "whiting",
+        "tang",
+        "ringtail",
+        "partridge",
+        "lemon sole",
+        "kingfish",
+        "coney",
+        "broadbill"
+      ],
+      "domain": "animal",
+      "secondary_terms": [
+        "billfish",
+        "whitethroat",
+        "whistler",
+        "spanish mackerel",
+        "snowbird",
+        "snapper",
+        "skipjack",
+        "roe",
+        "quill",
+        "queen"
+      ]
+    },
+    {
+      "core_terms": [
+        "plate",
+        "bar",
+        "line",
+        "hall",
+        "base",
+        "track",
+        "spike",
+        "screen",
+        "pit",
+        "pin"
+      ],
+      "domain": "artifact",
+      "secondary_terms": [
+        "horn",
+        "band",
+        "window",
+        "wheel",
+        "string",
+        "stand",
+        "shaft",
+        "rig",
+        "jack",
+        "hood"
+      ]
+    },
+    {
+      "core_terms": [
+        "strength",
+        "softness",
+        "thinness",
+        "sharpness",
+        "richness",
+        "stiffness",
+        "simplicity",
+        "shortness",
+        "lightness",
+        "hardness"
+      ],
+      "domain": "attribute",
+      "secondary_terms": [
+        "delicacy",
+        "colour",
+        "color",
+        "closeness",
+        "virtue",
+        "toughness",
+        "tone",
+        "texture",
+        "straightness",
+        "smoothness"
+      ]
+    },
+    {
+      "core_terms": [
+        "dress",
+        "wear",
+        "make",
+        "get up",
+        "get",
+        "choke",
+        "bear",
+        "wink",
+        "wake",
+        "venter"
+      ],
+      "domain": "body",
+      "secondary_terms": [
+        "stretch out",
+        "spew",
+        "sinus",
+        "revive",
+        "respire",
+        "play",
+        "os",
+        "nucleus",
+        "loosen up",
+        "inoculate"
+      ]
+    },
+    {
+      "core_terms": [
+        "break",
+        "reduce",
+        "fall",
+        "develop",
+        "cut",
+        "lift",
+        "dissolve",
+        "clear",
+        "change",
+        "transform"
+      ],
+      "domain": "change",
+      "secondary_terms": [
+        "strip",
+        "shift",
+        "settle",
+        "set",
+        "grow",
+        "crack",
+        "convert",
+        "condense",
+        "break up",
+        "turn"
+      ]
+    }
+  ],
+  "downstream_use_notes": "Use this bundle directly for diction-pack enrichment after attribution review of the underlying lexicon sources.",
+  "evidence_tables": [
+    "lexicon_band_candidate",
+    "term_cluster_candidate",
+    "support_term_candidate",
+    "taboo_or_confusable_term_candidate"
+  ],
+  "production_status": "canonical",
+  "requires_human_review": false,
+  "risk_flags": [
+    "Verify attribution and license posture before promoting to shared packs."
+  ],
+  "source_modes": [
+    "diction_support",
+    "semantic_backbone"
+  ],
+  "target_pack_family": "diction_pack",
+  "text_handling_policy": "direct_structured_summary_only"
+}
