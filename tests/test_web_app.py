@@ -144,6 +144,9 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
     assert completed["selected_concept_id"] == choice
     assert completed["spec_summary"] is not None
     assert completed["spec_summary"]["valid"] is True
+    spec_detail = client.get(f"/api/artifacts/{completed['spec_id']}")
+    assert spec_detail.status_code == 200
+    assert spec_detail.json()["artifact_id"] == completed["spec_id"]
 
     # Lock the spec and continue the pipeline
     locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")

@@ -343,6 +343,18 @@ def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
+def _persist_artifact_record(payload: dict, *, updated_by: str = "control-plane") -> None:
+    artifact_id = payload.get("metadata", {}).get("id")
+    if not artifact_id:
+        return
+    artifact_payload = json.loads(json.dumps(payload))
+    artifact_payload.setdefault("revision_id", artifact_id)
+    artifact_payload.setdefault("parent_revision", None)
+    artifact_payload.setdefault("revision_history", [artifact_id])
+    artifact_payload.setdefault("updated_by", updated_by)
+    _write_json(_artifact_path(artifact_id), artifact_payload)
+
+
 def _seed_artifact_if_missing(artifact_id: str) -> dict:
     path = _artifact_path(artifact_id)
     if path.exists():
@@ -1268,6 +1280,7 @@ def create_app() -> FastAPI:
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
         spec_run = runner.build_spec(prepared, request.concept_id)
+        _persist_artifact_record(spec_run.spec.model_dump(mode="json"))
         session = session.model_copy(
             update={
                 "status": "awaiting_spec_review",
