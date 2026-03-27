@@ -49,6 +49,12 @@ def _append_event(checkpoint_dir: str, run_id: str, event_type: str, payload: di
 
 
 def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
+    """Map pipeline-native stage IDs to user-facing semantic stages.
+
+    Important: this mapping must use *actual* Golden Path stage identifiers,
+    not guessed aliases, so workflow progress remains faithful to backend
+    execution vocabulary.
+    """
     stage_index = {stage.stage: stage for stage in result.stages}
 
     def status_for(*keys: str) -> str:
@@ -79,7 +85,7 @@ def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
         {
             "id": "drafting",
             "label": "Drafting",
-            "status": status_for("drafting", "continuity", "qa"),
+            "status": status_for("drafting", "continuity_update", "qa_evaluation"),
             "summary": stage_index.get("drafting").summary if stage_index.get("drafting") else "",
         },
         {
@@ -99,6 +105,11 @@ def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
 
 
 def _workflow_payload(result: GoldenPathResult, *, job_id: str | None = None) -> dict[str, Any]:
+    """Build app-owned semantic workflow state.
+
+    Queue/backend job state is execution infrastructure only. This payload is
+    the user-facing product truth consumed by workstation surfaces.
+    """
     stages = _semantic_stages(result)
     completed = sum(1 for stage in stages if stage["status"] == "completed")
     return {

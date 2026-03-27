@@ -132,6 +132,8 @@ export interface PlanningBoardState {
   artifact_id: string;
   variant_key: string;
   branch_label: string;
+  truth_status?: string;
+  source_model?: string;
   selected_chapter_id: string | null;
   chapter_order: string[];
   chapters: PlanningBoardChapter[];

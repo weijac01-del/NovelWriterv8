@@ -362,6 +362,13 @@ def _create_planning_board_for_run(
 
 
 def _load_planning_board(run_id: str, board_id: str | None = None) -> dict:
+    """Load a planning board artifact.
+
+    Current truth posture:
+    - planning boards are first-class artifacts with variant support;
+    - chapter payload still bridges from Golden Path planning output for MVP;
+    - this is an interim bridge, not final independent planning ontology.
+    """
     session = _load_golden_path_session(run_id)
     chapters = _extract_planning_chapters(session)
     if not chapters:
@@ -417,6 +424,8 @@ def _load_planning_board(run_id: str, board_id: str | None = None) -> dict:
         "artifact_id": artifact["metadata"]["id"],
         "variant_key": artifact.get("variant_key", "default"),
         "branch_label": artifact.get("branch_label", "Default"),
+        "truth_status": "interim_bridge_from_golden_path_planning",
+        "source_model": "golden_path.result.planning.chapter_outlines",
         "selected_chapter_id": selected_id,
         "chapter_order": [chapter["chapter_id"] for chapter in ordered],
         "chapters": ordered,
@@ -477,7 +486,9 @@ def _rq_queue() -> Queue:
 
 
 def _queue_mode() -> str:
-    mode = os.environ.get("NOVELWRITER_QUEUE_MODE", "required").strip().lower()
+    # Default posture is degraded_threadpool for safer local/dev startup.
+    # Production can opt into strict queue dependency via "required".
+    mode = os.environ.get("NOVELWRITER_QUEUE_MODE", "degraded_threadpool").strip().lower()
     if mode not in {"required", "degraded_threadpool"}:
         raise RuntimeError(
             "Invalid NOVELWRITER_QUEUE_MODE. Use 'required' or 'degraded_threadpool'."
@@ -1790,6 +1801,8 @@ def create_app() -> FastAPI:
         _workflow_state_path(run_id).write_text(
             json.dumps(
                 {
+                    # App-owned workflow state is the user-facing semantic truth.
+                    # Queue job state is infrastructure and must remain secondary.
                     "run_id": run_id,
                     "job_id": job_id,
                     "status": "running",

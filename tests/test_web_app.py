@@ -68,6 +68,7 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["ok"] is True
+    assert health.json()["queue_mode"] == "degraded_threadpool"
 
     dashboard = client.get("/api/dashboard")
     assert dashboard.status_code == 200
