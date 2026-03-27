@@ -631,5 +631,89 @@ def serve_control_plane(
     uvicorn.run("novelwriter.web.app:app", host=host, port=port, reload=False)
 
 
+# ---------------------------------------------------------------------------
+# Platform reliability & governance sub-commands
+# ---------------------------------------------------------------------------
+
+platform_app = typer.Typer(help="Platform reliability & governance tooling.")
+app.add_typer(platform_app, name="platform")
+
+
+@platform_app.command("setup-validate")
+def platform_setup_validate(
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Run pre-flight environment validation checks."""
+    from workstreams.platform_reliability_governance.cli import cmd_setup_validate
+
+    raise typer.Exit(code=cmd_setup_validate(output_json=json_output))
+
+
+@platform_app.command("diagnose")
+def platform_diagnose(
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Run runtime diagnostics for all system components."""
+    from workstreams.platform_reliability_governance.cli import cmd_diagnose
+
+    raise typer.Exit(code=cmd_diagnose(output_json=json_output))
+
+
+@platform_app.command("check-governance")
+def platform_check_governance(
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Run governance policy compliance checks."""
+    from workstreams.platform_reliability_governance.cli import cmd_check_governance
+
+    raise typer.Exit(code=cmd_check_governance(output_json=json_output))
+
+
+@platform_app.command("check-integrity")
+def platform_check_integrity(
+    directory: str = typer.Option("", "--dir", help="Directory to scan."),
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Verify artifact integrity with corruption detection."""
+    from workstreams.platform_reliability_governance.cli import cmd_check_integrity
+
+    d = Path(directory) if directory else None
+    raise typer.Exit(code=cmd_check_integrity(directory=d, output_json=json_output))
+
+
+@platform_app.command("validate-manifest")
+def platform_validate_manifest(
+    path: str = typer.Option("", "--path", help="Manifest file path."),
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Validate MASTER_MANIFEST.json or a specified manifest."""
+    from workstreams.platform_reliability_governance.cli import cmd_validate_manifest
+
+    p = Path(path) if path else None
+    raise typer.Exit(code=cmd_validate_manifest(manifest_path=p, output_json=json_output))
+
+
+@platform_app.command("audit-log")
+def platform_audit_log(
+    event_type: str = typer.Option("", "--type", help="Filter by event type."),
+    artifact_id: str = typer.Option("", "--artifact", help="Filter by artifact ID."),
+    run_id: str = typer.Option("", "--run", help="Filter by run ID."),
+    limit: int = typer.Option(50, "--limit", help="Max events to return."),
+    json_output: bool = typer.Option(False, "--json", help="Output as JSON."),
+) -> None:
+    """Query the structured audit trail."""
+    from workstreams.platform_reliability_governance.cli import cmd_audit_log
+
+    raise typer.Exit(
+        code=cmd_audit_log(
+            event_type=event_type or None,
+            artifact_id=artifact_id or None,
+            run_id=run_id or None,
+            limit=limit,
+            output_json=json_output,
+        )
+    )
+
+
 if __name__ == "__main__":
     sys.exit(app())

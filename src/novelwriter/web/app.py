@@ -548,6 +548,16 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    # Mount platform reliability & governance API endpoints
+    try:
+        from workstreams.platform_reliability_governance.api_router import (
+            router as platform_router,
+        )
+
+        app.include_router(platform_router)
+    except ImportError:
+        pass  # Governance workstream not installed — non-fatal
+
     frontend_dist = REPO_ROOT / "frontend" / "dist"
 
     app.mount("/assets", StaticFiles(directory=WEB_STATIC_DIR), name="assets")
