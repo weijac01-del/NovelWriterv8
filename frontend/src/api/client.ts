@@ -19,6 +19,9 @@ import type {
   ProviderConfig,
   BenchmarkRun,
   ExportFile,
+  PlanningBoardState,
+  PlanningBoardIndexEntry,
+  WorkflowState,
 } from '../types/api';
 
 class ApiError extends Error {
@@ -80,6 +83,33 @@ export const createGoldenPathRun = (body: {
 
 export const getGoldenPathRun = (runId: string) =>
   request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}`);
+
+export const getPlanningBoard = (runId: string) =>
+  request<PlanningBoardState>(`/api/golden-path/runs/${encodeURIComponent(runId)}/planning-board`);
+
+export const reorderPlanningBoard = (
+  runId: string,
+  chapterIds: string[],
+  selectedChapterId: string | null,
+  boardId?: string,
+) =>
+  request<PlanningBoardState>(
+    `/api/golden-path/runs/${encodeURIComponent(runId)}/planning-board/reorder`,
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        chapter_ids: chapterIds,
+        selected_chapter_id: selectedChapterId,
+        board_id: boardId,
+      }),
+    },
+  );
+
+export const getWorkflowState = (runId: string) =>
+  request<WorkflowState>(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-state`);
+
+export const getPlanningBoards = () =>
+  request<{ planning_boards: PlanningBoardIndexEntry[] }>('/api/planning-boards');
 
 export const greenlightGoldenPathConcept = (runId: string, conceptId: string) =>
   request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}/greenlight`, {

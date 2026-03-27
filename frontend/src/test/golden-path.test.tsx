@@ -11,15 +11,17 @@ vi.mock('../api/client', () => ({
   greenlightGoldenPathConcept: vi.fn(),
   lockAndContinueGoldenPath: vi.fn(),
   getExportCenter: vi.fn(),
+  getWorkflowState: vi.fn(),
 }));
 
-import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter } from '../api/client';
+import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter, getWorkflowState } from '../api/client';
 
 const mockCreateRun = vi.mocked(createGoldenPathRun);
 const mockGetGoldenPathRun = vi.mocked(getGoldenPathRun);
 const mockGreenlight = vi.mocked(greenlightGoldenPathConcept);
 const mockLockAndContinue = vi.mocked(lockAndContinueGoldenPath);
 const mockGetExportCenter = vi.mocked(getExportCenter);
+const mockGetWorkflowState = vi.mocked(getWorkflowState);
 
 function renderGoldenPath() {
   return renderWithProviders(<GoldenPathPage />, ['/new-run']);
@@ -143,6 +145,16 @@ describe('Golden Path — Launch Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockGetExportCenter.mockResolvedValue({ exports: [] });
+    mockGetWorkflowState.mockResolvedValue({
+      run_id: 'test-run-002',
+      status: 'running',
+      semantic_stages: [],
+      stage_completion: { completed: 0, total: 0 },
+      artifact_links: [],
+      warnings: [],
+      next_required_action: 'Wait',
+      updated_at: '2026-01-01',
+    } as never);
     mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
   });

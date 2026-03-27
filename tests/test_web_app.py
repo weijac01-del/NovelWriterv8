@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,7 +18,24 @@ MAX_GOLDEN_PATH_POLL_ITERATIONS = 40
 GOLDEN_PATH_POLL_INTERVAL_SECONDS = 0.05
 
 
+class _ImmediateJob:
+    def __init__(self, job_id: str):
+        self.id = job_id
+
+
+class _ImmediateQueue:
+    def enqueue(self, func, **kwargs):
+        exec_kwargs = {
+            key: value
+            for key, value in kwargs.items()
+            if key not in {"result_ttl", "job_timeout", "ttl", "depends_on"}
+        }
+        func(**exec_kwargs)
+        return _ImmediateJob("job-immediate")
+
+
 def _build_client(tmp_path: Path) -> TestClient:
+    os.environ["NOVELWRITER_QUEUE_MODE"] = "degraded_threadpool"
     web_app_module.CHECKPOINT_DIR = tmp_path / "checkpoints"
     web_app_module.EDITORIAL_DIR = tmp_path / "editorial"
     web_app_module.BENCHMARK_DIR = tmp_path / "benchmarks"
@@ -115,8 +133,9 @@ def test_context_inspector_and_examples(tmp_path: Path):
     assert bad.status_code == 400
 
 
-def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
+def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monkeypatch):
     client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
     created = client.post(
         "/api/golden-path/runs",
         json={
@@ -155,18 +174,97 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path):
     assert initial["status"] == "running"
     assert initial["planning_summary"] is None
 
-    final = initial
-    for _ in range(MAX_GOLDEN_PATH_POLL_ITERATIONS):
-        time.sleep(GOLDEN_PATH_POLL_INTERVAL_SECONDS)
-        polled = client.get(f"/api/golden-path/runs/{run_id}")
-        assert polled.status_code == 200
-        final = polled.json()
-        if final["status"] in {"completed", "failed"}:
-            break
+    final = client.get(f"/api/golden-path/runs/{run_id}").json()
     assert final["status"] == "completed"
     assert final["spec_locked"] is True
     assert final["planning_summary"] is not None
     assert final["planning_summary"]["chapter_count"] == 6
+
+
+def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A failing theater troupe discovers its scripts predict disasters before they happen.",
+            "title": "Curtain Signals",
+            "genre": "Drama",
+            "chapter_count": 4,
+            "target_word_count": 24000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+
+    board = client.get(f"/api/golden-path/runs/{run_id}/planning-board")
+    assert board.status_code == 200
+    original = board.json()["chapter_order"]
+    reordered = list(reversed(original))
+    updated = client.post(
+        f"/api/golden-path/runs/{run_id}/planning-board/reorder",
+        json={"chapter_ids": reordered, "selected_chapter_id": reordered[0]},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["chapter_order"] == reordered
+    artifact_id = updated.json()["artifact_id"]
+
+    reloaded = client.get(f"/api/golden-path/runs/{run_id}/planning-board")
+    assert reloaded.status_code == 200
+    assert reloaded.json()["chapter_order"] == reordered
+    artifact = client.get(f"/api/artifacts/{artifact_id}")
+    assert artifact.status_code == 200
+    assert artifact.json()["artifact"]["metadata"]["type"] == "planning_board"
+    assert artifact.json()["artifact"]["chapter_order"] == reordered
+
+    board_index = client.get("/api/planning-boards")
+    assert board_index.status_code == 200
+    assert any(entry["artifact_id"] == artifact_id for entry in board_index.json()["planning_boards"])
+
+    variant = client.post(
+        "/api/planning-boards",
+        json={
+            "run_id": run_id,
+            "variant_key": "alt-structure",
+            "branch_label": "Alt Structure",
+        },
+    )
+    assert variant.status_code == 200
+    variant_id = variant.json()["artifact_id"]
+    assert variant_id != artifact_id
+
+    board_index = client.get("/api/planning-boards").json()["planning_boards"]
+    assert any(entry["artifact_id"] == variant_id and entry["variant_key"] == "alt-structure" for entry in board_index)
+
+
+def test_workflow_state_and_sse_events(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A retired smuggler must decode weather patterns hiding a map to a vanished city.",
+            "title": "Storm Cipher",
+            "genre": "Adventure",
+            "chapter_count": 3,
+            "target_word_count": 20000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+
+    state = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert state.status_code == 200
+    assert state.json()["semantic_stages"]
+    assert state.json()["status"] in {"completed", "running"}
+
+    events = client.get(f"/api/golden-path/runs/{run_id}/workflow-events")
+    assert events.status_code == 200
+    assert "workflow_completed" in events.text
 
 
 def test_search_and_export_center(tmp_path: Path):

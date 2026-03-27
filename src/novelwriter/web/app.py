@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import secrets
 import threading
 import time
@@ -24,6 +25,14 @@ from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorReg
 from novelwriter.models import NovelSpec
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
+from novelwriter.web.workflow_jobs import execute_locked_spec_job
+
+try:
+    from redis import Redis
+    from rq import Queue
+except Exception:  # pragma: no cover - optional dependency guard
+    Redis = None
+    Queue = None
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CHECKPOINT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints"
@@ -84,6 +93,22 @@ class GoldenPathSessionState(BaseModel):
     prepared: dict
     spec_review: dict | None = None
     result: dict | None = None
+
+
+class PlanningBoardReorderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_ids: list[str]
+    selected_chapter_id: str | None = None
+    board_id: str | None = None
+
+
+class PlanningBoardCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: str
+    variant_key: str = Field(default="default", min_length=1, max_length=64)
+    branch_label: str | None = None
 
 
 class EvalRequest(BaseModel):
@@ -159,6 +184,19 @@ def _golden_path_session_path(run_id: str) -> Path:
     return CHECKPOINT_DIR / f"golden-path-session-{run_id}.json"
 
 
+def _workflow_state_path(run_id: str) -> Path:
+    return CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+
+
+def _workflow_event_path(run_id: str) -> Path:
+    return CHECKPOINT_DIR / f"workflow-events-{run_id}.jsonl"
+
+
+def _planning_state_path(run_id: str) -> Path:
+    # Legacy path retained for migration from older run-scoped planning state.
+    return CHECKPOINT_DIR / f"planning-state-{run_id}.json"
+
+
 def _save_golden_path_session(session: GoldenPathSessionState) -> None:
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     _golden_path_session_path(session.run_id).write_text(
@@ -199,6 +237,267 @@ def _golden_path_planning_summary(result: dict) -> dict | None:
             for outline in chapter_outlines
         ],
     }
+
+
+def _extract_planning_chapters(session: GoldenPathSessionState) -> list[dict]:
+    result = session.result or {}
+    planning = result.get("planning") or {}
+    chapters = planning.get("chapter_outlines", [])
+    return [
+        {
+            "chapter_id": chapter.get("chapter_id"),
+            "chapter_number": chapter.get("chapter_number"),
+            "title": chapter.get("title"),
+            "summary": chapter.get("summary"),
+            "pov_character": chapter.get("pov_character"),
+            "word_count_target": chapter.get("word_count_target"),
+            "key_events": chapter.get("key_events", []),
+            "emotional_arc": chapter.get("emotional_arc"),
+        }
+        for chapter in chapters
+    ]
+
+
+def _planning_board_ids() -> list[str]:
+    ids = []
+    for artifact_id in _all_artifact_ids():
+        if not artifact_id.startswith("PLAN-"):
+            continue
+        try:
+            artifact = _seed_artifact_if_missing(artifact_id)
+        except HTTPException:
+            continue
+        if artifact.get("metadata", {}).get("type") == "planning_board":
+            ids.append(artifact_id)
+    return sorted(ids)
+
+
+def _find_planning_board(
+    *,
+    run_id: str | None = None,
+    spec_id: str | None = None,
+    variant_key: str | None = None,
+    board_id: str | None = None,
+) -> dict | None:
+    if board_id:
+        artifact = _seed_artifact_if_missing(board_id)
+        if artifact.get("metadata", {}).get("type") != "planning_board":
+            return None
+        return artifact
+    for candidate_id in _planning_board_ids():
+        artifact = _seed_artifact_if_missing(candidate_id)
+        if run_id and artifact.get("run_id") != run_id:
+            continue
+        if spec_id and artifact.get("parent_spec_id") != spec_id and artifact.get("spec_id") != spec_id:
+            continue
+        if variant_key and artifact.get("variant_key") != variant_key:
+            continue
+        return artifact
+    return None
+
+
+def _planning_board_artifact_payload(
+    *,
+    artifact_id: str,
+    run_id: str,
+    spec_id: str,
+    chapters: list[dict],
+    chapter_order: list[str],
+    selected_chapter_id: str | None,
+    variant_key: str,
+    branch_label: str,
+) -> dict:
+    stamp = datetime.now(tz=UTC).isoformat()
+    return {
+        "metadata": {
+            "id": artifact_id,
+            "type": "planning_board",
+            "status": "active",
+            "version": "v1.0",
+            "created": stamp,
+            "updated": stamp,
+            "depends_on": [spec_id],
+            "tags": ["planning", "binder", "outliner", "corkboard"],
+            "summary": f"Planning board variant '{variant_key}' for {spec_id}.",
+            "provenance": {"source": "generated", "rights": "owned"},
+        },
+        "run_id": run_id,
+        "parent_spec_id": spec_id,
+        "variant_key": variant_key,
+        "branch_label": branch_label,
+        "chapter_order": chapter_order,
+        "selected_chapter_id": selected_chapter_id,
+        "chapters": chapters,
+        "revision_id": artifact_id,
+        "parent_revision": None,
+        "revision_history": [artifact_id],
+        "updated_by": "planning-workstation",
+        "updated_at": stamp,
+        "lock_status": "unlocked",
+    }
+
+
+def _create_planning_board_for_run(
+    *,
+    run_id: str,
+    spec_id: str,
+    chapters: list[dict],
+    variant_key: str = "default",
+    branch_label: str = "Default",
+) -> dict:
+    artifact_id = _new_id("PLAN")
+    order = [chapter["chapter_id"] for chapter in chapters]
+    payload = _planning_board_artifact_payload(
+        artifact_id=artifact_id,
+        run_id=run_id,
+        spec_id=spec_id,
+        chapters=chapters,
+        chapter_order=order,
+        selected_chapter_id=(order[0] if order else None),
+        variant_key=variant_key,
+        branch_label=branch_label,
+    )
+    _write_json(_artifact_path(artifact_id), payload)
+    return payload
+
+
+def _load_planning_board(run_id: str, board_id: str | None = None) -> dict:
+    session = _load_golden_path_session(run_id)
+    chapters = _extract_planning_chapters(session)
+    if not chapters:
+        raise HTTPException(
+            status_code=409,
+            detail="Planning artifacts are not available yet. Complete planning stage first.",
+        )
+    result = session.result or {}
+    planning = result.get("planning") or {}
+    spec_id = planning.get("spec_id")
+    if not spec_id:
+        raise HTTPException(status_code=409, detail="Planning spec id is unavailable.")
+
+    artifact = _find_planning_board(
+        run_id=run_id,
+        spec_id=spec_id,
+        variant_key="default",
+        board_id=board_id,
+    )
+    chapter_by_id = {chapter["chapter_id"]: chapter for chapter in chapters}
+    default_order = [chapter["chapter_id"] for chapter in chapters]
+    selected_id = default_order[0] if default_order else None
+    if artifact:
+        persisted_order = artifact.get("chapter_order", [])
+        if set(persisted_order) == set(default_order):
+            default_order = persisted_order
+        if artifact.get("selected_chapter_id") in chapter_by_id:
+            selected_id = artifact.get("selected_chapter_id")
+    else:
+        # migrate legacy run-scoped planning state if present
+        legacy_path = _planning_state_path(run_id)
+        if legacy_path.exists():
+            legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
+            persisted_order = legacy.get("chapter_order", [])
+            if set(persisted_order) == set(default_order):
+                default_order = persisted_order
+            if legacy.get("selected_chapter_id") in chapter_by_id:
+                selected_id = legacy.get("selected_chapter_id")
+        artifact = _create_planning_board_for_run(
+            run_id=run_id,
+            spec_id=spec_id,
+            chapters=chapters,
+            variant_key="default",
+            branch_label="Default",
+        )
+        artifact["chapter_order"] = default_order
+        artifact["selected_chapter_id"] = selected_id
+        _write_json(_artifact_path(artifact["metadata"]["id"]), artifact)
+    ordered = [chapter_by_id[ch_id] for ch_id in default_order if ch_id in chapter_by_id]
+    return {
+        "run_id": run_id,
+        "spec_id": spec_id,
+        "artifact_id": artifact["metadata"]["id"],
+        "variant_key": artifact.get("variant_key", "default"),
+        "branch_label": artifact.get("branch_label", "Default"),
+        "selected_chapter_id": selected_id,
+        "chapter_order": [chapter["chapter_id"] for chapter in ordered],
+        "chapters": ordered,
+    }
+
+
+def _persist_planning_board(
+    run_id: str,
+    order: list[str],
+    selected_id: str | None,
+    board_id: str | None = None,
+) -> None:
+    board = _load_planning_board(run_id, board_id=board_id)
+    artifact_id = board["artifact_id"]
+    artifact = _seed_artifact_if_missing(artifact_id)
+    artifact["chapter_order"] = order
+    artifact["selected_chapter_id"] = selected_id
+    artifact["chapters"] = board["chapters"]
+    artifact["run_id"] = run_id
+    artifact["parent_spec_id"] = board["spec_id"]
+    artifact["updated_by"] = "planning-workstation"
+    artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+    artifact.setdefault("metadata", {})["updated"] = artifact["updated_at"]
+    _write_json(_artifact_path(artifact_id), artifact)
+
+
+def _workflow_state_payload(run_id: str) -> dict:
+    path = _workflow_state_path(run_id)
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    session = _load_golden_path_session(run_id)
+    return {
+        "run_id": run_id,
+        "status": session.status,
+        "semantic_stages": [],
+        "stage_completion": {"completed": 0, "total": 0},
+        "artifact_links": [],
+        "warnings": [],
+        "next_required_action": (
+            "Select a concept, review the generated spec, and lock it to continue."
+            if session.status != "completed"
+            else "Review final export artifacts."
+        ),
+        "updated_at": session.updated_at,
+    }
+
+
+def _rq_queue() -> Queue:
+    if Redis is None or Queue is None:
+        raise HTTPException(
+            status_code=503,
+            detail="RQ and redis dependencies are not installed in this environment.",
+        )
+    redis_url = os.environ.get("NOVELWRITER_REDIS_URL", "redis://localhost:6379/0")
+    queue_name = os.environ.get("NOVELWRITER_QUEUE_NAME", "novelwriter")
+    connection = Redis.from_url(redis_url)
+    return Queue(queue_name, connection=connection)
+
+
+def _queue_mode() -> str:
+    mode = os.environ.get("NOVELWRITER_QUEUE_MODE", "required").strip().lower()
+    if mode not in {"required", "degraded_threadpool"}:
+        raise RuntimeError(
+            "Invalid NOVELWRITER_QUEUE_MODE. Use 'required' or 'degraded_threadpool'."
+        )
+    return mode
+
+
+def _validate_queue_startup() -> None:
+    mode = _queue_mode()
+    if mode == "degraded_threadpool":
+        return
+    try:
+        queue = _rq_queue()
+        queue.connection.ping()
+    except Exception as exc:
+        raise RuntimeError(
+            "Queue startup validation failed in required mode. "
+            "Set NOVELWRITER_REDIS_URL to a reachable Redis/Valkey instance or "
+            "set NOVELWRITER_QUEUE_MODE=degraded_threadpool for explicit fallback."
+        ) from exc
 
 
 def _export_roots() -> tuple[Path, ...]:
@@ -598,6 +897,7 @@ def _structured_validation_errors(payload: dict) -> list[dict]:
 def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
+        _validate_queue_startup()
         try:
             yield
         finally:
@@ -639,9 +939,11 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health")
     def health() -> dict:
+        mode = _queue_mode()
         return {
             "ok": True,
             "timestamp": datetime.now(tz=UTC).isoformat(),
+            "queue_mode": mode,
         }
 
     @app.get("/api/examples/novel-spec")
@@ -798,6 +1100,27 @@ def create_app() -> FastAPI:
             )
 
         return {"runs": enriched}
+
+    @app.get("/api/planning-boards")
+    def planning_boards() -> dict:
+        boards: list[dict] = []
+        for artifact_id in _planning_board_ids():
+            artifact = _seed_artifact_if_missing(artifact_id)
+            metadata = artifact.get("metadata", {})
+            boards.append(
+                {
+                    "artifact_id": artifact_id,
+                    "run_id": artifact.get("run_id"),
+                    "spec_id": artifact.get("parent_spec_id"),
+                    "variant_key": artifact.get("variant_key", "default"),
+                    "branch_label": artifact.get("branch_label", "Default"),
+                    "chapter_count": len(artifact.get("chapters", [])),
+                    "updated_at": artifact.get("updated_at"),
+                    "summary": metadata.get("summary"),
+                }
+            )
+        boards.sort(key=lambda item: item.get("updated_at") or "", reverse=True)
+        return {"planning_boards": boards}
 
     @app.post("/api/runs")
     def create_run(request: RunRequest) -> dict:
@@ -1271,6 +1594,98 @@ def create_app() -> FastAPI:
         session = _load_golden_path_session(run_id)
         return _golden_path_detail_payload(session)
 
+    @app.get("/api/golden-path/runs/{run_id}/planning-board")
+    def golden_path_planning_board(run_id: str, board_id: str | None = None) -> dict:
+        return _load_planning_board(run_id, board_id=board_id)
+
+    @app.post("/api/planning-boards")
+    def create_planning_board(request: PlanningBoardCreateRequest) -> dict:
+        session = _load_golden_path_session(request.run_id)
+        chapters = _extract_planning_chapters(session)
+        if not chapters:
+            raise HTTPException(status_code=409, detail="Planning artifacts are not available yet.")
+        result = session.result or {}
+        planning = result.get("planning") or {}
+        spec_id = planning.get("spec_id")
+        if not spec_id:
+            raise HTTPException(status_code=409, detail="Planning spec id is unavailable.")
+
+        existing = _find_planning_board(
+            run_id=request.run_id,
+            spec_id=spec_id,
+            variant_key=request.variant_key,
+        )
+        if existing:
+            return {
+                "run_id": request.run_id,
+                "spec_id": spec_id,
+                "artifact_id": existing.get("metadata", {}).get("id"),
+                "variant_key": existing.get("variant_key", request.variant_key),
+                "branch_label": existing.get("branch_label", request.branch_label or request.variant_key),
+            }
+        created = _create_planning_board_for_run(
+            run_id=request.run_id,
+            spec_id=spec_id,
+            chapters=chapters,
+            variant_key=request.variant_key,
+            branch_label=request.branch_label or request.variant_key,
+        )
+        return {
+            "run_id": request.run_id,
+            "spec_id": spec_id,
+            "artifact_id": created["metadata"]["id"],
+            "variant_key": created.get("variant_key"),
+            "branch_label": created.get("branch_label"),
+        }
+
+    @app.post("/api/golden-path/runs/{run_id}/planning-board/reorder")
+    def reorder_golden_path_planning_board(run_id: str, request: PlanningBoardReorderRequest) -> dict:
+        board = _load_planning_board(run_id, board_id=request.board_id)
+        expected_ids = board["chapter_order"]
+        received_ids = request.chapter_ids
+        if len(received_ids) != len(set(received_ids)):
+            raise HTTPException(status_code=422, detail="Duplicate chapter ids are not allowed.")
+        if set(expected_ids) != set(received_ids):
+            raise HTTPException(
+                status_code=422,
+                detail="Reorder request must include exactly the canonical chapter set.",
+            )
+        selected_id = request.selected_chapter_id if request.selected_chapter_id in set(received_ids) else received_ids[0]
+        _persist_planning_board(run_id, received_ids, selected_id, board_id=request.board_id)
+        return _load_planning_board(run_id, board_id=request.board_id)
+
+    @app.get("/api/golden-path/runs/{run_id}/workflow-state")
+    def workflow_state(run_id: str) -> dict:
+        return _workflow_state_payload(run_id)
+
+    @app.get("/api/golden-path/runs/{run_id}/workflow-events")
+    def workflow_events(run_id: str) -> StreamingResponse:
+        def event_gen():
+            event_path = _workflow_event_path(run_id)
+            index = 0
+            stream_started = time.monotonic()
+            keepalive_at = time.monotonic()
+            initial_state = _workflow_state_payload(run_id)
+            yield f"event: workflow_state\ndata: {json.dumps(initial_state)}\n\n"
+            while True:
+                if event_path.exists():
+                    lines = event_path.read_text(encoding="utf-8").splitlines()
+                    while index < len(lines):
+                        yield f"event: workflow_event\ndata: {lines[index]}\n\n"
+                        index += 1
+                if time.monotonic() - stream_started > 120:
+                    break
+                state = _workflow_state_payload(run_id)
+                if state.get("status") in {"completed", "failed"}:
+                    yield f"event: workflow_state\ndata: {json.dumps(state)}\n\n"
+                    break
+                if time.monotonic() - keepalive_at > 15:
+                    yield "event: keepalive\ndata: {}\n\n"
+                    keepalive_at = time.monotonic()
+                time.sleep(0.4)
+
+        return StreamingResponse(event_gen(), media_type="text/event-stream")
+
     @app.post("/api/golden-path/runs/{run_id}/greenlight")
     def greenlight_golden_path_concept(run_id: str, request: GoldenPathGreenlightRequest) -> dict:
         from novelwriter.golden_path import GoldenPathRunner, PreparedConceptRun
@@ -1293,7 +1708,7 @@ def create_app() -> FastAPI:
 
     @app.post("/api/golden-path/runs/{run_id}/lock-and-continue")
     def lock_and_continue_golden_path(run_id: str) -> dict:
-        from novelwriter.golden_path import GoldenPathRunner, PreparedSpecRun
+        from novelwriter.golden_path import PreparedSpecRun
 
         session = _load_golden_path_session(run_id)
         if session.status == "running":
@@ -1312,7 +1727,6 @@ def create_app() -> FastAPI:
                 detail=f"Cannot lock: spec validation failed — {'; '.join(spec_run.spec_issues)}",
             )
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
-        runner = GoldenPathRunner(output_dir=output_dir)
         # Force enable_revision for MVP compliance (at least one revision pass)
         patched_input = spec_run.input.model_copy(update={"enable_revision": True})
         spec_run = spec_run.model_copy(update={"input": patched_input})
@@ -1324,34 +1738,85 @@ def create_app() -> FastAPI:
             }
         )
         _save_golden_path_session(session)
-
-        def _persist_progress(progress_result) -> None:
-            current_session = _load_golden_path_session(run_id)
-            updated_session = current_session.model_copy(
-                update={
+        queue_mode = _queue_mode()
+        job_id = f"job-{run_id.lower()}"
+        queue_error: str | None = None
+        if queue_mode == "required":
+            try:
+                queue = _rq_queue()
+                job = queue.enqueue(
+                    execute_locked_spec_job,
+                    run_id=run_id,
+                    checkpoint_dir=str(CHECKPOINT_DIR),
+                    output_dir=str(output_dir),
+                    spec_run_payload=spec_run.model_dump(mode="json"),
+                    job_id=job_id,
+                    result_ttl=86400,
+                    job_timeout=1800,
+                )
+                job_id = job.id
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=503,
+                    detail=(
+                        "Queue mode is 'required' but Redis/Valkey queue infrastructure is unavailable. "
+                        "Set NOVELWRITER_REDIS_URL correctly or switch to NOVELWRITER_QUEUE_MODE=degraded_threadpool."
+                    ),
+                ) from exc
+        else:
+            try:
+                queue = _rq_queue()
+                job = queue.enqueue(
+                    execute_locked_spec_job,
+                    run_id=run_id,
+                    checkpoint_dir=str(CHECKPOINT_DIR),
+                    output_dir=str(output_dir),
+                    spec_run_payload=spec_run.model_dump(mode="json"),
+                    job_id=job_id,
+                    result_ttl=86400,
+                    job_timeout=1800,
+                )
+                job_id = job.id
+            except Exception as exc:  # explicit degraded mode
+                queue_error = str(exc)
+                RUN_EXECUTOR.submit(
+                    execute_locked_spec_job,
+                    run_id=run_id,
+                    checkpoint_dir=str(CHECKPOINT_DIR),
+                    output_dir=str(output_dir),
+                    spec_run_payload=spec_run.model_dump(mode="json"),
+                    job_id=f"threadpool-{run_id.lower()}",
+                )
+        _workflow_state_path(run_id).write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "job_id": job_id,
                     "status": "running",
+                    "execution_mode": queue_mode,
+                    "queue_error": queue_error,
+                    "semantic_stages": [
+                        {
+                            "id": "concepting",
+                            "label": "Concepting",
+                            "status": "completed",
+                            "summary": "Concepting and spec review complete.",
+                        },
+                        {"id": "planning", "label": "Planning", "status": "running", "summary": ""},
+                        {"id": "drafting", "label": "Drafting", "status": "pending", "summary": ""},
+                        {"id": "revision", "label": "Revision", "status": "pending", "summary": ""},
+                        {"id": "export", "label": "Export", "status": "pending", "summary": ""},
+                    ],
+                    "stage_completion": {"completed": 1, "total": 5},
+                    "artifact_links": [{"label": "Locked Spec", "artifact_id": spec_run.spec.metadata.id}],
+                    "warnings": [],
+                    "next_required_action": "Wait for planning and drafting stages to complete.",
                     "updated_at": datetime.now(tz=UTC).isoformat(),
-                    "result": progress_result.model_dump(mode="json"),
-                }
-            )
-            _save_golden_path_session(updated_session)
-
-        def _execute() -> None:
-            result = runner.complete_from_locked_spec(
-                spec_run,
-                progress_callback=_persist_progress,
-            )
-            current_session = _load_golden_path_session(run_id)
-            updated_session = current_session.model_copy(
-                update={
-                    "status": "completed" if result.success else "failed",
-                    "updated_at": datetime.now(tz=UTC).isoformat(),
-                    "result": result.model_dump(mode="json"),
-                }
-            )
-            _save_golden_path_session(updated_session)
-
-        RUN_EXECUTOR.submit(_execute)
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
         return _golden_path_detail_payload(session)
 
     @app.post("/api/eval")

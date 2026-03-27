@@ -1,4 +1,8 @@
-import type { GoldenPathPlanningSummary, RunDetail } from '../../types/api';
+import { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { getWorkflowState } from '../../api/client';
+import type { GoldenPathPlanningSummary, RunDetail, WorkflowState } from '../../types/api';
 
 interface ProgressStepProps {
   runId: string;
@@ -109,6 +113,50 @@ function stageIcon(status: StageStatus) {
 }
 
 export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: ProgressStepProps) {
+  const workflowQuery = useQuery({
+    queryKey: ['workflow-state', runId],
+    queryFn: () => getWorkflowState(runId),
+    refetchInterval: 1000,
+  });
+  const workflowState = workflowQuery.data as WorkflowState | undefined;
+  const [streamedWorkflowState, setStreamedWorkflowState] = useState<WorkflowState | null>(null);
+
+  useEffect(() => {
+    setStreamedWorkflowState(null);
+    const stream = new EventSource(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-events`);
+    const onState = (event: MessageEvent) => {
+      try {
+        const payload = JSON.parse(event.data) as WorkflowState;
+        setStreamedWorkflowState(payload);
+      } catch {
+        // ignore malformed SSE payloads and continue polling fallback
+      }
+    };
+    const onEvent = (event: MessageEvent) => {
+      try {
+        const wrapper = JSON.parse(event.data) as { payload?: WorkflowState };
+        if (wrapper.payload) {
+          setStreamedWorkflowState(wrapper.payload);
+        }
+      } catch {
+        // ignore malformed SSE payloads and continue polling fallback
+      }
+    };
+    stream.addEventListener('workflow_state', onState);
+    stream.addEventListener('workflow_event', onEvent);
+    stream.onerror = () => {
+      stream.close();
+    };
+    return () => {
+      stream.removeEventListener('workflow_state', onState);
+      stream.removeEventListener('workflow_event', onEvent);
+      stream.close();
+    };
+  }, [runId]);
+  const effectiveWorkflowState = useMemo(
+    () => streamedWorkflowState ?? workflowState,
+    [streamedWorkflowState, workflowState],
+  );
   const stageStatuses = resolveStageStatuses(runDetail);
   const overallStatus = (runDetail?.checkpoint['status'] as string) ?? 'unknown';
   const isRunning = overallStatus === 'running' || overallStatus === 'pending';
@@ -116,8 +164,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
   const isFailed = overallStatus === 'failed';
   const planningSummary = (runDetail?.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
 
-  const completedCount = stageStatuses.filter((s) => s.status === 'completed').length;
-  const progressPercent = Math.round((completedCount / PIPELINE_STAGES.length) * 100);
+  const completedCount = effectiveWorkflowState?.stage_completion.completed ?? stageStatuses.filter((s) => s.status === 'completed').length;
+  const totalCount = effectiveWorkflowState?.stage_completion.total ?? PIPELINE_STAGES.length;
+  const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   if (isError && !runDetail) {
     return (
@@ -151,18 +200,19 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
         <p className="gp-progress-run-id">Run ID: <code>{runId}</code></p>
       </div>
 
-      {/* Progress bar */}
-      <div className="gp-progress-bar-container">
-        <div className="gp-progress-bar">
-          <div
-            className={`gp-progress-bar-fill ${isFailed ? 'gp-progress-bar-fill--error' : ''}`}
-            style={{ width: `${progressPercent}%` }}
-          />
+      {totalCount > 0 && (
+        <div className="gp-progress-bar-container">
+          <div className="gp-progress-bar">
+            <div
+              className={`gp-progress-bar-fill ${isFailed ? 'gp-progress-bar-fill--error' : ''}`}
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+          <span className="gp-progress-bar-label">
+            {completedCount} of {totalCount} semantic stages complete
+          </span>
         </div>
-        <span className="gp-progress-bar-label">
-          {completedCount} of {PIPELINE_STAGES.length} stages complete
-        </span>
-      </div>
+      )}
 
       {/* Stage list */}
       <div className="gp-stages">
@@ -208,9 +258,26 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
                 </li>
               ))}
             </ul>
+            <div className="mt-4">
+              <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(runId)}/planning`}>
+                Open Binder / Outliner / Corkboard
+              </Link>
+            </div>
           </div>
         </div>
       )}
+
+      {effectiveWorkflowState?.warnings?.length ? (
+        <div className="card mt-4">
+          <div className="card-header"><h3 className="card-title">Warnings</h3></div>
+          <div className="card-body">
+            <ul className="gp-result-artifact-list">
+              {effectiveWorkflowState.warnings.map((warning) => <li key={warning}>{warning}</li>)}
+            </ul>
+            <p className="text-sm text-muted">Next action: {effectiveWorkflowState.next_required_action}</p>
+          </div>
+        </div>
+      ) : null}
 
       {isRunning && isLoading && (
         <p className="gp-progress-polling text-sm text-muted">Refreshing live stage status…</p>
