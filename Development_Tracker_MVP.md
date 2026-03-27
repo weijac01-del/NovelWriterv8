@@ -156,6 +156,8 @@ It is the minimum implementation that proves the architecture works end to end w
 - Artifact browser/editor/history/lineage/diff surfaces
 - Analytics surfaces
 - Broad backend and frontend test coverage
+- Platform reliability and governance tooling (setup validation, runtime diagnostics, manifest validation, governance enforcement with 7 rules, artifact integrity, audit logging, 200 tests)
+- Governance API endpoints (/api/platform/*) and CLI sub-commands (novelwriter platform *)
 
 ### What remains partial
 - spec review/edit inside the Golden Path wizard before drafting,

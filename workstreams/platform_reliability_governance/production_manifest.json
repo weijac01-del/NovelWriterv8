@@ -1,0 +1,145 @@
+{
+  "id": "WORKSTREAM-PLATFORM-RELIABILITY",
+  "type": "workstream_manifest",
+  "status": "active",
+  "version": "v1.0",
+  "created": "2026-03-26",
+  "updated": "2026-03-27",
+  "summary": "Platform reliability and governance tooling for NovelWriter's runtime, setup, validation, diagnostics, manifests, and governance support.",
+  "workstream": "platform_reliability_governance",
+  "canonical_pipeline_alignment": "research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export",
+  "modules": [
+    {
+      "id": "MOD-SETUP-VALIDATOR",
+      "path": "setup_validator.py",
+      "type": "module",
+      "purpose": "Pre-flight environment checks (Python, packages, directories, config)",
+      "test_file": "tests/test_setup_validator.py",
+      "test_count": 21
+    },
+    {
+      "id": "MOD-RUNTIME-DIAGNOSTICS",
+      "path": "runtime_diagnostics.py",
+      "type": "module",
+      "purpose": "Deep health checks for all system components",
+      "test_file": "tests/test_runtime_diagnostics.py",
+      "test_count": 19
+    },
+    {
+      "id": "MOD-MANIFEST-VALIDATOR",
+      "path": "manifest_validator.py",
+      "type": "module",
+      "purpose": "Artifact manifest validation, export integrity, dependency graph checks",
+      "test_file": "tests/test_manifest_validator.py",
+      "test_count": 23
+    },
+    {
+      "id": "MOD-GOVERNANCE-ENFORCER",
+      "path": "governance_enforcer.py",
+      "type": "module",
+      "purpose": "Automated policy enforcement (7 governance rules)",
+      "test_file": "tests/test_governance_enforcer.py",
+      "test_count": 31
+    },
+    {
+      "id": "MOD-ARTIFACT-INTEGRITY",
+      "path": "artifact_integrity.py",
+      "type": "module",
+      "purpose": "SHA-256 checksums, corruption detection, integrity manifests",
+      "test_file": "tests/test_artifact_integrity.py",
+      "test_count": 22
+    },
+    {
+      "id": "MOD-AUDIT-LOGGER",
+      "path": "audit_logger.py",
+      "type": "module",
+      "purpose": "Structured, append-only audit trail (22 event types)",
+      "test_file": "tests/test_audit_logger.py",
+      "test_count": 30
+    },
+    {
+      "id": "MOD-CLI",
+      "path": "cli.py",
+      "type": "module",
+      "purpose": "Command-line interface for all tooling operations",
+      "test_file": "tests/test_cli.py",
+      "test_count": 11
+    },
+    {
+      "id": "MOD-API-ROUTER",
+      "path": "api_router.py",
+      "type": "module",
+      "purpose": "FastAPI router with 12 endpoints for health, governance, manifest, integrity, and audit",
+      "test_file": "tests/test_api_router.py",
+      "test_count": 19
+    },
+    {
+      "id": "MOD-PIPELINE-HOOKS",
+      "path": "pipeline_hooks.py",
+      "type": "module",
+      "purpose": "Pre-operation governance enforcement hooks for lock, draft, export, artifact lifecycle",
+      "test_file": "tests/test_pipeline_hooks.py",
+      "test_count": 24
+    }
+  ],
+  "governance_rules": [
+    {"id": "GOV-001", "rule": "Lock discipline", "severity": "blocking", "description": "No drafting without locked spec"},
+    {"id": "GOV-002", "rule": "Rights enforcement", "severity": "blocking", "description": "Block do_not_use_for_generation from generation input"},
+    {"id": "GOV-003", "rule": "Provenance completeness", "severity": "blocking", "description": "All artifacts must have source + rights metadata"},
+    {"id": "GOV-004", "rule": "Status transitions", "severity": "blocking", "description": "Must follow valid lifecycle paths"},
+    {"id": "GOV-005", "rule": "Spec lock prerequisites", "severity": "blocking", "description": "Spec requires characters, chapters >= 3, word count >= 10K"},
+    {"id": "GOV-006", "rule": "Tag vocabulary", "severity": "advisory", "description": "Tags should use controlled prefixes"},
+    {"id": "GOV-007", "rule": "Export traceability", "severity": "warning", "description": "Export must contain audit artifacts"}
+  ],
+  "integration_points": {
+    "web_api": {
+      "router_prefix": "/api/platform",
+      "endpoint_count": 12,
+      "mount_location": "src/novelwriter/web/app.py"
+    },
+    "main_cli": {
+      "sub_command_group": "platform",
+      "command_count": 6,
+      "mount_location": "src/novelwriter/cli.py"
+    },
+    "pipeline_hooks": {
+      "hook_count": 8,
+      "hooks": [
+        "pre_lock_check",
+        "pre_draft_check",
+        "pre_export_check",
+        "on_artifact_created",
+        "on_status_transition",
+        "on_concept_greenlit",
+        "on_pipeline_stage",
+        "on_qa_evaluated"
+      ]
+    }
+  },
+  "test_coverage": {
+    "total_tests": 200,
+    "test_directory": "tests/",
+    "command": "python -m pytest workstreams/platform_reliability_governance/tests/ -v"
+  },
+  "documentation": {
+    "readme": "README.md",
+    "runbooks": [
+      "runbooks/recovery.md",
+      "runbooks/troubleshooting.md",
+      "runbooks/governance_audit.md"
+    ]
+  },
+  "canonical_references": [
+    "governance/policy_matrix.md",
+    "governance/rights_provenance.md",
+    "governance/ids_and_versioning.md",
+    "governance/tag_taxonomy.md",
+    "artifact_and_state_contracts.md",
+    "MVP_ACCEPTANCE_CRITERIA.md",
+    "MVP_GOLDEN_PATH.md"
+  ],
+  "provenance": {
+    "source": "generated",
+    "rights": "owned"
+  }
+}

@@ -179,7 +179,7 @@ Structured, append-only audit trail:
 
 ## Tests
 
-157 tests covering all modules:
+200 tests covering all modules:
 
 ```bash
 python -m pytest workstreams/platform_reliability_governance/tests/ -v
@@ -193,6 +193,8 @@ Test coverage by module:
 - `test_artifact_integrity.py` — 22 tests
 - `test_audit_logger.py` — 30 tests
 - `test_cli.py` — 11 tests
+- `test_api_router.py` — 19 tests
+- `test_pipeline_hooks.py` — 24 tests
 
 ---
 
