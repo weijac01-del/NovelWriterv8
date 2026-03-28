@@ -47,9 +47,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   );
   const draftArtifacts = filterArtifactsByType(
     artifacts,
-    (a) => a.toLowerCase().includes('draft') || a.toLowerCase().includes('chapter'),
+    (a) => {
+      const lower = a.toLowerCase();
+      return lower.includes('draft') || lower.includes('chapter') || lower.startsWith('manu-') || lower.includes('manuscript');
+    },
   );
-  const qaArtifacts = artifacts.filter(
+  const qaArtifacts = filterArtifactsByType(
+    artifacts,
     (a) => a.toLowerCase().includes('qa') || a.toLowerCase().includes('evaluation') || a.toLowerCase().includes('quality'),
   );
   const revisionArtifacts = filterArtifactsByType(
@@ -66,10 +70,24 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       !revisionArtifacts.includes(a),
   );
 
+  // Also detect manuscript presence from export files (file-backed evidence)
+  const hasManuscriptExport = exports.some((f) => {
+    const lower = f.name.toLowerCase();
+    return lower.includes('manuscript') || lower.endsWith('.md') || lower.endsWith('.epub') || lower.endsWith('.docx');
+  });
+
   // Derive spec and QA status from run data
   const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
   const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
-  const qaStatus = issues.length === 0 && !isFailed ? 'passed' : issues.length > 0 ? 'issues' : 'unknown';
+  // Use canonical qa_passed from session when available; fall back to issue heuristic
+  const qaPassed = runDetail.checkpoint['qa_passed'];
+  const qaStatus: string =
+    qaPassed === true ? 'passed'
+    : qaPassed === false ? 'failed'
+    : issues.length > 0 ? 'issues'
+    : isFailed ? 'failed'
+    : overallStatus === 'completed' ? 'passed'
+    : 'pending';
 
   return (
     <div className="gp-results">
@@ -92,8 +110,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <span className={`gp-status-badge ${specLocked ? 'gp-status-badge--success' : 'gp-status-badge--pending'}`}>
           {specLocked ? '🔒 Spec Locked' : '📋 Spec Pending'}
         </span>
-        <span className={`gp-status-badge ${qaStatus === 'passed' ? 'gp-status-badge--success' : qaStatus === 'issues' ? 'gp-status-badge--warning' : 'gp-status-badge--pending'}`}>
-          {qaStatus === 'passed' ? '✅ QA Passed' : qaStatus === 'issues' ? `⚠️ ${issues.length} QA Issue${issues.length !== 1 ? 's' : ''}` : '🔍 QA Pending'}
+        <span className={`gp-status-badge ${qaStatus === 'passed' ? 'gp-status-badge--success' : qaStatus === 'failed' ? 'gp-status-badge--error' : qaStatus === 'issues' ? 'gp-status-badge--warning' : 'gp-status-badge--pending'}`}>
+          {qaStatus === 'passed' ? '✅ QA Passed' : qaStatus === 'failed' ? '❌ QA Failed' : qaStatus === 'issues' ? `⚠️ ${issues.length} QA Issue${issues.length !== 1 ? 's' : ''}` : '🔍 QA Pending'}
         </span>
         {continuity.length > 0 && (
           <span className="gp-status-badge gp-status-badge--info">
@@ -231,6 +249,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </li>
               ))}
             </ul>
+          ) : hasManuscriptExport ? (
+            <p className="gp-result-card-description">
+              Manuscript available in exports below.
+            </p>
           ) : (
             <p className="gp-result-empty">No draft artifacts found</p>
           )}

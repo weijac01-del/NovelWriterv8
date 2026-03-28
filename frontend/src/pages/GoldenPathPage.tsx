@@ -26,6 +26,11 @@ export function buildSeedIdea(input: LaunchInput): string {
 
 export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
   if (!session) return undefined;
+
+  function mapStageStatus(status: string): string {
+    return status === 'success' ? 'completed' : status;
+  }
+
   return {
     checkpoint: {
       status:
@@ -37,16 +42,18 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
       spec_locked: session.spec_locked ?? false,
       revision_applied: session.revision_applied ?? false,
       planning_summary: session.planning_summary ?? null,
+      qa_passed: session.qa_passed ?? null,
     },
     timeline: session.stages.map((stage) => ({
       step: stage.stage,
-      status: stage.status === 'success' ? 'completed' : stage.status,
+      status: mapStageStatus(stage.status),
+      duration_ms: stage.duration_ms ?? null,
     })),
     graph: {
       nodes: session.stages.map((stage) => ({
         id: stage.stage,
         label: stage.stage,
-        status: stage.status === 'success' ? 'completed' : stage.status,
+        status: mapStageStatus(stage.status),
         tokens: 0,
         cost: 0,
       })),

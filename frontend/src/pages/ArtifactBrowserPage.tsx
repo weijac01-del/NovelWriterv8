@@ -42,7 +42,7 @@ export function ArtifactBrowserPage() {
   const artifacts = data?.artifacts ?? [];
 
   const detailQueries = useQueries({
-    queries: artifacts.slice(0, 30).map((artifact) => ({
+    queries: artifacts.map((artifact) => ({
       queryKey: ['artifact-quick-meta', artifact.artifact_id],
       queryFn: () => getArtifactDetail(artifact.artifact_id),
       staleTime: 60_000,
@@ -51,17 +51,22 @@ export function ArtifactBrowserPage() {
 
   const detailMap = useMemo(() => {
     const map = new Map<string, { lockStatus: string; hasRevision: boolean; revisionId: string }>();
-    detailQueries.forEach((query) => {
+    detailQueries.forEach((query, index) => {
       const artifact = query.data?.artifact;
-      if (!artifact?.metadata?.id) return;
-      map.set(artifact.metadata.id, {
+      if (!artifact) return;
+      // Use the list-level artifact_id as the canonical key to avoid mismatch
+      // between metadata.id (internal) and artifact_id (surface-level)
+      const listId = artifacts[index]?.artifact_id;
+      const key = listId ?? artifact.metadata?.id;
+      if (!key) return;
+      map.set(key, {
         lockStatus: artifact.lock_status ?? 'unknown',
         hasRevision: !!artifact.revision_id,
         revisionId: artifact.revision_id ?? '—',
       });
     });
     return map;
-  }, [detailQueries]);
+  }, [detailQueries, artifacts]);
 
   useEffect(() => {
     const next = new URLSearchParams();
@@ -91,10 +96,12 @@ export function ArtifactBrowserPage() {
       if (runFilter && artifact.checkpoint_id !== runFilter) return false;
 
       const details = detailMap.get(artifact.artifact_id);
-      if (lockFilter === 'locked' && details?.lockStatus !== 'locked') return false;
-      if (lockFilter === 'unlocked' && details?.lockStatus === 'locked') return false;
-      if (revisionFilter === 'has-revision' && !details?.hasRevision) return false;
-      if (revisionFilter === 'missing-revision' && details?.hasRevision) return false;
+      const lockStatus = artifact.lock_status ?? details?.lockStatus;
+      if (lockFilter === 'locked' && lockStatus !== 'locked') return false;
+      if (lockFilter === 'unlocked' && lockStatus === 'locked') return false;
+      const hasRevision = artifact.revision_id ? true : details?.hasRevision ?? false;
+      if (revisionFilter === 'has-revision' && !hasRevision) return false;
+      if (revisionFilter === 'missing-revision' && hasRevision) return false;
       return true;
     });
 
@@ -152,15 +159,17 @@ export function ArtifactBrowserPage() {
       label: 'Revision',
       render: (row: ArtifactSummary) => {
         const meta = detailMap.get(row.artifact_id);
-        return <span className="text-sm text-mono">{meta?.revisionId ?? 'Loading…'}</span>;
+        // Use summary-level fields when available; fall back to detail query
+        const display = row.revision_id ?? meta?.revisionId ?? '—';
+        return <span className="text-sm text-mono">{display}</span>;
       },
     },
     {
       key: 'lock',
       label: 'Lock',
       render: (row: ArtifactSummary) => {
-        const lockStatus = detailMap.get(row.artifact_id)?.lockStatus;
-        if (!lockStatus) return <span className="badge badge-neutral">…</span>;
+        const lockStatus = row.lock_status ?? detailMap.get(row.artifact_id)?.lockStatus;
+        if (!lockStatus || lockStatus === 'unknown') return <span className="badge badge-neutral">—</span>;
         return <span className={`badge ${lockStatus === 'locked' ? 'badge-warning' : 'badge-success'}`}>{formatLockStatus(lockStatus)}</span>;
       },
     },

@@ -32,11 +32,11 @@ export function AnalyticsPage() {
     queryFn: getQATrends,
   });
 
-  if (analyticsQuery.isLoading) {
+  if (analyticsQuery.isLoading && trendsQuery.isLoading) {
     return <LoadingSpinner message="Loading analytics…" />;
   }
 
-  if (analyticsQuery.isError) {
+  if (analyticsQuery.isError && trendsQuery.isError) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
@@ -51,7 +51,9 @@ export function AnalyticsPage() {
   const data = analyticsQuery.data;
   const trends = trendsQuery.data;
 
-  if (!data || data.total_runs === 0) {
+  const hasTrends = !!(trends && trends.trends && trends.trends.length > 0);
+
+  if ((!data || data.total_runs === 0) && !hasTrends) {
     return (
       <div className="analytics-page">
         <div className="page-header">
@@ -73,12 +75,14 @@ export function AnalyticsPage() {
       <div className="page-header">
         <h1 className="page-title">📈 Pipeline Analytics</h1>
         <p className="page-subtitle">
-          {data.total_runs} run{data.total_runs !== 1 ? 's' : ''} recorded
-          {data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}
+          {data
+            ? `${data.total_runs} run${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+            : 'Performance metrics and QA trends across pipeline runs'}
         </p>
       </div>
 
       {/* Summary Cards */}
+      {data && data.total_runs > 0 && (
       <div className="analytics-summary-grid">
         <div className="stat-card">
           <div className="stat-card-label">Total Runs</div>
@@ -119,9 +123,10 @@ export function AnalyticsPage() {
           </div>
         ) : null}
       </div>
+      )}
 
       {/* Stage Performance Table */}
-      {data.stage_aggregates.length > 0 && (
+      {data && data.stage_aggregates && data.stage_aggregates.length > 0 && (
         <Card title="Stage Performance" subtitle="Per-stage pass rates and timing">
           <div className="analytics-table-wrapper">
             <table className="data-table">
@@ -191,7 +196,7 @@ export function AnalyticsPage() {
       )}
 
       {/* Genre Distribution */}
-      {Object.keys(data.genre_distribution).length > 0 && (
+      {data && data.genre_distribution && Object.keys(data.genre_distribution).length > 0 && (
         <Card title="Genre Distribution">
           <div className="analytics-genre-grid">
             {Object.entries(data.genre_distribution)

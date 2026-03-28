@@ -16,6 +16,24 @@ function statusVariant(status?: string) {
   }
 }
 
+function formatDuration(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'number') {
+    if (value < 1000) return `${Math.round(value)}ms`;
+    if (value < 60_000) return `${(value / 1000).toFixed(1)}s`;
+    return `${(value / 60_000).toFixed(1)}m`;
+  }
+  const s = String(value);
+  return s && s !== '0' ? s : '';
+}
+
+function formatStatusLabel(value: unknown): string {
+  if (value == null) return '';
+  const s = String(value);
+  if (!s || s === '0' || s === 'false') return '';
+  return s;
+}
+
 function severityVariant(severity: string) {
   switch (severity) {
     case 'error': case 'critical': return 'error' as const;
@@ -87,6 +105,9 @@ export function RunDetailPage() {
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
                 const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
+                const stepStatus = formatStatusLabel(step['status']);
+                const stepDuration = formatDuration(step['duration_ms'] ?? step['duration']);
+                const detail = [stepStatus, stepDuration].filter(Boolean).join(' — ');
                 return (
                 <div key={stepKey} className="revision-item">
                   <span className="revision-dot" />
@@ -94,9 +115,11 @@ export function RunDetailPage() {
                     <div className="font-semibold text-sm">
                       {stepName ?? `Step ${i + 1}`}
                     </div>
-                    <div className="text-xs text-muted">
-                      {(step['status'] as string) ?? ''} — {(step['duration'] as string) ?? ''}
-                    </div>
+                    {detail && (
+                      <div className="text-xs text-muted">
+                        {detail}
+                      </div>
+                    )}
                   </div>
                 </div>
                 );
