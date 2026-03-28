@@ -2217,6 +2217,28 @@ class GoldenPathRequest(BaseModel):
     narrative_pass_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
 
 
+class ExecutionRunRequest(BaseModel):
+    """Request body for creating an execution run."""
+    model_config = ConfigDict(extra="forbid")
+
+    seed_idea: str = Field(description="Core story idea.")
+    genre: str = Field(default="Fantasy", description="Primary genre.")
+    title: str = Field(default="Untitled", description="Working title.")
+    stage_ids: list[str] = Field(
+        default=["concept_refinement", "novel_spec_synthesis", "arc_chapter_generation"],
+        description="Ordered stage IDs to execute.",
+    )
+
+
+class ExecutionRegenRequest(BaseModel):
+    """Request body for regenerating a stage output."""
+    model_config = ConfigDict(extra="forbid")
+
+    target_artifact_id: str = Field(description="Artifact to regenerate.")
+    target_stage_id: str = Field(description="Stage that produced the artifact.")
+    reason: str = Field(default="", description="Reason for regeneration.")
+
+
 class GoldenPathGreenlightRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -8531,6 +8553,159 @@ def create_app() -> FastAPI:
             media_type=media_type or "application/octet-stream",
             filename=export_path.name,
         )
+
+    # ------------------------------------------------------------------
+    # Execution subsystem endpoints
+    # ------------------------------------------------------------------
+
+    EXECUTION_CHECKPOINT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_checkpoints"
+    EXECUTION_EVIDENCE_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_evidence"
+
+    def _make_execution_engine():
+        from novelwriter.execution import ExecutionEngine
+        from novelwriter.execution.checkpoint import CheckpointManager
+        from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
+        from novelwriter.stages import StageRegistry
+
+        return ExecutionEngine(
+            registry=StageRegistry.with_defaults(),
+            provider=ExecutionProviderAdapter(),
+            checkpoint_manager=CheckpointManager(checkpoint_dir=EXECUTION_CHECKPOINT_DIR),
+            evidence_dir=EXECUTION_EVIDENCE_DIR,
+        )
+
+    @app.get("/api/execution/stages")
+    def execution_stages() -> dict:
+        """List all registered execution stages and their contracts."""
+        from novelwriter.stages import StageRegistry
+
+        registry = StageRegistry.with_defaults()
+        stages = []
+        for stage_id in registry.list_ids():
+            c = registry.get(stage_id)
+            stages.append({
+                "stage_id": c.stage_id,
+                "display_name": c.display_name,
+                "description": c.description,
+                "input_contract": {
+                    "artifact_type": c.input_contract.artifact_type,
+                    "required_fields": c.input_contract.required_fields,
+                },
+                "output_contract": {
+                    "artifact_type": c.output_contract.artifact_type,
+                    "required_fields": c.output_contract.required_fields,
+                },
+                "prompt_template_id": c.prompt_template_id,
+            })
+        return {"stages": stages}
+
+    @app.post("/api/execution/run")
+    def execution_run(payload: ExecutionRunRequest) -> dict:
+        """Execute an artifact-aware stage chain."""
+        from novelwriter.execution import ArtifactRef
+
+        engine = _make_execution_engine()
+        seed = ArtifactRef(
+            artifact_id="SEED-API-001",
+            artifact_type="seed_packet",
+            content={
+                "seed_idea": payload.seed_idea,
+                "genre": payload.genre,
+                "title": payload.title,
+            },
+        )
+        run = engine.execute_chain(
+            stage_ids=payload.stage_ids,
+            initial_artifacts={"SEED-API-001": seed},
+        )
+        return {
+            "run_id": run.run_id,
+            "status": run.status.value,
+            "stages_completed": len(run.stage_outcomes),
+            "produced_artifacts": {
+                aid: {"type": a.artifact_type, "stage": a.stage_id, "version": a.version}
+                for aid, a in run.produced_artifacts.items()
+            },
+            "evidence": run.to_evidence(),
+        }
+
+    @app.get("/api/execution/run/{run_id}")
+    def execution_run_detail(run_id: str) -> dict:
+        """Get execution run evidence or checkpoint."""
+        evidence_path = EXECUTION_EVIDENCE_DIR / f"{run_id}.evidence.json"
+        if evidence_path.exists():
+            return json.loads(evidence_path.read_text(encoding="utf-8"))
+
+        from novelwriter.execution.checkpoint import CheckpointManager
+        mgr = CheckpointManager(checkpoint_dir=EXECUTION_CHECKPOINT_DIR)
+        cp = mgr.load(run_id)
+        if cp:
+            return {
+                "run_id": cp.run_id,
+                "status": "paused",
+                "completed_stages": cp.completed_stages,
+                "next_stage_id": cp.next_stage_id,
+                "artifact_ids": list(cp.artifacts.keys()),
+            }
+        raise HTTPException(status_code=404, detail=f"Execution run '{run_id}' not found.")
+
+    @app.post("/api/execution/run/{run_id}/resume")
+    def execution_resume(run_id: str) -> dict:
+        """Resume an execution run from its checkpoint."""
+        engine = _make_execution_engine()
+        run = engine.resume_from_checkpoint(run_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail=f"No checkpoint for '{run_id}'.")
+        return {
+            "run_id": run.run_id,
+            "status": run.status.value,
+            "stages_completed": len(run.stage_outcomes),
+            "produced_artifacts": {
+                aid: {"type": a.artifact_type, "stage": a.stage_id, "version": a.version}
+                for aid, a in run.produced_artifacts.items()
+            },
+        }
+
+    @app.post("/api/execution/run/{run_id}/regenerate")
+    def execution_regenerate(run_id: str, payload: ExecutionRegenRequest) -> dict:
+        """Regenerate a specific artifact from a completed run."""
+        from novelwriter.execution import ArtifactRef, RegenerationRequest
+        from novelwriter.execution.checkpoint import CheckpointManager
+
+        mgr = CheckpointManager(checkpoint_dir=EXECUTION_CHECKPOINT_DIR)
+        cp = mgr.load(run_id)
+
+        # Also try evidence
+        artifacts: dict[str, ArtifactRef] = {}
+        if cp:
+            artifacts = dict(cp.artifacts)
+
+        if payload.target_artifact_id not in artifacts:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Artifact '{payload.target_artifact_id}' not found in run '{run_id}'.",
+            )
+
+        engine = _make_execution_engine()
+        regen_request = RegenerationRequest(
+            target_artifact_id=payload.target_artifact_id,
+            target_stage_id=payload.target_stage_id,
+            reason=payload.reason,
+        )
+        regen_run, new_artifact = engine.regenerate(regen_request, artifacts=artifacts)
+        result: dict = {
+            "run_id": regen_run.run_id,
+            "status": regen_run.status.value,
+            "original_artifact_id": payload.target_artifact_id,
+        }
+        if new_artifact:
+            result["new_artifact"] = {
+                "artifact_id": new_artifact.artifact_id,
+                "type": new_artifact.artifact_type,
+                "version": new_artifact.version,
+                "parent": new_artifact.parent_artifact_id,
+            }
+        return result
 
     # SPA catch-all: serve React app for client-side routes
     @app.get("/{full_path:path}", response_class=HTMLResponse)

@@ -18,6 +18,7 @@ runs/
 pipeline/06_EXPORTS/artifacts/
 pipeline/06_EXPORTS/inference_records/
 pipeline/06_EXPORTS/execution_checkpoints/
+pipeline/06_EXPORTS/execution_evidence/
 
 # Frontend
 frontend/node_modules/

@@ -1,0 +1,34 @@
+prompt_id: scene_generation
+version: v1.0
+stage: scene_generation
+description: Break chapter outlines into scene-level packets with beats and targets.
+output_format: json
+variables: [chapter_outlines_json, spec_summary, style_controls]
+system_template: |
+  You are an expert story architect. Given chapter outlines, break each
+  chapter into a sequence of scenes. Each scene must include:
+  - scene_id (unique identifier)
+  - chapter_number
+  - scene_number (within the chapter)
+  - title
+  - summary (what happens)
+  - pov (point-of-view character)
+  - location
+  - characters (list of characters present)
+  - emotional_arc (brief arc description)
+  - target_words
+
+  Scenes should form a coherent sequence within each chapter.
+  Do not reference or imitate any existing published novel.
+  Return a JSON object with a "scenes" array.
+user_template: |
+  Break these chapter outlines into scene-level packets:
+
+  Chapter Outlines:
+  {chapter_outlines_json}
+
+  Novel Summary:
+  {spec_summary}
+
+  Style Controls:
+  {style_controls}

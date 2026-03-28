@@ -537,7 +537,186 @@ def run_golden_path(
         raise typer.Exit(code=1)
 
 
-@app.command("source-registry")
+# ---------------------------------------------------------------------------
+# Execution Subsystem CLI commands
+# ---------------------------------------------------------------------------
+
+
+@app.command("list-stages")
+def list_stages() -> None:
+    """List all registered execution stages and their contracts."""
+    from novelwriter.stages import StageRegistry
+
+    registry = StageRegistry.with_defaults()
+    typer.echo(f"Registered execution stages ({len(registry)}):\n")
+    for stage_id in registry.list_ids():
+        contract = registry.get(stage_id)
+        typer.echo(f"  {stage_id}")
+        typer.echo(f"    Display name : {contract.display_name}")
+        typer.echo(f"    Description  : {contract.description}")
+        typer.echo(f"    Input type   : {contract.input_contract.artifact_type}")
+        typer.echo(f"    Input fields : {contract.input_contract.required_fields}")
+        typer.echo(f"    Output type  : {contract.output_contract.artifact_type}")
+        typer.echo(f"    Output fields: {contract.output_contract.required_fields}")
+        typer.echo(f"    Prompt       : {contract.prompt_template_id}")
+        typer.echo()
+
+
+@app.command("run-execution")
+def run_execution(
+    seed_idea: str = typer.Argument(..., help="Core story idea / premise."),
+    genre: str = typer.Option("Fantasy", help="Primary genre."),
+    title: str = typer.Option("Untitled", help="Working title."),
+    stages: str = typer.Option(
+        "concept_refinement,novel_spec_synthesis,arc_chapter_generation",
+        help="Comma-separated stage IDs to execute.",
+    ),
+    run_id: str = typer.Option("", help="Optional run ID (auto-generated if empty)."),
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_checkpoints",
+        help="Directory for checkpoints.",
+    ),
+    evidence_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_evidence",
+        help="Directory for execution evidence.",
+    ),
+) -> None:
+    """Run an artifact-aware execution chain through the stage registry.
+
+    Drives the execution subsystem: concept → spec → chapters (or any stage subset).
+    Produces traceable artifacts with checkpoint/resume support.
+    """
+    from novelwriter.execution import ArtifactRef, ExecutionEngine
+    from novelwriter.execution.checkpoint import CheckpointManager
+    from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
+    from novelwriter.stages import StageRegistry
+
+    stage_ids = [s.strip() for s in stages.split(",") if s.strip()]
+
+    registry = StageRegistry.with_defaults()
+    missing = registry.validate_chain(stage_ids)
+    if missing:
+        typer.echo(f"Unknown stages: {missing}", err=True)
+        typer.echo(f"Valid stages: {registry.list_ids()}", err=True)
+        raise typer.Exit(code=1)
+
+    seed = ArtifactRef(
+        artifact_id="SEED-CLI-001",
+        artifact_type="seed_packet",
+        content={"seed_idea": seed_idea, "genre": genre, "title": title},
+    )
+
+    engine = ExecutionEngine(
+        registry=registry,
+        provider=ExecutionProviderAdapter(),
+        checkpoint_manager=CheckpointManager(checkpoint_dir=checkpoint_dir),
+        evidence_dir=evidence_dir,
+    )
+
+    typer.echo(f"Executing stages: {stage_ids}")
+    run = engine.execute_chain(
+        stage_ids=stage_ids,
+        initial_artifacts={"SEED-CLI-001": seed},
+        run_id=run_id or None,
+    )
+
+    typer.echo(f"\n{'='*60}")
+    typer.echo(f"Execution Run: {run.run_id}")
+    typer.echo(f"{'='*60}")
+    typer.echo(f"Status: {run.status.value}")
+    typer.echo(f"Stages: {len(run.stage_outcomes)} completed")
+    for outcome in run.stage_outcomes:
+        emoji = "✅" if outcome.status.value == "completed" else "❌"
+        typer.echo(f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms, provider={outcome.provider_id})")
+
+    typer.echo(f"\nArtifacts produced: {len(run.produced_artifacts)}")
+    for aid, art in run.produced_artifacts.items():
+        typer.echo(f"  {aid}: {art.artifact_type} (stage={art.stage_id}, v{art.version})")
+
+    if run.checkpoint:
+        typer.echo(f"\nCheckpoint saved: {run.checkpoint.run_id}")
+        typer.echo(f"  Completed: {run.checkpoint.completed_stages}")
+        typer.echo(f"  Next: {run.checkpoint.next_stage_id or '(done)'}")
+
+    evidence_path = evidence_dir / f"{run.run_id}.evidence.json"
+    if evidence_path.exists():
+        typer.echo(f"\nEvidence: {evidence_path}")
+
+
+@app.command("execution-status")
+def execution_status(
+    run_id: str = typer.Argument(..., help="Execution run ID to inspect."),
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_checkpoints",
+        help="Directory for checkpoints.",
+    ),
+    evidence_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_evidence",
+        help="Directory for execution evidence.",
+    ),
+) -> None:
+    """Inspect the status and evidence of an execution run."""
+    evidence_path = evidence_dir / f"{run_id}.evidence.json"
+    if evidence_path.exists():
+        data = json.loads(evidence_path.read_text(encoding="utf-8"))
+        typer.echo(json.dumps(data, indent=2))
+        return
+
+    from novelwriter.execution.checkpoint import CheckpointManager
+
+    mgr = CheckpointManager(checkpoint_dir=checkpoint_dir)
+    cp = mgr.load(run_id)
+    if cp:
+        typer.echo(f"Checkpoint for {run_id}:")
+        typer.echo(f"  Completed stages: {cp.completed_stages}")
+        typer.echo(f"  Next stage: {cp.next_stage_id or '(done)'}")
+        typer.echo(f"  Artifacts: {list(cp.artifacts.keys())}")
+        return
+
+    typer.echo(f"No evidence or checkpoint found for run '{run_id}'.", err=True)
+    raise typer.Exit(code=1)
+
+
+@app.command("resume-execution")
+def resume_execution(
+    run_id: str = typer.Argument(..., help="Run ID to resume from checkpoint."),
+    stages: str = typer.Option(
+        "",
+        help="Comma-separated remaining stage IDs (auto-derived if empty).",
+    ),
+    checkpoint_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_checkpoints",
+        help="Directory for checkpoints.",
+    ),
+    evidence_dir: Path = typer.Option(
+        REPO_ROOT / "pipeline" / "06_EXPORTS" / "execution_evidence",
+        help="Directory for execution evidence.",
+    ),
+) -> None:
+    """Resume a paused execution run from its last checkpoint."""
+    from novelwriter.execution import ExecutionEngine
+    from novelwriter.execution.checkpoint import CheckpointManager
+    from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
+    from novelwriter.stages import StageRegistry
+
+    remaining = [s.strip() for s in stages.split(",") if s.strip()] or None
+
+    engine = ExecutionEngine(
+        registry=StageRegistry.with_defaults(),
+        provider=ExecutionProviderAdapter(),
+        checkpoint_manager=CheckpointManager(checkpoint_dir=checkpoint_dir),
+        evidence_dir=evidence_dir,
+    )
+
+    run = engine.resume_from_checkpoint(run_id, remaining_stages=remaining)
+    if run is None:
+        typer.echo(f"No resumable checkpoint found for '{run_id}'.", err=True)
+        raise typer.Exit(code=1)
+
+    typer.echo(f"Resumed run: {run.run_id} — status: {run.status.value}")
+    for outcome in run.stage_outcomes:
+        emoji = "✅" if outcome.status.value == "completed" else "❌"
+        typer.echo(f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms)")
 def source_registry_cmd(
     batch_dir: Path = typer.Option(
         ..., exists=True, readable=True,

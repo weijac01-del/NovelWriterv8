@@ -121,6 +121,136 @@ _MOCK_RESPONSES: dict[str, str] = {
         "arc_summary": "A three-act journey from grief through creation to acceptance.",
         "narrative_beats": ["Hook", "Inciting incident", "Rising action", "Midpoint", "Climax", "Resolution"],
     }),
+    "scene_generation": json.dumps({
+        "scenes": [
+            {
+                "scene_id": "SC-001",
+                "chapter_number": 1,
+                "scene_number": 1,
+                "title": "Threshold",
+                "summary": "Elena stands at the studio door, unable to enter for three months since Marcus died.",
+                "pov": "Elena",
+                "location": "Studio doorway",
+                "characters": ["Elena"],
+                "emotional_arc": "Hesitation → resolve",
+                "target_words": 1500,
+            },
+            {
+                "scene_id": "SC-002",
+                "chapter_number": 1,
+                "scene_number": 2,
+                "title": "The Half-Finished Map",
+                "summary": "Elena enters the studio and discovers Marcus's unfinished map on the drafting table.",
+                "pov": "Elena",
+                "location": "Inside the studio",
+                "characters": ["Elena"],
+                "emotional_arc": "Grief → curiosity",
+                "target_words": 2000,
+            },
+            {
+                "scene_id": "SC-003",
+                "chapter_number": 1,
+                "scene_number": 3,
+                "title": "First Strokes",
+                "summary": "Elena picks up a pen and begins extending the map into imaginary territory.",
+                "pov": "Elena",
+                "location": "Studio, drafting table",
+                "characters": ["Elena"],
+                "emotional_arc": "Curiosity → tentative hope",
+                "target_words": 1500,
+            },
+        ],
+    }),
+    "bounded_drafting": (
+        "The studio still smelled of ink and old paper. Elena stood in the doorway, "
+        "one hand on the frame, as if the threshold itself might give way beneath her. "
+        "Three months since Marcus had died, and she hadn't been able to bring herself "
+        "to cross this particular border.\n\n"
+        "The morning light fell through the skylight in pale, geometric shapes — "
+        "parallelograms of gold that shifted across the drafting table like the "
+        "slow sweep of a sundial. Marcus would have mapped them. He mapped everything: "
+        "the way shadows moved through rooms, the patterns of rain on windows, "
+        "the invisible boundaries between one neighborhood and the next.\n\n"
+        "Elena took a breath and stepped inside. The floorboards creaked — a sound "
+        "so familiar it felt like a voice. She crossed to the drafting table and ran "
+        "her fingers along its edge. A half-finished map was still pinned there, "
+        "its contour lines trailing off into blankness at the eastern edge, "
+        "like a sentence left forever unfinished."
+    ),
+    "revision": json.dumps({
+        "issues_addressed": 2,
+        "changes": [
+            {
+                "chapter_number": 1,
+                "change_type": "rewrite",
+                "description": "Strengthened opening paragraph for immediate emotional impact.",
+                "original_text": "Elena stood at the door. She had not entered for some time.",
+                "revised_text": (
+                    "Elena stood in the doorway, one hand on the frame, as if "
+                    "the threshold itself might give way beneath her."
+                ),
+            },
+            {
+                "chapter_number": 1,
+                "change_type": "patch",
+                "description": "Removed redundant grief reference that echoed paragraph two.",
+                "original_text": "She thought of Marcus again, the grief washing over her like a wave.",
+                "revised_text": (
+                    "The floorboards creaked — a sound so familiar it felt like a voice."
+                ),
+            },
+        ],
+        "text": (
+            "The studio still smelled of ink and old paper. Elena stood in the doorway, "
+            "one hand on the frame, as if the threshold itself might give way beneath her. "
+            "Three months since Marcus had died, and she hadn't been able to bring herself "
+            "to cross this particular border.\n\n"
+            "The morning light fell through the skylight in pale, geometric shapes. "
+            "Marcus would have mapped them — the way shadows moved through rooms, "
+            "the patterns of rain on windows.\n\n"
+            "Elena took a breath and stepped inside. The floorboards creaked — a sound "
+            "so familiar it felt like a voice."
+        ),
+        "word_count": 97,
+        "summary": "Revised 2 issues: tightened opening, removed redundant grief echo.",
+    }),
+    "revision_regeneration": json.dumps({
+        "issues_addressed": 2,
+        "changes": [
+            {
+                "chapter_number": 1,
+                "change_type": "rewrite",
+                "description": "Strengthened opening paragraph for immediate emotional impact.",
+                "original_text": "Elena stood at the door. She had not entered for some time.",
+                "revised_text": (
+                    "Elena stood in the doorway, one hand on the frame, as if "
+                    "the threshold itself might give way beneath her."
+                ),
+            },
+            {
+                "chapter_number": 1,
+                "change_type": "patch",
+                "description": "Removed redundant grief reference that echoed paragraph two.",
+                "original_text": "She thought of Marcus again, the grief washing over her like a wave.",
+                "revised_text": (
+                    "The floorboards creaked — a sound so familiar it felt like a voice."
+                ),
+            },
+        ],
+        "text": (
+            "The studio still smelled of ink and old paper. Elena stood in the doorway, "
+            "one hand on the frame, as if the threshold itself might give way beneath her. "
+            "Three months since Marcus had died, and she hadn't been able to bring herself "
+            "to cross this particular border.\n\n"
+            "The morning light fell through the skylight in pale, geometric shapes. "
+            "Marcus would have mapped them — the way shadows moved through rooms, "
+            "the patterns of rain on windows.\n\n"
+            "Elena took a breath and stepped inside. The floorboards creaked — a sound "
+            "so familiar it felt like a voice."
+        ),
+        "word_count": 97,
+        "summary": "Revised 2 issues: tightened opening, removed redundant grief echo.",
+    }),
     "drafting": (
         "The studio still smelled of ink and old paper. Elena stood in the doorway, "
         "one hand on the frame, as if the threshold itself might give way beneath her. "
