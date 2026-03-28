@@ -9,6 +9,7 @@ import {
   getArtifactHistory,
   getArtifactLineage,
   getArtifactDiff,
+  runEvaluation,
 } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { Tabs } from '../components/shared/Tabs';
@@ -20,7 +21,7 @@ import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
-import type { ValidationError } from '../types/api';
+import type { ValidationError, EvaluationScorecard } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 
 const ARTIFACT_TABS = [
@@ -41,6 +42,7 @@ export function ArtifactDetailPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [isValid, setIsValid] = useState<boolean | null>(null);
+  const [scorecard, setScorecard] = useState<EvaluationScorecard | null>(null);
   const [diffRevision, setDiffRevision] = useState('');
   const [confirmLock, setConfirmLock] = useState<'lock' | 'unlock' | null>(null);
 
@@ -80,6 +82,24 @@ export function ArtifactDetailPage() {
       addToast(result.ok ? 'Validation passed' : `Validation failed with ${result.errors?.length ?? 0} errors`, result.ok ? 'success' : 'warning');
     },
     onError: () => addToast('Validation request failed', 'error'),
+  });
+
+  const evaluationMutation = useMutation({
+    mutationFn: () => {
+      const artifact = artifactQuery.data?.artifact;
+      const text = artifact?.draft_text ?? artifact?.manuscript_html ?? artifact?.text ?? '';
+      return runEvaluation({
+        artifact_id: artifactId!,
+        artifact_type: typeof artifact?.artifact_type === 'string' ? artifact.artifact_type : 'generic',
+        text: typeof text === 'string' ? text : JSON.stringify(text),
+        artifacts: artifact ? { ...artifact } : {},
+      });
+    },
+    onSuccess: (result) => {
+      setScorecard(result.scorecard);
+      addToast(result.scorecard.passed ? 'Evaluation passed' : `Evaluation: ${result.scorecard.findings.length} finding(s)`, result.scorecard.passed ? 'success' : 'warning');
+    },
+    onError: () => addToast('Evaluation request failed', 'error'),
   });
 
   const lockMutation = useMutation({
@@ -187,12 +207,52 @@ export function ArtifactDetailPage() {
     );
   };
 
+  const SEVERITY_COLORS: Record<string, string> = { critical: '#dc2626', high: '#ea580c', medium: '#ca8a04', low: '#2563eb', info: '#6b7280' };
+
   const renderValidation = () => (
     <div className="flex flex-col gap-4">
       <button className="btn btn-primary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>
         {validateMutation.isPending ? 'Validating…' : '🔍 Run Validation'}
       </button>
       {isValid !== null && <ValidationCallout errors={validationErrors} isValid={isValid} />}
+      <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
+      <button className="btn btn-secondary" onClick={() => evaluationMutation.mutate()} disabled={evaluationMutation.isPending}>
+        {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Quality Evaluation'}
+      </button>
+      {scorecard && (
+        <Card title={`Scorecard — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
+          <div className="flex flex-col gap-3">
+            <div className="flex gap-2 flex-wrap">
+              {scorecard.entries.map((entry) => (
+                <Badge key={entry.category} variant={entry.passed ? 'success' : 'error'} label={`${entry.category}: ${Math.round(entry.score * 100)}%`} />
+              ))}
+            </div>
+            {scorecard.findings.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <strong>Findings ({scorecard.findings.length})</strong>
+                {scorecard.findings.map((f) => (
+                  <div key={f.finding_id} style={{ padding: '0.5rem', border: '1px solid #e5e7eb', borderRadius: '0.375rem', borderLeftWidth: '4px', borderLeftColor: SEVERITY_COLORS[f.severity] ?? '#6b7280' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong>{f.title}</strong>
+                      <Badge variant={f.severity === 'critical' || f.severity === 'high' ? 'error' : 'info'} label={f.severity} />
+                    </div>
+                    <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{f.description}</div>
+                    {f.recommendation && <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>💡 {f.recommendation}</div>}
+                  </div>
+                ))}
+              </div>
+            )}
+            {scorecard.recommendations.length > 0 && (
+              <div className="flex flex-col gap-1">
+                <strong>Recommendations</strong>
+                <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+                  {scorecard.recommendations.map((r, i) => <li key={i} style={{ fontSize: '0.875rem' }}>{r}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
     </div>
   );
 

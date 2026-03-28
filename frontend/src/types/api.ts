@@ -742,3 +742,67 @@ export interface AnalyticsSummary {
   most_common_failure_stage: string | null;
   last_updated: string;
 }
+
+// Evaluation & Repair subsystem types
+export interface EvaluationFinding {
+  finding_id: string;
+  evaluator_id: string;
+  category: string;
+  title: string;
+  description: string;
+  severity: 'info' | 'low' | 'medium' | 'high' | 'critical';
+  evidence: string[];
+  location: string | null;
+  recommendation: string | null;
+  confidence: number;
+}
+
+export interface ScorecardEntry {
+  category: string;
+  score: number;
+  passed: boolean;
+  weight: number;
+  findings_count: number;
+  critical_count: number;
+  high_count: number;
+  evaluator_id: string;
+}
+
+export interface EvaluationScorecard {
+  scorecard_id: string;
+  target_artifact_id: string;
+  target_artifact_type: string;
+  overall_score: number;
+  passed: boolean;
+  entries: ScorecardEntry[];
+  findings: EvaluationFinding[];
+  recommendations: string[];
+  evaluated_at: string;
+  evaluator_ids: string[];
+}
+
+export interface RepairRecommendation {
+  recommendation_id: string;
+  finding_id: string;
+  target_artifact_id: string;
+  issue_type: string;
+  severity: 'info' | 'low' | 'medium' | 'high' | 'critical';
+  repair_strategy: string;
+  description: string;
+  requires_regeneration: boolean;
+  requires_manual_review: boolean;
+  estimated_blast_radius: string;
+  confidence: number;
+}
+
+export interface RepairPlan {
+  plan_id: string;
+  source_scorecard_id: string;
+  target_artifact_id: string;
+  recommendations: RepairRecommendation[];
+  total_issues: number;
+  regeneration_needed: boolean;
+  manual_review_needed: boolean;
+  priority_order: string[];
+  created_at: string;
+}

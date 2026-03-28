@@ -10,10 +10,12 @@ import type {
   ChapterPacketListResponse,
   DashboardResponse,
   DiffResponse,
+  EvaluationScorecard,
   HealthResponse,
   HistoryResponse,
   LineageResponse,
   QATrend,
+  RepairPlan,
   RuntimeControlCatalogResponse,
   RuntimeControlDetailResponse,
   RuntimeControlUpdateResponse,
@@ -464,5 +466,36 @@ export const getQATrends = () =>
   request<{ trends: QATrend[]; overall_pass_rate: number; revision_rate: number }>(
     '/api/analytics/qa-trends',
   );
+
+// Evaluation & Repair subsystem
+export const getEvaluationCategories = () =>
+  request<{ categories: Record<string, { evaluator_id: string; required_inputs: string[]; output_schema: string }[]> }>(
+    '/api/evaluation/categories',
+  );
+
+export const runEvaluation = (body: {
+  artifact_id: string;
+  artifact_type?: string;
+  text?: string;
+  artifacts?: Record<string, unknown>;
+  context?: Record<string, unknown>;
+  categories?: string[];
+}) =>
+  request<{ scorecard: EvaluationScorecard }>('/api/evaluation/run', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+
+export const getRepairPlan = (body: {
+  artifact_id: string;
+  artifact_type?: string;
+  text?: string;
+  artifacts?: Record<string, unknown>;
+  context?: Record<string, unknown>;
+}) =>
+  request<{ scorecard: EvaluationScorecard; repair_plan: RepairPlan }>('/api/evaluation/repair-plan', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
 
 export { ApiError };

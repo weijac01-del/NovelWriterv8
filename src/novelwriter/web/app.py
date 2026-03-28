@@ -2280,6 +2280,27 @@ class EvalRequest(BaseModel):
     content: str
 
 
+class EvaluationRunRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    artifact_id: str
+    artifact_type: str = "generic"
+    text: str = ""
+    artifacts: dict[str, Any] = Field(default_factory=dict)
+    context: dict[str, Any] = Field(default_factory=dict)
+    categories: list[str] | None = None
+
+
+class RepairPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    artifact_id: str
+    artifact_type: str = "generic"
+    text: str = ""
+    artifacts: dict[str, Any] = Field(default_factory=dict)
+    context: dict[str, Any] = Field(default_factory=dict)
+
+
 class ContextSummaryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -8706,6 +8727,113 @@ def create_app() -> FastAPI:
                 "parent": new_artifact.parent_artifact_id,
             }
         return result
+
+    # ---- Evaluation & Repair subsystem endpoints ----
+
+    @app.get("/api/evaluation/categories")
+    def evaluation_categories() -> dict:
+        """List available evaluation categories and registered evaluators."""
+        from novelwriter.evaluation import VALID_CATEGORIES, create_default_registry
+
+        registry = create_default_registry()
+        categories: dict[str, list[dict[str, Any]]] = {}
+        for cat in sorted(VALID_CATEGORIES):
+            evaluators = registry.get_by_category(cat)
+            categories[cat] = [
+                {
+                    "evaluator_id": e.evaluator_id,
+                    "required_inputs": e.required_inputs,
+                    "output_schema": e.output_schema_name,
+                }
+                for e in evaluators
+            ]
+        return {"categories": categories}
+
+    @app.post("/api/evaluation/run")
+    def evaluation_run(request: EvaluationRunRequest) -> dict:
+        """Run evaluation subsystem evaluators against provided artifact data.
+
+        Returns a scorecard with per-category scores, findings, and
+        recommendations.
+        """
+        from novelwriter.evaluation import (
+            ScorecardBuilder,
+            create_default_registry,
+        )
+
+        registry = create_default_registry()
+        results = []
+
+        # Build artifact dict from request, ensuring 'text' is always present
+        eval_artifacts: dict[str, Any] = dict(request.artifacts)
+        if request.text:
+            eval_artifacts.setdefault("text", request.text)
+
+        all_evaluators = registry.list_all()
+        for ev in all_evaluators:
+            # Filter to requested categories if specified
+            if request.categories and ev.category not in request.categories:
+                continue
+            # Check required inputs are present
+            missing = [r for r in ev.required_inputs if r not in eval_artifacts]
+            if missing:
+                continue
+            try:
+                result = ev.evaluate(eval_artifacts, request.context)
+                results.append(result)
+            except Exception:
+                pass  # Skip evaluators that fail on given inputs
+
+        builder = ScorecardBuilder()
+        scorecard = builder.build(
+            target_artifact_id=request.artifact_id,
+            target_artifact_type=request.artifact_type,
+            results=results,
+        )
+        return {"scorecard": scorecard.model_dump(mode="json")}
+
+    @app.post("/api/evaluation/repair-plan")
+    def evaluation_repair_plan(request: RepairPlanRequest) -> dict:
+        """Run evaluators and generate a bounded repair plan.
+
+        Returns both the scorecard and the repair plan with prioritised
+        recommendations.
+        """
+        from novelwriter.evaluation import (
+            ScorecardBuilder,
+            create_default_registry,
+        )
+        from novelwriter.repair import BoundedRepairPlanner
+
+        registry = create_default_registry()
+        results = []
+
+        eval_artifacts: dict[str, Any] = dict(request.artifacts)
+        if request.text:
+            eval_artifacts.setdefault("text", request.text)
+
+        for ev in registry.list_all():
+            missing = [r for r in ev.required_inputs if r not in eval_artifacts]
+            if missing:
+                continue
+            try:
+                result = ev.evaluate(eval_artifacts, request.context)
+                results.append(result)
+            except Exception:
+                pass
+
+        builder = ScorecardBuilder()
+        scorecard = builder.build(
+            target_artifact_id=request.artifact_id,
+            target_artifact_type=request.artifact_type,
+            results=results,
+        )
+        planner = BoundedRepairPlanner()
+        repair_plan = planner.plan(scorecard)
+        return {
+            "scorecard": scorecard.model_dump(mode="json"),
+            "repair_plan": repair_plan.model_dump(mode="json"),
+        }
 
     # SPA catch-all: serve React app for client-side routes
     @app.get("/{full_path:path}", response_class=HTMLResponse)
