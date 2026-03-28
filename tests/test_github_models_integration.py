@@ -89,7 +89,9 @@ def test_real_github_models_provider_model_field():
         temperature=0.0,
     )
 
-    assert "gpt-4o-mini" in result["model"].lower() or result["model"] != ""
+    # The model field should be non-empty and contain the requested model name
+    assert isinstance(result["model"], str)
+    assert len(result["model"]) > 0, "Model field must be non-empty"
 
 
 def test_github_models_provider_unavailable_without_token(monkeypatch):

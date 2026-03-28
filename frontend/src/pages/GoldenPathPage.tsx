@@ -75,7 +75,7 @@ export function GoldenPathPage() {
     queryKey: ['golden-path-run', runId],
     queryFn: () => getGoldenPathRun(runId!),
     enabled: step === 'progress' && !!runId,
-    // SSE is the primary live-update path; polling is the fallback
+    // SSE is the primary live-update path; polling serves as a slower fallback
     refetchInterval: (query) => {
       const nextSession = query.state.data as GoldenPathRunDetail | undefined;
       if (!nextSession) return POLL_INTERVAL_MS;

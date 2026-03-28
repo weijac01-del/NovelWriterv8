@@ -27,10 +27,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const issues = runDetail.issues ?? [];
   const continuity = runDetail.continuity ?? [];
   const allExports = exportQuery.data?.exports ?? [];
-  // Filter exports to the current run where possible
-  const exports: ExportFile[] = allExports.filter(
-    (file) => file.path.includes(runId) || allExports.length <= 10,
-  );
+  // Prefer exports matching this run; fall back to all if none match
+  const runExports = allExports.filter((file) => file.path.includes(runId));
+  const exports: ExportFile[] = runExports.length > 0 ? runExports : allExports;
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
 
   // Group artifacts by likely type based on ID patterns
