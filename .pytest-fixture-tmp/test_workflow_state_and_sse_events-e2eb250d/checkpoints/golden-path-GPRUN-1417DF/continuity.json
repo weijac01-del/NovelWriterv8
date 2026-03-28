@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "id": "LEDGER-B60F6B",
+    "type": "continuity_ledger",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-28",
+    "updated": "2026-03-28",
+    "depends_on": [
+      "SPEC-E09365"
+    ],
+    "tags": [
+      "continuity_ledger"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Continuity ledger for 'SPEC-E09365'"
+  },
+  "entities": [
+    {
+      "entity_id": "CHAR-9A6C88",
+      "entity_type": "character",
+      "name": "Protagonist",
+      "details": "Role: protagonist. Arc: Transformation from resistance to embracing human condition."
+    },
+    {
+      "entity_id": "LOC-B4DA6E",
+      "entity_type": "location",
+      "name": "Urban cityscape",
+      "details": "Location in Urban cityscape."
+    },
+    {
+      "entity_id": "LOC-59D6C4",
+      "entity_type": "location",
+      "name": "Secondary location",
+      "details": "Location in Urban cityscape."
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": "EVT-1BB66C",
+      "summary": "Chapter 1: Chapter 1 (455 words drafted)",
+      "chapter_ref": "CH-55F968"
+    },
+    {
+      "event_id": "EVT-AF25B2",
+      "summary": "Chapter 2: Chapter 2 (369 words drafted)",
+      "chapter_ref": "CH-0DCAAC"
+    },
+    {
+      "event_id": "EVT-874DB4",
+      "summary": "Chapter 3: Chapter 3 (421 words drafted)",
+      "chapter_ref": "CH-E89B8C"
+    }
+  ],
+  "setup_payoff": [
+    {
+      "setup": "human condition setup",
+      "payoff": "payoff"
+    }
+  ],
+  "unresolved_threads": [
+    "What drives Protagonist?"
+  ]
+}

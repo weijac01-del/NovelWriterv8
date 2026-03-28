@@ -1,0 +1,18 @@
+{
+  "export_id": "EXPORT-7D676A",
+  "project_title": "Storm Cipher",
+  "exported_at": "2026-03-28T05:36:01.504352+00:00",
+  "spec_id": "SPEC-E09365",
+  "chapter_count": 3,
+  "total_word_count": 1245,
+  "qa_passed": false,
+  "revision_applied": true,
+  "files": [
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/manuscript.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/spec.json",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/qa_report.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/planning.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/continuity.json",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_workflow_state_and_sse_events-e2eb250d/checkpoints/golden-path-GPRUN-1417DF/revision_log.json"
+  ]
+}

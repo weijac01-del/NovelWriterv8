@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "id": "REV-000001",
+    "type": "revision_log",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "QA-000001"
+    ],
+    "tags": [
+      "revision",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege revision log proving QA-led iteration before export."
+  },
+  "target_id": "SPEC-000001",
+  "initial_qa_status": "fail",
+  "final_qa_status": "pass",
+  "total_passes": 2,
+  "total_issues_found": 3,
+  "total_issues_resolved": 3,
+  "passes": [
+    {
+      "pass_type": "developmental",
+      "pass_number": 1,
+      "issues_addressed": 2,
+      "issues_resolved": 2,
+      "changes_applied": [
+        {
+          "change_id": "CHG-000001",
+          "issue_id": "ISS-000001",
+          "chapter_number": 1,
+          "change_type": "rewrite",
+          "description": "Clarified the causal link between record alteration and public stakes.",
+          "original_snippet": "Generic anomaly language.",
+          "revised_snippet": "Specific casualty-list discrepancy with provenance consequence."
+        }
+      ],
+      "qa_before": "fail",
+      "qa_after": "pass",
+      "summary": "Raised evidentiary clarity and clarified institutional stakes."
+    },
+    {
+      "pass_type": "line",
+      "pass_number": 2,
+      "issues_addressed": 1,
+      "issues_resolved": 1,
+      "changes_applied": [
+        {
+          "change_id": "CHG-000002",
+          "issue_id": "ISS-000003",
+          "chapter_number": 2,
+          "change_type": "patch",
+          "description": "Tightened cadence to better match the suspense-clipped style preset.",
+          "original_snippet": "Long explanatory paragraph.",
+          "revised_snippet": "Two clipped, scene-pressure paragraphs."
+        }
+      ],
+      "qa_before": "pass",
+      "qa_after": "pass",
+      "summary": "Improved sentence pressure without relaxing QA or continuity constraints."
+    }
+  ],
+  "revision_complete": true,
+  "summary": "All surfaced QA issues were resolved before export packaging.",
+  "revision_id": "REV-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "REV-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00"
+}

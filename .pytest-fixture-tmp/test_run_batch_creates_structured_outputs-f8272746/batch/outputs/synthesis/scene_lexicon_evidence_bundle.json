@@ -1,0 +1,34 @@
+{
+  "bundle_id": "scene_lexicon_evidence_bundle__agent_book_chunk_relation_evaluation_batch",
+  "target_pack_family": "scene_lexicon_pack",
+  "safe_use_posture": "abstraction_only",
+  "scene_function_counts": {
+    "investigation": 1,
+    "revelation": 1
+  },
+  "register_counts": {
+    "mid": 1
+  },
+  "density_counts": {
+    "rich": 1
+  },
+  "sentence_length_bias_counts": {
+    "short_to_medium": 1
+  },
+  "sensory_channel_counts": {
+    "tactile": 1,
+    "visual": 1
+  },
+  "move_pattern_counts": {
+    "establish_context > situate_characters > dialogue_exchange > environmental_beat > investigation": 1
+  },
+  "representative_sources": [
+    "example_book",
+    "ood_books_for_coser_models",
+    "test_set"
+  ],
+  "risk_flags": [
+    "copyrighted_expressive_text_present_in_raw_inputs",
+    "human_review_required_before_pack_population"
+  ]
+}

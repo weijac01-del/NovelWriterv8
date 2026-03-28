@@ -1,0 +1,39 @@
+{
+  "bundle_id": "diction_pack_evidence_bundle__agent_book_chunk_relation_evaluation_batch",
+  "target_pack_family": "diction_pack",
+  "safe_use_posture": "abstraction_only",
+  "domain": "narrative_scene_analysis",
+  "reader_facing_goal": "Support abstraction-only scene diction calibration for book-scale sources.",
+  "register_counts": {
+    "mid": 1
+  },
+  "density_counts": {
+    "rich": 1
+  },
+  "term_bands": {
+    "core_terms": [
+      "investigation",
+      "search",
+      "discover",
+      "investigate",
+      "reveal",
+      "revelation",
+      "truth",
+      "archive",
+      "mara",
+      "tower",
+      "investigates",
+      "ruined",
+      "discovers",
+      "hidden",
+      "silent",
+      "while",
+      "dust"
+    ],
+    "secondary_terms": []
+  },
+  "authenticity_rules": [
+    "Use only abstracted narrative terms, not memorable source phrasing.",
+    "Treat scene-derived diction as evidence for editorial packs, not generation retrieval."
+  ]
+}

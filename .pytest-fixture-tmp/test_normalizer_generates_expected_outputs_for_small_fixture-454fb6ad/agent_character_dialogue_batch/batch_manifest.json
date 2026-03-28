@@ -1,0 +1,252 @@
+{
+  "batch_id": "agent_character_dialogue_batch",
+  "batch_root": ".",
+  "sources_handled": [
+    {
+      "source_id": "character_codex",
+      "source_name": "CharacterCodex",
+      "source_file_name": "character_codex.json",
+      "source_file_path": "inputs/raw/character_codex.json",
+      "source_size_bytes": 249,
+      "source_sha1": "febdcc7463c251cb73ece74932e400b092bdbfa2",
+      "source_mode": "persona_dataset",
+      "authoritative_source_path": "Source Material/Raw Data/character_codex.json",
+      "other_repo_copies": [
+        "Source Material/Raw Data/character_codex.json",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/character_codex.json",
+        "Source Material/Working/agent_character_dialogue_batch/inputs/raw/character_codex.json"
+      ]
+    },
+    {
+      "source_id": "coser_test_set",
+      "source_name": "CoSER Test Set",
+      "source_file_name": "test_set.json",
+      "source_file_path": "inputs/raw/test_set.json",
+      "source_size_bytes": 651,
+      "source_sha1": "86745617726dd7beb6071db3c79c57723423d7a6",
+      "source_mode": "structured_dialogue_dataset",
+      "authoritative_source_path": "Source Material/Raw Data/test_set.json",
+      "other_repo_copies": [
+        ".pytest-fixture-tmp/test_run_batch_creates_structured_outputs-f8272746/batch/raw_inputs/test_set.json",
+        "Source Material/Raw Data/test_set.json",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/test_set.json",
+        "Source Material/Working/agent_book_chunk_relation_evaluation_batch/raw_inputs/test_set.json",
+        "Source Material/Working/agent_character_dialogue_batch/inputs/raw/test_set.json"
+      ]
+    },
+    {
+      "source_id": "dialogue_train_2",
+      "source_name": "Dialogue Train Split",
+      "source_file_name": "train 2.csv",
+      "source_file_path": "inputs/raw/train 2.csv",
+      "source_size_bytes": 138,
+      "source_sha1": "aaa7cbc4880fc2f00bac399dd463d1fe8c871676",
+      "source_mode": "speaker_tagged_dialogue",
+      "authoritative_source_path": "Source Material/Raw Data/train 2.csv",
+      "other_repo_copies": [
+        "Source Material/Raw Data/train 2.csv",
+        "Source Material/Working/agent_3_semantic_diction_supplemental_batch/raw_inputs/train 2.csv",
+        "Source Material/Working/agent_character_dialogue_batch/inputs/raw/train 2.csv"
+      ]
+    },
+    {
+      "source_id": "dialogue_test_2",
+      "source_name": "Dialogue Test Split",
+      "source_file_name": "test 2.csv",
+      "source_file_path": "inputs/raw/test 2.csv",
+      "source_size_bytes": 115,
+      "source_sha1": "e9965adda3d744c3fbdc03ae01e5f8ba7c100a57",
+      "source_mode": "speaker_tagged_dialogue",
+      "authoritative_source_path": "Source Material/Raw Data/test 2.csv",
+      "other_repo_copies": [
+        "Source Material/Raw Data/test 2.csv",
+        "Source Material/Working/agent_character_dialogue_batch/inputs/raw/test 2.csv"
+      ]
+    }
+  ],
+  "outputs_created": {
+    "raw_normalized": {
+      "raw_character_record": {
+        "path": "normalized/raw_character_record.jsonl.gz",
+        "record_count": 3,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_scenario_record": {
+        "path": "normalized/raw_scenario_record.jsonl.gz",
+        "record_count": 4,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_summary_record": {
+        "path": "normalized/raw_summary_record.jsonl.gz",
+        "record_count": 3,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_metadata_record": {
+        "path": "normalized/raw_metadata_record.jsonl.gz",
+        "record_count": 3,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_dialogue_turn": {
+        "path": "normalized/raw_dialogue_turn.jsonl.gz",
+        "record_count": 2,
+        "allowed_downstream_use": "abstraction_only"
+      },
+      "raw_relation_record": {
+        "path": "normalized/raw_relation_record.jsonl.gz",
+        "record_count": 1,
+        "allowed_downstream_use": "abstraction_only"
+      }
+    },
+    "evidence_candidates": {
+      "character_voice_candidate": {
+        "path": "evidence/character_voice_candidate.jsonl.gz",
+        "record_count": 5,
+        "target_later_wave_family": "voice_pack",
+        "target_later_wave_families": [
+          "voice_pack"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "dialogue_behavior_candidate": {
+        "path": "evidence/dialogue_behavior_candidate.jsonl.gz",
+        "record_count": 5,
+        "target_later_wave_family": "dialogue_behavior",
+        "target_later_wave_families": [
+          "dialogue_behavior"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "character_archetype_candidate": {
+        "path": "evidence/character_archetype_candidate.jsonl.gz",
+        "record_count": 7,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "character_trait_candidate": {
+        "path": "evidence/character_trait_candidate.jsonl.gz",
+        "record_count": 8,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "character_role_candidate": {
+        "path": "evidence/character_role_candidate.jsonl.gz",
+        "record_count": 6,
+        "target_later_wave_family": "persona_system",
+        "target_later_wave_families": [
+          "persona_system"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "continuity_signal_candidate": {
+        "path": "evidence/continuity_signal_candidate.jsonl.gz",
+        "record_count": 5,
+        "target_later_wave_family": "continuity",
+        "target_later_wave_families": [
+          "continuity"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_function_candidate": {
+        "path": "evidence/scene_function_candidate.jsonl.gz",
+        "record_count": 3,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_diction_signal": {
+        "path": "evidence/scene_diction_signal.jsonl.gz",
+        "record_count": 3,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scene_syntax_signal": {
+        "path": "evidence/scene_syntax_signal.jsonl.gz",
+        "record_count": 1,
+        "target_later_wave_family": "scene_lexicon",
+        "target_later_wave_families": [
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "scenario_prompt_candidate": {
+        "path": "evidence/scenario_prompt_candidate.jsonl.gz",
+        "record_count": 4,
+        "target_later_wave_family": "mixed",
+        "target_later_wave_families": [
+          "dialogue_behavior",
+          "persona_system",
+          "scene_lexicon"
+        ],
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      }
+    },
+    "synthesis_bundles": {
+      "voice_pack_precursor_bundles.json.gz": {
+        "path": "bundles/voice_pack_precursor_bundles.json.gz",
+        "record_count": 5,
+        "target_later_wave_family": "voice_pack",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "dialogue_behavior_bundles.json.gz": {
+        "path": "bundles/dialogue_behavior_bundles.json.gz",
+        "record_count": 5,
+        "target_later_wave_family": "dialogue_behavior",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      },
+      "persona_system_precursor_bundles.json.gz": {
+        "path": "bundles/persona_system_precursor_bundles.json.gz",
+        "record_count": 5,
+        "target_later_wave_family": "persona_system",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": true
+      },
+      "scene_lexicon_evidence_bundles.json.gz": {
+        "path": "bundles/scene_lexicon_evidence_bundles.json.gz",
+        "record_count": 3,
+        "target_later_wave_family": "scene_lexicon",
+        "allowed_downstream_use": "abstraction_only",
+        "requires_human_review": false
+      }
+    }
+  },
+  "safe_use_posture": {
+    "default_allowed_downstream_use": "abstraction_only",
+    "raw_layer_policy": "raw source files copied locally; normalized outputs retain hashes/stats instead of expressive text",
+    "human_review_triggers": [
+      "ip_heavy literary characters",
+      "voice behavior tied to recognizable characters",
+      "unclear licensing for copied dialogue datasets"
+    ]
+  },
+  "unresolved_issues": [
+    "CSV dialogue datasets use transient speaker labels like Person1/Person2, so character persistence is role-slot based rather than identity based.",
+    "Source licensing is not explicit in the landing zone and remains marked unknown_needs_review or unknown_ip_heavy."
+  ],
+  "rerun_command": "python 'Source Material/Working/agent_character_dialogue_batch/normalize_character_dialogue_batch.py'",
+  "production_manifest_path": "production_manifest.json",
+  "validation_report_path": "validation_report.json",
+  "canonical_notes_path": "implementation_notes.md"
+}

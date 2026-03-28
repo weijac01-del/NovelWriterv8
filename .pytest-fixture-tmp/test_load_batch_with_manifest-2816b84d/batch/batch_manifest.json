@@ -1,0 +1,1 @@
+{"batch_id": "test", "sources_handled": [{"source_id": "src-1", "source_name": "Source One", "allowed_downstream_use": "abstraction_only", "license_status": "unknown"}]}

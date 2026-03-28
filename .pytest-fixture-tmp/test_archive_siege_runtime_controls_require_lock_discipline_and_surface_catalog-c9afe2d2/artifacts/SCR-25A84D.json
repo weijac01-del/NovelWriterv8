@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "id": "SCR-25A84D",
+    "type": "spec_change_request",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "spec-change",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege locked-spec change request."
+  },
+  "request_id": "SCR-25A84D",
+  "target_spec_id": "SPEC-000001",
+  "current_spec_revision_id": "SPEC-000001",
+  "approval_status": "pending",
+  "rationale": "Archive Siege should test a four-act escalation pass.",
+  "requested_changes": [
+    {
+      "field_path": "story_architecture.framework_id",
+      "current_value": "save-the-cat",
+      "requested_value": "4-act",
+      "rationale": "Trial a four-act commercial escalation model."
+    }
+  ],
+  "downstream_impact": [
+    "Planning board structure roles may shift.",
+    "Non-approved chapter packets must snapshot the new locked-spec request if approved later.",
+    "QA expectations and editorial context must be re-derived after approval."
+  ],
+  "revision_id": "SCR-25A84D",
+  "parent_revision": null,
+  "revision_history": [
+    "SCR-25A84D"
+  ],
+  "updated_by": "archive-siege-spec-change",
+  "updated_at": "2026-03-28T05:38:10.410133+00:00"
+}

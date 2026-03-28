@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "id": "NOTES-000001",
+    "type": "planning_notes",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001",
+      "STRUCT-000001",
+      "SCENES-000001"
+    ],
+    "tags": [
+      "planning",
+      "notes",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege planning notes connecting spec, runtime controls, QA posture, and export posture."
+  },
+  "spec_id": "SPEC-000001",
+  "governed_by_spec_revision_id": "SPEC-000001",
+  "framework_id": "save-the-cat",
+  "notes": [
+    {
+      "note_id": "NOTE-ARCHIVE-001",
+      "label": "Story contract",
+      "text": "A society cannot defend truth if it treats memory as a market commodity.",
+      "source": "Novel Spec"
+    },
+    {
+      "note_id": "NOTE-ARCHIVE-002",
+      "label": "Runtime posture",
+      "text": "Genre bundle GB-THRILLER-PSYCHOLOGICAL-V1 and style preset SP-SUSPENSE-CLIPPED-V1 are active and visible.",
+      "source": "Runtime controls"
+    },
+    {
+      "note_id": "NOTE-ARCHIVE-003",
+      "label": "Revision guardrail",
+      "text": "Locked story framework beats remain visible in chapter construction.; Imported runtime packs remain abstraction-only when rights are unknown.",
+      "source": "Revision posture"
+    }
+  ],
+  "revision_id": "NOTES-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "NOTES-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00",
+  "lock_status": "unlocked"
+}

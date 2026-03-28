@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "id": "EDBRIEF-000001",
+    "type": "editorial_brief",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "QA-000001",
+      "REV-000001"
+    ],
+    "tags": [
+      "editorial",
+      "brief",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege editorial intelligence brief."
+  },
+  "brief_id": "EDBRIEF-000001",
+  "run_id": "GPRUN-ARCHIVE-SIEGE",
+  "generated_at": "2026-03-27T12:00:00+00:00",
+  "manuscript_title": "Archive Siege",
+  "overall_quality_score": 0.89,
+  "strengths": [
+    "Governance mechanics stay legible under thriller pressure.",
+    "Evidence trail drives reveals instead of post hoc explanation.",
+    "Runtime control choices visibly align with scene cadence and QA posture."
+  ],
+  "weaknesses": [
+    "Later-act political opposition is stronger in concept than in the current surfaced chapters."
+  ],
+  "recommendations": [
+    "Expand the council power bloc into clearer on-page antagonistic force by Chapter 5.",
+    "Keep document inserts sparse and always in service of scene pressure."
+  ],
+  "qa_summary": {
+    "overall_status": "pass",
+    "resolved_issue_count": 3
+  },
+  "revision_summary": {
+    "passes": 2,
+    "revision_complete": true
+  },
+  "word_count": 5600,
+  "chapter_count": 2,
+  "governance_metadata": {
+    "spec_locked": true,
+    "runtime_controls_visible": true,
+    "originality_posture": "Imported packs used as abstract control surfaces only where rights remain unknown."
+  },
+  "revision_id": "EDBRIEF-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "EDBRIEF-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00"
+}

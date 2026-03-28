@@ -1,0 +1,20 @@
+{
+  "record_id": "inf-296b8b6fb68b",
+  "run_id": "persist-test",
+  "stage_name": "concept_generation",
+  "provider_id": "mock-ai",
+  "model_name": "m",
+  "prompt_id": "concept_generation",
+  "prompt_version": "v1.0",
+  "input_payload": "Generate 3 novel concepts from these story elements:\n\nThemes: {themes}\nCharacters: {characters}\nSetting: {setting}\nGenre conventions: {genre_conventions}\n",
+  "output_payload": "{\"concepts\": [{\"title\": \"The Last Cartographer\", \"logline\": \"A cartographer discovers that the maps they draw reshape reality itself.\", \"genre\": \"Literary Fiction\", \"themes\": [\"identity\", \"perception\", \"power of creation\"], \"target_audience\": \"Adult literary fiction readers who enjoy magical realism\", \"reader_promise\": \"A mind-bending journey where the line between map and territory dissolves\", \"differentiation\": \"Unique premise combining cartography with reality manipulation\", \"risk_flags\": [\"complex metaphysics may alienate casual readers\"]}, {\"title\": \"Meridian Lines\", \"logline\": \"Two rival mapmakers race to chart an unmappable territory that exists between dimensions.\", \"genre\": \"Literary Fiction\", \"themes\": [\"rivalry\", \"discovery\", \"the unknown\"], \"target_audience\": \"Readers of literary speculative fiction\", \"reader_promise\": \"An intellectual adventure that questions what we can truly know\", \"differentiation\": \"Dual protagonist structure with competing worldviews\", \"risk_flags\": [\"pacing may be slow for thriller fans\"]}, {\"title\": \"Paper Territories\", \"logline\": \"A grieving cartographer finds solace mapping imaginary lands, until the lands start mapping back.\", \"genre\": \"Literary Fiction\", \"themes\": [\"grief\", \"healing\", \"imagination\"], \"target_audience\": \"Literary fiction readers who enjoy emotional depth\", \"reader_promise\": \"A poignant exploration of how we navigate loss through creation\", \"differentiation\": \"Emotional core wrapped in a fantastical premise\", \"risk_flags\": []}]}",
+  "parsed_result": null,
+  "status": "success",
+  "error_message": null,
+  "latency_ms": 25,
+  "input_tokens": 131,
+  "output_tokens": 377,
+  "total_tokens": 508,
+  "cost_estimate_usd": 0.00024585,
+  "timestamp": "2026-03-28T05:35:57.128127+00:00"
+}

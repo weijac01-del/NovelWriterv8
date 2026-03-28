@@ -1,0 +1,22 @@
+{
+  "registry_id": "source-intelligence-registry",
+  "version": "v1.0",
+  "exported_at": "2026-03-28T05:35:58.637158+00:00",
+  "entry_count": 2,
+  "entries": [
+    {
+      "source_id": "s1",
+      "source_name": "Source One",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown"
+    },
+    {
+      "source_id": "s2",
+      "source_name": "Source Two",
+      "allowed_downstream_use": "abstraction_only",
+      "license_status": "unknown"
+    }
+  ],
+  "violation_count": 0,
+  "violations": []
+}

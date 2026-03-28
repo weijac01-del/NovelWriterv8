@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "id": "BRIEF-000001",
+    "type": "normalized_brief",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "PKT-000001"
+    ],
+    "tags": [
+      "research",
+      "normalized-brief",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Normalized brief converting the seed into a governed writing packet."
+  },
+  "project_title": "Archive Siege",
+  "normalized_seed": "An archivist at a municipal memory exchange discovers the city's official history is being rewritten in real time.",
+  "writing_problem": "How do you dramatize public records governance as a thriller engine without collapsing into exposition?",
+  "reader_contract": "Evidence-backed, twist-forward institutional thriller with close POV and visible civic stakes.",
+  "research_questions": [
+    "What would a provenance chain look like in a near-future archive?",
+    "How can public hearings function as thriller set pieces?",
+    "What rights-safe abstractions keep memory-market systems original and legible?"
+  ],
+  "control_defaults": {
+    "framework_id": "save-the-cat",
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1"
+  },
+  "revision_id": "BRIEF-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "BRIEF-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00"
+}

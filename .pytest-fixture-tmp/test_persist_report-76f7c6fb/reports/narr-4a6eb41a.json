@@ -1,0 +1,99 @@
+{
+  "report_id": "narr-4a6eb41a",
+  "run_id": "run-persist-r",
+  "generated_at": "2026-03-28T05:35:57.998632+00:00",
+  "narrative_health_score": 0.835,
+  "continuity_score": 0.88,
+  "engagement_score": 0.82,
+  "structure_score": 0.85,
+  "character_depth_score": 0.79,
+  "tension_arc_analysis": {
+    "chapter_1": 0.4,
+    "chapter_2": 0.5,
+    "chapter_3": 0.65
+  },
+  "theme_tracking": {
+    "grief": {
+      "present_in": [
+        "chapter_1",
+        "chapter_2",
+        "chapter_3"
+      ],
+      "strength": "strong"
+    },
+    "creation": {
+      "present_in": [
+        "chapter_2",
+        "chapter_3"
+      ],
+      "strength": "moderate"
+    },
+    "healing": {
+      "present_in": [
+        "chapter_3"
+      ],
+      "strength": "emerging"
+    }
+  },
+  "pacing_analysis": {
+    "chapter_1": "Measured, contemplative — effective for setup",
+    "chapter_2": "Slightly slow — could benefit from earlier inciting tension",
+    "chapter_3": "Good acceleration — mentor arrival drives momentum"
+  },
+  "editorial_findings": [
+    {
+      "finding_id": "narr-001",
+      "category": "character_depth",
+      "severity": "medium",
+      "title": "Underdeveloped supporting character",
+      "description": "David Chen lacks clear personal motivation beyond mentor archetype.",
+      "evidence": "No scenes showing David's own stakes or vulnerabilities.",
+      "location": "Chapters 3-6",
+      "recommendation": "Add a scene revealing David's personal connection to cartography."
+    },
+    {
+      "finding_id": "narr-002",
+      "category": "pacing",
+      "severity": "low",
+      "title": "Repetitive introspection in middle chapters",
+      "description": "Elena's internal monologue repeats similar grief themes without progression.",
+      "evidence": "Chapters 5 and 6 contain nearly identical reflections on loss.",
+      "location": "Chapters 5-6",
+      "recommendation": "Vary the emotional register of introspective passages."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "dec-b7d9ec3d",
+      "run_id": "run-persist-r",
+      "timestamp": "2026-03-28T05:35:57.998588+00:00",
+      "decision_type": "recommendation",
+      "category": "character_depth",
+      "action": "Add a scene revealing David's personal connection to cartography.",
+      "rationale": "Confidence 0.70 below auto-apply threshold 0.80.",
+      "gate_verdict": "conditional",
+      "evidence": [
+        "No scenes showing David's own stakes or vulnerabilities."
+      ],
+      "affected_targets": [
+        "Chapters 3-6"
+      ]
+    },
+    {
+      "decision_id": "dec-9abd9656",
+      "run_id": "run-persist-r",
+      "timestamp": "2026-03-28T05:35:57.998614+00:00",
+      "decision_type": "recommendation",
+      "category": "pacing",
+      "action": "Vary the emotional register of introspective passages.",
+      "rationale": "Confidence 0.55 below auto-apply threshold 0.80.",
+      "gate_verdict": "conditional",
+      "evidence": [
+        "Chapters 5 and 6 contain nearly identical reflections on loss."
+      ],
+      "affected_targets": [
+        "Chapters 5-6"
+      ]
+    }
+  ]
+}

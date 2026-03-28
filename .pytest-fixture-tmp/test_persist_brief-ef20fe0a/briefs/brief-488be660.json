@@ -1,0 +1,107 @@
+{
+  "brief_id": "brief-488be660",
+  "run_id": "run-persist",
+  "generated_at": "2026-03-28T05:35:57.958851+00:00",
+  "manuscript_title": "",
+  "overall_quality_score": 0.82,
+  "strengths": [
+    "Strong emotional core with compelling protagonist arc",
+    "Effective use of setting as metaphor for internal state",
+    "Well-paced opening that hooks the reader"
+  ],
+  "weaknesses": [
+    "Supporting characters need deeper motivation",
+    "Middle section pacing could be tightened",
+    "Theme of creation vs destruction underexplored in Act 2"
+  ],
+  "recommendations": [
+    "Expand David Chen's backstory in chapters 3-4 to deepen mentor relationship",
+    "Tighten pacing in chapters 5-7 by cutting repetitive introspection",
+    "Add a scene in Act 2 that directly confronts the creation/destruction theme",
+    "Strengthen the setup/payoff chain for the maps' power revelation"
+  ],
+  "style_score": {
+    "target_id": "manuscript",
+    "overall_score": 0.82,
+    "voice_consistency": 0.85,
+    "tone_consistency": 0.8,
+    "pacing_consistency": 0.78,
+    "diction_consistency": 0.84,
+    "findings": [
+      {
+        "finding_id": "style-001",
+        "category": "style_consistency",
+        "severity": "medium",
+        "title": "Tone shift in middle chapters",
+        "description": "Chapters 4-6 shift to a more detached tone compared to the intimate voice established in chapters 1-3.",
+        "evidence": "Chapter 1 uses 'she felt' constructions; chapters 4-6 use more distant 'one might observe' phrasing.",
+        "location": "Chapters 4-6",
+        "recommendation": "Revise middle chapters to maintain the intimate narrative distance established early."
+      },
+      {
+        "finding_id": "style-002",
+        "category": "style_consistency",
+        "severity": "low",
+        "title": "Diction level variation",
+        "description": "Minor vocabulary sophistication fluctuation between chapters.",
+        "evidence": "Chapter 2 uses simpler vocabulary than chapters 1 and 3.",
+        "location": "Chapter 2",
+        "recommendation": "Review chapter 2 for vocabulary consistency with surrounding chapters."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "style-001",
+      "category": "style_consistency",
+      "severity": "medium",
+      "title": "Tone shift in middle chapters",
+      "description": "Chapters 4-6 shift to a more detached tone compared to the intimate voice established in chapters 1-3.",
+      "evidence": "Chapter 1 uses 'she felt' constructions; chapters 4-6 use more distant 'one might observe' phrasing.",
+      "location": "Chapters 4-6",
+      "recommendation": "Revise middle chapters to maintain the intimate narrative distance established early."
+    },
+    {
+      "finding_id": "style-002",
+      "category": "style_consistency",
+      "severity": "low",
+      "title": "Diction level variation",
+      "description": "Minor vocabulary sophistication fluctuation between chapters.",
+      "evidence": "Chapter 2 uses simpler vocabulary than chapters 1 and 3.",
+      "location": "Chapter 2",
+      "recommendation": "Review chapter 2 for vocabulary consistency with surrounding chapters."
+    },
+    {
+      "finding_id": "narr-001",
+      "category": "character_depth",
+      "severity": "medium",
+      "title": "Underdeveloped supporting character",
+      "description": "David Chen lacks clear personal motivation beyond mentor archetype.",
+      "evidence": "No scenes showing David's own stakes or vulnerabilities.",
+      "location": "Chapters 3-6",
+      "recommendation": "Add a scene revealing David's personal connection to cartography."
+    },
+    {
+      "finding_id": "narr-002",
+      "category": "pacing",
+      "severity": "low",
+      "title": "Repetitive introspection in middle chapters",
+      "description": "Elena's internal monologue repeats similar grief themes without progression.",
+      "evidence": "Chapters 5 and 6 contain nearly identical reflections on loss.",
+      "location": "Chapters 5-6",
+      "recommendation": "Vary the emotional register of introspective passages."
+    }
+  ],
+  "qa_summary": {},
+  "revision_summary": {},
+  "word_count": 84,
+  "chapter_count": 3,
+  "governance_metadata": {
+    "gate_verdict": "approved",
+    "gate_reason": "All preconditions met.",
+    "spec_locked": true,
+    "qa_passed": false,
+    "generated_by": "EditorialIntelligenceEngine",
+    "version": "1.0.0"
+  }
+}

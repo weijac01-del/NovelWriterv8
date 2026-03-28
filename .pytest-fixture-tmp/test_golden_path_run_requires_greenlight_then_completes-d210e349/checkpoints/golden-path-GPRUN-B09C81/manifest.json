@@ -1,0 +1,18 @@
+{
+  "export_id": "EXPORT-DB9B6B",
+  "project_title": "Archive Siege",
+  "exported_at": "2026-03-28T05:36:00.494182+00:00",
+  "spec_id": "SPEC-D15DBB",
+  "chapter_count": 6,
+  "total_word_count": 2408,
+  "qa_passed": false,
+  "revision_applied": true,
+  "files": [
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/manuscript.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/spec.json",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/qa_report.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/planning.md",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/continuity.json",
+    "/home/runner/work/NovelWriterv2/NovelWriterv2/.pytest-fixture-tmp/test_golden_path_run_requires_greenlight_then_completes-d210e349/checkpoints/golden-path-GPRUN-B09C81/revision_log.json"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "id": "MANU-000002",
+    "type": "manuscript",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001",
+      "PLAN-SPEC-000001-002"
+    ],
+    "tags": [
+      "manuscript",
+      "chapter",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege Chapter 2 manuscript artifact."
+  },
+  "chapter_number": 2,
+  "title": "Chain of Custody",
+  "manuscript_html": "<p>Jonah Reed carried contraband like other men carried umbrellas: with practiced indifference and the expectation that bad weather would justify him.</p><p>He set the market ledger on Mara's terminal as if he were returning a library book. The file was already open to a list of civic memory futures somebody had bought two weeks ahead of the council vote.</p>",
+  "word_count_estimate": 51,
+  "lock_status": "unlocked",
+  "revision_id": "MANU-000002",
+  "parent_revision": null,
+  "revision_history": [
+    "MANU-000002"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00"
+}

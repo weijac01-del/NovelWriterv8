@@ -1,0 +1,1271 @@
+{
+  "metadata": {
+    "id": "QA-000001",
+    "type": "qa_results",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-28",
+    "depends_on": [
+      "MANU-000001",
+      "MANU-000002",
+      "LEDGER-000001"
+    ],
+    "tags": [
+      "qa",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege QA report after revision."
+  },
+  "target_id": "SPEC-000001",
+  "overall_status": "fail",
+  "checks": [
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "fail",
+      "severity": "medium",
+      "notes": "Chain of Custody is underplaying the public-hearing escalation promised by the save-the-cat planning scaffold.",
+      "remediation": "Restore the chapter's public-proof beat and sharpen the political counterpressure.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals failed to satisfy the governing matrix obligations.",
+      "failed_obligations": [
+        "struct:002:beat",
+        "struct:002:pacing",
+        "scene:002:summary",
+        "scene:002:pov",
+        "scene:002:events",
+        "scene:002:length"
+      ]
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "fail",
+      "severity": "medium",
+      "notes": "Provenance-chain language repeats too often in close succession.",
+      "remediation": "Tighten repeated phrasing and vary the line-level cadence.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals failed to satisfy the governing matrix obligations.",
+      "failed_obligations": [
+        "struct:002:beat",
+        "scene:002:summary"
+      ]
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Single close-third POV remains intact.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Chapter honors the visible planning role.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Current text stays within the locked Archive Siege governing spec.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pass",
+      "severity": "low",
+      "notes": "No unresolved conflicts against committed continuity state.",
+      "remediation": "",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Line-level repetition stays within acceptable bounds.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pass",
+      "severity": "low",
+      "notes": "Text remains within the repo's originality-safe posture.",
+      "remediation": "",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Observed signals satisfy the governing matrix obligations.",
+      "failed_obligations": []
+    }
+  ],
+  "revision_id": "QA-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "QA-000001"
+  ],
+  "updated_by": "chapter-factory-qa",
+  "updated_at": "2026-03-28T05:38:10.805330+00:00",
+  "failure_summary_by_chapter": [
+    {
+      "chapter_number": 1,
+      "packet_id": "CHPK-ARCHIVE-001",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 2,
+      "packet_id": "CHPK-ARCHIVE-002",
+      "failed_gate_ids": [
+        "chapter-plan-alignment",
+        "repetition-line-warning"
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "packet_id": "CHPK-ARCHIVE-003",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 4,
+      "packet_id": "CHPK-ARCHIVE-004",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 5,
+      "packet_id": "CHPK-ARCHIVE-005",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 6,
+      "packet_id": "CHPK-ARCHIVE-006",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 7,
+      "packet_id": "CHPK-ARCHIVE-007",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 8,
+      "packet_id": "CHPK-ARCHIVE-008",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 9,
+      "packet_id": "CHPK-ARCHIVE-009",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 10,
+      "packet_id": "CHPK-ARCHIVE-010",
+      "failed_gate_ids": []
+    }
+  ],
+  "failure_summary_by_source_family": {
+    "predraft": 2,
+    "runtime": 9
+  },
+  "chapter_packets": [
+    {
+      "chapter_number": 1,
+      "packet_id": "CHPK-ARCHIVE-001",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "packet_id": "CHPK-ARCHIVE-002",
+      "queue_state": "revision_required",
+      "blocking_reasons": [
+        "Blocking QA gates remain unresolved.",
+        "Structured revision tasks must be closed before approval."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "packet_id": "CHPK-ARCHIVE-003",
+      "queue_state": "ready_to_draft",
+      "blocking_reasons": [
+        "Draft has not been executed from the locked spec and approved planning row yet."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "packet_id": "CHPK-ARCHIVE-004",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "packet_id": "CHPK-ARCHIVE-005",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "packet_id": "CHPK-ARCHIVE-006",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "packet_id": "CHPK-ARCHIVE-007",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "packet_id": "CHPK-ARCHIVE-008",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "packet_id": "CHPK-ARCHIVE-009",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "packet_id": "CHPK-ARCHIVE-010",
+      "queue_state": "approved",
+      "blocking_reasons": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    }
+  ]
+}

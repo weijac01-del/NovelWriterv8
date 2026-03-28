@@ -1,0 +1,82 @@
+{
+  "checkpoint_id": "CHKPT-6A99C7",
+  "run_id": "RUN-E8560B",
+  "project_id": "TEST-PROJ",
+  "created_at": "2026-03-28T05:35:59.622530+00:00",
+  "step_records": [
+    {
+      "step_id": "plan_CH-001",
+      "step_type": "plan_scenes",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.620981+00:00",
+      "completed_at": "2026-03-28T05:35:59.621019+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-228781"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 70,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    },
+    {
+      "step_id": "draft_CH-001",
+      "step_type": "draft_scene",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.621692+00:00",
+      "completed_at": "2026-03-28T05:35:59.621733+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-E4C0FB"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 81,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    },
+    {
+      "step_id": "qa_CH-001",
+      "step_type": "qa_review",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.622425+00:00",
+      "completed_at": "2026-03-28T05:35:59.622473+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-385614"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 67,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    }
+  ],
+  "current_step": "qa_CH-001",
+  "graph_state": {
+    "plan_CH-001": {
+      "output_artifact_ids": [
+        "OUT-228781"
+      ],
+      "provider_used": "MOCK-001"
+    },
+    "step_snapshots": "{'plan_CH-001': {'plan_CH-001': {'output_artifact_ids': ['OUT-228781'], 'provider_used': 'MOCK-001'}}, 'draft_CH-001': {'plan_CH-001': {'output_artifact_ids': ['OUT-228781'], 'provider_used': 'MOCK-001'}, 'step_snapshots': {...}, 'draft_CH-001': {'output_artifact_ids': ['OUT-E4C0FB'], 'provider_used': 'MOCK-001'}}, 'qa_CH-001': {'plan_CH-001': {'output_artifact_ids': ['OUT-228781'], 'provider_used': 'MOCK-001'}, 'step_snapshots': \"{'plan_CH-001': {'plan_CH-001': {'output_artifact_ids': ['OUT-228781'], 'provider_used': 'MOCK-001'}}, 'draft_CH-001': {'plan_CH-001': {'output_artifact_ids': ['OUT-228781'], 'provider_used': 'MOCK-001'}, 'step_snapshots': {...}, 'draft_CH-001': {'output_artifact_ids': ['OUT-E4C0FB'], 'provider_used': 'MOCK-001'}}}\", 'draft_CH-001': {'output_artifact_ids': ['OUT-E4C0FB'], 'provider_used': 'MOCK-001'}, 'qa_CH-001': {'output_artifact_ids': ['OUT-385614'], 'provider_used': 'MOCK-001'}}}",
+    "draft_CH-001": {
+      "output_artifact_ids": [
+        "OUT-E4C0FB"
+      ],
+      "provider_used": "MOCK-001"
+    },
+    "qa_CH-001": {
+      "output_artifact_ids": [
+        "OUT-385614"
+      ],
+      "provider_used": "MOCK-001"
+    }
+  },
+  "resume_from": null
+}

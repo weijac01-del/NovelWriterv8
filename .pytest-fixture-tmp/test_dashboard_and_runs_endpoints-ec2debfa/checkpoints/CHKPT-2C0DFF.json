@@ -1,0 +1,105 @@
+{
+  "checkpoint_id": "CHKPT-2C0DFF",
+  "run_id": "RUN-6E0FC6",
+  "project_id": "TEST-PROJ",
+  "created_at": "2026-03-28T05:35:59.540072+00:00",
+  "step_records": [
+    {
+      "step_id": "bench_concept",
+      "step_type": "generate_concept",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.539153+00:00",
+      "completed_at": "2026-03-28T05:35:59.539180+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-AC4ED6"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 52,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    },
+    {
+      "step_id": "bench_draft_a",
+      "step_type": "draft_scene",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.539484+00:00",
+      "completed_at": "2026-03-28T05:35:59.539522+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-F1CFAE"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 80,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    },
+    {
+      "step_id": "bench_draft_b",
+      "step_type": "draft_scene",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.539745+00:00",
+      "completed_at": "2026-03-28T05:35:59.539773+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-CB165C"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 80,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    },
+    {
+      "step_id": "bench_eval_a",
+      "step_type": "qa_review",
+      "status": "completed",
+      "started_at": "2026-03-28T05:35:59.540002+00:00",
+      "completed_at": "2026-03-28T05:35:59.540029+00:00",
+      "duration_seconds": 0.0,
+      "input_artifact_ids": [],
+      "output_artifact_ids": [
+        "OUT-E2E1C1"
+      ],
+      "provider_used": "MOCK-001",
+      "token_count": 66,
+      "cost_estimate": 0.0,
+      "error_message": null,
+      "human_approval_required": false
+    }
+  ],
+  "current_step": "bench_eval_a",
+  "graph_state": {
+    "bench_concept": {
+      "output_artifact_ids": [
+        "OUT-AC4ED6"
+      ],
+      "provider_used": "MOCK-001"
+    },
+    "step_snapshots": "{'bench_concept': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}}, 'bench_draft_a': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}, 'step_snapshots': {...}, 'bench_draft_a': {'output_artifact_ids': ['OUT-F1CFAE'], 'provider_used': 'MOCK-001'}}, 'bench_draft_b': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}, 'step_snapshots': \"{'bench_concept': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}}, 'bench_draft_a': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}, 'step_snapshots': {...}, 'bench_draft_a': {'output_artifact_ids': ['OUT-F1CFAE'], 'provider_used': 'MOCK-001'}}}\", 'bench_draft_a': {'output_artifact_ids': ['OUT-F1CFAE'], 'provider_used': 'MOCK-001'}, 'bench_draft_b': {'output_artifact_ids': ['OUT-CB165C'], 'provider_used': 'MOCK-001'}}, 'bench_eval_a': {'bench_concept': {'output_artifact_ids': ['OUT-AC4ED6'], 'provider_used': 'MOCK-001'}, 'step_snapshots': '{\\'bench_concept\\': {\\'bench_concept\\': {\\'output_artifact_ids\\': [\\'OUT-AC4ED6\\'], \\'provider_used\\': \\'MOCK-001\\'}}, \\'bench_draft_a\\': {\\'bench_concept\\': {\\'output_artifact_ids\\': [\\'OUT-AC4ED6\\'], \\'provider_used\\': \\'MOCK-001\\'}, \\'step_snapshots\\': {...}, \\'bench_draft_a\\': {\\'output_artifact_ids\\': [\\'OUT-F1CFAE\\'], \\'provider_used\\': \\'MOCK-001\\'}}, \\'bench_draft_b\\': {\\'bench_concept\\': {\\'output_artifact_ids\\': [\\'OUT-AC4ED6\\'], \\'provider_used\\': \\'MOCK-001\\'}, \\'step_snapshots\\': \"{\\'bench_concept\\': {\\'bench_concept\\': {\\'output_artifact_ids\\': [\\'OUT-AC4ED6\\'], \\'provider_used\\': \\'MOCK-001\\'}}, \\'bench_draft_a\\': {\\'bench_concept\\': {\\'output_artifact_ids\\': [\\'OUT-AC4ED6\\'], \\'provider_used\\': \\'MOCK-001\\'}, \\'step_snapshots\\': {...}, \\'bench_draft_a\\': {\\'output_artifact_ids\\': [\\'OUT-F1CFAE\\'], \\'provider_used\\': \\'MOCK-001\\'}}}\", \\'bench_draft_a\\': {\\'output_artifact_ids\\': [\\'OUT-F1CFAE\\'], \\'provider_used\\': \\'MOCK-001\\'}, \\'bench_draft_b\\': {\\'output_artifact_ids\\': [\\'OUT-CB165C\\'], \\'provider_used\\': \\'MOCK-001\\'}}}', 'bench_draft_a': {'output_artifact_ids': ['OUT-F1CFAE'], 'provider_used': 'MOCK-001'}, 'bench_draft_b': {'output_artifact_ids': ['OUT-CB165C'], 'provider_used': 'MOCK-001'}, 'bench_eval_a': {'output_artifact_ids': ['OUT-E2E1C1'], 'provider_used': 'MOCK-001'}}}",
+    "bench_draft_a": {
+      "output_artifact_ids": [
+        "OUT-F1CFAE"
+      ],
+      "provider_used": "MOCK-001"
+    },
+    "bench_draft_b": {
+      "output_artifact_ids": [
+        "OUT-CB165C"
+      ],
+      "provider_used": "MOCK-001"
+    },
+    "bench_eval_a": {
+      "output_artifact_ids": [
+        "OUT-E2E1C1"
+      ],
+      "provider_used": "MOCK-001"
+    }
+  },
+  "resume_from": null
+}

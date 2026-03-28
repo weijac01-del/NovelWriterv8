@@ -339,7 +339,7 @@ class TestSceneEngine:
                     / "schemas"
                     / "examples"
                     / "novel_spec.json"
-                ).read_text()
+                ).read_text(encoding="utf-8")
             )
         )
 
@@ -616,7 +616,7 @@ class TestExport:
             assert len(manifest.files_created) > 0
             html_file = Path(manifest.files_created[0])
             assert html_file.exists()
-            assert "<html" in html_file.read_text().lower()
+            assert "<html" in html_file.read_text(encoding="utf-8").lower()
 
     def test_export_all_formats(self):
         from novelwriter.context_engine import ContextAssembler

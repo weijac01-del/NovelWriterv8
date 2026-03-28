@@ -1,0 +1,88 @@
+{
+  "pipeline_id": "source-promotion-pipeline",
+  "version": "v1.0",
+  "exported_at": "2026-03-28T05:35:58.670652+00:00",
+  "summary": {
+    "total_records": 3,
+    "tier_counts": {
+      "candidate": 3
+    },
+    "review_status_counts": {
+      "pending": 2,
+      "review_required": 1
+    },
+    "audit_log_entries": 1
+  },
+  "records": [
+    {
+      "record_id": "r1",
+      "record_type": "scene_function_candidate",
+      "source_id": "test-source-001",
+      "tier": "candidate",
+      "review_status": "pending",
+      "review_notes": "",
+      "promoted_at": null,
+      "reviewed_at": null,
+      "reviewer": null,
+      "confidence": 0.8,
+      "downstream_use": "abstraction_only",
+      "transformation_applied": null,
+      "history": [
+        {
+          "action": "created",
+          "tier": "candidate",
+          "timestamp": "2026-03-28T05:35:58.670604+00:00"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "record_type": "scene_function_candidate",
+      "source_id": "test-source-001",
+      "tier": "candidate",
+      "review_status": "pending",
+      "review_notes": "",
+      "promoted_at": null,
+      "reviewed_at": null,
+      "reviewer": null,
+      "confidence": 0.3,
+      "downstream_use": "abstraction_only",
+      "transformation_applied": null,
+      "history": [
+        {
+          "action": "created",
+          "tier": "candidate",
+          "timestamp": "2026-03-28T05:35:58.670608+00:00"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "record_type": "scene_function_candidate",
+      "source_id": "test-source-001",
+      "tier": "candidate",
+      "review_status": "review_required",
+      "review_notes": "",
+      "promoted_at": null,
+      "reviewed_at": null,
+      "reviewer": null,
+      "confidence": 0.9,
+      "downstream_use": "abstraction_only",
+      "transformation_applied": null,
+      "history": [
+        {
+          "action": "created",
+          "tier": "candidate",
+          "timestamp": "2026-03-28T05:35:58.670610+00:00"
+        }
+      ]
+    }
+  ],
+  "audit_log": [
+    {
+      "action": "intake",
+      "count": 3,
+      "timestamp": "2026-03-28T05:35:58.670613+00:00"
+    }
+  ]
+}

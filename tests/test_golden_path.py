@@ -57,7 +57,7 @@ DEMO_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_path_d
 @pytest.fixture
 def demo_input() -> GoldenPathInput:
     """Load the canonical demo fixture."""
-    data = json.loads(DEMO_FIXTURE.read_text())
+    data = json.loads(DEMO_FIXTURE.read_text(encoding="utf-8"))
     return GoldenPathInput(**data)
 
 
@@ -592,22 +592,43 @@ class TestExport:
             for fpath in bundle.files_written:
                 assert Path(fpath).exists(), f"Missing export file: {fpath}"
 
-            # Verify manuscript is readable
-            manuscript = (out / "manuscript.md").read_text()
+            # Verify manuscript is readable (explicit UTF-8 for Windows portability)
+            manuscript = (out / "manuscript.md").read_text(encoding="utf-8")
             assert "# The Cartographer's Prophecy" in manuscript
             assert "## Chapter 1" in manuscript
 
             # Verify spec.json is valid JSON
-            spec_data = json.loads((out / "spec.json").read_text())
+            spec_data = json.loads((out / "spec.json").read_text(encoding="utf-8"))
             assert spec_data["lock_status"] == "locked"
 
             # Verify QA report
-            qa_report = (out / "qa_report.md").read_text()
+            qa_report = (out / "qa_report.md").read_text(encoding="utf-8")
             assert "QA Report" in qa_report
 
             # Verify manifest
-            manifest = json.loads((out / "manifest.json").read_text())
+            manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
             assert manifest["project_title"] == "The Cartographer's Prophecy"
+
+    def test_export_files_unicode_safe(self, demo_input, locked_spec, draft, qa, planning, ledger):
+        """Regression: exported files containing Unicode symbols must round-trip on all platforms."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out = Path(tmpdir)
+            ExportBundler().export(
+                demo_input, locked_spec, draft, qa, planning, ledger, output_dir=out
+            )
+
+            # QA report uses ✅/❌ emoji; manuscript uses em-dashes (—).
+            # These must survive a UTF-8 write → read round-trip.
+            qa_report = (out / "qa_report.md").read_text(encoding="utf-8")
+            assert any(ch in qa_report for ch in ("✅", "❌")), (
+                "QA report should contain Unicode status emoji"
+            )
+
+            manuscript = (out / "manuscript.md").read_text(encoding="utf-8")
+            # Em-dash (U+2014) is used in chapter drafts
+            assert "\u2014" in manuscript, (
+                "Manuscript should contain em-dash characters"
+            )
 
 
 # ---------------------------------------------------------------------------

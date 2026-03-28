@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "id": "RELMAP-000001",
+    "type": "relationship_map",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001",
+      "CHARMAP-000001"
+    ],
+    "tags": [
+      "planning",
+      "relationship-map",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege relationship map tied directly to the governing spec."
+  },
+  "spec_id": "SPEC-000001",
+  "governed_by_spec_revision_id": "SPEC-000001",
+  "framework_id": "save-the-cat",
+  "entries": [
+    {
+      "relationship_id": "REL-000001",
+      "character_ids": [
+        "CHAR-000001",
+        "CHAR-000002"
+      ],
+      "label": "Frictional investigative alliance",
+      "dynamic": "Mara needs Jonah's reach while distrusting his appetite for spectacle.",
+      "public_face": "Archivist and journalist forced into a temporary joint front.",
+      "hidden_tension": "Each suspects the other could still trade truth for survival.",
+      "constraints": [
+        "Trust must advance through verified evidence rather than emotional confession.",
+        "Their alliance should sharpen public-risk stakes, not dilute them."
+      ]
+    }
+  ],
+  "revision_id": "RELMAP-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "RELMAP-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00",
+  "lock_status": "unlocked"
+}

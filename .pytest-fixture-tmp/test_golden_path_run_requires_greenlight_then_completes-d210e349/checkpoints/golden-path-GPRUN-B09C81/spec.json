@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "id": "SPEC-D15DBB",
+    "type": "novel_spec",
+    "status": "locked",
+    "version": "v1.0",
+    "created": "2026-03-28",
+    "updated": "2026-03-28",
+    "depends_on": [
+      "CPT-DD468C"
+    ],
+    "tags": [
+      "novel_spec"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Novel Spec for 'Archive Siege'"
+  },
+  "lock_status": "locked",
+  "commercial_positioning": {
+    "genre": "Speculative Thriller",
+    "subgenre": "escalating stakes",
+    "audience_segment": "Mainstream speculative thriller enthusiasts",
+    "promise_statement": "A page-turner that keeps you guessing until the final twist.",
+    "trope_bundle": {
+      "must": [
+        "escalating stakes"
+      ],
+      "prefer": [
+        "red herring",
+        "dual timeline"
+      ],
+      "avoid": [
+        "info dump",
+        "Mary Sue"
+      ]
+    },
+    "comps_shape": [
+      "Comp in Speculative Thriller space"
+    ],
+    "series_strategy": "Standalone"
+  },
+  "story_architecture": {
+    "beat_model": "3-act",
+    "framework_id": null,
+    "framework_notes": null,
+    "act_summaries": [
+      "Act 1 (Chapters 1-2): Setup \u2014 introduce Protagonist in Setting appropriate to Speculative Thriller. Establish the premise: A small-town archivist discovers the town's history is being rewritten in real t.",
+      "Act 2 (Chapters 3-4): Confrontation \u2014 escalating stakes around discovery. Midpoint reversal changes everything.",
+      "Act 3 (Chapters 5-6): Resolution \u2014 climax and denouement. Protagonist's arc completes."
+    ],
+    "midpoint_turn": "A revelation about discovery changes everything.",
+    "climax_design": "Protagonist faces the ultimate test of discovery.",
+    "theme_statement": "A story about discovery and time.",
+    "twist_budget": 2
+  },
+  "characters": [
+    {
+      "character_id": "CHAR-75B156",
+      "name": "Protagonist",
+      "role": "protagonist",
+      "wants": "Central desire tied to discovery",
+      "needs": "What they truly need: acceptance of time",
+      "wound": "Past trauma related to discovery",
+      "arc": "Transformation from resistance to embracing discovery"
+    }
+  ],
+  "relationships": [],
+  "setting_plan": {
+    "setting_overview": "Setting appropriate to Speculative Thriller",
+    "rules": [
+      "Consistent with Speculative Thriller conventions",
+      "Internal logic must hold"
+    ],
+    "locations": [
+      "Setting appropriate to Speculative Thriller",
+      "Secondary location"
+    ]
+  },
+  "world_rules": [],
+  "chapter_plan": {
+    "chapter_count": 6,
+    "target_word_count": 30000,
+    "chapter_targets": [
+      "Ch1: Hook \u2014 open with tension, introduce world and protagonist",
+      "Ch2: Setup \u2014 deepen character and stakes",
+      "Ch3: Midpoint \u2014 major reversal or revelation",
+      "Ch4: Escalation \u2014 rising stakes, complications",
+      "Ch5: Climax \u2014 maximum tension and resolution",
+      "Ch6: Denouement \u2014 emotional landing, loose ends"
+    ],
+    "pov_plan": "Single POV",
+    "cliffhanger_cadence": "Every 3 chapters"
+  },
+  "style_controls": {
+    "palette_id": "STYLE-86CC00",
+    "tone": 0.5,
+    "diction": 0.5,
+    "rhythm": 0.5,
+    "narration_distance": 0.5,
+    "content_intensity": 0.5,
+    "banned_moves": [
+      "purple prose",
+      "author mimicry"
+    ]
+  },
+  "runtime_controls": null,
+  "continuity_plan": {
+    "canonical_facts": [
+      "Story set in Setting appropriate to Speculative Thriller",
+      "Protagonist is Protagonist"
+    ],
+    "setup_payoff_pairs": [
+      "discovery setup/payoff"
+    ],
+    "unresolved_threads": [
+      "What drives Protagonist?"
+    ]
+  },
+  "qa_expectations": [
+    "No POV inconsistencies",
+    "Continuity must hold across all chapters",
+    "Style controls respected (tone=0.5)",
+    "No unresolved setups without payoffs"
+  ],
+  "revision_posture": null,
+  "export_posture": null
+}

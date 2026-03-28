@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "id": "SPEC-E09365",
+    "type": "novel_spec",
+    "status": "locked",
+    "version": "v1.0",
+    "created": "2026-03-28",
+    "updated": "2026-03-28",
+    "depends_on": [
+      "CPT-95D5CC"
+    ],
+    "tags": [
+      "novel_spec"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Novel Spec for 'Storm Cipher'"
+  },
+  "lock_status": "locked",
+  "commercial_positioning": {
+    "genre": "Adventure",
+    "subgenre": "adventure conventions",
+    "audience_segment": "Adult adventure readers",
+    "promise_statement": "A deeply personal story about human condition that will keep you thinking long after the last page.",
+    "trope_bundle": {
+      "must": [
+        "adventure conventions"
+      ],
+      "prefer": [
+        "unreliable narrator",
+        "ticking clock"
+      ],
+      "avoid": [
+        "deus ex machina"
+      ]
+    },
+    "comps_shape": [
+      "Comp in Adventure space"
+    ],
+    "series_strategy": "Standalone"
+  },
+  "story_architecture": {
+    "beat_model": "3-act",
+    "framework_id": null,
+    "framework_notes": null,
+    "act_summaries": [
+      "Act 1 (Chapters 1-1): Setup \u2014 introduce Protagonist in Urban cityscape. Establish the premise: A retired smuggler must decode weather patterns hiding a map to a vanished city..",
+      "Act 2 (Chapters 2-2): Confrontation \u2014 escalating stakes around human condition. Midpoint reversal changes everything.",
+      "Act 3 (Chapters 3-3): Resolution \u2014 climax and denouement. Protagonist's arc completes."
+    ],
+    "midpoint_turn": "A revelation about human condition changes everything.",
+    "climax_design": "Protagonist faces the ultimate test of human condition.",
+    "theme_statement": "A story about human condition and change.",
+    "twist_budget": 2
+  },
+  "characters": [
+    {
+      "character_id": "CHAR-9A6C88",
+      "name": "Protagonist",
+      "role": "protagonist",
+      "wants": "Central desire tied to human condition",
+      "needs": "What they truly need: acceptance of change",
+      "wound": "Past trauma related to human condition",
+      "arc": "Transformation from resistance to embracing human condition"
+    }
+  ],
+  "relationships": [],
+  "setting_plan": {
+    "setting_overview": "Urban cityscape",
+    "rules": [
+      "Consistent with Adventure conventions",
+      "Internal logic must hold"
+    ],
+    "locations": [
+      "Urban cityscape",
+      "Secondary location"
+    ]
+  },
+  "world_rules": [],
+  "chapter_plan": {
+    "chapter_count": 3,
+    "target_word_count": 20000,
+    "chapter_targets": [
+      "Ch1: Hook \u2014 open with tension, introduce world and protagonist",
+      "Ch2: Escalation \u2014 rising stakes, complications",
+      "Ch3: Denouement \u2014 emotional landing, loose ends"
+    ],
+    "pov_plan": "Single POV",
+    "cliffhanger_cadence": "Every 3 chapters"
+  },
+  "style_controls": {
+    "palette_id": "STYLE-5606C1",
+    "tone": 0.5,
+    "diction": 0.5,
+    "rhythm": 0.5,
+    "narration_distance": 0.5,
+    "content_intensity": 0.5,
+    "banned_moves": [
+      "purple prose",
+      "author mimicry"
+    ]
+  },
+  "runtime_controls": null,
+  "continuity_plan": {
+    "canonical_facts": [
+      "Story set in Urban cityscape",
+      "Protagonist is Protagonist"
+    ],
+    "setup_payoff_pairs": [
+      "human condition setup/payoff"
+    ],
+    "unresolved_threads": [
+      "What drives Protagonist?"
+    ]
+  },
+  "qa_expectations": [
+    "No POV inconsistencies",
+    "Continuity must hold across all chapters",
+    "Style controls respected (tone=0.5)",
+    "No unresolved setups without payoffs"
+  ],
+  "revision_posture": null,
+  "export_posture": null
+}

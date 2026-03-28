@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "id": "WORLD-000001",
+    "type": "world_rules",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "planning",
+      "world-rules",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege world rules artifact surfaced as a real pre-draft control surface."
+  },
+  "spec_id": "SPEC-000001",
+  "governed_by_spec_revision_id": "SPEC-000001",
+  "framework_id": "save-the-cat",
+  "entries": [
+    {
+      "rule_id": "WRLD-000001",
+      "domain": "civic-record-governance",
+      "rule": "Every official public-memory update should pass through a signed provenance chain.",
+      "cost": "Tampering requires either insider access or a detectable checksum discontinuity.",
+      "exception": "Cold storage mirror gaps create narrow windows where unauthorized edits can hide before replication.",
+      "enforcement_notes": "Scene construction and QA should make chain-of-custody consequences visible whenever records change."
+    },
+    {
+      "rule_id": "WRLD-000002",
+      "domain": "memory-market-economy",
+      "rule": "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+      "cost": "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage.",
+      "exception": "Emergency injunctions can temporarily seal records, which power blocs exploit as cover.",
+      "enforcement_notes": "Drafts should treat market pressure as a system of leverage, not a magic rewrite button."
+    }
+  ],
+  "revision_id": "WORLD-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "WORLD-000001"
+  ],
+  "updated_by": "archive-siege-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00",
+  "lock_status": "unlocked"
+}

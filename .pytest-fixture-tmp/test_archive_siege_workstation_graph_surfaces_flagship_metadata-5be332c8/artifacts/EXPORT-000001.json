@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "id": "EXPORT-000001",
+    "type": "export_manifest",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-28",
+    "depends_on": [
+      "EDBRIEF-000001",
+      "REV-000001"
+    ],
+    "tags": [
+      "export",
+      "manifest",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Archive Siege export manifest covering artifact, checkpoint, and project bundles."
+  },
+  "project_title": "Archive Siege",
+  "run_id": "GPRUN-ARCHIVE-SIEGE",
+  "export_posture": "Checkpoint export is surfaced throughout the flagship workstation, not only at final assembly.",
+  "available_scopes": [
+    {
+      "scope": "artifact",
+      "label": "Current artifact",
+      "description": "Download the surfaced artifact exactly as reviewed."
+    },
+    {
+      "scope": "checkpoint",
+      "label": "Current checkpoint bundle",
+      "description": "Download the selected checkpoint plus upstream references."
+    },
+    {
+      "scope": "project",
+      "label": "Working project bundle",
+      "description": "Download the full Archive Siege governed workspace state."
+    },
+    {
+      "scope": "release",
+      "label": "Governed release package",
+      "description": "Download the approved release-ready manuscript and audit bundle."
+    }
+  ],
+  "files_written": [
+    "pipeline/06_EXPORTS/archive_siege/archive-siege-project-bundle.json",
+    "pipeline/06_EXPORTS/archive_siege/archive-siege-export-manifest.json"
+  ],
+  "revision_id": "EXPORT-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "EXPORT-000001"
+  ],
+  "updated_by": "chapter-factory-export",
+  "updated_at": "2026-03-28T05:38:06.485893+00:00",
+  "release_ready": false,
+  "release_blockers": [
+    "Chapter 2: revision_required (approval pending; qa unresolved; revision closure incomplete; Blocking QA gates remain unresolved.; Structured revision tasks must be closed before approval.)",
+    "Chapter 3: ready_to_draft (approval pending; qa unresolved; Draft has not been executed from the locked spec and approved planning row yet.)"
+  ],
+  "provenance_complete": true,
+  "provenance_blockers": [],
+  "chapter_clearance": [
+    {
+      "packet_id": "CHPK-ARCHIVE-001",
+      "artifact_id": "CHPK-ARCHIVE-001",
+      "chapter_number": 1,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-002",
+      "artifact_id": "CHPK-ARCHIVE-002",
+      "chapter_number": 2,
+      "queue_state": "revision_required",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": false,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved",
+        "revision closure incomplete"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-003",
+      "artifact_id": "CHPK-ARCHIVE-003",
+      "chapter_number": 3,
+      "queue_state": "ready_to_draft",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-004",
+      "artifact_id": "CHPK-ARCHIVE-004",
+      "chapter_number": 4,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-005",
+      "artifact_id": "CHPK-ARCHIVE-005",
+      "chapter_number": 5,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-006",
+      "artifact_id": "CHPK-ARCHIVE-006",
+      "chapter_number": 6,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-007",
+      "artifact_id": "CHPK-ARCHIVE-007",
+      "chapter_number": 7,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-008",
+      "artifact_id": "CHPK-ARCHIVE-008",
+      "chapter_number": 8,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-009",
+      "artifact_id": "CHPK-ARCHIVE-009",
+      "chapter_number": 9,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-010",
+      "artifact_id": "CHPK-ARCHIVE-010",
+      "chapter_number": 10,
+      "queue_state": "approved",
+      "approval_cleared": true,
+      "continuity_cleared": true,
+      "qa_cleared": true,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": []
+    }
+  ],
+  "governing_spec_revision_id": "SPEC-000001",
+  "predraft_revision_ids": {
+    "structure_model": "STRUCT-000001",
+    "scene_plan": "SCENES-000001",
+    "character_map": "CHARMAP-000001",
+    "relationship_map": "RELMAP-000001",
+    "world_rules": "WORLD-000001",
+    "planning_notes": "NOTES-000001"
+  },
+  "runtime_control_audit": [
+    {
+      "ref_id": "runtime:story_architecture.framework_id",
+      "ref_type": "runtime_control",
+      "label": "Save the Cat",
+      "artifact_id": "save-the-cat",
+      "revision_id": "save-the-cat",
+      "summary": "Beat-explicit commercial framework with catalyst, midpoint reversal, all-is-lost, and finale checkpoints.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.genre_bundle_id",
+      "ref_type": "runtime_control",
+      "label": "gb_thriller_psychological_v1",
+      "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+      "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+      "summary": "Thriller / Psychological Thriller bundle focused on a tense, twist-forward descent into doubt where perception is weaponized.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.style_preset_id",
+      "ref_type": "runtime_control",
+      "label": "sp_suspense_clipped_v1",
+      "artifact_id": "SP-SUSPENSE-CLIPPED-V1",
+      "revision_id": "SP-SUSPENSE-CLIPPED-V1",
+      "summary": "Taut, clipped prose with sharp scene turns and steady tension.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.voice_pack_id",
+      "ref_type": "runtime_control",
+      "label": "dialogue_behavior_aggregate",
+      "artifact_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "revision_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "summary": "Global-search enrichment from character dialogue evidence candidates.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.diction_pack_id",
+      "ref_type": "runtime_control",
+      "label": "Preserve scene-appropriate register and density while keeping exposition readable.",
+      "artifact_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "revision_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "summary": "Preserve scene-appropriate register and density while keeping exposition readable.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+      "ref_type": "runtime_control",
+      "label": "shopping",
+      "artifact_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "revision_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "summary": "Convert high-frequency scene evidence into reusable scene steering controls.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+      "ref_type": "runtime_control",
+      "label": "scene_move_patterns",
+      "artifact_id": "PPP-SCENE-MOVE-AGG-V1",
+      "revision_id": "PPP-SCENE-MOVE-AGG-V1",
+      "summary": "Inject high-support structural move templates without carrying expressive source text.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+      "ref_type": "runtime_control",
+      "label": "supplemental_semantic_ingestion_gating",
+      "artifact_id": "ERP-SEMANTIC-GATING-V1",
+      "revision_id": "ERP-SEMANTIC-GATING-V1",
+      "summary": "Ensure safe use of semantic supplemental sources in downstream pack population.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.narrative_graph_id",
+      "ref_type": "runtime_control",
+      "label": "NG-INTERACTION-MOTIFS-V1",
+      "artifact_id": "NG-INTERACTION-MOTIFS-V1",
+      "revision_id": "NG-INTERACTION-MOTIFS-V1",
+      "summary": "Use anonymized motif structure only.; Do not propagate text-bearing payloads without abstraction.",
+      "governance_mode": "structured-abstraction-only",
+      "rights_posture": "unknown"
+    }
+  ]
+}

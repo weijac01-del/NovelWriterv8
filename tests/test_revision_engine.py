@@ -61,7 +61,7 @@ DEMO_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_path_d
 
 @pytest.fixture
 def demo_input() -> GoldenPathInput:
-    data = json.loads(DEMO_FIXTURE.read_text())
+    data = json.loads(DEMO_FIXTURE.read_text(encoding="utf-8"))
     return GoldenPathInput(**data)
 
 
@@ -708,7 +708,7 @@ class TestGoldenPathWithRevision:
             # If revision was applied, revision_log.json should exist
             if result.revision_applied:
                 assert (Path(tmpdir) / "revision_log.json").exists()
-                log_data = json.loads((Path(tmpdir) / "revision_log.json").read_text())
+                log_data = json.loads((Path(tmpdir) / "revision_log.json").read_text(encoding="utf-8"))
                 assert "total_passes" in log_data
 
 
@@ -764,10 +764,10 @@ class TestExportBundlerWithRevision:
                 revision_log=log,
             )
             assert (Path(tmpdir) / "revision_log.json").exists()
-            rev_data = json.loads((Path(tmpdir) / "revision_log.json").read_text())
+            rev_data = json.loads((Path(tmpdir) / "revision_log.json").read_text(encoding="utf-8"))
             assert rev_data["target_id"] == spec.metadata.id
 
-            manifest = json.loads((Path(tmpdir) / "manifest.json").read_text())
+            manifest = json.loads((Path(tmpdir) / "manifest.json").read_text(encoding="utf-8"))
             assert manifest["revision_applied"] is True
 
 

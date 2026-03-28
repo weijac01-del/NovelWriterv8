@@ -1,0 +1,12 @@
+{
+  "bundle_id": "qa_evaluation_fixture_bundle__agent_book_chunk_relation_evaluation_batch",
+  "target_pack_family": "qa_evaluation_fixture_bundle",
+  "safe_use_posture": "qa_only",
+  "story_comprehension_benchmark_count": 2,
+  "dialogue_summary_benchmark_count": 2,
+  "fixture_sources": [
+    "ood_books_for_coser_models",
+    "test_set"
+  ],
+  "notes": "Benchmarks align scene/topic/summary triples for evaluation and review."
+}
