@@ -1,0 +1,20 @@
+{
+  "record_id": "inf-ccc0e437f4bb",
+  "run_id": "REGEN-92E7831B",
+  "stage_name": "concept_refinement",
+  "provider_id": "mock-ai",
+  "model_name": "gpt-4o-mini",
+  "prompt_id": "inline",
+  "prompt_version": "v1.0",
+  "input_payload": "## seed_idea\nA cartographer discovers moving roads.\n\n## genre\nFantasy",
+  "output_payload": "Mock response for stage 'concept_refinement': ## seed_idea\nA cartographer discovers moving roads.\n\n## genre\nFantasy",
+  "parsed_result": null,
+  "status": "success",
+  "error_message": null,
+  "latency_ms": 25,
+  "input_tokens": 104,
+  "output_tokens": 28,
+  "total_tokens": 132,
+  "cost_estimate_usd": 0.0000324,
+  "timestamp": "2026-03-28T06:44:25.829928+00:00"
+}

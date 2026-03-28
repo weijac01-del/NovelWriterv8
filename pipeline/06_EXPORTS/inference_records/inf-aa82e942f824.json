@@ -1,0 +1,20 @@
+{
+  "record_id": "inf-aa82e942f824",
+  "run_id": "",
+  "stage_name": "planning",
+  "provider_id": "mock-ai",
+  "model_name": "custom-model",
+  "prompt_id": "inline",
+  "prompt_version": "v1.0",
+  "input_payload": "User.",
+  "output_payload": "{\"chapters\": [{\"number\": 1, \"title\": \"The Empty Studio\", \"summary\": \"Elena returns to her late partner's cartography studio.\", \"pov\": \"Elena\", \"target_words\": 5000}, {\"number\": 2, \"title\": \"First Lines\", \"summary\": \"Elena begins drawing a map of a place that doesn't exist.\", \"pov\": \"Elena\", \"target_words\": 5000}, {\"number\": 3, \"title\": \"The Mentor's Visit\", \"summary\": \"David Chen arrives with a commission that changes everything.\", \"pov\": \"Elena\", \"target_words\": 5000}], \"arc_summary\": \"A three-act journey from grief through creation to acceptance.\", \"narrative_beats\": [\"Hook\", \"Inciting incident\", \"Rising action\", \"Midpoint\", \"Climax\", \"Resolution\"]}",
+  "parsed_result": null,
+  "status": "success",
+  "error_message": null,
+  "latency_ms": 25,
+  "input_tokens": 3,
+  "output_tokens": 164,
+  "total_tokens": 167,
+  "cost_estimate_usd": 0.00009885,
+  "timestamp": "2026-03-28T06:44:25.582423+00:00"
+}
