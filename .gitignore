@@ -24,3 +24,4 @@ pipeline_analytics.json
 
 # Source Intelligence workstream staging (generated)
 workstreams/source_intelligence_retrieval/staging/source_registry.json
+.pytest-fixture-tmp/

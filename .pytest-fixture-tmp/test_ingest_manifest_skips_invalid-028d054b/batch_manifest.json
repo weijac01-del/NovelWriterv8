@@ -1,1 +1,0 @@
-{"sources_handled": [{"source_id": "ok1", "source_name": "OK Source", "allowed_downstream_use": "abstraction_only", "license_status": "unknown"}, {"source_id": "bad1", "source_name": "Bad Source", "allowed_downstream_use": "direct_structured_ingestion", "license_status": "unknown"}]}
