@@ -1094,3 +1094,122 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert persisted["manuscript_html"] == "<p>Rewritten chapter prose.</p>"
     assert persisted["metadata"]["type"] == "manuscript"
     assert persisted["word_count_estimate"] >= 3
+
+
+# --- Fix-1: SSE workflow-state robustness ---
+
+
+def test_workflow_state_survives_malformed_json(tmp_path: Path, monkeypatch):
+    """Malformed workflow-state JSON must not crash the endpoint."""
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A broken clock that predicts disasters.",
+            "title": "Bad JSON Test",
+            "genre": "Thriller",
+            "chapter_count": 3,
+            "target_word_count": 18000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+
+    # Corrupt the workflow-state file with invalid JSON.
+    state_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+    state_path.write_text("{bad json", encoding="utf-8")
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["run_id"] == run_id
+    assert body["status"] in {"completed", "running", "pending", "failed"}
+
+
+def test_workflow_state_survives_empty_file(tmp_path: Path, monkeypatch):
+    """Empty workflow-state file must not crash the endpoint."""
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A lighthouse that moves islands.",
+            "title": "Empty JSON Test",
+            "genre": "Fantasy",
+            "chapter_count": 3,
+            "target_word_count": 18000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+
+    # Write an empty file.
+    state_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+    state_path.write_text("", encoding="utf-8")
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["run_id"] == run_id
+
+
+def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypatch):
+    """SSE event stream must not crash when workflow-state is corrupted."""
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "Cursed cartography of failing networks.",
+            "title": "Stream Corrupt Test",
+            "genre": "Sci-Fi",
+            "chapter_count": 3,
+            "target_word_count": 18000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+
+    # Corrupt the workflow-state file.
+    state_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+    state_path.write_text("NOT JSON AT ALL", encoding="utf-8")
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-events")
+    assert resp.status_code == 200
+    assert "workflow_state" in resp.text
+
+
+# --- Fix-2: Editor schema $ref completeness ---
+
+
+def test_editor_schema_has_no_unresolved_refs(tmp_path: Path):
+    """Editor profile JSON schema must not contain unresolved $ref pointers."""
+    client = _build_client(tmp_path)
+    resp = client.get("/api/artifacts/SPEC-000001/editor-profile")
+    assert resp.status_code == 200
+    schema = resp.json()["json_schema"]
+    schema_str = json.dumps(schema)
+    assert "$ref" not in schema_str, f"Unresolved $ref in editor schema: {schema_str[:500]}"
+
+
+def test_editor_schema_commercial_positioning_resolved(tmp_path: Path):
+    """CommercialPositioning must be fully inlined with its nested TropeBundle."""
+    client = _build_client(tmp_path)
+    resp = client.get("/api/artifacts/SPEC-000001/editor-profile")
+    assert resp.status_code == 200
+    schema = resp.json()["json_schema"]
+    cp = schema["properties"]["commercial_positioning"]
+    assert "properties" in cp, "commercial_positioning not resolved to inline schema"
+    assert "trope_bundle" in cp["properties"]
+    tb = cp["properties"]["trope_bundle"]
+    assert "properties" in tb, "trope_bundle not resolved to inline schema"
+    assert "must" in tb["properties"]
+    assert "prefer" in tb["properties"]
+    assert "avoid" in tb["properties"]

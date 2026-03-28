@@ -2902,8 +2902,16 @@ def _workflow_state_payload(run_id: str) -> dict:
     session: GoldenPathSessionState | None = None
     should_persist = not path.exists()
     if path.exists():
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, ValueError):
+            # Malformed/empty workflow-state JSON — fall through to
+            # rebuild from session state instead of crashing the stream.
+            payload = None
     else:
+        payload = None
+    if payload is None:
+        should_persist = True
         session = _load_golden_path_session(run_id)
         payload = {
             "run_id": run_id,
@@ -4386,9 +4394,33 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             )
         return {"type": "Categorization", "elements": categories}
 
+    def _resolve_refs(node: Any, defs: dict[str, Any]) -> Any:
+        """Recursively resolve ``$ref`` pointers using *defs*."""
+        if isinstance(node, dict):
+            if "$ref" in node:
+                ref_path = node["$ref"]  # e.g. "#/$defs/CommercialPositioning"
+                key = ref_path.rsplit("/", 1)[-1]
+                if key in defs:
+                    resolved = _resolve_refs(deepcopy(defs[key]), defs)
+                    # Merge sibling keywords (e.g. "description") into resolved def.
+                    extra = {k: v for k, v in node.items() if k != "$ref"}
+                    if extra and isinstance(resolved, dict):
+                        resolved.update(extra)
+                    return resolved
+                return node  # unresolvable — pass through
+            if "anyOf" in node:
+                node["anyOf"] = [_resolve_refs(v, defs) for v in node["anyOf"]]
+            return {k: _resolve_refs(v, defs) for k, v in node.items()}
+        if isinstance(node, list):
+            return [_resolve_refs(item, defs) for item in node]
+        return node
+
     def novel_spec_editor_schema() -> dict:
         base = NovelSpec.model_json_schema()
-        properties = dict(base.get("properties", {}))
+        defs = base.get("$defs", {})
+        properties = {
+            k: _resolve_refs(v, defs) for k, v in base.get("properties", {}).items()
+        }
         palette_ids = [option["id"] for option in _archive_siege_runtime_control_options("runtime_controls.style_preset_id")]
         genre_bundle_ids = [option["id"] for option in _archive_siege_runtime_control_options("runtime_controls.genre_bundle_id")]
         beat_model_values = [option["id"] for option in _archive_siege_runtime_control_options("story_architecture.framework_id")]
