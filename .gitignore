@@ -16,6 +16,8 @@ venv/
 *.log
 runs/
 pipeline/06_EXPORTS/artifacts/
+pipeline/06_EXPORTS/inference_records/
+pipeline/06_EXPORTS/execution_checkpoints/
 
 # Frontend
 frontend/node_modules/
