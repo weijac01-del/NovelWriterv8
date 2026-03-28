@@ -77,8 +77,13 @@ class ScorecardBuilder:
             all_findings.extend(result.findings)
             evaluator_ids.append(result.evaluator_id)
 
+        if not entries:
+            raise ValueError(
+                "Cannot build scorecard with no evaluation results"
+            )
+
         overall = self._weighted_average(entries)
-        passed = all(e.passed for e in entries) if entries else False
+        passed = all(e.passed for e in entries)
 
         recommendations = self._collect_recommendations(
             all_findings

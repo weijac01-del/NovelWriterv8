@@ -613,6 +613,11 @@ class TestScorecardBuilder:
         # Weighted: (1.0*1.0 + 0.0*0.5) / 1.5 ≈ 0.667
         assert 0.6 <= sc.overall_score <= 0.7
 
+    def test_build_raises_on_empty_results(self):
+        builder = ScorecardBuilder()
+        with pytest.raises(ValueError, match="no evaluation results"):
+            builder.build("art1", "scene", [])
+
 
 # =====================================================================
 # Cross-artifact checker tests

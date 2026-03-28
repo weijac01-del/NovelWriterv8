@@ -629,7 +629,9 @@ class RevisionDeltaEvaluator(EvaluatorBase):
                     ),
                 ))
 
-        # Check each issue is plausibly addressed
+        # Check each issue is plausibly addressed (keyword heuristic –
+        # intentionally low-confidence; serves as a triage signal, not
+        # a definitive judgement).
         revised_lower = revised.lower()
         unaddressed = 0
         for issue in issues:
