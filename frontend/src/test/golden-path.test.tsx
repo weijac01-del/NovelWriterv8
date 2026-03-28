@@ -290,6 +290,9 @@ describe('Golden Path — Results Step', () => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
 
+    // Approve spec review before locking
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
+
     // Lock and continue
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
@@ -323,6 +326,7 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
@@ -344,6 +348,7 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
@@ -376,10 +381,11 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole('link', { name: 'novel.epub' })).toHaveAttribute(
+      expect(screen.getByTestId('export-download-novel.epub')).toHaveAttribute(
         'href',
         '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
       );
@@ -398,12 +404,120 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('View Full Run Details')).toBeInTheDocument();
       expect(screen.getByText('Browse All Artifacts')).toBeInTheDocument();
       expect(screen.getByText(/Start Another Run/)).toBeInTheDocument();
+    });
+  });
+});
+
+describe('Golden Path — Spec Review Approval Gate', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockCreateRun.mockResolvedValue(awaitingResponse as never);
+    mockGreenlight.mockResolvedValue(specReviewResponse as never);
+    mockLockAndContinue.mockResolvedValue(runningResponse as never);
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
+    mockGetExportCenter.mockResolvedValue({ exports: [] });
+  });
+
+  it('lock button is disabled until review approval checkbox is checked', async () => {
+    const user = userEvent.setup();
+
+    renderGoldenPath();
+
+    await user.type(screen.getByLabelText(/Project Name/), 'Gate Test');
+    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+
+    // Lock button should be disabled before approval
+    const lockButton = screen.getByRole('button', { name: /Lock Spec & Continue/i });
+    expect(lockButton).toBeDisabled();
+
+    // Check the approval checkbox
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
+
+    // Lock button should now be enabled
+    expect(lockButton).toBeEnabled();
+  });
+
+  it('shows hint text when review not yet approved', async () => {
+    const user = userEvent.setup();
+
+    renderGoldenPath();
+
+    await user.type(screen.getByLabelText(/Project Name/), 'Hint Test');
+    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+
+    expect(screen.getByText(/You must confirm your review above before locking/)).toBeInTheDocument();
+  });
+});
+
+describe('Golden Path — Export Download Button', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockCreateRun.mockResolvedValue(awaitingResponse as never);
+    mockGreenlight.mockResolvedValue(specReviewResponse as never);
+    mockLockAndContinue.mockResolvedValue(runningResponse as never);
+    mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
+  });
+
+  it('renders download buttons for each export file', async () => {
+    const user = userEvent.setup();
+    mockGetExportCenter.mockResolvedValue({
+      exports: [
+        {
+          name: 'manuscript.md',
+          path: '06_EXPORTS/golden-path-test-run-002/manuscript.md',
+          size: 102400,
+          format: 'md',
+          download_url: '/api/export-center/download?path=06_EXPORTS%2Fgolden-path-test-run-002%2Fmanuscript.md',
+        },
+        {
+          name: 'spec.json',
+          path: '06_EXPORTS/golden-path-test-run-002/spec.json',
+          size: 8192,
+          format: 'json',
+        },
+      ],
+    });
+
+    renderGoldenPath();
+
+    await user.type(screen.getByLabelText(/Project Name/), 'Download Btn Test');
+    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+    });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
+    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+
+    await waitFor(() => {
+      const mdBtn = screen.getByTestId('export-download-manuscript.md');
+      expect(mdBtn).toHaveAttribute('download', 'manuscript.md');
+      expect(mdBtn).toHaveAttribute(
+        'href',
+        '/api/export-center/download?path=06_EXPORTS%2Fgolden-path-test-run-002%2Fmanuscript.md',
+      );
+      expect(mdBtn.textContent).toContain('Download');
+
+      const jsonBtn = screen.getByTestId('export-download-spec.json');
+      expect(jsonBtn).toHaveAttribute('download', 'spec.json');
+      expect(jsonBtn.textContent).toContain('Download');
     });
   });
 });
@@ -457,6 +571,7 @@ describe('Golden Path — Error States', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
     });
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
 
     await waitFor(() => {

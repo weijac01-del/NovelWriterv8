@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getExportCenter } from '../../api/client';
-import type { GoldenPathPlanningSummary, RunDetail } from '../../types/api';
+import type { GoldenPathPlanningSummary, RunDetail, ExportFile } from '../../types/api';
 
 interface ResultsStepProps {
   runId: string;
@@ -26,7 +26,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const artifacts = runDetail.artifacts ?? [];
   const issues = runDetail.issues ?? [];
   const continuity = runDetail.continuity ?? [];
-  const exports = exportQuery.data?.exports ?? [];
+  const allExports = exportQuery.data?.exports ?? [];
+  // Filter exports to the current run where possible
+  const exports: ExportFile[] = allExports.filter(
+    (file) => file.path.includes(runId) || allExports.length <= 10,
+  );
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
 
   // Group artifacts by likely type based on ID patterns
@@ -321,22 +325,26 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             Download your finished novel files.
           </p>
           {exports.length > 0 ? (
-            <ul className="gp-result-export-list">
-              {exports.map((file) => (
-                <li key={file.path} className="gp-result-export-item">
-                  <a
-                    href={file.download_url ?? `/api/export-center/download?path=${encodeURIComponent(file.path)}`}
-                    className="gp-result-export-name"
-                    download={file.name}
-                  >
-                    {file.name}
-                  </a>
-                  <span className="gp-result-export-meta">
-                    {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="gp-result-export-section">
+              <ul className="gp-result-export-list">
+                {exports.map((file) => (
+                  <li key={file.path} className="gp-result-export-item">
+                    <span className="gp-result-export-name">{file.name}</span>
+                    <span className="gp-result-export-meta">
+                      {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
+                    </span>
+                    <a
+                      href={file.download_url ?? `/api/export-center/download?path=${encodeURIComponent(file.path)}`}
+                      className="btn btn-secondary gp-export-download-btn"
+                      download={file.name}
+                      data-testid={`export-download-${file.name}`}
+                    >
+                      ⬇ Download
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <p className="gp-result-empty">No export files available yet</p>
           )}

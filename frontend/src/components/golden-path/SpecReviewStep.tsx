@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { GoldenPathSpecSummary } from '../../types/api';
 
@@ -17,6 +18,8 @@ export function SpecReviewStep({
   onLockAndContinue,
 }: SpecReviewStepProps) {
   const isValid = specSummary.valid;
+  const [reviewApproved, setReviewApproved] = useState(false);
+  const canLock = isValid && reviewApproved && !isSubmitting;
 
   return (
     <div className="gp-spec-review">
@@ -147,11 +150,28 @@ export function SpecReviewStep({
         </div>
       )}
 
+      {/* Spec review approval gate */}
+      <div className="gp-spec-review-approval">
+        <label className="gp-spec-review-approval-label">
+          <input
+            type="checkbox"
+            checked={reviewApproved}
+            onChange={(e) => setReviewApproved(e.target.checked)}
+            className="gp-spec-review-approval-checkbox"
+            data-testid="spec-review-approval-checkbox"
+          />
+          <span>
+            I have reviewed this specification and approve it for locking.
+            Once locked, the spec becomes immutable for all downstream stages.
+          </span>
+        </label>
+      </div>
+
       {/* Lock and continue */}
       <div className="gp-spec-review-actions">
         <button
           className="btn btn-primary gp-spec-review-lock-btn"
-          disabled={!isValid || isSubmitting}
+          disabled={!canLock}
           onClick={onLockAndContinue}
         >
           {isSubmitting ? '🔄 Locking & Running Pipeline…' : '🔒 Lock Spec & Continue'}
@@ -159,6 +179,11 @@ export function SpecReviewStep({
         {!isValid && (
           <p className="gp-spec-review-lock-hint">
             The spec must pass validation before it can be locked.
+          </p>
+        )}
+        {isValid && !reviewApproved && (
+          <p className="gp-spec-review-lock-hint">
+            You must confirm your review above before locking.
           </p>
         )}
       </div>

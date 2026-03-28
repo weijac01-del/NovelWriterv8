@@ -67,9 +67,11 @@ describe('results step', () => {
       '/editor/SPEC-000001?workflow=spec-review',
     );
     expect(await screen.findByText(/A conspiracy hardens into open revolt/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'novel.epub' })).toHaveAttribute(
+    const downloadBtn = screen.getByTestId('export-download-novel.epub');
+    expect(downloadBtn).toHaveAttribute(
       'href',
       '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
     );
+    expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
   });
 });

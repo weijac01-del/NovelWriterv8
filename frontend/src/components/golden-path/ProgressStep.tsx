@@ -10,6 +10,7 @@ interface ProgressStepProps {
   isLoading: boolean;
   isError: boolean;
   onRetry: () => void;
+  onSSEComplete?: (status: 'completed' | 'failed') => void;
 }
 
 /** Canonical pipeline stages in order. */
@@ -112,22 +113,33 @@ function stageIcon(status: StageStatus) {
   }
 }
 
-export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: ProgressStepProps) {
+export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, onSSEComplete }: ProgressStepProps) {
+  const [sseConnected, setSSEConnected] = useState(false);
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', runId],
     queryFn: () => getWorkflowState(runId),
-    refetchInterval: 1000,
+    // Use slower polling as fallback when SSE is connected
+    refetchInterval: sseConnected ? 5000 : 1000,
   });
   const workflowState = workflowQuery.data as WorkflowState | undefined;
   const [streamedWorkflowState, setStreamedWorkflowState] = useState<WorkflowState | null>(null);
 
   useEffect(() => {
     setStreamedWorkflowState(null);
+    setSSEConnected(false);
     const stream = new EventSource(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-events`);
+    stream.onopen = () => {
+      setSSEConnected(true);
+    };
     const onState = (event: MessageEvent) => {
       try {
         const payload = JSON.parse(event.data) as WorkflowState;
         setStreamedWorkflowState(payload);
+        // Detect terminal state from SSE and notify parent
+        if (payload.status === 'completed' || payload.status === 'failed') {
+          onSSEComplete?.(payload.status as 'completed' | 'failed');
+          stream.close();
+        }
       } catch {
         // ignore malformed SSE payloads and continue polling fallback
       }
@@ -137,6 +149,10 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
         const wrapper = JSON.parse(event.data) as { payload?: WorkflowState };
         if (wrapper.payload) {
           setStreamedWorkflowState(wrapper.payload);
+          if (wrapper.payload.status === 'completed' || wrapper.payload.status === 'failed') {
+            onSSEComplete?.(wrapper.payload.status as 'completed' | 'failed');
+            stream.close();
+          }
         }
       } catch {
         // ignore malformed SSE payloads and continue polling fallback
@@ -145,6 +161,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
     stream.addEventListener('workflow_state', onState);
     stream.addEventListener('workflow_event', onEvent);
     stream.onerror = () => {
+      setSSEConnected(false);
       stream.close();
     };
     return () => {
@@ -152,7 +169,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry }: 
       stream.removeEventListener('workflow_event', onEvent);
       stream.close();
     };
-  }, [runId]);
+  }, [runId, onSSEComplete]);
   const effectiveWorkflowState = useMemo(
     () => streamedWorkflowState ?? workflowState,
     [streamedWorkflowState, workflowState],

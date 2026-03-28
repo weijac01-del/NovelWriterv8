@@ -75,12 +75,13 @@ export function GoldenPathPage() {
     queryKey: ['golden-path-run', runId],
     queryFn: () => getGoldenPathRun(runId!),
     enabled: step === 'progress' && !!runId,
+    // SSE is the primary live-update path; polling is the fallback
     refetchInterval: (query) => {
       const nextSession = query.state.data as GoldenPathRunDetail | undefined;
       if (!nextSession) return POLL_INTERVAL_MS;
       return nextSession.status === 'completed' || nextSession.status === 'failed'
         ? false
-        : POLL_INTERVAL_MS;
+        : POLL_INTERVAL_MS * 2; // slower fallback when SSE is active
     },
   });
 
@@ -166,6 +167,22 @@ export function GoldenPathPage() {
     lockMutation.mutate();
   }, [lockMutation]);
 
+  // SSE-driven step transition — the primary live-update path
+  const handleSSEComplete = useCallback(
+    (status: 'completed' | 'failed') => {
+      if (step !== 'progress') return;
+      // Refresh the full run data once before transitioning
+      queryClient.invalidateQueries({ queryKey: ['golden-path-run', runId] });
+      setStep('results');
+      if (status === 'completed') {
+        addToast('Pipeline completed through export.', 'success');
+      } else {
+        addToast('Pipeline failed. Review the partial results for details.', 'warning');
+      }
+    },
+    [step, runId, queryClient, addToast],
+  );
+
   const runDetail = sessionToRunDetail(session);
 
   return (
@@ -208,6 +225,7 @@ export function GoldenPathPage() {
             isLoading={lockMutation.isPending}
             isError={false}
             onRetry={() => undefined}
+            onSSEComplete={handleSSEComplete}
           />
         )}
 
