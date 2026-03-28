@@ -1,51 +1,77 @@
-## START HERE — AI Story Generator Master Plan (Tech-Agnostic)
+## START HERE — NovelWriter Project Orientation
 
-This project is a **Master Development Plan** for building an **AI Story Generator** that produces commercially viable, human-feeling novels via a **multi-phase pipeline**.
+> **Note (updated 2026-03-28):** This file was originally written as a "what to build next" guide
+> when the project was in planning. **The system is now built.** This file has been updated to
+> orient contributors to the current reality. The "Recommended next deliverable" section and the
+> "M0 canonical schemas" framing below referred to a pre-build state that is no longer current.
+> Treat this file as a navigation index, not a build task list.
 
-The system is **source-doc driven** and separates:
+---
 
-- **Static corpora (always present, versioned):** writing craft, author style models, tone/voice parameter ranges, commercial variables, curated examples.
-- **Run-specific corpus inputs (full-stack material):** uploaded seed stories/novellas, topical short stories generated from trend research, research packets, feedback packets, etc.
+NovelWriter is a **product-theory-first, variable-first, artifact-first novel production system**.
 
-The pipeline runs through staged phases (ingestion → trend research → style capture → optional idea capture → synthesis → assessment → spec building → drafting/review → revision), producing a locked **Novel Spec** (the variable set) before long-form drafting begins. Outputs are versioned and traceable back to inputs and user overrides.
+The canonical lifecycle is:
 
-### How the documents stitch together (read order)
+**research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export**
 
-1) **Project Overview: Variable-First Novel Generation System (Tech-Agnostic)**
-   - The top-level vision: purpose, corpora model, end-to-end phases, modules, options, requirements, and milestones.
-   - Use this when you need to understand “what are we building?”
+The writer is downstream of this lifecycle. It matters, but it is not the product by itself.
 
-2) **File Management System (AI-Optimized)**
-   - The organizational backbone: folder structure, metadata conventions, indexing strategy, pointer files, and “context packs.”
-   - Use this when you need to understand “how do we store everything so AI can navigate it reliably?”
+---
 
-3) **Checklist / Status (What we’ve got, what’s done, what’s next)**
-   - The actionable plan: what’s already defined vs what remains, mapped to milestones M0–M7.
-   - Use this when you need to understand “what do we do next?”
+### Current system state (quick summary)
 
-### Operating rule for all future work
+The full pipeline is implemented and tested:
+
+- **Backend pipeline** — 13 stages in `GoldenPathRunner`, 445 backend tests pass
+- **Web control plane** — FastAPI (`src/novelwriter/web/app.py`) + React frontend (11 routes, 26 tests pass)
+- **CLI** — 17 commands (`novelwriter serve`, `novelwriter smoke`, `novelwriter source-registry`, etc.)
+- **Spec system** — SpecBuilder, SpecValidator, SpecLocker all wired into Golden Path
+- **QA layer** — 17 evaluators, blocking gate enforced before export
+- **Revision** — 3-pass automated revision pipeline (developmental, continuity, line)
+- **Export** — EPUB + JSON bundle via ExportBundler
+- **Workstreams** — 3 implemented (source intelligence, editorial intelligence, platform reliability); 200 workstream tests pass
+
+For the full audit of what is working, partial, and missing, read:
+- `docs/audits/repo_truth_audit.md` — definitive status of every system area
+- `docs/project-instructions/Checklist and Status.md` — milestone-by-milestone current state
+
+---
+
+### How the key documents stitch together
+
+**If you are a new contributor**, read in this order:
+
+1. `README.md` — project overview and quick start
+2. `docs/guides/AI_AGENT_START_HERE.md` — mandatory context for AI contributors
+3. `docs/product/PRODUCT_FOUNDATION.md` — product theory and invariants
+4. `docs/product/SYSTEM_WORKFLOW.md` — canonical pipeline stages (north-star + current MVP)
+5. `docs/mvp/MVP_GOLDEN_PATH.md` — how the MVP run works today
+6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md` — what must pass for MVP sign-off
+7. `docs/mvp/MVP_KNOWN_LIMITATIONS.md` — honest current caveats
+8. `docs/audits/repo_truth_audit.md` — definitive working / partial / missing classification
+
+**Architecture references:**
+
+- `docs/project-instructions/Project Overview.md` — tech-agnostic system design (still valid as vision document)
+- `docs/project-instructions/File Management System (AI-Optimized).md` — folder structure and artifact conventions
+- `docs/project-instructions/Checklist and Status.md` — current implementation status by milestone
+
+---
+
+### Operating rules for all future work
 
 When producing any new artifact (schema, packet template, spec template, scoring rubric, QA checklist, prompt set), it must:
 
-- fit into the **phase model** in the Project Overview,
-- have a clear place in the **file system** (and be indexable),
-- advance an item in the **Checklist**, ideally starting with **M0 canonical data models**.
+- fit into the **phase model** in `docs/product/SYSTEM_WORKFLOW.md`,
+- have a clear place in the `pipeline/` folder structure (and be indexable),
+- be reflected in `docs/project-instructions/Checklist and Status.md` if it closes a gap.
 
-### Recommended “next deliverable” (to anchor development)
+Do **not** treat any item in the Checklist as pending without first checking whether it is already implemented — as of 2026-03-28, all M0–M7 core items are complete. Only the frontend gaps (Style Wizard UI, planning visibility, export download, SSE) and AI-drafting integration remain.
 
-Draft M0 canonical schemas:
+---
 
-- Packet formats (Seed Packet, Concept Packet, Research Packet, Feedback Packet)
-- Novel Spec (variable taxonomy)
-- Continuity Ledger
-- Style Palette model
-- QA Results model
+### Index of project-instructions documents
 
-These become the foundation for the Trend Harvester, Spec Builder, Draft Engine, and Revision Pipeline.
-
-### Index
-
-- Project Overview
-- File Management System (AI-Optimized)
-- Checklist / Status
-
+- `Project Overview.md` — tech-agnostic system design vision
+- `File Management System (AI-Optimized).md` — artifact organization and naming conventions
+- `Checklist and Status.md` — milestone status (current reality, not a pre-build to-do list)

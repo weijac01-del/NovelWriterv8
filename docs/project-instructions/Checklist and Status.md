@@ -1,81 +1,180 @@
-## Checklist / Status (What we’ve got, what’s done, what’s next)
+## Checklist / Status — Current Reality
 
-### What we’ve got (current artifacts in this Master Development Plan)
+> **Last audited:** 2026-03-28
+> **Based on:** `docs/audits/repo_truth_audit.md` and direct code inspection.
+>
+> **⚠️ This document was historically a pre-build planning checklist. The build has happened.**
+> Everything listed as "To do" in the original version of this file is now implemented.
+> This rewrite reflects actual repo state. For the full evidence base, read
+> `docs/audits/repo_truth_audit.md` and `docs/mvp/Development_Tracker_MVP.md`.
 
-- [x] A single, tech-agnostic **Project Overview** (purpose + scope)
-- [x] Defined **Corpus & Source Material** model:
-  - [x] Static corpora (always present, versioned)
-  - [x] Additional corpus inputs (run-specific, full-stack material)
-  - [x] Corpus governance rules (provenance/rights, versioning, traceability, separation)
-- [x] An end-to-end **phase model** (Phase 0–8)
-- [x] A modular **system component map** (Vault, Trend, Style, Idea Capture, Synthesis, Assessment, Spec, Draft, QA, Revision, Review UI)
-- [x] **Implementation options** (AI-only, webapp+API, hybrid, Custom GPT)
-- [x] **Key design requirements** (traceability, determinism, versioning, originality, user control)
-- [x] **Development roadmap** with workstreams and milestones (M0–M7)
+---
 
-### Done (planning decisions already captured in this document)
+### Status legend
 
-- [x] Split the pipeline into distinct phases (commercial research → style capture → idea capture → synthesis → assessment → spec → drafting/review → revision)
-- [x] Established the concept of **Packets** (Seed Packet, Concept Packet, Research Packet, Feedback Packet, etc.) vs **Novel Spec** (variables) vs **Static Corpora**
-- [x] Required **locking/versioning** at key points (spec v1.0; manuscript versions; change logs)
-- [x] Made **QA gating** a first-class module (objective checks per chapter / per pass)
+| Symbol | Meaning |
+|--------|---------|
+| ✅ | Implemented and tested |
+| 🟡 | Core logic exists; partial gaps noted inline |
+| ⬛ | Not yet implemented |
 
-### To do (work remaining to turn this into a buildable plan)
+---
 
-#### A) Definitions & Data Models (M0)
-- [ ] Draft **AI-optimized file management system** (folder structure, naming conventions, index/sub-index strategy, manifests, pointer files, metadata templates)
-- [ ] Define canonical schemas for:
-  - [ ] Packet formats (Seed Packet, Concept Packet, Research Packet, Feedback Packet)
-  - [ ] Novel Spec (complete variable taxonomy + field definitions)
-  - [ ] Continuity Ledger (entities, timeline, setup/payoff, unresolved threads)
-  - [ ] Style Palette model (sliders + constraints + QA checks)
-  - [ ] QA Results model (pass/fail + severity + suggested remediation)
-- [ ] Define cross-cutting identifiers (stable IDs for characters/locations/scenes) and versioning conventions
+### A) Foundations — Data Models & Governance (M0) ✅
 
-#### B) Corpus & Knowledge Vault (M1)
-- [ ] Decide ingestion formats (docx/pdf/md/txt/json) and normalization rules
-- [ ] Implement indexing strategy (keyword + tags + optional embeddings) and retrieval interface
-- [ ] Implement provenance/rights tracking (required metadata fields)
-- [ ] Define “do not use for generation” vs “analysis-only” flags for sensitive/copyrighted materials
+- [x] AI-optimized file management system (`docs/project-instructions/File Management System (AI-Optimized).md`)
+- [x] Canonical folder structure (00–99) — present in `pipeline/` directory
+- [x] Schema models — strict Pydantic v2 models in `src/novelwriter/models.py`; JSON Schema exports in `pipeline/03_PIPELINE/schemas/`
+- [x] Packet formats (Seed Packet, Concept Packet, Research Packet, Feedback Packet) — defined and used
+- [x] Novel Spec (variable taxonomy + field definitions) — `NovelSpec` Pydantic model, full field set
+- [x] Continuity Ledger schema (entities, timeline, setup/payoff, threads) — `src/novelwriter/continuity_ledger.py`
+- [x] Style Palette model (tone/diction/rhythm/narration_distance/content_intensity sliders) — `StyleControls` model
+- [x] QA Results model (pass/fail + severity + suggested remediation) — `QAResult` family
+- [x] Cross-cutting stable IDs and versioning conventions — governance layer present
+- [x] CLI entrypoint (`novelwriter`) with 17 commands including `serve`, `source-registry`, `platform`, and more
 
-#### C) Commercial Trend Research (M2)
-- [ ] Define target sources (news/social/retailer lists/forums) and allowable collection methods
-- [ ] Design scoring rubric for “Viral/Commercial Potential” + risk flags
-- [ ] Implement Topic Signal output format (ranked list + rationale + evidence + risk)
+---
 
-#### D) Style System (M3)
-- [ ] Define how author/style corpora become parameter palettes (including safe originality constraints)
-- [ ] Build the Style QA checklist library (objective checks)
-- [ ] Define how styles map to genre bands / age bands / topic clusters
+### B) Corpus & Knowledge Vault (M1) 🟡
 
-#### E) Idea Capture (M3/M4 dependency)
-- [ ] Define supported uploads (short story, draft chapter, outline, etc.) and extraction outputs
-- [ ] Implement Seed Packet extraction: premise, tone, themes, cast, setting rules, hooks
-- [ ] Define merge rules: Seed Packet ↔ Topic Signals ↔ Concept Packets
+- [x] Ingestion formats defined (docx/pdf/md/txt/json) and normalization rules documented
+- [x] Provenance/rights tracking — `SourceRegistry` (`src/novelwriter/source_registry.py`)
+- [x] "Do not use for generation" / "analysis-only" governance flags — `DownstreamUseClass` enum enforced in `SourceRegistry`
+- [x] Source retrieval layer — `SourceRetriever` and `RecordStore` in `src/novelwriter/source_retrieval.py`
+- [x] Source promotion pipeline — `PromotionPipeline` in `src/novelwriter/source_promotion.py`
+- [x] 68 source intelligence tests pass
+- 🟡 Full automated end-to-end ingestion pipeline: CLI ingest commands exist; full retrieval automation is incomplete (see `docs/mvp/MVP_KNOWN_LIMITATIONS.md`)
+- 🟡 Dense vector / embedding-based retrieval: schemas and docs exist; not wired into Golden Path
 
-#### F) Concept Pipeline (M4)
-- [ ] Implement Topic Synthesis: Concept Packet generator (logline/pitch/promise/tropes/differentiation/style/risk)
-- [ ] Implement Topic Assessment: scoring + shortlist (Greenlight Candidates)
-- [ ] Define user selection UX and override points
+---
 
-#### G) Spec System (M4)
-- [ ] Build the Novel Spec Builder (populate all required variable sections)
-- [ ] Build Spec Validator (completeness + consistency + ratings compliance)
-- [ ] Build Spec Review/Edit/Lock workflow + spec versioning
+### C) Commercial Trend Research (M2) 🟡
 
-#### H) Drafting + QA (M5)
-- [ ] Implement chapter packet drafting loop (chapter text + ledger updates + QA results)
-- [ ] Implement QA Gatekeeper rules (POV, continuity, repetition, ratings, structure alignment)
-- [ ] Implement regeneration controls (bounded changes within locked spec)
+- [x] Trend harvester workflow defined and documented
+- [x] VCP (Viral/Commercial Potential) scoring rubric defined
+- [x] Trend sources policy documented
+- [x] Research module exists at `src/novelwriter/research.py`
+- 🟡 Automated trend collection from external sources: not end-to-end automated; still dependent on future external-source wiring
 
-#### I) Revision Pipeline (M6)
-- [ ] Implement revision passes (developmental, continuity, line) with change logs
-- [ ] Define acceptance thresholds to advance between passes
+---
 
-#### J) Output & Export (M7)
-- [ ] Define output artifacts and export formats (manuscript, outline, marketing pack, logs)
-- [ ] Compile “publish-ready package” templates (front/back matter, blurb, keywords)
+### D) Style System (M3) ✅ / 🟡
 
-### Immediate next step (recommended)
-- [ ] Write **M0 canonical data models** (Packets, Novel Spec, Continuity Ledger, Style Palettes, QA Results) — everything else depends on these.
+- [x] Style parameter palettes defined (tone, diction, rhythm, narration distance, content intensity)
+- [x] Style controls wired into `NovelSpec` and Golden Path
+- [x] Style preset library (literary, thriller, romance, fantasy, scifi, default)
+- [x] Genre bundle library present
+- [x] Originality-safe style policy documented; author-imitation framing explicitly prohibited
+- [x] Style QA checklist present
+- [x] `StyleDriftEvaluator` evaluator in evaluation layer
+- 🟡 Style Wizard UI: genre dropdown exists in Golden Path launch form; dedicated UI for editing the full style parameter space is not yet built (see `docs/audits/repo_truth_audit.md` §13)
 
+---
+
+### E) Idea Capture / Input Normalization ✅
+
+- [x] Supported input types defined (seed text, short story, outline, etc.)
+- [x] Seed Packet extraction — `InputNormalizer` stage in Golden Path
+- [x] Merge rules for Seed Packet ↔ Topic Signals ↔ Concept Packets — handled in `GoldenPathRunner`
+- [x] Book batch normalizer — `src/novelwriter/book_batch_normalizer.py` (1,615 lines)
+
+---
+
+### F) Concept Pipeline (M4) ✅
+
+- [x] Concept Packet generator — `ConceptGenerator` stage; logline, pitch, tropes, differentiation, style, risk fields
+- [x] Concept scoring + shortlist — `ConceptEvaluator` stage
+- [x] Human greenlight gate — Golden Path pauses at `/api/greenlight` before continuing to spec build
+- [x] User selection UX — web flow step 2 (Concepts) presents candidates for selection
+
+---
+
+### G) Spec System (M4) ✅ / 🟡
+
+- [x] Novel Spec Builder — `SpecBuilder` (`src/novelwriter/spec_builder.py`, 673 lines)
+- [x] Spec Validator — `SpecValidator` checks completeness + consistency + ratings compliance
+- [x] Spec lock — `SpecLocker` enforces lock-before-draft requirement
+- [x] Spec versioning — governance layer present
+- [x] Spec review/edit/lock workflow — editor and validate-lock flows exist in web control plane
+- 🟡 Full spec review step in Golden Path wizard UI: validate-lock flow exists but the Golden Path wizard does not yet surface a rich spec review/edit screen before locking
+
+---
+
+### H) Drafting + QA (M5) ✅ / 🟡
+
+- [x] Chapter drafting loop — `DraftingEngine` produces chapter text per plan
+- [x] Continuity Ledger updates after each chapter — `ContinuityUpdater` stage
+- [x] QA Gatekeeper rules (17 evaluators): POV, repetition, contradiction, continuity, pacing, style drift, obligation, plan-following, timeline, character knowledge, object custody, world rules, setup/payoff, reveal timing, and more
+- [x] Enhanced QA gate wired into Golden Path — blocking gates enforced
+- [x] Regeneration controls — `RepairEngine` (`src/novelwriter/repair_engine.py`, 1,121 lines)
+- [x] Chapter-level QA harness with benchmark support
+- 🟡 AI-powered drafting as Golden Path baseline: the `SceneEngine` (`src/novelwriter/scene_engine.py`, 1,111 lines) and AI prompt `drafting.prompt.yml` exist, but the Golden Path currently uses deterministic template-based `DraftingEngine`; AI drafting is not the standard path yet
+- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web progress view tracks stage completion but does not render planning artifacts for user review before drafting
+
+---
+
+### I) Revision Pipeline (M6) ✅
+
+- [x] Automated multi-pass revision — `RevisionPipeline` in `src/novelwriter/revision_engine.py`
+- [x] Three revision passes: developmental, continuity, line — each with YAML prompt definitions
+- [x] Change logs per revision pass
+- [x] Acceptance thresholds — revision pass QA checklist present
+- [x] `SpanRepairEngine` for targeted in-place repairs
+- [x] Revision integrated into Golden Path end-to-end
+
+---
+
+### J) Output & Export (M7) ✅ / 🟡
+
+- [x] Export artifacts: manuscript, outline, marketing pack, trace logs
+- [x] Export formats: EPUB + JSON bundle — `ExportBundler` in `src/novelwriter/export_engine.py` (1,119 lines)
+- [x] Publish-ready package templates present
+- [x] Pipeline analytics — `src/novelwriter/pipeline_analytics.py`; analytics page in web UI
+- [x] Backend `GET /api/export-center` endpoint; `getExportCenter()` in frontend API client
+- 🟡 Export trigger in UI: the Golden Path results view displays artifacts grouped by type but does not yet offer a "Download EPUB" or "Download Bundle" action button (see `docs/audits/repo_truth_audit.md` §15)
+- 🟡 Live progress (SSE): backend `GET /api/runs/{run_id}/events` SSE endpoint exists; frontend does not yet consume SSE — `ProgressStep` uses polling rather than live streaming (see `docs/audits/repo_truth_audit.md` §16)
+
+---
+
+### K) Additional Workstreams ✅
+
+- [x] **Source Intelligence & Retrieval** — `workstreams/source_intelligence_retrieval/`; 68 tests; 3 CLI sub-commands; governed source promotion pipeline
+- [x] **Editorial Intelligence Automation** — `workstreams/editorial_intelligence_automation/`; `EditorialIntelligenceEngine` with `EditorialGatekeeper` policy; 49 tests
+- [x] **Platform Reliability Governance** — `workstreams/platform_reliability_governance/`; 9 modules; 200 tests; 7 governance rules (GOV-001–GOV-007); 12 API endpoints; 6 CLI sub-commands
+
+---
+
+### What remains genuinely unbuilt
+
+| Gap | Severity |
+|-----|---------|
+| Style Wizard UI for full style parameter editing | Medium |
+| Planning artifact visibility before drafting in web UI | Medium |
+| Export download button in Golden Path results view | Medium |
+| AI-powered drafting as the Golden Path standard path | Medium |
+| Full automated end-to-end trend collection from external sources | Low |
+| Dense vector / embedding retrieval wired into pipeline | Low |
+| SSE live progress consumption in frontend | Low |
+| Curated showcase demo dataset / pre-built example bundle | Low |
+
+---
+
+### Tests passing (as of last audit)
+
+| Suite | Command | Result |
+|-------|---------|--------|
+| Core backend | `pytest tests/ -q` | 445 passed, 1 skipped |
+| Workstreams | `pytest workstreams/ -q` | 200 passed |
+| Frontend (Vitest) | `npx vitest run` | 26 passed |
+| TypeScript | `npx tsc -b --noEmit` | Clean |
+| Frontend build | `npx vite build` | Success |
+
+---
+
+### Where to go from here
+
+- **To understand what is built:** read `docs/audits/repo_truth_audit.md`
+- **To understand MVP pass/fail criteria:** read `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md` and `docs/mvp/MVP_GOLDEN_PATH.md`
+- **To understand current caveats:** read `docs/mvp/MVP_KNOWN_LIMITATIONS.md`
+- **To understand product vision:** read `docs/product/PRODUCT_FOUNDATION.md` and `docs/product/SYSTEM_WORKFLOW.md`
+- **To run the system:** read `README.md` — Quick Start section

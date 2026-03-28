@@ -29,7 +29,8 @@ Read these in order before making implementation proposals:
 7. `docs/mvp/Development_Tracker_MVP.md`
 8. `docs/mvp/Development_Tracker_Perfect.md`
 9. `docs/project-instructions/Project Overview.md`
-10. `docs/project-instructions/Checklist and Status.md`
+10. `docs/project-instructions/Checklist and Status.md` — current implementation status (reflects built reality, not a pre-build to-do list)
+11. `docs/audits/repo_truth_audit.md` — definitive working / partial / missing classification
 
 Only after this sequence may you make implementation claims about frontend, backend, runtime, or CLI work.
 
