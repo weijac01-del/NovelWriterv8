@@ -30,7 +30,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<Navigate to="/workstation" replace />} />
+            <Route path="/" element={<Navigate to="/new-run" replace />} />
             <Route path="/new-run" element={<GoldenPathPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/runs" element={<RunsPage />} />

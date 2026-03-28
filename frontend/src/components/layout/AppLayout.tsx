@@ -93,6 +93,8 @@ export function AppLayout() {
           <form className="topbar-search" onSubmit={handleSearchSubmit}>
             <span className="topbar-search-icon">🔍</span>
             <input
+              id="topbar-search"
+              name="topbar_search"
               type="text"
               className="topbar-search-input"
               placeholder="Search artifacts, runs…"

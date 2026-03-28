@@ -90,6 +90,14 @@ export function ArtifactBrowserPage() {
     [artifacts],
   );
 
+  const typeOptions = useMemo(
+    () =>
+      Array.from(new Set(artifacts.map((a) => a.type).filter(Boolean)))
+        .sort((a, b) => a.localeCompare(b))
+        .map((type) => ({ label: formatArtifactType(type), value: type })),
+    [artifacts],
+  );
+
   const filteredArtifacts = useMemo(() => {
     const result = artifacts.filter((artifact) => {
       if (projectFilter && artifact.project_id !== projectFilter) return false;
@@ -243,14 +251,7 @@ export function ArtifactBrowserPage() {
             {
               label: 'Type',
               value: typeFilter,
-              options: [
-                { label: 'Novel Spec', value: 'novel_spec' },
-                { label: 'Character Sheet', value: 'character_sheet' },
-                { label: 'World Bible', value: 'world_bible' },
-                { label: 'Chapter Draft', value: 'chapter_draft' },
-                { label: 'Style Guide', value: 'style_guide' },
-                { label: 'Plot Outline', value: 'plot_outline' },
-              ],
+              options: typeOptions,
             },
             { label: 'Project', value: projectFilter, options: projectOptions },
             { label: 'Run', value: runFilter, options: runOptions },

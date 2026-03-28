@@ -94,6 +94,21 @@ export function RunsPage() {
         </span>
       ),
     },
+    {
+      key: '_actions',
+      label: 'Actions',
+      render: (row: RunSummary) => (
+        <button
+          className="btn btn-ghost btn-sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate(`/runs/${encodeURIComponent(row.checkpoint_id)}`);
+          }}
+        >
+          Continue
+        </button>
+      ),
+    },
   ];
 
   if (isLoading) return <LoadingSpinner message="Loading runs…" />;
