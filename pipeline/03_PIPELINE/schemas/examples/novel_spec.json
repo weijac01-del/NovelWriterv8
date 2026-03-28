@@ -7,64 +7,219 @@
     "created": "2025-01-28",
     "updated": "2025-01-28",
     "depends_on": ["CPT-000001"],
-    "tags": ["spec"],
+    "tags": ["spec", "archive-siege", "flagship"],
     "provenance": {"source": "generated", "rights": "owned"},
-    "summary": "Locked Novel Spec."
+    "summary": "Archive Siege flagship Novel Spec."
   },
   "lock_status": "locked",
   "commercial_positioning": {
-    "genre": "Thriller",
-    "subgenre": "Survival",
-    "audience_segment": "Adult",
-    "promise_statement": "A desperate survival mystery.",
-    "trope_bundle": {"must": ["isolated setting"], "prefer": [], "avoid": ["aliens"]},
-    "comps_shape": ["High-tension survival"],
+    "genre": "Speculative Thriller",
+    "subgenre": "Psychological / Institutional Thriller",
+    "audience_segment": "Professional thriller readers and book-club crossover suspense readers",
+    "promise_statement": "A city archive becomes a live battleground when memory markets start rewriting public history in real time.",
+    "trope_bundle": {
+      "must": ["Institution under siege", "Truth-versus-power escalation", "Documentary clues that alter present stakes"],
+      "prefer": ["Close institutional POV", "Public-record forensics", "Moral compromise under deadline"],
+      "avoid": ["Prophecy shortcuts", "Lore dumps without scene pressure"]
+    },
+    "comps_shape": ["Paranoid literary thriller pacing", "Institutional mystery with public stakes"],
     "series_strategy": "Standalone"
   },
   "story_architecture": {
-    "beat_model": "3-act",
-    "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
-    "midpoint_turn": "Signal reveals betrayal.",
-    "climax_design": "Signal decoded under whiteout.",
-    "theme_statement": "Trust under pressure.",
-    "twist_budget": 2
+    "beat_model": "save-the-cat",
+    "framework_id": "save-the-cat",
+    "framework_notes": "Archive Siege defaults to a commercial thriller frame with visible catalyst, midpoint reversal, all-is-lost pressure, and final-image accountability.",
+    "act_summaries": [
+      "Act 1 establishes the municipal archive, the memory-market economy, and Mara's ethical rigidity before the first public record mutates.",
+      "Act 2 turns the archive into an active battleground as altered records destabilize politics, family histories, and Mara's trust in the institution she serves.",
+      "Act 3 forces Mara to choose between preserving the archive's authority and exposing the mechanism that lets power rewrite a city's past."
+    ],
+    "midpoint_turn": "Mara proves the archive is being rewritten from inside the sealed provenance chain, which means the institution itself is compromised.",
+    "climax_design": "A live public records hearing becomes the final confrontation as Mara exposes the rewrite engine while the city watches its official history change in real time.",
+    "theme_statement": "A society cannot defend truth if it treats memory as a market commodity.",
+    "twist_budget": 4
   },
   "characters": [
     {
       "character_id": "CHAR-000001",
-      "name": "Dr. Lane",
-      "role": "protagonist",
-      "wants": "Get the team home",
-      "needs": "Learn to trust",
-      "wound": "Past betrayal",
-      "arc": "Isolation to collaboration"
+      "name": "Mara Vale",
+      "role": "protagonist / municipal archivist",
+      "wants": "Protect the archive's chain of custody and stop the rewrites before they become law.",
+      "needs": "Accept that truth needs allies, not just procedures.",
+      "wound": "She watched a prior whistleblower get erased from the record and learned to survive by obeying process.",
+      "arc": "Rule-bound custodian to public defender of contested truth"
+    },
+    {
+      "character_id": "CHAR-000002",
+      "name": "Jonah Reed",
+      "role": "investigative journalist / unstable ally",
+      "wants": "Break the story before the city election hardens the rewrite.",
+      "needs": "Choose accuracy over careerist spectacle.",
+      "wound": "A fabricated scandal destroyed his last newsroom job.",
+      "arc": "Opportunist witness to accountable collaborator"
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-000001",
+      "character_ids": ["CHAR-000001", "CHAR-000002"],
+      "label": "Frictional investigative alliance",
+      "dynamic": "Mara needs Jonah's reach while distrusting his appetite for spectacle.",
+      "public_face": "Archivist and journalist forced into a temporary joint front.",
+      "hidden_tension": "Each suspects the other could still trade truth for survival.",
+      "constraints": [
+        "Trust must advance through verified evidence rather than emotional confession.",
+        "Their alliance should sharpen public-risk stakes, not dilute them."
+      ]
     }
   ],
   "setting_plan": {
-    "setting_overview": "Remote arctic station",
-    "rules": ["Whiteout conditions"],
-    "locations": ["Comms room", "Generator bay"]
+    "setting_overview": "A near-future municipal archive district where public memory is tokenized, leased, and politically weaponized.",
+    "rules": [
+      "Official civic history is controlled through a provenance chain that should be immutable.",
+      "Memory-market licenses allow curated access to fragments of civic record, creating legal and moral asymmetries.",
+      "Archive systems leave trace signatures when altered, but only if operators know where to look."
+    ],
+    "locations": ["Municipal archive vault", "Records hearing chamber", "Memory market exchange", "Cold storage sublevels"]
   },
+  "world_rules": [
+    {
+      "rule_id": "WRLD-000001",
+      "domain": "civic-record-governance",
+      "rule": "Every official public-memory update should pass through a signed provenance chain.",
+      "cost": "Tampering requires either insider access or a detectable checksum discontinuity.",
+      "exception": "Cold storage mirror gaps create narrow windows where unauthorized edits can hide before replication.",
+      "enforcement_notes": "Scene construction and QA should make chain-of-custody consequences visible whenever records change."
+    },
+    {
+      "rule_id": "WRLD-000002",
+      "domain": "memory-market-economy",
+      "rule": "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+      "cost": "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage.",
+      "exception": "Emergency injunctions can temporarily seal records, which power blocs exploit as cover.",
+      "enforcement_notes": "Drafts should treat market pressure as a system of leverage, not a magic rewrite button."
+    }
+  ],
   "chapter_plan": {
-    "chapter_count": 24,
+    "chapter_count": 10,
     "target_word_count": 80000,
-    "chapter_targets": ["Hook", "Escalation"],
-    "pov_plan": "Single POV",
-    "cliffhanger_cadence": "Every 3 chapters"
+    "chapter_targets": [
+      "Opening breach",
+      "Institutional denial",
+      "False lead and public pressure",
+      "Midpoint proof of internal compromise",
+      "Countermove from power bloc",
+      "Archive siege conditions",
+      "Truth-cost fracture",
+      "Pre-climax evidence assembly",
+      "Public records hearing showdown",
+      "Aftermath and final image"
+    ],
+    "pov_plan": "Tight third on Mara with limited document inserts",
+    "cliffhanger_cadence": "End most chapters on a records revelation, legal deadline, or trust break"
   },
   "style_controls": {
-    "palette_id": "STYLE-000001",
-    "tone": 0.4,
-    "diction": 0.5,
-    "rhythm": 0.6,
-    "narration_distance": 0.5,
-    "content_intensity": 0.4,
-    "banned_moves": ["purple prose"]
+    "palette_id": "SP-SUSPENSE-CLIPPED-V1",
+    "tone": 0.62,
+    "diction": 0.48,
+    "rhythm": 0.79,
+    "narration_distance": 0.38,
+    "content_intensity": 0.61,
+    "banned_moves": ["unearned conspiracy omniscience", "ornamental exposition", "twist without evidence trail"]
+  },
+  "runtime_controls": {
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+    "selected_packs": {
+      "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+      "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+      "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+    },
+    "control_notes": [
+      "Framework, genre, and style defaults are surfaced as explicit controls rather than hidden generation settings.",
+      "Imported extraction packs remain inspectable and editable, but unknown-rights packs stay in structured abstraction mode."
+    ]
   },
   "continuity_plan": {
-    "canonical_facts": ["Storm begins day 3"],
-    "setup_payoff_pairs": ["Signal glitch/payoff decode"],
-    "unresolved_threads": ["Who sent the signal?"]
+    "canonical_facts": [
+      "The first confirmed rewrite hits a labor riot casualty list three days before the election debate.",
+      "Mara's predecessor disappeared after filing a provenance exception report.",
+      "The archive's cold storage sublevels are the only zone with unmirrored checksum history."
+    ],
+    "setup_payoff_pairs": [
+      "Corrupted casualty list / public hearing reveal of rewrite engine",
+      "Predecessor's vanished exception report / recovered checksum trail",
+      "Jonah's leaked market ledger / proof of buyer-side tampering"
+    ],
+    "unresolved_threads": ["Who authorized the rewrite engine's original deployment?", "Which records have already been irreversibly laundered?"]
   },
-  "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"]
+  "qa_expectations": [
+    "Maintain tight third-person POV discipline around Mara.",
+    "Every major revelation must be evidence-backed on the page.",
+    "Institutional stakes must escalate alongside personal cost.",
+    "Preserve originality posture by using imported packs as abstract guidance, not reusable text."
+  ],
+  "revision_posture": {
+    "priorities": [
+      {
+        "priority": "developmental",
+        "goal": "Keep the archive-governance machinery dramatic and legible without turning scenes into exposition dumps.",
+        "guardrail": "Do not weaken evidence-chain causality or public stakes to simplify scenes."
+      },
+      {
+        "priority": "continuity",
+        "goal": "Preserve stable record provenance, custody, and political timeline facts across every chapter.",
+        "guardrail": "No revision may introduce an unexplained archive-state contradiction."
+      },
+      {
+        "priority": "line",
+        "goal": "Maintain clipped suspense pressure aligned to the selected style preset and voice controls.",
+        "guardrail": "Avoid ornamental prose that blurs investigative clarity."
+      }
+    ],
+    "non_regression_constraints": [
+      "Locked story framework beats remain visible in chapter construction.",
+      "Imported runtime packs remain abstraction-only when rights are unknown.",
+      "Revision must not erase surfaced continuity obligations or QA trace."
+    ]
+  },
+  "export_posture": {
+    "working_bundle": {
+      "scope": "project",
+      "required_artifacts": [
+        "novel_spec",
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "chapter_packet"
+      ],
+      "audit_notes": [
+        "Checkpoint and working exports must retain the surfaced upstream planning matrix.",
+        "Runtime-control provenance must remain visible in working bundles."
+      ]
+    },
+    "release_bundle": {
+      "scope": "release",
+      "required_artifacts": [
+        "novel_spec",
+        "scene_plan",
+        "chapter_packet",
+        "continuity_ledger",
+        "qa_results",
+        "revision_log",
+        "editorial_brief",
+        "export_manifest"
+      ],
+      "audit_notes": [
+        "Release exports must include the locked spec snapshot and QA/revision evidence.",
+        "Release manifest must state the originality-safe posture for imported packs."
+      ]
+    }
+  }
 }

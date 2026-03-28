@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -256,6 +256,8 @@ class StoryArchitecture(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     beat_model: str
+    framework_id: str | None = None
+    framework_notes: str | None = None
     act_summaries: list[str]
     midpoint_turn: str
     climax_design: str
@@ -273,6 +275,18 @@ class CharacterProfile(BaseModel):
     needs: str
     wound: str
     arc: str
+
+
+class RelationshipProfile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    relationship_id: StableId
+    character_ids: list[StableId]
+    label: str
+    dynamic: str
+    public_face: str
+    hidden_tension: str
+    constraints: list[str] = Field(default_factory=list)
 
 
 class SettingPlan(BaseModel):
@@ -305,12 +319,73 @@ class StyleControls(BaseModel):
     banned_moves: list[str]
 
 
+class RuntimeControlPackSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    voice_pack_id: StableId | None = None
+    diction_pack_id: StableId | None = None
+    scene_lexicon_pack_id: StableId | None = None
+    phrase_pattern_pack_id: StableId | None = None
+    editorial_rule_pack_id: StableId | None = None
+    narrative_graph_id: StableId | None = None
+
+
+class RuntimeControls(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    genre_bundle_id: StableId | None = None
+    style_preset_id: StableId | None = None
+    selected_packs: RuntimeControlPackSelection = Field(default_factory=RuntimeControlPackSelection)
+    control_notes: list[str] = Field(default_factory=list)
+
+
+class WorldRuleProfile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    rule_id: StableId
+    domain: str
+    rule: str
+    cost: str
+    exception: str
+    enforcement_notes: str
+
+
 class ContinuityPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     canonical_facts: list[str]
     setup_payoff_pairs: list[str]
     unresolved_threads: list[str]
+
+
+class RevisionPriority(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    priority: str
+    goal: str
+    guardrail: str
+
+
+class RevisionPosture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    priorities: list[RevisionPriority] = Field(default_factory=list)
+    non_regression_constraints: list[str] = Field(default_factory=list)
+
+
+class ExportRequirement(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    scope: str
+    required_artifacts: list[str] = Field(default_factory=list)
+    audit_notes: list[str] = Field(default_factory=list)
+
+
+class ExportPosture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    working_bundle: ExportRequirement
+    release_bundle: ExportRequirement
 
 
 class NovelSpec(BaseModel):
@@ -341,6 +416,8 @@ class NovelSpec(BaseModel):
                 },
                 "story_architecture": {
                     "beat_model": "3-act",
+                    "framework_id": "save-the-cat",
+                    "framework_notes": "Default commercial thriller scaffold accepted with visible catalyst, midpoint, and finale checkpoints.",
                     "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
                     "midpoint_turn": "Signal reveals betrayal.",
                     "climax_design": "Signal decoded under whiteout.",
@@ -358,11 +435,32 @@ class NovelSpec(BaseModel):
                         "arc": "Isolation to collaboration"
                     }
                 ],
+                "relationships": [
+                    {
+                        "relationship_id": "REL-000001",
+                        "character_ids": ["CHAR-000001", "CHAR-000002"],
+                        "label": "Uneasy alliance",
+                        "dynamic": "Procedural archivist versus improvisational witness",
+                        "public_face": "Functional partnership under pressure",
+                        "hidden_tension": "Each fears the other will monetize the truth.",
+                        "constraints": ["Trust must be earned through evidence, not confession."]
+                    }
+                ],
                 "setting_plan": {
                     "setting_overview": "Remote arctic station",
                     "rules": ["Whiteout conditions"],
                     "locations": ["Comms room", "Generator bay"]
                 },
+                "world_rules": [
+                    {
+                        "rule_id": "WRLD-000001",
+                        "domain": "archive-governance",
+                        "rule": "Official records flow through a provenance chain that should be immutable.",
+                        "cost": "Any manual rewrite leaves a trace signature or requires inside access.",
+                        "exception": "Cold-storage mirror gaps can hide short windows of tampering.",
+                        "enforcement_notes": "Drafts and QA should make the evidence trail legible on the page."
+                    }
+                ],
                 "chapter_plan": {
                     "chapter_count": 24,
                     "target_word_count": 80000,
@@ -371,7 +469,7 @@ class NovelSpec(BaseModel):
                     "cliffhanger_cadence": "Every 3 chapters"
                 },
                 "style_controls": {
-                    "palette_id": "STYLE-000001",
+                    "palette_id": "SP-SUSPENSE-CLIPPED-V1",
                     "tone": 0.4,
                     "diction": 0.5,
                     "rhythm": 0.6,
@@ -379,12 +477,50 @@ class NovelSpec(BaseModel):
                     "content_intensity": 0.4,
                     "banned_moves": ["purple prose"]
                 },
+                "runtime_controls": {
+                    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+                    "selected_packs": {
+                        "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+                        "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+                        "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+                        "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+                        "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+                        "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+                    },
+                    "control_notes": [
+                        "Imported extraction packs remain surfaced as inspectable structured controls.",
+                        "Unknown-rights packs stay in abstraction-only downstream mode unless explicitly cleared."
+                    ]
+                },
                 "continuity_plan": {
                     "canonical_facts": ["Storm begins day 3"],
                     "setup_payoff_pairs": ["Signal glitch/payoff decode"],
                     "unresolved_threads": ["Who sent the signal?"]
                 },
-                "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"]
+                "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"],
+                "revision_posture": {
+                    "priorities": [
+                        {
+                            "priority": "developmental",
+                            "goal": "Clarify how evidence escalates public stakes.",
+                            "guardrail": "Do not collapse the institutional process into exposition."
+                        }
+                    ],
+                    "non_regression_constraints": ["Preserve locked framework beats and continuity obligations."]
+                },
+                "export_posture": {
+                    "working_bundle": {
+                        "scope": "project",
+                        "required_artifacts": ["novel_spec", "scene_plan", "chapter_packet"],
+                        "audit_notes": ["Working export must retain visible upstream control artifacts."]
+                    },
+                    "release_bundle": {
+                        "scope": "release",
+                        "required_artifacts": ["novel_spec", "chapter_packet", "continuity_ledger", "qa_results", "revision_log"],
+                        "audit_notes": ["Release export must carry the locked spec snapshot and audit trail."]
+                    }
+                }
             }
         ],
         "forward_compat_notes": "Additional submodels may be introduced for deeper planning."
@@ -395,11 +531,16 @@ class NovelSpec(BaseModel):
     commercial_positioning: CommercialPositioning
     story_architecture: StoryArchitecture
     characters: list[CharacterProfile]
+    relationships: list[RelationshipProfile] = Field(default_factory=list)
     setting_plan: SettingPlan
+    world_rules: list[WorldRuleProfile] = Field(default_factory=list)
     chapter_plan: ChapterPlan
     style_controls: StyleControls
+    runtime_controls: RuntimeControls | None = None
     continuity_plan: ContinuityPlan
     qa_expectations: list[str]
+    revision_posture: RevisionPosture | None = None
+    export_posture: ExportPosture | None = None
 
 
 class ContinuityEntity(BaseModel):
@@ -661,6 +802,366 @@ class RevisionLog(BaseModel):
     summary: str
 
 
+class ChapterPacketStateEvent(BaseModel):
+    """Visible chapter-factory state transition event."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    state: Literal[
+        "planned",
+        "ready_to_draft",
+        "drafting",
+        "continuity_review",
+        "qa_blocked",
+        "revision_required",
+        "approved",
+    ]
+    changed_at: str
+    note: str = ""
+
+
+class GoverningReference(BaseModel):
+    """Stable upstream reference cited by the governed chapter factory."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    ref_id: str
+    ref_type: str
+    label: str
+    artifact_id: str | None = None
+    revision_id: str | None = None
+    summary: str = ""
+    governance_mode: str = ""
+    rights_posture: str = ""
+
+
+class GoverningObligation(BaseModel):
+    """Specific requirement inherited from spec, planning, or runtime controls."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    obligation_id: str
+    category: str
+    label: str
+    summary: str
+    source_ref_ids: list[str] = Field(default_factory=list)
+    expected_signals: list[str] = Field(default_factory=list)
+
+
+class GoverningMatrix(BaseModel):
+    """Upstream evidence matrix that governs one chapter packet."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    spec_revision_id: StableId
+    framework_id: str
+    predraft_refs: dict[str, GoverningReference] = Field(default_factory=dict)
+    structure_obligations: list[GoverningObligation] = Field(default_factory=list)
+    scene_obligations: list[GoverningObligation] = Field(default_factory=list)
+    cast_obligations: list[GoverningObligation] = Field(default_factory=list)
+    relationship_obligations: list[GoverningObligation] = Field(default_factory=list)
+    world_rule_obligations: list[GoverningObligation] = Field(default_factory=list)
+    runtime_control_obligations: list[GoverningReference] = Field(default_factory=list)
+    editorial_posture: dict[str, Any] = Field(default_factory=dict)
+
+
+class ContinuityProposal(BaseModel):
+    """A surfaced continuity proposal awaiting explicit review."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    proposal_id: str
+    label: str
+    entry_type: str
+    entity_id: str
+    key: str
+    value: str
+    scene_ref: str
+    chapter_ref: str
+    status: Literal["pending", "committed", "rejected"]
+    rationale: str = ""
+    validation_notes: str = ""
+    source_refs: list[str] = Field(default_factory=list)
+    impacted_refs: list[str] = Field(default_factory=list)
+    upstream_rationale: str = ""
+    ledger_effect_preview: str = ""
+
+
+class ChapterQaGate(BaseModel):
+    """Fixed visible QA gate result for the flagship chapter factory."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    gate_id: str
+    label: str
+    status: Literal["pass", "fail", "pending"]
+    severity: Literal["low", "medium", "high"]
+    notes: str
+    remediation: str
+    blocking: bool = True
+    source_refs: list[str] = Field(default_factory=list)
+    expected_signals: list[str] = Field(default_factory=list)
+    observed_signals: list[str] = Field(default_factory=list)
+    decision_basis: str = ""
+    failed_obligations: list[str] = Field(default_factory=list)
+
+
+class RevisionTaskArtifact(BaseModel):
+    """Structured revision task emitted from blocking QA or continuity issues."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    task_id: str
+    lane: Literal["developmental", "continuity", "line"]
+    status: Literal["open", "accepted", "rejected", "completed"]
+    title: str
+    description: str
+    source_gate_id: str | None = None
+    proposed_fix: str = ""
+    accepted_changes: list[str] = Field(default_factory=list)
+    rejected_changes: list[str] = Field(default_factory=list)
+    manuscript_revision_ids: list[str] = Field(default_factory=list)
+    regression_notes: list[str] = Field(default_factory=list)
+    source_refs: list[str] = Field(default_factory=list)
+    failed_gate_ids: list[str] = Field(default_factory=list)
+    closure_requirements: list[str] = Field(default_factory=list)
+    closure_evidence: list[str] = Field(default_factory=list)
+    resolved_obligation_ids: list[str] = Field(default_factory=list)
+
+
+class RevisionLaneSummary(BaseModel):
+    """Aggregated lane state for the workstation chapter console."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    lane: Literal["developmental", "continuity", "line"]
+    open_count: int = 0
+    completed_count: int = 0
+    rejected_count: int = 0
+
+
+class ChapterPacket(BaseModel):
+    """Governed chapter-level production artifact for the Archive Siege flagship path."""
+
+    model_config = ConfigDict(extra="forbid", json_schema_extra={
+        "examples": [
+            {
+                "metadata": {
+                    "id": "CHPK-ARCHIVE-001",
+                    "type": "chapter_packet",
+                    "status": "active",
+                    "version": "v1.0",
+                    "created": "2026-03-27",
+                    "updated": "2026-03-27",
+                    "depends_on": ["SPEC-000001", "PLAN-SPEC-000001-001"],
+                    "tags": ["chapter-packet", "archive-siege"],
+                    "provenance": {"source": "generated", "rights": "owned"},
+                    "summary": "Governed chapter packet for Archive Siege Chapter 1."
+                },
+                "packet_id": "CHPK-ARCHIVE-001",
+                "chapter_id": "CH-ARCHIVE-001",
+                "chapter_number": 1,
+                "title": "Inventory of the Dead",
+                "queue_state": "approved",
+                "approval_status": "approved",
+                "spec_id": "SPEC-000001",
+                "spec_revision_id": "SPEC-000001",
+                "governing_matrix": {
+                    "spec_revision_id": "SPEC-000001",
+                    "framework_id": "save-the-cat",
+                    "predraft_refs": {
+                        "structure_model": {
+                            "ref_id": "predraft:structure_model",
+                            "ref_type": "predraft_artifact",
+                            "label": "Structure model",
+                            "artifact_id": "STRUCT-000001",
+                            "revision_id": "STRUCT-000001",
+                            "summary": "Save the Cat beat scaffold for Archive Siege.",
+                            "governance_mode": "locked-upstream",
+                            "rights_posture": "owned"
+                        }
+                    },
+                    "structure_obligations": [
+                        {
+                            "obligation_id": "struct:hook",
+                            "category": "structure",
+                            "label": "Opening hook must foreground altered records.",
+                            "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine.",
+                            "source_ref_ids": ["predraft:structure_model"],
+                            "expected_signals": ["altered casualty list", "archive evidence chain"]
+                        }
+                    ],
+                    "scene_obligations": [],
+                    "cast_obligations": [],
+                    "relationship_obligations": [],
+                    "world_rule_obligations": [],
+                    "runtime_control_obligations": [
+                        {
+                            "ref_id": "runtime:genre_bundle",
+                            "ref_type": "runtime_control",
+                            "label": "Psychological thriller genre bundle",
+                            "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                            "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                            "summary": "Commercial suspense and paranoia posture.",
+                            "governance_mode": "active",
+                            "rights_posture": "owned"
+                        }
+                    ],
+                    "editorial_posture": {
+                        "revision_priorities": ["developmental", "continuity", "line"],
+                        "export_posture": {"working_bundle_scope": "project", "release_bundle_scope": "release"}
+                    }
+                },
+                "planning_row_id": "PLAN-SPEC-000001-001",
+                "planning_snapshot": {
+                    "structure_role": "Hook",
+                    "pov": "Mara Vale",
+                    "target_words": 7600,
+                },
+                "runtime_controls_snapshot": {
+                    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+                    "selected_packs": {
+                        "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"
+                    },
+                    "control_notes": ["Rights-unknown packs remain abstraction-only."]
+                },
+                "trace_metadata": {
+                    "framework_id": "save-the-cat",
+                    "planning_mode": "locked-spec-driven"
+                },
+                "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+                "manuscript_revision_ids": ["MANU-000001"],
+                "continuity_proposals": [
+                    {
+                        "proposal_id": "CPROP-CHPK-ARCHIVE-001-001",
+                        "label": "Knowledge update 1",
+                        "entry_type": "knowledge",
+                        "entity_id": "CHAR-000001",
+                        "key": "ch-archive-001-evidence",
+                        "value": "Mara preserves the altered casualty list.",
+                        "scene_ref": "SCENE-CH-ARCHIVE-001",
+                        "chapter_ref": "CH-ARCHIVE-001",
+                        "status": "committed",
+                        "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
+                        "impacted_refs": ["cast:CHAR-000001", "world:ledger-custody"],
+                        "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
+                        "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record."
+                    }
+                ],
+                "qa_gate_results": [
+                    {
+                        "gate_id": "chapter-plan-alignment",
+                        "label": "Chapter-plan alignment",
+                        "status": "pass",
+                        "severity": "medium",
+                        "notes": "Current draft makes the opening hook legible.",
+                        "remediation": "",
+                        "blocking": True,
+                        "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
+                        "expected_signals": ["opening hook", "altered records", "archive evidence chain"],
+                        "observed_signals": ["altered casualty list", "archive evidence chain"],
+                        "decision_basis": "Expected structural and scene signals are present in the draft.",
+                        "failed_obligations": []
+                    }
+                ],
+                "revision_tasks": [
+                    {
+                        "task_id": "RTASK-CHPK-ARCHIVE-001-001",
+                        "lane": "developmental",
+                        "status": "completed",
+                        "title": "Sharpen archive-forensics hook",
+                        "description": "Keep the archive engine visible in the opening beats.",
+                        "source_gate_id": "chapter-plan-alignment",
+                        "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
+                        "accepted_changes": ["Moved the evidence discovery beat earlier."],
+                        "rejected_changes": [],
+                        "manuscript_revision_ids": ["MANU-000001"],
+                        "regression_notes": [],
+                        "source_refs": ["predraft:structure_model"],
+                        "failed_gate_ids": ["chapter-plan-alignment"],
+                        "closure_requirements": ["Keep the hook visible on page one."],
+                        "closure_evidence": ["Opening paragraph now centers the altered casualty list."],
+                        "resolved_obligation_ids": ["struct:hook"]
+                    }
+                ],
+                "revision_lane_summary": [
+                    {"lane": "developmental", "open_count": 0, "completed_count": 1, "rejected_count": 0}
+                ],
+                "blocking_reasons": [],
+                "regeneration_budget": 2,
+                "regeneration_used": 0,
+                "state_history": [
+                    {"state": "planned", "changed_at": "2026-03-27T12:00:00+00:00", "note": "Bootstrapped from approved planning."},
+                    {"state": "approved", "changed_at": "2026-03-27T12:30:00+00:00", "note": "Continuity and QA resolved."}
+                ]
+            }
+        ],
+    })
+
+    metadata: BaseMetadata
+    packet_id: StableId
+    chapter_id: StableId
+    chapter_number: int
+    title: str
+    queue_state: Literal[
+        "planned",
+        "ready_to_draft",
+        "drafting",
+        "continuity_review",
+        "qa_blocked",
+        "revision_required",
+        "approved",
+    ]
+    approval_status: Literal["pending", "approved", "rejected"]
+    spec_id: StableId
+    spec_revision_id: StableId
+    governed_by_spec_revision_id: StableId | None = None
+    governing_matrix: GoverningMatrix | None = None
+    structure_artifact_id: StableId | None = None
+    scene_plan_artifact_id: StableId | None = None
+    planning_row_id: StableId
+    planning_snapshot: dict[str, Any] = Field(default_factory=dict)
+    runtime_controls_snapshot: RuntimeControls | None = None
+    trace_metadata: dict[str, Any] = Field(default_factory=dict)
+    manuscript_html: str = ""
+    manuscript_revision_ids: list[str] = Field(default_factory=list)
+    continuity_proposals: list[ContinuityProposal] = Field(default_factory=list)
+    qa_gate_results: list[ChapterQaGate] = Field(default_factory=list)
+    revision_tasks: list[RevisionTaskArtifact] = Field(default_factory=list)
+    revision_lane_summary: list[RevisionLaneSummary] = Field(default_factory=list)
+    blocking_reasons: list[str] = Field(default_factory=list)
+    regeneration_budget: int = Field(default=2, ge=0)
+    regeneration_used: int = Field(default=0, ge=0)
+    state_history: list[ChapterPacketStateEvent] = Field(default_factory=list)
+
+
+class SpecFieldChange(BaseModel):
+    """A requested change to a locked spec field."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    field_path: str
+    current_value: Any = None
+    requested_value: Any = None
+    rationale: str = ""
+
+
+class SpecChangeRequest(BaseModel):
+    """Archive Siege-scoped change request required for locked-spec edits."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    metadata: BaseMetadata
+    request_id: StableId
+    target_spec_id: StableId
+    current_spec_revision_id: StableId
+    approval_status: Literal["pending", "approved", "rejected"]
+    rationale: str
+    requested_changes: list[SpecFieldChange]
+    downstream_impact: list[str]
+
+
 SCHEMA_MODEL_REGISTRY = {
     "seed_packet": SeedPacket,
     "concept_packet": ConceptPacket,
@@ -671,4 +1172,6 @@ SCHEMA_MODEL_REGISTRY = {
     "style_palette": StylePalette,
     "qa_results": QaResults,
     "revision_log": RevisionLog,
+    "chapter_packet": ChapterPacket,
+    "spec_change_request": SpecChangeRequest,
 }

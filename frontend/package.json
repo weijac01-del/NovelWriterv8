@@ -8,8 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run --config vitest.config.mts --configLoader runner --pool threads",
+    "test:watch": "vitest --config vitest.config.mts --configLoader runner --pool threads"
   },
   "dependencies": {
     "@ag-grid-community/client-side-row-model": "^32.3.9",

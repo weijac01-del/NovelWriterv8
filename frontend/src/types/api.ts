@@ -158,6 +158,15 @@ export interface WorkflowState {
   warnings: string[];
   next_required_action: string;
   updated_at: string;
+  active_checkpoint_id?: string;
+  checkpoints?: WorkstationCheckpointState[];
+  release_readiness?: ReleaseState;
+  chapter_factory?: {
+    total: number;
+    approved: number;
+    revision_required: number[];
+    ready_to_draft: number[];
+  };
 }
 
 export interface PlanningBoardIndexEntry {
@@ -288,7 +297,15 @@ export interface ValidationError {
 
 export interface HistoryResponse {
   artifact_id: string;
-  revisions: string[];
+  current_revision?: string;
+  revisions: Array<string | {
+    revision_id: string;
+    parent_revision?: string | null;
+    updated_at?: string | null;
+    updated_by?: string | null;
+    lock_status?: string;
+    is_current?: boolean;
+  }>;
 }
 
 export interface LineageResponse {
@@ -317,12 +334,307 @@ export interface WorkstationBinderNode {
   metadata?: Record<string, unknown>;
 }
 
+export interface WorkstationCheckpointState {
+  checkpoint_id: string;
+  label: string;
+  summary: string;
+  default_behavior: string;
+  artifact_ids: string[];
+  default_artifact_id: string;
+  lock_status: string;
+  stage_status: string;
+  review_status?: string;
+  review_note?: string | null;
+  required_artifact_ids?: string[];
+  validation_state?: {
+    ready: boolean;
+    validated_count: number;
+    required_count: number;
+    required_artifact_ids: string[];
+    artifact_states: Record<string, {
+      artifact_id: string;
+      artifact_type?: string;
+      ok: boolean;
+      status: string;
+      error_count: number;
+      warning_count: number;
+    }>;
+    blocking_reasons: string[];
+    missing_control_paths?: string[];
+  } | null;
+  blocking_reasons?: string[];
+}
+
+export interface RuntimeControlSurface {
+  control_path: string;
+  group: string;
+  selected_id: string;
+  label: string;
+  summary: string;
+  reader_promise?: string;
+  provenance?: {
+    source?: string;
+    rights?: string;
+    notes?: string;
+  };
+  gating_status?: string;
+  source_path?: string;
+  default_behavior?: string;
+}
+
+export interface RuntimeControlOption {
+  id: string;
+  label: string;
+  summary: string;
+  provenance?: {
+    source?: string;
+    rights?: string;
+    notes?: string;
+  };
+  gating_status?: string;
+  source_path?: string;
+}
+
+export interface RuntimeControlCatalogResponse {
+  project_id: string;
+  spec_id: string;
+  framework_registry: RuntimeControlOption[];
+  selected_framework_id: string;
+  controls: RuntimeControlSurface[];
+  governance_note: string;
+  downstream_effects: Record<string, string>;
+}
+
+export interface RuntimeControlDetailResponse extends RuntimeControlSurface {
+  payload_preview?: unknown;
+  options?: RuntimeControlOption[];
+  downstream_effects: string[];
+}
+
+export interface RuntimeControlUpdateResponse {
+  ok: boolean;
+  control_path: string;
+  selected_id: string;
+  spec_id: string;
+  artifact_id: string;
+  planning_updated: boolean;
+  spec: Artifact;
+}
+
+export interface GoverningReference {
+  ref_id: string;
+  ref_type: string;
+  label: string;
+  artifact_id?: string | null;
+  revision_id?: string | null;
+  summary?: string | null;
+  governance_mode?: string | null;
+  rights_posture?: string | null;
+}
+
+export interface GoverningObligation {
+  obligation_id: string;
+  label: string;
+  summary: string;
+  source_ref_ids: string[];
+  status?: string | null;
+  details?: Record<string, unknown> | null;
+}
+
+export interface GoverningMatrix {
+  spec_revision_id: string;
+  framework_id: string;
+  predraft_refs: Record<string, GoverningReference>;
+  structure_obligations: GoverningObligation[];
+  scene_obligations: GoverningObligation[];
+  cast_obligations: GoverningObligation[];
+  relationship_obligations: GoverningObligation[];
+  world_rule_obligations: GoverningObligation[];
+  runtime_control_obligations: GoverningReference[];
+  editorial_posture?: Record<string, unknown> | null;
+}
+
+export interface ChapterContinuityProposal {
+  proposal_id: string;
+  label: string;
+  entry_type: string;
+  entity_id: string;
+  key: string;
+  value: string;
+  scene_ref: string;
+  chapter_ref: string;
+  status: 'pending' | 'committed' | 'rejected';
+  rationale?: string;
+  validation_notes?: string;
+  source_refs?: GoverningReference[];
+  impacted_refs?: GoverningReference[];
+  upstream_rationale?: string | null;
+  ledger_effect_preview?: string | null;
+}
+
+export interface ChapterQaGate {
+  gate_id: string;
+  label: string;
+  status: 'pass' | 'fail' | 'pending';
+  severity: 'low' | 'medium' | 'high';
+  notes: string;
+  remediation: string;
+  blocking: boolean;
+  source_refs?: GoverningReference[];
+  expected_signals?: string[];
+  observed_signals?: string[];
+  decision_basis?: string | null;
+  failed_obligations?: string[];
+}
+
+export interface ChapterRevisionTask {
+  task_id: string;
+  lane: 'developmental' | 'continuity' | 'line';
+  status: 'open' | 'accepted' | 'rejected' | 'completed';
+  title: string;
+  description: string;
+  source_gate_id?: string | null;
+  proposed_fix?: string;
+  accepted_changes: string[];
+  rejected_changes: string[];
+  manuscript_revision_ids: string[];
+  regression_notes: string[];
+  source_refs?: GoverningReference[];
+  failed_gate_ids?: string[];
+  closure_requirements?: string[];
+  closure_evidence?: string[];
+  resolved_obligation_ids?: string[];
+}
+
+export interface ChapterRevisionLaneSummary {
+  lane: 'developmental' | 'continuity' | 'line';
+  open_count: number;
+  completed_count: number;
+  rejected_count: number;
+}
+
+export interface ReleaseState {
+  ready: boolean;
+  approved_count: number;
+  total_count: number;
+  blockers: string[];
+  provenance_complete?: boolean;
+  provenance_blockers?: string[];
+  chapter_clearance?: ChapterReleaseClearance[];
+  governing_spec_revision_id?: string | null;
+  predraft_revision_ids?: Record<string, string | null>;
+  runtime_control_audit?: GoverningReference[];
+}
+
+export interface ChapterReleaseClearance {
+  packet_id: string;
+  artifact_id?: string | null;
+  chapter_number: number;
+  queue_state: string;
+  approval_cleared: boolean;
+  continuity_cleared: boolean;
+  qa_cleared: boolean;
+  revision_cleared: boolean;
+  governing_matrix_complete: boolean;
+  provenance_complete: boolean;
+  blockers: string[];
+}
+
+export interface ChapterPacket {
+  artifact_id: string;
+  packet_id: string;
+  chapter_id: string;
+  chapter_number: number;
+  title: string;
+  queue_state: 'planned' | 'ready_to_draft' | 'drafting' | 'continuity_review' | 'qa_blocked' | 'revision_required' | 'approved';
+  approval_status: 'pending' | 'approved' | 'rejected';
+  spec_id: string;
+  spec_revision_id: string;
+  governed_by_spec_revision_id?: string | null;
+  planning_row_id: string;
+  structure_artifact_id?: string | null;
+  scene_plan_artifact_id?: string | null;
+  planning_snapshot: Record<string, unknown>;
+  runtime_controls_snapshot?: Record<string, unknown> | null;
+  trace_metadata: Record<string, unknown>;
+  manuscript_html: string;
+  manuscript_revision_ids: string[];
+  continuity_proposals: ChapterContinuityProposal[];
+  qa_gate_results: ChapterQaGate[];
+  revision_tasks: ChapterRevisionTask[];
+  revision_lane_summary: ChapterRevisionLaneSummary[];
+  blocking_reasons: string[];
+  regeneration_budget: number;
+  regeneration_used: number;
+  state_history: Array<{ state: string; changed_at: string; note: string }>;
+  checkpoint_id: string;
+  release_ready: boolean;
+  release_blockers: string[];
+  release_clearance?: ChapterReleaseClearance | null;
+  governing_matrix?: GoverningMatrix | null;
+}
+
+export interface ChapterPacketListResponse {
+  project_id: string;
+  spec_id: string;
+  packets: ChapterPacket[];
+  selected_packet?: ChapterPacket | null;
+  release_state: ReleaseState;
+}
+
+export interface ChapterPacketActionResponse {
+  ok: boolean;
+  packet: ChapterPacket;
+  release_state: ReleaseState;
+}
+
+export interface ChapterPacketBootstrapResponse {
+  ok: boolean;
+  project_id: string;
+  packet_count: number;
+  packet_ids: string[];
+  release_state: ReleaseState;
+}
+
+export interface WorkstationExportAction {
+  scope: 'artifact' | 'checkpoint' | 'project' | 'release';
+  label: string;
+  description: string;
+  artifact_id?: string | null;
+  checkpoint_id?: string | null;
+  available?: boolean;
+  blocked_reason?: string | null;
+}
+
+export interface WorkstationExportResponse {
+  ok: boolean;
+  scope: 'artifact' | 'checkpoint' | 'project' | 'release';
+  label: string;
+  artifact_id?: string | null;
+  checkpoint_id?: string | null;
+  path: string;
+  download_url: string;
+  release_manifest?: Record<string, unknown>;
+  chapter_release_records?: Record<string, unknown>[] | null;
+  provenance_manifest?: Record<string, unknown>;
+}
+
 export interface WorkstationGraphResponse {
   project_id: string;
+  project_title?: string;
+  flagship_run_id?: string;
   root_id: string;
   nodes: WorkstationBinderNode[];
   canonical_order: string[];
   revision: number;
+  default_artifact_id?: string;
+  active_checkpoint_id?: string;
+  checkpoint_states?: WorkstationCheckpointState[];
+  surfaced_runtime_controls?: RuntimeControlSurface[];
+  runtime_control_catalog?: RuntimeControlCatalogResponse;
+  chapter_packets?: ChapterPacket[];
+  release_state?: ReleaseState;
+  export_actions?: WorkstationExportAction[];
   ambiguities?: string[];
 }
 
@@ -345,12 +657,15 @@ export interface PlanningGridResponse {
   planning_artifact_id?: string;
   planning_model?: string;
   planning_source?: string;
+  framework_id?: string;
+  governed_by_spec_revision_id?: string;
   rows: PlanningRow[];
   canonical_order: string[];
   reorder_enabled: boolean;
   reorder_disabled_reason?: string | null;
   lock_status?: string;
   revision_id?: string;
+  validation_state?: WorkstationCheckpointState['validation_state'];
   ambiguities?: string[];
 }
 
