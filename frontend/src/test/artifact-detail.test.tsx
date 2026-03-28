@@ -12,9 +12,11 @@ vi.mock('../api/client', () => ({
   getArtifactHistory: vi.fn(),
   getArtifactLineage: vi.fn(),
   getArtifactDiff: vi.fn(),
+  runEvaluation: vi.fn(),
+  createRepairPlan: vi.fn(),
 }));
 
-import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff } from '../api/client';
+import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff, runEvaluation, createRepairPlan } from '../api/client';
 
 describe('artifact detail page', () => {
   beforeEach(() => {
@@ -41,5 +43,76 @@ describe('artifact detail page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Diff / Compare' }));
     expect(screen.getByRole('option', { name: 'Select revision to compare…' })).toBeInTheDocument();
+  });
+
+  it('shows scorecard and repair plan after evaluation', async () => {
+    vi.mocked(runEvaluation).mockResolvedValue({
+      scorecard: {
+        scorecard_id: 'sc-1',
+        target_artifact_id: 'artifact-a',
+        target_artifact_type: 'scene',
+        overall_score: 0.75,
+        passed: true,
+        entries: [
+          { category: 'style_fit', score: 0.8, passed: true, weight: 0.8, findings_count: 0, critical_count: 0, high_count: 0, evaluator_id: 'ev-style' },
+        ],
+        findings: [
+          { finding_id: 'f-1', evaluator_id: 'ev-style', category: 'style_fit', title: 'Long sentences', description: 'Average sentence length is high', severity: 'medium', evidence: ['avg: 35 words'], location: null, recommendation: 'Shorten sentences', confidence: 0.8 },
+        ],
+        recommendations: ['Shorten sentences'],
+        evaluated_at: '2026-01-01T00:00:00Z',
+        evaluator_ids: ['ev-style'],
+      },
+    } as never);
+
+    vi.mocked(createRepairPlan).mockResolvedValue({
+      repair_plan: {
+        plan_id: 'rp-1',
+        source_scorecard_id: 'sc-1',
+        target_artifact_id: 'artifact-a',
+        recommendations: [
+          {
+            recommendation_id: 'rec-1',
+            finding_id: 'f-1',
+            target_artifact_id: 'artifact-a',
+            issue_type: 'style_fit',
+            severity: 'high',
+            repair_strategy: 'patch_text',
+            description: 'Fix long sentences',
+            requires_regeneration: false,
+            requires_manual_review: true,
+            estimated_blast_radius: 'local',
+            confidence: 0.7,
+          },
+        ],
+        total_issues: 1,
+        regeneration_needed: false,
+        manual_review_needed: true,
+        priority_order: ['rec-1'],
+        created_at: '2026-01-01T00:00:00Z',
+      },
+    } as never);
+
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+
+    // Switch to Validation tab
+    await userEvent.click(screen.getByRole('button', { name: 'Validation' }));
+
+    // Run evaluation
+    await userEvent.click(screen.getByRole('button', { name: '📊 Run Quality Evaluation' }));
+    await waitFor(() => expect(screen.getByText(/Scorecard/)).toBeInTheDocument());
+    expect(screen.getByText('Long sentences')).toBeInTheDocument();
+    expect(screen.getByText(/Evidence:/)).toBeInTheDocument();
+
+    // Generate repair plan button should now be visible
+    const repairBtn = screen.getByRole('button', { name: '🔧 Generate Repair Plan' });
+    expect(repairBtn).toBeInTheDocument();
+    await userEvent.click(repairBtn);
+
+    await waitFor(() => expect(screen.getByText(/Repair Plan —/)).toBeInTheDocument());
+    expect(screen.getByText('Manual review needed')).toBeInTheDocument();
+    expect(screen.getByText('Fix long sentences')).toBeInTheDocument();
+    expect(screen.getByText(/patch_text/)).toBeInTheDocument();
   });
 });

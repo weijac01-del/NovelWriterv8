@@ -10,6 +10,7 @@ import {
   getArtifactLineage,
   getArtifactDiff,
   runEvaluation,
+  createRepairPlan,
 } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { Tabs } from '../components/shared/Tabs';
@@ -21,7 +22,7 @@ import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
-import type { ValidationError, EvaluationScorecard } from '../types/api';
+import type { ValidationError, EvaluationScorecard, RepairPlan } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 
 const ARTIFACT_TABS = [
@@ -43,6 +44,7 @@ export function ArtifactDetailPage() {
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [scorecard, setScorecard] = useState<EvaluationScorecard | null>(null);
+  const [repairPlan, setRepairPlan] = useState<RepairPlan | null>(null);
   const [diffRevision, setDiffRevision] = useState('');
   const [confirmLock, setConfirmLock] = useState<'lock' | 'unlock' | null>(null);
 
@@ -100,6 +102,20 @@ export function ArtifactDetailPage() {
       addToast(result.scorecard.passed ? 'Evaluation passed' : `Evaluation: ${result.scorecard.findings.length} finding(s)`, result.scorecard.passed ? 'success' : 'warning');
     },
     onError: () => addToast('Evaluation request failed', 'error'),
+  });
+
+  const repairMutation = useMutation({
+    mutationFn: () => createRepairPlan({ artifact_id: artifactId! }),
+    onSuccess: (result) => {
+      setRepairPlan(result.repair_plan);
+      addToast(
+        result.repair_plan.total_issues > 0
+          ? `Repair plan: ${result.repair_plan.total_issues} issue(s)`
+          : 'No repair actions needed',
+        result.repair_plan.total_issues > 0 ? 'warning' : 'success',
+      );
+    },
+    onError: () => addToast('Repair plan request failed', 'error'),
   });
 
   const lockMutation = useMutation({
@@ -237,6 +253,11 @@ export function ArtifactDetailPage() {
                       <Badge variant={f.severity === 'critical' || f.severity === 'high' ? 'error' : 'info'} label={f.severity} />
                     </div>
                     <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{f.description}</div>
+                    {f.evidence && f.evidence.length > 0 && (
+                      <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>
+                        <em>Evidence:</em> {f.evidence.join('; ')}
+                      </div>
+                    )}
                     {f.recommendation && <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>💡 {f.recommendation}</div>}
                   </div>
                 ))}
@@ -248,6 +269,46 @@ export function ArtifactDetailPage() {
                 <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
                   {scorecard.recommendations.map((r, i) => <li key={i} style={{ fontSize: '0.875rem' }}>{r}</li>)}
                 </ul>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+      {scorecard && (
+        <>
+          <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
+          <button className="btn btn-secondary" onClick={() => repairMutation.mutate()} disabled={repairMutation.isPending}>
+            {repairMutation.isPending ? 'Generating…' : '🔧 Generate Repair Plan'}
+          </button>
+        </>
+      )}
+      {repairPlan && (
+        <Card title={`Repair Plan — ${repairPlan.total_issues} issue(s)`}>
+          <div className="flex flex-col gap-3">
+            <div className="flex gap-2 flex-wrap">
+              {repairPlan.regeneration_needed && <Badge variant="error" label="Regeneration needed" />}
+              {repairPlan.manual_review_needed && <Badge variant="warning" label="Manual review needed" />}
+              {!repairPlan.regeneration_needed && !repairPlan.manual_review_needed && <Badge variant="success" label="No urgent actions" />}
+            </div>
+            {repairPlan.recommendations.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <strong>Repair Recommendations ({repairPlan.recommendations.length})</strong>
+                {repairPlan.recommendations.map((rec) => (
+                  <div key={rec.recommendation_id} style={{ padding: '0.5rem', border: '1px solid #e5e7eb', borderRadius: '0.375rem', borderLeftWidth: '4px', borderLeftColor: SEVERITY_COLORS[rec.severity] ?? '#6b7280' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong>{rec.issue_type}</strong>
+                      <Badge variant={rec.severity === 'critical' || rec.severity === 'high' ? 'error' : 'info'} label={rec.severity} />
+                    </div>
+                    <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{rec.description}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>
+                      Strategy: <strong>{rec.repair_strategy}</strong> · Blast radius: <strong>{rec.estimated_blast_radius}</strong> · Confidence: {Math.round(rec.confidence * 100)}%
+                    </div>
+                    <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.25rem' }}>
+                      {rec.requires_regeneration && <Badge variant="error" label="Regeneration" />}
+                      {rec.requires_manual_review && <Badge variant="warning" label="Manual review" />}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </div>

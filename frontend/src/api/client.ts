@@ -10,6 +10,7 @@ import type {
   ChapterPacketListResponse,
   DashboardResponse,
   DiffResponse,
+  EvaluationFinding,
   EvaluationScorecard,
   HealthResponse,
   HistoryResponse,
@@ -494,6 +495,22 @@ export const getRepairPlan = (body: {
   context?: Record<string, unknown>;
 }) =>
   request<{ scorecard: EvaluationScorecard; repair_plan: RepairPlan }>('/api/evaluation/repair-plan', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+
+export const getScorecard = (artifactId: string) =>
+  request<{ scorecard: EvaluationScorecard }>(`/api/evaluation/scorecard/${encodeURIComponent(artifactId)}`);
+
+export const getFindings = (artifactId: string) =>
+  request<{ findings: EvaluationFinding[] }>(`/api/evaluation/findings/${encodeURIComponent(artifactId)}`);
+
+export const createRepairPlan = (body: {
+  artifact_id: string;
+  scorecard?: Record<string, unknown>;
+  findings?: Record<string, unknown>[];
+}) =>
+  request<{ repair_plan: RepairPlan }>('/api/repair/plan', {
     method: 'POST',
     body: JSON.stringify(body),
   });

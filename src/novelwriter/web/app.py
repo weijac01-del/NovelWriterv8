@@ -2302,6 +2302,18 @@ class RepairPlanRequest(BaseModel):
     context: dict[str, Any] = Field(default_factory=dict)
 
 
+class StandaloneRepairPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    artifact_id: str
+    scorecard: dict[str, Any] | None = None
+    findings: list[dict[str, Any]] | None = None
+
+
+# In-memory scorecard store – maps artifact_id to latest scorecard dict.
+_scorecard_store: dict[str, dict[str, Any]] = {}
+
+
 class ContextSummaryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -8793,7 +8805,25 @@ def create_app() -> FastAPI:
             target_artifact_type=request.artifact_type,
             results=results,
         )
-        return {"scorecard": scorecard.model_dump(mode="json")}
+        scorecard_data = scorecard.model_dump(mode="json")
+        _scorecard_store[request.artifact_id] = scorecard_data
+        return {"scorecard": scorecard_data}
+
+    @app.get("/api/evaluation/scorecard/{artifact_id}")
+    def evaluation_scorecard(artifact_id: str) -> dict:
+        """Return the latest scorecard for an artifact, if available."""
+        data = _scorecard_store.get(artifact_id)
+        if data is None:
+            raise HTTPException(status_code=404, detail="No scorecard found for artifact")
+        return {"scorecard": data}
+
+    @app.get("/api/evaluation/findings/{artifact_id}")
+    def evaluation_findings(artifact_id: str) -> dict:
+        """Return findings for an artifact with severity and evidence."""
+        data = _scorecard_store.get(artifact_id)
+        if data is None:
+            raise HTTPException(status_code=404, detail="No scorecard found for artifact")
+        return {"findings": data.get("findings", [])}
 
     @app.post("/api/evaluation/repair-plan")
     def evaluation_repair_plan(request: RepairPlanRequest) -> dict:
@@ -8835,10 +8865,36 @@ def create_app() -> FastAPI:
         )
         planner = BoundedRepairPlanner()
         repair_plan = planner.plan(scorecard)
+        scorecard_data = scorecard.model_dump(mode="json")
+        _scorecard_store[request.artifact_id] = scorecard_data
         return {
-            "scorecard": scorecard.model_dump(mode="json"),
+            "scorecard": scorecard_data,
             "repair_plan": repair_plan.model_dump(mode="json"),
         }
+
+    @app.post("/api/repair/plan")
+    def repair_plan_standalone(request: StandaloneRepairPlanRequest) -> dict:
+        """Generate a bounded repair plan for an artifact.
+
+        Accepts an optional scorecard payload. If omitted, the latest
+        persisted scorecard for the artifact is used.
+        """
+        from novelwriter.evaluation.models import Scorecard
+        from novelwriter.repair import BoundedRepairPlanner
+
+        sc_data = request.scorecard
+        if sc_data is None:
+            sc_data = _scorecard_store.get(request.artifact_id)
+        if sc_data is None:
+            raise HTTPException(
+                status_code=404,
+                detail="No scorecard available. Run evaluation first.",
+            )
+
+        scorecard = Scorecard.model_validate(sc_data)
+        planner = BoundedRepairPlanner()
+        repair_plan = planner.plan(scorecard)
+        return {"repair_plan": repair_plan.model_dump(mode="json")}
 
     # SPA catch-all: serve React app for client-side routes
     @app.get("/{full_path:path}", response_class=HTMLResponse)
