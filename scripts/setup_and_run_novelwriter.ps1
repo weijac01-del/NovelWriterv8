@@ -12,7 +12,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$PreferredRepoRoot = 'C:\Users\jackg\Downloads\NovelWriter',
+    [string]$PreferredRepoRoot = '',
     [int]$BackendPort = 8000,
     [int]$FrontendPort = 5173,
     [switch]$SkipBrowserOpen,
@@ -216,8 +216,12 @@ function Resolve-RepoRoot {
 
     $candidates = @()
     if ($PreferredRepoRoot) { $candidates += $PreferredRepoRoot }
+    # The script lives in scripts/, so the repo root is one level up
     $scriptDir = Split-Path -Parent $PSCommandPath
-    if ($scriptDir) { $candidates += $scriptDir }
+    if ($scriptDir) {
+        $candidates += (Split-Path -Parent $scriptDir)
+        $candidates += $scriptDir
+    }
     $candidates += (Get-Location).Path
 
     $resolved = $null
@@ -236,12 +240,12 @@ function Resolve-RepoRoot {
 
     if (-not $resolved) {
         Fail-Step -Step 'Locate Repository Root' -Message 'Could not find a valid NovelWriter repo root.' -LikelyCauses @(
-            'Repository is not in C:\Users\jackg\Downloads\NovelWriter.',
+            'Script was not run from inside the repository.',
             'Script was moved outside the repository.',
             'Required files (pyproject.toml or frontend\package.json) are missing.'
         ) -NextActions @(
-            'Move this script into the NovelWriter repository root.',
-            'Confirm this folder exists: C:\Users\jackg\Downloads\NovelWriter',
+            'Run this script from the NovelWriter repository root directory.',
+            'Or pass the repo root explicitly: .\scripts\setup_and_run_novelwriter.ps1 -PreferredRepoRoot C:\path\to\NovelWriterv2',
             'Confirm these files exist: pyproject.toml and frontend\package.json'
         )
     }

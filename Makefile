@@ -4,6 +4,16 @@ NPM ?= npm
 
 .PHONY: install install-backend install-frontend backend frontend dev test test-frontend smoke lint clean
 
+# ---- Windows note ----
+# This Makefile requires a Unix-like shell (bash/zsh/Git Bash).
+# On Windows without bash, use the PowerShell equivalents instead:
+#   Backend:       .\scripts\run\backend.ps1
+#   Frontend:      .\scripts\run\frontend.ps1
+#   Dev (both):    .\scripts\dev\up.ps1
+#   Tests:         .\scripts\test\python.ps1
+#   Full setup:    .\scripts\setup_and_run_novelwriter.ps1
+# ----------------------
+
 install: install-backend install-frontend
 
 install-backend:
