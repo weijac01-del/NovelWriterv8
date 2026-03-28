@@ -1,0 +1,506 @@
+{
+  "asset_id": "FW-SUPPLEMENTAL-EXTRACTION-FRAMEWORK-V1",
+  "asset_type": "supplemental_extraction_framework",
+  "version": "v1.0",
+  "status": "draft",
+  "source_trace": [
+    "docs/build-packet/extraction_supplement/01_SUPPLEMENT_POSITION_AND_SCOPE.md",
+    "docs/build-packet/extraction_supplement/02_LATER_WAVE_ASSET_FAMILIES.md",
+    "docs/build-packet/extraction_supplement/03_LARGE_SOURCE_CLASS_MAP.md",
+    "docs/build-packet/extraction_supplement/04_SUPPLEMENTAL_EXTRACTION_TARGET_MODEL.md",
+    "docs/build-packet/extraction_supplement/05_AGENT_EXTRACTION_GUIDE.md",
+    "docs/build-packet/extraction_supplement/06_GATING_AND_SAFE_USE_RULES.md"
+  ],
+  "relationship_to_fixed_packet": {
+    "fixed_decisions_preserved": [
+      "variable_first_artifact_first_spec_first_system",
+      "seed_scene_lexicon_and_diction_packs_stay_first",
+      "seed_packs_precede_broad_source_ingestion",
+      "external_sources_enrich_but_do_not_dictate_architecture",
+      "phrase_pattern_packs_are_late_wave_only",
+      "voice_packs_are_not_mvp_scope"
+    ],
+    "supplement_additions": [
+      "voice_pack_supporting_evidence",
+      "phrase_pattern_supporting_evidence",
+      "persona_system_raw_material",
+      "scene_database_raw_material",
+      "narrative_graph_raw_material"
+    ],
+    "core_rule": "Supplemental domains can be extracted and normalized now, but they must not displace the MVP seed-pack agenda or be mistaken for immediate final-pack obligations."
+  },
+  "later_wave_asset_families": [
+    {
+      "family": "voice_pack",
+      "extract_now": [
+        "voice_label",
+        "voice_model_type",
+        "idiolect_tendencies",
+        "cadence_tendencies",
+        "lexical_preferences",
+        "taboo_phrases_or_avoided_constructions",
+        "dialogue_markers",
+        "interiority_markers",
+        "emotional_leakage_patterns",
+        "stress_shifts",
+        "class_or_register_markers",
+        "directness_or_hedging_tendencies"
+      ],
+      "do_not_extract_as_payload": [
+        "memorable_lines",
+        "signature_quotes"
+      ]
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "extract_now": [
+        "abstract_shapes",
+        "transition_patterns",
+        "scene_exit_patterns",
+        "escalation_patterns",
+        "interiority_pressure_patterns",
+        "rhetorical_move_templates",
+        "forbidden_forms",
+        "originality_rules",
+        "cliche_risks"
+      ],
+      "do_not_extract_as_payload": [
+        "stock_lines",
+        "quotable_fragments",
+        "canned_emotional_sentences",
+        "one_liners"
+      ]
+    },
+    {
+      "family": "giant_persona_system",
+      "extract_now": [
+        "persona_archetype_candidates",
+        "trait_clusters",
+        "role_labels",
+        "motive_labels",
+        "relationship_stance_candidates",
+        "dialogue_posture_candidates",
+        "inconsistency_markers"
+      ],
+      "intended_use": [
+        "later_voice_pack_construction",
+        "character_spec_enrichment",
+        "dialogue_qa",
+        "persona_differentiation"
+      ]
+    },
+    {
+      "family": "omnibus_scene_database",
+      "extract_now": [
+        "scene_unit_ids",
+        "scene_function_candidates",
+        "scene_transition_types",
+        "move_pattern_candidates",
+        "tension_state_candidates",
+        "reveal_escalation_aftermath_markers",
+        "scene_density_metrics"
+      ],
+      "intended_use": [
+        "scene_function_mining",
+        "move_pattern_mining",
+        "pacing_analysis",
+        "tension_structure_analysis",
+        "phrase_pattern_derivation"
+      ]
+    },
+    {
+      "family": "massive_narrative_graph",
+      "extract_now": [
+        "node_tables",
+        "edge_tables",
+        "node_types",
+        "edge_types",
+        "confidence_or_weight",
+        "graph_scope",
+        "source_provenance",
+        "graph_to_pack_relevance_tags",
+        "interaction_motifs",
+        "continuity_relevant_subgraphs"
+      ],
+      "intended_use": [
+        "continuity_tools",
+        "relationship_modeling",
+        "scene_network_reasoning",
+        "later_qa_and_validation"
+      ]
+    }
+  ],
+  "large_source_class_map": [
+    {
+      "source_class": "persona_systems",
+      "best_use": [
+        "voice_pack_evidence",
+        "character_spec_enrichment",
+        "dialogue_differentiation",
+        "consistency_qa"
+      ],
+      "normalize_into": [
+        "persona_archetype_candidate",
+        "persona_trait_cluster",
+        "persona_dialogue_behavior_candidate",
+        "persona_conflict_style_candidate",
+        "persona_relation_stance_candidate"
+      ],
+      "feed_later_into": [
+        "voice_packs",
+        "character_templates",
+        "dialogue_qa"
+      ]
+    },
+    {
+      "source_class": "omnibus_scene_databases",
+      "best_use": [
+        "scene_function_analysis",
+        "move_pattern_analysis",
+        "phrase_pattern_derivation",
+        "pacing_and_tension_calibration"
+      ],
+      "normalize_into": [
+        "scene_unit",
+        "scene_function_candidate",
+        "scene_transition_candidate",
+        "scene_move_pattern_candidate",
+        "scene_tension_profile_candidate",
+        "scene_phrase_pattern_candidate"
+      ],
+      "feed_later_into": [
+        "scene_lexicon_pack_expansion",
+        "phrase_pattern_packs",
+        "scene_qa"
+      ]
+    },
+    {
+      "source_class": "narrative_graphs",
+      "best_use": [
+        "continuity_reasoning",
+        "character_interaction_modeling",
+        "event_role_structure",
+        "relationship_tracking",
+        "later_qa_and_planning_support"
+      ],
+      "normalize_into": [
+        "graph_node",
+        "graph_edge",
+        "graph_subgraph",
+        "event_role_candidate",
+        "interaction_pattern_candidate",
+        "continuity_signal_candidate"
+      ],
+      "feed_later_into": [
+        "continuity_tools",
+        "voice_consistency_checks",
+        "relation_aware_planning",
+        "qa"
+      ]
+    },
+    {
+      "source_class": "voice_supporting_corpora_or_tools",
+      "best_use": [
+        "idiolect_inference",
+        "cadence_inference",
+        "lexical_preference_inference",
+        "dialogue_marker_inference",
+        "emotional_leakage_inference"
+      ],
+      "normalize_into": [
+        "voice_idiolect_candidate",
+        "voice_cadence_candidate",
+        "voice_lexical_preference_candidate",
+        "voice_dialogue_marker_candidate",
+        "voice_emotional_leakage_candidate"
+      ],
+      "feed_later_into": [
+        "voice_packs"
+      ]
+    },
+    {
+      "source_class": "phrase_pattern_supporting_corpora_or_tools",
+      "best_use": [
+        "structural_pattern_abstraction",
+        "transition_shape_mining",
+        "scene_exit_pattern_mining",
+        "escalation_shape_mining"
+      ],
+      "normalize_into": [
+        "phrase_pattern_candidate",
+        "transition_pattern_candidate",
+        "scene_exit_pattern_candidate",
+        "escalation_pattern_candidate",
+        "forbidden_form_candidate"
+      ],
+      "feed_later_into": [
+        "phrase_pattern_packs"
+      ]
+    }
+  ],
+  "target_model": {
+    "layers": [
+      {
+        "layer": "raw_normalized_tables",
+        "purpose": "Preserve operational structure close to the source surface.",
+        "record_families": [
+          "raw_persona_record",
+          "raw_persona_dialogue_record",
+          "raw_persona_relation_record",
+          "raw_persona_trait_record",
+          "raw_scene_record",
+          "raw_scene_turn_record",
+          "raw_scene_action_record",
+          "raw_scene_metadata_record",
+          "raw_graph_node",
+          "raw_graph_edge",
+          "raw_graph_annotation",
+          "raw_voice_example_record",
+          "raw_speaker_behavior_record",
+          "raw_pattern_example_record",
+          "raw_transition_record",
+          "raw_scene_exit_record"
+        ]
+      },
+      {
+        "layer": "candidate_and_evidence_tables",
+        "purpose": "Produce structure that later-wave assets can actually consume.",
+        "record_families": [
+          "voice_pack_candidate",
+          "voice_idiolect_candidate",
+          "voice_cadence_candidate",
+          "voice_lexical_preference_candidate",
+          "voice_taboo_phrase_candidate",
+          "voice_dialogue_marker_candidate",
+          "voice_interiority_marker_candidate",
+          "voice_emotional_leakage_candidate",
+          "phrase_pattern_candidate",
+          "pattern_family_candidate",
+          "transition_pattern_candidate",
+          "scene_exit_pattern_candidate",
+          "escalation_pattern_candidate",
+          "forbidden_form_candidate",
+          "originality_rule_candidate",
+          "persona_archetype_candidate",
+          "persona_trait_cluster",
+          "persona_motive_candidate",
+          "persona_conflict_style_candidate",
+          "persona_relation_stance_candidate",
+          "persona_dialogue_behavior_candidate",
+          "scene_function_candidate",
+          "scene_move_pattern_candidate",
+          "scene_transition_candidate",
+          "scene_tension_profile_candidate",
+          "scene_density_signal",
+          "scene_pattern_cluster",
+          "graph_node_candidate",
+          "graph_edge_candidate",
+          "interaction_pattern_candidate",
+          "event_role_candidate",
+          "continuity_signal_candidate"
+        ]
+      },
+      {
+        "layer": "synthesis_ready_bundles",
+        "purpose": "Bundle extracted evidence per target family without pretending it is already a final pack.",
+        "bundle_requirements": {
+          "voice_pack": [
+            "candidate_voice_label",
+            "candidate_voice_model_type",
+            "idiolect_summary",
+            "cadence_summary",
+            "lexical_preference_summary",
+            "taboo_phrase_summary",
+            "emotional_leakage_summary",
+            "provenance_notes",
+            "risk_flags",
+            "compatibility_candidates"
+          ],
+          "phrase_pattern_pack": [
+            "candidate_pattern_family",
+            "candidate_goal",
+            "abstracted_pattern_shapes",
+            "usage_notes",
+            "forbidden_forms",
+            "originality_rules",
+            "provenance_notes",
+            "risk_flags"
+          ],
+          "persona_system": [
+            "archetype_label",
+            "trait_cluster_summary",
+            "motive_profile_summary",
+            "dialogue_behavior_summary",
+            "conflict_style_summary",
+            "relation_stance_summary",
+            "provenance_notes",
+            "risk_flags"
+          ],
+          "scene_database": [
+            "candidate_scene_family",
+            "candidate_move_patterns",
+            "transition_patterns",
+            "tension_patterns",
+            "phrase_pattern_support_evidence",
+            "provenance_notes",
+            "risk_flags"
+          ],
+          "narrative_graph": [
+            "node_edge_summary",
+            "interaction_motifs",
+            "event_role_motifs",
+            "continuity_implications",
+            "provenance_notes",
+            "risk_flags"
+          ]
+        }
+      }
+    ],
+    "universal_extraction_fields": [
+      "source_id",
+      "source_url",
+      "source_type",
+      "license_status",
+      "provenance_source",
+      "allowed_downstream_use",
+      "supplement_class",
+      "target_later_wave_family",
+      "target_field",
+      "extraction_confidence",
+      "support_count",
+      "requires_human_review",
+      "compatibility_candidates"
+    ]
+  },
+  "agent_extraction_instructions": {
+    "extract_now_for_voice_support": [
+      "speaker_or_persona_labels",
+      "role_or_archetype_labels",
+      "dialogue_style_tendencies",
+      "lexical_preferences",
+      "avoided_terms_or_taboo_phrases",
+      "cadence_indicators",
+      "interruption_tendencies",
+      "directness_or_hedging_tendencies",
+      "emotional_leakage_patterns",
+      "context_specific_voice_shifts"
+    ],
+    "extract_now_for_phrase_pattern_support": [
+      "transition_shapes",
+      "scene_exit_shapes",
+      "escalation_shapes",
+      "interrogation_turn_shapes",
+      "reveal_shapes",
+      "interiority_pressure_shapes",
+      "forbidden_stock_forms",
+      "cliche_prone_structural_patterns"
+    ],
+    "extract_now_for_giant_persona_systems": [
+      "persona_ids",
+      "archetype_labels",
+      "trait_clusters",
+      "role_clusters",
+      "motive_labels",
+      "conflict_style_labels",
+      "relation_style_labels",
+      "dialogue_posture_labels",
+      "consistency_change_indicators"
+    ],
+    "extract_now_for_omnibus_scene_databases": [
+      "scene_unit_ids",
+      "scene_family_or_function_candidates",
+      "scene_transitions",
+      "scene_move_sequences",
+      "tension_or_intensity_state_changes",
+      "dialogue_action_balance",
+      "sensory_emphasis_signals",
+      "reveal_escalation_aftermath_markers"
+    ],
+    "extract_now_for_narrative_graphs": [
+      "nodes",
+      "edges",
+      "node_types",
+      "edge_types",
+      "event_role_mappings",
+      "relationship_strengths_or_weights",
+      "interaction_motifs",
+      "continuity_relevant_subgraphs"
+    ],
+    "required_output_style": [
+      "source_manifest",
+      "raw_normalized_records",
+      "candidate_or_evidence_records",
+      "one_synthesis_ready_bundle_per_relevant_target_family"
+    ],
+    "do_not": [
+      "create_quote_banks",
+      "preserve_long_signature_passages_as_payload",
+      "collapse_everything_into_one_undifferentiated_blob",
+      "blur_terms_patterns_rules_and_anti_patterns_together",
+      "turn_persona_systems_into_hidden_voice_emulation_engines",
+      "turn_scene_databases_into_retrieval_proxies_for_prose"
+    ]
+  },
+  "gating_and_safe_use": {
+    "allowed_downstream_use_classes": [
+      "direct_structured_ingestion",
+      "abstraction_only",
+      "qa_only",
+      "quarantined"
+    ],
+    "default_posture_by_source_class": [
+      {
+        "source_class": "voice_supporting_sources",
+        "default": "abstraction_only"
+      },
+      {
+        "source_class": "phrase_pattern_supporting_sources",
+        "default": "abstraction_only"
+      },
+      {
+        "source_class": "giant_persona_systems",
+        "default": "abstraction_only"
+      },
+      {
+        "source_class": "omnibus_scene_databases",
+        "default": "abstraction_only"
+      },
+      {
+        "source_class": "massive_narrative_graphs",
+        "default": "direct_structured_ingestion_for_graph_structure_and_abstraction_only_for_text_bearing_payloads"
+      }
+    ],
+    "human_review_triggers": [
+      "ip_heavy_source",
+      "memorable_phrasing_present_in_large_quantity",
+      "voice_behavior_too_tied_to_recognizable_characters",
+      "scene_units_inseparable_from_copyrighted_expressive_text",
+      "mixed_or_unclear_provenance",
+      "downstream_use_not_obvious"
+    ],
+    "safe_transformations": [
+      "clustering",
+      "tagging",
+      "summarizing",
+      "role_labeling",
+      "edge_extraction",
+      "register_labeling",
+      "cadence_labeling",
+      "abstract_pattern_extraction",
+      "forbidden_form_extraction"
+    ],
+    "forbidden_transformations": [
+      "quote_bank_generation",
+      "memorized_line_harvesting",
+      "signature_phrase_preservation_as_active_asset",
+      "author_like_language_templates",
+      "direct_retrieval_of_expressive_source_passages_for_generation"
+    ],
+    "operational_conclusion": [
+      "supplemental_outputs_remain_evidence_oriented",
+      "all_outputs_stay_provenance_tagged",
+      "all_outputs_stay_risk_aware",
+      "all_outputs_stay_downstream_constrained"
+    ]
+  }
+}

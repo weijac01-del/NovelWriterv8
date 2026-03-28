@@ -1,0 +1,667 @@
+{
+  "bundle_id": "story_similarity_evaluation_bundle__hold_2",
+  "bundle_kind": "evaluation_bundle",
+  "target_pack_family": "qa_evaluation_fixture_bundle",
+  "safe_use_posture": "qa_only",
+  "story_proxy_policy": "title_level_labels_only_no_story_body_text",
+  "source_trace": [
+    "Source Material/hold 2/alphebetized_story_order.csv",
+    "Source Material/hold 2/similarity_scores_author.csv",
+    "Source Material/hold 2/similarity_scores_character_states.csv",
+    "Source Material/hold 2/similarity_scores_fandom_specific.csv",
+    "Source Material/hold 2/similarity_scores_fandoms.csv",
+    "Source Material/hold 2/similarity_scores_fanfiction_tone_and_content.csv",
+    "Source Material/hold 2/similarity_scores_overall_fandom_agnostic.csv",
+    "Source Material/hold 2/similarity_scores_overall_fandom_specific.csv",
+    "Source Material/hold 2/similarity_scores_plot.csv",
+    "Source Material/hold 2/similarity_scores_relationship_dynamics.csv",
+    "Source Material/hold 2/similarity_scores_style.csv",
+    "Source Material/hold 2/similarity_scores_theme.csv",
+    "Source Material/hold 2/similarity_scores_time.csv"
+  ],
+  "title_manifest_normalization": {
+    "source_file": "Source Material/hold 2/alphebetized_story_order.csv",
+    "normalization_steps": [
+      "preserve source order as story manifest",
+      "trim wrapper quotes from title-level labels only"
+    ],
+    "quote_trimmed_titles": [
+      "First, Do No Harm",
+      "Kiss Me, Kill Me",
+      "Soon, We'll Meet Again",
+      "Time Turns To Sand, And Yet We Persist",
+      "Witness me, for I am the Wild"
+    ]
+  },
+  "corpus_stats": {
+    "story_count": 90,
+    "similarity_matrix_count": 12,
+    "float_axis_count": 11,
+    "binary_axis_count": 1,
+    "axis_story_count_range": {
+      "min": 15,
+      "max": 90
+    },
+    "full_coverage_story_count": 5,
+    "full_coverage_titles": [
+      "Irry's Charlie and the Chocolate Factory",
+      "Jersey Devils",
+      "Maneater",
+      "The Falling",
+      "Unpredictable Synchronicity"
+    ]
+  },
+  "axis_summary": [
+    {
+      "axis": "author",
+      "axis_type": "binary_author_cluster",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.074657,
+      "pairs_ge_0_84": 299,
+      "pairs_ge_0_85": 299,
+      "top_pairs": [
+        {
+          "a": "swept up in your hurricane",
+          "b": "we enter the lion's den",
+          "value": 1.0
+        },
+        {
+          "a": "Hiraeth",
+          "b": "Witness me, for I am the Wild",
+          "value": 1.0
+        },
+        {
+          "a": "Stellate",
+          "b": "Unpredictable Synchronicity",
+          "value": 1.0
+        }
+      ],
+      "notes": "1.0 indicates a shared author cluster signal rather than semantic closeness."
+    },
+    {
+      "axis": "character_states",
+      "axis_type": "float_similarity",
+      "story_count": 81,
+      "pair_count": 3240,
+      "mean_similarity": 0.800908,
+      "pairs_ge_0_84": 82,
+      "pairs_ge_0_85": 31,
+      "top_pairs": [
+        {
+          "a": "Log Report: Incident BJC-BJS-02-12-145",
+          "b": "Though The Truth May Vary",
+          "value": 0.93896145
+        },
+        {
+          "a": "Let There Be Comfort in Knowing",
+          "b": "Log Report: Incident BJC-BJS-02-12-145",
+          "value": 0.8925793
+        },
+        {
+          "a": "Irry's Charlie and the Chocolate Factory",
+          "b": "Superconductor",
+          "value": 0.8915552
+        }
+      ]
+    },
+    {
+      "axis": "fandom_specific",
+      "axis_type": "float_similarity",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.77224,
+      "pairs_ge_0_84": 91,
+      "pairs_ge_0_85": 37,
+      "top_pairs": [
+        {
+          "a": "Bad For Me",
+          "b": "I Won't Give Up on Satisfaction",
+          "value": 0.87496233
+        },
+        {
+          "a": "built to be yours",
+          "b": "let me show you how to be loved",
+          "value": 0.872018
+        },
+        {
+          "a": "Bad For Me",
+          "b": "I Swim for Brighter Days",
+          "value": 0.8709123
+        }
+      ]
+    },
+    {
+      "axis": "fandoms",
+      "axis_type": "float_similarity",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.816187,
+      "pairs_ge_0_84": 692,
+      "pairs_ge_0_85": 622,
+      "top_pairs": [
+        {
+          "a": "Covalence",
+          "b": "I Swim for Brighter Days",
+          "value": 1.0
+        },
+        {
+          "a": "In Your Arms Again",
+          "b": "Meant to Be",
+          "value": 1.0
+        },
+        {
+          "a": "In Your Arms Again",
+          "b": "Love's Pure Light",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "axis": "fanfiction_tone_and_content",
+      "axis_type": "float_similarity",
+      "story_count": 51,
+      "pair_count": 1275,
+      "mean_similarity": 0.833685,
+      "pairs_ge_0_84": 510,
+      "pairs_ge_0_85": 365,
+      "top_pairs": [
+        {
+          "a": "Look Me in the Heart",
+          "b": "Soon, We'll Meet Again",
+          "value": 1.0
+        },
+        {
+          "a": "She Came Along to Turn on Everyone",
+          "b": "Somebody to Die For",
+          "value": 0.99999994
+        },
+        {
+          "a": "Artificial Interlude",
+          "b": "Jersey Devils",
+          "value": 0.99999964
+        }
+      ]
+    },
+    {
+      "axis": "overall_fandom_agnostic",
+      "axis_type": "float_similarity",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.795526,
+      "pairs_ge_0_84": 0,
+      "pairs_ge_0_85": 0,
+      "top_pairs": [
+        {
+          "a": "Bad For Me",
+          "b": "Jane's Q",
+          "value": 0.8292464
+        },
+        {
+          "a": "Bad For Me",
+          "b": "Somebody to Die For",
+          "value": 0.8258897
+        },
+        {
+          "a": "a storm of memory",
+          "b": "Bad For Me",
+          "value": 0.82449275
+        }
+      ]
+    },
+    {
+      "axis": "overall_fandom_specific",
+      "axis_type": "float_similarity",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.776498,
+      "pairs_ge_0_84": 0,
+      "pairs_ge_0_85": 0,
+      "top_pairs": [
+        {
+          "a": "And the Man in the Moon",
+          "b": "Meredith’s Pain",
+          "value": 0.81584996
+        },
+        {
+          "a": "Meant to Be",
+          "b": "Meredith’s Pain",
+          "value": 0.8158208
+        },
+        {
+          "a": "In Your Arms Again",
+          "b": "Meredith’s Pain",
+          "value": 0.81419456
+        }
+      ]
+    },
+    {
+      "axis": "plot",
+      "axis_type": "float_similarity",
+      "story_count": 90,
+      "pair_count": 4005,
+      "mean_similarity": 0.795796,
+      "pairs_ge_0_84": 3,
+      "pairs_ge_0_85": 1,
+      "top_pairs": [
+        {
+          "a": "I’m What’s Left When Children go to War",
+          "b": "Somebody to Die For",
+          "value": 0.8780263
+        },
+        {
+          "a": "Meredith’s Pain",
+          "b": "Somebody to Die For",
+          "value": 0.84143704
+        },
+        {
+          "a": "Somebody to Die For",
+          "b": "Uncomfortably Numb",
+          "value": 0.8406253
+        }
+      ]
+    },
+    {
+      "axis": "relationship_dynamics",
+      "axis_type": "float_similarity",
+      "story_count": 68,
+      "pair_count": 2278,
+      "mean_similarity": 0.829067,
+      "pairs_ge_0_84": 625,
+      "pairs_ge_0_85": 394,
+      "top_pairs": [
+        {
+          "a": "greasedinah advent calendar!",
+          "b": "let me show you how to be loved",
+          "value": 0.9614945
+        },
+        {
+          "a": "I Swim for Brighter Days",
+          "b": "Though The Truth May Vary",
+          "value": 0.94851416
+        },
+        {
+          "a": "a storm of memory",
+          "b": "Time Turns To Sand, And Yet We Persist",
+          "value": 0.9379951
+        }
+      ]
+    },
+    {
+      "axis": "style",
+      "axis_type": "float_similarity",
+      "story_count": 54,
+      "pair_count": 1431,
+      "mean_similarity": 0.81426,
+      "pairs_ge_0_84": 127,
+      "pairs_ge_0_85": 51,
+      "top_pairs": [
+        {
+          "a": "And I Confess...",
+          "b": "You Love Me Cause I Hate You",
+          "value": 0.8970913
+        },
+        {
+          "a": "Artificial Interlude",
+          "b": "Jersey Devils",
+          "value": 0.8875467
+        },
+        {
+          "a": "Soon, We'll Meet Again",
+          "b": "Towards a World That Never Was",
+          "value": 0.87655544
+        }
+      ]
+    },
+    {
+      "axis": "theme",
+      "axis_type": "float_similarity",
+      "story_count": 54,
+      "pair_count": 1431,
+      "mean_similarity": 0.811633,
+      "pairs_ge_0_84": 229,
+      "pairs_ge_0_85": 169,
+      "top_pairs": [
+        {
+          "a": "Only the Good Die Young",
+          "b": "Stellate",
+          "value": 1.0
+        },
+        {
+          "a": "Jane's Q",
+          "b": "Vicious",
+          "value": 1.0
+        },
+        {
+          "a": "Hot Neighbor and the Sunshine Baby",
+          "b": "Only the Good Die Young",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "axis": "time",
+      "axis_type": "float_similarity",
+      "story_count": 15,
+      "pair_count": 105,
+      "mean_similarity": 0.861823,
+      "pairs_ge_0_84": 57,
+      "pairs_ge_0_85": 35,
+      "top_pairs": [
+        {
+          "a": "History of American Capitalism",
+          "b": "Now or Never",
+          "value": 0.9999999
+        },
+        {
+          "a": "Now or Never",
+          "b": "The Charming Man",
+          "value": 0.9999999
+        },
+        {
+          "a": "Now or Never",
+          "b": "Stellate",
+          "value": 0.9999999
+        }
+      ]
+    }
+  ],
+  "author_cluster_summary": [
+    {
+      "cluster_rank": 1,
+      "size": 16,
+      "members": [
+        "a storm of memory",
+        "born to play this game",
+        "dove-feathered raven",
+        "dust in the wind",
+        "edge of the lion's den",
+        "found and lost",
+        "Frozen Thorns",
+        "keeper of untold tales",
+        "labyrinth heart",
+        "Log Report: Incident BJC-BJS-02-12-145",
+        "seeker of forgotten trails",
+        "Solarium",
+        "Superconductor",
+        "swept up in your hurricane",
+        "The Ruins of Val’Arnos",
+        "we enter the lion's den"
+      ]
+    },
+    {
+      "cluster_rank": 2,
+      "size": 13,
+      "members": [
+        "And the Man in the Moon",
+        "Covalence",
+        "Dawn of Redeeming Grace",
+        "Fast Car",
+        "First, Do No Harm",
+        "I Swim for Brighter Days",
+        "I Won't Give Up on Satisfaction",
+        "Look Me in the Heart",
+        "Love's Pure Light",
+        "She Came Along to Turn on Everyone",
+        "Thank You For Hearing Me",
+        "Uncomfortably Numb",
+        "You’re No God"
+      ]
+    },
+    {
+      "cluster_rank": 3,
+      "size": 7,
+      "members": [
+        "(Not) Giving Them Something to Talk About",
+        "A New Beginning (Aka Introducing the Slave and the Brat)",
+        "Addison's Princess (aka  Introducing The Sub)",
+        "And I Confess...",
+        "If Any Falls in Love...Will it Be Us?",
+        "New Year a New...You?",
+        "You Love Me Cause I Hate You"
+      ]
+    },
+    {
+      "cluster_rank": 4,
+      "size": 7,
+      "members": [
+        "A Passel of Backhoes",
+        "History of American Capitalism",
+        "Hot Neighbor and the Sunshine Baby",
+        "Only the Good Die Young",
+        "Stellate",
+        "The Charming Man",
+        "Unpredictable Synchronicity"
+      ]
+    },
+    {
+      "cluster_rank": 5,
+      "size": 7,
+      "members": [
+        "Artificial Interlude",
+        "Jersey Devils",
+        "Kiss Me, Kill Me",
+        "Picking Up The Pieces",
+        "Though The Truth May Vary",
+        "Time Turns To Sand, And Yet We Persist",
+        "Turnabout Best Women"
+      ]
+    },
+    {
+      "cluster_rank": 6,
+      "size": 5,
+      "members": [
+        "Always Been Too Quick to Fall",
+        "Never Been in Love Before",
+        "Never Been This Close to You",
+        "Never Been This Sure",
+        "You Can See It Happen"
+      ]
+    },
+    {
+      "cluster_rank": 7,
+      "size": 5,
+      "members": [
+        "Hiraeth",
+        "I’d Ask you to be True",
+        "I’m What’s Left When Children go to War",
+        "Jagged Lines Upon the Surface of the Divine",
+        "Witness me, for I am the Wild"
+      ]
+    },
+    {
+      "cluster_rank": 8,
+      "size": 4,
+      "members": [
+        "A Practical Arrangement",
+        "Inside you the time moves",
+        "Kinda think that I might be his type",
+        "With so much of my heart (that none is left to protest)"
+      ]
+    }
+  ],
+  "top_consensus_neighbor_pairs": [
+    {
+      "a": "Maneater",
+      "b": "Towards a World That Never Was",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.842916,
+      "axes_ge_0_84": 6,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "style",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "greasedinah advent calendar!",
+      "b": "let me show you how to be loved",
+      "shared_axis_count": 7,
+      "mean_similarity": 0.865493,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Hiraeth",
+      "b": "I’m What’s Left When Children go to War",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.860391,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "I Swim for Brighter Days",
+      "b": "Look Me in the Heart",
+      "shared_axis_count": 8,
+      "mean_similarity": 0.844416,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Picking Up The Pieces",
+      "b": "Time Turns To Sand, And Yet We Persist",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.840356,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Are You My Mother?",
+      "b": "For Everything There Is A Season",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.839581,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Artificial Interlude",
+      "b": "Jersey Devils",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.837768,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "style"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "born to play this game",
+      "b": "Hiraeth",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.829636,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "Dawn of Redeeming Grace",
+      "b": "Jersey Devils",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.828903,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "relationship_dynamics",
+        "style",
+        "time"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "I Swim for Brighter Days",
+      "b": "Picking Up The Pieces",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.823195,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "For Everything There Is A Season",
+      "b": "Irry's Charlie and the Chocolate Factory",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.816946,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "style",
+        "theme"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "I Swim for Brighter Days",
+      "b": "Time Turns To Sand, And Yet We Persist",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.815907,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "character_states",
+        "fandoms",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": false
+    }
+  ],
+  "recommended_downstream_use": [
+    "qa retrieval analog selection",
+    "benchmark fixture seeding",
+    "story cluster review",
+    "cross-axis similarity sanity checks"
+  ],
+  "prohibited_downstream_use": [
+    "do not treat source story titles as generation targets",
+    "do not ingest parquet payloads directly without abstraction",
+    "do not use this bundle as a direct style cloning source"
+  ],
+  "notes": "This bundle preserves only title-level proxy labels and numeric adjacency structure. It is suitable for evaluation, clustering, and analog retrieval, but not for direct runtime generation."
+}

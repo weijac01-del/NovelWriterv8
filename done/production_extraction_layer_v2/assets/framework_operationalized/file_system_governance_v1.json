@@ -1,0 +1,153 @@
+{
+  "asset_id": "FW-FILE-SYSTEM-GOVERNANCE-V1",
+  "asset_type": "framework_storage_governance",
+  "version": "v1.0",
+  "status": "draft",
+  "source_trace": [
+    "docs/project-instructions/File Management System (AI-Optimized).md"
+  ],
+  "goals": [
+    "ai_friendly_retrieval",
+    "traceability",
+    "separation_of_concerns",
+    "version_safety"
+  ],
+  "core_rules": [
+    "Everything important has an index entry.",
+    "Every document carries metadata including ID, type, status, provenance or rights, and version.",
+    "Drafts, exports, and logs are immutable write-once outputs; revisions create new versions.",
+    "Every major artifact stream has a canonical pointer to the current version.",
+    "Packets, specs, and runs use stable IDs in filenames and in metadata."
+  ],
+  "recommended_top_level_folders": [
+    {
+      "folder": "00_ADMIN",
+      "purpose": "decision_logs_change_logs_policies_meeting_notes"
+    },
+    {
+      "folder": "01_CORPUS_STATIC",
+      "purpose": "curated_versioned_static_corpora"
+    },
+    {
+      "folder": "02_CORPUS_RUNS",
+      "purpose": "run_specific_seed_research_and_feedback_packets"
+    },
+    {
+      "folder": "03_PIPELINE",
+      "purpose": "pipeline_definitions_phase_specs_scoring_rubrics_validators_qa_rules"
+    },
+    {
+      "folder": "04_SPECS",
+      "purpose": "novel_specs_templates_and_locked_versions"
+    },
+    {
+      "folder": "05_DRAFTS",
+      "purpose": "chapter_packets_full_drafts_and_revision_passes"
+    },
+    {
+      "folder": "06_EXPORTS",
+      "purpose": "publishable_artifacts_and_marketing_outputs"
+    },
+    {
+      "folder": "07_PROMPTS",
+      "purpose": "prompt_library_for_generation_and_evaluation"
+    },
+    {
+      "folder": "08_AUTOMATIONS",
+      "purpose": "scripts_and_workflows_for_indexes_manifests_and_validators"
+    },
+    {
+      "folder": "09_TESTS",
+      "purpose": "acceptance_tests_goldens_and_regression_suites"
+    },
+    {
+      "folder": "99_ARCHIVE",
+      "purpose": "deprecated_or_superseded_materials_retained_for_reference"
+    }
+  ],
+  "required_indexes": {
+    "root_level": [
+      "INDEX.md",
+      "MASTER_MANIFEST.json",
+      "DECISIONS.md",
+      "CHANGELOG.md"
+    ],
+    "per_top_level_folder": [
+      "README.md",
+      "INDEX.md",
+      "MANIFEST.json"
+    ],
+    "recommended_sub_indexes": [
+      "01_CORPUS_STATIC/INDEX_CRAFT.md",
+      "01_CORPUS_STATIC/INDEX_STYLE.md",
+      "01_CORPUS_STATIC/INDEX_COMMERCIAL.md",
+      "02_CORPUS_RUNS/INDEX_RUNS.md",
+      "04_SPECS/INDEX_SPECS.md",
+      "05_DRAFTS/INDEX_DRAFTS.md"
+    ]
+  },
+  "metadata_template": {
+    "required_front_matter_fields": [
+      "id",
+      "type",
+      "status",
+      "version",
+      "created",
+      "updated",
+      "summary",
+      "provenance"
+    ],
+    "optional_front_matter_fields": [
+      "run_id",
+      "depends_on",
+      "tags"
+    ],
+    "provenance_fields": [
+      "source",
+      "rights"
+    ]
+  },
+  "naming_conventions": {
+    "rules": [
+      "Use stable IDs plus human-readable slugs.",
+      "Use ISO dates for time-based artifacts.",
+      "Keep artifact type visible in filename."
+    ],
+    "examples": [
+      "RUN-2026-01-27T1430Z__topic-harvest-v1/",
+      "PKT-000123__seed-packet__my-uploaded-short-story__v1.0.md",
+      "CPT-000045__concept-packet__sleep-tourism-thriller__v1.0.md",
+      "SPEC-000012__novel-spec__greenlight-A__v1.0.locked.json",
+      "DRAFT-000012__manuscript__v0.3.md",
+      "CH-0007__chapter-packet__DRAFT-000012__v0.3.md",
+      "QA-000012__chapter-0007__v0.3.json"
+    ]
+  },
+  "canonical_pointers": [
+    "04_SPECS/CURRENT_SPEC.pointer.json",
+    "05_DRAFTS/CURRENT_DRAFT.pointer.json",
+    "02_CORPUS_RUNS/CURRENT_RUN.pointer.json"
+  ],
+  "pointer_file_fields": [
+    "current_id",
+    "current_version",
+    "path",
+    "updated"
+  ],
+  "recommended_context_packs": [
+    "CTX_PROJECT_OVERVIEW.md",
+    "CTX_CORPUS_OVERVIEW.md",
+    "CTX_PIPELINE_OVERVIEW.md",
+    "CTX_CURRENT_RUN.md",
+    "CTX_CURRENT_SPEC.md"
+  ],
+  "automation_expectations": [
+    "regenerate_all_index_tables",
+    "regenerate_all_manifests",
+    "validate_metadata_presence",
+    "validate_id_uniqueness",
+    "verify_pointer_file_consistency",
+    "flag_orphan_files",
+    "flag_missing_dependencies"
+  ]
+}

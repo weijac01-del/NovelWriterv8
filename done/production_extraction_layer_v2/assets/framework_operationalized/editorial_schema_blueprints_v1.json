@@ -1,0 +1,371 @@
+{
+  "asset_id": "FW-EDITORIAL-SCHEMA-BLUEPRINTS-V1",
+  "asset_type": "framework_schema_blueprint_pack",
+  "version": "v1.0",
+  "status": "draft",
+  "source_trace": [
+    "docs/schema-skeletons/00_INDEX.md",
+    "docs/schema-skeletons/01_editorial_asset_base_schema.md",
+    "docs/schema-skeletons/02_scene_lexicon_pack_schema.md",
+    "docs/schema-skeletons/04_editorial_rule_pack_schema.md",
+    "docs/schema-skeletons/05_voice_pack_schema.md",
+    "docs/schema-skeletons/06_phrase_pattern_pack_schema.md",
+    "docs/schema-skeletons/07_editorial_asset_registry_schema.md"
+  ],
+  "schema_pack_posture": {
+    "intended_posture": "Near-production v2 foundation with materially improved data hygiene and internal consistency; not yet frozen production schemas.",
+    "v2_hardening_changes": [
+      "tighter_controlled_vocabularies",
+      "stronger_reusable_defs",
+      "unique_items_on_repeatable_arrays",
+      "reduced_family_schema_redundancy",
+      "metadata_type_fixed_with_const",
+      "conditional_validation_for_character_specific_voice_packs",
+      "tighter_registry_path_and_integrity_fields",
+      "stronger_minimum_viable_requirements_for_core_arrays"
+    ],
+    "not_duplicated_in_this_pass": [
+      {
+        "source_file": "docs/schema-skeletons/03_diction_pack_schema.md",
+        "reason": "Primary ledger marks this source as already mapped in done v2."
+      }
+    ]
+  },
+  "shared_base_definitions": {
+    "identifier_defs": [
+      {
+        "name": "AssetId",
+        "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+        "example": "SLX-CONFRONTATION-TENSE-V1"
+      },
+      {
+        "name": "StylePresetId",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      {
+        "name": "RelativeJsonPath",
+        "pattern": "^(?!/)(?:[^\\\\\\x00]+/)*[^/\\\\\\x00]+\\\\.json$"
+      },
+      {
+        "name": "RelativeSchemaPath",
+        "pattern": "^(?!/)(?:[^\\\\\\x00]+/)*[^/\\\\\\x00]+\\\\.schema\\\\.json$"
+      }
+    ],
+    "controlled_vocabularies": {
+      "artifact_status": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "editorial_asset_type": [
+        "scene_lexicon_pack",
+        "diction_pack",
+        "editorial_rule_pack",
+        "voice_pack",
+        "phrase_pattern_pack",
+        "editorial_asset_registry"
+      ],
+      "provenance_source": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "provenance_rights": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "compatibility_axes": {
+        "content_levels": [
+          "clean",
+          "fade_to_black",
+          "open_door",
+          "explicit"
+        ],
+        "audiences": [
+          "adult",
+          "new_adult",
+          "young_adult",
+          "middle_grade",
+          "crossover"
+        ],
+        "pov_modes": [
+          "close_first",
+          "close_third",
+          "limited_third",
+          "omniscient",
+          "epistolary",
+          "mixed"
+        ],
+        "era_modes": [
+          "contemporary",
+          "historical",
+          "future",
+          "secondary_world",
+          "mixed"
+        ],
+        "tone_modes": [
+          "light",
+          "balanced",
+          "dark",
+          "bleak",
+          "comic",
+          "romantic",
+          "ominous",
+          "urgent"
+        ]
+      },
+      "shared_scales": {
+        "register_scale": [
+          "low",
+          "mid",
+          "high",
+          "mixed"
+        ],
+        "density_scale": [
+          "lean",
+          "balanced",
+          "rich"
+        ],
+        "frequency_scale": [
+          "low",
+          "moderate",
+          "high"
+        ],
+        "sentence_length_bias": [
+          "very_short",
+          "short_to_medium",
+          "medium",
+          "medium_to_long",
+          "long"
+        ]
+      }
+    },
+    "base_metadata_requirements": [
+      "id",
+      "type",
+      "status",
+      "version",
+      "created",
+      "updated",
+      "summary",
+      "provenance"
+    ],
+    "base_envelope_fields": [
+      "metadata",
+      "compatibility",
+      "risk_flags",
+      "qa_checks",
+      "usage_notes",
+      "anti_patterns"
+    ]
+  },
+  "schema_blueprints": [
+    {
+      "schema_name": "editorial_asset_base",
+      "proposed_repo_path": "03_PIPELINE/schemas/editorial_asset_base.schema.json",
+      "purpose": "Shared definitions and envelope for editorial intelligence assets.",
+      "exports": [
+        "AssetId",
+        "StylePresetId",
+        "RelativeJsonPath",
+        "RelativeSchemaPath",
+        "ArtifactStatus",
+        "EditorialAssetType",
+        "Provenance",
+        "Compatibility",
+        "QaCheck",
+        "RuleStatement",
+        "BaseMetadata",
+        "BaseAssetEnvelope"
+      ]
+    },
+    {
+      "schema_name": "scene_lexicon_pack",
+      "proposed_repo_path": "03_PIPELINE/schemas/scene_lexicon_pack.schema.json",
+      "purpose": "Scene-function asset used to steer scene-level language, pacing, sensory emphasis, and move patterns.",
+      "metadata_type_const": "scene_lexicon_pack",
+      "required_fields": [
+        "metadata",
+        "scene_function",
+        "emotional_target",
+        "narrative_purpose",
+        "diction_profile",
+        "move_patterns"
+      ],
+      "field_models": {
+        "diction_profile": [
+          "register",
+          "density",
+          "preferred_word_classes",
+          "avoid_word_classes"
+        ],
+        "syntax_profile": [
+          "sentence_length_bias",
+          "fragment_tolerance",
+          "interruption_rate",
+          "rhetorical_question_rate"
+        ],
+        "sensory_profile": [
+          "preferred_channels",
+          "deprioritized_channels"
+        ],
+        "move_patterns": [
+          "name",
+          "description",
+          "priority"
+        ],
+        "lexicon_bands": [
+          "anchor_terms",
+          "support_terms",
+          "taboo_terms",
+          "cliche_terms"
+        ]
+      }
+    },
+    {
+      "schema_name": "editorial_rule_pack",
+      "proposed_repo_path": "03_PIPELINE/schemas/editorial_rule_pack.schema.json",
+      "purpose": "Reusable editorial do and do not guidance applied by function and aligned to QA.",
+      "metadata_type_const": "editorial_rule_pack",
+      "required_fields": [
+        "metadata",
+        "function",
+        "goal",
+        "rules"
+      ],
+      "field_models": {
+        "rules": [
+          "rule_id",
+          "type",
+          "rule",
+          "rationale",
+          "severity"
+        ],
+        "applicability": [
+          "scene_types",
+          "genres",
+          "pov_modes"
+        ],
+        "diagnostic_questions": [
+          "string_array"
+        ]
+      }
+    },
+    {
+      "schema_name": "voice_pack",
+      "proposed_repo_path": "03_PIPELINE/schemas/voice_pack.schema.json",
+      "purpose": "Archetypal or character-specific voice control asset for dialogue and interiority.",
+      "metadata_type_const": "voice_pack",
+      "required_fields": [
+        "metadata",
+        "voice_model_type",
+        "voice_label",
+        "idiolect"
+      ],
+      "conditional_validation": {
+        "if_voice_model_type_is_character_specific": [
+          "target_character_id_is_required",
+          "target_character_id_must_match_stable_uppercase_pattern"
+        ]
+      },
+      "field_models": {
+        "voice_model_type": [
+          "archetype",
+          "character_specific"
+        ],
+        "idiolect": [
+          "formality",
+          "verbosity",
+          "metaphor_tendency",
+          "hedging_rate",
+          "directness"
+        ],
+        "cadence_profile": [
+          "sentence_shape",
+          "pause_style",
+          "interruption_style"
+        ],
+        "lexical_preferences": [
+          "preferred_terms",
+          "avoided_terms",
+          "taboo_phrases"
+        ],
+        "emotional_leakage": [
+          "baseline_masking",
+          "stress_shift"
+        ],
+        "dialogue_markers": [
+          "string_array"
+        ],
+        "interiority_markers": [
+          "string_array"
+        ]
+      }
+    },
+    {
+      "schema_name": "phrase_pattern_pack",
+      "proposed_repo_path": "03_PIPELINE/schemas/phrase_pattern_pack.schema.json",
+      "purpose": "Originality-safe structural language asset that stores abstract patterns rather than quote libraries.",
+      "metadata_type_const": "phrase_pattern_pack",
+      "required_fields": [
+        "metadata",
+        "pattern_family",
+        "goal",
+        "patterns",
+        "originality_rules"
+      ],
+      "field_models": {
+        "patterns": [
+          "pattern_id",
+          "name",
+          "abstract_shape",
+          "usage_notes",
+          "forbidden_forms"
+        ],
+        "originality_rules": [
+          "string_array_min_1_unique"
+        ]
+      }
+    },
+    {
+      "schema_name": "editorial_asset_registry",
+      "proposed_repo_path": "03_PIPELINE/schemas/editorial_asset_registry.schema.json",
+      "purpose": "Registry for discoverable editorial intelligence assets.",
+      "metadata_type_const": "editorial_asset_registry",
+      "required_fields": [
+        "metadata",
+        "entries"
+      ],
+      "entry_fields": [
+        "id",
+        "name",
+        "asset_type",
+        "schema_path",
+        "asset_path",
+        "status",
+        "version",
+        "description",
+        "tags",
+        "compatible_genres",
+        "compatible_style_presets",
+        "forward_compat_notes",
+        "checksum"
+      ],
+      "asset_type_enum": [
+        "scene_lexicon_pack",
+        "diction_pack",
+        "editorial_rule_pack",
+        "voice_pack",
+        "phrase_pattern_pack"
+      ]
+    }
+  ]
+}

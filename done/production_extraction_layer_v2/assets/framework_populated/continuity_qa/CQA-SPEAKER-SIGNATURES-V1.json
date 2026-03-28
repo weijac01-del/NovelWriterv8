@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "id": "CQA-SPEAKER-SIGNATURES-V1",
+    "type": "continuity_qa_asset",
+    "status": "draft",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Abstracted from character dialogue continuity evidence. Character names and source-specific lexical fingerprints were intentionally discarded."
+    }
+  },
+  "safe_use_posture": "qa_only",
+  "source_trace": [
+    "Source Material/Working/agent_character_dialogue_batch/evidence/continuity_signal_candidate.jsonl.gz"
+  ],
+  "corpus_stats": {
+    "source_record_count": 16100,
+    "avg_words_per_turn_range": {
+      "min": 3.0,
+      "max": 266.5
+    },
+    "question_ratio_range": {
+      "min": 0.0,
+      "max": 4.0
+    },
+    "length_bucket_counts": {
+      "terse": 36,
+      "compact": 188,
+      "balanced": 15387,
+      "expansive": 479,
+      "monologue_prone": 10
+    },
+    "question_bucket_counts": {
+      "assertive_or_expository": 15679,
+      "probing": 154,
+      "interrogative": 230,
+      "question_heavy": 37
+    }
+  },
+  "speaker_signature_bands": [
+    {
+      "band_id": "SIG-BAL-ASSERTIVE",
+      "label": "balanced_assertive_or_expository",
+      "criteria": {
+        "avg_words_per_turn": "60_to_109",
+        "question_ratio": "below_0.25"
+      },
+      "support_count": 15089,
+      "continuity_use": [
+        "baseline_voice_consistency_check",
+        "flag_unexplained_verbosity_drift",
+        "flag_unexpected_question_spikes"
+      ]
+    },
+    {
+      "band_id": "SIG-EXP-ASSERTIVE",
+      "label": "expansive_assertive_or_expository",
+      "criteria": {
+        "avg_words_per_turn": "110_to_169",
+        "question_ratio": "below_0.25"
+      },
+      "support_count": 401,
+      "continuity_use": [
+        "monitor_for_monologue_bloat",
+        "allow_longer_expository_turns_only_when_established_by_character_pattern"
+      ]
+    },
+    {
+      "band_id": "SIG-BAL-INTERROGATIVE",
+      "label": "balanced_interrogative",
+      "criteria": {
+        "avg_words_per_turn": "60_to_109",
+        "question_ratio": "0.75_to_1.49"
+      },
+      "support_count": 169,
+      "continuity_use": [
+        "track_investigative_or_doubt_heavy_speaker_modes",
+        "flag_interrogative_drop_if_scene_pressure_should_raise_questions"
+      ]
+    },
+    {
+      "band_id": "SIG-BAL-PROBING",
+      "label": "balanced_probing",
+      "criteria": {
+        "avg_words_per_turn": "60_to_109",
+        "question_ratio": "0.25_to_0.74"
+      },
+      "support_count": 95,
+      "continuity_use": [
+        "track_moderate_inquiry_style",
+        "distinguish_curious_speakers_from_directive_speakers"
+      ]
+    },
+    {
+      "band_id": "SIG-TERSE-PROBING",
+      "label": "terse_probing",
+      "criteria": {
+        "avg_words_per_turn": "below_25",
+        "question_ratio": "0.25_to_0.74"
+      },
+      "support_count": 20,
+      "continuity_use": [
+        "flag_when_terse_questioners_become_uncharacteristically_expository",
+        "help_calibrate_high_pressure_dialogue_checks"
+      ]
+    }
+  ],
+  "normalization_rules": [
+    "Remove character names and source-specific top terms before promotion.",
+    "Preserve only numeric dialogue behavior signals and abstract band labels.",
+    "Treat question_ratio as a dialogue-behavior signal, not a strict mathematical probability."
+  ],
+  "qa_checks": [
+    "Do not use this asset for generation-time lexical suggestion.",
+    "Use it to compare manuscript dialogue behavior against expected turn-length and inquiry bands.",
+    "Trigger manual review when a character shifts across two or more signature bands without an in-story cause."
+  ],
+  "prohibited_downstream_use": [
+    "character_specific_emulation",
+    "name_or_term_reuse_from_source_material",
+    "direct_generation_from_source_fingerprints"
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "asset_id": "FW-PACK-BUILD-FRAMEWORK-V1",
+  "asset_type": "framework_build_spec",
+  "version": "v1.0",
+  "status": "draft",
+  "source_trace": [
+    "docs/build-packet/01_PACK_CONSTRUCTION_SPEC.md",
+    "docs/build-packet/02_SEED_PACK_PLAN.md",
+    "docs/build-packet/03_SOURCE_TO_PACK_MAP.md",
+    "docs/build-packet/04_PACK_AUTHORING_RULES.md",
+    "docs/build-packet/05_MVP_BUILD_SEQUENCE.md"
+  ],
+  "governing_build_order": [
+    "research_reports",
+    "locked_construction_spec",
+    "hand_authored_seed_packs",
+    "selective_open_source_ingestion",
+    "extraction_and_normalization",
+    "pack_enrichment_and_validation",
+    "scaled_pack_creation"
+  ],
+  "first_class_pack_families": [
+    "scene_lexicon_pack",
+    "diction_pack",
+    "editorial_rule_pack",
+    "voice_pack",
+    "phrase_pattern_pack"
+  ],
+  "mvp_scope": {
+    "included_now": [
+      "scene_lexicon_pack",
+      "diction_pack"
+    ],
+    "deferred_for_later_wave": [
+      "editorial_rule_pack",
+      "voice_pack",
+      "phrase_pattern_pack"
+    ],
+    "reason": "MVP should prove the asset model, retrieval/composition logic, and QA behavior before broad ingestion or later-wave pack families."
+  },
+  "pack_family_definitions": {
+    "scene_lexicon_pack": {
+      "is_not": [
+        "synonym_list",
+        "phrase_bank"
+      ],
+      "captures": [
+        "scene_function",
+        "narrative_purpose",
+        "emotional_target",
+        "diction_tendencies",
+        "syntax_rhythm_tendencies",
+        "sensory_emphasis_tendencies",
+        "dialogue_tendencies",
+        "anti_patterns",
+        "cliche_risks",
+        "qa_checks",
+        "compatibility_constraints"
+      ]
+    },
+    "diction_pack": {
+      "is_not": [
+        "glossary_dump"
+      ],
+      "captures": [
+        "domain",
+        "subdomain",
+        "reader_facing_authenticity_goal",
+        "register_differences_for_narration_dialogue_and_interiority",
+        "vocabulary_bands",
+        "translation_rules_for_reader_clarity",
+        "context_sensitive_density_rules",
+        "false_note_risks",
+        "anti_patterns",
+        "qa_checks",
+        "compatibility_constraints"
+      ]
+    }
+  },
+  "seed_pack_plan": {
+    "scene_lexicon_first_wave": [
+      "confrontation_pressure",
+      "revelation_discovery",
+      "romantic_escalation",
+      "interrogation_asymmetrical_pressure",
+      "cliffhanger_exit"
+    ],
+    "scene_lexicon_second_wave": [
+      "dread_suspense",
+      "grief_aftermath",
+      "reconciliation",
+      "exposition_with_tension",
+      "pursuit_chase"
+    ],
+    "diction_first_wave": [
+      "legal_litigation",
+      "police_procedural",
+      "medical_clinical",
+      "espionage_tradecraft",
+      "historical_formal_aristocratic"
+    ],
+    "diction_second_wave": [
+      "military_command",
+      "academic_dark_academia",
+      "cyber_hacker_threat_tech",
+      "occult_ritual_esoteric",
+      "wilderness_expedition_survival"
+    ],
+    "not_prioritized_yet": [
+      "broad_phrase_banks",
+      "generic_beautiful_prose_packs",
+      "niche_long_tail_subgenre_diction_packs",
+      "author_emulation_packs",
+      "giant_market_pack_libraries"
+    ],
+    "seed_pack_standard": [
+      "narrow_scope",
+      "high_structure",
+      "abstract_not_quote_like",
+      "paired_with_explicit_anti_patterns",
+      "paired_with_explicit_qa_checks"
+    ]
+  },
+  "source_to_pack_map": [
+    {
+      "source_category": "fiction_corpora",
+      "use_for": [
+        "scene_distribution_analysis",
+        "pacing_baselines",
+        "dialogue_ratio_baselines",
+        "emotional_density_trends",
+        "scene_function_candidate_mining"
+      ],
+      "best_examples": [
+        "cleaned_gutenberg_derivatives",
+        "fiction_filtered_public_domain_corpora"
+      ],
+      "feeds": [
+        "scene_lexicon_packs",
+        "style_qa_baselines",
+        "later_phrase_pattern_abstraction"
+      ]
+    },
+    {
+      "source_category": "book_scale_nlp_and_extraction_tools",
+      "use_for": [
+        "quote_attribution",
+        "character_presence_tracking",
+        "dialogue_structure",
+        "character_interaction_graphs",
+        "continuity_signals"
+      ],
+      "best_examples": [
+        "BookNLP"
+      ],
+      "feeds": [
+        "voice_packs",
+        "dialogue_qa",
+        "continuity_qa",
+        "scene_boundary_heuristics"
+      ]
+    },
+    {
+      "source_category": "semantic_and_lexical_resources",
+      "use_for": [
+        "event_and_action_classes",
+        "frame_role_structure",
+        "emotion_labels",
+        "semantic_clustering"
+      ],
+      "best_examples": [
+        "VerbNet",
+        "FrameNet_tools",
+        "emotion_or_sentiment_lexicon_tools"
+      ],
+      "feeds": [
+        "scene_lexicon_packs",
+        "qa_checks",
+        "scene_function_abstraction"
+      ]
+    },
+    {
+      "source_category": "persona_and_dialogue_datasets",
+      "use_for": [
+        "dialogue_behavior_scaffolding",
+        "character_consistency_modeling",
+        "persona_differentiation"
+      ],
+      "best_examples": [
+        "synthetic_persona_dialogue_sources",
+        "character_attribute_datasets"
+      ],
+      "feeds": [
+        "voice_packs",
+        "dialogue_qa",
+        "character_spec_enrichment"
+      ]
+    },
+    {
+      "source_category": "domain_specific_structured_sources",
+      "use_for": [
+        "domain_authenticity",
+        "vocabulary_bands",
+        "jargon_filtering",
+        "false_note_avoidance"
+      ],
+      "best_examples": [
+        "legal_corpora_or_dictionaries",
+        "cyber_ontology_sources",
+        "medical_public_terminology_sources",
+        "military_terminology_sources"
+      ],
+      "feeds": [
+        "diction_packs",
+        "domain_qa"
+      ]
+    }
+  ],
+  "authoring_rules": [
+    {
+      "rule_id": "PBR-01",
+      "name": "no_quote_like_content",
+      "requirements": [
+        "do_not_store_signature_lines",
+        "do_not_store_memorable_turns_of_phrase",
+        "do_not_store_canned_emotional_lines",
+        "do_not_store_author_like_phrasing"
+      ]
+    },
+    {
+      "rule_id": "PBR-02",
+      "name": "prefer_abstraction_over_phrasing",
+      "encode": [
+        "patterns",
+        "tendencies",
+        "pressure_structures",
+        "vocabulary_bands",
+        "register_rules",
+        "forbidden_moves",
+        "sensory_emphasis_tendencies",
+        "syntax_and_rhythm_tendencies"
+      ],
+      "never_encode": [
+        "finished_prose"
+      ]
+    },
+    {
+      "rule_id": "PBR-03",
+      "name": "anti_cliche_is_mandatory",
+      "required_fields": [
+        "cliche_risks",
+        "stale_move_risks",
+        "anti_patterns",
+        "overuse_warnings"
+      ]
+    },
+    {
+      "rule_id": "PBR-04",
+      "name": "readability_matters",
+      "diction_pack_controls": [
+        "insider_realism_vs_reader_readability",
+        "used_directly_vs_translated_lightly_vs_suppressed",
+        "dialogue_only_vs_narration_safe"
+      ]
+    },
+    {
+      "rule_id": "PBR-05",
+      "name": "qa_must_be_built_in",
+      "required_checks": [
+        "tone_drift",
+        "jargon_overload",
+        "cliche_inflation",
+        "scene_function_mismatch",
+        "dialogue_unnaturalness",
+        "over_explanation"
+      ]
+    },
+    {
+      "rule_id": "PBR-06",
+      "name": "keep_packs_narrow",
+      "policy": "A pack should solve one coherent problem and must not become an omnibus control surface."
+    },
+    {
+      "rule_id": "PBR-07",
+      "name": "style_remains_parameterized",
+      "policy": "Packs are control surfaces compatible with originality-safe style parameters, not imitation engines."
+    },
+    {
+      "rule_id": "PBR-08",
+      "name": "phrase_pattern_packs_are_late_wave_only",
+      "policy": "If built later, phrase-pattern packs must remain structural, abstract, anti-cliche, and heavily constrained."
+    }
+  ],
+  "execution_phases": [
+    {
+      "phase": "lock_the_blueprint",
+      "produce_and_freeze": [
+        "pack_families",
+        "mvp_scope",
+        "pack_field_philosophy",
+        "originality_safe_rules",
+        "source_ingestion_philosophy",
+        "qa_philosophy"
+      ]
+    },
+    {
+      "phase": "create_the_seed_layer",
+      "hand_author": [
+        "5_first_wave_scene_lexicon_packs",
+        "5_first_wave_diction_packs"
+      ],
+      "goal": "Prove the system, not scale it."
+    },
+    {
+      "phase": "connect_top_external_sources",
+      "suggested_first_wave": [
+        "book_scale_extraction_tooling",
+        "cleaned_fiction_corpus",
+        "fiction_only_corpus_subset",
+        "one_semantic_or_event_resource",
+        "one_domain_terminology_source"
+      ]
+    },
+    {
+      "phase": "normalize_and_abstract",
+      "extract_only": [
+        "structured_metadata",
+        "vocabulary_distributions",
+        "semantic_and_action_structures",
+        "dialogue_and_continuity_signals",
+        "qa_relevant_statistics"
+      ],
+      "forbid": [
+        "raw_source_passage_exposure_downstream"
+      ]
+    },
+    {
+      "phase": "enrich_and_validate_seed_packs",
+      "use_extracted_signals_to": [
+        "refine_vocabulary_bands",
+        "refine_anti_patterns",
+        "refine_qa_thresholds",
+        "validate_compatibility_assumptions",
+        "identify_missing_fields"
+      ]
+    },
+    {
+      "phase": "expand_cautiously",
+      "only_after_seed_layer_proves_out": [
+        "second_wave_scene_lexicons",
+        "second_wave_diction_packs",
+        "voice_packs",
+        "editorial_rule_packs",
+        "later_phrase_pattern_packs"
+      ]
+    }
+  ],
+  "immediate_next_artifact": {
+    "required": "schema_skeletons_only",
+    "do_not_jump_to": [
+      "full_content",
+      "broad_ingestion",
+      "giant_libraries"
+    ]
+  }
+}
