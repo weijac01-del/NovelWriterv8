@@ -48,6 +48,26 @@ def _append_event(checkpoint_dir: str, run_id: str, event_type: str, payload: di
         f.write(json.dumps(event) + "\n")
 
 
+def workflow_runtime_metadata(
+    *,
+    queue_mode: str | None,
+    execution_mode: str,
+    runtime_origin: str,
+    seeded: bool = False,
+    queue_error: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "queue_mode": queue_mode,
+        "execution_mode": execution_mode,
+        "runtime_origin": runtime_origin,
+        "seeded": seeded,
+        "degraded_fallback_active": (
+            queue_mode == "degraded_threadpool" and execution_mode == "threadpool"
+        ),
+        "queue_error": queue_error,
+    }
+
+
 def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
     """Map pipeline-native stage IDs to user-facing semantic stages.
 
@@ -104,7 +124,16 @@ def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
     return stages
 
 
-def _workflow_payload(result: GoldenPathResult, *, job_id: str | None = None) -> dict[str, Any]:
+def _workflow_payload(
+    result: GoldenPathResult,
+    *,
+    job_id: str | None = None,
+    queue_mode: str | None,
+    execution_mode: str,
+    runtime_origin: str,
+    seeded: bool = False,
+    queue_error: str | None = None,
+) -> dict[str, Any]:
     """Build app-owned semantic workflow state.
 
     Queue/backend job state is execution infrastructure only. This payload is
@@ -112,7 +141,7 @@ def _workflow_payload(result: GoldenPathResult, *, job_id: str | None = None) ->
     """
     stages = _semantic_stages(result)
     completed = sum(1 for stage in stages if stage["status"] == "completed")
-    return {
+    payload = {
         "run_id": result.run_id,
         "job_id": job_id,
         "updated_at": _now(),
@@ -131,6 +160,16 @@ def _workflow_payload(result: GoldenPathResult, *, job_id: str | None = None) ->
             else "Inspect the failed stage and rerun after addressing issues."
         ),
     }
+    payload.update(
+        workflow_runtime_metadata(
+            queue_mode=queue_mode,
+            execution_mode=execution_mode,
+            runtime_origin=runtime_origin,
+            seeded=seeded,
+            queue_error=queue_error,
+        )
+    )
+    return payload
 
 
 def execute_locked_spec_job(
@@ -140,15 +179,34 @@ def execute_locked_spec_job(
     output_dir: str,
     spec_run_payload: dict[str, Any],
     job_id: str | None = None,
+    queue_mode: str | None = None,
+    execution_mode: str = "unknown",
+    runtime_origin: str = "golden_path_session",
+    seeded: bool = False,
+    queue_error: str | None = None,
 ) -> dict[str, Any]:
     """RQ job body: continue a Golden Path run from an approved + lockable spec."""
     runner = GoldenPathRunner(output_dir=Path(output_dir))
     spec_run = PreparedSpecRun.model_validate(spec_run_payload)
 
     state_path = _workflow_state_path(checkpoint_dir, run_id)
+    existing_state = _load_json(state_path)
+    resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("queue_mode")
+    resolved_execution_mode = execution_mode or existing_state.get("execution_mode") or "unknown"
+    resolved_runtime_origin = runtime_origin or existing_state.get("runtime_origin") or "golden_path_session"
+    resolved_seeded = seeded or bool(existing_state.get("seeded"))
+    resolved_queue_error = queue_error if queue_error is not None else existing_state.get("queue_error")
 
     def _persist_progress(progress_result: GoldenPathResult) -> None:
-        payload = _workflow_payload(progress_result, job_id=job_id)
+        payload = _workflow_payload(
+            progress_result,
+            job_id=job_id,
+            queue_mode=resolved_queue_mode,
+            execution_mode=resolved_execution_mode,
+            runtime_origin=resolved_runtime_origin,
+            seeded=resolved_seeded,
+            queue_error=resolved_queue_error,
+        )
         _write_json(state_path, payload)
         _append_event(checkpoint_dir, run_id, "workflow_progress", payload)
 
@@ -160,7 +218,15 @@ def execute_locked_spec_job(
         _write_json(session_path, session)
 
     result = runner.complete_from_locked_spec(spec_run, progress_callback=_persist_progress)
-    final_payload = _workflow_payload(result, job_id=job_id)
+    final_payload = _workflow_payload(
+        result,
+        job_id=job_id,
+        queue_mode=resolved_queue_mode,
+        execution_mode=resolved_execution_mode,
+        runtime_origin=resolved_runtime_origin,
+        seeded=resolved_seeded,
+        queue_error=resolved_queue_error,
+    )
     _write_json(state_path, final_payload)
     _append_event(checkpoint_dir, run_id, "workflow_completed", final_payload)
 

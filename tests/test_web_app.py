@@ -34,6 +34,14 @@ class _ImmediateQueue:
         return _ImmediateJob("job-immediate")
 
 
+class _InlineExecutor:
+    def submit(self, func, *args, **kwargs):
+        func(*args, **kwargs)
+
+    def shutdown(self, wait: bool = False, cancel_futures: bool = True) -> None:
+        return None
+
+
 def _build_client(tmp_path: Path) -> TestClient:
     os.environ["NOVELWRITER_QUEUE_MODE"] = "degraded_threadpool"
     web_app_module.CHECKPOINT_DIR = tmp_path / "checkpoints"
@@ -79,10 +87,34 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     run_rows = runs.json()["runs"]
     assert run_rows
 
-    detail = client.get(f"/api/runs/{run_rows[0]['checkpoint_id']}")
+    checkpoint_row = next(row for row in run_rows if row["run_type"] == "checkpoint")
+    detail = client.get(f"/api/runs/{checkpoint_row['checkpoint_id']}")
     assert detail.status_code == 200
     assert "timeline" in detail.json()
     assert "graph" in detail.json()
+
+
+def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    runs = client.get("/api/runs")
+    assert runs.status_code == 200
+    seeded = next(row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE")
+    assert seeded["run_type"] == "golden_path"
+    assert seeded["seeded"] is True
+    assert seeded["runtime_origin"] == "seeded_flagship"
+    assert seeded["queue_mode"] == "degraded_threadpool"
+    assert seeded["execution_mode"] == "seeded_snapshot"
+
+    detail = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE")
+    assert detail.status_code == 200
+    assert detail.json()["run_type"] == "golden_path"
+    assert detail.json()["workflow_state"]["seeded"] is True
+    assert detail.json()["workflow_state"]["queue_mode"] == "degraded_threadpool"
+
+    events = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE/events")
+    assert events.status_code == 200
+    assert "workflow_completed" in events.text
 
 
 def test_create_run_and_artifacts_endpoint(tmp_path: Path):
@@ -272,6 +304,61 @@ def test_workflow_state_and_sse_events(tmp_path: Path, monkeypatch):
     events = client.get(f"/api/golden-path/runs/{run_id}/workflow-events")
     assert events.status_code == 200
     assert "workflow_completed" in events.text
+
+    runs = client.get("/api/runs")
+    assert runs.status_code == 200
+    row = next(item for item in runs.json()["runs"] if item["checkpoint_id"] == run_id)
+    assert row["run_type"] == "golden_path"
+    assert row["seeded"] is False
+    assert row["queue_mode"] == "degraded_threadpool"
+    assert row["execution_mode"] == "rq"
+
+    detail = client.get(f"/api/runs/{run_id}")
+    assert detail.status_code == 200
+    assert detail.json()["workflow_state"]["queue_mode"] == "degraded_threadpool"
+    assert detail.json()["workflow_state"]["execution_mode"] == "rq"
+
+    alias_events = client.get(f"/api/runs/{run_id}/events")
+    assert alias_events.status_code == 200
+    assert "workflow_completed" in alias_events.text
+
+
+def test_golden_path_workflow_state_reports_threadpool_fallback(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+
+    def _broken_queue():
+        raise RuntimeError("redis offline")
+
+    monkeypatch.setattr(web_app_module, "_rq_queue", _broken_queue)
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A cartographer finds tomorrow's roads sketched in yesterday's ash.",
+            "title": "Ash Atlas",
+            "genre": "Fantasy",
+            "chapter_count": 3,
+            "target_word_count": 18000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+    locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+    assert locked.status_code == 200
+
+    state = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert state.status_code == 200
+    body = state.json()
+    assert body["queue_mode"] == "degraded_threadpool"
+    assert body["execution_mode"] == "threadpool"
+    assert body["degraded_fallback_active"] is True
+    assert "redis offline" in (body["queue_error"] or "")
+
+    runs = client.get("/api/runs").json()["runs"]
+    row = next(item for item in runs if item["checkpoint_id"] == run_id)
+    assert row["execution_mode"] == "threadpool"
+    assert row["degraded_fallback_active"] is True
 
 
 def test_archive_siege_workflow_state_exposes_checkpoint_visibility(tmp_path: Path):

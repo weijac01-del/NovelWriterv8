@@ -28,7 +28,7 @@ from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorReg
 from novelwriter.models import ChapterPacket, NovelSpec, SpecChangeRequest
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
-from novelwriter.web.workflow_jobs import execute_locked_spec_job
+from novelwriter.web.workflow_jobs import execute_locked_spec_job, workflow_runtime_metadata
 
 try:
     from redis import Redis
@@ -2453,6 +2453,149 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
     return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
 
 
+def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState | None:
+    _ensure_archive_siege_seeded()
+    path = _golden_path_session_path(run_id)
+    if not path.exists():
+        return None
+    try:
+        return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - best-effort runtime discovery
+        return None
+
+
+def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
+    _ensure_archive_siege_seeded()
+    sessions: list[GoldenPathSessionState] = []
+    for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
+        try:
+            sessions.append(
+                GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+            )
+        except Exception:  # noqa: BLE001 - best-effort runtime discovery
+            continue
+    return sessions
+
+
+def _golden_path_active_payload(session: GoldenPathSessionState) -> dict[str, Any]:
+    return session.result or session.spec_review or session.prepared
+
+
+def _golden_path_stage_status(raw_status: str | None) -> str:
+    mapping = {
+        "success": "completed",
+        "completed": "completed",
+        "failed": "failed",
+        "running": "running",
+        "pending": "pending",
+    }
+    return mapping.get((raw_status or "").lower(), "pending")
+
+
+def _normalize_run_status(raw_status: str) -> str:
+    if raw_status in {"completed", "failed", "running"}:
+        return raw_status
+    return "pending"
+
+
+def _checkpoint_run_status(cp) -> str:
+    failed = any(s.status.value == "failed" for s in cp.step_records)
+    running = any(s.status.value == "running" for s in cp.step_records)
+    return "failed" if failed else "running" if running else "completed"
+
+
+def _checkpoint_run_row(row: dict, cp) -> dict[str, Any]:
+    run_status = _checkpoint_run_status(cp)
+    return {
+        **row,
+        "status": run_status,
+        "lifecycle_status": run_status,
+        "run_type": "checkpoint",
+        "runtime_origin": "checkpoint",
+        "seeded": False,
+        "providers": sorted({s.provider_used for s in cp.step_records if s.provider_used}),
+        "token_total": sum(s.token_count or 0 for s in cp.step_records),
+        "cost_total": round(sum(s.cost_estimate or 0.0 for s in cp.step_records), 4),
+        "updated_at": row["created_at"],
+        "artifact_count": sum(len(s.output_artifact_ids) for s in cp.step_records),
+        "warning_count": sum(
+            1 for s in cp.step_records if "continuity" in s.step_id and s.status.value != "completed"
+        ),
+        "queue_mode": _queue_mode(),
+        "execution_mode": None,
+        "degraded_fallback_active": False,
+        "queue_error": None,
+    }
+
+
+def _golden_path_run_row(session: GoldenPathSessionState) -> dict[str, Any]:
+    detail = _golden_path_detail_payload(session)
+    workflow_state = _workflow_state_payload(session.run_id)
+    input_payload = detail.get("input") or {}
+    stages = detail.get("stages", [])
+    status = _normalize_run_status(detail["status"])
+    project_label = input_payload.get("title") or session.run_id
+    return {
+        "checkpoint_id": session.run_id,
+        "run_id": session.run_id,
+        "project_id": project_label,
+        "project_title": project_label,
+        "created_at": session.created_at,
+        "updated_at": workflow_state.get("updated_at", session.updated_at),
+        "step_count": len(stages),
+        "status": status,
+        "lifecycle_status": detail["status"],
+        "run_type": "golden_path",
+        "runtime_origin": workflow_state.get("runtime_origin", "golden_path_session"),
+        "seeded": bool(workflow_state.get("seeded")),
+        "providers": [],
+        "token_total": 0,
+        "cost_total": 0.0,
+        "artifact_count": len(detail.get("artifact_ids", [])),
+        "warning_count": len(workflow_state.get("warnings", [])),
+        "title": input_payload.get("title"),
+        "genre": input_payload.get("genre"),
+        "queue_mode": workflow_state.get("queue_mode"),
+        "execution_mode": workflow_state.get("execution_mode"),
+        "degraded_fallback_active": workflow_state.get("degraded_fallback_active", False),
+        "queue_error": workflow_state.get("queue_error"),
+    }
+
+
+def _list_runtime_runs(
+    *,
+    status: str | None = None,
+    project_id: str | None = None,
+) -> list[dict[str, Any]]:
+    inspector = RunInspector(CHECKPOINT_DIR)
+    rows: list[dict[str, Any]] = []
+
+    for row in inspector.list_checkpoints():
+        cp = inspector.load_checkpoint(row["checkpoint_id"])
+        if cp is None:
+            continue
+        enriched = _checkpoint_run_row(row, cp)
+        if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
+            continue
+        if project_id and enriched["project_id"] != project_id:
+            continue
+        rows.append(enriched)
+
+    for session in _list_golden_path_sessions():
+        enriched = _golden_path_run_row(session)
+        if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
+            continue
+        if project_id and enriched["project_id"] != project_id:
+            continue
+        rows.append(enriched)
+
+    rows.sort(
+        key=lambda item: (item.get("updated_at") or item.get("created_at") or ""),
+        reverse=True,
+    )
+    return rows
+
+
 def _golden_path_planning_summary(result: dict) -> dict | None:
     planning = result.get("planning") if result else None
     if not planning:
@@ -2700,22 +2843,176 @@ def _workflow_state_payload(run_id: str) -> dict:
         _write_json(_workflow_state_path(run_id), payload)
         return payload
     path = _workflow_state_path(run_id)
+    session: GoldenPathSessionState | None = None
+    should_persist = not path.exists()
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    session = _load_golden_path_session(run_id)
-    return {
-        "run_id": run_id,
-        "status": session.status,
-        "semantic_stages": [],
-        "stage_completion": {"completed": 0, "total": 0},
-        "artifact_links": [],
-        "warnings": [],
-        "next_required_action": (
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        session = _load_golden_path_session(run_id)
+        payload = {
+            "run_id": run_id,
+            "status": session.status,
+            "semantic_stages": [],
+            "stage_completion": {"completed": 0, "total": 0},
+            "artifact_links": [],
+            "warnings": [],
+            "next_required_action": (
+                "Select a concept, review the generated spec, and lock it to continue."
+                if session.status != "completed"
+                else "Review final export artifacts."
+            ),
+            "updated_at": session.updated_at,
+        }
+    if session is None:
+        session = _load_golden_path_session(run_id)
+    payload.setdefault("run_id", run_id)
+    payload.setdefault("status", session.status)
+    payload.setdefault("updated_at", session.updated_at)
+    payload.setdefault("semantic_stages", [])
+    payload.setdefault("stage_completion", {"completed": 0, "total": 0})
+    payload.setdefault("artifact_links", [])
+    payload.setdefault("warnings", [])
+    payload.setdefault(
+        "next_required_action",
+        (
             "Select a concept, review the generated spec, and lock it to continue."
             if session.status != "completed"
             else "Review final export artifacts."
         ),
-        "updated_at": session.updated_at,
+    )
+    missing_runtime_keys = {
+        key
+        for key in {
+            "queue_mode",
+            "execution_mode",
+            "runtime_origin",
+            "seeded",
+            "degraded_fallback_active",
+            "queue_error",
+        }
+        if key not in payload
+    }
+    payload.update(
+        {
+            key: payload.get(key, value)
+            for key, value in workflow_runtime_metadata(
+                queue_mode=_queue_mode(),
+                execution_mode=(
+                    payload.get("execution_mode")
+                    or ("not_started" if session.status not in {"running", "completed", "failed"} else "unknown")
+                ),
+                runtime_origin=payload.get("runtime_origin", "golden_path_session"),
+                seeded=bool(payload.get("seeded", False)),
+                queue_error=payload.get("queue_error"),
+            ).items()
+        }
+    )
+    if should_persist or missing_runtime_keys:
+        _write_json(path, payload)
+    return payload
+
+
+def _workflow_events_response(run_id: str) -> StreamingResponse:
+    def event_gen():
+        event_path = _workflow_event_path(run_id)
+        index = 0
+        stream_started = time.monotonic()
+        keepalive_at = time.monotonic()
+        initial_state = _workflow_state_payload(run_id)
+        yield f"event: workflow_state\ndata: {json.dumps(initial_state)}\n\n"
+        while True:
+            if event_path.exists():
+                lines = event_path.read_text(encoding="utf-8").splitlines()
+                while index < len(lines):
+                    yield f"event: workflow_event\ndata: {lines[index]}\n\n"
+                    index += 1
+            if time.monotonic() - stream_started > 120:
+                break
+            state = _workflow_state_payload(run_id)
+            if state.get("status") in {"completed", "failed"}:
+                yield f"event: workflow_state\ndata: {json.dumps(state)}\n\n"
+                break
+            if time.monotonic() - keepalive_at > 15:
+                yield "event: keepalive\ndata: {}\n\n"
+                keepalive_at = time.monotonic()
+            time.sleep(0.4)
+
+    return StreamingResponse(event_gen(), media_type="text/event-stream")
+
+
+def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
+    detail = _golden_path_detail_payload(session)
+    workflow_state = _workflow_state_payload(session.run_id)
+    stages = detail.get("stages", [])
+    graph_nodes = [
+        {
+            "id": stage.get("stage", f"stage-{index + 1}"),
+            "label": stage.get("stage", f"stage-{index + 1}").replace("_", " ").title(),
+            "status": _golden_path_stage_status(stage.get("status")),
+            "tokens": 0,
+            "cost": 0.0,
+        }
+        for index, stage in enumerate(stages)
+    ]
+    graph_edges = [
+        {"source": graph_nodes[idx - 1]["id"], "target": graph_nodes[idx]["id"]}
+        for idx in range(1, len(graph_nodes))
+    ]
+    timeline = [
+        {
+            "step_id": stage.get("stage", f"stage-{index + 1}"),
+            "status": _golden_path_stage_status(stage.get("status")),
+            "started_at": None,
+            "completed_at": None,
+            "duration": stage.get("duration_ms"),
+            "tokens": 0,
+            "cost": 0.0,
+        }
+        for index, stage in enumerate(stages)
+    ]
+    issues = [
+        {
+            "id": _new_id("ISSUE"),
+            "severity": "high" if _golden_path_stage_status(stage.get("status")) == "failed" else "medium",
+            "description": stage.get("summary") or f"{stage.get('stage', 'workflow')} requires attention.",
+        }
+        for stage in stages
+        if _golden_path_stage_status(stage.get("status")) in {"failed", "running", "pending"}
+    ]
+    issues.extend(
+        {
+            "id": _new_id("ISSUE"),
+            "severity": "low",
+            "description": warning,
+        }
+        for warning in workflow_state.get("warnings", [])
+    )
+    input_payload = detail.get("input") or {}
+    checkpoint = {
+        "run_id": session.run_id,
+        "checkpoint_id": session.run_id,
+        "project_id": input_payload.get("title") or session.run_id,
+        "created_at": session.created_at,
+        "current_step": graph_nodes[-1]["id"] if graph_nodes else None,
+        "graph_state": {"status": detail.get("status")},
+        "resume_from": None,
+        "step_records": stages,
+    }
+    continuity = (
+        [{"id": session.result.get("continuity_ledger_id")}]
+        if session.result and session.result.get("continuity_ledger_id")
+        else []
+    )
+    return {
+        "run_type": "golden_path",
+        "checkpoint": checkpoint,
+        "timeline": timeline,
+        "graph": {"nodes": graph_nodes, "edges": graph_edges},
+        "issues": issues,
+        "artifacts": detail.get("artifact_ids", []),
+        "continuity": continuity,
+        "workflow_state": workflow_state,
+        "golden_path": detail,
     }
 
 
@@ -3733,12 +4030,10 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
         {"label": "QA Report", "artifact_id": "QA-000001", "route": "/artifacts/QA-000001"},
         {"label": "Editorial Brief", "artifact_id": "EDBRIEF-000001", "route": "/artifacts/EDBRIEF-000001"},
     ]
-    return {
+    payload = {
         "run_id": ARCHIVE_SIEGE_RUN_ID,
         "job_id": "seeded-archive-siege",
         "status": "completed",
-        "execution_mode": "required",
-        "queue_error": None,
         "semantic_stages": semantic,
         "stage_completion": {"completed": len(semantic), "total": len(semantic)},
         "artifact_links": artifact_links,
@@ -3762,6 +4057,16 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
             "ready_to_draft": [packet.get("chapter_number") for packet in chapter_packets if packet.get("queue_state") == "ready_to_draft"],
         },
     }
+    payload.update(
+        workflow_runtime_metadata(
+            queue_mode=_queue_mode(),
+            execution_mode="seeded_snapshot",
+            runtime_origin="seeded_flagship",
+            seeded=True,
+            queue_error=None,
+        )
+    )
+    return payload
 
 
 def _archive_siege_session_state() -> GoldenPathSessionState:
@@ -3831,23 +4136,21 @@ def _ensure_archive_siege_seeded() -> None:
         if not session_path.exists():
             _save_golden_path_session(_archive_siege_session_state())
         workflow_path = _workflow_state_path(ARCHIVE_SIEGE_RUN_ID)
-        if not workflow_path.exists():
-            _write_json(workflow_path, _archive_siege_workflow_payload())
+        _write_json(workflow_path, _archive_siege_workflow_payload())
         event_path = _workflow_event_path(ARCHIVE_SIEGE_RUN_ID)
-        if not event_path.exists():
-            event_path.parent.mkdir(parents=True, exist_ok=True)
-            event_path.write_text(
-                json.dumps(
-                    {
-                        "event_type": "workflow_completed",
-                        "run_id": ARCHIVE_SIEGE_RUN_ID,
-                        "timestamp": "2026-03-27T12:00:00+00:00",
-                        "payload": _archive_siege_workflow_payload(),
-                    }
-                )
-                + "\n",
-                encoding="utf-8",
+        event_path.parent.mkdir(parents=True, exist_ok=True)
+        event_path.write_text(
+            json.dumps(
+                {
+                    "event_type": "workflow_completed",
+                    "run_id": ARCHIVE_SIEGE_RUN_ID,
+                    "timestamp": "2026-03-27T12:00:00+00:00",
+                    "payload": _archive_siege_workflow_payload(),
+                }
             )
+            + "\n",
+            encoding="utf-8",
+        )
         workstation_path = _workstation_state_path(DEFAULT_PROJECT_ID)
         if not workstation_path.exists():
             _write_json(workstation_path, _archive_siege_project_state())
@@ -6517,6 +6820,11 @@ def create_app() -> FastAPI:
             "ok": True,
             "timestamp": datetime.now(tz=UTC).isoformat(),
             "queue_mode": mode,
+            "queue_policy": (
+                "rq_only"
+                if mode == "required"
+                else "rq_with_threadpool_fallback"
+            ),
         }
 
     @app.get("/api/examples/novel-spec")
@@ -6582,34 +6890,22 @@ def create_app() -> FastAPI:
 
     @app.get("/api/dashboard")
     def dashboard() -> dict:
-        inspector = RunInspector(CHECKPOINT_DIR)
-        checkpoints = inspector.list_checkpoints()
-        recent = sorted(checkpoints, key=lambda c: c["created_at"], reverse=True)[:8]
+        recent = _list_runtime_runs()[:8]
 
         status_counts: dict[str, int] = {"completed": 0, "failed": 0, "running": 0, "other": 0}
-        continuity_warnings = 0
+        continuity_warnings = sum(item.get("warning_count", 0) for item in recent)
         repair_candidates = 0
-        artifacts_recent = 0
+        artifacts_recent = sum(item.get("artifact_count", 0) for item in recent)
+        provider_usage_counts: dict[str, int] = {}
 
         for item in recent:
-            cp = inspector.load_checkpoint(item["checkpoint_id"])
-            if cp is None:
-                continue
-            artifacts_recent += sum(len(s.output_artifact_ids) for s in cp.step_records)
-            failed = any(s.status.value == "failed" for s in cp.step_records)
-            running = any(s.status.value == "running" for s in cp.step_records)
-            if failed:
-                status_counts["failed"] += 1
-            elif running:
-                status_counts["running"] += 1
+            status = item.get("status", "other")
+            if status in status_counts:
+                status_counts[status] += 1
             else:
-                status_counts["completed"] += 1
-            continuity_warnings += sum(
-                1
-                for s in cp.step_records
-                if "continuity" in s.step_id and s.status.value != "completed"
-            )
-            repair_candidates += sum(1 for s in cp.step_records if "repair" in s.step_id)
+                status_counts["other"] += 1
+            for provider in item.get("providers", []):
+                provider_usage_counts[provider] = provider_usage_counts.get(provider, 0) + 1
 
         bench_files = sorted(BENCHMARK_DIR.glob("benchmark_*.json"))
         benchmark_summary = {
@@ -6631,7 +6927,10 @@ def create_app() -> FastAPI:
                 "Start Benchmark Suite",
             ],
             "pinned_projects": ["PROJ-001"],
-            "provider_usage": [{"provider": "mock-provider", "runs": len(recent)}],
+            "provider_usage": (
+                [{"provider": provider, "runs": count} for provider, count in sorted(provider_usage_counts.items())]
+                or [{"provider": "mock-provider", "runs": 0}]
+            ),
             "recent_runs": recent,
             "status_counts": status_counts,
             "continuity_warnings": continuity_warnings,
@@ -6645,34 +6944,7 @@ def create_app() -> FastAPI:
         status: str | None = None,
         project_id: str | None = None,
     ) -> dict:
-        inspector = RunInspector(CHECKPOINT_DIR)
-        rows = sorted(inspector.list_checkpoints(), key=lambda c: c["created_at"], reverse=True)
-        enriched: list[dict] = []
-
-        for row in rows:
-            cp = inspector.load_checkpoint(row["checkpoint_id"])
-            if cp is None:
-                continue
-            failed = any(s.status.value == "failed" for s in cp.step_records)
-            running = any(s.status.value == "running" for s in cp.step_records)
-            run_status = "failed" if failed else "running" if running else "completed"
-            if status and run_status != status:
-                continue
-            if project_id and cp.project_id != project_id:
-                continue
-            enriched.append(
-                {
-                    **row,
-                    "status": run_status,
-                    "providers": sorted(
-                        {s.provider_used for s in cp.step_records if s.provider_used}
-                    ),
-                    "token_total": sum(s.token_count or 0 for s in cp.step_records),
-                    "cost_total": round(sum(s.cost_estimate or 0.0 for s in cp.step_records), 4),
-                }
-            )
-
-        return {"runs": enriched}
+        return {"runs": _list_runtime_runs(status=status, project_id=project_id)}
 
     @app.get("/api/planning-boards")
     def planning_boards() -> dict:
@@ -6751,6 +7023,9 @@ def create_app() -> FastAPI:
 
     @app.get("/api/runs/{run_id}/events")
     def run_events_stream(run_id: str) -> StreamingResponse:
+        if _load_golden_path_session_if_present(run_id) is not None:
+            return _workflow_events_response(run_id)
+
         def event_gen():
             index = 0
             keepalive_start = time.monotonic()
@@ -6776,7 +7051,10 @@ def create_app() -> FastAPI:
         inspector = RunInspector(CHECKPOINT_DIR)
         cp = inspector.load_checkpoint(checkpoint_id)
         if cp is None:
-            raise HTTPException(status_code=404, detail="Checkpoint not found")
+            session = _load_golden_path_session_if_present(checkpoint_id)
+            if session is None:
+                raise HTTPException(status_code=404, detail="Checkpoint not found")
+            return _golden_path_run_detail(session)
 
         timeline = inspector.get_step_timeline(cp)
         issues = [
@@ -6809,6 +7087,7 @@ def create_app() -> FastAPI:
         ]
 
         return {
+            "run_type": "checkpoint",
             "checkpoint": cp.model_dump(mode="json"),
             "timeline": timeline,
             "graph": {"nodes": graph_nodes, "edges": graph_edges},
@@ -7933,31 +8212,7 @@ def create_app() -> FastAPI:
 
     @app.get("/api/golden-path/runs/{run_id}/workflow-events")
     def workflow_events(run_id: str) -> StreamingResponse:
-        def event_gen():
-            event_path = _workflow_event_path(run_id)
-            index = 0
-            stream_started = time.monotonic()
-            keepalive_at = time.monotonic()
-            initial_state = _workflow_state_payload(run_id)
-            yield f"event: workflow_state\ndata: {json.dumps(initial_state)}\n\n"
-            while True:
-                if event_path.exists():
-                    lines = event_path.read_text(encoding="utf-8").splitlines()
-                    while index < len(lines):
-                        yield f"event: workflow_event\ndata: {lines[index]}\n\n"
-                        index += 1
-                if time.monotonic() - stream_started > 120:
-                    break
-                state = _workflow_state_payload(run_id)
-                if state.get("status") in {"completed", "failed"}:
-                    yield f"event: workflow_state\ndata: {json.dumps(state)}\n\n"
-                    break
-                if time.monotonic() - keepalive_at > 15:
-                    yield "event: keepalive\ndata: {}\n\n"
-                    keepalive_at = time.monotonic()
-                time.sleep(0.4)
-
-        return StreamingResponse(event_gen(), media_type="text/event-stream")
+        return _workflow_events_response(run_id)
 
     @app.post("/api/golden-path/runs/{run_id}/greenlight")
     def greenlight_golden_path_concept(run_id: str, request: GoldenPathGreenlightRequest) -> dict:
@@ -8014,6 +8269,7 @@ def create_app() -> FastAPI:
         queue_mode = _queue_mode()
         job_id = f"job-{run_id.lower()}"
         queue_error: str | None = None
+        execution_mode = "not_started"
         if queue_mode == "required":
             try:
                 queue = _rq_queue()
@@ -8024,10 +8280,16 @@ def create_app() -> FastAPI:
                     output_dir=str(output_dir),
                     spec_run_payload=spec_run.model_dump(mode="json"),
                     job_id=job_id,
+                    queue_mode=queue_mode,
+                    execution_mode="rq",
+                    runtime_origin="golden_path_session",
+                    seeded=False,
+                    queue_error=None,
                     result_ttl=86400,
                     job_timeout=1800,
                 )
                 job_id = job.id
+                execution_mode = "rq"
             except Exception as exc:
                 raise HTTPException(
                     status_code=503,
@@ -8046,12 +8308,19 @@ def create_app() -> FastAPI:
                     output_dir=str(output_dir),
                     spec_run_payload=spec_run.model_dump(mode="json"),
                     job_id=job_id,
+                    queue_mode=queue_mode,
+                    execution_mode="rq",
+                    runtime_origin="golden_path_session",
+                    seeded=False,
+                    queue_error=None,
                     result_ttl=86400,
                     job_timeout=1800,
                 )
                 job_id = job.id
+                execution_mode = "rq"
             except Exception as exc:  # explicit degraded mode
                 queue_error = str(exc)
+                execution_mode = "threadpool"
                 RUN_EXECUTOR.submit(
                     execute_locked_spec_job,
                     run_id=run_id,
@@ -8059,39 +8328,46 @@ def create_app() -> FastAPI:
                     output_dir=str(output_dir),
                     spec_run_payload=spec_run.model_dump(mode="json"),
                     job_id=f"threadpool-{run_id.lower()}",
+                    queue_mode=queue_mode,
+                    execution_mode=execution_mode,
+                    runtime_origin="golden_path_session",
+                    seeded=False,
+                    queue_error=queue_error,
                 )
-        _workflow_state_path(run_id).write_text(
-            json.dumps(
+        workflow_state = {
+            # App-owned workflow state is the user-facing semantic truth.
+            # Queue job state is infrastructure and must remain secondary.
+            "run_id": run_id,
+            "job_id": job_id,
+            "status": "running",
+            "semantic_stages": [
                 {
-                    # App-owned workflow state is the user-facing semantic truth.
-                    # Queue job state is infrastructure and must remain secondary.
-                    "run_id": run_id,
-                    "job_id": job_id,
-                    "status": "running",
-                    "execution_mode": queue_mode,
-                    "queue_error": queue_error,
-                    "semantic_stages": [
-                        {
-                            "id": "concepting",
-                            "label": "Concepting",
-                            "status": "completed",
-                            "summary": "Concepting and spec review complete.",
-                        },
-                        {"id": "planning", "label": "Planning", "status": "running", "summary": ""},
-                        {"id": "drafting", "label": "Drafting", "status": "pending", "summary": ""},
-                        {"id": "revision", "label": "Revision", "status": "pending", "summary": ""},
-                        {"id": "export", "label": "Export", "status": "pending", "summary": ""},
-                    ],
-                    "stage_completion": {"completed": 1, "total": 5},
-                    "artifact_links": [{"label": "Locked Spec", "artifact_id": spec_run.spec.metadata.id}],
-                    "warnings": [],
-                    "next_required_action": "Wait for planning and drafting stages to complete.",
-                    "updated_at": datetime.now(tz=UTC).isoformat(),
+                    "id": "concepting",
+                    "label": "Concepting",
+                    "status": "completed",
+                    "summary": "Concepting and spec review complete.",
                 },
-                indent=2,
-            ),
-            encoding="utf-8",
+                {"id": "planning", "label": "Planning", "status": "running", "summary": ""},
+                {"id": "drafting", "label": "Drafting", "status": "pending", "summary": ""},
+                {"id": "revision", "label": "Revision", "status": "pending", "summary": ""},
+                {"id": "export", "label": "Export", "status": "pending", "summary": ""},
+            ],
+            "stage_completion": {"completed": 1, "total": 5},
+            "artifact_links": [{"label": "Locked Spec", "artifact_id": spec_run.spec.metadata.id}],
+            "warnings": [],
+            "next_required_action": "Wait for planning and drafting stages to complete.",
+            "updated_at": datetime.now(tz=UTC).isoformat(),
+        }
+        workflow_state.update(
+            workflow_runtime_metadata(
+                queue_mode=queue_mode,
+                execution_mode=execution_mode,
+                runtime_origin="golden_path_session",
+                seeded=False,
+                queue_error=queue_error,
+            )
         )
+        _write_json(_workflow_state_path(run_id), workflow_state)
         return _golden_path_detail_payload(session)
 
     @app.post("/api/eval")
@@ -8183,9 +8459,8 @@ def create_app() -> FastAPI:
         if not qv:
             return {"results": []}
 
-        inspector = RunInspector(CHECKPOINT_DIR)
         results = []
-        for row in inspector.list_checkpoints():
+        for row in _list_runtime_runs():
             blob = json.dumps(row).lower()
             if qv in blob:
                 results.append({"kind": "run", "id": row["checkpoint_id"], "summary": row})
