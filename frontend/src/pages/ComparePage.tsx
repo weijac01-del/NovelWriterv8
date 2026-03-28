@@ -42,7 +42,9 @@ export function ComparePage() {
 
   const artifact = artifactQuery.data?.artifact;
   const diff = diffQuery.data?.diff ?? '';
-  const revisions = historyQuery.data?.revisions ?? artifact?.revision_history ?? [];
+  const revisions = (historyQuery.data?.revisions ?? artifact?.revision_history ?? []).map(
+    (r) => (typeof r === 'string' ? r : r.revision_id),
+  );
 
   const comparableMetadata: Array<[string, string]> = !artifact
     ? []

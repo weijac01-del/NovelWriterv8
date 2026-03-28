@@ -123,7 +123,9 @@ export function ArtifactDetailPage() {
   const artifact = artifactQuery.data.artifact;
   const isLocked = artifact.lock_status === 'locked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
-  const revisions = historyQuery.data?.revisions ?? artifact.revision_history ?? [];
+  const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
+    (r) => (typeof r === 'string' ? r : r.revision_id),
+  );
 
   const meaningfulPayload = Object.fromEntries(
     Object.entries(artifact).filter(([k]) => !['metadata', 'revision_id', 'parent_revision', 'revision_history', 'updated_by', 'updated_at', 'lock_status'].includes(k)),

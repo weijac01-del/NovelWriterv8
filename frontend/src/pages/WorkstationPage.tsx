@@ -153,9 +153,9 @@ function artifactIcon(kind: string): string {
   return '📄';
 }
 
-function statusVariant(status: string): 'info' | 'success' | 'warning' | 'danger' | 'locked' | 'unlocked' {
+function statusVariant(status: string): 'info' | 'success' | 'warning' | 'error' | 'locked' | 'unlocked' {
   if (status === 'approved' || status === 'completed' || status === 'pass') return 'success';
-  if (status === 'revision_required' || status === 'rejected' || status === 'fail') return 'danger';
+  if (status === 'revision_required' || status === 'rejected' || status === 'fail') return 'error';
   if (status === 'continuity_review' || status === 'qa_blocked') return 'warning';
   return 'info';
 }
@@ -359,9 +359,6 @@ export function WorkstationPage() {
   const specNode = graphQuery.data?.nodes.find((node) => node.artifact_id === selectedSpecId)
     ?? graphQuery.data?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
-  const isPlanningArtifact = artifactType === 'scene_plan'
-    || artifactType === 'planning_board'
-    || artifactType === 'interim_planning_board';
   const isManuscript = artifactType === 'manuscript';
   const isStructuredArtifact = editorProfileQuery.data?.canonical_mode === 'structured';
   const showRuntimeControls = !selectedPacket
@@ -857,7 +854,7 @@ export function WorkstationPage() {
           )}
           {runtimeControlDetailQuery.data.provenance?.notes && <p className="text-xs text-muted">{runtimeControlDetailQuery.data.provenance.notes}</p>}
           {runtimeControlDetailQuery.data.source_path && <p className="text-xs text-muted">Source: {runtimeControlDetailQuery.data.source_path}</p>}
-          {runtimeControlDetailQuery.data.payload_preview && (
+          {runtimeControlDetailQuery.data.payload_preview != null && (
             <pre className="code-block" style={{ maxHeight: 180, overflow: 'auto', marginTop: 10 }}>
               {JSON.stringify(runtimeControlDetailQuery.data.payload_preview, null, 2)}
             </pre>
@@ -899,7 +896,7 @@ export function WorkstationPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span>{packet.chapter_number}. {packet.title}</span>
                   <Badge label={packet.queue_state} variant={statusVariant(packet.queue_state)} />
-                  <Badge label={packet.approval_status} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'danger' : 'warning'} />
+                  <Badge label={packet.approval_status} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'warning'} />
                 </div>
                 <p className="text-xs text-muted" style={{ marginTop: 4 }}>
                   {packet.blocking_reasons[0] ?? 'No packet-level blockers remain.'}
@@ -993,7 +990,7 @@ export function WorkstationPage() {
           <p className="text-xs text-muted">Framework: {String(traceMetadata.framework_id ?? '—')}</p>
           <p className="text-xs text-muted">Genre bundle: {String(traceMetadata.genre_bundle_id ?? '—')}</p>
           <p className="text-xs text-muted">Style preset: {String(traceMetadata.style_preset_id ?? '—')}</p>
-          {traceMetadata.draft_execution && (
+          {traceMetadata.draft_execution != null && (
             <p className="text-xs text-muted">
               Draft trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? 'unknown')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? 'unknown')}
             </p>
@@ -1016,7 +1013,7 @@ export function WorkstationPage() {
           {selectedPacket.continuity_proposals.map((proposal) => (
             <div key={proposal.proposal_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
               <div className="flex items-center gap-2 flex-wrap">
-                <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'danger' : 'warning'} />
+                <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'warning'} />
                 <strong>{proposal.label}</strong>
               </div>
               <p className="text-xs text-muted">{proposal.value}</p>
@@ -1072,7 +1069,7 @@ export function WorkstationPage() {
             <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge label={task.lane} variant="info" />
-                <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'danger' : 'warning'} />
+                <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'warning'} />
                 <strong>{task.title}</strong>
               </div>
               <p className="text-xs text-muted">{task.description}</p>
