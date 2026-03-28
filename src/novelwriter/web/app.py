@@ -8675,7 +8675,7 @@ def create_app() -> FastAPI:
         mgr = CheckpointManager(checkpoint_dir=EXECUTION_CHECKPOINT_DIR)
         cp = mgr.load(run_id)
 
-        # Also try evidence
+        # Reconstruct artifact set from the checkpoint for regeneration
         artifacts: dict[str, ArtifactRef] = {}
         if cp:
             artifacts = dict(cp.artifacts)

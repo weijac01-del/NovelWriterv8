@@ -717,6 +717,9 @@ def resume_execution(
     for outcome in run.stage_outcomes:
         emoji = "✅" if outcome.status.value == "completed" else "❌"
         typer.echo(f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms)")
+
+
+@app.command("source-registry")
 def source_registry_cmd(
     batch_dir: Path = typer.Option(
         ..., exists=True, readable=True,
