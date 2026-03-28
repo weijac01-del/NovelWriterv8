@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import mimetypes
 import os
 import secrets
@@ -8782,7 +8783,9 @@ def create_app() -> FastAPI:
                 result = ev.evaluate(eval_artifacts, request.context)
                 results.append(result)
             except Exception:
-                pass  # Skip evaluators that fail on given inputs
+                logging.getLogger(__name__).warning(
+                    "Evaluator %s failed on artifact %s", ev.evaluator_id, request.artifact_id, exc_info=True,
+                )
 
         builder = ScorecardBuilder()
         scorecard = builder.build(
@@ -8820,7 +8823,9 @@ def create_app() -> FastAPI:
                 result = ev.evaluate(eval_artifacts, request.context)
                 results.append(result)
             except Exception:
-                pass
+                logging.getLogger(__name__).warning(
+                    "Evaluator %s failed on artifact %s", ev.evaluator_id, request.artifact_id, exc_info=True,
+                )
 
         builder = ScorecardBuilder()
         scorecard = builder.build(
