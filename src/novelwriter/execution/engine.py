@@ -43,6 +43,18 @@ def _make_artifact_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
 
 
+class _StageExecutionResult:
+    """Internal container for the outcome of a single stage execution."""
+
+    __slots__ = ("outcome", "artifact")
+
+    def __init__(
+        self, outcome: StageOutcome, artifact: ArtifactRef | None = None
+    ) -> None:
+        self.outcome = outcome
+        self.artifact = artifact
+
+
 class ExecutionEngine:
     """Controlled execution backbone for the NovelWriter pipeline.
 
@@ -75,7 +87,6 @@ class ExecutionEngine:
         self._checkpointer = checkpoint_manager or CheckpointManager()
         self._prompt_assembler = PromptAssembler()
         self._evidence_dir = evidence_dir
-        self._last_produced_artifact: ArtifactRef | None = None
 
     @property
     def registry(self) -> StageRegistry:
@@ -124,26 +135,24 @@ class ExecutionEngine:
         current_artifacts: dict[str, ArtifactRef] = dict(initial_artifacts)
 
         for stage_id in stage_ids:
-            self._last_produced_artifact = None
-            outcome = self._execute_stage(
+            result = self._execute_stage(
                 stage_id=stage_id,
                 artifacts=current_artifacts,
                 run_id=run.run_id,
             )
-            run.stage_outcomes.append(outcome)
+            run.stage_outcomes.append(result.outcome)
 
-            if outcome.status == RunStatus.failed:
+            if result.outcome.status == RunStatus.failed:
                 run.status = RunStatus.failed
                 run.completed_at = _now_iso()
                 self._save_checkpoint(run, current_artifacts)
                 self._persist_evidence(run)
                 return run
 
-            # Track produced artifact
-            if self._last_produced_artifact is not None:
-                art = self._last_produced_artifact
-                run.produced_artifacts[art.artifact_id] = art
-                current_artifacts[art.artifact_id] = art
+            # Track produced artifact explicitly
+            if result.artifact is not None:
+                run.produced_artifacts[result.artifact.artifact_id] = result.artifact
+                current_artifacts[result.artifact.artifact_id] = result.artifact
 
             # Save checkpoint at stage boundary
             self._save_checkpoint(run, current_artifacts)
@@ -236,16 +245,15 @@ class ExecutionEngine:
             },
         )
         run.status = RunStatus.running
-        self._last_produced_artifact = None
 
-        outcome = self._execute_stage(
+        result = self._execute_stage(
             stage_id=request.target_stage_id,
             artifacts=artifacts,
             run_id=run.run_id,
         )
-        run.stage_outcomes.append(outcome)
+        run.stage_outcomes.append(result.outcome)
 
-        if outcome.status == RunStatus.failed:
+        if result.outcome.status == RunStatus.failed:
             run.status = RunStatus.failed
             run.completed_at = _now_iso()
             self._persist_evidence(run)
@@ -255,8 +263,8 @@ class ExecutionEngine:
         run.completed_at = _now_iso()
 
         new_artifact: ArtifactRef | None = None
-        if self._last_produced_artifact is not None:
-            new_artifact = self._last_produced_artifact
+        if result.artifact is not None:
+            new_artifact = result.artifact
             new_artifact.parent_artifact_id = request.target_artifact_id
             if original:
                 new_artifact.version = original.version + 1
@@ -275,8 +283,8 @@ class ExecutionEngine:
         stage_id: str,
         artifacts: dict[str, ArtifactRef],
         run_id: str,
-    ) -> StageOutcome:
-        """Execute a single stage and return a StageOutcome."""
+    ) -> _StageExecutionResult:
+        """Execute a single stage and return the outcome with any produced artifact."""
         contract = self._registry.get(stage_id)
         started = _now_iso()
         start_time = time.monotonic()
@@ -296,7 +304,7 @@ class ExecutionEngine:
         )
 
         # Call provider
-        result = self._provider.execute(
+        provider_result = self._provider.execute(
             system_message=prompt.system_message,
             user_message=prompt.user_message,
             stage_name=stage_id,
@@ -305,30 +313,30 @@ class ExecutionEngine:
 
         elapsed = int((time.monotonic() - start_time) * 1000)
 
-        if not result.success:
-            return StageOutcome(
+        if not provider_result.success:
+            outcome = StageOutcome(
                 stage_id=stage_id,
                 status=RunStatus.failed,
                 started_at=started,
                 completed_at=_now_iso(),
                 duration_ms=elapsed,
                 input_artifact_ids=list(artifacts.keys()),
-                provider_id=result.provider_id,
-                model_name=result.model_name,
-                inference_record_id=result.inference_record_id,
-                error_message=result.error_message,
+                provider_id=provider_result.provider_id,
+                model_name=provider_result.model_name,
+                inference_record_id=provider_result.inference_record_id,
+                error_message=provider_result.error_message,
             )
+            return _StageExecutionResult(outcome)
 
         # Create output artifact
         output_artifact = self._create_output_artifact(
             contract=contract,
-            text=result.text,
+            text=provider_result.text,
             run_id=run_id,
             stage_id=stage_id,
         )
-        self._last_produced_artifact = output_artifact
 
-        return StageOutcome(
+        outcome = StageOutcome(
             stage_id=stage_id,
             status=RunStatus.completed,
             started_at=started,
@@ -336,10 +344,11 @@ class ExecutionEngine:
             duration_ms=elapsed,
             input_artifact_ids=list(artifacts.keys()),
             output_artifact_ids=[output_artifact.artifact_id],
-            provider_id=result.provider_id,
-            model_name=result.model_name,
-            inference_record_id=result.inference_record_id,
+            provider_id=provider_result.provider_id,
+            model_name=provider_result.model_name,
+            inference_record_id=provider_result.inference_record_id,
         )
+        return _StageExecutionResult(outcome, output_artifact)
 
     # ------------------------------------------------------------------
     # Artifact helpers

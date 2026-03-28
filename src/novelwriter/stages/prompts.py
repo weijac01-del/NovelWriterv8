@@ -81,7 +81,7 @@ class PromptAssembler:
         for artifact_id, content in artifacts.items():
             source_ids.append(artifact_id)
             for key, value in content.items():
-                var_key = f"{key}"
+                var_key = key
                 variables[var_key] = str(value) if not isinstance(value, str) else value
 
         # Merge extra variables
