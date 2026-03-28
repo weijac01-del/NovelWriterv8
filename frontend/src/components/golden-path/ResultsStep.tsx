@@ -73,7 +73,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   // Also detect manuscript presence from export files (file-backed evidence)
   const hasManuscriptExport = exports.some((f) => {
     const lower = f.name.toLowerCase();
-    return lower.includes('manuscript') || lower.endsWith('.md') || lower.endsWith('.epub') || lower.endsWith('.docx');
+    return lower.includes('manuscript') || lower.includes('novel') || lower.includes('draft');
   });
 
   // Derive spec and QA status from run data

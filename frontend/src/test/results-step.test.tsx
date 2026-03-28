@@ -74,4 +74,89 @@ describe('results step', () => {
     );
     expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
   });
+
+  it('recognizes MANU-* artifacts as draft output', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-002"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['MANU-000001', 'SPEC-000001'],
+        }}
+      />,
+    );
+
+    // MANU-000001 should appear as a draft artifact link, not in "No draft artifacts found"
+    expect(await screen.findByText('MANU-000001')).toBeInTheDocument();
+    expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
+  });
+
+  it('shows manuscript presence from export files when no artifact IDs match', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'manuscript.md', path: '06_EXPORTS/RUN-003/manuscript.md', size: 20000, format: 'md' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-003"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    // Should show export-backed manuscript notice, not "No draft artifacts found"
+    expect(await screen.findByText(/Manuscript available in exports/)).toBeInTheDocument();
+    expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
+  });
+
+  it('shows QA Failed when qa_passed is false', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-004"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: false },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/QA Failed/)).toBeInTheDocument();
+    expect(screen.queryByText(/QA Passed/)).not.toBeInTheDocument();
+  });
+
+  it('shows QA Passed when qa_passed is true', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-005"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/QA Passed/)).toBeInTheDocument();
+    expect(screen.queryByText(/QA Failed/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/QA Pending/)).not.toBeInTheDocument();
+  });
 });

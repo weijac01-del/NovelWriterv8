@@ -56,8 +56,8 @@ export function ArtifactBrowserPage() {
       if (!artifact) return;
       // Use the list-level artifact_id as the canonical key to avoid mismatch
       // between metadata.id (internal) and artifact_id (surface-level)
-      const listId = artifacts[index]?.artifact_id;
-      const key = listId ?? artifact.metadata?.id;
+      const canonicalArtifactId = artifacts[index]?.artifact_id;
+      const key = canonicalArtifactId ?? artifact.metadata?.id;
       if (!key) return;
       map.set(key, {
         lockStatus: artifact.lock_status ?? 'unknown',

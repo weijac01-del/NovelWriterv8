@@ -30,6 +30,7 @@ function formatDuration(value: unknown): string {
 function formatStatusLabel(value: unknown): string {
   if (value == null) return '';
   const s = String(value);
+  // Backend sends numeric 0 or boolean false for non-started steps; treat as empty
   if (!s || s === '0' || s === 'false') return '';
   return s;
 }
