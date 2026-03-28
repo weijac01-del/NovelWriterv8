@@ -8,6 +8,7 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
+import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 
 const SORT_OPTIONS = [
   { label: 'Artifact ID (A-Z)', value: 'id-asc' },
@@ -134,7 +135,7 @@ export function ArtifactBrowserPage() {
     {
       key: 'type',
       label: 'Type',
-      render: (row: ArtifactSummary) => <span className="badge badge-neutral">{row.type}</span>,
+      render: (row: ArtifactSummary) => <span className="badge badge-neutral">{formatArtifactType(row.type)}</span>,
     },
     {
       key: 'project_id',
@@ -160,7 +161,7 @@ export function ArtifactBrowserPage() {
       render: (row: ArtifactSummary) => {
         const lockStatus = detailMap.get(row.artifact_id)?.lockStatus;
         if (!lockStatus) return <span className="badge badge-neutral">…</span>;
-        return <span className={`badge ${lockStatus === 'locked' ? 'badge-warning' : 'badge-success'}`}>{lockStatus}</span>;
+        return <span className={`badge ${lockStatus === 'locked' ? 'badge-warning' : 'badge-success'}`}>{formatLockStatus(lockStatus)}</span>;
       },
     },
     {

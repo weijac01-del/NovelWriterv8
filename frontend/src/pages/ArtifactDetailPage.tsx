@@ -24,6 +24,7 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError, EvaluationScorecard, RepairPlan } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
+import { formatArtifactType } from '../utils/displayLabels';
 
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
@@ -181,7 +182,7 @@ export function ArtifactDetailPage() {
     <div className="flex flex-col gap-6">
       <Card title="Artifact Overview">
         <MetadataRow label="Artifact ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
-        <MetadataRow label="Type" value={<Badge label={artifact.metadata.type} variant="neutral" />} />
+        <MetadataRow label="Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
         <MetadataRow label="Lock" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
         <MetadataRow label="Revision" value={artifact.revision_id ?? '—'} />
         <MetadataRow label="Parent Revision" value={artifact.parent_revision ?? '—'} />
@@ -267,7 +268,7 @@ export function ArtifactDetailPage() {
               <div className="flex flex-col gap-1">
                 <strong>Recommendations</strong>
                 <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
-                  {scorecard.recommendations.map((r, i) => <li key={i} style={{ fontSize: '0.875rem' }}>{r}</li>)}
+                  {scorecard.recommendations.map((r) => <li key={r} style={{ fontSize: '0.875rem' }}>{r}</li>)}
                 </ul>
               </div>
             )}
@@ -396,7 +397,7 @@ export function ArtifactDetailPage() {
         <div>
           <h1 className="page-title">{artifactId}</h1>
           <div className="flex items-center gap-3 mt-2">
-            <Badge label={artifact.metadata.type} variant="neutral" />
+            <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
             <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />
             {artifact.revision_id && <span className="text-sm text-muted text-mono">rev: {artifact.revision_id}</span>}
           </div>

@@ -23,10 +23,10 @@ export function ValidationCallout({ errors, isValid }: ValidationCalloutProps) {
         <span>✕</span>
         <span>{errors.length} validation error{errors.length !== 1 ? 's' : ''} found</span>
       </div>
-      {errors.map((err, i) => (
-        <div key={i} className="validation-error-item">
+      {errors.map((err) => (
+        <div key={`${err.field}-${err.type}`} className="validation-error-item">
           <span className="validation-error-field">{err.field}</span>
-          <span>{err.message} ({err.type})</span>
+          <span>{err.message}</span>
         </div>
       ))}
     </div>

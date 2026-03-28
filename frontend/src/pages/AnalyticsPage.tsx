@@ -3,6 +3,7 @@ import { getPipelineAnalytics, getQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 
 function formatDuration(ms: number): string {
   if (ms < 1000) return `${Math.round(ms)}ms`;
@@ -112,7 +113,7 @@ export function AnalyticsPage() {
           <div className="stat-card">
             <div className="stat-card-label">Top Failure Stage</div>
             <div className="stat-card-value analytics-failure-stage">
-              {data.most_common_failure_stage}
+              {formatStageLabel(data.most_common_failure_stage)}
             </div>
             <Badge label="Attention" variant="warning" />
           </div>
@@ -137,7 +138,7 @@ export function AnalyticsPage() {
               <tbody>
                 {data.stage_aggregates.map((stage) => (
                   <tr key={stage.stage}>
-                    <td className="analytics-stage-name">{stage.stage.replace(/_/g, ' ')}</td>
+                    <td className="analytics-stage-name">{formatStageLabel(stage.stage)}</td>
                     <td>{stage.total_runs}</td>
                     <td>{formatPercent(stage.pass_rate)}</td>
                     <td>{formatDuration(stage.avg_duration_ms)}</td>
@@ -163,12 +164,12 @@ export function AnalyticsPage() {
           subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Revision rate: ${formatPercent(trends.revision_rate)}`}
         >
           <div className="analytics-trends">
-            {trends.trends.map((trend, idx) => (
-              <div key={`${trend.run_id}-${idx}`} className="analytics-trend-item">
+            {trends.trends.map((trend) => (
+              <div key={trend.run_id} className="analytics-trend-item">
                 <div className="analytics-trend-header">
                   <span className="analytics-trend-run">{trend.run_id}</span>
                   <Badge
-                    label={trend.overall_status.toUpperCase()}
+                    label={formatQAStatus(trend.overall_status)}
                     variant={trend.overall_status === 'pass' ? 'success' : 'error'}
                   />
                 </div>

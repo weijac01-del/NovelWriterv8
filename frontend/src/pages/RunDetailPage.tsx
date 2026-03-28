@@ -84,19 +84,23 @@ export function RunDetailPage() {
         <div className="mb-6">
           <Card title="Timeline" subtitle="Step-by-step execution">
             <div className="revision-timeline">
-              {data.timeline.map((step, i) => (
-                <div key={i} className="revision-item">
+              {data.timeline.map((step, i) => {
+                const stepName = (step['step'] as string) ?? (step['name'] as string);
+                const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
+                return (
+                <div key={stepKey} className="revision-item">
                   <span className="revision-dot" />
                   <div>
                     <div className="font-semibold text-sm">
-                      {(step['step'] as string) ?? (step['name'] as string) ?? `Step ${i + 1}`}
+                      {stepName ?? `Step ${i + 1}`}
                     </div>
                     <div className="text-xs text-muted">
                       {(step['status'] as string) ?? ''} — {(step['duration'] as string) ?? ''}
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </Card>
         </div>

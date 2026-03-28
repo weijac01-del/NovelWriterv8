@@ -50,8 +50,8 @@ export function SpecReviewStep({
         <div className="gp-spec-review-issues">
           <h3>⚠️ Validation Issues</h3>
           <ul>
-            {specSummary.issues.map((issue, i) => (
-              <li key={i}>{issue}</li>
+            {specSummary.issues.map((issue) => (
+              <li key={issue}>{issue}</li>
             ))}
           </ul>
         </div>
@@ -121,8 +121,8 @@ export function SpecReviewStep({
           <h3 className="gp-spec-review-card-title">👥 Characters</h3>
           {specSummary.characters.length > 0 ? (
             <div className="gp-spec-review-characters">
-              {specSummary.characters.map((char, i) => (
-                <div key={i} className="gp-spec-review-character">
+              {specSummary.characters.map((char) => (
+                <div key={char.name} className="gp-spec-review-character">
                   <strong>{char.name}</strong>
                   <span className="gp-spec-review-character-role">{char.role}</span>
                   {char.arc && <span className="gp-spec-review-character-arc">{char.arc}</span>}
