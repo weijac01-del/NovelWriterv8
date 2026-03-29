@@ -452,7 +452,7 @@ export function WorkstationPage() {
 
   const specChangeRequestMutation = useMutation({
     mutationFn: ({ rationale, requestedChanges }: { rationale: string; requestedChanges: Array<{ field_path: string; current_value: string | null; requested_value: string; rationale: string }> }) =>
-      createSpecChangeRequest(artifactId, { rationale, requestedChanges }),
+      createSpecChangeRequest({ rationale, requestedChanges }),
     onSuccess: (result) => addToast(`Blueprint change request ${result.request_id} created`, 'success'),
     onError: (error) => addToast(`Blueprint change request failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
@@ -690,7 +690,7 @@ export function WorkstationPage() {
   const columnDefs: ColDef<PlanningRow>[] = [
     { field: 'chapter_number', headerName: '#', width: 80, rowDrag: true },
     { field: 'title', headerName: 'Title', editable: true },
-    { field: 'structure_role', headerName: 'Structure Role', editable: true, filter: true },
+    { field: 'structure_role', headerName: 'Story Function', editable: true, filter: true },
     { field: 'pov', headerName: 'POV', editable: true, filter: true },
     { field: 'target_words', headerName: 'Target Words', editable: true, filter: true },
     { field: 'status', headerName: 'Status', editable: true, filter: true },
@@ -851,7 +851,7 @@ export function WorkstationPage() {
           </div>
           {releaseState && (
             <Badge
-              label={releaseState.ready ? 'Release ready' : `${releaseState.approved_count}/${releaseState.total_count} approved`}
+              label={releaseState.ready ? 'Export ready' : `${releaseState.approved_count}/${releaseState.total_count} approved`}
               variant={releaseState.ready ? 'success' : 'warning'}
             />
           )}
@@ -875,7 +875,7 @@ export function WorkstationPage() {
                   <Badge label={packet.approval_status} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'warning'} />
                 </div>
                 <p className="text-xs text-muted" style={{ marginTop: 4 }}>
-                  {packet.blocking_reasons[0] ?? 'No packet-level blockers remain.'}
+                  {packet.blocking_reasons[0] ?? 'No chapter blockers remain.'}
                 </p>
               </div>
             </button>
@@ -961,17 +961,17 @@ export function WorkstationPage() {
           <p className="text-xs text-muted">Style preset: {String(traceMetadata.style_preset_id ?? '—')}</p>
           {traceMetadata.draft_execution != null && (
             <p className="text-xs text-muted">
-              Drafting trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? 'unknown')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? 'unknown')}
+              Drafting trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? '—')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? '—')}
             </p>
           )}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Runtime controls</p>
-          {renderReferenceLines(runtimeControlRefs, 'No runtime-control audit is attached to this chapter yet.')}
+          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Story controls</p>
+          {renderReferenceLines(runtimeControlRefs, 'No story-controls record is attached to this chapter yet.')}
           <p className="text-xs text-muted" style={{ marginTop: 10 }}>Linked planning documents</p>
           {tracePredraftRefs
             ? Object.entries(tracePredraftRefs).map(([key, value]) => (
               <p key={key} className="text-xs text-muted">{key}: {value}</p>
             ))
-            : <p className="text-xs text-muted">No pre-draft artifact trace has been recorded yet.</p>}
+            : <p className="text-xs text-muted">No planning-document trace has been recorded yet.</p>}
         </div>
         <div className="card" style={{ padding: 12 }}>
           <div className="flex items-center justify-between mb-2">
@@ -1076,7 +1076,7 @@ export function WorkstationPage() {
 
   const renderArtifactWorkspace = () => {
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
-    if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading artifact payload…" />;
+    if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
     if (!artifactPayload) return <EmptyState message="No open document selected." />;
     if (workspaceTab === 'planning') {
       return (
@@ -1099,7 +1099,7 @@ export function WorkstationPage() {
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
               <span>Story structure framework: {planningQuery.data?.framework_id ?? 'save-the-cat'}</span>
-              <span>Blueprint version: {planningQuery.data?.governed_by_spec_revision_id ?? 'unknown'}</span>
+              <span>Blueprint version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
             </div>
             {planningValidationState?.required_artifact_ids?.length ? (
               <p className="text-xs text-muted" style={{ marginTop: 10 }}>
@@ -1236,7 +1236,7 @@ export function WorkstationPage() {
       return (
         <>
           <select className="select" value={diffRevision} onChange={(e) => setDiffRevision(e.target.value)}>
-            <option value="">Select revision…</option>
+            <option value="">Select a version…</option>
             {revisionIds.filter((revision) => revision !== artifactQuery.data?.revision?.revision_id).map((revision) => (
               <option key={revision} value={revision}>{revision}</option>
             ))}
@@ -1265,8 +1265,8 @@ export function WorkstationPage() {
             <div className="card" style={{ padding: 12 }}>
               <p><strong>Export readiness</strong></p>
               <p className="text-xs text-muted">Approved chapters: {releaseState.approved_count}/{releaseState.total_count}</p>
-              <p className="text-xs text-muted">Blueprint version: {releaseState.governing_spec_revision_id ?? 'unknown'}</p>
-              <p className="text-xs text-muted">Provenance: {releaseState.provenance_complete ? 'complete' : 'blocked'}</p>
+              <p className="text-xs text-muted">Blueprint version: {releaseState.governing_spec_revision_id ?? '—'}</p>
+              <p className="text-xs text-muted">Source record: {releaseState.provenance_complete ? 'complete' : 'blocked'}</p>
               {releaseState.provenance_blockers?.map((blocker) => (
                 <p key={blocker} className="text-xs text-muted">{blocker}</p>
               ))}
@@ -1322,7 +1322,7 @@ export function WorkstationPage() {
         <p className="text-xs text-muted">{currentCheckpoint?.default_behavior}</p>
         {currentCheckpoint?.required_artifact_ids?.length ? (
           <p className="text-xs text-muted">
-            Required artifacts: {currentCheckpoint.required_artifact_ids.join(', ')}
+            Required documents: {currentCheckpoint.required_artifact_ids.join(', ')}
           </p>
         ) : null}
         {currentCheckpoint?.validation_state && (
@@ -1332,7 +1332,7 @@ export function WorkstationPage() {
               {currentCheckpoint.validation_state.ready ? 'Ready for approval.' : 'Blocked pending blueprint repair.'}
             </p>
             <p className="text-xs text-muted">
-              Validated artifacts: {currentCheckpoint.validation_state.validated_count}/{currentCheckpoint.validation_state.required_count}
+              Checked documents: {currentCheckpoint.validation_state.validated_count}/{currentCheckpoint.validation_state.required_count}
             </p>
             {Object.values(currentCheckpoint.validation_state.artifact_states).map((artifactState) => (
               <p key={artifactState.artifact_id} className="text-xs text-muted">
@@ -1340,7 +1340,7 @@ export function WorkstationPage() {
               </p>
             ))}
             {currentCheckpoint.validation_state.missing_control_paths?.map((path) => (
-              <p key={path} className="text-xs text-muted">Missing control: {path}</p>
+              <p key={path} className="text-xs text-muted">Missing story control: {path}</p>
             ))}
           </div>
         )}
@@ -1411,8 +1411,8 @@ export function WorkstationPage() {
             </div>
             <div className="flex items-center gap-2">
               <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
-              <button className="btn btn-ghost" onClick={() => navigate(`/artifacts/${encodeURIComponent(artifactId)}`)}>Detail</button>
-              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost" onClick={() => navigate(selectedNode.editor_route!)}>Full editor</button>}
+              <button className="btn btn-ghost" onClick={() => navigate(`/artifacts/${encodeURIComponent(artifactId)}`)}>Document Details</button>
+              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost" onClick={() => navigate(selectedNode.editor_route!)}>Open Full Editor</button>}
             </div>
           </div>
           <div className="flex gap-2 flex-wrap" style={{ marginTop: 12 }}>

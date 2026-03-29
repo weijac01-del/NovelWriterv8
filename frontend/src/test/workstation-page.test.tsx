@@ -1470,7 +1470,6 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: '4-Act' }));
     expect(createSpecChangeRequest).toHaveBeenCalledWith(
-      expect.any(String),
       expect.objectContaining({
         rationale: expect.stringContaining('Story Framework'),
         requestedChanges: [
@@ -1492,7 +1491,7 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
     expect(screen.getByText(/Required planning documents:/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Missing story control: runtime_controls\.selected_packs\.editorial_rule_pack_id/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Missing story control: runtime_controls\.selected_packs\.editorial_rule_pack_id/i).length).toBeGreaterThan(0);
 
     await userEvent.click(screen.getByRole('button', { name: 'Export Package' }));
     expect(screen.getByRole('button', { name: 'Export governed release bundle' })).toBeDisabled();
