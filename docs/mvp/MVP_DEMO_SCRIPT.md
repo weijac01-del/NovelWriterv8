@@ -6,7 +6,7 @@
 - Target: 12–20 minutes.
 
 ## Demo Storyline (One Sentence)
-"We start from a minimal novel brief, run the full structured pipeline, and finish with a revised export package with full trace artifacts."
+"We start from a minimal novel brief, run the full structured workflow, and finish with a revised export package with full trace documents."
 
 ---
 
@@ -23,10 +23,10 @@ Use this baseline input:
 
 ## 2) Presenter Steps + Expected System Response
 
-## Step A — Start Run
-**Presenter action:** create new run and enter required fields.
+## Step A — Start Project
+**Presenter action:** create new project and enter required fields.
 
-**Expected system shows:** run created, inputs captured, Stage A complete.
+**Expected system shows:** project created, inputs captured, Stage A complete.
 
 **Narration line:** "NovelWriter starts by structuring inputs instead of jumping directly to prose."
 
@@ -51,26 +51,26 @@ Use this baseline input:
 
 **Narration line:** "Greenlight is evidence-based, not gut-only."
 
-## Step E — Build Spec
-**Presenter action:** generate/open draft spec.
+## Step E — Build Blueprint
+**Presenter action:** generate/open draft blueprint.
 
-**Expected system shows:** full Novel Spec sections (story, cast, style, continuity, plan constraints).
+**Expected system shows:** full Novel Blueprint sections (story, cast, style, continuity, plan constraints).
 
-**Narration line:** "This spec is the control surface for generation."
+**Narration line:** "This blueprint is the control surface for generation."
 
-## Step F — Validate + Lock Spec
-**Presenter action:** run validation then lock.
+## Step F — Readiness Check + Lock Blueprint
+**Presenter action:** run readiness check then lock.
 
-**Expected system shows:** validation result and explicit locked status.
+**Expected system shows:** readiness check result and explicit locked status.
 
 **Narration line:** "Drafting is blocked until lock succeeds."
 
 ## Step G — Generate Plan
 **Presenter action:** run planning.
 
-**Expected system shows:** beat/chapter/scene plan artifacts.
+**Expected system shows:** beat/chapter/scene plan documents.
 
-**Narration line:** "Planning operationalizes the locked spec."
+**Narration line:** "Planning operationalizes the locked blueprint."
 
 ## Step H — Draft
 **Presenter action:** run drafting for initial chapter set.
@@ -79,26 +79,26 @@ Use this baseline input:
 
 **Narration line:** "Draft output is generated under locked constraints."
 
-## Step I — Continuity + QA + Revision
-**Presenter action:** show continuity updates, run QA, trigger revision.
+## Step I — Continuity + Editorial Review + Revision
+**Presenter action:** show continuity updates, run Editorial Review, trigger revision.
 
-**Expected system shows:** ledger updates, QA report, revised manuscript with change log.
+**Expected system shows:** ledger updates, Editorial Review report, revised manuscript with change log.
 
 **Narration line:** "Quality comes from continuity and repair passes, not first-pass luck."
 
 ## Step J — Export
 **Presenter action:** run export and inspect manifest.
 
-**Expected system shows:** final package with manuscript + audit artifacts.
+**Expected system shows:** final package with manuscript + audit documents.
 
 **Narration line:** "The output is publish-oriented and auditable."
 
 ---
 
-## 3) Artifacts to Highlight During Demo
+## 3) Documents to Highlight During Demo
 1. Concept evaluation report (proof of decision discipline).
-2. Locked spec record (proof of gating discipline).
-3. QA report + revision log pair (proof of quality loop).
+2. Locked blueprint record (proof of gating discipline).
+3. Editorial Review report + version log pair (proof of quality loop).
 4. Export manifest (proof of traceable deliverable completeness).
 
 ---
@@ -116,6 +116,6 @@ Use this baseline input:
 Demo passes only if audience can clearly answer:
 1. What inputs were required.
 2. Why the chosen concept was selected.
-3. That drafting started only after spec lock.
-4. What QA/revision changed.
+3. That drafting started only after blueprint lock.
+4. What Editorial Review/revision changed.
 5. What final export includes.
