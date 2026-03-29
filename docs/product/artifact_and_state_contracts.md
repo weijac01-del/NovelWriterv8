@@ -1,12 +1,20 @@
-# Artifact and State Contracts
+# Document and State Contracts
+
+> **Terminology note:** This document describes internal model structure.
+> Internal class names (`ArtifactStatus`, `BaseMetadata`, `NovelSpec`) and
+> registry keys (`novel_spec`, `repair_plan`) are preserved as-is.
+> In writer-facing contexts, these map to canonical terms per the
+> terminology policy (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`):
+> Document (not Artifact), Blueprint (not Spec), Version (not Revision for history),
+> Version Tree (not Lineage), Editorial Review (not QA), Readiness Check (not Validation).
 
 > Grounded in code at `src/novelwriter/models.py` (SCHEMA_MODEL_REGISTRY, BaseMetadata, ArtifactStatus) and `src/novelwriter/artifacts.py` (ARTIFACT_MODEL_REGISTRY, 30 extended types). Describes the actual implementation.
 
 ---
 
-## 1. Artifact Type Registries
+## 1. Document Type Registries
 
-Two registries define all artifact types. Together they cover 39 types.
+Two registries define all document types. Together they cover 39 types.
 
 ### Core Registry (`models.py:664` — `SCHEMA_MODEL_REGISTRY`)
 
@@ -16,10 +24,10 @@ Two registries define all artifact types. Together they cover 39 types.
 | `concept_packet` | `ConceptPacket` | Generated novel concept |
 | `research_packet` | `ResearchPacket` | Research sources and findings |
 | `feedback_packet` | `FeedbackPacket` | Beta reader or editorial feedback |
-| `novel_spec` | `NovelSpec` | Full novel specification (lockable) |
+| `novel_spec` | `NovelSpec` | Full Novel Blueprint (lockable) |
 | `continuity_ledger` | `ContinuityLedger` | Entity/timeline/setup-payoff tracker |
 | `style_palette` | `StylePalette` | Parameterized style controls |
-| `qa_results` | `QaResults` | QA check results |
+| `qa_results` | `QaResults` | Editorial Review results |
 | `revision_log` | `RevisionLog` | Multi-pass revision record |
 
 ### Extended Registry (`artifacts.py:662` — `ARTIFACT_MODEL_REGISTRY`)
@@ -45,7 +53,7 @@ Two registries define all artifact types. Together they cover 39 types.
 | `benchmark_run` | `BenchmarkRun` | D – Evaluation | Benchmark evaluation results |
 | `checkpoint_state` | `CheckpointState` | E – Checkpoint | Pipeline execution state |
 | `run_trace` | `RunTrace` | E – Checkpoint | Full pipeline run record |
-| `repair_plan` | `RepairPlan` | F – Repair | Structured repair plan |
+| `repair_plan` | `RepairPlan` | F – Repair | Structured revision plan |
 | `repair_execution_report` | `RepairExecutionReport` | F – Repair | Repair execution outcome |
 | `issue_report` | `IssueReport` | F – Repair | Issue summary for a target |
 | `candidate_patch` | `CandidatePatch` | F – Repair | Proposed text replacement |
@@ -94,19 +102,19 @@ draft → active → locked → superseded → archived
 
 ## 3. Lock Semantics
 
-### NovelSpec Lock (`models.py:394`)
+### NovelSpec Lock — Blueprint Governing Baseline (`models.py:394`)
 
-`NovelSpec` has an explicit `lock_status` field: `Literal["locked", "unlocked"]`. This is the critical gate in the pipeline:
+`NovelSpec` has an explicit `lock_status` field: `Literal["locked", "unlocked"]`. This is the critical gate in the Workflow:
 
-- **Spec must be locked before drafting begins** — this is a product invariant
-- Lock is set during spec validation/lock workflow
-- When locked, direct edits are blocked in the editor; only "save as revision" is available
+- **Blueprint must be locked before drafting begins** — this is a product invariant
+- Lock is set during the readiness check / lock workflow
+- When locked, direct edits are blocked in the editor; only "Save as New Version" is available
 
-### Artifact-Level Lock (`BaseMetadata.status`)
+### Document-Level Lock (`BaseMetadata.status`)
 
-Any artifact can be locked by setting `status = ArtifactStatus.locked`. The frontend enforces:
-- Locked artifacts show a lock badge
-- Editor disables direct save; offers "Save as Revision" instead
+Any document can be locked by setting `status = ArtifactStatus.locked`. The frontend enforces:
+- Locked documents show a lock badge
+- Editor disables direct save; offers "Save as New Version" instead
 - Unlock requires explicit user action with confirmation
 
 ### ContinuityLedgerV2 Lock (`continuity_ledger.py`)
@@ -120,19 +128,19 @@ A candidate cannot be committed without passing validation. A candidate cannot b
 
 ---
 
-## 4. BaseMetadata — Universal Artifact Envelope
+## 4. BaseMetadata — Universal Document Envelope
 
-Every artifact carries `BaseMetadata` (`models.py:48`):
+Every document carries `BaseMetadata` (`models.py:48`):
 
 | Field | Type | Description |
 |---|---|---|
 | `id` | `StableId` | Pattern: `^[A-Z0-9]+(?:-[A-Z0-9]+)*$` (e.g. `SPEC-000001`) |
-| `type` | `str` | Artifact type key (matches registry key) |
+| `type` | `str` | Document type key (matches registry key) |
 | `status` | `ArtifactStatus` | Lifecycle state |
 | `version` | `VersionString` | Pattern: `^v\d+\.\d+$` (e.g. `v1.0`) |
 | `created` | `date` | Creation date |
 | `updated` | `date` | Last modification date |
-| `depends_on` | `list[StableId]` | Upstream artifact IDs |
+| `depends_on` | `list[StableId]` | Upstream document IDs |
 | `tags` | `list[str]` | Searchable tags |
 | `provenance` | `Provenance` | Source and rights metadata |
 | `summary` | `str` | Human-readable description |
@@ -171,24 +179,24 @@ Context artifacts reference their sources:
 - `RepairPlan.eval_report_id` — links repair to evaluation
 - `RegressionCheckReport.repair_plan_id` — links regression check to repair
 
-### Lineage Visibility
+### Version Tree Visibility
 
-The frontend exposes lineage in `ArtifactDetailPage.tsx`:
-- **Parents** — artifacts in `depends_on`
-- **Children** — artifacts whose `depends_on` includes this artifact
+The frontend exposes the version tree in `ArtifactDetailPage.tsx`:
+- **Parents** — documents in `depends_on`
+- **Children** — documents whose `depends_on` includes this document
 - **Chain** — full dependency chain navigation
 
 ---
 
 ## 6. Versioning Rules
 
-### Artifact Versioning
+### Document Versioning
 
 - Version strings follow `^v\d+\.\d+$` pattern (e.g. `v1.0`, `v2.3`)
 - Initial creation: `v1.0`
-- Each revision creates a new artifact instance with incremented version
+- Each new version creates a new document instance with incremented version
 - The `superseded` status marks the previous version
-- Frontend tracks `parent_revision` when saving as revision
+- Frontend tracks `parent_revision` when saving as new version
 
 ### ContinuityLedger Versioning (`continuity_ledger.py`)
 
@@ -202,7 +210,7 @@ The ledger uses integer versioning internally:
 
 ### Provenance Tracking
 
-Every artifact records its origin and rights:
+Every document records its origin and rights:
 
 | ProvenanceSource | Meaning |
 |---|---|
@@ -223,41 +231,41 @@ Every artifact records its origin and rights:
 
 ---
 
-## 7. Key Artifact ID Prefixes (by Convention)
+## 7. Key Document ID Prefixes (by Convention)
 
-| Prefix | Artifact Type |
+| Prefix | Document Type |
 |---|---|
 | `PKT-` | Seed packet, research packet |
 | `CPT-` | Concept packet |
-| `SPEC-` | Novel spec |
+| `SPEC-` | Novel Blueprint |
 | `STYLE-` | Style palette |
 | `CHAR-` | Character profile |
 | `LEDGER-` | Continuity ledger |
-| `QA-` | QA results |
+| `QA-` | Editorial Review results |
 | `REV-` | Revision log |
 | `DRAFT-` | Draft bundle |
 | `CH-` | Chapter |
 | `EVT-` | Timeline event |
 | `ERPT-` | Eval report |
 | `BENCH-` | Benchmark run |
-| `RPLAN-` | Repair plan |
+| `RPLAN-` | Revision plan |
 | `CAND-` | Ledger update candidate |
 | `EXP-` | Export manifest |
-| `RUN-` | Pipeline run |
+| `RUN-` | Workflow run |
 
 ---
 
 ## 8. Export Contracts
 
-The `ExportEngine` (`export_engine.py:1062`) exports artifacts in 4 formats:
+The `ExportEngine` (`export_engine.py:1062`) exports documents in 4 formats:
 
 | Format | Exporter Class | Output |
 |---|---|---|
-| `json` | `JsonExporter` | One JSON file per artifact |
-| `markdown` | `MarkdownExporter` | One MD file per artifact, with type-specific rendering |
-| `html` | `HtmlReportExporter` | Single HTML report with all artifacts |
+| `json` | `JsonExporter` | One JSON file per document |
+| `markdown` | `MarkdownExporter` | One MD file per document, with type-specific rendering |
+| `html` | `HtmlReportExporter` | Single HTML report with all documents |
 | `epub` | `EpubExporter` | EPUB 3.0 package |
 
-Each export produces an `ExportManifest` with: `export_id`, `project_id`, `format`, `artifacts_exported`, `exported_at`, `output_dir`, `files_created`.
+Each export produces an `ExportManifest` with: `export_id`, `project_id`, `format`, `documents_exported`, `exported_at`, `output_dir`, `files_created`.
 
 `export_all_formats()` generates all 4 formats in a single call.
