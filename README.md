@@ -1,12 +1,16 @@
 # NovelWriter
 
-**NovelWriter is a product-theory-first, variable-first, artifact-first novel production system, not a single AI writing tool.**
+**NovelWriter is a governed, document-first writing system — not a single AI writing tool.**
 
-It is built around a canonical lifecycle:
+It provides three ways to work:
 
-**research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export**
+- **Workflow** — guided progression through a governed sequence of writing stages
+- **Writing Studio** — full document-graph control over the entire project
+- **Quick Draft** — a constrained auxiliary mode with stronger lock-first behavior
 
-The writer is downstream of this lifecycle. It matters, but it is not the product by itself.
+The writer is downstream of research, concept evaluation, and governing design decisions. The writer matters, but it is not the product by itself.
+
+> **Migration note:** The accepted product direction is the Workflow / Writing Studio / Quick Draft model described above. The current repo still operates primarily through the MVP guided workflow. Use migration-safe wording: describe the accepted direction alongside current reality.
 
 ---
 
@@ -21,28 +25,28 @@ If you need the **single official way NovelWriter works today**, start with thes
 5. [`EXAMPLE_MVP_RUN.md`](docs/mvp/EXAMPLE_MVP_RUN.md)
 6. [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
 
-These files are the canonical interpretation layer for **demo, review, QA, and MVP pass/fail**.
+These files are the canonical interpretation layer for **demo, review, Editorial Review, and MVP pass/fail**.
 
 ---
 
 ## What NovelWriter Is
 
-NovelWriter is a **controlled fiction-production pipeline** that turns research and structured editorial decisions into novel-length outputs.
+NovelWriter is a **governed, document-first writing system** that turns research and structured editorial decisions into novel-length outputs.
 
 Strong novels are treated as the result of:
 - commercially aware and craft-aware upstream thinking,
-- explicit artifact generation,
-- locked control surfaces,
+- explicit document generation and governance,
+- a governing Novel Blueprint that constrains downstream work,
 - governed downstream drafting,
 - continuity tracking,
-- blocking QA,
+- blocking Editorial Review,
 - structured revision,
 - and export with audit evidence.
 
 Core implications:
 - research is not decorative,
 - concept choice is not casual,
-- the Novel Spec is not optional,
+- the Novel Blueprint is not optional,
 - draft generation is not phase zero,
 - and revision is a system stage, not an afterthought.
 
@@ -55,25 +59,29 @@ NovelWriter is **not**:
 - a one-shot prompt-to-prose tool,
 - a frontend shell with AI bolted on,
 - an author-imitation engine,
-- or a system where drafting begins before the governing requirements are stable.
+- or a system where drafting begins before governing requirements are established.
 
-If you read this repo as “web app first, product model second,” you will make bad decisions.
+If you read this repo as "web app first, product model second," you will make bad decisions.
 
 ---
 
 ## Canonical Workflow (Plain Language)
 
+In the governed Workflow progression (and current MVP guided path):
+
 1. **Research / inspiration gathering** identifies commercially relevant signals and constraints.
 2. **Input collection + normalization** turns user and system inputs into structured packets.
 3. **Concept generation + evaluation** produces multiple candidate concepts with explicit scoring.
-4. **Human greenlight** selects the concept the downstream pipeline is allowed to use.
-5. **Novel Spec creation** builds the full control surface for story, cast, world, style, and continuity.
-6. **Validation + lock** enforces consistency and blocks drafting until the spec is locked.
-7. **Planning** turns the locked spec into executable chapter and scene structure.
-8. **Drafting** generates prose under locked constraints.
-9. **Continuity + QA** checks facts, structure, and narrative quality.
-10. **Revision** applies structured fixes.
-11. **Export** produces publishable output plus trace artifacts.
+4. **Human greenlight** selects the concept downstream work is allowed to use.
+5. **Novel Blueprint creation** builds the governing design document for story, cast, world, style, and continuity.
+6. **Readiness Check + governing baseline** enforces completeness and consistency; the Blueprint becomes the governing baseline for downstream work.
+7. **Planning** turns the governing Blueprint into chapter and scene structure.
+8. **Drafting** generates prose under governed constraints.
+9. **Continuity + Editorial Review** checks facts, structure, and narrative quality.
+10. **Revision** applies structured fixes guided by a Revision Plan.
+11. **Export** produces publishable output plus trace documents.
+
+In the accepted canon, **Workflow** provides this guided progression. **Writing Studio** provides full document-graph control where writers can work across all project documents without stage constraints. **Quick Draft** provides a constrained, lock-first fast path.
 
 For lifecycle detail, read [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md).
 
@@ -98,20 +106,23 @@ Based on the current repo contents, NovelWriter now has:
 - a real backend Golden Path implementation,
 - a gated concept-selection flow,
 - a FastAPI control plane,
-- a React workstation frontend,
-- artifact browser, editor, revision history, lineage, diff, and lock surfaces,
-- validate-lock behavior for spec artifacts,
-- QA and analytics endpoints,
+- a React Writing Studio frontend,
+- document browser, editor, Version History, Version Tree, diff, and lock surfaces,
+- Readiness Check and lock behavior for Blueprint documents,
+- Planning Board surfaces for chapter and scene planning,
+- Story Controls for governing pre-draft inputs,
+- Editorial Review and Progress & Quality endpoints,
 - a working CLI,
 - and broad backend/frontend test coverage.
 
 It also still has important gaps and partial areas:
-- the web Golden Path does **not yet** include an explicit spec review step before drafting,
+- the web Golden Path does **not yet** include an explicit Blueprint review step before drafting,
 - progress updates are not yet fully live-consumed in the frontend,
 - export download behavior is still incomplete,
-- planning visibility in the run wizard is limited,
+- planning visibility in the Workflow wizard is limited,
 - AI-powered drafting is not yet the standard MVP drafting path,
-- and some top-level docs still lag behind implementation reality.
+- mode-aware behavior (Hybrid default, Quick Draft) is not yet fully implemented,
+- and some top-level docs are still being aligned to the accepted architecture canon.
 
 ---
 
@@ -121,24 +132,29 @@ Before proposing architecture changes or making implementation claims, read in t
 
 1. `README.md`
 2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/product/PRODUCT_FOUNDATION.md`
-4. `docs/product/SYSTEM_WORKFLOW.md`
-5. `docs/mvp/MVP_GOLDEN_PATH.md`
-6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-7. `docs/mvp/Development_Tracker_MVP.md`
-8. `docs/mvp/Development_Tracker_Perfect.md`
-9. `docs/project-instructions/Project Overview.md`
-10. `docs/project-instructions/Checklist and Status.md`
+3. `docs/architecture/README.md` — architecture canon index
+4. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+5. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+6. `docs/product/PRODUCT_FOUNDATION.md`
+7. `docs/product/SYSTEM_WORKFLOW.md`
+8. `docs/mvp/MVP_GOLDEN_PATH.md`
+9. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+10. `docs/mvp/Development_Tracker_MVP.md`
+11. `docs/mvp/Development_Tracker_Perfect.md`
+12. `docs/project-instructions/Project Overview.md`
+13. `docs/project-instructions/Checklist and Status.md`
 
-The docs define the product model. The code is an implementation subset of that model.
+The architecture canon defines the accepted product model. The product docs describe the foundation and workflow. The code is an implementation subset, currently mid-migration toward the canon.
 
 ---
 
 ## Canonical Documents
 
+- **Architecture canon:** [`docs/architecture/README.md`](docs/architecture/README.md) — controlling architecture layer
 - **AI onboarding:** [`AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
 - **Product thesis:** [`PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md)
-- **Lifecycle reference:** [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
+- **Workflow lifecycle:** [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
+- **Terminology policy:** [`08_CANONICAL_TERMINOLOGY_POLICY.md`](docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md)
 - **Official MVP path:** [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
 - **Execution status:** [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
 - **Developer startup:** [`canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
@@ -158,14 +174,14 @@ The docs define the product model. The code is an implementation subset of that 
 ├── libraries/           # Genre bundles and style presets
 ├── Source Material/     # Research data, raw data, working batches
 ├── docs/                # All project documentation (see docs/README.md)
-│   ├── product/         #   Core product vision and architecture
+│   ├── architecture/    #   Controlling architecture canon
+│   ├── product/         #   Core product vision and foundation
 │   ├── mvp/             #   MVP tracking and execution plans
 │   ├── guides/          #   Getting started and onboarding
-│   ├── architecture/    #   Technical architecture specs
 │   ├── governance/      #   Governance policies
-│   ├── workflows/       #   Pipeline workflow docs
+│   ├── workflows/       #   Workflow stage docs
 │   ├── schemas/         #   Schema documentation
-│   ├── qa/              #   QA checklists, rubrics, test cases
+│   ├── qa/              #   Editorial Review checklists, rubrics, test cases
 │   └── ...              #   (proposals, templates, indexes, etc.)
 ├── archive/             # Legacy/recovery files (historical reference)
 └── .github/             # CI/CD, PR templates, copilot instructions
@@ -175,10 +191,10 @@ The docs define the product model. The code is an implementation subset of that 
 
 ## Non-Negotiable Invariants
 
-1. **Research/specification precede drafting.**
+1. **Research and governing design precede drafting.**
 2. **Concept selection is a governed decision, not an implicit side effect.**
-3. **Novel Spec is the control surface.**
-4. **No drafting without validated, locked spec.**
+3. **The Novel Blueprint is the governing design document.**
+4. **Governance controls drafting.** In the default mode, the Blueprint serves as a document-level governing baseline. In Quick Draft, hard lock is strongest. In Writing Studio, full document-graph control is available with governance preserved.
 5. **Style is parameterized, not imitated.**
-6. **Continuity, QA, and revision are first-class.**
-7. **Artifacts are durable, traceable, and versioned.**
+6. **Continuity, Editorial Review, and revision are first-class.**
+7. **Documents are durable, traceable, and versioned.**
