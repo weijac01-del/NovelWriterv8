@@ -142,6 +142,8 @@ describe('editor page', () => {
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument());
     expect(screen.getByRole('toolbar', { name: /manuscript formatting controls/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ordered list' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
   });
 
   it('keeps guided and raw views synchronized over one payload', async () => {
