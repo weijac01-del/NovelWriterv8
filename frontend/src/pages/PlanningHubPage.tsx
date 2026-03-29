@@ -28,8 +28,8 @@ export function PlanningHubPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Planning Boards</h1>
-          <p className="text-sm text-muted">Chapter planning boards for your novel projects.</p>
+          <h1 className="page-title">Planning Board</h1>
+          <p className="page-subtitle">Organize your novel's structure</p>
         </div>
       </div>
 

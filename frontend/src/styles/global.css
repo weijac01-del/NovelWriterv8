@@ -2864,6 +2864,12 @@ img, svg {
   font-size: var(--text-sm, 0.875rem);
 }
 
+.sidebar-divider {
+  height: 1px;
+  background: var(--color-border, #e2e8f0);
+  margin: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+}
+
 .dialog-detail {
   font-size: var(--text-sm, 0.875rem);
   color: var(--color-text-secondary, #64748b);

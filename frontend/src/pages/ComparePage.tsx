@@ -71,7 +71,7 @@ export function ComparePage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Compare Revisions</h1>
-          <p className="page-subtitle">{artifact?.revision_id ?? 'current'} ↔ {otherRevision}</p>
+          <p className="page-subtitle">Compare Versions — See what changed between revisions</p>
         </div>
         <div className="page-actions">
           <select

@@ -268,3 +268,19 @@ export function formatEditorialAsset(key: string): string {
     key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
+
+/** Maps severity keys → writer-facing labels. */
+export const SEVERITY_LABELS: Record<string, string> = {
+  critical: 'Critical',
+  high: 'Important',
+  medium: 'Moderate',
+  low: 'Minor',
+  info: 'Note',
+};
+
+export function formatSeverity(severity: string): string {
+  return (
+    SEVERITY_LABELS[severity] ??
+    severity.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

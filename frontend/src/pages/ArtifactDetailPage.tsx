@@ -396,6 +396,7 @@ export function ArtifactDetailPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">{artifactId}</h1>
+          <p className="page-subtitle">Document Detail — {formatArtifactType(artifact.metadata.type)}</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
             <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />

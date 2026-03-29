@@ -60,7 +60,7 @@ export function AnalyticsPage() {
       <div className="analytics-page">
         <div className="page-header">
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
-          <p className="page-subtitle">Progress metrics and editorial trends across your workflows</p>
+          <p className="page-subtitle">Progress & Quality — Track how your project is developing</p>
         </div>
         <Card title="No project data yet">
           <EmptyState
@@ -78,7 +78,7 @@ export function AnalyticsPage() {
         <p className="page-subtitle">
           {data
             ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : 'Progress metrics and editorial trends across your workflows'}
+            : 'Progress & Quality — Track how your project is developing'}
         </p>
       </div>
 

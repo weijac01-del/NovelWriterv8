@@ -86,7 +86,7 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Project Overview</h1>
-          <p className="page-subtitle">Overview of your book project</p>
+          <p className="page-subtitle">Your Projects — Track active workflows and start new ones</p>
         </div>
       </div>
 
