@@ -139,7 +139,7 @@ export function RunDetailPage() {
       {/* Graph visualization */}
       {data.graph.nodes.length > 0 && (
         <div className="mb-6">
-          <Card title="Pipeline Graph" subtitle="Node execution overview">
+          <Card title="Workflow Map" subtitle="Stage execution overview">
             <div className="graph-node-list">
               {data.graph.nodes.map((node: GraphNode, i: number) => (
                 <div key={node.id}>

@@ -1399,7 +1399,7 @@ export function WorkstationPage() {
     <div>
       <div className="page-header" style={{ marginBottom: 12 }}>
         <div>
-          <h1 className="page-title">Editorial Workstation</h1>
+          <h1 className="page-title">Writing Studio</h1>
           <p className="page-subtitle">Manage chapters, quality, and production</p>
           {graphQuery.isSuccess && graphQuery.dataUpdatedAt > 0 && (
             <p className="text-xs text-muted" style={{ marginTop: 4 }}>
