@@ -62,9 +62,11 @@ export function AnalyticsPage() {
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
           <p className="page-subtitle">Progress metrics and editorial trends across your workflows</p>
         </div>
-        <EmptyState
-          message="Complete a guided workflow to start collecting progress and editorial data. Metrics are recorded automatically for each workflow."
-        />
+        <Card title="No project data yet">
+          <EmptyState
+            message="Complete a guided workflow to start collecting progress and editorial data. Metrics are recorded automatically for each workflow."
+          />
+        </Card>
       </div>
     );
   }
