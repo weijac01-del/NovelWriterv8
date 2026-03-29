@@ -200,6 +200,19 @@ export function RunDetailPage() {
           </div>
         </Card>
       )}
+
+      {/* Next actions for completed runs */}
+      {runStatus === 'completed' && (
+        <div className="mt-6">
+          <Card title="What's Next?">
+            <div className="flex gap-3 flex-wrap">
+              <button className="btn btn-primary" onClick={() => navigate(`/new-run?run_id=${encodeURIComponent(checkpointId!)}&resume=1`)}>Resume Workflow</button>
+              <button className="btn btn-secondary" onClick={() => navigate('/artifacts')}>Browse Documents</button>
+              <button className="btn btn-secondary" onClick={() => navigate('/new-run')}>Start New Project</button>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

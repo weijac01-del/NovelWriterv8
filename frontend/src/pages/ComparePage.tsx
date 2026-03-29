@@ -70,8 +70,8 @@ export function ComparePage() {
 
       <div className="page-header">
         <div>
-          <h1 className="page-title">Compare Revisions</h1>
-          <p className="page-subtitle">Compare Versions — See what changed between revisions</p>
+          <h1 className="page-title">Compare Versions</h1>
+          <p className="page-subtitle">Comparing revision {artifact?.revision_id ?? 'current'} with revision {otherRevision} — see how the document changed between these versions</p>
         </div>
         <div className="page-actions">
           <select
