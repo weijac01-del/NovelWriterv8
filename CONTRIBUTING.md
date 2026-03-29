@@ -23,26 +23,31 @@ Before making any changes to this repository, read the foundational documents in
 1. [`README.md`](README.md) — project overview and navigation.
 2. [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md) — mandatory rules (applies to humans too).
 3. [`PRODUCT_FOUNDATION.md`](PRODUCT_FOUNDATION.md) — product thesis, architecture, and non-negotiable principles.
-4. [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md) — canonical pipeline lifecycle.
+4. [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md) — canonical workflow lifecycle.
 5. [`Development_Tracker_MVP.md`](Development_Tracker_MVP.md) — current MVP status and priorities.
 
-This reading ensures your contribution aligns with the product architecture and does not inadvertently weaken the pipeline design.
+This reading ensures your contribution aligns with the product architecture and does not inadvertently weaken the workflow design.
 
 ## Principles
 
-- **Traceability first**: every artifact must list inputs and provenance.
-- **Immutable outputs**: drafts, specs, and exports are write-once; revisions create new versions.
+- **Traceability first**: every document must list inputs and provenance.
+- **Immutable outputs**: drafts, blueprints, and exports are write-once; revisions create new versions.
 - **Originality safety**: do not ingest copyrighted content for generation unless rights are explicit.
-- **Spec-first**: the Novel Spec is locked before any drafting begins. Do not bypass this.
-- **QA gates are blocking**: failed QA checks prevent pipeline progression, not just log warnings.
+- **Blueprint-first**: the Novel Blueprint is locked before any drafting begins. Do not bypass this.
+- **Editorial review gates are blocking**: failed editorial review checks prevent workflow progression, not just log warnings.
 - **Vision vs. reality**: preserve the distinction between what exists now and what the system aspires to become.
+
+> **Terminology policy:** Writer-facing visible language uses canonical product terms
+> (document, blueprint, workflow, version, editorial review). Internal code identifiers
+> and class names retain their technical names. See `docs/product/` for the controlling
+> architecture canon.
 
 ## Adding corpora or packets
 
 1. Use the CLI ingestion workflow (`novelwriter ingest ...`).
 2. Provide provenance and rights fields.
 3. Ensure tags and summary are present.
-4. Register the artifact in the appropriate MANIFEST and INDEX.
+4. Register the document in the appropriate MANIFEST and INDEX.
 
 ## Schema changes
 
@@ -52,8 +57,8 @@ This reading ensures your contribution aligns with the product architecture and 
 
 ## Code changes
 
-- Verify your change preserves the pipeline architecture (research → concept → spec → lock → draft → QA → revise).
-- Verify your change does not bypass spec locking, QA gates, or traceability requirements.
+- Verify your change preserves the workflow architecture (research → concept → blueprint → lock → draft → editorial review → revise).
+- Verify your change does not bypass blueprint locking, editorial review gates, or traceability requirements.
 - Run `pytest` before submitting.
 - Reference the relevant milestone (M0–M7) and workflow document for your change.
 

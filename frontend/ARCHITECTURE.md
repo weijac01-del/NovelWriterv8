@@ -1,6 +1,13 @@
 # Frontend Architecture — NovelWriter
 
-This document describes how the React frontend is organized as a control plane for the NovelWriter pipeline.
+This document describes how the React frontend is organized as a control plane for the NovelWriter workflow.
+
+> **Terminology policy:** Writer-facing visible labels use canonical product terms
+> ("document," "workflow," "blueprint," "version," "version tree"). Internal code
+> identifiers — component names, type names, route paths, API endpoints — retain
+> their technical names (e.g., `ArtifactDetailPage`, `/runs`, `RevisionTimeline`).
+> This document uses writer-facing terms in descriptive text and preserves code names
+> where they reference implementation.
 
 ## 1) Architectural Position
 
@@ -28,25 +35,25 @@ All primary routes run inside a shared `AppLayout` with:
 
 1. **Dashboard domain**
    - Usage summary, continuity warnings, repair queue, benchmark summary.
-   - Quick navigation into runs/artifacts/settings.
+   - Quick navigation into projects/documents/settings.
 
-2. **Runs domain**
-   - Run list and filtering.
-   - Run detail: checkpoint status, timeline, graph nodes/edges, issues, produced artifacts.
+2. **Projects domain**
+   - Project list and filtering.
+   - Project detail: checkpoint status, timeline, graph nodes/edges, issues, produced documents.
 
-3. **Artifacts domain**
-   - Artifact browser with search/filter/sort and quick metadata inspection.
-   - Artifact detail tabs: overview, rendered/raw payload, validation, revision history, lineage, diff compare.
+3. **Documents domain**
+   - Document browser with search/filter/sort and quick metadata inspection.
+   - Document detail tabs: overview, rendered/raw payload, validation, version history, version tree, diff compare.
 
 4. **Editor domain**
    - Structured and raw editing modes.
    - Local dirty tracking + save state + validation surface.
-   - Save-as-revision controls and lock-aware behavior.
+   - Save-as-version controls and lock-aware behavior.
    - Local diff preview before persistence.
 
 5. **Compare / Diff domain**
    - Side-by-side metadata context with raw diff display.
-   - Revision navigation from artifact history and direct compare route.
+   - Version navigation from document history and direct compare route.
 
 6. **Settings domain**
    - Provider configuration visibility from backend.
@@ -60,7 +67,7 @@ The UI uses shared components for consistent cross-domain behavior:
 - **Presentation primitives:** `Card`, `Badge`, `MetadataRow`.
 - **Data interaction primitives:** `DataTable`, `FilterBar`, `Tabs`.
 - **Feedback primitives:** `LoadingSpinner`, `EmptyState`, `ValidationCallout`, `ConfirmDialog`, `SaveStateIndicator`.
-- **Revision intelligence primitives:** `RevisionTimeline`, `DiffPanel`.
+- **Version intelligence primitives:** `RevisionTimeline`, `DiffPanel`.
 
 This keeps domain pages thin and focused on orchestration rather than repeated UI logic.
 
@@ -82,7 +89,7 @@ State is split by concern:
 
 3. **Editor workspace state (page-level domain):**
    - Separate Zustand editor store.
-   - Tracks current artifact snapshot, edited payload, dirty state, save/validation state, and lock status.
+   - Tracks current document snapshot, edited payload, dirty state, save/validation state, and lock status.
 
 This separation prevents backend data concerns from mixing with UI ergonomics and editor-local interactions.
 
@@ -97,7 +104,7 @@ A centralized API client module wraps `fetch` and exposes typed request function
 - Attach standard request headers.
 - Decode JSON payloads.
 - Normalize error handling through a typed `ApiError`.
-- Provide domain methods (health, dashboard, runs, artifacts, search, providers, benchmarks, export center, examples).
+- Provide domain methods (health, dashboard, projects, documents, search, providers, benchmarks, export center, examples).
 
 ### Non-responsibilities
 
@@ -113,18 +120,18 @@ Those responsibilities remain backend/runtime concerns.
 
 | UI Domain | Primary User Intent | Workflow Stages Supported |
 |---|---|---|
-| Dashboard | Understand system health and active work | continuity, QA, revision, export monitoring |
-| Runs | Observe execution and inspect issues | planning, draft, continuity, QA, revision |
-| Artifacts | Discover and inspect generated/managed artifacts | concept, spec, lock, draft, continuity, QA, revision |
-| Editor | Modify structured artifact payloads with validation | spec, lock prep, revision |
-| Compare/Diff | Evaluate changes and lineage before/after edits | lock governance, revision, QA |
+| Dashboard | Understand system health and active work | continuity, editorial review, revision, export monitoring |
+| Projects | Observe execution and inspect issues | planning, draft, continuity, editorial review, revision |
+| Documents | Discover and inspect generated/managed documents | concept, blueprint, lock, draft, continuity, editorial review, revision |
+| Editor | Modify structured document payloads with validation | blueprint, lock prep, revision |
+| Compare/Diff | Evaluate changes and version tree before/after edits | lock governance, revision, editorial review |
 | Context/Inspector | Quick metadata/context access without route switching | cross-stage operational support |
-| QA/Repair Surfaces | Review warnings/errors and remediation context | QA, revision |
-| Benchmarks (dashboard signal) | Track model/runtime quality trends | QA, revision, optimization feedback |
+| Editorial Review/Repair Surfaces | Review warnings/errors and remediation context | editorial review, revision |
+| Benchmarks (dashboard signal) | Track model/runtime quality trends | editorial review, revision, optimization feedback |
 
 Notes:
 
-- “Context,” “QA/repair,” and “benchmarks” are currently surfaced through dashboard/run/artifact experiences rather than dedicated standalone routes.
+- “Context,” “editorial review/repair,” and “benchmarks” are currently surfaced through dashboard/project/document experiences rather than dedicated standalone routes.
 - The frontend can expose these concerns even when backend implementation depth differs by stage.
 
 ---
@@ -134,15 +141,15 @@ Notes:
 A common operator flow:
 
 1. Open **Dashboard** to assess continuity warnings, repair queue, and recent activity.
-2. Move to **Runs** to inspect execution state and choose a checkpoint.
-3. Open **Run Detail** to inspect timeline/graph/issues and jump to produced artifacts.
-4. Use **Artifact Browser** to locate target artifacts via filters/search.
-5. Open **Artifact Detail** to review metadata, rendered/raw payload, validation status, and lineage/history.
+2. Move to **Projects** to inspect execution state and choose a checkpoint.
+3. Open **Project Detail** to inspect timeline/graph/issues and jump to produced documents.
+4. Use **Document Browser** to locate target documents via filters/search.
+5. Open **Document Detail** to review metadata, rendered/raw payload, validation status, and version tree/history.
 6. Enter **Editor** for controlled payload changes.
-7. Run **validation**, then save (optionally as new revision) under lock-aware constraints.
-8. Use **Compare** (or detail diff tab) to inspect revision deltas and provenance chain.
-9. Return to **Runs/Dashboard** to monitor downstream impact and outstanding issues.
-10. Continue until artifact/runs satisfy QA and are ready for export packaging.
+7. Run **validation**, then save (optionally as new version) under lock-aware constraints.
+8. Use **Compare** (or detail diff tab) to inspect version deltas and provenance chain.
+9. Return to **Projects/Dashboard** to monitor downstream impact and outstanding issues.
+10. Continue until documents/projects satisfy editorial review and are ready for export packaging.
 
 ---
 
@@ -151,6 +158,6 @@ A common operator flow:
 To stay consistent with NovelWriter’s product-theory-first architecture:
 
 - Frontend changes must not imply that UI is the source of lifecycle truth.
-- Route/component convenience must not bypass spec lock, QA, continuity, or revision expectations.
-- Any user action that appears to change pipeline state should map to explicit backend APIs and audit trails.
+- Route/component convenience must not bypass spec lock, editorial review, continuity, or revision expectations.
+- Any user action that appears to change workflow state should map to explicit backend APIs and audit trails.
 

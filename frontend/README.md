@@ -1,20 +1,20 @@
 # NovelWriter Frontend
 
-The NovelWriter frontend is the **web control plane and editorial workstation** for a product-theory-first novel pipeline.
+The NovelWriter frontend is the **web control plane and Writing Studio** for a product-theory-first novel workflow.
 
-It is the interface where users inspect run state, browse and compare artifacts, edit structured payloads (such as spec-related artifacts), run validation checks, and manage revision workflows.
+It is the interface where users inspect project state, browse and compare documents, edit structured payloads (such as blueprint-related documents), run readiness checks, and manage version workflows.
 
-> Canonical product lifecycle: **research → concept → spec → lock → draft → continuity → QA → revision → export**.
+> Canonical product lifecycle: **research → concept → blueprint → lock → draft → continuity → editorial review → revision → export**.
 
 ---
 
 ## What the Frontend Is For
 
-The frontend exists to make pipeline state and artifacts usable by humans:
+The frontend exists to make workflow state and documents usable by humans:
 
-- **Control plane:** monitor and navigate pipeline runs, execution status, node timelines, and issue surfaces.
-- **Artifact workstation:** inspect artifact metadata/payloads, open lineage/history, diff revisions, and perform controlled edits.
-- **Validation and QA surface:** run and review validation checks before saving/locking decisions.
+- **Control plane:** monitor and navigate projects, execution status, node timelines, and issue surfaces.
+- **Writing Studio:** inspect document metadata/payloads, open version tree/history, diff versions, and perform controlled edits.
+- **Readiness check and editorial review surface:** run and review checks before saving/locking decisions.
 - **Operational visibility layer:** expose continuity warnings, repair queue indicators, benchmark summaries, and recent production activity.
 
 ---
@@ -23,17 +23,17 @@ The frontend exists to make pipeline state and artifacts usable by humans:
 
 ### Owns
 
-- Route-level UX and navigation for dashboard/runs/artifacts/editor/compare/settings.
+- Route-level UX and navigation for dashboard/projects/documents/editor/compare/settings.
 - UI state for layout behavior, inspector panel, toasts, and editor-local draft state.
 - API request orchestration (querying, mutation calls, error handling, loading states).
 - Human review flows: inspect, validate, edit, compare, lock/unlock interactions.
 
 ### Does **not** own
 
-- Product truth, pipeline theory, stage ordering, or policy definitions.
+- Product truth, workflow theory, stage ordering, or policy definitions.
 - Runtime orchestration logic and generation engine behavior.
-- Backend business rules, schema authority, lock policy enforcement, or QA decision logic.
-- The novel-generation pipeline itself.
+- Backend business rules, schema authority, lock policy enforcement, or editorial review decision logic.
+- The novel-generation workflow itself.
 
 The frontend is a **consumer and operator interface** for backend/runtime capabilities—not the architectural source of truth.
 
@@ -45,22 +45,22 @@ The frontend communicates with backend endpoints under `/api/*` and presents bac
 
 At a high level:
 
-1. Backend/runtime executes pipeline steps and maintains artifacts/checkpoints.
-2. Frontend queries those resources (dashboard, runs, artifacts, history, lineage, diff, validation, provider config).
-3. Frontend sends user actions (save, validate, lock, unlock, create run) back to backend.
+1. Backend/runtime executes workflow steps and maintains documents/checkpoints.
+2. Frontend queries those resources (dashboard, projects, documents, history, version tree, diff, validation, provider config).
+3. Frontend sends user actions (save, validate, lock, unlock, create project) back to backend.
 4. Backend remains authoritative for state transitions and final outcomes.
 
 ---
 
 ## Primary Screens (Route Map)
 
-- `/dashboard` — project-level operational summary and recent runs.
-- `/runs` — run list with search/filtering.
-- `/runs/:checkpointId` — per-run timeline, graph, issues, produced artifacts.
-- `/artifacts` — searchable/filterable artifact browser with quick-open/edit actions.
-- `/artifacts/:artifactId` — artifact detail tabs (overview, rendered/raw payload, validation, history, lineage, diff).
-- `/editor/:artifactId` — artifact editor with structured/raw modes, local diff preview, validation, save/revision workflow.
-- `/compare/:artifactId/:otherRevision` — focused revision comparison view.
+- `/dashboard` — project-level operational summary and recent projects.
+- `/runs` — project list with search/filtering.
+- `/runs/:checkpointId` — per-project timeline, graph, issues, produced documents.
+- `/artifacts` — searchable/filterable document browser with quick-open/edit actions.
+- `/artifacts/:artifactId` — document detail tabs (overview, rendered/raw payload, validation, history, version tree, diff).
+- `/editor/:artifactId` — document editor with structured/raw modes, local diff preview, validation, save/version workflow.
+- `/compare/:artifactId/:otherRevision` — focused version comparison view.
 - `/settings` — provider/system configuration visibility.
 
 See [frontend architecture details](./ARCHITECTURE.md) for domain-level breakdown.
@@ -71,13 +71,13 @@ See [frontend architecture details](./ARCHITECTURE.md) for domain-level breakdow
 
 The frontend sits across multiple lifecycle stages as an **inspection + control layer**:
 
-- **Upstream visibility (research/concept/spec):** browse emerging artifacts and inspect provenance/metadata.
-- **Spec and lock control:** edit and validate spec-like artifacts, then trigger lock/unlock actions through governed APIs.
-- **Draft/continuity/QA oversight:** monitor run issues, continuity warnings, and repair signals from dashboard and run detail views.
-- **Revision and compare:** review history, lineage, and diff data to guide controlled revisions.
-- **Export-adjacent operations:** surface status and artifact outputs that feed export packaging workflows.
+- **Upstream visibility (research/concept/blueprint):** browse emerging documents and inspect provenance/metadata.
+- **Blueprint and lock control:** edit and validate blueprint documents, then trigger lock/unlock actions through governed APIs.
+- **Draft/continuity/editorial review oversight:** monitor project issues, continuity warnings, and repair signals from dashboard and project detail views.
+- **Version and compare:** review history, version tree, and diff data to guide controlled revisions.
+- **Export-adjacent operations:** surface status and document outputs that feed export packaging workflows.
 
-This preserves NovelWriter’s product-theory-first rule: the UI operationalizes pipeline artifacts rather than redefining the pipeline.
+This preserves NovelWriter’s product-theory-first rule: the UI operationalizes workflow documents rather than redefining the workflow.
 
 ---
 
