@@ -1,0 +1,27 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
+
+describe('RuntimeControlDetailSummary', () => {
+  it('renders structured detail without object coercion leaks', () => {
+    render(
+      <RuntimeControlDetailSummary
+        detail={{
+          control_path: 'runtime_controls.selected_packs.editorial_rule_pack_id',
+          group: 'Editorial Rules',
+          selected_id: 'ERP-SEMANTIC-GATING-V1',
+          label: 'Semantic gating',
+          summary: 'QA gating signals',
+          downstream_effects: ['Affects QA gate outcomes'],
+          payload_preview: { thresholds: { drift: 0.2 } },
+        }}
+      />,
+    );
+
+    expect(screen.getByText('Semantic gating')).toBeInTheDocument();
+    expect(screen.getByText(/Affects QA gate outcomes/i)).toBeInTheDocument();
+    expect(screen.getByText(/"thresholds"/)).toBeInTheDocument();
+    expect(screen.queryByText('[object Object]')).not.toBeInTheDocument();
+  });
+});

@@ -40,9 +40,9 @@ class EvaluationResult(BaseModel):
     category: str
     score: float = Field(ge=0.0, le=1.0)
     passed: bool
-    findings: list[EvaluationFinding] = []
+    findings: list[EvaluationFinding] = Field(default_factory=list)
     evidence_summary: str = ""
-    metadata: dict[str, Any] = {}
+    metadata: dict[str, Any] = Field(default_factory=dict)
     evaluated_at: str
 
 
@@ -72,7 +72,7 @@ class Scorecard(BaseModel):
     recommendations: list[str]
     evaluated_at: str
     evaluator_ids: list[str]
-    metadata: dict[str, Any] = {}
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class ComparisonResult(BaseModel):
@@ -119,6 +119,8 @@ class RepairRecommendation(BaseModel):
     requires_manual_review: bool = False
     estimated_blast_radius: str = "local"
     confidence: float = Field(ge=0.0, le=1.0, default=0.7)
+    precedent_id: str | None = None
+    precedent_rationale: str | None = None
 
 
 class RepairPlan(BaseModel):
@@ -133,4 +135,4 @@ class RepairPlan(BaseModel):
     manual_review_needed: bool
     priority_order: list[str]
     created_at: str
-    metadata: dict[str, Any] = {}
+    metadata: dict[str, Any] = Field(default_factory=dict)

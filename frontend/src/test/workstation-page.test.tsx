@@ -208,7 +208,7 @@ const runtimeControls = [
     summary: 'Dialog behavior pack for pressured, confrontational exchanges.',
     provenance: { source: 'done', rights: 'unknown', notes: 'Selectable but abstraction-only downstream.' },
     gating_status: 'abstraction-only',
-    source_path: 'done/production_extraction_layer_v2/assets/framework_populated/voice_pack/vp_dialogue_behavior_agg_v1.json',
+    source_path: 'libraries/editorial_packs/voice_pack/VP-DIALOGUE-BEHAVIOR-AGG-V1.json',
     default_behavior: 'Voice pack stays visible but rights-unknown content remains abstraction-only downstream.',
   },
   {
@@ -219,7 +219,7 @@ const runtimeControls = [
     summary: 'Editorial gating rules for continuity, specificity, and scene pressure.',
     provenance: { source: 'done', rights: 'unknown', notes: 'Selectable with rights-safe downstream posture.' },
     gating_status: 'abstraction-only',
-    source_path: 'done/production_extraction_layer_v2/assets/framework_populated/editorial_rule_pack/erp_semantic_gating_v1.json',
+    source_path: 'libraries/editorial_packs/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json',
     default_behavior: 'Editorial rules remain visible as an explicit flagship control surface.',
   },
 ];

@@ -15,6 +15,7 @@ from novelwriter.evaluation.models import (
     Scorecard,
     Severity,
 )
+from novelwriter.repair.precedents import match_precedent
 
 
 def _make_id() -> str:
@@ -98,8 +99,11 @@ class BoundedRepairPlanner:
         finding: EvaluationFinding,
         scorecard: Scorecard,
     ) -> RepairRecommendation:
-        strategy = _STRATEGY_MAP.get(
-            finding.category, "manual_review"
+        precedent = match_precedent(finding.category, finding.severity.value)
+        strategy = (
+            str(precedent.get("repair_strategy"))
+            if precedent and precedent.get("repair_strategy")
+            else _STRATEGY_MAP.get(finding.category, "manual_review")
         )
         needs_regen = (
             finding.severity == Severity.critical
@@ -116,6 +120,10 @@ class BoundedRepairPlanner:
             blast = "chapter"
         if finding.severity == Severity.critical:
             blast = "global"
+        if precedent and precedent.get("escalation") == "regeneration":
+            needs_regen = True
+        if precedent and precedent.get("escalation") == "manual_review":
+            needs_manual = True
 
         return RepairRecommendation(
             recommendation_id=_make_id(),
@@ -132,4 +140,6 @@ class BoundedRepairPlanner:
             requires_manual_review=needs_manual,
             estimated_blast_radius=blast,
             confidence=finding.confidence,
+            precedent_id=str(precedent.get("precedent_id")) if precedent else None,
+            precedent_rationale=str(precedent.get("rationale")) if precedent else None,
         )

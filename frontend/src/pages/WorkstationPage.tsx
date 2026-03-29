@@ -56,6 +56,8 @@ import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
+import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
+import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
@@ -168,10 +170,6 @@ function summarizeReference(ref: GoverningReference): string {
 
 function summarizeObligation(obligation: GoverningObligation): string {
   return `${obligation.label}: ${obligation.summary}`;
-}
-
-function asStringArray(value: unknown): string[] {
-  return Array.isArray(value) ? value.map((item) => String(item)) : [];
 }
 
 export function WorkstationPage() {
@@ -819,22 +817,7 @@ export function WorkstationPage() {
           ))}
         </div>
       {runtimeControlDetailQuery.data && (
-        <div style={{ marginTop: 12, borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 12 }}>
-          <p><strong>{runtimeControlDetailQuery.data.label}</strong></p>
-          <p className="text-xs text-muted">{runtimeControlDetailQuery.data.summary}</p>
-          <p className="text-xs text-muted">Selected option: {runtimeControlDetailQuery.data.selected_id}</p>
-          {runtimeControlDetailQuery.data.provenance && (
-            <p className="text-xs text-muted">
-              Source record: {runtimeControlDetailQuery.data.provenance.source ?? '—'} / {runtimeControlDetailQuery.data.provenance.rights ?? '—'}
-            </p>
-          )}
-          {runtimeControlDetailQuery.data.gating_status && (
-            <p className="text-xs text-muted">Control mode: {runtimeControlDetailQuery.data.gating_status}</p>
-          )}
-          {runtimeControlDetailQuery.data.default_behavior && <p className="text-xs text-muted">Default: {runtimeControlDetailQuery.data.default_behavior}</p>}
-          {runtimeControlDetailQuery.data.downstream_effects.map((effect) => (
-            <p key={effect} className="text-xs text-muted">{effect}</p>
-          ))}
+        <>
           {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && selectedControlPath !== 'story_architecture.framework_id' && (
             <div className="flex gap-2 flex-wrap" style={{ marginTop: 10 }}>
               {runtimeControlDetailQuery.data.options.map((option) => {
@@ -852,14 +835,8 @@ export function WorkstationPage() {
               })}
             </div>
           )}
-          {runtimeControlDetailQuery.data.provenance?.notes && <p className="text-xs text-muted">{runtimeControlDetailQuery.data.provenance.notes}</p>}
-          {runtimeControlDetailQuery.data.source_path && <p className="text-xs text-muted">Source: {runtimeControlDetailQuery.data.source_path}</p>}
-          {runtimeControlDetailQuery.data.payload_preview != null && (
-            <pre className="code-block" style={{ maxHeight: 180, overflow: 'auto', marginTop: 10 }}>
-              {JSON.stringify(runtimeControlDetailQuery.data.payload_preview, null, 2)}
-            </pre>
-          )}
-        </div>
+          <RuntimeControlDetailSummary detail={runtimeControlDetailQuery.data} />
+        </>
       )}
     </div>
   );
@@ -919,11 +896,6 @@ export function WorkstationPage() {
     const predraftRefs = Object.values(governingMatrix?.predraft_refs ?? {});
     const runtimeControlRefs = governingMatrix?.runtime_control_obligations ?? [];
     const editorialPosture = (governingMatrix?.editorial_posture ?? {}) as Record<string, unknown>;
-    const revisionPriorities = asStringArray(editorialPosture.revision_priorities);
-    const nonRegressionConstraints = asStringArray(editorialPosture.non_regression_constraints);
-    const requiredReleaseArtifacts = asStringArray(
-      (editorialPosture.release_bundle as Record<string, unknown> | undefined)?.required_artifacts,
-    );
     const traceMetadata = selectedPacket.trace_metadata as Record<string, unknown>;
     const tracePredraftRefs = traceMetadata.predraft_refs as Record<string, string> | undefined;
     const releaseClearance = selectedPacket.release_clearance;
@@ -974,9 +946,7 @@ export function WorkstationPage() {
           <p className="text-xs text-muted" style={{ marginTop: 10 }}>World rules</p>
           {renderObligationLines(governingMatrix?.world_rule_obligations ?? [], 'No world rules are recorded.')}
           <p className="text-xs text-muted" style={{ marginTop: 10 }}>Editorial guidance</p>
-          {revisionPriorities.length > 0 && <p className="text-xs text-muted">Revision priorities: {revisionPriorities.join(', ')}</p>}
-          {nonRegressionConstraints.length > 0 && <p className="text-xs text-muted">Must-preserve elements: {nonRegressionConstraints.join(', ')}</p>}
-          {requiredReleaseArtifacts.length > 0 && <p className="text-xs text-muted">Final package requires: {requiredReleaseArtifacts.join(', ')}</p>}
+          <EditorialPostureSummary editorialPosture={editorialPosture} />
         </div>
         <div className="card" style={{ padding: 12 }}>
           <p><strong>Chapter outline snapshot</strong></p>

@@ -54,6 +54,7 @@ from novelwriter.models import (
     TropeBundle,
 )
 from novelwriter.pipeline_analytics import PipelineAnalytics
+from novelwriter.semantic_overrides import fallback_characters, fallback_setting, fallback_themes
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -491,7 +492,7 @@ class InputNormalizer:
         }
         lower = seed_idea.lower()
         themes = [v for k, v in theme_keywords.items() if k in lower]
-        return themes if themes else ["human condition", "change"]
+        return themes if themes else fallback_themes(seed_idea)
 
     @staticmethod
     def _extract_characters(seed_idea: str) -> list[str]:
@@ -531,7 +532,7 @@ class InputNormalizer:
         ]
         lower = seed_idea.lower()
         found = [w.title() for w in role_words if w in lower]
-        return found if found else ["Protagonist"]
+        return found if found else fallback_characters(seed_idea)
 
     @staticmethod
     def _extract_setting(seed_idea: str, genre: str) -> str:
@@ -554,7 +555,7 @@ class InputNormalizer:
         for k, v in setting_words.items():
             if k in lower:
                 return v
-        return f"Setting appropriate to {genre}"
+        return fallback_setting(seed_idea, genre)
 
 
 class ConceptGenerator:
@@ -620,7 +621,7 @@ class ConceptGenerator:
                 ),
                 "audience": f"Adult {genre.lower()} readers",
                 "promise": (
-                    f"A deeply personal story about {themes[0] if themes else 'change'} "
+                    f"A deeply personal story about {themes[0] if themes else 'seed-linked consequences'} "
                     f"that will keep you thinking long after the last page."
                 ),
                 "tropes_must": [f"{genre.lower()} conventions"],
@@ -658,7 +659,7 @@ class ConceptGenerator:
                     + (
                         " and ".join(themes[:2])
                         if len(themes) >= 2
-                        else themes[0] if themes else "the human condition"
+                        else themes[0] if themes else "the seed-linked core conflict"
                     )
                     + ", told through the lens of "
                     f"{characters[0] if characters else 'a memorable protagonist'}'s "
@@ -836,7 +837,7 @@ class SpecGenerator:
             characters.append(
                 CharacterProfile(
                     character_id=_make_id("CHAR"),
-                    name="Protagonist",
+                    name=fallback_characters(seed.premise)[0],
                     role="protagonist",
                     wants="To resolve the central conflict",
                     needs="To understand themselves",
@@ -917,7 +918,7 @@ class SpecGenerator:
                 ),
                 theme_statement=(
                     "A story about "
-                    f"{' and '.join(seed.themes[:2]) if seed.themes else 'the human condition'}."
+                    f"{' and '.join(seed.themes[:2]) if seed.themes else 'the seed-linked core conflict'}."
                 ),
                 twist_budget=2,
             ),
@@ -946,7 +947,7 @@ class SpecGenerator:
             continuity_plan=ContinuityPlan(
                 canonical_facts=[
                     f"Story set in {seed.setting}",
-                    f"Protagonist is {characters[0].name}" if characters else "Protagonist TBD",
+                    f"Protagonist is {characters[0].name}" if characters else "Lead character TBD",
                 ],
                 setup_payoff_pairs=[f"{seed.themes[0] if seed.themes else 'mystery'} setup/payoff"],
                 unresolved_threads=[

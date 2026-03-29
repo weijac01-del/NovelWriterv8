@@ -579,6 +579,15 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
     assert catalog_body["controls"]
     assert any(item["control_path"] == "runtime_controls.style_preset_id" for item in catalog_body["controls"])
     assert any(item["control_path"] == "runtime_controls.selected_packs.voice_pack_id" for item in catalog_body["controls"])
+    editorial_controls = [
+        item for item in catalog_body["controls"]
+        if item["control_path"].startswith("runtime_controls.selected_packs.")
+    ]
+    assert editorial_controls
+    assert all(
+        str(item.get("source_path", "")).startswith("libraries/editorial_packs/")
+        for item in editorial_controls
+    )
 
     detail = client.get(
         "/api/workstation/runtime-controls/detail",
