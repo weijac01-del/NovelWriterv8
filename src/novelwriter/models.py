@@ -580,6 +580,36 @@ class ExportPosture(BaseModel):
 
 
 class NovelSpec(BaseModel):
+    """Novel Blueprint — the aggregate-shell governing document.
+
+    This model carries both substantive content (commercial positioning, story
+    architecture, characters, etc.) and governance metadata (mode, dependencies,
+    governing baseline, compiled snapshot).
+
+    Current behavior: all substantive sections are embedded inline. The accepted
+    direction is to evolve toward an aggregate-shell where substantive content lives
+    in governed child documents linked via ``linked_documents`` and
+    ``dependencies``, while this shell becomes primarily a reference-bearing
+    governance container.
+
+    Transition rules:
+    - ``linked_documents`` already carry child-document references that downstream
+      engines can follow instead of reading inline sections directly.
+    - ``dependencies`` already carry typed edges with freshness and reconcile state.
+    - Inline substantive fields (story_architecture, characters, etc.) remain
+      authoritative for current engines until the forthcoming schema decomposition
+      migrates them to child documents.
+    - Future schema work should decompose inline sections into governed child
+      documents and update ``linked_documents`` references accordingly.
+
+    Extension seams for future schema / knowledge-bank work:
+    - ``runtime_controls`` can later reference knowledge-bank-backed resource packs.
+    - ``style_controls`` can later reference knowledge-bank style libraries.
+    - ``linked_documents`` can carry new child types as the schema expands.
+    - ``dependencies`` can carry new relation types as needed.
+    - New optional fields can be added for future resource-bank references
+      without breaking current engines (use ``None`` defaults).
+    """
     model_config = ConfigDict(
         extra="forbid",
         json_schema_extra={
@@ -599,10 +629,10 @@ class NovelSpec(BaseModel):
                     },
                     "lock_status": "locked",
                     "mode_metadata": {
-                        "workflow_mode": "quick_draft",
-                        "default_mode": False,
-                        "stronger_lock_posture": True,
-                        "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added.",
+                        "workflow_mode": "hybrid",
+                        "default_mode": True,
+                        "stronger_lock_posture": False,
+                        "mode_note": "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware.",
                     },
                     "governance": {
                         "lifecycle_state": "active",
@@ -618,7 +648,7 @@ class NovelSpec(BaseModel):
                         },
                         "notes": [
                             "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-                            "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics.",
+                            "Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits.",
                         ],
                     },
                     "linked_documents": [
@@ -835,13 +865,25 @@ class NovelSpec(BaseModel):
 
     metadata: BaseMetadata
     lock_status: Literal["locked", "unlocked"]
+
+    # ── Governance & mode scaffolding ──
     mode_metadata: ModeMetadata | None = None
     governance: GovernanceStateSnapshot | None = None
+
+    # ── Aggregate-shell reference layer ──
+    # These fields support the aggregate-shell direction: the Blueprint carries
+    # references to governed child documents rather than duplicating their content.
     linked_documents: list[LinkedDocumentRef] = Field(default_factory=list)
     dependencies: list[DocumentDependency] = Field(default_factory=list)
     governing_baseline: GoverningBaseline | None = None
     compiled_governing_snapshot: CompiledGoverningSnapshot | None = None
     schema_authority: SchemaAuthorityRecord | None = None
+
+    # ── Inline substantive content (transitional) ──
+    # These sections are authoritative for current engines. Future schema
+    # decomposition will migrate them to governed child documents referenced
+    # via linked_documents. Do not add new substantive sections here; instead
+    # add child-document references to linked_documents.
     commercial_positioning: CommercialPositioning
     story_architecture: StoryArchitecture
     characters: list[CharacterProfile]
@@ -849,8 +891,14 @@ class NovelSpec(BaseModel):
     setting_plan: SettingPlan
     world_rules: list[WorldRuleProfile] = Field(default_factory=list)
     chapter_plan: ChapterPlan
+
+    # ── Control & configuration surfaces ──
+    # TODO(schema-redesign): style_controls and runtime_controls may later
+    # reference knowledge-bank-backed resource packs instead of inline values.
     style_controls: StyleControls
     runtime_controls: RuntimeControls | None = None
+
+    # ── Quality & export governance ──
     continuity_plan: ContinuityPlan
     qa_expectations: list[str]
     revision_posture: RevisionPosture | None = None

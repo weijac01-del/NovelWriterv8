@@ -25,10 +25,10 @@
   "chapter_number": 1,
   "title": "Inventory of the Dead",
   "mode_metadata": {
-    "workflow_mode": "quick_draft",
-    "default_mode": false,
-    "stronger_lock_posture": true,
-    "mode_note": "Chapter packets in the current MVP inherit the strongest lock posture while Hybrid mode groundwork is added."
+    "workflow_mode": "hybrid",
+    "default_mode": true,
+    "stronger_lock_posture": false,
+    "mode_note": "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware."
   },
   "governance": {
     "lifecycle_state": "active",

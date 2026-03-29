@@ -16,6 +16,8 @@ import { useAppStore } from '../store/appStore';
 import { Tabs } from '../components/shared/Tabs';
 import { Badge } from '../components/shared/Badge';
 import { Card } from '../components/shared/Card';
+import { GovernanceSummary } from '../components/shared/GovernanceSummary';
+import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { MetadataRow } from '../components/shared/MetadataRow';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
@@ -189,6 +191,23 @@ export function ArtifactDetailPage() {
         <MetadataRow label="Edited By" value={artifact.updated_by ?? '—'} />
         <MetadataRow label="Last Edited" value={artifact.updated_at ?? '—'} />
       </Card>
+
+      {/* Governance & freshness state */}
+      {artifact.governance && (
+        <Card title="Governance State">
+          <GovernanceSummary
+            freshnessState={artifact.governance.freshness_state}
+            reconcileState={artifact.governance.reconcile_state}
+            governingState={artifact.governance.governing_state}
+            workflowMode={artifact.mode_metadata?.workflow_mode}
+          />
+        </Card>
+      )}
+
+      {/* Dependency / impact visibility */}
+      {artifact.dependencies && artifact.dependencies.length > 0 && (
+        <ImpactSummary dependencies={artifact.dependencies} />
+      )}
 
       <Card title="Source, Rights & Details">
         <MetadataRow label="Status" value={artifact.metadata.status} />

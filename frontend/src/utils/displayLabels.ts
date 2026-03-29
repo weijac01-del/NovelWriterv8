@@ -284,3 +284,101 @@ export function formatSeverity(severity: string): string {
     severity.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
+
+/** Maps freshness state values → writer-facing labels for dependency/impact visibility. */
+export const FRESHNESS_STATE_LABELS: Record<string, string> = {
+  fresh: 'Up to Date',
+  impacted: 'May Be Affected',
+  stale: 'Needs Update',
+  conflicting: 'Has Conflicts',
+};
+
+export function formatFreshnessState(state: string): string {
+  return (
+    FRESHNESS_STATE_LABELS[state] ??
+    state.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps reconcile state values → writer-facing labels. */
+export const RECONCILE_STATE_LABELS: Record<string, string> = {
+  not_required: 'No Action Needed',
+  required: 'Reconcile Required',
+  in_progress: 'Reconcile In Progress',
+  completed: 'Reconcile Complete',
+};
+
+export function formatReconcileState(state: string): string {
+  return (
+    RECONCILE_STATE_LABELS[state] ??
+    state.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps governing state values → writer-facing labels. */
+export const GOVERNING_STATE_LABELS: Record<string, string> = {
+  unreviewed: 'Not Yet Reviewed',
+  reviewed: 'Reviewed',
+  approved: 'Approved',
+  governing: 'Governing',
+  locked: 'Locked',
+  unlocked: 'Unlocked',
+  rejected: 'Rejected',
+};
+
+export function formatGoverningState(state: string): string {
+  return (
+    GOVERNING_STATE_LABELS[state] ??
+    state.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps workflow mode keys → writer-facing labels. */
+export const WORKFLOW_MODE_LABELS: Record<string, string> = {
+  hybrid: 'Hybrid',
+  quick_draft: 'Quick Draft',
+  heavy_outliner: 'Heavy Outliner',
+  discovery: 'Discovery',
+  series: 'Series',
+};
+
+export function formatWorkflowMode(mode: string): string {
+  return (
+    WORKFLOW_MODE_LABELS[mode] ??
+    mode.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps dependency relation types → writer-facing labels. */
+export const DEPENDENCY_RELATION_LABELS: Record<string, string> = {
+  governs: 'Governs',
+  derives_from: 'Derived From',
+  references: 'References',
+  informs: 'Informs',
+  depends_on: 'Linked Document',
+  snapshots: 'Snapshot Of',
+  supersedes: 'Supersedes',
+  conflicts_with: 'Conflicts With',
+};
+
+export function formatDependencyRelation(relation: string): string {
+  return (
+    DEPENDENCY_RELATION_LABELS[relation] ??
+    relation.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps impact level values → writer-facing labels. */
+export const IMPACT_LEVEL_LABELS: Record<string, string> = {
+  advisory: 'Advisory',
+  material: 'Material Impact',
+  blocking: 'Blocking',
+  export_critical: 'Export Critical',
+};
+
+export function formatImpactLevel(level: string): string {
+  return (
+    IMPACT_LEVEL_LABELS[level] ??
+    level.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

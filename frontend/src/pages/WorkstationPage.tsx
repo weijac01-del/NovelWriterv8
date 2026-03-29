@@ -51,6 +51,8 @@ import { useAppStore } from '../store/appStore';
 import { Badge } from '../components/shared/Badge';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { EmptyState } from '../components/shared/EmptyState';
+import { GovernanceSummary } from '../components/shared/GovernanceSummary';
+import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
@@ -715,6 +717,15 @@ export function WorkstationPage() {
         </div>
         <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="info" />
       </div>
+
+      {/* Governance & impact summary for current document */}
+      <GovernanceSummary
+        freshnessState={artifactQuery.data?.governance?.freshness_state}
+        reconcileState={artifactQuery.data?.governance?.reconcile_state}
+        governingState={artifactQuery.data?.governance?.governing_state}
+        workflowMode={graphQuery.data?.mode_metadata?.workflow_mode}
+        compact
+      />
 
       {/* Writer-first: What to do next */}
       <div style={{ padding: '8px 0', borderBottom: '1px solid var(--color-border-subtle, #e5e7eb)', marginBottom: 8 }}>
@@ -1385,6 +1396,11 @@ export function WorkstationPage() {
           <button className="btn btn-ghost btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'defaulted' })}>Use suggested default</button>
         </div>
         <p className="text-xs text-muted">{currentCheckpoint?.review_note ?? 'No explicit review note recorded yet.'}</p>
+
+        {/* Dependency / impact visibility for current document */}
+        {artifactQuery.data?.dependencies && artifactQuery.data.dependencies.length > 0 && (
+          <ImpactSummary dependencies={artifactQuery.data.dependencies} />
+        )}
       </div>
     );
   };

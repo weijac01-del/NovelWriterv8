@@ -13,10 +13,10 @@
   },
   "lock_status": "locked",
   "mode_metadata": {
-    "workflow_mode": "quick_draft",
-    "default_mode": false,
-    "stronger_lock_posture": true,
-    "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added."
+    "workflow_mode": "hybrid",
+    "default_mode": true,
+    "stronger_lock_posture": false,
+    "mode_note": "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware."
   },
   "governance": {
     "lifecycle_state": "active",
@@ -32,7 +32,7 @@
     },
     "notes": [
       "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-      "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics."
+      "Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits."
     ]
   },
   "linked_documents": [

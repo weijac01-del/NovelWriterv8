@@ -1234,7 +1234,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "novel_spec",
+  "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThis model carries both substantive content (commercial positioning, story\narchitecture, characters, etc.) and governance metadata (mode, dependencies,\ngoverning baseline, compiled snapshot).\n\nCurrent behavior: all substantive sections are embedded inline. The accepted\ndirection is to evolve toward an aggregate-shell where substantive content lives\nin governed child documents linked via ``linked_documents`` and\n``dependencies``, while this shell becomes primarily a reference-bearing\ngovernance container.\n\nTransition rules:\n- ``linked_documents`` already carry child-document references that downstream\n  engines can follow instead of reading inline sections directly.\n- ``dependencies`` already carry typed edges with freshness and reconcile state.\n- Inline substantive fields (story_architecture, characters, etc.) remain\n  authoritative for current engines until the forthcoming schema decomposition\n  migrates them to child documents.\n- Future schema work should decompose inline sections into governed child\n  documents and update ``linked_documents`` references accordingly.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
   "examples": [
     {
       "chapter_plan": {
@@ -1358,7 +1358,7 @@
         "lifecycle_state": "active",
         "notes": [
           "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-          "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics."
+          "Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits."
         ],
         "readiness_state": "passed",
         "reconcile_state": "not_required",
@@ -1425,10 +1425,10 @@
         "version": "v1.0"
       },
       "mode_metadata": {
-        "default_mode": false,
-        "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added.",
-        "stronger_lock_posture": true,
-        "workflow_mode": "quick_draft"
+        "default_mode": true,
+        "mode_note": "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware.",
+        "stronger_lock_posture": false,
+        "workflow_mode": "hybrid"
       },
       "qa_expectations": [
         "No POV shifts",
