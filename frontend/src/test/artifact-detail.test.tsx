@@ -115,4 +115,18 @@ describe('artifact detail page', () => {
     expect(screen.getByText('Fix long sentences')).toBeInTheDocument();
     expect(screen.getByText(/patch_text/)).toBeInTheDocument();
   });
+
+  // WS-4C — RevisionTimeline shows "Version N: {rev}" labels in Version History tab
+  it('shows Version History tab with labeled revision entries', async () => {
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+
+    // Switch to the Version History tab
+    await userEvent.click(screen.getByRole('button', { name: 'Version History' }));
+
+    // RevisionTimeline should render "Version 1: rev-1" and "Version 2: rev-2"
+    expect(await screen.findByText('Version 1: rev-1')).toBeInTheDocument();
+    expect(screen.getByText('Version 2: rev-2')).toBeInTheDocument();
+  });
 });

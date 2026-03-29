@@ -79,4 +79,42 @@ describe('run detail page truth', () => {
     // Should show status but not an empty " — " string
     expect(screen.getByText('completed')).toBeInTheDocument();
   });
+
+  // WS-4A — What's Next? card in RunDetailPage
+  it('shows What\'s Next card for completed runs', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-004');
+
+    await waitFor(() => {
+      expect(screen.getByText("What's Next?")).toBeInTheDocument();
+    });
+    // Should show action buttons
+    expect(screen.getByRole('button', { name: /Start New Project/i })).toBeInTheDocument();
+  });
+
+  it('does not show What\'s Next card for running workflows', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: { status: 'running' },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-005');
+
+    await waitFor(() => {
+      expect(screen.getByText('running')).toBeInTheDocument();
+    });
+    expect(screen.queryByText("What's Next?")).not.toBeInTheDocument();
+  });
 });
