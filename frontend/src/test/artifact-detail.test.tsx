@@ -111,7 +111,7 @@ describe('artifact detail page', () => {
     await userEvent.click(repairBtn);
 
     await waitFor(() => expect(screen.getByText(/Repair Plan —/)).toBeInTheDocument());
-    expect(screen.getByText('Manual review needed')).toBeInTheDocument();
+    expect(screen.getByText('Manual review recommended')).toBeInTheDocument();
     expect(screen.getByText('Fix long sentences')).toBeInTheDocument();
     expect(screen.getByText(/patch_text/)).toBeInTheDocument();
   });

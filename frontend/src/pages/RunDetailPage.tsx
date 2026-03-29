@@ -101,7 +101,7 @@ export function RunDetailPage() {
       {/* Timeline */}
       {data.timeline.length > 0 && (
         <div className="mb-6">
-          <Card title="Timeline" subtitle="Step-by-step execution">
+          <Card title="Workflow Timeline" subtitle="Step-by-step progress">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
