@@ -1,0 +1,221 @@
+{
+  "schema_version": "v1",
+  "precedents": [
+    {
+      "precedent_key": "placeholder_collapse",
+      "issue_family": "placeholder_collapse",
+      "strategy": "rewrite_chapter_packet",
+      "scope": "chapter",
+      "match_patterns": [
+        "placeholder protagonist",
+        "placeholder location",
+        "setting appropriate to",
+        "generic promise",
+        "human condition",
+        "theme of change",
+        "placeholder promise",
+        "man",
+        "woman"
+      ],
+      "boundedness_notes": [
+        "Replace placeholder labels with spec-grounded names, settings, and promises only where the finding points.",
+        "Do not broaden the repair into a full redraft of unaffected chapters."
+      ],
+      "regression_checks": [
+        "Spec-specific character and location names replace generic placeholders.",
+        "Seed-specific dramatic promise survives into the repaired text."
+      ],
+      "editorial_brief": [
+        "Restore concrete narrative commitments that were flattened into placeholders.",
+        "Favor seed and locked-spec specifics over abstract stand-ins."
+      ]
+    },
+    {
+      "precedent_key": "semantic_abstraction_collapse",
+      "issue_family": "semantic_abstraction_collapse",
+      "strategy": "rewrite_chapter_packet",
+      "scope": "chapter",
+      "match_patterns": [
+        "semantic collapse",
+        "abstract filler",
+        "generic abstraction",
+        "over-abstract",
+        "too abstract",
+        "abstraction collapse"
+      ],
+      "boundedness_notes": [
+        "Repair only the collapsed semantic zones rather than rewriting stable passages.",
+        "Pull concrete actions, stakes, and setting details from the governing plan before adding new prose."
+      ],
+      "regression_checks": [
+        "Concrete actions and stakes are visible after repair.",
+        "Abstract thematic language no longer substitutes for scene-level events."
+      ],
+      "editorial_brief": [
+        "Translate abstract summary language into concrete on-page action.",
+        "Re-anchor the prose in specific people, places, and causal beats."
+      ]
+    },
+    {
+      "precedent_key": "repetition_filler_overuse",
+      "issue_family": "repetition_filler_overuse",
+      "strategy": "patch_text",
+      "scope": "local",
+      "match_patterns": [
+        "repetition",
+        "repetitive filler",
+        "repeated filler",
+        "duplicated paragraph",
+        "duplicate",
+        "filler overuse",
+        "same phrase",
+        "cliche",
+        "cliched"
+      ],
+      "boundedness_notes": [
+        "Tighten or replace repeated sentences locally before escalating to regeneration.",
+        "Preserve causal beats and factual continuity while de-duplicating lines."
+      ],
+      "regression_checks": [
+        "Repeated sentence stems and duplicate paragraphs are removed.",
+        "Line-level tightening does not erase required plot beats."
+      ],
+      "editorial_brief": [
+        "Cut duplicated language and replace filler with information-bearing prose.",
+        "Prefer local line repair over chapter-wide regeneration unless repetition is structural."
+      ]
+    },
+    {
+      "precedent_key": "weak_plan_following",
+      "issue_family": "weak_plan_following",
+      "strategy": "regenerate_scene",
+      "scope": "chapter",
+      "match_patterns": [
+        "plan following",
+        "plan-following",
+        "off-outline",
+        "planning mismatch",
+        "missed beat",
+        "not in the plan",
+        "scene plan",
+        "chapter plan",
+        "structure role"
+      ],
+      "boundedness_notes": [
+        "Regenerate only the scene or chapter span needed to restore the planned beat.",
+        "Preserve locked-spec commitments and already-cleared continuity facts."
+      ],
+      "regression_checks": [
+        "Required planning beats and scene obligations reappear in the repaired text.",
+        "Repair restores alignment without changing unrelated downstream chapters."
+      ],
+      "editorial_brief": [
+        "Reattach the draft to the visible chapter plan and structure role.",
+        "Use the plan as the governing source of scene obligations during repair."
+      ]
+    },
+    {
+      "precedent_key": "dropped_setup_payoff",
+      "issue_family": "dropped_setup_payoff",
+      "strategy": "regenerate_scene",
+      "scope": "chapter",
+      "match_patterns": [
+        "setup/payoff",
+        "setup payoff",
+        "unfulfilled setup",
+        "dropped setup",
+        "payoff missing",
+        "setup thread"
+      ],
+      "boundedness_notes": [
+        "Repair the affected setup/payoff span without disturbing already-valid threads.",
+        "Use continuity obligations to decide whether the fix belongs in setup, payoff, or both."
+      ],
+      "regression_checks": [
+        "Named setup is either paid off or intentionally preserved as unresolved with support.",
+        "Repair does not create a new contradiction in continuity state."
+      ],
+      "editorial_brief": [
+        "Close or deliberately carry forward setup/payoff obligations.",
+        "Use continuity and chapter obligations to place the payoff at the correct moment."
+      ]
+    },
+    {
+      "precedent_key": "weak_chapter_ending_hook",
+      "issue_family": "weak_chapter_ending_hook",
+      "strategy": "rewrite_ending",
+      "scope": "local",
+      "match_patterns": [
+        "weak ending",
+        "hook failure",
+        "chapter ending",
+        "ending lacks hook",
+        "flat ending",
+        "no hook"
+      ],
+      "boundedness_notes": [
+        "Restrict the repair to the chapter ending or final beat unless the finding proves upstream support is missing.",
+        "Do not introduce a hook that breaks the chapter's established logic."
+      ],
+      "regression_checks": [
+        "Ending now carries forward pressure, question, or consequence.",
+        "The revised hook remains consistent with the chapter's actual events."
+      ],
+      "editorial_brief": [
+        "Sharpen the final beat into a credible hook or consequence.",
+        "Use existing chapter stakes rather than bolting on a disconnected cliffhanger."
+      ]
+    },
+    {
+      "precedent_key": "reveal_timing_failure",
+      "issue_family": "reveal_timing_failure",
+      "strategy": "regenerate_scene",
+      "scope": "chapter",
+      "match_patterns": [
+        "reveal timing",
+        "reveal too early",
+        "reveal too late",
+        "premature reveal",
+        "delayed reveal"
+      ],
+      "boundedness_notes": [
+        "Adjust only the reveal window and its immediate setup/payoff scaffolding.",
+        "Keep already-valid continuity and plan beats intact where possible."
+      ],
+      "regression_checks": [
+        "Reveal lands at a more defensible point in scene order.",
+        "Setup signals still support the revised reveal timing."
+      ],
+      "editorial_brief": [
+        "Move the reveal to the beat where it creates pressure instead of diffusion.",
+        "Retain enough setup so the reveal feels earned after repair."
+      ]
+    },
+    {
+      "precedent_key": "continuity_contradiction",
+      "issue_family": "continuity_contradiction",
+      "strategy": "adjust_continuity",
+      "scope": "chapter",
+      "match_patterns": [
+        "continuity",
+        "contradiction",
+        "ledger mismatch",
+        "state conflict",
+        "conflict with ledger",
+        "fact conflict"
+      ],
+      "boundedness_notes": [
+        "Patch only the contradictory continuity span and any directly impacted ledger references.",
+        "Prefer fact-preserving correction over broader prose regeneration."
+      ],
+      "regression_checks": [
+        "Contradicted fact now matches the active ledger or established fact set.",
+        "Repair introduces no new contradiction in adjacent continuity references."
+      ],
+      "editorial_brief": [
+        "Resolve the contradiction against the active continuity source of truth.",
+        "Keep the correction narrowly bounded to the conflicting fact pattern."
+      ]
+    }
+  ]
+}

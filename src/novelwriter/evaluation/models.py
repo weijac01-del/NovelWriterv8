@@ -119,6 +119,12 @@ class RepairRecommendation(BaseModel):
     requires_manual_review: bool = False
     estimated_blast_radius: str = "local"
     confidence: float = Field(ge=0.0, le=1.0, default=0.7)
+    precedent_key: str | None = None
+    issue_family: str | None = None
+    repair_scope: str = "local"
+    boundedness_notes: list[str] = Field(default_factory=list)
+    regression_checks: list[str] = Field(default_factory=list)
+    editorial_brief: list[str] = Field(default_factory=list)
 
 
 class RepairPlan(BaseModel):
