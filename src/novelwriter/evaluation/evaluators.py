@@ -665,8 +665,9 @@ class RevisionDeltaEvaluator(EvaluatorBase):
         still_present = 0
         for issue in issues:
             keywords = [
-                w.lower() for w in issue.split()
-                if len(w) > 3
+                re.sub(r"[^\w]", "", w).lower()
+                for w in issue.split()
+                if len(re.sub(r"[^\w]", "", w)) > 3
             ]
             if keywords and all(
                 kw in revised_lower for kw in keywords
@@ -1512,6 +1513,20 @@ class DialogueQualityEvaluator(EvaluatorBase):
         re.IGNORECASE,
     )
 
+    # A single speech exceeding this word count is flagged as potential
+    # exposition dump — 50 words approximates a ~3-sentence monologue.
+    _EXPOSITION_WORD_THRESHOLD: int = 50
+
+    # This many consecutive dialogue-only lines (no action beats)
+    # signals a "talking heads" scene lacking physical grounding.
+    _TALKING_HEADS_LINE_THRESHOLD: int = 6
+
+    # Dialogue is considered excessively unattributed when more than
+    # this ratio of lines lack tags/actions AND at least the minimum
+    # count is reached.
+    _UNATTRIBUTED_RATIO_THRESHOLD: float = 0.7
+    _UNATTRIBUTED_MIN_COUNT: int = 4
+
     @property
     def evaluator_id(self) -> str:
         return "dialogue_quality_evaluator"
@@ -1555,7 +1570,7 @@ class DialogueQualityEvaluator(EvaluatorBase):
         # --- Check 1: exposition dumping (long dialogue speeches) ---
         long_speeches = [
             d for d in dialogue_matches
-            if len(d.split()) > 50
+            if len(d.split()) > self._EXPOSITION_WORD_THRESHOLD
         ]
         if long_speeches:
             deductions += 0.15 * min(len(long_speeches), 3)
@@ -1596,7 +1611,7 @@ class DialogueQualityEvaluator(EvaluatorBase):
             else:
                 consecutive_dialogue = 0
 
-        if max_consecutive >= 6:
+        if max_consecutive >= self._TALKING_HEADS_LINE_THRESHOLD:
             deductions += 0.25
             findings.append(EvaluationFinding(
                 finding_id=_make_id(),
@@ -1635,7 +1650,7 @@ class DialogueQualityEvaluator(EvaluatorBase):
 
         if dialogue_lines_total > 0:
             unattr_ratio = unattributed / dialogue_lines_total
-            if unattr_ratio > 0.7 and unattributed >= 4:
+            if unattr_ratio > self._UNATTRIBUTED_RATIO_THRESHOLD and unattributed >= self._UNATTRIBUTED_MIN_COUNT:
                 deductions += 0.15
                 findings.append(EvaluationFinding(
                     finding_id=_make_id(),
