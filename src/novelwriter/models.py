@@ -55,7 +55,7 @@ class GovernanceStateSnapshot(BaseModel):
 
 
 class ModeMetadata(BaseModel):
-    """Project/workflow mode scaffolding for Hybrid and Quick Draft."""
+    """Project/workflow mode scaffolding for hybrid, quick_draft, heavy_outliner, discovery, and series modes."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -438,7 +438,7 @@ class ChapterOutline(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    chapter_id: str
+    chapter_id: StableId
     chapter_number: int
     title: str
     summary: str
@@ -453,7 +453,7 @@ class PlanningArtifact(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    spec_id: str
+    spec_id: StableId
     chapter_outlines: list[ChapterOutline]
     total_planned_words: int
     arc_summary: str
@@ -465,7 +465,7 @@ class ChapterDraft(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    chapter_id: str
+    chapter_id: StableId
     chapter_number: int
     title: str
     draft_text: str
@@ -477,7 +477,7 @@ class DraftBundle(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    spec_id: str
+    spec_id: StableId
     chapters: list[ChapterDraft]
     total_word_count: int
 
@@ -487,7 +487,7 @@ class ExportBundle(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    export_id: str
+    export_id: StableId
     project_title: str
     exported_at: str
     spec_summary: str

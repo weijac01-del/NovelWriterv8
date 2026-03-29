@@ -664,7 +664,7 @@
     },
     "ModeMetadata": {
       "additionalProperties": false,
-      "description": "Project/workflow mode scaffolding for Hybrid and Quick Draft.",
+      "description": "Project/workflow mode scaffolding for hybrid, quick_draft, heavy_outliner, discovery, and series modes.",
       "properties": {
         "default_mode": {
           "default": false,

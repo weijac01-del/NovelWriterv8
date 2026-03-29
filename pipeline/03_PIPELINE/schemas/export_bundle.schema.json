@@ -7,6 +7,7 @@
       "type": "integer"
     },
     "export_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
       "title": "Export Id",
       "type": "string"
     },

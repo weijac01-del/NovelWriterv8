@@ -5,6 +5,7 @@
       "description": "Draft manuscript document for a single chapter.",
       "properties": {
         "chapter_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
           "title": "Chapter Id",
           "type": "string"
         },
@@ -47,6 +48,7 @@
       "type": "array"
     },
     "spec_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
       "title": "Spec Id",
       "type": "string"
     },
