@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "id": "ERP-SEMANTIC-GATING-V1",
+    "type": "editorial_rule_pack",
+    "status": "active",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Derived from qa_check_candidate evidence table."
+    },
+    "promotion": {
+      "promoted_from": "done/production_extraction_layer_v2/assets/framework_populated/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json",
+      "promoted_at": "2026-03-28",
+      "runtime_role": "runtime_controls.selected_packs.editorial_rule_pack_id",
+      "promotion_reason": "Currently selected runtime control on live main; materially reusable safety/governance rule pack that constrains downstream ingestion; unknown-rights source remains abstraction-only downstream."
+    }
+  },
+  "function": "supplemental_semantic_ingestion_gating",
+  "goal": "Ensure safe use of semantic supplemental sources in downstream pack population.",
+  "rules": [
+    {
+      "rule_id": "ERP-SEM-01",
+      "type": "do",
+      "rule": "Semantic backbone files are suitable for direct structured ingestion with attribution review.",
+      "rationale": "Imported from production-ready QA check candidate.",
+      "severity": "strong"
+    },
+    {
+      "rule_id": "ERP-SEM-02",
+      "type": "do",
+      "rule": "Narrative graph edges may be directly ingested structurally, but text-bearing payloads stay abstracted.",
+      "rationale": "Imported from production-ready QA check candidate.",
+      "severity": "strong"
+    }
+  ],
+  "applicability": {
+    "scene_types": [
+      "investigation_or_explanation",
+      "dialogue_exchange"
+    ],
+    "genres": [
+      "all"
+    ],
+    "pov_modes": [
+      "close_third",
+      "limited_third",
+      "mixed"
+    ]
+  },
+  "diagnostic_questions": [
+    "Does this asset preserve abstraction-only policy where required?",
+    "Are confusable terms disambiguated before generation?"
+  ],
+  "source_trace": [
+    "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/production_ready/evidence_candidates/qa_check_candidate.jsonl.gz",
+    "Source Material/Working/agent_3_semantic_diction_supplemental_batch/manifests/production_manifest.json"
+  ]
+}
