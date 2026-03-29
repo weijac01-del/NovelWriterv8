@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "id": "NG-INTERACTION-MOTIFS-V1",
+    "type": "narrative_graph",
+    "status": "active",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Derived from production-ready narrative graph candidates."
+    },
+    "promotion": {
+      "promoted_from": "done/production_extraction_layer_v2/assets/framework_populated/narrative_graph/NG-INTERACTION-MOTIFS-V1.json",
+      "promoted_at": "2026-03-28",
+      "runtime_role": "runtime_controls.selected_packs.narrative_graph_id",
+      "promotion_reason": "Currently selected runtime control on live main; materially reusable anonymized interaction motif graph; unknown-rights source remains abstraction-only downstream."
+    }
+  },
+  "interaction_motifs": [
+    {
+      "interaction_motif": "Person1->Person2",
+      "count": 56321,
+      "support_count": 56321
+    },
+    {
+      "interaction_motif": "Person2->Person1",
+      "count": 48729,
+      "support_count": 48729
+    },
+    {
+      "interaction_motif": "SPEAKER_1->SPEAKER_2",
+      "count": 793,
+      "support_count": 793
+    },
+    {
+      "interaction_motif": "SPEAKER_2->SPEAKER_1",
+      "count": 683,
+      "support_count": 683
+    },
+    {
+      "interaction_motif": "SPEAKER_2->SPEAKER_3",
+      "count": 233,
+      "support_count": 233
+    },
+    {
+      "interaction_motif": "Person2->Person3",
+      "count": 187,
+      "support_count": 187
+    },
+    {
+      "interaction_motif": "SPEAKER_3->SPEAKER_2",
+      "count": 186,
+      "support_count": 186
+    },
+    {
+      "interaction_motif": "Person1->Person3",
+      "count": 186,
+      "support_count": 186
+    },
+    {
+      "interaction_motif": "Person3->Person1",
+      "count": 166,
+      "support_count": 166
+    },
+    {
+      "interaction_motif": "Person3->Person2",
+      "count": 157,
+      "support_count": 157
+    }
+  ],
+  "graph_constraints": [
+    "Use anonymized motif structure only.",
+    "Do not propagate text-bearing payloads without abstraction."
+  ],
+  "source_trace": [
+    "Source Material/Working/agent_3_semantic_diction_supplemental_batch/outputs/production_ready/evidence_candidates/narrative_graph_candidate.jsonl.gz",
+    "Source Material/Working/agent_3_semantic_diction_supplemental_batch/manifests/production_manifest.json"
+  ]
+}
