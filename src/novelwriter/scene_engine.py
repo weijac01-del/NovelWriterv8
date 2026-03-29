@@ -1163,3 +1163,42 @@ class SetupPayoffTracker:
             return False
         hits = sum(1 for w in words if w in corpus)
         return hits / len(words) >= _BEAT_MATCH_RATIO
+
+
+# ---------------------------------------------------------------------------
+# Scene Lexicon Loader (WS-8B)
+# ---------------------------------------------------------------------------
+
+import json
+import logging
+from pathlib import Path as _Path
+
+_scene_engine_logger = logging.getLogger(__name__)
+
+_SCENE_LEXICON_PATH = (
+    _Path(__file__).resolve().parents[2]
+    / "libraries"
+    / "editorial_packs"
+    / "scene_lexicon_pack"
+    / "SLX-GLOBAL-SCENE-SIGNALS-V1.json"
+)
+
+
+def load_scene_lexicon() -> dict:
+    """Load scene lexicon signals for richer scene variety.
+
+    Returns the parsed JSON dict, or an empty dict if the file
+    is missing or cannot be read.
+    """
+    if not _SCENE_LEXICON_PATH.exists():
+        _scene_engine_logger.warning(
+            "Scene lexicon not found at %s — returning empty dict.",
+            _SCENE_LEXICON_PATH,
+        )
+        return {}
+    try:
+        with open(_SCENE_LEXICON_PATH, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (json.JSONDecodeError, OSError) as exc:
+        _scene_engine_logger.warning("Failed to load scene lexicon: %s", exc)
+        return {}

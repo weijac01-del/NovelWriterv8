@@ -19,6 +19,7 @@ VALID_CATEGORIES = frozenset({
     "narrative_voice",
     "emotional_arc",
     "dialogue_quality",
+    "editorial_rules",
 })
 
 
@@ -121,6 +122,7 @@ def create_default_registry() -> EvaluationRegistry:
         ContinuityEvaluator,
         ContradictionDetector,
         DialogueQualityEvaluator,
+        EditorialRuleEvaluator,
         EmotionalArcEvaluator,
         NarrativeVoiceEvaluator,
         PacingEvaluator,
@@ -142,4 +144,5 @@ def create_default_registry() -> EvaluationRegistry:
     registry.register(NarrativeVoiceEvaluator())
     registry.register(EmotionalArcEvaluator())
     registry.register(DialogueQualityEvaluator())
+    registry.register(EditorialRuleEvaluator())
     return registry

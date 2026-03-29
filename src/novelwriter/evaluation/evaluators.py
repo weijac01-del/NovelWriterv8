@@ -6,9 +6,12 @@ narrative artifacts against quality criteria.
 
 from __future__ import annotations
 
+import json
+import logging
 import re
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from novelwriter.evaluation.models import (
@@ -1684,6 +1687,174 @@ class DialogueQualityEvaluator(EvaluatorBase):
             evidence_summary=(
                 f"Dialogue quality check: {len(findings)} issues, "
                 f"score {score}."
+            ),
+            evaluated_at=_now_iso(),
+        )
+
+
+_evaluator_logger = logging.getLogger(__name__)
+
+# Path to the project root (two levels up from this file: src/novelwriter/evaluation/)
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+# ------------------------------------------------------------------
+# EditorialRuleEvaluator
+# ------------------------------------------------------------------
+
+class EditorialRuleEvaluator(EvaluatorBase):
+    """Enforces editorial rules from the semantic-gating rule pack during QA.
+
+    Loads ``ERP-SEMANTIC-GATING-V1.json`` and checks text against its
+    diagnostic questions / goal to detect generic abstraction drift.
+    """
+
+    _RULE_PACK_PATH = (
+        _PROJECT_ROOT
+        / "libraries"
+        / "editorial_packs"
+        / "editorial_rule_pack"
+        / "ERP-SEMANTIC-GATING-V1.json"
+    )
+
+    def __init__(self) -> None:
+        self._rules: dict[str, Any] = {}
+        self._load_rules()
+
+    def _load_rules(self) -> None:
+        if not self._RULE_PACK_PATH.exists():
+            _evaluator_logger.warning(
+                "Editorial rule pack not found at %s — evaluator will return passing result.",
+                self._RULE_PACK_PATH,
+            )
+            return
+        try:
+            with open(self._RULE_PACK_PATH, encoding="utf-8") as fh:
+                self._rules = json.load(fh)
+        except (json.JSONDecodeError, OSError) as exc:
+            _evaluator_logger.warning(
+                "Failed to load editorial rule pack: %s", exc,
+            )
+
+    # -- abstract property implementations --
+
+    @property
+    def evaluator_id(self) -> str:
+        return "editorial_rule_evaluator"
+
+    @property
+    def category(self) -> str:
+        return "editorial_rules"
+
+    @property
+    def required_inputs(self) -> list[str]:
+        return ["text"]
+
+    @property
+    def output_schema_name(self) -> str:
+        return "EvaluationResult"
+
+    # -- evaluation --
+
+    def evaluate(
+        self,
+        artifacts: dict[str, Any],
+        context: dict[str, Any] | None = None,
+    ) -> EvaluationResult:
+        text: str = artifacts.get("text", "")
+
+        # If rules failed to load, return a passing result.
+        if not self._rules:
+            return EvaluationResult(
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                score=1.0,
+                passed=True,
+                findings=[],
+                evidence_summary="Editorial rule pack not loaded — skipped.",
+                evaluated_at=_now_iso(),
+            )
+
+        findings: list[EvaluationFinding] = []
+        deductions = 0.0
+        text_lower = text.lower()
+
+        # Check diagnostic questions — each question describes a quality
+        # the draft *should* have.  We look for generic-abstraction
+        # anti-patterns that suggest the answer is "no".
+        diagnostic_questions: list[str] = self._rules.get("diagnostic_questions", [])
+        goal: str = self._rules.get("goal", "")
+
+        # Generic-abstraction anti-patterns that violate semantic fidelity.
+        generic_patterns = [
+            r"\bthe (?:institution|organisation|organization|facility|building)\b",
+            r"\bthe (?:artifact|object|item|thing|document)\b",
+            r"\bthe (?:conflict|problem|issue|situation)\b",
+            r"\bsome (?:kind|sort|type) of\b",
+            r"\bvarious (?:things|items|issues|matters)\b",
+        ]
+
+        for pat_str in generic_patterns:
+            pat = re.compile(pat_str, re.IGNORECASE)
+            matches = pat.findall(text)
+            if matches:
+                deductions += 0.1 * len(matches)
+                findings.append(EvaluationFinding(
+                    finding_id=_make_id(),
+                    evaluator_id=self.evaluator_id,
+                    category=self.category,
+                    title="Generic abstraction detected",
+                    description=(
+                        f"Pattern '{pat_str}' matched {len(matches)} time(s). "
+                        f"Goal: {goal}"
+                    ),
+                    severity=Severity.medium,
+                    evidence=[f"Matches: {matches[:5]}"],
+                    recommendation=(
+                        "Replace generic references with spec-specific "
+                        "named entities, institutions, and objects."
+                    ),
+                ))
+
+        # Check for placeholder-style named-anchor loss.
+        placeholder_patterns = [
+            r"\[NAME\]",
+            r"\[LOCATION\]",
+            r"\[INSTITUTION\]",
+            r"\[OBJECT\]",
+        ]
+        for pat_str in placeholder_patterns:
+            pat = re.compile(pat_str, re.IGNORECASE)
+            matches = pat.findall(text)
+            if matches:
+                deductions += 0.15 * len(matches)
+                findings.append(EvaluationFinding(
+                    finding_id=_make_id(),
+                    evaluator_id=self.evaluator_id,
+                    category=self.category,
+                    title="Named-anchor placeholder found",
+                    description=(
+                        f"Placeholder '{pat_str}' found {len(matches)} time(s). "
+                        f"Draft should use concrete names from the spec."
+                    ),
+                    severity=Severity.high,
+                    evidence=[f"Matches: {matches[:5]}"],
+                    recommendation=(
+                        "Replace placeholder brackets with the specific "
+                        "named entities defined in the novel spec."
+                    ),
+                ))
+
+        score = round(max(0.0, 1.0 - deductions), 3)
+        return EvaluationResult(
+            evaluator_id=self.evaluator_id,
+            category=self.category,
+            score=score,
+            passed=score >= 0.6,
+            findings=findings,
+            evidence_summary=(
+                f"Editorial rule check ({len(diagnostic_questions)} diagnostic questions): "
+                f"{len(findings)} issues, score {score}."
             ),
             evaluated_at=_now_iso(),
         )

@@ -962,3 +962,36 @@ class EditorialIntelligenceEngine:
                 current_auto_count += 1
 
         return decisions
+
+
+# ---------------------------------------------------------------------------
+# Narrative Graph Loader (WS-8B)
+# ---------------------------------------------------------------------------
+
+_NARRATIVE_GRAPH_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "libraries"
+    / "editorial_packs"
+    / "narrative_graph"
+    / "NG-INTERACTION-MOTIFS-V1.json"
+)
+
+
+def load_narrative_graph() -> dict:
+    """Load narrative interaction-motif graph for narrative analysis.
+
+    Returns the parsed JSON dict, or an empty dict if the file
+    is missing or cannot be read.
+    """
+    if not _NARRATIVE_GRAPH_PATH.exists():
+        logger.warning(
+            "Narrative graph not found at %s — returning empty dict.",
+            _NARRATIVE_GRAPH_PATH,
+        )
+        return {}
+    try:
+        with open(_NARRATIVE_GRAPH_PATH, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.warning("Failed to load narrative graph: %s", exc)
+        return {}
