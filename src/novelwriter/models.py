@@ -1131,6 +1131,7 @@ class ChapterPacket(BaseModel):
     revision_tasks: list[RevisionTaskArtifact] = Field(default_factory=list)
     revision_lane_summary: list[RevisionLaneSummary] = Field(default_factory=list)
     blocking_reasons: list[str] = Field(default_factory=list)
+    plan_specificity_score: float = Field(default=0.0, ge=0.0, le=1.0)
     regeneration_budget: int = Field(default=2, ge=0)
     regeneration_used: int = Field(default=0, ge=0)
     state_history: list[ChapterPacketStateEvent] = Field(default_factory=list)

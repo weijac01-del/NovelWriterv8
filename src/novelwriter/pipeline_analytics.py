@@ -53,6 +53,7 @@ class QAMetric(BaseModel):
     revision_applied: bool = False
     revision_cycles: int = 0
     post_revision_status: str | None = None
+    revision_effectiveness: float | None = None
 
 
 class RunMetrics(BaseModel):
@@ -266,9 +267,15 @@ class PipelineAnalytics:
         revision_applied = getattr(result, "revision_applied", False)
         revision_cycles = 0
         post_revision_status = None
+        revision_effectiveness = None
         if revision_log is not None:
             revision_cycles = getattr(revision_log, "total_passes", 0)
             post_revision_status = getattr(revision_log, "final_qa_status", None)
+            # Compute revision effectiveness as ratio of resolved to found
+            total_found = getattr(revision_log, "total_issues_found", 0)
+            total_resolved = getattr(revision_log, "total_issues_resolved", 0)
+            if total_found > 0:
+                revision_effectiveness = round(total_resolved / total_found, 4)
 
         return QAMetric(
             overall_status=overall_status,
@@ -280,6 +287,7 @@ class PipelineAnalytics:
             revision_applied=revision_applied,
             revision_cycles=revision_cycles,
             post_revision_status=post_revision_status,
+            revision_effectiveness=revision_effectiveness,
         )
 
     # -- analysis -----------------------------------------------------------

@@ -125,6 +125,11 @@ class BoundedRepairPlanner:
         if precedent and precedent.get("escalation") == "manual_review":
             needs_manual = True
 
+        success_criteria = (
+            f"The flagged {finding.category} issue '{finding.title}' "
+            f"should no longer appear in re-evaluation."
+        )
+
         return RepairRecommendation(
             recommendation_id=_make_id(),
             finding_id=finding.finding_id,
@@ -142,4 +147,5 @@ class BoundedRepairPlanner:
             confidence=finding.confidence,
             precedent_id=str(precedent.get("precedent_id")) if precedent else None,
             precedent_rationale=str(precedent.get("rationale")) if precedent else None,
+            metadata={"success_criteria": success_criteria},
         )
