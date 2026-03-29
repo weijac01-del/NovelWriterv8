@@ -2,7 +2,7 @@
 
 ## Overview
 
-NovelWriter ships with demo fixtures and CLI commands that let you exercise the full Golden Path pipeline without external AI providers. This document explains how to run demos, what output to expect, and how to validate results.
+NovelWriter ships with demo fixtures and CLI commands that let you exercise the full Golden Path Workflow without external AI providers. This document explains how to run demos, what output to expect, and how to validate results.
 
 ---
 
@@ -16,7 +16,7 @@ fixtures/golden_path_demo.json
 
 This file contains a pre-configured seed packet with all fields needed to drive the pipeline end-to-end. Additional fixtures are organized under:
 
-- **`fixtures/golden/`** — 15 valid example packets (seed, chapter, research, concept, feedback, topic signal, QA results, revision variants)
+- **`fixtures/golden/`** — 15 valid example packets (seed, chapter, research, concept, feedback, topic signal, Editorial Review results, revision variants)
 - **`fixtures/edge_cases/`** — 22 intentionally invalid cases for validation and error-handling tests
 
 ---
@@ -34,8 +34,8 @@ novelwriter run-golden-path \
 This command:
 
 1. Accepts a seed idea as a quoted string argument.
-2. Drives the idea through all 13 Golden Path stages (concept generation → evaluation → greenlight → spec generation → spec lock → planning → drafting → continuity → QA → repair → revision → export → manifest).
-3. Writes all artifacts to the specified `--output-dir`.
+2. Drives the idea through all 13 Golden Path stages (concept generation → evaluation → greenlight → Blueprint generation → Blueprint lock → planning → drafting → continuity → Editorial Review → repair → revision → export → manifest).
+3. Writes all documents to the specified `--output-dir`.
 
 ### Smoke Test
 
@@ -43,7 +43,7 @@ This command:
 novelwriter smoke
 ```
 
-Validates schema examples and confirms the runtime can load and process fixture data without errors. Use this as a quick health check after installation or configuration changes.
+Validates schema examples and confirms the system can load and process fixture data without errors. Use this as a quick health check after installation or configuration changes.
 
 ### Web Demo
 
@@ -55,32 +55,32 @@ Validates schema examples and confirms the runtime can load and process fixture 
 
 2. **Open the UI:** Navigate to `http://localhost:8000` (redirects to `/new-run`).
 
-3. **Enter a seed idea** in the text area on the New Run page.
+3. **Enter a seed idea** in the text area on the New Project page.
 
 4. **Greenlight the concept** when prompted — this enforces the mandatory greenlight checkpoint.
 
-5. **Watch the pipeline** execute stage by stage. Progress is visible in the run detail view.
+5. **Watch the Workflow** execute stage by stage. Progress is visible in the Workflow detail view.
 
 Available frontend routes:
 
 | Route | Purpose |
 |---|---|
-| `/new-run` | Start a new Golden Path run |
-| `/dashboard` | Overview of all runs |
-| `/runs` | List of pipeline runs |
-| `/runs/:checkpointId` | Detail view for a specific run |
-| `/artifacts` | Browse all generated artifacts |
-| `/artifacts/:artifactId` | View a single artifact |
-| `/editor/:artifactId` | Edit an artifact |
-| `/compare/:artifactId/:otherRevision` | Diff two artifact revisions |
-| `/analytics` | Pipeline analytics |
+| `/new-run` | Start a new Golden Path Workflow |
+| `/dashboard` | Overview of all Projects |
+| `/runs` | List of Workflow history |
+| `/runs/:checkpointId` | Detail view for a specific Workflow |
+| `/artifacts` | Browse all generated documents |
+| `/artifacts/:artifactId` | View a single document |
+| `/editor/:artifactId` | Edit a document |
+| `/compare/:artifactId/:otherRevision` | Diff two document versions |
+| `/analytics` | Progress & Quality |
 | `/settings` | Configuration |
 
 ---
 
 ## Expected Output Structure
 
-After a successful Golden Path run, `demo_output/` contains:
+After a successful Golden Path Workflow, `demo_output/` contains:
 
 ```
 demo_output/
@@ -95,8 +95,8 @@ demo_output/
 | File | Description |
 |---|---|
 | `manuscript.md` | The generated novel draft in Markdown format |
-| `spec.json` | The validated and locked specification that governed drafting |
-| `qa_report.md` | Structural and narrative evaluator results with severity ratings |
+| `spec.json` | The validated and locked Blueprint that governed drafting |
+| `qa_report.md` | Structural and narrative Editorial Review results with severity ratings |
 | `planning.md` | Chapter-level planning output from the planning stage |
 | `continuity.json` | Canonical continuity ledger tracking entities, events, and consistency |
 | `manifest.json` | Full run manifest including stage timestamps, inference records, and versioning metadata |
@@ -113,11 +113,11 @@ pytest tests/test_golden_path.py -v
 
 This runs the Golden Path integration tests, verifying that:
 
-- All pipeline stages execute in correct order
-- Greenlight checkpoint is enforced before spec generation
-- Spec lock is enforced before drafting
-- QA gates produce blocking/non-blocking results
-- Output artifacts are well-formed and pass schema validation
+- All Workflow stages execute in correct order
+- Greenlight checkpoint is enforced before Blueprint generation
+- Blueprint lock is enforced before drafting
+- Editorial Review gates produce blocking/non-blocking results
+- Output documents are well-formed and pass schema readiness checks
 
 ### Broader Validation
 

@@ -22,19 +22,19 @@ summary: Root navigation for the NovelWriter MVP repository.
 - `docs/project-instructions/File Management System (AI-Optimized).md`
 - `docs/project-instructions/Checklist and Status.md`
 
-## Pipeline structure
+## Workflow structure
 
 - `pipeline/00_ADMIN/` — governance, policies, decision log.
 - `pipeline/01_CORPUS_STATIC/` — static corpora vault (metadata-only in MVP).
-- `pipeline/02_CORPUS_RUNS/` — run-specific packets and inputs.
+- `pipeline/02_CORPUS_RUNS/` — project-specific packets and inputs.
 - `pipeline/03_PIPELINE/` — schema registry, rubrics, validators.
-- `pipeline/04_SPECS/` — Novel Specs (locked, versioned).
+- `pipeline/04_SPECS/` — Novel Blueprints (locked, versioned).
 - `pipeline/05_DRAFTS/` — drafts and chapter packets.
 - `pipeline/06_EXPORTS/` — export bundles.
 - `pipeline/07_PROMPTS/` — prompt library.
 - `pipeline/08_AUTOMATIONS/` — scripts and workflows.
 - `pipeline/09_TESTS/` — acceptance and regression notes.
-- `pipeline/99_ARCHIVE/` — deprecated artifacts.
+- `pipeline/99_ARCHIVE/` — deprecated documents.
 
 ## Key docs
 

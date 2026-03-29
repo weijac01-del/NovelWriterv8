@@ -1,5 +1,7 @@
 ## Checklist / Status — Current Reality
 
+> **Controlling authority:** Architecture canon docs in `docs/architecture/` and terminology policy `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`.
+>
 > **Last audited:** 2026-03-28
 > **Based on:** `docs/audits/repo_truth_audit.md` and direct code inspection.
 >
@@ -26,10 +28,10 @@
 - [x] Canonical folder structure (00–99) — present in `pipeline/` directory
 - [x] Schema models — strict Pydantic v2 models in `src/novelwriter/models.py`; JSON Schema exports in `pipeline/03_PIPELINE/schemas/`
 - [x] Packet formats (Seed Packet, Concept Packet, Research Packet, Feedback Packet) — defined and used
-- [x] Novel Spec (variable taxonomy + field definitions) — `NovelSpec` Pydantic model, full field set
+- [x] Novel Blueprint (variable taxonomy + field definitions) — `NovelSpec` Pydantic model, full field set
 - [x] Continuity Ledger schema (entities, timeline, setup/payoff, threads) — `src/novelwriter/continuity_ledger.py`
 - [x] Style Palette model (tone/diction/rhythm/narration_distance/content_intensity sliders) — `StyleControls` model
-- [x] QA Results model (pass/fail + severity + suggested remediation) — `QAResult` family
+- [x] Editorial Review Results model (pass/fail + severity + suggested remediation) — `QAResult` family
 - [x] Cross-cutting stable IDs and versioning conventions — governance layer present
 - [x] CLI entrypoint (`novelwriter`) with 17 commands including `serve`, `source-registry`, `platform`, and more
 
@@ -65,7 +67,7 @@
 - [x] Style preset library (literary, thriller, romance, fantasy, scifi, default)
 - [x] Genre bundle library present
 - [x] Originality-safe style policy documented; author-imitation framing explicitly prohibited
-- [x] Style QA checklist present
+- [x] Style Editorial Assessment checklist present
 - [x] `StyleDriftEvaluator` evaluator in evaluation layer
 - 🟡 Style Wizard UI: genre dropdown exists in Golden Path launch form; dedicated UI for editing the full style parameter space is not yet built (see `docs/audits/repo_truth_audit.md` §13)
 
@@ -89,27 +91,27 @@
 
 ---
 
-### G) Spec System (M4) ✅ / 🟡
+### G) Blueprint System (M4) ✅ / 🟡
 
-- [x] Novel Spec Builder — `SpecBuilder` (`src/novelwriter/spec_builder.py`, 673 lines)
-- [x] Spec Validator — `SpecValidator` checks completeness + consistency + ratings compliance
-- [x] Spec lock — `SpecLocker` enforces lock-before-draft requirement
-- [x] Spec versioning — governance layer present
-- [x] Spec review/edit/lock workflow — editor and validate-lock flows exist in web control plane
-- 🟡 Full spec review step in Golden Path wizard UI: validate-lock flow exists but the Golden Path wizard does not yet surface a rich spec review/edit screen before locking
+- [x] Novel Blueprint Builder — `SpecBuilder` (`src/novelwriter/spec_builder.py`, 673 lines)
+- [x] Blueprint Validator — `SpecValidator` checks completeness + consistency + ratings compliance
+- [x] Blueprint lock — `SpecLocker` enforces lock-before-draft requirement
+- [x] Blueprint versioning — governance layer present
+- [x] Blueprint review/edit/lock workflow — editor and readiness check / governing baseline flows exist in web control plane
+- 🟡 Full Blueprint review step in Golden Path wizard UI: readiness check and governing baseline flow exists but the Golden Path wizard does not yet surface a rich Blueprint review/edit screen before locking
 
 ---
 
-### H) Drafting + QA (M5) ✅ / 🟡
+### H) Drafting + Editorial Review (M5) ✅ / 🟡
 
 - [x] Chapter drafting loop — `DraftingEngine` produces chapter text per plan
 - [x] Continuity Ledger updates after each chapter — `ContinuityUpdater` stage
-- [x] QA Gatekeeper rules (17 evaluators): POV, repetition, contradiction, continuity, pacing, style drift, obligation, plan-following, timeline, character knowledge, object custody, world rules, setup/payoff, reveal timing, and more
-- [x] Enhanced QA gate wired into Golden Path — blocking gates enforced
+- [x] Editorial Review Gatekeeper rules (17 evaluators): POV, repetition, contradiction, continuity, pacing, style drift, obligation, plan-following, timeline, character knowledge, object custody, world rules, setup/payoff, reveal timing, and more
+- [x] Enhanced Editorial Review gate wired into Golden Path — blocking gates enforced
 - [x] Regeneration controls — `RepairEngine` (`src/novelwriter/repair_engine.py`, 1,121 lines)
-- [x] Chapter-level QA harness with benchmark support
+- [x] Chapter-level Editorial Review harness with benchmark support
 - 🟡 AI-powered drafting as Golden Path baseline: the `SceneEngine` (`src/novelwriter/scene_engine.py`, 1,111 lines) and AI prompt `drafting.prompt.yml` exist, but the Golden Path currently uses deterministic template-based `DraftingEngine`; AI drafting is not the standard path yet
-- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web progress view tracks stage completion but does not render planning artifacts for user review before drafting
+- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web progress view tracks stage completion but does not render planning documents for user review before drafting
 
 ---
 
@@ -118,7 +120,7 @@
 - [x] Automated multi-pass revision — `RevisionPipeline` in `src/novelwriter/revision_engine.py`
 - [x] Three revision passes: developmental, continuity, line — each with YAML prompt definitions
 - [x] Change logs per revision pass
-- [x] Acceptance thresholds — revision pass QA checklist present
+- [x] Acceptance thresholds — revision pass Editorial Assessment checklist present
 - [x] `SpanRepairEngine` for targeted in-place repairs
 - [x] Revision integrated into Golden Path end-to-end
 
@@ -126,12 +128,12 @@
 
 ### J) Output & Export (M7) ✅ / 🟡
 
-- [x] Export artifacts: manuscript, outline, marketing pack, trace logs
+- [x] Export documents: manuscript, outline, marketing pack, trace logs
 - [x] Export formats: EPUB + JSON bundle — `ExportBundler` in `src/novelwriter/export_engine.py` (1,119 lines)
 - [x] Publish-ready package templates present
 - [x] Pipeline analytics — `src/novelwriter/pipeline_analytics.py`; analytics page in web UI
 - [x] Backend `GET /api/export-center` endpoint; `getExportCenter()` in frontend API client
-- 🟡 Export trigger in UI: the Golden Path results view displays artifacts grouped by type but does not yet offer a "Download EPUB" or "Download Bundle" action button (see `docs/audits/repo_truth_audit.md` §15)
+- 🟡 Export trigger in UI: the Golden Path results view displays documents grouped by type but does not yet offer a "Download EPUB" or "Download Bundle" action button (see `docs/audits/repo_truth_audit.md` §15)
 - 🟡 Live progress (SSE): backend `GET /api/runs/{run_id}/events` SSE endpoint exists; frontend does not yet consume SSE — `ProgressStep` uses polling rather than live streaming (see `docs/audits/repo_truth_audit.md` §16)
 
 ---
@@ -149,7 +151,7 @@
 | Gap | Severity |
 |-----|---------|
 | Style Wizard UI for full style parameter editing | Medium |
-| Planning artifact visibility before drafting in web UI | Medium |
+| Planning document visibility before drafting in web UI | Medium |
 | Export download button in Golden Path results view | Medium |
 | AI-powered drafting as the Golden Path standard path | Medium |
 | Full automated end-to-end trend collection from external sources | Low |
@@ -173,6 +175,8 @@
 
 ### Where to go from here
 
+- **To understand the controlling architecture:** read `docs/architecture/README.md` and the 8 canon docs
+- **To understand terminology policy:** read `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
 - **To understand what is built:** read `docs/audits/repo_truth_audit.md`
 - **To understand MVP pass/fail criteria:** read `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md` and `docs/mvp/MVP_GOLDEN_PATH.md`
 - **To understand current caveats:** read `docs/mvp/MVP_KNOWN_LIMITATIONS.md`

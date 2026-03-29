@@ -1,7 +1,14 @@
-# NovelWriter v2 — Repository Truth Audit
+# NovelWriter — Repository Truth Audit
 
 > Generated from codebase inspection. Classifies every major system area
 > as **working**, **partial**, **stale**, **misleading**, or **missing**.
+
+> **Controlling authority:** The architecture documents in `docs/product/`
+> (`PRODUCT_FOUNDATION.md`, `SYSTEM_WORKFLOW.md`) are the canonical source
+> for product architecture. This audit reflects the current implementation
+> truthfully against that canon. Where terminology differs between internal
+> code identifiers and writer-facing labels, this document preserves code
+> names verbatim and uses canonical product terms elsewhere.
 
 ---
 
@@ -35,7 +42,7 @@
 | 8 | Planning | `PlanningEngine` | ✅ |
 | 9 | Drafting | `DraftingEngine` | ✅ |
 | 10 | Continuity Update | `ContinuityUpdater` | ✅ |
-| 11 | QA Evaluation | `QAEvaluator` / `EnhancedQAGate` | ✅ |
+| 11 | Editorial Review | `QAEvaluator` / `EnhancedQAGate` | ✅ |
 | 12 | Revision (optional) | `RevisionPipeline` | ✅ |
 | 13 | Export | `ExportBundler` | ✅ |
 
@@ -113,7 +120,7 @@ All rule-based (no AI calls). `EvalHarness` runs evaluators and aggregates into 
 | `RevisionPipeline` | `revision_engine.py` | 832 |
 | `SpanRepairEngine` | `repair_engine.py` | 1,121 |
 
-`RevisionPipeline` runs multi-pass revision cycles (developmental → continuity → line editing) when QA fails. Enabled via `enable_revision=True` on `GoldenPathInput`. `RepairEngine` provides span-level targeted repair with `IssueReportBuilder`.
+`RevisionPipeline` runs multi-pass revision cycles (developmental → continuity → line editing) when editorial review fails. Enabled via `enable_revision=True` on `GoldenPathInput`. `RepairEngine` provides span-level targeted repair with `IssueReportBuilder`.
 
 ---
 
@@ -134,7 +141,7 @@ Tracks: entities, timeline events, setup/payoff pairs, unresolved threads, chapt
 **Location:** `src/novelwriter/export_engine.py` (1,119 lines)
 
 - EPUB generation with metadata, cover, chapter structure
-- JSON bundle export (full artifact graph)
+- JSON bundle export (full document graph)
 - `ExportBundler` in golden_path.py produces `ExportBundle` with file paths and manifest
 
 ---
@@ -149,12 +156,12 @@ Tracks: entities, timeline events, setup/payoff pairs, unresolved threads, chapt
 | `/new-run` | `GoldenPathPage` | 4-step wizard (Launch → Concepts → Progress → Results) |
 | `/dashboard` | `DashboardPage` | Stats, recent runs, quick actions |
 | `/runs` | `RunsPage` | Run history with status filtering |
-| `/runs/:checkpointId` | `RunDetailPage` | Timeline, graph, issues, artifacts |
-| `/artifacts` | `ArtifactBrowserPage` | Browse/filter artifacts |
-| `/artifacts/:artifactId` | `ArtifactDetailPage` | Rendered + raw + validation + history + lineage |
+| `/runs/:checkpointId` | `RunDetailPage` | Timeline, graph, issues, documents |
+| `/artifacts` | `ArtifactBrowserPage` | Browse/filter documents |
+| `/artifacts/:artifactId` | `ArtifactDetailPage` | Rendered + raw + validation + history + version tree |
 | `/editor/:artifactId` | `EditorPage` | JSON editor with structured/raw modes, validate-and-lock |
-| `/compare/:a/:b` | `ComparePage` | Revision diff |
-| `/analytics` | `AnalyticsPage` | Pipeline success rate, QA trends, word counts |
+| `/compare/:a/:b` | `ComparePage` | Version diff |
+| `/analytics` | `AnalyticsPage` | Pipeline success rate, editorial review trends, word counts |
 | `/settings` | `SettingsPage` | Provider configuration |
 
 **State:** Zustand (UI) + TanStack React Query (server). **26 tests pass.**
@@ -170,16 +177,16 @@ Tracks: entities, timeline events, setup/payoff pairs, unresolved threads, chapt
 | `export-schemas` | Dump Pydantic models as JSON Schema |
 | `smoke` | Quick pipeline smoke test |
 | `ingest` | Ingest corpus/research material |
-| `eval` | Run evaluation on an artifact |
+| `eval` | Run evaluation on a document |
 | `benchmark` | Run eval benchmark suite |
-| `export` | Export artifacts to EPUB/bundle |
+| `export` | Export documents to EPUB/bundle |
 | `providers` | List configured AI providers |
 | `run-pipeline` | Execute a named pipeline |
 | `spec-build` | AI-assisted spec generation |
 | `research` | Run research pipeline |
 | `editorial-checkpoints` | List editorial checkpoints |
 | `editorial-run-report` | Generate run report |
-| `editorial-qa-report` | Generate QA report |
+| `editorial-qa-report` | Generate editorial review report |
 | `editorial-ledger-report` | Generate continuity report |
 | `editorial-context-summary` | Summarize context bundle |
 | `run-golden-path` | Execute full Golden Path from CLI |
@@ -241,13 +248,13 @@ Backend has `StylePreset` enum (literary, thriller, romance, fantasy, scifi, def
 
 ## 14. Planning Visibility in UI — ⬛ Missing
 
-`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The `ProgressStep` component tracks stage completion but **does not render planning artifacts**. Users cannot view or edit chapter plans before drafting begins.
+`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The `ProgressStep` component tracks stage completion but **does not render planning documents**. Users cannot view or edit chapter plans before drafting begins.
 
 ---
 
 ## 15. Export Trigger in UI — ⬛ Missing
 
-Backend has `GET /api/export-center` endpoint and `ExportBundler` produces files. Frontend has `getExportCenter()` API function. However, **no download button or export trigger exists** in the Golden Path results view. The results step shows artifacts grouped by type but does not offer a "Download EPUB" or "Download Bundle" action.
+Backend has `GET /api/export-center` endpoint and `ExportBundler` produces files. Frontend has `getExportCenter()` API function. However, **no download button or export trigger exists** in the Golden Path results view. The results step shows documents grouped by type but does not offer a "Download EPUB" or "Download Bundle" action.
 
 ---
 

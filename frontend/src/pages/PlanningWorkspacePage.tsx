@@ -115,7 +115,7 @@ export function PlanningWorkspacePage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Planning Workspace</h1>
+          <h1 className="page-title">Planning Board</h1>
           <p className="text-sm text-muted">Binder, outliner, and corkboard over the same canonical chapter structure.</p>
         </div>
         <div className="page-actions">

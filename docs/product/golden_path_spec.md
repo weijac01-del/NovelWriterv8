@@ -1,11 +1,19 @@
-# NovelWriter v2 — Golden Path Specification
+# NovelWriter — Golden Path Specification
 
-> Canonical reference for the 13-stage MVP pipeline.
+> Canonical reference for the 13-stage MVP Workflow.
 > Source of truth: `src/novelwriter/golden_path.py`
+>
+> **Terminology note:** This document describes internal stage mechanics.
+> Internal class names, model names, and API routes are preserved as-is.
+> Writer-facing labels follow the canonical terminology policy
+> (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`):
+> Blueprint (not Spec), Document (not Artifact), Editorial Review (not QA),
+> Readiness Check (not Validation), Version (not Revision for history),
+> Workflow (not Pipeline/Run), Writing Studio (not Workstation).
 
 ---
 
-## Pipeline Flow
+## Workflow Flow
 
 ```
 seed_idea
@@ -28,19 +36,19 @@ seed_idea
 └─────────┬───────────┘
           ▼
 ┌─────────────────────┐
-│ 5. Spec Generate     │ → NovelSpec
+│ 5. Blueprint Generate│ → NovelSpec
 └─────────┬───────────┘
           ▼
 ┌─────────────────────┐
-│ 6. Spec Validate     │ → Validation pass/fail (BLOCKING)
+│ 6. Readiness Check   │ → Readiness pass/fail (BLOCKING)
 └─────────┬───────────┘
           ▼
 ┌─────────────────────┐
-│ 7. Spec Lock         │ → NovelSpec status=locked
+│ 7. Blueprint Lock    │ → NovelSpec status=locked
 └─────────┬───────────┘
           ▼
 ┌─────────────────────┐
-│ 8. Planning          │ → PlanningArtifact (chapter outlines)
+│ 8. Planning          │ → PlanningDocument (chapter outlines)
 └─────────┬───────────┘
           ▼
 ┌─────────────────────┐
@@ -52,11 +60,11 @@ seed_idea
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
-│ 11. QA Evaluation    │ → QaResults (pass/fail)
+│ 11. Editorial Review  │ → QaResults (pass/fail)
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
-│ 12. Revision (opt.)  │ → RevisionLog (if QA failed + enabled)
+│ 12. Revision (opt.)  │ → RevisionLog (if review failed + enabled)
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
@@ -96,7 +104,7 @@ Calls both phases with auto-selection of the highest-scoring concept. Used for C
 | State | `StageResult(stage="input_normalization")` |
 | Gate | None |
 
-Transforms raw user input into structured artifacts. `SeedPacket` captures the premise, themes, genre, and style controls. `ResearchPacket` captures genre conventions, tropes, and structural research. Style parameters are resolved from `StylePreset` enum (literary, thriller, romance, fantasy, scifi, default).
+Transforms raw user input into structured documents. `SeedPacket` captures the premise, themes, genre, and style controls. `ResearchPacket` captures genre conventions, tropes, and structural research. Style parameters are resolved from `StylePreset` enum (literary, thriller, romance, fantasy, scifi, default).
 
 ### Stage 2: Concept Generation
 
@@ -134,7 +142,7 @@ Scores concepts on originality, commercial viability, narrative potential, and g
 
 **This is the primary human-in-the-loop control point.** The pipeline halts after Stage 3 and presents concept candidates to the user. The user reviews scores, themes, and architecture, then greenlights one concept. This gate ensures the entire downstream pipeline operates on a concept the human approved.
 
-### Stage 5: Spec Generation
+### Stage 5: Blueprint Generation
 
 | Property | Value |
 |----------|-------|
@@ -144,7 +152,7 @@ Scores concepts on originality, commercial viability, narrative potential, and g
 | State | `StageResult(stage="spec_generation")` |
 | Gate | None |
 
-Produces the complete novel specification. `NovelSpec` contains:
+Produces the complete Novel Blueprint. `NovelSpec` contains:
 - `commercial_positioning` — genre, audience, comps
 - `story_architecture` — act structure, turning points
 - `character_profiles` — protagonist + supporting cast
@@ -154,7 +162,7 @@ Produces the complete novel specification. `NovelSpec` contains:
 
 When `use_ai_spec_builder=True`, uses `SpecBuilder` with AI calls. Otherwise, procedural generation from concept data.
 
-### Stage 6: Spec Validation (Blocking Gate)
+### Stage 6: Readiness Check (Blocking Gate)
 
 | Property | Value |
 |----------|-------|
@@ -162,11 +170,11 @@ When `use_ai_spec_builder=True`, uses `SpecBuilder` with AI calls. Otherwise, pr
 | Input | `NovelSpec` |
 | Output | `(is_valid: bool, issues: list[str])` |
 | State | `StageResult(stage="spec_validation")` |
-| Gate | **BLOCKING** — pipeline halts on failure |
+| Gate | **BLOCKING** — Workflow halts on failure |
 
-Validates the spec for structural integrity: required fields, chapter count consistency, word count targets, character arc completeness. **If validation fails, the pipeline stops and returns a partial result with the error.** No drafting can occur without a valid spec.
+Checks the Blueprint for structural integrity: required fields, chapter count consistency, word count targets, character arc completeness. **If the readiness check fails, the Workflow stops and returns a partial result with the error.** No drafting can occur without a valid Blueprint.
 
-### Stage 7: Spec Lock
+### Stage 7: Blueprint Lock
 
 | Property | Value |
 |----------|-------|
@@ -174,9 +182,9 @@ Validates the spec for structural integrity: required fields, chapter count cons
 | Input | Validated `NovelSpec` |
 | Output | `NovelSpec` with `status=locked` |
 | State | `StageResult(stage="spec_lock")` |
-| Gate | **LOCK GATE** — spec becomes immutable |
+| Gate | **LOCK GATE** — Blueprint becomes the governing baseline |
 
-Sets the spec's metadata status to `ArtifactStatus.locked`. After this point, the spec is the canonical contract for all downstream stages. Planning, drafting, continuity, and QA all reference the locked spec. This enforces the product invariant: **no drafting without a locked spec**.
+Sets the Blueprint's metadata status to `ArtifactStatus.locked`. After this point, the Blueprint is the governing contract for all downstream stages. Planning, drafting, continuity, and Editorial Review all reference the locked Blueprint. This enforces the product invariant: **no drafting without a locked governing Blueprint**.
 
 ### Stage 8: Planning
 
@@ -188,10 +196,10 @@ Sets the spec's metadata status to `ArtifactStatus.locked`. After this point, th
 | State | `StageResult(stage="planning")` |
 | Gate | None |
 
-Generates detailed chapter outlines from the locked spec. `PlanningArtifact` contains:
+Generates detailed chapter outlines from the locked Blueprint. `PlanningArtifact` contains:
 - `chapter_outlines` — list of `ChapterOutline` (chapter_number, title, summary, key_events, target_words)
 - `total_planned_words` — sum of all chapter targets
-- `spec_id` — reference to the locked spec
+- `spec_id` — reference to the locked Blueprint
 
 ### Stage 9: Drafting
 
@@ -224,7 +232,7 @@ Scans the draft and builds the continuity ledger:
 - `unresolved_threads` — open plot threads without resolution
 - `chapter_summaries` — per-chapter synopsis
 
-### Stage 11: QA Evaluation
+### Stage 11: Editorial Review
 
 | Property | Value |
 |----------|-------|
@@ -232,9 +240,9 @@ Scans the draft and builds the continuity ledger:
 | Input | `NovelSpec` + `DraftBundle` + `ContinuityLedger` |
 | Output | `QaResults` |
 | State | `StageResult(stage="qa_evaluation")` |
-| Gate | **QA GATE** — determines pass/fail, triggers optional revision |
+| Gate | **EDITORIAL REVIEW GATE** — determines pass/fail, triggers optional revision |
 
-Standard QA runs structural checks (chapter count, word count, continuity, pacing). Enhanced QA (`enable_enhanced_qa=True`) runs all 17 evaluators via `EvalHarness`:
+Standard Editorial Review runs structural checks (chapter count, word count, continuity, pacing). Enhanced review (`enable_enhanced_qa=True`) runs all 17 evaluators via `EvalHarness`:
 
 POV Consistency · Repetition · Contradiction · Continuity Integrity · Pacing · Style Drift · Obligation Fulfillment · Plan Following · Timeline Consistency · Character Knowledge · Object Custody · World Rules · Setup/Payoff · Reveal Timing · Chapter Endings · Plan Adherence · Cliché Smoothing
 
@@ -248,9 +256,9 @@ POV Consistency · Repetition · Contradiction · Continuity Integrity · Pacing
 | Input | `NovelSpec` + `DraftBundle` + `PlanningArtifact` + `ContinuityLedger` + `QaResults` |
 | Output | Updated `DraftBundle` + `ContinuityLedger` + `QaResults` + `RevisionLog` |
 | State | `StageResult(stage="revision")` |
-| Gate | Only runs if `enable_revision=True` AND QA failed |
+| Gate | Only runs if `enable_revision=True` AND Editorial Review failed |
 
-Multi-cycle revision: developmental → continuity → line editing. Each cycle re-evaluates QA after revisions. Stops when QA passes or `max_revision_cycles` (default 3, max 10) is reached. `RevisionLog` records all changes, cycles completed, and whether revision achieved a passing QA score.
+Multi-cycle revision: developmental → continuity → line editing. Each cycle re-evaluates after revisions. Stops when Editorial Review passes or `max_revision_cycles` (default 3, max 10) is reached. `RevisionLog` records all changes, cycles completed, and whether revision achieved a passing score.
 
 ### Stage 13: Export
 
@@ -264,8 +272,8 @@ Multi-cycle revision: developmental → continuity → line editing. Each cycle 
 
 Produces the final deliverables:
 - EPUB file with metadata, cover page, and chapters
-- JSON bundle with full artifact graph
-- Export manifest with file paths, word counts, QA status
+- JSON bundle with full document graph
+- Export manifest with file paths, word counts, Editorial Review status
 
 `ExportBundle` contains: `export_id`, `chapter_count`, `total_word_count`, `qa_passed`, `files` (list of output paths).
 
@@ -321,10 +329,10 @@ class GoldenPathResult(BaseModel):
 
 | Gate | Stage | Type | Behavior on Failure |
 |------|-------|------|-------------------|
-| Concept Greenlight | 4 | Human | Pipeline pauses until user selects |
-| Spec Validation | 6 | Automated | Pipeline halts, returns partial result |
-| Spec Lock | 7 | Automated | Spec becomes immutable control point |
-| QA Evaluation | 11 | Automated | Triggers revision (if enabled) or records failure |
+| Concept Greenlight | 4 | Human | Workflow pauses until user selects |
+| Readiness Check | 6 | Automated | Workflow halts, returns partial result |
+| Blueprint Lock | 7 | Automated | Blueprint becomes governing baseline |
+| Editorial Review | 11 | Automated | Triggers revision (if enabled) or records failure |
 
 ---
 
@@ -333,18 +341,18 @@ class GoldenPathResult(BaseModel):
 | Method | Endpoint | Purpose |
 |--------|----------|---------|
 | `POST` | `/api/golden-path/runs` | Start Phase A (input → concept candidates) |
-| `GET` | `/api/golden-path/runs/{run_id}` | Get run status and all stage results |
+| `GET` | `/api/golden-path/runs/{run_id}` | Get Workflow status and all stage results |
 | `POST` | `/api/golden-path/runs/{run_id}/greenlight` | Greenlight a concept → triggers Phase B |
 | `GET` | `/api/runs/{run_id}/events` | SSE stream of stage completion events |
-| `POST` | `/api/golden-path` | One-shot: full pipeline with auto-greenlight |
+| `POST` | `/api/golden-path` | One-shot: full Workflow with auto-greenlight |
 
 ---
 
 ## Invariants
 
-1. **No drafting without a locked spec.** `SpecLocker` must run before `PlanningEngine`.
-2. **No spec lock without validation.** `SpecValidator` must pass before `SpecLocker`.
+1. **No drafting without a locked Blueprint.** `SpecLocker` must run before `PlanningEngine`.
+2. **No Blueprint lock without readiness check.** `SpecValidator` must pass before `SpecLocker`.
 3. **Human greenlight is mandatory in web flow.** `prepare_concepts()` pauses; `complete_from_greenlight()` requires explicit concept selection.
-4. **QA is a blocking gate.** Even if revision is disabled, QA results are recorded and exported.
-5. **Export always runs.** Even if QA failed, the export stage produces the bundle (with `qa_passed=False`).
-6. **Pipeline analytics are best-effort.** Analytics recording never blocks or fails the pipeline.
+4. **Editorial Review is a blocking gate.** Even if revision is disabled, review results are recorded and exported.
+5. **Export always runs.** Even if Editorial Review failed, the export stage produces the bundle (with `qa_passed=False`).
+6. **Workflow analytics are best-effort.** Analytics recording never blocks or fails the Workflow.

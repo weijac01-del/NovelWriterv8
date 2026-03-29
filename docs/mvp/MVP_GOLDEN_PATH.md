@@ -3,15 +3,20 @@
 > This document defines the **one official end-to-end way** NovelWriter is expected to work in MVP.
 > If a behavior conflicts with this file, this file wins for MVP evaluation and demo purposes.
 
+> **Architecture note:** This guided path is the current MVP compatibility path within the broader
+> Workflow / Writing Studio / Quick Draft architecture defined in `PRODUCT_FOUNDATION.md` and
+> `SYSTEM_WORKFLOW.md`. Where the canon describes capabilities not yet implemented, this document
+> uses migration-safe wording that aligns with the target direction.
+
 ---
 
 ## 1) MVP Definition (Exact)
 
-The NovelWriter MVP is a **single guided run** where a user provides a minimal brief, the system produces and evaluates concepts, builds and locks a spec, drafts from that locked spec, runs continuity + QA + revision, and exports a traceable package.
+The NovelWriter MVP is a **single guided Workflow** where a user provides a minimal brief, the system produces and evaluates concepts, builds and locks a Novel Blueprint, drafts from that locked Blueprint, runs continuity + Editorial Review + revision, and exports a traceable package.
 
 **Canonical stage order (MVP):**
 
-**input → normalize → concept → concept evaluation → spec → validate/lock → planning → drafting → continuity → QA → revision → export**
+**input → normalize → concept → concept evaluation → Blueprint → readiness check/lock → planning → drafting → continuity → Editorial Review → revision → export**
 
 This is the official “how NovelWriter works today” path.
 
@@ -25,7 +30,7 @@ They need:
 - predictable stage outputs,
 - explicit control points,
 - clear pass/fail gates,
-- traceable artifacts for review.
+- traceable documents for review.
 
 ---
 
@@ -42,19 +47,19 @@ No user prose draft is required to begin MVP.
 
 ## 4) MVP Golden Path (Stage-by-Stage)
 
-## Stage A — Begin Run + Input Capture
-**User does:** Starts a new run and submits required brief fields.
+## Stage A — Begin Project + Input Capture
+**User does:** Starts a new Project and submits required brief fields.
 
 **System does automatically:**
-- creates run ID,
+- creates Project ID,
 - stores input packet(s),
 - records provenance metadata.
 
-**Artifacts created:**
-- Run record,
+**Documents created:**
+- Project record,
 - Input packet bundle.
 
-**User sees:** run initialized with captured inputs and stage status.
+**User sees:** Project initialized with captured inputs and stage status.
 
 ---
 
@@ -65,7 +70,7 @@ No user prose draft is required to begin MVP.
 - normalizes raw inputs into structured fields,
 - logs normalization decisions.
 
-**Artifacts created:**
+**Documents created:**
 - Normalized input packet,
 - Normalization log.
 
@@ -80,7 +85,7 @@ No user prose draft is required to begin MVP.
 - generates multiple concept candidates,
 - includes core fields (logline, promise, risks, style recommendation).
 
-**Artifacts created:**
+**Documents created:**
 - Concept packet set (rankable candidates).
 
 **User sees:** multiple candidate concepts, not a single forced choice.
@@ -95,7 +100,7 @@ No user prose draft is required to begin MVP.
 - marks pass/reject rationale,
 - records selected concept.
 
-**Artifacts created:**
+**Documents created:**
 - Concept evaluation report,
 - Greenlight decision record.
 
@@ -103,31 +108,31 @@ No user prose draft is required to begin MVP.
 
 ---
 
-## Stage E — Spec Build
-**User does:** optionally adjusts key high-level constraints before final validation.
+## Stage E — Blueprint Build
+**User does:** optionally adjusts key high-level constraints before final readiness check.
 
 **System does automatically:**
-- builds full draft Novel Spec from the greenlit concept + constraints,
+- builds full draft Novel Blueprint from the greenlit concept + constraints,
 - includes story, cast, style, pacing, continuity initialization.
 
-**Artifacts created:**
-- Draft Novel Spec.
+**Documents created:**
+- Draft Novel Blueprint.
 
 **User sees:** complete control-surface document, not just a short outline.
 
 ---
 
-## Stage F — Spec Validation + Lock
-**User does:** reviews validation results and confirms lock.
+## Stage F — Blueprint Readiness Check + Governing Lock
+**User does:** reviews readiness check results and confirms lock.
 
 **System does automatically:**
 - runs completeness/consistency checks,
 - blocks drafting if lock prerequisites fail,
 - issues lock record.
 
-**Artifacts created:**
-- Spec validation report,
-- Locked spec snapshot,
+**Documents created:**
+- Blueprint readiness report,
+- Locked Blueprint snapshot,
 - Lock certificate/record.
 
 **User sees:** locked status and explicit “drafting unlocked” state.
@@ -135,12 +140,12 @@ No user prose draft is required to begin MVP.
 ---
 
 ## Stage G — Planning
-**User does:** trigger plan generation from locked spec.
+**User does:** trigger plan generation from locked Blueprint.
 
 **System does automatically:**
-- produces chapter/scene planning artifacts aligned to locked spec.
+- produces chapter/scene planning documents aligned to locked Blueprint.
 
-**Artifacts created:**
+**Documents created:**
 - Beat sheet,
 - Chapter plan,
 - Scene cards (minimum viable depth acceptable).
@@ -153,14 +158,14 @@ No user prose draft is required to begin MVP.
 **User does:** starts draft pass.
 
 **System does automatically:**
-- generates draft content using locked spec + plan,
+- generates draft content using locked Blueprint + plan,
 - produces chapter packets with traceability.
 
-**Artifacts created:**
+**Documents created:**
 - Chapter draft packets,
 - Draft trace logs.
 
-**User sees:** manuscript draft progress tied to chapter artifacts.
+**User sees:** manuscript draft progress tied to chapter documents.
 
 ---
 
@@ -171,7 +176,7 @@ No user prose draft is required to begin MVP.
 - updates continuity ledger from generated chapters,
 - flags contradictions/unresolved threads.
 
-**Artifacts created:**
+**Documents created:**
 - Updated continuity ledger,
 - Conflict/issue flags.
 
@@ -179,28 +184,28 @@ No user prose draft is required to begin MVP.
 
 ---
 
-## Stage J — QA Evaluation
-**User does:** reviews QA results and confirms revision action.
+## Stage J — Editorial Review
+**User does:** reviews Editorial Review results and confirms revision action.
 
 **System does automatically:**
-- runs objective checks against locked spec + continuity,
+- runs objective checks against locked Blueprint + continuity,
 - outputs pass/fail with severity.
 
-**Artifacts created:**
-- QA report (with severity + remediation guidance).
+**Documents created:**
+- Editorial Review report (with severity + remediation guidance).
 
 **User sees:** clear quality status, not “looks good” ambiguity.
 
 ---
 
-## Stage K — Revision Pass
-**User does:** triggers revision pass and accepts resulting revised draft.
+## Stage K — Revision
+**User does:** triggers revision and accepts resulting revised draft.
 
 **System does automatically:**
-- applies structured fixes for QA/continuity issues,
+- applies structured fixes for Editorial Review/continuity issues,
 - tracks revision deltas.
 
-**Artifacts created:**
+**Documents created:**
 - Revised manuscript version,
 - Revision packet/change log.
 
@@ -212,37 +217,37 @@ No user prose draft is required to begin MVP.
 **User does:** runs export.
 
 **System does automatically:**
-- packages manuscript + required audit artifacts.
+- packages manuscript + required audit documents.
 
-**Artifacts created:**
+**Documents created:**
 - Export package,
-- Manifest of included artifacts.
+- Manifest of included documents.
 
 **User sees:** final deliverable bundle and where to find it.
 
 ---
 
-## 5) MVP Success (Run-Level)
+## 5) MVP Success (Project-Level)
 
-A run counts as MVP-successful only if all of the following are true:
+A Project counts as MVP-successful only if all of the following are true:
 1. One concept is generated, evaluated, and greenlit with rationale.
-2. A full spec is produced, validated, and locked before drafting.
+2. A full Novel Blueprint is produced, checked for readiness, and locked before drafting.
 3. Drafting happens only after lock.
-4. Continuity and QA artifacts exist for the draft.
-5. At least one revision output exists based on QA findings.
-6. Final export contains manuscript + spec snapshot + QA/revision evidence.
-7. A reviewer can reconstruct what happened from artifacts alone.
+4. Continuity and Editorial Review documents exist for the draft.
+5. At least one revision output exists based on Editorial Review findings.
+6. Final export contains manuscript + locked Blueprint snapshot + Editorial Review/revision evidence.
+7. A reviewer can reconstruct what happened from documents alone.
 
 ---
 
 ## 6) MVP Failure Conditions
 
-MVP run is a failure if any critical condition occurs:
-- drafting begins without locked spec,
+MVP Workflow is a failure if any critical condition occurs:
+- drafting begins without locked Blueprint,
 - concept stage has no scored evaluation,
-- no QA output exists,
+- no Editorial Review output exists,
 - no continuity update exists,
-- export lacks trace artifacts,
+- export lacks trace documents,
 - user cannot tell current stage/state and decisions taken.
 
 ---
@@ -257,14 +262,14 @@ The MVP does **not** require:
 - zero-manual-click operation,
 - polished consumer-grade UX everywhere.
 
-MVP requires **core pipeline truth**, not perfect automation/polish.
+MVP requires **core Workflow truth**, not perfect automation/polish.
 
 ---
 
 ## 8) Relationship to Vision and Perfect
 
 - **Vision:** broader end-state system architecture.
-- **MVP (this file):** one proven, auditable, end-to-end path.
+- **MVP (this file):** one proven, auditable, end-to-end Workflow path.
 - **Perfect:** richer automation, stronger UX, deeper intelligence.
 
 Do not evaluate MVP against Perfect standards.

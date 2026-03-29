@@ -5,6 +5,13 @@
 
 ---
 
+## Architecture Canon Awareness
+
+> This tracker aligns with the canonical product architecture defined in `PRODUCT_FOUNDATION.md`
+> and `SYSTEM_WORKFLOW.md`. Product-facing terminology follows the Workflow / Writing Studio / Quick Draft
+> model. Internal code identifiers (e.g., `SpecBuilder`, `SpecValidator`, `artifact_id`) are preserved
+> where they refer to implementation-level names.
+
 ## Interpretation Guardrail
 
 This tracker describes the **near-term execution bar** only.
@@ -32,10 +39,10 @@ Those files remain the pass/fail layer.
 
 The MVP proves that the user can move through a **coherent, governed Golden Path**:
 
-**seed/research → concept generation → concept evaluation → human greenlight → spec build → validation → lock → planning → drafting → continuity → QA → revision → export**
+**seed/research → concept generation → concept evaluation → human greenlight → Blueprint build → readiness check → lock → planning → drafting → continuity → Editorial Review → revision → export**
 
 The MVP is not Perfect.
-It is the minimum implementation that proves the architecture works end to end with durable artifacts and real control points.
+It is the minimum implementation that proves the architecture works end to end with durable documents and real control points.
 
 ---
 
@@ -51,7 +58,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Schema validation tests | ✅ Done | Test coverage present |
 | Cross-cutting ID and versioning conventions | ✅ Done | Governance layer present |
 | File management system | ✅ Done | Project docs present |
-| Metadata template and naming conventions | ✅ Done | Applied broadly across artifacts |
+| Metadata template and naming conventions | ✅ Done | Applied broadly across documents |
 | CLI entrypoint (`novelwriter`) | ✅ Done | Multiple runtime and editorial commands present |
 
 ### M1 — Knowledge Vault MVP
@@ -61,8 +68,8 @@ It is the minimum implementation that proves the architecture works end to end w
 | Ingestion workflow defined | ✅ Done | Workflow docs present |
 | Normalization rules defined | ✅ Done | Workflow docs present |
 | Provenance/rights tracking | ✅ Done | Governance docs present |
-| Ingestion QA checklist | ✅ Done | QA docs present |
-| Automated ingestion pipeline | ⬜ Not started | CLI ingest exists, but retrieval automation remains incomplete |
+| Ingestion Editorial Review checklist | ✅ Done | QA docs present |
+| Automated ingestion workflow | ⬜ Not started | CLI ingest exists, but retrieval automation remains incomplete |
 | Indexed search/retrieval | ⬜ Not started | No strong evidence of finished retrieval layer in current zip |
 
 ### M2 — Trend Research MVP
@@ -71,7 +78,7 @@ It is the minimum implementation that proves the architecture works end to end w
 |------|--------|-------|
 | Trend harvester workflow defined | ✅ Done | Docs present |
 | VCP scoring rubric | ✅ Done | Docs present |
-| Trend harvester QA checklist | ✅ Done | Docs present |
+| Trend harvester Editorial Review checklist | ✅ Done | Docs present |
 | Trend sources policy | ✅ Done | Docs present |
 | Automated trend collection | ⬜ Not started | Still appears dependent on future external-source automation |
 | Topic Signal output generation | ⬜ Not started | Schemas/docs exist; full automation not established |
@@ -82,27 +89,27 @@ It is the minimum implementation that proves the architecture works end to end w
 |------|--------|-------|
 | Style capture workflow defined | ✅ Done | Docs present |
 | Style wizard flow defined | ✅ Done | Docs present |
-| Style QA suite | ✅ Done | Docs present |
+| Style Editorial Review suite | ✅ Done | Docs present |
 | Originality-safe style policy | ✅ Done | Docs present |
 | Style preset library | ✅ Done | Library present |
 | Genre bundle library | ✅ Done | Library present |
 | Automated style capture from corpus | ⬜ Not started | Not clearly implemented in current runtime |
 | Style wizard UI | 🟨 Partial | Launch UI/workflow exists, but richer style-control UX is still listed as a remaining gap |
 
-### M4 — Spec Builder MVP
+### M4 — Blueprint Builder MVP
 
 | Item | Status | Notes |
 |------|--------|-------|
-| Concept pipeline workflow defined | ✅ Done | Docs present |
-| Spec builder rules defined | ✅ Done | Docs present |
-| Spec validation rules defined | ✅ Done | Docs present |
-| Spec lock and change control defined | ✅ Done | Docs present |
-| Spec pipeline QA checklist | ✅ Done | Docs present |
-| Novel Spec schema | ✅ Done | Present |
-| Automated concept → spec population | ✅ Done | `spec_builder.py` and Golden Path integration exist |
+| Concept Workflow defined | ✅ Done | Docs present |
+| Blueprint builder rules defined | ✅ Done | Docs present |
+| Blueprint readiness check rules defined | ✅ Done | Docs present |
+| Blueprint lock and change control defined | ✅ Done | Docs present |
+| Blueprint Workflow Editorial Review checklist | ✅ Done | Docs present |
+| Novel Blueprint schema | ✅ Done | Present |
+| Automated concept → Blueprint population | ✅ Done | `spec_builder.py` and Golden Path integration exist |
 | Guided concept greenlight gate | ✅ Done | Current Golden Path explicitly pauses for concept choice in the web flow |
-| Spec validation and explicit lock behavior | ✅ Done | Validate-lock and lock workflows exist in the control plane |
-| Spec review/edit/lock UI in workstation | 🟨 Partial | Editor and validate-lock flows exist, but the Golden Path wizard still lacks a proper pre-draft spec review step |
+| Blueprint readiness check and explicit lock behavior | ✅ Done | Readiness-check-lock and lock workflows exist in the control plane |
+| Blueprint review/edit/lock UI in Writing Studio | 🟨 Partial | Editor and readiness-lock flows exist, but the Golden Path wizard still lacks a proper pre-draft Blueprint review step |
 
 ### M5 — Draft Engine MVP
 
@@ -110,24 +117,24 @@ It is the minimum implementation that proves the architecture works end to end w
 |------|--------|-------|
 | Draft engine chapter loop defined | ✅ Done | Workflow docs present |
 | Continuity update rules defined | ✅ Done | Workflow docs present |
-| Draft engine QA suite | ✅ Done | Docs present |
+| Draft engine Editorial Review suite | ✅ Done | Docs present |
 | Drafting logging and traceability | ✅ Done | Governance docs present |
 | Narrative runtime core | ✅ Done | Runtime modules present |
 | Continuity ledger v2 | ✅ Done | Continuity module present |
 | Editorial control plane | ✅ Done | Inspectors/reporting present |
 | Web control plane | ✅ Done | FastAPI + React present |
-| End-to-end drafting with QA gating | ✅ Done | Enhanced QA gate and Golden Path integration present |
+| End-to-end drafting with Editorial Review gating | ✅ Done | Enhanced Editorial Review gate and Golden Path integration present |
 | Planning visibility in Golden Path UI | 🟨 Partial | Planning stage exists in backend, but frontend visibility is still listed as a gap |
 | AI-powered drafting as standard Golden Path mode | 🟨 Partial | AI execution architecture exists, but AI drafting is still called out as a remaining improvement rather than the baseline path |
 
-### M6 — Revision Pipeline MVP
+### M6 — Revision Workflow MVP
 
 | Item | Status | Notes |
 |------|--------|-------|
-| Revision pipeline defined | ✅ Done | Docs present |
+| Revision Workflow defined | ✅ Done | Docs present |
 | Revision packet workflow defined | ✅ Done | Docs present |
-| Revision QA suite | ✅ Done | Docs present |
-| Revision pass QA checklist | ✅ Done | Docs present |
+| Revision Editorial Review suite | ✅ Done | Docs present |
+| Revision pass Editorial Review checklist | ✅ Done | Docs present |
 | Revision packet template | ✅ Done | Template present |
 | Automated multi-pass revision | ✅ Done | Revision engine and Golden Path integration present |
 
@@ -138,7 +145,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Export packaging workflow defined | ✅ Done | Docs present |
 | Publish package manifest template | ✅ Done | Template present |
 | Automated export assembly | ✅ Done | Export engine and EPUB support present |
-| Pipeline analytics | ✅ Done | Backend analytics and frontend analytics page present |
+| Workflow analytics | ✅ Done | Backend analytics and frontend analytics page present |
 | Export download from web UI | 🟨 Partial | Export exists, but direct UI download behavior is still identified as an open gap |
 | Live progress UX in web flow | 🟨 Partial | Run/progress surfaces exist, but live progress consumption is still called out as incomplete |
 
@@ -151,19 +158,19 @@ It is the minimum implementation that proves the architecture works end to end w
 - Core schemas and governance layer
 - Golden Path backend
 - Concept generation, evaluation, and explicit greenlight in the web flow
-- Spec build, validation, lock, and artifact governance
-- Planning, drafting, continuity, QA, revision, and export backends
-- Artifact browser/editor/history/lineage/diff surfaces
+- Blueprint build, readiness check, lock, and document governance
+- Planning, drafting, continuity, Editorial Review, revision, and export backends
+- Document browser/editor/history/Version Tree/diff surfaces
 - Analytics surfaces
 - Broad backend and frontend test coverage
-- Platform reliability and governance tooling (setup validation, runtime diagnostics, manifest validation, governance enforcement with 7 rules, artifact integrity, audit logging, 200 tests)
+- Platform reliability and governance tooling (setup validation, runtime diagnostics, manifest validation, governance enforcement with 7 rules, document integrity, audit logging, 200 tests)
 - Governance API endpoints (/api/platform/*) and CLI sub-commands (novelwriter platform *)
 
 ### What remains partial
-- spec review/edit inside the Golden Path wizard before drafting,
+- Blueprint review/edit inside the Golden Path wizard before drafting,
 - live progress updates in the frontend,
 - export download UX,
-- planning visibility in the main run flow,
+- planning visibility in the main Workflow,
 - richer style-control UX,
 - AI drafting as the default standard path,
 - and documentation truth-alignment.
@@ -180,9 +187,9 @@ It is the minimum implementation that proves the architecture works end to end w
 
 The current MVP-critical path is now best understood as:
 
-1. **workstation-flow completion**
+1. **Writing Studio flow completion**
    - concept greenlight already exists,
-   - but spec review/edit/lock still needs to be fully surfaced in the main wizard flow.
+   - but Blueprint review/edit/lock still needs to be fully surfaced in the main wizard flow.
 
 2. **demo-readiness gaps**
    - live progress,

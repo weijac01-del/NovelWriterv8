@@ -1,16 +1,25 @@
 # Evaluation Architecture
 
+> **Terminology note:** This document describes internal evaluation mechanics.
+> Internal class names (`QAEvaluator`, `EvalHarness`, `RepairPlanner`) and
+> model names are preserved as-is. In writer-facing contexts, these map to
+> canonical terms per the terminology policy
+> (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`):
+> Editorial Review (not QA), Editorial Assessment (not Quality Evaluation),
+> Readiness Check (not Validation), Blueprint (not Spec), Document (not Artifact),
+> Revision Plan (not Repair Plan).
+
 > Grounded in code at `src/novelwriter/eval_engine.py` and `src/novelwriter/golden_path.py`. Describes the actual implementation.
 
 ---
 
 ## 1. Two-Layer Evaluation Design
 
-NovelWriter uses a two-layer evaluation system:
+NovelWriter uses a two-layer Editorial Review system:
 
 | Layer | Class | Location | Type | Count |
 |---|---|---|---|---|
-| Structural QA | `QAEvaluator` | `golden_path.py:1318` | 7 rule-based checks | Deterministic |
+| Structural Review | `QAEvaluator` | `golden_path.py:1318` | 7 rule-based checks | Deterministic |
 | Narrative Evaluation | `EvalHarness` + 17 `Evaluator` subclasses | `eval_engine.py` | 17 evaluators | Deterministic (rule-based, no model calls) |
 
 Both layers are combined via `EnhancedQAGate` (`golden_path.py:1470`).
@@ -19,17 +28,17 @@ Both layers are combined via `EnhancedQAGate` (`golden_path.py:1470`).
 
 ## 2. QAEvaluator — 7 Structural Checks
 
-`QAEvaluator` runs deterministic structural checks against the spec, draft, and continuity ledger. All checks are purely rule-based with no model calls.
+`QAEvaluator` runs deterministic structural checks against the Blueprint, draft, and continuity ledger. All checks are purely rule-based with no model calls.
 
 | # | Check Name | Severity | Logic |
 |---|---|---|---|
 | 1 | Word count target | medium | Actual/target ratio must be 0.3–2.0× |
 | 2 | Chapter count | high | `len(draft.chapters)` must equal `spec.chapter_plan.chapter_count` |
-| 3 | Character continuity | high | All spec characters must appear in ledger entities |
+| 3 | Character continuity | high | All Blueprint characters must appear in ledger entities |
 | 4 | Timeline completeness | medium | Timeline entry count must match chapter count |
 | 5 | POV consistency | high | If "single" POV plan, protagonist name must appear in every chapter |
 | 6 | Draft content quality | high | Every chapter must have ≥50 characters of content |
-| 7 | Setup/payoff tracking | low | Unresolved threads ≤ spec's planned unresolved threads |
+| 7 | Setup/payoff tracking | low | Unresolved threads ≤ Blueprint's planned unresolved threads |
 
 Each check produces a `QaCheckResult` with `status` (pass/fail), `severity` (low/medium/high), `notes`, and `remediation`.
 
@@ -128,15 +137,15 @@ Each scenario provides fixture content and context for targeted evaluation.
 
 ## 5. EnhancedQAGate Integration (`golden_path.py:1470`)
 
-`EnhancedQAGate` wraps both layers into a single evaluation pass:
+`EnhancedQAGate` wraps both layers into a single Editorial Review pass:
 
 ### Phase 1: Structural Checks
 Runs `QAEvaluator.evaluate(spec, draft, ledger)` → 7 structural checks.
 
 ### Phase 2: Narrative Evaluation
-Concatenates all chapter text, builds context from spec + ledger:
+Concatenates all chapter text, builds context from Blueprint + ledger:
 - `facts` — structured entity/attribute/value dicts from ledger entities
-- `canonical_facts` — string list from spec continuity plan + ledger entities
+- `canonical_facts` — string list from Blueprint continuity plan + ledger entities
 - `obligations` — setup/payoff pairs from ledger
 - `pov_mode` — from spec chapter plan
 - `entities` — entity names
@@ -193,20 +202,20 @@ repair_recommendations: list[str]    # Deduplicated repair hints from critical/h
 
 ---
 
-## 7. Connection to Revision and Repair
+## 7. Connection to Revision and Revision Planning
 
-### Evaluation → Repair Pipeline
+### Evaluation → Revision Planning
 
-`EvalReport.repair_recommendations` are extracted from `EvalIssue.repair_hint` for critical and high severity issues. These feed directly into the `RepairPlanner` which clusters issues and selects repair strategies (see `repair_engine.py`).
+`EvalReport.repair_recommendations` are extracted from `EvalIssue.repair_hint` for critical and high severity issues. These feed directly into the `RepairPlanner` which clusters issues and selects revision strategies (see `repair_engine.py`).
 
-### Evaluation → Revision Pipeline
+### Evaluation → Revision Workflow
 
 `QaResults` from the enhanced gate feed into `RevisionPipeline.run()`, which:
 1. Extracts failing checks as `RevisionIssue` objects
 2. Categorizes into developmental / continuity / line buckets
 3. Runs applicable revision passes
-4. Re-evaluates QA after each pass
-5. Loops until QA passes or max cycles reached
+4. Re-evaluates after each pass
+5. Loops until Editorial Review passes or max cycles reached
 
 ### Severity-to-Ratio Mapping
 
@@ -231,4 +240,4 @@ The `_severity_for_ratio()` function maps a 0–1 "badness" ratio to severity:
 - Ledger/spec cross-referencing (entity coverage, knowledge boundaries)
 - Structural validation (chapter count, word count ratios)
 
-The `qa_evaluation` prompt definition exists for future model-assisted QA, but the evaluation engine itself is fully rule-based. This makes evaluation reproducible, fast, and free of API cost.
+The `qa_evaluation` prompt definition exists for future model-assisted Editorial Review, but the evaluation engine itself is fully rule-based. This makes evaluation reproducible, fast, and free of API cost.

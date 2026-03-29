@@ -6,7 +6,7 @@ Create a **repeatable, source-doc-driven system** that can generate **commercial
 
 1. ingesting curated knowledge corpora (craft + style + market variables + examples),
 2. running a **trend + premise discovery script** to propose “hot” topics/themes aligned to defined commercial criteria, and
-3. producing a **massive, structured variable set** (the “Novel Spec”) that the user reviews/edits/locks before drafting begins.
+3. producing a **massive, structured variable set** (the “Novel Blueprint”) that the user reviews/edits/locks before drafting begins.
 
 
 
@@ -41,7 +41,7 @@ A structured library of:
 A corpus of “style profiles” derived from:
 
 - high-level traits and parameters (tone, diction, rhythm, interiority, metaphor density, dialogue ratio)
-- do/don’t constraints and “style QA” checks
+- do/don’t constraints and “style Editorial Assessment” checks
 - optional “style exemplars” that are used **only as analytical references**, not as copy sources
 
 ### C) Tone/diction/voice range corpus
@@ -89,14 +89,14 @@ Each additional corpus input should be ingested into a structured “Packet” f
 
 - provenance metadata (source, date, rights/permission status)
 - automatic extraction (entities, themes, tone signals, plot signals)
-- linkage to downstream phases (Topic Synthesis, Spec Builder, Draft Engine)
+- linkage to downstream phases (Topic Synthesis, Blueprint Builder, Draft Engine)
 
 ### Corpus governance (required)
 
 - **Provenance and rights:** track origin/permissions; prevent ingestion of copyrighted text that cannot be legally used.
 - **Versioning:** corpora and packets are versioned; every run references exact versions.
 - **Traceability:** every output can point back to the corpus items and/or user overrides that influenced it.
-- **Separation of concerns:** keep *static corpora* separate from *run-specific packets* and separate from the *Novel Spec variable set*.
+- **Separation of concerns:** keep *static corpora* separate from *run-specific packets* and separate from the *Novel Blueprint variable set*.
 
 ---
 
@@ -139,11 +139,11 @@ A scheduled or on-demand script that:
 
 Using the author style corpus and the tone/diction parameter corpus:
 
-- build **parameterized style palettes** (sliders + constraints + QA checks)
+- build **parameterized style palettes** (sliders + constraints + Editorial Assessment checks)
 - map palettes to: genre bands, age bands, and tonal goals
 - optionally build “topic-linked style packs” (what voice/tone tends to win for a given topic cluster)
 
-**Output:** a style system the user can select/tune, with objective QA checks.
+**Output:** a style system the user can select/tune, with objective Editorial Assessment checks.
 
 ---
 
@@ -195,11 +195,11 @@ For each Concept Packet:
 
 ---
 
-### Phase 6: Variable Population (Novel Spec Builder)
+### Phase 6: Variable Population (Novel Blueprint Builder)
 
 For each Greenlight Candidate (and then for the final selected concept):
 
-- populate a comprehensive variable set (“Novel Spec”), including:
+- populate a comprehensive variable set (“Novel Blueprint”), including:
 
 **Commercial / Positioning**
 
@@ -238,7 +238,7 @@ For each Greenlight Candidate (and then for the final selected concept):
 
 - selected style palette + slider overrides
 - banned moves (e.g., purple prose threshold, exposition limits)
-- style QA checks
+- style Editorial Assessment checks
 
 **Continuity Ledger**
 
@@ -246,15 +246,15 @@ For each Greenlight Candidate (and then for the final selected concept):
 - setup/payoff tracker
 - unresolved threads list
 
-**Output:** a Novel Spec + a human-readable Spec Review UI.
+**Output:** a Novel Blueprint + a human-readable Blueprint Review UI.
 
 ---
 
 ### Phase 7: Selection, Novel Construction, Output, and Review
 
 - user selects a Greenlight Candidate
-- user reviews/edits/overrides variables in the Novel Spec
-- lock the spec (versioned)
+- user reviews/edits/overrides variables in the Novel Blueprint
+- lock the Blueprint (versioned)
 - generate construction artifacts:
   - beat sheet
   - chapter plan
@@ -262,7 +262,7 @@ For each Greenlight Candidate (and then for the final selected concept):
 - draft in controlled “chapter packets”:
   - chapter text
   - continuity ledger updates
-  - QA results + issues
+  - Editorial Review results + issues
 - user review loop (approve / request changes / regenerate within constraints)
 
 **Output:** full manuscript draft + audit trail.
@@ -289,35 +289,37 @@ Each pass produces:
 
 - **Knowledge Vault**: indexed corpora + traceability
 - **Commercial Trend Harvester**: data collection + filtering + scoring for topic signals
-- **Style Profiler**: author-style → parameter palettes + QA checks
+- **Style Profiler**: author-style → parameter palettes + Editorial Assessment checks
 - **Idea Capture Ingestor**: seed upload → extraction + expansion packet
 - **Topic Synthesizer**: merges trend signals + seed packet + market model → concept packets
 - **Topic Assessor**: scoring, feasibility checks, and risk flagging
-- **Spec Builder**: turns a selected concept → full variable set (Novel Spec)
-- **Spec Validator**: consistency + completeness tests
+- **Blueprint Builder**: turns a selected concept → full variable set (Novel Blueprint)
+- **Blueprint Validator**: consistency + completeness tests
 - **Draft Engine**: chapter generation + ledger updates
-- **QA Gatekeeper**: pass/fail checks + issue tagging
+- **Editorial Review Gatekeeper**: pass/fail checks + issue tagging
 - **Revision Engine**: structured rewrites + versioning
-- **User Review UI**: approve/edit/lock variables + view rationales
+- **User Review UI**: approve/edit/lock Blueprint variables + view rationales
 
 ---
 
 ## Implementation Options (Tech-Agnostic)
 
+> **Note:** The canonical architecture now defines three modes of operation: **Workflow** (guided progression through governed stages), **Writing Studio** (full-control workspace for document editing and Blueprint governance), and **Quick Draft** (constrained auxiliary mode). See `docs/architecture/` for the controlling specification.
+
 - **AI-only workflow**: a scripted prompt chain with files as the “vault” and a trend step via browsing tools.
-- **Web app + AI API**: UI for spec review + backend for trend harvesting + generation.
+- **Web app + AI API**: UI for Blueprint review + backend for trend harvesting + generation.
 - **Hybrid**: local/offline writing vault + optional online trend module + generation via API.
-- **Custom GPT**: feasible for spec-building + drafting, but trend harvesting and heavy variable UI are better in a dedicated app.
+- **Custom GPT**: feasible for Blueprint-building + drafting, but trend harvesting and heavy variable UI are better in a dedicated app.
 
 ---
 
 ## Key Design Requirements
 
 - **Traceability:** every decision (trope, beat, style constraint) should point back to a source-doc rule or explicit user override.
-- **Determinism:** output should be explainable as “Spec → Draft,” not vibes.
-- **Versioning:** Spec v1.0, Manuscript v1.0, v1.1, etc. with change logs.
+- **Determinism:** output should be explainable as “Blueprint → Draft,” not vibes.
+- **Versioning:** Blueprint v1.0, Manuscript v1.0, v1.1, etc. with change logs.
 - **Safety & originality:** no copying; style is parameterized; content guardrails enforced.
-- **User control:** user approves the spec before any long draft is generated.
+- **User control:** user approves the Blueprint before any long draft is generated.
 
 ---
 
@@ -329,22 +331,22 @@ This section describes the development plan for building the AI Story Generator 
 
 - **Corpus & Knowledge Vault:** ingestion, normalization, indexing, governance, provenance/versioning.
 - **Commercial Trend Research:** data collection connectors, scoring heuristics, risk flagging.
-- **Style System:** author-style profiling → parameter palettes → QA checks.
+- **Style System:** author-style profiling → parameter palettes → Editorial Assessment checks.
 - **Idea Capture:** seed upload ingestion → extraction → expansion → seed packet merge.
 - **Concept Pipeline:** synthesis + assessment + greenlight candidate selection.
-- **Spec System:** variable schema, spec UI, spec validator, spec locking/versioning.
-- **Drafting System:** chapter packets, continuity ledger updates, QA gatekeeper.
+- **Blueprint System:** variable schema, Blueprint UI, Blueprint validator, Blueprint locking/versioning.
+- **Drafting System:** chapter packets, continuity ledger updates, Editorial Review gatekeeper.
 - **Revision System:** structured rewrite passes + change logs.
 - **Packaging System:** blurbs/keywords/metadata + export formats.
 
 ### Milestones (high-level)
 
-- **M0 — Foundations:** define canonical data models (Packets, Novel Spec, Continuity Ledger) and corpus governance rules.
+- **M0 — Foundations:** define canonical data models (Packets, Novel Blueprint, Continuity Ledger) and corpus governance rules.
 - **M1 — Knowledge Vault MVP:** ingest static corpora + search/retrieval + traceability scaffolding.
 - **M2 — Trend Research MVP:** run Phase 1 end-to-end and produce ranked topic signals with rationales and risk flags.
-- **M3 — Style System MVP:** produce parameter palettes + style QA checks; integrate into downstream generation controls.
-- **M4 — Spec Builder MVP:** generate full Novel Spec from a concept packet; provide review/edit/lock workflow.
-- **M5 — Draft Engine MVP:** generate chapter packets with ledger updates + QA results; support iterative user review.
+- **M3 — Style System MVP:** produce parameter palettes + style Editorial Assessment checks; integrate into downstream generation controls.
+- **M4 — Blueprint Builder MVP:** generate full Novel Blueprint from a concept packet; provide review/edit/lock workflow.
+- **M5 — Draft Engine MVP:** generate chapter packets with ledger updates + Editorial Review results; support iterative user review.
 - **M6 — Revision Pipeline MVP:** implement developmental/continuity/line passes with change logs.
 - **M7 — Output & Export MVP:** compile publishable manuscript artifacts + marketing package + exports.
 

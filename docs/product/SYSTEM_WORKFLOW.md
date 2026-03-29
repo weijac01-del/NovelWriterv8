@@ -1,9 +1,10 @@
-# System Workflow — Canonical Lifecycle
+# System Workflow — Governed Lifecycle
 
-> This is the canonical NovelWriter pipeline lifecycle.
+> This document describes the canonical NovelWriter governed workflow lifecycle.
 
-NovelWriter is designed so upstream decisions constrain downstream generation.
+NovelWriter is designed so upstream decisions constrain downstream generation. The stages below represent a governed progression — strongest in the current MVP guided path and in Quick Draft mode, and available as guided structure in the default Workflow surface.
 
+> **Mode-aware note:** In the accepted canon, **Workflow** provides this guided stage-by-stage progression. **Writing Studio** provides full document-graph control where writers can work across all project documents without rigid stage ordering. **Quick Draft** enforces the strongest governed, lock-first version of this progression. The stages documented below remain the canonical reference for the governed path.
 
 ## MVP Alignment (Official Canonical Path)
 
@@ -17,20 +18,20 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ---
 
-**Canonical order:**
+**Canonical governed order:**
 
 1. Market research / inspiration gathering
 2. Input collection
 3. Research normalization
 4. Concept generation
 5. Concept evaluation
-6. Novel Spec creation
-7. Validation and lock
+6. Novel Blueprint creation
+7. Readiness Check and governing baseline
 8. Planning
 9. Drafting
 10. Continuity update
-11. Evaluation (QA)
-12. Repair / revision
+11. Editorial Review
+12. Revision
 13. Export
 
 ---
@@ -51,7 +52,7 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 **Purpose:** ingest user and system materials into typed packets.
 
-**Major inputs:** seed manuscripts, research notes, feedback, prior-series artifacts.
+**Major inputs:** seed manuscripts, research notes, feedback, prior-series documents.
 
 **Major outputs:** seed packets, research packets, feedback packets with provenance.
 
@@ -85,7 +86,7 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ## Stage 5 — Concept Evaluation
 
-**Purpose:** score concepts before committing to spec build.
+**Purpose:** score concepts before committing to Blueprint build.
 
 **Major inputs:** concept packets.
 
@@ -95,53 +96,53 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ---
 
-## Stage 6 — Novel Spec Creation
+## Stage 6 — Novel Blueprint Creation
 
-**Purpose:** build the complete variable control surface for the selected concept.
+**Purpose:** build the governing design document for the selected concept.
 
-**Major inputs:** chosen concept, style palette, research packets, user constraints.
+**Major inputs:** chosen concept, style guidance, research packets, user constraints.
 
-**Major outputs:** draft Novel Spec covering positioning, story, cast, world, plan, style, continuity.
+**Major outputs:** draft Novel Blueprint covering positioning, story structure, cast, world, plan, style, continuity.
 
-**Why this stage exists:** converts strategic choices into executable constraints.
+**Why this stage exists:** converts strategic choices into governed constraints for downstream work.
 
 ---
 
-## Stage 7 — Validation and Lock
+## Stage 7 — Readiness Check and Governing Baseline
 
-**Purpose:** validate completeness/consistency and freeze spec for downstream use.
+**Purpose:** check completeness/consistency and establish the Blueprint as the governing baseline for downstream work.
 
-**Major inputs:** draft Novel Spec + approvals.
+**Major inputs:** draft Novel Blueprint + approvals.
 
-**Major outputs:** locked spec + lock record/certificate.
+**Major outputs:** governing Blueprint + governing-baseline record.
 
-**Why this stage exists:** establishes deterministic drafting boundaries.
+**Why this stage exists:** establishes governed drafting boundaries.
 
-**Critical rule:** no drafting without locked spec.
+**Governance rule:** In the current MVP guided workflow and in Quick Draft mode, this stage enforces lock-before-draft as a hard gate. In default (Hybrid) mode, the Blueprint becomes a document-level governing baseline; changes trigger impact analysis and reconcile behavior rather than universal stage closure.
 
 ---
 
 ## Stage 8 — Planning
 
-**Purpose:** transform locked spec into chapter/scene construction artifacts.
+**Purpose:** transform the governing Blueprint into chapter/scene construction documents.
 
-**Major inputs:** locked spec.
+**Major inputs:** governing Blueprint.
 
-**Major outputs:** beat sheet, chapter plan, scene cards.
+**Major outputs:** beat sheet, chapter outline, scene cards.
 
-**Why this stage exists:** operationalizes high-level spec into chapter-level execution steps.
+**Why this stage exists:** operationalizes high-level Blueprint into chapter-level execution steps.
 
 ---
 
 ## Stage 9 — Drafting
 
-**Purpose:** generate chapter content under locked constraints.
+**Purpose:** generate chapter content under governed constraints.
 
-**Major inputs:** locked spec, approved style palette, planning artifacts, continuity state.
+**Major inputs:** governing Blueprint, approved style guidance, planning documents, continuity state.
 
 **Major outputs:** chapter packets with draft text and trace logs.
 
-**Why this stage exists:** produces prose while preserving spec-governed control.
+**Why this stage exists:** produces prose while preserving Blueprint-governed control.
 
 ---
 
@@ -157,35 +158,35 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ---
 
-## Stage 11 — Evaluation (QA)
+## Stage 11 — Editorial Review
 
 **Purpose:** run objective checks at chapter/manuscript levels.
 
-**Major inputs:** chapter packets, locked spec, continuity ledger.
+**Major inputs:** chapter packets, governing Blueprint, continuity ledger.
 
-**Major outputs:** pass/fail QA results with severities and remediation guidance.
+**Major outputs:** pass/fail Editorial Assessment results with severities and remediation guidance.
 
 **Why this stage exists:** catches violations early and enforces quality gates.
 
 ---
 
-## Stage 12 — Repair / Revision
+## Stage 12 — Revision
 
-**Purpose:** resolve issues through structured correction passes.
+**Purpose:** resolve issues through structured revision passes guided by a Revision Plan.
 
-**Major inputs:** draft, QA findings, continuity ledger, locked spec.
+**Major inputs:** draft, Editorial Review findings, continuity ledger, governing Blueprint.
 
-**Major outputs:** revised manuscript versions + revision packets/change logs.
+**Major outputs:** revised manuscript versions + revision documents/change logs.
 
-**Why this stage exists:** quality is achieved through controlled repair, not single-pass drafting.
+**Why this stage exists:** quality is achieved through controlled revision, not single-pass drafting.
 
 ---
 
 ## Stage 13 — Export
 
-**Purpose:** package final deliverables and audit artifacts.
+**Purpose:** package final deliverables and audit documents.
 
-**Major inputs:** revised manuscript, locked spec snapshot, QA/revision logs, metadata.
+**Major inputs:** revised manuscript, governing Blueprint snapshot, Editorial Review/revision logs, metadata.
 
 **Major outputs:** publish-ready package (formats + metadata + audit bundle).
 
@@ -195,8 +196,8 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ## Cross-Stage Invariants
 
-1. Product interpretation is pipeline-first, not app-shell-first.
-2. Spec lock is mandatory before drafting.
-3. QA gates are blocking controls, not optional hints.
-4. Continuity tracking is canonical, not advisory.
-5. Vision, MVP, and current-reality statements must remain distinct.
+1. **Governance-first, not app-shell-first.** Product interpretation follows the governing document model. The stages above describe the governed progression; Writing Studio provides full document-graph control as an equally valid working surface.
+2. **Governance controls drafting.** In Workflow and Quick Draft, the governing Blueprint baseline constrains downstream generation. In Writing Studio, document-level governance and review gates serve the same purpose without universal stage closure.
+3. **Editorial Review gates are blocking controls, not optional hints.**
+4. **Continuity tracking is canonical, not advisory.**
+5. **Vision, MVP, and current-reality statements must remain distinct.**

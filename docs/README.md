@@ -1,19 +1,23 @@
 # Documentation Directory
 
+> **Controlling authority:** The architecture documents in `docs/product/`
+> (`PRODUCT_FOUNDATION.md`, `SYSTEM_WORKFLOW.md`) define the canonical product
+> architecture. All other documentation is downstream of those documents.
+
 All project documentation is organized under `docs/` in the following subdirectories:
 
 | Directory | Purpose |
 |-----------|---------|
-| `product/` | Core product vision, architecture, and design decisions |
+| `product/` | Core product vision, architecture, and design decisions — the canonical authority |
 | `mvp/` | MVP tracking, acceptance criteria, demo scripts, and execution plans |
 | `guides/` | Getting started guides, quickstarts, and onboarding (for humans and AI agents) |
-| `architecture/` | Technical architecture documents and design specs |
+| `architecture/` | Technical architecture documents and design audits |
 | `governance/` | Governance policies: provenance, rights, originality, risk |
-| `workflows/` | Pipeline workflow documentation (concept, drafting, revision, export, etc.) |
-| `schemas/` | Schema documentation for pipeline artifacts (markdown descriptions) |
-| `qa/` | QA checklists, suites, test cases, and rubrics |
+| `workflows/` | Workflow documentation (concept, drafting, revision, export, etc.) |
+| `schemas/` | Schema documentation for workflow documents (markdown descriptions) |
+| `qa/` | Editorial review checklists, suites, test cases, and rubrics |
 | `proposals/` | Design and feature proposals |
-| `templates/` | Templates for logging, revision packets, and publish manifests |
+| `templates/` | Templates for logging, version packets, and publish manifests |
 | `indexes/` | Index and manifest specification files |
 | `project-instructions/` | Original project instructions, checklists, and file management rules |
 | `build-packet/` | Build packet construction specs and extraction supplement guides |

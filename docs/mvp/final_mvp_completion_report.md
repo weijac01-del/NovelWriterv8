@@ -8,9 +8,9 @@
 
 ## Executive Summary
 
-NovelWriter MVP is at **~90% completion** after a corrective completion pass. The Golden Path pipeline works end-to-end with 13 implemented stages covering the full canonical workflow: research → concept → spec → lock → draft → continuity → QA → revision → export. **298 backend tests** pass (1 skipped) and **26 frontend tests** pass. The TypeScript type-check and production build both pass. CI includes backend tests (Python 3.11, 3.12), frontend tests, TypeScript type-check, and production build.
+NovelWriter MVP is at **~90% completion** after a corrective completion pass. The Golden Path workflow works end-to-end with 13 implemented stages covering the full canonical workflow: research → concept → spec → lock → draft → continuity → QA → revision → export. **298 backend tests** pass (1 skipped) and **26 frontend tests** pass. The TypeScript type-check and production build both pass. CI includes backend tests (Python 3.11, 3.12), frontend tests, TypeScript type-check, and production build.
 
-The product-theory-first architecture is intact: spec lock is enforced before drafting, QA gates are blocking, continuity ledgers receive canonical updates, and traceability metadata flows through every stage.
+The product-theory-first architecture is intact: spec lock is enforced before drafting, Editorial Review gates are blocking, continuity ledgers receive canonical updates, and traceability metadata flows through every stage.
 
 ---
 
@@ -42,9 +42,9 @@ The product-theory-first architecture is intact: spec lock is enforced before dr
 
 **None required.** The existing architecture is sound and faithfully implements the canonical product model:
 
-- **Pipeline-first design** — The runtime enforces the stage ordering defined in `SYSTEM_WORKFLOW.md`.
+- **Workflow-first design** — The runtime enforces the stage ordering defined in `SYSTEM_WORKFLOW.md`.
 - **Spec lock enforcement** — Drafting cannot proceed without a locked specification.
-- **QA as blocking gate** — The `EnhancedQAGate` integration prevents progression when critical issues are detected.
+- **Editorial Review as blocking gate** — The `EnhancedQAGate` integration prevents progression when critical issues are detected.
 - **Continuity ledger** — Canonical updates are maintained across chapters for cross-document consistency.
 - **Provider abstraction** — `AIExecutor` supports mock and real AI providers through a clean interface boundary.
 
@@ -60,11 +60,11 @@ The following documents were created to fulfill MVP deliverable requirements:
 | `mvp_gap_analysis.md` | Gap analysis between current state and MVP requirements |
 | `updated_mvp_execution_plan.md` | Revised execution plan based on current progress |
 | `canonical_quickstart.md` | Quickstart guide for developers and contributors |
-| `golden_path_spec.md` | Specification of the Golden Path pipeline |
+| `golden_path_spec.md` | Specification of the Golden Path workflow |
 | `ai_execution_architecture.md` | AI execution subsystem architecture documentation |
-| `evaluation_architecture.md` | Evaluation and QA subsystem architecture documentation |
+| `evaluation_architecture.md` | Evaluation and Editorial Review subsystem architecture documentation |
 | `defect_taxonomy.md` | Classification of defect types and severity levels |
-| `artifact_and_state_contracts.md` | Contracts for artifact schemas and state transitions |
+| `artifact_and_state_contracts.md` | Contracts for document schemas and state transitions |
 | `frontend_workstation_audit.md` | Audit of frontend implementation vs. requirements |
 | `demo_projects_readme.md` | Guide to running demos and using fixtures |
 | `targeted_recovery_log.md` | Log of recovery decisions for legacy artifacts |
@@ -87,7 +87,7 @@ The following documents were created to fulfill MVP deliverable requirements:
 |---|---|
 | Golden Path stages implemented | **13/13** |
 | Greenlight checkpoint | **Enforced** — concept must be explicitly approved before spec generation |
-| Spec lock | **Enforced** — drafting blocked until spec is validated and locked |
+| Spec lock | **Enforced** — drafting blocked until blueprint is validated and locked |
 | Stage enum coverage | CONCEPT_GENERATION, CONCEPT_EVALUATION, SPEC_GENERATION, PLANNING, DRAFTING, CONTINUITY, QA, REPAIR (8 core + 5 sub-stages) |
 
 ### 3. AI Execution
@@ -95,7 +95,7 @@ The following documents were created to fulfill MVP deliverable requirements:
 | Metric | Result |
 |---|---|
 | Executor | `AIExecutor` with provider abstraction layer |
-| Prompt definitions | **12** prompt templates covering all pipeline stages |
+| Prompt definitions | **12** prompt templates covering all workflow stages |
 | Modes | Mock mode (deterministic, no external calls) and real mode (provider-backed) |
 | Inference records | Full traceability — every AI call logged with input/output/metadata |
 
@@ -106,7 +106,7 @@ The following documents were created to fulfill MVP deliverable requirements:
 | Structural evaluators | **7** (schema validation, completeness, consistency, format, length, structure, metadata) |
 | Narrative evaluators | **17** (pacing, dialogue, character arc, tension, theme, voice, continuity, and more) |
 | Severity levels | **5** (CRITICAL, HIGH, MEDIUM, LOW, INFO) |
-| QA integration | `EnhancedQAGate` — aggregates evaluator output into blocking/non-blocking verdicts |
+| Editorial Review integration | `EnhancedQAGate` — aggregates evaluator output into blocking/non-blocking verdicts |
 
 ### 5. Frontend
 
@@ -114,7 +114,7 @@ The following documents were created to fulfill MVP deliverable requirements:
 |---|---|
 | Routes | **10** (new-run, dashboard, runs, run-detail, artifacts, artifact-detail, editor, compare, analytics, settings) |
 | Shared components | **13** reusable UI components |
-| Architecture | Artifact-first model visible in core workflows |
+| Architecture | Document-first model visible in core workflows |
 | Test coverage | **26 tests** passing |
 
 ### 6. Demo
@@ -122,7 +122,7 @@ The following documents were created to fulfill MVP deliverable requirements:
 | Metric | Result |
 |---|---|
 | CLI demo | `novelwriter run-golden-path "seed idea..." --output-dir demo_output` |
-| Web demo | Start server → `/new-run` → enter seed → greenlight → watch pipeline |
+| Web demo | Start server → `/new-run` → enter seed → greenlight → watch workflow |
 | Smoke test | `novelwriter smoke` — validates schemas and fixture loading |
 | Backend tests | **298 passing** |
 | Frontend tests | **26 passing** |
@@ -137,9 +137,9 @@ The following items are outside MVP scope and tracked for future development:
 |---|---|---|
 | AI-powered drafting | Template-based generation | Integrate real LLM calls via provider abstraction |
 | Style wizard UI | Not implemented | Frontend route + parameterized style capture (no author imitation) |
-| Planning visibility in frontend | Planning stage runs but output not surfaced in golden path UI | Add planning artifact display to run detail view |
+| Planning visibility in frontend | Planning stage runs but output not surfaced in golden path UI | Add planning document display to project detail view |
 | Export trigger in golden path results | Export available via CLI; no UI button | Add export action to golden path results page |
-| SSE consumption in frontend | Uses polling for pipeline progress | Migrate to Server-Sent Events for real-time updates |
+| SSE consumption in frontend | Uses polling for workflow progress | Migrate to Server-Sent Events for real-time updates |
 | Genre bundle dynamic loading | Static configuration | Load genre bundles dynamically from schema definitions |
 | Production-grade persistence | Filesystem-based storage | Migrate to database-backed persistence layer |
 
@@ -163,19 +163,19 @@ The following items are outside MVP scope and tracked for future development:
 **Justification:**
 
 - ✅ All 13 Golden Path stages execute end-to-end
-- ✅ Core invariants enforced (spec lock, greenlight, QA gates)
+- ✅ Core invariants enforced (spec lock, greenlight, Editorial Review gates)
 - ✅ 298 backend tests + 26 frontend tests passing
 - ✅ TypeScript type-check and production build pass
 - ✅ CI includes backend tests, frontend tests, type-check, and build
-- ✅ Frontend provides functional control surface for the pipeline
-- ✅ Golden Path results step renders correctly with spec-locked badge and QA status
+- ✅ Frontend provides functional control surface for the workflow
+- ✅ Golden Path results step renders correctly with spec-locked badge and Editorial Review status
 - ✅ Documentation suite complete (13+ deliverables)
 - ⚠️ Drafting is template-based, not AI-powered (acceptable for MVP demo)
 - ⚠️ Some frontend polish items remain (style wizard, in-UI export download, SSE progress)
 - ⚠️ Persistence is filesystem-only (acceptable for single-user MVP)
 - ⚠️ No production auth/security layer (acceptable for local-first MVP)
 
-The MVP demonstrates the complete NovelWriter product model — from seed idea through concept evaluation, specification, planning, drafting, continuity checking, QA, revision, and export — with enforced quality gates at every critical transition point. The corrective pass fixed a critical runtime bug in the results view and strengthened CI to prevent similar regressions.
+The MVP demonstrates the complete NovelWriter product model — from seed idea through concept evaluation, specification, planning, drafting, continuity checking, Editorial Review, revision, and export — with enforced quality gates at every critical transition point. The corrective pass fixed a critical runtime bug in the results view and strengthened CI to prevent similar regressions.
 
 ---
 
