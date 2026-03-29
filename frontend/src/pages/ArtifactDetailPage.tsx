@@ -29,11 +29,11 @@ import { formatArtifactType } from '../utils/displayLabels';
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'rendered', label: 'Writer View' },
-  { id: 'raw', label: 'Raw Data' },
   { id: 'validation', label: 'Readiness' },
   { id: 'history', label: 'Version History' },
   { id: 'lineage', label: 'Version Tree' },
   { id: 'diff', label: 'Compare Versions' },
+  { id: 'raw', label: 'Advanced (JSON)' },
 ];
 
 export function ArtifactDetailPage() {

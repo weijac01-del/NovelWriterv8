@@ -103,7 +103,7 @@ describe('editor page', () => {
   it('tracks dirty state and supports validation', async () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
     expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
     expect(screen.getByDisplayValue('three-act')).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('editor page', () => {
 
     expect(screen.getByText('Unsaved changes')).toBeInTheDocument();
 
-    await userEvent.click(screen.getAllByRole('button', { name: /readiness check/i })[0]);
+    await userEvent.click(screen.getAllByRole('button', { name: /check for issues/i })[0]);
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
   });
 
@@ -174,7 +174,9 @@ describe('editor page', () => {
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Guided change');
 
-    await userEvent.click(screen.getByRole('button', { name: /raw data/i }));
+    // Raw mode is hidden behind "Show Advanced" toggle
+    await userEvent.click(screen.getByRole('button', { name: /show advanced/i }));
+    await userEvent.click(screen.getByRole('button', { name: /advanced \(json\)/i }));
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
     expect(rawEditor?.value).toContain('Guided change');

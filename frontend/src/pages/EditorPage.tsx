@@ -18,6 +18,7 @@ import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { isNovelSpecArtifact } from '../utils/artifacts';
+import { formatArtifactType } from '../utils/displayLabels';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 
@@ -135,6 +136,7 @@ export function EditorPage() {
 
   const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
   const [jsonError, setJsonError] = useState<string | null>(null);
+  const [showAdvancedMode, setShowAdvancedMode] = useState(false);
   const initializedModeArtifactRef = useRef<string | null>(null);
 
   const { isLoading, isError, refetch } = useQuery({
@@ -540,7 +542,9 @@ export function EditorPage() {
           <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-ghost btn-sm">
             ← Back
           </Link>
-          <span className="font-semibold">{artifactId}</span>
+          <span className="font-semibold">
+            {artifact?.metadata?.type ? `Edit ${formatArtifactType(artifact.metadata.type as string)}` : artifactId}
+          </span>
           <Badge
             label={isLocked ? 'Locked' : 'Unlocked'}
             variant={isLocked ? 'locked' : 'unlocked'}
@@ -557,7 +561,7 @@ export function EditorPage() {
                 className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('structured')}
               >
-                Guided
+                Guided Editor
               </button>
             )}
             {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('manuscript') && (
@@ -568,12 +572,22 @@ export function EditorPage() {
                 Manuscript
               </button>
             )}
-            <button
-              className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
-              onClick={() => setMode('raw')}
-            >
-              Raw Data
-            </button>
+            {showAdvancedMode ? (
+              <button
+                className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setMode('raw')}
+              >
+                Advanced (JSON)
+              </button>
+            ) : (
+              <button
+                className="btn btn-sm btn-ghost"
+                onClick={() => setShowAdvancedMode(true)}
+                style={{ fontSize: 11 }}
+              >
+                Show Advanced
+              </button>
+            )}
           </div>
 
           <div className="toolbar-divider" />
@@ -583,7 +597,7 @@ export function EditorPage() {
             onClick={() => validateMutation.mutate()}
             disabled={isValidating}
           >
-            {isValidating ? '…' : '✓'} Run Readiness Check
+            {isValidating ? '…' : '✓'} Check for Issues
           </button>
           {isSpecReviewFlow && !isLocked && (
             <button
@@ -636,7 +650,7 @@ export function EditorPage() {
       {isLocked && (
         <div className="lock-banner">
           <span>🔒</span>
-          <span>This document is locked. Direct edits are disabled — use &quot;Save New Version&quot; instead.</span>
+          <span>This document is finalized. To make changes, save a new version or unlock the document.</span>
           <button className="btn btn-ghost btn-sm" onClick={() => setConfirmDialog('unlock')}>
             Unlock
           </button>
@@ -654,14 +668,14 @@ export function EditorPage() {
       <ConfirmDialog
         open={confirmDialog === 'save-revision'}
         title="Save New Version"
-        message="This will create a new version of the document. The current version will remain in version history."
+        message="Your changes will be saved as a new version. The previous version stays in version history so you can compare or revert later."
         onConfirm={() => saveMutation.mutate(true)}
         onCancel={() => setConfirmDialog(null)}
       />
       <ConfirmDialog
         open={confirmDialog === 'discard'}
         title="Discard Changes"
-        message="You have unsaved changes. Are you sure you want to discard them?"
+        message="You have unsaved changes that will be lost. This cannot be undone."
         onConfirm={() => {
           discardChanges();
           setConfirmDialog(null);
@@ -671,7 +685,7 @@ export function EditorPage() {
       <ConfirmDialog
         open={confirmDialog === 'unlock'}
         title="Unlock Document"
-        message="Unlocking this document will allow direct edits. Are you sure?"
+        message="Unlocking allows direct edits to the document. If this is a blueprint, unlocking may affect chapters that depend on it."
         onConfirm={() => unlockMutation.mutate()}
         onCancel={() => setConfirmDialog(null)}
       />
