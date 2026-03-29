@@ -159,4 +159,105 @@ describe('results step', () => {
     expect(screen.queryByText(/Editorial Review Failed/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Editorial Review Pending/)).not.toBeInTheDocument();
   });
+
+  // WS-4A — What's Next? section
+  it('shows What\'s Next section with manuscript edit link when draft artifacts exist', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-006"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['MANU-000001', 'SPEC-000001'],
+        }}
+      />,
+    );
+
+    // What's Next heading should appear
+    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
+    // Edit the manuscript link should link to the first draft artifact
+    const editLink = screen.getByRole('link', { name: /Edit the manuscript/i });
+    expect(editLink).toHaveAttribute('href', '/editor/MANU-000001');
+    // Begin a new project link should always be present
+    expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
+  });
+
+  it('shows What\'s Next section without manuscript link when no draft artifacts exist', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-007"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
+    // No draft — no "Edit the manuscript" link
+    expect(screen.queryByRole('link', { name: /Edit the manuscript/i })).not.toBeInTheDocument();
+    // New project link is always present
+    expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
+  });
+
+  // WS-4B — Export grouping into Primary Deliverables / Supporting Files
+  it('separates exports into Primary Deliverables and Supporting Files sections', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'manuscript.epub', path: '06_EXPORTS/manuscript.epub', size: 51200, format: 'epub', download_url: '/api/export-center/download?path=06_EXPORTS%2Fmanuscript.epub' },
+        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-008"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    // Both section headings should be visible
+    expect(await screen.findByText('Primary Deliverables')).toBeInTheDocument();
+    expect(screen.getByText('Supporting Files')).toBeInTheDocument();
+  });
+
+  it('does not show Primary Deliverables or Supporting Files headings when only non-primary files exist', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-009"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    // No primary deliverables → only Supporting Files heading
+    expect(await screen.findByText('Supporting Files')).toBeInTheDocument();
+    expect(screen.queryByText('Primary Deliverables')).not.toBeInTheDocument();
+  });
 });
