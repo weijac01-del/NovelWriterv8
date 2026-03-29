@@ -188,3 +188,66 @@ export function sanitizeFallback(value: string | null | undefined): string {
   if (!value || value === 'unknown') return '—';
   return value;
 }
+
+/** Maps chapter packet queue states → writer-facing labels. */
+export const QUEUE_STATE_LABELS: Record<string, string> = {
+  planned: 'Outlined',
+  ready_to_draft: 'Ready to Write',
+  drafting: 'Writing in Progress',
+  continuity_review: 'Checking Continuity',
+  qa_blocked: 'Under Editorial Review',
+  revision_required: 'Needs Revision',
+  approved: 'Approved',
+  rejected: 'Rejected',
+};
+
+export function formatQueueState(state: string): string {
+  return (
+    QUEUE_STATE_LABELS[state] ??
+    state.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps chapter approval status → writer-facing labels. */
+export const APPROVAL_STATUS_LABELS: Record<string, string> = {
+  approved: 'Approved',
+  rejected: 'Rejected',
+  pending: 'Awaiting Review',
+  pending_review: 'Awaiting Review',
+};
+
+export function formatApprovalStatus(status: string): string {
+  return (
+    APPROVAL_STATUS_LABELS[status] ??
+    status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps revision lane keys → writer-facing labels. */
+export const REVISION_LANE_LABELS: Record<string, string> = {
+  developmental: 'Story & Structure',
+  continuity: 'Continuity & Consistency',
+  line: 'Line Editing & Polish',
+};
+
+export function formatRevisionLane(lane: string): string {
+  return (
+    REVISION_LANE_LABELS[lane] ??
+    lane.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps review gate status → writer-facing labels. */
+export const REVIEW_STATUS_LABELS: Record<string, string> = {
+  approved: 'Approved',
+  rejected: 'Rejected',
+  pending: 'Awaiting Review',
+  defaulted: 'Using Default',
+};
+
+export function formatReviewStatus(status: string): string {
+  return (
+    REVIEW_STATUS_LABELS[status] ??
+    status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

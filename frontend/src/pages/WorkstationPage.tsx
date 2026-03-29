@@ -58,6 +58,13 @@ import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactE
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
+import {
+  formatApprovalStatus,
+  formatQueueState,
+  formatReviewStatus,
+  formatRevisionLane,
+  formatWorkflowStatus,
+} from '../utils/displayLabels';
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
@@ -697,30 +704,31 @@ export function WorkstationPage() {
     { field: 'notes', headerName: 'Notes', editable: true },
   ];
 
+  const [showSystemDetail, setShowSystemDetail] = useState(false);
+
   const renderStageRail = () => (
     <div className="card" style={{ minHeight: 0 }}>
       <div className="flex items-center justify-between mb-2">
         <div>
           <h2 className="page-title" style={{ fontSize: 20 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h2>
-          <p className="text-xs text-muted">Guided workflow status</p>
+          <p className="text-xs text-muted">Your writing project</p>
         </div>
-        <Badge label={workflowQuery.data?.status ?? 'ready'} variant="info" />
+        <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="info" />
       </div>
-      <div className="flex flex-col gap-1 text-xs text-muted" style={{ marginBottom: 12 }}>
-        <p>Open document: {activeArtifactTitle}</p>
-        <p>Document status: {selectedPacket ? selectedPacket.queue_state : artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'editable'}</p>
-        <p>Current review gate: {currentCheckpoint?.label ?? 'Review Gate'}</p>
-        <p>Next review gate: {nextCheckpoint?.label ?? currentCheckpoint?.label ?? 'Review Gate'}</p>
-        <p>Review status: {currentCheckpoint?.review_status ?? 'pending'}</p>
-        <p>Exports available: {exportActions.filter((action) => action.available !== false).length}</p>
-        {planningValidationState && (
-          <p>
-            Pre-draft readiness: {planningValidationState.ready
-              ? `ready (${planningValidationState.validated_count}/${planningValidationState.required_count})`
-              : `blocked (${planningValidationState.validated_count}/${planningValidationState.required_count})`}
-          </p>
-        )}
+
+      {/* Writer-first: What to do next */}
+      <div style={{ padding: '8px 0', borderBottom: '1px solid var(--color-border-subtle, #e5e7eb)', marginBottom: 8 }}>
+        <p className="text-sm" style={{ fontWeight: 600, marginBottom: 4 }}>What to do next</p>
+        <p className="text-sm text-muted">
+          {workflowQuery.data?.next_required_action ?? 'Review the current document and decide whether to steer or accept defaults.'}
+        </p>
+        {planningValidationState?.blocking_reasons?.slice(0, 2).map((reason) => (
+          <p key={reason} className="text-xs text-muted" style={{ marginTop: 4 }}>{reason}</p>
+        ))}
       </div>
+
+      {/* Review gate progress */}
+      <p className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: 6 }}>Progress</p>
       <div className="flex flex-col gap-2">
         {checkpointStates.map((checkpoint) => (
           <button
@@ -741,25 +749,49 @@ export function WorkstationPage() {
             <span className="text-xs text-muted">
               {checkpoint.checkpoint_id === 'planning' && checkpoint.validation_state
                 ? checkpoint.validation_state.ready
-                  ? `ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                  : `blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                : checkpoint.review_status ?? checkpoint.stage_status}
+                  ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                  : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
             </span>
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted" style={{ marginTop: 12 }}>
-        {workflowQuery.data?.next_required_action ?? 'Review the surfaced artifact and decide whether to steer or accept defaults.'}
-      </p>
-      {planningValidationState?.blocking_reasons?.slice(0, 3).map((reason) => (
-        <p key={reason} className="text-xs text-muted" style={{ marginTop: 6 }}>{reason}</p>
-      ))}
+
+      {/* Export readiness — only when relevant */}
       {releaseState && (
         <div style={{ marginTop: 12 }}>
           <Badge
-            label={releaseState.ready ? `Export ready ${releaseState.approved_count}/${releaseState.total_count}` : `Export blocked ${releaseState.approved_count}/${releaseState.total_count}`}
+            label={releaseState.ready ? `Export ready (${releaseState.approved_count}/${releaseState.total_count})` : `${releaseState.approved_count} of ${releaseState.total_count} chapters approved`}
             variant={releaseState.ready ? 'success' : 'warning'}
           />
+        </div>
+      )}
+
+      {/* Collapsible system details */}
+      <button
+        type="button"
+        className="btn btn-ghost btn-sm"
+        style={{ marginTop: 12, fontSize: 11, justifyContent: 'flex-start', gap: 4 }}
+        onClick={() => setShowSystemDetail((prev) => !prev)}
+      >
+        <span style={{ transform: showSystemDetail ? 'rotate(0)' : 'rotate(-90deg)', transition: 'transform 0.15s', display: 'inline-block' }}>▼</span>
+        System details
+      </button>
+      {showSystemDetail && (
+        <div className="flex flex-col gap-1 text-xs text-muted" style={{ marginTop: 6 }}>
+          <p>Open document: {activeArtifactTitle}</p>
+          <p>Document status: {selectedPacket ? formatQueueState(selectedPacket.queue_state) : artifactQuery.data?.lock?.status === 'locked' ? 'Locked' : 'Editable'}</p>
+          <p>Current review gate: {currentCheckpoint?.label ?? 'Review Gate'}</p>
+          <p>Next review gate: {nextCheckpoint?.label ?? currentCheckpoint?.label ?? 'Review Gate'}</p>
+          <p>Review status: {formatReviewStatus(currentCheckpoint?.review_status ?? 'pending')}</p>
+          <p>Exports available: {exportActions.filter((action) => action.available !== false).length}</p>
+          {planningValidationState && (
+            <p>
+              Pre-draft readiness: {planningValidationState.ready
+                ? `Ready (${planningValidationState.validated_count}/${planningValidationState.required_count})`
+                : `Blocked (${planningValidationState.validated_count}/${planningValidationState.required_count})`}
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -841,17 +873,17 @@ export function WorkstationPage() {
   );
 
   const renderChapterQueue = () => {
-    if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapter queue…" />;
+    if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
     return (
       <div className="card">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="page-title" style={{ fontSize: 18 }}>Chapter Queue</h2>
-            <p className="text-xs text-muted">Locked blueprint → draft → continuity → editorial review → revision → approval</p>
+            <h2 className="page-title" style={{ fontSize: 18 }}>Chapters</h2>
+            <p className="text-xs text-muted">Write, review, revise, and approve each chapter</p>
           </div>
           {releaseState && (
             <Badge
-              label={releaseState.ready ? 'Export ready' : `${releaseState.approved_count}/${releaseState.total_count} approved`}
+              label={releaseState.ready ? 'Ready to export' : `${releaseState.approved_count} of ${releaseState.total_count} approved`}
               variant={releaseState.ready ? 'success' : 'warning'}
             />
           )}
@@ -871,11 +903,11 @@ export function WorkstationPage() {
               <div style={{ textAlign: 'left' }}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span>{packet.chapter_number}. {packet.title}</span>
-                  <Badge label={packet.queue_state} variant={statusVariant(packet.queue_state)} />
-                  <Badge label={packet.approval_status} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'warning'} />
+                  <Badge label={formatQueueState(packet.queue_state)} variant={statusVariant(packet.queue_state)} />
+                  <Badge label={formatApprovalStatus(packet.approval_status)} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'warning'} />
                 </div>
                 <p className="text-xs text-muted" style={{ marginTop: 4 }}>
-                  {packet.blocking_reasons[0] ?? 'No chapter blockers remain.'}
+                  {packet.blocking_reasons[0] ?? 'No blockers — ready for your next action.'}
                 </p>
               </div>
             </button>
@@ -913,19 +945,19 @@ export function WorkstationPage() {
     return (
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <Badge label={selectedPacket.queue_state} variant={statusVariant(selectedPacket.queue_state)} />
-          <Badge label={selectedPacket.approval_status} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'warning'} />
-          <Badge label={`Regeneration ${selectedPacket.regeneration_used}/${selectedPacket.regeneration_budget}`} variant="info" />
+          <Badge label={formatQueueState(selectedPacket.queue_state)} variant={statusVariant(selectedPacket.queue_state)} />
+          <Badge label={formatApprovalStatus(selectedPacket.approval_status)} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'warning'} />
+          <Badge label={`${selectedPacket.regeneration_budget - selectedPacket.regeneration_used} redrafts remaining`} variant="info" />
         </div>
         <div className="flex gap-2 flex-wrap">
-          <button className="btn btn-primary" onClick={() => chapterSaveMutation.mutate()} disabled={chapterSaveMutation.isPending}>Save chapter draft</button>
+          <button className="btn btn-primary" onClick={() => chapterSaveMutation.mutate()} disabled={chapterSaveMutation.isPending}>Save Changes</button>
           {(selectedPacket.queue_state === 'planned' || selectedPacket.queue_state === 'ready_to_draft') && (
-            <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Draft from locked blueprint</button>
+            <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Generate Draft</button>
           )}
-          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft chapter</button>
-          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run editorial check</button>
-          <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve chapter</button>
-          <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject chapter</button>
+          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft Chapter</button>
+          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Check</button>
+          <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve</button>
+          <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject</button>
         </div>
         <TiptapManuscriptEditor content={chapterDraftBuffer} disabled={false} onChange={(next) => setChapterDraftBuffer(next)} />
         <div className="card" style={{ padding: 12 }}>
@@ -1029,7 +1061,7 @@ export function WorkstationPage() {
             <p><strong>Revision passes</strong></p>
             <div className="flex gap-2 flex-wrap">
               {openLanes.map((lane) => (
-                <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {lane} pass</button>
+                <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {formatRevisionLane(lane)} pass</button>
               ))}
             </div>
           </div>
@@ -1037,7 +1069,7 @@ export function WorkstationPage() {
           {selectedPacket.revision_tasks.map((task) => (
             <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
               <div className="flex items-center gap-2 flex-wrap">
-                <Badge label={task.lane} variant="info" />
+                <Badge label={formatRevisionLane(task.lane)} variant="info" />
                 <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'warning'} />
                 <strong>{task.title}</strong>
               </div>
@@ -1306,10 +1338,10 @@ export function WorkstationPage() {
       return (
         <div className="flex flex-col gap-3 text-sm">
           <p><strong>{selectedPacket.title}</strong></p>
-          <p>Queue state: {selectedPacket.queue_state}</p>
-          <p>Approval: {selectedPacket.approval_status}</p>
-          <p>Chapter source record: {selectedPacket.release_clearance?.provenance_complete ? 'complete' : 'blocked'}</p>
-          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No chapter-level blockers remain.'}</p>
+          <p>Status: {formatQueueState(selectedPacket.queue_state)}</p>
+          <p>Approval: {formatApprovalStatus(selectedPacket.approval_status)}</p>
+          <p>Source record: {selectedPacket.release_clearance?.provenance_complete ? 'Complete' : 'Incomplete'}</p>
+          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No blockers — ready for your next action.'}</p>
           {selectedPacket.release_clearance?.blockers?.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
           {selectedPacket.release_blockers.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
         </div>
@@ -1418,7 +1450,7 @@ export function WorkstationPage() {
           <div className="flex gap-2 flex-wrap" style={{ marginTop: 12 }}>
             <button className={`btn ${workspaceTab === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('artifact')}>Document</button>
             <button className={`btn ${workspaceTab === 'planning' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('planning')}>Planning Board</button>
-            <button className={`btn ${workspaceTab === 'raw' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('raw')}>Raw Data</button>
+            <button className={`btn ${workspaceTab === 'raw' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('raw')}>Advanced (JSON)</button>
             {isSpec && <button className="btn btn-secondary" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
             {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-secondary" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
             {!selectedPacket && <button className="btn btn-primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
