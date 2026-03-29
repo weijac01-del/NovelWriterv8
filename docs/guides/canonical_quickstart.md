@@ -1,4 +1,4 @@
-# NovelWriter v2 — Developer Quickstart
+# NovelWriter — Developer Quickstart
 
 > Minimal install, run, and verification path for the current repo.
 
@@ -16,7 +16,7 @@
 
 ```bash
 git clone <repo-url>
-cd NovelWriterv2
+cd NovelWriterv3
 
 make install
 make test
@@ -82,18 +82,18 @@ Important: in the **current web flow**, concept selection is an explicit checkpo
 ## Current Web Flow Reality
 
 The current repo supports:
-- Golden Path run creation,
-- paused run state awaiting concept greenlight,
+- Golden Path project creation,
+- paused project state awaiting concept greenlight,
 - continuation after greenlight,
-- artifact browsing and inspection,
-- editor/revision/lineage/diff surfaces,
+- document browsing and inspection,
+- editor/version/version tree/diff surfaces,
 - analytics views.
 
 The current repo does **not yet** fully solve:
-- rich spec review/edit inside the wizard before downstream execution,
+- rich Blueprint review/edit inside the wizard before downstream execution,
 - complete live progress UX,
 - direct export download UX,
-- or strong planning visibility in the run flow.
+- or strong planning visibility in the project flow.
 
 ---
 
@@ -147,12 +147,14 @@ frontend/
 
 ## Recommended Reading After Setup
 
-1. `README.md`
-2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/mvp/MVP_GOLDEN_PATH.md`
-4. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-5. `docs/mvp/Development_Tracker_MVP.md`
-6. `docs/mvp/updated_mvp_execution_plan.md`
+1. `docs/architecture/README.md` — architecture canon (controlling authority)
+2. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — terminology policy
+3. `README.md`
+4. `docs/guides/AI_AGENT_START_HERE.md`
+5. `docs/mvp/MVP_GOLDEN_PATH.md`
+6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+7. `docs/mvp/Development_Tracker_MVP.md`
+8. `docs/mvp/updated_mvp_execution_plan.md`
 
 ---
 

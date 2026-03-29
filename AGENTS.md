@@ -2,13 +2,15 @@
 
 > Required for any AI agent operating in this repository.
 
-NovelWriter is **product-theory-first**. Do not treat this repo as app-shell-first.
+NovelWriter is a **governed, document-first writing system**. Do not treat this repo as app-shell-first.
 
-The core architecture is:
+The system provides three modes of operation:
 
-**research → concept → spec → lock → draft → continuity → QA → revision → export**
+- **Workflow** — guided progression through governed stages (research → concept → greenlight → Blueprint → draft → continuity → Editorial Review → revision → export)
+- **Writing Studio** — full-control workspace for document editing, Blueprint governance, and version management
+- **Quick Draft** — constrained auxiliary mode for rapid generation under existing governance
 
-The AI writer is downstream of research/specification. Preserve that ordering.
+The AI writer is downstream of research and Blueprint governance. Preserve that ordering.
 
 ---
 
@@ -16,26 +18,37 @@ The AI writer is downstream of research/specification. Preserve that ordering.
 
 Complete in order before inspecting or changing runtime/app code:
 
-1. `README.md`
-2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/product/PRODUCT_FOUNDATION.md`
-4. `docs/product/SYSTEM_WORKFLOW.md`
-5. `docs/project-instructions/Project Overview.md`
-6. `docs/mvp/Development_Tracker_MVP.md`
-7. `docs/mvp/Development_Tracker_Perfect.md`
-8. `docs/project-instructions/Checklist and Status.md`
+1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
+2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+10. `README.md`
+11. `docs/guides/AI_AGENT_START_HERE.md`
+12. `docs/product/PRODUCT_FOUNDATION.md`
+13. `docs/product/SYSTEM_WORKFLOW.md`
+14. `docs/project-instructions/Project Overview.md`
+15. `docs/mvp/Development_Tracker_MVP.md`
+16. `docs/mvp/Development_Tracker_Perfect.md`
+17. `docs/project-instructions/Checklist and Status.md`
 
 ---
 
 ## Non-Negotiable Agent Rules
 
-- Do not bypass spec lock requirements.
-- Do not weaken QA/continuity/revision stages.
+- Do not bypass Blueprint governance requirements.
+- Do not weaken Editorial Review/continuity/revision stages.
+- Do not reintroduce the old universal lock-first pipeline as the whole product truth — lock is document-level governing behavior, not universal stage closure.
 - Do not collapse **vision vs current reality vs MVP vs Perfect**.
 - Do not optimize local UI/runtime concerns while degrading product intent.
 - Do not claim unbuilt features are implemented.
+- Follow the canonical terminology policy (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`) for all visible naming. Use "Blueprint" (not "Spec"), "Document" (not "Artifact"), "Editorial Review" (not "QA"), "Writing Studio" (not "Workstation"), "Version Tree" (not "Lineage"), and other mappings defined there.
 
-If docs and local convenience conflict, follow docs.
+If docs and local convenience conflict, follow docs. Architecture canon docs in `docs/architecture/` are the controlling authority.
 
 ---
 
