@@ -251,3 +251,20 @@ export function formatReviewStatus(status: string): string {
     status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
+
+/** Maps editorial asset family keys → writer-facing display labels. */
+export const EDITORIAL_ASSET_LABELS: Record<string, string> = {
+  editorial_rules: 'Editorial Quality Rules',
+  scene_lexicon: 'Scene Signal Library',
+  narrative_graph: 'Narrative Pattern Graph',
+  voice_palette: 'Voice & Diction Guide',
+  phrase_patterns: 'Phrase Quality Patterns',
+  repair_precedents: 'Revision Playbook',
+};
+
+export function formatEditorialAsset(key: string): string {
+  return (
+    EDITORIAL_ASSET_LABELS[key] ??
+    key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
