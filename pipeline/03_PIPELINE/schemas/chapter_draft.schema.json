@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "description": "Draft manuscript document for a single chapter.",
+  "properties": {
+    "chapter_id": {
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "chapter_number": {
+      "title": "Chapter Number",
+      "type": "integer"
+    },
+    "draft_text": {
+      "title": "Draft Text",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "word_count": {
+      "title": "Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "chapter_id",
+    "chapter_number",
+    "title",
+    "draft_text",
+    "word_count"
+  ],
+  "title": "chapter_draft",
+  "type": "object",
+  "version": "v1.0"
+}

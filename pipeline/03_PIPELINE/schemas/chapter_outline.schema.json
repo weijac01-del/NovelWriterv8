@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "description": "Planning document for a single chapter within the chapter outline.",
+  "properties": {
+    "chapter_id": {
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "chapter_number": {
+      "title": "Chapter Number",
+      "type": "integer"
+    },
+    "emotional_arc": {
+      "title": "Emotional Arc",
+      "type": "string"
+    },
+    "key_events": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Key Events",
+      "type": "array"
+    },
+    "pov_character": {
+      "title": "Pov Character",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "word_count_target": {
+      "title": "Word Count Target",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "chapter_id",
+    "chapter_number",
+    "title",
+    "summary",
+    "pov_character",
+    "word_count_target",
+    "key_events",
+    "emotional_arc"
+  ],
+  "title": "chapter_outline",
+  "type": "object",
+  "version": "v1.0"
+}

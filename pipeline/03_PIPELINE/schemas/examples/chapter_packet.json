@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "id": "CHPK-ARCHIVE-001",
+    "type": "chapter_packet",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-27",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001",
+      "PLAN-SPEC-000001-001"
+    ],
+    "tags": [
+      "chapter-packet",
+      "archive-siege"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Governed chapter packet for Archive Siege Chapter 1."
+  },
+  "packet_id": "CHPK-ARCHIVE-001",
+  "chapter_id": "CH-ARCHIVE-001",
+  "chapter_number": 1,
+  "title": "Inventory of the Dead",
+  "mode_metadata": {
+    "workflow_mode": "quick_draft",
+    "default_mode": false,
+    "stronger_lock_posture": true,
+    "mode_note": "Chapter packets in the current MVP inherit the strongest lock posture while Hybrid mode groundwork is added."
+  },
+  "governance": {
+    "lifecycle_state": "active",
+    "review_state": "approved",
+    "governing_state": "governing",
+    "freshness_state": "fresh",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "export_state": "ready",
+    "compatibility_fields": {
+      "queue_state": "approved",
+      "approval_status": "approved"
+    },
+    "notes": [
+      "Chapter Brief approval governs the paired chapter draft.",
+      "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit."
+    ]
+  },
+  "dependencies": [
+    {
+      "document_id": "SPEC-000001",
+      "document_type": "novel_spec",
+      "relation": "governs",
+      "impact_level": "blocking",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "The approved Blueprint governs the chapter brief and downstream draft."
+    },
+    {
+      "document_id": "PLAN-SPEC-000001-001",
+      "document_type": "planning_row",
+      "relation": "derives_from",
+      "impact_level": "material",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "The chapter brief derives from the approved Planning Board row."
+    },
+    {
+      "document_id": "GSNAP-SPEC-000001",
+      "document_type": "compiled_governing_snapshot",
+      "relation": "snapshots",
+      "impact_level": "blocking",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs."
+    }
+  ],
+  "compiled_governing_snapshot": {
+    "snapshot_id": "GSNAP-SPEC-000001",
+    "source_document_ids": [
+      "SPEC-000001",
+      "STRUCT-000001",
+      "SCENES-000001"
+    ],
+    "compiled_from_revision_id": "SPEC-000001",
+    "lock_status": "locked",
+    "freshness_state": "fresh",
+    "reconcile_state": "not_required",
+    "stale_reasons": []
+  },
+  "queue_state": "approved",
+  "approval_status": "approved",
+  "spec_id": "SPEC-000001",
+  "spec_revision_id": "SPEC-000001",
+  "governed_by_spec_revision_id": null,
+  "governing_matrix": {
+    "spec_revision_id": "SPEC-000001",
+    "framework_id": "save-the-cat",
+    "predraft_refs": {
+      "structure_model": {
+        "ref_id": "predraft:structure_model",
+        "ref_type": "predraft_artifact",
+        "label": "Structure model",
+        "artifact_id": "STRUCT-000001",
+        "revision_id": "STRUCT-000001",
+        "summary": "Save the Cat beat scaffold for Archive Siege.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      }
+    },
+    "structure_obligations": [
+      {
+        "obligation_id": "struct:hook",
+        "category": "structure",
+        "label": "Opening hook must foreground altered records.",
+        "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine.",
+        "source_ref_ids": [
+          "predraft:structure_model"
+        ],
+        "expected_signals": [
+          "altered casualty list",
+          "archive evidence chain"
+        ]
+      }
+    ],
+    "scene_obligations": [],
+    "cast_obligations": [],
+    "relationship_obligations": [],
+    "world_rule_obligations": [],
+    "runtime_control_obligations": [
+      {
+        "ref_id": "runtime:genre_bundle",
+        "ref_type": "runtime_control",
+        "label": "Psychological thriller genre bundle",
+        "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "summary": "Commercial suspense and paranoia posture.",
+        "governance_mode": "active",
+        "rights_posture": "owned"
+      }
+    ],
+    "editorial_posture": {
+      "revision_priorities": [
+        "developmental",
+        "continuity",
+        "line"
+      ],
+      "export_posture": {
+        "working_bundle_scope": "project",
+        "release_bundle_scope": "release"
+      }
+    }
+  },
+  "structure_artifact_id": null,
+  "scene_plan_artifact_id": null,
+  "planning_row_id": "PLAN-SPEC-000001-001",
+  "planning_snapshot": {
+    "structure_role": "Hook",
+    "pov": "Mara Vale",
+    "target_words": 7600
+  },
+  "runtime_controls_snapshot": {
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+    "selected_packs": {
+      "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "diction_pack_id": null,
+      "scene_lexicon_pack_id": null,
+      "phrase_pattern_pack_id": null,
+      "editorial_rule_pack_id": null,
+      "narrative_graph_id": null
+    },
+    "control_notes": [
+      "Rights-unknown packs remain abstraction-only."
+    ]
+  },
+  "trace_metadata": {
+    "framework_id": "save-the-cat",
+    "planning_mode": "locked-spec-driven"
+  },
+  "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+  "manuscript_revision_ids": [
+    "MANU-000001"
+  ],
+  "chapter_brief": {
+    "document_id": "BRIEF-CHPK-ARCHIVE-001",
+    "document_type": "chapter_brief",
+    "planning_row_id": "PLAN-SPEC-000001-001",
+    "governed_by_spec_revision_id": "SPEC-000001",
+    "planning_snapshot": {
+      "structure_role": "Hook",
+      "pov": "Mara Vale",
+      "target_words": 7600
+    },
+    "governing_matrix": {
+      "spec_revision_id": "SPEC-000001",
+      "framework_id": "save-the-cat",
+      "predraft_refs": {},
+      "structure_obligations": [],
+      "scene_obligations": [],
+      "cast_obligations": [],
+      "relationship_obligations": [],
+      "world_rule_obligations": [],
+      "runtime_control_obligations": [],
+      "editorial_posture": {}
+    },
+    "governance": {
+      "lifecycle_state": "active",
+      "review_state": "approved",
+      "governing_state": "governing",
+      "freshness_state": "fresh",
+      "readiness_state": "passed",
+      "reconcile_state": "not_required",
+      "export_state": "ready",
+      "compatibility_fields": {
+        "queue_state": "approved",
+        "approval_status": "approved"
+      },
+      "notes": [
+        "The chapter brief remains the governed execution plan for the paired prose draft."
+      ]
+    },
+    "dependencies": [],
+    "summary": "Governed execution brief for Archive Siege Chapter 1."
+  },
+  "chapter_draft": {
+    "document_id": "MANU-000001",
+    "document_type": "chapter_draft",
+    "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+    "manuscript_revision_ids": [
+      "MANU-000001"
+    ],
+    "governance": {
+      "lifecycle_state": "active",
+      "review_state": "approved",
+      "governing_state": "governing",
+      "freshness_state": "fresh",
+      "readiness_state": "passed",
+      "reconcile_state": "not_required",
+      "export_state": "ready",
+      "compatibility_fields": {
+        "manuscript_revision_ids": "MANU-000001"
+      },
+      "notes": [
+        "The chapter draft is the prose manuscript paired to the governed chapter brief."
+      ]
+    },
+    "dependencies": [],
+    "summary": "Paired prose manuscript for Archive Siege Chapter 1."
+  },
+  "continuity_proposals": [
+    {
+      "proposal_id": "CPROP-CHPK-ARCHIVE-001-001",
+      "label": "Knowledge update 1",
+      "entry_type": "knowledge",
+      "entity_id": "CHAR-000001",
+      "key": "ch-archive-001-evidence",
+      "value": "Mara preserves the altered casualty list.",
+      "scene_ref": "SCENE-CH-ARCHIVE-001",
+      "chapter_ref": "CH-ARCHIVE-001",
+      "status": "committed",
+      "rationale": "",
+      "validation_notes": "",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "impacted_refs": [
+        "cast:CHAR-000001",
+        "world:ledger-custody"
+      ],
+      "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
+      "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record."
+    }
+  ],
+  "qa_gate_results": [
+    {
+      "gate_id": "chapter-plan-alignment",
+      "label": "Chapter-plan alignment",
+      "status": "pass",
+      "severity": "medium",
+      "notes": "Current draft makes the opening hook legible.",
+      "remediation": "",
+      "blocking": true,
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "expected_signals": [
+        "opening hook",
+        "altered records",
+        "archive evidence chain"
+      ],
+      "observed_signals": [
+        "altered casualty list",
+        "archive evidence chain"
+      ],
+      "decision_basis": "Expected structural and scene signals are present in the draft.",
+      "failed_obligations": []
+    }
+  ],
+  "revision_tasks": [
+    {
+      "task_id": "RTASK-CHPK-ARCHIVE-001-001",
+      "lane": "developmental",
+      "status": "completed",
+      "title": "Sharpen archive-forensics hook",
+      "description": "Keep the archive engine visible in the opening beats.",
+      "source_gate_id": "chapter-plan-alignment",
+      "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
+      "accepted_changes": [
+        "Moved the evidence discovery beat earlier."
+      ],
+      "rejected_changes": [],
+      "manuscript_revision_ids": [
+        "MANU-000001"
+      ],
+      "regression_notes": [],
+      "source_refs": [
+        "predraft:structure_model"
+      ],
+      "failed_gate_ids": [
+        "chapter-plan-alignment"
+      ],
+      "closure_requirements": [
+        "Keep the hook visible on page one."
+      ],
+      "closure_evidence": [
+        "Opening paragraph now centers the altered casualty list."
+      ],
+      "resolved_obligation_ids": [
+        "struct:hook"
+      ]
+    }
+  ],
+  "revision_lane_summary": [
+    {
+      "lane": "developmental",
+      "open_count": 0,
+      "completed_count": 1,
+      "rejected_count": 0
+    }
+  ],
+  "blocking_reasons": [],
+  "plan_specificity_score": 0.0,
+  "regeneration_budget": 2,
+  "regeneration_used": 0,
+  "state_history": [
+    {
+      "state": "planned",
+      "changed_at": "2026-03-27T12:00:00+00:00",
+      "note": "Bootstrapped from approved planning."
+    },
+    {
+      "state": "approved",
+      "changed_at": "2026-03-27T12:30:00+00:00",
+      "note": "Continuity and QA resolved."
+    }
+  ]
+}

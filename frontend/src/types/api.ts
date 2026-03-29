@@ -91,7 +91,7 @@ export interface GoldenPathRunDetail {
 export interface GoldenPathSpecSummary {
   spec_id: string | null;
   lock_status: string;
-  workflow_mode?: 'hybrid' | 'quick_draft' | null;
+  workflow_mode?: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series' | null;
   governing_state?: string | null;
   freshness_state?: string | null;
   genre: string | null;
@@ -450,7 +450,7 @@ export interface GovernanceStateSnapshot {
 }
 
 export interface ModeMetadata {
-  workflow_mode: 'hybrid' | 'quick_draft';
+  workflow_mode: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series';
   default_mode: boolean;
   stronger_lock_posture: boolean;
   mode_note?: string;

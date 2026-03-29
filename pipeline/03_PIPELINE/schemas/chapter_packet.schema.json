@@ -1,0 +1,1878 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "ChapterBriefDocument": {
+      "additionalProperties": false,
+      "description": "Governed execution/planning/control document for one chapter.",
+      "properties": {
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/DocumentDependency"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "const": "chapter_brief",
+          "default": "chapter_brief",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "governance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GovernanceStateSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "governed_by_spec_revision_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Governed By Spec Revision Id"
+        },
+        "governing_matrix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GoverningMatrix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_row_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Planning Row Id",
+          "type": "string"
+        },
+        "planning_snapshot": {
+          "additionalProperties": true,
+          "title": "Planning Snapshot",
+          "type": "object"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "planning_row_id"
+      ],
+      "title": "ChapterBriefDocument",
+      "type": "object"
+    },
+    "ChapterDraftDocument": {
+      "additionalProperties": false,
+      "description": "Prose manuscript document paired with a governed chapter brief.",
+      "properties": {
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/DocumentDependency"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "document_type": {
+          "const": "chapter_draft",
+          "default": "chapter_draft",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "governance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GovernanceStateSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "manuscript_html": {
+          "default": "",
+          "title": "Manuscript Html",
+          "type": "string"
+        },
+        "manuscript_revision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manuscript Revision Ids",
+          "type": "array"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "title": "ChapterDraftDocument",
+      "type": "object"
+    },
+    "ChapterPacketStateEvent": {
+      "additionalProperties": false,
+      "description": "Visible chapter-factory state transition event.",
+      "properties": {
+        "changed_at": {
+          "title": "Changed At",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "ready_to_draft",
+            "drafting",
+            "continuity_review",
+            "qa_blocked",
+            "revision_required",
+            "approved"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "changed_at"
+      ],
+      "title": "ChapterPacketStateEvent",
+      "type": "object"
+    },
+    "ChapterQaGate": {
+      "additionalProperties": false,
+      "description": "Fixed visible QA gate result for the flagship chapter factory.",
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "decision_basis": {
+          "default": "",
+          "title": "Decision Basis",
+          "type": "string"
+        },
+        "expected_signals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Signals",
+          "type": "array"
+        },
+        "failed_obligations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed Obligations",
+          "type": "array"
+        },
+        "gate_id": {
+          "title": "Gate Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        },
+        "observed_signals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Signals",
+          "type": "array"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "pending"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gate_id",
+        "label",
+        "status",
+        "severity",
+        "notes",
+        "remediation"
+      ],
+      "title": "ChapterQaGate",
+      "type": "object"
+    },
+    "CompiledGoverningSnapshot": {
+      "additionalProperties": false,
+      "description": "Locked downstream snapshot compiled from editable governing sources.",
+      "properties": {
+        "compiled_from_revision_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Compiled From Revision Id",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "lock_status": {
+          "enum": [
+            "locked",
+            "unlocked"
+          ],
+          "title": "Lock Status",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "source_document_ids": {
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Source Document Ids",
+          "type": "array"
+        },
+        "stale_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stale Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "compiled_from_revision_id",
+        "lock_status"
+      ],
+      "title": "CompiledGoverningSnapshot",
+      "type": "object"
+    },
+    "ContinuityProposal": {
+      "additionalProperties": false,
+      "description": "A surfaced continuity proposal awaiting explicit review.",
+      "properties": {
+        "chapter_ref": {
+          "title": "Chapter Ref",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "entry_type": {
+          "title": "Entry Type",
+          "type": "string"
+        },
+        "impacted_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Impacted Refs",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "ledger_effect_preview": {
+          "default": "",
+          "title": "Ledger Effect Preview",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "scene_ref": {
+          "title": "Scene Ref",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "committed",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "upstream_rationale": {
+          "default": "",
+          "title": "Upstream Rationale",
+          "type": "string"
+        },
+        "validation_notes": {
+          "default": "",
+          "title": "Validation Notes",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "label",
+        "entry_type",
+        "entity_id",
+        "key",
+        "value",
+        "scene_ref",
+        "chapter_ref",
+        "status"
+      ],
+      "title": "ContinuityProposal",
+      "type": "object"
+    },
+    "DocumentDependency": {
+      "additionalProperties": false,
+      "description": "Typed dependency edge with freshness and reconcile scaffolding.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "impact_level": {
+          "default": "advisory",
+          "enum": [
+            "advisory",
+            "material",
+            "blocking",
+            "export_critical"
+          ],
+          "title": "Impact Level",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "governs",
+            "derives_from",
+            "references",
+            "informs",
+            "depends_on",
+            "snapshots",
+            "supersedes"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "relation"
+      ],
+      "title": "DocumentDependency",
+      "type": "object"
+    },
+    "GovernanceStateSnapshot": {
+      "additionalProperties": false,
+      "description": "Normalized governance interpretation layered over compatibility fields.",
+      "properties": {
+        "compatibility_fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Compatibility Fields",
+          "type": "object"
+        },
+        "export_state": {
+          "enum": [
+            "not_ready",
+            "ready_with_warnings",
+            "ready",
+            "blocked"
+          ],
+          "title": "Export State",
+          "type": "string"
+        },
+        "freshness_state": {
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "governing_state": {
+          "enum": [
+            "non_governing",
+            "governing",
+            "locked",
+            "unlocked"
+          ],
+          "title": "Governing State",
+          "type": "string"
+        },
+        "lifecycle_state": {
+          "enum": [
+            "draft",
+            "active",
+            "superseded",
+            "archived"
+          ],
+          "title": "Lifecycle State",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "readiness_state": {
+          "enum": [
+            "not_checked",
+            "in_review",
+            "passed",
+            "failed",
+            "waived"
+          ],
+          "title": "Readiness State",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "review_state": {
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "approved",
+            "rejected"
+          ],
+          "title": "Review State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lifecycle_state",
+        "review_state",
+        "governing_state",
+        "freshness_state",
+        "readiness_state",
+        "reconcile_state",
+        "export_state"
+      ],
+      "title": "GovernanceStateSnapshot",
+      "type": "object"
+    },
+    "GoverningMatrix": {
+      "additionalProperties": false,
+      "description": "Upstream evidence matrix that governs one chapter packet.",
+      "properties": {
+        "cast_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningObligation"
+          },
+          "title": "Cast Obligations",
+          "type": "array"
+        },
+        "editorial_posture": {
+          "additionalProperties": true,
+          "title": "Editorial Posture",
+          "type": "object"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "predraft_refs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GoverningReference"
+          },
+          "title": "Predraft Refs",
+          "type": "object"
+        },
+        "relationship_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningObligation"
+          },
+          "title": "Relationship Obligations",
+          "type": "array"
+        },
+        "runtime_control_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningReference"
+          },
+          "title": "Runtime Control Obligations",
+          "type": "array"
+        },
+        "scene_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningObligation"
+          },
+          "title": "Scene Obligations",
+          "type": "array"
+        },
+        "spec_revision_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Spec Revision Id",
+          "type": "string"
+        },
+        "structure_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningObligation"
+          },
+          "title": "Structure Obligations",
+          "type": "array"
+        },
+        "world_rule_obligations": {
+          "items": {
+            "$ref": "#/$defs/GoverningObligation"
+          },
+          "title": "World Rule Obligations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "spec_revision_id",
+        "framework_id"
+      ],
+      "title": "GoverningMatrix",
+      "type": "object"
+    },
+    "GoverningObligation": {
+      "additionalProperties": false,
+      "description": "Specific requirement inherited from spec, planning, or runtime controls.",
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "expected_signals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Signals",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "obligation_id": {
+          "title": "Obligation Id",
+          "type": "string"
+        },
+        "source_ref_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ref Ids",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "obligation_id",
+        "category",
+        "label",
+        "summary"
+      ],
+      "title": "GoverningObligation",
+      "type": "object"
+    },
+    "GoverningReference": {
+      "additionalProperties": false,
+      "description": "Stable upstream reference cited by the governed chapter factory.",
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "governance_mode": {
+          "default": "",
+          "title": "Governance Mode",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "ref_type": {
+          "title": "Ref Type",
+          "type": "string"
+        },
+        "revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Id"
+        },
+        "rights_posture": {
+          "default": "",
+          "title": "Rights Posture",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref_id",
+        "ref_type",
+        "label"
+      ],
+      "title": "GoverningReference",
+      "type": "object"
+    },
+    "ModeMetadata": {
+      "additionalProperties": false,
+      "description": "Project/workflow mode scaffolding for Hybrid and Quick Draft.",
+      "properties": {
+        "default_mode": {
+          "default": false,
+          "title": "Default Mode",
+          "type": "boolean"
+        },
+        "mode_note": {
+          "default": "",
+          "title": "Mode Note",
+          "type": "string"
+        },
+        "stronger_lock_posture": {
+          "default": false,
+          "title": "Stronger Lock Posture",
+          "type": "boolean"
+        },
+        "workflow_mode": {
+          "enum": [
+            "hybrid",
+            "quick_draft",
+            "heavy_outliner",
+            "discovery",
+            "series"
+          ],
+          "title": "Workflow Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workflow_mode"
+      ],
+      "title": "ModeMetadata",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        },
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    },
+    "RevisionLaneSummary": {
+      "additionalProperties": false,
+      "description": "Aggregated lane state for the workstation chapter console.",
+      "properties": {
+        "completed_count": {
+          "default": 0,
+          "title": "Completed Count",
+          "type": "integer"
+        },
+        "lane": {
+          "enum": [
+            "developmental",
+            "continuity",
+            "line"
+          ],
+          "title": "Lane",
+          "type": "string"
+        },
+        "open_count": {
+          "default": 0,
+          "title": "Open Count",
+          "type": "integer"
+        },
+        "rejected_count": {
+          "default": 0,
+          "title": "Rejected Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lane"
+      ],
+      "title": "RevisionLaneSummary",
+      "type": "object"
+    },
+    "RevisionTaskArtifact": {
+      "additionalProperties": false,
+      "description": "Structured revision task emitted from blocking QA or continuity issues.",
+      "properties": {
+        "accepted_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted Changes",
+          "type": "array"
+        },
+        "closure_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Closure Evidence",
+          "type": "array"
+        },
+        "closure_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Closure Requirements",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "failed_gate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed Gate Ids",
+          "type": "array"
+        },
+        "lane": {
+          "enum": [
+            "developmental",
+            "continuity",
+            "line"
+          ],
+          "title": "Lane",
+          "type": "string"
+        },
+        "manuscript_revision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manuscript Revision Ids",
+          "type": "array"
+        },
+        "proposed_fix": {
+          "default": "",
+          "title": "Proposed Fix",
+          "type": "string"
+        },
+        "regression_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Regression Notes",
+          "type": "array"
+        },
+        "rejected_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected Changes",
+          "type": "array"
+        },
+        "resolved_obligation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved Obligation Ids",
+          "type": "array"
+        },
+        "source_gate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Gate Id"
+        },
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "accepted",
+            "rejected",
+            "completed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "lane",
+        "status",
+        "title",
+        "description"
+      ],
+      "title": "RevisionTaskArtifact",
+      "type": "object"
+    },
+    "RuntimeControlPackSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "diction_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diction Pack Id"
+        },
+        "editorial_rule_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Editorial Rule Pack Id"
+        },
+        "narrative_graph_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narrative Graph Id"
+        },
+        "phrase_pattern_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phrase Pattern Pack Id"
+        },
+        "scene_lexicon_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Lexicon Pack Id"
+        },
+        "voice_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Pack Id"
+        }
+      },
+      "title": "RuntimeControlPackSelection",
+      "type": "object"
+    },
+    "RuntimeControls": {
+      "additionalProperties": false,
+      "properties": {
+        "control_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Control Notes",
+          "type": "array"
+        },
+        "genre_bundle_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genre Bundle Id"
+        },
+        "selected_packs": {
+          "$ref": "#/$defs/RuntimeControlPackSelection"
+        },
+        "style_preset_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Preset Id"
+        }
+      },
+      "title": "RuntimeControls",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Governed chapter-level production artifact for the Archive Siege flagship path.",
+  "examples": [
+    {
+      "approval_status": "approved",
+      "blocking_reasons": [],
+      "chapter_brief": {
+        "dependencies": [],
+        "document_id": "BRIEF-CHPK-ARCHIVE-001",
+        "document_type": "chapter_brief",
+        "governance": {
+          "compatibility_fields": {
+            "approval_status": "approved",
+            "queue_state": "approved"
+          },
+          "export_state": "ready",
+          "freshness_state": "fresh",
+          "governing_state": "governing",
+          "lifecycle_state": "active",
+          "notes": [
+            "The chapter brief remains the governed execution plan for the paired prose draft."
+          ],
+          "readiness_state": "passed",
+          "reconcile_state": "not_required",
+          "review_state": "approved"
+        },
+        "governed_by_spec_revision_id": "SPEC-000001",
+        "governing_matrix": {
+          "cast_obligations": [],
+          "editorial_posture": {},
+          "framework_id": "save-the-cat",
+          "predraft_refs": {},
+          "relationship_obligations": [],
+          "runtime_control_obligations": [],
+          "scene_obligations": [],
+          "spec_revision_id": "SPEC-000001",
+          "structure_obligations": [],
+          "world_rule_obligations": []
+        },
+        "planning_row_id": "PLAN-SPEC-000001-001",
+        "planning_snapshot": {
+          "pov": "Mara Vale",
+          "structure_role": "Hook",
+          "target_words": 7600
+        },
+        "summary": "Governed execution brief for Archive Siege Chapter 1."
+      },
+      "chapter_draft": {
+        "dependencies": [],
+        "document_id": "MANU-000001",
+        "document_type": "chapter_draft",
+        "governance": {
+          "compatibility_fields": {
+            "manuscript_revision_ids": "MANU-000001"
+          },
+          "export_state": "ready",
+          "freshness_state": "fresh",
+          "governing_state": "governing",
+          "lifecycle_state": "active",
+          "notes": [
+            "The chapter draft is the prose manuscript paired to the governed chapter brief."
+          ],
+          "readiness_state": "passed",
+          "reconcile_state": "not_required",
+          "review_state": "approved"
+        },
+        "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+        "manuscript_revision_ids": [
+          "MANU-000001"
+        ],
+        "summary": "Paired prose manuscript for Archive Siege Chapter 1."
+      },
+      "chapter_id": "CH-ARCHIVE-001",
+      "chapter_number": 1,
+      "compiled_governing_snapshot": {
+        "compiled_from_revision_id": "SPEC-000001",
+        "freshness_state": "fresh",
+        "lock_status": "locked",
+        "reconcile_state": "not_required",
+        "snapshot_id": "GSNAP-SPEC-000001",
+        "source_document_ids": [
+          "SPEC-000001",
+          "STRUCT-000001",
+          "SCENES-000001"
+        ],
+        "stale_reasons": []
+      },
+      "continuity_proposals": [
+        {
+          "chapter_ref": "CH-ARCHIVE-001",
+          "entity_id": "CHAR-000001",
+          "entry_type": "knowledge",
+          "impacted_refs": [
+            "cast:CHAR-000001",
+            "world:ledger-custody"
+          ],
+          "key": "ch-archive-001-evidence",
+          "label": "Knowledge update 1",
+          "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record.",
+          "proposal_id": "CPROP-CHPK-ARCHIVE-001-001",
+          "scene_ref": "SCENE-CH-ARCHIVE-001",
+          "source_refs": [
+            "predraft:structure_model",
+            "predraft:scene_plan"
+          ],
+          "status": "committed",
+          "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
+          "value": "Mara preserves the altered casualty list."
+        }
+      ],
+      "dependencies": [
+        {
+          "document_id": "SPEC-000001",
+          "document_type": "novel_spec",
+          "freshness_state": "fresh",
+          "impact_level": "blocking",
+          "reconcile_state": "not_required",
+          "relation": "governs",
+          "summary": "The approved Blueprint governs the chapter brief and downstream draft."
+        },
+        {
+          "document_id": "PLAN-SPEC-000001-001",
+          "document_type": "planning_row",
+          "freshness_state": "fresh",
+          "impact_level": "material",
+          "reconcile_state": "not_required",
+          "relation": "derives_from",
+          "summary": "The chapter brief derives from the approved Planning Board row."
+        },
+        {
+          "document_id": "GSNAP-SPEC-000001",
+          "document_type": "compiled_governing_snapshot",
+          "freshness_state": "fresh",
+          "impact_level": "blocking",
+          "reconcile_state": "not_required",
+          "relation": "snapshots",
+          "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs."
+        }
+      ],
+      "governance": {
+        "compatibility_fields": {
+          "approval_status": "approved",
+          "queue_state": "approved"
+        },
+        "export_state": "ready",
+        "freshness_state": "fresh",
+        "governing_state": "governing",
+        "lifecycle_state": "active",
+        "notes": [
+          "Chapter Brief approval governs the paired chapter draft.",
+          "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit."
+        ],
+        "readiness_state": "passed",
+        "reconcile_state": "not_required",
+        "review_state": "approved"
+      },
+      "governing_matrix": {
+        "cast_obligations": [],
+        "editorial_posture": {
+          "export_posture": {
+            "release_bundle_scope": "release",
+            "working_bundle_scope": "project"
+          },
+          "revision_priorities": [
+            "developmental",
+            "continuity",
+            "line"
+          ]
+        },
+        "framework_id": "save-the-cat",
+        "predraft_refs": {
+          "structure_model": {
+            "artifact_id": "STRUCT-000001",
+            "governance_mode": "locked-upstream",
+            "label": "Structure model",
+            "ref_id": "predraft:structure_model",
+            "ref_type": "predraft_artifact",
+            "revision_id": "STRUCT-000001",
+            "rights_posture": "owned",
+            "summary": "Save the Cat beat scaffold for Archive Siege."
+          }
+        },
+        "relationship_obligations": [],
+        "runtime_control_obligations": [
+          {
+            "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+            "governance_mode": "active",
+            "label": "Psychological thriller genre bundle",
+            "ref_id": "runtime:genre_bundle",
+            "ref_type": "runtime_control",
+            "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+            "rights_posture": "owned",
+            "summary": "Commercial suspense and paranoia posture."
+          }
+        ],
+        "scene_obligations": [],
+        "spec_revision_id": "SPEC-000001",
+        "structure_obligations": [
+          {
+            "category": "structure",
+            "expected_signals": [
+              "altered casualty list",
+              "archive evidence chain"
+            ],
+            "label": "Opening hook must foreground altered records.",
+            "obligation_id": "struct:hook",
+            "source_ref_ids": [
+              "predraft:structure_model"
+            ],
+            "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine."
+          }
+        ],
+        "world_rule_obligations": []
+      },
+      "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+      "manuscript_revision_ids": [
+        "MANU-000001"
+      ],
+      "metadata": {
+        "created": "2026-03-27",
+        "depends_on": [
+          "SPEC-000001",
+          "PLAN-SPEC-000001-001"
+        ],
+        "id": "CHPK-ARCHIVE-001",
+        "provenance": {
+          "rights": "owned",
+          "source": "generated"
+        },
+        "status": "active",
+        "summary": "Governed chapter packet for Archive Siege Chapter 1.",
+        "tags": [
+          "chapter-packet",
+          "archive-siege"
+        ],
+        "type": "chapter_packet",
+        "updated": "2026-03-27",
+        "version": "v1.0"
+      },
+      "mode_metadata": {
+        "default_mode": false,
+        "mode_note": "Chapter packets in the current MVP inherit the strongest lock posture while Hybrid mode groundwork is added.",
+        "stronger_lock_posture": true,
+        "workflow_mode": "quick_draft"
+      },
+      "packet_id": "CHPK-ARCHIVE-001",
+      "planning_row_id": "PLAN-SPEC-000001-001",
+      "planning_snapshot": {
+        "pov": "Mara Vale",
+        "structure_role": "Hook",
+        "target_words": 7600
+      },
+      "qa_gate_results": [
+        {
+          "blocking": true,
+          "decision_basis": "Expected structural and scene signals are present in the draft.",
+          "expected_signals": [
+            "opening hook",
+            "altered records",
+            "archive evidence chain"
+          ],
+          "failed_obligations": [],
+          "gate_id": "chapter-plan-alignment",
+          "label": "Chapter-plan alignment",
+          "notes": "Current draft makes the opening hook legible.",
+          "observed_signals": [
+            "altered casualty list",
+            "archive evidence chain"
+          ],
+          "remediation": "",
+          "severity": "medium",
+          "source_refs": [
+            "predraft:structure_model",
+            "predraft:scene_plan"
+          ],
+          "status": "pass"
+        }
+      ],
+      "queue_state": "approved",
+      "regeneration_budget": 2,
+      "regeneration_used": 0,
+      "revision_lane_summary": [
+        {
+          "completed_count": 1,
+          "lane": "developmental",
+          "open_count": 0,
+          "rejected_count": 0
+        }
+      ],
+      "revision_tasks": [
+        {
+          "accepted_changes": [
+            "Moved the evidence discovery beat earlier."
+          ],
+          "closure_evidence": [
+            "Opening paragraph now centers the altered casualty list."
+          ],
+          "closure_requirements": [
+            "Keep the hook visible on page one."
+          ],
+          "description": "Keep the archive engine visible in the opening beats.",
+          "failed_gate_ids": [
+            "chapter-plan-alignment"
+          ],
+          "lane": "developmental",
+          "manuscript_revision_ids": [
+            "MANU-000001"
+          ],
+          "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
+          "regression_notes": [],
+          "rejected_changes": [],
+          "resolved_obligation_ids": [
+            "struct:hook"
+          ],
+          "source_gate_id": "chapter-plan-alignment",
+          "source_refs": [
+            "predraft:structure_model"
+          ],
+          "status": "completed",
+          "task_id": "RTASK-CHPK-ARCHIVE-001-001",
+          "title": "Sharpen archive-forensics hook"
+        }
+      ],
+      "runtime_controls_snapshot": {
+        "control_notes": [
+          "Rights-unknown packs remain abstraction-only."
+        ],
+        "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "selected_packs": {
+          "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"
+        },
+        "style_preset_id": "SP-SUSPENSE-CLIPPED-V1"
+      },
+      "spec_id": "SPEC-000001",
+      "spec_revision_id": "SPEC-000001",
+      "state_history": [
+        {
+          "changed_at": "2026-03-27T12:00:00+00:00",
+          "note": "Bootstrapped from approved planning.",
+          "state": "planned"
+        },
+        {
+          "changed_at": "2026-03-27T12:30:00+00:00",
+          "note": "Continuity and QA resolved.",
+          "state": "approved"
+        }
+      ],
+      "title": "Inventory of the Dead",
+      "trace_metadata": {
+        "framework_id": "save-the-cat",
+        "planning_mode": "locked-spec-driven"
+      }
+    }
+  ],
+  "properties": {
+    "approval_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "blocking_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocking Reasons",
+      "type": "array"
+    },
+    "chapter_brief": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChapterBriefDocument"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "chapter_draft": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChapterDraftDocument"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "chapter_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "chapter_number": {
+      "title": "Chapter Number",
+      "type": "integer"
+    },
+    "compiled_governing_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CompiledGoverningSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "continuity_proposals": {
+      "items": {
+        "$ref": "#/$defs/ContinuityProposal"
+      },
+      "title": "Continuity Proposals",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DocumentDependency"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "governance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GovernanceStateSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "governed_by_spec_revision_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Governed By Spec Revision Id"
+    },
+    "governing_matrix": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GoverningMatrix"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "manuscript_html": {
+      "default": "",
+      "title": "Manuscript Html",
+      "type": "string"
+    },
+    "manuscript_revision_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Manuscript Revision Ids",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "mode_metadata": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModeMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "packet_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Packet Id",
+      "type": "string"
+    },
+    "plan_specificity_score": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Plan Specificity Score",
+      "type": "number"
+    },
+    "planning_row_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Planning Row Id",
+      "type": "string"
+    },
+    "planning_snapshot": {
+      "additionalProperties": true,
+      "title": "Planning Snapshot",
+      "type": "object"
+    },
+    "qa_gate_results": {
+      "items": {
+        "$ref": "#/$defs/ChapterQaGate"
+      },
+      "title": "Qa Gate Results",
+      "type": "array"
+    },
+    "queue_state": {
+      "enum": [
+        "planned",
+        "ready_to_draft",
+        "drafting",
+        "continuity_review",
+        "qa_blocked",
+        "revision_required",
+        "approved"
+      ],
+      "title": "Queue State",
+      "type": "string"
+    },
+    "regeneration_budget": {
+      "default": 2,
+      "minimum": 0,
+      "title": "Regeneration Budget",
+      "type": "integer"
+    },
+    "regeneration_used": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Regeneration Used",
+      "type": "integer"
+    },
+    "revision_lane_summary": {
+      "items": {
+        "$ref": "#/$defs/RevisionLaneSummary"
+      },
+      "title": "Revision Lane Summary",
+      "type": "array"
+    },
+    "revision_tasks": {
+      "items": {
+        "$ref": "#/$defs/RevisionTaskArtifact"
+      },
+      "title": "Revision Tasks",
+      "type": "array"
+    },
+    "runtime_controls_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuntimeControls"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scene_plan_artifact_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scene Plan Artifact Id"
+    },
+    "spec_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "spec_revision_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Spec Revision Id",
+      "type": "string"
+    },
+    "state_history": {
+      "items": {
+        "$ref": "#/$defs/ChapterPacketStateEvent"
+      },
+      "title": "State History",
+      "type": "array"
+    },
+    "structure_artifact_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Structure Artifact Id"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "trace_metadata": {
+      "additionalProperties": true,
+      "title": "Trace Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "metadata",
+    "packet_id",
+    "chapter_id",
+    "chapter_number",
+    "title",
+    "queue_state",
+    "approval_status",
+    "spec_id",
+    "spec_revision_id",
+    "planning_row_id"
+  ],
+  "title": "chapter_packet",
+  "type": "object",
+  "version": "v1.0"
+}

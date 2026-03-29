@@ -59,7 +59,7 @@ class ModeMetadata(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    workflow_mode: Literal["hybrid", "quick_draft"]
+    workflow_mode: Literal["hybrid", "quick_draft", "heavy_outliner", "discovery", "series"]
     default_mode: bool = False
     stronger_lock_posture: bool = False
     mode_note: str = ""
@@ -431,6 +431,71 @@ class ChapterPlan(BaseModel):
     chapter_targets: list[str]
     pov_plan: str
     cliffhanger_cadence: str
+
+
+class ChapterOutline(BaseModel):
+    """Planning document for a single chapter within the chapter outline."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_id: str
+    chapter_number: int
+    title: str
+    summary: str
+    pov_character: str
+    word_count_target: int
+    key_events: list[str]
+    emotional_arc: str
+
+
+class PlanningArtifact(BaseModel):
+    """Complete planning document derived from a governing Blueprint."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    spec_id: str
+    chapter_outlines: list[ChapterOutline]
+    total_planned_words: int
+    arc_summary: str
+    narrative_beats: list[str]
+
+
+class ChapterDraft(BaseModel):
+    """Draft manuscript document for a single chapter."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_id: str
+    chapter_number: int
+    title: str
+    draft_text: str
+    word_count: int
+
+
+class DraftBundle(BaseModel):
+    """Collection of chapter draft documents for one project."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    spec_id: str
+    chapters: list[ChapterDraft]
+    total_word_count: int
+
+
+class ExportBundle(BaseModel):
+    """Export package document for a completed Workflow run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    export_id: str
+    project_title: str
+    exported_at: str
+    spec_summary: str
+    chapter_count: int
+    total_word_count: int
+    qa_passed: bool
+    qa_summary: str
+    files_written: list[str] = Field(default_factory=list)
 
 
 class StyleControls(BaseModel):
@@ -1614,6 +1679,11 @@ SCHEMA_MODEL_REGISTRY = {
     "continuity_ledger": ContinuityLedger,
     "style_palette": StylePalette,
     "qa_results": QaResults,
+    "chapter_outline": ChapterOutline,
+    "planning_artifact": PlanningArtifact,
+    "chapter_draft": ChapterDraft,
+    "draft_bundle": DraftBundle,
+    "export_bundle": ExportBundle,
     "revision_log": RevisionLog,
     "chapter_packet": ChapterPacket,
     "spec_change_request": SpecChangeRequest,

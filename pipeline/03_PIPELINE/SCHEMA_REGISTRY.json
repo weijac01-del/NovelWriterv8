@@ -5,69 +5,118 @@
       "description": "seed_packet",
       "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
       "name": "seed_packet",
-      "schema_path": "03_PIPELINE/schemas/seed_packet.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/seed_packet.schema.json",
       "version": "v1.0"
     },
     {
       "description": "concept_packet",
       "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
       "name": "concept_packet",
-      "schema_path": "03_PIPELINE/schemas/concept_packet.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/concept_packet.schema.json",
       "version": "v1.0"
     },
     {
       "description": "research_packet",
       "forward_compat_notes": "Topic signal scores can be linked here as sources expand.",
       "name": "research_packet",
-      "schema_path": "03_PIPELINE/schemas/research_packet.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/research_packet.schema.json",
       "version": "v1.0"
     },
     {
       "description": "feedback_packet",
       "forward_compat_notes": "Structured sentiment metrics may be added.",
       "name": "feedback_packet",
-      "schema_path": "03_PIPELINE/schemas/feedback_packet.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/feedback_packet.schema.json",
       "version": "v1.0"
     },
     {
       "description": "novel_spec",
       "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
       "name": "novel_spec",
-      "schema_path": "03_PIPELINE/schemas/novel_spec.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/novel_spec.schema.json",
       "version": "v1.0"
     },
     {
       "description": "continuity_ledger",
       "forward_compat_notes": "Entity relationship graphs may be added later.",
       "name": "continuity_ledger",
-      "schema_path": "03_PIPELINE/schemas/continuity_ledger.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/continuity_ledger.schema.json",
       "version": "v1.0"
     },
     {
       "description": "style_palette",
       "forward_compat_notes": "Palette mappings to genre bands may be added.",
       "name": "style_palette",
-      "schema_path": "03_PIPELINE/schemas/style_palette.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/style_palette.schema.json",
       "version": "v1.0"
     },
     {
       "description": "qa_results",
       "forward_compat_notes": "Automated metrics can extend check payloads.",
       "name": "qa_results",
-      "schema_path": "03_PIPELINE/schemas/qa_results.schema.json",
+      "schema_path": "pipeline/03_PIPELINE/schemas/qa_results.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "revision_packet",
-      "forward_compat_notes": "Diff summaries and automated quality metrics may be added.",
-      "name": "revision_packet",
-      "schema_path": "03_PIPELINE/schemas/revision_packet.schema.json",
+      "description": "Planning document for a single chapter within the chapter outline.",
+      "forward_compat_notes": "",
+      "name": "chapter_outline",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_outline.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Complete planning document derived from a governing Blueprint.",
+      "forward_compat_notes": "",
+      "name": "planning_artifact",
+      "schema_path": "pipeline/03_PIPELINE/schemas/planning_artifact.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Draft manuscript document for a single chapter.",
+      "forward_compat_notes": "",
+      "name": "chapter_draft",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_draft.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Collection of chapter draft documents for one project.",
+      "forward_compat_notes": "",
+      "name": "draft_bundle",
+      "schema_path": "pipeline/03_PIPELINE/schemas/draft_bundle.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Export package document for a completed Workflow run.",
+      "forward_compat_notes": "",
+      "name": "export_bundle",
+      "schema_path": "pipeline/03_PIPELINE/schemas/export_bundle.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Complete record of a multi-pass revision cycle.",
+      "forward_compat_notes": "May add per-chapter revision granularity.",
+      "name": "revision_log",
+      "schema_path": "pipeline/03_PIPELINE/schemas/revision_log.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Governed chapter-level production artifact for the Archive Siege flagship path.",
+      "forward_compat_notes": "",
+      "name": "chapter_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Archive Siege-scoped change request required for locked-spec edits.",
+      "forward_compat_notes": "",
+      "name": "spec_change_request",
+      "schema_path": "pipeline/03_PIPELINE/schemas/spec_change_request.schema.json",
       "version": "v1.0"
     }
   ],
   "id": "REG-SCHEMA",
   "status": "active",
   "type": "schema_registry",
-  "updated": "2026-01-28",
+  "updated": "2026-03-29",
   "version": "v1.0"
 }

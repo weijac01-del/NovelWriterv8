@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "id": "SCR-000001",
+    "type": "spec_change_request",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-29",
+    "updated": "2026-03-29",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "change-control",
+      "blueprint"
+    ],
+    "provenance": {
+      "source": "user",
+      "rights": "owned"
+    },
+    "summary": "Request to update the governing Blueprint after new continuity evidence."
+  },
+  "request_id": "SCR-000001",
+  "target_spec_id": "SPEC-000001",
+  "current_spec_revision_id": "SPECREV-000001",
+  "approval_status": "pending",
+  "rationale": "The governing Blueprint needs a setting-rule update before the next drafting pass.",
+  "requested_changes": [
+    {
+      "field_path": "setting.rules[0]",
+      "current_value": "The archive is sealed at dusk.",
+      "requested_value": "The archive seals when the bell tower strikes thirteen.",
+      "rationale": "Matches the canon established in Chapter 2."
+    }
+  ],
+  "downstream_impact": [
+    "Chapter outlines referencing the dusk seal become stale.",
+    "Affected chapter packets require reconcile before export."
+  ]
+}

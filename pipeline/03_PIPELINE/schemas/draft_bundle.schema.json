@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "ChapterDraft": {
+      "additionalProperties": false,
+      "description": "Draft manuscript document for a single chapter.",
+      "properties": {
+        "chapter_id": {
+          "title": "Chapter Id",
+          "type": "string"
+        },
+        "chapter_number": {
+          "title": "Chapter Number",
+          "type": "integer"
+        },
+        "draft_text": {
+          "title": "Draft Text",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "word_count": {
+          "title": "Word Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "chapter_id",
+        "chapter_number",
+        "title",
+        "draft_text",
+        "word_count"
+      ],
+      "title": "ChapterDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Collection of chapter draft documents for one project.",
+  "properties": {
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/ChapterDraft"
+      },
+      "title": "Chapters",
+      "type": "array"
+    },
+    "spec_id": {
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "total_word_count": {
+      "title": "Total Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "spec_id",
+    "chapters",
+    "total_word_count"
+  ],
+  "title": "draft_bundle",
+  "type": "object",
+  "version": "v1.0"
+}

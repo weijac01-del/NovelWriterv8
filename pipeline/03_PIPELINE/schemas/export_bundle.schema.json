@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "description": "Export package document for a completed Workflow run.",
+  "properties": {
+    "chapter_count": {
+      "title": "Chapter Count",
+      "type": "integer"
+    },
+    "export_id": {
+      "title": "Export Id",
+      "type": "string"
+    },
+    "exported_at": {
+      "title": "Exported At",
+      "type": "string"
+    },
+    "files_written": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Files Written",
+      "type": "array"
+    },
+    "project_title": {
+      "title": "Project Title",
+      "type": "string"
+    },
+    "qa_passed": {
+      "title": "Qa Passed",
+      "type": "boolean"
+    },
+    "qa_summary": {
+      "title": "Qa Summary",
+      "type": "string"
+    },
+    "spec_summary": {
+      "title": "Spec Summary",
+      "type": "string"
+    },
+    "total_word_count": {
+      "title": "Total Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "export_id",
+    "project_title",
+    "exported_at",
+    "spec_summary",
+    "chapter_count",
+    "total_word_count",
+    "qa_passed",
+    "qa_summary"
+  ],
+  "title": "export_bundle",
+  "type": "object",
+  "version": "v1.0"
+}

@@ -20,7 +20,24 @@ export function SpecReviewStep({
   const isValid = specSummary.valid;
   const [reviewApproved, setReviewApproved] = useState(false);
   const canLock = isValid && reviewApproved && !isSubmitting;
-  const workflowModeLabel = specSummary.workflow_mode === 'hybrid' ? 'Hybrid' : 'Quick Draft';
+  const workflowModeLabel =
+    {
+      hybrid: 'Hybrid',
+      quick_draft: 'Quick Draft',
+      heavy_outliner: 'Heavy Outliner',
+      discovery: 'Discovery',
+      series: 'Series',
+    }[specSummary.workflow_mode ?? 'hybrid'] ?? 'Hybrid';
+  const workflowModeNote =
+    specSummary.workflow_mode === 'quick_draft'
+      ? 'Quick Draft keeps the strongest lock posture for the current MVP path; upstream changes require explicit reconcile.'
+      : specSummary.workflow_mode === 'heavy_outliner'
+        ? 'Heavy Outliner keeps the governing Blueprint explicit while expecting a denser planning stack before drafting.'
+        : specSummary.workflow_mode === 'discovery'
+          ? 'Discovery keeps Blueprint governance explicit while allowing more structure to emerge through drafting and later reconcile.'
+          : specSummary.workflow_mode === 'series'
+            ? 'Series mode keeps Blueprint governance explicit while carrying stronger continuity and canon obligations across linked documents.'
+            : 'Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits.';
 
   return (
     <div className="gp-spec-review">
@@ -51,9 +68,7 @@ export function SpecReviewStep({
           </span>
         </div>
         <p className="text-sm text-muted">
-          {specSummary.workflow_mode === 'hybrid'
-            ? 'Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits.'
-            : 'Quick Draft keeps the strongest lock posture for the current MVP path; upstream changes require explicit reconcile.'}
+          {workflowModeNote}
         </p>
 
         {/* Readiness issues */}

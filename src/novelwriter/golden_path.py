@@ -17,10 +17,11 @@ from __future__ import annotations
 
 import json
 import secrets
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -29,6 +30,8 @@ from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
+    ChapterDraft,
+    ChapterOutline,
     ChapterPlan,
     CharacterProfile,
     CommercialPositioning,
@@ -36,7 +39,10 @@ from novelwriter.models import (
     ContinuityEntity,
     ContinuityLedger,
     ContinuityPlan,
+    DraftBundle,
+    ExportBundle,
     NovelSpec,
+    PlanningArtifact,
     Provenance,
     ProvenanceRights,
     ProvenanceSource,
@@ -263,71 +269,6 @@ class ConceptCandidate(BaseModel):
     scores: dict[str, float] = Field(default_factory=dict)
     total_score: float = 0.0
     selection_reason: str = ""
-
-
-class ChapterOutline(BaseModel):
-    """Planning artifact for a single chapter."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    chapter_id: str
-    chapter_number: int
-    title: str
-    summary: str
-    pov_character: str
-    word_count_target: int
-    key_events: list[str]
-    emotional_arc: str
-
-
-class PlanningArtifact(BaseModel):
-    """Complete planning output derived from a locked spec."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    spec_id: str
-    chapter_outlines: list[ChapterOutline]
-    total_planned_words: int
-    arc_summary: str
-    narrative_beats: list[str]
-
-
-class ChapterDraft(BaseModel):
-    """Draft content for a single chapter."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    chapter_id: str
-    chapter_number: int
-    title: str
-    draft_text: str
-    word_count: int
-
-
-class DraftBundle(BaseModel):
-    """Collection of all chapter drafts."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    spec_id: str
-    chapters: list[ChapterDraft]
-    total_word_count: int
-
-
-class ExportBundle(BaseModel):
-    """The final export package for a Golden Path run."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    export_id: str
-    project_title: str
-    exported_at: str
-    spec_summary: str
-    chapter_count: int
-    total_word_count: int
-    qa_passed: bool
-    qa_summary: str
-    files_written: list[str] = Field(default_factory=list)
 
 
 class GoldenPathResult(BaseModel):

@@ -215,6 +215,74 @@
       "title": "CommercialPositioning",
       "type": "object"
     },
+    "CompiledGoverningSnapshot": {
+      "additionalProperties": false,
+      "description": "Locked downstream snapshot compiled from editable governing sources.",
+      "properties": {
+        "compiled_from_revision_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Compiled From Revision Id",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "lock_status": {
+          "enum": [
+            "locked",
+            "unlocked"
+          ],
+          "title": "Lock Status",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "source_document_ids": {
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Source Document Ids",
+          "type": "array"
+        },
+        "stale_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stale Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "compiled_from_revision_id",
+        "lock_status"
+      ],
+      "title": "CompiledGoverningSnapshot",
+      "type": "object"
+    },
     "ContinuityPlan": {
       "additionalProperties": false,
       "properties": {
@@ -246,6 +314,389 @@
         "unresolved_threads"
       ],
       "title": "ContinuityPlan",
+      "type": "object"
+    },
+    "DocumentDependency": {
+      "additionalProperties": false,
+      "description": "Typed dependency edge with freshness and reconcile scaffolding.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "impact_level": {
+          "default": "advisory",
+          "enum": [
+            "advisory",
+            "material",
+            "blocking",
+            "export_critical"
+          ],
+          "title": "Impact Level",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "governs",
+            "derives_from",
+            "references",
+            "informs",
+            "depends_on",
+            "snapshots",
+            "supersedes"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "relation"
+      ],
+      "title": "DocumentDependency",
+      "type": "object"
+    },
+    "ExportPosture": {
+      "additionalProperties": false,
+      "properties": {
+        "release_bundle": {
+          "$ref": "#/$defs/ExportRequirement"
+        },
+        "working_bundle": {
+          "$ref": "#/$defs/ExportRequirement"
+        }
+      },
+      "required": [
+        "working_bundle",
+        "release_bundle"
+      ],
+      "title": "ExportPosture",
+      "type": "object"
+    },
+    "ExportRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Audit Notes",
+          "type": "array"
+        },
+        "required_artifacts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Artifacts",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "ExportRequirement",
+      "type": "object"
+    },
+    "GovernanceStateSnapshot": {
+      "additionalProperties": false,
+      "description": "Normalized governance interpretation layered over compatibility fields.",
+      "properties": {
+        "compatibility_fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Compatibility Fields",
+          "type": "object"
+        },
+        "export_state": {
+          "enum": [
+            "not_ready",
+            "ready_with_warnings",
+            "ready",
+            "blocked"
+          ],
+          "title": "Export State",
+          "type": "string"
+        },
+        "freshness_state": {
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "governing_state": {
+          "enum": [
+            "non_governing",
+            "governing",
+            "locked",
+            "unlocked"
+          ],
+          "title": "Governing State",
+          "type": "string"
+        },
+        "lifecycle_state": {
+          "enum": [
+            "draft",
+            "active",
+            "superseded",
+            "archived"
+          ],
+          "title": "Lifecycle State",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "readiness_state": {
+          "enum": [
+            "not_checked",
+            "in_review",
+            "passed",
+            "failed",
+            "waived"
+          ],
+          "title": "Readiness State",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "review_state": {
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "approved",
+            "rejected"
+          ],
+          "title": "Review State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lifecycle_state",
+        "review_state",
+        "governing_state",
+        "freshness_state",
+        "readiness_state",
+        "reconcile_state",
+        "export_state"
+      ],
+      "title": "GovernanceStateSnapshot",
+      "type": "object"
+    },
+    "GoverningBaseline": {
+      "additionalProperties": false,
+      "description": "Reviewed and approved upstream baseline before downstream compilation.",
+      "properties": {
+        "approved_revision_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Approved Revision Id",
+          "type": "string"
+        },
+        "baseline_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Baseline Id",
+          "type": "string"
+        },
+        "compiled_snapshot_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compiled Snapshot Id"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "source_document_ids": {
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Source Document Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "reviewed",
+            "approved",
+            "governing",
+            "locked",
+            "unlocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline_id",
+        "status",
+        "approved_revision_id"
+      ],
+      "title": "GoverningBaseline",
+      "type": "object"
+    },
+    "LinkedDocumentRef": {
+      "additionalProperties": false,
+      "description": "Child-document linkage carried by aggregate shell documents.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "governing_relationship": {
+          "enum": [
+            "aggregate_shell",
+            "governing_child",
+            "compiled_snapshot",
+            "derived_child"
+          ],
+          "title": "Governing Relationship",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "role",
+        "governing_relationship"
+      ],
+      "title": "LinkedDocumentRef",
+      "type": "object"
+    },
+    "ModeMetadata": {
+      "additionalProperties": false,
+      "description": "Project/workflow mode scaffolding for Hybrid and Quick Draft.",
+      "properties": {
+        "default_mode": {
+          "default": false,
+          "title": "Default Mode",
+          "type": "boolean"
+        },
+        "mode_note": {
+          "default": "",
+          "title": "Mode Note",
+          "type": "string"
+        },
+        "stronger_lock_posture": {
+          "default": false,
+          "title": "Stronger Lock Posture",
+          "type": "boolean"
+        },
+        "workflow_mode": {
+          "enum": [
+            "hybrid",
+            "quick_draft",
+            "heavy_outliner",
+            "discovery",
+            "series"
+          ],
+          "title": "Workflow Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workflow_mode"
+      ],
+      "title": "ModeMetadata",
       "type": "object"
     },
     "Provenance": {
@@ -289,6 +740,270 @@
       ],
       "title": "ProvenanceSource",
       "type": "string"
+    },
+    "RelationshipProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "character_ids": {
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Character Ids",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "dynamic": {
+          "title": "Dynamic",
+          "type": "string"
+        },
+        "hidden_tension": {
+          "title": "Hidden Tension",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "public_face": {
+          "title": "Public Face",
+          "type": "string"
+        },
+        "relationship_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Relationship Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relationship_id",
+        "character_ids",
+        "label",
+        "dynamic",
+        "public_face",
+        "hidden_tension"
+      ],
+      "title": "RelationshipProfile",
+      "type": "object"
+    },
+    "RevisionPosture": {
+      "additionalProperties": false,
+      "properties": {
+        "non_regression_constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Non Regression Constraints",
+          "type": "array"
+        },
+        "priorities": {
+          "items": {
+            "$ref": "#/$defs/RevisionPriority"
+          },
+          "title": "Priorities",
+          "type": "array"
+        }
+      },
+      "title": "RevisionPosture",
+      "type": "object"
+    },
+    "RevisionPriority": {
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "guardrail": {
+          "title": "Guardrail",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "priority",
+        "goal",
+        "guardrail"
+      ],
+      "title": "RevisionPriority",
+      "type": "object"
+    },
+    "RuntimeControlPackSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "diction_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diction Pack Id"
+        },
+        "editorial_rule_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Editorial Rule Pack Id"
+        },
+        "narrative_graph_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narrative Graph Id"
+        },
+        "phrase_pattern_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phrase Pattern Pack Id"
+        },
+        "scene_lexicon_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Lexicon Pack Id"
+        },
+        "voice_pack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Pack Id"
+        }
+      },
+      "title": "RuntimeControlPackSelection",
+      "type": "object"
+    },
+    "RuntimeControls": {
+      "additionalProperties": false,
+      "properties": {
+        "control_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Control Notes",
+          "type": "array"
+        },
+        "genre_bundle_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genre Bundle Id"
+        },
+        "selected_packs": {
+          "$ref": "#/$defs/RuntimeControlPackSelection"
+        },
+        "style_preset_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Preset Id"
+        }
+      },
+      "title": "RuntimeControls",
+      "type": "object"
+    },
+    "SchemaAuthorityRecord": {
+      "additionalProperties": false,
+      "description": "Executable schema authority and drift posture scaffolding.",
+      "properties": {
+        "authoritative_layer": {
+          "const": "src/novelwriter/models.py",
+          "title": "Authoritative Layer",
+          "type": "string"
+        },
+        "documented_source": {
+          "title": "Documented Source",
+          "type": "string"
+        },
+        "drift_status": {
+          "enum": [
+            "aligned",
+            "needs_refresh"
+          ],
+          "title": "Drift Status",
+          "type": "string"
+        },
+        "exported_examples_path": {
+          "title": "Exported Examples Path",
+          "type": "string"
+        },
+        "first_class_document_expectation": {
+          "title": "First Class Document Expectation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authoritative_layer",
+        "exported_examples_path",
+        "documented_source",
+        "drift_status",
+        "first_class_document_expectation"
+      ],
+      "title": "SchemaAuthorityRecord",
+      "type": "object"
     },
     "SettingPlan": {
       "additionalProperties": false,
@@ -337,6 +1052,30 @@
         "climax_design": {
           "title": "Climax Design",
           "type": "string"
+        },
+        "framework_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framework Id"
+        },
+        "framework_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framework Notes"
         },
         "midpoint_turn": {
           "title": "Midpoint Turn",
@@ -452,6 +1191,46 @@
       ],
       "title": "TropeBundle",
       "type": "object"
+    },
+    "WorldRuleProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "title": "Cost",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "enforcement_notes": {
+          "title": "Enforcement Notes",
+          "type": "string"
+        },
+        "exception": {
+          "title": "Exception",
+          "type": "string"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "rule_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "domain",
+        "rule",
+        "cost",
+        "exception",
+        "enforcement_notes"
+      ],
+      "title": "WorldRuleProfile",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -498,6 +1277,19 @@
           "prefer": []
         }
       },
+      "compiled_governing_snapshot": {
+        "compiled_from_revision_id": "SPEC-000001",
+        "freshness_state": "fresh",
+        "lock_status": "locked",
+        "reconcile_state": "not_required",
+        "snapshot_id": "GSNAP-SPEC-000001",
+        "source_document_ids": [
+          "SPEC-000001",
+          "STRUCT-000001",
+          "SCENES-000001"
+        ],
+        "stale_reasons": []
+      },
       "continuity_plan": {
         "canonical_facts": [
           "Storm begins day 3"
@@ -509,6 +1301,109 @@
           "Who sent the signal?"
         ]
       },
+      "dependencies": [
+        {
+          "document_id": "CPT-000001",
+          "document_type": "concept_packet",
+          "freshness_state": "fresh",
+          "impact_level": "material",
+          "reconcile_state": "not_required",
+          "relation": "depends_on",
+          "summary": "The Blueprint preserves the approved concept direction and reader promise."
+        },
+        {
+          "document_id": "RSH-000001",
+          "document_type": "research_packet",
+          "freshness_state": "fresh",
+          "impact_level": "advisory",
+          "reconcile_state": "not_required",
+          "relation": "informs",
+          "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites."
+        }
+      ],
+      "export_posture": {
+        "release_bundle": {
+          "audit_notes": [
+            "Release export must carry the locked spec snapshot and audit trail."
+          ],
+          "required_artifacts": [
+            "novel_spec",
+            "chapter_packet",
+            "continuity_ledger",
+            "qa_results",
+            "revision_log"
+          ],
+          "scope": "release"
+        },
+        "working_bundle": {
+          "audit_notes": [
+            "Working export must retain visible upstream control artifacts."
+          ],
+          "required_artifacts": [
+            "novel_spec",
+            "scene_plan",
+            "chapter_packet"
+          ],
+          "scope": "project"
+        }
+      },
+      "governance": {
+        "compatibility_fields": {
+          "lock_status": "locked",
+          "metadata.status": "locked"
+        },
+        "export_state": "ready_with_warnings",
+        "freshness_state": "fresh",
+        "governing_state": "locked",
+        "lifecycle_state": "active",
+        "notes": [
+          "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
+          "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics."
+        ],
+        "readiness_state": "passed",
+        "reconcile_state": "not_required",
+        "review_state": "approved"
+      },
+      "governing_baseline": {
+        "approved_revision_id": "SPEC-000001",
+        "baseline_id": "GBASE-SPEC-000001",
+        "compiled_snapshot_id": "GSNAP-SPEC-000001",
+        "freshness_state": "fresh",
+        "notes": [
+          "The reviewed Blueprint baseline governs downstream planning and drafting.",
+          "Future upstream changes must mark the compiled snapshot stale until reconcile is complete."
+        ],
+        "reconcile_state": "not_required",
+        "source_document_ids": [
+          "SPEC-000001",
+          "STRUCT-000001",
+          "SCENES-000001"
+        ],
+        "status": "locked"
+      },
+      "linked_documents": [
+        {
+          "document_id": "STRUCT-000001",
+          "document_type": "structure_model",
+          "governing_relationship": "governing_child",
+          "role": "story structure child",
+          "summary": "Beat scaffold derived from the approved Blueprint."
+        },
+        {
+          "document_id": "SCENES-000001",
+          "document_type": "scene_plan",
+          "governing_relationship": "governing_child",
+          "role": "chapter planning child",
+          "summary": "Planning Board rows derived from the approved Blueprint."
+        },
+        {
+          "document_id": "GSNAP-SPEC-000001",
+          "document_type": "compiled_governing_snapshot",
+          "governing_relationship": "compiled_snapshot",
+          "role": "compiled downstream lock snapshot",
+          "summary": "Current drafting/planning engines consume this locked compiled governing snapshot."
+        }
+      ],
       "lock_status": "locked",
       "metadata": {
         "created": "2025-01-28",
@@ -529,10 +1424,67 @@
         "updated": "2025-01-28",
         "version": "v1.0"
       },
+      "mode_metadata": {
+        "default_mode": false,
+        "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added.",
+        "stronger_lock_posture": true,
+        "workflow_mode": "quick_draft"
+      },
       "qa_expectations": [
         "No POV shifts",
         "Keep intensity under 0.6"
       ],
+      "relationships": [
+        {
+          "character_ids": [
+            "CHAR-000001",
+            "CHAR-000002"
+          ],
+          "constraints": [
+            "Trust must be earned through evidence, not confession."
+          ],
+          "dynamic": "Procedural archivist versus improvisational witness",
+          "hidden_tension": "Each fears the other will monetize the truth.",
+          "label": "Uneasy alliance",
+          "public_face": "Functional partnership under pressure",
+          "relationship_id": "REL-000001"
+        }
+      ],
+      "revision_posture": {
+        "non_regression_constraints": [
+          "Preserve locked framework beats and continuity obligations."
+        ],
+        "priorities": [
+          {
+            "goal": "Clarify how evidence escalates public stakes.",
+            "guardrail": "Do not collapse the institutional process into exposition.",
+            "priority": "developmental"
+          }
+        ]
+      },
+      "runtime_controls": {
+        "control_notes": [
+          "Imported extraction packs remain surfaced as inspectable structured controls.",
+          "Unknown-rights packs stay in abstraction-only downstream mode unless explicitly cleared."
+        ],
+        "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "selected_packs": {
+          "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+          "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+          "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
+          "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+          "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+          "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"
+        },
+        "style_preset_id": "SP-SUSPENSE-CLIPPED-V1"
+      },
+      "schema_authority": {
+        "authoritative_layer": "src/novelwriter/models.py",
+        "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+        "drift_status": "aligned",
+        "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
+        "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist."
+      },
       "setting_plan": {
         "locations": [
           "Comms room",
@@ -551,6 +1503,8 @@
         ],
         "beat_model": "3-act",
         "climax_design": "Signal decoded under whiteout.",
+        "framework_id": "save-the-cat",
+        "framework_notes": "Default commercial thriller scaffold accepted with visible catalyst, midpoint, and finale checkpoints.",
         "midpoint_turn": "Signal reveals betrayal.",
         "theme_statement": "Trust under pressure.",
         "twist_budget": 2
@@ -562,10 +1516,20 @@
         "content_intensity": 0.4,
         "diction": 0.5,
         "narration_distance": 0.5,
-        "palette_id": "STYLE-000001",
+        "palette_id": "SP-SUSPENSE-CLIPPED-V1",
         "rhythm": 0.6,
         "tone": 0.4
-      }
+      },
+      "world_rules": [
+        {
+          "cost": "Any manual rewrite leaves a trace signature or requires inside access.",
+          "domain": "archive-governance",
+          "enforcement_notes": "Drafts and QA should make the evidence trail legible on the page.",
+          "exception": "Cold-storage mirror gaps can hide short windows of tampering.",
+          "rule": "Official records flow through a provenance chain that should be immutable.",
+          "rule_id": "WRLD-000001"
+        }
+      ]
     }
   ],
   "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
@@ -583,8 +1547,66 @@
     "commercial_positioning": {
       "$ref": "#/$defs/CommercialPositioning"
     },
+    "compiled_governing_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CompiledGoverningSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "continuity_plan": {
       "$ref": "#/$defs/ContinuityPlan"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DocumentDependency"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "export_posture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExportPosture"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "governance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GovernanceStateSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "governing_baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GoverningBaseline"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "linked_documents": {
+      "items": {
+        "$ref": "#/$defs/LinkedDocumentRef"
+      },
+      "title": "Linked Documents",
+      "type": "array"
     },
     "lock_status": {
       "enum": [
@@ -597,12 +1619,63 @@
     "metadata": {
       "$ref": "#/$defs/BaseMetadata"
     },
+    "mode_metadata": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModeMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "qa_expectations": {
       "items": {
         "type": "string"
       },
       "title": "Qa Expectations",
       "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/RelationshipProfile"
+      },
+      "title": "Relationships",
+      "type": "array"
+    },
+    "revision_posture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionPosture"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "runtime_controls": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuntimeControls"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_authority": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SchemaAuthorityRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "setting_plan": {
       "$ref": "#/$defs/SettingPlan"
@@ -612,6 +1685,13 @@
     },
     "style_controls": {
       "$ref": "#/$defs/StyleControls"
+    },
+    "world_rules": {
+      "items": {
+        "$ref": "#/$defs/WorldRuleProfile"
+      },
+      "title": "World Rules",
+      "type": "array"
     }
   },
   "required": [

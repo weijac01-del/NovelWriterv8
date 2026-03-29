@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        },
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    },
+    "SpecFieldChange": {
+      "additionalProperties": false,
+      "description": "A requested change to a locked spec field.",
+      "properties": {
+        "current_value": {
+          "default": null,
+          "title": "Current Value"
+        },
+        "field_path": {
+          "title": "Field Path",
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requested_value": {
+          "default": null,
+          "title": "Requested Value"
+        }
+      },
+      "required": [
+        "field_path"
+      ],
+      "title": "SpecFieldChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Archive Siege-scoped change request required for locked-spec edits.",
+  "properties": {
+    "approval_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "title": "Approval Status",
+      "type": "string"
+    },
+    "current_spec_revision_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Current Spec Revision Id",
+      "type": "string"
+    },
+    "downstream_impact": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Downstream Impact",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "requested_changes": {
+      "items": {
+        "$ref": "#/$defs/SpecFieldChange"
+      },
+      "title": "Requested Changes",
+      "type": "array"
+    },
+    "target_spec_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Target Spec Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "metadata",
+    "request_id",
+    "target_spec_id",
+    "current_spec_revision_id",
+    "approval_status",
+    "rationale",
+    "requested_changes",
+    "downstream_impact"
+  ],
+  "title": "spec_change_request",
+  "type": "object",
+  "version": "v1.0"
+}

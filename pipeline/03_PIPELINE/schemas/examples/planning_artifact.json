@@ -1,0 +1,26 @@
+{
+  "spec_id": "SPEC-000001",
+  "chapter_outlines": [
+    {
+      "chapter_id": "CH-000001",
+      "chapter_number": 1,
+      "title": "Inventory of the Dead",
+      "summary": "The archivist discovers the first breach in the vault.",
+      "pov_character": "Clara Vale",
+      "word_count_target": 3200,
+      "key_events": [
+        "Vault alarm triggers",
+        "Forbidden ledger is opened",
+        "A witness disappears"
+      ],
+      "emotional_arc": "Confidence turns into dread as the threat becomes personal."
+    }
+  ],
+  "total_planned_words": 3200,
+  "arc_summary": "A sealed archive awakens and forces the cast into a survival conspiracy.",
+  "narrative_beats": [
+    "Inciting breach",
+    "Escalation through evidence loss",
+    "Commitment to the vault"
+  ]
+}

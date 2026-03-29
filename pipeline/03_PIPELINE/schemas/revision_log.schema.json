@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        },
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    },
+    "RevisionChange": {
+      "additionalProperties": false,
+      "description": "A single change applied during a revision pass.",
+      "properties": {
+        "change_id": {
+          "title": "Change Id",
+          "type": "string"
+        },
+        "change_type": {
+          "enum": [
+            "rewrite",
+            "patch",
+            "insert",
+            "delete"
+          ],
+          "title": "Change Type",
+          "type": "string"
+        },
+        "chapter_number": {
+          "title": "Chapter Number",
+          "type": "integer"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "issue_id": {
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "original_snippet": {
+          "default": "",
+          "title": "Original Snippet",
+          "type": "string"
+        },
+        "revised_snippet": {
+          "default": "",
+          "title": "Revised Snippet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_id",
+        "issue_id",
+        "chapter_number",
+        "change_type",
+        "description"
+      ],
+      "title": "RevisionChange",
+      "type": "object"
+    },
+    "RevisionPassResult": {
+      "additionalProperties": false,
+      "description": "Result of a single revision pass (developmental, continuity, or line).",
+      "properties": {
+        "changes_applied": {
+          "items": {
+            "$ref": "#/$defs/RevisionChange"
+          },
+          "title": "Changes Applied",
+          "type": "array"
+        },
+        "issues_addressed": {
+          "title": "Issues Addressed",
+          "type": "integer"
+        },
+        "issues_resolved": {
+          "title": "Issues Resolved",
+          "type": "integer"
+        },
+        "pass_number": {
+          "title": "Pass Number",
+          "type": "integer"
+        },
+        "pass_type": {
+          "enum": [
+            "developmental",
+            "continuity",
+            "line"
+          ],
+          "title": "Pass Type",
+          "type": "string"
+        },
+        "qa_after": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Qa After",
+          "type": "string"
+        },
+        "qa_before": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Qa Before",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pass_type",
+        "pass_number",
+        "issues_addressed",
+        "issues_resolved",
+        "changes_applied",
+        "qa_before",
+        "qa_after",
+        "summary"
+      ],
+      "title": "RevisionPassResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Complete record of a multi-pass revision cycle.",
+  "examples": [
+    {
+      "final_qa_status": "pass",
+      "initial_qa_status": "fail",
+      "metadata": {
+        "created": "2025-01-28",
+        "depends_on": [
+          "QA-000001"
+        ],
+        "id": "REV-000001",
+        "provenance": {
+          "rights": "owned",
+          "source": "generated"
+        },
+        "status": "active",
+        "summary": "Revision log for spec SPEC-000001.",
+        "tags": [
+          "revision"
+        ],
+        "type": "revision_log",
+        "updated": "2025-01-28",
+        "version": "v1.0"
+      },
+      "passes": [],
+      "revision_complete": true,
+      "summary": "All issues resolved in 2 passes.",
+      "target_id": "SPEC-000001",
+      "total_issues_found": 3,
+      "total_issues_resolved": 3,
+      "total_passes": 2
+    }
+  ],
+  "forward_compat_notes": "May add per-chapter revision granularity.",
+  "properties": {
+    "final_qa_status": {
+      "enum": [
+        "pass",
+        "fail"
+      ],
+      "title": "Final Qa Status",
+      "type": "string"
+    },
+    "initial_qa_status": {
+      "enum": [
+        "pass",
+        "fail"
+      ],
+      "title": "Initial Qa Status",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "passes": {
+      "items": {
+        "$ref": "#/$defs/RevisionPassResult"
+      },
+      "title": "Passes",
+      "type": "array"
+    },
+    "revision_complete": {
+      "title": "Revision Complete",
+      "type": "boolean"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "target_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "total_issues_found": {
+      "title": "Total Issues Found",
+      "type": "integer"
+    },
+    "total_issues_resolved": {
+      "title": "Total Issues Resolved",
+      "type": "integer"
+    },
+    "total_passes": {
+      "title": "Total Passes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "metadata",
+    "target_id",
+    "initial_qa_status",
+    "final_qa_status",
+    "total_passes",
+    "total_issues_found",
+    "total_issues_resolved",
+    "passes",
+    "revision_complete",
+    "summary"
+  ],
+  "title": "revision_log",
+  "type": "object",
+  "version": "v1.0"
+}
