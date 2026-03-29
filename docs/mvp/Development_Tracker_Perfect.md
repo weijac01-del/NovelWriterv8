@@ -5,6 +5,12 @@
 
 ---
 
+## Architecture Canon Awareness
+
+> This tracker aligns with the canonical product architecture defined in `PRODUCT_FOUNDATION.md`
+> and `SYSTEM_WORKFLOW.md`. Product-facing terminology follows the Workflow / Writing Studio / Quick Draft
+> model. Internal code identifiers are preserved where they refer to implementation-level names.
+
 ## Interpretation Guardrail
 
 This tracker describes the **north-star destination** only. It is not a statement of what is currently implemented and it is not the MVP bar. Read alongside `Development_Tracker_MVP.md` and `Project Instructions/Checklist and Status.md`.
@@ -13,7 +19,7 @@ This tracker describes the **north-star destination** only. It is not a statemen
 
 ## Perfect Definition
 
-The Perfect state is the fully automated, end-to-end novel generation pipeline where every stage from market research through export runs with minimal human intervention, all QA gates are enforced, all governance policies are automated, and the system consistently produces commercially viable, human-feeling novels from structured specifications.
+The Perfect state is the fully automated, end-to-end novel generation Workflow where every stage from market research through export runs with minimal human intervention, all Editorial Review gates are enforced, all governance policies are automated, and the system consistently produces commercially viable, human-feeling novels from structured specifications.
 
 This is the north-star destination. It is not expected in any single development cycle.
 
@@ -40,10 +46,10 @@ This is the north-star destination. It is not expected in any single development
 | Semantic search | Embedding-based + keyword + tag retrieval across the full vault |
 | Deduplication engine | Content hash + similarity-based near-duplicate detection |
 | Rights enforcement | Automatic blocking of `do_not_use_for_generation` materials |
-| Run-specific isolation | Clean separation of static corpora from run-specific inputs |
+| Project-specific isolation | Clean separation of static corpora from Project-specific inputs |
 | Seed expansion engine | Automated extraction and expansion of user seeds into typed packets |
 
-### Stage 3: Concept Pipeline (Full Synthesis + Assessment)
+### Stage 3: Concept Workflow (Full Synthesis + Assessment)
 
 | Capability | Description |
 |------------|-------------|
@@ -62,30 +68,30 @@ This is the north-star destination. It is not expected in any single development
 | Style wizard UI | Interactive slider-based style selection with live preview descriptions |
 | Genre-band mapping | Automatic style recommendation based on genre and audience |
 | Originality enforcement | Automated imitation-risk detection and blocking |
-| Style QA integration | Continuous style compliance checking during drafting |
+| Style Editorial Review integration | Continuous style compliance checking during drafting |
 | Style preset management | Create, edit, version, and share style palettes |
 
-### Stage 5: Spec System (Full Variable Population + Lock)
+### Stage 5: Blueprint System (Full Variable Population + Lock)
 
 | Capability | Description |
 |------------|-------------|
-| Automated spec population | Concept packet + style palette + research → full Novel Spec |
-| Spec review UI | Rich editor for reviewing and overriding every spec variable |
-| Validation automation | Automatic completeness, consistency, and compliance checking |
+| Automated Blueprint population | Concept packet + style palette + research → full Novel Blueprint |
+| Blueprint review UI | Rich editor for reviewing and overriding every Blueprint variable |
+| Readiness check automation | Automatic completeness, consistency, and compliance checking |
 | Lock workflow | One-click lock with certificate generation and change-control setup |
 | Post-lock change control | Formal change request workflow with rationale and approval tracking |
-| Spec diff/compare | Visual comparison between spec versions |
+| Blueprint diff/compare | Visual comparison between Blueprint versions |
 
-### Stage 6: Drafting (Full Chapter Loop + QA Gating)
+### Stage 6: Drafting (Full Chapter Loop + Editorial Review Gating)
 
 | Capability | Description |
 |------------|-------------|
-| Spec-governed generation | Every generation decision traceable to a locked spec variable |
-| Chapter-level QA gating | Automatic pass/fail checks after each chapter |
-| Bounded regeneration | Failed chapters regenerated within spec constraints |
+| Blueprint-governed generation | Every generation decision traceable to a locked Blueprint variable |
+| Chapter-level Editorial Review gating | Automatic pass/fail checks after each chapter |
+| Bounded regeneration | Failed chapters regenerated within Blueprint constraints |
 | Live continuity updates | Ledger updated and validated after each chapter |
-| Traceability logging | Full audit trail: spec ref, style palette, generation params, retry count |
-| Progress dashboard | Real-time drafting progress with QA status per chapter |
+| Traceability logging | Full audit trail: Blueprint ref, style palette, generation params, retry count |
+| Progress dashboard | Real-time drafting progress with Editorial Review status per chapter |
 
 ### Stage 7: Continuity (Full Ledger Management)
 
@@ -98,7 +104,7 @@ This is the north-star destination. It is not expected in any single development
 | Cross-chapter consistency | Global consistency checks across the full manuscript |
 | Ledger visualization | Visual timeline/graph of facts, characters, and events |
 
-### Stage 8: Revision (Full Multi-Pass Pipeline)
+### Stage 8: Revision (Full Multi-Pass Workflow)
 
 | Capability | Description |
 |------------|-------------|
@@ -116,7 +122,7 @@ This is the north-star destination. It is not expected in any single development
 |------------|-------------|
 | Multi-format output | DOCX, EPUB, PDF with consistent formatting |
 | Marketing package | Blurb, keywords, categories, back matter templates |
-| Audit bundle | Spec snapshot, QA reports, revision logs, provenance manifest |
+| Audit bundle | Spec snapshot, Editorial Review reports, revision logs, provenance manifest |
 | Series support | Series bible generation, cross-book continuity, back-catalogue linking |
 | Retailer metadata | Category/keyword optimization for target platforms |
 | Immutable release packaging | Versioned, write-once export packages |
@@ -129,7 +135,7 @@ This is the north-star destination. It is not expected in any single development
 | Metadata validation | Automatic checks for provenance, rights, version, and dependency fields |
 | Pointer file consistency | Automated verification of canonical pointers |
 | Orphan detection | Flagging of files without manifest or index entries |
-| Policy matrix enforcement | Automatic risk → QA gate → block/allow rule evaluation |
+| Policy matrix enforcement | Automatic risk → Editorial Review gate → block/allow rule evaluation |
 | Agent governance | AI agent behavior monitoring and guardrail enforcement |
 
 ---
@@ -141,10 +147,10 @@ This is the north-star destination. It is not expected in any single development
 | Trend collection | Manual / semi-automated | Fully automated with live connectors |
 | Concept generation | Manual + template | Automated synthesis with multi-variant scoring |
 | Style capture | Preset selection | Corpus-to-palette automation with wizard UI |
-| Spec building | Manual population with schema templates | Automated population from concept + style + research |
-| Spec locking | CLI/API lock command | Rich review UI with one-click lock and change control |
-| Drafting QA | Basic checks, manual review | Full automated QA gating per chapter |
-| Revision | Manual passes | Automated three-pass revision pipeline |
+| Blueprint building | Manual population with schema templates | Automated population from concept + style + research |
+| Blueprint locking | CLI/API lock command | Rich review UI with one-click lock and change control |
+| Drafting Editorial Review | Basic checks, manual review | Full automated Editorial Review gating per chapter |
+| Revision | Manual passes | Automated three-pass revision Workflow |
 | Export | Manual assembly | Automated multi-format packaging with audit bundle |
 | Governance | Policy docs enforced manually | Automated policy matrix enforcement |
 | Continuity | Ledger with manual updates | Automated propose → validate → commit with conflict detection |
@@ -155,10 +161,10 @@ This is the north-star destination. It is not expected in any single development
 
 The MVP proves the architecture works. The Perfect state automates it.
 
-1. **Foundation (MVP):** Schema models, workflow definitions, governance policies, and a working runtime that demonstrates the pipeline.
+1. **Foundation (MVP):** Schema models, Workflow definitions, governance policies, and a working runtime that demonstrates the Workflow.
 2. **Upstream automation:** Trend harvester connectors, concept synthesis, automated scoring.
-3. **Spec system automation:** Automated spec population, validation, lock workflow, and review UI.
-4. **Draft integration:** Full QA gating in the chapter loop, automated continuity updates.
+3. **Spec system automation:** Automated Blueprint population, validation, lock workflow, and review UI.
+4. **Draft integration:** Full Editorial Review gating in the chapter loop, automated continuity updates.
 5. **Revision automation:** Multi-pass revision with structured change logs and regression checks.
 6. **Export automation:** Multi-format packaging with audit bundles.
 7. **Governance automation:** Automated manifest generation, metadata validation, policy enforcement.
