@@ -10,6 +10,8 @@ The system provides three modes of operation:
 - **Writing Studio** — full-control workspace for document editing, Blueprint governance, and version management
 - **Quick Draft** — constrained auxiliary mode for rapid generation under existing governance
 
+**Planning Board** is a planning surface reached from Workflow and Writing Studio, not a replacement for either one.
+
 The AI writer is downstream of research and Blueprint governance. Preserve that ordering.
 
 ---
@@ -43,10 +45,14 @@ Complete in order before inspecting or changing runtime/app code:
 - Do not bypass Blueprint governance requirements.
 - Do not weaken Editorial Review/continuity/revision stages.
 - Do not reintroduce the old universal lock-first pipeline as the whole product truth — lock is document-level governing behavior, not universal stage closure.
+- Preserve the accepted direction, current repo reality, migration target, and protected MVP compatibility path as distinct concepts.
+- Preserve the current MVP guided Workflow path as a valid governed compatibility path during migration.
 - Do not collapse **vision vs current reality vs MVP vs Perfect**.
 - Do not optimize local UI/runtime concerns while degrading product intent.
 - Do not claim unbuilt features are implemented.
+- Do repo-grounded inspection before making implementation claims or broad cleanup proposals.
 - Follow the canonical terminology policy (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`) for all visible naming. Use "Blueprint" (not "Spec"), "Document" (not "Artifact"), "Editorial Review" (not "QA"), "Writing Studio" (not "Workstation"), "Version Tree" (not "Lineage"), and other mappings defined there.
+- Do not rename internal identifiers, schema fields, or compatibility literals unless the task explicitly requires a verified migration-safe change.
 
 If docs and local convenience conflict, follow docs. Architecture canon docs in `docs/architecture/` are the controlling authority.
 

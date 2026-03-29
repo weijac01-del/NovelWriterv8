@@ -16,19 +16,20 @@ summary: Prompt for generating a revision packet payload.
 # Revision Packet Prompt
 
 ## Goal
-Generate a Revision Packet that captures the revision pass, issues resolved, and QA references.
+Generate a Revision Packet that captures the revision pass, issues resolved, and Editorial Review references.
 
 ## Instructions
-1. Use the locked spec and draft target as authoritative references.
+1. Use the locked Blueprint and draft target as authoritative references.
 2. Identify issues with severity, status, and proposed fixes.
 3. Summarize the revision outcomes in `pass_summary`.
 4. Provide stable IDs and references in required fields.
-5. Output valid JSON that aligns to `/schemas/revision_packet.md`.
+5. Keep compatibility field names such as `spec_id` and `qa_results_ref` unchanged unless a verified schema migration explicitly requires otherwise.
+6. Output valid JSON that aligns to `/schemas/revision_packet.md`.
 
 ## Input
-- Locked spec excerpt
+- Locked Blueprint excerpt
 - Draft target excerpt
-- QA results (optional)
+- Editorial Review results (optional)
 - Change log (optional)
 
 ## Output Format (JSON)

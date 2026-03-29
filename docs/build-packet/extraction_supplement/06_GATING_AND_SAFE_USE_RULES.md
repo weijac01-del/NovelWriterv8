@@ -3,6 +3,7 @@
 ## Purpose
 
 This file defines how supplemental extraction outputs should be gated.
+Treat the architecture canon as controlling authority for product interpretation and the terminology policy as binding for visible language, but keep compatibility literals in this file unchanged unless a verified migration-safe change explicitly requires a rename.
 
 ## Core rule
 

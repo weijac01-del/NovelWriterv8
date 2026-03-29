@@ -2,7 +2,7 @@
 
 > If you are an AI agent, this file is required reading before you inspect or change code.
 
-NovelWriter is a **governed, document-first writing system**. The app shell, API, CLI, and runtime are implementation layers of a larger governed writing architecture that provides three modes: **Workflow** (guided progression), **Writing Studio** (full control), and **Quick Draft** (constrained auxiliary).
+NovelWriter is a **governed, document-first writing system**. The app shell, API, CLI, and runtime are implementation layers of a larger governed writing architecture that provides three modes: **Workflow** (guided progression), **Writing Studio** (full control), and **Quick Draft** (constrained auxiliary). **Planning Board** is a planning surface within that architecture, not a separate replacement worldview.
 
 ---
 
@@ -62,12 +62,14 @@ Only after this sequence may you make implementation claims about frontend, back
 ### 3) Preserve reality separation
 Always distinguish:
 - **current reality**,
+- **accepted direction / migration target**,
 - **MVP**,
 - **Perfect**,
 - and **long-term vision**.
 
 Do not report a planned feature as implemented.
 Do not report an implemented but partial feature as complete without qualification.
+Preserve the current MVP guided Workflow path as a protected compatibility path while the accepted direction broadens the product model.
 
 ### 4) Preserve document-first reasoning
 Important decisions should surface as documents, records, states, manifests, or reports.
@@ -100,6 +102,13 @@ Use the mappings defined in `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.m
 - "Story Controls" not "Runtime Controls"
 
 Internal code identifiers (`novel_spec`, `artifact_id`, etc.) may remain where technically necessary.
+Do not rename internal identifiers, schema fields, or compatibility literals unless the task explicitly requires a verified migration-safe change.
+
+### 7) Keep work scoped and repo-grounded
+- Inspect the repository and the controlling docs before making claims.
+- Do not use prompt-cleanup or terminology tasks to rename internal implementation details unnecessarily.
+- Do not turn a scoped task into a repo-wide rewrite.
+- Do not overclaim completion when only one path, one surface, or one layer has been updated.
 
 ---
 
