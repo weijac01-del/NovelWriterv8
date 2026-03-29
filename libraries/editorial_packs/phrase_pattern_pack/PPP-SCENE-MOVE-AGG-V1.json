@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "id": "PPP-SCENE-MOVE-AGG-V1",
+    "type": "phrase_pattern_pack",
+    "status": "active",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Global-search enrichment from scene move evidence candidates."
+    },
+    "promotion": {
+      "promoted_from": "done/production_extraction_layer_v2/assets/framework_populated/phrase_pattern_pack/PPP-SCENE-MOVE-AGG-V1.json",
+      "promoted_at": "2026-03-28",
+      "runtime_role": "runtime_controls.selected_packs.phrase_pattern_pack_id",
+      "promotion_reason": "Currently selected runtime control on live main; materially reusable abstract move-pattern pack with explicit originality guardrails; unknown-rights source remains abstraction-only downstream."
+    }
+  },
+  "pattern_family": "scene_move_patterns",
+  "goal": "Inject high-support structural move templates without carrying expressive source text.",
+  "patterns": [
+    {
+      "pattern_id": "PPP-SM-01",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-02",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|revelation",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|revelation: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-03",
+      "name": "establish_context|situate_characters|dialogue_exchange|question_or_probe",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|question_or_probe: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-04",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|confrontation",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|confrontation: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-05",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|exit_shift",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|exit_shift: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-06",
+      "name": "establish_context|situate_characters|dialogue_exchange|question_or_probe|exit_shift",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|question_or_probe|exit_shift: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-07",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|revelation|exit_shift",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|revelation|exit_shift: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    },
+    {
+      "pattern_id": "PPP-SM-08",
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|investigation",
+      "abstract_shape": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|investigation: setup → turn → implication",
+      "usage_notes": [
+        "Derived from aggregated scene move evidence."
+      ],
+      "forbidden_forms": [
+        "verbatim scenario excerpt reuse"
+      ]
+    }
+  ],
+  "originality_rules": [
+    "Use move labels and abstract shapes only.",
+    "Never reuse scenario excerpts or quoted lines from evidence sources."
+  ],
+  "source_trace": [
+    "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_move_pattern_candidate.jsonl"
+  ]
+}
