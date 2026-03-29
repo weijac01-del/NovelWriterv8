@@ -50,7 +50,7 @@ export function RunsPage() {
   const columns = [
     {
       key: 'checkpoint_id',
-      label: 'Checkpoint ID',
+      label: 'Workflow ID',
       render: (row: RunSummary) => (
         <span className="text-mono text-sm">{row.checkpoint_id}</span>
       ),
@@ -59,7 +59,7 @@ export function RunsPage() {
       key: 'status',
       label: 'Status',
       render: (row: RunSummary) => (
-        <Badge label={row.status ?? 'unknown'} variant={statusVariant(row.status)} />
+        <Badge label={row.status ?? '—'} variant={statusVariant(row.status)} />
       ),
     },
     {
@@ -102,22 +102,22 @@ export function RunsPage() {
           className="btn btn-ghost btn-sm"
           onClick={(e) => {
             e.stopPropagation();
-            navigate(`/runs/${encodeURIComponent(row.checkpoint_id)}`);
+            navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
           }}
         >
-          Continue
+          Open Workflow
         </button>
       ),
     },
   ];
 
-  if (isLoading) return <LoadingSpinner message="Loading runs…" />;
+  if (isLoading) return <LoadingSpinner message="Loading workflow history…" />;
 
   if (isError) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load runs.</p>
+        <p className="error-state-message">Failed to load workflow history.</p>
         <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
       </div>
     );
@@ -127,8 +127,10 @@ export function RunsPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Pipeline Runs</h1>
-          <p className="page-subtitle">{runs.length} run{runs.length !== 1 ? 's' : ''}</p>
+          <h1 className="page-title">Workflow History</h1>
+          <p className="page-subtitle">
+            All your guided workflows — tap a row or use Open Workflow to continue where you left off.
+          </p>
         </div>
       </div>
 
@@ -158,9 +160,9 @@ export function RunsPage() {
           columns={columns}
           data={runs}
           onRowClick={(row) =>
-            navigate(`/runs/${encodeURIComponent(row.checkpoint_id)}`)
+            navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`)
           }
-          emptyMessage="No runs found"
+          emptyMessage="No workflows found"
         />
       </div>
     </div>

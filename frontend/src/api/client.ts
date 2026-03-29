@@ -455,6 +455,10 @@ export const getBenchmarks = () =>
 export const getExportCenter = () =>
   request<{ exports: ExportFile[] }>('/api/export-center');
 
+/** Returns the URL for downloading all project files as a zip. */
+export const downloadExportZip = (runId: string): string =>
+  `/api/export-center/zip?run_id=${encodeURIComponent(runId)}`;
+
 // Examples
 export const getExampleNovelSpec = () =>
   request<Record<string, unknown>>('/api/examples/novel-spec');

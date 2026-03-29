@@ -197,6 +197,8 @@ export interface Issue {
   id: string;
   severity: string;
   description: string;
+  recommendation?: string | null;
+  location?: string | null;
 }
 
 export interface ArtifactSummary {

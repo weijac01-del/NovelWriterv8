@@ -3,12 +3,12 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 
 const NAV_ITEMS = [
-  { to: '/new-run', icon: '✨', label: 'New Run' },
-  { to: '/dashboard', icon: '📊', label: 'Dashboard' },
-  { to: '/runs', icon: '🚀', label: 'Runs' },
-  { to: '/artifacts', icon: '📦', label: 'Artifacts' },
-  { to: '/workstation', icon: '🧭', label: 'Workstation' },
-  { to: '/analytics', icon: '📈', label: 'Analytics' },
+  { to: '/new-run', icon: '✨', label: 'New Project' },
+  { to: '/dashboard', icon: '📊', label: 'Project Overview' },
+  { to: '/runs', icon: '🧭', label: 'Workflow History' },
+  { to: '/artifacts', icon: '📁', label: 'Documents' },
+  { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
+  { to: '/analytics', icon: '📈', label: 'Progress & Quality' },
   { to: '/settings', icon: '⚙️', label: 'Settings' },
 ] as const;
 
@@ -97,7 +97,7 @@ export function AppLayout() {
               name="topbar_search"
               type="text"
               className="topbar-search-input"
-              placeholder="Search artifacts, runs…"
+              placeholder="Search documents and workflows…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -108,7 +108,7 @@ export function AppLayout() {
               className="btn btn-primary"
               onClick={() => navigate('/new-run')}
             >
-              ✨ New Run
+              ✨ New Project
             </button>
           </div>
         </header>
@@ -123,7 +123,9 @@ export function AppLayout() {
           {inspectorOpen && (
             <aside className="inspector-panel">
               <div className="inspector-header">
-                <h3 className="inspector-title">{inspectorTitle}</h3>
+                <h3 className="inspector-title">
+                  {inspectorTitle === 'Artifact Quick View' ? 'Document Quick Preview' : inspectorTitle}
+                </h3>
                 <button className="inspector-close" onClick={closeInspector}>
                   ✕
                 </button>

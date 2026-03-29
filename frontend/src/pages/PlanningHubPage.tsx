@@ -9,7 +9,7 @@ export function PlanningHubPage() {
   });
 
   if (isLoading) {
-    return <div>Loading planning workspaces…</div>;
+    return <div>Loading planning boards…</div>;
   }
 
   if (isError) {
@@ -28,15 +28,15 @@ export function PlanningHubPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Planning Workspaces</h1>
-          <p className="text-sm text-muted">Canonical binder/outliner/corkboard boards backed by artifact state.</p>
+          <h1 className="page-title">Planning Boards</h1>
+          <p className="text-sm text-muted">Chapter planning boards for your novel projects.</p>
         </div>
       </div>
 
       {boards.length === 0 ? (
         <div className="card">
           <div className="card-body">
-            <p className="text-sm text-muted">No planning board artifacts yet. Complete a Golden Path run through planning first.</p>
+            <p className="text-sm text-muted">No planning boards yet. Complete a guided workflow through the planning stage first.</p>
           </div>
         </div>
       ) : (
@@ -47,12 +47,12 @@ export function PlanningHubPage() {
                 <div>
                   <strong>{board.artifact_id}</strong>
                   <div className="text-sm text-muted">
-                    Spec: {board.spec_id} · Variant: {board.variant_key} ({board.branch_label}) · Chapters: {board.chapter_count}
+                    Blueprint: {board.spec_id} · Variant: {board.variant_key} ({board.branch_label}) · Chapters: {board.chapter_count}
                   </div>
                 </div>
                 <div className="mt-2">
                   <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(board.run_id)}/planning`}>
-                    Open Workspace
+                    Open Planning Board
                   </Link>
                 </div>
               </div>

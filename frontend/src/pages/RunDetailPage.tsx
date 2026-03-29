@@ -73,7 +73,7 @@ export function RunDetailPage() {
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to="/runs">Runs</Link>
+        <Link to="/runs">Workflow History</Link>
         <span className="breadcrumb-separator">/</span>
         <span>{checkpointId}</span>
       </div>
@@ -93,7 +93,7 @@ export function RunDetailPage() {
         </div>
         <div className="page-actions">
           <button className="btn btn-secondary" onClick={() => navigate('/runs')}>
-            ← Back to Runs
+            ← Workflow History
           </button>
         </div>
       </div>
@@ -172,9 +172,9 @@ export function RunDetailPage() {
         </div>
       )}
 
-      {/* Artifacts */}
+      {/* Documents */}
       {data.artifacts.length > 0 && (
-        <Card title="Artifacts" subtitle="Produced by this run">
+        <Card title="Documents" subtitle="Produced by this workflow run">
           <div className="flex flex-col gap-2">
             {data.artifacts.map((artifactId: string) => (
               <Link

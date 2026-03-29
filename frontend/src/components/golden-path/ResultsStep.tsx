@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getExportCenter } from '../../api/client';
+import { getExportCenter, downloadExportZip } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, ExportFile } from '../../types/api';
+import { formatExportFile } from '../../utils/displayLabels';
 
 interface ResultsStepProps {
   runId: string;
@@ -27,7 +28,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const issues = runDetail.issues ?? [];
   const continuity = runDetail.continuity ?? [];
   const allExports = exportQuery.data?.exports ?? [];
-  // Prefer exports matching this run; fall back to all if none match
   const runExports = allExports.filter((file) => file.path.includes(runId));
   const exports: ExportFile[] = runExports.length > 0 ? runExports : allExports;
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
@@ -70,16 +70,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       !revisionArtifacts.includes(a),
   );
 
-  // Also detect manuscript presence from export files (file-backed evidence)
   const hasManuscriptExport = exports.some((f) => {
     const lower = f.name.toLowerCase();
     return lower.includes('manuscript') || lower.includes('novel') || lower.includes('draft');
   });
 
-  // Derive spec and QA status from run data
   const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
   const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
-  // Use canonical qa_passed from session when available; fall back to issue heuristic
   const qaPassed = runDetail.checkpoint['qa_passed'];
   const qaStatus: string =
     qaPassed === true ? 'passed'
@@ -89,29 +86,38 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     : overallStatus === 'completed' ? 'passed'
     : 'pending';
 
+  const severityIcon = (severity: string) => {
+    if (severity === 'error' || severity === 'critical') return '🔴';
+    if (severity === 'warning' || severity === 'high') return '🟡';
+    return '🔵';
+  };
+
   return (
     <div className="gp-results">
       <div className="gp-results-header">
         <h2 className="gp-results-title">
-          {isFailed ? '⚠️ Partial Results' : '📖 Your Novel Output'}
+          {isFailed ? '⚠️ Partial Project Files' : '📖 Project Files'}
         </h2>
         <p className="gp-results-subtitle">
           {isFailed
-            ? 'The run did not complete fully. Here is what was produced before the error.'
-            : 'Your novel run is complete. Below are all the outputs organized by stage.'}
+            ? 'The workflow did not complete fully. Here is what was produced before the error.'
+            : 'Your guided workflow is complete. Below are all the outputs organized by stage.'}
         </p>
         <p className="gp-results-run-id">
-          Run: <Link to={`/runs/${encodeURIComponent(runId)}`}><code>{runId}</code></Link>
+          Workflow: <Link to={`/runs/${encodeURIComponent(runId)}`}><code>{runId}</code></Link>
         </p>
       </div>
 
-      {/* Pipeline status badges */}
+      {/* Status badges */}
       <div className="gp-results-status-bar">
         <span className={`gp-status-badge ${specLocked ? 'gp-status-badge--success' : 'gp-status-badge--pending'}`}>
-          {specLocked ? '🔒 Spec Locked' : '📋 Spec Pending'}
+          {specLocked ? '🔒 Blueprint Locked' : '📋 Blueprint Pending'}
         </span>
         <span className={`gp-status-badge ${qaStatus === 'passed' ? 'gp-status-badge--success' : qaStatus === 'failed' ? 'gp-status-badge--error' : qaStatus === 'issues' ? 'gp-status-badge--warning' : 'gp-status-badge--pending'}`}>
-          {qaStatus === 'passed' ? '✅ QA Passed' : qaStatus === 'failed' ? '❌ QA Failed' : qaStatus === 'issues' ? `⚠️ ${issues.length} QA Issue${issues.length !== 1 ? 's' : ''}` : '🔍 QA Pending'}
+          {qaStatus === 'passed' ? '✅ Editorial Review Passed'
+            : qaStatus === 'failed' ? '❌ Editorial Review Failed'
+            : qaStatus === 'issues' ? `⚠️ ${issues.length} Editorial Issue${issues.length !== 1 ? 's' : ''}`
+            : '🔍 Editorial Review Pending'}
         </span>
         {continuity.length > 0 && (
           <span className="gp-status-badge gp-status-badge--info">
@@ -120,18 +126,18 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         )}
         {revisionApplied && (
           <span className="gp-status-badge gp-status-badge--info">
-            🔄 Revision Applied
+            🔄 Revision Pass Applied
           </span>
         )}
       </div>
 
       {/* Results cards */}
       <div className="gp-results-grid">
-        {/* Concept */}
+        {/* Story Concept */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">💡</span>
-            <h3 className="gp-result-card-title">Concept</h3>
+            <h3 className="gp-result-card-title">Story Concept</h3>
           </div>
           <p className="gp-result-card-description">
             The selected story concept that drives the entire novel.
@@ -147,18 +153,18 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               ))}
             </ul>
           ) : (
-            <p className="gp-result-empty">No concept artifacts found</p>
+            <p className="gp-result-empty">No concept documents found</p>
           )}
         </div>
 
-        {/* Novel Spec */}
+        {/* Novel Blueprint */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📋</span>
-            <h3 className="gp-result-card-title">Novel Spec</h3>
+            <h3 className="gp-result-card-title">Novel Blueprint</h3>
           </div>
           <p className="gp-result-card-description">
-            The locked specification: characters, plot, world, structure.
+            The locked blueprint: cast, plot, world, and structure.
           </p>
           {specArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
@@ -172,22 +178,22 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                       to={`/editor/${encodeURIComponent(id)}?workflow=spec-review`}
                       className="gp-result-review-link"
                     >
-                      Review &amp; Lock →
+                      Review Blueprint →
                     </Link>
                   )}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="gp-result-empty">No spec artifacts found</p>
+            <p className="gp-result-empty">No blueprint document found</p>
           )}
         </div>
 
-        {/* Draft */}
+        {/* Planning Board */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🗺️</span>
-            <h3 className="gp-result-card-title">Planning</h3>
+            <h3 className="gp-result-card-title">Planning Board</h3>
           </div>
           <p className="gp-result-card-description">
             Chapter outlines, beat sheets, and narrative arc plans.
@@ -226,15 +232,15 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               ))}
             </ul>
           ) : (
-            <p className="gp-result-empty">Planning artifacts included in run details</p>
+            <p className="gp-result-empty">Planning documents included in workflow details</p>
           )}
         </div>
 
-        {/* Draft */}
+        {/* Manuscript Draft */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📝</span>
-            <h3 className="gp-result-card-title">Draft</h3>
+            <h3 className="gp-result-card-title">Manuscript Draft</h3>
           </div>
           <p className="gp-result-card-description">
             The full chapter drafts written by the system.
@@ -251,40 +257,54 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </ul>
           ) : hasManuscriptExport ? (
             <p className="gp-result-card-description">
-              Manuscript available in exports below.
+              Manuscript available in the Export Package below.
             </p>
           ) : (
-            <p className="gp-result-empty">No draft artifacts found</p>
+            <p className="gp-result-empty">No manuscript draft is available yet</p>
           )}
         </div>
 
-        {/* QA / Continuity */}
+        {/* Editorial Review & Continuity */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🔍</span>
-            <h3 className="gp-result-card-title">Quality &amp; Continuity</h3>
+            <h3 className="gp-result-card-title">Editorial Review &amp; Continuity</h3>
           </div>
           <p className="gp-result-card-description">
-            Continuity checks, evaluation results, and any issues found.
+            Editorial findings, continuity checks, and any issues flagged.
           </p>
           {(qaArtifacts.length > 0 || continuity.length > 0 || issues.length > 0) ? (
             <div className="gp-result-qa-summary">
               {issues.length > 0 && (
                 <div className="gp-result-issues">
                   <span className="gp-result-issues-count">
-                    {issues.length} issue{issues.length !== 1 ? 's' : ''} found
+                    {issues.length} editorial issue{issues.length !== 1 ? 's' : ''} found
                   </span>
                   <ul className="gp-result-issues-list">
                     {issues.slice(0, 5).map((issue) => (
                       <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity}`}>
-                        <span className="gp-result-issue-severity">{issue.severity}</span>
-                        <span>{issue.description}</span>
+                        <span className="gp-result-issue-severity" title={issue.severity}>
+                          {severityIcon(issue.severity)}
+                        </span>
+                        <div>
+                          <span className="gp-result-issue-desc">{issue.description}</span>
+                          {issue.recommendation && (
+                            <p className="gp-result-issue-recommendation">
+                              <strong>Recommended fix:</strong> {issue.recommendation}
+                            </p>
+                          )}
+                          {issue.location && (
+                            <p className="gp-result-issue-location text-xs text-muted">
+                              Location: {issue.location}
+                            </p>
+                          )}
+                        </div>
                       </li>
                     ))}
                     {issues.length > 5 && (
                       <li className="gp-result-issue-more">
                         <Link to={`/runs/${encodeURIComponent(runId)}`}>
-                          View all {issues.length} issues →
+                          View all {issues.length} editorial findings →
                         </Link>
                       </li>
                     )}
@@ -302,25 +322,25 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </Link>
               ))}
               {qaArtifacts.length === 0 && issues.length === 0 && continuity.length === 0 && (
-                <p className="gp-result-empty">No QA data available</p>
+                <p className="gp-result-empty">No editorial review notes are available yet</p>
               )}
             </div>
           ) : (
-            <p className="gp-result-empty">No QA data available</p>
+            <p className="gp-result-empty">No editorial review notes are available yet</p>
           )}
         </div>
       </div>
 
-      {/* Revision section */}
+      {/* Revision Pass section */}
       {revisionArtifacts.length > 0 && (
         <div className="gp-results-revision">
           <div className="gp-result-card gp-result-card--wide">
             <div className="gp-result-card-header">
               <span className="gp-result-card-icon">🔄</span>
-              <h3 className="gp-result-card-title">Revision</h3>
+              <h3 className="gp-result-card-title">Revision Pass</h3>
             </div>
             <p className="gp-result-card-description">
-              Structured revision applied to address QA findings.
+              A structured revision pass was applied to address editorial findings.
             </p>
             <ul className="gp-result-artifact-list">
               {revisionArtifacts.map((id) => (
@@ -335,35 +355,54 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       )}
 
-      {/* Export section */}
+      {/* Export Package section */}
       <div className="gp-results-export">
         <div className="gp-result-card gp-result-card--wide">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📦</span>
-            <h3 className="gp-result-card-title">Export</h3>
+            <h3 className="gp-result-card-title">Export Package</h3>
           </div>
           <p className="gp-result-card-description">
-            Download your finished novel files.
+            Download your finished project files.
           </p>
           {exports.length > 0 ? (
             <div className="gp-result-export-section">
+              {/* Full-package zip download */}
+              <div className="gp-result-export-zip">
+                <a
+                  href={`/api/export-center/zip?run_id=${encodeURIComponent(runId)}`}
+                  className="btn btn-primary gp-export-zip-btn"
+                  download={`project-${runId}.zip`}
+                  data-testid="export-download-zip"
+                >
+                  ⬇ Download Full Package (.zip)
+                </a>
+                <span className="gp-result-export-zip-hint">All project files in a single archive</span>
+              </div>
+
               <ul className="gp-result-export-list">
-                {exports.map((file) => (
-                  <li key={file.path} className="gp-result-export-item">
-                    <span className="gp-result-export-name">{file.name}</span>
-                    <span className="gp-result-export-meta">
-                      {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
-                    </span>
-                    <a
-                      href={file.download_url ?? `/api/export-center/download?path=${encodeURIComponent(file.path)}`}
-                      className="btn btn-secondary gp-export-download-btn"
-                      download={file.name}
-                      data-testid={`export-download-${file.name}`}
-                    >
-                      ⬇ Download
-                    </a>
-                  </li>
-                ))}
+                {exports.map((file) => {
+                  const { label, description } = formatExportFile(file.name);
+                  return (
+                    <li key={file.path} className="gp-result-export-item">
+                      <div className="gp-result-export-info">
+                        <span className="gp-result-export-name">{label}</span>
+                        <span className="gp-result-export-desc">{description}</span>
+                        <span className="gp-result-export-meta">
+                          {file.format.toUpperCase()} · {(file.size / 1024).toFixed(1)} KB
+                        </span>
+                      </div>
+                      <a
+                        href={file.download_url ?? `/api/export-center/download?path=${encodeURIComponent(file.path)}`}
+                        className="btn btn-secondary gp-export-download-btn"
+                        download={file.name}
+                        data-testid={`export-download-${file.name}`}
+                      >
+                        ⬇ Download
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ) : (
@@ -372,10 +411,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       </div>
 
-      {/* Other artifacts */}
+      {/* Other Documents */}
       {otherArtifacts.length > 0 && (
         <div className="gp-results-other">
-          <h3 className="gp-results-other-title">Other Artifacts</h3>
+          <h3 className="gp-results-other-title">Other Documents</h3>
           <ul className="gp-result-artifact-list">
             {otherArtifacts.map((id) => (
               <li key={id}>
@@ -391,13 +430,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {/* Actions */}
       <div className="gp-results-actions">
         <Link to={`/runs/${encodeURIComponent(runId)}`} className="btn btn-secondary">
-          View Full Run Details
+          View Workflow Details
         </Link>
         <Link to="/artifacts" className="btn btn-secondary">
-          Browse All Artifacts
+          Browse All Documents
         </Link>
         <Link to="/new-run" className="btn btn-primary">
-          🚀 Start Another Run
+          🚀 Start Another Project
         </Link>
       </div>
     </div>
