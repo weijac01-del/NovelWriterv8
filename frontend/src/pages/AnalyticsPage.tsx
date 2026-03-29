@@ -3,9 +3,11 @@ import { getPipelineAnalytics, getQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 
-function formatDuration(ms: number): string {
+function formatDuration(ms: number | null): string {
+  if (ms == null) return '—';
   if (ms < 1000) return `${Math.round(ms)}ms`;
   if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
   return `${(ms / 60_000).toFixed(1)}m`;
@@ -60,12 +62,9 @@ export function AnalyticsPage() {
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
           <p className="page-subtitle">Progress metrics and editorial trends across your workflows</p>
         </div>
-        <Card title="No project data yet">
-          <p className="analytics-empty">
-            Complete a guided workflow to start collecting progress and editorial data.
-            Metrics are recorded automatically for each workflow.
-          </p>
-        </Card>
+        <EmptyState
+          message="Complete a guided workflow to start collecting progress and editorial data. Metrics are recorded automatically for each workflow."
+        />
       </div>
     );
   }
@@ -123,6 +122,11 @@ export function AnalyticsPage() {
           </div>
         ) : null}
       </div>
+      )}
+      {data && data.total_runs > 0 && data.total_runs < 3 && (
+        <p className="text-xs text-muted" style={{ marginTop: 4, marginBottom: 8 }}>
+          Metrics are based on a small number of workflows and may not be fully representative.
+        </p>
       )}
 
       {/* Stage Progress Table */}

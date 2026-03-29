@@ -704,6 +704,17 @@ export interface ExportFile {
   download_url?: string;
 }
 
+export interface StageMetrics {
+  duration_ms: number | null;
+  retries: number | null;
+  token_usage: number | null;
+  cost: number | null;
+  artifact_count: number | null;
+  qa_pass_count: number | null;
+  qa_fail_count: number | null;
+  status: number | null;
+}
+
 // Pipeline Analytics types
 export interface StageAggregate {
   stage: string;
@@ -711,10 +722,10 @@ export interface StageAggregate {
   pass_count: number;
   fail_count: number;
   pass_rate: number;
-  avg_duration_ms: number;
-  min_duration_ms: number;
-  max_duration_ms: number;
-  p95_duration_ms: number;
+  avg_duration_ms: number | null;
+  min_duration_ms: number | null;
+  max_duration_ms: number | null;
+  p95_duration_ms: number | null;
 }
 
 export interface QATrend {
@@ -743,6 +754,7 @@ export interface AnalyticsSummary {
   genre_distribution: Record<string, number>;
   most_common_failure_stage: string | null;
   last_updated: string;
+  metrics_completeness: number | null;
 }
 
 // Evaluation & Repair subsystem types

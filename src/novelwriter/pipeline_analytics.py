@@ -87,10 +87,10 @@ class StageAggregate(BaseModel):
     pass_count: int = 0
     fail_count: int = 0
     pass_rate: float = 0.0
-    avg_duration_ms: float = 0.0
-    min_duration_ms: int = 0
-    max_duration_ms: int = 0
-    p95_duration_ms: float = 0.0
+    avg_duration_ms: float | None = None
+    min_duration_ms: int | None = None
+    max_duration_ms: int | None = None
+    p95_duration_ms: float | None = None
 
 
 class QATrend(BaseModel):
@@ -127,6 +127,7 @@ class AnalyticsSummary(BaseModel):
     genre_distribution: dict[str, int] = Field(default_factory=dict)
     most_common_failure_stage: str | None = None
     last_updated: str = ""
+    metrics_completeness: float | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -332,6 +333,19 @@ class PipelineAnalytics:
             max(failure_stages, key=lambda s: failure_stages[s]) if failure_stages else None
         )
 
+        total_stage_slots = sum(r.total_stages for r in self._runs)
+        complete_stage_slots = sum(
+            1
+            for r in self._runs
+            for sm in r.stage_metrics
+            if sm.duration_ms > 0 and sm.status in ("success", "failed")
+        )
+        metrics_completeness = (
+            round(complete_stage_slots / total_stage_slots, 4)
+            if total_stage_slots > 0
+            else None
+        )
+
         return AnalyticsSummary(
             total_runs=total,
             successful_runs=successful,
@@ -347,6 +361,7 @@ class PipelineAnalytics:
             genre_distribution=genre_dist,
             most_common_failure_stage=most_common_failure,
             last_updated=datetime.now(UTC).isoformat(),
+            metrics_completeness=metrics_completeness,
         )
 
     def _compute_stage_aggregates(self) -> list[StageAggregate]:
@@ -369,10 +384,9 @@ class PipelineAnalytics:
             total = len(metrics_list)
             passed = sum(1 for m in metrics_list if m.status == "success")
             failed = total - passed
-            durations = [m.duration_ms for m in metrics_list]
+            durations = [m.duration_ms for m in metrics_list if m.duration_ms > 0]
 
-            # Compute percentile
-            p95 = 0.0
+            p95: float | None = None
             if durations:
                 sorted_d = sorted(durations)
                 idx = int(0.95 * len(sorted_d))
@@ -385,9 +399,9 @@ class PipelineAnalytics:
                     pass_count=passed,
                     fail_count=failed,
                     pass_rate=round(passed / total, 4) if total > 0 else 0.0,
-                    avg_duration_ms=round(statistics.mean(durations), 1) if durations else 0.0,
-                    min_duration_ms=min(durations) if durations else 0,
-                    max_duration_ms=max(durations) if durations else 0,
+                    avg_duration_ms=round(statistics.mean(durations), 1) if durations else None,
+                    min_duration_ms=min(durations) if durations else None,
+                    max_duration_ms=max(durations) if durations else None,
                     p95_duration_ms=p95,
                 )
             )

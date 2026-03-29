@@ -1401,6 +1401,11 @@ export function WorkstationPage() {
         <div>
           <h1 className="page-title">Editorial Workstation</h1>
           <p className="page-subtitle">Manage chapters, quality, and production</p>
+          {graphQuery.isSuccess && graphQuery.dataUpdatedAt > 0 && (
+            <p className="text-xs text-muted" style={{ marginTop: 4 }}>
+              Last updated: {new Date(graphQuery.dataUpdatedAt).toLocaleTimeString()}
+            </p>
+          )}
         </div>
       </div>
     <div style={{ display: 'grid', gridTemplateColumns: '280px minmax(0, 1fr) 320px', gap: 12, minHeight: 'calc(100vh - 140px)' }}>

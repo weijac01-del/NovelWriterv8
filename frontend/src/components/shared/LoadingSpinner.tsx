@@ -1,17 +1,35 @@
+const STAGE_MESSAGES: Record<string, string> = {
+  input_normalization: 'Preparing your story seed…',
+  concept_generation: 'Developing story concepts…',
+  concept_evaluation: 'Scoring and reviewing concepts…',
+  concept_greenlight: 'Selecting the strongest concept…',
+  spec_generation: 'Building your novel blueprint…',
+  spec_validation: 'Checking blueprint completeness…',
+  spec_lock: 'Locking the blueprint…',
+  planning: 'Planning chapter structure…',
+  drafting: 'Writing manuscript drafts…',
+  continuity_update: 'Running continuity checks…',
+  qa_evaluation: 'Running editorial assessment…',
+  revision: 'Applying revision pass…',
+  export: 'Assembling export package…',
+};
+
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
   message?: string;
+  stage?: string;
 }
 
-export function LoadingSpinner({ size = 'md', message }: LoadingSpinnerProps) {
+export function LoadingSpinner({ size = 'md', message, stage }: LoadingSpinnerProps) {
   const sizeClass = size === 'sm' ? 'spinner-sm' : size === 'lg' ? 'spinner-lg' : '';
+  const displayMessage = message ?? (stage ? STAGE_MESSAGES[stage] : undefined);
 
   return (
     <div className="loading-page">
       <div className={`spinner ${sizeClass}`}>
         <div className="spinner-ring" />
       </div>
-      {message && <p className="text-muted text-sm">{message}</p>}
+      {displayMessage && <p className="text-muted text-sm">{displayMessage}</p>}
     </div>
   );
 }
