@@ -98,15 +98,26 @@ export function RunsPage() {
       key: '_actions',
       label: 'Open',
       render: (row: RunSummary) => (
-        <button
-          className="btn btn-ghost btn-sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
-          }}
-        >
-          Open Workflow
-        </button>
+        <div className="flex gap-2">
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate('/workstation');
+            }}
+          >
+            Writing Studio
+          </button>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
+            }}
+          >
+            Open Workflow
+          </button>
+        </div>
       ),
     },
   ];

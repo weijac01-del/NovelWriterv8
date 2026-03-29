@@ -6,6 +6,7 @@ import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { RunSummary } from '../types/api';
+import { useAppStore } from '../store/appStore';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -19,6 +20,7 @@ function statusVariant(status?: string) {
 
 export function DashboardPage() {
   const navigate = useNavigate();
+  const lastSurface = useAppStore((s) => s.lastSurface);
 
   const dashboardQuery = useQuery({
     queryKey: ['dashboard'],
@@ -32,11 +34,12 @@ export function DashboardPage() {
 
   const data = dashboardQuery.data;
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? data?.recent_runs?.slice(0, 10) ?? [];
+  const hasExistingWork = recentRuns.length > 0;
 
   const runsColumns = [
     {
       key: 'checkpoint_id',
-      label: 'Workflow ID',
+      label: 'Project ID',
       render: (row: RunSummary) => (
         <span className="text-mono text-sm truncate">{row.checkpoint_id}</span>
       ),
@@ -68,15 +71,26 @@ export function DashboardPage() {
       key: '_actions',
       label: 'Open',
       render: (row: RunSummary) => (
-        <button
-          className="btn btn-ghost btn-sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
-          }}
-        >
-          Open Workflow
-        </button>
+        <div className="flex gap-2">
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate('/workstation');
+            }}
+          >
+            Writing Studio
+          </button>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
+            }}
+          >
+            Open Workflow
+          </button>
+        </div>
       ),
     },
   ];
@@ -86,21 +100,53 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Project Overview</h1>
-          <p className="page-subtitle">Your Projects — Track active workflows and start new ones</p>
+          <p className="page-subtitle">Your projects — continue where you left off or start something new</p>
         </div>
       </div>
 
-      {/* Guided Workflow CTA */}
-      <div className="gp-dashboard-cta" onClick={() => navigate('/new-run')}>
-        <div className="gp-dashboard-cta-content">
-          <h2 className="gp-dashboard-cta-title">✨ Ready to start a new novel project?</h2>
-          <p className="gp-dashboard-cta-text">
-            Start a guided workflow and let NovelWriter develop your concept, build your blueprint,
-            plan your chapters, draft your manuscript, and assemble your export package.
-          </p>
-          <button className="btn btn-primary">Start a New Project →</button>
+      {/* Reentry Surface Chooser — shown when user has existing work */}
+      {hasExistingWork && (
+        <div className="grid-stats" style={{ marginBottom: '1.5rem' }}>
+          <div
+            className={`card stat-card ${lastSurface === 'writing-studio' ? 'stat-card--highlighted' : ''}`}
+            style={{ cursor: 'pointer' }}
+            onClick={() => navigate('/workstation')}
+          >
+            <div className="stat-card-label">🖊️ Writing Studio</div>
+            <div className="stat-card-meta">Full-control document workspace</div>
+          </div>
+          <div
+            className={`card stat-card ${lastSurface === 'workflow' ? 'stat-card--highlighted' : ''}`}
+            style={{ cursor: 'pointer' }}
+            onClick={() => navigate('/new-run')}
+          >
+            <div className="stat-card-label">✨ Guided Workflow</div>
+            <div className="stat-card-meta">Step-by-step project creation</div>
+          </div>
+          <div
+            className={`card stat-card ${lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
+            style={{ cursor: 'pointer' }}
+            onClick={() => navigate('/planning')}
+          >
+            <div className="stat-card-label">📋 Planning Board</div>
+            <div className="stat-card-meta">Structure and outline your novel</div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* New Project CTA — always visible but not dominant when work exists */}
+      {!hasExistingWork && (
+        <div className="gp-dashboard-cta" onClick={() => navigate('/new-run')}>
+          <div className="gp-dashboard-cta-content">
+            <h2 className="gp-dashboard-cta-title">✨ Ready to start a new novel project?</h2>
+            <p className="gp-dashboard-cta-text">
+              Start a guided workflow and let NovelWriter develop your concept, build your blueprint,
+              plan your chapters, draft your manuscript, and assemble your export package.
+            </p>
+            <button className="btn btn-primary">Start a New Project →</button>
+          </div>
+        </div>
+      )}
 
       {/* Stats grid — writer-relevant metrics first */}
       <div className="grid-stats">
@@ -119,7 +165,7 @@ export function DashboardPage() {
           <div className="stat-card-meta">Generated this session</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Total Workflows</div>
+          <div className="stat-card-label">Total Projects</div>
           <div className="stat-card-value">
             {dashboardQuery.isLoading ? '…' : (data?.benchmark_summary?.runs ?? 0)}
           </div>
@@ -136,18 +182,18 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Recent workflows table */}
-      <Card title="Recent Workflows" subtitle="Recent guided workflows">
+      {/* Recent projects table */}
+      <Card title="Recent Projects" subtitle="Resume an existing project or start a new workflow">
         {runsQuery.isLoading ? (
-          <LoadingSpinner message="Loading recent workflows…" />
+          <LoadingSpinner message="Loading recent projects…" />
         ) : (
           <DataTable<RunSummary>
             columns={runsColumns}
             data={recentRuns}
             onRowClick={(row) =>
-              navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`)
+              navigate('/workstation')
             }
-            emptyMessage="No workflows found"
+            emptyMessage="No projects found — start a new project above"
           />
         )}
       </Card>
@@ -156,14 +202,17 @@ export function DashboardPage() {
       <div className="mt-6">
         <Card title="Quick Actions">
           <div className="flex gap-3">
-            <button className="btn btn-primary" onClick={() => navigate('/runs')}>
-              🧭 View Workflow History
+            <button className="btn btn-primary" onClick={() => navigate('/workstation')}>
+              🖊️ Open Writing Studio
+            </button>
+            <button className="btn btn-secondary" onClick={() => navigate('/planning')}>
+              📋 Planning Board
+            </button>
+            <button className="btn btn-secondary" onClick={() => navigate('/runs')}>
+              🧭 Workflow History
             </button>
             <button className="btn btn-secondary" onClick={() => navigate('/artifacts')}>
               📁 Browse Documents
-            </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/settings')}>
-              ⚙️ Settings
             </button>
           </div>
         </Card>

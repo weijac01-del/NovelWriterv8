@@ -29,14 +29,23 @@ export function PlanningHubPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Planning Board</h1>
-          <p className="page-subtitle">Organize your novel's structure</p>
+          <p className="page-subtitle">Organize your novel's structure — binder, outliner, and corkboard views</p>
+        </div>
+        <div className="page-actions">
+          <Link className="btn btn-secondary" to="/workstation">Open Writing Studio</Link>
         </div>
       </div>
 
       {boards.length === 0 ? (
         <div className="card">
           <div className="card-body">
-            <p className="text-sm text-muted">No planning boards yet. Complete a guided workflow through the planning stage first.</p>
+            <p className="text-sm text-muted">
+              No planning boards yet. Start a guided workflow or create a new project to generate your first planning board.
+            </p>
+            <div className="flex gap-2" style={{ marginTop: 12 }}>
+              <Link className="btn btn-primary" to="/new-run">Start a New Project</Link>
+              <Link className="btn btn-secondary" to="/workstation">Open Writing Studio</Link>
+            </div>
           </div>
         </div>
       ) : (
@@ -45,9 +54,9 @@ export function PlanningHubPage() {
             {boards.map((board) => (
               <div className="binder-row" key={board.artifact_id}>
                 <div>
-                  <strong>{board.artifact_id}</strong>
+                  <strong>{board.branch_label || 'Planning Board'}</strong>
                   <div className="text-sm text-muted">
-                    Blueprint: {board.spec_id} · Variant: {board.variant_key} ({board.branch_label}) · Chapters: {board.chapter_count}
+                    {board.chapter_count} {board.chapter_count === 1 ? 'chapter' : 'chapters'}
                   </div>
                 </div>
                 <div className="mt-2">

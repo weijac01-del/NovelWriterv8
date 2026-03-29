@@ -7,6 +7,12 @@ export interface Toast {
   type: 'success' | 'error' | 'info' | 'warning';
 }
 
+/**
+ * Canonical primary surfaces the user may navigate between.
+ * Matches architecture canon: Workflow, Writing Studio, Planning Board.
+ */
+export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-board' | 'dashboard';
+
 interface AppState {
   inspectorOpen: boolean;
   inspectorTitle: string;
@@ -25,6 +31,10 @@ interface AppState {
 
   sidebarCollapsed: boolean;
   toggleSidebar: () => void;
+
+  /** Last primary surface the user interacted with. Persisted across sessions. */
+  lastSurface: PrimarySurface;
+  setLastSurface: (surface: PrimarySurface) => void;
 }
 
 let toastCounter = 0;
@@ -56,12 +66,16 @@ export const useAppStore = create<AppState>()(
 
       sidebarCollapsed: false,
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+
+      lastSurface: 'dashboard',
+      setLastSurface: (surface) => set({ lastSurface: surface }),
     }),
     {
       name: 'nw-app-ui-state',
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
         searchQuery: state.searchQuery,
+        lastSurface: state.lastSurface,
       }),
     },
   ),

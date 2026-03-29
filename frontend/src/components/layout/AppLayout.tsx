@@ -1,21 +1,37 @@
 import { useEffect, useCallback } from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
+import type { PrimarySurface } from '../../store/appStore';
 
 const NAV_SECTIONS = [
   { items: [{ to: '/new-run', icon: '✨', label: 'New Project' }] },
   { items: [
     { to: '/dashboard', icon: '📊', label: 'Project Overview' },
     { to: '/runs', icon: '🧭', label: 'Workflow History' },
-    { to: '/artifacts', icon: '📁', label: 'Document Library' },
+    { to: '/artifacts', icon: '📁', label: 'Documents' },
   ]},
-  { items: [{ to: '/workstation', icon: '🖊️', label: 'Writing Studio' }] },
+  { items: [
+    { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
+    { to: '/planning', icon: '📋', label: 'Planning Board' },
+  ]},
   { items: [{ to: '/analytics', icon: '📈', label: 'Progress & Quality' }] },
   { items: [{ to: '/settings', icon: '⚙️', label: 'Settings' }] },
 ];
 
+/**
+ * Maps route paths to canonical primary surfaces for reentry tracking.
+ */
+function surfaceFromPath(pathname: string): PrimarySurface | null {
+  if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
+  if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
+  if (pathname.startsWith('/planning')) return 'planning-board';
+  if (pathname === '/dashboard') return 'dashboard';
+  return null;
+}
+
 export function AppLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const sidebarCollapsed = useAppStore((s) => s.sidebarCollapsed);
   const toggleSidebar = useAppStore((s) => s.toggleSidebar);
   const inspectorOpen = useAppStore((s) => s.inspectorOpen);
@@ -26,6 +42,13 @@ export function AppLayout() {
   const removeToast = useAppStore((s) => s.removeToast);
   const searchQuery = useAppStore((s) => s.searchQuery);
   const setSearchQuery = useAppStore((s) => s.setSearchQuery);
+  const setLastSurface = useAppStore((s) => s.setLastSurface);
+
+  // Track last-used surface for reentry
+  useEffect(() => {
+    const surface = surfaceFromPath(location.pathname);
+    if (surface) setLastSurface(surface);
+  }, [location.pathname, setLastSurface]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {

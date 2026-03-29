@@ -230,7 +230,7 @@ export function ArtifactBrowserPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Document Library</h1>
+          <h1 className="page-title">Documents</h1>
           <p className="page-subtitle">
             Browse all project documents by type and status
           </p>

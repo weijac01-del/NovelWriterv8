@@ -119,7 +119,8 @@ export function PlanningWorkspacePage() {
           <p className="text-sm text-muted">Binder, outliner, and corkboard over the same canonical chapter structure.</p>
         </div>
         <div className="page-actions">
-          <Link className="btn btn-secondary" to="/new-run">Back to Workflow</Link>
+          <Link className="btn btn-secondary" to="/planning">All Planning Boards</Link>
+          <Link className="btn btn-secondary" to="/workstation">Writing Studio</Link>
         </div>
       </div>
 

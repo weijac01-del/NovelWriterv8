@@ -455,6 +455,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       <div className="gp-results-next">
         <h3 className="gp-results-next-title">What's Next?</h3>
         <div className="gp-results-next-options">
+          <Link to="/workstation" className="gp-results-next-option">
+            <span>🖊️</span> <span>Continue in Writing Studio</span>
+          </Link>
           {draftArtifacts.length > 0 && (
             <Link to={`/editor/${encodeURIComponent(draftArtifacts[0])}`} className="gp-results-next-option">
               <span>✏️</span> <span>Edit the manuscript</span>
@@ -465,8 +468,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               <span>📊</span> <span>Review editorial assessment</span>
             </Link>
           )}
-          <Link to={`/runs/${encodeURIComponent(runId)}`} className="gp-results-next-option">
-            <span>📦</span> <span>Export your novel</span>
+          <Link to="/planning" className="gp-results-next-option">
+            <span>📋</span> <span>Open Planning Board</span>
           </Link>
           <Link to="/new-run" className="gp-results-next-option">
             <span>🚀</span> <span>Begin a new project</span>
@@ -476,13 +479,16 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
       {/* Actions */}
       <div className="gp-results-actions">
+        <Link to="/workstation" className="btn btn-primary">
+          🖊️ Open Writing Studio
+        </Link>
         <Link to={`/runs/${encodeURIComponent(runId)}`} className="btn btn-secondary">
           View Workflow Details
         </Link>
         <Link to="/artifacts" className="btn btn-secondary">
           Browse All Documents
         </Link>
-        <Link to="/new-run" className="btn btn-primary">
+        <Link to="/new-run" className="btn btn-secondary">
           🚀 Start Another Project
         </Link>
       </div>

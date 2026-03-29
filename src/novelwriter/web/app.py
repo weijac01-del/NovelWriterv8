@@ -908,7 +908,7 @@ def _archive_siege_active_spec_revision_id(spec_payload: dict[str, Any] | None =
 
 
 def _archive_siege_mode_metadata(
-    workflow_mode: str = "quick_draft",
+    workflow_mode: str = "hybrid",
     *,
     default_mode: bool = False,
 ) -> dict[str, Any]:
@@ -917,9 +917,9 @@ def _archive_siege_mode_metadata(
         "default_mode": default_mode,
         "stronger_lock_posture": workflow_mode == "quick_draft",
         "mode_note": (
-            "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added."
+            "Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile."
             if workflow_mode == "quick_draft"
-            else "Hybrid remains the accepted default direction for future projects once full mode support lands."
+            else "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware."
         ),
     }
 
@@ -3793,7 +3793,7 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         spec_summary = {
             "spec_id": raw_spec.get("metadata", {}).get("id"),
             "lock_status": raw_spec.get("lock_status", "unlocked"),
-            "workflow_mode": mode_metadata.get("workflow_mode", "quick_draft"),
+            "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
             "governing_state": governance.get(
                 "governing_state",
                 "locked" if raw_spec.get("lock_status") == "locked" else "unlocked",
