@@ -102,15 +102,8 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Stats grid */}
+      {/* Stats grid — writer-relevant metrics first */}
       <div className="grid-stats">
-        <div className="card stat-card">
-          <div className="stat-card-label">Continuity Alerts</div>
-          <div className="stat-card-value">
-            {dashboardQuery.isLoading ? '…' : (data?.continuity_warnings ?? 0)}
-          </div>
-          <div className="stat-card-meta">Active issues to resolve</div>
-        </div>
         <div className="card stat-card">
           <div className="stat-card-label">Revision Queue</div>
           <div className="stat-card-value">
@@ -133,6 +126,13 @@ export function DashboardPage() {
           <div className="stat-card-meta">
             Latest: {data?.benchmark_summary?.latest ?? '—'}
           </div>
+        </div>
+        <div className="card stat-card">
+          <div className="stat-card-label">Continuity Alerts</div>
+          <div className="stat-card-value">
+            {dashboardQuery.isLoading ? '…' : (data?.continuity_warnings ?? 0)}
+          </div>
+          <div className="stat-card-meta">Active issues to resolve</div>
         </div>
       </div>
 

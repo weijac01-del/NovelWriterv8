@@ -93,9 +93,12 @@ export function ComparePage() {
         </Card>
       </div>
 
-      <Card title="Raw Diff">
-        <DiffPanel diff={diff} />
-      </Card>
+      <details className="system-detail-zone">
+        <summary style={{ cursor: 'pointer', fontWeight: 600, marginBottom: 8 }}>Advanced: Raw Diff</summary>
+        <Card title="Raw Diff">
+          <DiffPanel diff={diff} />
+        </Card>
+      </details>
     </div>
   );
 }

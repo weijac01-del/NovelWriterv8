@@ -2,11 +2,12 @@ interface ConfirmDialogProps {
   open: boolean;
   title: string;
   message: string;
+  detail?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-export function ConfirmDialog({ open, title, message, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, message, detail, onConfirm, onCancel }: ConfirmDialogProps) {
   if (!open) return null;
 
   return (
@@ -14,6 +15,7 @@ export function ConfirmDialog({ open, title, message, onConfirm, onCancel }: Con
       <div className="dialog" onClick={(e) => e.stopPropagation()}>
         <h2 className="dialog-title">{title}</h2>
         <p className="dialog-message">{message}</p>
+        {detail && <p className="dialog-detail">{detail}</p>}
         <div className="dialog-actions">
           <button className="btn btn-secondary" onClick={onCancel}>
             Cancel

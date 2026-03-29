@@ -949,7 +949,7 @@ export function WorkstationPage() {
           <Badge label={formatApprovalStatus(selectedPacket.approval_status)} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'warning'} />
           <Badge label={`${selectedPacket.regeneration_budget - selectedPacket.regeneration_used} redrafts remaining`} variant="info" />
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 flex-wrap writer-action-zone">
           <button className="btn btn-primary" onClick={() => chapterSaveMutation.mutate()} disabled={chapterSaveMutation.isPending}>Save Changes</button>
           {(selectedPacket.queue_state === 'planned' || selectedPacket.queue_state === 'ready_to_draft') && (
             <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Generate Draft</button>
@@ -1396,6 +1396,13 @@ export function WorkstationPage() {
   if (!graphQuery.data?.nodes?.length) return <EmptyState message="No project graph nodes available yet." />;
 
   return (
+    <div>
+      <div className="page-header" style={{ marginBottom: 12 }}>
+        <div>
+          <h1 className="page-title">Editorial Workstation</h1>
+          <p className="page-subtitle">Manage chapters, quality, and production</p>
+        </div>
+      </div>
     <div style={{ display: 'grid', gridTemplateColumns: '280px minmax(0, 1fr) 320px', gap: 12, minHeight: 'calc(100vh - 140px)' }}>
       <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 12, minHeight: 0 }}>
         {renderStageRail()}
@@ -1480,6 +1487,7 @@ export function WorkstationPage() {
         </div>
         {renderInspector()}
       </div>
+    </div>
     </div>
   );
 }

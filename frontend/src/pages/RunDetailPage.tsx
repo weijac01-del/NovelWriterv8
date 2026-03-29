@@ -82,6 +82,7 @@ export function RunDetailPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">{checkpointId}</h1>
+          <p className="page-subtitle">Workflow Detail — Follow the progress of a single writing session</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={runStatus} variant={statusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
