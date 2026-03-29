@@ -1,0 +1,95 @@
+{
+  "promotion_lane": "selective_done_asset_triage_and_promotion",
+  "promoted_at": "2026-03-28",
+  "repo": "weijac03/NovelWriterv2",
+  "branch_basis": "main",
+  "selection_policy": {
+    "mode": "selective",
+    "broad_salvage_performed": false,
+    "why_not_broad_salvage": "Repo recovery guidance prohibits broad salvage and limits recovery to materially richer, directly reusable, operationally justified assets.",
+    "promotion_thresholds": [
+      "already runtime-used or runtime-selected on live main",
+      "structurally well-formed",
+      "materially reusable in current workstation/runtime posture",
+      "provenance-preserving and abstraction-safe where rights are unknown",
+      "worth canonicalizing into a live asset layer without importing junk"
+    ]
+  },
+  "runtime_observation": {
+    "owned_live_assets": [
+      "libraries/genre_bundles/*.md",
+      "libraries/style_presets/*.md"
+    ],
+    "legacy_runtime_source_for_selected_editorial_packs": "done/production_extraction_layer_v2/assets/framework_populated/...",
+    "observation_summary": "Live main already surfaces selected editorial packs as runtime controls, but their current source path is legacy done/. This promotion creates canonical library-owned copies without broad archive recovery."
+  },
+  "promoted_assets": [
+    {
+      "id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "family": "voice_pack",
+      "runtime_role": "runtime_controls.selected_packs.voice_pack_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/voice_pack/VP-DIALOGUE-BEHAVIOR-AGG-V1.json",
+      "target_path": "libraries/editorial_packs/voice_pack/VP-DIALOGUE-BEHAVIOR-AGG-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable structured dialogue-behavior aggregate; abstraction-safe fields only."
+    },
+    {
+      "id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "family": "diction_pack",
+      "runtime_role": "runtime_controls.selected_packs.diction_pack_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/diction_pack/DP-GLOBAL-DICTION-SIGNALS-V1.json",
+      "target_path": "libraries/editorial_packs/diction_pack/DP-GLOBAL-DICTION-SIGNALS-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable register/density guidance; abstraction-safe control data."
+    },
+    {
+      "id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "family": "scene_lexicon_pack",
+      "runtime_role": "runtime_controls.selected_packs.scene_lexicon_pack_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/scene_lexicon_pack/SLX-GLOBAL-SCENE-SIGNALS-V1.json",
+      "target_path": "libraries/editorial_packs/scene_lexicon_pack/SLX-GLOBAL-SCENE-SIGNALS-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable scene-function and sensory steering pack; abstraction-safe control data."
+    },
+    {
+      "id": "PPP-SCENE-MOVE-AGG-V1",
+      "family": "phrase_pattern_pack",
+      "runtime_role": "runtime_controls.selected_packs.phrase_pattern_pack_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/phrase_pattern_pack/PPP-SCENE-MOVE-AGG-V1.json",
+      "target_path": "libraries/editorial_packs/phrase_pattern_pack/PPP-SCENE-MOVE-AGG-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable abstract move patterns with explicit originality constraints."
+    },
+    {
+      "id": "ERP-SEMANTIC-GATING-V1",
+      "family": "editorial_rule_pack",
+      "runtime_role": "runtime_controls.selected_packs.editorial_rule_pack_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json",
+      "target_path": "libraries/editorial_packs/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable governance/safety rule pack for downstream ingestion posture."
+    },
+    {
+      "id": "NG-INTERACTION-MOTIFS-V1",
+      "family": "narrative_graph",
+      "runtime_role": "runtime_controls.selected_packs.narrative_graph_id",
+      "source_path": "done/production_extraction_layer_v2/assets/framework_populated/narrative_graph/NG-INTERACTION-MOTIFS-V1.json",
+      "target_path": "libraries/editorial_packs/narrative_graph/NG-INTERACTION-MOTIFS-V1.json",
+      "rights_posture": "unknown",
+      "gating_status": "structured-abstraction-only",
+      "reason": "Active runtime selection on live main; reusable anonymized interaction motif graph; abstraction-safe structural data only."
+    }
+  ],
+  "intentionally_not_promoted": {
+    "broad_done_tree": "left untouched",
+    "source_material": "excluded",
+    "caches_debug_archival_residue": "excluded",
+    "why": "Not currently required for runtime quality/control or not appropriate for canonical library promotion in this bounded lane."
+  },
+  "follow_on_note": "The live runtime currently resolves these pack families from legacy done/ paths. This branch establishes canonical library copies and explicit provenance reasoning without broad recovery."
+}
