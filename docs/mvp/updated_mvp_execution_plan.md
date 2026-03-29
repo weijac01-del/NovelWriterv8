@@ -19,7 +19,7 @@
 | CLI commands | 17 |
 | CI | 2-job GitHub Actions (Python 3.11/3.12 + Node 22) |
 
-**What works end-to-end:** A user can launch a Golden Path run from the web UI, greenlight a concept, and the backend executes all 13 stages through export. All artifacts are inspectable in the artifact browser and editor.
+**What works end-to-end:** A user can launch a Golden Path workflow from the web UI, greenlight a concept, and the backend executes all 13 stages through export. All documents are inspectable in the document browser and editor.
 
 **What's broken or missing:** Live progress updates, export download, planning visibility, AI-powered drafting, style controls, and some doc drift.
 
@@ -65,7 +65,7 @@ These two gaps block a convincing end-to-end demo.
 
 | Task | Location | Estimate |
 |------|----------|----------|
-| Add planning artifact view component | `frontend/src/components/golden-path/PlanningView.tsx` | 3h |
+| Add planning document view component | `frontend/src/components/golden-path/PlanningView.tsx` | 3h |
 | Render in `ProgressStep` after planning stage completes | `ProgressStep.tsx` | 1h |
 | Show chapter table: #, title, summary, word target | New component | — |
 | Also show in `ResultsStep` under "Planning" group | `ResultsStep.tsx` | 1h |
@@ -126,7 +126,7 @@ These two gaps block a convincing end-to-end demo.
 | Task | Estimate |
 |------|----------|
 | Show `StageResult.error` in progress view | 1h |
-| Add "Start New Run" quick action on failure | 30m |
+| Add "Start New Project" quick action on failure | 30m |
 
 ---
 
@@ -155,11 +155,11 @@ These are explicitly out of scope for MVP:
 |------|-------------|
 | Real-time collaboration | Single-user is fine for MVP |
 | Custom evaluator rules UI | Server-side evaluators are sufficient |
-| Run cancellation | Runs are fast enough in mock mode |
+| Run cancellation | Projects are fast enough in mock mode |
 | Undo/redo in editor | JSON editor with discard is sufficient |
 | Theme/dark mode | Cosmetic, not functional |
-| Artifact content search | ID/type/project search is sufficient |
-| Multi-novel project management | Single-run flow is MVP scope |
+| Document content search | ID/type/project search is sufficient |
+| Multi-novel project management | Single-project flow is MVP scope |
 
 ---
 
