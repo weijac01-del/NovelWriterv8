@@ -16,6 +16,7 @@ describe('displayLabels utilities', () => {
       expect(formatStageLabel('qa_evaluation')).toBe('Editorial Assessment');
       expect(formatStageLabel('continuity_update')).toBe('Continuity Check');
       expect(formatStageLabel('planning')).toBe('Planning Board');
+      expect(formatStageLabel('revision')).toBe('Revision Plan');
     });
 
     it('title-cases unknown stage keys as a fallback', () => {
@@ -36,6 +37,7 @@ describe('displayLabels utilities', () => {
       expect(formatArtifactType('chapter_draft')).toBe('Chapter Draft');
       expect(formatArtifactType('qa_evaluation')).toBe('Editorial Assessment');
       expect(formatArtifactType('continuity_ledger')).toBe('Continuity Record');
+      expect(formatArtifactType('revision')).toBe('Revision Plan');
     });
 
     it('title-cases unknown artifact types as a fallback', () => {

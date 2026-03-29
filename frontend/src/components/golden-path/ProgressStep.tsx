@@ -21,12 +21,12 @@ const PIPELINE_STAGES = [
   { key: 'concept_greenlight', label: 'Concept Selection', description: 'Your chosen concept carries forward' },
   { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building a detailed blueprint for your novel' },
   { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking the blueprint for completeness and consistency' },
-  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking the blueprint — no changes after this point' },
+  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking the blueprint as the governing baseline for downstream work' },
   { key: 'planning', label: 'Planning Board', description: 'Planning the structure and arc of each chapter' },
   { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
   { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
   { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Running editorial quality checks on the draft' },
-  { key: 'revision', label: 'Revision Pass', description: 'Applying structured revisions for any editorial issues flagged' },
+  { key: 'revision', label: 'Revision Plan', description: 'Preparing the revision plan for any editorial issues flagged' },
   { key: 'export', label: 'Export Package', description: 'Assembling your export package for download' },
 ] as const;
 

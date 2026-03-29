@@ -112,7 +112,7 @@ export function AnalyticsPage() {
         <div className="stat-card">
           <div className="stat-card-label">Revision Rate</div>
           <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
-          <div className="stat-card-meta">Workflows requiring a revision pass</div>
+          <div className="stat-card-meta">Workflows requiring a revision plan</div>
         </div>
         {data.most_common_failure_stage ? (
           <div className="stat-card">

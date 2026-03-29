@@ -28,8 +28,8 @@ export function SpecReviewStep({
         <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
         <p className="gp-spec-review-subtitle">
           The system has generated a complete Novel Blueprint from your chosen concept.
-          Review it below, then lock it to proceed with planning and drafting.
-          <strong> No drafting begins until this blueprint is locked.</strong>
+          Review it below, then lock it to set the governing baseline for planning and drafting.
+          <strong> Drafting begins once this blueprint is locked for downstream work.</strong>
         </p>
         <p className="gp-spec-review-run-id">
           Workflow ID: <code>{runId}</code>
@@ -40,7 +40,7 @@ export function SpecReviewStep({
       <div className="gp-spec-review-panel gp-spec-review-panel--status">
         <div className="gp-spec-review-status">
           <span className={`gp-status-badge ${isValid ? 'gp-status-badge--success' : 'gp-status-badge--error'}`}>
-            {isValid ? '✅ Blueprint Ready' : '❌ Blueprint Needs Revision'}
+            {isValid ? '✅ Blueprint Ready' : '❌ Blueprint Needs Changes'}
           </span>
           <span className="gp-status-badge gp-status-badge--info">
             🔓 {specSummary.lock_status === 'locked' ? 'Locked' : 'Awaiting your approval'}
@@ -63,12 +63,12 @@ export function SpecReviewStep({
         <div className="gp-spec-review-explainer">
           <h3>What happens when you lock the blueprint?</h3>
           <ol>
-            <li><strong>Blueprint Lock</strong> — The blueprint becomes the governing document for all downstream stages</li>
+            <li><strong>Blueprint Lock</strong> — The blueprint becomes the governing baseline for downstream work</li>
             <li><strong>Planning Board</strong> — Chapter outlines and beat sheets are derived from the locked blueprint</li>
             <li><strong>Manuscript Draft</strong> — Full chapter drafts are generated</li>
             <li><strong>Continuity Check</strong> — Facts, timeline, and threads are verified</li>
-            <li><strong>Editorial Assessment</strong> — Quality checks run against the draft</li>
-            <li><strong>Revision Pass</strong> — Automated revision suggestions for any editorial issues flagged</li>
+            <li><strong>Editorial Assessment</strong> — Editorial review checks run against the draft</li>
+            <li><strong>Revision Plan</strong> — A revision plan is prepared for any editorial issues flagged</li>
             <li><strong>Export Package</strong> — Your finished project files are assembled for download</li>
           </ol>
         </div>
@@ -187,7 +187,7 @@ export function SpecReviewStep({
             />
             <span>
               I have reviewed this blueprint and approve it for locking.
-              Once locked, it becomes the governing document for planning, drafting, continuity, and revision.
+              Once locked, it becomes the governing blueprint for planning, drafting, continuity, and Editorial Review.
             </span>
           </label>
         </div>

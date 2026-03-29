@@ -97,13 +97,13 @@ export function PlanningWorkspacePage() {
     reorderMutation.mutate({ order: nextOrder, selectedId: selectedId });
   };
 
-  if (isLoading) return <div>Loading planning workspace…</div>;
+  if (isLoading) return <div>Loading Planning Board…</div>;
 
   if (isError || !data) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Unable to load planning artifacts for this run.</p>
+        <p className="error-state-message">Unable to load the Planning Board for this workflow.</p>
         <button className="btn btn-secondary" onClick={() => refetch()}>
           Retry
         </button>
@@ -119,7 +119,7 @@ export function PlanningWorkspacePage() {
           <p className="text-sm text-muted">Binder, outliner, and corkboard over the same canonical chapter structure.</p>
         </div>
         <div className="page-actions">
-          <Link className="btn btn-secondary" to="/new-run">Back to Golden Path</Link>
+          <Link className="btn btn-secondary" to="/new-run">Back to Workflow</Link>
         </div>
       </div>
 

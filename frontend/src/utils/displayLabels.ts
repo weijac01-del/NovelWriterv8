@@ -19,7 +19,7 @@ export const STAGE_LABELS: Record<string, string> = {
   drafting: 'Manuscript Draft',
   continuity_update: 'Continuity Check',
   qa_evaluation: 'Editorial Assessment',
-  revision: 'Revision Pass',
+  revision: 'Revision Plan',
   export: 'Export Package',
 };
 
@@ -42,7 +42,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   chapter_plan: 'Chapter Outline',
   continuity_ledger: 'Continuity Record',
   qa_evaluation: 'Editorial Assessment',
-  revision: 'Revision Pass',
+  revision: 'Revision Plan',
   export: 'Export Package',
   planning: 'Planning Board',
   editorial_style: 'Style Guide',

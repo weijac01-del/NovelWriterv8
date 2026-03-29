@@ -1588,7 +1588,7 @@ describe('Archive Siege workstation page', () => {
       taskIds: ['TASK-DEV-002'],
     });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Run Editorial Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Run Editorial Assessment' }));
     expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002');
 
     await userEvent.click(screen.getByRole('button', { name: 'Redraft Chapter' }));

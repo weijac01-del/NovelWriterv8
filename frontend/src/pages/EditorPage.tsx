@@ -514,7 +514,7 @@ export function EditorPage() {
                 Review the governing blueprint, run the readiness check, and lock it before drafting.
               </p>
             </div>
-            <Badge label={isLocked ? 'Ready to Draft' : 'Awaiting Approval'} variant={isLocked ? 'success' : 'warning'} />
+            <Badge label={isLocked ? 'Blueprint Locked' : 'Awaiting Approval'} variant={isLocked ? 'success' : 'warning'} />
           </div>
           <div className="card-body">
             <ol className="editor-spec-review-checklist">

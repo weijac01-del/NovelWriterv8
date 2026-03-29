@@ -955,7 +955,7 @@ export function WorkstationPage() {
             <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Generate Draft</button>
           )}
           <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft Chapter</button>
-          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Check</button>
+          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Assessment</button>
           <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve</button>
           <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject</button>
         </div>
@@ -1161,12 +1161,12 @@ export function WorkstationPage() {
                 Status
                 <select className="select" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
                   <option value="">All</option>
-                  <option value="planned">Planned</option>
-                  <option value="ready_to_draft">Ready to Draft</option>
-                  <option value="drafting">Drafting</option>
-                  <option value="continuity_review">Continuity Review</option>
-                  <option value="qa_blocked">Editorial Check Blocked</option>
-                  <option value="revision_required">Revision Required</option>
+                  <option value="planned">Outlined</option>
+                  <option value="ready_to_draft">Ready to Write</option>
+                  <option value="drafting">Writing in Progress</option>
+                  <option value="continuity_review">Checking Continuity</option>
+                  <option value="qa_blocked">Under Editorial Review</option>
+                  <option value="revision_required">Needs Revision</option>
                   <option value="approved">Approved</option>
                 </select>
               </label>

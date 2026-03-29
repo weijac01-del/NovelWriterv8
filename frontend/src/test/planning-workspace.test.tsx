@@ -40,7 +40,7 @@ describe('Planning workspace', () => {
     const user = userEvent.setup();
     renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
 
-    expect(await screen.findByText('Planning Workspace')).toBeInTheDocument();
+    expect(await screen.findByText('Planning Board')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'binder' }));
     expect(screen.getByText(/Ch 1/)).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe('Planning workspace', () => {
   it('calls reorder endpoint when selecting from binder', async () => {
     const user = userEvent.setup();
     renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
-    await screen.findByText('Planning Workspace');
+    await screen.findByText('Planning Board');
     await user.click(screen.getByRole('button', { name: 'binder' }));
     await user.click(screen.getByRole('button', { name: /Ch 2/ }));
 

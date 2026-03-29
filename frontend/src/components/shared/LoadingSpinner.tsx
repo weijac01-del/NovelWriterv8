@@ -10,7 +10,7 @@ const STAGE_MESSAGES: Record<string, string> = {
   drafting: 'Writing manuscript drafts…',
   continuity_update: 'Running continuity checks…',
   qa_evaluation: 'Running editorial assessment…',
-  revision: 'Applying revision pass…',
+  revision: 'Preparing revision plan…',
   export: 'Assembling export package…',
 };
 

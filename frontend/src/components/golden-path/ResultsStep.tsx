@@ -126,7 +126,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         )}
         {revisionApplied && (
           <span className="gp-status-badge gp-status-badge--info">
-            🔄 Revision Pass Applied
+            🔄 Revision Plan Ready
           </span>
         )}
       </div>
@@ -331,16 +331,16 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       </div>
 
-      {/* Revision Pass section */}
+      {/* Revision Plan section */}
       {revisionArtifacts.length > 0 && (
         <div className="gp-results-revision">
           <div className="gp-result-card gp-result-card--wide">
             <div className="gp-result-card-header">
               <span className="gp-result-card-icon">🔄</span>
-              <h3 className="gp-result-card-title">Revision Pass</h3>
+              <h3 className="gp-result-card-title">Revision Plan</h3>
             </div>
             <p className="gp-result-card-description">
-              A structured revision pass was applied to address editorial findings.
+              A revision plan was prepared to address editorial findings.
             </p>
             <ul className="gp-result-artifact-list">
               {revisionArtifacts.map((id) => (
