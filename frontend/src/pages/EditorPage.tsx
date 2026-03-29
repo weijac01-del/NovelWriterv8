@@ -134,7 +134,7 @@ export function EditorPage() {
   const resetDirty = useEditorStore((s) => s.resetDirty);
   const discardChanges = useEditorStore((s) => s.discardChanges);
 
-  const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | 'lock' | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [showAdvancedMode, setShowAdvancedMode] = useState(false);
   const initializedModeArtifactRef = useRef<string | null>(null);
@@ -603,7 +603,7 @@ export function EditorPage() {
           {isSpecReviewFlow && !isLocked && (
             <button
               className="btn btn-primary btn-sm"
-              onClick={() => setConfirmDialog('lock')}
+              onClick={() => validateAndLockMutation.mutate()}
               disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
               aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
               aria-label={
@@ -688,14 +688,6 @@ export function EditorPage() {
         title="Unlock Document"
         message="Unlocking allows direct edits to the document. If this is a blueprint, unlocking may affect chapters that depend on it."
         onConfirm={() => unlockMutation.mutate()}
-        onCancel={() => setConfirmDialog(null)}
-      />
-      <ConfirmDialog
-        open={confirmDialog === 'lock'}
-        title="Lock Blueprint"
-        message="This locks the blueprint and allows drafting to begin. This cannot be undone."
-        detail="Once locked, the blueprint becomes the canonical reference for all downstream drafting."
-        onConfirm={() => { validateAndLockMutation.mutate(); setConfirmDialog(null); }}
         onCancel={() => setConfirmDialog(null)}
       />
     </div>

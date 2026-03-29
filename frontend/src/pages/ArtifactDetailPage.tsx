@@ -425,7 +425,10 @@ export function ArtifactDetailPage() {
       <ConfirmDialog
         open={confirmLock !== null}
         title={confirmLock === 'lock' ? 'Lock Document' : 'Unlock Document'}
-        message={confirmLock === 'lock' ? 'Locking this document will prevent direct edits. You can still save new versions.' : 'Unlocking this document will allow direct edits. Are you sure?'}
+        message={confirmLock === 'lock'
+          ? 'This locks the document and allows drafting to begin. You can still save new versions, but direct edits will be prevented.'
+          : 'Unlocking this document will allow direct edits. If this is a blueprint, unlocking may affect chapters that depend on it.'}
+        detail={confirmLock === 'lock' ? 'Once locked, the document becomes the canonical reference for all downstream work.' : undefined}
         onConfirm={() => {
           if (confirmLock === 'lock') lockMutation.mutate();
           else unlockMutation.mutate();
