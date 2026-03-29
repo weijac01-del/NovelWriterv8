@@ -7,6 +7,6 @@ describe('app routes', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    expect(await screen.findByText('Start a New Novel Run')).toBeInTheDocument();
+    expect(await screen.findByText('Start a New Novel Project')).toBeInTheDocument();
   });
 });

@@ -66,7 +66,7 @@ export function DashboardPage() {
     },
     {
       key: '_actions',
-      label: 'Actions',
+      label: 'Open',
       render: (row: RunSummary) => (
         <button
           className="btn btn-ghost btn-sm"

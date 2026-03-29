@@ -450,6 +450,13 @@ export function WorkstationPage() {
     onError: (error) => addToast(`Rename failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
+  const specChangeRequestMutation = useMutation({
+    mutationFn: ({ rationale, requestedChanges }: { rationale: string; requestedChanges: Array<{ field_path: string; current_value: string | null; requested_value: string; rationale: string }> }) =>
+      createSpecChangeRequest(artifactId, { rationale, requestedChanges }),
+    onSuccess: (result) => addToast(`Blueprint change request ${result.request_id} created`, 'success'),
+    onError: (error) => addToast(`Blueprint change request failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+  });
+
   const reorderMutation = useMutation({
     mutationFn: (payload: { parentId: string; orderedIds: string[]; sortedMode?: boolean; filteredMode?: boolean }) =>
       reorderBinderNodes(payload.parentId, payload.orderedIds, payload),
@@ -505,7 +512,7 @@ export function WorkstationPage() {
       });
     },
     onSuccess: (result) => {
-      addToast(createRevision ? `Saved as revision ${result.artifact_id}` : 'Artifact saved', 'success');
+      addToast(createRevision ? `Saved as revision ${result.artifact_id}` : 'Document saved', 'success');
       queryClient.invalidateQueries({ queryKey: ['artifact-workstation', artifactId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph'] });
       queryClient.invalidateQueries({ queryKey: ['planning-grid'] });
@@ -520,14 +527,14 @@ export function WorkstationPage() {
     onSuccess: (result) => {
       setValidationErrors(result.errors ?? []);
       if (!result.ok) {
-        addToast(`Spec validation blocked lock with ${result.errors?.length ?? 0} issue(s)`, 'warning');
+        addToast(`Blueprint validation blocked lock with ${result.errors?.length ?? 0} issue(s)`, 'warning');
         return;
       }
       queryClient.invalidateQueries({ queryKey: ['artifact-workstation', artifactId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph'] });
-      addToast('Spec validated and locked', 'success');
+      addToast('Blueprint checked and locked', 'success');
     },
-    onError: (error) => addToast(`Spec lock failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Blueprint lock failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
   const unlockMutation = useMutation({
@@ -535,7 +542,7 @@ export function WorkstationPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['artifact-workstation', artifactId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph'] });
-      addToast('Artifact unlocked', 'success');
+      addToast('Document unlocked', 'success');
     },
     onError: (error) => addToast(`Unlock failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
@@ -546,9 +553,9 @@ export function WorkstationPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph'] });
       queryClient.invalidateQueries({ queryKey: ['workflow-state'] });
-      addToast('Checkpoint review updated', 'success');
+      addToast('Review gate updated', 'success');
     },
-    onError: (error) => addToast(`Checkpoint update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Review gate update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
   const exportMutation = useMutation({
@@ -570,20 +577,12 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['planning-grid'] });
       queryClient.invalidateQueries({ queryKey: ['chapter-packets'] });
       queryClient.invalidateQueries({ queryKey: ['runtime-control-detail'] });
-      addToast('Runtime control updated', 'success');
+      addToast('Story control updated', 'success');
     },
     onError: (error) => addToast(`Control update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
-  const specChangeRequestMutation = useMutation({
-    mutationFn: ({ rationale, requestedChanges }: { rationale: string; requestedChanges: Array<Record<string, unknown>> }) =>
-      createSpecChangeRequest({ rationale, requestedChanges }),
-    onSuccess: (result) => addToast(`Spec change request ${result.request_id} created`, 'success'),
-    onError: (error) => addToast(`Change request failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
-  });
-
   const chapterMutationSuccess = (packet: ChapterPacket, message: string) => {
-    setSelectedPacketKey(packet.packet_id);
     queryClient.invalidateQueries({ queryKey: ['chapter-packets'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-workstation'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-history'] });
@@ -607,7 +606,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return draftChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Chapter drafted under locked constraints'),
+    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Chapter drafted from the locked blueprint'),
     onError: (error) => addToast(`Draft failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -631,8 +630,8 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return rerunChapterPacketQa(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'QA rerun completed'),
-    onError: (error) => addToast(`QA rerun failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Editorial check completed'),
+    onError: (error) => addToast(`Editorial check failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
   const chapterRevisionMutation = useMutation({
@@ -652,7 +651,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return regenerateChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Bounded regeneration created a new chapter lineage node'),
+    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Redraft created a new chapter version'),
     onError: (error) => addToast(`Regeneration failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -758,7 +757,7 @@ export function WorkstationPage() {
       {releaseState && (
         <div style={{ marginTop: 12 }}>
           <Badge
-            label={releaseState.ready ? `Release ready ${releaseState.approved_count}/${releaseState.total_count}` : `Release blocked ${releaseState.approved_count}/${releaseState.total_count}`}
+            label={releaseState.ready ? `Export ready ${releaseState.approved_count}/${releaseState.total_count}` : `Export blocked ${releaseState.approved_count}/${releaseState.total_count}`}
             variant={releaseState.ready ? 'success' : 'warning'}
           />
         </div>
@@ -771,7 +770,7 @@ export function WorkstationPage() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h2 className="page-title" style={{ fontSize: 18 }}>Story Controls</h2>
-          <p className="text-xs text-muted">Pre-draft story settings</p>
+          <p className="text-xs text-muted">Blueprint-level story settings</p>
         </div>
         {runtimeCatalog?.selected_framework_id && <Badge label={runtimeCatalog.selected_framework_id} variant="info" />}
       </div>
@@ -1078,7 +1077,7 @@ export function WorkstationPage() {
   const renderArtifactWorkspace = () => {
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading artifact payload…" />;
-    if (!artifactPayload) return <EmptyState message="No active artifact selected." />;
+    if (!artifactPayload) return <EmptyState message="No open document selected." />;
     if (workspaceTab === 'planning') {
       return (
         <div className="flex flex-col gap-3">
@@ -1310,7 +1309,7 @@ export function WorkstationPage() {
           <p>Queue state: {selectedPacket.queue_state}</p>
           <p>Approval: {selectedPacket.approval_status}</p>
           <p>Chapter source record: {selectedPacket.release_clearance?.provenance_complete ? 'complete' : 'blocked'}</p>
-          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No packet-level blockers remain.'}</p>
+          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No chapter-level blockers remain.'}</p>
           {selectedPacket.release_clearance?.blockers?.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
           {selectedPacket.release_blockers.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
         </div>
@@ -1330,7 +1329,7 @@ export function WorkstationPage() {
           <div className="card" style={{ padding: 12 }}>
             <p><strong>Gate readiness</strong></p>
             <p className="text-xs text-muted">
-              {currentCheckpoint.validation_state.ready ? 'Ready for approval.' : 'Blocked pending pre-draft repair.'}
+              {currentCheckpoint.validation_state.ready ? 'Ready for approval.' : 'Blocked pending blueprint repair.'}
             </p>
             <p className="text-xs text-muted">
               Validated artifacts: {currentCheckpoint.validation_state.validated_count}/{currentCheckpoint.validation_state.required_count}
@@ -1360,7 +1359,7 @@ export function WorkstationPage() {
 
   if (graphQuery.isLoading) return <LoadingSpinner message="Loading Writing Studio…" />;
   if (graphQuery.isError) {
-    return <EmptyState message="Failed to load workstation binder graph." action={{ label: 'Retry', onClick: () => graphQuery.refetch() }} />;
+    return <EmptyState message="Failed to load Writing Studio binder." action={{ label: 'Retry', onClick: () => graphQuery.refetch() }} />;
   }
   if (!graphQuery.data?.nodes?.length) return <EmptyState message="No project graph nodes available yet." />;
 

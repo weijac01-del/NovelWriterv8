@@ -33,6 +33,6 @@ describe('compare page', () => {
     expect(screen.getByText('Raw Diff')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByDisplayValue('rev-1'), 'rev-2');
-    expect(screen.getByRole('link', { name: /back to artifact/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to document/i })).toBeInTheDocument();
   });
 });

@@ -33,7 +33,7 @@ describe('runs page', () => {
     renderWithProviders(
       <Routes>
         <Route path="/runs" element={<RunsPage />} />
-        <Route path="/runs/:checkpointId" element={<div>Run detail route</div>} />
+        <Route path="/new-run" element={<div>Run detail route</div>} />
       </Routes>,
       ['/runs'],
     );
@@ -42,7 +42,7 @@ describe('runs page', () => {
       expect(screen.getByText('run-123')).toBeInTheDocument();
     });
 
-    const continueButton = screen.getByRole('button', { name: 'Continue' });
+    const continueButton = screen.getByRole('button', { name: 'Open Workflow' });
     expect(continueButton).toBeInTheDocument();
 
     await userEvent.click(continueButton);

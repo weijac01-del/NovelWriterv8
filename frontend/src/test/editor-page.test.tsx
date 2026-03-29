@@ -115,7 +115,7 @@ describe('editor page', () => {
 
     expect(screen.getByText('Unsaved changes')).toBeInTheDocument();
 
-    await userEvent.click(screen.getAllByRole('button', { name: /validate/i })[0]);
+    await userEvent.click(screen.getAllByRole('button', { name: /readiness check/i })[0]);
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
   });
 
@@ -174,7 +174,7 @@ describe('editor page', () => {
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Guided change');
 
-    await userEvent.click(screen.getByRole('button', { name: /raw json/i }));
+    await userEvent.click(screen.getByRole('button', { name: /raw data/i }));
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
     expect(rawEditor?.value).toContain('Guided change');
@@ -187,9 +187,9 @@ describe('editor page', () => {
       '/editor/artifact-a?workflow=spec-review',
     );
 
-    await waitFor(() => expect(screen.getByText('MVP Spec Review Gate')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Pre-Draft Review')).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: /validate and lock spec/i }));
+    await userEvent.click(screen.getByRole('button', { name: /check and lock blueprint/i }));
     await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
 });

@@ -190,14 +190,14 @@ export function EditorPage() {
       setValidationErrors(result.errors ?? []);
       setValidating(false);
       if (result.ok) {
-        addToast('Validation passed', 'success');
+        addToast('Readiness check passed', 'success');
       } else {
-        addToast(`Validation failed: ${result.errors?.length ?? 0} errors`, 'warning');
+        addToast(`Readiness check failed: ${result.errors?.length ?? 0} errors`, 'warning');
       }
     },
     onError: () => {
       setValidating(false);
-      addToast('Validation failed', 'error');
+      addToast('Readiness check failed', 'error');
     },
   });
 
@@ -234,11 +234,11 @@ export function EditorPage() {
     mutationFn: () => unlockArtifact(artifactId!),
     onSuccess: () => {
       refetch();
-      addToast('Artifact unlocked', 'success');
+      addToast('Document unlocked', 'success');
       setConfirmDialog(null);
     },
     onError: () => {
-      addToast('Failed to unlock artifact', 'error');
+      addToast('Failed to unlock document', 'error');
       setConfirmDialog(null);
     },
   });
@@ -248,15 +248,15 @@ export function EditorPage() {
     onSuccess: (result) => {
       setValidationErrors(result.errors ?? []);
       if (!result.ok) {
-        addToast(`Spec not locked: ${result.errors?.length ?? 0} validation errors`, 'warning');
+        addToast(`Blueprint not locked: ${result.errors?.length ?? 0} readiness issues`, 'warning');
         return;
       }
       refetch();
-      addToast('Spec validated and locked. Drafting is now unlocked.', 'success');
+      addToast('Blueprint checked and locked. Drafting is now available.', 'success');
     },
     onError: (error) => {
       const message = error instanceof Error ? error.message : 'Unknown error';
-      addToast(`Failed to validate and lock spec: ${message}`, 'error');
+      addToast(`Failed to check and lock blueprint: ${message}`, 'error');
     },
   });
 
@@ -292,13 +292,13 @@ export function EditorPage() {
     }
   }, [isLocked, saveMutation]);
 
-  if (isLoading) return <LoadingSpinner message="Loading editor…" />;
+  if (isLoading) return <LoadingSpinner message="Loading document editor…" />;
 
   if (isError || !artifact) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load artifact for editing.</p>
+        <p className="error-state-message">Failed to load document for editing.</p>
         <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
       </div>
     );
@@ -381,18 +381,18 @@ export function EditorPage() {
 
         {isNovelSpec && (
           <>
-            <EditorSection title="Commercial Positioning">
+            <EditorSection title="Market Positioning">
               {renderStructuredField('Genre', 'commercial_positioning.genre')}
               {renderStructuredField('Subgenre', 'commercial_positioning.subgenre')}
               {renderStructuredField('Target Audience', 'commercial_positioning.audience_segment')}
               {renderStructuredField('Reader Promise', 'commercial_positioning.promise_statement', true)}
-              {renderStructuredField('Trope Bundle', 'commercial_positioning.trope_bundle', true)}
+              {renderStructuredField('Core Tropes', 'commercial_positioning.trope_bundle', true)}
               {renderStructuredField('Comp Titles', 'commercial_positioning.comps_shape', true)}
               {renderStructuredField('Series Plan', 'commercial_positioning.series_strategy', true)}
             </EditorSection>
 
             {/* Story Architecture */}
-            <EditorSection title="Story Architecture">
+            <EditorSection title="Story Structure">
               {renderStructuredField('Story Structure Framework', 'story_architecture.beat_model')}
               {renderStructuredField('Act Summaries', 'story_architecture.act_summaries', true)}
               {renderStructuredField('Midpoint', 'story_architecture.midpoint_turn', true)}
@@ -414,12 +414,12 @@ export function EditorPage() {
             </EditorSection>
 
             {/* Chapter Plan */}
-            <EditorSection title="Chapter Plan">
-              {renderStructuredField('Chapter Plan', 'chapter_plan', true)}
+            <EditorSection title="Chapter Outline">
+              {renderStructuredField('Chapter Outline', 'chapter_plan', true)}
             </EditorSection>
 
             {/* Style Controls */}
-            <EditorSection title="Style Controls">
+            <EditorSection title="Style Guide">
               {renderStructuredField('Style Preset', 'style_controls.palette_id')}
               {renderStructuredField('Tone', 'style_controls.tone')}
               {renderStructuredField('Diction', 'style_controls.diction')}
@@ -439,7 +439,7 @@ export function EditorPage() {
 
         {/* Generic payload fields for non-novel-spec */}
         {!isNovelSpec && (
-          <EditorSection title="Payload">
+          <EditorSection title="Document Data">
             {Object.keys(parsedPayload)
               .filter(
                 (k) =>
@@ -507,18 +507,18 @@ export function EditorPage() {
         <div className="card editor-spec-review-card">
           <div className="card-header">
             <div className="card-header-text">
-              <h2 className="card-title">MVP Spec Review Gate</h2>
+              <h2 className="card-title">Pre-Draft Review</h2>
               <p className="card-subtitle">
-                Review the control surface, validate it, then lock it before drafting.
+                Review the governing blueprint, run the readiness check, and lock it before drafting.
               </p>
             </div>
-            <Badge label={isLocked ? 'Drafting unlocked' : 'Awaiting lock'} variant={isLocked ? 'success' : 'warning'} />
+            <Badge label={isLocked ? 'Ready to Draft' : 'Awaiting Approval'} variant={isLocked ? 'success' : 'warning'} />
           </div>
           <div className="card-body">
             <ol className="editor-spec-review-checklist">
-              <li>Confirm the story architecture, character roster, chapter plan, and style controls.</li>
-              <li>Save any edits to the current spec revision.</li>
-              <li>Run the blocking validation-and-lock gate to unlock downstream drafting.</li>
+              <li>Confirm the story structure, cast, chapter outline, and style guide.</li>
+              <li>Save any edits to the current blueprint version.</li>
+              <li>Run the readiness check and lock the blueprint to begin drafting.</li>
             </ol>
             {isDirty && (
               <p className="text-muted text-sm" role="status">
@@ -527,7 +527,7 @@ export function EditorPage() {
             )}
             {isLocked && (
               <p className="text-muted text-sm">
-                This spec is locked. You can return to the artifact detail page or create a new revision if changes are needed.
+                This blueprint is locked. You can return to the document details page or save a new version if changes are needed.
               </p>
             )}
           </div>
@@ -572,7 +572,7 @@ export function EditorPage() {
               className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
               onClick={() => setMode('raw')}
             >
-              Raw JSON
+              Raw Data
             </button>
           </div>
 
@@ -583,7 +583,7 @@ export function EditorPage() {
             onClick={() => validateMutation.mutate()}
             disabled={isValidating}
           >
-            {isValidating ? '…' : '✓'} Validate
+            {isValidating ? '…' : '✓'} Run Readiness Check
           </button>
           {isSpecReviewFlow && !isLocked && (
             <button
@@ -593,12 +593,12 @@ export function EditorPage() {
               aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
               aria-label={
                 isDirty
-                  ? 'Validate and lock spec disabled until edits are saved'
-                  : 'Validate and lock spec'
+                  ? 'Check and lock blueprint disabled until edits are saved'
+                  : 'Check and lock blueprint'
               }
-              title={isDirty ? 'Save your edits before locking the spec.' : undefined}
+              title={isDirty ? 'Save your edits before locking the blueprint.' : undefined}
             >
-              {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Validate & Lock Spec'}
+              {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Check & Lock Blueprint'}
             </button>
           )}
           <button
@@ -614,7 +614,7 @@ export function EditorPage() {
               onClick={() => setConfirmDialog('save-revision')}
               disabled={!isDirty || saveMutation.isPending}
             >
-              📋 Save as Revision
+              📋 Save New Version
             </button>
           )}
           <button
@@ -636,7 +636,7 @@ export function EditorPage() {
       {isLocked && (
         <div className="lock-banner">
           <span>🔒</span>
-          <span>This artifact is locked. Direct saves are disabled — use &quot;Save as Revision&quot; instead.</span>
+          <span>This document is locked. Direct edits are disabled — use &quot;Save New Version&quot; instead.</span>
           <button className="btn btn-ghost btn-sm" onClick={() => setConfirmDialog('unlock')}>
             Unlock
           </button>
@@ -653,8 +653,8 @@ export function EditorPage() {
       {/* Confirm dialogs */}
       <ConfirmDialog
         open={confirmDialog === 'save-revision'}
-        title="Save as New Revision"
-        message="This will create a new revision of the artifact. The current revision will be preserved in history."
+        title="Save New Version"
+        message="This will create a new version of the document. The current version will remain in version history."
         onConfirm={() => saveMutation.mutate(true)}
         onCancel={() => setConfirmDialog(null)}
       />
@@ -670,8 +670,8 @@ export function EditorPage() {
       />
       <ConfirmDialog
         open={confirmDialog === 'unlock'}
-        title="Unlock Artifact"
-        message="Unlocking this artifact will allow direct edits. Are you sure?"
+        title="Unlock Document"
+        message="Unlocking this document will allow direct edits. Are you sure?"
         onConfirm={() => unlockMutation.mutate()}
         onCancel={() => setConfirmDialog(null)}
       />

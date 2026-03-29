@@ -28,12 +28,12 @@ import { formatArtifactType } from '../utils/displayLabels';
 
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
-  { id: 'rendered', label: 'Rendered' },
-  { id: 'raw', label: 'Raw Payload' },
-  { id: 'validation', label: 'Validation' },
-  { id: 'history', label: 'History' },
-  { id: 'lineage', label: 'Lineage' },
-  { id: 'diff', label: 'Diff / Compare' },
+  { id: 'rendered', label: 'Writer View' },
+  { id: 'raw', label: 'Raw Data' },
+  { id: 'validation', label: 'Readiness' },
+  { id: 'history', label: 'Version History' },
+  { id: 'lineage', label: 'Version Tree' },
+  { id: 'diff', label: 'Compare Versions' },
 ];
 
 export function ArtifactDetailPage() {
@@ -82,9 +82,9 @@ export function ArtifactDetailPage() {
     onSuccess: (result) => {
       setIsValid(result.ok);
       setValidationErrors(result.errors ?? []);
-      addToast(result.ok ? 'Validation passed' : `Validation failed with ${result.errors?.length ?? 0} errors`, result.ok ? 'success' : 'warning');
+      addToast(result.ok ? 'Readiness check passed' : `Readiness check failed with ${result.errors?.length ?? 0} errors`, result.ok ? 'success' : 'warning');
     },
-    onError: () => addToast('Validation request failed', 'error'),
+    onError: () => addToast('Readiness check failed', 'error'),
   });
 
   const evaluationMutation = useMutation({
@@ -100,9 +100,9 @@ export function ArtifactDetailPage() {
     },
     onSuccess: (result) => {
       setScorecard(result.scorecard);
-      addToast(result.scorecard.passed ? 'Evaluation passed' : `Evaluation: ${result.scorecard.findings.length} finding(s)`, result.scorecard.passed ? 'success' : 'warning');
+      addToast(result.scorecard.passed ? 'Editorial assessment passed' : `Editorial assessment: ${result.scorecard.findings.length} finding(s)`, result.scorecard.passed ? 'success' : 'warning');
     },
-    onError: () => addToast('Evaluation request failed', 'error'),
+    onError: () => addToast('Editorial assessment failed', 'error'),
   });
 
   const repairMutation = useMutation({
@@ -111,23 +111,23 @@ export function ArtifactDetailPage() {
       setRepairPlan(result.repair_plan);
       addToast(
         result.repair_plan.total_issues > 0
-          ? `Repair plan: ${result.repair_plan.total_issues} issue(s)`
+          ? `Revision plan: ${result.repair_plan.total_issues} issue(s)`
           : 'No repair actions needed',
         result.repair_plan.total_issues > 0 ? 'warning' : 'success',
       );
     },
-    onError: () => addToast('Repair plan request failed', 'error'),
+    onError: () => addToast('Revision plan request failed', 'error'),
   });
 
   const lockMutation = useMutation({
     mutationFn: () => lockArtifact(artifactId!),
     onSuccess: () => {
       artifactQuery.refetch();
-      addToast('Artifact locked', 'success');
+      addToast('Document locked', 'success');
       setConfirmLock(null);
     },
     onError: () => {
-      addToast('Failed to lock artifact', 'error');
+      addToast('Failed to lock document', 'error');
       setConfirmLock(null);
     },
   });
@@ -136,22 +136,22 @@ export function ArtifactDetailPage() {
     mutationFn: () => unlockArtifact(artifactId!),
     onSuccess: () => {
       artifactQuery.refetch();
-      addToast('Artifact unlocked', 'success');
+      addToast('Document unlocked', 'success');
       setConfirmLock(null);
     },
     onError: () => {
-      addToast('Failed to unlock artifact', 'error');
+      addToast('Failed to unlock document', 'error');
       setConfirmLock(null);
     },
   });
 
-  if (artifactQuery.isLoading) return <LoadingSpinner message="Loading artifact…" />;
+  if (artifactQuery.isLoading) return <LoadingSpinner message="Loading document…" />;
 
   if (artifactQuery.isError || !artifactQuery.data) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load artifact.</p>
+        <p className="error-state-message">Failed to load document.</p>
         <button className="btn btn-secondary" onClick={() => artifactQuery.refetch()}>Retry</button>
       </div>
     );
@@ -182,24 +182,24 @@ export function ArtifactDetailPage() {
     <div className="flex flex-col gap-6">
       <Card title="Document Overview">
         <MetadataRow label="Document ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
-        <MetadataRow label="Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
-        <MetadataRow label="Lock" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
-        <MetadataRow label="Revision" value={artifact.revision_id ?? '—'} />
-        <MetadataRow label="Parent Revision" value={artifact.parent_revision ?? '—'} />
-        <MetadataRow label="Updated By" value={artifact.updated_by ?? '—'} />
-        <MetadataRow label="Updated At" value={artifact.updated_at ?? '—'} />
+        <MetadataRow label="Document Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
+        <MetadataRow label="Lock Status" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
+        <MetadataRow label="Version" value={artifact.revision_id ?? '—'} />
+        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '—'} />
+        <MetadataRow label="Edited By" value={artifact.updated_by ?? '—'} />
+        <MetadataRow label="Last Edited" value={artifact.updated_at ?? '—'} />
       </Card>
 
-      <Card title="Provenance & Metadata">
+      <Card title="Source, Rights & Details">
         <MetadataRow label="Status" value={artifact.metadata.status} />
         <MetadataRow label="Version" value={artifact.metadata.version} />
         <MetadataRow label="Created" value={artifact.metadata.created} />
         <MetadataRow label="Updated" value={artifact.metadata.updated} />
         <MetadataRow label="Summary" value={artifact.metadata.summary ?? '—'} />
-        <MetadataRow label="Depends On" value={(artifact.metadata.depends_on ?? []).join(', ') || '—'} />
-        <MetadataRow label="Tags" value={(artifact.metadata.tags ?? []).join(', ') || '—'} />
-        <MetadataRow label="Provenance Source" value={artifact.metadata.provenance?.source ?? '—'} />
-        <MetadataRow label="Provenance Rights" value={artifact.metadata.provenance?.rights ?? '—'} />
+        <MetadataRow label="Linked Documents" value={(artifact.metadata.depends_on ?? []).join(', ') || '—'} />
+        <MetadataRow label="Keywords" value={(artifact.metadata.tags ?? []).join(', ') || '—'} />
+        <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '—'} />
+        <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? '—'} />
       </Card>
     </div>
   );
@@ -209,16 +209,16 @@ export function ArtifactDetailPage() {
     if (artifact.metadata.type === 'novel_spec' || payload['story_architecture']) {
       return (
         <div className="flex flex-col gap-4">
-          <Card title="Story Architecture">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
           <Card title="Characters">{Array.isArray(payload['characters']) ? <pre className="code-block">{JSON.stringify(payload['characters'], null, 2)}</pre> : renderObjectFields((payload['characters'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Chapter Plan">{Array.isArray(payload['chapter_plan']) ? <pre className="code-block">{JSON.stringify(payload['chapter_plan'], null, 2)}</pre> : renderObjectFields((payload['chapter_plan'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Style Controls">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Chapter Outline">{Array.isArray(payload['chapter_plan']) ? <pre className="code-block">{JSON.stringify(payload['chapter_plan'], null, 2)}</pre> : renderObjectFields((payload['chapter_plan'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Style Guide">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
         </div>
       );
     }
 
     return (
-      <Card title="Structured Payload">
+      <Card title="Document Data">
         {renderObjectFields(meaningfulPayload)}
       </Card>
     );
@@ -229,12 +229,12 @@ export function ArtifactDetailPage() {
   const renderValidation = () => (
     <div className="flex flex-col gap-4">
       <button className="btn btn-primary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>
-        {validateMutation.isPending ? 'Validating…' : '🔍 Run Validation'}
+        {validateMutation.isPending ? 'Validating…' : '🔍 Run Readiness Check'}
       </button>
       {isValid !== null && <ValidationCallout errors={validationErrors} isValid={isValid} />}
       <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
       <button className="btn btn-secondary" onClick={() => evaluationMutation.mutate()} disabled={evaluationMutation.isPending}>
-        {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Quality Evaluation'}
+        {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Editorial Assessment'}
       </button>
       {scorecard && (
         <Card title={`Scorecard — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
@@ -246,7 +246,7 @@ export function ArtifactDetailPage() {
             </div>
             {scorecard.findings.length > 0 && (
               <div className="flex flex-col gap-2">
-                <strong>Findings ({scorecard.findings.length})</strong>
+                <strong>Editorial Findings ({scorecard.findings.length})</strong>
                 {scorecard.findings.map((f) => (
                   <div key={f.finding_id} style={{ padding: '0.5rem', border: '1px solid #e5e7eb', borderRadius: '0.375rem', borderLeftWidth: '4px', borderLeftColor: SEVERITY_COLORS[f.severity] ?? '#6b7280' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -266,7 +266,7 @@ export function ArtifactDetailPage() {
             )}
             {scorecard.recommendations.length > 0 && (
               <div className="flex flex-col gap-1">
-                <strong>Recommendations</strong>
+                <strong>Editorial Recommendations</strong>
                 <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
                   {scorecard.recommendations.map((r) => <li key={r} style={{ fontSize: '0.875rem' }}>{r}</li>)}
                 </ul>
@@ -279,12 +279,12 @@ export function ArtifactDetailPage() {
         <>
           <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
           <button className="btn btn-secondary" onClick={() => repairMutation.mutate()} disabled={repairMutation.isPending}>
-            {repairMutation.isPending ? 'Generating…' : '🔧 Generate Repair Plan'}
+            {repairMutation.isPending ? 'Generating…' : '🔧 Generate Revision Plan'}
           </button>
         </>
       )}
       {repairPlan && (
-        <Card title={`Repair Plan — ${repairPlan.total_issues} issue(s)`}>
+        <Card title={`Revision Plan — ${repairPlan.total_issues} issue(s)`}>
           <div className="flex flex-col gap-3">
             <div className="flex gap-2 flex-wrap">
               {repairPlan.regeneration_needed && <Badge variant="error" label="Redraft recommended" />}
@@ -293,7 +293,7 @@ export function ArtifactDetailPage() {
             </div>
             {repairPlan.recommendations.length > 0 && (
               <div className="flex flex-col gap-2">
-                <strong>Repair Recommendations ({repairPlan.recommendations.length})</strong>
+                <strong>Revision Recommendations ({repairPlan.recommendations.length})</strong>
                 {repairPlan.recommendations.map((rec) => (
                   <div key={rec.recommendation_id} style={{ padding: '0.5rem', border: '1px solid #e5e7eb', borderRadius: '0.375rem', borderLeftWidth: '4px', borderLeftColor: SEVERITY_COLORS[rec.severity] ?? '#6b7280' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -302,10 +302,10 @@ export function ArtifactDetailPage() {
                     </div>
                     <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{rec.description}</div>
                     <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>
-                      Strategy: <strong>{rec.repair_strategy}</strong> · Blast radius: <strong>{rec.estimated_blast_radius}</strong> · Confidence: {Math.round(rec.confidence * 100)}%
+                      Revision approach: <strong>{rec.repair_strategy}</strong> · Scope of change: <strong>{rec.estimated_blast_radius}</strong> · Confidence: {Math.round(rec.confidence * 100)}%
                     </div>
                     <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.25rem' }}>
-                      {rec.requires_regeneration && <Badge variant="error" label="Regeneration" />}
+                      {rec.requires_regeneration && <Badge variant="error" label="Redraft" />}
                       {rec.requires_manual_review && <Badge variant="warning" label="Manual review" />}
                     </div>
                   </div>
@@ -338,7 +338,7 @@ export function ArtifactDetailPage() {
     if (!lineage) return <p className="text-muted text-sm">No lineage data available.</p>;
 
     return (
-      <Card title="Lineage Navigation">
+      <Card title="Version Tree">
         <MetadataRow label="Parent" value={lineage.parent_revision ? <Link to={`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(lineage.parent_revision)}`}>{lineage.parent_revision}</Link> : '—'} />
         <MetadataRow label="Current" value={artifact.revision_id ?? artifactId ?? '—'} />
         <MetadataRow
@@ -349,7 +349,7 @@ export function ArtifactDetailPage() {
             </div>
           ) : '—'}
         />
-        <MetadataRow label="History Chain" value={(lineage.revision_history ?? []).join(' → ') || '—'} />
+        <MetadataRow label="Version Chain" value={(lineage.revision_history ?? []).join(' → ') || '—'} />
       </Card>
     );
   };
@@ -358,7 +358,7 @@ export function ArtifactDetailPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <select className="select" value={diffRevision} onChange={(e) => setDiffRevision(e.target.value)}>
-          <option value="">Select revision to compare…</option>
+          <option value="">Select a version to compare…</option>
           {revisions.filter((r) => r !== artifact.revision_id).map((rev) => <option key={rev} value={rev}>{rev}</option>)}
         </select>
         {diffRevision && (
@@ -388,7 +388,7 @@ export function ArtifactDetailPage() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/artifacts">Artifacts</Link>
+        <Link to="/artifacts">Documents</Link>
         <span className="breadcrumb-separator">/</span>
         <span>{artifactId}</span>
       </div>
@@ -410,13 +410,13 @@ export function ArtifactDetailPage() {
               className="btn btn-secondary"
               onClick={() => navigate(`/editor/${encodeURIComponent(artifactId!)}?workflow=spec-review`)}
             >
-              📋 Review &amp; Lock Spec
+              📋 Review &amp; Lock Blueprint
             </button>
           )}
           <button className="btn btn-secondary" onClick={() => setConfirmLock(isLocked ? 'unlock' : 'lock')}>
             {isLocked ? '🔓 Unlock' : '🔒 Lock'}
           </button>
-          <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Validate</button>
+          <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Run Readiness Check</button>
         </div>
       </div>
 
@@ -424,8 +424,8 @@ export function ArtifactDetailPage() {
 
       <ConfirmDialog
         open={confirmLock !== null}
-        title={confirmLock === 'lock' ? 'Lock Artifact' : 'Unlock Artifact'}
-        message={confirmLock === 'lock' ? 'Locking this artifact will prevent direct edits. You can still save as new revisions.' : 'Unlocking this artifact will allow direct edits. Are you sure?'}
+        title={confirmLock === 'lock' ? 'Lock Document' : 'Unlock Document'}
+        message={confirmLock === 'lock' ? 'Locking this document will prevent direct edits. You can still save new versions.' : 'Unlocking this document will allow direct edits. Are you sure?'}
         onConfirm={() => {
           if (confirmLock === 'lock') lockMutation.mutate();
           else unlockMutation.mutate();

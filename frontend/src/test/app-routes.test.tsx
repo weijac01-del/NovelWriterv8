@@ -17,6 +17,6 @@ describe('route shell', () => {
 
     expect(screen.getByText('NovelWriter')).toBeInTheDocument();
     expect(screen.getByText('Artifacts Route')).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('Search artifacts, runs…')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Search documents and workflows…')).toBeInTheDocument();
   });
 });

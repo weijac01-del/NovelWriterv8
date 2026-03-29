@@ -86,7 +86,7 @@ describe('analytics page truth', () => {
 
     renderWithProviders(<AnalyticsPage />);
 
-    expect(await screen.findByText('No Data Yet')).toBeInTheDocument();
+    expect(await screen.findByText('No project data yet')).toBeInTheDocument();
   });
 
   it('renders analytics summary without crashing when stage_aggregates is present', async () => {
@@ -118,9 +118,9 @@ describe('analytics page truth', () => {
     renderWithProviders(<AnalyticsPage />);
 
     // Should render the analytics page title (not "No Data Yet")
-    expect(await screen.findByText('Total Runs')).toBeInTheDocument();
+    expect(await screen.findByText('Total Workflows')).toBeInTheDocument();
     expect(screen.queryByText('No Data Yet')).not.toBeInTheDocument();
     // Stage performance table should be visible
-    expect(screen.getByText('Stage Performance')).toBeInTheDocument();
+    expect(screen.getByText('Stage Progress')).toBeInTheDocument();
   });
 });

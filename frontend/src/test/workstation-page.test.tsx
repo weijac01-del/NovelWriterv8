@@ -948,7 +948,7 @@ graphFixture.nodes.push(
   {
     id: 'chapter-factory::PROJ-001',
     parent_id: 'project::PROJ-001',
-    title: 'Chapter Factory',
+    title: 'Writing Studio',
     kind: 'folder',
     status: 'active',
     lock_status: 'unlocked',
@@ -1333,7 +1333,7 @@ beforeEach(() => {
         options: runtimeControlCatalog.framework_registry,
         payload_preview: { framework_id: 'save-the-cat', beat_map: ['Catalyst', 'Debate', 'Break into Two'] },
         downstream_effects: [
-          'Updates visible framework selection in spec review.',
+          'Updates visible framework selection in blueprint review.',
           'Rewrites structure-model beats and scene-plan structure-role labels for Archive Siege chapters.',
           'Changes draft trace metadata and framework-alignment QA notes.',
         ],
@@ -1458,44 +1458,47 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
-    expect(screen.getByText('Flagship proof path')).toBeInTheDocument();
-    expect(screen.getByText(/Active artifact: Novel Spec/i)).toBeInTheDocument();
-    expect(screen.getByText(/Next stage: Planning/i)).toBeInTheDocument();
+    expect(screen.getByText('Guided workflow status')).toBeInTheDocument();
+    expect(screen.getByText(/Open document: Novel Spec/i)).toBeInTheDocument();
+    expect(screen.getByText(/Next review gate: Planning/i)).toBeInTheDocument();
     expect(screen.getByText(/Pre-draft readiness: blocked \(4\/5\)/i)).toBeInTheDocument();
     expect(screen.getByText('Pre-Draft Controls')).toBeInTheDocument();
     expect(screen.getByText('Structure Model')).toBeInTheDocument();
     expect(screen.getByText('Scene Plan')).toBeInTheDocument();
-    expect(screen.getByText('Runtime Controls')).toBeInTheDocument();
+    expect(screen.getByText('Story Controls')).toBeInTheDocument();
     expect(screen.getByText(/Unknown-rights assets remain abstraction-only downstream\./i)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: '4-Act' }));
-    expect(createSpecChangeRequest).toHaveBeenCalledWith(expect.objectContaining({
-      rationale: expect.stringContaining('Story Framework'),
-      requestedChanges: [
-        expect.objectContaining({
-          field_path: 'story_architecture.framework_id',
-          requested_value: '4-act',
-        }),
-      ],
-    }));
+    expect(createSpecChangeRequest).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        rationale: expect.stringContaining('Story Framework'),
+        requestedChanges: [
+          expect.objectContaining({
+            field_path: 'story_architecture.framework_id',
+            requested_value: '4-act',
+          }),
+        ],
+      }),
+    );
 
     await userEvent.click(screen.getByText('Genre Bundle'));
-    await waitFor(() => expect(screen.getByText(/Selected ID: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
-    expect(screen.getByText(/Provenance: repo \/ owned/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/Selected option: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
+    expect(screen.getByText(/Source record: repo \/ owned/i)).toBeInTheDocument();
     expect(screen.getByText(/^Source: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Scene Plan'));
-    await waitFor(() => expect(screen.getByText('Scene Plan Control Surface')).toBeInTheDocument());
-    expect(screen.getByText(/Required pre-draft artifacts:/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    expect(screen.getByText(/Required planning documents:/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Missing runtime control: runtime_controls\.selected_packs\.editorial_rule_pack_id/i)).toBeInTheDocument();
+    expect(screen.getByText(/Missing story control: runtime_controls\.selected_packs\.editorial_rule_pack_id/i)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'export' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Export Package' }));
     expect(screen.getByRole('button', { name: 'Export governed release bundle' })).toBeDisabled();
-    expect(screen.getByText('Release readiness matrix')).toBeInTheDocument();
-    expect(screen.getByText(/Governing spec revision: SPEC-000001/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Runtime-control audit$/i)).toBeInTheDocument();
+    expect(screen.getByText('Export readiness')).toBeInTheDocument();
+    expect(screen.getAllByText(/Blueprint version: SPEC-000001/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/^Story controls record$/i)).toBeInTheDocument();
     expect(screen.getByText(/Chapter 2: revision_required \| provenance ok/i)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Export current checkpoint' }));
     expect(exportWorkstationPackage).toHaveBeenCalledWith({
@@ -1525,7 +1528,7 @@ describe('Archive Siege workstation page', () => {
     expect(reorderBinderNodes).toHaveBeenCalled();
 
     await userEvent.click(screen.getByText('Scene Plan'));
-    await waitFor(() => expect(screen.getByText('Scene Plan Control Surface')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
     await userEvent.click(screen.getByText('edit-cell'));
     expect(updatePlanningRow).toHaveBeenCalledWith(
       'PLAN-SPEC-000001-001',
@@ -1534,8 +1537,8 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getByText('Novel Spec'));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Validate & lock spec' })).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: 'Validate & lock spec' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Check & Lock Blueprint' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Check & Lock Blueprint' }));
     expect(validateAndLockArtifact).toHaveBeenCalledWith('SPEC-000001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Unlock' }));
@@ -1545,24 +1548,24 @@ describe('Archive Siege workstation page', () => {
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Chapter Factory' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Archive Siege' })).toBeInTheDocument());
 
     await userEvent.click(screen.getByText('3. Silent Catalog'));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Draft from locked spec' })).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: 'Draft from locked spec' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Draft from locked blueprint' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Draft from locked blueprint' }));
     expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003');
 
     await userEvent.click(screen.getByText('1. The Breach'));
-    await waitFor(() => expect(screen.getByText('Continuity proposals')).toBeInTheDocument());
-    expect(screen.getByText('Governing Matrix')).toBeInTheDocument();
-    expect(screen.getByText(/Locked spec revision: SPEC-000001/i)).toBeInTheDocument();
-    expect(screen.getByText(/Upstream rationale: Keep the ledger custody chain/i)).toBeInTheDocument();
-    expect(screen.getByText(/Ledger effect: If committed, the custody ledger updates/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('Continuity updates')).toBeInTheDocument());
+    expect(screen.getByText('Chapter Brief')).toBeInTheDocument();
+    expect(screen.getByText(/Locked blueprint version: SPEC-000001/i)).toBeInTheDocument();
+    expect(screen.getByText(/Planning rationale: Keep the ledger custody chain/i)).toBeInTheDocument();
+    expect(screen.getByText(/Continuity impact: If committed, the custody ledger updates/i)).toBeInTheDocument();
     await userEvent.click(screen.getByText('update-manuscript'));
-    await userEvent.click(screen.getByRole('button', { name: 'Save chapter text' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save chapter draft' }));
     expect(updateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-001', { manuscriptHtml: '<p>Edited manuscript</p>' });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Apply continuity review' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Review continuity updates' }));
     expect(reviewChapterPacketContinuity).toHaveBeenCalledWith('CHPK-ARCHIVE-001', {
       decisions: [
         {
@@ -1573,20 +1576,20 @@ describe('Archive Siege workstation page', () => {
     });
 
     await userEvent.click(screen.getByText('2. Public Record'));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Apply developmental lane' })).toBeInTheDocument());
-    expect(screen.getByText(/Decision basis: The governing structure and scene plan both require an explicit debate beat/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Run developmental pass' })).toBeInTheDocument());
+    expect(screen.getByText(/Why it matters: The governing structure and scene plan both require an explicit debate beat/i)).toBeInTheDocument();
     expect(screen.getByText(/Closure requirements: Restore the public hearing escalation\., Preserve Reyes as the visible pressure lens\./i)).toBeInTheDocument();
-    expect(screen.getByText('Release readiness preview')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Apply developmental lane' }));
+    expect(screen.getByText('Export readiness preview')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Run developmental pass' }));
     expect(reviseChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', {
       lane: 'developmental',
       taskIds: ['TASK-DEV-002'],
     });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Run QA' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Run editorial check' }));
     expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Bounded regenerate' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Redraft chapter' }));
     expect(regenerateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002');
 
     await userEvent.click(screen.getByRole('button', { name: 'Approve chapter' }));

@@ -162,27 +162,27 @@ describe('Golden Path — Launch Step', () => {
   it('renders the launch form with all fields', () => {
     renderGoldenPath();
 
-    expect(screen.getByText('Start a New Novel Run')).toBeInTheDocument();
-    expect(screen.getByLabelText(/Project Name/)).toBeInTheDocument();
+    expect(screen.getByText('Start a New Novel Project')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Working Title/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Genre/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Themes & Keywords/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Seed Inspiration/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Story Seed/)).toBeInTheDocument();
   });
 
   it('shows step indicator with launch step active', () => {
     renderGoldenPath();
 
-    expect(screen.getByText('Set Up Your Run')).toBeInTheDocument();
-    expect(screen.getByText('Greenlight a Concept')).toBeInTheDocument();
-    expect(screen.getByText('Review & Lock Spec')).toBeInTheDocument();
-    expect(screen.getByText('Writing in Progress')).toBeInTheDocument();
-    expect(screen.getByText('Your Novel Output')).toBeInTheDocument();
+    expect(screen.getByText('Set Up Your Project')).toBeInTheDocument();
+    expect(screen.getByText('Choose a Concept')).toBeInTheDocument();
+    expect(screen.getByText('Review & Lock Blueprint')).toBeInTheDocument();
+    expect(screen.getByText('Manuscript in Progress')).toBeInTheDocument();
+    expect(screen.getByText('Project Files')).toBeInTheDocument();
   });
 
   it('disables launch button when project name is empty', () => {
     renderGoldenPath();
 
-    const button = screen.getByRole('button', { name: /Run NovelWriter/i });
+    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
     expect(button).toBeDisabled();
   });
 
@@ -190,23 +190,23 @@ describe('Golden Path — Launch Step', () => {
     const user = userEvent.setup();
     renderGoldenPath();
 
-    const input = screen.getByLabelText(/Project Name/);
+    const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'My Test Novel');
 
-    const button = screen.getByRole('button', { name: /Run NovelWriter/i });
+    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
     expect(button).toBeEnabled();
   });
 
   it('shows the explainer section about what happens next', () => {
     renderGoldenPath();
 
-    expect(screen.getByText('What happens when you click Run?')).toBeInTheDocument();
-    expect(screen.getByText(/Concept Generation/)).toBeInTheDocument();
-    expect(screen.getByText(/Novel Spec/)).toBeInTheDocument();
-    expect(screen.getByText(/Spec Lock/)).toBeInTheDocument();
+    expect(screen.getByText('What happens next?')).toBeInTheDocument();
+    expect(screen.getByText(/Concept Development/)).toBeInTheDocument();
+    expect(screen.getByText(/Novel Blueprint/)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint Lock/)).toBeInTheDocument();
     expect(screen.getByText(/Chapter Planning & Drafting/)).toBeInTheDocument();
-    expect(screen.getByText(/Quality Assurance/)).toBeInTheDocument();
-    expect(screen.getByText(/Export/)).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Review/)).toBeInTheDocument();
+    expect(screen.getByText(/Export Package/)).toBeInTheDocument();
   });
 
   it('calls createRun when form is submitted', async () => {
@@ -214,10 +214,10 @@ describe('Golden Path — Launch Step', () => {
 
     renderGoldenPath();
 
-    const input = screen.getByLabelText(/Project Name/);
+    const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'My Test Novel');
 
-    const button = screen.getByRole('button', { name: /Run NovelWriter/i });
+    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
     await user.click(button);
 
     expect(mockCreateRun).toHaveBeenCalled();
@@ -237,14 +237,14 @@ describe('Golden Path — Concept Selection', () => {
 
     renderGoldenPath();
 
-    const input = screen.getByLabelText(/Project Name/);
+    const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'Progress Test');
 
-    const button = screen.getByRole('button', { name: /Run NovelWriter/i });
+    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
     await user.click(button);
 
     await waitFor(() => {
-      expect(screen.getByText(/Review Concepts & Greenlight One/)).toBeInTheDocument();
+      expect(screen.getByText(/Review Concepts & Choose One/)).toBeInTheDocument();
       expect(screen.getByText('Archive Siege')).toBeInTheDocument();
     });
   });
@@ -255,13 +255,13 @@ describe('Golden Path — Concept Selection', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Stages Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
+    await user.type(screen.getByLabelText(/Working Title/), 'Stages Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
     await waitFor(() => {
       expect(screen.getByText('Proxy Past')).toBeInTheDocument();
     });
 
-    await user.click(screen.getAllByRole('button', { name: /Greenlight This Concept/i })[1]);
+    await user.click(screen.getAllByRole('button', { name: /Choose This Concept/i })[1]);
     await waitFor(() => expect(mockGreenlight).toHaveBeenCalledWith('test-run-002', 'CPT-002'));
   });
 });
@@ -281,27 +281,27 @@ describe('Golden Path — Results Step', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Results Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Results Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
-    // Should transition to spec review
+    // Should transition to blueprint review
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
-    // Approve spec review before locking
+    // Approve blueprint review before locking
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
 
     // Lock and continue
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       expect(mockGetGoldenPathRun).toHaveBeenCalledWith('test-run-002');
     });
 
     await waitFor(() => {
-      expect(screen.getByText('📖 Your Novel Output')).toBeInTheDocument();
+      expect(screen.getByText('📖 Project Files')).toBeInTheDocument();
     });
   });
 
@@ -320,14 +320,14 @@ describe('Golden Path — Results Step', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Artifacts Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Artifacts Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText('CPT-001')).toBeInTheDocument();
@@ -342,20 +342,20 @@ describe('Golden Path — Results Step', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Headers Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Headers Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Concept')).toBeInTheDocument();
-      expect(screen.getByText('Novel Spec')).toBeInTheDocument();
-      expect(screen.getByText('Draft')).toBeInTheDocument();
-      expect(screen.getByText('Quality & Continuity')).toBeInTheDocument();
+      expect(screen.getByText('Story Concept')).toBeInTheDocument();
+      expect(screen.getByText('Novel Blueprint')).toBeInTheDocument();
+      expect(screen.getByText('Manuscript Draft')).toBeInTheDocument();
+      expect(screen.getByText('Editorial Review & Continuity')).toBeInTheDocument();
     });
   });
 
@@ -375,14 +375,14 @@ describe('Golden Path — Results Step', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Export Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Export Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByTestId('export-download-novel.epub')).toHaveAttribute(
@@ -398,19 +398,19 @@ describe('Golden Path — Results Step', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Actions Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Actions Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('View Full Run Details')).toBeInTheDocument();
-      expect(screen.getByText('Browse All Artifacts')).toBeInTheDocument();
-      expect(screen.getByText(/Start Another Run/)).toBeInTheDocument();
+      expect(screen.getByText('View Workflow Details')).toBeInTheDocument();
+      expect(screen.getByText('Browse All Documents')).toBeInTheDocument();
+      expect(screen.getByText(/Start Another Project/)).toBeInTheDocument();
     });
   });
 });
@@ -430,16 +430,16 @@ describe('Golden Path — Spec Review Approval Gate', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Gate Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Launch Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
     // Lock button should be disabled before approval
-    const lockButton = screen.getByRole('button', { name: /Lock Spec & Continue/i });
+    const lockButton = screen.getByRole('button', { name: /Lock Blueprint & Continue/i });
     expect(lockButton).toBeDisabled();
 
     // Check the approval checkbox
@@ -454,12 +454,12 @@ describe('Golden Path — Spec Review Approval Gate', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Hint Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Hint Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
     expect(screen.getByText(/You must confirm your review above before locking/)).toBeInTheDocument();
@@ -497,14 +497,14 @@ describe('Golden Path — Export Download Button', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Download Btn Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Download Btn Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       const mdBtn = screen.getByTestId('export-download-manuscript.md');
@@ -537,12 +537,12 @@ describe('Golden Path — Error States', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Error Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
+    await user.type(screen.getByLabelText(/Working Title/), 'Error Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
 
     // Should stay on launch step
     await waitFor(() => {
-      expect(screen.getByText('Start a New Novel Run')).toBeInTheDocument();
+      expect(screen.getByText('Start a New Novel Project')).toBeInTheDocument();
     });
   });
 
@@ -565,17 +565,17 @@ describe('Golden Path — Error States', () => {
 
     renderGoldenPath();
 
-    await user.type(screen.getByLabelText(/Project Name/), 'Fail Test');
-    await user.click(screen.getByRole('button', { name: /Run NovelWriter/i }));
-    await user.click((await screen.findAllByRole('button', { name: /Greenlight This Concept/i }))[0]);
+    await user.type(screen.getByLabelText(/Working Title/), 'Fail Test');
+    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Review Novel Specification')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Spec & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Partial Results/)).toBeInTheDocument();
+      expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();
       expect(screen.getByText('Pipeline crashed')).toBeInTheDocument();
     });
   });

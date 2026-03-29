@@ -11,11 +11,11 @@ import {
 describe('displayLabels utilities', () => {
   describe('formatStageLabel', () => {
     it('returns mapped human-readable label for known stage keys', () => {
-      expect(formatStageLabel('concept_generation')).toBe('Concept Generation');
-      expect(formatStageLabel('spec_generation')).toBe('Novel Spec');
-      expect(formatStageLabel('qa_evaluation')).toBe('Quality Evaluation');
+      expect(formatStageLabel('concept_generation')).toBe('Concept Development');
+      expect(formatStageLabel('spec_generation')).toBe('Novel Blueprint');
+      expect(formatStageLabel('qa_evaluation')).toBe('Editorial Assessment');
       expect(formatStageLabel('continuity_update')).toBe('Continuity Check');
-      expect(formatStageLabel('planning')).toBe('Chapter Planning');
+      expect(formatStageLabel('planning')).toBe('Planning Board');
     });
 
     it('title-cases unknown stage keys as a fallback', () => {
@@ -32,10 +32,10 @@ describe('displayLabels utilities', () => {
 
   describe('formatArtifactType', () => {
     it('returns mapped human-readable label for known artifact types', () => {
-      expect(formatArtifactType('novel_spec')).toBe('Novel Spec');
+      expect(formatArtifactType('novel_spec')).toBe('Novel Blueprint');
       expect(formatArtifactType('chapter_draft')).toBe('Chapter Draft');
-      expect(formatArtifactType('qa_evaluation')).toBe('QA Evaluation');
-      expect(formatArtifactType('continuity_ledger')).toBe('Continuity Ledger');
+      expect(formatArtifactType('qa_evaluation')).toBe('Editorial Assessment');
+      expect(formatArtifactType('continuity_ledger')).toBe('Continuity Record');
     });
 
     it('title-cases unknown artifact types as a fallback', () => {

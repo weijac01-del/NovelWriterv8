@@ -60,7 +60,7 @@ describe('results step', () => {
       />,
     );
 
-    const reviewLinks = await screen.findAllByRole('link', { name: /review & lock/i });
+    const reviewLinks = await screen.findAllByRole('link', { name: /Review Blueprint/i });
     expect(reviewLinks).toHaveLength(1);
     expect(reviewLinks[0]).toHaveAttribute(
       'href',
@@ -117,11 +117,11 @@ describe('results step', () => {
     );
 
     // Should show export-backed manuscript notice, not "No draft artifacts found"
-    expect(await screen.findByText(/Manuscript available in exports/)).toBeInTheDocument();
+    expect(await screen.findByText(/Manuscript available in the Export Package below/)).toBeInTheDocument();
     expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
   });
 
-  it('shows QA Failed when qa_passed is false', async () => {
+  it('shows Editorial Review Failed when qa_passed is false', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-004"
@@ -136,11 +136,11 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/QA Failed/)).toBeInTheDocument();
-    expect(screen.queryByText(/QA Passed/)).not.toBeInTheDocument();
+    expect(await screen.findByText(/Editorial Review Failed/)).toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Passed/)).not.toBeInTheDocument();
   });
 
-  it('shows QA Passed when qa_passed is true', async () => {
+  it('shows Editorial Review Passed when qa_passed is true', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-005"
@@ -155,8 +155,8 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/QA Passed/)).toBeInTheDocument();
-    expect(screen.queryByText(/QA Failed/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/QA Pending/)).not.toBeInTheDocument();
+    expect(await screen.findByText(/Editorial Review Passed/)).toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Failed/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Pending/)).not.toBeInTheDocument();
   });
 });

@@ -38,11 +38,11 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: 'Rendered' }));
-    expect(screen.getByText('Story Architecture')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Writer View' }));
+    expect(screen.getByText('Story Structure')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Diff / Compare' }));
-    expect(screen.getByRole('option', { name: 'Select revision to compare…' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));
+    expect(screen.getByRole('option', { name: 'Select a version to compare…' })).toBeInTheDocument();
   });
 
   it('shows scorecard and repair plan after evaluation', async () => {
@@ -96,21 +96,21 @@ describe('artifact detail page', () => {
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    // Switch to Validation tab
-    await userEvent.click(screen.getByRole('button', { name: 'Validation' }));
+    // Switch to Readiness tab
+    await userEvent.click(screen.getByRole('button', { name: 'Readiness' }));
 
     // Run evaluation
-    await userEvent.click(screen.getByRole('button', { name: '📊 Run Quality Evaluation' }));
+    await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
     await waitFor(() => expect(screen.getByText(/Scorecard/)).toBeInTheDocument());
     expect(screen.getByText('Long sentences')).toBeInTheDocument();
     expect(screen.getByText(/Evidence:/)).toBeInTheDocument();
 
-    // Generate repair plan button should now be visible
-    const repairBtn = screen.getByRole('button', { name: '🔧 Generate Repair Plan' });
+    // Generate revision plan button should now be visible
+    const repairBtn = screen.getByRole('button', { name: '🔧 Generate Revision Plan' });
     expect(repairBtn).toBeInTheDocument();
     await userEvent.click(repairBtn);
 
-    await waitFor(() => expect(screen.getByText(/Repair Plan —/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Revision Plan —/)).toBeInTheDocument());
     expect(screen.getByText('Manual review recommended')).toBeInTheDocument();
     expect(screen.getByText('Fix long sentences')).toBeInTheDocument();
     expect(screen.getByText(/patch_text/)).toBeInTheDocument();
