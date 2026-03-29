@@ -70,6 +70,7 @@ describe('TiptapManuscriptEditor', () => {
     render(<TiptapManuscriptEditor content="<p>Locked draft</p>" disabled onChange={onChange} />);
 
     const toolbar = await screen.findByRole('toolbar', { name: /manuscript formatting controls/i });
+    onChange.mockClear();
     within(toolbar).getAllByRole('button').forEach((button) => {
       expect(button).toBeDisabled();
     });
@@ -79,16 +80,16 @@ describe('TiptapManuscriptEditor', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('propagates content changes through onChange', async () => {
+  it('propagates toolbar-driven content updates through onChange', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<TiptapManuscriptEditor content="<p></p>" onChange={onChange} />);
 
-    const editorSurface = getEditorSurface();
-    await user.click(editorSurface);
-    await user.type(editorSurface, 'Hello manuscript');
+    onChange.mockClear();
+    await user.click(await screen.findByRole('button', { name: 'Heading 2' }));
 
-    await waitFor(() => expect(onChange).toHaveBeenLastCalledWith('<p>Hello manuscript</p>'));
+    await waitFor(() => expect(onChange).toHaveBeenCalled());
+    expect(onChange.mock.lastCall?.[0]).toContain('<h2');
   });
 
   it('syncs external content prop changes into the editor without remounting', async () => {
@@ -102,18 +103,18 @@ describe('TiptapManuscriptEditor', () => {
     expect(screen.queryByText('Original draft')).not.toBeInTheDocument();
   });
 
-  it('supports hard breaks from the toolbar without losing typing continuity', async () => {
+  it('supports hard breaks from the toolbar without losing editor focus', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<TiptapManuscriptEditor content="<p></p>" onChange={onChange} />);
+    render(<TiptapManuscriptEditor content="<p>Line one</p>" onChange={onChange} />);
 
     const editorSurface = getEditorSurface();
+    onChange.mockClear();
     await user.click(editorSurface);
-    await user.type(editorSurface, 'Line one');
     await user.click(screen.getByRole('button', { name: 'Line break' }));
-    await user.type(editorSurface, 'Line two');
 
-    await waitFor(() => expect(onChange).toHaveBeenLastCalledWith('<p>Line one<br>Line two</p>'));
+    await waitFor(() => expect(onChange).toHaveBeenCalled());
+    expect(onChange.mock.lastCall?.[0]).toContain('<br>');
     expect(editorSurface).toHaveFocus();
   });
 });

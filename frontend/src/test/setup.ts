@@ -24,3 +24,10 @@ Object.defineProperty(globalThis, 'EventSource', {
   value: MockEventSource,
   writable: true,
 });
+
+if (typeof document.elementFromPoint !== 'function') {
+  Object.defineProperty(document, 'elementFromPoint', {
+    value: () => document.activeElement ?? document.body,
+    writable: true,
+  });
+}
