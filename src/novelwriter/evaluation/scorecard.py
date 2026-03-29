@@ -31,6 +31,9 @@ _DEFAULT_WEIGHTS: dict[str, float] = {
     "pacing": 0.7,
     "completeness": 0.9,
     "revision_delta": 0.8,
+    "narrative_voice": 0.9,
+    "emotional_arc": 0.7,
+    "dialogue_quality": 0.7,
 }
 
 
@@ -89,6 +92,33 @@ class ScorecardBuilder:
             all_findings
         )
 
+        # Compute revision effectiveness score from revision_delta results
+        metadata: dict[str, Any] = {}
+        revision_results = [
+            r for r in results if r.category == "revision_delta"
+        ]
+        if revision_results:
+            rev_result = revision_results[0]
+            total_issues = len(rev_result.metadata.get("issues_to_fix", []))
+            if total_issues == 0:
+                # Fall back to counting findings as unresolved issues
+                total_issues = max(
+                    rev_result.metadata.get("total_issues", 0),
+                    len(rev_result.findings) + 1,
+                )
+            unresolved = sum(
+                1 for f in rev_result.findings
+                if "unaddressed" in f.title.lower()
+                or "still present" in f.title.lower()
+            )
+            resolved = max(0, total_issues - unresolved)
+            effectiveness = (
+                round(resolved / total_issues, 3)
+                if total_issues > 0
+                else 1.0
+            )
+            metadata["revision_effectiveness_score"] = effectiveness
+
         return Scorecard(
             scorecard_id=_make_id(),
             target_artifact_id=target_artifact_id,
@@ -100,6 +130,7 @@ class ScorecardBuilder:
             recommendations=recommendations,
             evaluated_at=_now_iso(),
             evaluator_ids=evaluator_ids,
+            metadata=metadata,
         )
 
     def compare(

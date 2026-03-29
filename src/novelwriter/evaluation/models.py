@@ -121,6 +121,7 @@ class RepairRecommendation(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0, default=0.7)
     precedent_id: str | None = None
     precedent_rationale: str | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class RepairPlan(BaseModel):

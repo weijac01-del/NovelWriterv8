@@ -16,6 +16,9 @@ VALID_CATEGORIES = frozenset({
     "revision_delta",
     "plan_specificity",
     "placeholder_detection",
+    "narrative_voice",
+    "emotional_arc",
+    "dialogue_quality",
 })
 
 
@@ -117,6 +120,9 @@ def create_default_registry() -> EvaluationRegistry:
         CompletenessEvaluator,
         ContinuityEvaluator,
         ContradictionDetector,
+        DialogueQualityEvaluator,
+        EmotionalArcEvaluator,
+        NarrativeVoiceEvaluator,
         PacingEvaluator,
         PlaceholderDetector,
         PlanSpecificityEvaluator,
@@ -133,4 +139,7 @@ def create_default_registry() -> EvaluationRegistry:
     registry.register(RevisionDeltaEvaluator())
     registry.register(PlanSpecificityEvaluator())
     registry.register(PlaceholderDetector())
+    registry.register(NarrativeVoiceEvaluator())
+    registry.register(EmotionalArcEvaluator())
+    registry.register(DialogueQualityEvaluator())
     return registry

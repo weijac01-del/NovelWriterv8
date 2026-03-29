@@ -132,16 +132,29 @@ _CHECK_TO_PASS: dict[str, str] = {
 
 
 def extract_issues(qa: QaResults) -> list[RevisionIssue]:
-    """Convert failing QA checks into actionable revision issues."""
+    """Convert failing QA checks into actionable revision issues.
+
+    Each issue includes the evidence (problematic text span) and
+    expected fix approach in the description for traceability.
+    """
     issues: list[RevisionIssue] = []
     for check in qa.checks:
         if check.status == "fail":
+            # Build evidence-linked description with the problematic
+            # detail and expected remediation approach.
+            evidence_ref = f"[QA check: {check.check}]"
+            text_span = check.notes[:200] if check.notes else ""
+            fix_approach = check.remediation or "Manual review required"
+            enriched_description = (
+                f"{evidence_ref} {text_span} "
+                f"| Fix approach: {fix_approach}"
+            )
             issues.append(
                 RevisionIssue(
                     issue_id=_make_id("ISS"),
                     check=check.check,
                     severity=check.severity,
-                    description=check.notes,
+                    description=enriched_description,
                     remediation=check.remediation,
                 )
             )
