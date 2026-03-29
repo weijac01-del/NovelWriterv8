@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+    "type": "scene_lexicon_pack",
+    "status": "active",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Global-search enrichment from scene function/syntax/sensory evidence signals."
+    },
+    "promotion": {
+      "promoted_from": "done/production_extraction_layer_v2/assets/framework_populated/scene_lexicon_pack/SLX-GLOBAL-SCENE-SIGNALS-V1.json",
+      "promoted_at": "2026-03-28",
+      "runtime_role": "runtime_controls.selected_packs.scene_lexicon_pack_id",
+      "promotion_reason": "Currently selected runtime control on live main; materially reusable scene-function and sensory steering pack; unknown-rights source remains abstraction-only downstream."
+    }
+  },
+  "scene_function": "shopping",
+  "emotional_target": "progressive_tension",
+  "narrative_purpose": "Convert high-frequency scene evidence into reusable scene steering controls.",
+  "diction_profile": {
+    "register": "mid",
+    "density": "balanced",
+    "preferred_word_classes": [
+      "verbs",
+      "dialogue tags"
+    ],
+    "avoid_word_classes": [
+      "purple_prose_modifiers"
+    ]
+  },
+  "syntax_profile": {
+    "sentence_length_bias": "short_to_medium",
+    "fragment_tolerance": "moderate",
+    "interruption_rate": "high",
+    "rhetorical_question_rate": "moderate"
+  },
+  "sensory_profile": {
+    "preferred_channels": [
+      "visual",
+      "kinesthetic",
+      "tactile",
+      "auditory"
+    ],
+    "deprioritized_channels": [
+      "ornamental_visuals"
+    ]
+  },
+  "move_patterns": [
+    {
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe",
+      "description": "High-support move from cross-corpus scene evidence.",
+      "priority": "primary"
+    },
+    {
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|revelation",
+      "description": "High-support move from cross-corpus scene evidence.",
+      "priority": "secondary"
+    },
+    {
+      "name": "establish_context|situate_characters|dialogue_exchange|question_or_probe",
+      "description": "High-support move from cross-corpus scene evidence.",
+      "priority": "secondary"
+    },
+    {
+      "name": "establish_context|situate_characters|dialogue_exchange|environmental_beat|question_or_probe|confrontation",
+      "description": "High-support move from cross-corpus scene evidence.",
+      "priority": "secondary"
+    }
+  ],
+  "lexicon_bands": {
+    "anchor_terms": [
+      "shopping",
+      "job interview",
+      "daily casual talk",
+      "phone call",
+      "order food",
+      "interview",
+      "social meeting",
+      "business talk"
+    ],
+    "support_terms": [
+      "topic-labeled conversational language",
+      "mid",
+      "high",
+      "low"
+    ],
+    "taboo_terms": [
+      "verbatim scenario excerpt"
+    ],
+    "cliche_terms": [
+      "generic argument loop"
+    ]
+  },
+  "source_trace": [
+    "Source Material/Working/agent_character_dialogue_batch/evidence/scene_function_candidate.jsonl.gz",
+    "Source Material/Working/agent_character_dialogue_batch/evidence/scene_syntax_signal.jsonl.gz",
+    "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_function_candidate.jsonl",
+    "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_sensory_signal.jsonl",
+    "Source Material/Working/agent_book_chunk_relation_evaluation_batch/outputs/evidence/scene_move_pattern_candidate.jsonl"
+  ]
+}
