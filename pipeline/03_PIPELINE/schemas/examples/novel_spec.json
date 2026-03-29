@@ -12,6 +12,101 @@
     "summary": "Archive Siege flagship Novel Spec."
   },
   "lock_status": "locked",
+  "mode_metadata": {
+    "workflow_mode": "quick_draft",
+    "default_mode": false,
+    "stronger_lock_posture": true,
+    "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added."
+  },
+  "governance": {
+    "lifecycle_state": "active",
+    "review_state": "approved",
+    "governing_state": "locked",
+    "freshness_state": "fresh",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "export_state": "ready_with_warnings",
+    "compatibility_fields": {
+      "metadata.status": "locked",
+      "lock_status": "locked"
+    },
+    "notes": [
+      "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
+      "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics."
+    ]
+  },
+  "linked_documents": [
+    {
+      "document_id": "STRUCT-000001",
+      "document_type": "structure_model",
+      "role": "story structure child",
+      "governing_relationship": "governing_child",
+      "summary": "Beat scaffold derived from the approved Blueprint."
+    },
+    {
+      "document_id": "SCENES-000001",
+      "document_type": "scene_plan",
+      "role": "chapter planning child",
+      "governing_relationship": "governing_child",
+      "summary": "Planning Board rows derived from the approved Blueprint."
+    },
+    {
+      "document_id": "GSNAP-SPEC-000001",
+      "document_type": "compiled_governing_snapshot",
+      "role": "compiled downstream lock snapshot",
+      "governing_relationship": "compiled_snapshot",
+      "summary": "Current drafting/planning engines consume this locked compiled governing snapshot."
+    }
+  ],
+  "dependencies": [
+    {
+      "document_id": "CPT-000001",
+      "document_type": "concept_packet",
+      "relation": "depends_on",
+      "impact_level": "material",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "The Blueprint preserves the approved concept direction and reader promise."
+    },
+    {
+      "document_id": "RSH-000001",
+      "document_type": "research_packet",
+      "relation": "informs",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites."
+    }
+  ],
+  "governing_baseline": {
+    "baseline_id": "GBASE-SPEC-000001",
+    "status": "locked",
+    "approved_revision_id": "SPEC-000001",
+    "source_document_ids": ["SPEC-000001", "STRUCT-000001", "SCENES-000001"],
+    "compiled_snapshot_id": "GSNAP-SPEC-000001",
+    "freshness_state": "fresh",
+    "reconcile_state": "not_required",
+    "notes": [
+      "The reviewed Blueprint baseline governs downstream planning and drafting.",
+      "Future upstream changes must mark the compiled snapshot stale until reconcile is complete."
+    ]
+  },
+  "compiled_governing_snapshot": {
+    "snapshot_id": "GSNAP-SPEC-000001",
+    "source_document_ids": ["SPEC-000001", "STRUCT-000001", "SCENES-000001"],
+    "compiled_from_revision_id": "SPEC-000001",
+    "lock_status": "locked",
+    "freshness_state": "fresh",
+    "reconcile_state": "not_required",
+    "stale_reasons": []
+  },
+  "schema_authority": {
+    "authoritative_layer": "src/novelwriter/models.py",
+    "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
+    "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+    "drift_status": "aligned",
+    "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist."
+  },
   "commercial_positioning": {
     "genre": "Speculative Thriller",
     "subgenre": "Psychological / Institutional Thriller",

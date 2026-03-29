@@ -20,6 +20,7 @@ export function SpecReviewStep({
   const isValid = specSummary.valid;
   const [reviewApproved, setReviewApproved] = useState(false);
   const canLock = isValid && reviewApproved && !isSubmitting;
+  const workflowModeLabel = specSummary.workflow_mode === 'hybrid' ? 'Hybrid' : 'Quick Draft';
 
   return (
     <div className="gp-spec-review">
@@ -45,7 +46,15 @@ export function SpecReviewStep({
           <span className="gp-status-badge gp-status-badge--info">
             🔓 {specSummary.lock_status === 'locked' ? 'Locked' : 'Awaiting your approval'}
           </span>
+          <span className="gp-status-badge gp-status-badge--info">
+            🧭 Mode: {workflowModeLabel}
+          </span>
         </div>
+        <p className="text-sm text-muted">
+          {specSummary.workflow_mode === 'hybrid'
+            ? 'Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits.'
+            : 'Quick Draft keeps the strongest lock posture for the current MVP path; upstream changes require explicit reconcile.'}
+        </p>
 
         {/* Readiness issues */}
         {specSummary.issues.length > 0 && (

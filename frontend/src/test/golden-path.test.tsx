@@ -81,6 +81,9 @@ const specReviewResponse = {
   spec_summary: {
     spec_id: 'SPEC-001',
     lock_status: 'unlocked',
+    workflow_mode: 'quick_draft',
+    governing_state: 'unlocked',
+    freshness_state: 'fresh',
     genre: 'Speculative Thriller',
     audience: 'Adult',
     promise: 'A desperate conspiracy thriller.',
@@ -289,6 +292,7 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
+    expect(screen.getByText('🧭 Mode: Quick Draft')).toBeInTheDocument();
 
     // Approve blueprint review before locking
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));

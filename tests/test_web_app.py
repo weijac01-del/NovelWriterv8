@@ -99,7 +99,9 @@ def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
 
     runs = client.get("/api/runs")
     assert runs.status_code == 200
-    seeded = next(row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE")
+    seeded = next(
+        row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"
+    )
     assert seeded["run_type"] == "golden_path"
     assert seeded["seeded"] is True
     assert seeded["runtime_origin"] == "seeded_flagship"
@@ -154,6 +156,10 @@ def test_context_inspector_and_examples(tmp_path: Path):
     assert spec.json()["runtime_controls"]["genre_bundle_id"] == "GB-THRILLER-PSYCHOLOGICAL-V1"
     assert spec.json()["relationships"]
     assert spec.json()["world_rules"]
+    assert spec.json()["mode_metadata"]["workflow_mode"] == "quick_draft"
+    assert spec.json()["governance"]["governing_state"] == "locked"
+    assert spec.json()["compiled_governing_snapshot"]["snapshot_id"] == "GSNAP-SPEC-000001"
+    assert spec.json()["schema_authority"]["authoritative_layer"] == "src/novelwriter/models.py"
     assert spec.json()["revision_posture"]["non_regression_constraints"]
     assert spec.json()["export_posture"]["release_bundle"]["required_artifacts"]
 
@@ -202,6 +208,8 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     assert completed["selected_concept_id"] == choice
     assert completed["spec_summary"] is not None
     assert completed["spec_summary"]["valid"] is True
+    assert completed["spec_summary"]["workflow_mode"] == "quick_draft"
+    assert completed["spec_summary"]["governing_state"] in {"locked", "unlocked"}
     spec_detail = client.get(f"/api/artifacts/{completed['spec_id']}")
     assert spec_detail.status_code == 200
     assert spec_detail.json()["artifact_id"] == completed["spec_id"]
@@ -260,7 +268,9 @@ def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeyp
 
     board_index = client.get("/api/planning-boards")
     assert board_index.status_code == 200
-    assert any(entry["artifact_id"] == artifact_id for entry in board_index.json()["planning_boards"])
+    assert any(
+        entry["artifact_id"] == artifact_id for entry in board_index.json()["planning_boards"]
+    )
 
     variant = client.post(
         "/api/planning-boards",
@@ -275,7 +285,10 @@ def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeyp
     assert variant_id != artifact_id
 
     board_index = client.get("/api/planning-boards").json()["planning_boards"]
-    assert any(entry["artifact_id"] == variant_id and entry["variant_key"] == "alt-structure" for entry in board_index)
+    assert any(
+        entry["artifact_id"] == variant_id and entry["variant_key"] == "alt-structure"
+        for entry in board_index
+    )
 
 
 def test_workflow_state_and_sse_events(tmp_path: Path, monkeypatch):
@@ -459,7 +472,7 @@ def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
     assert reordered.status_code == 200
     reread = client.get("/api/workstation/project-graph")
     expected_prefix = [node_id.replace("artifact::", "", 1) for node_id in ordered_ids]
-    assert reread.json()["canonical_order"][:len(expected_prefix)] == expected_prefix
+    assert reread.json()["canonical_order"][: len(expected_prefix)] == expected_prefix
 
 
 def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Path):
@@ -486,7 +499,9 @@ def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Pa
     release_action = next(item for item in body["export_actions"] if item["scope"] == "release")
     assert release_action["available"] is False
     assert release_action["blocked_reason"]
-    planning_checkpoint = next(item for item in body["checkpoint_states"] if item["checkpoint_id"] == "planning")
+    planning_checkpoint = next(
+        item for item in body["checkpoint_states"] if item["checkpoint_id"] == "planning"
+    )
     assert planning_checkpoint["required_artifact_ids"]
     assert planning_checkpoint["validation_state"]["required_count"] >= 5
     artifact_ids = {node["artifact_id"] for node in body["nodes"] if node.get("artifact_id")}
@@ -532,7 +547,11 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
 
     checkpoint_export = client.post(
         "/api/workstation/export-package",
-        json={"scope": "checkpoint", "artifact_id": "PLAN-ARCHIVE-SIEGE-DEFAULT", "checkpoint_id": "planning"},
+        json={
+            "scope": "checkpoint",
+            "artifact_id": "PLAN-ARCHIVE-SIEGE-DEFAULT",
+            "checkpoint_id": "planning",
+        },
     )
     assert checkpoint_export.status_code == 200
     assert checkpoint_export.json()["scope"] == "checkpoint"
@@ -577,10 +596,17 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
     catalog_body = catalog.json()
     assert catalog_body["selected_framework_id"] == "save-the-cat"
     assert catalog_body["controls"]
-    assert any(item["control_path"] == "runtime_controls.style_preset_id" for item in catalog_body["controls"])
-    assert any(item["control_path"] == "runtime_controls.selected_packs.voice_pack_id" for item in catalog_body["controls"])
+    assert any(
+        item["control_path"] == "runtime_controls.style_preset_id"
+        for item in catalog_body["controls"]
+    )
+    assert any(
+        item["control_path"] == "runtime_controls.selected_packs.voice_pack_id"
+        for item in catalog_body["controls"]
+    )
     editorial_controls = [
-        item for item in catalog_body["controls"]
+        item
+        for item in catalog_body["controls"]
         if item["control_path"].startswith("runtime_controls.selected_packs.")
     ]
     assert editorial_controls
@@ -656,7 +682,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     packet_body = packets.json()
     assert packet_body["packets"]
     assert packet_body["release_state"]["ready"] is False
-    chapter_two = next(packet for packet in packet_body["packets"] if packet["packet_id"] == "CHPK-ARCHIVE-002")
+    chapter_two = next(
+        packet for packet in packet_body["packets"] if packet["packet_id"] == "CHPK-ARCHIVE-002"
+    )
 
     blocked = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft")
     assert blocked.status_code == 409
@@ -676,11 +704,27 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert drafted_packet["scene_plan_artifact_id"] == "SCENES-000001"
     assert drafted_packet["governing_matrix"]["spec_revision_id"] == "SPEC-000001"
     assert drafted_packet["governing_matrix"]["framework_id"] == "save-the-cat"
-    assert drafted_packet["governing_matrix"]["predraft_refs"]["structure_model"]["artifact_id"] == "STRUCT-000001"
+    assert (
+        drafted_packet["governing_matrix"]["predraft_refs"]["structure_model"]["artifact_id"]
+        == "STRUCT-000001"
+    )
     assert drafted_packet["governing_matrix"]["runtime_control_obligations"]
+    assert drafted_packet["mode_metadata"]["workflow_mode"] == "quick_draft"
+    assert drafted_packet["governance"]["reconcile_state"] == "required"
+    assert drafted_packet["compiled_governing_snapshot"]["snapshot_id"] == "GSNAP-SPEC-000001"
+    assert drafted_packet["chapter_brief"]["document_type"] == "chapter_brief"
+    assert drafted_packet["chapter_draft"]["document_type"] == "chapter_draft"
+    assert any(item["relation"] == "governs" for item in drafted_packet["dependencies"])
     assert drafted_packet["trace_metadata"]["draft_execution"]["mode"] == "chapter-packet"
-    assert drafted_packet["trace_metadata"]["draft_execution"]["active_controls"]["genre_bundle_id"] == "GB-THRILLER-PSYCHOLOGICAL-V1"
-    assert drafted_packet["trace_metadata"]["predraft_refs"]["structure_artifact_id"] == "STRUCT-000001"
+    assert (
+        drafted_packet["trace_metadata"]["draft_execution"]["active_controls"]["genre_bundle_id"]
+        == "GB-THRILLER-PSYCHOLOGICAL-V1"
+    )
+    assert (
+        drafted_packet["trace_metadata"]["predraft_refs"]["structure_artifact_id"]
+        == "STRUCT-000001"
+    )
+    assert drafted_packet["trace_metadata"]["workflow_mode"] == "quick_draft"
     assert drafted_packet["continuity_proposals"]
     assert drafted_packet["continuity_proposals"][0]["source_refs"]
     assert drafted_packet["continuity_proposals"][0]["impacted_refs"]
@@ -702,7 +746,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert continuity.status_code == 200
     continuity_packet = continuity.json()["packet"]
     assert continuity_packet["queue_state"] == "qa_blocked"
-    assert all(proposal["status"] == "committed" for proposal in continuity_packet["continuity_proposals"])
+    assert all(
+        proposal["status"] == "committed" for proposal in continuity_packet["continuity_proposals"]
+    )
     ledger = client.get(f"/api/artifacts/{web_app_module.ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID}")
     assert ledger.status_code == 200
     assert ledger.json()["artifact"]["chapter_provenance"]
@@ -743,7 +789,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert revision_packet["revision_tasks"][0]["resolved_obligation_ids"]
 
 
-def test_archive_siege_release_export_requires_provenance_even_when_packets_are_approved(tmp_path: Path):
+def test_archive_siege_release_export_requires_provenance_even_when_packets_are_approved(
+    tmp_path: Path,
+):
     client = _build_client(tmp_path)
 
     seeded = client.get("/api/workstation/chapter-packets")
@@ -819,7 +867,9 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
     assert release_bundle["release_manifest"]["governing_spec_revision_id"] == "SPEC-000001"
     assert release_bundle["release_manifest"]["predraft_revision_ids"]["structure_model"]
     assert release_bundle["release_manifest"]["runtime_control_audit"]
-    assert release_bundle["release_manifest"]["export_posture"]["release_bundle"]["required_artifacts"]
+    assert release_bundle["release_manifest"]["export_posture"]["release_bundle"][
+        "required_artifacts"
+    ]
     assert release_bundle["approved_manuscript"]
     assert release_bundle["chapter_packets"]
     assert release_bundle["chapter_release_records"]
@@ -830,6 +880,7 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
     assert release_bundle["provenance_manifest"]["runtime_controls"]
     assert release_bundle["provenance_manifest"]["chapter_packet_revisions"]
     assert release_bundle["provenance_manifest"]["release_blockers"] == []
+
 
 def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     client = _build_client(tmp_path)
@@ -861,7 +912,11 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     blocked = client.post(
         "/api/workstation/planning-grid/reorder",
         params={"spec_id": "SPEC-000001"},
-        json={"ordered_ids": [row["id"] for row in rows], "sorted_mode": True, "filtered_mode": False},
+        json={
+            "ordered_ids": [row["id"] for row in rows],
+            "sorted_mode": True,
+            "filtered_mode": False,
+        },
     )
     assert blocked.status_code == 409
 
@@ -893,7 +948,12 @@ def test_artifact_lock_conflict_and_revision_safe_save(tmp_path: Path):
 
     revision = client.post(
         "/api/artifacts/SPEC-000001",
-        json={"payload": artifact, "editor": "editor-b", "create_revision": True, "parent_revision": "SPEC-000001"},
+        json={
+            "payload": artifact,
+            "editor": "editor-b",
+            "create_revision": True,
+            "parent_revision": "SPEC-000001",
+        },
     )
     assert revision.status_code == 200
     assert revision.json()["save"]["created_revision"] is True
@@ -942,7 +1002,10 @@ def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
     lineage = client.get("/api/artifacts/SPEC-000001/lineage")
     assert lineage.status_code == 200
     assert lineage.json()["revision_history"]
-    assert any(edge["from"] == "SPEC-000001" and edge["to"] == revision_id for edge in lineage.json()["lineage"]["edges"])
+    assert any(
+        edge["from"] == "SPEC-000001" and edge["to"] == revision_id
+        for edge in lineage.json()["lineage"]["edges"]
+    )
 
     diff = client.get(f"/api/artifacts/{revision_id}/diff/SPEC-000001")
     assert diff.status_code == 200
@@ -1019,7 +1082,9 @@ def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
     conflict = client.post(f"/api/artifacts/{artifact_id}/unlock", json={"editor": "beta"})
     assert conflict.status_code == 409
 
-    results = client.get("/api/artifacts/search", params={"artifact_id": artifact_id, "lock_status": "locked"})
+    results = client.get(
+        "/api/artifacts/search", params={"artifact_id": artifact_id, "lock_status": "locked"}
+    )
     assert results.status_code == 200
     assert results.json()["count"] >= 1
     assert any(row["artifact_id"] == artifact_id for row in results.json()["results"])
@@ -1042,14 +1107,14 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert profile["canonical_mode"] == "structured"
     assert "json_schema" in profile
     assert profile["supported_modes"] == ["structured", "raw"]
-    style_palette_enum = (
-        profile["json_schema"]["properties"]["style_controls"]["properties"]["palette_id"]["enum"]
-    )
+    style_palette_enum = profile["json_schema"]["properties"]["style_controls"]["properties"][
+        "palette_id"
+    ]["enum"]
     assert isinstance(style_palette_enum, list)
     assert len(style_palette_enum) > 0
-    framework_enum = (
-        profile["json_schema"]["properties"]["story_architecture"]["properties"]["framework_id"]["enum"]
-    )
+    framework_enum = profile["json_schema"]["properties"]["story_architecture"]["properties"][
+        "framework_id"
+    ]["enum"]
     assert "save-the-cat" in framework_enum
     runtime_props = profile["json_schema"]["properties"]["runtime_controls"]["properties"]
     assert "GB-THRILLER-PSYCHOLOGICAL-V1" in runtime_props["genre_bundle_id"]["enum"]

@@ -38,6 +38,116 @@ class ArtifactStatus(str, Enum):
     archived = "archived"
 
 
+class GovernanceStateSnapshot(BaseModel):
+    """Normalized governance interpretation layered over compatibility fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    lifecycle_state: Literal["draft", "active", "superseded", "archived"]
+    review_state: Literal["unreviewed", "reviewed", "approved", "rejected"]
+    governing_state: Literal["non_governing", "governing", "locked", "unlocked"]
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"]
+    readiness_state: Literal["not_checked", "in_review", "passed", "failed", "waived"]
+    reconcile_state: Literal["not_required", "required", "in_progress", "completed"]
+    export_state: Literal["not_ready", "ready_with_warnings", "ready", "blocked"]
+    compatibility_fields: dict[str, str] = Field(default_factory=dict)
+    notes: list[str] = Field(default_factory=list)
+
+
+class ModeMetadata(BaseModel):
+    """Project/workflow mode scaffolding for Hybrid and Quick Draft."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    workflow_mode: Literal["hybrid", "quick_draft"]
+    default_mode: bool = False
+    stronger_lock_posture: bool = False
+    mode_note: str = ""
+
+
+class DocumentDependency(BaseModel):
+    """Typed dependency edge with freshness and reconcile scaffolding."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: StableId
+    document_type: str
+    relation: Literal[
+        "governs",
+        "derives_from",
+        "references",
+        "informs",
+        "depends_on",
+        "snapshots",
+        "supersedes",
+    ]
+    impact_level: Literal["advisory", "material", "blocking", "export_critical"] = "advisory"
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
+    reconcile_state: Literal["not_required", "required", "in_progress", "completed"] = (
+        "not_required"
+    )
+    summary: str = ""
+
+
+class LinkedDocumentRef(BaseModel):
+    """Child-document linkage carried by aggregate shell documents."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: StableId
+    document_type: str
+    role: str
+    governing_relationship: Literal[
+        "aggregate_shell", "governing_child", "compiled_snapshot", "derived_child"
+    ]
+    summary: str = ""
+
+
+class GoverningBaseline(BaseModel):
+    """Reviewed and approved upstream baseline before downstream compilation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    baseline_id: StableId
+    status: Literal["reviewed", "approved", "governing", "locked", "unlocked"]
+    approved_revision_id: StableId
+    source_document_ids: list[StableId] = Field(default_factory=list)
+    compiled_snapshot_id: StableId | None = None
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
+    reconcile_state: Literal["not_required", "required", "in_progress", "completed"] = (
+        "not_required"
+    )
+    notes: list[str] = Field(default_factory=list)
+
+
+class CompiledGoverningSnapshot(BaseModel):
+    """Locked downstream snapshot compiled from editable governing sources."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    snapshot_id: StableId
+    source_document_ids: list[StableId] = Field(default_factory=list)
+    compiled_from_revision_id: StableId
+    lock_status: Literal["locked", "unlocked"]
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
+    reconcile_state: Literal["not_required", "required", "in_progress", "completed"] = (
+        "not_required"
+    )
+    stale_reasons: list[str] = Field(default_factory=list)
+
+
+class SchemaAuthorityRecord(BaseModel):
+    """Executable schema authority and drift posture scaffolding."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    authoritative_layer: Literal["src/novelwriter/models.py"]
+    exported_examples_path: str
+    documented_source: str
+    drift_status: Literal["aligned", "needs_refresh"]
+    first_class_document_expectation: str
+
+
 class Provenance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -61,33 +171,36 @@ class BaseMetadata(BaseModel):
 
 
 class SeedPacket(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "PKT-000001",
-                    "type": "seed_packet",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": [],
-                    "tags": ["seed"],
-                    "provenance": {"source": "user", "rights": "owned"},
-                    "summary": "Initial seed upload."
-                },
-                "title": "Snowbound Signal",
-                "premise": "A stranded team discovers a signal in the blizzard.",
-                "content_summary": "Short outline of the seed story.",
-                "themes": ["survival", "trust"],
-                "characters": ["Dr. Lane", "Kai"],
-                "setting": "Remote research station",
-                "source_notes": "Uploaded by user.",
-                "extraction_notes": "Themes inferred from synopsis."
-            }
-        ],
-        "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "PKT-000001",
+                        "type": "seed_packet",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": [],
+                        "tags": ["seed"],
+                        "provenance": {"source": "user", "rights": "owned"},
+                        "summary": "Initial seed upload.",
+                    },
+                    "title": "Snowbound Signal",
+                    "premise": "A stranded team discovers a signal in the blizzard.",
+                    "content_summary": "Short outline of the seed story.",
+                    "themes": ["survival", "trust"],
+                    "characters": ["Dr. Lane", "Kai"],
+                    "setting": "Remote research station",
+                    "source_notes": "Uploaded by user.",
+                    "extraction_notes": "Themes inferred from synopsis.",
+                }
+            ],
+            "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
+        },
+    )
 
     metadata: BaseMetadata
     title: str
@@ -109,33 +222,40 @@ class TropeBundle(BaseModel):
 
 
 class ConceptPacket(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "CPT-000001",
-                    "type": "concept_packet",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["PKT-000001"],
-                    "tags": ["concept"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Concept derived from seed and topic signals."
-                },
-                "logline": "A blizzard reveals a hidden signal that could end the mission.",
-                "pitch": "Isolation thriller with a scientific mystery.",
-                "target_audience": "Adult thriller readers",
-                "reader_promise": "Tense survival stakes and a conspiratorial mystery.",
-                "trope_bundle": {"must": ["isolated setting"], "prefer": ["found footage"], "avoid": ["aliens"]},
-                "differentiation": "Focus on signal decoding, not monster threat.",
-                "recommended_style_palette_id": "STYLE-000001",
-                "risk_flags": ["claustrophobic content"]
-            }
-        ],
-        "forward_compat_notes": "Scoring fields may be appended as the assessment module matures."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "CPT-000001",
+                        "type": "concept_packet",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["PKT-000001"],
+                        "tags": ["concept"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Concept derived from seed and topic signals.",
+                    },
+                    "logline": "A blizzard reveals a hidden signal that could end the mission.",
+                    "pitch": "Isolation thriller with a scientific mystery.",
+                    "target_audience": "Adult thriller readers",
+                    "reader_promise": "Tense survival stakes and a conspiratorial mystery.",
+                    "trope_bundle": {
+                        "must": ["isolated setting"],
+                        "prefer": ["found footage"],
+                        "avoid": ["aliens"],
+                    },
+                    "differentiation": "Focus on signal decoding, not monster threat.",
+                    "recommended_style_palette_id": "STYLE-000001",
+                    "risk_flags": ["claustrophobic content"],
+                }
+            ],
+            "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
+        },
+    )
 
     metadata: BaseMetadata
     logline: str
@@ -158,36 +278,39 @@ class ResearchSource(BaseModel):
 
 
 class ResearchPacket(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "PKT-000100",
-                    "type": "research_packet",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": [],
-                    "tags": ["research"],
-                    "provenance": {"source": "user", "rights": "owned"},
-                    "summary": "Research on arctic stations."
-                },
-                "research_questions": ["What are typical station layouts?"],
-                "sources": [
-                    {
-                        "title": "Arctic Ops Manual",
-                        "source_type": "pdf",
-                        "citation": "Internal PDF",
-                        "notes": "Used for environment realism."
-                    }
-                ],
-                "key_findings": ["Power failures are common in whiteouts."],
-                "citations": ["Arctic Ops Manual"]
-            }
-        ],
-        "forward_compat_notes": "Topic signal scores can be linked here as sources expand."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "PKT-000100",
+                        "type": "research_packet",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": [],
+                        "tags": ["research"],
+                        "provenance": {"source": "user", "rights": "owned"},
+                        "summary": "Research on arctic stations.",
+                    },
+                    "research_questions": ["What are typical station layouts?"],
+                    "sources": [
+                        {
+                            "title": "Arctic Ops Manual",
+                            "source_type": "pdf",
+                            "citation": "Internal PDF",
+                            "notes": "Used for environment realism.",
+                        }
+                    ],
+                    "key_findings": ["Power failures are common in whiteouts."],
+                    "citations": ["Arctic Ops Manual"],
+                }
+            ],
+            "forward_compat_notes": "Topic signal scores can be linked here as sources expand.",
+        },
+    )
 
     metadata: BaseMetadata
     research_questions: list[str]
@@ -206,34 +329,37 @@ class FeedbackItem(BaseModel):
 
 
 class FeedbackPacket(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "PKT-000200",
-                    "type": "feedback_packet",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["DRAFT-000001"],
-                    "tags": ["feedback"],
-                    "provenance": {"source": "user", "rights": "owned"},
-                    "summary": "Beta reader notes."
-                },
-                "feedback_source": "Beta Reader A",
-                "feedback_items": [
-                    {
-                        "category": "pacing",
-                        "severity": "medium",
-                        "note": "Chapter 2 slows down.",
-                        "recommendation": "Tighten exposition."
-                    }
-                ]
-            }
-        ],
-        "forward_compat_notes": "Structured sentiment metrics may be added."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "PKT-000200",
+                        "type": "feedback_packet",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["DRAFT-000001"],
+                        "tags": ["feedback"],
+                        "provenance": {"source": "user", "rights": "owned"},
+                        "summary": "Beta reader notes.",
+                    },
+                    "feedback_source": "Beta Reader A",
+                    "feedback_items": [
+                        {
+                            "category": "pacing",
+                            "severity": "medium",
+                            "note": "Chapter 2 slows down.",
+                            "recommendation": "Tighten exposition.",
+                        }
+                    ],
+                }
+            ],
+            "forward_compat_notes": "Structured sentiment metrics may be added.",
+        },
+    )
 
     metadata: BaseMetadata
     feedback_source: str
@@ -389,145 +515,268 @@ class ExportPosture(BaseModel):
 
 
 class NovelSpec(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "SPEC-000001",
-                    "type": "novel_spec",
-                    "status": "locked",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["CPT-000001"],
-                    "tags": ["spec"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Locked Novel Spec."
-                },
-                "lock_status": "locked",
-                "commercial_positioning": {
-                    "genre": "Thriller",
-                    "subgenre": "Survival",
-                    "audience_segment": "Adult",
-                    "promise_statement": "A desperate survival mystery.",
-                    "trope_bundle": {"must": ["isolated setting"], "prefer": [], "avoid": ["aliens"]},
-                    "comps_shape": ["High-tension survival"],
-                    "series_strategy": "Standalone"
-                },
-                "story_architecture": {
-                    "beat_model": "3-act",
-                    "framework_id": "save-the-cat",
-                    "framework_notes": "Default commercial thriller scaffold accepted with visible catalyst, midpoint, and finale checkpoints.",
-                    "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
-                    "midpoint_turn": "Signal reveals betrayal.",
-                    "climax_design": "Signal decoded under whiteout.",
-                    "theme_statement": "Trust under pressure.",
-                    "twist_budget": 2
-                },
-                "characters": [
-                    {
-                        "character_id": "CHAR-000001",
-                        "name": "Dr. Lane",
-                        "role": "protagonist",
-                        "wants": "Get the team home",
-                        "needs": "Learn to trust",
-                        "wound": "Past betrayal",
-                        "arc": "Isolation to collaboration"
-                    }
-                ],
-                "relationships": [
-                    {
-                        "relationship_id": "REL-000001",
-                        "character_ids": ["CHAR-000001", "CHAR-000002"],
-                        "label": "Uneasy alliance",
-                        "dynamic": "Procedural archivist versus improvisational witness",
-                        "public_face": "Functional partnership under pressure",
-                        "hidden_tension": "Each fears the other will monetize the truth.",
-                        "constraints": ["Trust must be earned through evidence, not confession."]
-                    }
-                ],
-                "setting_plan": {
-                    "setting_overview": "Remote arctic station",
-                    "rules": ["Whiteout conditions"],
-                    "locations": ["Comms room", "Generator bay"]
-                },
-                "world_rules": [
-                    {
-                        "rule_id": "WRLD-000001",
-                        "domain": "archive-governance",
-                        "rule": "Official records flow through a provenance chain that should be immutable.",
-                        "cost": "Any manual rewrite leaves a trace signature or requires inside access.",
-                        "exception": "Cold-storage mirror gaps can hide short windows of tampering.",
-                        "enforcement_notes": "Drafts and QA should make the evidence trail legible on the page."
-                    }
-                ],
-                "chapter_plan": {
-                    "chapter_count": 24,
-                    "target_word_count": 80000,
-                    "chapter_targets": ["Hook", "Escalation"],
-                    "pov_plan": "Single POV",
-                    "cliffhanger_cadence": "Every 3 chapters"
-                },
-                "style_controls": {
-                    "palette_id": "SP-SUSPENSE-CLIPPED-V1",
-                    "tone": 0.4,
-                    "diction": 0.5,
-                    "rhythm": 0.6,
-                    "narration_distance": 0.5,
-                    "content_intensity": 0.4,
-                    "banned_moves": ["purple prose"]
-                },
-                "runtime_controls": {
-                    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
-                    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
-                    "selected_packs": {
-                        "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
-                        "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
-                        "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
-                        "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
-                        "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
-                        "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "SPEC-000001",
+                        "type": "novel_spec",
+                        "status": "locked",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["CPT-000001"],
+                        "tags": ["spec"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Locked Novel Spec.",
                     },
-                    "control_notes": [
-                        "Imported extraction packs remain surfaced as inspectable structured controls.",
-                        "Unknown-rights packs stay in abstraction-only downstream mode unless explicitly cleared."
-                    ]
-                },
-                "continuity_plan": {
-                    "canonical_facts": ["Storm begins day 3"],
-                    "setup_payoff_pairs": ["Signal glitch/payoff decode"],
-                    "unresolved_threads": ["Who sent the signal?"]
-                },
-                "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"],
-                "revision_posture": {
-                    "priorities": [
+                    "lock_status": "locked",
+                    "mode_metadata": {
+                        "workflow_mode": "quick_draft",
+                        "default_mode": False,
+                        "stronger_lock_posture": True,
+                        "mode_note": "Current MVP path behaves like a Quick Draft governed path while Hybrid scaffolding is added.",
+                    },
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "locked",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready_with_warnings",
+                        "compatibility_fields": {
+                            "metadata.status": "locked",
+                            "lock_status": "locked",
+                        },
+                        "notes": [
+                            "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
+                            "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics.",
+                        ],
+                    },
+                    "linked_documents": [
                         {
-                            "priority": "developmental",
-                            "goal": "Clarify how evidence escalates public stakes.",
-                            "guardrail": "Do not collapse the institutional process into exposition."
+                            "document_id": "STRUCT-000001",
+                            "document_type": "structure_model",
+                            "role": "story structure child",
+                            "governing_relationship": "governing_child",
+                            "summary": "Beat scaffold derived from the approved Blueprint.",
+                        },
+                        {
+                            "document_id": "SCENES-000001",
+                            "document_type": "scene_plan",
+                            "role": "chapter planning child",
+                            "governing_relationship": "governing_child",
+                            "summary": "Planning Board rows derived from the approved Blueprint.",
+                        },
+                        {
+                            "document_id": "GSNAP-SPEC-000001",
+                            "document_type": "compiled_governing_snapshot",
+                            "role": "compiled downstream lock snapshot",
+                            "governing_relationship": "compiled_snapshot",
+                            "summary": "Current drafting/planning engines consume this locked compiled governing snapshot.",
+                        },
+                    ],
+                    "dependencies": [
+                        {
+                            "document_id": "CPT-000001",
+                            "document_type": "concept_packet",
+                            "relation": "depends_on",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "The Blueprint preserves the approved concept direction and reader promise.",
+                        },
+                        {
+                            "document_id": "RSH-000001",
+                            "document_type": "research_packet",
+                            "relation": "informs",
+                            "impact_level": "advisory",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites.",
+                        },
+                    ],
+                    "governing_baseline": {
+                        "baseline_id": "GBASE-SPEC-000001",
+                        "status": "locked",
+                        "approved_revision_id": "SPEC-000001",
+                        "source_document_ids": ["SPEC-000001", "STRUCT-000001", "SCENES-000001"],
+                        "compiled_snapshot_id": "GSNAP-SPEC-000001",
+                        "freshness_state": "fresh",
+                        "reconcile_state": "not_required",
+                        "notes": [
+                            "The reviewed Blueprint baseline governs downstream planning and drafting.",
+                            "Future upstream changes must mark the compiled snapshot stale until reconcile is complete.",
+                        ],
+                    },
+                    "compiled_governing_snapshot": {
+                        "snapshot_id": "GSNAP-SPEC-000001",
+                        "source_document_ids": ["SPEC-000001", "STRUCT-000001", "SCENES-000001"],
+                        "compiled_from_revision_id": "SPEC-000001",
+                        "lock_status": "locked",
+                        "freshness_state": "fresh",
+                        "reconcile_state": "not_required",
+                        "stale_reasons": [],
+                    },
+                    "schema_authority": {
+                        "authoritative_layer": "src/novelwriter/models.py",
+                        "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
+                        "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+                        "drift_status": "aligned",
+                        "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist.",
+                    },
+                    "commercial_positioning": {
+                        "genre": "Thriller",
+                        "subgenre": "Survival",
+                        "audience_segment": "Adult",
+                        "promise_statement": "A desperate survival mystery.",
+                        "trope_bundle": {
+                            "must": ["isolated setting"],
+                            "prefer": [],
+                            "avoid": ["aliens"],
+                        },
+                        "comps_shape": ["High-tension survival"],
+                        "series_strategy": "Standalone",
+                    },
+                    "story_architecture": {
+                        "beat_model": "3-act",
+                        "framework_id": "save-the-cat",
+                        "framework_notes": "Default commercial thriller scaffold accepted with visible catalyst, midpoint, and finale checkpoints.",
+                        "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
+                        "midpoint_turn": "Signal reveals betrayal.",
+                        "climax_design": "Signal decoded under whiteout.",
+                        "theme_statement": "Trust under pressure.",
+                        "twist_budget": 2,
+                    },
+                    "characters": [
+                        {
+                            "character_id": "CHAR-000001",
+                            "name": "Dr. Lane",
+                            "role": "protagonist",
+                            "wants": "Get the team home",
+                            "needs": "Learn to trust",
+                            "wound": "Past betrayal",
+                            "arc": "Isolation to collaboration",
                         }
                     ],
-                    "non_regression_constraints": ["Preserve locked framework beats and continuity obligations."]
-                },
-                "export_posture": {
-                    "working_bundle": {
-                        "scope": "project",
-                        "required_artifacts": ["novel_spec", "scene_plan", "chapter_packet"],
-                        "audit_notes": ["Working export must retain visible upstream control artifacts."]
+                    "relationships": [
+                        {
+                            "relationship_id": "REL-000001",
+                            "character_ids": ["CHAR-000001", "CHAR-000002"],
+                            "label": "Uneasy alliance",
+                            "dynamic": "Procedural archivist versus improvisational witness",
+                            "public_face": "Functional partnership under pressure",
+                            "hidden_tension": "Each fears the other will monetize the truth.",
+                            "constraints": [
+                                "Trust must be earned through evidence, not confession."
+                            ],
+                        }
+                    ],
+                    "setting_plan": {
+                        "setting_overview": "Remote arctic station",
+                        "rules": ["Whiteout conditions"],
+                        "locations": ["Comms room", "Generator bay"],
                     },
-                    "release_bundle": {
-                        "scope": "release",
-                        "required_artifacts": ["novel_spec", "chapter_packet", "continuity_ledger", "qa_results", "revision_log"],
-                        "audit_notes": ["Release export must carry the locked spec snapshot and audit trail."]
-                    }
+                    "world_rules": [
+                        {
+                            "rule_id": "WRLD-000001",
+                            "domain": "archive-governance",
+                            "rule": "Official records flow through a provenance chain that should be immutable.",
+                            "cost": "Any manual rewrite leaves a trace signature or requires inside access.",
+                            "exception": "Cold-storage mirror gaps can hide short windows of tampering.",
+                            "enforcement_notes": "Drafts and QA should make the evidence trail legible on the page.",
+                        }
+                    ],
+                    "chapter_plan": {
+                        "chapter_count": 24,
+                        "target_word_count": 80000,
+                        "chapter_targets": ["Hook", "Escalation"],
+                        "pov_plan": "Single POV",
+                        "cliffhanger_cadence": "Every 3 chapters",
+                    },
+                    "style_controls": {
+                        "palette_id": "SP-SUSPENSE-CLIPPED-V1",
+                        "tone": 0.4,
+                        "diction": 0.5,
+                        "rhythm": 0.6,
+                        "narration_distance": 0.5,
+                        "content_intensity": 0.4,
+                        "banned_moves": ["purple prose"],
+                    },
+                    "runtime_controls": {
+                        "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                        "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+                        "selected_packs": {
+                            "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+                            "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+                            "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+                            "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+                            "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+                            "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
+                        },
+                        "control_notes": [
+                            "Imported extraction packs remain surfaced as inspectable structured controls.",
+                            "Unknown-rights packs stay in abstraction-only downstream mode unless explicitly cleared.",
+                        ],
+                    },
+                    "continuity_plan": {
+                        "canonical_facts": ["Storm begins day 3"],
+                        "setup_payoff_pairs": ["Signal glitch/payoff decode"],
+                        "unresolved_threads": ["Who sent the signal?"],
+                    },
+                    "qa_expectations": ["No POV shifts", "Keep intensity under 0.6"],
+                    "revision_posture": {
+                        "priorities": [
+                            {
+                                "priority": "developmental",
+                                "goal": "Clarify how evidence escalates public stakes.",
+                                "guardrail": "Do not collapse the institutional process into exposition.",
+                            }
+                        ],
+                        "non_regression_constraints": [
+                            "Preserve locked framework beats and continuity obligations."
+                        ],
+                    },
+                    "export_posture": {
+                        "working_bundle": {
+                            "scope": "project",
+                            "required_artifacts": ["novel_spec", "scene_plan", "chapter_packet"],
+                            "audit_notes": [
+                                "Working export must retain visible upstream control artifacts."
+                            ],
+                        },
+                        "release_bundle": {
+                            "scope": "release",
+                            "required_artifacts": [
+                                "novel_spec",
+                                "chapter_packet",
+                                "continuity_ledger",
+                                "qa_results",
+                                "revision_log",
+                            ],
+                            "audit_notes": [
+                                "Release export must carry the locked spec snapshot and audit trail."
+                            ],
+                        },
+                    },
                 }
-            }
-        ],
-        "forward_compat_notes": "Additional submodels may be introduced for deeper planning."
-    })
+            ],
+            "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
+        },
+    )
 
     metadata: BaseMetadata
     lock_status: Literal["locked", "unlocked"]
+    mode_metadata: ModeMetadata | None = None
+    governance: GovernanceStateSnapshot | None = None
+    linked_documents: list[LinkedDocumentRef] = Field(default_factory=list)
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+    governing_baseline: GoverningBaseline | None = None
+    compiled_governing_snapshot: CompiledGoverningSnapshot | None = None
+    schema_authority: SchemaAuthorityRecord | None = None
     commercial_positioning: CommercialPositioning
     story_architecture: StoryArchitecture
     characters: list[CharacterProfile]
@@ -568,44 +817,45 @@ class SetupPayoff(BaseModel):
 
 
 class ContinuityLedger(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "LEDGER-000001",
-                    "type": "continuity_ledger",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["SPEC-000001"],
-                    "tags": ["continuity"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Continuity ledger for draft."
-                },
-                "entities": [
-                    {
-                        "entity_id": "CHAR-000001",
-                        "entity_type": "character",
-                        "name": "Dr. Lane",
-                        "details": "Team lead."
-                    }
-                ],
-                "timeline": [
-                    {
-                        "event_id": "EVT-000001",
-                        "summary": "Signal detected",
-                        "chapter_ref": "CH-0001"
-                    }
-                ],
-                "setup_payoff": [
-                    {"setup": "Signal glitch", "payoff": "Decoded in climax"}
-                ],
-                "unresolved_threads": ["Who sent the signal?"]
-            }
-        ],
-        "forward_compat_notes": "Entity relationship graphs may be added later."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "LEDGER-000001",
+                        "type": "continuity_ledger",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["continuity"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Continuity ledger for draft.",
+                    },
+                    "entities": [
+                        {
+                            "entity_id": "CHAR-000001",
+                            "entity_type": "character",
+                            "name": "Dr. Lane",
+                            "details": "Team lead.",
+                        }
+                    ],
+                    "timeline": [
+                        {
+                            "event_id": "EVT-000001",
+                            "summary": "Signal detected",
+                            "chapter_ref": "CH-0001",
+                        }
+                    ],
+                    "setup_payoff": [{"setup": "Signal glitch", "payoff": "Decoded in climax"}],
+                    "unresolved_threads": ["Who sent the signal?"],
+                }
+            ],
+            "forward_compat_notes": "Entity relationship graphs may be added later.",
+        },
+    )
 
     metadata: BaseMetadata
     entities: list[ContinuityEntity]
@@ -629,38 +879,39 @@ class StyleQaCheck(BaseModel):
 
 
 class StylePalette(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "STYLE-000001",
-                    "type": "style_palette",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": [],
-                    "tags": ["style"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Clean, tense thriller style."
-                },
-                "parameters": {
-                    "tone": 0.4,
-                    "diction": 0.5,
-                    "rhythm": 0.6,
-                    "narration_distance": 0.5,
-                    "content_intensity": 0.4
-                },
-                "constraints": [
-                    {"rule": "Avoid author mimicry", "rationale": "Originality-safe"}
-                ],
-                "qa_checks": [
-                    {"check": "No living-author cues", "expectation": "Pass"}
-                ]
-            }
-        ],
-        "forward_compat_notes": "Palette mappings to genre bands may be added."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "STYLE-000001",
+                        "type": "style_palette",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": [],
+                        "tags": ["style"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Clean, tense thriller style.",
+                    },
+                    "parameters": {
+                        "tone": 0.4,
+                        "diction": 0.5,
+                        "rhythm": 0.6,
+                        "narration_distance": 0.5,
+                        "content_intensity": 0.4,
+                    },
+                    "constraints": [
+                        {"rule": "Avoid author mimicry", "rationale": "Originality-safe"}
+                    ],
+                    "qa_checks": [{"check": "No living-author cues", "expectation": "Pass"}],
+                }
+            ],
+            "forward_compat_notes": "Palette mappings to genre bands may be added.",
+        },
+    )
 
     metadata: BaseMetadata
     parameters: dict[str, float]
@@ -679,36 +930,39 @@ class QaCheckResult(BaseModel):
 
 
 class QaResults(BaseModel):
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "QA-000001",
-                    "type": "qa_results",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["CH-0001"],
-                    "tags": ["qa"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "QA results for chapter 1."
-                },
-                "target_id": "CH-0001",
-                "overall_status": "pass",
-                "checks": [
-                    {
-                        "check": "POV consistency",
-                        "status": "pass",
-                        "severity": "low",
-                        "notes": "Single POV maintained.",
-                        "remediation": ""
-                    }
-                ]
-            }
-        ],
-        "forward_compat_notes": "Automated metrics can extend check payloads."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "QA-000001",
+                        "type": "qa_results",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["CH-0001"],
+                        "tags": ["qa"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "QA results for chapter 1.",
+                    },
+                    "target_id": "CH-0001",
+                    "overall_status": "pass",
+                    "checks": [
+                        {
+                            "check": "POV consistency",
+                            "status": "pass",
+                            "severity": "low",
+                            "notes": "Single POV maintained.",
+                            "remediation": "",
+                        }
+                    ],
+                }
+            ],
+            "forward_compat_notes": "Automated metrics can extend check payloads.",
+        },
+    )
 
     metadata: BaseMetadata
     target_id: StableId
@@ -761,34 +1015,37 @@ class RevisionPassResult(BaseModel):
 class RevisionLog(BaseModel):
     """Complete record of a multi-pass revision cycle."""
 
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "REV-000001",
-                    "type": "revision_log",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2025-01-28",
-                    "updated": "2025-01-28",
-                    "depends_on": ["QA-000001"],
-                    "tags": ["revision"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Revision log for spec SPEC-000001."
-                },
-                "target_id": "SPEC-000001",
-                "initial_qa_status": "fail",
-                "final_qa_status": "pass",
-                "total_passes": 2,
-                "total_issues_found": 3,
-                "total_issues_resolved": 3,
-                "passes": [],
-                "revision_complete": True,
-                "summary": "All issues resolved in 2 passes."
-            }
-        ],
-        "forward_compat_notes": "May add per-chapter revision granularity."
-    })
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "REV-000001",
+                        "type": "revision_log",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["QA-000001"],
+                        "tags": ["revision"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Revision log for spec SPEC-000001.",
+                    },
+                    "target_id": "SPEC-000001",
+                    "initial_qa_status": "fail",
+                    "final_qa_status": "pass",
+                    "total_passes": 2,
+                    "total_issues_found": 3,
+                    "total_issues_resolved": 3,
+                    "passes": [],
+                    "revision_complete": True,
+                    "summary": "All issues resolved in 2 passes.",
+                }
+            ],
+            "forward_compat_notes": "May add per-chapter revision granularity.",
+        },
+    )
 
     metadata: BaseMetadata
     target_id: StableId
@@ -940,170 +1197,353 @@ class RevisionLaneSummary(BaseModel):
     rejected_count: int = 0
 
 
+class ChapterBriefDocument(BaseModel):
+    """Governed execution/planning/control document for one chapter."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: StableId
+    document_type: Literal["chapter_brief"] = "chapter_brief"
+    planning_row_id: StableId
+    governed_by_spec_revision_id: StableId | None = None
+    planning_snapshot: dict[str, Any] = Field(default_factory=dict)
+    governing_matrix: GoverningMatrix | None = None
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+    summary: str = ""
+
+
+class ChapterDraftDocument(BaseModel):
+    """Prose manuscript document paired with a governed chapter brief."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: StableId | None = None
+    document_type: Literal["chapter_draft"] = "chapter_draft"
+    manuscript_html: str = ""
+    manuscript_revision_ids: list[str] = Field(default_factory=list)
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+    summary: str = ""
+
+
 class ChapterPacket(BaseModel):
     """Governed chapter-level production artifact for the Archive Siege flagship path."""
 
-    model_config = ConfigDict(extra="forbid", json_schema_extra={
-        "examples": [
-            {
-                "metadata": {
-                    "id": "CHPK-ARCHIVE-001",
-                    "type": "chapter_packet",
-                    "status": "active",
-                    "version": "v1.0",
-                    "created": "2026-03-27",
-                    "updated": "2026-03-27",
-                    "depends_on": ["SPEC-000001", "PLAN-SPEC-000001-001"],
-                    "tags": ["chapter-packet", "archive-siege"],
-                    "provenance": {"source": "generated", "rights": "owned"},
-                    "summary": "Governed chapter packet for Archive Siege Chapter 1."
-                },
-                "packet_id": "CHPK-ARCHIVE-001",
-                "chapter_id": "CH-ARCHIVE-001",
-                "chapter_number": 1,
-                "title": "Inventory of the Dead",
-                "queue_state": "approved",
-                "approval_status": "approved",
-                "spec_id": "SPEC-000001",
-                "spec_revision_id": "SPEC-000001",
-                "governing_matrix": {
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "CHPK-ARCHIVE-001",
+                        "type": "chapter_packet",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2026-03-27",
+                        "updated": "2026-03-27",
+                        "depends_on": ["SPEC-000001", "PLAN-SPEC-000001-001"],
+                        "tags": ["chapter-packet", "archive-siege"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Governed chapter packet for Archive Siege Chapter 1.",
+                    },
+                    "packet_id": "CHPK-ARCHIVE-001",
+                    "chapter_id": "CH-ARCHIVE-001",
+                    "chapter_number": 1,
+                    "title": "Inventory of the Dead",
+                    "queue_state": "approved",
+                    "approval_status": "approved",
+                    "spec_id": "SPEC-000001",
                     "spec_revision_id": "SPEC-000001",
-                    "framework_id": "save-the-cat",
-                    "predraft_refs": {
-                        "structure_model": {
-                            "ref_id": "predraft:structure_model",
-                            "ref_type": "predraft_artifact",
-                            "label": "Structure model",
-                            "artifact_id": "STRUCT-000001",
-                            "revision_id": "STRUCT-000001",
-                            "summary": "Save the Cat beat scaffold for Archive Siege.",
-                            "governance_mode": "locked-upstream",
-                            "rights_posture": "owned"
-                        }
+                    "mode_metadata": {
+                        "workflow_mode": "quick_draft",
+                        "default_mode": False,
+                        "stronger_lock_posture": True,
+                        "mode_note": "Chapter packets in the current MVP inherit the strongest lock posture while Hybrid mode groundwork is added.",
                     },
-                    "structure_obligations": [
-                        {
-                            "obligation_id": "struct:hook",
-                            "category": "structure",
-                            "label": "Opening hook must foreground altered records.",
-                            "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine.",
-                            "source_ref_ids": ["predraft:structure_model"],
-                            "expected_signals": ["altered casualty list", "archive evidence chain"]
-                        }
-                    ],
-                    "scene_obligations": [],
-                    "cast_obligations": [],
-                    "relationship_obligations": [],
-                    "world_rule_obligations": [],
-                    "runtime_control_obligations": [
-                        {
-                            "ref_id": "runtime:genre_bundle",
-                            "ref_type": "runtime_control",
-                            "label": "Psychological thriller genre bundle",
-                            "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
-                            "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
-                            "summary": "Commercial suspense and paranoia posture.",
-                            "governance_mode": "active",
-                            "rights_posture": "owned"
-                        }
-                    ],
-                    "editorial_posture": {
-                        "revision_priorities": ["developmental", "continuity", "line"],
-                        "export_posture": {"working_bundle_scope": "project", "release_bundle_scope": "release"}
-                    }
-                },
-                "planning_row_id": "PLAN-SPEC-000001-001",
-                "planning_snapshot": {
-                    "structure_role": "Hook",
-                    "pov": "Mara Vale",
-                    "target_words": 7600,
-                },
-                "runtime_controls_snapshot": {
-                    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
-                    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
-                    "selected_packs": {
-                        "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                        "compatibility_fields": {
+                            "queue_state": "approved",
+                            "approval_status": "approved",
+                        },
+                        "notes": [
+                            "Chapter Brief approval governs the paired chapter draft.",
+                            "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+                        ],
                     },
-                    "control_notes": ["Rights-unknown packs remain abstraction-only."]
-                },
-                "trace_metadata": {
-                    "framework_id": "save-the-cat",
-                    "planning_mode": "locked-spec-driven"
-                },
-                "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
-                "manuscript_revision_ids": ["MANU-000001"],
-                "continuity_proposals": [
-                    {
-                        "proposal_id": "CPROP-CHPK-ARCHIVE-001-001",
-                        "label": "Knowledge update 1",
-                        "entry_type": "knowledge",
-                        "entity_id": "CHAR-000001",
-                        "key": "ch-archive-001-evidence",
-                        "value": "Mara preserves the altered casualty list.",
-                        "scene_ref": "SCENE-CH-ARCHIVE-001",
-                        "chapter_ref": "CH-ARCHIVE-001",
-                        "status": "committed",
-                        "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
-                        "impacted_refs": ["cast:CHAR-000001", "world:ledger-custody"],
-                        "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
-                        "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record."
-                    }
-                ],
-                "qa_gate_results": [
-                    {
-                        "gate_id": "chapter-plan-alignment",
-                        "label": "Chapter-plan alignment",
-                        "status": "pass",
-                        "severity": "medium",
-                        "notes": "Current draft makes the opening hook legible.",
-                        "remediation": "",
-                        "blocking": True,
-                        "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
-                        "expected_signals": ["opening hook", "altered records", "archive evidence chain"],
-                        "observed_signals": ["altered casualty list", "archive evidence chain"],
-                        "decision_basis": "Expected structural and scene signals are present in the draft.",
-                        "failed_obligations": []
-                    }
-                ],
-                "revision_tasks": [
-                    {
-                        "task_id": "RTASK-CHPK-ARCHIVE-001-001",
-                        "lane": "developmental",
-                        "status": "completed",
-                        "title": "Sharpen archive-forensics hook",
-                        "description": "Keep the archive engine visible in the opening beats.",
-                        "source_gate_id": "chapter-plan-alignment",
-                        "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
-                        "accepted_changes": ["Moved the evidence discovery beat earlier."],
-                        "rejected_changes": [],
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "governs",
+                            "impact_level": "blocking",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "The approved Blueprint governs the chapter brief and downstream draft.",
+                        },
+                        {
+                            "document_id": "PLAN-SPEC-000001-001",
+                            "document_type": "planning_row",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "The chapter brief derives from the approved Planning Board row.",
+                        },
+                        {
+                            "document_id": "GSNAP-SPEC-000001",
+                            "document_type": "compiled_governing_snapshot",
+                            "relation": "snapshots",
+                            "impact_level": "blocking",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs.",
+                        },
+                    ],
+                    "compiled_governing_snapshot": {
+                        "snapshot_id": "GSNAP-SPEC-000001",
+                        "source_document_ids": ["SPEC-000001", "STRUCT-000001", "SCENES-000001"],
+                        "compiled_from_revision_id": "SPEC-000001",
+                        "lock_status": "locked",
+                        "freshness_state": "fresh",
+                        "reconcile_state": "not_required",
+                        "stale_reasons": [],
+                    },
+                    "governing_matrix": {
+                        "spec_revision_id": "SPEC-000001",
+                        "framework_id": "save-the-cat",
+                        "predraft_refs": {
+                            "structure_model": {
+                                "ref_id": "predraft:structure_model",
+                                "ref_type": "predraft_artifact",
+                                "label": "Structure model",
+                                "artifact_id": "STRUCT-000001",
+                                "revision_id": "STRUCT-000001",
+                                "summary": "Save the Cat beat scaffold for Archive Siege.",
+                                "governance_mode": "locked-upstream",
+                                "rights_posture": "owned",
+                            }
+                        },
+                        "structure_obligations": [
+                            {
+                                "obligation_id": "struct:hook",
+                                "category": "structure",
+                                "label": "Opening hook must foreground altered records.",
+                                "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine.",
+                                "source_ref_ids": ["predraft:structure_model"],
+                                "expected_signals": [
+                                    "altered casualty list",
+                                    "archive evidence chain",
+                                ],
+                            }
+                        ],
+                        "scene_obligations": [],
+                        "cast_obligations": [],
+                        "relationship_obligations": [],
+                        "world_rule_obligations": [],
+                        "runtime_control_obligations": [
+                            {
+                                "ref_id": "runtime:genre_bundle",
+                                "ref_type": "runtime_control",
+                                "label": "Psychological thriller genre bundle",
+                                "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                                "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                                "summary": "Commercial suspense and paranoia posture.",
+                                "governance_mode": "active",
+                                "rights_posture": "owned",
+                            }
+                        ],
+                        "editorial_posture": {
+                            "revision_priorities": ["developmental", "continuity", "line"],
+                            "export_posture": {
+                                "working_bundle_scope": "project",
+                                "release_bundle_scope": "release",
+                            },
+                        },
+                    },
+                    "planning_row_id": "PLAN-SPEC-000001-001",
+                    "planning_snapshot": {
+                        "structure_role": "Hook",
+                        "pov": "Mara Vale",
+                        "target_words": 7600,
+                    },
+                    "runtime_controls_snapshot": {
+                        "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+                        "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+                        "selected_packs": {"voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"},
+                        "control_notes": ["Rights-unknown packs remain abstraction-only."],
+                    },
+                    "trace_metadata": {
+                        "framework_id": "save-the-cat",
+                        "planning_mode": "locked-spec-driven",
+                    },
+                    "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+                    "manuscript_revision_ids": ["MANU-000001"],
+                    "chapter_brief": {
+                        "document_id": "BRIEF-CHPK-ARCHIVE-001",
+                        "document_type": "chapter_brief",
+                        "planning_row_id": "PLAN-SPEC-000001-001",
+                        "governed_by_spec_revision_id": "SPEC-000001",
+                        "planning_snapshot": {
+                            "structure_role": "Hook",
+                            "pov": "Mara Vale",
+                            "target_words": 7600,
+                        },
+                        "governing_matrix": {
+                            "spec_revision_id": "SPEC-000001",
+                            "framework_id": "save-the-cat",
+                            "predraft_refs": {},
+                            "structure_obligations": [],
+                            "scene_obligations": [],
+                            "cast_obligations": [],
+                            "relationship_obligations": [],
+                            "world_rule_obligations": [],
+                            "runtime_control_obligations": [],
+                            "editorial_posture": {},
+                        },
+                        "governance": {
+                            "lifecycle_state": "active",
+                            "review_state": "approved",
+                            "governing_state": "governing",
+                            "freshness_state": "fresh",
+                            "readiness_state": "passed",
+                            "reconcile_state": "not_required",
+                            "export_state": "ready",
+                            "compatibility_fields": {
+                                "queue_state": "approved",
+                                "approval_status": "approved",
+                            },
+                            "notes": [
+                                "The chapter brief remains the governed execution plan for the paired prose draft."
+                            ],
+                        },
+                        "dependencies": [],
+                        "summary": "Governed execution brief for Archive Siege Chapter 1.",
+                    },
+                    "chapter_draft": {
+                        "document_id": "MANU-000001",
+                        "document_type": "chapter_draft",
+                        "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
                         "manuscript_revision_ids": ["MANU-000001"],
-                        "regression_notes": [],
-                        "source_refs": ["predraft:structure_model"],
-                        "failed_gate_ids": ["chapter-plan-alignment"],
-                        "closure_requirements": ["Keep the hook visible on page one."],
-                        "closure_evidence": ["Opening paragraph now centers the altered casualty list."],
-                        "resolved_obligation_ids": ["struct:hook"]
-                    }
-                ],
-                "revision_lane_summary": [
-                    {"lane": "developmental", "open_count": 0, "completed_count": 1, "rejected_count": 0}
-                ],
-                "blocking_reasons": [],
-                "regeneration_budget": 2,
-                "regeneration_used": 0,
-                "state_history": [
-                    {"state": "planned", "changed_at": "2026-03-27T12:00:00+00:00", "note": "Bootstrapped from approved planning."},
-                    {"state": "approved", "changed_at": "2026-03-27T12:30:00+00:00", "note": "Continuity and QA resolved."}
-                ]
-            }
-        ],
-    })
+                        "governance": {
+                            "lifecycle_state": "active",
+                            "review_state": "approved",
+                            "governing_state": "governing",
+                            "freshness_state": "fresh",
+                            "readiness_state": "passed",
+                            "reconcile_state": "not_required",
+                            "export_state": "ready",
+                            "compatibility_fields": {"manuscript_revision_ids": "MANU-000001"},
+                            "notes": [
+                                "The chapter draft is the prose manuscript paired to the governed chapter brief."
+                            ],
+                        },
+                        "dependencies": [],
+                        "summary": "Paired prose manuscript for Archive Siege Chapter 1.",
+                    },
+                    "continuity_proposals": [
+                        {
+                            "proposal_id": "CPROP-CHPK-ARCHIVE-001-001",
+                            "label": "Knowledge update 1",
+                            "entry_type": "knowledge",
+                            "entity_id": "CHAR-000001",
+                            "key": "ch-archive-001-evidence",
+                            "value": "Mara preserves the altered casualty list.",
+                            "scene_ref": "SCENE-CH-ARCHIVE-001",
+                            "chapter_ref": "CH-ARCHIVE-001",
+                            "status": "committed",
+                            "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
+                            "impacted_refs": ["cast:CHAR-000001", "world:ledger-custody"],
+                            "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
+                            "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record.",
+                        }
+                    ],
+                    "qa_gate_results": [
+                        {
+                            "gate_id": "chapter-plan-alignment",
+                            "label": "Chapter-plan alignment",
+                            "status": "pass",
+                            "severity": "medium",
+                            "notes": "Current draft makes the opening hook legible.",
+                            "remediation": "",
+                            "blocking": True,
+                            "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
+                            "expected_signals": [
+                                "opening hook",
+                                "altered records",
+                                "archive evidence chain",
+                            ],
+                            "observed_signals": ["altered casualty list", "archive evidence chain"],
+                            "decision_basis": "Expected structural and scene signals are present in the draft.",
+                            "failed_obligations": [],
+                        }
+                    ],
+                    "revision_tasks": [
+                        {
+                            "task_id": "RTASK-CHPK-ARCHIVE-001-001",
+                            "lane": "developmental",
+                            "status": "completed",
+                            "title": "Sharpen archive-forensics hook",
+                            "description": "Keep the archive engine visible in the opening beats.",
+                            "source_gate_id": "chapter-plan-alignment",
+                            "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
+                            "accepted_changes": ["Moved the evidence discovery beat earlier."],
+                            "rejected_changes": [],
+                            "manuscript_revision_ids": ["MANU-000001"],
+                            "regression_notes": [],
+                            "source_refs": ["predraft:structure_model"],
+                            "failed_gate_ids": ["chapter-plan-alignment"],
+                            "closure_requirements": ["Keep the hook visible on page one."],
+                            "closure_evidence": [
+                                "Opening paragraph now centers the altered casualty list."
+                            ],
+                            "resolved_obligation_ids": ["struct:hook"],
+                        }
+                    ],
+                    "revision_lane_summary": [
+                        {
+                            "lane": "developmental",
+                            "open_count": 0,
+                            "completed_count": 1,
+                            "rejected_count": 0,
+                        }
+                    ],
+                    "blocking_reasons": [],
+                    "regeneration_budget": 2,
+                    "regeneration_used": 0,
+                    "state_history": [
+                        {
+                            "state": "planned",
+                            "changed_at": "2026-03-27T12:00:00+00:00",
+                            "note": "Bootstrapped from approved planning.",
+                        },
+                        {
+                            "state": "approved",
+                            "changed_at": "2026-03-27T12:30:00+00:00",
+                            "note": "Continuity and QA resolved.",
+                        },
+                    ],
+                }
+            ],
+        },
+    )
 
     metadata: BaseMetadata
     packet_id: StableId
     chapter_id: StableId
     chapter_number: int
     title: str
+    mode_metadata: ModeMetadata | None = None
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+    compiled_governing_snapshot: CompiledGoverningSnapshot | None = None
     queue_state: Literal[
         "planned",
         "ready_to_draft",
@@ -1126,6 +1566,8 @@ class ChapterPacket(BaseModel):
     trace_metadata: dict[str, Any] = Field(default_factory=dict)
     manuscript_html: str = ""
     manuscript_revision_ids: list[str] = Field(default_factory=list)
+    chapter_brief: ChapterBriefDocument | None = None
+    chapter_draft: ChapterDraftDocument | None = None
     continuity_proposals: list[ContinuityProposal] = Field(default_factory=list)
     qa_gate_results: list[ChapterQaGate] = Field(default_factory=list)
     revision_tasks: list[RevisionTaskArtifact] = Field(default_factory=list)

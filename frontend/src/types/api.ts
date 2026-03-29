@@ -91,6 +91,9 @@ export interface GoldenPathRunDetail {
 export interface GoldenPathSpecSummary {
   spec_id: string | null;
   lock_status: string;
+  workflow_mode?: 'hybrid' | 'quick_draft' | null;
+  governing_state?: string | null;
+  freshness_state?: string | null;
   genre: string | null;
   audience: string | null;
   promise: string | null;
@@ -434,6 +437,35 @@ export interface GoverningReference {
   rights_posture?: string | null;
 }
 
+export interface GovernanceStateSnapshot {
+  lifecycle_state: 'draft' | 'active' | 'superseded' | 'archived';
+  review_state: 'unreviewed' | 'reviewed' | 'approved' | 'rejected';
+  governing_state: 'non_governing' | 'governing' | 'locked' | 'unlocked';
+  freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  readiness_state: 'not_checked' | 'in_review' | 'passed' | 'failed' | 'waived';
+  reconcile_state: 'not_required' | 'required' | 'in_progress' | 'completed';
+  export_state: 'not_ready' | 'ready_with_warnings' | 'ready' | 'blocked';
+  compatibility_fields?: Record<string, string>;
+  notes?: string[];
+}
+
+export interface ModeMetadata {
+  workflow_mode: 'hybrid' | 'quick_draft';
+  default_mode: boolean;
+  stronger_lock_posture: boolean;
+  mode_note?: string;
+}
+
+export interface DocumentDependency {
+  document_id: string;
+  document_type: string;
+  relation: 'governs' | 'derives_from' | 'references' | 'informs' | 'depends_on' | 'snapshots' | 'supersedes';
+  impact_level: 'advisory' | 'material' | 'blocking' | 'export_critical';
+  freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  reconcile_state: 'not_required' | 'required' | 'in_progress' | 'completed';
+  summary?: string;
+}
+
 export interface GoverningObligation {
   obligation_id: string;
   label: string;
@@ -454,6 +486,38 @@ export interface GoverningMatrix {
   world_rule_obligations: GoverningObligation[];
   runtime_control_obligations: GoverningReference[];
   editorial_posture?: Record<string, unknown> | null;
+}
+
+export interface CompiledGoverningSnapshot {
+  snapshot_id: string;
+  source_document_ids: string[];
+  compiled_from_revision_id: string;
+  lock_status: 'locked' | 'unlocked';
+  freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  reconcile_state: 'not_required' | 'required' | 'in_progress' | 'completed';
+  stale_reasons: string[];
+}
+
+export interface ChapterBriefDocument {
+  document_id: string;
+  document_type: 'chapter_brief';
+  planning_row_id: string;
+  governed_by_spec_revision_id?: string | null;
+  planning_snapshot: Record<string, unknown>;
+  governing_matrix?: GoverningMatrix | null;
+  governance?: GovernanceStateSnapshot | null;
+  dependencies?: DocumentDependency[];
+  summary?: string;
+}
+
+export interface ChapterDraftDocument {
+  document_id?: string | null;
+  document_type: 'chapter_draft';
+  manuscript_html: string;
+  manuscript_revision_ids: string[];
+  governance?: GovernanceStateSnapshot | null;
+  dependencies?: DocumentDependency[];
+  summary?: string;
 }
 
 export interface ChapterContinuityProposal {
@@ -548,6 +612,10 @@ export interface ChapterPacket {
   chapter_id: string;
   chapter_number: number;
   title: string;
+  mode_metadata?: ModeMetadata | null;
+  governance?: GovernanceStateSnapshot | null;
+  dependencies?: DocumentDependency[];
+  compiled_governing_snapshot?: CompiledGoverningSnapshot | null;
   queue_state: 'planned' | 'ready_to_draft' | 'drafting' | 'continuity_review' | 'qa_blocked' | 'revision_required' | 'approved';
   approval_status: 'pending' | 'approved' | 'rejected';
   spec_id: string;
@@ -561,6 +629,8 @@ export interface ChapterPacket {
   trace_metadata: Record<string, unknown>;
   manuscript_html: string;
   manuscript_revision_ids: string[];
+  chapter_brief?: ChapterBriefDocument | null;
+  chapter_draft?: ChapterDraftDocument | null;
   continuity_proposals: ChapterContinuityProposal[];
   qa_gate_results: ChapterQaGate[];
   revision_tasks: ChapterRevisionTask[];
