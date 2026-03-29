@@ -368,6 +368,7 @@ class PreparedConceptRun(BaseModel):
     research: ResearchPacket
     concept_candidates: list[ConceptCandidate]
     auto_selected_concept_id: str | None = None
+    seed_fidelity_trace: dict[str, Any] = Field(default_factory=dict)
 
 
 class PreparedSpecRun(BaseModel):
@@ -1836,6 +1837,20 @@ class GoldenPathRunner:
 
         generator = ConceptGenerator()
         concepts = generator.generate(seed, research, user_input.genre, count=3)
+
+        # Build seed fidelity trace so downstream stages can verify that
+        # seed signals (themes, constraints, differentiators) were carried
+        # forward into the generated concept packets.
+        seed_fidelity_trace: dict[str, Any] = {
+            "seed_id": seed.metadata.id,
+            "seed_themes": list(seed.themes),
+            "seed_setting": seed.setting,
+            "seed_characters": list(seed.characters),
+            "seed_premise": seed.premise,
+            "concepts_generated": len(concepts),
+            "concept_ids": [c.metadata.id for c in concepts],
+        }
+
         stages.append(
             StageResult(
                 stage="concept_generation",
@@ -1868,6 +1883,7 @@ class GoldenPathRunner:
             research=research,
             concept_candidates=ranked,
             auto_selected_concept_id=selected.concept.metadata.id,
+            seed_fidelity_trace=seed_fidelity_trace,
         )
 
     # ------------------------------------------------------------------

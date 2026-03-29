@@ -14,6 +14,8 @@ VALID_CATEGORIES = frozenset({
     "pacing",
     "completeness",
     "revision_delta",
+    "plan_specificity",
+    "placeholder_detection",
 })
 
 
@@ -116,6 +118,8 @@ def create_default_registry() -> EvaluationRegistry:
         ContinuityEvaluator,
         ContradictionDetector,
         PacingEvaluator,
+        PlaceholderDetector,
+        PlanSpecificityEvaluator,
         RevisionDeltaEvaluator,
         StyleFitEvaluator,
     )
@@ -127,4 +131,6 @@ def create_default_registry() -> EvaluationRegistry:
     registry.register(PacingEvaluator())
     registry.register(CompletenessEvaluator())
     registry.register(RevisionDeltaEvaluator())
+    registry.register(PlanSpecificityEvaluator())
+    registry.register(PlaceholderDetector())
     return registry

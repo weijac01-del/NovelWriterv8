@@ -209,7 +209,7 @@ class TestRegistry:
 
     def test_list_all(self):
         registry = create_default_registry()
-        assert len(registry.list_all()) == 6
+        assert len(registry.list_all()) == 8
 
     def test_validate_default_registry(self):
         registry = create_default_registry()

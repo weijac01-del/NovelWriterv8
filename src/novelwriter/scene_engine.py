@@ -8,6 +8,7 @@ tracking of revelations and beat coverage.
 from __future__ import annotations
 
 import math
+import re
 import secrets
 from datetime import UTC, date, datetime
 
@@ -96,6 +97,59 @@ def _distribute_chapters(total: int, num_arcs: int) -> list[int]:
     for i in range(remainder):
         counts[(mid + i) % num_arcs] += 1
     return counts
+
+
+# ---------------------------------------------------------------------------
+# Post-generation placeholder detection
+# ---------------------------------------------------------------------------
+
+_PLACEHOLDER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("[TODO]", re.compile(r"\[TODO\]", re.IGNORECASE)),
+    ("Lorem ipsum", re.compile(r"Lorem\s+ipsum", re.IGNORECASE)),
+    ("[INSERT", re.compile(r"\[INSERT", re.IGNORECASE)),
+    ("[TBD]", re.compile(r"\[TBD\]", re.IGNORECASE)),
+    ("[PLACEHOLDER", re.compile(r"\[PLACEHOLDER", re.IGNORECASE)),
+    ("[FIXME", re.compile(r"\[FIXME", re.IGNORECASE)),
+    ("filler: blah blah", re.compile(r"blah\s+blah", re.IGNORECASE)),
+    ("filler: etc etc", re.compile(r"etc\s+etc", re.IGNORECASE)),
+    ("scaffolding tag", re.compile(r"<\s*(?:scene\s+description|dialogue|action\s+sequence|transition)\s*>", re.IGNORECASE)),
+    ("TODO comment", re.compile(r"#\s*TODO\b", re.IGNORECASE)),
+    ("chapter placeholder", re.compile(r"CHAPTER\s+\d+\s+GOES\s+HERE", re.IGNORECASE)),
+    ("flesh out later", re.compile(r"flesh\s+this\s+out\s+later", re.IGNORECASE)),
+    ("expand this section", re.compile(r"expand\s+this\s+section", re.IGNORECASE)),
+    ("insert description here", re.compile(r"insert\s+description\s+here", re.IGNORECASE)),
+    ("add dialogue here", re.compile(r"add\s+dialogue\s+here", re.IGNORECASE)),
+]
+
+
+def check_placeholder_content(text: str) -> list[str]:
+    """Return a list of detected placeholder patterns found in *text*.
+
+    Each entry is a human-readable description of the match.  An empty
+    list means no placeholders were detected.
+    """
+    detected: list[str] = []
+    for label, pattern in _PLACEHOLDER_PATTERNS:
+        matches = pattern.findall(text)
+        if matches:
+            detected.append(
+                f"{label} (×{len(matches)})" if len(matches) > 1
+                else label
+            )
+
+    # Repetitive filler: same sentence appearing 3+ times
+    sentences = [s.strip() for s in re.split(r"[.!?]+", text) if s.strip()]
+    seen: dict[str, int] = {}
+    for sentence in sentences:
+        key = sentence.lower().strip()
+        if len(key.split()) >= 3:
+            seen[key] = seen.get(key, 0) + 1
+    for key, count in seen.items():
+        if count >= 3:
+            short = key[:60] + "…" if len(key) > 60 else key
+            detected.append(f"Repetitive sentence '{short}' (×{count})")
+
+    return detected
 
 
 # ---------------------------------------------------------------------------

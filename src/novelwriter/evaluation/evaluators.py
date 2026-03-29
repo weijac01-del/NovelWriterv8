@@ -677,3 +677,357 @@ class RevisionDeltaEvaluator(EvaluatorBase):
             ),
             evaluated_at=_now_iso(),
         )
+
+
+# ------------------------------------------------------------------
+# PlanSpecificityEvaluator
+# ------------------------------------------------------------------
+
+class PlanSpecificityEvaluator(EvaluatorBase):
+    """Flags generic or placeholder chapter/scene plans.
+
+    Expects artifacts:
+      - ``plan_text``: the chapter or scene plan text
+      - ``chapter_count``: number of planned chapters (int)
+    Context may include:
+      - ``character_names``: list of character name strings
+    """
+
+    _VAGUE_PHRASES: list[str] = [
+        "introduces conflict",
+        "resolves tension",
+        "builds suspense",
+        "raises the stakes",
+        "deepens the mystery",
+        "moves the plot forward",
+        "character development occurs",
+        "tension escalates",
+        "things come to a head",
+        "everything changes",
+        "conflict arises",
+        "stakes are raised",
+        "something unexpected happens",
+        "a revelation occurs",
+        "emotions run high",
+    ]
+
+    @property
+    def evaluator_id(self) -> str:
+        return "plan_specificity_evaluator"
+
+    @property
+    def category(self) -> str:
+        return "plan_specificity"
+
+    @property
+    def required_inputs(self) -> list[str]:
+        return ["plan_text", "chapter_count"]
+
+    @property
+    def output_schema_name(self) -> str:
+        return "EvaluationResult"
+
+    def evaluate(
+        self,
+        artifacts: dict[str, Any],
+        context: dict[str, Any] | None = None,
+    ) -> EvaluationResult:
+        plan_text: str = artifacts.get("plan_text", "")
+        chapter_count: int = artifacts.get("chapter_count", 1)
+        ctx = context or {}
+        character_names: list[str] = ctx.get("character_names", [])
+
+        findings: list[EvaluationFinding] = []
+        plan_lower = plan_text.lower()
+
+        # Check 1: vague language
+        vague_hits: list[str] = []
+        for phrase in self._VAGUE_PHRASES:
+            if phrase in plan_lower:
+                vague_hits.append(phrase)
+
+        if vague_hits:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Vague planning language detected",
+                description=(
+                    f"Plan contains {len(vague_hits)} generic phrase(s) "
+                    f"that lack specificity."
+                ),
+                severity=Severity.medium,
+                evidence=[f"Vague phrase: '{p}'" for p in vague_hits[:5]],
+                recommendation=(
+                    "Replace generic phrases with concrete plot events, "
+                    "character actions, and scene-level beats."
+                ),
+            ))
+
+        # Check 2: missing scene-level beats
+        scene_indicators = [
+            "scene", "beat", "opening scene", "closing scene",
+            "scene 1", "scene 2", "int.", "ext.",
+        ]
+        has_scene_beats = any(
+            ind in plan_lower for ind in scene_indicators
+        )
+        if chapter_count > 0 and not has_scene_beats:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Missing scene-level beats",
+                description=(
+                    "Plan does not contain scene-level breakdowns. "
+                    "Each chapter should specify individual scene beats."
+                ),
+                severity=Severity.high,
+                evidence=[
+                    f"Chapter count: {chapter_count}",
+                    "No scene/beat indicators found in plan text",
+                ],
+                recommendation=(
+                    "Add scene-level beats for each chapter specifying "
+                    "location, characters present, and key actions."
+                ),
+            ))
+
+        # Check 3: missing character arc references
+        if character_names:
+            missing_chars: list[str] = []
+            for name in character_names:
+                if name.lower() not in plan_lower:
+                    missing_chars.append(name)
+
+            if missing_chars:
+                findings.append(EvaluationFinding(
+                    finding_id=_make_id(),
+                    evaluator_id=self.evaluator_id,
+                    category=self.category,
+                    title="Missing character arc references",
+                    description=(
+                        f"{len(missing_chars)} character(s) not referenced "
+                        f"in the plan text."
+                    ),
+                    severity=Severity.medium,
+                    evidence=[
+                        f"Missing: {name}" for name in missing_chars[:5]
+                    ],
+                    recommendation=(
+                        "Reference each major character's arc progression "
+                        "in the plan to ensure narrative coherence."
+                    ),
+                ))
+
+        total_checks = 3
+        issue_count = len(findings)
+        score = round(max(0.0, 1.0 - (issue_count / total_checks)), 3)
+        return EvaluationResult(
+            evaluator_id=self.evaluator_id,
+            category=self.category,
+            score=score,
+            passed=score >= 0.6,
+            findings=findings,
+            evidence_summary=(
+                f"Plan specificity: {issue_count} issues in "
+                f"{total_checks} checks, score {score}."
+            ),
+            evaluated_at=_now_iso(),
+        )
+
+
+# ------------------------------------------------------------------
+# PlaceholderDetector
+# ------------------------------------------------------------------
+
+class PlaceholderDetector(EvaluatorBase):
+    """Detects placeholder content, filler text, and scaffolding in drafts.
+
+    Expects artifacts:
+      - ``text``: draft narrative text
+    """
+
+    _PLACEHOLDER_PATTERNS: list[re.Pattern[str]] = [
+        re.compile(r"\[TODO\]", re.IGNORECASE),
+        re.compile(r"\[INSERT", re.IGNORECASE),
+        re.compile(r"\[TBD\]", re.IGNORECASE),
+        re.compile(r"\[PLACEHOLDER", re.IGNORECASE),
+        re.compile(r"\[FIXME", re.IGNORECASE),
+        re.compile(r"\[FILL\s+IN", re.IGNORECASE),
+        re.compile(r"Lorem\s+ipsum", re.IGNORECASE),
+    ]
+
+    _FILLER_PHRASES: list[str] = [
+        "and so on and so forth",
+        "etc etc",
+        "blah blah",
+        "yadda yadda",
+        "more stuff happens here",
+        "continue the story here",
+        "something something",
+        "insert description here",
+        "add dialogue here",
+        "flesh this out later",
+        "expand this section",
+        "need to write this part",
+    ]
+
+    _SCAFFOLDING_PATTERNS: list[re.Pattern[str]] = [
+        re.compile(r"<\s*scene\s+description\s*>", re.IGNORECASE),
+        re.compile(r"<\s*dialogue\s*>", re.IGNORECASE),
+        re.compile(r"<\s*action\s+sequence\s*>", re.IGNORECASE),
+        re.compile(r"<\s*transition\s*>", re.IGNORECASE),
+        re.compile(r"#\s*TODO\b", re.IGNORECASE),
+        re.compile(r"CHAPTER\s+\d+\s+GOES\s+HERE", re.IGNORECASE),
+    ]
+
+    @property
+    def evaluator_id(self) -> str:
+        return "placeholder_detector"
+
+    @property
+    def category(self) -> str:
+        return "placeholder_detection"
+
+    @property
+    def required_inputs(self) -> list[str]:
+        return ["text"]
+
+    @property
+    def output_schema_name(self) -> str:
+        return "EvaluationResult"
+
+    def evaluate(
+        self,
+        artifacts: dict[str, Any],
+        context: dict[str, Any] | None = None,
+    ) -> EvaluationResult:
+        text: str = artifacts.get("text", "")
+        text_lower = text.lower()
+
+        findings: list[EvaluationFinding] = []
+
+        # Check 1: explicit placeholder markers
+        placeholder_hits: list[str] = []
+        for pat in self._PLACEHOLDER_PATTERNS:
+            matches = pat.findall(text)
+            placeholder_hits.extend(matches)
+
+        if placeholder_hits:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Placeholder markers detected",
+                description=(
+                    f"Found {len(placeholder_hits)} placeholder marker(s) "
+                    f"in draft text."
+                ),
+                severity=Severity.critical,
+                evidence=[
+                    f"Marker: '{h}'" for h in placeholder_hits[:5]
+                ],
+                recommendation=(
+                    "Replace all placeholder markers with actual "
+                    "narrative content before finalising the draft."
+                ),
+            ))
+
+        # Check 2: filler phrases
+        filler_hits: list[str] = []
+        for phrase in self._FILLER_PHRASES:
+            if phrase in text_lower:
+                filler_hits.append(phrase)
+
+        if filler_hits:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Filler phrases detected",
+                description=(
+                    f"Found {len(filler_hits)} filler phrase(s) "
+                    f"indicating incomplete writing."
+                ),
+                severity=Severity.high,
+                evidence=[
+                    f"Filler: '{p}'" for p in filler_hits[:5]
+                ],
+                recommendation=(
+                    "Replace filler phrases with developed prose."
+                ),
+            ))
+
+        # Check 3: generic scaffolding text
+        scaffolding_hits: list[str] = []
+        for pat in self._SCAFFOLDING_PATTERNS:
+            matches = pat.findall(text)
+            scaffolding_hits.extend(matches)
+
+        if scaffolding_hits:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Scaffolding text detected",
+                description=(
+                    f"Found {len(scaffolding_hits)} scaffolding "
+                    f"pattern(s) in draft."
+                ),
+                severity=Severity.high,
+                evidence=[
+                    f"Scaffolding: '{s}'" for s in scaffolding_hits[:5]
+                ],
+                recommendation=(
+                    "Replace scaffolding tags with actual narrative "
+                    "content."
+                ),
+            ))
+
+        # Check 4: repetitive filler (same sentence repeated 3+ times)
+        sentences = [
+            s.strip() for s in re.split(r"[.!?]+", text) if s.strip()
+        ]
+        seen: dict[str, int] = {}
+        for sentence in sentences:
+            key = sentence.lower().strip()
+            if len(key.split()) >= 3:
+                seen[key] = seen.get(key, 0) + 1
+
+        repetitions = {k: v for k, v in seen.items() if v >= 3}
+        if repetitions:
+            findings.append(EvaluationFinding(
+                finding_id=_make_id(),
+                evaluator_id=self.evaluator_id,
+                category=self.category,
+                title="Repetitive filler detected",
+                description=(
+                    f"Found {len(repetitions)} sentence(s) repeated "
+                    f"3 or more times."
+                ),
+                severity=Severity.medium,
+                evidence=[
+                    f"'{k}' (×{v})" for k, v in list(repetitions.items())[:5]
+                ],
+                recommendation=(
+                    "Remove or vary repeated sentences to ensure "
+                    "the draft contains genuine narrative progression."
+                ),
+            ))
+
+        total_checks = 4
+        issue_count = len(findings)
+        score = round(max(0.0, 1.0 - (issue_count / total_checks)), 3)
+        return EvaluationResult(
+            evaluator_id=self.evaluator_id,
+            category=self.category,
+            score=score,
+            passed=score >= 0.75,
+            findings=findings,
+            evidence_summary=(
+                f"Placeholder detection: {issue_count} issues in "
+                f"{total_checks} checks, score {score}."
+            ),
+            evaluated_at=_now_iso(),
+        )

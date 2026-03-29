@@ -56,6 +56,89 @@ logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
+# Seed-to-spec fidelity validation
+# ---------------------------------------------------------------------------
+
+
+def validate_concept_fidelity_in_spec(
+    spec: NovelSpec,
+    concept: ConceptPacket,
+    seed: SeedPacket,
+) -> list[str]:
+    """Check that greenlit concept signals appear in the generated spec.
+
+    This is a non-blocking validation that logs warnings for any concept
+    or seed signals that were dropped during spec generation.  It returns
+    a list of human-readable warning strings (empty when everything
+    carries through).
+    """
+    warnings: list[str] = []
+
+    # 1. Theme carry-through: seed themes should appear somewhere in spec
+    spec_text = " ".join([
+        spec.story_architecture.theme_statement,
+        " ".join(spec.story_architecture.act_summaries),
+        " ".join(spec.qa_expectations),
+        spec.commercial_positioning.promise_statement,
+    ]).lower()
+
+    for theme in seed.themes:
+        if theme.lower() not in spec_text:
+            msg = (
+                f"Seed theme '{theme}' not found in spec "
+                f"(theme_statement, act_summaries, qa_expectations, "
+                f"promise_statement)."
+            )
+            warnings.append(msg)
+            logger.warning("Seed fidelity: %s", msg)
+
+    # 2. Setting carry-through
+    setting_text = " ".join([
+        spec.setting_plan.setting_overview,
+        " ".join(spec.setting_plan.locations),
+    ]).lower()
+    if seed.setting and seed.setting.lower() not in setting_text:
+        msg = (
+            f"Seed setting '{seed.setting}' not reflected in spec "
+            f"setting_plan."
+        )
+        warnings.append(msg)
+        logger.warning("Seed fidelity: %s", msg)
+
+    # 3. Concept differentiation signal
+    diff_lower = concept.differentiation.lower()
+    if diff_lower and diff_lower not in spec_text:
+        msg = (
+            f"Concept differentiation '{concept.differentiation}' "
+            f"not found in spec text."
+        )
+        warnings.append(msg)
+        logger.warning("Seed fidelity: %s", msg)
+
+    # 4. Concept logline → promise alignment (keyword overlap)
+    logline_words = {
+        w.lower() for w in concept.logline.split() if len(w) > 3
+    }
+    promise_words = {
+        w.lower()
+        for w in spec.commercial_positioning.promise_statement.split()
+        if len(w) > 3
+    }
+    if logline_words and not logline_words & promise_words:
+        msg = (
+            "No keyword overlap between concept logline and spec "
+            "promise_statement — concept signal may have been lost."
+        )
+        warnings.append(msg)
+        logger.warning("Seed fidelity: %s", msg)
+
+    if not warnings:
+        logger.info("Seed fidelity check passed — all signals carried through.")
+
+    return warnings
+
+
+# ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
