@@ -8,19 +8,19 @@
 
 /** Maps backend pipeline stage keys → human-readable labels. */
 export const STAGE_LABELS: Record<string, string> = {
-  input_normalization: 'Input Normalization',
-  concept_generation: 'Concept Generation',
-  concept_evaluation: 'Concept Evaluation',
-  concept_greenlight: 'Concept Greenlight',
-  spec_generation: 'Novel Spec',
-  spec_validation: 'Spec Validation',
-  spec_lock: 'Spec Lock',
-  planning: 'Chapter Planning',
-  drafting: 'Drafting',
+  input_normalization: 'Project Intake',
+  concept_generation: 'Concept Development',
+  concept_evaluation: 'Concept Review',
+  concept_greenlight: 'Concept Selection',
+  spec_generation: 'Novel Blueprint',
+  spec_validation: 'Blueprint Readiness Check',
+  spec_lock: 'Blueprint Lock',
+  planning: 'Planning Board',
+  drafting: 'Manuscript Draft',
   continuity_update: 'Continuity Check',
-  qa_evaluation: 'Quality Evaluation',
-  revision: 'Revision',
-  export: 'Export',
+  qa_evaluation: 'Editorial Assessment',
+  revision: 'Revision Pass',
+  export: 'Export Package',
 };
 
 /**
@@ -36,18 +36,18 @@ export function formatStageLabel(key: string): string {
 
 /** Maps backend artifact type strings → human-readable display names. */
 export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
-  novel_spec: 'Novel Spec',
-  concept: 'Concept',
+  novel_spec: 'Novel Blueprint',
+  concept: 'Story Concept',
   chapter_draft: 'Chapter Draft',
-  chapter_plan: 'Chapter Plan',
-  continuity_ledger: 'Continuity Ledger',
-  qa_evaluation: 'QA Evaluation',
-  revision: 'Revision',
-  export: 'Export',
-  planning: 'Planning',
-  editorial_style: 'Editorial Style',
-  editorial_narrative: 'Editorial Narrative',
-  input_normalization: 'Input Normalization',
+  chapter_plan: 'Chapter Outline',
+  continuity_ledger: 'Continuity Record',
+  qa_evaluation: 'Editorial Assessment',
+  revision: 'Revision Pass',
+  export: 'Export Package',
+  planning: 'Planning Board',
+  editorial_style: 'Style Guide',
+  editorial_narrative: 'Narrative Guide',
+  input_normalization: 'Project Intake',
   scene: 'Scene',
   beat_sheet: 'Beat Sheet',
 };
@@ -81,4 +81,110 @@ export function formatLockStatus(status: string): string {
   if (status === 'locked') return 'Locked';
   if (status === 'unlocked') return 'Unlocked';
   return status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/** Maps raw provider config field keys → writer-facing display labels. */
+export const PROVIDER_FIELD_LABELS: Record<string, string> = {
+  provider_type: 'Engine Type',
+  model_name: 'Model',
+  api_endpoint: 'Connection URL',
+  max_tokens: 'Max Response Length',
+  temperature: 'Creativity',
+  cost_per_1k_input: 'Input Cost / 1K Tokens',
+  cost_per_1k_output: 'Output Cost / 1K Tokens',
+};
+
+/**
+ * Returns a writer-facing label for a provider config key.
+ * Falls back to title-casing the key if not found.
+ */
+export function formatProviderFieldLabel(key: string): string {
+  return (
+    PROVIDER_FIELD_LABELS[key] ??
+    key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps export file names/patterns → human-friendly display names and descriptions. */
+export const EXPORT_FILE_DESCRIPTIONS: Record<string, { label: string; description: string }> = {
+  manuscript: {
+    label: 'Manuscript',
+    description: 'The complete novel draft as a formatted document.',
+  },
+  novel: {
+    label: 'Novel Draft',
+    description: 'Your finished novel draft, assembled from all chapter drafts.',
+  },
+  continuity: {
+    label: 'Continuity Record',
+    description: 'Characters, facts, and world details verified for consistency.',
+  },
+  manifest: {
+    label: 'Project Manifest',
+    description: 'An index of all project files and their relationships.',
+  },
+  planning: {
+    label: 'Planning Board',
+    description: 'Chapter outlines, beat sheets, and narrative arc planning.',
+  },
+  qa: {
+    label: 'Editorial Review',
+    description: 'Quality and editorial assessment results for the draft.',
+  },
+  analytics: {
+    label: 'Progress & Quality Data',
+    description: 'Metrics and analytics recorded during the workflow.',
+  },
+  blueprint: {
+    label: 'Novel Blueprint',
+    description: 'The locked governing document: cast, plot, world, and structure.',
+  },
+  spec: {
+    label: 'Novel Blueprint',
+    description: 'The locked governing document: cast, plot, world, and structure.',
+  },
+  workflow: {
+    label: 'Workflow State',
+    description: 'A snapshot of the guided workflow session and stage results.',
+  },
+  session: {
+    label: 'Workflow State',
+    description: 'A snapshot of the guided workflow session and stage results.',
+  },
+};
+
+/**
+ * Returns a friendly display name and description for an export file.
+ * Matches by scanning the file name for known patterns.
+ */
+export function formatExportFile(fileName: string): { label: string; description: string } {
+  const lower = fileName.toLowerCase();
+  for (const [key, value] of Object.entries(EXPORT_FILE_DESCRIPTIONS)) {
+    if (lower.includes(key)) return value;
+  }
+  // Fall back to cleaned-up file name
+  const base = fileName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+  return {
+    label: base.replace(/\b\w/g, (c) => c.toUpperCase()),
+    description: 'Project file produced during the guided workflow.',
+  };
+}
+
+/** Maps workflow status values → writer-facing labels. */
+export const WORKFLOW_STATUS_LABELS: Record<string, string> = {
+  completed: 'Completed',
+  running: 'In Progress',
+  failed: 'Failed',
+  pending: 'Pending',
+  unknown: '—',
+};
+
+export function formatWorkflowStatus(status: string): string {
+  return WORKFLOW_STATUS_LABELS[status] ?? status;
+}
+
+/** Replace raw "unknown" fallback with writer-facing dash. */
+export function sanitizeFallback(value: string | null | undefined): string {
+  if (!value || value === 'unknown') return '—';
+  return value;
 }

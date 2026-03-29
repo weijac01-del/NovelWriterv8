@@ -49,21 +49,22 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
   return (
     <form className="gp-launch" onSubmit={handleSubmit}>
       <div className="gp-launch-header">
-        <h2 className="gp-launch-title">Start a New Novel Run</h2>
+        <h2 className="gp-launch-title">Start a New Novel Project</h2>
         <p className="gp-launch-subtitle">
-          Provide a project name and optional inspiration. NovelWriter will generate concepts,
-          build a spec, plan chapters, draft your novel, and run quality checks — all automatically.
+          Enter a working title and optional story seed. NovelWriter will develop your concept,
+          build a blueprint, plan chapters, draft your manuscript, and run editorial checks — all automatically.
         </p>
       </div>
 
       <div className="gp-launch-form">
-        {/* Project name — required */}
+        {/* Working title — required */}
         <div className="gp-field">
           <label className="gp-field-label" htmlFor="gp-project-name">
-            Project Name <span className="gp-field-required">*</span>
+            Working Title <span className="gp-field-required">*</span>
           </label>
           <input
             id="gp-project-name"
+            name="gp-project-name"
             type="text"
             className="gp-field-input"
             placeholder="e.g. The Midnight Garden"
@@ -72,7 +73,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
             autoFocus
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">A name for this novel project. This is the only required field.</span>
+          <span className="gp-field-hint">Your working title. This is the only required field.</span>
         </div>
 
         {/* Genre — optional */}
@@ -82,6 +83,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
           </label>
           <select
             id="gp-genre"
+            name="gp-genre"
             className="gp-field-input"
             value={genre}
             onChange={(e) => setGenre(e.target.value)}
@@ -92,7 +94,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
               <option key={g} value={g}>{g}</option>
             ))}
           </select>
-          <span className="gp-field-hint">Helps guide concept generation. The system will choose if left blank.</span>
+          <span className="gp-field-hint">Helps guide concept development. The system will choose if left blank.</span>
         </div>
 
         {/* Themes — optional */}
@@ -102,6 +104,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
           </label>
           <input
             id="gp-themes"
+            name="gp-themes"
             type="text"
             className="gp-field-input"
             placeholder="e.g. redemption, family secrets, coastal town"
@@ -112,21 +115,22 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
           <span className="gp-field-hint">Comma-separated themes or keywords to inspire the story.</span>
         </div>
 
-        {/* Seed / inspiration — optional */}
+        {/* Story Seed — optional */}
         <div className="gp-field">
           <label className="gp-field-label" htmlFor="gp-seed">
-            Seed Inspiration <span className="gp-field-optional">optional</span>
+            Story Seed <span className="gp-field-optional">optional</span>
           </label>
           <textarea
             id="gp-seed"
+            name="gp-seed"
             className="gp-field-textarea"
-            placeholder="A brief premise, an opening line, a mood, a world detail — anything that sparks the story…"
+            placeholder="A premise seed, opening image, mood, or stray idea the system can build from…"
             rows={4}
             value={seed}
             onChange={(e) => setSeed(e.target.value)}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">Free-form text the system will use as creative input. Completely optional.</span>
+          <span className="gp-field-hint">A premise seed, opening image, mood, or stray idea the system can build from. Completely optional.</span>
         </div>
 
         <div className="gp-field">
@@ -135,6 +139,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
           </label>
           <input
             id="gp-chapter-count"
+            name="gp-chapter-count"
             type="number"
             min={3}
             max={60}
@@ -143,20 +148,20 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
             onChange={(e) => setChapterCount(Number(e.target.value || 12))}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">Controls the scope of the generated chapter plan and draft.</span>
+          <span className="gp-field-hint">Controls the scope of the generated chapter outline and draft.</span>
         </div>
       </div>
 
       {/* What happens next */}
       <div className="gp-launch-explainer">
-        <h3 className="gp-launch-explainer-title">What happens when you click Run?</h3>
+        <h3 className="gp-launch-explainer-title">What happens next?</h3>
         <ol className="gp-launch-steps-preview">
-          <li><strong>Concept Generation</strong> — The system creates and evaluates multiple story concepts</li>
-          <li><strong>Novel Spec</strong> — A detailed specification is built and validated</li>
-          <li><strong>Spec Lock</strong> — The spec is locked to ensure consistency</li>
+          <li><strong>Concept Development</strong> — The system creates and evaluates multiple story concepts</li>
+          <li><strong>Novel Blueprint</strong> — A detailed blueprint is built and validated</li>
+          <li><strong>Blueprint Lock</strong> — The blueprint is locked to ensure consistency across all stages</li>
           <li><strong>Chapter Planning &amp; Drafting</strong> — Chapters are planned and written</li>
-          <li><strong>Quality Assurance</strong> — Continuity checks and evaluation run automatically</li>
-          <li><strong>Export</strong> — Your finished draft is packaged for download</li>
+          <li><strong>Editorial Review</strong> — Continuity checks and quality assessment run automatically</li>
+          <li><strong>Export Package</strong> — Your finished draft is assembled for download</li>
         </ol>
       </div>
 
@@ -166,10 +171,10 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
           className="btn btn-primary gp-launch-btn"
           disabled={!canLaunch || isSubmitting}
         >
-          {isSubmitting ? 'Launching…' : '🚀 Run NovelWriter'}
+          {isSubmitting ? 'Launching…' : '🚀 Start Guided Workflow'}
         </button>
         {!canLaunch && (
-          <span className="gp-launch-hint">Enter a project name to begin</span>
+          <span className="gp-launch-hint">Enter a working title to begin</span>
         )}
       </div>
     </form>

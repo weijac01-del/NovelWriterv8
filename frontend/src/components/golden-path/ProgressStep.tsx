@@ -13,21 +13,21 @@ interface ProgressStepProps {
   onSSEComplete?: (status: 'completed' | 'failed') => void;
 }
 
-/** Canonical pipeline stages in order. */
+/** Canonical workflow stages in order. */
 const PIPELINE_STAGES = [
-  { key: 'input_normalization', label: 'Input Normalization', description: 'Preparing your seed input for the pipeline' },
-  { key: 'concept_generation', label: 'Concept Generation', description: 'Creating multiple story concepts from your input' },
-  { key: 'concept_evaluation', label: 'Concept Evaluation', description: 'Scoring and selecting the strongest concept' },
-  { key: 'concept_greenlight', label: 'Concept Greenlight', description: 'Your chosen concept carries forward' },
-  { key: 'spec_generation', label: 'Novel Spec', description: 'Building a detailed specification for your novel' },
-  { key: 'spec_validation', label: 'Spec Validation', description: 'Validating the spec for completeness and consistency' },
-  { key: 'spec_lock', label: 'Spec Lock', description: 'Locking the spec — no changes after this point' },
-  { key: 'planning', label: 'Chapter Planning', description: 'Planning the structure and arc of each chapter' },
-  { key: 'drafting', label: 'Drafting', description: 'Writing the full chapter drafts' },
+  { key: 'input_normalization', label: 'Project Intake', description: 'Preparing your story seed for the workflow' },
+  { key: 'concept_generation', label: 'Concept Development', description: 'Creating multiple story concepts from your input' },
+  { key: 'concept_evaluation', label: 'Concept Review', description: 'Scoring and selecting the strongest concept' },
+  { key: 'concept_greenlight', label: 'Concept Selection', description: 'Your chosen concept carries forward' },
+  { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building a detailed blueprint for your novel' },
+  { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking the blueprint for completeness and consistency' },
+  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking the blueprint — no changes after this point' },
+  { key: 'planning', label: 'Planning Board', description: 'Planning the structure and arc of each chapter' },
+  { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
   { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
-  { key: 'qa_evaluation', label: 'Quality Evaluation', description: 'Running quality assurance on the draft' },
-  { key: 'revision', label: 'Revision', description: 'Applying structured fixes for any QA issues' },
-  { key: 'export', label: 'Export', description: 'Packaging your finished novel for download' },
+  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Running editorial quality checks on the draft' },
+  { key: 'revision', label: 'Revision Pass', description: 'Applying structured revisions for any editorial issues flagged' },
+  { key: 'export', label: 'Export Package', description: 'Assembling your export package for download' },
 ] as const;
 
 type StageStatus = 'completed' | 'running' | 'upcoming' | 'failed';
@@ -39,19 +39,16 @@ function resolveStageStatuses(
     return PIPELINE_STAGES.map((s) => ({ key: s.key, status: 'upcoming' as StageStatus }));
   }
 
-  // Try to match graph nodes to stages
   const nodeMap = new Map<string, string>();
   for (const node of runDetail.graph.nodes) {
     const normalizedLabel = node.label.toLowerCase().replace(/[\s_-]+/g, '_');
     nodeMap.set(normalizedLabel, node.status);
-    // Also store by id if different from label
     const normalizedId = node.id.toLowerCase().replace(/[\s_-]+/g, '_');
     if (!nodeMap.has(normalizedId)) {
       nodeMap.set(normalizedId, node.status);
     }
   }
 
-  // Try timeline steps too
   for (const step of runDetail.timeline) {
     const stepName = ((step['step'] as string) ?? (step['name'] as string) ?? '').toLowerCase().replace(/[\s_-]+/g, '_');
     if (stepName && step['status']) {
@@ -64,7 +61,6 @@ function resolveStageStatuses(
   const isFailed = overallStatus === 'failed';
 
   const resolvedStatuses: { key: string; status: StageStatus }[] = PIPELINE_STAGES.map((stage) => {
-    // Try to find a matching node
     const match = nodeMap.get(stage.key);
     if (match) {
       const s = match.toLowerCase();
@@ -75,7 +71,6 @@ function resolveStageStatuses(
       if (s === 'failed' || s === 'error') return { key: stage.key, status: 'failed' };
     }
 
-    // If overall run is completed, all stages are completed
     if (isCompleted) return { key: stage.key, status: 'completed' as StageStatus };
 
     return { key: stage.key, status: 'upcoming' as StageStatus };
@@ -118,7 +113,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', runId],
     queryFn: () => getWorkflowState(runId),
-    // Use slower polling as fallback when SSE is connected
     refetchInterval: sseConnected ? 5000 : 1000,
   });
   const workflowState = workflowQuery.data as WorkflowState | undefined;
@@ -135,7 +129,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       try {
         const payload = JSON.parse(event.data) as WorkflowState;
         setStreamedWorkflowState(payload);
-        // Detect terminal state from SSE and notify parent
         if (payload.status === 'completed' || payload.status === 'failed') {
           onSSEComplete?.(payload.status as 'completed' | 'failed');
           stream.close();
@@ -170,6 +163,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       stream.close();
     };
   }, [runId, onSSEComplete]);
+
   const effectiveWorkflowState = useMemo(
     () => streamedWorkflowState ?? workflowState,
     [streamedWorkflowState, workflowState],
@@ -189,12 +183,12 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     return (
       <div className="gp-progress">
         <div className="gp-progress-header">
-          <h2 className="gp-progress-title">Run in Progress</h2>
-          <p className="gp-progress-run-id">Run ID: <code>{runId}</code></p>
+          <h2 className="gp-progress-title">Workflow in Progress</h2>
+          <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>
         </div>
         <div className="error-state">
           <div className="error-state-icon">⚠️</div>
-          <p className="error-state-message">Unable to load run status. The run may still be starting up.</p>
+          <p className="error-state-message">Unable to load workflow status. The workflow may still be starting up.</p>
           <button className="btn btn-secondary" onClick={onRetry}>Retry</button>
         </div>
       </div>
@@ -205,16 +199,16 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     <div className="gp-progress">
       <div className="gp-progress-header">
         <h2 className="gp-progress-title">
-          {isCompleted ? '✅ Run Complete' : isFailed ? '❌ Run Failed' : '🔄 Writing in Progress…'}
+          {isCompleted ? '✅ Workflow Complete' : isFailed ? '❌ Workflow Failed' : '🔄 Manuscript in Progress…'}
         </h2>
         <p className="gp-progress-subtitle">
           {isCompleted
-            ? 'All stages finished successfully. Your novel is ready to review.'
+            ? 'All workflow stages finished successfully. Your project files are ready to review.'
             : isFailed
-              ? 'The run encountered an error. You can review what was completed below.'
-              : 'NovelWriter is working through the pipeline. This page updates automatically.'}
+              ? 'The workflow encountered an error. You can review what was completed below.'
+              : 'NovelWriter is working through the workflow stages. This page updates automatically.'}
         </p>
-        <p className="gp-progress-run-id">Run ID: <code>{runId}</code></p>
+        <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>
       </div>
 
       {totalCount > 0 && (
@@ -226,7 +220,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             />
           </div>
           <span className="gp-progress-bar-label">
-            {completedCount} of {totalCount} semantic stages complete
+            {completedCount} of {totalCount} workflow stages complete
           </span>
         </div>
       )}
@@ -259,7 +253,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       {planningSummary && (
         <div className="gp-progress-planning card">
           <div className="card-header">
-            <h3 className="card-title">Planning Output</h3>
+            <h3 className="card-title">Planning Board</h3>
             <p className="card-subtitle">
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {(planningSummary.total_planned_words ?? 0).toLocaleString()} words targeted
@@ -277,7 +271,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             </ul>
             <div className="mt-4">
               <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(runId)}/planning`}>
-                Open Binder / Outliner / Corkboard
+                Open Planning Board
               </Link>
             </div>
           </div>
@@ -286,7 +280,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
 
       {effectiveWorkflowState?.warnings?.length ? (
         <div className="card mt-4">
-          <div className="card-header"><h3 className="card-title">Warnings</h3></div>
+          <div className="card-header"><h3 className="card-title">Review Notes</h3></div>
           <div className="card-body">
             <ul className="gp-result-artifact-list">
               {effectiveWorkflowState.warnings.map((warning) => <li key={warning}>{warning}</li>)}

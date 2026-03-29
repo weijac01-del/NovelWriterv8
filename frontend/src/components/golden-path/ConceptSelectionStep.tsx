@@ -20,12 +20,12 @@ export function ConceptSelectionStep({
   return (
     <div className="gp-concepts">
       <div className="gp-concepts-header">
-        <h2 className="gp-concepts-title">Review Concepts &amp; Greenlight One</h2>
+        <h2 className="gp-concepts-title">Review Concepts &amp; Choose One</h2>
         <p className="gp-concepts-subtitle">
-          NovelWriter has completed concept generation and scoring. Choose the concept you want to carry forward into the locked-spec, drafting, QA, and export stages.
+          NovelWriter has completed concept development and scoring. Choose the concept you want to carry forward into the locked blueprint, drafting, editorial review, and export stages.
         </p>
         <p className="gp-concepts-run-id">
-          Run ID: <code>{runId}</code>
+          Workflow ID: <code>{runId}</code>
         </p>
       </div>
 
@@ -41,7 +41,7 @@ export function ConceptSelectionStep({
                   <h3 className="gp-concept-card-title">{candidate.concept.metadata.summary}</h3>
                   <p className="gp-concept-card-score">Score: {candidate.total_score.toFixed(3)}</p>
                 </div>
-                {isAutoPick && <span className="badge badge-info">Auto-pick</span>}
+                {isAutoPick && <span className="badge badge-info">Recommended</span>}
               </div>
 
               <p className="gp-concept-card-logline">{candidate.concept.logline}</p>
@@ -52,11 +52,11 @@ export function ConceptSelectionStep({
                   <dd>{candidate.concept.target_audience}</dd>
                 </div>
                 <div>
-                  <dt>Differentiation</dt>
+                  <dt>What makes it distinct</dt>
                   <dd>{candidate.concept.differentiation}</dd>
                 </div>
                 <div>
-                  <dt>Must-use tropes</dt>
+                  <dt>Core tropes</dt>
                   <dd>
                     {candidate.concept.trope_bundle.must.length > 0
                       ? candidate.concept.trope_bundle.must.join(', ')
@@ -64,7 +64,7 @@ export function ConceptSelectionStep({
                   </dd>
                 </div>
                 <div>
-                  <dt>Avoid</dt>
+                  <dt>Avoided tropes</dt>
                   <dd>
                     {candidate.concept.trope_bundle.avoid.length > 0
                       ? candidate.concept.trope_bundle.avoid.join(', ')
@@ -75,12 +75,10 @@ export function ConceptSelectionStep({
 
               {candidate.concept.risk_flags.length > 0 && (
                 <div className="gp-concept-risks">
-                  <strong>Risks</strong>
-                  <ul>
-                    {candidate.concept.risk_flags.map((risk) => (
-                      <li key={risk}>{risk}</li>
-                    ))}
-                  </ul>
+                  <strong>Review Notes</strong>
+                  <p className="gp-concept-risks-text">
+                    {candidate.concept.risk_flags.join(' · ')}
+                  </p>
                 </div>
               )}
 
@@ -89,7 +87,7 @@ export function ConceptSelectionStep({
                 disabled={isSubmitting}
                 onClick={() => onGreenlight(conceptId)}
               >
-                {isSubmitting ? 'Greenlighting…' : 'Greenlight This Concept'}
+                {isSubmitting ? 'Selecting…' : 'Choose This Concept'}
               </button>
             </article>
           );

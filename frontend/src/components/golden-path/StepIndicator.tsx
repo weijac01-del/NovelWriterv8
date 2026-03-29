@@ -5,11 +5,11 @@ interface StepIndicatorProps {
 }
 
 const STEPS: { key: GoldenPathStep; label: string; number: number }[] = [
-  { key: 'launch', label: 'Set Up Your Run', number: 1 },
-  { key: 'concepts', label: 'Greenlight a Concept', number: 2 },
-  { key: 'spec-review', label: 'Review & Lock Spec', number: 3 },
-  { key: 'progress', label: 'Writing in Progress', number: 4 },
-  { key: 'results', label: 'Your Novel Output', number: 5 },
+  { key: 'launch', label: 'Set Up Your Project', number: 1 },
+  { key: 'concepts', label: 'Choose a Concept', number: 2 },
+  { key: 'spec-review', label: 'Review & Lock Blueprint', number: 3 },
+  { key: 'progress', label: 'Manuscript in Progress', number: 4 },
+  { key: 'results', label: 'Project Files', number: 5 },
 ];
 
 function stepIndex(step: GoldenPathStep) {
@@ -20,7 +20,7 @@ export function StepIndicator({ current }: StepIndicatorProps) {
   const currentIdx = stepIndex(current);
 
   return (
-    <div className="gp-step-indicator" role="navigation" aria-label="Run progress">
+    <div className="gp-step-indicator" role="navigation" aria-label="Guided workflow progress">
       {STEPS.map((step, i) => {
         const state =
           i < currentIdx ? 'completed' : i === currentIdx ? 'active' : 'upcoming';

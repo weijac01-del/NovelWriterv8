@@ -33,14 +33,14 @@ export function AnalyticsPage() {
   });
 
   if (analyticsQuery.isLoading && trendsQuery.isLoading) {
-    return <LoadingSpinner message="Loading analytics…" />;
+    return <LoadingSpinner message="Loading progress data…" />;
   }
 
   if (analyticsQuery.isError && trendsQuery.isError) {
     return (
       <div className="error-state">
         <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load analytics data.</p>
+        <p className="error-state-message">Failed to load progress data.</p>
         <button className="btn btn-secondary" onClick={() => analyticsQuery.refetch()}>
           Retry
         </button>
@@ -57,13 +57,13 @@ export function AnalyticsPage() {
     return (
       <div className="analytics-page">
         <div className="page-header">
-          <h1 className="page-title">📈 Pipeline Analytics</h1>
-          <p className="page-subtitle">Performance metrics and QA trends across pipeline runs</p>
+          <h1 className="page-title">📈 Progress &amp; Quality</h1>
+          <p className="page-subtitle">Progress metrics and editorial trends across your workflows</p>
         </div>
-        <Card title="No Data Yet">
+        <Card title="No project data yet">
           <p className="analytics-empty">
-            Run the Golden Path pipeline to start collecting analytics data.
-            Metrics are recorded automatically for every run.
+            Complete a guided workflow to start collecting progress and editorial data.
+            Metrics are recorded automatically for each workflow.
           </p>
         </Card>
       </div>
@@ -73,11 +73,11 @@ export function AnalyticsPage() {
   return (
     <div className="analytics-page">
       <div className="page-header">
-        <h1 className="page-title">📈 Pipeline Analytics</h1>
+        <h1 className="page-title">📈 Progress &amp; Quality</h1>
         <p className="page-subtitle">
           {data
-            ? `${data.total_runs} run${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : 'Performance metrics and QA trends across pipeline runs'}
+            ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+            : 'Progress metrics and editorial trends across your workflows'}
         </p>
       </div>
 
@@ -85,19 +85,19 @@ export function AnalyticsPage() {
       {data && data.total_runs > 0 && (
       <div className="analytics-summary-grid">
         <div className="stat-card">
-          <div className="stat-card-label">Total Runs</div>
+          <div className="stat-card-label">Total Workflows</div>
           <div className="stat-card-value">{data.total_runs}</div>
           <div className="stat-card-meta">
-            {data.successful_runs} passed • {data.failed_runs} failed
+            {data.successful_runs} completed • {data.failed_runs} failed
           </div>
         </div>
         <div className="stat-card">
-          <div className="stat-card-label">Success Rate</div>
+          <div className="stat-card-label">Completion Rate</div>
           <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
           <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
         </div>
         <div className="stat-card">
-          <div className="stat-card-label">QA Pass Rate</div>
+          <div className="stat-card-label">Editorial Pass Rate</div>
           <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
           <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
         </div>
@@ -111,11 +111,11 @@ export function AnalyticsPage() {
         <div className="stat-card">
           <div className="stat-card-label">Revision Rate</div>
           <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
-          <div className="stat-card-meta">Runs requiring revision</div>
+          <div className="stat-card-meta">Workflows requiring a revision pass</div>
         </div>
         {data.most_common_failure_stage ? (
           <div className="stat-card">
-            <div className="stat-card-label">Top Failure Stage</div>
+            <div className="stat-card-label">Most Common Blocker</div>
             <div className="stat-card-value analytics-failure-stage">
               {formatStageLabel(data.most_common_failure_stage)}
             </div>
@@ -125,15 +125,15 @@ export function AnalyticsPage() {
       </div>
       )}
 
-      {/* Stage Performance Table */}
+      {/* Stage Progress Table */}
       {data && data.stage_aggregates && data.stage_aggregates.length > 0 && (
-        <Card title="Stage Performance" subtitle="Per-stage pass rates and timing">
+        <Card title="Stage Progress" subtitle="Completion rate and timing by stage">
           <div className="analytics-table-wrapper">
             <table className="data-table">
               <thead>
                 <tr>
                   <th>Stage</th>
-                  <th>Runs</th>
+                  <th>Workflows</th>
                   <th>Pass Rate</th>
                   <th>Avg Duration</th>
                   <th>P95 Duration</th>
@@ -162,10 +162,10 @@ export function AnalyticsPage() {
         </Card>
       )}
 
-      {/* QA Trends */}
+      {/* Editorial Trends */}
       {trends && trends.trends.length > 0 && (
         <Card
-          title="QA Trends"
+          title="Editorial Trends"
           subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Revision rate: ${formatPercent(trends.revision_rate)}`}
         >
           <div className="analytics-trends">
@@ -187,7 +187,7 @@ export function AnalyticsPage() {
                 <div className="analytics-trend-meta">
                   {trend.checks_passed}/{trend.checks_total} checks
                   {trend.narrative_score != null ? ` • Narrative: ${(trend.narrative_score * 100).toFixed(0)}%` : ''}
-                  {trend.revision_applied ? ' • 🔄 Revised' : ''}
+                  {trend.revision_applied ? ' • 🔄 Revision pass applied' : ''}
                 </div>
               </div>
             ))}
