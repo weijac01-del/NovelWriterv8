@@ -129,7 +129,7 @@ export function RunsPage() {
         <div>
           <h1 className="page-title">Workflow History</h1>
           <p className="page-subtitle">
-            All your guided workflows — tap a row or use Open Workflow to continue where you left off.
+            Workflow History — Review past and current writing sessions
           </p>
         </div>
       </div>

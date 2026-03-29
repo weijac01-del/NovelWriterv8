@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getWorkflowState } from '../../api/client';
@@ -108,6 +108,12 @@ function stageIcon(status: StageStatus) {
   }
 }
 
+function formatStageDuration(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)}ms`;
+  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
+  return `${(ms / 60_000).toFixed(1)}m`;
+}
+
 export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, onSSEComplete }: ProgressStepProps) {
   const [sseConnected, setSSEConnected] = useState(false);
   const workflowQuery = useQuery({
@@ -179,6 +185,38 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
   const totalCount = effectiveWorkflowState?.stage_completion.total ?? PIPELINE_STAGES.length;
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
+  const stageDurationMap = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!runDetail) return map;
+    for (const step of runDetail.timeline) {
+      const key = ((step['step'] as string) ?? (step['name'] as string) ?? '').toLowerCase().replace(/[\s_-]+/g, '_');
+      const dur = step['duration_ms'] as number | undefined;
+      if (key && dur && dur > 0) map.set(key, dur);
+    }
+    for (const node of runDetail.graph.nodes) {
+      const key = node.id.toLowerCase().replace(/[\s_-]+/g, '_');
+      if (!map.has(key)) {
+        const dur = (node as Record<string, unknown>)['duration_ms'] as number | undefined;
+        if (dur && dur > 0) map.set(key, dur);
+      }
+    }
+    return map;
+  }, [runDetail]);
+
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const runningStartRef = useRef(0);
+  const currentRunningKey = stageStatuses.find((s) => s.status === 'running')?.key;
+
+  useEffect(() => {
+    runningStartRef.current = Date.now();
+    setElapsedMs(0);
+    if (!currentRunningKey) return;
+    const id = setInterval(() => {
+      setElapsedMs(Date.now() - runningStartRef.current);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [currentRunningKey]);
+
   if (isError && !runDetail) {
     return (
       <div className="gp-progress">
@@ -229,6 +267,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       <div className="gp-stages">
         {PIPELINE_STAGES.map((stage, i) => {
           const stageStatus = stageStatuses[i].status;
+          const duration = stageDurationMap.get(stage.key);
           return (
             <div key={stage.key} className={`gp-stage gp-stage--${stageStatus}`}>
               <div className={`gp-stage-icon gp-stage-icon--${stageStatus}`}>
@@ -241,6 +280,12 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
               <div className="gp-stage-content">
                 <div className="gp-stage-label">{stage.label}</div>
                 <div className="gp-stage-description">{stage.description}</div>
+                {stageStatus === 'completed' && duration != null && (
+                  <div className="text-xs text-muted">{formatStageDuration(duration)}</div>
+                )}
+                {stageStatus === 'running' && elapsedMs > 0 && (
+                  <div className="text-xs text-muted">Elapsed: {formatStageDuration(elapsedMs)}</div>
+                )}
               </div>
               {stageStatus === 'running' && (
                 <span className="gp-stage-active-indicator">Active</span>

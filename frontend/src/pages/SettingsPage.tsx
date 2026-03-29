@@ -29,8 +29,8 @@ export function SettingsPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Writing engine and workspace settings</p>
+          <h1 className="page-title">Writing Engine Settings</h1>
+          <p className="page-subtitle">Configure your AI provider and preferences</p>
         </div>
       </div>
 

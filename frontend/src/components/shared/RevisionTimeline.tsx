@@ -11,14 +11,14 @@ export function RevisionTimeline({ revisions, current, onSelect }: RevisionTimel
 
   return (
     <div className="revision-timeline">
-      {revisions.map((rev) => (
+      {revisions.map((rev, index) => (
         <div
           key={rev}
           className={`revision-item ${rev === current ? 'current' : ''}`}
           onClick={() => onSelect(rev)}
         >
           <span className="revision-dot" />
-          <span className="revision-label">{rev}</span>
+          <span className="revision-label">Version {index + 1}: {rev}</span>
         </div>
       ))}
     </div>

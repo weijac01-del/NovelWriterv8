@@ -3,9 +3,11 @@ import { getPipelineAnalytics, getQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 
-function formatDuration(ms: number): string {
+function formatDuration(ms: number | null): string {
+  if (ms == null) return '—';
   if (ms < 1000) return `${Math.round(ms)}ms`;
   if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
   return `${(ms / 60_000).toFixed(1)}m`;
@@ -58,13 +60,12 @@ export function AnalyticsPage() {
       <div className="analytics-page">
         <div className="page-header">
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
-          <p className="page-subtitle">Progress metrics and editorial trends across your workflows</p>
+          <p className="page-subtitle">Progress & Quality — Track how your project is developing</p>
         </div>
         <Card title="No project data yet">
-          <p className="analytics-empty">
-            Complete a guided workflow to start collecting progress and editorial data.
-            Metrics are recorded automatically for each workflow.
-          </p>
+          <EmptyState
+            message="Complete a guided workflow to start collecting progress and editorial data. Metrics are recorded automatically for each workflow."
+          />
         </Card>
       </div>
     );
@@ -77,7 +78,7 @@ export function AnalyticsPage() {
         <p className="page-subtitle">
           {data
             ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : 'Progress metrics and editorial trends across your workflows'}
+            : 'Progress & Quality — Track how your project is developing'}
         </p>
       </div>
 
@@ -123,6 +124,11 @@ export function AnalyticsPage() {
           </div>
         ) : null}
       </div>
+      )}
+      {data && data.total_runs > 0 && data.total_runs < 3 && (
+        <p className="text-xs text-muted" style={{ marginTop: 4, marginBottom: 8 }}>
+          Metrics are based on a small number of workflows and may not be fully representative.
+        </p>
       )}
 
       {/* Stage Progress Table */}

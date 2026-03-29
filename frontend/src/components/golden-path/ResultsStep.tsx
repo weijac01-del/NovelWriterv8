@@ -380,8 +380,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 <span className="gp-result-export-zip-hint">All project files in a single archive</span>
               </div>
 
-              <ul className="gp-result-export-list">
-                {exports.map((file) => {
+              {(() => {
+                const primaryExports = exports.filter((f) => {
+                  const lower = f.name.toLowerCase();
+                  return lower.includes('manuscript') || lower.includes('novel') || lower.includes('blueprint') || lower.includes('spec') || lower.includes('draft');
+                });
+                const supportingExports = exports.filter((f) => !primaryExports.includes(f));
+                const renderExportItem = (file: ExportFile) => {
                   const { label, description } = formatExportFile(file.name);
                   return (
                     <li key={file.path} className="gp-result-export-item">
@@ -402,8 +407,27 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                       </a>
                     </li>
                   );
-                })}
-              </ul>
+                };
+                return (
+                  <>
+                    {primaryExports.length > 0 && (
+                      <>
+                        <h4 className="text-sm font-semibold mt-4 mb-2">Primary Deliverables</h4>
+                        <ul className="gp-result-export-list">{primaryExports.map(renderExportItem)}</ul>
+                      </>
+                    )}
+                    {supportingExports.length > 0 && (
+                      <>
+                        <h4 className="text-sm font-semibold mt-4 mb-2">Supporting Files</h4>
+                        <ul className="gp-result-export-list">{supportingExports.map(renderExportItem)}</ul>
+                      </>
+                    )}
+                    {primaryExports.length === 0 && supportingExports.length === 0 && (
+                      <ul className="gp-result-export-list">{exports.map(renderExportItem)}</ul>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           ) : (
             <p className="gp-result-empty">No export files available yet</p>
@@ -426,6 +450,29 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </ul>
         </div>
       )}
+
+      {/* What's Next? */}
+      <div className="gp-results-next">
+        <h3 className="gp-results-next-title">What's Next?</h3>
+        <div className="gp-results-next-options">
+          {draftArtifacts.length > 0 && (
+            <Link to={`/editor/${encodeURIComponent(draftArtifacts[0])}`} className="gp-results-next-option">
+              <span>✏️</span> <span>Edit the manuscript</span>
+            </Link>
+          )}
+          {specArtifacts.length > 0 && (
+            <Link to={`/artifacts/${encodeURIComponent(specArtifacts[0])}`} className="gp-results-next-option">
+              <span>📊</span> <span>Review editorial assessment</span>
+            </Link>
+          )}
+          <Link to={`/runs/${encodeURIComponent(runId)}`} className="gp-results-next-option">
+            <span>📦</span> <span>Export your novel</span>
+          </Link>
+          <Link to="/new-run" className="gp-results-next-option">
+            <span>🚀</span> <span>Begin a new project</span>
+          </Link>
+        </div>
+      </div>
 
       {/* Actions */}
       <div className="gp-results-actions">

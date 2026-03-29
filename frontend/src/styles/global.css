@@ -2847,3 +2847,32 @@ img, svg {
   padding-left: var(--space-4);
   font-family: var(--font-mono);
 }
+
+.writer-action-zone {
+  padding: var(--space-4);
+  border: 2px solid var(--color-primary, #2563eb);
+  border-radius: var(--radius-lg, 8px);
+  background: var(--color-surface-elevated, #f8fafc);
+}
+
+.system-detail-zone {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle, #e5e7eb);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-secondary, #64748b);
+  font-size: var(--text-sm, 0.875rem);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--color-border, #e2e8f0);
+  margin: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+}
+
+.dialog-detail {
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--color-text-secondary, #64748b);
+  margin-top: var(--space-1, 4px);
+  margin-bottom: var(--space-3, 12px);
+}

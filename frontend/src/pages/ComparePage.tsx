@@ -70,8 +70,8 @@ export function ComparePage() {
 
       <div className="page-header">
         <div>
-          <h1 className="page-title">Compare Revisions</h1>
-          <p className="page-subtitle">{artifact?.revision_id ?? 'current'} ↔ {otherRevision}</p>
+          <h1 className="page-title">Compare Versions</h1>
+          <p className="page-subtitle">Comparing revision {artifact?.revision_id ?? 'current'} with revision {otherRevision} — see how the document changed between these versions</p>
         </div>
         <div className="page-actions">
           <select
@@ -93,9 +93,12 @@ export function ComparePage() {
         </Card>
       </div>
 
-      <Card title="Raw Diff">
-        <DiffPanel diff={diff} />
-      </Card>
+      <details className="system-detail-zone">
+        <summary style={{ cursor: 'pointer', fontWeight: 600, marginBottom: 8 }}>Advanced: Raw Diff</summary>
+        <Card title="Raw Diff">
+          <DiffPanel diff={diff} />
+        </Card>
+      </details>
     </div>
   );
 }

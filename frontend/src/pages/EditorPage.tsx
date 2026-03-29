@@ -549,6 +549,12 @@ export function EditorPage() {
             label={isLocked ? 'Locked' : 'Unlocked'}
             variant={isLocked ? 'locked' : 'unlocked'}
           />
+          {typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string' && (
+            <Badge
+              label={`Style: ${(parsedPayload.style_controls as Record<string, unknown>).palette_id}`}
+              variant="info"
+            />
+          )}
           <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
           {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
         </div>
@@ -596,6 +602,7 @@ export function EditorPage() {
             className="btn btn-secondary btn-sm"
             onClick={() => validateMutation.mutate()}
             disabled={isValidating}
+            title="Check that all required fields are complete and consistent"
           >
             {isValidating ? '…' : '✓'} Check for Issues
           </button>

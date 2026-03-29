@@ -2,15 +2,17 @@ import { useEffect, useCallback } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 
-const NAV_ITEMS = [
-  { to: '/new-run', icon: '✨', label: 'New Project' },
-  { to: '/dashboard', icon: '📊', label: 'Project Overview' },
-  { to: '/runs', icon: '🧭', label: 'Workflow History' },
-  { to: '/artifacts', icon: '📁', label: 'Documents' },
-  { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
-  { to: '/analytics', icon: '📈', label: 'Progress & Quality' },
-  { to: '/settings', icon: '⚙️', label: 'Settings' },
-] as const;
+const NAV_SECTIONS = [
+  { items: [{ to: '/new-run', icon: '✨', label: 'New Project' }] },
+  { items: [
+    { to: '/dashboard', icon: '📊', label: 'Project Overview' },
+    { to: '/runs', icon: '🧭', label: 'Workflow History' },
+    { to: '/artifacts', icon: '📁', label: 'Document Library' },
+  ]},
+  { items: [{ to: '/workstation', icon: '🖊️', label: 'Writing Studio' }] },
+  { items: [{ to: '/analytics', icon: '📈', label: 'Progress & Quality' }] },
+  { items: [{ to: '/settings', icon: '⚙️', label: 'Settings' }] },
+];
 
 export function AppLayout() {
   const navigate = useNavigate();
@@ -66,17 +68,22 @@ export function AppLayout() {
           {!sidebarCollapsed && <span className="sidebar-logo">NovelWriter</span>}
         </div>
         <nav className="sidebar-nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? 'active' : ''}`
-              }
-            >
-              <span className="sidebar-link-icon">{item.icon}</span>
-              {!sidebarCollapsed && <span>{item.label}</span>}
-            </NavLink>
+          {NAV_SECTIONS.map((section, sectionIdx) => (
+            <div key={sectionIdx}>
+              {sectionIdx > 0 && <div className="sidebar-divider" />}
+              {section.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `sidebar-link ${isActive ? 'active' : ''}`
+                  }
+                >
+                  <span className="sidebar-link-icon">{item.icon}</span>
+                  {!sidebarCollapsed && <span>{item.label}</span>}
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
         <div className="sidebar-toggle">
