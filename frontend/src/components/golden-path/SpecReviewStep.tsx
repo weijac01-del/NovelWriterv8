@@ -105,7 +105,7 @@ export function SpecReviewStep({
             <h3 className="gp-spec-review-card-title">🏗️ Story Structure</h3>
             <dl className="gp-spec-review-dl">
               <div>
-                <dt>Beat Model</dt>
+                <dt>Story Structure Framework</dt>
                 <dd>{specSummary.beat_model ?? '—'}</dd>
               </div>
               <div>

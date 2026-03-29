@@ -829,7 +829,7 @@ export function WorkstationPage() {
             </p>
           )}
           {runtimeControlDetailQuery.data.gating_status && (
-            <p className="text-xs text-muted">Governance mode: {runtimeControlDetailQuery.data.gating_status}</p>
+            <p className="text-xs text-muted">Control mode: {runtimeControlDetailQuery.data.gating_status}</p>
           )}
           {runtimeControlDetailQuery.data.default_behavior && <p className="text-xs text-muted">Default: {runtimeControlDetailQuery.data.default_behavior}</p>}
           {runtimeControlDetailQuery.data.downstream_effects.map((effect) => (
@@ -992,7 +992,7 @@ export function WorkstationPage() {
           <p className="text-xs text-muted">Style preset: {String(traceMetadata.style_preset_id ?? '—')}</p>
           {traceMetadata.draft_execution != null && (
             <p className="text-xs text-muted">
-              Draft trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? 'unknown')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? 'unknown')}
+              Drafting trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? 'unknown')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? 'unknown')}
             </p>
           )}
           <p className="text-xs text-muted" style={{ marginTop: 10 }}>Runtime controls</p>

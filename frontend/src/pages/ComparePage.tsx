@@ -49,7 +49,7 @@ export function ComparePage() {
   const comparableMetadata: Array<[string, string]> = !artifact
     ? []
     : [
-      ['Artifact ID', artifactId ?? '—'],
+      ['Document ID', artifactId ?? '—'],
       ['Type', artifact.metadata.type ?? '—'],
       ['Status', artifact.metadata.status ?? '—'],
       ['Current Revision', artifact.revision_id ?? '—'],
@@ -61,7 +61,7 @@ export function ComparePage() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/artifacts">Artifacts</Link>
+        <Link to="/artifacts">Documents</Link>
         <span className="breadcrumb-separator">/</span>
         <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`}>{artifactId}</Link>
         <span className="breadcrumb-separator">/</span>
@@ -83,7 +83,7 @@ export function ComparePage() {
               <option key={rev} value={rev}>{rev}</option>
             ))}
           </select>
-          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-secondary">← Back to Artifact</Link>
+          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-secondary">← Back to Document</Link>
         </div>
       </div>
 

@@ -180,8 +180,8 @@ export function ArtifactDetailPage() {
 
   const renderOverview = () => (
     <div className="flex flex-col gap-6">
-      <Card title="Artifact Overview">
-        <MetadataRow label="Artifact ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
+      <Card title="Document Overview">
+        <MetadataRow label="Document ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
         <MetadataRow label="Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
         <MetadataRow label="Lock" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
         <MetadataRow label="Revision" value={artifact.revision_id ?? '—'} />
@@ -287,9 +287,9 @@ export function ArtifactDetailPage() {
         <Card title={`Repair Plan — ${repairPlan.total_issues} issue(s)`}>
           <div className="flex flex-col gap-3">
             <div className="flex gap-2 flex-wrap">
-              {repairPlan.regeneration_needed && <Badge variant="error" label="Regeneration needed" />}
-              {repairPlan.manual_review_needed && <Badge variant="warning" label="Manual review needed" />}
-              {!repairPlan.regeneration_needed && !repairPlan.manual_review_needed && <Badge variant="success" label="No urgent actions" />}
+              {repairPlan.regeneration_needed && <Badge variant="error" label="Redraft recommended" />}
+              {repairPlan.manual_review_needed && <Badge variant="warning" label="Manual review recommended" />}
+              {!repairPlan.regeneration_needed && !repairPlan.manual_review_needed && <Badge variant="success" label="No major issues flagged" />}
             </div>
             {repairPlan.recommendations.length > 0 && (
               <div className="flex flex-col gap-2">
@@ -325,7 +325,7 @@ export function ArtifactDetailPage() {
         <RevisionTimeline revisions={revisions} current={artifact.revision_id ?? ''} onSelect={(rev) => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(rev)}`)} />
         <div className="flex gap-2 flex-wrap">
           {revisions.filter((r) => r !== artifact.revision_id).map((rev) => (
-            <button key={rev} className="btn btn-ghost btn-sm" onClick={() => setDiffRevision(rev)}>Compare with {rev}</button>
+            <button key={rev} className="btn btn-ghost btn-sm" onClick={() => setDiffRevision(rev)}>Compare to Version {rev}</button>
           ))}
         </div>
       </div>
@@ -363,7 +363,7 @@ export function ArtifactDetailPage() {
         </select>
         {diffRevision && (
           <button className="btn btn-secondary btn-sm" onClick={() => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(diffRevision)}`)}>
-            Open Full Compare
+            Open Full Comparison
           </button>
         )}
       </div>
