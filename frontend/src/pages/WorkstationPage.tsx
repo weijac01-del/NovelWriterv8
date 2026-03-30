@@ -65,6 +65,8 @@ import {
   formatQueueState,
   formatReviewStatus,
   formatRevisionLane,
+  formatWorkflowMode,
+  formatWorkflowModeNote,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 
@@ -373,6 +375,7 @@ export function WorkstationPage() {
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
   const artifactGovernance = selectedPacket?.governance ?? artifactQuery.data?.artifact?.governance;
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
+  const modeMetadata = selectedPacket?.mode_metadata ?? artifactQuery.data?.artifact?.mode_metadata ?? null;
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
   const specNode = graphQuery.data?.nodes.find((node) => node.artifact_id === selectedSpecId)
@@ -730,6 +733,25 @@ export function WorkstationPage() {
         <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="info" />
       </div>
 
+      <div
+        className="card"
+        style={{
+          padding: 10,
+          marginBottom: 12,
+          background: 'var(--color-bg-secondary, #f8fafc)',
+          border: '1px solid var(--color-border-subtle, #e5e7eb)',
+        }}
+      >
+        <div className="flex items-center gap-2 flex-wrap" style={{ marginBottom: 4 }}>
+          <Badge label={`Mode: ${formatWorkflowMode(workflowMode ?? 'hybrid')}`} variant={workflowMode === 'quick_draft' ? 'warning' : 'info'} />
+          {modeMetadata?.default_mode && <Badge label="Default mode" variant="success" />}
+          {modeMetadata?.stronger_lock_posture && <Badge label="Strong lock posture" variant="warning" />}
+        </div>
+        <p className="text-xs text-muted">
+          {modeMetadata?.mode_note ?? formatWorkflowModeNote(workflowMode, modeMetadata?.default_mode ?? false)}
+        </p>
+      </div>
+
       {/* Governance & impact summary for current document */}
       <GovernanceSummary
         freshnessState={artifactGovernance?.freshness_state}
@@ -1061,6 +1083,13 @@ export function WorkstationPage() {
         </div>
         <div className="card" style={{ padding: 12 }}>
           <p><strong>Blocking editorial checks</strong></p>
+          {selectedPacket.blocking_reasons.length > 0 && (
+            <div style={{ marginBottom: 8 }}>
+              {selectedPacket.blocking_reasons.map((reason) => (
+                <p key={reason} className="text-xs text-muted">{reason}</p>
+              ))}
+            </div>
+          )}
           {selectedPacket.qa_gate_results.map((gate) => (
             <div key={gate.gate_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
               <div className="flex items-center gap-2 flex-wrap">
@@ -1089,6 +1118,14 @@ export function WorkstationPage() {
             </div>
           </div>
           {selectedPacket.revision_tasks.length === 0 && <p className="text-xs text-muted">No revision tasks are currently open.</p>}
+          {selectedPacket.release_blockers.length > 0 && (
+            <div style={{ marginBottom: 8 }}>
+              <p className="text-xs text-muted" style={{ fontWeight: 600 }}>Release blockers</p>
+              {selectedPacket.release_blockers.map((blocker) => (
+                <p key={blocker} className="text-xs text-muted">{blocker}</p>
+              ))}
+            </div>
+          )}
           {selectedPacket.revision_tasks.map((task) => (
             <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
               <div className="flex items-center gap-2 flex-wrap">
@@ -1155,6 +1192,7 @@ export function WorkstationPage() {
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
               <span>Story structure framework: {planningQuery.data?.framework_id ?? 'save-the-cat'}</span>
               <span>Blueprint version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
+              <span>Context: Planning Board inside Writing Studio</span>
             </div>
             {planningValidationState?.required_artifact_ids?.length ? (
               <p className="text-xs text-muted" style={{ marginTop: 10 }}>

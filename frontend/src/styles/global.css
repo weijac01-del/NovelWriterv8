@@ -2440,6 +2440,16 @@ img, svg {
   grid-column: 1 / -1;
 }
 
+.gp-result-card--attention {
+  border-color: var(--color-error, #dc2626);
+  background: var(--color-bg-error-subtle, #fff1f2);
+}
+
+.gp-result-card--export {
+  border-color: var(--color-success, #16a34a);
+  background: var(--color-bg-success-subtle, #f0fdf4);
+}
+
 .gp-result-card-header {
   display: flex;
   align-items: center;
@@ -2512,10 +2522,40 @@ img, svg {
   gap: var(--space-2);
 }
 
+.gp-results-mode-note {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle, #e5e7eb);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .gp-result-issues-count {
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   color: var(--color-warning);
+}
+
+.gp-result-issues {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-error-subtle, #fecaca);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.gp-result-issues-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.gp-result-issues-heading {
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
 }
 
 .gp-result-issues-list {
@@ -2528,24 +2568,50 @@ img, svg {
 
 .gp-result-issue {
   font-size: var(--text-xs);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-error-subtle, #fff1f2);
+}
+
+.gp-result-issue-row {
   display: flex;
-  align-items: baseline;
   gap: var(--space-2);
-  padding: var(--space-1) 0;
 }
 
 .gp-result-issue-severity {
   font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  font-size: 0.625rem;
+  line-height: 1;
+  margin-top: 2px;
 }
 
-.gp-result-issue--error .gp-result-issue-severity {
-  color: var(--color-error);
+.gp-result-issue-desc {
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.gp-result-issue-recommendation {
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.gp-result-issue-location {
+  font-size: var(--text-xs);
+  margin-top: var(--space-1);
+  color: var(--color-text-tertiary);
+}
+
+.gp-result-issue--warning {
+  background: var(--color-bg-warning-subtle, #fffbeb);
+}
+
+.gp-result-issue--error .gp-result-issue-severity,
+.gp-result-issue--critical .gp-result-issue-severity {
+  color: var(--color-error, #dc2626);
 }
 
 .gp-result-issue--warning .gp-result-issue-severity {
-  color: var(--color-warning);
+  color: var(--color-warning, #d97706);
 }
 
 .gp-result-issue-more {
@@ -2553,9 +2619,73 @@ img, svg {
   padding-top: var(--space-1);
 }
 
+.gp-result-inline-link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.gp-result-inline-link:hover {
+  text-decoration: underline;
+}
+
+.gp-result-supporting-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.gp-result-supporting-pill {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle, #e2e8f0);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .gp-results-export {
   display: grid;
   grid-template-columns: 1fr;
+}
+
+.gp-result-export-section {
+  margin-top: var(--space-6);
+}
+
+.gp-result-export-zip {
+  background: var(--color-bg);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-success-subtle, #bbf7d0);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gp-result-export-zip-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.gp-result-export-zip-copy {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  max-width: 36rem;
+}
+
+.gp-export-zip-btn {
+  font-size: var(--text-lg);
+  padding: 0.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.gp-export-zip-btn:hover {
+  box-shadow: var(--shadow-lg);
 }
 
 .gp-result-export-list {

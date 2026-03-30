@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getExportCenter } from '../../api/client';
-import type { GoldenPathPlanningSummary, RunDetail, ExportFile } from '../../types/api';
-import { formatExportFile } from '../../utils/displayLabels';
+import type { GoldenPathPlanningSummary, GoldenPathSpecSummary, RunDetail, ExportFile } from '../../types/api';
+import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
 
 interface ResultsStepProps {
   runId: string;
@@ -31,6 +31,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const runExports = allExports.filter((file) => file.path.includes(runId));
   const exports: ExportFile[] = runExports.length > 0 ? runExports : allExports;
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
+  const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -78,6 +79,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
   const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
   const qaPassed = runDetail.checkpoint['qa_passed'];
+  const workflowMode = specSummary?.workflow_mode ?? null;
+  const modeNote = specSummary?.mode_note ?? formatWorkflowModeNote(workflowMode, specSummary?.default_mode ?? false);
   const qaStatus: string =
     qaPassed === true ? 'passed'
     : qaPassed === false ? 'failed'
@@ -109,10 +112,15 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       </div>
 
       {/* Status badges */}
-      <div className="gp-results-status-bar">
-        <span className={`gp-status-badge ${specLocked ? 'gp-status-badge--success' : 'gp-status-badge--pending'}`}>
-          {specLocked ? '🔒 Blueprint Locked' : '📋 Blueprint Pending'}
-        </span>
+        <div className="gp-results-status-bar">
+          {workflowMode && (
+            <span className={`gp-status-badge ${workflowMode === 'quick_draft' ? 'gp-status-badge--warning' : 'gp-status-badge--info'}`}>
+              🧭 {formatWorkflowMode(workflowMode)}
+            </span>
+          )}
+          <span className={`gp-status-badge ${specLocked ? 'gp-status-badge--success' : 'gp-status-badge--pending'}`}>
+            {specLocked ? '🔒 Blueprint Locked' : '📋 Blueprint Pending'}
+          </span>
         <span className={`gp-status-badge ${qaStatus === 'passed' ? 'gp-status-badge--success' : qaStatus === 'failed' ? 'gp-status-badge--error' : qaStatus === 'issues' ? 'gp-status-badge--warning' : 'gp-status-badge--pending'}`}>
           {qaStatus === 'passed' ? '✅ Editorial Review Passed'
             : qaStatus === 'failed' ? '❌ Editorial Review Failed'
@@ -142,6 +150,12 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               : ' Review the findings below and consider the suggested revisions before finalizing your manuscript.'}
           </p>
         </div>
+
+      {workflowMode && (
+        <div className="gp-results-mode-note">
+          <strong>{formatWorkflowMode(workflowMode)} mode.</strong> {modeNote}
+        </div>
+      )}
       )}
       {qaStatus === 'passed' && (
         <div className="gp-results-gate-summary" style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
@@ -286,7 +300,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
 
         {/* Editorial Review & Continuity Gate */}
-        <div className={`gp-result-card gp-result-card--wide ${qaStatus === 'failed' || qaStatus === 'issues' ? 'border-red-400 bg-red-50/20' : ''}`}>
+        <div className={`gp-result-card gp-result-card--wide ${qaStatus === 'failed' || qaStatus === 'issues' ? 'gp-result-card--attention' : ''}`}>
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🔍</span>
             <h3 className="gp-result-card-title">Editorial Review Checkpoint</h3>
@@ -297,29 +311,29 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           {(qaArtifacts.length > 0 || continuity.length > 0 || issues.length > 0) ? (
             <div className="gp-result-qa-summary">
               {issues.length > 0 && (
-                <div className="gp-result-issues bg-white border border-red-200 p-4 rounded-md shadow-sm mb-4">
-                  <div className="flex items-center gap-2 mb-3">
+                <div className="gp-result-issues">
+                  <div className="gp-result-issues-header">
                     <span className="gp-status-badge gp-status-badge--error">Revision Required</span>
-                    <span className="font-medium text-red-900">
+                    <span className="gp-result-issues-heading">
                       {issues.length} editorial issue{issues.length !== 1 ? 's' : ''} found
                     </span>
                   </div>
-                  <ul className="gp-result-issues-list space-y-3">
+                  <ul className="gp-result-issues-list">
                     {issues.slice(0, 5).map((issue) => (
-                      <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity} p-3 bg-red-50/50 rounded`}>
-                        <div className="flex gap-2">
-                          <span className="gp-result-issue-severity mt-1" title={issue.severity}>
+                      <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity}`}>
+                        <div className="gp-result-issue-row">
+                          <span className="gp-result-issue-severity" title={issue.severity}>
                             {severityIcon(issue.severity)}
                           </span>
                           <div>
-                            <span className="gp-result-issue-desc font-medium text-slate-800">{issue.description}</span>
+                            <span className="gp-result-issue-desc">{issue.description}</span>
                             {issue.recommendation && (
-                              <p className="gp-result-issue-recommendation text-sm mt-1 text-slate-700">
+                              <p className="gp-result-issue-recommendation">
                                 <strong>Required Fix:</strong> {issue.recommendation}
                               </p>
                             )}
                             {issue.location && (
-                              <p className="gp-result-issue-location text-xs text-slate-500 mt-1">
+                              <p className="gp-result-issue-location">
                                 Location: {issue.location}
                               </p>
                             )}
@@ -328,8 +342,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                       </li>
                     ))}
                     {issues.length > 5 && (
-                      <li className="gp-result-issue-more mt-2">
-                        <Link to={`/runs/${encodeURIComponent(runId)}`} className="text-blue-600 hover:underline">
+                      <li className="gp-result-issue-more">
+                        <Link to={`/runs/${encodeURIComponent(runId)}`} className="gp-result-inline-link">
                           View all {issues.length} editorial findings →
                         </Link>
                       </li>
@@ -338,14 +352,14 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </div>
               )}
               
-              <div className="flex flex-wrap gap-4 mt-4">
-                {continuity.length > 0 && (
-                  <div className="bg-slate-50 border border-slate-200 px-3 py-2 rounded text-sm text-slate-700">
-                    <strong>{continuity.length}</strong> continuity check{continuity.length !== 1 ? 's' : ''} completed
-                  </div>
-                )}
-                {qaArtifacts.map((id) => (
-                  <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+               <div className="gp-result-supporting-links">
+                 {continuity.length > 0 && (
+                   <div className="gp-result-supporting-pill">
+                     <strong>{continuity.length}</strong> continuity check{continuity.length !== 1 ? 's' : ''} completed
+                   </div>
+                 )}
+                 {qaArtifacts.map((id) => (
+                   <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
                     📄 View Editorial Assessment ({id})
                   </Link>
                 ))}
@@ -387,25 +401,25 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
       {/* Export Package section */}
       <div className="gp-results-export">
-        <div className="gp-result-card gp-result-card--wide border-green-500 bg-green-50/10">
+        <div className="gp-result-card gp-result-card--wide gp-result-card--export">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📦</span>
-            <h3 className="gp-result-card-title text-green-900">Final Export Package</h3>
+            <h3 className="gp-result-card-title">Final Export Package</h3>
           </div>
-          <p className="gp-result-card-description text-green-800">
+          <p className="gp-result-card-description">
             Your guided workflow is complete. Download your finished project files below.
           </p>
           {exports.length > 0 ? (
-            <div className="gp-result-export-section mt-6">
+            <div className="gp-result-export-section">
               {/* Full-package zip download - Massive Primary CTA */}
-              <div className="gp-result-export-zip bg-white p-6 rounded-lg border border-green-200 shadow-sm flex flex-col items-center text-center">
-                <h4 className="text-lg font-semibold text-slate-900 mb-2">Complete Project Archive</h4>
-                <p className="text-slate-600 mb-6 max-w-md">
+              <div className="gp-result-export-zip">
+                <h4 className="gp-result-export-zip-title">Complete Project Archive</h4>
+                <p className="gp-result-export-zip-copy">
                   Includes the final manuscript, novel blueprint, planning board, and editorial assessments in a single organized folder.
                 </p>
                 <a
                   href={`/api/export-center/zip?run_id=${encodeURIComponent(runId)}`}
-                  className="btn btn-primary text-lg px-8 py-3 shadow-md hover:shadow-lg transition-all gp-export-zip-btn"
+                  className="btn btn-primary gp-export-zip-btn"
                   download={`project-${runId}.zip`}
                   data-testid="export-download-zip"
                 >
@@ -487,18 +501,31 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {/* What's Next? */}
       <div className="gp-results-next">
         <h3 className="gp-results-next-title">What's Next?</h3>
+        <p className="gp-result-card-description">
+          Continue in Writing Studio for full document governance, or open Planning Board for focused structural edits.
+        </p>
         <div className="gp-results-next-options">
           <Link to="/workstation" className="gp-results-next-option">
             <span>🖊️</span> <span>Continue in Writing Studio</span>
           </Link>
+          {specArtifacts.length > 0 && (
+            <Link to={`/artifacts/${encodeURIComponent(specArtifacts[0])}`} className="gp-results-next-option">
+              <span>📘</span> <span>Open Governing Documents</span>
+            </Link>
+          )}
           {draftArtifacts.length > 0 && (
             <Link to={`/editor/${encodeURIComponent(draftArtifacts[0])}`} className="gp-results-next-option">
               <span>✏️</span> <span>Edit the manuscript</span>
             </Link>
           )}
-          {specArtifacts.length > 0 && (
-            <Link to={`/artifacts/${encodeURIComponent(specArtifacts[0])}`} className="gp-results-next-option">
-              <span>📊</span> <span>Review editorial assessment</span>
+          {qaArtifacts.length > 0 && (
+            <Link to={`/artifacts/${encodeURIComponent(qaArtifacts[0])}`} className="gp-results-next-option">
+              <span>📊</span> <span>Review Editorial Assessment</span>
+            </Link>
+          )}
+          {revisionArtifacts.length > 0 && (
+            <Link to={`/artifacts/${encodeURIComponent(revisionArtifacts[0])}`} className="gp-results-next-option">
+              <span>🔄</span> <span>Review Revision Plan</span>
             </Link>
           )}
           <Link to="/planning" className="gp-results-next-option">
