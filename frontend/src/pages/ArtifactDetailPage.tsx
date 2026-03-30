@@ -229,14 +229,28 @@ export function ArtifactDetailPage() {
     </div>
   );
 
+  const renderCharacterList = (characters: unknown) => {
+    if (!Array.isArray(characters)) return renderObjectFields((characters as Record<string, unknown>) ?? {});
+    return (characters as Array<Record<string, unknown>>).map((char, i) => (
+      <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1}`)} value={String(char.role ?? char.description ?? '—')} />
+    ));
+  };
+
+  const renderChapterList = (chapters: unknown) => {
+    if (!Array.isArray(chapters)) return renderObjectFields((chapters as Record<string, unknown>) ?? {});
+    return (chapters as Array<Record<string, unknown>>).map((ch, i) => (
+      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '—')} — ${String(ch.summary ?? ch.structure_role ?? '—')}`} />
+    ));
+  };
+
   const renderRendered = () => {
     const payload = artifact as Record<string, unknown>;
     if (artifact.metadata.type === 'novel_spec' || payload['story_architecture']) {
       return (
         <div className="flex flex-col gap-4">
           <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Characters">{Array.isArray(payload['characters']) ? (payload['characters'] as Array<Record<string, unknown>>).map((char, i) => <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1}`)} value={String(char.role ?? char.description ?? '—')} />) : renderObjectFields((payload['characters'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Chapter Outline">{Array.isArray(payload['chapter_plan']) ? (payload['chapter_plan'] as Array<Record<string, unknown>>).map((ch, i) => <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '—')} — ${String(ch.summary ?? ch.structure_role ?? '—')}`} />) : renderObjectFields((payload['chapter_plan'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Characters">{renderCharacterList(payload['characters'])}</Card>
+          <Card title="Chapter Outline">{renderChapterList(payload['chapter_plan'])}</Card>
           <Card title="Style Guide">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
         </div>
       );

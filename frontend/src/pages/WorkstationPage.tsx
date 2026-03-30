@@ -1039,7 +1039,8 @@ export function WorkstationPage() {
           <div className="ws-console-section-title">Chapter Brief</div>
           <div className="ws-console-section-row">Blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</div>
           <div className="ws-console-section-row">Framework: {governingMatrix?.framework_id ?? String(traceMetadata.framework_id ?? '—')}</div>
-          <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')} · POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
+          <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')}</div>
+          <div className="ws-console-section-row">POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
           {selectedPacket.planning_snapshot.summary != null && (
             <div className="ws-console-section-row">{String(selectedPacket.planning_snapshot.summary)}</div>
           )}
