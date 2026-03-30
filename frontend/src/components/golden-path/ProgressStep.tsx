@@ -300,7 +300,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
           <div className="card-header">
             <h3 className="card-title">Planning Output Ready</h3>
             <p className="card-subtitle">
-              Drafting is now proceeding from the approved Planning Board.{' '}
+              Planning is complete, and drafting can begin from the approved Planning Board.{' '}
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {(planningSummary.total_planned_words ?? 0).toLocaleString()} words targeted
             </p>

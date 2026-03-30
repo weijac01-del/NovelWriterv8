@@ -190,7 +190,6 @@ export function DashboardPage() {
           <DataTable<RunSummary>
             columns={runsColumns}
             data={recentRuns}
-            onRowClick={() => navigate('/workstation')}
             emptyMessage="No projects found — start a new project above"
           />
         )}
