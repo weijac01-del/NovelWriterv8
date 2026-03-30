@@ -1,31 +1,24 @@
 ---
 title: "START HERE"
-version: "1.0.0"
-source: "M6 Prompt Pack"
+version: "1.1.0"
 status: "active"
-updated_at: "2026-01-28"
+updated_at: "2026-03-30"
+role: "index-router"
 ---
 
-# START HERE
+# START HERE (Indexes Router)
 
-## Purpose
-Provide a top-level entry point to the AI Story Generator documentation and indexes.
+This file is an **index alias/router**, not a status source.
 
-## Data Dictionary
-| Field | Type | Allowed Values | Required? | Default | Validation Rules | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| index_id | string | `index_start_here` | yes | index_start_here | Must be constant | Index ID |
-| read_order | array | paths | yes | [] | Non-empty | Ordered index list |
-| updated_at | datetime | ISO-8601 | yes | auto | Valid date | Index update |
+## Canon and status routing
 
-## Read Order
-1. `/indexes/MASTER_INDEX.md`
-2. `/indexes/SCHEMAS_INDEX.md`
-3. `/indexes/VAULT_INDEX.md`
-4. `/indexes/TRENDS_INDEX.md`
-5. `/indexes/STYLE_SYSTEM_INDEX.md`
-6. `/indexes/SPEC_SYSTEM_INDEX.md`
-7. `/indexes/DRAFT_ENGINE_INDEX.md`
+- Architecture canon: `docs/architecture/README.md`
+- Operational implementation truth hub: `docs/mvp/Development_Tracker_MVP.md`
+- MVP pass/fail authority: `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+- Human onboarding router: `docs/guides/START_HERE.md`
 
-## Change Log
-- 2026-01-28: Initial START HERE index created.
+## Index read order
+
+1. `docs/indexes/MASTER_INDEX.md`
+2. `docs/README.md`
+3. `docs/guides/START_HERE.md`

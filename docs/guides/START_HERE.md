@@ -2,146 +2,51 @@
 id: DOC-START-HERE
 type: policy
 status: active
-version: v1.1
+version: v1.2
 created: 2025-01-28
-updated: 2026-03-26
+updated: 2026-03-30
 depends_on:
-  - DOC-PROJECT-INSTRUCTIONS
-  - DOC-PROJECT-OVERVIEW
-  - DOC-FILE-MANAGEMENT
-  - DOC-CHECKLIST
-tags: [entrypoint, overview]
+  - DOC-ARCH-CANON
+  - DOC-MVP-TRACKER
+  - DOC-MVP-GOLDEN-PATH
+tags: [entrypoint, onboarding, router]
 provenance:
-  source: generated
+  source: curated
   rights: owned
-summary: Root entrypoint for the current NovelWriter MVP, including the gated Workflow and control-plane reality.
+summary: Router page for human contributors; architecture canon remains controlling authority and MVP tracker remains operational truth hub.
 ---
 
-# START HERE (Repository Entry)
+# START HERE (Repository Router)
 
-This repo now contains a **real MVP implementation surface** for the NovelWriter governed writing system described in `docs/architecture/` and `docs/project-instructions/`.
+This page is a **routing/orientation surface**, not a competing status authority.
 
-The original project documents remain authoritative for long-term vision.
-This file exists to orient a contributor or AI agent to **current repo reality**.
+## Authority split (non-negotiable)
 
-## Canonical references
+1. **Architecture canon controls model meaning and terminology:** `docs/architecture/*`.
+2. **Operational implementation truth hub:** `docs/mvp/Development_Tracker_MVP.md`.
+3. **MVP path + pass/fail + limitations:** `docs/mvp/MVP_GOLDEN_PATH.md`, `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`, `docs/mvp/MVP_KNOWN_LIMITATIONS.md`.
+4. **Dated audits are evidence, not evergreen truth:** `docs/audits/*`.
 
-- `docs/architecture/README.md` — architecture canon (controlling authority)
-- `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — terminology policy
-- `docs/project-instructions/START HERE README.md`
-- `docs/project-instructions/Project Overview.md`
-- `docs/project-instructions/File Management System (AI-Optimized).md`
-- `docs/project-instructions/Checklist and Status.md`
+If any lower-level doc conflicts with architecture canon, canon wins.
 
-## What exists now
+## Read order (human contributor)
 
-### Product and workflow layer
-- Root product-definition docs, architecture canon docs, and MVP docs.
-- Governed, document-first system with three modes: **Workflow** (guided progression), **Writing Studio** (full control), **Quick Draft** (constrained auxiliary).
-- Canonical staged lifecycle centered on research, concept, greenlight, Blueprint, governing baseline, plan, draft, continuity, Editorial Review, revision, and export.
-- Explicit separation between current reality, MVP, and Perfect.
+1. `README.md` — top-level product orientation + routing.
+2. `docs/architecture/README.md` — controlling architecture canon.
+3. `docs/guides/AI_AGENT_START_HERE.md` (if using AI agents).
+4. `docs/mvp/Development_Tracker_MVP.md` — current implementation status.
+5. `docs/mvp/MVP_GOLDEN_PATH.md` + `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`.
+6. `docs/guides/canonical_quickstart.md` — install/run/test commands.
 
-### Runtime layer
-- `src/novelwriter/golden_path.py` implements the MVP Golden Path.
-- The Golden Path now supports a **two-phase flow**:
-  - prepare concepts,
-  - then continue from a human concept greenlight.
-- CLI support exists for smoke runs, pipeline execution, Golden Path execution, evaluation, benchmarking, export, provider listing, research, ingest, and editorial reporting.
+## Role of nearby START_HERE/index docs
 
-### Control-plane layer
-- FastAPI backend in `src/novelwriter/web/app.py`.
-- React frontend (Writing Studio surfaces) in `frontend/`.
-- Golden Path web flow with:
-  - launch,
-  - concept greenlight,
-  - progress view,
-  - results view.
-- Document surfaces for:
-  - browse,
-  - detail,
-  - edit,
-  - readiness check,
-  - readiness check + governing baseline,
-  - lock/unlock,
-  - history,
-  - version tree,
-  - diff.
-- Analytics pages and endpoints.
+- `docs/project-instructions/START HERE README.md` = legacy bridge, now a thin routing page.
+- `docs/indexes/START_HERE.md` = index entry alias.
 
-### Evaluation and export layer
-- Editorial Review and evaluator infrastructure in `src/novelwriter/eval_engine.py`.
-- Export support including EPUB packaging.
-- Pipeline analytics and Editorial Review trend tracking.
+## Where to go for specific questions
 
-## What the MVP currently proves
-
-NovelWriter currently proves that a user can:
-1. start a Golden Path project,
-2. get multiple concept candidates,
-3. greenlight one concept,
-4. continue into Blueprint generation,
-5. run a readiness check and establish a governing baseline for the Blueprint,
-6. draft under governed constraints,
-7. produce continuity and Editorial Review documents,
-8. optionally run revision,
-9. and export a traceable bundle.
-
-## What is still incomplete or partial
-
-The repo is materially stronger than an early scaffold, but it is not the finished product.
-The most important remaining gaps visible in the current repo are:
-
-- the Golden Path wizard still lacks a true **Blueprint review/edit step before downstream execution**,
-- live progress updating in the frontend is still incomplete,
-- richer style-control UX in the guided launch flow is still incomplete,
-- some top-level onboarding docs still lag behind implementation reality.
-
-## Quickstart
-
-1. Read `README.md`.
-2. Read `docs/architecture/README.md` (architecture canon — controlling authority).
-3. Read `docs/guides/AI_AGENT_START_HERE.md`.
-4. Read `docs/mvp/MVP_GOLDEN_PATH.md` and `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`.
-5. Use `docs/guides/canonical_quickstart.md` for install, run, and test instructions.
-
-## Current control-plane reality
-
-### Backend
-- FastAPI app: `src/novelwriter/web/app.py`
-- Golden Path session endpoints:
-  - `POST /api/golden-path/runs`
-  - `GET /api/golden-path/runs/{run_id}`
-  - `POST /api/golden-path/runs/{run_id}/greenlight`
-- One-shot endpoint still exists:
-  - `POST /api/golden-path`
-
-### Frontend
-- React/Vite app in `frontend/`
-- Main workflow route is `/new-run`
-- Additional surfaces include dashboard, projects, project detail, documents, editor, compare, analytics, and settings
-
-### Document governance
-- Blueprint documents can be checked for readiness before establishing a governing baseline
-- Governing baseline (locking) is explicit, not implied
-- Version history, version tree, and compare views exist in the current repo
-
-## Navigation
-
-- `README.md` — high-level product orientation
-- `docs/architecture/README.md` — architecture canon (controlling authority)
-- `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — terminology policy
-- `docs/guides/AI_AGENT_START_HERE.md` — mandatory agent guardrails
-- `docs/mvp/MVP_GOLDEN_PATH.md` — official current MVP sequence
-- `docs/mvp/Development_Tracker_MVP.md` — current near-term status tracking
-- `docs/guides/canonical_quickstart.md` — install/run/test path
-- `docs/architecture/frontend_workstation_audit.md` — current Writing Studio assessment
-- `docs/mvp/updated_mvp_execution_plan.md` — practical next-step plan
-
-## Non-negotiables
-
-- Governance-first: drafting is downstream of governance and control.
-- Document-first: decisions should survive as durable documents.
-- Greenlight before commitment: concept choice is governed.
-- Governing baseline before drafting: no draft generation without a readiness-checked governing baseline.
-- Originality-safe style: parameterized, not imitative.
-- Terminology policy: follow `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` for all visible naming.
+- **Accepted product model / governance / terminology:** `docs/architecture/`.
+- **What is implemented right now:** `docs/mvp/Development_Tracker_MVP.md`.
+- **What MVP requires to pass:** `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`.
+- **Known current MVP caveats:** `docs/mvp/MVP_KNOWN_LIMITATIONS.md`.
+- **Historical verification evidence:** `docs/audits/repo_truth_audit.md` and dated audits.

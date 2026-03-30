@@ -2,6 +2,9 @@
 
 > Generated from codebase inspection. Classifies every major system area
 > as **working**, **partial**, **stale**, **misleading**, or **missing**.
+>
+> **Historical evidence note:** This is an audit snapshot, not the evergreen operational status owner.
+> For current implementation status authority, use `docs/mvp/Development_Tracker_MVP.md`.
 
 > **Controlling authority:** The architecture documents in `docs/product/`
 > (`PRODUCT_FOUNDATION.md`, `SYSTEM_WORKFLOW.md`) are the canonical source

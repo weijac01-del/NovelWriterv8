@@ -1,6 +1,7 @@
 # Development Tracker — MVP
 
 > **Status:** Active execution tracker.
+> **Role:** **Single operational truth hub** for current implementation status below architecture canon.
 > **Purpose:** Define the near-term MVP bar and describe what is implemented now, what is implemented with caveats, and what remains unfinished.
 
 ---
@@ -13,6 +14,9 @@
 > where they refer to implementation-level names.
 
 ## Interpretation Guardrail
+
+Architecture canon in `docs/architecture/*` remains controlling authority for model meaning, governance meaning, UI meaning, and terminology.
+This tracker is authoritative only for **current implementation status** and near-term MVP execution reality.
 
 This tracker describes the **near-term execution bar** only.
 It does not redefine long-term product vision or Perfect-state ambitions.

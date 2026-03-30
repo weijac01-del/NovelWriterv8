@@ -1,5 +1,10 @@
 ## Project Overview: Variable-First Novel Generation System (Tech-Agnostic)
 
+> **Role boundary (2026-03-30):** This document is a concept/system-design overview.
+> It is not the operational truth authority for current implementation status.
+> For current implemented/partial/missing state, use `docs/mvp/Development_Tracker_MVP.md`.
+> Architecture/model/terminology authority remains `docs/architecture/*`.
+
 ### Purpose
 
 Create a **repeatable, source-doc-driven system** that can generate **commercially viable, human-feeling novels** by:

@@ -18,6 +18,7 @@ The writer is downstream of research, concept evaluation, and governing design d
 
 If you need the **single official way NovelWriter works today**, start with these files:
 
+0. [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) — operational implementation truth hub
 1. [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
 2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](docs/mvp/MVP_INPUT_OUTPUT_CONTRACT.md)
 3. [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md)
@@ -100,27 +101,21 @@ Do not collapse those into one status statement.
 
 ---
 
-## Current Reality (Repo Snapshot)
+## Current Implementation Status (Routing Only)
 
-Based on the current repo contents, NovelWriter now has:
-- a real backend Golden Path implementation,
-- a gated concept-selection flow,
-- a guided web Workflow with Blueprint review/edit/lock, live progress, and export results surfaces,
-- a FastAPI control plane,
-- a React Writing Studio frontend,
-- document browser, editor, Version History, Version Tree, diff, and lock surfaces,
-- Readiness Check and lock behavior for Blueprint documents,
-- Planning Board surfaces for chapter and scene planning,
-- Story Controls for governing pre-draft inputs,
-- Editorial Review and Progress & Quality endpoints,
-- a working CLI,
-- and broad backend/frontend test coverage.
+This README is a router, not a detailed status tracker.
 
-It also still has important gaps and partial areas:
-- planning visibility in the Workflow wizard is still limited to summary/reentry surfaces rather than a full pre-draft planning review step,
-- AI-powered drafting is not yet the standard MVP drafting path,
-- mode-aware behavior (Hybrid default, Quick Draft) is not yet fully implemented,
-- and some top-level docs are still being aligned to the accepted architecture canon.
+For current implementation truth, use:
+- [`docs/mvp/Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) (single operational truth hub)
+
+For MVP interpretation and pass/fail gates, use:
+- [`docs/mvp/MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
+- [`docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md)
+- [`docs/mvp/MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
+
+For historical verification snapshots, use:
+- [`docs/audits/repo_truth_audit.md`](docs/audits/repo_truth_audit.md)
+- dated audit docs under `docs/audits/`
 
 ---
 
@@ -152,7 +147,8 @@ Validation honesty is mandatory: always report exactly what was run and what was
 - **Workflow lifecycle:** [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
 - **Terminology policy:** [`08_CANONICAL_TERMINOLOGY_POLICY.md`](docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md)
 - **Official MVP path:** [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
-- **Execution status:** [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md), [`Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
+- **Current implementation truth hub:** [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md)
+- **Longer-term vision tracker:** [`Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
 - **Developer startup:** [`canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
 
 ---
