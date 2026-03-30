@@ -39,7 +39,7 @@ export function ArtifactBrowserPage() {
       }),
   });
 
-  const artifacts = data?.artifacts ?? [];
+  const artifacts = useMemo(() => data?.artifacts ?? [], [data?.artifacts]);
 
   const detailQueries = useQueries({
     queries: artifacts.map((artifact) => ({

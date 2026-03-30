@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useEffect, useMemo } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { getWorkflowState } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, WorkflowState } from '../../types/api';
@@ -115,26 +115,21 @@ function formatStageDuration(ms: number): string {
 }
 
 export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, onSSEComplete }: ProgressStepProps) {
-  const [sseConnected, setSSEConnected] = useState(false);
+  const queryClient = useQueryClient();
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', runId],
     queryFn: () => getWorkflowState(runId),
-    refetchInterval: sseConnected ? 5000 : 1000,
+    refetchInterval: 1000,
   });
   const workflowState = workflowQuery.data as WorkflowState | undefined;
-  const [streamedWorkflowState, setStreamedWorkflowState] = useState<WorkflowState | null>(null);
 
   useEffect(() => {
-    setStreamedWorkflowState(null);
-    setSSEConnected(false);
     const stream = new EventSource(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-events`);
-    stream.onopen = () => {
-      setSSEConnected(true);
-    };
+    stream.onopen = () => undefined;
     const onState = (event: MessageEvent) => {
       try {
         const payload = JSON.parse(event.data) as WorkflowState;
-        setStreamedWorkflowState(payload);
+        queryClient.setQueryData(['workflow-state', runId], payload);
         if (payload.status === 'completed' || payload.status === 'failed') {
           onSSEComplete?.(payload.status as 'completed' | 'failed');
           stream.close();
@@ -147,7 +142,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       try {
         const wrapper = JSON.parse(event.data) as { payload?: WorkflowState };
         if (wrapper.payload) {
-          setStreamedWorkflowState(wrapper.payload);
+          queryClient.setQueryData(['workflow-state', runId], wrapper.payload);
           if (wrapper.payload.status === 'completed' || wrapper.payload.status === 'failed') {
             onSSEComplete?.(wrapper.payload.status as 'completed' | 'failed');
             stream.close();
@@ -160,7 +155,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     stream.addEventListener('workflow_state', onState);
     stream.addEventListener('workflow_event', onEvent);
     stream.onerror = () => {
-      setSSEConnected(false);
       stream.close();
     };
     return () => {
@@ -168,12 +162,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       stream.removeEventListener('workflow_event', onEvent);
       stream.close();
     };
-  }, [runId, onSSEComplete]);
+  }, [onSSEComplete, queryClient, runId]);
 
-  const effectiveWorkflowState = useMemo(
-    () => streamedWorkflowState ?? workflowState,
-    [streamedWorkflowState, workflowState],
-  );
+  const effectiveWorkflowState = workflowState;
   const stageStatuses = resolveStageStatuses(runDetail);
   const overallStatus = (runDetail?.checkpoint['status'] as string) ?? 'unknown';
   const isRunning = overallStatus === 'running' || overallStatus === 'pending';
@@ -202,20 +193,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     }
     return map;
   }, [runDetail]);
-
-  const [elapsedMs, setElapsedMs] = useState(0);
-  const runningStartRef = useRef(0);
-  const currentRunningKey = stageStatuses.find((s) => s.status === 'running')?.key;
-
-  useEffect(() => {
-    runningStartRef.current = Date.now();
-    setElapsedMs(0);
-    if (!currentRunningKey) return;
-    const id = setInterval(() => {
-      setElapsedMs(Date.now() - runningStartRef.current);
-    }, 1000);
-    return () => clearInterval(id);
-  }, [currentRunningKey]);
 
   if (isError && !runDetail) {
     return (
@@ -283,8 +260,8 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
                 {stageStatus === 'completed' && duration != null && (
                   <div className="text-xs text-muted">{formatStageDuration(duration)}</div>
                 )}
-                {stageStatus === 'running' && elapsedMs > 0 && (
-                  <div className="text-xs text-muted">Elapsed: {formatStageDuration(elapsedMs)}</div>
+                {stageStatus === 'running' && (
+                  <div className="text-xs text-muted">In progress</div>
                 )}
               </div>
               {stageStatus === 'running' && (

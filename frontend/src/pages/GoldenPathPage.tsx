@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
@@ -11,65 +11,10 @@ import { ResultsStep } from '../components/golden-path/ResultsStep';
 import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
-import type { GoldenPathRunDetail, RunDetail } from '../types/api';
+import type { GoldenPathRunDetail } from '../types/api';
+import { buildSeedIdea, sessionToRunDetail } from './goldenPathPageUtils';
 
 const POLL_INTERVAL_MS = 1500;
-
-export function buildSeedIdea(input: LaunchInput): string {
-  const seedParts = [
-    input.seed.trim(),
-    input.themes.trim(),
-    input.genre.trim(),
-    input.projectName.trim(),
-  ].filter(Boolean);
-  return seedParts.join('. ') || `${input.projectName.trim()} novel premise.`;
-}
-
-export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
-  if (!session) return undefined;
-
-  function mapStageStatus(status: string): string {
-    return status === 'success' ? 'completed' : status;
-  }
-
-  return {
-    checkpoint: {
-      status:
-        session.status === 'completed'
-          ? 'completed'
-          : session.status === 'failed'
-            ? 'failed'
-            : 'running',
-      spec_locked: session.spec_locked ?? false,
-      revision_applied: session.revision_applied ?? false,
-      planning_summary: session.planning_summary ?? null,
-      qa_passed: session.qa_passed ?? null,
-    },
-    timeline: session.stages.map((stage) => ({
-      step: stage.stage,
-      status: mapStageStatus(stage.status),
-      duration_ms: stage.duration_ms ?? null,
-    })),
-    graph: {
-      nodes: session.stages.map((stage) => ({
-        id: stage.stage,
-        label: stage.stage,
-        status: mapStageStatus(stage.status),
-        tokens: 0,
-        cost: 0,
-      })),
-      edges: session.stages.slice(1).map((stage, index) => ({
-        source: session.stages[index].stage,
-        target: stage.stage,
-      })),
-    },
-    issues: session.error
-      ? [{ id: `${session.run_id}-error`, severity: 'error', description: session.error }]
-      : [],
-    continuity: [],
-    artifacts: session.artifact_ids,
-  };
-}
 
 /**
  * Determines the appropriate guided workflow step from a loaded session.
@@ -104,31 +49,26 @@ export function GoldenPathPage() {
   const resumeRunId = searchParams.get('run_id');
   const isResume = !!resumeRunId && searchParams.get('resume') === '1';
 
-  const [step, setStep] = useState<GoldenPathStep>('launch');
-  const [runId, setRunId] = useState<string | null>(isResume ? resumeRunId : null);
-  const [session, setSession] = useState<GoldenPathRunDetail | null>(null);
-  const [resumeHydrated, setResumeHydrated] = useState(false);
+  const [stepOverride, setStepOverride] = useState<GoldenPathStep | null>(null);
+  const [activeRunId, setActiveRunId] = useState<string | null>(null);
+  const [sessionState, setSessionState] = useState<GoldenPathRunDetail | null>(null);
+  const terminalStatusToastRef = useRef<'completed' | 'failed' | null>(null);
+
+  const runId = activeRunId ?? resumeRunId;
 
   // Load an existing run for resume/re-entry
   const resumeQuery = useQuery({
     queryKey: ['golden-path-run-resume', resumeRunId],
     queryFn: () => getGoldenPathRun(resumeRunId!),
-    enabled: isResume && !resumeHydrated,
+    enabled: isResume,
   });
-
-  useEffect(() => {
-    if (!resumeQuery.data || resumeHydrated) return;
-    const loaded = resumeQuery.data;
-    setRunId(loaded.run_id);
-    setSession(loaded);
-    setStep(inferStepFromSession(loaded));
-    setResumeHydrated(true);
-  }, [resumeQuery.data, resumeHydrated]);
+  const resumedSession = isResume ? resumeQuery.data ?? null : null;
+  const baseStep = stepOverride ?? (resumedSession ? inferStepFromSession(resumedSession) : 'launch');
 
   const progressQuery = useQuery({
     queryKey: ['golden-path-run', runId],
     queryFn: () => getGoldenPathRun(runId!),
-    enabled: step === 'progress' && !!runId,
+    enabled: baseStep === 'progress' && !!runId,
     refetchInterval: (query) => {
       const nextSession = query.state.data as GoldenPathRunDetail | undefined;
       if (!nextSession) return POLL_INTERVAL_MS;
@@ -137,6 +77,20 @@ export function GoldenPathPage() {
         : POLL_INTERVAL_MS * 2;
     },
   });
+
+  const session = useMemo(
+    () => progressQuery.data ?? sessionState ?? resumedSession,
+    [progressQuery.data, resumedSession, sessionState],
+  );
+  const step = useMemo<GoldenPathStep>(() => {
+    if (
+      baseStep === 'progress'
+      && (progressQuery.data?.status === 'completed' || progressQuery.data?.status === 'failed')
+    ) {
+      return 'results';
+    }
+    return baseStep;
+  }, [baseStep, progressQuery.data?.status]);
 
   // Create run mutation
   const createRunMutation = useMutation({
@@ -149,9 +103,9 @@ export function GoldenPathPage() {
         target_word_count: Math.max(input.chapterCount * 5000, 30000),
       }),
     onSuccess: (data) => {
-      setRunId(data.run_id);
-      setSession(data);
-      setStep('concepts');
+      setActiveRunId(data.run_id);
+      setSessionState(data);
+      setStepOverride('concepts');
       addToast('Concept development complete. Choose a concept to continue.', 'success');
       queryClient.invalidateQueries({ queryKey: ['runs'] });
     },
@@ -163,12 +117,12 @@ export function GoldenPathPage() {
   const greenlightMutation = useMutation({
     mutationFn: (conceptId: string) => greenlightGoldenPathConcept(runId!, conceptId),
     onSuccess: (data) => {
-      setSession(data);
-      setStep('spec-review');
+      setSessionState(data);
+      setStepOverride('spec-review');
       addToast('Blueprint generated. Review and lock it to continue.', 'success');
     },
     onError: (error: Error) => {
-      setStep('concepts');
+      setStepOverride('concepts');
       addToast(`Failed to select concept: ${error.message}`, 'error');
     },
   });
@@ -176,31 +130,34 @@ export function GoldenPathPage() {
   const lockMutation = useMutation({
     mutationFn: () => lockAndContinueGoldenPath(runId!),
     onMutate: () => {
-      setStep('progress');
+      setStepOverride('progress');
     },
     onSuccess: (data) => {
-      setSession(data);
-      setStep('progress');
+      setSessionState(data);
+      setStepOverride('progress');
       addToast('Blueprint locked. Continuing through planning, drafting, editorial review, revision, and export.', 'success');
     },
     onError: (error: Error) => {
-      setStep('spec-review');
+      setStepOverride('spec-review');
       addToast(`Workflow failed: ${error.message}`, 'error');
     },
   });
 
   useEffect(() => {
-    if (!progressQuery.data) return;
-    setSession(progressQuery.data);
-    if (step !== 'progress') return;
-    if (progressQuery.data.status === 'completed') {
-      setStep('results');
+    if (baseStep !== 'progress') {
+      terminalStatusToastRef.current = null;
+      return;
+    }
+    const terminalStatus = progressQuery.data?.status;
+    if (terminalStatus !== 'completed' && terminalStatus !== 'failed') return;
+    if (terminalStatusToastRef.current === terminalStatus) return;
+    terminalStatusToastRef.current = terminalStatus;
+    if (terminalStatus === 'completed') {
       addToast('Workflow completed through export.', 'success');
-    } else if (progressQuery.data.status === 'failed') {
-      setStep('results');
+    } else {
       addToast('Workflow failed. Review the partial results for details.', 'warning');
     }
-  }, [progressQuery.data, step, addToast]);
+  }, [addToast, baseStep, progressQuery.data?.status]);
 
   const handleLaunch = useCallback(
     (input: LaunchInput) => {
@@ -222,22 +179,23 @@ export function GoldenPathPage() {
 
   const handleSSEComplete = useCallback(
     (status: 'completed' | 'failed') => {
-      if (step !== 'progress') return;
+      if (baseStep !== 'progress') return;
       queryClient.invalidateQueries({ queryKey: ['golden-path-run', runId] });
-      setStep('results');
-      if (status === 'completed') {
-        addToast('Workflow completed through export.', 'success');
-      } else {
-        addToast('Workflow failed. Review the partial results for details.', 'warning');
-      }
+      terminalStatusToastRef.current = status;
+      addToast(
+        status === 'completed'
+          ? 'Workflow completed through export.'
+          : 'Workflow failed. Review the partial results for details.',
+        status === 'completed' ? 'success' : 'warning',
+      );
     },
-    [step, runId, queryClient, addToast],
+    [addToast, baseStep, queryClient, runId],
   );
 
-  const runDetail = sessionToRunDetail(session);
+  const runDetail = sessionToRunDetail(session ?? null);
 
   // Show loading state while hydrating a resumed workflow
-  if (isResume && !resumeHydrated) {
+  if (isResume && !resumedSession) {
     if (resumeQuery.isError) {
       return (
         <div className="gp-page">

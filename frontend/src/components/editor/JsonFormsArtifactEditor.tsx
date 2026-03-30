@@ -39,7 +39,7 @@ const StyleSliderRenderer = withJsonFormsControlProps(StyleSliderBase);
 const sliderRendererEntry = {
   tester: rankWith(
     6,
-    (uischema, _schema) => {
+    (uischema) => {
       if (uischema.type !== 'Control') return false;
       const scope = 'scope' in uischema ? (uischema.scope ?? '') : '';
       return [

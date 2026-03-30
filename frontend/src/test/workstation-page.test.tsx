@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
+import type { WorkstationGraphResponse } from '../types/api';
 
 vi.mock('../api/client', () => ({
   approveChapterPacket: vi.fn(),
@@ -37,10 +38,21 @@ vi.mock('../api/client', () => ({
 }));
 
 vi.mock('react-arborist', () => ({
-  Tree: ({ data, onSelect, onRename, onMove }: any) => {
-    const flatten = (nodes: any[]): any[] =>
+  Tree: ({
+    data,
+    onSelect,
+    onRename,
+    onMove,
+  }: {
+    data?: Array<{ id: string; title: string; children?: Array<{ id: string; title: string; children?: unknown[] }> }>;
+    onSelect: (nodes: Array<{ data: { id: string; title: string } }>) => void;
+    onRename: (node: { id: string; name: string }) => void;
+    onMove: (payload: { dragIds: string[]; parentId: string; index: number }) => void;
+  }) => {
+    type TreeNode = { id: string; title: string; children?: TreeNode[] };
+    const flatten = (nodes: TreeNode[]): TreeNode[] =>
       nodes.flatMap((node) => [node, ...(node.children ? flatten(node.children) : [])]);
-    const flattened = flatten(data ?? []);
+    const flattened = flatten((data ?? []) as TreeNode[]);
     const firstArtifact = flattened.find((node) => String(node.id).startsWith('artifact::')) ?? flattened[0];
     return (
       <div>
@@ -57,7 +69,7 @@ vi.mock('react-arborist', () => ({
 }));
 
 vi.mock('@ag-grid-community/react', () => ({
-  AgGridReact: ({ onCellValueChanged }: any) => (
+  AgGridReact: ({ onCellValueChanged }: { onCellValueChanged: (event: { data: { id: string }; colDef: { field: string }; newValue: string }) => void }) => (
     <button
       onClick={() =>
         onCellValueChanged({
@@ -72,7 +84,7 @@ vi.mock('@ag-grid-community/react', () => ({
 }));
 
 vi.mock('@monaco-editor/react', () => ({
-  default: ({ value, onChange }: any) => (
+  default: ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
     <textarea
       aria-label="monaco"
       value={value}
@@ -82,7 +94,7 @@ vi.mock('@monaco-editor/react', () => ({
 }));
 
 vi.mock('../components/editor/JsonFormsArtifactEditor', () => ({
-  JsonFormsArtifactEditor: ({ data, onChange }: any) => (
+  JsonFormsArtifactEditor: ({ data, onChange }: { data: Record<string, unknown>; onChange: (data: Record<string, unknown>) => void }) => (
     <div>
       <div>json-forms-editor</div>
       <button
@@ -102,7 +114,7 @@ vi.mock('../components/editor/JsonFormsArtifactEditor', () => ({
 }));
 
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
-  TiptapManuscriptEditor: ({ content, onChange }: any) => (
+  TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (content: string) => void }) => (
     <div>
       <div>{content}</div>
       <button onClick={() => onChange('<p>Edited manuscript</p>')}>update-manuscript</button>
@@ -732,7 +744,7 @@ const chapterPacketsFixture = {
   },
 };
 
-const graphFixture: any = {
+const graphFixture: WorkstationGraphResponse = {
   project_id: 'PROJ-001',
   project_title: 'Archive Siege',
   flagship_run_id: 'GPRUN-ARCHIVE-SIEGE',

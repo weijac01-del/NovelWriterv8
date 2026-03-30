@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithRoute } from './utils';
-import { PlanningWorkspacePage, reorderChapterIds } from '../pages/PlanningWorkspacePage';
+import { PlanningWorkspacePage } from '../pages/PlanningWorkspacePage';
+import { reorderChapterIds } from '../pages/planningWorkspaceUtils';
 
 vi.mock('../api/client', () => ({
   getPlanningBoard: vi.fn(),

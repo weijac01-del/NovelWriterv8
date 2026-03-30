@@ -133,6 +133,15 @@ class DiagnosticsReport:
         }
 
 
+def _resolve_repo_path(repo_root: Path, *relative_paths: str) -> Path | None:
+    """Return the first existing path under the repo root."""
+    for relative_path in relative_paths:
+        candidate = repo_root / relative_path
+        if candidate.exists():
+            return candidate
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Individual diagnostic checks
 # ---------------------------------------------------------------------------
@@ -293,13 +302,13 @@ def check_governance_policies(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    gov_dir = repo_root / "governance"
-    if not gov_dir.exists():
+    gov_dir = _resolve_repo_path(repo_root, "governance", "docs/governance")
+    if gov_dir is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="governance_policies",
             status=ComponentStatus.unhealthy,
-            message="governance/ directory not found",
+            message="governance policy directory not found",
             latency_ms=elapsed,
         )
     policy_files = list(gov_dir.glob("*.md"))
@@ -326,13 +335,13 @@ def check_schema_definitions(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    schema_dir = repo_root / "schemas"
-    if not schema_dir.exists():
+    schema_dir = _resolve_repo_path(repo_root, "schemas", "docs/schemas")
+    if schema_dir is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="schema_definitions",
             status=ComponentStatus.unhealthy,
-            message="schemas/ directory not found",
+            message="schema definitions directory not found",
             latency_ms=elapsed,
         )
     schema_files = list(schema_dir.glob("*.md"))
@@ -359,8 +368,8 @@ def check_master_manifest(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    manifest_path = repo_root / "MASTER_MANIFEST.json"
-    if not manifest_path.exists():
+    manifest_path = _resolve_repo_path(repo_root, "MASTER_MANIFEST.json", "docs/MASTER_MANIFEST.json")
+    if manifest_path is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="master_manifest",
