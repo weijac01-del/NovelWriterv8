@@ -263,24 +263,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
         </div>
       )}
 
-      {/* Live Activity Ticker */}
-      {isRunning && currentRunningKey && (
-        <div className="gp-progress-live-ticker bg-blue-50 border border-blue-200 p-4 rounded-md mb-6 flex items-center gap-4 shadow-sm">
-          <div className="gp-spinner text-blue-600">
-            <span className="animate-spin inline-block">⚙️</span>
-          </div>
-          <div>
-            <h4 className="text-sm font-bold text-blue-900 uppercase tracking-wider">Active Stage</h4>
-            <p className="text-blue-800 font-medium text-lg">
-              {PIPELINE_STAGES.find(s => s.key === currentRunningKey)?.label || 'Processing...'}
-            </p>
-            {elapsedMs > 0 && (
-              <p className="text-xs text-blue-600 mt-1 font-mono">Time elapsed: {formatStageDuration(elapsedMs)}</p>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Stage list */}
       <div className="gp-stages">
         {PIPELINE_STAGES.map((stage, i) => {
@@ -314,35 +296,27 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       </div>
 
       {planningSummary && (
-        <div className="gp-progress-planning card mt-6 border-blue-500 shadow-md">
-          <div className="card-header bg-blue-50/50">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="card-title text-blue-900">Planning Output Ready</h3>
-                <p className="card-subtitle text-blue-700 mt-1">
-                  Drafting is now proceeding based on these approved plans.
-                </p>
-              </div>
-              <span className="gp-status-badge gp-status-badge--success">Planning Complete</span>
-            </div>
-            <p className="card-subtitle mt-3">
+        <div className="gp-progress-planning card">
+          <div className="card-header">
+            <h3 className="card-title">Planning Board</h3>
+            <p className="card-subtitle">
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {(planningSummary.total_planned_words ?? 0).toLocaleString()} words targeted
             </p>
           </div>
           <div className="card-body">
-            {planningSummary.arc_summary && <p className="mb-4 text-slate-700">{planningSummary.arc_summary}</p>}
+            {planningSummary.arc_summary && <p>{planningSummary.arc_summary}</p>}
             <ul className="gp-result-artifact-list">
               {planningSummary.chapters.slice(0, 3).map((chapter) => (
-                <li key={chapter.chapter_id} className="bg-white p-3 rounded border border-slate-200">
-                  <strong className="text-slate-900">Chapter {chapter.chapter_number}: {chapter.title}</strong>
-                  <div className="text-sm text-slate-600 mt-1">{chapter.summary}</div>
+                <li key={chapter.chapter_id}>
+                  <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
+                  <div className="text-sm text-muted">{chapter.summary}</div>
                 </li>
               ))}
             </ul>
             <div className="mt-4">
-              <Link className="btn btn-secondary" to={`/workstation?artifact_id=${encodeURIComponent(runDetail?.artifacts?.find(a => a.startsWith('SPEC-')) || 'SPEC-000001')}&tab=planning`}>
-                Open Planning Board in Writing Studio
+              <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(runId)}/planning`}>
+                Open Planning Board
               </Link>
             </div>
           </div>

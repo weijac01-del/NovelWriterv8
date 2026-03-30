@@ -37,7 +37,6 @@ export default function App() {
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
             <Route path="/artifacts" element={<ArtifactBrowserPage />} />
             <Route path="/workstation" element={<WorkstationPage />} />
-            <Route path="/planning" element={<Navigate to="/workstation?tab=planning" replace />} />
             <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />

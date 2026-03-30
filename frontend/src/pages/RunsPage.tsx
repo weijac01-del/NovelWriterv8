@@ -86,6 +86,15 @@ export function RunsPage() {
       ),
     },
     {
+      key: 'cost_total',
+      label: 'Cost',
+      render: (row: RunSummary) => (
+        <span className="text-sm">
+          {row.cost_total != null ? `$${row.cost_total.toFixed(4)}` : '—'}
+        </span>
+      ),
+    },
+    {
       key: '_actions',
       label: 'Open',
       render: (row: RunSummary) => (

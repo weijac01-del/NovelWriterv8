@@ -108,6 +108,14 @@ export function DashboardPage() {
       {hasExistingWork && (
         <div className="grid-stats" style={{ marginBottom: '1.5rem' }}>
           <div
+            className={`card stat-card ${lastSurface === 'writing-studio' ? 'stat-card--highlighted' : ''}`}
+            style={{ cursor: 'pointer' }}
+            onClick={() => navigate('/workstation')}
+          >
+            <div className="stat-card-label">🖊️ Writing Studio</div>
+            <div className="stat-card-meta">Full-control document workspace</div>
+          </div>
+          <div
             className={`card stat-card ${lastSurface === 'workflow' ? 'stat-card--highlighted' : ''}`}
             style={{ cursor: 'pointer' }}
             onClick={() => navigate('/new-run')}
@@ -116,20 +124,12 @@ export function DashboardPage() {
             <div className="stat-card-meta">Step-by-step project creation</div>
           </div>
           <div
-            className={`card stat-card ${lastSurface === 'writing-studio' || lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
+            className={`card stat-card ${lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/workstation')}
-          >
-            <div className="stat-card-label">🖊️ Writing Studio</div>
-            <div className="stat-card-meta">Full-control document workspace</div>
-          </div>
-          <div
-            className="card stat-card"
-            style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/workstation?tab=planning')}
+            onClick={() => navigate('/planning')}
           >
             <div className="stat-card-label">📋 Planning Board</div>
-            <div className="stat-card-meta">Manage chapter outlines in Studio</div>
+            <div className="stat-card-meta">Structure and outline your novel</div>
           </div>
         </div>
       )}

@@ -46,7 +46,8 @@ export function SpecReviewStep({
         <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
         <p className="gp-spec-review-subtitle">
           The system has generated a complete Novel Blueprint from your chosen concept.
-          <strong> This is a pre-draft review. You must approve and lock this Blueprint before drafting can begin.</strong>
+          Review it below, then lock it to set the governing baseline for planning and drafting.
+          <strong> Drafting begins once this blueprint is locked for downstream work.</strong>
         </p>
         <p className="gp-spec-review-run-id">
           Workflow ID: <code>{runId}</code>
