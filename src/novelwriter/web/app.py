@@ -26,7 +26,7 @@ from novelwriter.artifacts import EvalReport
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
-from novelwriter.models import ChapterPacket, NovelSpec, SpecChangeRequest
+from novelwriter.models import ChapterPacket, ModeMetadata, NovelSpec, SpecChangeRequest
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web.workflow_jobs import execute_locked_spec_job, workflow_runtime_metadata
@@ -9751,6 +9751,17 @@ def create_app() -> FastAPI:
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
         spec_run = runner.build_spec(prepared, request.concept_id)
+        spec = spec_run.spec.model_copy(
+            update={
+                "mode_metadata": ModeMetadata(
+                    workflow_mode="quick_draft",
+                    default_mode=False,
+                    stronger_lock_posture=True,
+                    mode_note="Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile.",
+                )
+            }
+        )
+        spec_run = spec_run.model_copy(update={"spec": spec})
         _persist_artifact_record(spec_run.spec.model_dump(mode="json"))
         session = session.model_copy(
             update={
