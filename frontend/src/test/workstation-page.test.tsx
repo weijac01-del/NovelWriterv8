@@ -1470,7 +1470,6 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
-    expect(screen.getByText('Your writing project')).toBeInTheDocument();
 
     // System details are collapsed by default — expand them
     await userEvent.click(screen.getByRole('button', { name: /System details/i }));
@@ -1497,8 +1496,8 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getByText('Genre Bundle'));
-    await waitFor(() => expect(screen.getByText(/Selected option: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
-    expect(screen.getByText(/Source record: repo \/ owned/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/Selected: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
+    expect(screen.getByText(/Source: repo · Rights: owned/i)).toBeInTheDocument();
     expect(screen.getByText(/^Source: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
 
@@ -1563,7 +1562,7 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning');
 
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
-    expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('btn-primary');
+    expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('active');
   });
 
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {

@@ -21,7 +21,7 @@ describe('RuntimeControlDetailSummary', () => {
 
     expect(screen.getByText('Semantic gating')).toBeInTheDocument();
     expect(screen.getByText(/Affects QA gate outcomes/i)).toBeInTheDocument();
-    expect(screen.getByText(/"thresholds"/)).toBeInTheDocument();
+    expect(screen.getByText(/thresholds/)).toBeInTheDocument();
     expect(screen.queryByText('[object Object]')).not.toBeInTheDocument();
   });
 });

@@ -135,7 +135,7 @@ export function PlanningWorkspacePage() {
             role="tab"
             aria-selected={view === candidate}
           >
-            {candidate === 'binder' ? '📋 Binder' : candidate === 'outliner' ? '📝 Outline' : '📌 Corkboard'}
+            {candidate}
           </button>
         ))}
       </div>

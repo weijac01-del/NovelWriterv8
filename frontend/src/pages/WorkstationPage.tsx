@@ -66,7 +66,6 @@ import {
   formatReviewStatus,
   formatRevisionLane,
   formatWorkflowMode,
-  formatWorkflowModeNote,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 
@@ -357,7 +356,6 @@ export function WorkstationPage() {
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
   const artifactGovernance = selectedPacket?.governance ?? artifactQuery.data?.artifact?.governance;
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
-  const modeMetadata = selectedPacket?.mode_metadata ?? artifactQuery.data?.artifact?.mode_metadata ?? null;
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
   const specNode = graphQuery.data?.nodes.find((node) => node.artifact_id === selectedSpecId)
@@ -1023,8 +1021,8 @@ export function WorkstationPage() {
           {(selectedPacket.queue_state === 'planned' || selectedPacket.queue_state === 'ready_to_draft') && (
             <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Generate Draft</button>
           )}
-          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft</button>
-          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Check</button>
+          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft Chapter</button>
+          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Assessment</button>
           <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve</button>
           <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject</button>
         </div>
@@ -1042,7 +1040,7 @@ export function WorkstationPage() {
           <div className="ws-console-section-row">Blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</div>
           <div className="ws-console-section-row">Framework: {governingMatrix?.framework_id ?? String(traceMetadata.framework_id ?? '—')}</div>
           <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')} · POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
-          {selectedPacket.planning_snapshot.summary && (
+          {selectedPacket.planning_snapshot.summary != null && (
             <div className="ws-console-section-row">{String(selectedPacket.planning_snapshot.summary)}</div>
           )}
           <EditorialPostureSummary editorialPosture={editorialPosture} />
@@ -1073,7 +1071,7 @@ export function WorkstationPage() {
         <div className="ws-console-section">
           <div className="flex items-center justify-between">
             <div className="ws-console-section-title">Continuity Updates</div>
-            {pendingProposals.length > 0 && <button className="btn btn-secondary btn-sm" onClick={() => continuityMutation.mutate()} disabled={continuityMutation.isPending}>Review Updates</button>}
+            {pendingProposals.length > 0 && <button className="btn btn-secondary btn-sm" onClick={() => continuityMutation.mutate()} disabled={continuityMutation.isPending}>Review continuity updates</button>}
           </div>
           {selectedPacket.continuity_proposals.length === 0 && <p className="ws-console-section-row">No continuity proposals active.</p>}
           {selectedPacket.continuity_proposals.map((proposal) => (
@@ -1496,8 +1494,8 @@ export function WorkstationPage() {
       {/* Project context bar - always visible */}
       <div className="project-context-bar">
         <div className="project-context-bar-title">
-          <span>📝</span>
-          {graphQuery.data?.project_title ?? 'Writing Studio'}
+          <span aria-hidden="true">📝</span>
+          <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h1>
         </div>
         <div className="project-context-bar-meta">
           <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
@@ -1558,7 +1556,7 @@ export function WorkstationPage() {
           <div className="ws-toolbar">
             <div className="ws-tabs">
               <button className={`ws-tab ${workspaceTab === 'artifact' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
-              <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning</button>
+              <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
               <button className={`ws-tab ${workspaceTab === 'raw' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('raw')}>Source</button>
             </div>
             <div className="flex items-center gap-2">
@@ -1580,11 +1578,11 @@ export function WorkstationPage() {
         <div className="ws-tabs" style={{ marginBottom: 12 }}>
           {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
             const tabLabel: Record<string, string> = {
-              checkpoint: 'Gate',
+              checkpoint: 'Review Gate',
               history: 'History',
               lineage: 'Tree',
               diff: 'Compare',
-              export: 'Export',
+              export: 'Export Package',
             };
             return (
               <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>

@@ -43,10 +43,10 @@ describe('Planning workspace', () => {
 
     expect(await screen.findByText('Planning Board')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'binder' }));
+    await user.click(screen.getByRole('tab', { name: 'binder' }));
     expect(screen.getByText(/Ch 1/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'outliner' }));
+    await user.click(screen.getByRole('tab', { name: 'outliner' }));
     expect(screen.getByText(/Chapter 1: First/)).toBeInTheDocument();
   });
 
@@ -54,7 +54,7 @@ describe('Planning workspace', () => {
     const user = userEvent.setup();
     renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
     await screen.findByText('Planning Board');
-    await user.click(screen.getByRole('button', { name: 'binder' }));
+    await user.click(screen.getByRole('tab', { name: 'binder' }));
     await user.click(screen.getByRole('button', { name: /Ch 2/ }));
 
     expect(mockReorderPlanningBoard).toHaveBeenCalledWith('GPRUN-1', ['CH-001', 'CH-002', 'CH-003'], 'CH-002', 'PLAN-1');
