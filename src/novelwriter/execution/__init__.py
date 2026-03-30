@@ -1,5 +1,6 @@
 """Execution subsystem — artifact-aware, stage-driven AI execution layer."""
 
+from novelwriter.execution.engine import ExecutionEngine
 from novelwriter.execution.models import (
     ArtifactRef,
     CheckpointState,
@@ -8,7 +9,6 @@ from novelwriter.execution.models import (
     RunStatus,
     StageOutcome,
 )
-from novelwriter.execution.engine import ExecutionEngine
 
 __all__ = [
     "ArtifactRef",

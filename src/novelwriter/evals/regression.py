@@ -3,6 +3,7 @@
 Compares baseline vs candidate eval runs to detect regressions,
 improvements, and significant deltas.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel
@@ -14,6 +15,7 @@ from .framework import EvalRun
 
 class StageDelta(BaseModel):
     """Score delta for a single stage between baseline and candidate."""
+
     stage: Stage
     baseline_score: float
     candidate_score: float
@@ -28,6 +30,7 @@ class StageDelta(BaseModel):
 
 class RegressionReport(BaseModel):
     """Full regression report across one or more stages."""
+
     baseline_id: str
     candidate_id: str
     deltas: list[StageDelta]

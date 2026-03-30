@@ -724,9 +724,7 @@ class ConceptEvaluator:
 
         # Risk profile: based on trope avoid list size
         avoid_count = len(concept.trope_bundle.avoid)
-        scores["risk_profile"] = min(
-            1.0, self.BASE_RISK_SCORE + avoid_count * self.AVOID_BONUS
-        )
+        scores["risk_profile"] = min(1.0, self.BASE_RISK_SCORE + avoid_count * self.AVOID_BONUS)
 
         return {k: round(v, 3) for k, v in scores.items()}
 
@@ -764,8 +762,7 @@ class SpecGenerator:
                         f"{seed.themes[-1] if seed.themes else 'change'}"
                     ),
                     wound=(
-                        "Past trauma related to "
-                        f"{seed.themes[0] if seed.themes else 'loss'}"
+                        "Past trauma related to " f"{seed.themes[0] if seed.themes else 'loss'}"
                     ),
                     arc=(
                         "Transformation from resistance to embracing "
@@ -851,9 +848,7 @@ class SpecGenerator:
             story_architecture=StoryArchitecture(
                 beat_model="3-act",
                 act_summaries=act_summaries,
-                midpoint_turn=(
-                    f"A revelation about {theme0} changes everything."
-                ),
+                midpoint_turn=(f"A revelation about {theme0} changes everything."),
                 climax_design=(
                     f"{prot_name} faces the ultimate test of "
                     f"{seed.themes[0] if seed.themes else 'resolve'}."
@@ -1477,9 +1472,7 @@ class EnhancedQAGate:
         checks.extend(narrative_checks)
 
         # Phase 4: Determine overall status
-        structural_pass = all(
-            c.status == "pass" for c in basic_qa.checks
-        )
+        structural_pass = all(c.status == "pass" for c in basic_qa.checks)
         narrative_pass = report.overall_score >= self._narrative_pass_threshold
 
         if self._fail_on_narrative:
@@ -1509,11 +1502,13 @@ class EnhancedQAGate:
         # Structured facts for ContradictionDetector (expects entity/attribute/value dicts)
         structured_facts: list[dict[str, str]] = []
         for entity in ledger.entities:
-            structured_facts.append({
-                "entity": entity.name,
-                "attribute": "description",
-                "value": entity.details,
-            })
+            structured_facts.append(
+                {
+                    "entity": entity.name,
+                    "attribute": "description",
+                    "value": entity.details,
+                }
+            )
 
         obligations: list[dict[str, str]] = []
         for sp in ledger.setup_payoff:
@@ -1534,10 +1529,7 @@ class EnhancedQAGate:
                 {"name": e.name, "type": e.entity_type, "details": e.details}
                 for e in ledger.entities
             ],
-            "timeline": [
-                {"event": t.summary, "chapter": t.chapter_ref}
-                for t in ledger.timeline
-            ],
+            "timeline": [{"event": t.summary, "chapter": t.chapter_ref} for t in ledger.timeline],
         }
 
     @staticmethod
@@ -1546,8 +1538,13 @@ class EnhancedQAGate:
         results: list[QaCheckResult] = []
 
         for eval_result in report.evaluator_results:
-            severity_map = {"critical": "high", "high": "high", "medium": "medium",
-                            "low": "low", "info": "low"}
+            severity_map = {
+                "critical": "high",
+                "high": "high",
+                "medium": "medium",
+                "low": "low",
+                "info": "low",
+            }
 
             # Determine worst severity from issues
             worst_severity = "low"
@@ -1599,9 +1596,7 @@ class EnhancedQAGate:
                     f"Issues by severity: {report.issue_count_by_severity}."
                 ),
                 remediation=(
-                    ""
-                    if report.overall_passed
-                    else "; ".join(report.repair_recommendations[:5])
+                    "" if report.overall_passed else "; ".join(report.repair_recommendations[:5])
                 ),
             )
         )
@@ -1850,13 +1845,13 @@ class GoldenPathRunner:
         # Resolve selected concept
         try:
             selected = next(
-                c for c in prepared.concept_candidates
+                c
+                for c in prepared.concept_candidates
                 if c.concept.metadata.id == selected_concept_id
             )
         except StopIteration as exc:
             raise ValueError(
-                f"Unknown concept id '{selected_concept_id}' "
-                f"for prepared run {prepared.run_id}"
+                f"Unknown concept id '{selected_concept_id}' " f"for prepared run {prepared.run_id}"
             ) from exc
 
         # ---- Concept greenlight stage ----
@@ -2074,7 +2069,11 @@ class GoldenPathRunner:
                     max_cycles=user_input.max_revision_cycles,
                 )
                 draft, ledger, qa, revision_log = revision_pipeline.run(
-                    spec, draft, planning, ledger, qa,
+                    spec,
+                    draft,
+                    planning,
+                    ledger,
+                    qa,
                 )
                 stages.append(
                     StageResult(
@@ -2104,7 +2103,12 @@ class GoldenPathRunner:
             # ---- Export ----
             bundler = ExportBundler()
             export = bundler.export(
-                user_input, spec, draft, qa, planning, ledger,
+                user_input,
+                spec,
+                draft,
+                qa,
+                planning,
+                ledger,
                 self.output_dir,
                 revision_log=result.revision_log,
             )
@@ -2369,7 +2373,11 @@ class GoldenPathRunner:
                     max_cycles=user_input.max_revision_cycles,
                 )
                 draft, ledger, qa, revision_log = revision_pipeline.run(
-                    spec, draft, planning, ledger, qa,
+                    spec,
+                    draft,
+                    planning,
+                    ledger,
+                    qa,
                 )
                 stages.append(
                     StageResult(
@@ -2397,7 +2405,12 @@ class GoldenPathRunner:
             # ---- Stage 13: Export ----
             bundler = ExportBundler()
             export = bundler.export(
-                user_input, spec, draft, qa, planning, ledger,
+                user_input,
+                spec,
+                draft,
+                qa,
+                planning,
+                ledger,
                 self.output_dir,
                 revision_log=result.revision_log,
             )

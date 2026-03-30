@@ -103,8 +103,10 @@ def test_run_batch_creates_structured_outputs(tmp_path: Path):
     assert result["validation_report"]["downstream_use_failures"] == []
 
     raw_book_records = (
-        batch_dir / "outputs" / "raw_normalized" / "raw_book_record.jsonl"
-    ).read_text(encoding="utf-8").splitlines()
+        (batch_dir / "outputs" / "raw_normalized" / "raw_book_record.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
     first_book_record = json.loads(raw_book_records[0])
     assert first_book_record["allowed_downstream_use"] == "abstraction_only"
     assert first_book_record["record_type"] == "raw_book_record"
@@ -120,20 +122,19 @@ def test_run_batch_creates_structured_outputs(tmp_path: Path):
     assert "investigation" in scene_bundle["scene_function_counts"]
 
     story_benchmarks = (
-        batch_dir / "outputs" / "evaluation" / "story_comprehension_benchmark.jsonl"
-    ).read_text(encoding="utf-8").splitlines()
+        (batch_dir / "outputs" / "evaluation" / "story_comprehension_benchmark.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
     first_story_benchmark = json.loads(story_benchmarks[0])
     assert first_story_benchmark["allowed_downstream_use"] == "qa_only"
     assert first_story_benchmark["production_layer"] == "evaluation"
     assert first_story_benchmark["target_later_wave_family"] == "qa_evaluation_fixture_bundle"
 
-    batch_manifest = json.loads(
-        (batch_dir / "batch_manifest.json").read_text(encoding="utf-8")
-    )
+    batch_manifest = json.loads((batch_dir / "batch_manifest.json").read_text(encoding="utf-8"))
     assert batch_manifest["production_status"] == "canonical_production_ready"
     assert (
-        batch_manifest["safe_use_posture"]["default_allowed_downstream_use"]
-        == "abstraction_only"
+        batch_manifest["safe_use_posture"]["default_allowed_downstream_use"] == "abstraction_only"
     )
     assert batch_manifest["safe_use_posture"]["evaluation_record_posture"] == "qa_only"
     assert "evaluation" in batch_manifest["canonical_output_roots"]

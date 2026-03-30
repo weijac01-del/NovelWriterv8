@@ -280,16 +280,22 @@ class TestIssueExtraction:
     def test_categorize_issues(self):
         issues = [
             RevisionIssue(
-                issue_id="ISS-1", check="Word count target",
-                severity="medium", description="Low word count.",
+                issue_id="ISS-1",
+                check="Word count target",
+                severity="medium",
+                description="Low word count.",
             ),
             RevisionIssue(
-                issue_id="ISS-2", check="Character continuity",
-                severity="high", description="Missing characters.",
+                issue_id="ISS-2",
+                check="Character continuity",
+                severity="high",
+                description="Missing characters.",
             ),
             RevisionIssue(
-                issue_id="ISS-3", check="POV consistency",
-                severity="high", description="POV drift.",
+                issue_id="ISS-3",
+                check="POV consistency",
+                severity="high",
+                description="POV drift.",
             ),
         ]
         cats = categorize_issues(issues)
@@ -300,8 +306,10 @@ class TestIssueExtraction:
     def test_categorize_unknown_check(self):
         issues = [
             RevisionIssue(
-                issue_id="ISS-X", check="Unknown check type",
-                severity="low", description="Something unknown.",
+                issue_id="ISS-X",
+                check="Unknown check type",
+                severity="low",
+                description="Something unknown.",
             ),
         ]
         cats = categorize_issues(issues)
@@ -317,8 +325,11 @@ class TestIssueExtraction:
             overall_status="pass",
             checks=[
                 QaCheckResult(
-                    check="Word count target", status="pass",
-                    severity="medium", notes="OK", remediation="",
+                    check="Word count target",
+                    status="pass",
+                    severity="medium",
+                    notes="OK",
+                    remediation="",
                 ),
             ],
         )
@@ -353,8 +364,10 @@ class TestDevelopmentalReviser:
         )
 
         issue = RevisionIssue(
-            issue_id="ISS-T1", check="Draft content quality",
-            severity="high", description="1 chapter has insufficient content.",
+            issue_id="ISS-T1",
+            check="Draft content quality",
+            severity="high",
+            description="1 chapter has insufficient content.",
         )
 
         reviser = DevelopmentalReviser()
@@ -386,8 +399,10 @@ class TestDevelopmentalReviser:
         )
 
         issue = RevisionIssue(
-            issue_id="ISS-WC", check="Word count target",
-            severity="medium", description="Very low word count.",
+            issue_id="ISS-WC",
+            check="Word count target",
+            severity="medium",
+            description="Very low word count.",
         )
 
         reviser = DevelopmentalReviser()
@@ -420,8 +435,7 @@ class TestContinuityReviser:
                     chapter_number=ch.chapter_number,
                     title=ch.title,
                     draft_text=(
-                        "A mysterious figure walked through the streets. "
-                        "Nothing was certain."
+                        "A mysterious figure walked through the streets. " "Nothing was certain."
                     ),
                     word_count=10,
                 )
@@ -436,8 +450,10 @@ class TestContinuityReviser:
         modified_ledger = updater.update(spec, modified_draft)
 
         issue = RevisionIssue(
-            issue_id="ISS-CC", check="Character continuity",
-            severity="high", description="Missing characters from draft.",
+            issue_id="ISS-CC",
+            check="Character continuity",
+            severity="high",
+            description="Missing characters from draft.",
         )
 
         reviser = ContinuityReviser()
@@ -453,9 +469,7 @@ class TestContinuityReviser:
     def test_no_changes_when_no_issues(self, full_pipeline_artifacts):
         spec, draft, planning, ledger, qa = full_pipeline_artifacts
         reviser = ContinuityReviser()
-        revised_draft, revised_ledger, changes = reviser.revise(
-            spec, draft, ledger, []
-        )
+        revised_draft, revised_ledger, changes = reviser.revise(spec, draft, ledger, [])
         assert revised_draft.total_word_count == draft.total_word_count
         assert len(changes) == 0
 
@@ -490,8 +504,10 @@ class TestLineReviser:
         )
 
         issue = RevisionIssue(
-            issue_id="ISS-POV", check="POV consistency",
-            severity="high", description="POV inconsistency detected.",
+            issue_id="ISS-POV",
+            check="POV consistency",
+            severity="high",
+            description="POV inconsistency detected.",
         )
 
         reviser = LineReviser()
@@ -509,8 +525,10 @@ class TestLineReviser:
         spec_modified = NovelSpec.model_validate(spec_dict)
 
         issue = RevisionIssue(
-            issue_id="ISS-POV", check="POV consistency",
-            severity="high", description="POV issue.",
+            issue_id="ISS-POV",
+            check="POV consistency",
+            severity="high",
+            description="POV issue.",
         )
 
         reviser = LineReviser()
@@ -589,12 +607,17 @@ class TestRevisionPipeline:
         # Create an extreme case
         bad_chapters = [
             ChapterDraft(
-                chapter_id="CH-BAD", chapter_number=1,
-                title="Bad", draft_text="x", word_count=1,
+                chapter_id="CH-BAD",
+                chapter_number=1,
+                title="Bad",
+                draft_text="x",
+                word_count=1,
             )
         ]
         bad_draft = DraftBundle(
-            spec_id=draft.spec_id, chapters=bad_chapters, total_word_count=1,
+            spec_id=draft.spec_id,
+            chapters=bad_chapters,
+            total_word_count=1,
         )
 
         updater = ContinuityUpdater()
@@ -708,7 +731,9 @@ class TestGoldenPathWithRevision:
             # If revision was applied, revision_log.json should exist
             if result.revision_applied:
                 assert (Path(tmpdir) / "revision_log.json").exists()
-                log_data = json.loads((Path(tmpdir) / "revision_log.json").read_text(encoding="utf-8"))
+                log_data = json.loads(
+                    (Path(tmpdir) / "revision_log.json").read_text(encoding="utf-8")
+                )
                 assert "total_passes" in log_data
 
 
@@ -729,7 +754,12 @@ class TestExportBundlerWithRevision:
         with tempfile.TemporaryDirectory() as tmpdir:
             bundler = ExportBundler()
             export = bundler.export(
-                inp, spec, draft, qa, planning, ledger,
+                inp,
+                spec,
+                draft,
+                qa,
+                planning,
+                ledger,
                 output_dir=Path(tmpdir),
             )
             assert export.qa_passed or not export.qa_passed  # just check it runs
@@ -759,7 +789,12 @@ class TestExportBundlerWithRevision:
         with tempfile.TemporaryDirectory() as tmpdir:
             bundler = ExportBundler()
             bundler.export(
-                inp, spec, draft, qa, planning, ledger,
+                inp,
+                spec,
+                draft,
+                qa,
+                planning,
+                ledger,
                 output_dir=Path(tmpdir),
                 revision_log=log,
             )

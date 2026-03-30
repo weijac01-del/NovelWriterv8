@@ -58,17 +58,29 @@ WORD_COUNT_THRESHOLD_RATIO = 0.3
 """Draft must reach at least this ratio of the target word count."""
 
 TEMPORAL_KEYWORDS = [
-    "morning", "evening", "day", "night", "week",
-    "hour", "dawn", "dusk",
+    "morning",
+    "evening",
+    "day",
+    "night",
+    "week",
+    "hour",
+    "dawn",
+    "dusk",
 ]
 """Keywords used to detect temporal anchors in chapter text."""
 
 TIME_MARKERS = [
-    "That morning", "By afternoon", "As evening fell",
-    "The following day", "Later that week",
+    "That morning",
+    "By afternoon",
+    "As evening fell",
+    "The following day",
+    "Later that week",
     "In the days that followed",
-    "When dawn broke", "By midday", "As night descended",
-    "The next morning", "Two days later",
+    "When dawn broke",
+    "By midday",
+    "As night descended",
+    "The next morning",
+    "Two days later",
     "By the end of the week",
 ]
 """Temporal markers inserted during continuity revision."""
@@ -145,10 +157,7 @@ def extract_issues(qa: QaResults) -> list[RevisionIssue]:
             evidence_ref = f"[QA check: {check.check}]"
             text_span = check.notes[:200] if check.notes else ""
             fix_approach = check.remediation or "Manual review required"
-            enriched_description = (
-                f"{evidence_ref} {text_span} "
-                f"| Fix approach: {fix_approach}"
-            )
+            enriched_description = f"{evidence_ref} {text_span} " f"| Fix approach: {fix_approach}"
             issues.append(
                 RevisionIssue(
                     issue_id=_make_id("ISS"),
@@ -200,19 +209,13 @@ class DevelopmentalReviser:
 
         for issue in issues:
             if issue.check == "Draft content quality":
-                chapters, new_changes = self._fix_thin_chapters(
-                    chapters, spec, planning, issue
-                )
+                chapters, new_changes = self._fix_thin_chapters(chapters, spec, planning, issue)
                 changes.extend(new_changes)
             elif issue.check == "Word count target":
-                chapters, new_changes = self._fix_word_count(
-                    chapters, spec, planning, issue
-                )
+                chapters, new_changes = self._fix_word_count(chapters, spec, planning, issue)
                 changes.extend(new_changes)
             elif issue.check == "Chapter count":
-                chapters, new_changes = self._fix_chapter_count(
-                    chapters, spec, planning, issue
-                )
+                chapters, new_changes = self._fix_chapter_count(chapters, spec, planning, issue)
                 changes.extend(new_changes)
 
         total_words = sum(ch.word_count for ch in chapters)
@@ -285,8 +288,7 @@ class DevelopmentalReviser:
                     chapter_number=ch.chapter_number,
                     change_type="rewrite",
                     description=(
-                        f"Expanded thin chapter {ch.chapter_number} "
-                        f"with substantive content."
+                        f"Expanded thin chapter {ch.chapter_number} " f"with substantive content."
                     ),
                     original_snippet=ch.draft_text[:100],
                     revised_snippet=expanded_text[:100],
@@ -437,9 +439,7 @@ class ContinuityReviser:
 
         for issue in issues:
             if issue.check == "Character continuity":
-                draft, new_changes = self._fix_character_continuity(
-                    spec, draft, issue
-                )
+                draft, new_changes = self._fix_character_continuity(spec, draft, issue)
                 changes.extend(new_changes)
             elif issue.check == "Timeline completeness":
                 draft, new_changes = self._fix_timeline(spec, draft, issue)
@@ -477,9 +477,7 @@ class ContinuityReviser:
         # Distribute missing characters across chapters
         for idx, char_name in enumerate(missing_list):
             # Find the character profile for context
-            profile = next(
-                (c for c in spec.characters if c.name == char_name), None
-            )
+            profile = next((c for c in spec.characters if c.name == char_name), None)
             role = profile.role if profile else "a figure of importance"
 
             ch_idx = idx % len(chapters)
@@ -529,18 +527,14 @@ class ContinuityReviser:
         chapters: list[ChapterDraft] = []
 
         for i, ch in enumerate(draft.chapters):
-            has_time = any(
-                kw.lower() in ch.draft_text.lower()
-                for kw in TEMPORAL_KEYWORDS
-            )
+            has_time = any(kw.lower() in ch.draft_text.lower() for kw in TEMPORAL_KEYWORDS)
             if has_time:
                 chapters.append(ch)
                 continue
 
             marker = TIME_MARKERS[i % len(TIME_MARKERS)]
             insertion = (
-                f"\n\n{marker}, the situation had evolved "
-                f"in ways no one could have predicted."
+                f"\n\n{marker}, the situation had evolved " f"in ways no one could have predicted."
             )
             new_text = ch.draft_text + insertion
 
@@ -724,12 +718,9 @@ class RevisionPipeline:
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
                 # Count how many originally-failing checks now pass
-                addressed_checks = {
-                    iss.check for iss in categories["developmental"]
-                }
+                addressed_checks = {iss.check for iss in categories["developmental"]}
                 resolved = sum(
-                    1 for c in qa.checks
-                    if c.check in addressed_checks and c.status == "pass"
+                    1 for c in qa.checks if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(
@@ -757,12 +748,9 @@ class RevisionPipeline:
                 )
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
-                addressed_checks = {
-                    iss.check for iss in categories["continuity"]
-                }
+                addressed_checks = {iss.check for iss in categories["continuity"]}
                 resolved = sum(
-                    1 for c in qa.checks
-                    if c.check in addressed_checks and c.status == "pass"
+                    1 for c in qa.checks if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(
@@ -785,19 +773,14 @@ class RevisionPipeline:
             if categories["line"]:
                 pass_number += 1
                 qa_before = qa.overall_status
-                draft, line_changes = self._line.revise(
-                    spec, draft, categories["line"]
-                )
+                draft, line_changes = self._line.revise(spec, draft, categories["line"])
                 updater = ContinuityUpdater()
                 ledger = updater.update(spec, draft)
                 evaluator = QAEvaluator()
                 qa = evaluator.evaluate(spec, draft, ledger)
-                addressed_checks = {
-                    iss.check for iss in categories["line"]
-                }
+                addressed_checks = {iss.check for iss in categories["line"]}
                 resolved = sum(
-                    1 for c in qa.checks
-                    if c.check in addressed_checks and c.status == "pass"
+                    1 for c in qa.checks if c.check in addressed_checks and c.status == "pass"
                 )
                 all_passes.append(
                     RevisionPassResult(

@@ -19,13 +19,15 @@ from typing import Any
 # Downstream-use taxonomy (mirrors extraction supplement 06)
 # ---------------------------------------------------------------------------
 
-DOWNSTREAM_USE_CLASSES = frozenset({
-    "direct_structured_ingestion",
-    "abstraction_only",
-    "qa_only",
-    "quarantined",
-    "do_not_use_for_generation",
-})
+DOWNSTREAM_USE_CLASSES = frozenset(
+    {
+        "direct_structured_ingestion",
+        "abstraction_only",
+        "qa_only",
+        "quarantined",
+        "do_not_use_for_generation",
+    }
+)
 
 # Default downstream-use by supplement class
 _DEFAULT_DOWNSTREAM_USE: dict[str, str] = {
@@ -52,12 +54,14 @@ _FORBIDDEN_TRANSITIONS: set[tuple[str, str]] = {
 # Source entry model
 # ---------------------------------------------------------------------------
 
-_REQUIRED_ENTRY_FIELDS = frozenset({
-    "source_id",
-    "source_name",
-    "allowed_downstream_use",
-    "license_status",
-})
+_REQUIRED_ENTRY_FIELDS = frozenset(
+    {
+        "source_id",
+        "source_name",
+        "allowed_downstream_use",
+        "license_status",
+    }
+)
 
 
 def _now_iso() -> str:
@@ -166,32 +170,38 @@ def validate_downstream_use(entry: SourceEntry) -> list[GatingViolation]:
 
     # Unknown-license sources cannot be used for direct ingestion
     if lic == "unknown" and use == "direct_structured_ingestion":
-        violations.append(GatingViolation(
-            sid,
-            "unknown_license_direct_use",
-            "Sources with unknown license cannot have direct_structured_ingestion use.",
-        ))
+        violations.append(
+            GatingViolation(
+                sid,
+                "unknown_license_direct_use",
+                "Sources with unknown license cannot have direct_structured_ingestion use.",
+            )
+        )
 
     # Restricted / do-not-use sources must be quarantined
     if lic in ("restricted", "do_not_use_for_generation") and use not in (
         "quarantined",
         "do_not_use_for_generation",
     ):
-        violations.append(GatingViolation(
-            sid,
-            "restricted_not_quarantined",
-            f"Source with license_status={lic!r} must be quarantined or "
-            f"do_not_use_for_generation, not {use!r}.",
-        ))
+        violations.append(
+            GatingViolation(
+                sid,
+                "restricted_not_quarantined",
+                f"Source with license_status={lic!r} must be quarantined or "
+                f"do_not_use_for_generation, not {use!r}.",
+            )
+        )
 
     # Evaluation-class sources must be qa_only
     sc = entry.supplement_class
     if sc in ("evaluation_fixture", "qa_benchmark") and use != "qa_only":
-        violations.append(GatingViolation(
-            sid,
-            "evaluation_class_not_qa_only",
-            f"Supplement class {sc!r} requires qa_only, not {use!r}.",
-        ))
+        violations.append(
+            GatingViolation(
+                sid,
+                "evaluation_class_not_qa_only",
+                f"Supplement class {sc!r} requires qa_only, not {use!r}.",
+            )
+        )
 
     return violations
 
@@ -247,11 +257,13 @@ class SourceRegistry:
                 + "; ".join(v.detail for v in violations)
             )
         self._entries[entry.source_id] = entry
-        self._history.append({
-            "action": "register",
-            "source_id": entry.source_id,
-            "timestamp": _now_iso(),
-        })
+        self._history.append(
+            {
+                "action": "register",
+                "source_id": entry.source_id,
+                "timestamp": _now_iso(),
+            }
+        )
         return entry
 
     def ingest_batch_manifest(self, manifest_path: Path) -> list[SourceEntry]:

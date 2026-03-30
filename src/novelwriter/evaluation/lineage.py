@@ -49,16 +49,15 @@ class EvaluationLineageTracker:
         return rec
 
     def get_history(
-        self, artifact_id: str,
+        self,
+        artifact_id: str,
     ) -> list[EvaluationLineageRecord]:
         """Return all lineage records for a given artifact."""
-        return [
-            r for r in self._records
-            if r.target_artifact_id == artifact_id
-        ]
+        return [r for r in self._records if r.target_artifact_id == artifact_id]
 
     def get_by_evaluation(
-        self, evaluation_id: str,
+        self,
+        evaluation_id: str,
     ) -> EvaluationLineageRecord | None:
         """Return the lineage record for a specific evaluation."""
         for r in self._records:

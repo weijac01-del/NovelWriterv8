@@ -137,9 +137,7 @@ class EditorialBrief(BaseModel):
         description="ISO 8601 generation timestamp.",
     )
     manuscript_title: str = Field(default="", description="Manuscript title.")
-    overall_quality_score: float = Field(
-        ge=0.0, le=1.0, description="Aggregate quality score."
-    )
+    overall_quality_score: float = Field(ge=0.0, le=1.0, description="Aggregate quality score.")
     strengths: list[str] = Field(default_factory=list, description="Key manuscript strengths.")
     weaknesses: list[str] = Field(default_factory=list, description="Key manuscript weaknesses.")
     recommendations: list[str] = Field(
@@ -151,9 +149,7 @@ class EditorialBrief(BaseModel):
     findings: list[EditorialFinding] = Field(
         default_factory=list, description="All editorial findings."
     )
-    qa_summary: dict[str, Any] = Field(
-        default_factory=dict, description="Summarized QA results."
-    )
+    qa_summary: dict[str, Any] = Field(default_factory=dict, description="Summarized QA results.")
     revision_summary: dict[str, Any] = Field(
         default_factory=dict, description="Summarized revision results."
     )
@@ -285,9 +281,9 @@ class EditorialDecisionLog:
     def get_auto_applied(self, run_id: str = "") -> list[EditorialDecision]:
         """Get all auto-applied decisions, optionally filtered by run."""
         return [
-            d for d in self._decisions
-            if d.decision_type == DecisionType.auto_applied
-            and (not run_id or d.run_id == run_id)
+            d
+            for d in self._decisions
+            if d.decision_type == DecisionType.auto_applied and (not run_id or d.run_id == run_id)
         ]
 
     def count_auto_applied(self, run_id: str) -> int:
@@ -458,9 +454,7 @@ class StyleConsistencyAnalyzer:
             text = ch.get("text", "")
             word_count = len(text.split())
             sample = text[:STYLE_ANALYSIS_SAMPLE_LENGTH] if text else "(empty)"
-            chapter_summaries.append(
-                f"Chapter {num} ({word_count} words): {sample}..."
-            )
+            chapter_summaries.append(f"Chapter {num} ({word_count} words): {sample}...")
 
         chapters_text = "\n\n".join(chapter_summaries)
 
@@ -502,9 +496,7 @@ class StyleConsistencyAnalyzer:
                     EditorialFinding(
                         finding_id=f.get("finding_id", f"style-{i}"),
                         category=EditorialCategory.style_consistency,
-                        severity=EditorialSeverity(
-                            f.get("severity", "info")
-                        ),
+                        severity=EditorialSeverity(f.get("severity", "info")),
                         title=f.get("title", "Style finding"),
                         description=f.get("description", ""),
                         evidence=f.get("evidence", ""),
@@ -660,9 +652,7 @@ class EditorialIntelligenceEngine:
         chapter_count = len(chapters)
 
         # Run style analysis
-        style_score = self._style_analyzer.analyze_chapters(
-            chapters, style_guide, run_id=run_id
-        )
+        style_score = self._style_analyzer.analyze_chapters(chapters, style_guide, run_id=run_id)
 
         # Generate narrative analysis via AI
         narrative_result = self._run_narrative_analysis(
@@ -800,9 +790,7 @@ class EditorialIntelligenceEngine:
         )
         return path
 
-    def persist_report(
-        self, report: NarrativeIntelligenceReport, output_dir: Path
-    ) -> Path:
+    def persist_report(self, report: NarrativeIntelligenceReport, output_dir: Path) -> Path:
         """Persist a narrative intelligence report to disk."""
         output_dir.mkdir(parents=True, exist_ok=True)
         path = output_dir / f"{report.report_id}.json"

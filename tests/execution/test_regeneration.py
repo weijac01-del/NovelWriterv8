@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.execution.engine import ExecutionEngine
 from novelwriter.execution.models import ArtifactRef, RegenerationRequest, RunStatus
 from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
-from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.stages.registry import StageRegistry
 
 

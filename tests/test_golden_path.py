@@ -620,15 +620,13 @@ class TestExport:
             # QA report uses ✅/❌ emoji; manuscript uses em-dashes (—).
             # These must survive a UTF-8 write → read round-trip.
             qa_report = (out / "qa_report.md").read_text(encoding="utf-8")
-            assert any(ch in qa_report for ch in ("✅", "❌")), (
-                "QA report should contain Unicode status emoji"
-            )
+            assert any(
+                ch in qa_report for ch in ("✅", "❌")
+            ), "QA report should contain Unicode status emoji"
 
             manuscript = (out / "manuscript.md").read_text(encoding="utf-8")
             # Em-dash (U+2014) is used in chapter drafts
-            assert "\u2014" in manuscript, (
-                "Manuscript should contain em-dash characters"
-            )
+            assert "\u2014" in manuscript, "Manuscript should contain em-dash characters"
 
 
 # ---------------------------------------------------------------------------
@@ -752,7 +750,6 @@ class TestBuildSpec:
         assert len(spec_run.spec_issues) == 0
 
     def test_build_spec_stages_include_greenlight_and_spec(self, demo_input: GoldenPathInput):
-        from novelwriter.golden_path import PreparedSpecRun
 
         runner = GoldenPathRunner()
         prepared = runner.prepare_concepts(demo_input)

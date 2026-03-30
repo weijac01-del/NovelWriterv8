@@ -144,21 +144,13 @@ class ComparisonAnalyzer:
     def rank_providers(results: list[BenchmarkRun]) -> list[tuple[str, float]]:
         provider_scores: dict[str, list[float]] = {}
         for run in results:
-            provider_scores.setdefault(run.provider_id, []).append(
-                run.aggregate_score
-            )
-        ranked = [
-            (pid, round(sum(s) / len(s), 4))
-            for pid, s in provider_scores.items()
-            if s
-        ]
+            provider_scores.setdefault(run.provider_id, []).append(run.aggregate_score)
+        ranked = [(pid, round(sum(s) / len(s), 4)) for pid, s in provider_scores.items() if s]
         ranked.sort(key=lambda t: t[1], reverse=True)
         return ranked
 
     @staticmethod
-    def find_best_for_task(
-        scorecards: list[ProviderScorecard], task_type: str
-    ) -> str:
+    def find_best_for_task(scorecards: list[ProviderScorecard], task_type: str) -> str:
         best_id = ""
         best_score = -1.0
         for card in scorecards:
@@ -278,9 +270,7 @@ class ResearchRunner:
 
     def save_results(self, result: ExperimentResult) -> Path:
         out_path = self._output_dir / f"{result.experiment_id}_results.json"
-        out_path.write_text(
-            result.model_dump_json(indent=2), encoding="utf-8"
-        )
+        out_path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
         return out_path
 
     def generate_report(self, result: ExperimentResult) -> Path:
@@ -296,14 +286,10 @@ class ResearchRunner:
 
     def _save_config(self, config: ExperimentConfig) -> Path:
         cfg_path = self._output_dir / f"{config.experiment_id}_config.json"
-        cfg_path.write_text(
-            config.model_dump_json(indent=2), encoding="utf-8"
-        )
+        cfg_path.write_text(config.model_dump_json(indent=2), encoding="utf-8")
         return cfg_path
 
-    def _resolve_scenarios(
-        self, scenario_ids: list[str]
-    ) -> list[BenchmarkScenario]:
+    def _resolve_scenarios(self, scenario_ids: list[str]) -> list[BenchmarkScenario]:
         all_known = BenchmarkFixtures.all_scenarios()
         id_map = {s.scenario_id: s for s in all_known}
 
@@ -315,13 +301,15 @@ class ResearchRunner:
             return all_known
         return resolved
 
-    def _build_scorecard(
-        self, provider_id: str, runs: list[BenchmarkRun]
-    ) -> ProviderScorecard:
+    def _build_scorecard(self, provider_id: str, runs: list[BenchmarkRun]) -> ProviderScorecard:
         bench_results: list[ProviderBenchmarkResult] = []
         for run in runs:
             for idx, report in enumerate(run.results):
-                sid = run.scenario_ids[idx] if idx < len(run.scenario_ids) else run.scenario_ids[-1] if run.scenario_ids else provider_id
+                sid = (
+                    run.scenario_ids[idx]
+                    if idx < len(run.scenario_ids)
+                    else run.scenario_ids[-1] if run.scenario_ids else provider_id
+                )
                 bench_results.append(
                     ProviderBenchmarkResult(
                         scenario_id=sid,
@@ -343,9 +331,7 @@ class ResearchRunner:
         task_scores: dict[str, list[tuple[str, float]]] = {}
         for card in scorecards:
             for tr in card.task_results:
-                task_scores.setdefault(tr.scenario_id, []).append(
-                    (card.provider_id, tr.score)
-                )
+                task_scores.setdefault(tr.scenario_id, []).append((card.provider_id, tr.score))
         best: dict[str, str] = {}
         for task, entries in task_scores.items():
             entries.sort(key=lambda t: t[1], reverse=True)

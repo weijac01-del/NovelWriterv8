@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 from difflib import unified_diff
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
@@ -289,7 +289,7 @@ def _runtime_control_markdown_options(
     return deepcopy(list(_runtime_control_markdown_options_cached(relative_parts, prefix)))
 
 
-@lru_cache(maxsize=None)
+@cache
 def _runtime_control_markdown_options_cached(
     relative_parts: tuple[str, ...], prefix: str
 ) -> tuple[dict[str, Any], ...]:
@@ -318,7 +318,7 @@ def _runtime_control_json_options(
     )
 
 
-@lru_cache(maxsize=None)
+@cache
 def _runtime_control_json_options_cached(
     relative_parts: tuple[str, ...],
     *,
@@ -4049,12 +4049,6 @@ def _archive_siege_concept_packets() -> list[dict[str, Any]]:
 def _archive_siege_seed_artifacts() -> dict[str, dict[str, Any]]:
     spec_payload = _archive_siege_spec_payload()
     predraft_artifacts = _archive_siege_predraft_artifacts(spec_payload)
-    scene_plan_payload = predraft_artifacts[ARCHIVE_SIEGE_SCENE_PLAN_ID]
-    planning_board_payload = predraft_artifacts[ARCHIVE_SIEGE_PLANNING_BOARD_ID]
-    rows = scene_plan_payload.get("rows", [])
-    chapters = planning_board_payload.get("chapters", [])
-    row_order = [row["id"] for row in rows]
-    chapter_order = [chapter["chapter_id"] for chapter in chapters]
     concepts = _archive_siege_concept_packets()
     artifacts: dict[str, dict[str, Any]] = {
         "PKT-000001": {

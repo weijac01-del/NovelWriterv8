@@ -27,41 +27,47 @@ from novelwriter.source_registry import (
 # Record types organised by output layer
 # ---------------------------------------------------------------------------
 
-RAW_LAYER_TYPES = frozenset({
-    "raw_book_record",
-    "raw_book_chunk",
-    "raw_scene_record",
-    "raw_relation_record",
-    "raw_summary_record",
-    "raw_metadata_record",
-    "raw_dialogue_turn",
-    "raw_persona_record",
-    "raw_voice_example_record",
-    "raw_pattern_example_record",
-    "raw_graph_node",
-    "raw_graph_edge",
-})
+RAW_LAYER_TYPES = frozenset(
+    {
+        "raw_book_record",
+        "raw_book_chunk",
+        "raw_scene_record",
+        "raw_relation_record",
+        "raw_summary_record",
+        "raw_metadata_record",
+        "raw_dialogue_turn",
+        "raw_persona_record",
+        "raw_voice_example_record",
+        "raw_pattern_example_record",
+        "raw_graph_node",
+        "raw_graph_edge",
+    }
+)
 
-EVIDENCE_LAYER_TYPES = frozenset({
-    "scene_function_candidate",
-    "scene_diction_signal",
-    "scene_syntax_signal",
-    "scene_sensory_signal",
-    "scene_move_pattern_candidate",
-    "semantic_relation_candidate",
-    "character_voice_candidate",
-    "voice_pack_candidate",
-    "phrase_pattern_candidate",
-    "persona_archetype_candidate",
-    "graph_node_candidate",
-    "graph_edge_candidate",
-})
+EVIDENCE_LAYER_TYPES = frozenset(
+    {
+        "scene_function_candidate",
+        "scene_diction_signal",
+        "scene_syntax_signal",
+        "scene_sensory_signal",
+        "scene_move_pattern_candidate",
+        "semantic_relation_candidate",
+        "character_voice_candidate",
+        "voice_pack_candidate",
+        "phrase_pattern_candidate",
+        "persona_archetype_candidate",
+        "graph_node_candidate",
+        "graph_edge_candidate",
+    }
+)
 
-EVALUATION_LAYER_TYPES = frozenset({
-    "continuity_eval_case",
-    "dialogue_summary_benchmark",
-    "story_comprehension_benchmark",
-})
+EVALUATION_LAYER_TYPES = frozenset(
+    {
+        "continuity_eval_case",
+        "dialogue_summary_benchmark",
+        "story_comprehension_benchmark",
+    }
+)
 
 ALL_KNOWN_TYPES = RAW_LAYER_TYPES | EVIDENCE_LAYER_TYPES | EVALUATION_LAYER_TYPES
 
@@ -118,10 +124,7 @@ class EvidenceRecord:
         return dict(self._data)
 
     def __repr__(self) -> str:
-        return (
-            f"EvidenceRecord(type={self.record_type!r}, "
-            f"id={self.record_id!r})"
-        )
+        return f"EvidenceRecord(type={self.record_type!r}, " f"id={self.record_id!r})"
 
 
 # ---------------------------------------------------------------------------
@@ -519,19 +522,19 @@ class SourceRetriever:
         )
         context_entries: list[dict[str, Any]] = []
         for rec in result.records:
-            context_entries.append({
-                "artifact_id": rec.record_id,
-                "content_key": f"{rec.record_type}:{rec.record_id}",
-                "priority": min(
-                    10, max(1, int(rec.extraction_confidence * 10))
-                ),
-                "token_estimate": _estimate_tokens(rec),
-                "rationale": (
-                    f"Retrieved {rec.record_type} from source {rec.source_id} "
-                    f"(confidence={rec.extraction_confidence:.2f})"
-                ),
-                "source": "retrieved",
-            })
+            context_entries.append(
+                {
+                    "artifact_id": rec.record_id,
+                    "content_key": f"{rec.record_type}:{rec.record_id}",
+                    "priority": min(10, max(1, int(rec.extraction_confidence * 10))),
+                    "token_estimate": _estimate_tokens(rec),
+                    "rationale": (
+                        f"Retrieved {rec.record_type} from source {rec.source_id} "
+                        f"(confidence={rec.extraction_confidence:.2f})"
+                    ),
+                    "source": "retrieved",
+                }
+            )
         return context_entries
 
 

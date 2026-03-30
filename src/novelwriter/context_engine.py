@@ -207,9 +207,7 @@ class ContextAssembler:
             unresolved_issues=[f"Thread from {artifact_ids[-1]}"] if artifact_ids else [],
         )
 
-    def assess_drift_risk(
-        self, target_id: str, reference_ids: list[str]
-    ) -> DriftRiskProfile:
+    def assess_drift_risk(self, target_id: str, reference_ids: list[str]) -> DriftRiskProfile:
         """Evaluate drift risk dimensions for a target artifact."""
         profile_id = _new_id("DRIFT")
         n = len(reference_ids)

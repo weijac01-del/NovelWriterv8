@@ -240,27 +240,31 @@ class TestContinuityEvaluator:
 
     def test_no_issues(self):
         ev = ContinuityEvaluator()
-        result = ev.evaluate({
-            "text": "Alice walked through the forest.",
-            "ledger_entries": [
-                {"name": "Alice", "state": "alive"},
-            ],
-        })
+        result = ev.evaluate(
+            {
+                "text": "Alice walked through the forest.",
+                "ledger_entries": [
+                    {"name": "Alice", "state": "alive"},
+                ],
+            }
+        )
         assert result.passed is True
         assert result.score == 1.0
 
     def test_detects_contradiction(self):
         ev = ContinuityEvaluator()
-        result = ev.evaluate({
-            "text": "Alice is now dead.",
-            "ledger_entries": [
-                {
-                    "name": "Alice",
-                    "state": "alive",
-                    "contradicted_state": "dead",
-                },
-            ],
-        })
+        result = ev.evaluate(
+            {
+                "text": "Alice is now dead.",
+                "ledger_entries": [
+                    {
+                        "name": "Alice",
+                        "state": "alive",
+                        "contradicted_state": "dead",
+                    },
+                ],
+            }
+        )
         assert result.passed is False
         assert len(result.findings) == 1
         assert result.findings[0].severity == Severity.high
@@ -284,41 +288,47 @@ class TestContradictionDetector:
 
     def test_no_contradictions(self):
         ev = ContradictionDetector()
-        result = ev.evaluate({
-            "text": "Bob has blue eyes.",
-            "facts": [
-                {"entity": "Bob", "value": "blue eyes"},
-            ],
-        })
+        result = ev.evaluate(
+            {
+                "text": "Bob has blue eyes.",
+                "facts": [
+                    {"entity": "Bob", "value": "blue eyes"},
+                ],
+            }
+        )
         assert result.passed is True
 
     def test_detects_contradiction(self):
         ev = ContradictionDetector()
-        result = ev.evaluate({
-            "text": "Bob has brown eyes.",
-            "facts": [
-                {
-                    "entity": "Bob",
-                    "value": "blue eyes",
-                    "negated_value": "brown eyes",
-                },
-            ],
-        })
+        result = ev.evaluate(
+            {
+                "text": "Bob has brown eyes.",
+                "facts": [
+                    {
+                        "entity": "Bob",
+                        "value": "blue eyes",
+                        "negated_value": "brown eyes",
+                    },
+                ],
+            }
+        )
         assert result.passed is False
         assert len(result.findings) == 1
 
     def test_entity_not_in_text(self):
         ev = ContradictionDetector()
-        result = ev.evaluate({
-            "text": "Charlie walked away.",
-            "facts": [
-                {
-                    "entity": "Bob",
-                    "value": "blue eyes",
-                    "negated_value": "brown eyes",
-                },
-            ],
-        })
+        result = ev.evaluate(
+            {
+                "text": "Charlie walked away.",
+                "facts": [
+                    {
+                        "entity": "Bob",
+                        "value": "blue eyes",
+                        "negated_value": "brown eyes",
+                    },
+                ],
+            }
+        )
         assert result.passed is True
         assert len(result.findings) == 0
 
@@ -344,10 +354,7 @@ class TestStyleFitEvaluator:
             {"text": text},
             context={"max_avg_sentence_length": 10},
         )
-        assert any(
-            "too long" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("too long" in f.title.lower() for f in result.findings)
 
     def test_flags_short_sentences(self):
         ev = StyleFitEvaluator()
@@ -356,10 +363,7 @@ class TestStyleFitEvaluator:
             {"text": text},
             context={"min_avg_sentence_length": 5},
         )
-        assert any(
-            "too short" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("too short" in f.title.lower() for f in result.findings)
 
     def test_tone_keyword_check(self):
         ev = StyleFitEvaluator()
@@ -367,10 +371,7 @@ class TestStyleFitEvaluator:
             {"text": "The bright day was wonderful."},
             context={"target_tone": "melancholic"},
         )
-        assert any(
-            "tone" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("tone" in f.title.lower() for f in result.findings)
 
 
 class TestPacingEvaluator:
@@ -392,19 +393,13 @@ class TestPacingEvaluator:
         lines = ['"Line of dialogue."'] * 20
         text = "\n".join(lines)
         result = ev.evaluate({"text": text})
-        assert any(
-            "dialogue" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("dialogue" in f.title.lower() for f in result.findings)
 
     def test_no_dialogue_long_text(self):
         ev = PacingEvaluator()
         text = "Word " * 200
         result = ev.evaluate({"text": text})
-        assert any(
-            "no dialogue" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("no dialogue" in f.title.lower() for f in result.findings)
 
     def test_properties(self):
         ev = PacingEvaluator()
@@ -417,36 +412,44 @@ class TestCompletenessEvaluator:
 
     def test_all_fields_present(self):
         ev = CompletenessEvaluator()
-        result = ev.evaluate({
-            "artifact": {"title": "My Book", "author": "Me"},
-            "required_fields": ["title", "author"],
-        })
+        result = ev.evaluate(
+            {
+                "artifact": {"title": "My Book", "author": "Me"},
+                "required_fields": ["title", "author"],
+            }
+        )
         assert result.passed is True
         assert result.score == 1.0
 
     def test_missing_fields(self):
         ev = CompletenessEvaluator()
-        result = ev.evaluate({
-            "artifact": {"title": "My Book"},
-            "required_fields": ["title", "author", "genre"],
-        })
+        result = ev.evaluate(
+            {
+                "artifact": {"title": "My Book"},
+                "required_fields": ["title", "author", "genre"],
+            }
+        )
         assert result.passed is False
         assert len(result.findings) == 2
 
     def test_empty_string_counts_as_missing(self):
         ev = CompletenessEvaluator()
-        result = ev.evaluate({
-            "artifact": {"title": ""},
-            "required_fields": ["title"],
-        })
+        result = ev.evaluate(
+            {
+                "artifact": {"title": ""},
+                "required_fields": ["title"],
+            }
+        )
         assert result.passed is False
 
     def test_empty_list_counts_as_missing(self):
         ev = CompletenessEvaluator()
-        result = ev.evaluate({
-            "artifact": {"tags": []},
-            "required_fields": ["tags"],
-        })
+        result = ev.evaluate(
+            {
+                "artifact": {"tags": []},
+                "required_fields": ["tags"],
+            }
+        )
         assert result.passed is False
 
 
@@ -455,41 +458,38 @@ class TestRevisionDeltaEvaluator:
 
     def test_good_revision(self):
         ev = RevisionDeltaEvaluator()
-        result = ev.evaluate({
-            "original": "The cat sat on the mat quietly.",
-            "revised": (
-                "The tabby cat sat comfortably on "
-                "the woven mat, purring quietly."
-            ),
-            "issues_to_fix": ["add detail about the cat"],
-        })
+        result = ev.evaluate(
+            {
+                "original": "The cat sat on the mat quietly.",
+                "revised": ("The tabby cat sat comfortably on " "the woven mat, purring quietly."),
+                "issues_to_fix": ["add detail about the cat"],
+            }
+        )
         assert result.score > 0.5
 
     def test_no_change_detected(self):
         ev = RevisionDeltaEvaluator()
         text = "Same text."
-        result = ev.evaluate({
-            "original": text,
-            "revised": text,
-            "issues_to_fix": [],
-        })
-        assert result.passed is False
-        assert any(
-            "no change" in f.title.lower()
-            for f in result.findings
+        result = ev.evaluate(
+            {
+                "original": text,
+                "revised": text,
+                "issues_to_fix": [],
+            }
         )
+        assert result.passed is False
+        assert any("no change" in f.title.lower() for f in result.findings)
 
     def test_excessive_content_loss(self):
         ev = RevisionDeltaEvaluator()
-        result = ev.evaluate({
-            "original": "A long passage with many words " * 10,
-            "revised": "Short.",
-            "issues_to_fix": [],
-        })
-        assert any(
-            "content loss" in f.title.lower()
-            for f in result.findings
+        result = ev.evaluate(
+            {
+                "original": "A long passage with many words " * 10,
+                "revised": "Short.",
+                "issues_to_fix": [],
+            }
         )
+        assert any("content loss" in f.title.lower() for f in result.findings)
 
 
 # =====================================================================
@@ -573,34 +573,50 @@ class TestScorecardBuilder:
 
     def test_compare_a_wins(self):
         builder = ScorecardBuilder()
-        sc_a = builder.build("a", "scene", [
-            self._make_result(score=0.95, passed=True),
-        ])
-        sc_b = builder.build("b", "scene", [
-            self._make_result(score=0.5, passed=False),
-        ])
+        sc_a = builder.build(
+            "a",
+            "scene",
+            [
+                self._make_result(score=0.95, passed=True),
+            ],
+        )
+        sc_b = builder.build(
+            "b",
+            "scene",
+            [
+                self._make_result(score=0.5, passed=False),
+            ],
+        )
         cmp = builder.compare(sc_a, sc_b, "rubric1")
         assert cmp.winner == "a"
         assert cmp.score_a > cmp.score_b
 
     def test_compare_tie(self):
         builder = ScorecardBuilder()
-        sc_a = builder.build("a", "scene", [
-            self._make_result(score=0.8, passed=True),
-        ])
-        sc_b = builder.build("b", "scene", [
-            self._make_result(score=0.8, passed=True),
-        ])
+        sc_a = builder.build(
+            "a",
+            "scene",
+            [
+                self._make_result(score=0.8, passed=True),
+            ],
+        )
+        sc_b = builder.build(
+            "b",
+            "scene",
+            [
+                self._make_result(score=0.8, passed=True),
+            ],
+        )
         cmp = builder.compare(sc_a, sc_b, "rubric1")
         assert cmp.winner == "tie"
 
     def test_weighted_average(self):
-        builder = ScorecardBuilder(
-            category_weights={"continuity": 1.0, "pacing": 0.5}
-        )
+        builder = ScorecardBuilder(category_weights={"continuity": 1.0, "pacing": 0.5})
         results = [
             self._make_result(
-                category="continuity", score=1.0, passed=True,
+                category="continuity",
+                score=1.0,
+                passed=True,
             ),
             self._make_result(
                 evaluator_id="ev2",
@@ -642,10 +658,7 @@ class TestCrossArtifactChecker:
             spec={"characters": [{"name": "Alice"}]},
         )
         assert result.passed is False
-        assert any(
-            "pov" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("pov" in f.title.lower() for f in result.findings)
 
     def test_scene_vs_spec_word_limit(self):
         checker = CrossArtifactChecker()
@@ -653,10 +666,7 @@ class TestCrossArtifactChecker:
             scene={"text": "word " * 200},
             spec={"max_scene_words": 100},
         )
-        assert any(
-            "word limit" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("word limit" in f.title.lower() for f in result.findings)
 
     def test_chapter_vs_ledger_pass(self):
         checker = CrossArtifactChecker()
@@ -698,10 +708,7 @@ class TestCrossArtifactChecker:
             parent={"text": "Same.", "issues": []},
         )
         assert result.passed is False
-        assert any(
-            "no change" in f.title.lower()
-            for f in result.findings
-        )
+        assert any("no change" in f.title.lower() for f in result.findings)
 
 
 # =====================================================================
@@ -945,8 +952,10 @@ class TestPackageImports:
         from novelwriter.evaluation import (
             EvaluationRegistry,
         )
+
         assert EvaluationRegistry is not None
 
     def test_repair_package_imports(self):
         from novelwriter.repair import BoundedRepairPlanner
+
         assert BoundedRepairPlanner is not None

@@ -152,9 +152,7 @@ class StageRegistry:
     def get(self, stage_id: str) -> StageContract:
         """Retrieve a stage contract by ID."""
         if stage_id not in self._stages:
-            raise KeyError(
-                f"Stage '{stage_id}' not found. Registered: {self.list_ids()}"
-            )
+            raise KeyError(f"Stage '{stage_id}' not found. Registered: {self.list_ids()}")
         return self._stages[stage_id]
 
     def list_ids(self) -> list[str]:

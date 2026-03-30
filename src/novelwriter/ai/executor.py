@@ -334,9 +334,7 @@ class AIExecutor:
         try:
             return self._prompts.render(prompt_id, variables)
         except KeyError:
-            logger.debug(
-                "Prompt '%s' not found in registry; using inline fallback.", prompt_id
-            )
+            logger.debug("Prompt '%s' not found in registry; using inline fallback.", prompt_id)
             system = f"You are an expert novel-writing assistant. Current stage: {stage_name}."
             user = "\n".join(f"{k}: {v}" for k, v in variables.items())
             return system, user

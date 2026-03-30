@@ -58,6 +58,7 @@ from novelwriter.pipeline_analytics import (
 # Inline fixture helpers
 # ---------------------------------------------------------------------------
 
+
 def _make_metadata(
     prefix: str = "TEST",
     artifact_type: str = "test",
@@ -382,9 +383,7 @@ class TestEnhancedQAGate:
         summary = qa_stage[0].summary
         parts = summary.split("/")
         total_checks = int(parts[1].split()[0])
-        assert total_checks > 7, (
-            f"Expected more than 7 checks with enhanced QA, got {total_checks}"
-        )
+        assert total_checks > 7, f"Expected more than 7 checks with enhanced QA, got {total_checks}"
 
 
 # ---------------------------------------------------------------------------

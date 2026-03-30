@@ -48,9 +48,7 @@ class _StageExecutionResult:
 
     __slots__ = ("outcome", "artifact")
 
-    def __init__(
-        self, outcome: StageOutcome, artifact: ArtifactRef | None = None
-    ) -> None:
+    def __init__(self, outcome: StageOutcome, artifact: ArtifactRef | None = None) -> None:
         self.outcome = outcome
         self.artifact = artifact
 
@@ -293,9 +291,7 @@ class ExecutionEngine:
         artifact_contents = self._collect_artifact_contents(artifacts, contract)
         errors = self._validate_input(contract, artifact_contents)
         if errors:
-            logger.warning(
-                "Input validation failed for stage %s: %s", stage_id, errors
-            )
+            logger.warning("Input validation failed for stage %s: %s", stage_id, errors)
 
         # Assemble prompt
         prompt = self._prompt_assembler.assemble(
@@ -375,10 +371,7 @@ class ExecutionEngine:
         all_keys: set[str] = set()
         for content in artifact_contents.values():
             all_keys.update(content.keys())
-        return [
-            f for f in contract.input_contract.required_fields
-            if f not in all_keys
-        ]
+        return [f for f in contract.input_contract.required_fields if f not in all_keys]
 
     def _create_output_artifact(
         self,
@@ -422,10 +415,7 @@ class ExecutionEngine:
         current_artifacts: dict[str, ArtifactRef],
     ) -> None:
         """Save a checkpoint at the current stage boundary."""
-        completed = [
-            o.stage_id for o in run.stage_outcomes
-            if o.status == RunStatus.completed
-        ]
+        completed = [o.stage_id for o in run.stage_outcomes if o.status == RunStatus.completed]
         # Determine next stage
         next_stage = ""
         if completed:
@@ -457,6 +447,4 @@ class ExecutionEngine:
                 encoding="utf-8",
             )
         except Exception:
-            logger.debug(
-                "Failed to persist evidence for %s", run.run_id, exc_info=True
-            )
+            logger.debug("Failed to persist evidence for %s", run.run_id, exc_info=True)

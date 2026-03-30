@@ -113,12 +113,8 @@ class RegenerationRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    target_artifact_id: str = Field(
-        description="ID of the artifact to regenerate."
-    )
-    target_stage_id: str = Field(
-        description="Stage that originally produced the artifact."
-    )
+    target_artifact_id: str = Field(description="ID of the artifact to regenerate.")
+    target_stage_id: str = Field(description="Stage that originally produced the artifact.")
     reason: str = Field(default="", description="Why regeneration is requested.")
     preserve_original: bool = Field(
         default=True,
@@ -159,9 +155,7 @@ class ExecutionRun(BaseModel):
     model_name: str = Field(default="", description="Primary model used.")
     created_at: str = Field(default_factory=_now_iso, description="Run creation timestamp.")
     completed_at: str = Field(default="", description="Run completion timestamp.")
-    metadata: dict[str, Any] = Field(
-        default_factory=dict, description="Additional run metadata."
-    )
+    metadata: dict[str, Any] = Field(default_factory=dict, description="Additional run metadata.")
 
     def to_evidence(self) -> dict[str, Any]:
         """Export the full run as an inspectable evidence dict."""

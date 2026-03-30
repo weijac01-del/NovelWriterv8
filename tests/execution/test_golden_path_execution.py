@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.execution.engine import ExecutionEngine
 from novelwriter.execution.models import (
     ArtifactRef,
@@ -20,7 +21,6 @@ from novelwriter.execution.models import (
     RunStatus,
 )
 from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
-from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.stages.registry import StageRegistry
 
 
@@ -74,9 +74,7 @@ class TestGoldenPathExecution:
             assert outcome.inference_record_id != ""
 
         # Produced artifacts from all three stages
-        stage_ids_producing = {
-            art.stage_id for art in run.produced_artifacts.values()
-        }
+        stage_ids_producing = {art.stage_id for art in run.produced_artifacts.values()}
         assert "concept_refinement" in stage_ids_producing
         assert "novel_spec_synthesis" in stage_ids_producing
         assert "arc_chapter_generation" in stage_ids_producing
@@ -152,8 +150,7 @@ class TestGoldenPathExecution:
 
         # Get the produced concept artifact
         concept_arts = [
-            a for a in run1.produced_artifacts.values()
-            if a.stage_id == "concept_refinement"
+            a for a in run1.produced_artifacts.values() if a.stage_id == "concept_refinement"
         ]
         assert len(concept_arts) >= 1
         concept_art = concept_arts[0]

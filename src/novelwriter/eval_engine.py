@@ -34,6 +34,7 @@ from novelwriter.models import (
 
 class NarrativeFailureCategory(str, Enum):
     """Codified narrative failure taxonomy."""
+
     timeline_plot_logic = "timeline_plot_logic"
     characterization = "characterization"
     world_building = "world_building"
@@ -104,8 +105,7 @@ class Evaluator(ABC):
         self.pass_threshold = pass_threshold
 
     @abstractmethod
-    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
-        ...
+    def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult: ...
 
     def _build_result(
         self,
@@ -143,7 +143,9 @@ class PovConsistencyEvaluator(Evaluator):
     evaluator_id = "pov-consistency-v1"
 
     _FIRST_PERSON = re.compile(r"\b(I|me|my|mine|myself)\b", re.IGNORECASE)
-    _THIRD_PERSON = re.compile(r"\b(he|she|they|him|her|them|his|hers|their|theirs)\b", re.IGNORECASE)
+    _THIRD_PERSON = re.compile(
+        r"\b(he|she|they|him|her|them|his|hers|their|theirs)\b", re.IGNORECASE
+    )
 
     def evaluate(self, target_id: str, content: str, context: dict) -> EvalResult:
         paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
@@ -309,15 +311,19 @@ class ContradictionDetector(Evaluator):
 
         negation_words = r"(?:not|never|no longer|wasn't|isn't|aren't|weren't|hadn't been)"
 
-        patterns.append((
-            re.compile(rf"{entity_re}\S*\s+.*{negation_words}\s+.*{value_re}"),
-            f"Possible negation of {entity}'s {attribute} being \"{value}\".",
-        ))
+        patterns.append(
+            (
+                re.compile(rf"{entity_re}\S*\s+.*{negation_words}\s+.*{value_re}"),
+                f'Possible negation of {entity}\'s {attribute} being "{value}".',
+            )
+        )
 
-        patterns.append((
-            re.compile(rf"{entity_re}\S*\s+.*{value_re}.*{negation_words}"),
-            f"Possible negation of {entity}'s {attribute} being \"{value}\".",
-        ))
+        patterns.append(
+            (
+                re.compile(rf"{entity_re}\S*\s+.*{value_re}.*{negation_words}"),
+                f'Possible negation of {entity}\'s {attribute} being "{value}".',
+            )
+        )
 
         return patterns
 
@@ -445,7 +451,7 @@ class PacingEvaluator(Evaluator):
 
         if len(para_lengths) >= 2:
             mean_len = sum(para_lengths) / len(para_lengths)
-            variance = sum((l - mean_len) ** 2 for l in para_lengths) / len(para_lengths)
+            variance = sum((n - mean_len) ** 2 for n in para_lengths) / len(para_lengths)
             std_dev = math.sqrt(variance)
             cv = std_dev / mean_len if mean_len > 0 else 0
             if cv < 0.15:
@@ -725,7 +731,7 @@ class TimelineConsistencyEvaluator(Evaluator):
             for pattern, label, time_order in self._TEMPORAL_MARKERS:
                 match = re.search(pattern, para_lower)
                 if match:
-                    span = para[max(0, match.start() - 20):match.end() + 20]
+                    span = para[max(0, match.start() - 20) : match.end() + 20]
                     current_markers.append((label, time_order, span))
 
             # Check within same paragraph for contradictions
@@ -789,8 +795,6 @@ class CharacterKnowledgeEvaluator(Evaluator):
         issues: list[EvalIssue] = []
         character_scenes: dict[str, list[str]] = context.get("character_scenes", {})
         scene_secrets: list[dict] = context.get("scene_secrets", [])
-        content_lower = content.lower()
-
         if not character_scenes or not scene_secrets:
             return self._build_result(target_id, 1.0, [])
 
@@ -799,10 +803,7 @@ class CharacterKnowledgeEvaluator(Evaluator):
         for char_name, present_scenes in character_scenes.items():
             char_lower = char_name.lower()
             # Find paragraphs mentioning this character
-            char_paras = [
-                p for p in content.split("\n\n")
-                if char_lower in p.lower()
-            ]
+            char_paras = [p for p in content.split("\n\n") if char_lower in p.lower()]
             for secret in scene_secrets:
                 secret_scene = secret["scene_id"]
                 if secret_scene in present_scenes:
@@ -1072,8 +1073,7 @@ class RevealTimingEvaluator(Evaluator):
             reveal_positions.sort()
             for i in range(len(reveal_positions)):
                 window_count = sum(
-                    1 for p in reveal_positions
-                    if abs(p - reveal_positions[i]) <= 0.10
+                    1 for p in reveal_positions if abs(p - reveal_positions[i]) <= 0.10
                 )
                 if window_count >= 3:
                     cluster_penalty = max(cluster_penalty, 0.15)
@@ -1132,12 +1132,8 @@ class ChapterEndingEvaluator(Evaluator):
         ending = content.strip()[-200:] if len(content.strip()) > 200 else content.strip()
         ending_lower = ending.lower()
 
-        hook_count = sum(
-            1 for pat in self._HOOK_PATTERNS if re.search(pat, ending_lower)
-        )
-        weak_count = sum(
-            1 for pat in self._WEAK_ENDINGS if re.search(pat, ending_lower)
-        )
+        hook_count = sum(1 for pat in self._HOOK_PATTERNS if re.search(pat, ending_lower))
+        weak_count = sum(1 for pat in self._WEAK_ENDINGS if re.search(pat, ending_lower))
 
         if weak_count > 0:
             issues.append(
@@ -1406,9 +1402,7 @@ class EvalHarness:
             else:
                 failed += 1
 
-        aggregate_score = (
-            sum(r.overall_score for r in reports) / len(reports) if reports else 1.0
-        )
+        aggregate_score = sum(r.overall_score for r in reports) / len(reports) if reports else 1.0
 
         return BenchmarkRun(
             metadata=_make_metadata(
@@ -1426,9 +1420,7 @@ class EvalHarness:
 
     @staticmethod
     def _aggregate_report(target_id: str, results: list[EvalResult]) -> EvalReport:
-        overall_score = (
-            sum(r.score for r in results) / len(results) if results else 1.0
-        )
+        overall_score = sum(r.score for r in results) / len(results) if results else 1.0
         overall_passed = all(r.passed for r in results) if results else True
 
         severity_counts: dict[str, int] = {s.value: 0 for s in EvalSeverity}
@@ -1769,7 +1761,11 @@ class BenchmarkFixtures:
                 {
                     "setup_id": "glowing_stone",
                     "description": "The mysterious glowing stone",
-                    "payoff_keywords": ["glowing stone revealed", "stone's power", "stone activated"],
+                    "payoff_keywords": [
+                        "glowing stone revealed",
+                        "stone's power",
+                        "stone activated",
+                    ],
                 },
             ]
         }

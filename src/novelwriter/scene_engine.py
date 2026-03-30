@@ -7,10 +7,13 @@ tracking of revelations and beat coverage.
 
 from __future__ import annotations
 
+import json
+import logging
 import math
 import re
 import secrets
 from datetime import UTC, date, datetime
+from pathlib import Path as _Path
 
 from novelwriter.artifacts import (
     ArcPacket,
@@ -112,7 +115,12 @@ _PLACEHOLDER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("[FIXME", re.compile(r"\[FIXME", re.IGNORECASE)),
     ("filler: blah blah", re.compile(r"blah\s+blah", re.IGNORECASE)),
     ("filler: etc etc", re.compile(r"etc\s+etc", re.IGNORECASE)),
-    ("scaffolding tag", re.compile(r"<\s*(?:scene\s+description|dialogue|action\s+sequence|transition)\s*>", re.IGNORECASE)),
+    (
+        "scaffolding tag",
+        re.compile(
+            r"<\s*(?:scene\s+description|dialogue|action\s+sequence|transition)\s*>", re.IGNORECASE
+        ),
+    ),
     ("TODO comment", re.compile(r"#\s*TODO\b", re.IGNORECASE)),
     ("chapter placeholder", re.compile(r"CHAPTER\s+\d+\s+GOES\s+HERE", re.IGNORECASE)),
     ("flesh out later", re.compile(r"flesh\s+this\s+out\s+later", re.IGNORECASE)),
@@ -132,10 +140,7 @@ def check_placeholder_content(text: str) -> list[str]:
     for label, pattern in _PLACEHOLDER_PATTERNS:
         matches = pattern.findall(text)
         if matches:
-            detected.append(
-                f"{label} (×{len(matches)})" if len(matches) > 1
-                else label
-            )
+            detected.append(f"{label} (×{len(matches)})" if len(matches) > 1 else label)
 
     # Repetitive filler: same sentence appearing 3+ times
     sentences = [s.strip() for s in re.split(r"[.!?]+", text) if s.strip()]
@@ -170,9 +175,7 @@ class ArcDecomposer:
         setup_pairs = spec.continuity_plan.setup_payoff_pairs
 
         arcs: list[ArcPacket] = []
-        for arc_idx, (summary, chap_count) in enumerate(
-            zip(act_summaries, distribution)
-        ):
+        for arc_idx, (summary, chap_count) in enumerate(zip(act_summaries, distribution)):
             arc_id = _make_id("ARC")
             chapter_ids = [_make_id("CH") for _ in range(chap_count)]
 
@@ -204,9 +207,7 @@ class ArcDecomposer:
     # -- private helpers ------------------------------------------------------
 
     @staticmethod
-    def _build_goals(
-        spec: NovelSpec, idx: int, total: int, summary: str
-    ) -> list[str]:
+    def _build_goals(spec: NovelSpec, idx: int, total: int, summary: str) -> list[str]:
         goals = [summary]
         chars = spec.characters
         theme = spec.story_architecture.theme_statement
@@ -220,9 +221,7 @@ class ArcDecomposer:
             goals.append(f"Deliver climax: {spec.story_architecture.climax_design}")
             goals.append(f"Resolve theme: {theme}")
         else:
-            goals.append(
-                f"Develop midpoint: {spec.story_architecture.midpoint_turn}"
-            )
+            goals.append(f"Develop midpoint: {spec.story_architecture.midpoint_turn}")
             if chars:
                 goals.append(f"Deepen conflict for {chars[0].name}")
         return goals
@@ -240,17 +239,13 @@ class ArcDecomposer:
         return tensions if tensions else ["Narrative tension from premise"]
 
     @staticmethod
-    def _build_resolution(
-        spec: NovelSpec, idx: int, total: int, summary: str
-    ) -> str:
+    def _build_resolution(spec: NovelSpec, idx: int, total: int, summary: str) -> str:
         if idx == total - 1:
             return spec.story_architecture.climax_design
         return f"Partial resolution of {summary[:80]}"
 
     @staticmethod
-    def _distribute_payoffs(
-        pairs: list[str], idx: int, total: int
-    ) -> list[str]:
+    def _distribute_payoffs(pairs: list[str], idx: int, total: int) -> list[str]:
         if not pairs:
             return []
         start = idx * len(pairs) // total
@@ -309,9 +304,7 @@ class SceneDecomposer:
         for s_idx in range(scene_count):
             scene_id = _make_id("SCN")
             objectives = self._build_objectives(arc, spec, s_idx, scene_count)
-            conflict = _CONFLICT_CYCLE[
-                (chapter_index + s_idx) % len(_CONFLICT_CYCLE)
-            ]
+            conflict = _CONFLICT_CYCLE[(chapter_index + s_idx) % len(_CONFLICT_CYCLE)]
             emo_in, emo_out = emotional_pairs[s_idx]
             info_revealed = self._pick_revelations(spec, arc, s_idx, scene_count)
 
@@ -347,9 +340,7 @@ class SceneDecomposer:
         return min(4, max(2, raw))
 
     @staticmethod
-    def _local_chapter_index(
-        chapter_index: int, arc: ArcPacket, spec: NovelSpec
-    ) -> int:
+    def _local_chapter_index(chapter_index: int, arc: ArcPacket, spec: NovelSpec) -> int:
         """Map a global *chapter_index* to the local position inside *arc*."""
         total = spec.chapter_plan.chapter_count
         num_arcs = len(spec.story_architecture.act_summaries)
@@ -363,9 +354,7 @@ class SceneDecomposer:
             return "Narrator"
         pov_plan = spec.chapter_plan.pov_plan.lower()
         if "single" in pov_plan:
-            protagonists = [
-                c for c in spec.characters if c.role.lower() == "protagonist"
-            ]
+            protagonists = [c for c in spec.characters if c.role.lower() == "protagonist"]
             return protagonists[0].name if protagonists else spec.characters[0].name
         return spec.characters[chapter_index % len(spec.characters)].name
 
@@ -406,9 +395,7 @@ class SceneDecomposer:
             objectives.append(SceneObjective(type="tension", description=tension))
         if not objectives:
             objectives.append(
-                SceneObjective(
-                    type="development", description="Advance the narrative"
-                )
+                SceneObjective(type="development", description="Advance the narrative")
             )
         return objectives
 
@@ -421,14 +408,10 @@ class SceneDecomposer:
     ) -> list[str]:
         revelations: list[str] = []
         if scene_idx == scene_count - 1 and arc.setup_payoffs:
-            revelations.append(
-                arc.setup_payoffs[scene_idx % len(arc.setup_payoffs)]
-            )
+            revelations.append(arc.setup_payoffs[scene_idx % len(arc.setup_payoffs)])
         threads = spec.continuity_plan.unresolved_threads
         if threads and scene_idx == scene_count // 2:
-            revelations.append(
-                f"Hint: {threads[scene_idx % len(threads)]}"
-            )
+            revelations.append(f"Hint: {threads[scene_idx % len(threads)]}")
         return revelations
 
     def regenerate_scene(
@@ -520,9 +503,7 @@ class SceneDrafter:
 
     @staticmethod
     def _build_prompt(scene: ScenePacket, context: dict) -> str:
-        objectives_text = "; ".join(
-            f"{o.type}: {o.description}" for o in scene.scene_objectives
-        )
+        objectives_text = "; ".join(f"{o.type}: {o.description}" for o in scene.scene_objectives)
         lines = [
             f"Write a scene of approximately {scene.word_count_target} words.",
             f"POV character: {scene.pov_character}.",
@@ -533,9 +514,7 @@ class SceneDrafter:
             f"Pacing: {scene.pacing_notes}.",
         ]
         if scene.information_revealed:
-            lines.append(
-                f"Information to reveal: {', '.join(scene.information_revealed)}."
-            )
+            lines.append(f"Information to reveal: {', '.join(scene.information_revealed)}.")
         for key, value in context.items():
             lines.append(f"{key}: {value}")
         return "\n".join(lines)
@@ -611,12 +590,8 @@ class ChapterAssembler:
             tail = current_end[-200:]
             head = next_start[:200]
 
-            tail_words = {
-                w.lower().strip(".,!?;:'\"") for w in tail.split()[-6:]
-            }
-            head_words = {
-                w.lower().strip(".,!?;:'\"") for w in head.split()[:6]
-            }
+            tail_words = {w.lower().strip(".,!?;:'\"") for w in tail.split()[-6:]}
+            head_words = {w.lower().strip(".,!?;:'\"") for w in head.split()[:6]}
             if len(tail_words & head_words) > _SEAM_OVERLAP_THRESHOLD:
                 issues += 1
 
@@ -683,9 +658,7 @@ class BeatTracker:
         beats_planned = self._extract_planned_beats(spec)
         beats_covered = self._find_covered_beats(beats_planned, arcs, scenes)
         beats_missing = [b for b in beats_planned if b not in beats_covered]
-        coverage_rate = (
-            len(beats_covered) / len(beats_planned) if beats_planned else 1.0
-        )
+        coverage_rate = len(beats_covered) / len(beats_planned) if beats_planned else 1.0
 
         report_id = _make_id("BEAT")
         return BeatCoverageReport(
@@ -763,9 +736,7 @@ class NovelDecomposer:
         global_chapter_idx = 0
         for arc in arcs:
             for _ in arc.chapter_ids:
-                chapter_scenes = scene_decomposer.decompose_chapter(
-                    global_chapter_idx, arc, spec
-                )
+                chapter_scenes = scene_decomposer.decompose_chapter(global_chapter_idx, arc, spec)
                 all_scenes.append(chapter_scenes)
                 global_chapter_idx += 1
 
@@ -788,16 +759,11 @@ class NovelDecomposer:
 
         new_arcs = arc_decomposer.decompose(spec)
 
-        completed_ids = {s.metadata.id for s in completed_scenes}
-        completed_chapter_ids = {s.chapter_id for s in completed_scenes}
-
         all_scenes: list[list[ScenePacket]] = []
         global_chapter_idx = 0
         for arc in new_arcs:
             for chapter_id in arc.chapter_ids:
-                chapter_completed = [
-                    s for s in completed_scenes if s.chapter_id == chapter_id
-                ]
+                chapter_completed = [s for s in completed_scenes if s.chapter_id == chapter_id]
                 if chapter_completed:
                     all_scenes.append(chapter_completed)
                 else:
@@ -910,9 +876,11 @@ class BeatPlanner:
                     "beat_id": _make_id("BT"),
                     "type": beat_type,
                     "description": desc,
-                    "target_emotion": scene.emotional_state_out
-                    if m_idx == middle_count - 1
-                    else scene.emotional_state_in,
+                    "target_emotion": (
+                        scene.emotional_state_out
+                        if m_idx == middle_count - 1
+                        else scene.emotional_state_in
+                    ),
                     "word_budget": middle_each,
                 }
             )
@@ -1043,9 +1011,7 @@ class RevealTracker:
             if delivered_indices[i + 1] - delivered_indices[i] <= 1:
                 issues.append(
                     {
-                        "reveal_id": reveal_plan.reveals[delivered_indices[i + 1]][
-                            "reveal_id"
-                        ],
+                        "reveal_id": reveal_plan.reveals[delivered_indices[i + 1]]["reveal_id"],
                         "issue": "Reveal too close to preceding reveal",
                         "severity": "warning",
                     }
@@ -1057,9 +1023,7 @@ class RevealTracker:
     def _matches(planned: str, actual: str) -> bool:
         """Fuzzy match: check if significant words from the planned item
         appear in the actual revelation string."""
-        planned_words = {
-            w.lower() for w in planned.split() if len(w) > _BEAT_MIN_WORD_LENGTH
-        }
+        planned_words = {w.lower() for w in planned.split() if len(w) > _BEAT_MIN_WORD_LENGTH}
         if not planned_words:
             return False
         actual_lower = actual.lower()
@@ -1079,9 +1043,7 @@ class SetupPayoffTracker:
         self._spec = spec
         self._pairs = list(spec.continuity_plan.setup_payoff_pairs)
 
-    def build_registry(
-        self, scene_packets: list[ScenePacket]
-    ) -> SetupPayoffRegistry:
+    def build_registry(self, scene_packets: list[ScenePacket]) -> SetupPayoffRegistry:
         """Build a setup/payoff registry from scene packets.
 
         Match scene objectives and *information_revealed* against planned
@@ -1103,8 +1065,10 @@ class SetupPayoffTracker:
                 scene_corpus = self._scene_corpus(scene)
                 if not setup_scene and self._text_in_corpus(setup_text, scene_corpus):
                     setup_scene = scene.metadata.id
-                if payoff_text and not payoff_scene and self._text_in_corpus(
-                    payoff_text, scene_corpus
+                if (
+                    payoff_text
+                    and not payoff_scene
+                    and self._text_in_corpus(payoff_text, scene_corpus)
                 ):
                     payoff_scene = scene.metadata.id
 
@@ -1144,11 +1108,7 @@ class SetupPayoffTracker:
 
     def find_dangling_setups(self, registry: SetupPayoffRegistry) -> list[str]:
         """Return *entry_id* values of setups that haven't been paid off."""
-        return [
-            e["entry_id"]
-            for e in registry.entries
-            if e["status"] != "resolved"
-        ]
+        return [e["entry_id"] for e in registry.entries if e["status"] != "resolved"]
 
     @staticmethod
     def _scene_corpus(scene: ScenePacket) -> str:
@@ -1168,10 +1128,6 @@ class SetupPayoffTracker:
 # ---------------------------------------------------------------------------
 # Scene Lexicon Loader (WS-8B)
 # ---------------------------------------------------------------------------
-
-import json
-import logging
-from pathlib import Path as _Path
 
 _scene_engine_logger = logging.getLogger(__name__)
 

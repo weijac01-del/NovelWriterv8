@@ -29,6 +29,7 @@ from novelwriter.ai.providers.registry import AIProviderRegistry
 # Model tests
 # =====================================================================
 
+
 class TestModels:
     """Tests for core Pydantic data models."""
 
@@ -110,6 +111,7 @@ class TestModels:
 # =====================================================================
 # Provider tests
 # =====================================================================
+
 
 class TestMockProvider:
     """Tests for MockAIProvider."""
@@ -195,6 +197,7 @@ class TestMockProvider:
 # Provider registry tests
 # =====================================================================
 
+
 class TestProviderRegistry:
     """Tests for AIProviderRegistry."""
 
@@ -242,6 +245,7 @@ class TestProviderRegistry:
 # =====================================================================
 # Prompt registry tests
 # =====================================================================
+
 
 class TestPromptRegistry:
     """Tests for PromptRegistry."""
@@ -342,6 +346,7 @@ class TestSimpleYamlParser:
 # =====================================================================
 # Executor tests
 # =====================================================================
+
 
 class TestAIExecutor:
     """Tests for AIExecutor orchestration."""
@@ -523,12 +528,14 @@ class TestAIExecutor:
     def test_custom_prompt_registry(self):
         """Executor accepts a pre-built prompt registry."""
         preg = PromptRegistry()
-        preg.register(PromptDefinition(
-            prompt_id="custom",
-            stage="custom",
-            system_template="Custom system: {x}",
-            user_template="Custom user: {y}",
-        ))
+        preg.register(
+            PromptDefinition(
+                prompt_id="custom",
+                stage="custom",
+                system_template="Custom system: {x}",
+                user_template="Custom user: {y}",
+            )
+        )
         executor = AIExecutor(
             AILayerConfig(mode=AIMode.mock, persist_records=False),
             prompt_registry=preg,
@@ -541,6 +548,7 @@ class TestAIExecutor:
 # =====================================================================
 # Integration tests — full pipeline flow through executor
 # =====================================================================
+
 
 class TestExecutorPipeline:
     """Integration tests running multiple stages through the executor."""
@@ -569,9 +577,9 @@ class TestExecutorPipeline:
                 prompt_id=stage,
             )
             record = executor.run_stage(sc, variables={"seed_idea": "test"}, run_id="pipe-001")
-            assert record.status == InferenceStatus.success, (
-                f"Stage {stage} failed: {record.error_message}"
-            )
+            assert (
+                record.status == InferenceStatus.success
+            ), f"Stage {stage} failed: {record.error_message}"
             assert len(record.output_payload) > 0, f"Stage {stage} returned empty output"
 
         summary = executor.get_usage_summary("pipe-001")

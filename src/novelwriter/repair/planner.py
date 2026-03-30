@@ -58,8 +58,7 @@ class BoundedRepairPlanner:
         recommendations: list[RepairRecommendation] = []
 
         actionable = [
-            f for f in scorecard.findings
-            if f.severity in (Severity.critical, Severity.high)
+            f for f in scorecard.findings if f.severity in (Severity.critical, Severity.high)
         ]
 
         for finding in actionable:
@@ -76,9 +75,7 @@ class BoundedRepairPlanner:
 
         priority_order = [r.recommendation_id for r in recommendations]
         regen = any(r.requires_regeneration for r in recommendations)
-        manual = any(
-            r.requires_manual_review for r in recommendations
-        )
+        manual = any(r.requires_manual_review for r in recommendations)
 
         return RepairPlan(
             plan_id=_make_id(),
@@ -105,14 +102,8 @@ class BoundedRepairPlanner:
             if precedent and precedent.get("repair_strategy")
             else _STRATEGY_MAP.get(finding.category, "manual_review")
         )
-        needs_regen = (
-            finding.severity == Severity.critical
-            and finding.confidence < 0.6
-        )
-        needs_manual = (
-            finding.severity == Severity.high
-            and finding.confidence < 0.7
-        )
+        needs_regen = finding.severity == Severity.critical and finding.confidence < 0.6
+        needs_manual = finding.severity == Severity.high and finding.confidence < 0.7
 
         blast = "local"
         loc = (finding.location or "").lower()
@@ -138,8 +129,7 @@ class BoundedRepairPlanner:
             severity=finding.severity,
             repair_strategy=strategy,
             description=(
-                f"Repair for: {finding.title}. "
-                f"{finding.recommendation or finding.description}"
+                f"Repair for: {finding.title}. " f"{finding.recommendation or finding.description}"
             ),
             requires_regeneration=needs_regen,
             requires_manual_review=needs_manual,

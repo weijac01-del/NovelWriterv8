@@ -95,7 +95,9 @@ def ingest(
 ) -> None:
     """Ingest a corpus file as metadata-only entry."""
     target_root = (
-        REPO_ROOT / "pipeline" / "01_CORPUS_STATIC" if corpus == "static" else REPO_ROOT / "pipeline" / "02_CORPUS_RUNS"
+        REPO_ROOT / "pipeline" / "01_CORPUS_STATIC"
+        if corpus == "static"
+        else REPO_ROOT / "pipeline" / "02_CORPUS_RUNS"
     )
     ingest_dir = target_root / "ingested"
     ingest_dir.mkdir(parents=True, exist_ok=True)
@@ -127,7 +129,9 @@ def ingest(
 
 @app.command("eval")
 def run_eval(
-    content_file: Path = typer.Option(..., exists=True, readable=True, help="Text file to evaluate."),
+    content_file: Path = typer.Option(
+        ..., exists=True, readable=True, help="Text file to evaluate."
+    ),
     target_id: str = typer.Option("TARGET-001", help="Artifact ID for the evaluation target."),
     output_dir: Path = typer.Option(None, help="Directory for eval report output."),
 ) -> None:
@@ -282,11 +286,14 @@ def run_pipeline(
         typer.echo(f"Unknown pipeline '{pipeline}'.")
         raise typer.Exit(code=1)
 
-    trace = engine.execute(graph=graph, project_id=project_id, initial_context={},
-                           resume_from=resume_from)
+    trace = engine.execute(
+        graph=graph, project_id=project_id, initial_context={}, resume_from=resume_from
+    )
     typer.echo(f"Pipeline '{pipeline}' complete. Success: {trace.success}")
-    typer.echo(f"Steps: {len(trace.steps)}  Tokens: {trace.total_tokens}  "
-               f"Cost: ${trace.total_cost_estimate:.4f}")
+    typer.echo(
+        f"Steps: {len(trace.steps)}  Tokens: {trace.total_tokens}  "
+        f"Cost: ${trace.total_cost_estimate:.4f}"
+    )
     if trace.failure_step:
         typer.echo(f"Failed at step: {trace.failure_step}")
 
@@ -320,7 +327,8 @@ def spec_build(
 
     builder = SpecBuilder(ai_config=config)
     result = builder.build(
-        concept, seed,
+        concept,
+        seed,
         genre=genre,
         chapter_count=chapter_count,
         target_word_count=target_word_count,
@@ -434,7 +442,9 @@ def editorial_qa_report(
 
 @app.command("editorial-ledger-report")
 def editorial_ledger_report(
-    input_file: Path = typer.Option(..., exists=True, readable=True, help="LedgerVersion JSON file."),
+    input_file: Path = typer.Option(
+        ..., exists=True, readable=True, help="LedgerVersion JSON file."
+    ),
     output_path: Path = typer.Option(
         REPO_ROOT / "pipeline" / "06_EXPORTS" / "editorial" / "ledger_report.html",
         help="Output HTML report path.",
@@ -455,7 +465,9 @@ def editorial_ledger_report(
 
 @app.command("editorial-context-summary")
 def editorial_context_summary(
-    input_file: Path = typer.Option(..., exists=True, readable=True, help="ContextBundle JSON file."),
+    input_file: Path = typer.Option(
+        ..., exists=True, readable=True, help="ContextBundle JSON file."
+    ),
 ) -> None:
     """Summarize context bundle composition and budget utilization."""
     from novelwriter.artifacts import ContextBundle
@@ -627,7 +639,9 @@ def run_execution(
     typer.echo(f"Stages: {len(run.stage_outcomes)} completed")
     for outcome in run.stage_outcomes:
         emoji = "✅" if outcome.status.value == "completed" else "❌"
-        typer.echo(f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms, provider={outcome.provider_id})")
+        typer.echo(
+            f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms, provider={outcome.provider_id})"
+        )
 
     typer.echo(f"\nArtifacts produced: {len(run.produced_artifacts)}")
     for aid, art in run.produced_artifacts.items():
@@ -722,11 +736,16 @@ def resume_execution(
 @app.command("source-registry")
 def source_registry_cmd(
     batch_dir: Path = typer.Option(
-        ..., exists=True, readable=True,
+        ...,
+        exists=True,
+        readable=True,
         help="Path to a batch directory containing batch_manifest.json.",
     ),
     output: Path = typer.Option(
-        REPO_ROOT / "workstreams" / "source_intelligence_retrieval" / "staging"
+        REPO_ROOT
+        / "workstreams"
+        / "source_intelligence_retrieval"
+        / "staging"
         / "source_registry.json",
         help="Output path for the registry JSON file.",
     ),
@@ -749,7 +768,9 @@ def source_registry_cmd(
 @app.command("source-retrieve")
 def source_retrieve_cmd(
     batch_dir: Path = typer.Option(
-        ..., exists=True, readable=True,
+        ...,
+        exists=True,
+        readable=True,
         help="Path to a batch directory with outputs/ subdirectory.",
     ),
     record_type: str | None = typer.Option(None, help="Filter by record type."),
@@ -772,8 +793,7 @@ def source_retrieve_cmd(
     typer.echo(f"  Governance: {result.source_governance}")
     for rec in result.records[:5]:
         typer.echo(
-            f"  - {rec.record_id} type={rec.record_type} "
-            f"conf={rec.extraction_confidence:.2f}"
+            f"  - {rec.record_id} type={rec.record_type} " f"conf={rec.extraction_confidence:.2f}"
         )
     if result.count > 5:
         typer.echo(f"  ... and {result.count - 5} more.")
@@ -782,7 +802,9 @@ def source_retrieve_cmd(
 @app.command("source-stats")
 def source_stats_cmd(
     batch_dir: Path = typer.Option(
-        ..., exists=True, readable=True,
+        ...,
+        exists=True,
+        readable=True,
         help="Path to a batch directory with outputs/ subdirectory.",
     ),
 ) -> None:

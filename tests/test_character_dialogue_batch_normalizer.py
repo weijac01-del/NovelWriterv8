@@ -152,9 +152,12 @@ def test_normalizer_generates_expected_outputs_for_small_fixture(tmp_path):
         "evidence_candidates",
         "synthesis_bundles",
     }
-    assert manifest["outputs_created"]["synthesis_bundles"]["voice_pack_precursor_bundles.json.gz"][
-        "target_later_wave_family"
-    ] == "voice_pack"
+    assert (
+        manifest["outputs_created"]["synthesis_bundles"]["voice_pack_precursor_bundles.json.gz"][
+            "target_later_wave_family"
+        ]
+        == "voice_pack"
+    )
 
     production_manifest = json.loads(
         (batch_dir / "production_manifest.json").read_text(encoding="utf-8")

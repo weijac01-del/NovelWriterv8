@@ -50,9 +50,24 @@ class TestContextEngineEnhanced:
 
         assembler = ContextAssembler(Path("."))
         scenes = [
-            {"scene_id": "SC-001", "chapter_id": "CH-01", "summary_text": "Scene one.", "word_count": 1500},
-            {"scene_id": "SC-002", "chapter_id": "CH-01", "summary_text": "Scene two.", "word_count": 1200},
-            {"scene_id": "SC-003", "chapter_id": "CH-02", "summary_text": "Scene three.", "word_count": 1800},
+            {
+                "scene_id": "SC-001",
+                "chapter_id": "CH-01",
+                "summary_text": "Scene one.",
+                "word_count": 1500,
+            },
+            {
+                "scene_id": "SC-002",
+                "chapter_id": "CH-01",
+                "summary_text": "Scene two.",
+                "word_count": 1200,
+            },
+            {
+                "scene_id": "SC-003",
+                "chapter_id": "CH-02",
+                "summary_text": "Scene three.",
+                "word_count": 1800,
+            },
         ]
         episodes = assembler.compress_episodes(scenes)
         assert len(episodes) == 2  # CH-01 group, CH-02 group
@@ -192,34 +207,64 @@ class TestSceneEngineEnhanced:
 
         return NovelSpec(
             metadata=BaseMetadata(
-                id="SPEC-001", type="novel_spec", status=ArtifactStatus.locked,
-                version="v1.0", created=date.today(), updated=date.today(),
-                provenance=Provenance(source=ProvenanceSource.generated, rights=ProvenanceRights.owned),
+                id="SPEC-001",
+                type="novel_spec",
+                status=ArtifactStatus.locked,
+                version="v1.0",
+                created=date.today(),
+                updated=date.today(),
+                provenance=Provenance(
+                    source=ProvenanceSource.generated, rights=ProvenanceRights.owned
+                ),
                 summary="Test spec",
             ),
             lock_status="locked",
             commercial_positioning=CommercialPositioning(
-                genre="Thriller", subgenre="Survival", audience_segment="Adult",
-                promise_statement="A test.", trope_bundle=TropeBundle(must=["isolation"], prefer=[], avoid=[]),
-                comps_shape=["Test comp"], series_strategy="Standalone",
+                genre="Thriller",
+                subgenre="Survival",
+                audience_segment="Adult",
+                promise_statement="A test.",
+                trope_bundle=TropeBundle(must=["isolation"], prefer=[], avoid=[]),
+                comps_shape=["Test comp"],
+                series_strategy="Standalone",
             ),
             story_architecture=StoryArchitecture(
-                beat_model="3-act", act_summaries=["Act 1", "Act 2", "Act 3"],
-                midpoint_turn="Turn.", climax_design="Climax.", theme_statement="Theme.", twist_budget=1,
+                beat_model="3-act",
+                act_summaries=["Act 1", "Act 2", "Act 3"],
+                midpoint_turn="Turn.",
+                climax_design="Climax.",
+                theme_statement="Theme.",
+                twist_budget=1,
             ),
-            characters=[CharacterProfile(
-                character_id="CHAR-001", name="Dr. Lane", role="protagonist",
-                wants="Survive", needs="Trust", wound="Betrayal", arc="Growth",
-            )],
-            setting_plan=SettingPlan(setting_overview="Arctic station", rules=["Cold"], locations=["Lab", "Bay"]),
+            characters=[
+                CharacterProfile(
+                    character_id="CHAR-001",
+                    name="Dr. Lane",
+                    role="protagonist",
+                    wants="Survive",
+                    needs="Trust",
+                    wound="Betrayal",
+                    arc="Growth",
+                )
+            ],
+            setting_plan=SettingPlan(
+                setting_overview="Arctic station", rules=["Cold"], locations=["Lab", "Bay"]
+            ),
             chapter_plan=ChapterPlan(
-                chapter_count=6, target_word_count=18000,
+                chapter_count=6,
+                target_word_count=18000,
                 chapter_targets=["Hook", "Rise", "Turn", "Escalate", "Climax", "Resolve"],
-                pov_plan="Single POV", cliffhanger_cadence="Every 2",
+                pov_plan="Single POV",
+                cliffhanger_cadence="Every 2",
             ),
             style_controls=StyleControls(
-                palette_id="STYLE-001", tone=0.4, diction=0.5, rhythm=0.6,
-                narration_distance=0.5, content_intensity=0.4, banned_moves=["purple prose"],
+                palette_id="STYLE-001",
+                tone=0.4,
+                diction=0.5,
+                rhythm=0.6,
+                narration_distance=0.5,
+                content_intensity=0.4,
+                banned_moves=["purple prose"],
             ),
             continuity_plan=ContinuityPlan(
                 canonical_facts=["Storm begins day 3"],
@@ -292,7 +337,9 @@ class TestEvalEngineEnhanced:
         reg = EvaluatorRegistry.create_default_registry()
         ev = reg.get("timeline_consistency")
         assert ev is not None
-        result = ev.evaluate("T-001", "He arrived before dawn. That same morning he left after sunset.", {})
+        result = ev.evaluate(
+            "T-001", "He arrived before dawn. That same morning he left after sunset.", {}
+        )
         assert result.score <= 1.0
 
     def test_cliche_evaluator(self):
@@ -346,9 +393,13 @@ class TestRepairEngineEnhanced:
         content = "The sky was green. Birds flew overhead. The sun set in the east."
         issues = [
             EvalIssue(
-                issue_id="ISS-001", family=EvalFamily.continuity_integrity,
-                severity=EvalSeverity.medium, description="Sky color wrong",
-                evidence="The sky was green", location_ref="line 1", repair_hint="Fix color",
+                issue_id="ISS-001",
+                family=EvalFamily.continuity_integrity,
+                severity=EvalSeverity.medium,
+                description="Sky color wrong",
+                evidence="The sky was green",
+                location_ref="line 1",
+                repair_hint="Fix color",
             ),
         ]
         spans = engine.identify_repair_spans(content, issues)
@@ -364,9 +415,13 @@ class TestRepairEngineEnhanced:
         repaired = "The sky was blue. The hero walked forward."
         issues = [
             EvalIssue(
-                issue_id="ISS-001", family=EvalFamily.continuity_integrity,
-                severity=EvalSeverity.medium, description="Sky color",
-                evidence="The sky was green", location_ref="line 1", repair_hint="Fix",
+                issue_id="ISS-001",
+                family=EvalFamily.continuity_integrity,
+                severity=EvalSeverity.medium,
+                description="Sky color",
+                evidence="The sky was green",
+                location_ref="line 1",
+                repair_hint="Fix",
             ),
         ]
         report = checker.check_regression(original, repaired, issues, "RP-001")
@@ -381,12 +436,19 @@ class TestRepairEngineEnhanced:
         clusters = [
             IssueCluster(
                 cluster_id="CL-001",
-                issues=[EvalIssue(
-                    issue_id="I-001", family=EvalFamily.continuity_integrity,
-                    severity=EvalSeverity.low, description="Minor issue",
-                    evidence="text", location_ref="s1", repair_hint="fix",
-                )],
-                root_cause="Minor continuity", affected_artifacts=["SC-001"],
+                issues=[
+                    EvalIssue(
+                        issue_id="I-001",
+                        family=EvalFamily.continuity_integrity,
+                        severity=EvalSeverity.low,
+                        description="Minor issue",
+                        evidence="text",
+                        location_ref="s1",
+                        repair_hint="fix",
+                    )
+                ],
+                root_cause="Minor continuity",
+                affected_artifacts=["SC-001"],
             ),
         ]
         level = planner.estimate_escalation_level(clusters)
@@ -416,10 +478,23 @@ class TestContinuityLedger:
 
         ledger = ContinuityLedgerV2("LEDGER-001", "SPEC-001")
         assert ledger.current_version == 0
-        candidate = ledger.propose_update("SC-001", [
-            {"entry_type": "location", "entity_id": "CHAR-001", "key": "location", "value": "Lab"},
-            {"entry_type": "knowledge", "entity_id": "CHAR-001", "key": "knows_signal", "value": "true"},
-        ])
+        candidate = ledger.propose_update(
+            "SC-001",
+            [
+                {
+                    "entry_type": "location",
+                    "entity_id": "CHAR-001",
+                    "key": "location",
+                    "value": "Lab",
+                },
+                {
+                    "entry_type": "knowledge",
+                    "entity_id": "CHAR-001",
+                    "key": "knows_signal",
+                    "value": "true",
+                },
+            ],
+        )
         assert not candidate.validated
         valid, notes = ledger.validate_candidate(candidate)
         assert valid
@@ -432,15 +507,31 @@ class TestContinuityLedger:
 
         ledger = ContinuityLedgerV2("LEDGER-002", "SPEC-001")
         # Commit initial entry
-        c1 = ledger.propose_update("SC-001", [
-            {"entry_type": "location", "entity_id": "CHAR-001", "key": "location", "value": "Lab"},
-        ])
+        c1 = ledger.propose_update(
+            "SC-001",
+            [
+                {
+                    "entry_type": "location",
+                    "entity_id": "CHAR-001",
+                    "key": "location",
+                    "value": "Lab",
+                },
+            ],
+        )
         ledger.validate_candidate(c1)
         ledger.commit_update(c1)
         # Propose duplicate entry for same scene+entity+key
-        c2 = ledger.propose_update("SC-001", [
-            {"entry_type": "location", "entity_id": "CHAR-001", "key": "location", "value": "Lab"},
-        ])
+        c2 = ledger.propose_update(
+            "SC-001",
+            [
+                {
+                    "entry_type": "location",
+                    "entity_id": "CHAR-001",
+                    "key": "location",
+                    "value": "Lab",
+                },
+            ],
+        )
         valid, notes = ledger.validate_candidate(c2)
         # Should detect duplicate - either invalid or has notes
         assert not valid or len(notes) > 0 or ledger.entry_count == 1
@@ -450,9 +541,12 @@ class TestContinuityLedger:
 
         ledger = ContinuityLedgerV2("LEDGER-003", "SPEC-001")
         for sc in ["SC-001", "SC-002", "SC-003"]:
-            c = ledger.propose_update(sc, [
-                {"entry_type": "location", "entity_id": "CHAR-001", "key": "loc", "value": sc},
-            ])
+            c = ledger.propose_update(
+                sc,
+                [
+                    {"entry_type": "location", "entity_id": "CHAR-001", "key": "loc", "value": sc},
+                ],
+            )
             ledger.validate_candidate(c)
             ledger.commit_update(c)
         scene_order = ["SC-001", "SC-002", "SC-003"]
@@ -464,9 +558,12 @@ class TestContinuityLedger:
         from novelwriter.continuity_ledger import ContinuityLedgerV2
 
         ledger = ContinuityLedgerV2("LEDGER-004", "SPEC-001")
-        candidate = ledger.propose_update("SC-001", [
-            {"entry_type": "location", "entity_id": "CHAR-001", "key": "loc", "value": "Lab"},
-        ])
+        candidate = ledger.propose_update(
+            "SC-001",
+            [
+                {"entry_type": "location", "entity_id": "CHAR-001", "key": "loc", "value": "Lab"},
+            ],
+        )
         # Try to commit without validating
         with pytest.raises(ValueError):
             ledger.commit_update(candidate)
@@ -475,11 +572,29 @@ class TestContinuityLedger:
         from novelwriter.continuity_ledger import ContinuityLedgerV2
 
         ledger = ContinuityLedgerV2("LEDGER-005", "SPEC-001")
-        c = ledger.propose_update("SC-001", [
-            {"entry_type": "location", "entity_id": "CHAR-001", "key": "location", "value": "Lab"},
-            {"entry_type": "custody", "entity_id": "OBJ-001", "key": "holder", "value": "CHAR-001"},
-            {"entry_type": "relationship", "entity_id": "CHAR-001", "key": "ally", "value": "CHAR-002"},
-        ])
+        c = ledger.propose_update(
+            "SC-001",
+            [
+                {
+                    "entry_type": "location",
+                    "entity_id": "CHAR-001",
+                    "key": "location",
+                    "value": "Lab",
+                },
+                {
+                    "entry_type": "custody",
+                    "entity_id": "OBJ-001",
+                    "key": "holder",
+                    "value": "CHAR-001",
+                },
+                {
+                    "entry_type": "relationship",
+                    "entity_id": "CHAR-001",
+                    "key": "ally",
+                    "value": "CHAR-002",
+                },
+            ],
+        )
         ledger.validate_candidate(c)
         ledger.commit_update(c)
         locs = ledger.get_character_locations()
@@ -493,10 +608,24 @@ class TestContinuityLedger:
 
         gate = NarrativePresentGate(["SC-001", "SC-002", "SC-003"])
         entries = [
-            LedgerEntry(entry_id="E-1", entry_type="location", entity_id="C-1",
-                        key="loc", value="A", scene_ref="SC-001", chapter_ref="CH-01"),
-            LedgerEntry(entry_id="E-2", entry_type="location", entity_id="C-1",
-                        key="loc", value="B", scene_ref="SC-003", chapter_ref="CH-02"),
+            LedgerEntry(
+                entry_id="E-1",
+                entry_type="location",
+                entity_id="C-1",
+                key="loc",
+                value="A",
+                scene_ref="SC-001",
+                chapter_ref="CH-01",
+            ),
+            LedgerEntry(
+                entry_id="E-2",
+                entry_type="location",
+                entity_id="C-1",
+                key="loc",
+                value="B",
+                scene_ref="SC-003",
+                chapter_ref="CH-02",
+            ),
         ]
         filtered = gate.filter_entries(entries, "SC-002")
         assert len(filtered) == 1

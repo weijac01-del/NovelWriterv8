@@ -1,4 +1,5 @@
 """NovelWriter scoring module — stage-aware AI evaluation metrics."""
+
 from __future__ import annotations
 
 from .metrics import (

@@ -58,7 +58,11 @@ def _simple_yaml_parse(text: str) -> dict[str, Any]:
                 i += 1
                 while i < len(lines):
                     next_line = lines[i]
-                    if next_line.strip() and not next_line.startswith(" ") and not next_line.startswith("\t"):
+                    if (
+                        next_line.strip()
+                        and not next_line.startswith(" ")
+                        and not next_line.startswith("\t")
+                    ):
                         break
                     block_lines.append(next_line)
                     i += 1
@@ -69,8 +73,7 @@ def _simple_yaml_parse(text: str) -> dict[str, Any]:
                         default=0,
                     )
                     result[key] = "\n".join(
-                        bl[min_indent:] if len(bl) > min_indent else bl
-                        for bl in block_lines
+                        bl[min_indent:] if len(bl) > min_indent else bl for bl in block_lines
                     ).strip()
                 else:
                     result[key] = ""
@@ -132,9 +135,7 @@ class PromptRegistry:
         """Retrieve a prompt by ID."""
         if prompt_id not in self._prompts:
             available = sorted(self._prompts.keys())
-            raise KeyError(
-                f"Prompt '{prompt_id}' not found. Available: {available}"
-            )
+            raise KeyError(f"Prompt '{prompt_id}' not found. Available: {available}")
         return self._prompts[prompt_id]
 
     def list_ids(self) -> list[str]:
@@ -173,9 +174,7 @@ class PromptRegistry:
 
         return registry
 
-    def render(
-        self, prompt_id: str, variables: dict[str, str]
-    ) -> tuple[str, str]:
+    def render(self, prompt_id: str, variables: dict[str, str]) -> tuple[str, str]:
         """Render a prompt's templates with the given variables.
 
         Returns (system_message, user_message).

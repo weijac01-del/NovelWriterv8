@@ -10,7 +10,7 @@ Every execution stage declares:
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -45,22 +45,14 @@ class StageContract(BaseModel):
     stage_id: str = Field(description="Unique stage identifier.")
     display_name: str = Field(description="Human-readable stage name.")
     description: str = Field(default="", description="What this stage does.")
-    input_contract: ArtifactContract = Field(
-        description="Declares the input artifact shape."
-    )
-    output_contract: ArtifactContract = Field(
-        description="Declares the output artifact shape."
-    )
-    prompt_template_id: str = Field(
-        description="Prompt registry key for this stage's template."
-    )
+    input_contract: ArtifactContract = Field(description="Declares the input artifact shape.")
+    output_contract: ArtifactContract = Field(description="Declares the output artifact shape.")
+    prompt_template_id: str = Field(description="Prompt registry key for this stage's template.")
     checkpoint_label: str = Field(
         default="",
         description="Label used for checkpoint persistence (defaults to stage_id).",
     )
-    max_retries: int = Field(
-        default=2, ge=0, description="Maximum retry attempts for this stage."
-    )
+    max_retries: int = Field(default=2, ge=0, description="Maximum retry attempts for this stage.")
     timeout_seconds: int = Field(
         default=120, ge=1, description="Timeout for this stage's execution."
     )

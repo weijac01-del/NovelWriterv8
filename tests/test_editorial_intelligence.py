@@ -277,9 +277,7 @@ class TestEditorialGatekeeper:
     def test_conditional_on_auto_limit(self):
         policy = GatekeeperPolicy(max_auto_decisions=5)
         gk = EditorialGatekeeper(policy)
-        verdict, reason = gk.check_preconditions(
-            spec_locked=True, auto_count=5
-        )
+        verdict, reason = gk.check_preconditions(spec_locked=True, auto_count=5)
         assert verdict == GateVerdict.conditional
         assert "limit" in reason.lower()
 
@@ -450,9 +448,7 @@ class TestStyleConsistencyAnalyzer:
         sample_chapters: list[dict[str, str]],
     ):
         analyzer = StyleConsistencyAnalyzer(mock_executor)
-        score = analyzer.analyze_chapters(
-            sample_chapters, run_id="run-test"
-        )
+        score = analyzer.analyze_chapters(sample_chapters, run_id="run-test")
         assert isinstance(score, StyleConsistencyScore)
         # Verify executor recorded the call with correct run_id
         records = mock_executor.records
@@ -497,9 +493,7 @@ class TestEditorialIntelligenceEngine:
         assert brief.chapter_count == 3
         assert brief.word_count > 0
 
-    def test_generate_brief_blocked_without_spec_lock(
-        self, mock_executor: AIExecutor
-    ):
+    def test_generate_brief_blocked_without_spec_lock(self, mock_executor: AIExecutor):
         engine = EditorialIntelligenceEngine(executor=mock_executor)
         brief = engine.generate_brief(
             run_id="run-blocked",
@@ -584,9 +578,7 @@ class TestEditorialIntelligenceEngine:
         assert 0.0 <= report.structure_score <= 1.0
         assert 0.0 <= report.character_depth_score <= 1.0
 
-    def test_narrative_report_blocked_without_spec(
-        self, mock_executor: AIExecutor
-    ):
+    def test_narrative_report_blocked_without_spec(self, mock_executor: AIExecutor):
         engine = EditorialIntelligenceEngine(executor=mock_executor)
         report = engine.generate_narrative_report(
             run_id="run-blocked",
@@ -656,9 +648,7 @@ class TestEditorialIntelligenceEngine:
             max_auto_decisions=1,
             min_confidence_for_auto=0.99,
         )
-        engine = EditorialIntelligenceEngine(
-            executor=mock_executor, policy=policy
-        )
+        engine = EditorialIntelligenceEngine(executor=mock_executor, policy=policy)
         brief = engine.generate_brief(
             run_id="run-strict",
             chapters=sample_chapters,

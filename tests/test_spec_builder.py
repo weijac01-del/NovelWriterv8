@@ -111,39 +111,56 @@ class TestSpecBuilderBasic:
     """Core build tests using fallback mode."""
 
     def test_build_returns_spec_build_result(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert isinstance(result, SpecBuildResult)
         assert isinstance(result.spec, NovelSpec)
 
     def test_spec_is_unlocked(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert result.spec.lock_status == "unlocked"
 
     def test_spec_has_correct_chapter_count(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, chapter_count=18)
         assert result.spec.chapter_plan.chapter_count == 18
 
     def test_chapter_targets_match_count(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         for count in (3, 12, 24, 48):
             result = builder.build(concept, seed, chapter_count=count)
             assert len(result.spec.chapter_plan.chapter_targets) == count
 
     def test_spec_has_characters(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert len(result.spec.characters) >= 1
 
     def test_characters_from_seed(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         """When AI returns no characters, the builder uses seed characters."""
         mock_executor = Mock(spec=AIExecutor)
@@ -157,31 +174,46 @@ class TestSpecBuilderBasic:
         assert "Kai" in names
 
     def test_genre_from_argument(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, genre="Thriller")
         assert result.spec.commercial_positioning.genre == "Thriller"
 
     def test_genre_defaults_to_trope_bundle(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert result.spec.commercial_positioning.genre == "isolated setting"
 
     def test_target_word_count(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, target_word_count=100000)
         assert result.spec.chapter_plan.target_word_count == 100000
 
     def test_depends_on_concept(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert concept.metadata.id in result.spec.metadata.depends_on
 
     def test_style_controls_valid(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, genre="Thriller")
         sc = result.spec.style_controls
@@ -192,7 +224,10 @@ class TestSpecBuilderBasic:
         assert 0 <= sc.content_intensity <= 1
 
     def test_metadata_status_is_draft(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed)
         assert result.spec.metadata.status == ArtifactStatus.draft
@@ -207,7 +242,10 @@ class TestSpecValidation:
     """Ensure the builder's output passes the existing SpecValidator."""
 
     def test_spec_passes_validation(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, chapter_count=12, target_word_count=60000)
         validator = SpecValidator()
@@ -215,7 +253,10 @@ class TestSpecValidation:
         assert is_valid, f"Spec validation failed: {issues}"
 
     def test_spec_passes_validation_many_chapters(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, chapter_count=48)
         validator = SpecValidator()
@@ -252,7 +293,9 @@ class TestAIIntegration:
     """Tests with a mocked AI executor to verify AI output mapping."""
 
     def test_ai_output_maps_to_spec(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         ai_data = {
             "title": "Signal in the Snow",
@@ -265,14 +308,20 @@ class TestAIIntegration:
             "twist_budget": 3,
             "characters": [
                 {
-                    "name": "Dr. Lane", "role": "protagonist",
-                    "wants": "Escape", "needs": "Trust",
-                    "wound": "Betrayal", "arc": "Isolation to collaboration",
+                    "name": "Dr. Lane",
+                    "role": "protagonist",
+                    "wants": "Escape",
+                    "needs": "Trust",
+                    "wound": "Betrayal",
+                    "arc": "Isolation to collaboration",
                 },
                 {
-                    "name": "Kai", "role": "ally",
-                    "wants": "Answers", "needs": "Purpose",
-                    "wound": "Guilt", "arc": "Follower to leader",
+                    "name": "Kai",
+                    "role": "ally",
+                    "wants": "Answers",
+                    "needs": "Purpose",
+                    "wound": "Guilt",
+                    "arc": "Follower to leader",
                 },
             ],
             "setting_overview": "Arctic research station cut off by blizzard",
@@ -300,7 +349,9 @@ class TestAIIntegration:
         assert result.spec.commercial_positioning.subgenre == "Survival Thriller"
 
     def test_ai_failure_falls_back(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         mock_executor = Mock(spec=AIExecutor)
         mock_executor.run_stage.return_value = _make_inference_record(
@@ -315,7 +366,9 @@ class TestAIIntegration:
         assert len(result.issues) > 0
 
     def test_unparseable_output_falls_back(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         mock_executor = Mock(spec=AIExecutor)
         mock_executor.run_stage.return_value = _make_inference_record(
@@ -330,7 +383,9 @@ class TestAIIntegration:
         assert isinstance(result.spec, NovelSpec)
 
     def test_partial_ai_output_fills_gaps(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         """AI returns minimal data; builder fills in the rest."""
         ai_data = {
@@ -353,7 +408,9 @@ class TestAIIntegration:
         assert len(result.spec.chapter_plan.chapter_targets) == 12
 
     def test_inference_record_captured(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         mock_executor = Mock(spec=AIExecutor)
         record = _make_inference_record(parsed={"title": "Test"})
@@ -410,8 +467,12 @@ class TestCharacterExtraction:
         data = {
             "characters": [
                 {
-                    "name": "Alpha", "role": "protagonist",
-                    "wants": "W", "needs": "N", "wound": "X", "arc": "A",
+                    "name": "Alpha",
+                    "role": "protagonist",
+                    "wants": "W",
+                    "needs": "N",
+                    "wound": "X",
+                    "arc": "A",
                 },
                 {"name": "Beta", "role": "antagonist"},
             ],
@@ -488,26 +549,37 @@ class TestEdgeCases:
     """Edge-case and boundary testing."""
 
     def test_minimum_chapters(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, chapter_count=3)
         assert result.spec.chapter_plan.chapter_count == 3
         assert len(result.spec.chapter_plan.chapter_targets) == 3
 
     def test_large_chapter_count(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, chapter_count=50)
         assert len(result.spec.chapter_plan.chapter_targets) == 50
 
     def test_custom_palette_id(
-        self, builder: SpecBuilder, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        builder: SpecBuilder,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         result = builder.build(concept, seed, style_palette_id="CUSTOM-001")
         assert result.spec.style_controls.palette_id == "CUSTOM-001"
 
     def test_run_id_passed_through(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         mock_executor = Mock(spec=AIExecutor)
         mock_executor.run_stage.return_value = _make_inference_record(
@@ -521,7 +593,9 @@ class TestEdgeCases:
         assert call_kwargs.kwargs["run_id"] == "RUN-TEST-001"
 
     def test_ai_chapter_target_mismatch_corrected(
-        self, concept: ConceptPacket, seed: SeedPacket,
+        self,
+        concept: ConceptPacket,
+        seed: SeedPacket,
     ) -> None:
         """If AI returns wrong number of chapter_targets, builder fixes it."""
         ai_data = {

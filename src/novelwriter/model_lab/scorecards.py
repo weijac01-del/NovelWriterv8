@@ -3,6 +3,7 @@
 Produces per-stage scorecards that answer: quality, pass/fail, cost,
 latency, confidence, and best prompt/model pair.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -12,6 +13,7 @@ from novelwriter.scoring.metrics import Stage
 
 class StageRecommendation(BaseModel):
     """Best-known prompt/model pair for a stage."""
+
     stage: Stage
     best_model: str | None = None
     best_prompt: str | None = None
@@ -23,6 +25,7 @@ class StageRecommendation(BaseModel):
 
 class StageScorecard(BaseModel):
     """Comprehensive scorecard for a single stage."""
+
     stage: Stage
     quality_score: float
     passed: bool

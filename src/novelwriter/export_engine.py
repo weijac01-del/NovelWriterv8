@@ -164,8 +164,14 @@ def _render_novel_spec_md(data: dict[str, Any]) -> str:
         parts.append("## Characters")
         headers = ["Name", "Role", "Wants", "Needs", "Wound", "Arc"]
         rows = [
-            [c.get("name", ""), c.get("role", ""), c.get("wants", ""),
-             c.get("needs", ""), c.get("wound", ""), c.get("arc", "")]
+            [
+                c.get("name", ""),
+                c.get("role", ""),
+                c.get("wants", ""),
+                c.get("needs", ""),
+                c.get("wound", ""),
+                c.get("arc", ""),
+            ]
             for c in chars
         ]
         parts.append(_md_table(headers, rows))
@@ -242,15 +248,21 @@ def _render_eval_report_md(data: dict[str, Any]) -> str:
     for er in data.get("evaluator_results", []):
         er_meta = er.get("metadata", {})
         parts.append(f"### {er.get('family', '')} — {er_meta.get('id', '')}")
-        parts.append(f"Score: **{er.get('score', '')}** | Threshold: {er.get('pass_threshold', '')} | {'✅ Pass' if er.get('passed') else '❌ Fail'}")
+        parts.append(
+            f"Score: **{er.get('score', '')}** | Threshold: {er.get('pass_threshold', '')} | {'✅ Pass' if er.get('passed') else '❌ Fail'}"
+        )
         parts.append("")
         issues = er.get("issues", [])
         if issues:
             headers = ["Severity", "Description", "Evidence", "Location", "Repair Hint"]
             rows = [
-                [f"{_SEVERITY_EMOJI.get(i.get('severity', ''), '')} {i.get('severity', '')}",
-                 i.get("description", ""), i.get("evidence", ""),
-                 i.get("location_ref", ""), i.get("repair_hint", "")]
+                [
+                    f"{_SEVERITY_EMOJI.get(i.get('severity', ''), '')} {i.get('severity', '')}",
+                    i.get("description", ""),
+                    i.get("evidence", ""),
+                    i.get("location_ref", ""),
+                    i.get("repair_hint", ""),
+                ]
                 for i in issues
             ]
             parts.append(_md_table(headers, rows))
@@ -285,8 +297,11 @@ def _render_repair_plan_md(data: dict[str, Any]) -> str:
         if issues:
             headers = ["Severity", "Description", "Evidence"]
             rows = [
-                [f"{_SEVERITY_EMOJI.get(i.get('severity', ''), '')} {i.get('severity', '')}",
-                 i.get("description", ""), i.get("evidence", "")]
+                [
+                    f"{_SEVERITY_EMOJI.get(i.get('severity', ''), '')} {i.get('severity', '')}",
+                    i.get("description", ""),
+                    i.get("evidence", ""),
+                ]
                 for i in issues
             ]
             parts.append(_md_table(headers, rows))
@@ -316,7 +331,9 @@ def _render_scene_packet_md(data: dict[str, Any]) -> str:
     parts: list[str] = []
     meta = data.get("metadata", {})
     parts.append(f"# Scene Packet — {meta.get('id', 'unknown')}")
-    parts.append(f"**Arc**: {data.get('arc_id', '')} | **Chapter**: {data.get('chapter_id', '')} | **Scene #**: {data.get('scene_number', '')}")
+    parts.append(
+        f"**Arc**: {data.get('arc_id', '')} | **Chapter**: {data.get('chapter_id', '')} | **Scene #**: {data.get('scene_number', '')}"
+    )
     parts.append(f"**POV**: {data.get('pov_character', '')}  ")
     parts.append(f"**Setting**: {data.get('setting_snapshot', '')}  ")
     parts.append(f"**Conflict**: {data.get('conflict_type', '')}  ")
@@ -333,8 +350,7 @@ def _render_scene_packet_md(data: dict[str, Any]) -> str:
         parts.append("## Objectives")
         headers = ["Type", "Description", "Achieved"]
         rows = [
-            [o.get("type", ""), o.get("description", ""),
-             "✅" if o.get("achieved") else "❌"]
+            [o.get("type", ""), o.get("description", ""), "✅" if o.get("achieved") else "❌"]
             for o in objs
         ]
         parts.append(_md_table(headers, rows))
@@ -372,9 +388,14 @@ def _render_provider_scorecard_md(data: dict[str, Any]) -> str:
         parts.append("## Results")
         headers = ["Scenario", "Provider", "Score", "Latency (ms)", "Tokens", "Cost"]
         rows = [
-            [r.get("scenario_id", ""), r.get("provider_id", ""),
-             str(r.get("score", "")), str(r.get("latency_ms", "")),
-             str(r.get("tokens_used", "")), f"${r.get('cost', '')}"]
+            [
+                r.get("scenario_id", ""),
+                r.get("provider_id", ""),
+                str(r.get("score", "")),
+                str(r.get("latency_ms", "")),
+                str(r.get("tokens_used", "")),
+                f"${r.get('cost', '')}",
+            ]
             for r in results
         ]
         parts.append(_md_table(headers, rows))
@@ -486,8 +507,7 @@ def _html_kv(data: dict[str, Any]) -> str:
             items.append(f"<li><strong>{_h(key)}:</strong>{inner}</li>")
         elif isinstance(value, list):
             sub = "".join(
-                f"<li>{_html_kv(v) if isinstance(v, dict) else _h(str(v))}</li>"
-                for v in value
+                f"<li>{_html_kv(v) if isinstance(v, dict) else _h(str(v))}</li>" for v in value
             )
             items.append(f"<li><strong>{_h(key)}:</strong><ul>{sub}</ul></li>")
         else:
@@ -529,8 +549,10 @@ def _html_novel_spec(data: dict[str, Any]) -> str:
     parts: list[str] = []
     meta = data.get("metadata", {})
     parts.append(f"<p><em>{_h(meta.get('summary', ''))}</em></p>")
-    parts.append(f"<p><strong>Lock status:</strong> {_h(data.get('lock_status', ''))}"
-                 f" | <strong>Version:</strong> {_h(meta.get('version', ''))}</p>")
+    parts.append(
+        f"<p><strong>Lock status:</strong> {_h(data.get('lock_status', ''))}"
+        f" | <strong>Version:</strong> {_h(meta.get('version', ''))}</p>"
+    )
 
     cp = data.get("commercial_positioning", {})
     parts.append("<h3>Commercial Positioning</h3>")
@@ -545,8 +567,14 @@ def _html_novel_spec(data: dict[str, Any]) -> str:
         parts.append("<h3>Characters</h3>")
         headers = ["Name", "Role", "Wants", "Needs", "Wound", "Arc"]
         rows = [
-            [_h(c.get("name", "")), _h(c.get("role", "")), _h(c.get("wants", "")),
-             _h(c.get("needs", "")), _h(c.get("wound", "")), _h(c.get("arc", ""))]
+            [
+                _h(c.get("name", "")),
+                _h(c.get("role", "")),
+                _h(c.get("wants", "")),
+                _h(c.get("needs", "")),
+                _h(c.get("wound", "")),
+                _h(c.get("arc", "")),
+            ]
             for c in chars
         ]
         parts.append(_html_table(headers, rows))
@@ -581,10 +609,12 @@ def _html_eval_report(data: dict[str, Any]) -> str:
     parts: list[str] = []
     passed = data.get("overall_passed", False)
     status = '<span class="pass">PASS</span>' if passed else '<span class="fail">FAIL</span>'
-    parts.append(f"<p><strong>Target:</strong> {_h(data.get('target_id', ''))}"
-                 f" | <strong>Run:</strong> {_h(data.get('run_id', ''))}"
-                 f" | <strong>Score:</strong> {data.get('overall_score', '')}"
-                 f" | {status}</p>")
+    parts.append(
+        f"<p><strong>Target:</strong> {_h(data.get('target_id', ''))}"
+        f" | <strong>Run:</strong> {_h(data.get('run_id', ''))}"
+        f" | <strong>Score:</strong> {data.get('overall_score', '')}"
+        f" | {status}</p>"
+    )
 
     sev = data.get("issue_count_by_severity", {})
     if sev:
@@ -598,15 +628,21 @@ def _html_eval_report(data: dict[str, Any]) -> str:
         p = er.get("passed", False)
         label = '<span class="pass">Pass</span>' if p else '<span class="fail">Fail</span>'
         parts.append(f"<h3>{_h(er.get('family', ''))} — {_h(er_meta.get('id', ''))}</h3>")
-        parts.append(f"<p>Score: <strong>{er.get('score', '')}</strong>"
-                     f" | Threshold: {er.get('pass_threshold', '')} | {label}</p>")
+        parts.append(
+            f"<p>Score: <strong>{er.get('score', '')}</strong>"
+            f" | Threshold: {er.get('pass_threshold', '')} | {label}</p>"
+        )
         issues = er.get("issues", [])
         if issues:
             headers = ["Severity", "Description", "Evidence", "Location", "Repair Hint"]
             rows = [
-                [_html_badge(i.get("severity", "")),
-                 _h(i.get("description", "")), _h(i.get("evidence", "")),
-                 _h(i.get("location_ref", "")), _h(i.get("repair_hint", ""))]
+                [
+                    _html_badge(i.get("severity", "")),
+                    _h(i.get("description", "")),
+                    _h(i.get("evidence", "")),
+                    _h(i.get("location_ref", "")),
+                    _h(i.get("repair_hint", "")),
+                ]
                 for i in issues
             ]
             parts.append(_html_table(headers, rows))
@@ -624,31 +660,43 @@ def _html_eval_report(data: dict[str, Any]) -> str:
 def _html_repair_plan(data: dict[str, Any]) -> str:
     parts: list[str] = []
     approved = data.get("approved", False)
-    label = '<span class="pass">Approved</span>' if approved else '<span class="fail">Pending</span>'
-    parts.append(f"<p><strong>Eval report:</strong> {_h(data.get('eval_report_id', ''))}"
-                 f" | {label}</p>")
+    label = (
+        '<span class="pass">Approved</span>' if approved else '<span class="fail">Pending</span>'
+    )
+    parts.append(
+        f"<p><strong>Eval report:</strong> {_h(data.get('eval_report_id', ''))}" f" | {label}</p>"
+    )
 
     for cluster in data.get("issue_clusters", []):
         parts.append(f"<h3>Cluster: {_h(cluster.get('cluster_id', ''))}</h3>")
         parts.append(f"<p><strong>Root cause:</strong> {_h(cluster.get('root_cause', ''))}</p>")
-        parts.append(f"<p><strong>Affected:</strong> {_h(', '.join(cluster.get('affected_artifacts', [])))}</p>")
+        parts.append(
+            f"<p><strong>Affected:</strong> {_h(', '.join(cluster.get('affected_artifacts', [])))}</p>"
+        )
         issues = cluster.get("issues", [])
         if issues:
             headers = ["Severity", "Description", "Evidence"]
             rows = [
-                [_html_badge(i.get("severity", "")),
-                 _h(i.get("description", "")), _h(i.get("evidence", ""))]
+                [
+                    _html_badge(i.get("severity", "")),
+                    _h(i.get("description", "")),
+                    _h(i.get("evidence", "")),
+                ]
                 for i in issues
             ]
             parts.append(_html_table(headers, rows))
 
     for fix in data.get("candidate_fixes", []):
         parts.append(f"<h3>Fix: {_h(fix.get('cluster_id', ''))}</h3>")
-        parts.append(f"<p><strong>Recommended:</strong> {_h(fix.get('recommended_strategy', ''))}</p>")
+        parts.append(
+            f"<p><strong>Recommended:</strong> {_h(fix.get('recommended_strategy', ''))}</p>"
+        )
         parts.append(f"<p><strong>Rationale:</strong> {_h(fix.get('rationale', ''))}</p>")
         strats = fix.get("strategies", [])
         if strats:
-            parts.append("<p><strong>Strategies:</strong> " + ", ".join(_h(s) for s in strats) + "</p>")
+            parts.append(
+                "<p><strong>Strategies:</strong> " + ", ".join(_h(s) for s in strats) + "</p>"
+            )
 
     br = data.get("blast_radius", {})
     if br:
@@ -660,24 +708,37 @@ def _html_repair_plan(data: dict[str, Any]) -> str:
 
 def _html_scene_packet(data: dict[str, Any]) -> str:
     parts: list[str] = []
-    parts.append(f"<p><strong>Arc:</strong> {_h(data.get('arc_id', ''))}"
-                 f" | <strong>Chapter:</strong> {_h(data.get('chapter_id', ''))}"
-                 f" | <strong>Scene #:</strong> {data.get('scene_number', '')}</p>")
-    parts.append(f"<p><strong>POV:</strong> {_h(data.get('pov_character', ''))}"
-                 f" | <strong>Conflict:</strong> {_h(data.get('conflict_type', ''))}"
-                 f" | <strong>Word target:</strong> {data.get('word_count_target', '')}</p>")
+    parts.append(
+        f"<p><strong>Arc:</strong> {_h(data.get('arc_id', ''))}"
+        f" | <strong>Chapter:</strong> {_h(data.get('chapter_id', ''))}"
+        f" | <strong>Scene #:</strong> {data.get('scene_number', '')}</p>"
+    )
+    parts.append(
+        f"<p><strong>POV:</strong> {_h(data.get('pov_character', ''))}"
+        f" | <strong>Conflict:</strong> {_h(data.get('conflict_type', ''))}"
+        f" | <strong>Word target:</strong> {data.get('word_count_target', '')}</p>"
+    )
     parts.append(f"<p><strong>Setting:</strong> {_h(data.get('setting_snapshot', ''))}</p>")
 
     parts.append("<h3>Emotional Arc</h3>")
-    parts.append(f"<p>{_h(data.get('emotional_state_in', ''))} → {_h(data.get('emotional_state_out', ''))}</p>")
+    parts.append(
+        f"<p>{_h(data.get('emotional_state_in', ''))} → {_h(data.get('emotional_state_out', ''))}</p>"
+    )
 
     objs = data.get("scene_objectives", [])
     if objs:
         parts.append("<h3>Objectives</h3>")
         headers = ["Type", "Description", "Achieved"]
         rows = [
-            [_h(o.get("type", "")), _h(o.get("description", "")),
-             '<span class="pass">✅</span>' if o.get("achieved") else '<span class="fail">❌</span>']
+            [
+                _h(o.get("type", "")),
+                _h(o.get("description", "")),
+                (
+                    '<span class="pass">✅</span>'
+                    if o.get("achieved")
+                    else '<span class="fail">❌</span>'
+                ),
+            ]
             for o in objs
         ]
         parts.append(_html_table(headers, rows))
@@ -698,10 +759,12 @@ def _html_scene_packet(data: dict[str, Any]) -> str:
 
 def _html_provider_scorecard(data: dict[str, Any]) -> str:
     parts: list[str] = []
-    parts.append(f"<p><strong>Provider:</strong> {_h(data.get('provider_id', ''))}"
-                 f" | <strong>Score:</strong> {data.get('aggregate_score', '')}"
-                 f" | <strong>Avg latency:</strong> {data.get('avg_latency_ms', '')} ms"
-                 f" | <strong>Cost:</strong> ${data.get('total_cost', '')}</p>")
+    parts.append(
+        f"<p><strong>Provider:</strong> {_h(data.get('provider_id', ''))}"
+        f" | <strong>Score:</strong> {data.get('aggregate_score', '')}"
+        f" | <strong>Avg latency:</strong> {data.get('avg_latency_ms', '')} ms"
+        f" | <strong>Cost:</strong> ${data.get('total_cost', '')}</p>"
+    )
     parts.append(f"<p><strong>Recommendation:</strong> {_h(data.get('recommendation', ''))}</p>")
 
     results = data.get("task_results", [])
@@ -709,9 +772,14 @@ def _html_provider_scorecard(data: dict[str, Any]) -> str:
         parts.append("<h3>Results</h3>")
         headers = ["Scenario", "Provider", "Score", "Latency (ms)", "Tokens", "Cost"]
         rows = [
-            [_h(r.get("scenario_id", "")), _h(r.get("provider_id", "")),
-             str(r.get("score", "")), str(r.get("latency_ms", "")),
-             str(r.get("tokens_used", "")), f"${r.get('cost', '')}"]
+            [
+                _h(r.get("scenario_id", "")),
+                _h(r.get("provider_id", "")),
+                str(r.get("score", "")),
+                str(r.get("latency_ms", "")),
+                str(r.get("tokens_used", "")),
+                f"${r.get('cost', '')}",
+            ]
             for r in results
         ]
         parts.append(_html_table(headers, rows))
@@ -790,18 +858,16 @@ class HtmlReportExporter:
         timestamp = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
         html = (
-            "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
-            "<meta charset=\"UTF-8\">\n"
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+            '<meta charset="UTF-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
             f"<title>{_h(title)}</title>\n"
             f"<style>\n{_CSS}</style>\n"
             "</head>\n<body>\n"
             f"<h1>{_h(title)}</h1>\n"
             f"<p><em>Generated {timestamp}</em></p>\n"
             f"<p><strong>Artifacts:</strong> {len(artifacts)}</p>\n"
-            "<hr>\n"
-            + "\n".join(sections)
-            + "\n<hr>\n<p><em>End of report</em></p>\n"
+            "<hr>\n" + "\n".join(sections) + "\n<hr>\n<p><em>End of report</em></p>\n"
             "</body>\n</html>"
         )
 
@@ -827,10 +893,10 @@ class EpubExporter:
     CONTAINER_XML = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
-        '  <rootfiles>\n'
+        "  <rootfiles>\n"
         '    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>\n'
-        '  </rootfiles>\n'
-        '</container>'
+        "  </rootfiles>\n"
+        "</container>"
     )
     _CSS = (
         "body { font-family: Georgia, serif; margin: 1em; line-height: 1.6; }\n"
@@ -907,7 +973,9 @@ class EpubExporter:
                 meta = getattr(art, "metadata", None)
                 summary = getattr(meta, "summary", "") if meta else ""
                 arch = art.story_architecture
-                text = f"{summary}\n\nTheme: {arch.theme_statement}\n\nMidpoint: {arch.midpoint_turn}"
+                text = (
+                    f"{summary}\n\nTheme: {arch.theme_statement}\n\nMidpoint: {arch.midpoint_turn}"
+                )
                 chapters.append(("Novel Specification", text))
             # Handle plain text content
             elif hasattr(art, "content") and isinstance(art.content, str):
@@ -952,7 +1020,7 @@ class EpubExporter:
     def _make_title_page(self, title: str, author: str) -> str:
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<!DOCTYPE html>\n'
+            "<!DOCTYPE html>\n"
             '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n'
             "<head>\n"
             f"  <title>{self._escape_xml(title)}</title>\n"
@@ -971,7 +1039,7 @@ class EpubExporter:
         body = self._text_to_xhtml_body(text)
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<!DOCTYPE html>\n'
+            "<!DOCTYPE html>\n"
             '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n'
             "<head>\n"
             f"  <title>{self._escape_xml(title)}</title>\n"
@@ -1015,12 +1083,8 @@ class EpubExporter:
             f'    <meta property="dcterms:modified">'
             f"{datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}</meta>\n"
             "  </metadata>\n"
-            "  <manifest>\n"
-            + "\n".join(items)
-            + "\n  </manifest>\n"
-            "  <spine>\n"
-            + "\n".join(spine_refs)
-            + "\n  </spine>\n"
+            "  <manifest>\n" + "\n".join(items) + "\n  </manifest>\n"
+            "  <spine>\n" + "\n".join(spine_refs) + "\n  </spine>\n"
             "</package>"
         )
 
@@ -1031,12 +1095,10 @@ class EpubExporter:
     ) -> str:
         nav_items: list[str] = []
         for ch_file, _, ch_title in chapter_ids:
-            nav_items.append(
-                f'      <li><a href="{ch_file}">{self._escape_xml(ch_title)}</a></li>'
-            )
+            nav_items.append(f'      <li><a href="{ch_file}">{self._escape_xml(ch_title)}</a></li>')
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<!DOCTYPE html>\n'
+            "<!DOCTYPE html>\n"
             '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"'
             ' xml:lang="en" lang="en">\n'
             "<head>\n"
@@ -1045,9 +1107,7 @@ class EpubExporter:
             "<body>\n"
             '  <nav epub:type="toc" id="toc">\n'
             "    <h1>Table of Contents</h1>\n"
-            "    <ol>\n"
-            + "\n".join(nav_items)
-            + "\n    </ol>\n"
+            "    <ol>\n" + "\n".join(nav_items) + "\n    </ol>\n"
             "  </nav>\n"
             "</body>\n"
             "</html>"

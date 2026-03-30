@@ -51,38 +51,46 @@ _ALLOWED_TIER_TRANSITIONS: set[tuple[str, str]] = {
 MIN_CONFIDENCE_FOR_PROMOTION = 0.6
 
 # Downstream-use classes that BLOCK promotion (records stay candidate)
-BLOCKED_USE_CLASSES = frozenset({
-    "quarantined",
-    "do_not_use_for_generation",
-})
+BLOCKED_USE_CLASSES = frozenset(
+    {
+        "quarantined",
+        "do_not_use_for_generation",
+    }
+)
 
 # Downstream-use classes that require human review before promotion
-REVIEW_REQUIRED_USE_CLASSES = frozenset({
-    "abstraction_only",
-    "qa_only",
-})
+REVIEW_REQUIRED_USE_CLASSES = frozenset(
+    {
+        "abstraction_only",
+        "qa_only",
+    }
+)
 
 # Extraction-safe transformation types (from gating rules)
-SAFE_TRANSFORMATIONS = frozenset({
-    "clustering",
-    "tagging",
-    "summarizing",
-    "role_labeling",
-    "edge_extraction",
-    "register_labeling",
-    "cadence_labeling",
-    "abstract_pattern_extraction",
-    "forbidden_form_extraction",
-})
+SAFE_TRANSFORMATIONS = frozenset(
+    {
+        "clustering",
+        "tagging",
+        "summarizing",
+        "role_labeling",
+        "edge_extraction",
+        "register_labeling",
+        "cadence_labeling",
+        "abstract_pattern_extraction",
+        "forbidden_form_extraction",
+    }
+)
 
 # Forbidden transformations (DO NOT ALLOW)
-FORBIDDEN_TRANSFORMATIONS = frozenset({
-    "quote_bank_generation",
-    "memorized_line_harvesting",
-    "signature_phrase_preservation",
-    "author_like_templates",
-    "direct_passage_retrieval_for_generation",
-})
+FORBIDDEN_TRANSFORMATIONS = frozenset(
+    {
+        "quote_bank_generation",
+        "memorized_line_harvesting",
+        "signature_phrase_preservation",
+        "author_like_templates",
+        "direct_passage_retrieval_for_generation",
+    }
+)
 
 # ---------------------------------------------------------------------------
 # Promotion record
@@ -235,19 +243,19 @@ class PromotionPipeline:
             if rec.allowed_downstream_use in BLOCKED_USE_CLASSES:
                 promo.tier = "candidate"
                 promo.review_status = "blocked"
-                promo.review_notes = (
-                    f"Blocked: downstream_use={rec.allowed_downstream_use}"
-                )
+                promo.review_notes = f"Blocked: downstream_use={rec.allowed_downstream_use}"
             elif rec.requires_human_review:
                 promo.review_status = "review_required"
 
             self._records[rec.record_id] = promo
             count += 1
-        self._audit_log.append({
-            "action": "intake",
-            "count": count,
-            "timestamp": _now_iso(),
-        })
+        self._audit_log.append(
+            {
+                "action": "intake",
+                "count": count,
+                "timestamp": _now_iso(),
+            }
+        )
         return count
 
     # --- review ---
@@ -255,9 +263,9 @@ class PromotionPipeline:
     def pending_review(self) -> list[PromotionRecord]:
         """Return all records pending human review."""
         return [
-            r for r in self._records.values()
-            if r.review_status in ("pending", "review_required")
-            and r.tier == "candidate"
+            r
+            for r in self._records.values()
+            if r.review_status in ("pending", "review_required") and r.tier == "candidate"
         ]
 
     def approve(
@@ -277,9 +285,7 @@ class PromotionPipeline:
             raise KeyError(f"Record {record_id!r} not found in pipeline")
 
         if transformation and transformation in FORBIDDEN_TRANSFORMATIONS:
-            raise ValueError(
-                f"Transformation {transformation!r} is forbidden by gating rules."
-            )
+            raise ValueError(f"Transformation {transformation!r} is forbidden by gating rules.")
 
         rec.review_status = "approved"
         rec.reviewed_at = _now_iso()
@@ -288,18 +294,22 @@ class PromotionPipeline:
         if transformation:
             rec.transformation_applied = transformation
         rec.tier = "reviewed"
-        rec.history.append({
-            "action": "approved",
-            "tier": "reviewed",
-            "reviewer": reviewer,
-            "timestamp": _now_iso(),
-        })
-        self._audit_log.append({
-            "action": "approve",
-            "record_id": record_id,
-            "reviewer": reviewer,
-            "timestamp": _now_iso(),
-        })
+        rec.history.append(
+            {
+                "action": "approved",
+                "tier": "reviewed",
+                "reviewer": reviewer,
+                "timestamp": _now_iso(),
+            }
+        )
+        self._audit_log.append(
+            {
+                "action": "approve",
+                "record_id": record_id,
+                "reviewer": reviewer,
+                "timestamp": _now_iso(),
+            }
+        )
         return rec
 
     def reject(
@@ -318,26 +328,28 @@ class PromotionPipeline:
         rec.reviewed_at = _now_iso()
         rec.reviewer = reviewer
         rec.review_notes = reason
-        rec.history.append({
-            "action": "rejected",
-            "tier": "candidate",
-            "reviewer": reviewer,
-            "reason": reason,
-            "timestamp": _now_iso(),
-        })
-        self._audit_log.append({
-            "action": "reject",
-            "record_id": record_id,
-            "reviewer": reviewer,
-            "timestamp": _now_iso(),
-        })
+        rec.history.append(
+            {
+                "action": "rejected",
+                "tier": "candidate",
+                "reviewer": reviewer,
+                "reason": reason,
+                "timestamp": _now_iso(),
+            }
+        )
+        self._audit_log.append(
+            {
+                "action": "reject",
+                "record_id": record_id,
+                "reviewer": reviewer,
+                "timestamp": _now_iso(),
+            }
+        )
         return rec
 
     # --- promotion ---
 
-    def check_promotion_eligibility(
-        self, record_id: str
-    ) -> PromotionDecision:
+    def check_promotion_eligibility(self, record_id: str) -> PromotionDecision:
         """Check if a reviewed record is eligible for promotion."""
         rec = self._records.get(record_id)
         if rec is None:
@@ -359,18 +371,19 @@ class PromotionPipeline:
             return PromotionDecision(
                 False,
                 f"Downstream use '{rec.downstream_use}' blocks promotion",
-                violations=[GatingViolation(
-                    rec.record_id,
-                    "blocked_downstream_use",
-                    f"Cannot promote with downstream_use={rec.downstream_use!r}",
-                )],
+                violations=[
+                    GatingViolation(
+                        rec.record_id,
+                        "blocked_downstream_use",
+                        f"Cannot promote with downstream_use={rec.downstream_use!r}",
+                    )
+                ],
             )
 
         if rec.confidence < MIN_CONFIDENCE_FOR_PROMOTION:
             return PromotionDecision(
                 False,
-                f"Confidence {rec.confidence:.2f} below minimum "
-                f"{MIN_CONFIDENCE_FOR_PROMOTION}",
+                f"Confidence {rec.confidence:.2f} below minimum " f"{MIN_CONFIDENCE_FOR_PROMOTION}",
                 required_actions=["Increase confidence or obtain manual override"],
             )
 
@@ -380,23 +393,25 @@ class PromotionPipeline:
         """Promote a reviewed record to 'promoted' tier."""
         decision = self.check_promotion_eligibility(record_id)
         if not decision.eligible:
-            raise ValueError(
-                f"Cannot promote {record_id!r}: {decision.reason}"
-            )
+            raise ValueError(f"Cannot promote {record_id!r}: {decision.reason}")
 
         rec = self._records[record_id]
         rec.tier = "promoted"
         rec.promoted_at = _now_iso()
-        rec.history.append({
-            "action": "promoted",
-            "tier": "promoted",
-            "timestamp": _now_iso(),
-        })
-        self._audit_log.append({
-            "action": "promote",
-            "record_id": record_id,
-            "timestamp": _now_iso(),
-        })
+        rec.history.append(
+            {
+                "action": "promoted",
+                "tier": "promoted",
+                "timestamp": _now_iso(),
+            }
+        )
+        self._audit_log.append(
+            {
+                "action": "promote",
+                "record_id": record_id,
+                "timestamp": _now_iso(),
+            }
+        )
         return rec
 
     def promote_eligible(self) -> list[PromotionRecord]:
@@ -416,20 +431,22 @@ class PromotionPipeline:
         if rec is None:
             raise KeyError(f"Record {record_id!r} not found")
         if rec.tier != "promoted":
-            raise ValueError(
-                f"Record must be at 'promoted' tier, currently at '{rec.tier}'"
-            )
+            raise ValueError(f"Record must be at 'promoted' tier, currently at '{rec.tier}'")
         rec.tier = "canonical"
-        rec.history.append({
-            "action": "canonicalized",
-            "tier": "canonical",
-            "timestamp": _now_iso(),
-        })
-        self._audit_log.append({
-            "action": "canonicalize",
-            "record_id": record_id,
-            "timestamp": _now_iso(),
-        })
+        rec.history.append(
+            {
+                "action": "canonicalized",
+                "tier": "canonical",
+                "timestamp": _now_iso(),
+            }
+        )
+        self._audit_log.append(
+            {
+                "action": "canonicalize",
+                "record_id": record_id,
+                "timestamp": _now_iso(),
+            }
+        )
         return rec
 
     # --- query ---
@@ -447,9 +464,7 @@ class PromotionPipeline:
         review_counts: dict[str, int] = {}
         for rec in self._records.values():
             tier_counts[rec.tier] = tier_counts.get(rec.tier, 0) + 1
-            review_counts[rec.review_status] = (
-                review_counts.get(rec.review_status, 0) + 1
-            )
+            review_counts[rec.review_status] = review_counts.get(rec.review_status, 0) + 1
         return {
             "total_records": len(self._records),
             "tier_counts": tier_counts,
