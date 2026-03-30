@@ -126,7 +126,7 @@ export function DashboardPage() {
           <div
             className="card stat-card"
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/workstation?tab=planning')}
+            onClick={() => navigate('/planning')}
           >
             <div className="stat-card-label">📋 Planning Board</div>
             <div className="stat-card-meta">Chapter outlines and structure — inside Writing Studio</div>
