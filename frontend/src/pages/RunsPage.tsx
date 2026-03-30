@@ -7,6 +7,7 @@ import { FilterBar } from '../components/shared/FilterBar';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { RunSummary } from '../types/api';
+import { useAppStore } from '../store/appStore';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -20,6 +21,7 @@ function statusVariant(status?: string) {
 
 export function RunsPage() {
   const navigate = useNavigate();
+  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
@@ -95,6 +97,7 @@ export function RunsPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
+              if (row.project_id) setLastProjectId(row.project_id);
               navigate(
                 row.project_id
                   ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
@@ -108,6 +111,7 @@ export function RunsPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
+              if (row.project_id) setLastProjectId(row.project_id);
               navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
             }}
           >

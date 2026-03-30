@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
@@ -202,6 +202,7 @@ export function WorkstationPage() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
+  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
   const requestedWorkspaceTab = searchParams.get('tab');
   const initialWorkspaceTab: WorkspaceTab | null = requestedWorkspaceTab
     && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
@@ -221,6 +222,10 @@ export function WorkstationPage() {
   const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
   const projectId = searchParams.get('project_id') ?? 'PROJ-001';
+
+  useEffect(() => {
+    setLastProjectId(projectId);
+  }, [projectId, setLastProjectId]);
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph', projectId],

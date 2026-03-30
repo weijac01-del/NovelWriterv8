@@ -26,7 +26,13 @@ from novelwriter.artifacts import EvalReport
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
-from novelwriter.models import ChapterPacket, ModeMetadata, NovelSpec, SpecChangeRequest
+from novelwriter.models import (
+    ChapterPacket,
+    ModeMetadata,
+    NovelSpec,
+    ProjectRecord,
+    SpecChangeRequest,
+)
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web.workflow_jobs import execute_locked_spec_job, workflow_runtime_metadata
@@ -2287,7 +2293,9 @@ def _sync_packet_governing_evidence(
         or DEFAULT_PROJECT_ID
     )
     spec = spec_payload or (
-        _archive_siege_active_spec() if project_id == DEFAULT_PROJECT_ID else _project_spec_payload(project_id)
+        _archive_siege_active_spec()
+        if project_id == DEFAULT_PROJECT_ID
+        else _project_spec_payload(project_id)
     )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
     matrix = governing_matrix or _archive_siege_governing_matrix(
@@ -2780,9 +2788,7 @@ def _chapter_packet_seed_payload(
         "manuscript_revision_ids": [
             manuscripts_id
             for number, manuscripts_id in (
-                {1: "MANU-000001", 2: "MANU-000002"}
-                if project_id == DEFAULT_PROJECT_ID
-                else {}
+                {1: "MANU-000001", 2: "MANU-000002"} if project_id == DEFAULT_PROJECT_ID else {}
             ).items()
             if number == chapter_number
         ],
@@ -3152,12 +3158,17 @@ def _planning_state_path(run_id: str) -> Path:
     return CHECKPOINT_DIR / f"planning-state-{run_id}.json"
 
 
+def _project_record_path(project_id: str) -> Path:
+    return CHECKPOINT_DIR / f"project-record-{project_id}.json"
+
+
 def _save_golden_path_session(session: GoldenPathSessionState) -> None:
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     _golden_path_session_path(session.run_id).write_text(
         session.model_dump_json(indent=2),
         encoding="utf-8",
     )
+    _save_project_record(_project_record_from_session(session))
 
 
 def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
@@ -3190,6 +3201,95 @@ def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
         except Exception:  # noqa: BLE001 - best-effort runtime discovery
             continue
     return sessions
+
+
+def _project_record_from_session(session: GoldenPathSessionState) -> ProjectRecord:
+    detail = _golden_path_detail_payload(session)
+    spec_summary = detail.get("spec_summary") if isinstance(detail, dict) else None
+    workflow_mode = (
+        spec_summary.get("workflow_mode")
+        if isinstance(spec_summary, dict) and isinstance(spec_summary.get("workflow_mode"), str)
+        else None
+    )
+    spec_id = detail.get("spec_id")
+    return ProjectRecord(
+        project_id=_golden_path_session_project_id(session),
+        title=_golden_path_session_project_title(session),
+        status=str(detail.get("status") or session.status),
+        workflow_mode=workflow_mode,
+        run_id=session.run_id,
+        spec_id=str(spec_id) if isinstance(spec_id, str) and spec_id else None,
+        created_at=session.created_at,
+        updated_at=str(detail.get("updated_at") or session.updated_at),
+    )
+
+
+def _archive_siege_project_record() -> ProjectRecord:
+    return _project_record_from_session(_archive_siege_session_state())
+
+
+def _save_project_record(record: ProjectRecord) -> None:
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    _project_record_path(record.project_id).write_text(
+        record.model_dump_json(indent=2),
+        encoding="utf-8",
+    )
+
+
+def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
+    _ensure_archive_siege_seeded()
+    path = _project_record_path(project_id)
+    if not path.exists():
+        return None
+    try:
+        return ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - best-effort runtime discovery
+        return None
+
+
+def _load_project_record(project_id: str) -> ProjectRecord:
+    _ensure_archive_siege_seeded()
+    existing = _load_project_record_if_present(project_id)
+    if existing is not None:
+        return existing
+    session = _golden_path_session_for_project(project_id)
+    if session is not None:
+        record = _project_record_from_session(session)
+        _save_project_record(record)
+        return record
+    if project_id == DEFAULT_PROJECT_ID:
+        record = _archive_siege_project_record()
+        _save_project_record(record)
+        return record
+    raise HTTPException(status_code=404, detail="Project not found")
+
+
+def _list_project_records() -> list[ProjectRecord]:
+    _ensure_archive_siege_seeded()
+    records: dict[str, ProjectRecord] = {}
+    for path in sorted(CHECKPOINT_DIR.glob("project-record-*.json")):
+        try:
+            record = ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - best-effort runtime discovery
+            continue
+        records[record.project_id] = record
+    for session in _list_golden_path_sessions():
+        record = _project_record_from_session(session)
+        existing = records.get(record.project_id)
+        if existing is None or (existing.updated_at or existing.created_at) < (
+            record.updated_at or record.created_at
+        ):
+            records[record.project_id] = record
+            _save_project_record(record)
+    if DEFAULT_PROJECT_ID not in records:
+        seeded = _archive_siege_project_record()
+        records[seeded.project_id] = seeded
+        _save_project_record(seeded)
+    return sorted(
+        records.values(),
+        key=lambda item: (item.updated_at or item.created_at or ""),
+        reverse=True,
+    )
 
 
 def _golden_path_session_project_title(session: GoldenPathSessionState) -> str:
@@ -4723,7 +4823,9 @@ def _archive_siege_project_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[s
     }
 
 
-def _guided_project_checkpoint_reviews(session: GoldenPathSessionState) -> dict[str, dict[str, str]]:
+def _guided_project_checkpoint_reviews(
+    session: GoldenPathSessionState,
+) -> dict[str, dict[str, str]]:
     detail = _golden_path_detail_payload(session)
     status = str(detail.get("status") or session.status)
     spec_locked = bool(detail.get("spec_locked"))
@@ -4848,13 +4950,20 @@ def _default_workstation_state(project_id: str) -> dict[str, Any]:
 
 
 def _project_title(project_id: str) -> str:
+    record = _load_project_record_if_present(project_id)
+    if record is not None and record.title.strip():
+        return record.title
     state = _default_workstation_state(project_id)
     return str(state.get("project_title") or project_id)
 
 
 def _project_run_id(project_id: str) -> str | None:
     session = _golden_path_session_for_project(project_id)
-    return session.run_id if session is not None else (ARCHIVE_SIEGE_RUN_ID if project_id == DEFAULT_PROJECT_ID else None)
+    return (
+        session.run_id
+        if session is not None
+        else (ARCHIVE_SIEGE_RUN_ID if project_id == DEFAULT_PROJECT_ID else None)
+    )
 
 
 def _project_spec_id(project_id: str) -> str:
@@ -4869,7 +4978,11 @@ def _project_spec_id(project_id: str) -> str:
         detail = _golden_path_detail_payload(session)
         if isinstance(detail.get("spec_id"), str) and detail.get("spec_id"):
             return str(detail["spec_id"])
-        artifact_ids = [artifact_id for artifact_id in detail.get("artifact_ids", []) if isinstance(artifact_id, str)]
+        artifact_ids = [
+            artifact_id
+            for artifact_id in detail.get("artifact_ids", [])
+            if isinstance(artifact_id, str)
+        ]
         if artifact_ids:
             return artifact_ids[0]
     raise HTTPException(status_code=404, detail="Project spec is not available yet.")
@@ -4891,7 +5004,9 @@ def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
         payload["style_preset_id"] = runtime.get("style_preset_id") or payload["style_preset_id"]
         selected = runtime.get("selected_packs", {})
         if isinstance(selected, dict):
-            payload["selected_packs"].update({key: value for key, value in selected.items() if value})
+            payload["selected_packs"].update(
+                {key: value for key, value in selected.items() if value}
+            )
         notes = runtime.get("control_notes")
         if isinstance(notes, list) and notes:
             payload["control_notes"] = notes
@@ -4911,7 +5026,9 @@ def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
     for surface in surfaces:
         default_behavior = str(surface.get("default_behavior") or "")
         if default_behavior.startswith("Archive Siege"):
-            surface["default_behavior"] = default_behavior.replace("Archive Siege", _project_title(project_id), 1)
+            surface["default_behavior"] = default_behavior.replace(
+                "Archive Siege", _project_title(project_id), 1
+            )
     return surfaces
 
 
@@ -4974,7 +5091,8 @@ def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
             continue
         chapters.append(
             {
-                "chapter_id": row.get("chapter_id") or f"CH-{project_id}-{int(row.get('chapter_number') or 0):03d}",
+                "chapter_id": row.get("chapter_id")
+                or f"CH-{project_id}-{int(row.get('chapter_number') or 0):03d}",
                 "chapter_number": int(row.get("chapter_number") or 0),
                 "title": row.get("title") or f"Chapter {int(row.get('chapter_number') or 0)}",
                 "summary": row.get("chapter_summary") or row.get("notes") or "",
@@ -4987,12 +5105,16 @@ def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
     return chapters
 
 
-def _project_compiled_snapshot(project_id: str, spec_payload: dict[str, Any] | None = None) -> dict[str, Any]:
+def _project_compiled_snapshot(
+    project_id: str, spec_payload: dict[str, Any] | None = None
+) -> dict[str, Any]:
     if project_id == DEFAULT_PROJECT_ID:
         return _archive_siege_compiled_snapshot(spec_payload)
     spec = spec_payload or _project_spec_payload(project_id)
     spec_id = _project_spec_id(project_id)
-    governed_revision = str(spec.get("revision_id") or spec.get("metadata", {}).get("id") or spec_id)
+    governed_revision = str(
+        spec.get("revision_id") or spec.get("metadata", {}).get("id") or spec_id
+    )
     planning_artifact_id = _project_planning_artifact_id(project_id)
     return {
         "snapshot_id": f"GSNAP-{spec_id}",
@@ -5024,7 +5146,8 @@ def _project_predraft_reference_payloads(
             "label": "Planning board",
             "artifact_id": planning_artifact_id,
             "revision_id": planning_revision_id,
-            "summary": planning_artifact.get("metadata", {}).get("summary") or "Project planning rows",
+            "summary": planning_artifact.get("metadata", {}).get("summary")
+            or "Project planning rows",
             "governance_mode": "project-backed",
             "rights_posture": "owned",
         },
@@ -5063,7 +5186,9 @@ def _project_governing_context(
         "runtime_controls": runtime,
         "framework_id": framework_id,
         "governed_revision": str(
-            spec.get("revision_id") or spec.get("metadata", {}).get("id") or _project_spec_id(project_id)
+            spec.get("revision_id")
+            or spec.get("metadata", {}).get("id")
+            or _project_spec_id(project_id)
         ),
         "predraft_refs": _project_predraft_reference_payloads(project_id, spec),
         "runtime_control_audit": _project_runtime_control_audit(project_id),
@@ -5095,6 +5220,7 @@ def _project_scene_plan_row_for_packet(
         {},
     )
 
+
 def _project_checkpoint_for_artifact(project_id: str, artifact_id: str | None) -> str | None:
     if project_id == DEFAULT_PROJECT_ID:
         return _archive_siege_checkpoint_for_artifact(artifact_id)
@@ -5110,6 +5236,7 @@ def _project_checkpoint_for_artifact(project_id: str, artifact_id: str | None) -
         if payload.get("metadata", {}).get("type") == "chapter_packet":
             return _packet_state_checkpoint(payload.get("queue_state", "planned"))
     return None
+
 
 def _archive_siege_run_detail_payload() -> dict[str, Any]:
     input_payload = _archive_siege_seed_input()
@@ -5483,6 +5610,9 @@ def _ensure_archive_siege_seeded() -> None:
         session_path = _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID)
         if not session_path.exists():
             _save_golden_path_session(_archive_siege_session_state())
+        project_record_path = _project_record_path(DEFAULT_PROJECT_ID)
+        if not project_record_path.exists():
+            _save_project_record(_archive_siege_project_record())
         workflow_path = _workflow_state_path(ARCHIVE_SIEGE_RUN_ID)
         _write_json(workflow_path, _archive_siege_workflow_payload())
         event_path = _workflow_event_path(ARCHIVE_SIEGE_RUN_ID)
@@ -6360,7 +6490,9 @@ def _predraft_validation_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[str
         artifact_states: dict[str, Any] = {}
         blocking_reasons: list[str] = []
         if spec.get("lock_status") != "locked":
-            blocking_reasons.append("Locked Blueprint is required before pre-draft approval can pass.")
+            blocking_reasons.append(
+                "Locked Blueprint is required before pre-draft approval can pass."
+            )
         planning_artifact_id = str(planning_artifact.get("metadata", {}).get("id") or "")
         if planning_artifact_id:
             validation = _artifact_validation_result(planning_artifact_id, planning_artifact)
@@ -7080,7 +7212,9 @@ def _archive_siege_release_bundle_payload(
                 "runtime_control_audit": release_state.get("runtime_control_audit", []),
                 "export_manifest_revision_id": None,
             },
-            "chapter_release_records": _archive_siege_chapter_release_records(packets, release_state),
+            "chapter_release_records": _archive_siege_chapter_release_records(
+                packets, release_state
+            ),
             "approved_chapters": [
                 {
                     "packet_id": packet.get("packet_id"),
@@ -8371,7 +8505,9 @@ def _workstation_checkpoint_payloads(
                 "default_behavior": "The Blueprint remains the governing baseline for planning and chapter work.",
                 "artifact_ids": [spec_id],
                 "default_artifact_id": spec_id,
-                "lock_status": str(_project_spec_payload(project_id).get("lock_status") or "unlocked"),
+                "lock_status": str(
+                    _project_spec_payload(project_id).get("lock_status") or "unlocked"
+                ),
                 "stage_status": "completed",
             },
             {
@@ -8390,7 +8526,9 @@ def _workstation_checkpoint_payloads(
                 "summary": "Chapter packets inherit the current planning state and remain manually editable.",
                 "default_behavior": "Draft chapters default from planning but remain under governance review.",
                 "artifact_ids": [packet.get("metadata", {}).get("id") for packet in packets],
-                "default_artifact_id": packets[0].get("metadata", {}).get("id") if packets else None,
+                "default_artifact_id": (
+                    packets[0].get("metadata", {}).get("id") if packets else None
+                ),
                 "lock_status": "unlocked",
                 "stage_status": dynamic_stage_status["draft"],
             },
@@ -8886,6 +9024,7 @@ def create_app() -> FastAPI:
     @app.get("/api/dashboard")
     def dashboard() -> dict:
         recent = _list_runtime_runs()[:8]
+        project_records = _list_project_records()
 
         status_counts: dict[str, int] = {"completed": 0, "failed": 0, "running": 0, "other": 0}
         continuity_warnings = sum(item.get("warning_count", 0) for item in recent)
@@ -8921,7 +9060,7 @@ def create_app() -> FastAPI:
                 "Generate QA Report",
                 "Start Benchmark Suite",
             ],
-            "pinned_projects": ["PROJ-001"],
+            "pinned_projects": [record.project_id for record in project_records[:3]],
             "provider_usage": (
                 [
                     {"provider": provider, "runs": count}
@@ -8943,6 +9082,14 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         return {"runs": _list_runtime_runs(status=status, project_id=project_id)}
+
+    @app.get("/api/projects")
+    def projects() -> dict:
+        return {"projects": [record.model_dump(mode="json") for record in _list_project_records()]}
+
+    @app.get("/api/projects/{project_id}")
+    def project_detail(project_id: str) -> dict:
+        return _load_project_record(project_id).model_dump(mode="json")
 
     @app.get("/api/planning-boards")
     def planning_boards() -> dict:
@@ -9464,21 +9611,17 @@ def create_app() -> FastAPI:
             "artifact_id": None,
             "editor_route": None,
             "metadata": {
-                    "checkpoint_id": "planning",
-                    "validation_state": _predraft_validation_state(project_id),
-                },
-            }
+                "checkpoint_id": "planning",
+                "validation_state": _predraft_validation_state(project_id),
+            },
+        }
 
         for artifact_id in order:
             artifact = _seed_artifact_if_missing(artifact_id)
             kind = _artifact_kind(artifact)
             checkpoint_id = _project_checkpoint_for_artifact(project_id, artifact_id)
             node_id = f"artifact::{artifact_id}"
-            parent_id = (
-                predraft_folder_id
-                if checkpoint_id == "planning"
-                else root_id
-            )
+            parent_id = predraft_folder_id if checkpoint_id == "planning" else root_id
             nodes[node_id] = {
                 "id": node_id,
                 "parent_id": parent_id,
@@ -9957,7 +10100,9 @@ def create_app() -> FastAPI:
         _refresh_chapter_factory_derivatives(project_id)
         state = _load_workstation_state(project_id)
         artifact_id = (
-            request.artifact_id or state.get("last_selected_artifact_id") or _project_spec_id(project_id)
+            request.artifact_id
+            or state.get("last_selected_artifact_id")
+            or _project_spec_id(project_id)
         )
         checkpoint_id = (
             request.checkpoint_id
@@ -10081,7 +10226,9 @@ def create_app() -> FastAPI:
                     }
                     if project_id == DEFAULT_PROJECT_ID
                     else {
-                        _project_planning_artifact_id(project_id): _project_planning_artifact(project_id)
+                        _project_planning_artifact_id(project_id): _project_planning_artifact(
+                            project_id
+                        )
                     }
                 ),
                 "chapter_packets": {

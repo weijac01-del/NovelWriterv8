@@ -93,6 +93,13 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     assert "timeline" in detail.json()
     assert "graph" in detail.json()
 
+    projects = client.get("/api/projects")
+    assert projects.status_code == 200
+    assert any(
+        project["project_id"] == web_app_module.DEFAULT_PROJECT_ID
+        for project in projects.json()["projects"]
+    )
+
 
 def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
     client = _build_client(tmp_path)
@@ -195,6 +202,13 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     body = created.json()
     assert body["status"] == "awaiting_concept_greenlight"
     assert len(body["concept_candidates"]) == 3
+    project_id = body["project_id"]
+
+    project = client.get(f"/api/projects/{project_id}")
+    assert project.status_code == 200
+    assert project.json()["project_id"] == project_id
+    assert project.json()["title"] == "Archive Siege"
+    assert project.json()["run_id"] == body["run_id"]
 
     run_id = body["run_id"]
     choice = body["concept_candidates"][1]["concept"]["metadata"]["id"]

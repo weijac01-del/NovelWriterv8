@@ -35,6 +35,10 @@ interface AppState {
   /** Last primary surface the user interacted with. Persisted across sessions. */
   lastSurface: PrimarySurface;
   setLastSurface: (surface: PrimarySurface) => void;
+
+  /** Last project identity used on a primary surface. Persisted for reentry routing. */
+  lastProjectId: string | null;
+  setLastProjectId: (projectId: string | null) => void;
 }
 
 let toastCounter = 0;
@@ -69,6 +73,8 @@ export const useAppStore = create<AppState>()(
 
       lastSurface: 'dashboard',
       setLastSurface: (surface) => set({ lastSurface: surface }),
+      lastProjectId: null,
+      setLastProjectId: (projectId) => set({ lastProjectId: projectId }),
     }),
     {
       name: 'nw-app-ui-state',
@@ -76,6 +82,7 @@ export const useAppStore = create<AppState>()(
         sidebarCollapsed: state.sidebarCollapsed,
         searchQuery: state.searchQuery,
         lastSurface: state.lastSurface,
+        lastProjectId: state.lastProjectId,
       }),
     },
   ),

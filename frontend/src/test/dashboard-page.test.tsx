@@ -21,7 +21,7 @@ function LocationEcho() {
 describe('dashboard planning reentry', () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    useAppStore.setState({ lastSurface: 'dashboard' });
+    useAppStore.setState({ lastSurface: 'planning-board', lastProjectId: 'PROJ-001' });
     vi.mocked(getDashboard).mockResolvedValue({
       repair_queue: 1,
       recent_artifacts: 3,
@@ -47,7 +47,7 @@ describe('dashboard planning reentry', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/planning" element={<LocationEcho />} />
+        <Route path="/workstation" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard'],
     );
@@ -63,6 +63,6 @@ describe('dashboard planning reentry', () => {
 
     await user.click(planningCard!);
 
-    await waitFor(() => expect(screen.getByText('/planning')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('/workstation?project_id=PROJ-001&tab=planning')).toBeInTheDocument());
   });
 });

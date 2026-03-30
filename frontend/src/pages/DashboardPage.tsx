@@ -21,6 +21,8 @@ function statusVariant(status?: string) {
 export function DashboardPage() {
   const navigate = useNavigate();
   const lastSurface = useAppStore((s) => s.lastSurface);
+  const lastProjectId = useAppStore((s) => s.lastProjectId);
+  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
 
   const dashboardQuery = useQuery({
     queryKey: ['dashboard'],
@@ -35,6 +37,23 @@ export function DashboardPage() {
   const data = dashboardQuery.data;
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? data?.recent_runs?.slice(0, 10) ?? [];
   const hasExistingWork = recentRuns.length > 0;
+  const preferredProjectId = lastProjectId ?? recentRuns.find((run) => run.project_id)?.project_id ?? null;
+  const openWritingStudio = () => {
+    if (preferredProjectId) {
+      setLastProjectId(preferredProjectId);
+      navigate(`/workstation?project_id=${encodeURIComponent(preferredProjectId)}`);
+      return;
+    }
+    navigate('/workstation');
+  };
+  const openPlanningBoard = () => {
+    if (preferredProjectId) {
+      setLastProjectId(preferredProjectId);
+      navigate(`/workstation?project_id=${encodeURIComponent(preferredProjectId)}&tab=planning`);
+      return;
+    }
+    navigate('/planning');
+  };
 
   const runsColumns = [
     {
@@ -83,6 +102,7 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
+              if (row.project_id) setLastProjectId(row.project_id);
               navigate(
                 row.project_id
                   ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
@@ -96,6 +116,7 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
+              if (row.project_id) setLastProjectId(row.project_id);
               navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
             }}
           >
@@ -129,7 +150,7 @@ export function DashboardPage() {
           <div
             className={`card stat-card ${lastSurface === 'writing-studio' || lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/workstation')}
+            onClick={openWritingStudio}
           >
             <div className="stat-card-label">🖊️ Writing Studio</div>
             <div className="stat-card-meta">Full-control workspace for document governance, review, versions, and export readiness</div>
@@ -137,7 +158,7 @@ export function DashboardPage() {
           <div
             className={`card stat-card ${lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/planning')}
+            onClick={openPlanningBoard}
           >
             <div className="stat-card-label">📋 Planning Board</div>
             <div className="stat-card-meta">Focused structural planning with direct board access and Writing Studio handoff</div>
@@ -210,10 +231,10 @@ export function DashboardPage() {
       <div className="mt-6">
         <Card title="Quick Actions">
           <div className="flex gap-3">
-            <button className="btn btn-primary" onClick={() => navigate('/workstation')}>
+            <button className="btn btn-primary" onClick={openWritingStudio}>
               🖊️ Open Writing Studio
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/planning')}>
+            <button className="btn btn-secondary" onClick={openPlanningBoard}>
               📋 Planning Board
             </button>
             <button className="btn btn-secondary" onClick={() => navigate('/runs')}>

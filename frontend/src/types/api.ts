@@ -29,6 +29,17 @@ export interface RunSummary {
   cost_total?: number;
 }
 
+export interface ProjectRecord {
+  project_id: string;
+  title: string;
+  status: string;
+  workflow_mode?: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series' | null;
+  run_id?: string | null;
+  spec_id?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface RunDetail {
   checkpoint: Record<string, unknown>;
   timeline: Record<string, unknown>[];

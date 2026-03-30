@@ -65,6 +65,23 @@ class ModeMetadata(BaseModel):
     mode_note: str = ""
 
 
+class ProjectRecord(BaseModel):
+    """Persistent project identity shared across Workflow, Planning Board, and Writing Studio."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: StableId
+    title: str
+    status: str
+    workflow_mode: (
+        Literal["hybrid", "quick_draft", "heavy_outliner", "discovery", "series"] | None
+    ) = None
+    run_id: str | None = None
+    spec_id: StableId | None = None
+    created_at: str
+    updated_at: str
+
+
 class DocumentDependency(BaseModel):
     """Typed dependency edge with freshness and reconcile scaffolding."""
 

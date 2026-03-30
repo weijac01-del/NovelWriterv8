@@ -26,6 +26,7 @@ import type {
   RunDetail,
   GoldenPathRunDetail,
   RunSummary,
+  ProjectRecord,
   ProviderConfig,
   BenchmarkRun,
   ExportFile,
@@ -75,6 +76,12 @@ export const getRuns = (params?: { status?: string; project_id?: string }) => {
   const q = qs.toString();
   return request<{ runs: RunSummary[] }>(`/api/runs${q ? '?' + q : ''}`);
 };
+
+export const getProjects = () =>
+  request<{ projects: ProjectRecord[] }>('/api/projects');
+
+export const getProject = (projectId: string) =>
+  request<ProjectRecord>(`/api/projects/${encodeURIComponent(projectId)}`);
 
 export const createRun = (pipeline: string, projectId: string) =>
   request<{ run_id: string; status: string }>('/api/runs', {
@@ -183,7 +190,7 @@ export const unlockArtifact = (id: string) =>
   });
 
 // Workstation
-export const getWorkstationGraph = (projectId = 'PROJ-001') =>
+export const getWorkstationGraph = (projectId: string) =>
   request<WorkstationGraphResponse>(`/api/workstation/project-graph?project_id=${encodeURIComponent(projectId)}`);
 
 export const renameBinderNode = (nodeId: string, title: string, projectId = 'PROJ-001') =>
