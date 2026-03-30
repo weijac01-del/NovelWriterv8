@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSeedIdea, sessionToRunDetail } from '../pages/GoldenPathPage';
+import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import type { GoldenPathRunDetail } from '../types/api';
 

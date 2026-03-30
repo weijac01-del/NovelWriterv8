@@ -309,25 +309,44 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
     """Verify that canonical repo files exist."""
     if repo_root is None:
         repo_root = Path.cwd()
-    canonical = [
-        "README.md",
-        "AI_AGENT_START_HERE.md",
-        "MVP_GOLDEN_PATH.md",
-        "MVP_ACCEPTANCE_CRITERIA.md",
-        "PRODUCT_FOUNDATION.md",
-        "SYSTEM_WORKFLOW.md",
-        "MASTER_MANIFEST.json",
-        "pyproject.toml",
-    ]
+    canonical = {
+        "README.md": [repo_root / "README.md"],
+        "AI_AGENT_START_HERE.md": [
+            repo_root / "AI_AGENT_START_HERE.md",
+            repo_root / "docs" / "guides" / "AI_AGENT_START_HERE.md",
+        ],
+        "MVP_GOLDEN_PATH.md": [
+            repo_root / "MVP_GOLDEN_PATH.md",
+            repo_root / "docs" / "mvp" / "MVP_GOLDEN_PATH.md",
+        ],
+        "MVP_ACCEPTANCE_CRITERIA.md": [
+            repo_root / "MVP_ACCEPTANCE_CRITERIA.md",
+            repo_root / "docs" / "mvp" / "MVP_ACCEPTANCE_CRITERIA.md",
+        ],
+        "PRODUCT_FOUNDATION.md": [
+            repo_root / "PRODUCT_FOUNDATION.md",
+            repo_root / "docs" / "product" / "PRODUCT_FOUNDATION.md",
+        ],
+        "SYSTEM_WORKFLOW.md": [
+            repo_root / "SYSTEM_WORKFLOW.md",
+            repo_root / "docs" / "product" / "SYSTEM_WORKFLOW.md",
+        ],
+        "MASTER_MANIFEST.json": [
+            repo_root / "MASTER_MANIFEST.json",
+            repo_root / "docs" / "MASTER_MANIFEST.json",
+        ],
+        "pyproject.toml": [repo_root / "pyproject.toml"],
+    }
     results: list[CheckResult] = []
-    for fname in canonical:
-        fpath = repo_root / fname
-        if fpath.exists():
+    for fname, candidates in canonical.items():
+        existing = next((path for path in candidates if path.exists()), None)
+        if existing:
             results.append(
                 CheckResult(
                     name=f"file_{fname}",
                     status=CheckStatus.passed,
                     message=f"{fname} present",
+                    details=f"Found at {existing}",
                 )
             )
         else:
@@ -335,8 +354,8 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
                 CheckResult(
                     name=f"file_{fname}",
                     status=CheckStatus.warning,
-                    message=f"{fname} missing from repo root",
-                    details=f"Expected at {fpath}",
+                    message=f"{fname} missing from canonical locations",
+                    details="Checked: " + ", ".join(str(path) for path in candidates),
                 )
             )
     return results
@@ -347,6 +366,10 @@ def check_governance_files(repo_root: Path | None = None) -> list[CheckResult]:
     if repo_root is None:
         repo_root = Path.cwd()
     gov_dir = repo_root / "governance"
+    if not gov_dir.exists():
+        docs_gov_dir = repo_root / "docs" / "governance"
+        if docs_gov_dir.exists():
+            gov_dir = docs_gov_dir
     expected = [
         "policy_matrix.md",
         "risk_register.md",

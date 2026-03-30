@@ -127,7 +127,7 @@ export interface GoldenPathPlanningSummary {
   chapters: GoldenPathPlanningChapter[];
 }
 
-export interface PlanningBoardChapter extends GoldenPathPlanningChapter {}
+export type PlanningBoardChapter = GoldenPathPlanningChapter;
 
 export interface PlanningBoardState {
   run_id: string;

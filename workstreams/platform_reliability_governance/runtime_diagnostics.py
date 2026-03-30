@@ -295,6 +295,10 @@ def check_governance_policies(repo_root: Path | None = None) -> ComponentHealth:
         repo_root = Path.cwd()
     gov_dir = repo_root / "governance"
     if not gov_dir.exists():
+        docs_gov_dir = repo_root / "docs" / "governance"
+        if docs_gov_dir.exists():
+            gov_dir = docs_gov_dir
+    if not gov_dir.exists():
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="governance_policies",
@@ -326,8 +330,13 @@ def check_schema_definitions(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    schema_dir = repo_root / "schemas"
-    if not schema_dir.exists():
+    schema_dirs = [
+        repo_root / "schemas",
+        repo_root / "docs" / "schemas",
+        repo_root / "pipeline" / "03_PIPELINE" / "schemas",
+    ]
+    schema_dir = next((path for path in schema_dirs if path.exists()), None)
+    if schema_dir is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="schema_definitions",
@@ -336,6 +345,8 @@ def check_schema_definitions(repo_root: Path | None = None) -> ComponentHealth:
             latency_ms=elapsed,
         )
     schema_files = list(schema_dir.glob("*.md"))
+    if not schema_files:
+        schema_files = list(schema_dir.glob("*.json"))
     elapsed = (time.monotonic() - start) * 1000
 
     if len(schema_files) >= 8:
@@ -359,8 +370,12 @@ def check_master_manifest(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    manifest_path = repo_root / "MASTER_MANIFEST.json"
-    if not manifest_path.exists():
+    manifest_candidates = [
+        repo_root / "MASTER_MANIFEST.json",
+        repo_root / "docs" / "MASTER_MANIFEST.json",
+    ]
+    manifest_path = next((path for path in manifest_candidates if path.exists()), None)
+    if manifest_path is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
             component="master_manifest",

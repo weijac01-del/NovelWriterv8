@@ -2,18 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DndContext, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
-import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { getPlanningBoard, reorderPlanningBoard } from '../api/client';
 import type { PlanningBoardChapter } from '../types/api';
-
-export function reorderChapterIds(currentOrder: string[], activeId: string, overId: string | null): string[] {
-  if (!overId || activeId === overId) return currentOrder;
-  const oldIndex = currentOrder.indexOf(activeId);
-  const newIndex = currentOrder.indexOf(overId);
-  if (oldIndex < 0 || newIndex < 0) return currentOrder;
-  return arrayMove(currentOrder, oldIndex, newIndex);
-}
+import { reorderChapterIds } from '../utils/planning';
 
 function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardChapter; selected: boolean; onSelect: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: chapter.chapter_id });
