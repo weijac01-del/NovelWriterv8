@@ -124,9 +124,15 @@ It also still has important gaps and partial areas:
 
 ---
 
-## Required Reading Order (Humans and AI)
+## Startup Decision Rule (Humans and AI)
 
-Before proposing architecture changes or making implementation claims, read in this order:
+Classify the task before you decide how much to read or validate:
+
+- **Scoped task:** read the touched files, their immediate dependencies, and only the minimum governing docs needed for that surface. Use targeted validation only.
+- **Moderate feature task:** read the touched files plus the most relevant canon/product docs for the impacted surfaces. Run broader targeted validation across the affected layers.
+- **Architecture / cross-cutting task:** read the broader canon/product stack and use the heavier validation bar. This includes product-model, governance, schema, workflow/runtime architecture, shared infra/setup/CI/task-runner changes, or other broad/high-risk work.
+
+For architecture / cross-cutting work, read in this order:
 
 1. `README.md`
 2. `docs/guides/AI_AGENT_START_HERE.md`

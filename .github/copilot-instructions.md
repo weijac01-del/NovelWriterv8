@@ -10,18 +10,37 @@ The writer is downstream of research and Blueprint governance.
 
 ---
 
-## Required Reading Before Implementation Work
+## Task Classification Before Implementation Work
 
-Read in this order before proposing or making code changes:
+Before reading deeply or choosing validation, classify the task:
 
-1. `README.md`
-2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/product/PRODUCT_FOUNDATION.md`
-4. `docs/product/SYSTEM_WORKFLOW.md`
-5. `docs/project-instructions/Project Overview.md`
-6. `docs/mvp/Development_Tracker_MVP.md`
-7. `docs/mvp/Development_Tracker_Perfect.md`
-8. `docs/project-instructions/Checklist and Status.md`
+### 1. Scoped tasks
+Examples: UI polish, isolated frontend component/page edits, narrow docs edits, copy/label changes, small bug fixes with limited blast radius.
+
+- Read the touched files, their immediate dependencies, and only the minimum governing docs needed for that surface.
+- Read `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` if you change visible naming.
+- Do **not** assume a full canon reading sweep or full baseline validation is required before starting.
+
+### 2. Moderate feature tasks
+Examples: page-level feature work, one-route API changes, bounded cross-file frontend/backend work.
+
+- Read the touched files plus the most relevant canon/product docs for the impacted surface.
+- Expand validation across the affected layers.
+- Escalate to the architecture/cross-cutting bar if the scope grows into shared infrastructure, schemas, governance, CI, or setup.
+
+### 3. Architecture / cross-cutting tasks
+Examples: product-model changes, governance/model/schema changes, workflow/runtime architecture changes, shared infra/setup/CI/task-runner changes.
+
+- Read the broader canon and product stack before proposing or making changes:
+  1. `README.md`
+  2. `docs/guides/AI_AGENT_START_HERE.md`
+  3. `docs/product/PRODUCT_FOUNDATION.md`
+  4. `docs/product/SYSTEM_WORKFLOW.md`
+  5. `docs/project-instructions/Project Overview.md`
+  6. `docs/mvp/Development_Tracker_MVP.md`
+  7. `docs/mvp/Development_Tracker_Perfect.md`
+  8. `docs/project-instructions/Checklist and Status.md`
+- Use the heavier validation bar described below.
 
 ---
 
@@ -52,7 +71,7 @@ Keep changes tightly scoped to the task. Do not broaden a setup/docs change into
 
 ## Required Setup Commands
 
-Run these before claiming you can validate anything:
+Run these before claiming repo validation, or before executing backend/frontend checks that require installed dependencies:
 
 ```bash
 python -m pip install --upgrade pip
@@ -68,9 +87,30 @@ export PYTHONPATH=.
 
 ---
 
-## Validation Commands
+## Validation Policy by Task Class
 
-### Run before changes to establish the baseline
+Choose validation based on scope and risk. Full-repo baseline sweeps are **not** the default for every task.
+
+### Scoped tasks
+
+- Run only the checks needed for the touched area.
+- For docs/copy/instruction-only changes, command-based validation may be unnecessary; if so, say that explicitly.
+- Examples:
+  - backend bug fix in one module: `pytest tests/... -q`
+  - frontend component change: `npm test --prefix frontend -- --run ...` or the nearest existing targeted frontend check
+  - docs-only change: no test command, but report that no automated validation was run because only docs/instructions changed
+
+### Moderate feature tasks
+
+- Run targeted validation across each impacted layer.
+- Examples:
+  - backend + frontend surface change: affected backend tests plus relevant frontend tests/type-check
+  - route/API surface change: touched-layer tests and any impacted integration or build checks
+
+### Architecture / cross-cutting tasks
+
+- Run the full affected stack, and use the full validation set for shared setup, dependency, validation, schema, CI, or broad multi-surface changes.
+- Full validation set:
 
 ```bash
 ruff check src tests && black --check src tests
@@ -81,9 +121,10 @@ npm test --prefix frontend
 (cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
 ```
 
-### Run after changes
+### Final pre-merge / high-risk validation
 
-Re-run every command affected by your changes. If you touch shared setup, dependency, validation, backend, or frontend integration surfaces, rerun the full command set above.
+- Before final handoff on broad, risky, or shared-surface work, run the full validation set above unless blocked.
+- If you do not run the full suite, say exactly what you ran and why the remaining commands were not required or were blocked.
 
 Repo-native command aliases also exist:
 

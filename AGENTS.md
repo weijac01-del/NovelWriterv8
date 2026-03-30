@@ -16,27 +16,52 @@ The AI writer is downstream of research and Blueprint governance. Preserve that 
 
 ---
 
-## Required Reading Order (Strict)
+## Task Classification First
 
-Complete in order before inspecting or changing runtime/app code:
+Before you read deeply or choose validation, classify the task:
 
-1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
-2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
-4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
-5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
-6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
-7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
-8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
-9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
-10. `README.md`
-11. `docs/guides/AI_AGENT_START_HERE.md`
-12. `docs/product/PRODUCT_FOUNDATION.md`
-13. `docs/product/SYSTEM_WORKFLOW.md`
-14. `docs/project-instructions/Project Overview.md`
-15. `docs/mvp/Development_Tracker_MVP.md`
-16. `docs/mvp/Development_Tracker_Perfect.md`
-17. `docs/project-instructions/Checklist and Status.md`
+### Scoped tasks
+Examples: UI polish, isolated page/component edits, narrow docs changes, copy/label changes, small bug fixes with limited blast radius.
+
+- Start with the touched files, their immediate dependencies, and the minimum governing docs needed for that surface.
+- Read `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` if you change visible language.
+- Do **not** require the full architecture library or full validation suite before starting a scoped task.
+
+### Moderate feature tasks
+Examples: page-level feature work, bounded route/API changes, cross-file frontend/backend changes with limited scope.
+
+- Read the touched files plus the most relevant canon/product docs for the impacted surfaces.
+- Run broader targeted validation across each affected layer.
+- Escalate to the architecture/cross-cutting bar if the change reaches shared setup, CI, schemas, governance, or other high-risk surfaces.
+
+### Architecture / cross-cutting tasks
+Examples: product-model, governance, schema, workflow/runtime architecture, shared infra/setup/CI/task-runner changes.
+
+- Complete this broader reading order before making implementation claims or broad changes:
+  1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
+  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+  10. `README.md`
+  11. `docs/guides/AI_AGENT_START_HERE.md`
+  12. `docs/product/PRODUCT_FOUNDATION.md`
+  13. `docs/product/SYSTEM_WORKFLOW.md`
+  14. `docs/project-instructions/Project Overview.md`
+  15. `docs/mvp/Development_Tracker_MVP.md`
+  16. `docs/mvp/Development_Tracker_Perfect.md`
+  17. `docs/project-instructions/Checklist and Status.md`
+
+## Validation by Task Class
+
+- **Scoped tasks:** run only targeted checks for the touched area; docs/instruction-only changes may require no automated tests if you say so explicitly.
+- **Moderate feature tasks:** run targeted validation across all impacted layers.
+- **Architecture / cross-cutting tasks:** run the full affected stack, and use the full repo validation suite for shared setup, CI, schema, governance, or other broad/high-risk changes.
+- **Final handoff for risky work:** report exactly what you ran; if you did not run the full suite, say so clearly and explain why.
 
 ---
 

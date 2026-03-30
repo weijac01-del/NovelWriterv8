@@ -12,7 +12,17 @@
 
 ---
 
-## Option A: Using Makefile (Recommended)
+## Choose a Startup Path by Task Scope
+
+- **Scoped task:** inspect the touched files first, install or run only what the touched area needs, and use targeted validation only.
+- **Moderate feature task:** install the impacted stack and run broader targeted validation across each affected layer.
+- **Architecture / cross-cutting or high-risk task:** use the full setup and full validation path below.
+
+This guide preserves the full validation commands, but they are **not** mandatory before every small task.
+
+---
+
+## Option A: Full local setup / broad validation path
 
 ```bash
 git clone <repo-url>
@@ -47,6 +57,26 @@ cd frontend
 npm ci
 npx vitest run
 npm run dev
+```
+
+---
+
+## Validation Guidance
+
+- For **scoped docs/copy/instruction-only tasks**, no automated test command may be necessary; report that honestly.
+- For **scoped code tasks**, run only the nearest existing checks for the touched area.
+- For **moderate feature tasks**, run targeted checks across each impacted layer.
+- For **architecture / cross-cutting / shared setup / CI changes**, run the full backend + frontend validation path.
+
+Full validation command set:
+
+```bash
+ruff check src tests && black --check src tests
+pytest tests/ -q
+export PYTHONPATH=.
+pytest workstreams/ -q
+npm test --prefix frontend
+(cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
 ```
 
 ---

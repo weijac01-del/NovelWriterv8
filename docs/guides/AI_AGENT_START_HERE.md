@@ -16,32 +16,56 @@ The writer is downstream. If you optimize convenience while weakening upstream g
 
 ---
 
-## Strict Reading Order (Do Not Skip)
+## Classify the Task Before You Start
 
-Read these in order before making implementation proposals:
+Do **not** default to a full reading sweep or full baseline validation for every task.
 
-1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
-2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
-4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
-5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
-6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
-7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
-8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
-9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — canonical terminology policy (controls all visible naming)
-10. `README.md`
-11. `docs/guides/AI_AGENT_START_HERE.md` (this file)
-12. `docs/product/PRODUCT_FOUNDATION.md`
-13. `docs/product/SYSTEM_WORKFLOW.md`
-14. `docs/mvp/MVP_GOLDEN_PATH.md`
-15. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-16. `docs/mvp/Development_Tracker_MVP.md`
-17. `docs/mvp/Development_Tracker_Perfect.md`
-18. `docs/project-instructions/Project Overview.md`
-19. `docs/project-instructions/Checklist and Status.md` — current implementation status (reflects built reality, not a pre-build to-do list)
-20. `docs/audits/repo_truth_audit.md` — definitive working / partial / missing classification
+### 1) Scoped tasks
+Examples: UI polish, isolated component/page edits, narrow docs changes, copy/label changes, small bug fixes with limited blast radius.
 
-Only after this sequence may you make implementation claims about frontend, backend, runtime, or CLI work.
+- Read the touched files, their immediate dependencies, and only the minimum governing docs needed for that surface.
+- Read `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` if you change visible naming.
+- Use targeted validation only.
+
+### 2) Moderate feature tasks
+Examples: page-level feature work, one-surface API or route changes, bounded cross-file frontend/backend work.
+
+- Read the touched files plus the most relevant canon/product docs for the impacted surfaces.
+- Run broader targeted validation across each impacted layer.
+- Escalate to the architecture / cross-cutting bar if the scope expands into shared setup, CI, schemas, governance, or multiple core surfaces.
+
+### 3) Architecture / cross-cutting tasks
+Examples: product-model changes, governance/model/schema work, workflow/runtime architecture changes, shared infra/setup/CI/task-runner changes.
+
+- Read these in order before making implementation proposals:
+  1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
+  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — canonical terminology policy (controls all visible naming)
+  10. `README.md`
+  11. `docs/product/PRODUCT_FOUNDATION.md`
+  12. `docs/product/SYSTEM_WORKFLOW.md`
+  13. `docs/mvp/MVP_GOLDEN_PATH.md`
+  14. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
+  15. `docs/mvp/Development_Tracker_MVP.md`
+  16. `docs/mvp/Development_Tracker_Perfect.md`
+  17. `docs/project-instructions/Project Overview.md`
+  18. `docs/project-instructions/Checklist and Status.md` — current implementation status (reflects built reality, not a pre-build to-do list)
+  19. `docs/audits/repo_truth_audit.md` — definitive working / partial / missing classification
+
+Only architecture / cross-cutting work requires this full canon sweep by default.
+
+## Validation by Task Class
+
+- **Scoped tasks:** run only the checks needed for the touched area. Docs/instruction-only changes may require no automated tests if you report that honestly.
+- **Moderate feature tasks:** run targeted validation across each impacted layer.
+- **Architecture / cross-cutting tasks:** run the full affected stack, and use the full repo validation set for shared setup, dependency, validation, schema, CI, or other broad/high-risk changes.
+- **Final handoff for risky work:** report exactly what you ran. If the full suite was not run, say so clearly and explain why.
 
 ---
 
