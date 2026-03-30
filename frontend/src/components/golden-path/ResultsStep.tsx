@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getExportCenter, downloadExportZip } from '../../api/client';
+import { getExportCenter } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, ExportFile } from '../../types/api';
 import { formatExportFile } from '../../utils/displayLabels';
 
@@ -130,6 +130,27 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </span>
         )}
       </div>
+
+      {/* Editorial Review Gate Summary */}
+      {(qaStatus === 'failed' || qaStatus === 'issues') && (
+        <div className="gp-results-gate-summary" style={{ background: 'var(--color-red-50, #fef2f2)', border: '1px solid var(--color-red-200, #fecaca)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+          <strong style={{ color: 'var(--color-red-900, #7f1d1d)' }}>Editorial Review requires attention.</strong>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--color-red-800, #991b1b)', fontSize: '0.875rem' }}>
+            {issues.length} issue{issues.length !== 1 ? 's were' : ' was'} found during editorial assessment.
+            {revisionApplied
+              ? ' A revision plan has been prepared to address these findings. Review the details below.'
+              : ' Review the findings below and consider the suggested revisions before finalizing your manuscript.'}
+          </p>
+        </div>
+      )}
+      {qaStatus === 'passed' && (
+        <div className="gp-results-gate-summary" style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+          <strong style={{ color: 'var(--color-green-900, #14532d)' }}>Editorial Review passed.</strong>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--color-green-800, #166534)', fontSize: '0.875rem' }}>
+            Your manuscript has cleared editorial checks. You may proceed to export your finished project.
+          </p>
+        </div>
+      )}
 
       {/* Results cards */}
       <div className="gp-results-grid">
@@ -264,46 +285,51 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           )}
         </div>
 
-        {/* Editorial Review & Continuity */}
-        <div className="gp-result-card">
+        {/* Editorial Review & Continuity Gate */}
+        <div className={`gp-result-card gp-result-card--wide ${qaStatus === 'failed' || qaStatus === 'issues' ? 'border-red-400 bg-red-50/20' : ''}`}>
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🔍</span>
-            <h3 className="gp-result-card-title">Editorial Review &amp; Continuity</h3>
+            <h3 className="gp-result-card-title">Editorial Review Checkpoint</h3>
           </div>
           <p className="gp-result-card-description">
-            Editorial findings, continuity checks, and any issues flagged.
+            Editorial findings, continuity checks, and required revisions before finalization.
           </p>
           {(qaArtifacts.length > 0 || continuity.length > 0 || issues.length > 0) ? (
             <div className="gp-result-qa-summary">
               {issues.length > 0 && (
-                <div className="gp-result-issues">
-                  <span className="gp-result-issues-count">
-                    {issues.length} editorial issue{issues.length !== 1 ? 's' : ''} found
-                  </span>
-                  <ul className="gp-result-issues-list">
+                <div className="gp-result-issues bg-white border border-red-200 p-4 rounded-md shadow-sm mb-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="gp-status-badge gp-status-badge--error">Revision Required</span>
+                    <span className="font-medium text-red-900">
+                      {issues.length} editorial issue{issues.length !== 1 ? 's' : ''} found
+                    </span>
+                  </div>
+                  <ul className="gp-result-issues-list space-y-3">
                     {issues.slice(0, 5).map((issue) => (
-                      <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity}`}>
-                        <span className="gp-result-issue-severity" title={issue.severity}>
-                          {severityIcon(issue.severity)}
-                        </span>
-                        <div>
-                          <span className="gp-result-issue-desc">{issue.description}</span>
-                          {issue.recommendation && (
-                            <p className="gp-result-issue-recommendation">
-                              <strong>Recommended fix:</strong> {issue.recommendation}
-                            </p>
-                          )}
-                          {issue.location && (
-                            <p className="gp-result-issue-location text-xs text-muted">
-                              Location: {issue.location}
-                            </p>
-                          )}
+                      <li key={issue.id} className={`gp-result-issue gp-result-issue--${issue.severity} p-3 bg-red-50/50 rounded`}>
+                        <div className="flex gap-2">
+                          <span className="gp-result-issue-severity mt-1" title={issue.severity}>
+                            {severityIcon(issue.severity)}
+                          </span>
+                          <div>
+                            <span className="gp-result-issue-desc font-medium text-slate-800">{issue.description}</span>
+                            {issue.recommendation && (
+                              <p className="gp-result-issue-recommendation text-sm mt-1 text-slate-700">
+                                <strong>Required Fix:</strong> {issue.recommendation}
+                              </p>
+                            )}
+                            {issue.location && (
+                              <p className="gp-result-issue-location text-xs text-slate-500 mt-1">
+                                Location: {issue.location}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </li>
                     ))}
                     {issues.length > 5 && (
-                      <li className="gp-result-issue-more">
-                        <Link to={`/runs/${encodeURIComponent(runId)}`}>
+                      <li className="gp-result-issue-more mt-2">
+                        <Link to={`/runs/${encodeURIComponent(runId)}`} className="text-blue-600 hover:underline">
                           View all {issues.length} editorial findings →
                         </Link>
                       </li>
@@ -311,16 +337,20 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                   </ul>
                 </div>
               )}
-              {continuity.length > 0 && (
-                <p className="text-sm text-muted mt-2">
-                  {continuity.length} continuity check{continuity.length !== 1 ? 's' : ''} completed
-                </p>
-              )}
-              {qaArtifacts.map((id) => (
-                <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
-                  {id}
-                </Link>
-              ))}
+              
+              <div className="flex flex-wrap gap-4 mt-4">
+                {continuity.length > 0 && (
+                  <div className="bg-slate-50 border border-slate-200 px-3 py-2 rounded text-sm text-slate-700">
+                    <strong>{continuity.length}</strong> continuity check{continuity.length !== 1 ? 's' : ''} completed
+                  </div>
+                )}
+                {qaArtifacts.map((id) => (
+                  <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                    📄 View Editorial Assessment ({id})
+                  </Link>
+                ))}
+              </div>
+              
               {qaArtifacts.length === 0 && issues.length === 0 && continuity.length === 0 && (
                 <p className="gp-result-empty">No editorial review notes are available yet</p>
               )}
@@ -357,27 +387,30 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
       {/* Export Package section */}
       <div className="gp-results-export">
-        <div className="gp-result-card gp-result-card--wide">
+        <div className="gp-result-card gp-result-card--wide border-green-500 bg-green-50/10">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📦</span>
-            <h3 className="gp-result-card-title">Export Package</h3>
+            <h3 className="gp-result-card-title text-green-900">Final Export Package</h3>
           </div>
-          <p className="gp-result-card-description">
-            Download your finished project files.
+          <p className="gp-result-card-description text-green-800">
+            Your guided workflow is complete. Download your finished project files below.
           </p>
           {exports.length > 0 ? (
-            <div className="gp-result-export-section">
-              {/* Full-package zip download */}
-              <div className="gp-result-export-zip">
+            <div className="gp-result-export-section mt-6">
+              {/* Full-package zip download - Massive Primary CTA */}
+              <div className="gp-result-export-zip bg-white p-6 rounded-lg border border-green-200 shadow-sm flex flex-col items-center text-center">
+                <h4 className="text-lg font-semibold text-slate-900 mb-2">Complete Project Archive</h4>
+                <p className="text-slate-600 mb-6 max-w-md">
+                  Includes the final manuscript, novel blueprint, planning board, and editorial assessments in a single organized folder.
+                </p>
                 <a
                   href={`/api/export-center/zip?run_id=${encodeURIComponent(runId)}`}
-                  className="btn btn-primary gp-export-zip-btn"
+                  className="btn btn-primary text-lg px-8 py-3 shadow-md hover:shadow-lg transition-all gp-export-zip-btn"
                   download={`project-${runId}.zip`}
                   data-testid="export-download-zip"
                 >
-                  ⬇ Download Full Package (.zip)
+                  ⬇ Download Final Export Package (.zip)
                 </a>
-                <span className="gp-result-export-zip-hint">All project files in a single archive</span>
               </div>
 
               {(() => {
