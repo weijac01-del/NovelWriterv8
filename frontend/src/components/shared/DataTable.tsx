@@ -25,7 +25,7 @@ export function DataTable<T>({
     if (rowKey) return rowKey(row, idx);
     const r = row as Record<string, unknown>;
     return String(
-      r['id'] ?? r['checkpoint_id'] ?? r['artifact_id'] ?? idx,
+      r['id'] ?? r['artifact_id'] ?? r['checkpoint_id'] ?? idx,
     );
   };
 
