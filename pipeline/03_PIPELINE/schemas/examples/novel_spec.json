@@ -13,10 +13,10 @@
   },
   "lock_status": "locked",
   "mode_metadata": {
-    "workflow_mode": "quick_draft",
-    "default_mode": false,
-    "stronger_lock_posture": true,
-    "mode_note": "Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile."
+    "workflow_mode": "hybrid",
+    "default_mode": true,
+    "stronger_lock_posture": false,
+    "mode_note": "Hybrid is the default operating mode; lock remains explicit for governing downstream work."
   },
   "governance": {
     "lifecycle_state": "active",
@@ -32,7 +32,7 @@
     },
     "notes": [
       "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-      "Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile."
+      "Hybrid is the default operating mode; lock remains explicit for governing downstream work."
     ]
   },
   "linked_documents": [

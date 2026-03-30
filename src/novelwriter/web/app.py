@@ -4001,7 +4001,7 @@ def _archive_siege_spec_payload() -> dict[str, Any]:
     payload["metadata"]["status"] = "locked"
     payload["metadata"]["summary"] = "Archive Siege locked flagship Novel Spec."
     payload["lock_status"] = "locked"
-    payload["mode_metadata"] = _archive_siege_mode_metadata("quick_draft")
+    payload["mode_metadata"] = _archive_siege_mode_metadata("hybrid", default_mode=True)
     payload["governance"] = _archive_siege_spec_governance(payload)
     payload["linked_documents"] = _archive_siege_spec_linked_documents()
     payload["dependencies"] = _archive_siege_spec_dependencies()
