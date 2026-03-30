@@ -231,9 +231,9 @@ export const getRuntimeControlCatalog = (projectId = 'PROJ-001') =>
     `/api/workstation/runtime-controls/catalog?project_id=${encodeURIComponent(projectId)}`,
   );
 
-export const getRuntimeControlDetail = (controlPath: string) =>
+export const getRuntimeControlDetail = (controlPath: string, projectId = 'PROJ-001') =>
   request<RuntimeControlDetailResponse>(
-    `/api/workstation/runtime-controls/detail?control_path=${encodeURIComponent(controlPath)}`,
+    `/api/workstation/runtime-controls/detail?control_path=${encodeURIComponent(controlPath)}&project_id=${encodeURIComponent(projectId)}`,
   );
 
 export const updateRuntimeControl = (

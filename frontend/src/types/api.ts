@@ -22,6 +22,7 @@ export interface RunSummary {
   checkpoint_id: string;
   created_at: string;
   project_id?: string;
+  project_title?: string;
   status?: string;
   providers?: string[];
   token_total?: number;
@@ -69,6 +70,8 @@ export interface GoldenPathConceptCandidate {
 
 export interface GoldenPathRunDetail {
   run_id: string;
+  project_id: string;
+  project_title?: string | null;
   status: string;
   created_at: string;
   updated_at: string;
@@ -133,6 +136,7 @@ export type PlanningBoardChapter = GoldenPathPlanningChapter;
 
 export interface PlanningBoardState {
   run_id: string;
+  project_id?: string;
   spec_id: string;
   artifact_id: string;
   variant_key: string;
@@ -177,6 +181,7 @@ export interface WorkflowState {
 export interface PlanningBoardIndexEntry {
   artifact_id: string;
   run_id: string;
+  project_id?: string;
   spec_id: string;
   variant_key: string;
   branch_label: string;

@@ -1108,6 +1108,7 @@ def _chapter_packet_dependencies(
     spec_revision = str(
         packet.get("governed_by_spec_revision_id")
         or packet.get("spec_revision_id")
+        or packet.get("spec_id")
         or ARCHIVE_SIEGE_SPEC_ID
     )
     planning_row_id = str(packet.get("planning_row_id") or "")
@@ -1133,7 +1134,7 @@ def _chapter_packet_dependencies(
         {
             "document_id": str(
                 packet.get("compiled_governing_snapshot", {}).get("snapshot_id")
-                or "GSNAP-SPEC-000001"
+                or f"GSNAP-{packet.get('spec_id') or ARCHIVE_SIEGE_SPEC_ID}"
             ),
             "document_type": "compiled_governing_snapshot",
             "relation": "snapshots",
@@ -1166,8 +1167,9 @@ def _chapter_packet_brief_document(
     dependencies: list[dict[str, Any]],
 ) -> dict[str, Any]:
     chapter_number = int(packet.get("chapter_number") or 0)
+    packet_id = str(packet.get("packet_id") or _chapter_packet_identity(chapter_number))
     return {
-        "document_id": f"BRIEF-CHPK-ARCHIVE-{chapter_number:03d}",
+        "document_id": f"BRIEF-{packet_id}",
         "document_type": "chapter_brief",
         "planning_row_id": packet.get("planning_row_id"),
         "governed_by_spec_revision_id": packet.get("governed_by_spec_revision_id")
@@ -1624,8 +1626,10 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
     }
 
 
-def _chapter_packet_identity(chapter_number: int) -> str:
-    return f"CHPK-ARCHIVE-{chapter_number:03d}"
+def _chapter_packet_identity(chapter_number: int, project_id: str = DEFAULT_PROJECT_ID) -> str:
+    if project_id == DEFAULT_PROJECT_ID:
+        return f"CHPK-ARCHIVE-{chapter_number:03d}"
+    return f"CHPK-{project_id}-{chapter_number:03d}"
 
 
 def _chapter_packet_revision_id(packet_id: str, revision_number: int) -> str:
@@ -1634,9 +1638,11 @@ def _chapter_packet_revision_id(packet_id: str, revision_number: int) -> str:
 
 def _chapter_packet_current_ids(state: dict[str, Any]) -> dict[str, str]:
     mapping = state.setdefault("chapter_packet_current_ids", {})
-    for chapter in _archive_siege_planning_chapters():
-        packet_id = _chapter_packet_identity(chapter["chapter_number"])
-        mapping.setdefault(packet_id, packet_id)
+    project_id = str(state.get("project_id") or DEFAULT_PROJECT_ID)
+    if project_id == DEFAULT_PROJECT_ID:
+        for chapter in _archive_siege_planning_chapters():
+            packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
+            mapping.setdefault(packet_id, packet_id)
     return mapping
 
 
@@ -2275,11 +2281,18 @@ def _sync_packet_governing_evidence(
     predraft_refs: dict[str, dict[str, Any]] | None = None,
     runtime_control_audit: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    spec = spec_payload or _archive_siege_active_spec()
-    runtime = runtime_controls or _archive_siege_runtime_controls_payload()
+    project_id = str(
+        packet.get("trace_metadata", {}).get("project_id")
+        or packet.get("project_id")
+        or DEFAULT_PROJECT_ID
+    )
+    spec = spec_payload or (
+        _archive_siege_active_spec() if project_id == DEFAULT_PROJECT_ID else _project_spec_payload(project_id)
+    )
+    runtime = runtime_controls or _project_runtime_controls_payload(project_id)
     matrix = governing_matrix or _archive_siege_governing_matrix(
         packet,
-        row=row,
+        row=row or _project_scene_plan_row_for_packet(project_id, packet),
         spec_payload=spec,
         runtime_controls=runtime,
         predraft_refs=predraft_refs,
@@ -2287,7 +2300,7 @@ def _sync_packet_governing_evidence(
     )
     packet["mode_metadata"] = _archive_siege_mode_metadata("quick_draft")
     packet["governing_matrix"] = matrix
-    packet["compiled_governing_snapshot"] = _archive_siege_compiled_snapshot(spec)
+    packet["compiled_governing_snapshot"] = _project_compiled_snapshot(project_id, spec)
     governance = _chapter_packet_governance(packet)
     packet["governance"] = governance
     dependencies = _chapter_packet_dependencies(packet, matrix)
@@ -2297,11 +2310,13 @@ def _sync_packet_governing_evidence(
     )
     packet["chapter_draft"] = _chapter_packet_draft_document(packet, governance, dependencies)
     trace = packet.setdefault("trace_metadata", {})
+    trace["project_id"] = project_id
+    trace.setdefault("project_title", _project_title(project_id))
     trace["framework_id"] = matrix.get("framework_id")
     trace["framework_notes"] = (
         spec.get("story_architecture", {}).get("framework_notes")
         or trace.get("framework_notes")
-        or "Archive Siege framework updated."
+        or f"{_project_title(project_id)} framework updated."
     )
     trace["genre_bundle_id"] = runtime.get("genre_bundle_id")
     trace["style_preset_id"] = runtime.get("style_preset_id")
@@ -2670,9 +2685,10 @@ def _chapter_packet_seed_payload(
     *,
     manuscripts: dict[int, str],
     context: dict[str, Any],
+    project_id: str = DEFAULT_PROJECT_ID,
 ) -> dict[str, Any]:
     chapter_number = chapter["chapter_number"]
-    packet_id = _chapter_packet_identity(chapter_number)
+    packet_id = _chapter_packet_identity(chapter_number, project_id)
     queue_state, approval_status = _seed_packet_queue_state(chapter_number)
     governing_matrix = _archive_siege_governing_matrix(
         {
@@ -2706,9 +2722,9 @@ def _chapter_packet_seed_payload(
         "metadata": _archive_siege_metadata(
             packet_id,
             "chapter_packet",
-            f"Governed chapter packet for Archive Siege Chapter {chapter_number}.",
-            depends_on=[ARCHIVE_SIEGE_SPEC_ID, row["id"]],
-            tags=["chapter-packet", "archive-siege", queue_state],
+            f"Governed chapter packet for {_project_title(project_id)} Chapter {chapter_number}.",
+            depends_on=[context["spec"].get("metadata", {}).get("id"), row["id"]],
+            tags=["chapter-packet", project_id.lower(), queue_state],
         ),
         "packet_id": packet_id,
         "chapter_id": chapter["chapter_id"],
@@ -2716,13 +2732,19 @@ def _chapter_packet_seed_payload(
         "title": chapter["title"],
         "queue_state": queue_state,
         "approval_status": approval_status,
-        "spec_id": ARCHIVE_SIEGE_SPEC_ID,
-        "spec_revision_id": ARCHIVE_SIEGE_SPEC_ID,
+        "spec_id": context["spec"].get("metadata", {}).get("id"),
+        "spec_revision_id": context["spec"].get("revision_id")
+        or context["spec"].get("metadata", {}).get("id"),
         "governed_by_spec_revision_id": context["governed_revision"],
         "governing_matrix": governing_matrix,
         "planning_row_id": row["id"],
-        "structure_artifact_id": ARCHIVE_SIEGE_STRUCTURE_ID,
-        "scene_plan_artifact_id": ARCHIVE_SIEGE_SCENE_PLAN_ID,
+        "structure_artifact_id": context.get("predraft_refs", {})
+        .get("structure_model", {})
+        .get("artifact_id"),
+        "scene_plan_artifact_id": context.get("predraft_refs", {})
+        .get("scene_plan", {})
+        .get("artifact_id")
+        or _project_planning_artifact_id(project_id),
         "planning_snapshot": {
             "structure_role": row["structure_role"],
             "pov": row["pov"],
@@ -2736,12 +2758,14 @@ def _chapter_packet_seed_payload(
         "trace_metadata": {
             "framework_id": context["framework_id"],
             "framework_notes": context["spec"].get("story_architecture", {}).get("framework_notes")
-            or "Archive Siege defaults to Save the Cat until the writer changes the framework.",
+            or f"{_project_title(project_id)} defaults to Save the Cat until the writer changes the framework.",
             "genre_bundle_id": context["runtime_controls"]["genre_bundle_id"],
             "style_preset_id": context["runtime_controls"]["style_preset_id"],
+            "project_id": project_id,
+            "project_title": _project_title(project_id),
             "predraft_refs": _trace_predraft_refs_from_matrix(governing_matrix),
             "qa_expectations": [
-                "Maintain close-third institutional thriller pressure.",
+                f"Maintain the active {_project_title(project_id)} story posture.",
                 f"Make the {row['structure_role']} role legible in chapter architecture.",
             ],
             "editorial_context": {
@@ -2755,7 +2779,11 @@ def _chapter_packet_seed_payload(
         ),
         "manuscript_revision_ids": [
             manuscripts_id
-            for number, manuscripts_id in {1: "MANU-000001", 2: "MANU-000002"}.items()
+            for number, manuscripts_id in (
+                {1: "MANU-000001", 2: "MANU-000002"}
+                if project_id == DEFAULT_PROJECT_ID
+                else {}
+            ).items()
             if number == chapter_number
         ],
         "continuity_proposals": continuity_proposals,
@@ -2771,7 +2799,7 @@ def _chapter_packet_seed_payload(
         "revision_id": packet_id,
         "parent_revision": None,
         "revision_history": [packet_id],
-        "updated_by": "archive-siege-seed",
+        "updated_by": "project-seed",
         "updated_at": "2026-03-27T12:00:00+00:00",
     }
     return _sync_packet_governing_evidence(
@@ -2872,6 +2900,8 @@ class GoldenPathSessionState(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     run_id: str
+    project_id: str = DEFAULT_PROJECT_ID
+    project_title: str | None = None
     status: str
     created_at: str
     updated_at: str
@@ -3162,6 +3192,33 @@ def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
     return sessions
 
 
+def _golden_path_session_project_title(session: GoldenPathSessionState) -> str:
+    if session.project_title:
+        return session.project_title
+    input_payload = session.prepared.get("input") if isinstance(session.prepared, dict) else {}
+    if isinstance(input_payload, dict):
+        title = input_payload.get("title")
+        if isinstance(title, str) and title.strip():
+            return title.strip()
+    return session.run_id
+
+
+def _golden_path_session_project_id(session: GoldenPathSessionState) -> str:
+    project_id = getattr(session, "project_id", None)
+    if isinstance(project_id, str) and project_id.strip():
+        return project_id
+    return DEFAULT_PROJECT_ID if session.run_id == ARCHIVE_SIEGE_RUN_ID else session.run_id
+
+
+def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_session_state()
+    for session in _list_golden_path_sessions():
+        if _golden_path_session_project_id(session) == project_id:
+            return session
+    return None
+
+
 def _golden_path_active_payload(session: GoldenPathSessionState) -> dict[str, Any]:
     return session.result or session.spec_review or session.prepared
 
@@ -3221,11 +3278,11 @@ def _golden_path_run_row(session: GoldenPathSessionState) -> dict[str, Any]:
     input_payload = detail.get("input") or {}
     stages = detail.get("stages", [])
     status = _normalize_run_status(detail["status"])
-    project_label = input_payload.get("title") or session.run_id
+    project_label = _golden_path_session_project_title(session)
     return {
         "checkpoint_id": session.run_id,
         "run_id": session.run_id,
-        "project_id": project_label,
+        "project_id": _golden_path_session_project_id(session),
         "project_title": project_label,
         "created_at": session.created_at,
         "updated_at": workflow_state.get("updated_at", session.updated_at),
@@ -3495,6 +3552,7 @@ def _load_planning_board(run_id: str, board_id: str | None = None) -> dict:
     ordered = [chapter_by_id[ch_id] for ch_id in default_order if ch_id in chapter_by_id]
     return {
         "run_id": run_id,
+        "project_id": _golden_path_session_project_id(session),
         "spec_id": spec_id,
         "artifact_id": artifact["metadata"]["id"],
         "variant_key": artifact.get("variant_key", "default"),
@@ -3697,7 +3755,8 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
     checkpoint = {
         "run_id": session.run_id,
         "checkpoint_id": session.run_id,
-        "project_id": input_payload.get("title") or session.run_id,
+        "project_id": _golden_path_session_project_id(session),
+        "project_title": _golden_path_session_project_title(session),
         "created_at": session.created_at,
         "current_step": graph_nodes[-1]["id"] if graph_nodes else None,
         "graph_state": {"status": detail.get("status")},
@@ -3825,6 +3884,8 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
 
     return {
         "run_id": session.run_id,
+        "project_id": _golden_path_session_project_id(session),
+        "project_title": _golden_path_session_project_title(session),
         "status": session.status,
         "created_at": session.created_at,
         "updated_at": session.updated_at,
@@ -4662,6 +4723,391 @@ def _archive_siege_project_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[s
     }
 
 
+def _guided_project_checkpoint_reviews(session: GoldenPathSessionState) -> dict[str, dict[str, str]]:
+    detail = _golden_path_detail_payload(session)
+    status = str(detail.get("status") or session.status)
+    spec_locked = bool(detail.get("spec_locked"))
+    completed = status == "completed"
+    reviews = {
+        "research": {"status": "approved", "note": "Guided Workflow research inputs prepared."},
+        "concept": {"status": "approved", "note": "Concept selected through guided Workflow."},
+        "spec": {
+            "status": "approved" if detail.get("spec_id") else "pending",
+            "note": "Blueprint surfaced from guided Workflow.",
+        },
+        "lock": {
+            "status": "approved" if spec_locked else "pending",
+            "note": "Blueprint lock status mirrors the guided Workflow run.",
+        },
+        "planning": {
+            "status": "approved" if completed else "pending",
+            "note": "Planning artifacts derive from the guided Workflow project state.",
+        },
+        "draft": {
+            "status": "approved" if completed else "defaulted",
+            "note": "Chapter packets inherit project-backed planning defaults.",
+        },
+        "continuity": {
+            "status": "approved" if completed else "pending",
+            "note": "Continuity updates remain visible through chapter packets and export state.",
+        },
+        "qa": {
+            "status": "approved" if completed and detail.get("qa_passed") else "pending",
+            "note": "Editorial review remains explicit for project-backed packets.",
+        },
+        "revision": {
+            "status": "approved" if completed and detail.get("revision_applied") else "pending",
+            "note": "Revision status stays tied to the guided Workflow outcome.",
+        },
+        "export": {
+            "status": "approved" if completed else "pending",
+            "note": "Export readiness follows the project release state.",
+        },
+    }
+    return reviews
+
+
+def _guided_project_state(session: GoldenPathSessionState) -> dict[str, Any]:
+    detail = _golden_path_detail_payload(session)
+    project_id = _golden_path_session_project_id(session)
+    project_title = _golden_path_session_project_title(session)
+    spec_id = str(detail.get("spec_id") or "")
+    planning_id = _planning_artifact_id(spec_id) if spec_id else None
+    artifact_order = []
+    for artifact_id in detail.get("artifact_ids", []):
+        if isinstance(artifact_id, str) and artifact_id not in artifact_order:
+            artifact_order.append(artifact_id)
+    if spec_id and spec_id not in artifact_order:
+        artifact_order.insert(0, spec_id)
+    if planning_id and planning_id not in artifact_order:
+        artifact_order.append(planning_id)
+    chapter_count = 0
+    planning_summary = detail.get("planning_summary") or {}
+    if isinstance(planning_summary, dict):
+        chapter_count = int(planning_summary.get("chapter_count") or 0)
+    chapter_packet_current_ids = {
+        _chapter_packet_identity(chapter_number, project_id): _chapter_packet_identity(
+            chapter_number, project_id
+        )
+        for chapter_number in range(1, max(chapter_count, 0) + 1)
+    }
+    binder_titles = {
+        f"project::{project_id}": project_title,
+        **{
+            f"artifact::{artifact_id}": artifact_id
+            for artifact_id in artifact_order
+            if isinstance(artifact_id, str)
+        },
+    }
+    if spec_id:
+        binder_titles[f"artifact::{spec_id}"] = "Guided Blueprint"
+    if planning_id:
+        binder_titles[f"artifact::{planning_id}"] = "Planning Board"
+    return {
+        "project_id": project_id,
+        "project_title": project_title,
+        "flagship_run_id": session.run_id,
+        "revision": 0,
+        "binder_order": artifact_order,
+        "binder_titles": binder_titles,
+        "planning": {},
+        "active_checkpoint_id": "planning" if planning_id else "spec",
+        "default_artifact_id": spec_id or (artifact_order[0] if artifact_order else None),
+        "checkpoint_reviews": _guided_project_checkpoint_reviews(session),
+        "last_selected_artifact_id": spec_id or (artifact_order[0] if artifact_order else None),
+        "last_selected_row_id": None,
+        "chapter_packet_current_ids": chapter_packet_current_ids,
+        "last_selected_chapter_packet_id": (
+            _chapter_packet_identity(1, project_id) if chapter_packet_current_ids else None
+        ),
+    }
+
+
+def _default_workstation_state(project_id: str) -> dict[str, Any]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_project_state(project_id)
+    session = _golden_path_session_for_project(project_id)
+    if session is not None:
+        return _guided_project_state(session)
+    return {
+        "project_id": project_id,
+        "project_title": project_id,
+        "flagship_run_id": None,
+        "revision": 0,
+        "binder_order": [],
+        "binder_titles": {f"project::{project_id}": project_id},
+        "planning": {},
+        "active_checkpoint_id": "spec",
+        "default_artifact_id": None,
+        "checkpoint_reviews": {},
+        "last_selected_artifact_id": None,
+        "last_selected_row_id": None,
+        "chapter_packet_current_ids": {},
+        "last_selected_chapter_packet_id": None,
+    }
+
+
+def _project_title(project_id: str) -> str:
+    state = _default_workstation_state(project_id)
+    return str(state.get("project_title") or project_id)
+
+
+def _project_run_id(project_id: str) -> str | None:
+    session = _golden_path_session_for_project(project_id)
+    return session.run_id if session is not None else (ARCHIVE_SIEGE_RUN_ID if project_id == DEFAULT_PROJECT_ID else None)
+
+
+def _project_spec_id(project_id: str) -> str:
+    if project_id == DEFAULT_PROJECT_ID:
+        return ARCHIVE_SIEGE_SPEC_ID
+    state = _default_workstation_state(project_id)
+    spec_id = state.get("default_artifact_id")
+    if isinstance(spec_id, str) and spec_id:
+        return spec_id
+    session = _golden_path_session_for_project(project_id)
+    if session is not None:
+        detail = _golden_path_detail_payload(session)
+        if isinstance(detail.get("spec_id"), str) and detail.get("spec_id"):
+            return str(detail["spec_id"])
+    raise HTTPException(status_code=404, detail="Project spec is not available yet.")
+
+
+def _project_spec_payload(project_id: str) -> dict[str, Any]:
+    spec_id = _project_spec_id(project_id)
+    return _seed_artifact_if_missing(spec_id)
+
+
+def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
+    payload = _archive_siege_runtime_controls_payload()
+    if project_id == DEFAULT_PROJECT_ID:
+        return payload
+    spec_payload = _project_spec_payload(project_id)
+    runtime = spec_payload.get("runtime_controls")
+    if isinstance(runtime, dict):
+        payload["genre_bundle_id"] = runtime.get("genre_bundle_id") or payload["genre_bundle_id"]
+        payload["style_preset_id"] = runtime.get("style_preset_id") or payload["style_preset_id"]
+        selected = runtime.get("selected_packs", {})
+        if isinstance(selected, dict):
+            payload["selected_packs"].update({key: value for key, value in selected.items() if value})
+        notes = runtime.get("control_notes")
+        if isinstance(notes, list) and notes:
+            payload["control_notes"] = notes
+    return payload
+
+
+def _project_selected_framework_id(project_id: str) -> str:
+    spec_payload = _project_spec_payload(project_id)
+    return str(spec_payload.get("story_architecture", {}).get("framework_id") or "save-the-cat")
+
+
+def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
+    surfaces = _archive_siege_runtime_control_surfaces(
+        _project_runtime_controls_payload(project_id),
+        _project_selected_framework_id(project_id),
+    )
+    for surface in surfaces:
+        default_behavior = str(surface.get("default_behavior") or "")
+        if default_behavior.startswith("Archive Siege"):
+            surface["default_behavior"] = default_behavior.replace("Archive Siege", _project_title(project_id), 1)
+    return surfaces
+
+
+def _project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
+    surfaces = _project_runtime_control_surfaces(project_id)
+    framework_surface = next(
+        (item for item in surfaces if item["control_path"] == "story_architecture.framework_id"),
+        {"selected_id": "save-the-cat"},
+    )
+    return {
+        "project_id": project_id,
+        "spec_id": _project_spec_id(project_id),
+        "framework_registry": _story_framework_registry(),
+        "selected_framework_id": framework_surface["selected_id"],
+        "controls": surfaces,
+        "governance_note": (
+            f"{_project_title(project_id)} uses repo libraries and extracted packs as visible runtime controls. "
+            "Unknown-rights assets remain abstraction-only downstream."
+        ),
+        "downstream_effects": {
+            "spec_review": "Framework and active controls are editable in the surfaced Blueprint.",
+            "planning": "Framework selection rewrites visible planning role labels and pacing notes.",
+            "draft_trace": "Chapter packets snapshot active framework and control selections at draft time.",
+            "qa": "QA gates reference the active framework, style, and editorial constraints.",
+            "editorial": "Editorial brief context reports the currently selected runtime controls.",
+        },
+    }
+
+
+def _project_runtime_control_options(control_path: str) -> list[dict[str, Any]]:
+    return _archive_siege_runtime_control_options(control_path)
+
+
+def _project_runtime_control_detail(project_id: str, control_path: str) -> dict[str, Any]:
+    detail = _archive_siege_runtime_control_detail(control_path)
+    if "project_id" in detail:
+        detail["project_id"] = project_id
+    return detail
+
+
+def _project_planning_artifact_id(project_id: str) -> str:
+    return _planning_artifact_id(_project_spec_id(project_id))
+
+
+def _project_planning_artifact(project_id: str) -> dict[str, Any]:
+    return _seed_planning_artifact(_project_spec_id(project_id))
+
+
+def _project_planning_rows(project_id: str) -> list[dict[str, Any]]:
+    return list(_project_planning_artifact(project_id).get("rows", []))
+
+
+def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_planning_chapters()
+    planning_artifact = _project_planning_artifact(project_id)
+    chapters: list[dict[str, Any]] = []
+    for row in planning_artifact.get("rows", []):
+        if not isinstance(row, dict):
+            continue
+        chapters.append(
+            {
+                "chapter_id": row.get("chapter_id") or f"CH-{project_id}-{int(row.get('chapter_number') or 0):03d}",
+                "chapter_number": int(row.get("chapter_number") or 0),
+                "title": row.get("title") or f"Chapter {int(row.get('chapter_number') or 0)}",
+                "summary": row.get("chapter_summary") or row.get("notes") or "",
+                "pov_character": row.get("pov") or "Unassigned",
+                "word_count_target": int(row.get("target_words") or 0),
+                "key_events": row.get("key_events") or [],
+                "emotional_arc": row.get("emotional_arc") or "",
+            }
+        )
+    return chapters
+
+
+def _project_compiled_snapshot(project_id: str, spec_payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_compiled_snapshot(spec_payload)
+    spec = spec_payload or _project_spec_payload(project_id)
+    spec_id = _project_spec_id(project_id)
+    governed_revision = str(spec.get("revision_id") or spec.get("metadata", {}).get("id") or spec_id)
+    planning_artifact_id = _project_planning_artifact_id(project_id)
+    return {
+        "snapshot_id": f"GSNAP-{spec_id}",
+        "source_document_ids": [governed_revision, planning_artifact_id],
+        "compiled_from_revision_id": governed_revision,
+        "lock_status": str(spec.get("lock_status") or "unlocked"),
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "stale_reasons": [],
+    }
+
+
+def _project_predraft_reference_payloads(
+    project_id: str, spec_payload: dict[str, Any] | None = None
+) -> dict[str, dict[str, Any]]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_predraft_reference_payloads(spec_payload)
+    planning_artifact = _project_planning_artifact(project_id)
+    planning_artifact_id = str(planning_artifact.get("metadata", {}).get("id") or "")
+    planning_revision_id = str(
+        planning_artifact.get("revision_id")
+        or planning_artifact.get("metadata", {}).get("id")
+        or planning_artifact_id
+    )
+    return {
+        "scene_plan": {
+            "ref_id": "predraft:scene_plan",
+            "ref_type": "predraft_artifact",
+            "label": "Planning board",
+            "artifact_id": planning_artifact_id,
+            "revision_id": planning_revision_id,
+            "summary": planning_artifact.get("metadata", {}).get("summary") or "Project planning rows",
+            "governance_mode": "project-backed",
+            "rights_posture": "owned",
+        },
+        "planning_notes": {
+            "ref_id": "predraft:planning_notes",
+            "ref_type": "predraft_artifact",
+            "label": "Planning notes",
+            "artifact_id": planning_artifact_id,
+            "revision_id": planning_revision_id,
+            "summary": "Planning notes are currently sourced from the project planning rows.",
+            "governance_mode": "project-backed",
+            "rights_posture": "owned",
+        },
+    }
+
+
+def _project_runtime_control_audit(project_id: str) -> list[dict[str, Any]]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_runtime_control_audit()
+    return _archive_siege_runtime_control_audit(
+        _project_runtime_controls_payload(project_id),
+        _project_selected_framework_id(project_id),
+    )
+
+
+def _project_governing_context(
+    project_id: str,
+    spec_payload: dict[str, Any] | None = None,
+    runtime_controls: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    spec = spec_payload or _project_spec_payload(project_id)
+    runtime = runtime_controls or _project_runtime_controls_payload(project_id)
+    framework_id = spec.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    return {
+        "spec": spec,
+        "runtime_controls": runtime,
+        "framework_id": framework_id,
+        "governed_revision": str(
+            spec.get("revision_id") or spec.get("metadata", {}).get("id") or _project_spec_id(project_id)
+        ),
+        "predraft_refs": _project_predraft_reference_payloads(project_id, spec),
+        "runtime_control_audit": _project_runtime_control_audit(project_id),
+    }
+
+
+def _project_scene_plan_row_for_packet(
+    project_id: str,
+    packet: dict[str, Any] | None = None,
+    *,
+    chapter_number: int | None = None,
+    planning_row_id: str | None = None,
+) -> dict[str, Any]:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_scene_plan_row_for_packet(
+            packet,
+            chapter_number=chapter_number,
+            planning_row_id=planning_row_id,
+        )
+    rows = _project_planning_rows(project_id)
+    target_row_id = planning_row_id or (packet or {}).get("planning_row_id")
+    if target_row_id:
+        for row in rows:
+            if row.get("id") == target_row_id:
+                return row
+    target_chapter_number = int(chapter_number or (packet or {}).get("chapter_number") or 0)
+    return next(
+        (row for row in rows if int(row.get("chapter_number") or 0) == target_chapter_number),
+        {},
+    )
+
+def _project_checkpoint_for_artifact(project_id: str, artifact_id: str | None) -> str | None:
+    if project_id == DEFAULT_PROJECT_ID:
+        return _archive_siege_checkpoint_for_artifact(artifact_id)
+    if not artifact_id:
+        return None
+    if artifact_id == _project_spec_id(project_id):
+        return "spec"
+    if artifact_id == _project_planning_artifact_id(project_id) or artifact_id.startswith("PLAN-"):
+        return "planning"
+    path = _artifact_path(artifact_id)
+    if path.exists():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("metadata", {}).get("type") == "chapter_packet":
+            return _packet_state_checkpoint(payload.get("queue_state", "planned"))
+    return None
+
 def _archive_siege_run_detail_payload() -> dict[str, Any]:
     input_payload = _archive_siege_seed_input()
     concepts = _archive_siege_concept_packets()
@@ -4965,6 +5411,8 @@ def _archive_siege_session_state() -> GoldenPathSessionState:
     payload = _archive_siege_run_detail_payload()
     return GoldenPathSessionState(
         run_id=ARCHIVE_SIEGE_RUN_ID,
+        project_id=DEFAULT_PROJECT_ID,
+        project_title=ARCHIVE_SIEGE_PROJECT_TITLE,
         status="completed",
         created_at="2026-03-27T12:00:00+00:00",
         updated_at="2026-03-27T12:00:00+00:00",
@@ -5902,6 +6350,42 @@ def _predraft_artifact_validation_errors(
 
 
 def _predraft_validation_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+    if project_id != DEFAULT_PROJECT_ID:
+        spec = _project_spec_payload(project_id)
+        planning_artifact = _project_planning_artifact(project_id)
+        artifact_ids = [planning_artifact.get("metadata", {}).get("id")]
+        artifact_states: dict[str, Any] = {}
+        blocking_reasons: list[str] = []
+        if spec.get("lock_status") != "locked":
+            blocking_reasons.append("Locked Blueprint is required before pre-draft approval can pass.")
+        planning_artifact_id = str(planning_artifact.get("metadata", {}).get("id") or "")
+        if planning_artifact_id:
+            validation = _artifact_validation_result(planning_artifact_id, planning_artifact)
+            artifact_states[planning_artifact_id] = {
+                "artifact_id": planning_artifact_id,
+                "artifact_type": planning_artifact.get("metadata", {}).get("type"),
+                "ok": validation["ok"],
+                "status": validation["status"],
+                "error_count": validation["summary"]["error_count"],
+                "warning_count": validation["summary"]["warning_count"],
+            }
+            if not validation["ok"]:
+                blocking_reasons.append(
+                    f"{planning_artifact_id} failed validation and must be repaired before planning approval."
+                )
+        required_ids = [artifact_id for artifact_id in artifact_ids if artifact_id]
+        validated_count = sum(
+            1 for artifact_id in required_ids if artifact_states.get(artifact_id, {}).get("ok")
+        )
+        return {
+            "ready": not blocking_reasons,
+            "validated_count": validated_count,
+            "required_count": len(required_ids),
+            "required_artifact_ids": required_ids,
+            "artifact_states": artifact_states,
+            "blocking_reasons": blocking_reasons,
+            "missing_control_paths": [],
+        }
     spec = _archive_siege_active_spec()
     required_artifact_ids = _predraft_required_artifact_ids()
     artifact_ids = required_artifact_ids + [ARCHIVE_SIEGE_PLANNING_NOTES_ID]
@@ -6166,17 +6650,11 @@ def _load_workstation_state(project_id: str) -> dict:
     _ensure_archive_siege_seeded()
     path = _workstation_state_path(project_id)
     if not path.exists():
-        state = {
-            "project_id": project_id,
-            "revision": 0,
-            "binder_order": [],
-            "binder_titles": {},
-            "planning": {},
-        }
+        state = _default_workstation_state(project_id)
         _chapter_packet_current_ids(state)
         return state
     state = json.loads(path.read_text(encoding="utf-8"))
-    default_state = _archive_siege_project_state(project_id)
+    default_state = _default_workstation_state(project_id)
     changed = False
     for key, value in default_state.items():
         if key not in state:
@@ -6224,15 +6702,19 @@ def _save_workstation_state(project_id: str, state: dict) -> None:
 def _ensure_chapter_packets_seeded(project_id: str = DEFAULT_PROJECT_ID) -> None:
     state = _load_workstation_state(project_id)
     current_ids = _chapter_packet_current_ids(state)
-    rows = {row["chapter_number"]: row for row in _archive_siege_planning_rows()}
-    manuscripts = {
-        1: "<p>Mara Vale trusted the archive more than she trusted any elected official in the city, which was why the casualty list made her nauseous before she could explain it.</p><p>The dead boy's name had been there at midnight. By dawn, the line carried a blank registry token and a timestamp no one in cold storage was authorized to touch.</p>",
-        2: "<p>Jonah Reed carried contraband like other men carried umbrellas: with practiced indifference and the expectation that bad weather would justify him.</p><p>He set the market ledger on Mara's terminal as if he were returning a library book. The file was already open to a list of civic memory futures somebody had bought two weeks ahead of the council vote.</p>",
-    }
-    context = _archive_siege_governing_context()
+    rows = {row["chapter_number"]: row for row in _project_planning_rows(project_id)}
+    manuscripts = (
+        {
+            1: "<p>Mara Vale trusted the archive more than she trusted any elected official in the city, which was why the casualty list made her nauseous before she could explain it.</p><p>The dead boy's name had been there at midnight. By dawn, the line carried a blank registry token and a timestamp no one in cold storage was authorized to touch.</p>",
+            2: "<p>Jonah Reed carried contraband like other men carried umbrellas: with practiced indifference and the expectation that bad weather would justify him.</p><p>He set the market ledger on Mara's terminal as if he were returning a library book. The file was already open to a list of civic memory futures somebody had bought two weeks ahead of the council vote.</p>",
+        }
+        if project_id == DEFAULT_PROJECT_ID
+        else {}
+    )
+    context = _project_governing_context(project_id)
     changed = False
-    for chapter in _archive_siege_planning_chapters():
-        packet_id = _chapter_packet_identity(chapter["chapter_number"])
+    for chapter in _project_planning_chapters(project_id):
+        packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
         current_ids.setdefault(packet_id, packet_id)
         packet_path = _artifact_path(packet_id)
         payload: dict[str, Any] | None = None
@@ -6242,6 +6724,7 @@ def _ensure_chapter_packets_seeded(project_id: str = DEFAULT_PROJECT_ID) -> None
                 rows[chapter["chapter_number"]],
                 manuscripts=manuscripts,
                 context=context,
+                project_id=project_id,
             )
             _write_json(_artifact_path(packet_id), payload)
             changed = True
@@ -6263,6 +6746,7 @@ def _ensure_chapter_packets_seeded(project_id: str = DEFAULT_PROJECT_ID) -> None
                 rows[chapter["chapter_number"]],
                 manuscripts=manuscripts,
                 context=context,
+                project_id=project_id,
             )
             upgraded.setdefault(
                 "governed_by_spec_revision_id", payload.get("governed_by_spec_revision_id")
@@ -6578,6 +7062,33 @@ def _archive_siege_release_bundle_payload(
     packets: list[dict[str, Any]],
     release_state: dict[str, Any],
 ) -> dict[str, Any]:
+    if project_id != DEFAULT_PROJECT_ID:
+        return {
+            "scope": "release",
+            "project_id": project_id,
+            "project_title": state.get("project_title", _project_title(project_id)),
+            "release_state": release_state,
+            "release_manifest": {
+                "generated_at": datetime.now(tz=UTC).isoformat(),
+                "approved_chapter_count": len(packets),
+                "release_ready": True,
+                "governing_spec_revision_id": release_state.get("governing_spec_revision_id"),
+                "predraft_revision_ids": release_state.get("predraft_revision_ids", {}),
+                "runtime_control_audit": release_state.get("runtime_control_audit", []),
+                "export_manifest_revision_id": None,
+            },
+            "chapter_release_records": _archive_siege_chapter_release_records(packets, release_state),
+            "approved_chapters": [
+                {
+                    "packet_id": packet.get("packet_id"),
+                    "artifact_id": packet.get("metadata", {}).get("id"),
+                    "chapter_number": packet.get("chapter_number"),
+                    "title": packet.get("title"),
+                    "manuscript_html": packet.get("manuscript_html"),
+                }
+                for packet in packets
+            ],
+        }
     support = _archive_siege_release_supporting_artifacts(project_id)
     locked_spec = support["locked_spec"]
     chapter_release_records = _archive_siege_chapter_release_records(packets, release_state)
@@ -7272,7 +7783,8 @@ def _apply_framework_selection(
 ) -> dict[str, Any]:
     if framework_id not in _interim_story_framework_values():
         raise HTTPException(status_code=400, detail="Unknown framework id.")
-    spec = _seed_artifact_if_missing(ARCHIVE_SIEGE_SPEC_ID)
+    spec_id = _project_spec_id(project_id)
+    spec = _seed_artifact_if_missing(spec_id)
     if spec.get("lock_status") == "locked":
         raise HTTPException(
             status_code=409,
@@ -7284,7 +7796,7 @@ def _apply_framework_selection(
     spec["story_architecture"]["beat_model"] = framework_id
     framework_summary = next(
         (item["summary"] for item in _story_framework_registry() if item["id"] == framework_id),
-        "Archive Siege framework updated.",
+        f"{_project_title(project_id)} framework updated.",
     )
     spec["story_architecture"]["framework_notes"] = framework_summary
     spec.setdefault("runtime_controls", {}).setdefault("control_notes", [])
@@ -7296,11 +7808,14 @@ def _apply_framework_selection(
     spec["updated_by"] = "archive-siege-runtime-controls"
     spec["updated_at"] = datetime.now(tz=UTC).isoformat()
     spec.setdefault("metadata", {})["updated"] = datetime.now(tz=UTC).date().isoformat()
-    _write_json(_artifact_path(ARCHIVE_SIEGE_SPEC_ID), spec)
-    _sync_archive_siege_predraft_artifacts(
-        project_id,
-        note=f"Framework changed to {framework_id}.",
-    )
+    _write_json(_artifact_path(spec_id), spec)
+    if project_id == DEFAULT_PROJECT_ID:
+        _sync_archive_siege_predraft_artifacts(
+            project_id,
+            note=f"Framework changed to {framework_id}.",
+        )
+    else:
+        _refresh_chapter_factory_derivatives(project_id)
     return spec
 
 
@@ -7309,24 +7824,25 @@ def _create_spec_change_request(
     requested_changes: list[dict[str, Any]],
     project_id: str = DEFAULT_PROJECT_ID,
 ) -> dict[str, Any]:
-    spec = _seed_artifact_if_missing(ARCHIVE_SIEGE_SPEC_ID)
+    spec_id = _project_spec_id(project_id)
+    spec = _seed_artifact_if_missing(spec_id)
     if spec.get("lock_status") != "locked":
         raise HTTPException(
             status_code=409,
-            detail="Spec change requests are only required while the flagship spec is locked.",
+            detail="Spec change requests are only required while the governing Blueprint is locked.",
         )
     request_id = _new_id("SCR")
     payload = {
         "metadata": _archive_siege_metadata(
             request_id,
             "spec_change_request",
-            "Archive Siege locked-spec change request.",
-            depends_on=[ARCHIVE_SIEGE_SPEC_ID],
-            tags=["spec-change", "archive-siege"],
+            f"{_project_title(project_id)} locked-spec change request.",
+            depends_on=[spec_id],
+            tags=["spec-change", project_id.lower()],
         ),
         "request_id": request_id,
-        "target_spec_id": ARCHIVE_SIEGE_SPEC_ID,
-        "current_spec_revision_id": spec.get("revision_id", ARCHIVE_SIEGE_SPEC_ID),
+        "target_spec_id": spec_id,
+        "current_spec_revision_id": spec.get("revision_id", spec_id),
         "approval_status": "pending",
         "rationale": rationale,
         "requested_changes": requested_changes,
@@ -7349,7 +7865,7 @@ def _create_spec_change_request(
 
 
 def _require_chapter_factory_upstream_gates(project_id: str = DEFAULT_PROJECT_ID) -> None:
-    spec = _seed_artifact_if_missing(ARCHIVE_SIEGE_SPEC_ID)
+    spec = _project_spec_payload(project_id)
     if spec.get("lock_status") != "locked":
         raise HTTPException(
             status_code=409, detail="Chapter packets can only advance from a locked spec."
@@ -7387,10 +7903,11 @@ def _generated_packet_draft_html(packet: dict[str, Any], *, regenerated: bool = 
     key_events = snapshot.get("key_events", [])
     event_line = "; ".join(key_events[:3]) if key_events else summary
     framework_id = trace.get("framework_id", "save-the-cat")
+    project_title = str(trace.get("project_title") or packet.get("title") or "the current project")
     lead = (
         "Rebuilt under bounded regeneration"
         if regenerated
-        else "Drafted from the locked Archive Siege spec"
+        else f"Drafted from the locked {project_title} Blueprint"
     )
     return (
         f"<p>{lead}, {pov} carries the {structure_role.lower()} through the archive district as the city's record-keepers try to narrow what counts as truth.</p>"
@@ -7439,7 +7956,7 @@ def _update_packet_manuscript(
 def _draft_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if packet.get("queue_state") not in {"planned", "ready_to_draft"}:
         raise HTTPException(
@@ -7453,7 +7970,7 @@ def _draft_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict
     packet.setdefault("trace_metadata", {})["draft_execution"] = {
         "mode": "chapter-packet",
         "generated_at": datetime.now(tz=UTC).isoformat(),
-        "active_controls": _archive_siege_runtime_controls_payload(),
+        "active_controls": _project_runtime_controls_payload(project_id),
         "governing_spec_revision_id": packet.get("governing_matrix", {}).get("spec_revision_id"),
         "predraft_revision_ids": packet.get("trace_metadata", {})
         .get("predraft_refs", {})
@@ -7495,7 +8012,7 @@ def _review_packet_continuity(
     note: str | None = None,
 ) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if packet.get("queue_state") != "continuity_review":
         raise HTTPException(status_code=409, detail="Packet is not awaiting continuity review.")
@@ -7571,7 +8088,7 @@ def _review_packet_continuity(
 
 def _rerun_packet_qa(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if any(proposal["status"] == "pending" for proposal in packet.get("continuity_proposals", [])):
         raise HTTPException(status_code=409, detail="Resolve continuity proposals before QA.")
@@ -7612,7 +8129,7 @@ def _apply_packet_revision(
     note: str | None = None,
 ) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if packet.get("queue_state") != "revision_required":
         raise HTTPException(status_code=409, detail="Packet is not currently in revision.")
@@ -7672,7 +8189,7 @@ def _apply_packet_revision(
 def _regenerate_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if int(packet.get("regeneration_used", 0)) >= int(packet.get("regeneration_budget", 0)):
         raise HTTPException(
@@ -7733,7 +8250,7 @@ def _approve_packet(
     note: str | None = None,
 ) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
-    row = _archive_siege_scene_plan_row_for_packet(packet)
+    row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
     if status == "rejected":
         packet["approval_status"] = "rejected"
@@ -7840,6 +8357,105 @@ def _workstation_checkpoint_payloads(
         ),
         "export": "running" if not active_release_state["ready"] else "completed",
     }
+    if project_id != DEFAULT_PROJECT_ID:
+        spec_id = _project_spec_id(project_id)
+        planning_id = _project_planning_artifact_id(project_id)
+        blueprint = [
+            {
+                "checkpoint_id": "spec",
+                "label": "Blueprint",
+                "summary": "The project Blueprint governs story architecture, planning defaults, and downstream review.",
+                "default_behavior": "The Blueprint remains the governing baseline for planning and chapter work.",
+                "artifact_ids": [spec_id],
+                "default_artifact_id": spec_id,
+                "lock_status": str(_project_spec_payload(project_id).get("lock_status") or "unlocked"),
+                "stage_status": "completed",
+            },
+            {
+                "checkpoint_id": "planning",
+                "label": "Planning",
+                "summary": "Project-backed planning rows and board state remain editable before chapter execution.",
+                "default_behavior": "Planning approval remains explicit before chapter packets advance.",
+                "artifact_ids": [planning_id],
+                "default_artifact_id": planning_id,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["planning"],
+            },
+            {
+                "checkpoint_id": "draft",
+                "label": "Draft",
+                "summary": "Chapter packets inherit the current planning state and remain manually editable.",
+                "default_behavior": "Draft chapters default from planning but remain under governance review.",
+                "artifact_ids": [packet.get("metadata", {}).get("id") for packet in packets],
+                "default_artifact_id": packets[0].get("metadata", {}).get("id") if packets else None,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["draft"],
+            },
+            {
+                "checkpoint_id": "continuity",
+                "label": "Continuity",
+                "summary": "Continuity proposals stay visible after drafting and require explicit review.",
+                "default_behavior": "Continuity updates remain explicit and versioned.",
+                "artifact_ids": [],
+                "default_artifact_id": None,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["continuity"],
+            },
+            {
+                "checkpoint_id": "qa",
+                "label": "Editorial Review",
+                "summary": "QA and editorial findings stay surfaced as chapter-level gates.",
+                "default_behavior": "QA remains blocking until the chapter clears the current obligation set.",
+                "artifact_ids": [],
+                "default_artifact_id": None,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["qa"],
+            },
+            {
+                "checkpoint_id": "revision",
+                "label": "Revision",
+                "summary": "Structured revision tasks remain tied to the surfaced chapter packet state.",
+                "default_behavior": "Revision remains explicit and traceable before approval.",
+                "artifact_ids": [],
+                "default_artifact_id": None,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["revision"],
+            },
+            {
+                "checkpoint_id": "export",
+                "label": "Export",
+                "summary": "Release readiness and export state remain visible from the current project packets.",
+                "default_behavior": "Export packages the surfaced project state at the selected checkpoint.",
+                "artifact_ids": [],
+                "default_artifact_id": None,
+                "lock_status": "unlocked",
+                "stage_status": dynamic_stage_status["export"],
+            },
+        ]
+        payloads = []
+        for item in blueprint:
+            review = review_map.get(item["checkpoint_id"], {})
+            payloads.append(
+                {
+                    **item,
+                    "review_status": review.get("status", "pending"),
+                    "review_note": review.get("note"),
+                    "required_artifact_ids": (
+                        predraft_state["required_artifact_ids"]
+                        if item["checkpoint_id"] == "planning"
+                        else []
+                    ),
+                    "validation_state": (
+                        predraft_state if item["checkpoint_id"] == "planning" else None
+                    ),
+                    "blocking_reasons": (
+                        predraft_state["blocking_reasons"]
+                        if item["checkpoint_id"] == "planning"
+                        else []
+                    ),
+                }
+            )
+        return payloads
     payloads = []
     for blueprint in _archive_siege_checkpoint_blueprint():
         review = review_map.get(blueprint["checkpoint_id"], {})
@@ -7876,6 +8492,7 @@ def _workstation_export_actions(
     release_state: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     active_release_state = release_state or _chapter_packet_release_state(project_id)
+    project_title = _project_title(project_id)
     return [
         {
             "scope": "artifact",
@@ -7896,7 +8513,7 @@ def _workstation_export_actions(
         {
             "scope": "project",
             "label": "Export working project bundle",
-            "description": "Download the full Archive Siege governed workspace state.",
+            "description": f"Download the full {project_title} governed workspace state.",
             "artifact_id": artifact_id,
             "checkpoint_id": checkpoint_id,
             "available": True,
@@ -7918,7 +8535,8 @@ def _workstation_export_actions(
 
 
 def _write_workstation_export_bundle(filename: str, payload: dict[str, Any]) -> dict[str, Any]:
-    export_root = REPO_ROOT / "pipeline" / "06_EXPORTS" / "archive_siege"
+    project_slug = str(payload.get("project_id") or "archive_siege").lower().replace("/", "-")
+    export_root = REPO_ROOT / "pipeline" / "06_EXPORTS" / project_slug
     export_root.mkdir(parents=True, exist_ok=True)
     target = export_root / filename
     _write_json(target, payload)
@@ -8329,10 +8947,16 @@ def create_app() -> FastAPI:
         for artifact_id in _planning_board_ids():
             artifact = _seed_artifact_if_missing(artifact_id)
             metadata = artifact.get("metadata", {})
+            session = _load_golden_path_session_if_present(str(artifact.get("run_id") or ""))
             boards.append(
                 {
                     "artifact_id": artifact_id,
                     "run_id": artifact.get("run_id"),
+                    "project_id": (
+                        _golden_path_session_project_id(session)
+                        if session is not None
+                        else DEFAULT_PROJECT_ID
+                    ),
                     "spec_id": artifact.get("parent_spec_id"),
                     "variant_key": artifact.get("variant_key", "default"),
                     "branch_label": artifact.get("branch_label", "Default"),
@@ -8781,20 +9405,32 @@ def create_app() -> FastAPI:
         _refresh_chapter_factory_derivatives(project_id)
         state = _load_workstation_state(project_id)
         active_artifact_id = state.get(
-            "last_selected_artifact_id", state.get("default_artifact_id", ARCHIVE_SIEGE_SPEC_ID)
+            "last_selected_artifact_id",
+            state.get("default_artifact_id", _project_spec_id(project_id)),
         )
         active_checkpoint_id = (
             state.get("active_checkpoint_id")
-            or _archive_siege_checkpoint_for_artifact(active_artifact_id)
+            or _project_checkpoint_for_artifact(project_id, active_artifact_id)
             or "spec"
         )
-        artifact_ids = [
-            artifact_id
-            for artifact_id in sorted(_all_artifact_ids())
-            if artifact_id != ARCHIVE_SIEGE_INTERIM_PLAN_ID
-            and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
-            != "chapter_packet"
-        ]
+        if project_id == DEFAULT_PROJECT_ID:
+            artifact_ids = [
+                artifact_id
+                for artifact_id in sorted(_all_artifact_ids())
+                if artifact_id != ARCHIVE_SIEGE_INTERIM_PLAN_ID
+                and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
+                != "chapter_packet"
+            ]
+        else:
+            artifact_ids = [
+                artifact_id
+                for artifact_id in state.get("binder_order", [])
+                if isinstance(artifact_id, str)
+                and artifact_id
+                and _artifact_path(artifact_id).exists()
+                and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
+                != "chapter_packet"
+            ]
         order = [item for item in state.get("binder_order", []) if item in artifact_ids]
         order.extend([item for item in artifact_ids if item not in order])
         chapter_packets = _list_chapter_packets(project_id)
@@ -8807,7 +9443,7 @@ def create_app() -> FastAPI:
             "id": root_id,
             "parent_id": None,
             "title": state.get("binder_titles", {}).get(
-                root_id, state.get("project_title", ARCHIVE_SIEGE_PROJECT_TITLE)
+                root_id, state.get("project_title", _project_title(project_id))
             ),
             "kind": "folder",
             "status": "active",
@@ -8825,20 +9461,19 @@ def create_app() -> FastAPI:
             "artifact_id": None,
             "editor_route": None,
             "metadata": {
-                "checkpoint_id": "planning",
-                "validation_state": _predraft_validation_state(project_id),
-            },
-        }
+                    "checkpoint_id": "planning",
+                    "validation_state": _predraft_validation_state(project_id),
+                },
+            }
 
         for artifact_id in order:
             artifact = _seed_artifact_if_missing(artifact_id)
             kind = _artifact_kind(artifact)
-            checkpoint_id = _archive_siege_checkpoint_for_artifact(artifact_id)
+            checkpoint_id = _project_checkpoint_for_artifact(project_id, artifact_id)
             node_id = f"artifact::{artifact_id}"
             parent_id = (
                 predraft_folder_id
-                if artifact_id
-                in (*ARCHIVE_SIEGE_PREDRAFT_ARTIFACT_IDS, ARCHIVE_SIEGE_PLANNING_BOARD_ID)
+                if checkpoint_id == "planning"
                 else root_id
             )
             nodes[node_id] = {
@@ -8854,10 +9489,10 @@ def create_app() -> FastAPI:
                     "type": artifact.get("metadata", {}).get("type"),
                     "revision_id": artifact.get("revision_id", artifact_id),
                     "checkpoint_id": checkpoint_id,
-                    "run_id": ARCHIVE_SIEGE_RUN_ID,
+                    "run_id": _project_run_id(project_id),
                 },
             }
-            if artifact.get("metadata", {}).get("type") == "scene_plan":
+            if artifact.get("metadata", {}).get("type") in {"scene_plan", "interim_planning_board"}:
                 planning_artifact = artifact
                 rows = planning_artifact.get("rows", [])
                 row_map = {
@@ -8883,10 +9518,12 @@ def create_app() -> FastAPI:
                         "lock_status": planning_artifact.get("lock_status", "unlocked"),
                         "artifact_id": artifact_id,
                         "planning_row_id": row_id,
-                        "editor_route": f"/workstation?artifact_id={quote(artifact_id)}&row_id={quote(row_id)}",
+                        "editor_route": (
+                            f"/workstation?project_id={quote(project_id)}&artifact_id={quote(artifact_id)}&row_id={quote(row_id)}"
+                        ),
                         "metadata": {
                             "checkpoint_id": "planning",
-                            "spec_id": ARCHIVE_SIEGE_SPEC_ID,
+                            "spec_id": _project_spec_id(project_id),
                             "framework_id": row.get("framework_id"),
                         },
                     }
@@ -8919,7 +9556,7 @@ def create_app() -> FastAPI:
                 "status": packet.get("queue_state", "planned"),
                 "lock_status": packet.get("lock_status", "unlocked"),
                 "artifact_id": packet_artifact_id,
-                "editor_route": f"/workstation?artifact_id={quote(packet_artifact_id)}",
+                "editor_route": f"/workstation?project_id={quote(project_id)}&artifact_id={quote(packet_artifact_id)}",
                 "metadata": {
                     "type": "chapter_packet",
                     "checkpoint_id": checkpoint_id,
@@ -8931,17 +9568,17 @@ def create_app() -> FastAPI:
 
         return {
             "project_id": project_id,
-            "project_title": state.get("project_title", ARCHIVE_SIEGE_PROJECT_TITLE),
-            "flagship_run_id": state.get("flagship_run_id", ARCHIVE_SIEGE_RUN_ID),
+            "project_title": state.get("project_title", _project_title(project_id)),
+            "flagship_run_id": state.get("flagship_run_id", _project_run_id(project_id)),
             "root_id": root_id,
             "nodes": list(nodes.values()),
             "canonical_order": order,
             "revision": state.get("revision", 0),
-            "default_artifact_id": state.get("default_artifact_id", ARCHIVE_SIEGE_SPEC_ID),
+            "default_artifact_id": state.get("default_artifact_id", _project_spec_id(project_id)),
             "active_checkpoint_id": active_checkpoint_id,
             "checkpoint_states": _workstation_checkpoint_payloads(project_id, release_state),
-            "surfaced_runtime_controls": _archive_siege_runtime_control_surfaces(),
-            "runtime_control_catalog": _archive_siege_runtime_control_catalog(),
+            "surfaced_runtime_controls": _project_runtime_control_surfaces(project_id),
+            "runtime_control_catalog": _project_runtime_control_catalog(project_id),
             "chapter_packets": [
                 _chapter_packet_api_payload(packet, project_id, release_state)
                 for packet in chapter_packets
@@ -8951,7 +9588,7 @@ def create_app() -> FastAPI:
                 project_id, active_artifact_id, active_checkpoint_id, release_state
             ),
             "ambiguities": [
-                "Archive Siege pre-draft approval is blocked until the structure model, scene plan, cast maps, and world rules validate against the locked spec.",
+                f"{_project_title(project_id)} keeps pre-draft approval explicit before chapter packets advance.",
                 "Imported runtime packs remain visible and selectable, but unknown-rights packs stay in structured abstraction mode downstream.",
             ],
         }
@@ -9068,11 +9705,13 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/runtime-controls/catalog")
     def workstation_runtime_control_catalog(project_id: str = DEFAULT_PROJECT_ID) -> dict:
         _ensure_chapter_packets_seeded(project_id)
-        return _archive_siege_runtime_control_catalog()
+        return _project_runtime_control_catalog(project_id)
 
     @app.get("/api/workstation/runtime-controls/detail")
-    def workstation_runtime_control_detail(control_path: str) -> dict:
-        return _archive_siege_runtime_control_detail(control_path)
+    def workstation_runtime_control_detail(
+        control_path: str, project_id: str = DEFAULT_PROJECT_ID
+    ) -> dict:
+        return _project_runtime_control_detail(project_id, control_path)
 
     @app.patch("/api/workstation/runtime-controls/{control_path:path}")
     def workstation_runtime_control_update(
@@ -9080,19 +9719,20 @@ def create_app() -> FastAPI:
         request: RuntimeControlUpdateRequest,
         project_id: str = DEFAULT_PROJECT_ID,
     ) -> dict:
-        spec = _seed_artifact_if_missing(ARCHIVE_SIEGE_SPEC_ID)
+        spec_id = _project_spec_id(project_id)
+        spec = _seed_artifact_if_missing(spec_id)
         if spec.get("lock_status") == "locked":
             raise HTTPException(
                 status_code=409,
                 detail="Locked spec requires unlock or a change request before runtime-control edits.",
             )
-        options = _archive_siege_runtime_control_options(control_path)
+        options = _project_runtime_control_options(control_path)
         if not options:
             raise HTTPException(status_code=404, detail="Runtime control not found.")
         if request.selected_id not in {option["id"] for option in options}:
             raise HTTPException(
                 status_code=400,
-                detail="Selected runtime-control option is not available for Archive Siege.",
+                detail="Selected runtime-control option is not available for this project.",
             )
         if control_path == "story_architecture.framework_id":
             spec = _apply_framework_selection(request.selected_id, project_id)
@@ -9100,8 +9740,8 @@ def create_app() -> FastAPI:
                 "ok": True,
                 "control_path": control_path,
                 "selected_id": request.selected_id,
-                "spec_id": ARCHIVE_SIEGE_SPEC_ID,
-                "artifact_id": ARCHIVE_SIEGE_SPEC_ID,
+                "spec_id": spec_id,
+                "artifact_id": spec_id,
                 "planning_updated": True,
                 "spec": spec,
             }
@@ -9113,17 +9753,20 @@ def create_app() -> FastAPI:
         spec["updated_by"] = "archive-siege-runtime-controls"
         spec["updated_at"] = datetime.now(tz=UTC).isoformat()
         spec.setdefault("metadata", {})["updated"] = datetime.now(tz=UTC).date().isoformat()
-        _write_json(_artifact_path(ARCHIVE_SIEGE_SPEC_ID), spec)
-        _sync_archive_siege_predraft_artifacts(
-            project_id,
-            note=request.note or f"{control_path} updated to {request.selected_id}.",
-        )
+        _write_json(_artifact_path(spec_id), spec)
+        if project_id == DEFAULT_PROJECT_ID:
+            _sync_archive_siege_predraft_artifacts(
+                project_id,
+                note=request.note or f"{control_path} updated to {request.selected_id}.",
+            )
+        else:
+            _refresh_chapter_factory_derivatives(project_id)
         return {
             "ok": True,
             "control_path": control_path,
             "selected_id": request.selected_id,
-            "spec_id": ARCHIVE_SIEGE_SPEC_ID,
-            "artifact_id": ARCHIVE_SIEGE_SPEC_ID,
+            "spec_id": spec_id,
+            "artifact_id": spec_id,
             "planning_updated": True,
             "spec": spec,
         }
@@ -9311,17 +9954,17 @@ def create_app() -> FastAPI:
         _refresh_chapter_factory_derivatives(project_id)
         state = _load_workstation_state(project_id)
         artifact_id = (
-            request.artifact_id or state.get("last_selected_artifact_id") or ARCHIVE_SIEGE_SPEC_ID
+            request.artifact_id or state.get("last_selected_artifact_id") or _project_spec_id(project_id)
         )
         checkpoint_id = (
             request.checkpoint_id
-            or _archive_siege_checkpoint_for_artifact(artifact_id)
+            or _project_checkpoint_for_artifact(project_id, artifact_id)
             or state.get("active_checkpoint_id", "spec")
         )
         if request.scope == "artifact":
             artifact = _seed_artifact_if_missing(artifact_id)
             bundle = _write_workstation_export_bundle(
-                f"archive-siege-artifact-{artifact_id}.json",
+                f"{project_id.lower()}-artifact-{artifact_id}.json",
                 {
                     "scope": "artifact",
                     "artifact_id": artifact_id,
@@ -9356,7 +9999,7 @@ def create_app() -> FastAPI:
                     packet["metadata"]["id"]: packet for packet in _list_chapter_packets(project_id)
                 }
             bundle = _write_workstation_export_bundle(
-                f"archive-siege-checkpoint-{checkpoint_id}.json",
+                f"{project_id.lower()}-checkpoint-{checkpoint_id}.json",
                 {
                     "scope": "checkpoint",
                     "checkpoint": checkpoint,
@@ -9389,7 +10032,7 @@ def create_app() -> FastAPI:
                 )
             ordered_packets = _list_chapter_packets(project_id)
             bundle = _write_workstation_export_bundle(
-                "archive-siege-release-bundle.json",
+                f"{project_id.lower()}-release-bundle.json",
                 _archive_siege_release_bundle_payload(
                     project_id,
                     state=state,
@@ -9400,30 +10043,44 @@ def create_app() -> FastAPI:
             return {
                 "ok": True,
                 "scope": "release",
-                "label": "Release export: Archive Siege",
+                "label": f"Release export: {_project_title(project_id)}",
                 "artifact_id": artifact_id,
                 "checkpoint_id": checkpoint_id,
                 **bundle,
             }
         bundle = _write_workstation_export_bundle(
-            "archive-siege-project-bundle.json",
+            f"{project_id.lower()}-project-bundle.json",
             {
                 "scope": "project",
                 "project_id": project_id,
-                "project_title": state.get("project_title", ARCHIVE_SIEGE_PROJECT_TITLE),
-                "run": _golden_path_detail_payload(_archive_siege_session_state()),
-                "workflow": _archive_siege_workflow_payload(),
+                "project_title": state.get("project_title", _project_title(project_id)),
+                "run": (
+                    _golden_path_detail_payload(_golden_path_session_for_project(project_id))
+                    if _golden_path_session_for_project(project_id) is not None
+                    else _golden_path_detail_payload(_archive_siege_session_state())
+                ),
+                "workflow": (
+                    _workflow_state_payload(_project_run_id(project_id))
+                    if _project_run_id(project_id)
+                    else _archive_siege_workflow_payload()
+                ),
                 "checkpoint_states": _workstation_checkpoint_payloads(
                     project_id, release_state := _chapter_packet_release_state(project_id)
                 ),
-                "runtime_controls": _archive_siege_runtime_control_surfaces(),
-                "predraft_artifacts": {
-                    artifact_id: _seed_artifact_if_missing(artifact_id)
-                    for artifact_id in [
-                        *ARCHIVE_SIEGE_PREDRAFT_ARTIFACT_IDS,
-                        ARCHIVE_SIEGE_PLANNING_BOARD_ID,
-                    ]
-                },
+                "runtime_controls": _project_runtime_control_surfaces(project_id),
+                "predraft_artifacts": (
+                    {
+                        artifact_id: _seed_artifact_if_missing(artifact_id)
+                        for artifact_id in [
+                            *ARCHIVE_SIEGE_PREDRAFT_ARTIFACT_IDS,
+                            ARCHIVE_SIEGE_PLANNING_BOARD_ID,
+                        ]
+                    }
+                    if project_id == DEFAULT_PROJECT_ID
+                    else {
+                        _project_planning_artifact_id(project_id): _project_planning_artifact(project_id)
+                    }
+                ),
                 "chapter_packets": {
                     packet.get("metadata", {}).get("id"): packet
                     for packet in _list_chapter_packets(project_id)
@@ -9438,7 +10095,7 @@ def create_app() -> FastAPI:
         return {
             "ok": True,
             "scope": "project",
-            "label": "Project export: Archive Siege working bundle",
+            "label": f"Project export: {_project_title(project_id)} working bundle",
             "artifact_id": artifact_id,
             "checkpoint_id": checkpoint_id,
             **bundle,
@@ -9447,11 +10104,12 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/planning-grid")
     def workstation_planning_grid(
         project_id: str = "PROJ-001",
-        spec_id: str = "SPEC-000001",
+        spec_id: str | None = None,
         sort_by: str | None = None,
         filter_status: str | None = None,
     ) -> dict:
-        planning_artifact = _seed_planning_artifact(spec_id)
+        resolved_spec_id = spec_id or _project_spec_id(project_id)
+        planning_artifact = _seed_planning_artifact(resolved_spec_id)
         rows = planning_artifact.get("rows", [])
         rows_by_id = {row["id"]: row for row in rows if isinstance(row, dict) and row.get("id")}
         canonical_order = [
@@ -9474,10 +10132,14 @@ def create_app() -> FastAPI:
         reorder_enabled = sort_by is None and filter_status is None
         return {
             "project_id": project_id,
-            "spec_id": spec_id,
+            "spec_id": resolved_spec_id,
             "planning_artifact_id": planning_artifact.get("metadata", {}).get("id"),
-            "planning_model": "scene_plan",
-            "planning_source": "Archive Siege scene_plan artifact",
+            "planning_model": planning_artifact.get("metadata", {}).get("type", "scene_plan"),
+            "planning_source": (
+                "Archive Siege scene_plan artifact"
+                if project_id == DEFAULT_PROJECT_ID
+                else "Project-backed planning artifact"
+            ),
             "rows": filtered_rows,
             "canonical_order": canonical_order,
             "reorder_enabled": reorder_enabled,
@@ -9492,7 +10154,7 @@ def create_app() -> FastAPI:
             "governed_by_spec_revision_id": planning_artifact.get("governed_by_spec_revision_id"),
             "validation_state": _predraft_validation_state(project_id),
             "ambiguities": [
-                "Scene-plan rows are governed by the locked spec revision and visible runtime controls.",
+                "Planning rows are governed by the locked Blueprint revision and visible runtime controls.",
                 "Planning approval stays blocked until the required pre-draft artifacts validate cleanly.",
             ],
         }
@@ -9502,9 +10164,10 @@ def create_app() -> FastAPI:
         row_id: str,
         request: PlanningRowUpdateRequest,
         project_id: str = "PROJ-001",
-        spec_id: str = "SPEC-000001",
+        spec_id: str | None = None,
     ) -> dict:
-        planning_artifact = _seed_planning_artifact(spec_id)
+        resolved_spec_id = spec_id or _project_spec_id(project_id)
+        planning_artifact = _seed_planning_artifact(resolved_spec_id)
         if planning_artifact.get("lock_status") == "locked":
             raise HTTPException(
                 status_code=409,
@@ -9522,26 +10185,30 @@ def create_app() -> FastAPI:
         planning_artifact.setdefault("metadata", {})["updated"] = (
             datetime.now(tz=UTC).date().isoformat()
         )
-        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
-        _sync_planning_board_from_scene_plan(planning_artifact)
-        _sync_chapter_packets_from_predraft(
-            planning_artifact,
-            project_id=project_id,
-            note=f"Scene-plan row {row_id} updated.",
-        )
+        _write_json(_artifact_path(_planning_artifact_id(resolved_spec_id)), planning_artifact)
+        if project_id == DEFAULT_PROJECT_ID:
+            _sync_planning_board_from_scene_plan(planning_artifact)
+            _sync_chapter_packets_from_predraft(
+                planning_artifact,
+                project_id=project_id,
+                note=f"Scene-plan row {row_id} updated.",
+            )
         _refresh_chapter_factory_derivatives(project_id)
         return {"ok": True, "row": row, "revision_id": planning_artifact.get("revision_id")}
 
     @app.post("/api/workstation/planning-grid/reorder")
     def workstation_reorder_planning(
-        request: PlanningReorderRequest, project_id: str = "PROJ-001", spec_id: str = "SPEC-000001"
+        request: PlanningReorderRequest,
+        project_id: str = "PROJ-001",
+        spec_id: str | None = None,
     ) -> dict:
         if request.sorted_mode or request.filtered_mode:
             raise HTTPException(
                 status_code=409,
                 detail="Canonical reorder is disabled while sorted or filtered mode is active.",
             )
-        planning_artifact = _seed_planning_artifact(spec_id)
+        resolved_spec_id = spec_id or _project_spec_id(project_id)
+        planning_artifact = _seed_planning_artifact(resolved_spec_id)
         if planning_artifact.get("lock_status") == "locked":
             raise HTTPException(
                 status_code=409,
@@ -9558,13 +10225,14 @@ def create_app() -> FastAPI:
         planning_artifact.setdefault("metadata", {})["updated"] = (
             datetime.now(tz=UTC).date().isoformat()
         )
-        _write_json(_artifact_path(_planning_artifact_id(spec_id)), planning_artifact)
-        _sync_planning_board_from_scene_plan(planning_artifact)
-        _sync_chapter_packets_from_predraft(
-            planning_artifact,
-            project_id=project_id,
-            note="Scene-plan canonical order updated.",
-        )
+        _write_json(_artifact_path(_planning_artifact_id(resolved_spec_id)), planning_artifact)
+        if project_id == DEFAULT_PROJECT_ID:
+            _sync_planning_board_from_scene_plan(planning_artifact)
+            _sync_chapter_packets_from_predraft(
+                planning_artifact,
+                project_id=project_id,
+                note="Scene-plan canonical order updated.",
+            )
         _refresh_chapter_factory_derivatives(project_id)
         return {
             "ok": True,
@@ -9634,6 +10302,7 @@ def create_app() -> FastAPI:
         from novelwriter.golden_path import GoldenPathInput, GoldenPathRunner
 
         run_id = _new_id("GPRUN")
+        project_id = _new_id("PROJ")
         user_input = GoldenPathInput(
             seed_idea=request.seed_idea,
             title=request.title,
@@ -9653,6 +10322,8 @@ def create_app() -> FastAPI:
         stamp = datetime.now(tz=UTC).isoformat()
         session = GoldenPathSessionState(
             run_id=run_id,
+            project_id=project_id,
+            project_title=request.title,
             status="awaiting_concept_greenlight",
             created_at=stamp,
             updated_at=stamp,
@@ -9690,6 +10361,7 @@ def create_app() -> FastAPI:
         if existing:
             return {
                 "run_id": request.run_id,
+                "project_id": _golden_path_session_project_id(session),
                 "spec_id": spec_id,
                 "artifact_id": existing.get("metadata", {}).get("id"),
                 "variant_key": existing.get("variant_key", request.variant_key),
@@ -9706,6 +10378,7 @@ def create_app() -> FastAPI:
         )
         return {
             "run_id": request.run_id,
+            "project_id": _golden_path_session_project_id(session),
             "spec_id": spec_id,
             "artifact_id": created["metadata"]["id"],
             "variant_key": created.get("variant_key"),
