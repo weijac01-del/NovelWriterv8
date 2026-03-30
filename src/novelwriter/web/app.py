@@ -910,12 +910,11 @@ def _archive_siege_active_spec_revision_id(spec_payload: dict[str, Any] | None =
 def _archive_siege_mode_metadata(
     workflow_mode: str = "hybrid",
     *,
-    default_mode: bool | None = None,
+    default_mode: bool = False,
 ) -> dict[str, Any]:
-    resolved_default = workflow_mode == "hybrid" if default_mode is None else default_mode
     return {
         "workflow_mode": workflow_mode,
-        "default_mode": resolved_default,
+        "default_mode": default_mode,
         "stronger_lock_posture": workflow_mode == "quick_draft",
         "mode_note": (
             "Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile."
@@ -3795,7 +3794,7 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
             "spec_id": raw_spec.get("metadata", {}).get("id"),
             "lock_status": raw_spec.get("lock_status", "unlocked"),
             "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
-            "default_mode": mode_metadata.get("default_mode", mode_metadata.get("workflow_mode", "hybrid") == "hybrid"),
+            "default_mode": mode_metadata.get("default_mode", False),
             "mode_note": mode_metadata.get("mode_note"),
             "governing_state": governance.get(
                 "governing_state",
