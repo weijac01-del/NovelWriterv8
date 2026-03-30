@@ -204,6 +204,13 @@ export function WorkstationPage() {
   const [chapterDraftBuffer, setChapterDraftBuffer] = useState('');
   const [proposalDecisions, setProposalDecisions] = useState<Record<string, 'commit' | 'reject'>>({});
 
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam === 'artifact' || tabParam === 'planning' || tabParam === 'raw') {
+      setWorkspaceTab(tabParam);
+    }
+  }, [searchParams]);
+
   const graphQuery = useQuery({
     queryKey: ['workstation-graph'],
     queryFn: () => getWorkstationGraph(),
@@ -363,6 +370,10 @@ export function WorkstationPage() {
   const exportActions = graphQuery.data?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
+  const artifactGovernance = selectedPacket?.governance ?? artifactQuery.data?.artifact?.governance;
+  const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
+  const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
+    ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
   const specNode = graphQuery.data?.nodes.find((node) => node.artifact_id === selectedSpecId)
     ?? graphQuery.data?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
@@ -591,7 +602,7 @@ export function WorkstationPage() {
     onError: (error) => addToast(`Control update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
-  const chapterMutationSuccess = (packet: ChapterPacket, message: string) => {
+  const chapterMutationSuccess = (message: string) => {
     queryClient.invalidateQueries({ queryKey: ['chapter-packets'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-workstation'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-history'] });
@@ -606,7 +617,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return updateChapterPacket(selectedPacket.packet_id, { manuscriptHtml: chapterDraftBuffer });
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Chapter text saved'),
+    onSuccess: () => chapterMutationSuccess('Chapter text saved'),
     onError: (error) => addToast(`Chapter save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -615,7 +626,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return draftChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Chapter drafted from the locked blueprint'),
+    onSuccess: () => chapterMutationSuccess('Chapter drafted from the locked blueprint'),
     onError: (error) => addToast(`Draft failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -630,7 +641,7 @@ export function WorkstationPage() {
         })),
       });
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Continuity review applied'),
+    onSuccess: () => chapterMutationSuccess('Continuity review applied'),
     onError: (error) => addToast(`Continuity review failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -639,7 +650,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return rerunChapterPacketQa(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Editorial check completed'),
+    onSuccess: () => chapterMutationSuccess('Editorial check completed'),
     onError: (error) => addToast(`Editorial check failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -651,7 +662,7 @@ export function WorkstationPage() {
         .map((task) => task.task_id);
       return reviseChapterPacket(selectedPacket.packet_id, { lane, taskIds });
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Revision lane applied'),
+    onSuccess: () => chapterMutationSuccess('Revision lane applied'),
     onError: (error) => addToast(`Revision failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -660,7 +671,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return regenerateChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, 'Redraft created a new chapter version'),
+    onSuccess: () => chapterMutationSuccess('Redraft created a new chapter version'),
     onError: (error) => addToast(`Regeneration failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -669,7 +680,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return approveChapterPacket(selectedPacket.packet_id, { status });
     },
-    onSuccess: (result) => chapterMutationSuccess(result.packet, `Chapter ${result.packet.approval_status}`),
+    onSuccess: (result) => chapterMutationSuccess(`Chapter ${result.packet.approval_status}`),
     onError: (error) => addToast(`Approval failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -720,10 +731,10 @@ export function WorkstationPage() {
 
       {/* Governance & impact summary for current document */}
       <GovernanceSummary
-        freshnessState={artifactQuery.data?.governance?.freshness_state}
-        reconcileState={artifactQuery.data?.governance?.reconcile_state}
-        governingState={artifactQuery.data?.governance?.governing_state}
-        workflowMode={graphQuery.data?.mode_metadata?.workflow_mode}
+        freshnessState={artifactGovernance?.freshness_state}
+        reconcileState={artifactGovernance?.reconcile_state}
+        governingState={artifactGovernance?.governing_state}
+        workflowMode={workflowMode}
         compact
       />
 
@@ -1398,8 +1409,8 @@ export function WorkstationPage() {
         <p className="text-xs text-muted">{currentCheckpoint?.review_note ?? 'No explicit review note recorded yet.'}</p>
 
         {/* Dependency / impact visibility for current document */}
-        {artifactQuery.data?.dependencies && artifactQuery.data.dependencies.length > 0 && (
-          <ImpactSummary dependencies={artifactQuery.data.dependencies} />
+        {artifactDependencies.length > 0 && (
+          <ImpactSummary dependencies={artifactDependencies} />
         )}
       </div>
     );

@@ -12,7 +12,6 @@ import { SettingsPage } from './pages/SettingsPage';
 import { GoldenPathPage } from './pages/GoldenPathPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { WorkstationPage } from './pages/WorkstationPage';
-import { PlanningHubPage } from './pages/PlanningHubPage';
 import { PlanningWorkspacePage } from './pages/PlanningWorkspacePage';
 
 const queryClient = new QueryClient({
@@ -37,11 +36,11 @@ export default function App() {
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
             <Route path="/artifacts" element={<ArtifactBrowserPage />} />
             <Route path="/workstation" element={<WorkstationPage />} />
+            <Route path="/planning" element={<Navigate to="/workstation?tab=planning" replace />} />
             <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
-            <Route path="/planning" element={<PlanningHubPage />} />
             <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>

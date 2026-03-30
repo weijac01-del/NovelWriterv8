@@ -241,6 +241,9 @@ export interface Artifact {
   updated_by?: string;
   updated_at?: string;
   lock_status?: string;
+  mode_metadata?: ModeMetadata | null;
+  governance?: GovernanceStateSnapshot | null;
+  dependencies?: DocumentDependency[];
   [key: string]: unknown;
 }
 

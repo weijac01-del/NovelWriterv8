@@ -1547,6 +1547,13 @@ describe('Archive Siege workstation page', () => {
     expect(unlockArtifact).toHaveBeenCalledWith('SPEC-000001');
   });
 
+  it('honors the planning tab route parameter for Writing Studio reentry', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning');
+
+    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Planning Board' })).toHaveClass('btn-primary');
+  });
+
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 

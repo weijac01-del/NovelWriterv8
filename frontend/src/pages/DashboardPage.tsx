@@ -121,12 +121,12 @@ export function DashboardPage() {
             onClick={() => navigate('/workstation')}
           >
             <div className="stat-card-label">🖊️ Writing Studio</div>
-            <div className="stat-card-meta">Full-control workspace for documents, editing, and governance</div>
+            <div className="stat-card-meta">Full-control workspace for documents, planning, and governance</div>
           </div>
           <div
             className="card stat-card"
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/planning')}
+            onClick={() => navigate('/workstation?tab=planning')}
           >
             <div className="stat-card-label">📋 Planning Board</div>
             <div className="stat-card-meta">Chapter outlines and structure — inside Writing Studio</div>
@@ -190,9 +190,7 @@ export function DashboardPage() {
           <DataTable<RunSummary>
             columns={runsColumns}
             data={recentRuns}
-            onRowClick={(row) =>
-              navigate('/workstation')
-            }
+            onRowClick={() => navigate('/workstation')}
             emptyMessage="No projects found — start a new project above"
           />
         )}
@@ -205,7 +203,7 @@ export function DashboardPage() {
             <button className="btn btn-primary" onClick={() => navigate('/workstation')}>
               🖊️ Open Writing Studio
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/planning')}>
+            <button className="btn btn-secondary" onClick={() => navigate('/workstation?tab=planning')}>
               📋 Planning Board
             </button>
             <button className="btn btn-secondary" onClick={() => navigate('/runs')}>

@@ -298,8 +298,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       {planningSummary && (
         <div className="gp-progress-planning card">
           <div className="card-header">
-            <h3 className="card-title">Planning Board</h3>
+            <h3 className="card-title">Planning Output Ready</h3>
             <p className="card-subtitle">
+              Drafting is now proceeding from the approved Planning Board.{' '}
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {(planningSummary.total_planned_words ?? 0).toLocaleString()} words targeted
             </p>
@@ -315,8 +316,8 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
               ))}
             </ul>
             <div className="mt-4">
-              <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(runId)}/planning`}>
-                Open Planning Board
+              <Link className="btn btn-secondary" to="/workstation?tab=planning">
+                Open Planning Board in Writing Studio
               </Link>
             </div>
           </div>
