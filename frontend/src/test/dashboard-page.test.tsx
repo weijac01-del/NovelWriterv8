@@ -42,12 +42,12 @@ describe('dashboard planning reentry', () => {
     } as never);
   });
 
-  it('routes the Planning Board reentry card into Writing Studio planning mode', async () => {
+  it('routes the Planning Board reentry card into the Planning Board hub', async () => {
     const user = userEvent.setup();
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/workstation" element={<LocationEcho />} />
+        <Route path="/planning" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard'],
     );
@@ -63,6 +63,6 @@ describe('dashboard planning reentry', () => {
 
     await user.click(planningCard!);
 
-    await waitFor(() => expect(screen.getByText('/workstation?tab=planning')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('/planning')).toBeInTheDocument());
   });
 });
