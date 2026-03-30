@@ -2,6 +2,7 @@ import { useEffect, useCallback } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 import type { PrimarySurface } from '../../store/appStore';
+import { buildProjectRoute } from '../../utils/projectRoutes';
 
 /**
  * LEVEL 1 — Global Rail items (always visible)
@@ -9,7 +10,7 @@ import type { PrimarySurface } from '../../store/appStore';
 const GLOBAL_NAV = [
   { to: '/projects', icon: '📚', label: 'Project Selection' },
   { to: '/new-run', icon: '✨', label: 'New Project' },
-  { to: '/artifacts', icon: '🔍', label: 'Search' },
+  { to: '/search', icon: '🔍', label: 'Search' },
   { to: '/settings', icon: '⚙️', label: 'Settings' },
 ];
 
@@ -52,6 +53,9 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
   }
   if (to === '/projects') {
     return pathname === '/projects';
+  }
+  if (to === '/search') {
+    return pathname === '/search';
   }
   return pathname === to || pathname.startsWith(`${to}/`);
 }
@@ -118,16 +122,15 @@ export function AppLayout() {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/artifacts?q=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
-  const handleProjectNavClick = (to: string) => (e: React.MouseEvent) => {
+  const handleProjectNavClick = () => (e: React.MouseEvent) => {
     if (!hasProject) {
       e.preventDefault();
       navigate('/projects');
     }
-    // If project exists, normal NavLink behavior handles it
   };
 
   const toastIcon = (type: string) => {
@@ -141,94 +144,96 @@ export function AppLayout() {
 
   return (
     <div className="app-layout">
-      {/* Global Rail (Level 1) */}
-      <aside className={`global-rail ${sidebarCollapsed ? 'collapsed' : ''}`}>
-        <div className="sidebar-header">
-          <span className="sidebar-logo-icon">📝</span>
-          {!sidebarCollapsed && <span className="sidebar-logo">NovelWriter</span>}
-        </div>
-        <nav className="sidebar-nav">
-          {GLOBAL_NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={() =>
-                `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
-              }
-            >
-              <span className="sidebar-link-icon">{item.icon}</span>
-              {!sidebarCollapsed && <span>{item.label}</span>}
-            </NavLink>
-          ))}
-
-          {/* Project Context Section */}
-          {hasProject && !sidebarCollapsed && (
-            <>
-              <div className="sidebar-divider" />
-              <div className="project-context-badge" onClick={() => navigate('/projects')}>
-                <div className="project-context-label">Current Project</div>
-                <div className="project-context-name" title={currentProjectTitle ?? currentProjectId ?? ''}>
-                  {currentProjectTitle ?? currentProjectId}
-                </div>
-              </div>
-            </>
-          )}
-          {hasProject && sidebarCollapsed && (
-            <>
-              <div className="sidebar-divider" />
-              <div
-                className="project-context-badge collapsed"
-                onClick={() => navigate('/projects')}
-                title={currentProjectTitle ?? currentProjectId ?? 'Current Project'}
+      <div className="rail-stack">
+        {/* Global Rail (Level 1) */}
+        <aside className={`global-rail ${sidebarCollapsed ? 'collapsed' : ''}`}>
+          <div className="sidebar-header">
+            <span className="sidebar-logo-icon">📝</span>
+            {!sidebarCollapsed && <span className="sidebar-logo">NovelWriter</span>}
+          </div>
+          <nav className="sidebar-nav">
+            {GLOBAL_NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={() =>
+                  `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
+                }
               >
-                <span className="sidebar-link-icon">📖</span>
-              </div>
-            </>
-          )}
+                <span className="sidebar-link-icon">{item.icon}</span>
+                {!sidebarCollapsed && <span>{item.label}</span>}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="sidebar-toggle">
+            <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
+              {sidebarCollapsed ? '→' : '← Collapse'}
+            </button>
+          </div>
+        </aside>
 
-          {/* Project Rail (Level 2) — shown inside sidebar below global items */}
-          {hasProject && (
-            <>
-              {!sidebarCollapsed && <div className="sidebar-section-label">Project</div>}
-              {PROJECT_NAV.map((item) => (
+        <aside className={`project-rail ${sidebarCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'project-rail--empty'}`}>
+          <div className="project-rail-header">
+            {hasProject ? (
+              <>
+                <div className="project-context-label">Current Project</div>
+                {!sidebarCollapsed ? (
+                  <button
+                    className="project-rail-project"
+                    onClick={() => navigate('/projects')}
+                    title={currentProjectTitle ?? currentProjectId ?? 'Current Project'}
+                  >
+                    <span className="sidebar-link-icon">📖</span>
+                    <span className="project-context-name">{currentProjectTitle ?? currentProjectId}</span>
+                  </button>
+                ) : (
+                  <button
+                    className="project-rail-project project-rail-project--collapsed"
+                    onClick={() => navigate('/projects')}
+                    title={currentProjectTitle ?? currentProjectId ?? 'Current Project'}
+                  >
+                    <span className="sidebar-link-icon">📖</span>
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                {!sidebarCollapsed && <div className="project-context-label">Current Project</div>}
+                <div className="project-context-empty">
+                  {!sidebarCollapsed && <div className="project-context-empty-text">Select a project to unlock project navigation</div>}
+                  <button
+                    className="btn btn-sm btn-ghost"
+                    style={!sidebarCollapsed ? { marginTop: '0.5rem' } : undefined}
+                    onClick={() => navigate('/projects')}
+                    title="Select a project"
+                  >
+                    {sidebarCollapsed ? '📖' : 'Select a project'}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+
+          <nav className="sidebar-nav project-rail-nav">
+            {PROJECT_NAV.map((item) => {
+              const to = hasProject && currentProjectId ? buildProjectRoute(item.to, currentProjectId) : item.to;
+              return (
                 <NavLink
                   key={`project-${item.to}`}
-                  to={item.to}
-                  onClick={handleProjectNavClick(item.to)}
+                  to={to}
+                  onClick={handleProjectNavClick()}
                   className={() =>
-                    `sidebar-link sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
+                    `sidebar-link sidebar-link--project ${!hasProject ? 'sidebar-link--disabled' : ''} ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
                   }
                 >
                   <span className="sidebar-link-icon">{item.icon}</span>
                   {!sidebarCollapsed && <span>{item.label}</span>}
                 </NavLink>
-              ))}
-            </>
-          )}
-
-          {/* No project state — prompt to select */}
-          {!hasProject && !sidebarCollapsed && (
-            <>
-              <div className="sidebar-divider" />
-              <div className="project-context-empty">
-                <div className="project-context-empty-text">No project selected</div>
-                <button
-                  className="btn btn-sm btn-ghost"
-                  style={{ color: 'var(--color-slate-300)', marginTop: '0.25rem' }}
-                  onClick={() => navigate('/projects')}
-                >
-                  Select a project
-                </button>
-              </div>
-            </>
-          )}
-        </nav>
-        <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
-            {sidebarCollapsed ? '→' : '← Collapse'}
-          </button>
-        </div>
-      </aside>
+              );
+            })}
+          </nav>
+        </aside>
+      </div>
 
       {/* Main wrapper */}
       <div className="main-wrapper">
