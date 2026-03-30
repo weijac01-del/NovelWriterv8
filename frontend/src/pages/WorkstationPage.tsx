@@ -186,6 +186,7 @@ export function WorkstationPage() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
+  const requestedWorkspaceTab = searchParams.get('tab');
 
   const [selectedNode, setSelectedNode] = useState<WorkstationBinderNode | null>(null);
   const [selectedSpecId, setSelectedSpecId] = useState('SPEC-000001');
@@ -196,20 +197,17 @@ export function WorkstationPage() {
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [createRevision, setCreateRevision] = useState(false);
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const [workspaceTab, setWorkspaceTab] = useState<'artifact' | 'planning' | 'raw'>('artifact');
+  const [workspaceTab, setWorkspaceTab] = useState<'artifact' | 'planning' | 'raw'>(
+    requestedWorkspaceTab === 'artifact' || requestedWorkspaceTab === 'planning' || requestedWorkspaceTab === 'raw'
+      ? requestedWorkspaceTab
+      : 'artifact',
+  );
   const [inspectorTab, setInspectorTab] = useState<'checkpoint' | 'history' | 'lineage' | 'diff' | 'export'>('checkpoint');
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
   const [selectedControlPath, setSelectedControlPath] = useState('story_architecture.framework_id');
   const [chapterDraftBuffer, setChapterDraftBuffer] = useState('');
   const [proposalDecisions, setProposalDecisions] = useState<Record<string, 'commit' | 'reject'>>({});
-
-  useEffect(() => {
-    const tabParam = searchParams.get('tab');
-    if (tabParam === 'artifact' || tabParam === 'planning' || tabParam === 'raw') {
-      setWorkspaceTab(tabParam);
-    }
-  }, [searchParams]);
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph'],

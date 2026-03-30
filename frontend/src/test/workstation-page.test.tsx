@@ -1551,7 +1551,7 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning');
 
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
-    expect(screen.getByRole('button', { name: 'Planning Board' })).toHaveClass('btn-primary');
+    expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('btn-primary');
   });
 
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {

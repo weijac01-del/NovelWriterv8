@@ -189,6 +189,7 @@ export interface GraphNode {
   status: string;
   tokens: number;
   cost: number;
+  duration_ms?: number;
 }
 
 export interface GraphEdge {

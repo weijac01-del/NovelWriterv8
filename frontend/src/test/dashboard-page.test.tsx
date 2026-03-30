@@ -53,8 +53,12 @@ describe('dashboard planning reentry', () => {
     );
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Loading recent projects…')).not.toBeInTheDocument());
 
-    const planningCard = screen.getAllByText('📋 Planning Board')[0].closest('.stat-card');
+    const planningLabels = await screen.findAllByText('📋 Planning Board');
+    const planningCard = planningLabels
+      .map((label) => label.closest('.stat-card'))
+      .find((candidate) => candidate != null);
     expect(planningCard).not.toBeNull();
 
     await user.click(planningCard!);

@@ -196,7 +196,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     for (const node of runDetail.graph.nodes) {
       const key = node.id.toLowerCase().replace(/[\s_-]+/g, '_');
       if (!map.has(key)) {
-        const dur = (node as Record<string, unknown>)['duration_ms'] as number | undefined;
+        const dur = node.duration_ms;
         if (dur && dur > 0) map.set(key, dur);
       }
     }
