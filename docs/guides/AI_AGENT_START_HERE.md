@@ -9,6 +9,13 @@ NovelWriter is a **governed, document-first writing system** with three modes:
 
 The writer is downstream of research, concept selection, and Blueprint governance.
 
+Current app navigation reality to preserve in docs/code updates:
+- app entry is **project-first** (root route enters through Project Selection),
+- **Project Selection** is a first-class top-level surface,
+- **current project context** is explicit and persisted in app state,
+- navigation is conceptually two-level: **global nav** and **current-project nav**,
+- major project surfaces are project-scoped (Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality).
+
 ---
 
 ## Fast Operating Rule (Tiered)

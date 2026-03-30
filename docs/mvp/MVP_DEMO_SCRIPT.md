@@ -23,8 +23,15 @@ Use this baseline input:
 
 ## 2) Presenter Steps + Expected System Response
 
+## Step 0 — Enter Through Project Selection
+**Presenter action:** open the app at `/`, land on Project Selection, and either select an existing project or choose **New Project**.
+
+**Expected system shows:** project-first entry, explicit project selection, and current-project context before project-scoped surfaces are used.
+
+**Narration line:** "NovelWriter is project-first: we establish current project context before entering project work surfaces."
+
 ## Step A — Start Project
-**Presenter action:** create new project and enter required fields.
+**Presenter action:** from the selected project context, create or continue a project run and enter required fields.
 
 **Expected system shows:** project created, inputs captured, Stage A complete.
 
@@ -92,6 +99,13 @@ Use this baseline input:
 **Expected system shows:** final package with manuscript + audit documents.
 
 **Narration line:** "The output is publish-oriented and auditable."
+
+## Step K — Show Project-Scoped Reentry
+**Presenter action:** navigate between Project Overview, Workflow History, Documents, Writing Studio, and Planning Board.
+
+**Expected system shows:** project surfaces stay in the selected project context; switching project is explicit through Project Selection.
+
+**Narration line:** "Global navigation and project navigation are separated, and project work is scoped to the selected project."
 
 ---
 

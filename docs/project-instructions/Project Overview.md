@@ -1,9 +1,11 @@
 ## Project Overview: Variable-First Novel Generation System (Tech-Agnostic)
 
-> **Role boundary (2026-03-30):** This document is a concept/system-design overview.
-> It is not the operational truth authority for current implementation status.
-> For current implemented/partial/missing state, use `docs/mvp/Development_Tracker_MVP.md`.
-> Architecture/model/terminology authority remains `docs/architecture/*`.
+> **Reality alignment note (2026-03-30):** This document remains a tech-agnostic system-design overview.
+> For current implemented navigation behavior, use `README.md`,
+> `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`,
+> and `docs/mvp/Development_Tracker_MVP.md`.
+>
+> Current implemented app behavior is project-first: users enter via Project Selection, choose a current project context, and then use project-scoped surfaces (Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality).
 
 ### Purpose
 

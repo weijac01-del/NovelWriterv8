@@ -51,6 +51,11 @@ Core implications:
 - draft generation is not phase zero,
 - and revision is a system stage, not an afterthought.
 
+At the product-navigation level, the app is now **project-first**:
+- root entry starts at **Project Selection**,
+- users explicitly choose a project to establish **current project context**,
+- and project work surfaces are accessed through that selected context.
+
 ---
 
 ## What NovelWriter Is Not
@@ -101,21 +106,31 @@ Do not collapse those into one status statement.
 
 ---
 
-## Current Implementation Status (Routing Only)
+## Current Reality (Repo Snapshot)
 
-This README is a router, not a detailed status tracker.
+Based on the current repo contents, NovelWriter now has:
+- a **project-first app entry model** (root route redirects to Project Selection),
+- explicit **Project Selection** as a first-class product surface,
+- persistent **current project context** in frontend state (used across sessions and route reentry),
+- a two-level navigation concept (**global navigation** + **current-project navigation**),
+- project-scoped major surfaces: **Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality**,
+- a real backend Golden Path implementation,
+- a gated concept-selection flow,
+- a guided web Workflow with Blueprint review/edit/lock, live progress, and export results surfaces,
+- a FastAPI control plane,
+- a React Writing Studio frontend,
+- document browser, editor, Version History, Version Tree, diff, and lock surfaces,
+- Readiness Check and lock behavior for Blueprint documents,
+- Planning Board surfaces for chapter and scene planning,
+- Story Controls for governing pre-draft inputs,
+- Editorial Review and Progress & Quality endpoints,
+- a working CLI,
+- and broad backend/frontend test coverage.
 
-For current implementation truth, use:
-- [`docs/mvp/Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) (single operational truth hub)
-
-For MVP interpretation and pass/fail gates, use:
-- [`docs/mvp/MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
-- [`docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md)
-- [`docs/mvp/MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
-
-For historical verification snapshots, use:
-- [`docs/audits/repo_truth_audit.md`](docs/audits/repo_truth_audit.md)
-- dated audit docs under `docs/audits/`
+It also still has important gaps and partial areas:
+- richer style-control UX in the guided launch flow is still partial,
+- mode-aware behavior (Hybrid default, Quick Draft) is not yet fully implemented,
+- and some top-level docs are still being aligned to the accepted architecture canon.
 
 ---
 

@@ -52,6 +52,17 @@ It is the minimum implementation that proves the architecture works end to end w
 
 ## Milestone Status
 
+### Navigation / Project Context Refactor
+
+| Item | Status | Notes |
+|------|--------|-------|
+| Project-first app entry | ✅ Done | Frontend root route redirects to Project Selection (`/projects`) |
+| Project Selection as first-class surface | ✅ Done | Dedicated selection page and top-level navigation entry |
+| Persistent current-project context | ✅ Done | Selected project context is persisted and reused across project surfaces |
+| Two-level navigation model | ✅ Done | Global nav and current-project nav are separated in the UI shell |
+| Project-scoped major surfaces | ✅ Done | Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality run in selected project context |
+| Silent fallback to old default/flagship project | ✅ Removed as normal behavior | Project surfaces require explicit project context; no-project state routes to Project Selection |
+
 ### M0 — Foundations (Data Models + Governance)
 
 | Item | Status | Notes |
@@ -194,7 +205,7 @@ The current MVP-critical path is now best understood as:
    - richer style-control UX.
 
 3. **documentation truth-alignment**
-   - top-level onboarding docs need to match current repo reality.
+   - remaining stale docs outside the primary architecture/MVP/onboarding set still need cleanup.
 
 4. **controlled AI depth expansion**
    - especially style-control UX and deeper AI refinements after the governed flow remains intact.

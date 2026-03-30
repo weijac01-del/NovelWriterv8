@@ -1,19 +1,16 @@
 # UI Behavior and Information Architecture
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** PMJAK/NovelWriterv3
+**Status:** Active architecture reference (implemented navigation model reflected)
+**Date:** 2026-03-30
 **Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model, Workflow Modes Spec
 
 ## 1. Purpose
 
 This document defines how NovelWriter’s surfaces, routes, labels, and focused views should behave.
 
-It exists because the current repo already has many useful surfaces, but they currently:
-- communicate overlapping meanings,
-- over-privilege the guided workflow as the default reentry surface,
-- fragment planning across several contexts,
-- and still use internal labels that are more technical than the writer-facing terminology system allows.
+It exists to keep UI semantics aligned with current implementation and architecture canon.
+The navigation refactor is now implemented and this document describes that current behavior.
 
 ## 2. Core Principles
 
@@ -31,6 +28,23 @@ It exists because the current repo already has many useful surfaces, but they cu
 12. **Do not delete meaningful existing surfaces prematurely.**
 
 ## 3. Canonical Surface Hierarchy
+
+NovelWriter now uses a **project-first, two-level navigation model**:
+
+1. **Global navigation** (app-level)
+   - Project Selection
+   - New Project
+   - Search
+   - Settings
+2. **Current-project navigation** (unlocked after project selection)
+   - Project Overview
+   - Workflow History
+   - Documents
+   - Writing Studio
+   - Planning Board
+   - Progress & Quality
+
+The app root enters via Project Selection, not Project Overview.
 
 ### Workflow
 The guided surface.
@@ -188,12 +202,11 @@ Quick Draft should be visually and behaviorally distinct.
 
 ## 8. Reentry Rules
 
-Current repo behavior over-privileges reentry into Workflow.
-
 ### Reentry default
 Reentry should prefer:
 1. **last-used surface**, if meaningful
 2. otherwise, the surface most appropriate to current project state
+3. while always keeping explicit current-project context visible and switchable
 
 ### Examples
 - brand new guided project -> `New Project` / guided workflow launch
@@ -208,6 +221,8 @@ Where helpful, the product may offer:
 - Open Planning Board
 
 rather than silently forcing one path.
+
+Silent fallback to an old flagship/default project is not normal behavior and should not be treated as the baseline product model.
 
 ## 9. Planning Hierarchy
 
@@ -237,7 +252,7 @@ This means:
 - Writing Studio contextualizes planning within the full project graph
 
 ### Top-level navigability
-Planning Board should be explicitly top-level navigable once its hierarchy and naming are stabilized. It should not remain only a deep-link surface if it is expected to be a real operating surface.
+Planning Board is explicitly top-level navigable in the current project-navigation rail and remains accessible from Workflow and Writing Studio.
 
 ## 10. Lock Language
 
@@ -297,9 +312,14 @@ Recommended additions:
 
 ## 13. Route / Nav Guidance
 
-### Sidebar should eventually clarify the main surfaces
-Recommended top-level concepts:
+### Sidebar/navigation model (implemented)
+Global rail:
+- Project Selection
 - New Project
+- Search
+- Settings
+
+Project rail:
 - Project Overview
 - Workflow History
 - Documents
@@ -307,7 +327,7 @@ Recommended top-level concepts:
 - Planning Board
 - Progress & Quality
 
-If Planning Board remains a routed first-class surface, hiding it from primary nav should be reconsidered.
+Project surfaces are project-scoped by current project context and should route users back to Project Selection when no project is selected.
 
 ## 14. Mode-Aware UX
 
@@ -345,14 +365,11 @@ This IA rejects:
 - making Quick Draft invisible or pretending it is the universal truth
 - solving current IA problems by adding more surfaces before meaning is fixed
 
-## 16. Open Questions
+## 16. Remaining Open Questions
 
-1. Should the sidebar use “Writing Studio” exactly as the primary advanced-surface label?
-2. Should Planning Board become a first-class nav item immediately or after semantics are cleaned up?
-3. When should resumed work default to Writing Studio instead of Workflow?
-4. How much of current “Blueprint” language should survive in technical docs versus user-facing docs?
-5. How should mode selection first appear in onboarding and project settings?
-6. What is the minimum context rail that all Workflow steps must share?
+1. How far should mode-specific UX diverge after the current Hybrid/Quick Draft baseline?
+2. What is the minimum shared context rail content across all Workflow-focused views?
+3. How should long-term reentry heuristics evolve when project surfaces have conflicting recency signals?
 
 ## 17. Bottom Line
 
