@@ -8,6 +8,8 @@ import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { RunSummary } from '../types/api';
 import { useAppStore } from '../store/appStore';
+import { useProjectPageContext } from '../hooks/useProjectPageContext';
+import { buildProjectRoute } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -21,9 +23,8 @@ function statusVariant(status?: string) {
 
 export function RunsPage() {
   const navigate = useNavigate();
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const { projectId: currentProjectId, projectTitle: currentProjectTitle } = useProjectPageContext();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
@@ -109,7 +110,7 @@ export function RunsPage() {
               }
               navigate(
                 row.project_id
-                  ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
+                  ? buildProjectRoute('/workstation', row.project_id)
                   : '/projects',
               );
             }}
@@ -151,9 +152,7 @@ export function RunsPage() {
         <div>
           <h1 className="page-title">Workflow History</h1>
           <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} — Review past and current writing sessions`
-              : 'Workflow History — Review past and current writing sessions'}
+            {currentProjectTitle} — Review past and current writing sessions
           </p>
         </div>
       </div>

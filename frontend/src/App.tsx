@@ -15,6 +15,7 @@ import { WorkstationPage } from './pages/WorkstationPage';
 import { PlanningWorkspacePage } from './pages/PlanningWorkspacePage';
 import { PlanningHubPage } from './pages/PlanningHubPage';
 import { ProjectSelectionPage } from './pages/ProjectSelectionPage';
+import { SearchPage } from './pages/SearchPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/projects" replace />} />
             <Route path="/projects" element={<ProjectSelectionPage />} />
             <Route path="/new-run" element={<GoldenPathPage />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/runs" element={<RunsPage />} />
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />

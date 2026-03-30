@@ -4,6 +4,7 @@ import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
+import { buildProjectRoute } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -48,7 +49,7 @@ export function ProjectSelectionPage() {
 
   const handleSelectProject = (projectId: string, projectTitle?: string) => {
     setCurrentProject(projectId, projectTitle ?? projectId);
-    navigate('/dashboard');
+    navigate(buildProjectRoute('/dashboard', projectId));
   };
 
   if (projectsQuery.isLoading && runsQuery.isLoading) {

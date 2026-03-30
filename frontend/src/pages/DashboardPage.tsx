@@ -1,12 +1,15 @@
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { getDashboard, getRuns } from '../api/client';
+import { getArtifacts, getPlanningBoards, getRuns } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { RunSummary } from '../types/api';
 import { useAppStore } from '../store/appStore';
+import { useProjectPageContext } from '../hooks/useProjectPageContext';
+import { buildProjectRoute } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -21,52 +24,60 @@ function statusVariant(status?: string) {
 export function DashboardPage() {
   const navigate = useNavigate();
   const lastSurface = useAppStore((s) => s.lastSurface);
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
-
-  const dashboardQuery = useQuery({
-    queryKey: ['dashboard'],
-    queryFn: getDashboard,
-  });
+  const { projectId: currentProjectId, projectTitle: currentProjectTitle, projectQuery } = useProjectPageContext();
 
   const runsQuery = useQuery({
-    queryKey: ['runs', currentProjectId],
-    queryFn: () => getRuns(currentProjectId ? { project_id: currentProjectId } : undefined),
+    queryKey: ['dashboard-runs', currentProjectId],
+    queryFn: () => getRuns({ project_id: currentProjectId! }),
+    enabled: !!currentProjectId,
   });
 
-  const data = dashboardQuery.data;
-  const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? data?.recent_runs?.slice(0, 10) ?? [];
-  const hasExistingWork = recentRuns.length > 0;
+  const artifactsQuery = useQuery({
+    queryKey: ['dashboard-artifacts', currentProjectId],
+    queryFn: () => getArtifacts({ project_id: currentProjectId! }),
+    enabled: !!currentProjectId,
+  });
+
+  const planningBoardsQuery = useQuery({
+    queryKey: ['dashboard-planning-boards', currentProjectId],
+    queryFn: () => getPlanningBoards({ project_id: currentProjectId! }),
+    enabled: !!currentProjectId,
+  });
+
+  const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
+  const artifacts = artifactsQuery.data?.artifacts ?? [];
+  const planningBoards = planningBoardsQuery.data?.planning_boards ?? [];
+  const hasExistingWork = recentRuns.length > 0 || artifacts.length > 0 || planningBoards.length > 0;
+  const latestWorkflowDate = recentRuns[0]?.created_at ?? projectQuery.data?.updated_at ?? null;
+
+  const workflowCount = runsQuery.data?.runs.length ?? 0;
+  const completedCount = runsQuery.data?.runs.filter((run) => run.status === 'completed').length ?? 0;
+  const failedCount = runsQuery.data?.runs.filter((run) => run.status === 'failed').length ?? 0;
+  const lockedDocuments = artifacts.filter((artifact) => artifact.lock_status === 'locked').length;
 
   const openWritingStudio = () => {
     if (currentProjectId) {
-      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}`);
-      return;
-    }
-    navigate('/projects');
-  };
-  const openPlanningBoard = () => {
-    if (currentProjectId) {
-      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}&tab=planning`);
+      navigate(buildProjectRoute('/workstation', currentProjectId));
       return;
     }
     navigate('/projects');
   };
 
-  const runsColumns = [
+  const openPlanningBoard = () => {
+    if (currentProjectId) {
+      navigate(buildProjectRoute('/planning', currentProjectId));
+      return;
+    }
+    navigate('/projects');
+  };
+
+  const runsColumns = useMemo(() => [
     {
       key: 'checkpoint_id',
       label: 'Workflow ID',
       render: (row: RunSummary) => (
         <span className="text-mono text-sm truncate">{row.checkpoint_id}</span>
-      ),
-    },
-    {
-      key: 'project_title',
-      label: 'Project',
-      render: (row: RunSummary) => (
-        <span className="text-sm">{row.project_title ?? row.project_id ?? '—'}</span>
       ),
     },
     {
@@ -106,7 +117,7 @@ export function DashboardPage() {
               }
               navigate(
                 row.project_id
-                  ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
+                  ? buildProjectRoute('/workstation', row.project_id)
                   : '/projects',
               );
             }}
@@ -128,7 +139,11 @@ export function DashboardPage() {
         </div>
       ),
     },
-  ];
+  ], [navigate, setCurrentProject]);
+
+  if (runsQuery.isLoading || artifactsQuery.isLoading || planningBoardsQuery.isLoading || projectQuery.isLoading) {
+    return <LoadingSpinner message="Loading project overview…" />;
+  }
 
   return (
     <div>
@@ -136,14 +151,11 @@ export function DashboardPage() {
         <div>
           <h1 className="page-title">Project Overview</h1>
           <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} — continue where you left off or start something new`
-              : 'Your projects — continue where you left off or start something new'}
+            {currentProjectTitle} — the current project’s workflows, documents, and planning status
           </p>
         </div>
       </div>
 
-      {/* Reentry Surface Chooser — shown when user has existing work */}
       {hasExistingWork && (
         <div className="grid-stats" style={{ marginBottom: '1.5rem' }}>
           <div
@@ -152,7 +164,7 @@ export function DashboardPage() {
             onClick={() => navigate('/new-run')}
           >
             <div className="stat-card-label">✨ Guided Workflow</div>
-            <div className="stat-card-meta">Step-by-step guided project creation with built-in checkpoints</div>
+            <div className="stat-card-meta">Continue the guided workflow from this project’s latest checkpoint</div>
           </div>
           <div
             className={`card stat-card ${lastSurface === 'writing-studio' || lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
@@ -160,7 +172,7 @@ export function DashboardPage() {
             onClick={openWritingStudio}
           >
             <div className="stat-card-label">🖊️ Writing Studio</div>
-            <div className="stat-card-meta">Full-control workspace for document governance, review, versions, and export readiness</div>
+            <div className="stat-card-meta">Open this project’s governed document workspace</div>
           </div>
           <div
             className={`card stat-card ${lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
@@ -168,73 +180,58 @@ export function DashboardPage() {
             onClick={openPlanningBoard}
           >
             <div className="stat-card-label">📋 Planning Board</div>
-            <div className="stat-card-meta">Focused structural planning with direct board access and Writing Studio handoff</div>
+            <div className="stat-card-meta">Work on the current project’s chapter structure and board state</div>
           </div>
         </div>
       )}
 
-      {/* New Project CTA — always visible but not dominant when work exists */}
       {!hasExistingWork && (
         <div className="gp-dashboard-cta" onClick={() => navigate('/new-run')}>
           <div className="gp-dashboard-cta-content">
-            <h2 className="gp-dashboard-cta-title">✨ Ready to start a new novel project?</h2>
+            <h2 className="gp-dashboard-cta-title">✨ Ready to start work in {currentProjectTitle}?</h2>
             <p className="gp-dashboard-cta-text">
-              Start a guided workflow and let NovelWriter develop your concept, build your blueprint,
-              plan your chapters, draft your manuscript, and assemble your export package.
+              Start a guided workflow to create a new workflow history entry, planning board, and governed document set for this project.
             </p>
             <button className="btn btn-primary">Start a New Project →</button>
           </div>
         </div>
       )}
 
-      {/* Stats grid — writer-relevant metrics first */}
       <div className="grid-stats">
         <div className="card stat-card">
-          <div className="stat-card-label">Revision Queue</div>
-          <div className="stat-card-value">
-            {dashboardQuery.isLoading ? '…' : (data?.repair_queue ?? 0)}
-          </div>
-          <div className="stat-card-meta">Items awaiting revision</div>
+          <div className="stat-card-label">Workflow History</div>
+          <div className="stat-card-value">{workflowCount}</div>
+          <div className="stat-card-meta">{completedCount} completed • {failedCount} failed</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Recent Documents</div>
-          <div className="stat-card-value">
-            {dashboardQuery.isLoading ? '…' : (data?.recent_artifacts ?? 0)}
-          </div>
-          <div className="stat-card-meta">Generated this session</div>
+          <div className="stat-card-label">Documents</div>
+          <div className="stat-card-value">{artifacts.length}</div>
+          <div className="stat-card-meta">{lockedDocuments} locked governing documents</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Total Projects</div>
-          <div className="stat-card-value">
-            {dashboardQuery.isLoading ? '…' : (data?.benchmark_summary?.runs ?? 0)}
-          </div>
+          <div className="stat-card-label">Planning Boards</div>
+          <div className="stat-card-value">{planningBoards.length}</div>
           <div className="stat-card-meta">
-            Latest: {data?.benchmark_summary?.latest ?? '—'}
+            {planningBoards[0]?.chapter_count ?? 0} chapters in the latest board
           </div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Continuity Alerts</div>
-          <div className="stat-card-value">
-            {dashboardQuery.isLoading ? '…' : (data?.continuity_warnings ?? 0)}
+          <div className="stat-card-label">Project Status</div>
+          <div className="stat-card-value">{projectQuery.data?.status ?? '—'}</div>
+          <div className="stat-card-meta">
+            {latestWorkflowDate ? `Updated ${new Date(latestWorkflowDate).toLocaleDateString()}` : 'No workflow activity yet'}
           </div>
-          <div className="stat-card-meta">Active issues to resolve</div>
         </div>
       </div>
 
-      {/* Recent projects table */}
-      <Card title="Recent Workflows" subtitle="Resume an existing workflow or start a new one">
-        {runsQuery.isLoading ? (
-          <LoadingSpinner message="Loading recent workflows…" />
-        ) : (
-          <DataTable<RunSummary>
-            columns={runsColumns}
-            data={recentRuns}
-            emptyMessage="No workflows found for this project — start a new project above"
-          />
-        )}
+      <Card title="Recent Workflows" subtitle="Resume or review this project’s workflow history">
+        <DataTable<RunSummary>
+          columns={runsColumns}
+          data={recentRuns}
+          emptyMessage="No workflows found for this project — start a new workflow above"
+        />
       </Card>
 
-      {/* Quick actions */}
       <div className="mt-6">
         <Card title="Quick Actions">
           <div className="flex gap-3">
@@ -244,20 +241,28 @@ export function DashboardPage() {
             <button className="btn btn-secondary" onClick={openPlanningBoard}>
               📋 Planning Board
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/runs')}>
+            <button className="btn btn-secondary" onClick={() => navigate(buildProjectRoute('/runs', currentProjectId!))}>
               🧭 Workflow History
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/artifacts')}>
-              📁 Browse Documents
+            <button className="btn btn-secondary" onClick={() => navigate(buildProjectRoute('/artifacts', currentProjectId!))}>
+              📁 Documents
             </button>
           </div>
         </Card>
       </div>
 
-      {dashboardQuery.isError && (
+      {(runsQuery.isError || artifactsQuery.isError || planningBoardsQuery.isError || projectQuery.isError) && (
         <p className="text-sm text-muted mt-4">
-          Could not load some dashboard data.{' '}
-          <button className="btn btn-ghost btn-sm" onClick={() => dashboardQuery.refetch()}>Retry</button>
+          Could not load some project overview data.{' '}
+          <button className="btn btn-ghost btn-sm" onClick={() => {
+            runsQuery.refetch();
+            artifactsQuery.refetch();
+            planningBoardsQuery.refetch();
+            projectQuery.refetch();
+          }}
+          >
+            Retry
+          </button>
         </p>
       )}
     </div>

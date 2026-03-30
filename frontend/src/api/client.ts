@@ -129,8 +129,12 @@ export const reorderPlanningBoard = (
 export const getWorkflowState = (runId: string) =>
   request<WorkflowState>(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-state`);
 
-export const getPlanningBoards = () =>
-  request<{ planning_boards: PlanningBoardIndexEntry[] }>('/api/planning-boards');
+export const getPlanningBoards = (params?: { project_id?: string }) => {
+  const qs = new URLSearchParams();
+  if (params?.project_id) qs.set('project_id', params.project_id);
+  const q = qs.toString();
+  return request<{ planning_boards: PlanningBoardIndexEntry[] }>(`/api/planning-boards${q ? '?' + q : ''}`);
+};
 
 export const greenlightGoldenPathConcept = (runId: string, conceptId: string) =>
   request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}/greenlight`, {
@@ -147,10 +151,11 @@ export const getRunDetail = (checkpointId: string) =>
   request<RunDetail>(`/api/runs/${encodeURIComponent(checkpointId)}`);
 
 // Artifacts
-export const getArtifacts = (params?: { query?: string; artifact_type?: string }) => {
+export const getArtifacts = (params?: { query?: string; artifact_type?: string; project_id?: string }) => {
   const qs = new URLSearchParams();
   if (params?.query) qs.set('query', params.query);
   if (params?.artifact_type) qs.set('artifact_type', params.artifact_type);
+  if (params?.project_id) qs.set('project_id', params.project_id);
   const q = qs.toString();
   return request<ArtifactListResponse>(`/api/artifacts${q ? '?' + q : ''}`);
 };

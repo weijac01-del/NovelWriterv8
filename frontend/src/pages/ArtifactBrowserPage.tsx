@@ -9,6 +9,8 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
+import { useProjectPageContext } from '../hooks/useProjectPageContext';
+import { buildGlobalDocumentsRoute, buildProjectRoute } from '../utils/projectRoutes';
 
 const SORT_OPTIONS = [
   { label: 'Document ID (A-Z)', value: 'id-asc' },
@@ -21,24 +23,26 @@ export function ArtifactBrowserPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const openInspector = useAppStore((s) => s.openInspector);
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const { projectId, projectTitle } = useProjectPageContext();
 
-  // Default the project filter to the current project if no explicit project param is set
+  const explicitGlobalScope = searchParams.get('scope') === 'all';
+  const effectiveProjectId = explicitGlobalScope ? undefined : projectId ?? undefined;
+
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
-  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? currentProjectId ?? '');
+  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? '');
   const [runFilter, setRunFilter] = useState(() => searchParams.get('run') ?? '');
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
   const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['artifacts', search, typeFilter],
+    queryKey: ['artifacts', search, typeFilter, effectiveProjectId, explicitGlobalScope],
     queryFn: () =>
       getArtifacts({
         query: search || undefined,
         artifact_type: typeFilter || undefined,
+        project_id: effectiveProjectId,
       }),
   });
 
@@ -71,23 +75,39 @@ export function ArtifactBrowserPage() {
 
   useEffect(() => {
     const next = new URLSearchParams();
+    if (explicitGlobalScope) {
+      next.set('scope', 'all');
+    } else if (effectiveProjectId) {
+      next.set('project_id', effectiveProjectId);
+    }
     if (search) next.set('q', search);
     if (typeFilter) next.set('type', typeFilter);
-    if (projectFilter) next.set('project', projectFilter);
+    if (explicitGlobalScope && projectFilter) next.set('project', projectFilter);
     if (runFilter) next.set('run', runFilter);
     if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
     if (lockFilter) next.set('lock', lockFilter);
     if (revisionFilter) next.set('revision', revisionFilter);
     setSearchParams(next, { replace: true });
-  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, setSearchParams]);
+  }, [
+    effectiveProjectId,
+    explicitGlobalScope,
+    lockFilter,
+    projectFilter,
+    revisionFilter,
+    runFilter,
+    search,
+    setSearchParams,
+    sortBy,
+    typeFilter,
+  ]);
 
   const projectOptions = useMemo(
-    () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
+    () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((value) => ({ label: value, value })),
     [artifacts],
   );
 
   const runOptions = useMemo(
-    () => Array.from(new Set(artifacts.map((a) => a.checkpoint_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
+    () => Array.from(new Set(artifacts.map((a) => a.checkpoint_id).filter(Boolean))).map((value) => ({ label: value, value })),
     [artifacts],
   );
 
@@ -101,7 +121,7 @@ export function ArtifactBrowserPage() {
 
   const filteredArtifacts = useMemo(() => {
     const result = artifacts.filter((artifact) => {
-      if (projectFilter && artifact.project_id !== projectFilter) return false;
+      if (explicitGlobalScope && projectFilter && artifact.project_id !== projectFilter) return false;
       if (runFilter && artifact.checkpoint_id !== runFilter) return false;
 
       const details = detailMap.get(artifact.artifact_id);
@@ -122,7 +142,7 @@ export function ArtifactBrowserPage() {
     });
 
     return result;
-  }, [artifacts, projectFilter, runFilter, detailMap, lockFilter, revisionFilter, sortBy]);
+  }, [artifacts, detailMap, explicitGlobalScope, lockFilter, projectFilter, revisionFilter, runFilter, sortBy]);
 
   const handleFilterChange = useCallback((label: string, value: string) => {
     if (label === 'Document Type') setTypeFilter(value);
@@ -235,12 +255,23 @@ export function ArtifactBrowserPage() {
         <div>
           <h1 className="page-title">Documents</h1>
           <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} — Browse documents by type and status`
-              : 'Browse all project documents by type and status'}
+            {explicitGlobalScope
+              ? 'Global document browse mode — use this only when you need to look across projects'
+              : `${projectTitle} — the current project’s document surface`}
           </p>
         </div>
-        <div>
+        <div className="page-actions">
+          {explicitGlobalScope ? (
+            projectId ? (
+              <button className="btn btn-secondary" onClick={() => navigate(buildProjectRoute('/artifacts', projectId))}>
+                Return to Current Project
+              </button>
+            ) : null
+          ) : (
+            <button className="btn btn-secondary" onClick={() => navigate(buildGlobalDocumentsRoute())}>
+              Browse All Documents
+            </button>
+          )}
           <select className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
@@ -250,7 +281,7 @@ export function ArtifactBrowserPage() {
       </div>
 
       <p className="text-sm text-muted mb-4">
-        {filteredArtifacts.length} visible / {artifacts.length} total
+        {filteredArtifacts.length} visible{explicitGlobalScope ? ` / ${artifacts.length} loaded` : ''}
       </p>
 
       <div className="mb-4">
@@ -261,7 +292,7 @@ export function ArtifactBrowserPage() {
               value: typeFilter,
               options: typeOptions,
             },
-            { label: 'Project', value: projectFilter, options: projectOptions },
+            ...(explicitGlobalScope ? [{ label: 'Project', value: projectFilter, options: projectOptions }] : []),
             { label: 'Workflow', value: runFilter, options: runOptions },
             {
               label: 'Lock Status',
@@ -290,7 +321,7 @@ export function ArtifactBrowserPage() {
       <div className="card">
         {filteredArtifacts.length === 0 ? (
           <EmptyState
-            message="No documents match the active filters."
+            message={explicitGlobalScope ? 'No documents match the active global filters.' : 'No documents found for the current project.'}
             action={{ label: 'Clear Filters', onClick: handleClear }}
           />
         ) : (

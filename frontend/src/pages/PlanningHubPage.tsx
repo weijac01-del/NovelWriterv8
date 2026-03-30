@@ -2,16 +2,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
 import { useAppStore } from '../store/appStore';
+import { useProjectPageContext } from '../hooks/useProjectPageContext';
+import { buildProjectRoute } from '../utils/projectRoutes';
 
 export function PlanningHubPage() {
   const navigate = useNavigate();
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const { projectId: currentProjectId, projectTitle: currentProjectTitle } = useProjectPageContext();
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['planning-boards'],
-    queryFn: getPlanningBoards,
+    queryKey: ['planning-boards', currentProjectId],
+    queryFn: () => getPlanningBoards({ project_id: currentProjectId ?? undefined }),
   });
 
   if (isLoading) {
@@ -28,15 +29,11 @@ export function PlanningHubPage() {
     );
   }
 
-  const allBoards = data?.planning_boards ?? [];
-  // Filter to current project if selected
-  const boards = currentProjectId
-    ? allBoards.filter((b) => b.project_id === currentProjectId)
-    : allBoards;
+  const boards = data?.planning_boards ?? [];
 
   const openWritingStudio = () => {
     if (currentProjectId) {
-      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}`);
+      navigate(buildProjectRoute('/workstation', currentProjectId));
     } else {
       navigate('/projects');
     }
@@ -102,9 +99,11 @@ export function PlanningHubPage() {
                       style={{ marginLeft: 8 }}
                       onClick={() => {
                         if (board.project_id) {
-                          setCurrentProject(board.project_id);
+                          setCurrentProject(board.project_id, currentProjectTitle ?? board.project_id);
                         }
-                        navigate(`/workstation?project_id=${encodeURIComponent(board.project_id)}&tab=planning`);
+                        if (board.project_id) {
+                          navigate(buildProjectRoute('/workstation', board.project_id, { tab: 'planning' }));
+                        }
                       }}
                     >
                       Writing Studio
