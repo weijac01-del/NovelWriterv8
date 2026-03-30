@@ -12,7 +12,6 @@ const NAV_SECTIONS = [
   ]},
   { items: [
     { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
-    { to: '/planning', icon: '📋', label: 'Planning Board' },
   ]},
   { items: [{ to: '/analytics', icon: '📈', label: 'Progress & Quality' }] },
   { items: [{ to: '/settings', icon: '⚙️', label: 'Settings' }] },
