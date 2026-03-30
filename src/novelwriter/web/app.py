@@ -894,6 +894,12 @@ def _archive_siege_active_spec() -> dict[str, Any]:
                 if not story_architecture.get(field) and defaults["story_architecture"].get(field):
                     story_architecture[field] = defaults["story_architecture"][field]
                     changed = True
+        if "mode_metadata" in defaults:
+            mode_metadata = payload.setdefault("mode_metadata", {})
+            for field in ("workflow_mode", "default_mode", "stronger_lock_posture", "mode_note"):
+                if mode_metadata.get(field) != defaults["mode_metadata"].get(field):
+                    mode_metadata[field] = defaults["mode_metadata"][field]
+                    changed = True
         if changed:
             _write_json(path, payload)
         return payload
