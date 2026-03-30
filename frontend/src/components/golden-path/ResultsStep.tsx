@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { getExportCenter } from '../../api/client';
 import type { GoldenPathPlanningSummary, GoldenPathSpecSummary, RunDetail, ExportFile } from '../../types/api';
 import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
+import { PlanningView } from './PlanningView';
 
 interface ResultsStepProps {
   runId: string;
@@ -34,6 +35,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
   const projectId = (runDetail.checkpoint['project_id'] as string | undefined) ?? null;
   const workstationLink = projectId ? `/workstation?project_id=${encodeURIComponent(projectId)}` : '/workstation';
+  const planningLink = projectId ? `/workstation?project_id=${encodeURIComponent(projectId)}&tab=planning` : '/planning';
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -236,26 +238,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </p>
           {planningSummary ? (
             <div className="gp-result-planning-summary">
-              {planningSummary.arc_summary && (
-                <p className="text-sm text-muted">{planningSummary.arc_summary}</p>
-              )}
-              <p className="text-sm text-muted">
-                {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} ·{' '}
-                {(planningSummary.total_planned_words ?? 0).toLocaleString()} planned words
-              </p>
-              <ul className="gp-result-artifact-list">
-                {planningSummary.chapters.slice(0, 4).map((chapter) => (
-                  <li key={chapter.chapter_id}>
-                    <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
-                    <div className="text-sm text-muted">{chapter.summary}</div>
-                  </li>
-                ))}
-              </ul>
-              {planningSummary.narrative_beats.length > 0 && (
-                <p className="text-sm text-muted">
-                  Beats: {planningSummary.narrative_beats.slice(0, 3).join(' · ')}
-                </p>
-              )}
+              <PlanningView
+                planningSummary={planningSummary}
+                projectId={projectId}
+                compact
+              />
             </div>
           ) : planningArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
@@ -529,7 +516,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               <span>🔄</span> <span>Review Revision Plan</span>
             </Link>
           )}
-          <Link to="/planning" className="gp-results-next-option">
+          <Link to={planningLink} className="gp-results-next-option">
             <span>📋</span> <span>Open Planning Board</span>
           </Link>
           <Link to="/new-run" className="gp-results-next-option">

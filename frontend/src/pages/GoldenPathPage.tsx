@@ -101,6 +101,7 @@ export function GoldenPathPage() {
         genre: input.genre || 'Literary Fiction',
         chapter_count: input.chapterCount,
         target_word_count: Math.max(input.chapterCount * 5000, 30000),
+        use_ai_drafting: input.useAiDrafting,
       }),
     onSuccess: (data) => {
       setActiveRunId(data.run_id);

@@ -21,7 +21,7 @@
 
 **What works end-to-end:** A user can launch a Golden Path workflow from the web UI, greenlight a concept, and the backend executes all 13 stages through export. All documents are inspectable in the document browser and editor.
 
-**What's broken or missing:** Live progress updates, export download, planning visibility, AI-powered drafting, style controls, and some doc drift.
+**What's broken or missing:** richer style controls and some remaining documentation truth-alignment. Live progress, export download, planning visibility, and AI drafting have now been implemented in the guided Workflow.
 
 ---
 
@@ -169,11 +169,11 @@ MVP is **demo-ready** when:
 
 1. ✅ A user can launch a Golden Path run from the web UI
 2. ✅ Concepts are generated and user can greenlight one
-3. ⬜ Progress updates appear automatically (SSE/polling)
-4. ⬜ Planning output is visible before drafting
+3. ✅ Progress updates appear automatically (SSE/polling)
+4. ✅ Planning output is visible before drafting
 5. ✅ All 13 stages execute to completion
-6. ⬜ Final EPUB can be downloaded from the UI
+6. ✅ Final EPUB can be downloaded from the UI
 7. ✅ Artifacts are browsable, editable, lockable
 8. ✅ QA results are visible with pass/fail status
 9. ✅ 298 backend + 26 frontend tests pass
-10. ⬜ Documentation accurately describes current reality
+10. 🟨 Documentation is largely aligned, with follow-on truth-alignment still ongoing in some secondary docs

@@ -48,8 +48,8 @@
 
 ## 5) Planning + Drafting
 **Expected result:**
-- Chapter plan produced for Act I opening arc.
-- Initial chapters drafted from locked constraints.
+- Chapter plan produced and exposed in the guided Workflow as a chapter-by-chapter review table with title, summary, POV, and word target.
+- Initial chapters drafted from locked constraints, with Guided Workflow defaulting to AI drafting and retaining deterministic fallback.
 
 **Tangible documents:** beat/chapter plan, chapter packets, trace logs.
 
@@ -63,7 +63,7 @@
 
 ## 7) Export Outcome
 **Expected result:**
-- Export package assembled with manuscript + process audit documents.
+- Export package assembled with manuscript + process audit documents, with `.zip` package and individual file downloads available from the results view.
 
 **Package contains at minimum:**
 1. Revised manuscript file.

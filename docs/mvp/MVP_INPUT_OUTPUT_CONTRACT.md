@@ -9,8 +9,9 @@
 | Seed premise | Text | Yes | One concise premise/logline/idea statement. |
 | Genre target | Enum/text | Yes | Broad genre/subgenre intent. |
 | Audience target | Text | Yes | Reader band and promise target. |
-| Tone/style intent | Text/sliders/preset | Yes | Minimal style direction (e.g., dark/cozy, plain/elevated). |
+| Tone/style intent | Text/preset | Yes | Minimal style direction is required; richer slider-based style controls remain an enhancement, not a blocker. |
 | Project metadata | Structured | Yes | Project ID, timestamps, source provenance. |
+| Drafting mode | Boolean / mode flag | Yes | Guided Workflow defaults to AI drafting with deterministic fallback available. |
 
 ## 2) Optional Inputs (Allowed)
 
@@ -31,8 +32,8 @@
 | Concept evaluation | Scored evaluation + greenlight record | Yes |
 | Spec build | Draft Novel Blueprint | Yes |
 | Readiness check/lock | Readiness report + locked Blueprint snapshot + lock record | Yes |
-| Planning | Beat/chapter/scene planning documents | Yes |
-| Drafting | Chapter draft packets + trace logs | Yes |
+| Planning | Beat/chapter/scene planning documents + chapter review surface | Yes |
+| Drafting | Chapter draft packets + trace logs (AI drafting standard path with procedural fallback) | Yes |
 | Continuity | Continuity ledger update + conflict flags | Yes |
 | Editorial Review | Editorial Review pass/fail report + severities | Yes |
 | Revision | Revised manuscript version + change log | Yes |

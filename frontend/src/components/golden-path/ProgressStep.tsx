@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 import { getWorkflowState } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, WorkflowState } from '../../types/api';
+import { PlanningView } from './PlanningView';
 
 interface ProgressStepProps {
   runId: string;
@@ -171,6 +171,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
   const isCompleted = overallStatus === 'completed';
   const isFailed = overallStatus === 'failed';
   const planningSummary = (runDetail?.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
+  const projectId = (runDetail?.checkpoint['project_id'] as string | undefined) ?? null;
 
   const completedCount = effectiveWorkflowState?.stage_completion.completed ?? stageStatuses.filter((s) => s.status === 'completed').length;
   const totalCount = effectiveWorkflowState?.stage_completion.total ?? PIPELINE_STAGES.length;
@@ -283,20 +284,11 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             </p>
           </div>
           <div className="card-body">
-            {planningSummary.arc_summary && <p>{planningSummary.arc_summary}</p>}
-            <ul className="gp-result-artifact-list">
-              {planningSummary.chapters.slice(0, 3).map((chapter) => (
-                <li key={chapter.chapter_id}>
-                  <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
-                  <div className="text-sm text-muted">{chapter.summary}</div>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4">
-              <Link className="btn btn-secondary" to="/workstation?tab=planning">
-                Open Planning Board in Writing Studio
-              </Link>
-            </div>
+            <PlanningView
+              planningSummary={planningSummary}
+              projectId={projectId}
+              compact
+            />
           </div>
         </div>
       )}

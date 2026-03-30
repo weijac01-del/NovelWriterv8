@@ -202,6 +202,7 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     body = created.json()
     assert body["status"] == "awaiting_concept_greenlight"
     assert len(body["concept_candidates"]) == 3
+    assert body["input"]["use_ai_drafting"] is True
     project_id = body["project_id"]
 
     project = client.get(f"/api/projects/{project_id}")

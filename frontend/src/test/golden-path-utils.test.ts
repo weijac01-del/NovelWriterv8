@@ -36,6 +36,7 @@ describe('golden path helper utilities', () => {
       themes: 'memory markets',
       seed: 'History is being rewritten in real time',
       chapterCount: 6,
+      useAiDrafting: true,
     });
 
     expect(seedIdea).toBe(
@@ -50,6 +51,7 @@ describe('golden path helper utilities', () => {
       themes: '',
       seed: '',
       chapterCount: 6,
+      useAiDrafting: true,
     });
 
     expect(seedIdea).toBe('Archive Siege');

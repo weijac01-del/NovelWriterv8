@@ -1493,6 +1493,7 @@ describe('Archive Siege workstation page', () => {
           }),
         ],
       }),
+      'PROJ-001',
     );
 
     await userEvent.click(screen.getByText('Genre Bundle'));
@@ -1518,7 +1519,7 @@ describe('Archive Siege workstation page', () => {
       scope: 'checkpoint',
       artifactId: 'SCENES-000001',
       checkpointId: 'planning',
-    });
+    }, 'PROJ-001');
     expect(await screen.findByText('Archive Siege checkpoint export')).toBeInTheDocument();
   });
 
@@ -1546,7 +1547,7 @@ describe('Archive Siege workstation page', () => {
     expect(updatePlanningRow).toHaveBeenCalledWith(
       'PLAN-SPEC-000001-001',
       { status: 'drafting' },
-      { specId: 'SPEC-000001' },
+      { projectId: 'PROJ-001', specId: 'SPEC-000001' },
     );
 
     await userEvent.click(screen.getByText('Novel Spec'));
@@ -1573,7 +1574,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByText('3. Silent Catalog'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Generate Draft' })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: 'Generate Draft' }));
-    expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003');
+    expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003', 'PROJ-001');
 
     await userEvent.click(screen.getByText('1. The Breach'));
     await waitFor(() => expect(screen.getByText('Continuity updates')).toBeInTheDocument());
@@ -1583,17 +1584,25 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText(/Continuity impact: If committed, the custody ledger updates/i)).toBeInTheDocument();
     await userEvent.click(screen.getByText('update-manuscript'));
     await userEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
-    expect(updateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-001', { manuscriptHtml: '<p>Edited manuscript</p>' });
+    expect(updateChapterPacket).toHaveBeenCalledWith(
+      'CHPK-ARCHIVE-001',
+      { manuscriptHtml: '<p>Edited manuscript</p>' },
+      'PROJ-001',
+    );
 
     await userEvent.click(screen.getByRole('button', { name: 'Review continuity updates' }));
-    expect(reviewChapterPacketContinuity).toHaveBeenCalledWith('CHPK-ARCHIVE-001', {
-      decisions: [
-        {
-          proposalId: 'PROP-001',
-          decision: 'commit',
-        },
-      ],
-    });
+    expect(reviewChapterPacketContinuity).toHaveBeenCalledWith(
+      'CHPK-ARCHIVE-001',
+      {
+        decisions: [
+          {
+            proposalId: 'PROP-001',
+            decision: 'commit',
+          },
+        ],
+      },
+      'PROJ-001',
+    );
 
     await userEvent.click(screen.getByText('2. Public Record'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure pass' })).toBeInTheDocument());
@@ -1601,18 +1610,26 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText(/Closure requirements: Restore the public hearing escalation\., Preserve Reyes as the visible pressure lens\./i)).toBeInTheDocument();
     expect(screen.getByText('Export readiness preview')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Run Story & Structure pass' }));
-    expect(reviseChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', {
-      lane: 'developmental',
-      taskIds: ['TASK-DEV-002'],
-    });
+    expect(reviseChapterPacket).toHaveBeenCalledWith(
+      'CHPK-ARCHIVE-002',
+      {
+        lane: 'developmental',
+        taskIds: ['TASK-DEV-002'],
+      },
+      'PROJ-001',
+    );
 
     await userEvent.click(screen.getByRole('button', { name: 'Run Editorial Assessment' }));
-    expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002');
+    expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'PROJ-001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Redraft Chapter' }));
-    expect(regenerateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002');
+    expect(regenerateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'PROJ-001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Approve' }));
-    expect(approveChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', { status: 'approved' });
+    expect(approveChapterPacket).toHaveBeenCalledWith(
+      'CHPK-ARCHIVE-002',
+      { status: 'approved' },
+      'PROJ-001',
+    );
   });
 });

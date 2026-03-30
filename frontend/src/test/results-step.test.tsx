@@ -31,6 +31,7 @@ describe('results step', () => {
         runDetail={{
           checkpoint: {
             status: 'completed',
+            project_id: 'PROJ-777',
             planning_summary: {
               spec_id: 'SPEC-000001',
               arc_summary: 'A conspiracy hardens into open revolt.',
@@ -67,12 +68,17 @@ describe('results step', () => {
       '/editor/SPEC-000001?workflow=spec-review',
     );
     expect(await screen.findByText(/A conspiracy hardens into open revolt/)).toBeInTheDocument();
+    expect(screen.getByText('5,000')).toBeInTheDocument();
     const downloadBtn = screen.getByTestId('export-download-novel.epub');
     expect(downloadBtn).toHaveAttribute(
       'href',
       '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
     );
     expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
+    expect(screen.getByRole('link', { name: /Open Planning Board in Writing Studio/i })).toHaveAttribute(
+      'href',
+      '/workstation?project_id=PROJ-777&tab=planning',
+    );
   });
 
   it('recognizes MANU-* artifacts as draft output', async () => {

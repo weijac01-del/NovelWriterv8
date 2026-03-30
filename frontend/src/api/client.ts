@@ -95,6 +95,7 @@ export const createGoldenPathRun = (body: {
   genre: string;
   chapter_count: number;
   target_word_count: number;
+  use_ai_drafting?: boolean;
 }) =>
   request<GoldenPathRunDetail>('/api/golden-path/runs', {
     method: 'POST',

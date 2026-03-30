@@ -2868,6 +2868,7 @@ class GoldenPathRequest(BaseModel):
     enable_revision: bool = False
     max_revision_cycles: int = Field(default=3, ge=1, le=10)
     use_ai_spec_builder: bool = False
+    use_ai_drafting: bool = True
     enable_enhanced_qa: bool = False
     narrative_pass_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
 
@@ -10402,6 +10403,7 @@ def create_app() -> FastAPI:
             chapter_count=request.chapter_count,
             target_word_count=request.target_word_count,
             use_ai_spec_builder=request.use_ai_spec_builder,
+            use_ai_drafting=request.use_ai_drafting,
             enable_revision=request.enable_revision,
             max_revision_cycles=request.max_revision_cycles,
             enable_enhanced_qa=request.enable_enhanced_qa,
@@ -10461,6 +10463,7 @@ def create_app() -> FastAPI:
             chapter_count=request.chapter_count,
             target_word_count=request.target_word_count,
             use_ai_spec_builder=request.use_ai_spec_builder,
+            use_ai_drafting=request.use_ai_drafting,
             enable_revision=request.enable_revision,
             max_revision_cycles=request.max_revision_cycles,
             enable_enhanced_qa=request.enable_enhanced_qa,

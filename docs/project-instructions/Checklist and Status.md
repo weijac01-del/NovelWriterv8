@@ -110,8 +110,8 @@
 - [x] Enhanced Editorial Review gate wired into Golden Path — blocking gates enforced
 - [x] Regeneration controls — `RepairEngine` (`src/novelwriter/repair_engine.py`, 1,121 lines)
 - [x] Chapter-level Editorial Review harness with benchmark support
-- 🟡 AI-powered drafting as Golden Path baseline: the `SceneEngine` (`src/novelwriter/scene_engine.py`, 1,111 lines) and AI prompt `drafting.prompt.yml` exist, but the Golden Path currently uses deterministic template-based `DraftingEngine`; AI drafting is not the standard path yet
-- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web Workflow now shows planning summaries and Planning Board reentry, but it still does not offer a full pre-draft planning-document review surface inside the guided flow
+- [x] AI-powered drafting as Golden Path baseline: Guided Workflow now defaults to AI drafting through the repo-native AI layer and `drafting.prompt.yml`, while retaining deterministic drafting as an explicit fallback path
+- [x] Planning visibility in UI: `PlanningEngine` chapter outlines and word targets are now surfaced inside the guided Workflow through a chapter-by-chapter planning review table, with Planning Board reentry for deeper structural work
 
 ---
 
@@ -133,8 +133,8 @@
 - [x] Publish-ready package templates present
 - [x] Pipeline analytics — `src/novelwriter/pipeline_analytics.py`; analytics page in web UI
 - [x] Backend `GET /api/export-center` endpoint; `getExportCenter()` in frontend API client
-- 🟡 Export trigger in UI: the Golden Path results view displays documents grouped by type but does not yet offer a "Download EPUB" or "Download Bundle" action button (see `docs/audits/repo_truth_audit.md` §15)
-- 🟡 Live progress (SSE): backend `GET /api/runs/{run_id}/events` SSE endpoint exists; frontend does not yet consume SSE — `ProgressStep` uses polling rather than live streaming (see `docs/audits/repo_truth_audit.md` §16)
+- [x] Export trigger in UI: the Golden Path results view exposes a `.zip` package download and individual export file downloads
+- [x] Live progress (SSE): frontend Golden Path progress consumes live workflow events with polling fallback
 
 ---
 
@@ -151,8 +151,6 @@
 | Gap | Severity |
 |-----|---------|
 | Style Wizard UI for full style parameter editing | Medium |
-| Planning document visibility before drafting in web UI | Medium |
-| AI-powered drafting as the Golden Path standard path | Medium |
 | Full automated end-to-end trend collection from external sources | Low |
 | Dense vector / embedding retrieval wired into pipeline | Low |
 | Curated showcase demo dataset / pre-built example bundle | Low |

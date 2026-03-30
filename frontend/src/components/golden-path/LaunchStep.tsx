@@ -11,6 +11,7 @@ export interface LaunchInput {
   themes: string;
   seed: string;
   chapterCount: number;
+  useAiDrafting: boolean;
 }
 
 const GENRE_OPTIONS = [
@@ -31,6 +32,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
   const [themes, setThemes] = useState('');
   const [seed, setSeed] = useState('');
   const [chapterCount, setChapterCount] = useState(12);
+  const [useAiDrafting, setUseAiDrafting] = useState(true);
 
   const canLaunch = projectName.trim().length > 0;
 
@@ -43,6 +45,7 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
       themes: themes.trim(),
       seed: seed.trim(),
       chapterCount,
+      useAiDrafting,
     });
   };
 
@@ -149,6 +152,26 @@ export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
             disabled={isSubmitting}
           />
           <span className="gp-field-hint">Controls the scope of the generated chapter outline and draft.</span>
+        </div>
+
+        <div className="gp-field">
+          <label className="gp-field-label" htmlFor="gp-use-ai-drafting">
+            AI Drafting <span className="gp-field-optional">recommended</span>
+          </label>
+          <label className="flex gap-2" htmlFor="gp-use-ai-drafting">
+            <input
+              id="gp-use-ai-drafting"
+              name="gp-use-ai-drafting"
+              type="checkbox"
+              checked={useAiDrafting}
+              onChange={(e) => setUseAiDrafting(e.target.checked)}
+              disabled={isSubmitting}
+            />
+            <span>Use AI drafting for chapter prose with template fallback if AI is unavailable.</span>
+          </label>
+          <span className="gp-field-hint">
+            Guided Workflow now defaults to AI drafting, but you can switch back to deterministic drafting if needed.
+          </span>
         </div>
       </div>
 

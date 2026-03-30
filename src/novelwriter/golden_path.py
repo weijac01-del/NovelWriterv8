@@ -16,6 +16,7 @@ Every stage produces real, inspectable artifacts.
 from __future__ import annotations
 
 import json
+import os
 import secrets
 from collections.abc import Callable
 from datetime import UTC, date, datetime
@@ -61,6 +62,8 @@ from novelwriter.models import (
 )
 from novelwriter.pipeline_analytics import PipelineAnalytics
 from novelwriter.semantic_overrides import fallback_characters, fallback_setting, fallback_themes
+from novelwriter.ai import AIExecutor
+from novelwriter.ai.models import AILayerConfig, AIMode, StageConfig
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -214,6 +217,10 @@ class GoldenPathInput(BaseModel):
     use_ai_spec_builder: bool = Field(
         default=False,
         description="Use the AI-driven spec builder instead of procedural generation.",
+    )
+    use_ai_drafting: bool = Field(
+        default=False,
+        description="Use AI-driven chapter drafting instead of procedural template generation.",
     )
     enable_revision: bool = Field(
         default=False,
@@ -1045,7 +1052,17 @@ class PlanningEngine:
 class DraftingEngine:
     """Stage 10: Generate actual narrative content from planning artifacts."""
 
-    def draft(self, spec: NovelSpec, planning: PlanningArtifact) -> DraftBundle:
+    def __init__(self) -> None:
+        self.last_generation_mode = "template"
+
+    def draft(
+        self,
+        spec: NovelSpec,
+        planning: PlanningArtifact,
+        *,
+        use_ai_drafting: bool = False,
+        run_id: str = "",
+    ) -> DraftBundle:
         """Produce draft text for every chapter in the plan."""
         if spec.lock_status != "locked":
             raise ValueError("Cannot draft from an unlocked spec.")
@@ -1054,9 +1071,24 @@ class DraftingEngine:
         protagonist = spec.characters[0] if spec.characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
         setting = spec.setting_plan.setting_overview
+        previous_context = ""
+        ai_used = False
 
         for outline in planning.chapter_outlines:
-            text = self._generate_chapter_text(outline, spec, pov_name, setting)
+            text = (
+                self._generate_ai_chapter_text(
+                    outline,
+                    spec,
+                    previous_context=previous_context,
+                    run_id=run_id,
+                )
+                if use_ai_drafting
+                else None
+            )
+            if text:
+                ai_used = True
+            else:
+                text = self._generate_chapter_text(outline, spec, pov_name, setting)
             chapters.append(
                 ChapterDraft(
                     chapter_id=outline.chapter_id,
@@ -1066,12 +1098,94 @@ class DraftingEngine:
                     word_count=len(text.split()),
                 )
             )
+            previous_context = "\n\n".join(
+                [
+                    f"Chapter {outline.chapter_number}: {outline.title}",
+                    outline.summary,
+                    text[:1200],
+                ]
+            )
 
         total_words = sum(ch.word_count for ch in chapters)
+        self.last_generation_mode = "ai" if ai_used else "template"
         return DraftBundle(
             spec_id=spec.metadata.id,
             chapters=chapters,
             total_word_count=total_words,
+        )
+
+    def _generate_ai_chapter_text(
+        self,
+        outline: ChapterOutline,
+        spec: NovelSpec,
+        *,
+        previous_context: str,
+        run_id: str,
+    ) -> str | None:
+        mode = (
+            AIMode.real
+            if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN")
+            else AIMode.mock
+        )
+        executor = AIExecutor(
+            AILayerConfig(
+                mode=mode,
+                persist_records=False,
+            )
+        )
+        stage_config = StageConfig(
+            stage_name="drafting",
+            model_id="gpt-4o-mini",
+            prompt_id="drafting",
+        )
+        record = executor.run_stage(
+            stage_config=stage_config,
+            variables={
+                "chapter_outline": self._chapter_outline_prompt(outline),
+                "previous_context": previous_context or "No previous chapters yet.",
+                "style_guide": self._style_guide_prompt(spec),
+                "chapter_number": str(outline.chapter_number),
+                "total_chapters": str(spec.chapter_plan.chapter_count),
+            },
+            run_id=run_id,
+        )
+        text = record.output_payload.strip()
+        if not text:
+            return None
+        return text
+
+    @staticmethod
+    def _chapter_outline_prompt(outline: ChapterOutline) -> str:
+        key_events = ", ".join(outline.key_events) if outline.key_events else "None specified"
+        return "\n".join(
+            [
+                f"Title: {outline.title}",
+                f"Summary: {outline.summary}",
+                f"POV: {outline.pov_character}",
+                f"Target words: {outline.word_count_target}",
+                f"Emotional arc: {outline.emotional_arc}",
+                f"Key events: {key_events}",
+            ]
+        )
+
+    @staticmethod
+    def _style_guide_prompt(spec: NovelSpec) -> str:
+        runtime_controls = spec.runtime_controls
+        return "\n".join(
+            [
+                f"Genre: {spec.commercial_positioning.genre}",
+                f"Audience: {spec.commercial_positioning.audience_segment}",
+                f"Theme: {spec.story_architecture.theme_statement}",
+                f"Setting: {spec.setting_plan.setting_overview}",
+                f"Style preset ID: {(runtime_controls.style_preset_id if runtime_controls else None) or 'default'}",
+                f"Style palette ID: {spec.style_controls.palette_id}",
+                f"Tone: {spec.style_controls.tone}",
+                f"Diction: {spec.style_controls.diction}",
+                f"Rhythm: {spec.style_controls.rhythm}",
+                f"Narration distance: {spec.style_controls.narration_distance}",
+                f"Content intensity: {spec.style_controls.content_intensity}",
+                f"Banned moves: {', '.join(spec.style_controls.banned_moves)}",
+            ]
         )
 
     def _generate_chapter_text(
@@ -1996,7 +2110,12 @@ class GoldenPathRunner:
 
             # ---- Drafting ----
             drafter = DraftingEngine()
-            draft = drafter.draft(spec, planning)
+            draft = drafter.draft(
+                spec,
+                planning,
+                use_ai_drafting=user_input.use_ai_drafting,
+                run_id=result.run_id,
+            )
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2004,7 +2123,8 @@ class GoldenPathRunner:
                     artifact_ids=[draft.spec_id],
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
-                        f"{draft.total_word_count:,} words total."
+                        f"{draft.total_word_count:,} words total via "
+                        f"{'AI drafting' if drafter.last_generation_mode == 'ai' else 'template drafting'}."
                     ),
                 )
             )
@@ -2306,7 +2426,12 @@ class GoldenPathRunner:
 
             # ---- Stage 10: Drafting ----
             drafter = DraftingEngine()
-            draft = drafter.draft(spec, planning)
+            draft = drafter.draft(
+                spec,
+                planning,
+                use_ai_drafting=user_input.use_ai_drafting,
+                run_id=result.run_id,
+            )
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2314,7 +2439,8 @@ class GoldenPathRunner:
                     artifact_ids=[draft.spec_id],
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
-                        f"{draft.total_word_count:,} words total."
+                        f"{draft.total_word_count:,} words total via "
+                        f"{'AI drafting' if drafter.last_generation_mode == 'ai' else 'template drafting'}."
                     ),
                 )
             )

@@ -170,6 +170,7 @@ describe('Golden Path — Launch Step', () => {
     expect(screen.getByLabelText(/Genre/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Themes & Keywords/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Story Seed/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/AI Drafting/)).toBeInTheDocument();
   });
 
   it('shows step indicator with launch step active', () => {
@@ -212,7 +213,7 @@ describe('Golden Path — Launch Step', () => {
     expect(screen.getByText(/Export Package/)).toBeInTheDocument();
   });
 
-  it('calls createRun when form is submitted', async () => {
+  it('calls createRun when form is submitted with AI drafting enabled by default', async () => {
     const user = userEvent.setup();
 
     renderGoldenPath();
@@ -223,7 +224,10 @@ describe('Golden Path — Launch Step', () => {
     const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
     await user.click(button);
 
-    expect(mockCreateRun).toHaveBeenCalled();
+    expect(mockCreateRun).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'My Test Novel',
+      use_ai_drafting: true,
+    }));
   });
 });
 

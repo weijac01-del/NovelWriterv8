@@ -124,8 +124,8 @@ It is the minimum implementation that proves the architecture works end to end w
 | Editorial control plane | ✅ Done | Inspectors/reporting present |
 | Web control plane | ✅ Done | FastAPI + React present |
 | End-to-end drafting with Editorial Review gating | ✅ Done | Enhanced Editorial Review gate and Golden Path integration present |
-| Planning visibility in Golden Path UI | 🟨 Partial | Workflow progress/results surfaces show planning summaries and reentry links, but full planning-document review still lives in Planning Board / Writing Studio surfaces |
-| AI-powered drafting as standard Golden Path mode | 🟨 Partial | AI execution architecture exists, but AI drafting is still called out as a remaining improvement rather than the baseline path |
+| Planning visibility in Golden Path UI | ✅ Done | Workflow progress and results now show a chapter-by-chapter Planning Board review table with title, summary, POV, word target, beats, and project-aware Planning Board reentry |
+| AI-powered drafting as standard Golden Path mode | ✅ Done | Guided Workflow now defaults to AI drafting through the repo-native AI layer and `drafting.prompt.yml`, with procedural fallback retained when AI drafting is disabled or unavailable |
 
 ### M6 — Revision Workflow MVP
 
@@ -167,9 +167,7 @@ It is the minimum implementation that proves the architecture works end to end w
 - Governance API endpoints (/api/platform/*) and CLI sub-commands (novelwriter platform *)
 
 ### What remains partial
-- planning visibility in the main Workflow,
 - richer style-control UX,
-- AI drafting as the default standard path,
 - and documentation truth-alignment.
 
 ### What remains meaningfully unfinished for the larger system
@@ -185,14 +183,14 @@ It is the minimum implementation that proves the architecture works end to end w
 The current MVP-critical path is now best understood as:
 
 1. **Writing Studio flow completion**
-   - concept greenlight and Blueprint review/edit/lock are in place,
-   - but planning visibility still needs a fuller in-Workflow review surface before drafting.
+   - concept greenlight, Blueprint review/edit/lock, and in-Workflow planning review are in place,
+   - with Planning Board and Writing Studio remaining the deeper editing surfaces.
 
 2. **demo-readiness gaps**
-   - planning visibility.
+   - richer style-control UX.
 
 3. **documentation truth-alignment**
    - top-level onboarding docs need to match current repo reality.
 
 4. **controlled AI depth expansion**
-   - especially AI drafting and related UX only after the governed flow remains intact.
+   - especially style-control UX and deeper AI refinements after the governed flow remains intact.

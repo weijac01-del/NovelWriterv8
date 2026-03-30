@@ -93,8 +93,7 @@ The most important remaining gaps visible in the current repo are:
 
 - the Golden Path wizard still lacks a true **Blueprint review/edit step before downstream execution**,
 - live progress updating in the frontend is still incomplete,
-- export download behavior from the UI is still incomplete,
-- planning visibility inside the run flow is still limited,
+- richer style-control UX in the guided launch flow is still incomplete,
 - AI-powered drafting is not yet the standard default drafting path,
 - some top-level onboarding docs still lag behind implementation reality.
 

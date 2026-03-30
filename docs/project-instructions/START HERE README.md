@@ -66,7 +66,7 @@ When producing any new artifact (schema, packet template, spec template, scoring
 - have a clear place in the `pipeline/` folder structure (and be indexable),
 - be reflected in `docs/project-instructions/Checklist and Status.md` if it closes a gap.
 
-Do **not** treat any item in the Checklist as pending without first checking whether it is already implemented — as of 2026-03-28, all M0–M7 core items are complete. Only the frontend gaps (Style Wizard UI, planning visibility, export download, SSE) and AI-drafting integration remain.
+Do **not** treat any item in the Checklist as pending without first checking whether it is already implemented — as of 2026-03-30, all M0–M7 core items are complete. The remaining product-surface work is now primarily richer style-control UX plus ongoing documentation truth-alignment.
 
 ---
 

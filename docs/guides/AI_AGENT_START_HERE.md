@@ -129,8 +129,7 @@ The current repo includes:
 
 It also still has meaningful gaps. Do not overclaim.
 The visible gaps in the current repo include:
-- limited planning visibility in the project flow before and during drafting,
-- AI drafting not yet the standard default Golden Path drafting mode,
+- richer style-control UX in the guided launch flow,
 - and documentation drift in some onboarding files.
 
 ---

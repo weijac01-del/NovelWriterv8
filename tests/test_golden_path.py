@@ -500,6 +500,21 @@ class TestDrafting:
         numbers = [ch.chapter_number for ch in draft.chapters]
         assert numbers == list(range(1, 13))
 
+    def test_ai_drafting_path_produces_real_text(
+        self, locked_spec: NovelSpec, planning: PlanningArtifact
+    ):
+        drafter = DraftingEngine()
+        draft = drafter.draft(
+            locked_spec,
+            planning,
+            use_ai_drafting=True,
+            run_id="RUN-AI-DRAFT-001",
+        )
+
+        assert draft.total_word_count > 0
+        assert drafter.last_generation_mode == "ai"
+        assert all(len(chapter.draft_text.strip()) > 50 for chapter in draft.chapters)
+
 
 # ---------------------------------------------------------------------------
 # Continuity update tests
@@ -799,6 +814,17 @@ class TestCompleteFromLockedSpec:
         assert result.spec_locked is True
         assert result.export is not None
         assert result.error is None
+
+    def test_completes_full_pipeline_with_ai_drafting(self, demo_input: GoldenPathInput):
+        runner = GoldenPathRunner()
+        prepared = runner.prepare_concepts(demo_input.model_copy(update={"use_ai_drafting": True}))
+        concept_id = prepared.auto_selected_concept_id
+        spec_run = runner.build_spec(prepared, concept_id)
+        result = runner.complete_from_locked_spec(spec_run)
+
+        drafting_stage = next(stage for stage in result.stages if stage.stage == "drafting")
+        assert result.success is True
+        assert "AI drafting" in drafting_stage.summary
 
     def test_spec_locked_in_result(self, demo_input: GoldenPathInput):
         runner = GoldenPathRunner()
