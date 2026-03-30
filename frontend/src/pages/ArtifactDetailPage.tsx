@@ -35,7 +35,7 @@ const ARTIFACT_TABS = [
   { id: 'history', label: 'Version History' },
   { id: 'lineage', label: 'Version Tree' },
   { id: 'diff', label: 'Compare Versions' },
-  { id: 'raw', label: 'Advanced (JSON)' },
+  { id: 'raw', label: 'Source' },
 ];
 
 export function ArtifactDetailPage() {
@@ -175,7 +175,13 @@ export function ArtifactDetailPage() {
       <MetadataRow
         key={key}
         label={key.replace(/_/g, ' ')}
-        value={typeof value === 'object' && value !== null ? <pre className="code-block">{JSON.stringify(value, null, 2)}</pre> : String(value ?? '—')}
+        value={
+          value == null ? '—'
+          : typeof value === 'string' ? value
+          : Array.isArray(value) ? value.map(v => typeof v === 'object' ? Object.values(v as Record<string, unknown>).filter(Boolean).join(', ') : String(v)).join('; ')
+          : typeof value === 'object' ? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${String(v ?? '—')}`).join(', ')
+          : String(value)
+        }
       />
     ))
   );
@@ -229,8 +235,8 @@ export function ArtifactDetailPage() {
       return (
         <div className="flex flex-col gap-4">
           <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Characters">{Array.isArray(payload['characters']) ? <pre className="code-block">{JSON.stringify(payload['characters'], null, 2)}</pre> : renderObjectFields((payload['characters'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Chapter Outline">{Array.isArray(payload['chapter_plan']) ? <pre className="code-block">{JSON.stringify(payload['chapter_plan'], null, 2)}</pre> : renderObjectFields((payload['chapter_plan'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Characters">{Array.isArray(payload['characters']) ? (payload['characters'] as Array<Record<string, unknown>>).map((char, i) => <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1}`)} value={String(char.role ?? char.description ?? '—')} />) : renderObjectFields((payload['characters'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Chapter Outline">{Array.isArray(payload['chapter_plan']) ? (payload['chapter_plan'] as Array<Record<string, unknown>>).map((ch, i) => <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '—')} — ${String(ch.summary ?? ch.structure_role ?? '—')}`} />) : renderObjectFields((payload['chapter_plan'] as Record<string, unknown>) ?? {})}</Card>
           <Card title="Style Guide">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
         </div>
       );
@@ -397,7 +403,13 @@ export function ArtifactDetailPage() {
   const tabContent: Record<string, () => React.ReactNode> = {
     overview: renderOverview,
     rendered: renderRendered,
-    raw: () => <pre className="code-block">{JSON.stringify(artifact, null, 2)}</pre>,
+    raw: () => (
+      <div className="flex flex-col gap-4">
+        <Card title="Document Source Data">
+          {renderObjectFields(meaningfulPayload)}
+        </Card>
+      </div>
+    ),
     validation: renderValidation,
     history: renderHistory,
     lineage: renderLineage,

@@ -178,11 +178,22 @@ export function AppLayout() {
                 </button>
               </div>
               <div className="inspector-body">
-                <pre className="code-block">
-                  {typeof inspectorContent === 'string'
-                    ? inspectorContent
-                    : JSON.stringify(inspectorContent, null, 2)}
-                </pre>
+                {typeof inspectorContent === 'string' ? (
+                  <p className="text-sm">{inspectorContent}</p>
+                ) : inspectorContent && typeof inspectorContent === 'object' ? (
+                  <div className="structured-data">
+                    {Object.entries(inspectorContent as Record<string, unknown>).map(([key, value]) => (
+                      <div key={key} className="structured-data-row">
+                        <span className="structured-data-key">{key.replace(/_/g, ' ')}</span>
+                        <span className="structured-data-value">
+                          {value == null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted">No content to display.</p>
+                )}
               </div>
             </aside>
           )}

@@ -787,35 +787,14 @@ export function WorkstationPage() {
   const [showSystemDetail, setShowSystemDetail] = useState(false);
 
   const renderStageRail = () => (
-    <div className="card" style={{ minHeight: 0 }}>
-      <div className="flex items-center justify-between mb-2">
-        <div>
-          <h2 className="page-title" style={{ fontSize: 20 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h2>
-          <p className="text-xs text-muted">Your writing project</p>
-        </div>
-        <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="info" />
+    <div className="card ws-stage-rail" style={{ minHeight: 0 }}>
+      {/* Mode chip - subtle */}
+      <div className="flex items-center gap-2 flex-wrap">
+        <Badge label={formatWorkflowMode(workflowMode ?? 'hybrid')} variant={workflowMode === 'quick_draft' ? 'warning' : 'info'} />
+        <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
       </div>
 
-      <div
-        className="card"
-        style={{
-          padding: 10,
-          marginBottom: 12,
-          background: 'var(--color-bg-secondary, #f8fafc)',
-          border: '1px solid var(--color-border-subtle, #e5e7eb)',
-        }}
-      >
-        <div className="flex items-center gap-2 flex-wrap" style={{ marginBottom: 4 }}>
-          <Badge label={`Mode: ${formatWorkflowMode(workflowMode ?? 'hybrid')}`} variant={workflowMode === 'quick_draft' ? 'warning' : 'info'} />
-          {modeMetadata?.default_mode && <Badge label="Default mode" variant="success" />}
-          {modeMetadata?.stronger_lock_posture && <Badge label="Strong lock posture" variant="warning" />}
-        </div>
-        <p className="text-xs text-muted">
-          {modeMetadata?.mode_note ?? formatWorkflowModeNote(workflowMode, modeMetadata?.default_mode ?? false)}
-        </p>
-      </div>
-
-      {/* Governance & impact summary for current document */}
+      {/* Governance summary if relevant */}
       <GovernanceSummary
         freshnessState={artifactGovernance?.freshness_state}
         reconcileState={artifactGovernance?.reconcile_state}
@@ -824,69 +803,65 @@ export function WorkstationPage() {
         compact
       />
 
-      {/* Writer-first: What to do next */}
-      <div style={{ padding: '8px 0', borderBottom: '1px solid var(--color-border-subtle, #e5e7eb)', marginBottom: 8 }}>
-        <p className="text-sm" style={{ fontWeight: 600, marginBottom: 4 }}>What to do next</p>
-        <p className="text-sm text-muted">
+      {/* Next action call-out */}
+      <div className="ws-next-action">
+        <div className="ws-next-action-label">Next step</div>
+        <div className="ws-next-action-text">
           {workflowQuery.data?.next_required_action ?? 'Review the current document and decide whether to steer or accept defaults.'}
-        </p>
+        </div>
         {planningValidationState?.blocking_reasons?.slice(0, 2).map((reason) => (
           <p key={reason} className="text-xs text-muted" style={{ marginTop: 4 }}>{reason}</p>
         ))}
       </div>
 
       {/* Review gate progress */}
-      <p className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: 6 }}>Progress</p>
-      <div className="flex flex-col gap-2">
-        {checkpointStates.map((checkpoint) => (
-          <button
-            key={checkpoint.checkpoint_id}
-            type="button"
-            className="btn btn-ghost"
-            style={{
-              justifyContent: 'space-between',
-              border: checkpoint.checkpoint_id === currentCheckpoint?.checkpoint_id ? '1px solid var(--color-border-strong, #4b5563)' : undefined,
-            }}
-            onClick={() => {
-              const target = graphQuery.data?.nodes.find((node) => node.artifact_id === checkpoint.default_artifact_id);
-              if (target) selectNode(target);
-              setInspectorTab('checkpoint');
-            }}
-          >
-            <span>{checkpoint.label}</span>
-            <span className="text-xs text-muted">
-              {checkpoint.checkpoint_id === 'planning' && checkpoint.validation_state
-                ? checkpoint.validation_state.ready
-                  ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                  : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
-            </span>
-          </button>
-        ))}
+      <div>
+        <div className="ws-section-title" style={{ marginBottom: 8 }}>Progress</div>
+        <div className="ws-progress-list">
+          {checkpointStates.map((checkpoint) => (
+            <button
+              key={checkpoint.checkpoint_id}
+              type="button"
+              className={`ws-progress-item ${checkpoint.checkpoint_id === currentCheckpoint?.checkpoint_id ? 'current' : ''}`}
+              onClick={() => {
+                const target = graphQuery.data?.nodes.find((node) => node.artifact_id === checkpoint.default_artifact_id);
+                if (target) selectNode(target);
+                setInspectorTab('checkpoint');
+              }}
+            >
+              <span>{checkpoint.label}</span>
+              <span className="ws-progress-status">
+                {checkpoint.checkpoint_id === 'planning' && checkpoint.validation_state
+                  ? checkpoint.validation_state.ready
+                    ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                    : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                  : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Export readiness — only when relevant */}
       {releaseState && (
-        <div style={{ marginTop: 12 }}>
-          <Badge
-            label={releaseState.ready ? `Export ready (${releaseState.approved_count}/${releaseState.total_count})` : `${releaseState.approved_count} of ${releaseState.total_count} chapters approved`}
-            variant={releaseState.ready ? 'success' : 'warning'}
-          />
-        </div>
+        <Badge
+          label={releaseState.ready ? `Export ready (${releaseState.approved_count}/${releaseState.total_count})` : `${releaseState.approved_count} of ${releaseState.total_count} approved`}
+          variant={releaseState.ready ? 'success' : 'warning'}
+        />
       )}
 
       {/* Collapsible system details */}
       <button
         type="button"
         className="btn btn-ghost btn-sm"
-        style={{ marginTop: 12, fontSize: 11, justifyContent: 'flex-start', gap: 4 }}
+        style={{ fontSize: 11, justifyContent: 'flex-start', gap: 4 }}
         onClick={() => setShowSystemDetail((prev) => !prev)}
       >
         <span style={{ transform: showSystemDetail ? 'rotate(0)' : 'rotate(-90deg)', transition: 'transform 0.15s', display: 'inline-block' }}>▼</span>
         System details
       </button>
       {showSystemDetail && (
-        <div className="flex flex-col gap-1 text-xs text-muted" style={{ marginTop: 6 }}>
+        <div className="flex flex-col gap-1 text-xs text-muted">
           <p>Open document: {activeArtifactTitle}</p>
           <p>Document status: {selectedPacket ? formatQueueState(selectedPacket.queue_state) : artifactQuery.data?.lock?.status === 'locked' ? 'Locked' : 'Editable'}</p>
           <p>Current review gate: {currentCheckpoint?.label ?? 'Review Gate'}</p>
@@ -906,11 +881,11 @@ export function WorkstationPage() {
   );
 
   const renderRuntimeControls = (controls: RuntimeControlSurface[]) => (
-    <div className="card" style={{ minHeight: 0 }}>
-      <div className="flex items-center justify-between mb-2">
+    <div className="card" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
+      <div className="ws-section-header">
         <div>
-          <h2 className="page-title" style={{ fontSize: 18 }}>Story Controls</h2>
-          <p className="text-xs text-muted">Blueprint-level story settings</p>
+          <div className="ws-section-title">Story Controls</div>
+          <div className="ws-section-subtitle">Blueprint-level story settings</div>
         </div>
         {runtimeCatalog?.selected_framework_id && <Badge label={runtimeCatalog.selected_framework_id} variant="info" />}
       </div>
@@ -922,6 +897,8 @@ export function WorkstationPage() {
               key={framework.id}
               className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
               onClick={() => applyRuntimeControlSelection('story_architecture.framework_id', framework.id, framework.label, framework.summary)}
+              title={framework.summary}
+              style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}
             >
               {framework.label}
             </button>
@@ -929,32 +906,21 @@ export function WorkstationPage() {
         })}
       </div>
       {runtimeCatalog?.governance_note && <p className="text-xs text-muted" style={{ marginBottom: 12 }}>{runtimeCatalog.governance_note}</p>}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         {controls.map((control) => (
           <button
             key={control.control_path}
             type="button"
-            className="btn btn-ghost"
-            style={{
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              padding: 10,
-              border: selectedControlPath === control.control_path ? '1px solid var(--color-border-strong, #4b5563)' : undefined,
-            }}
+            className={`ws-control-chip ${selectedControlPath === control.control_path ? 'selected' : ''}`}
             onClick={() => setSelectedControlPathOverride(control.control_path)}
           >
-              <div>
-                <div className="flex items-center gap-2">
-                  <strong>{control.group}</strong>
-                  <span className="text-xs text-muted">{control.gating_status ?? 'visible'}</span>
-                </div>
-                <p className="text-sm" style={{ margin: '4px 0' }}>{control.label}</p>
-                <p className="text-xs text-muted">{control.summary}</p>
-                <p className="text-xs text-muted">Selected: {control.selected_id}</p>
-              </div>
-            </button>
-          ))}
-        </div>
+            <div style={{ minWidth: 0, overflow: 'hidden' }}>
+              <div className="ws-control-chip-label truncate">{control.group}</div>
+              <div className="ws-control-chip-value truncate">{control.label}: {control.selected_id}</div>
+            </div>
+          </button>
+        ))}
+      </div>
       {runtimeControlDetailQuery.data && (
         <>
           {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && selectedControlPath !== 'story_architecture.framework_id' && (
@@ -967,6 +933,8 @@ export function WorkstationPage() {
                     className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
                     onClick={() => applyRuntimeControlSelection(selectedControlPath, option.id, option.label, option.summary)}
                     disabled={runtimeControlMutation.isPending || isActive}
+                    title={option.summary}
+                    style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}
                   >
                     {option.label}
                   </button>
@@ -983,41 +951,34 @@ export function WorkstationPage() {
   const renderChapterQueue = () => {
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
     return (
-      <div className="card">
-        <div className="flex items-center justify-between">
+      <div className="card" style={{ padding: 'var(--space-4)' }}>
+        <div className="ws-section-header">
           <div>
-            <h2 className="page-title" style={{ fontSize: 18 }}>Chapters</h2>
-            <p className="text-xs text-muted">Write, review, revise, and approve each chapter</p>
+            <div className="ws-section-title">Chapters</div>
+            <div className="ws-section-subtitle">Write, review, revise, and approve each chapter</div>
           </div>
           {releaseState && (
             <Badge
-              label={releaseState.ready ? 'Ready to export' : `${releaseState.approved_count} of ${releaseState.total_count} approved`}
-              variant={releaseState.ready ? 'success' : 'warning'}
+              label={releaseState.ready ? 'Ready to export' : `${releaseState.approved_count}/${releaseState.total_count} approved`}
+              variant={releaseState.ready ? 'success' : 'neutral'}
             />
           )}
         </div>
-        <div className="flex flex-col gap-2" style={{ marginTop: 12 }}>
+        <div className="flex flex-col gap-1">
           {chapterPacketsQuery.data.packets.map((packet) => (
             <button
               key={packet.packet_id}
               type="button"
-              className="btn btn-ghost"
-              style={{
-                justifyContent: 'space-between',
-                border: selectedPacket?.packet_id === packet.packet_id ? '1px solid var(--color-border-strong, #4b5563)' : undefined,
-              }}
+              className={`ws-chapter-item ${selectedPacket?.packet_id === packet.packet_id ? 'selected' : ''}`}
               onClick={() => selectPacket(packet)}
             >
-              <div style={{ textAlign: 'left' }}>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span>{packet.chapter_number}. {packet.title}</span>
-                  <Badge label={formatQueueState(packet.queue_state)} variant={statusVariant(packet.queue_state)} />
-                  <Badge label={formatApprovalStatus(packet.approval_status)} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'warning'} />
+              <div style={{ minWidth: 0 }}>
+                <div className="ws-chapter-title">{packet.chapter_number}. {packet.title}</div>
+                <div className="ws-chapter-hint">
+                  {packet.blocking_reasons[0] ?? formatQueueState(packet.queue_state)}
                 </div>
-                <p className="text-xs text-muted" style={{ marginTop: 4 }}>
-                  {packet.blocking_reasons[0] ?? 'No blockers — ready for your next action.'}
-                </p>
               </div>
+              <Badge label={formatApprovalStatus(packet.approval_status)} variant={packet.approval_status === 'approved' ? 'success' : packet.approval_status === 'rejected' ? 'error' : 'neutral'} />
             </button>
           ))}
         </div>
@@ -1026,7 +987,7 @@ export function WorkstationPage() {
   };
 
   const renderChapterConsole = () => {
-    if (!selectedPacket) return <EmptyState message="Select a chapter packet to open the governed chapter console." />;
+    if (!selectedPacket) return <EmptyState message="Select a chapter to open the writing console." />;
     const pendingProposals = selectedPacket.continuity_proposals.filter((proposal) => proposal.status === 'pending');
     const openLanes = (['developmental', 'continuity', 'line'] as const).filter((lane) =>
       selectedPacket.revision_tasks.some((task) => task.lane === lane && task.status !== 'completed'),
@@ -1036,199 +997,179 @@ export function WorkstationPage() {
     const runtimeControlRefs = governingMatrix?.runtime_control_obligations ?? [];
     const editorialPosture = (governingMatrix?.editorial_posture ?? {}) as Record<string, unknown>;
     const traceMetadata = selectedPacket.trace_metadata as Record<string, unknown>;
-    const tracePredraftRefs = traceMetadata.predraft_refs as Record<string, string> | undefined;
     const releaseClearance = selectedPacket.release_clearance;
     const renderReferenceLines = (refs: GoverningReference[], emptyLabel: string) => {
-      if (refs.length === 0) return <p className="text-xs text-muted">{emptyLabel}</p>;
+      if (refs.length === 0) return <p className="ws-console-section-row">{emptyLabel}</p>;
       return refs.map((ref) => (
-        <p key={ref.ref_id} className="text-xs text-muted">{summarizeReference(ref)}</p>
+        <p key={ref.ref_id} className="ws-console-section-row">{summarizeReference(ref)}</p>
       ));
     };
     const renderObligationLines = (obligations: GoverningObligation[], emptyLabel: string) => {
-      if (obligations.length === 0) return <p className="text-xs text-muted">{emptyLabel}</p>;
+      if (obligations.length === 0) return <p className="ws-console-section-row">{emptyLabel}</p>;
       return obligations.map((obligation) => (
-        <p key={obligation.obligation_id} className="text-xs text-muted">{summarizeObligation(obligation)}</p>
+        <p key={obligation.obligation_id} className="ws-console-section-row">{summarizeObligation(obligation)}</p>
       ));
     };
     return (
       <div className="flex flex-col gap-3">
+        {/* Status and actions */}
         <div className="flex items-center gap-2 flex-wrap">
           <Badge label={formatQueueState(selectedPacket.queue_state)} variant={statusVariant(selectedPacket.queue_state)} />
-          <Badge label={formatApprovalStatus(selectedPacket.approval_status)} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'warning'} />
-          <Badge label={`${selectedPacket.regeneration_budget - selectedPacket.regeneration_used} redrafts remaining`} variant="info" />
+          <Badge label={formatApprovalStatus(selectedPacket.approval_status)} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'neutral'} />
+          <span className="text-xs text-muted">{selectedPacket.regeneration_budget - selectedPacket.regeneration_used} redrafts remaining</span>
         </div>
         <div className="flex gap-2 flex-wrap writer-action-zone">
           <button className="btn btn-primary" onClick={() => chapterSaveMutation.mutate()} disabled={chapterSaveMutation.isPending}>Save Changes</button>
           {(selectedPacket.queue_state === 'planned' || selectedPacket.queue_state === 'ready_to_draft') && (
             <button className="btn btn-secondary" onClick={() => chapterDraftMutation.mutate()} disabled={chapterDraftMutation.isPending}>Generate Draft</button>
           )}
-          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft Chapter</button>
-          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Assessment</button>
+          <button className="btn btn-secondary" onClick={() => chapterRegenerateMutation.mutate()} disabled={chapterRegenerateMutation.isPending || selectedPacket.regeneration_used >= selectedPacket.regeneration_budget}>Redraft</button>
+          <button className="btn btn-secondary" onClick={() => chapterQaMutation.mutate()} disabled={chapterQaMutation.isPending}>Run Editorial Check</button>
           <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve</button>
           <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject</button>
         </div>
+
+        {/* Manuscript editor */}
         <TiptapManuscriptEditor
           content={chapterDraftBuffer}
           disabled={false}
           onChange={(next) => updateChapterDraft((current) => ({ ...current, chapterDraftBuffer: next }))}
         />
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Chapter Brief</strong></p>
-          <p className="text-xs text-muted">Locked blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</p>
-          <p className="text-xs text-muted">Story structure framework: {governingMatrix?.framework_id ?? String(traceMetadata.framework_id ?? '—')}</p>
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Planning references</p>
-          {renderReferenceLines(predraftRefs, 'No planning references are attached yet.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Story structure requirements</p>
-          {renderObligationLines(governingMatrix?.structure_obligations ?? [], 'No story structure requirements are recorded.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Scene requirements</p>
-          {renderObligationLines(governingMatrix?.scene_obligations ?? [], 'No scene requirements are recorded.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Cast requirements</p>
-          {renderObligationLines(governingMatrix?.cast_obligations ?? [], 'No cast requirements are recorded.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Relationship requirements</p>
-          {renderObligationLines(governingMatrix?.relationship_obligations ?? [], 'No relationship requirements are recorded.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>World rules</p>
-          {renderObligationLines(governingMatrix?.world_rule_obligations ?? [], 'No world rules are recorded.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Editorial guidance</p>
+
+        {/* Chapter brief — consolidated from multiple cards */}
+        <div className="ws-console-section">
+          <div className="ws-console-section-title">Chapter Brief</div>
+          <div className="ws-console-section-row">Blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</div>
+          <div className="ws-console-section-row">Framework: {governingMatrix?.framework_id ?? String(traceMetadata.framework_id ?? '—')}</div>
+          <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')} · POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
+          {selectedPacket.planning_snapshot.summary && (
+            <div className="ws-console-section-row">{String(selectedPacket.planning_snapshot.summary)}</div>
+          )}
           <EditorialPostureSummary editorialPosture={editorialPosture} />
         </div>
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Chapter outline snapshot</strong></p>
-          <p className="text-sm text-muted">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')}</p>
-          <p className="text-sm text-muted">POV: {String(selectedPacket.planning_snapshot.pov ?? '—')}</p>
-          <p className="text-sm text-muted">Target words: {String(selectedPacket.planning_snapshot.target_words ?? '—')}</p>
-          <p className="text-sm text-muted">Summary: {String(selectedPacket.planning_snapshot.summary ?? '—')}</p>
-        </div>
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Source trace</strong></p>
-          <p className="text-xs text-muted">Story structure framework: {String(traceMetadata.framework_id ?? '—')}</p>
-          <p className="text-xs text-muted">Genre profile: {String(traceMetadata.genre_bundle_id ?? '—')}</p>
-          <p className="text-xs text-muted">Style preset: {String(traceMetadata.style_preset_id ?? '—')}</p>
-          {traceMetadata.draft_execution != null && (
-            <p className="text-xs text-muted">
-              Drafting trace: {String((traceMetadata.draft_execution as Record<string, unknown>).spec_revision_id ?? '—')} / {String((traceMetadata.draft_execution as Record<string, unknown>).framework_id ?? '—')}
-            </p>
-          )}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Story controls</p>
-          {renderReferenceLines(runtimeControlRefs, 'No story-controls record is attached to this chapter yet.')}
-          <p className="text-xs text-muted" style={{ marginTop: 10 }}>Linked planning documents</p>
-          {tracePredraftRefs
-            ? Object.entries(tracePredraftRefs).map(([key, value]) => (
-              <p key={key} className="text-xs text-muted">{key}: {value}</p>
-            ))
-            : <p className="text-xs text-muted">No planning-document trace has been recorded yet.</p>}
-        </div>
-        <div className="card" style={{ padding: 12 }}>
-          <div className="flex items-center justify-between mb-2">
-            <p><strong>Continuity updates</strong></p>
-            {pendingProposals.length > 0 && <button className="btn btn-secondary btn-sm" onClick={() => continuityMutation.mutate()} disabled={continuityMutation.isPending}>Review continuity updates</button>}
+
+        {/* Requirements — collapsed version */}
+        <details className="ws-console-section">
+          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Requirements &amp; References</summary>
+          <div style={{ marginTop: 8 }}>
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: 4 }}>Planning references</p>
+            {renderReferenceLines(predraftRefs, 'No planning references attached.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Story structure</p>
+            {renderObligationLines(governingMatrix?.structure_obligations ?? [], 'No story structure requirements.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Scenes</p>
+            {renderObligationLines(governingMatrix?.scene_obligations ?? [], 'No scene requirements.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Cast</p>
+            {renderObligationLines(governingMatrix?.cast_obligations ?? [], 'No cast requirements.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Relationships</p>
+            {renderObligationLines(governingMatrix?.relationship_obligations ?? [], 'No relationship requirements.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>World rules</p>
+            {renderObligationLines(governingMatrix?.world_rule_obligations ?? [], 'No world rules.')}
+            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Story controls</p>
+            {renderReferenceLines(runtimeControlRefs, 'No story controls attached.')}
           </div>
-          {selectedPacket.continuity_proposals.length === 0 && <p className="text-xs text-muted">No continuity proposals are active for this chapter.</p>}
+        </details>
+
+        {/* Continuity updates */}
+        <div className="ws-console-section">
+          <div className="flex items-center justify-between">
+            <div className="ws-console-section-title">Continuity Updates</div>
+            {pendingProposals.length > 0 && <button className="btn btn-secondary btn-sm" onClick={() => continuityMutation.mutate()} disabled={continuityMutation.isPending}>Review Updates</button>}
+          </div>
+          {selectedPacket.continuity_proposals.length === 0 && <p className="ws-console-section-row">No continuity proposals active.</p>}
           {selectedPacket.continuity_proposals.map((proposal) => (
-            <div key={proposal.proposal_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
-              <div className="flex items-center gap-2 flex-wrap">
-                <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'warning'} />
-                <strong>{proposal.label}</strong>
+            <div key={proposal.proposal_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+              <div className="flex items-center gap-2">
+                <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'neutral'} />
+                <span className="text-sm" style={{ fontWeight: 500 }}>{proposal.label}</span>
               </div>
-              <p className="text-xs text-muted">{proposal.value}</p>
-              {proposal.upstream_rationale && <p className="text-xs text-muted">Planning rationale: {proposal.upstream_rationale}</p>}
-              {proposal.ledger_effect_preview && <p className="text-xs text-muted">Continuity impact: {proposal.ledger_effect_preview}</p>}
-              {proposal.source_refs?.length ? proposal.source_refs.map((ref) => (
-                <p key={ref.ref_id} className="text-xs text-muted">{summarizeReference(ref)}</p>
-              )) : null}
-              {proposal.impacted_refs?.length ? proposal.impacted_refs.map((ref) => (
-                <p key={ref.ref_id} className="text-xs text-muted">{summarizeReference(ref)}</p>
-              )) : null}
+              <p className="ws-console-section-row">{proposal.value}</p>
               {proposal.status === 'pending' && (
                 <div className="flex gap-2" style={{ marginTop: 6 }}>
                   <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'commit' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => updateChapterDraft((current) => ({ ...current, proposalDecisions: { ...current.proposalDecisions, [proposal.proposal_id]: 'commit' } }))}>Commit</button>
                   <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'reject' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => updateChapterDraft((current) => ({ ...current, proposalDecisions: { ...current.proposalDecisions, [proposal.proposal_id]: 'reject' } }))}>Reject</button>
                 </div>
               )}
-              {proposal.validation_notes && <p className="text-xs text-muted">{proposal.validation_notes}</p>}
             </div>
           ))}
         </div>
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Blocking editorial checks</strong></p>
+
+        {/* Editorial checks */}
+        <div className="ws-console-section">
+          <div className="ws-console-section-title">Editorial Checks</div>
           {selectedPacket.blocking_reasons.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               {selectedPacket.blocking_reasons.map((reason) => (
-                <p key={reason} className="text-xs text-muted">{reason}</p>
+                <p key={reason} className="ws-console-section-row" style={{ color: 'var(--color-error)' }}>{reason}</p>
               ))}
             </div>
           )}
           {selectedPacket.qa_gate_results.map((gate) => (
-            <div key={gate.gate_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
-              <div className="flex items-center gap-2 flex-wrap">
+            <div key={gate.gate_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+              <div className="flex items-center gap-2">
                 <Badge label={gate.status} variant={statusVariant(gate.status)} />
-                <strong>{gate.label}</strong>
+                <span className="text-sm" style={{ fontWeight: 500 }}>{gate.label}</span>
               </div>
-              <p className="text-xs text-muted">{gate.notes}</p>
-              {gate.remediation && <p className="text-xs text-muted">Recommended fix: {gate.remediation}</p>}
-              {gate.decision_basis && <p className="text-xs text-muted">Why it matters: {gate.decision_basis}</p>}
-              {gate.expected_signals?.length ? <p className="text-xs text-muted">Expected: {gate.expected_signals.join(', ')}</p> : null}
-              {gate.observed_signals?.length ? <p className="text-xs text-muted">Observed: {gate.observed_signals.join(', ')}</p> : null}
-              {gate.failed_obligations?.length ? <p className="text-xs text-muted">Unmet requirements: {gate.failed_obligations.join(', ')}</p> : null}
-              {gate.source_refs?.length ? gate.source_refs.map((ref) => (
-                <p key={ref.ref_id} className="text-xs text-muted">{summarizeReference(ref)}</p>
-              )) : null}
+              <p className="ws-console-section-row">{gate.notes}</p>
+              {gate.remediation && <p className="ws-console-section-row">Fix: {gate.remediation}</p>}
             </div>
           ))}
         </div>
-        <div className="card" style={{ padding: 12 }}>
-          <div className="flex items-center justify-between mb-2">
-            <p><strong>Revision passes</strong></p>
+
+        {/* Revision passes */}
+        <div className="ws-console-section">
+          <div className="flex items-center justify-between">
+            <div className="ws-console-section-title">Revision Passes</div>
             <div className="flex gap-2 flex-wrap">
               {openLanes.map((lane) => (
-                <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {formatRevisionLane(lane)} pass</button>
+                <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {formatRevisionLane(lane)}</button>
               ))}
             </div>
           </div>
-          {selectedPacket.revision_tasks.length === 0 && <p className="text-xs text-muted">No revision tasks are currently open.</p>}
+          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No revision tasks open.</p>}
           {selectedPacket.release_blockers.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               <p className="text-xs text-muted" style={{ fontWeight: 600 }}>Release blockers</p>
               {selectedPacket.release_blockers.map((blocker) => (
-                <p key={blocker} className="text-xs text-muted">{blocker}</p>
+                <p key={blocker} className="ws-console-section-row">{blocker}</p>
               ))}
             </div>
           )}
           {selectedPacket.revision_tasks.map((task) => (
-            <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
-              <div className="flex items-center gap-2 flex-wrap">
+            <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+              <div className="flex items-center gap-2">
                 <Badge label={formatRevisionLane(task.lane)} variant="info" />
-                <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'warning'} />
-                <strong>{task.title}</strong>
+                <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'neutral'} />
+                <span className="text-sm" style={{ fontWeight: 500 }}>{task.title}</span>
               </div>
-              <p className="text-xs text-muted">{task.description}</p>
-              {task.proposed_fix && <p className="text-xs text-muted">Proposed fix: {task.proposed_fix}</p>}
-              {task.failed_gate_ids?.length ? <p className="text-xs text-muted">Failed gates: {task.failed_gate_ids.join(', ')}</p> : null}
-              {task.closure_requirements?.length ? <p className="text-xs text-muted">Closure requirements: {task.closure_requirements.join(', ')}</p> : null}
-              {task.closure_evidence?.length ? <p className="text-xs text-muted">Closure evidence: {task.closure_evidence.join(', ')}</p> : null}
-              {task.resolved_obligation_ids?.length ? <p className="text-xs text-muted">Resolved obligations: {task.resolved_obligation_ids.join(', ')}</p> : null}
-              {task.source_refs?.length ? task.source_refs.map((ref) => (
-                <p key={ref.ref_id} className="text-xs text-muted">{summarizeReference(ref)}</p>
-              )) : null}
+              <p className="ws-console-section-row">{task.description}</p>
+              {task.proposed_fix && <p className="ws-console-section-row">Proposed fix: {task.proposed_fix}</p>}
             </div>
           ))}
         </div>
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Export readiness preview</strong></p>
-          <p className="text-xs text-muted">Chapter source record: {releaseClearance?.provenance_complete ? 'complete' : 'blocked'}</p>
-          <p className="text-xs text-muted">Continuity: {releaseClearance?.continuity_cleared ? 'cleared' : 'pending'}</p>
-          <p className="text-xs text-muted">Editorial check: {releaseClearance?.qa_cleared ? 'cleared' : 'blocked'}</p>
-          <p className="text-xs text-muted">Revision closure: {releaseClearance?.revision_cleared ? 'complete' : 'pending'}</p>
-          <p className="text-xs text-muted">Project source record: {releaseState?.provenance_complete ? 'complete' : 'blocked'}</p>
-          {releaseClearance?.blockers?.map((blocker) => (
-            <p key={blocker} className="text-xs text-muted">{blocker}</p>
-          ))}
-        </div>
-        <div className="card" style={{ padding: 12 }}>
-          <p><strong>Status history</strong></p>
-          {selectedPacket.state_history.map((entry) => (
-            <p key={`${entry.state}-${entry.changed_at}`} className="text-xs text-muted">{entry.state}: {entry.note}</p>
-          ))}
-        </div>
+
+        {/* Export readiness — collapsed */}
+        <details className="ws-console-section">
+          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Export Readiness</summary>
+          <div style={{ marginTop: 8 }}>
+            <div className="ws-console-section-row">Source record: {releaseClearance?.provenance_complete ? '✓ Complete' : '✗ Incomplete'}</div>
+            <div className="ws-console-section-row">Continuity: {releaseClearance?.continuity_cleared ? '✓ Cleared' : '⏳ Pending'}</div>
+            <div className="ws-console-section-row">Editorial check: {releaseClearance?.qa_cleared ? '✓ Cleared' : '✗ Blocked'}</div>
+            <div className="ws-console-section-row">Revisions: {releaseClearance?.revision_cleared ? '✓ Complete' : '⏳ Pending'}</div>
+            {releaseClearance?.blockers?.map((blocker) => (
+              <div key={blocker} className="ws-console-section-row" style={{ color: 'var(--color-error)' }}>{blocker}</div>
+            ))}
+          </div>
+        </details>
+
+        {/* Status history — collapsed */}
+        <details className="ws-console-section">
+          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Status History</summary>
+          <div style={{ marginTop: 8 }}>
+            {selectedPacket.state_history.map((entry) => (
+              <div key={`${entry.state}-${entry.changed_at}`} className="ws-console-section-row">{entry.state}: {entry.note}</div>
+            ))}
+          </div>
+        </details>
       </div>
     );
   };
@@ -1383,7 +1324,22 @@ export function WorkstationPage() {
         />
       );
     }
-    return <pre className="code-block" style={{ maxHeight: 360, overflow: 'auto' }}>{JSON.stringify(artifactPayload, null, 2)}</pre>;
+    return (
+      <div className="structured-data">
+        {Object.entries(artifactPayload).filter(([key]) => key !== 'metadata').map(([key, value]) => (
+          <div key={key} className="structured-data-row">
+            <span className="structured-data-key">{key.replace(/_/g, ' ')}</span>
+            <span className="structured-data-value">
+              {value == null ? '—'
+                : typeof value === 'string' ? value
+                : Array.isArray(value) ? value.map(String).join(', ')
+                : typeof value === 'object' ? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${k}: ${String(v ?? '—')}`).join('; ')
+                : String(value)}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
   };
 
   const renderInspector = () => {
@@ -1537,33 +1493,33 @@ export function WorkstationPage() {
 
   return (
     <div>
-      <div className="page-header" style={{ marginBottom: 12 }}>
-        <div>
-          <h1 className="page-title">Writing Studio</h1>
-          <p className="page-subtitle">Full-control workspace — edit documents, manage governance, and review quality</p>
-          {graphQuery.isSuccess && graphQuery.dataUpdatedAt > 0 && (
-            <p className="text-xs text-muted" style={{ marginTop: 4 }}>
-              Last updated: {new Date(graphQuery.dataUpdatedAt).toLocaleTimeString()}
-            </p>
-          )}
+      {/* Project context bar - always visible */}
+      <div className="project-context-bar">
+        <div className="project-context-bar-title">
+          <span>📝</span>
+          {graphQuery.data?.project_title ?? 'Writing Studio'}
+        </div>
+        <div className="project-context-bar-meta">
+          <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
+          <button className="btn btn-ghost btn-sm" onClick={() => navigate('/dashboard')}>← Project Overview</button>
         </div>
       </div>
-    <div style={{ display: 'grid', gridTemplateColumns: '280px minmax(0, 1fr) 320px', gap: 12, minHeight: 'calc(100vh - 140px)' }}>
+
+    <div style={{ display: 'grid', gridTemplateColumns: '260px minmax(0, 1fr) 300px', gap: 16, minHeight: 'calc(100vh - 160px)' }}>
+      {/* Left column: stage rail + binder */}
       <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 12, minHeight: 0 }}>
         {renderStageRail()}
-        <div className="card" style={{ overflow: 'hidden' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-            <h2 className="page-title" style={{ fontSize: 20, margin: 0 }}>Binder</h2>
-            <button className="btn btn-ghost btn-sm" onClick={() => navigate('/dashboard')}>← Project Overview</button>
+        <div className="card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
+          <div className="ws-section-header" style={{ padding: '0 var(--space-2) var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
+            <div className="ws-section-title">Binder</div>
           </div>
-          <p className="text-xs text-muted" style={{ marginBottom: 8 }}>All documents and chapters for this project</p>
-          <div style={{ height: 620 }}>
+          <div style={{ height: 'calc(100% - 40px)', minHeight: 300 }}>
             <Tree<BinderNodeData>
               data={treeData}
               idAccessor="id"
               childrenAccessor="children"
-              width={260}
-              height={620}
+              width={240}
+              height={500}
               indent={16}
               rowHeight={32}
               onMove={(args) => onTreeMove({ dragIds: args.dragIds as string[], parentId: args.parentId as string | null, index: args.index })}
@@ -1585,48 +1541,53 @@ export function WorkstationPage() {
         </div>
       </div>
 
+      {/* Center column: document header + tabs + workspace */}
       <div style={{ display: 'grid', gridTemplateRows: 'auto auto auto 1fr', gap: 12, minHeight: 0 }}>
-        <div className="card">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="page-title" style={{ fontSize: 22 }}>{activeArtifactTitle}</h2>
-              <p className="text-sm text-muted">{currentCheckpoint?.label ?? 'Review Gate'} review gate</p>
-              {!selectedPacket && <p className="text-xs text-muted">Document ID: {artifactId}</p>}
+        <div className="card" style={{ overflow: 'visible' }}>
+          <div className="ws-doc-header">
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div className="ws-doc-title">{activeArtifactTitle}</div>
+              <div className="ws-doc-meta">{currentCheckpoint?.label ?? 'Review Gate'}</div>
+            </div>
+            <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
+              <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
+              <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/artifacts/${encodeURIComponent(artifactId)}`)}>Details</button>
+              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(selectedNode.editor_route!)}>Full Editor</button>}
+            </div>
+          </div>
+          <div className="ws-toolbar">
+            <div className="ws-tabs">
+              <button className={`ws-tab ${workspaceTab === 'artifact' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
+              <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning</button>
+              <button className={`ws-tab ${workspaceTab === 'raw' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('raw')}>Source</button>
             </div>
             <div className="flex items-center gap-2">
-              <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
-              <button className="btn btn-ghost" onClick={() => navigate(`/artifacts/${encodeURIComponent(artifactId)}`)}>Document Details</button>
-              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost" onClick={() => navigate(selectedNode.editor_route!)}>Open Full Editor</button>}
+              {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
+              {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
+              {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
             </div>
           </div>
-          <div className="flex gap-2 flex-wrap" style={{ marginTop: 12 }}>
-            <button className={`btn ${workspaceTab === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
-            <button className={`btn ${workspaceTab === 'planning' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
-            <button className={`btn ${workspaceTab === 'raw' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('raw')}>Advanced (JSON)</button>
-            {isSpec && <button className="btn btn-secondary" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
-            {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-secondary" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
-            {!selectedPacket && <button className="btn btn-primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
-          </div>
-          {graphQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ marginTop: 8 }}>{note}</p>)}
+          {graphQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>
 
         {renderChapterQueue()}
         {showRuntimeControls && renderRuntimeControls(runtimeControls)}
-        <div className="card" style={{ minHeight: 0, overflow: 'auto' }}>{renderArtifactWorkspace()}</div>
+        <div className="card" style={{ minHeight: 0, overflow: 'auto', padding: 'var(--space-4)' }}>{renderArtifactWorkspace()}</div>
       </div>
 
-      <div className="card" style={{ minHeight: 0 }}>
-        <div className="flex gap-2 flex-wrap mb-2">
+      {/* Right column: inspector */}
+      <div className="card" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
+        <div className="ws-tabs" style={{ marginBottom: 12 }}>
           {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
             const tabLabel: Record<string, string> = {
-              checkpoint: 'Review Gate',
-              history: 'Version History',
-              lineage: 'Version Tree',
+              checkpoint: 'Gate',
+              history: 'History',
+              lineage: 'Tree',
               diff: 'Compare',
-              export: 'Export Package',
+              export: 'Export',
             };
             return (
-              <button key={tab} className={`btn ${inspectorTab === tab ? 'btn-primary' : 'btn-ghost'} btn-sm`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
+              <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
             );
           })}
         </div>

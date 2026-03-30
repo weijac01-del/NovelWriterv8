@@ -109,12 +109,12 @@ export function PlanningWorkspacePage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Planning Board</h1>
-          <p className="text-sm text-muted">Binder, outliner, and corkboard over the same canonical chapter structure.</p>
+          <p className="text-sm text-muted">Organize your chapter structure using binder, outline, or corkboard views.</p>
         </div>
         <div className="page-actions">
-          <Link className="btn btn-secondary" to="/planning">All Planning Boards</Link>
+          <Link className="btn btn-secondary btn-sm" to="/planning">All Boards</Link>
           <Link
-            className="btn btn-secondary"
+            className="btn btn-secondary btn-sm"
             to={
               data.project_id
                 ? `/workstation?project_id=${encodeURIComponent(data.project_id)}&tab=planning`
@@ -126,15 +126,23 @@ export function PlanningWorkspacePage() {
         </div>
       </div>
 
-      <div className="tabs-list" role="tablist" aria-label="planning views">
+      <div className="planning-view-tabs" role="tablist" aria-label="planning views">
         {(['binder', 'outliner', 'corkboard'] as const).map((candidate) => (
-          <button key={candidate} className={`tab ${view === candidate ? 'active' : ''}`} onClick={() => setView(candidate)}>{candidate}</button>
+          <button
+            key={candidate}
+            className={`planning-view-tab ${view === candidate ? 'active' : ''}`}
+            onClick={() => setView(candidate)}
+            role="tab"
+            aria-selected={view === candidate}
+          >
+            {candidate === 'binder' ? '📋 Binder' : candidate === 'outliner' ? '📝 Outline' : '📌 Corkboard'}
+          </button>
         ))}
       </div>
 
       {view === 'binder' && (
-        <div className="card">
-          <div className="card-header"><h3 className="card-title">Binder</h3></div>
+        <div className="card" style={{ marginTop: 16 }}>
+          <div className="card-header"><h3 className="card-title">Chapter Binder</h3></div>
           <div className="card-body">
             {orderedChapters.length === 0 ? (
               <p className="text-sm text-muted">No chapters are available yet. Complete planning first.</p>
@@ -154,8 +162,8 @@ export function PlanningWorkspacePage() {
       )}
 
       {view === 'outliner' && (
-        <div className="card">
-          <div className="card-header"><h3 className="card-title">Outliner</h3></div>
+        <div className="card" style={{ marginTop: 16 }}>
+          <div className="card-header"><h3 className="card-title">Chapter Outline</h3></div>
           <div className="card-body">
             {orderedChapters.map((chapter) => (
               <div key={chapter.chapter_id} className="outline-item">
