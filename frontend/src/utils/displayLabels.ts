@@ -183,53 +183,6 @@ export function formatWorkflowStatus(status: string): string {
   return WORKFLOW_STATUS_LABELS[status] ?? status;
 }
 
-/** Maps workflow mode keys → canonical writer-facing labels. */
-export const WORKFLOW_MODE_LABELS: Record<string, string> = {
-  hybrid: 'Hybrid',
-  quick_draft: 'Quick Draft',
-  heavy_outliner: 'Heavy Outliner',
-  discovery: 'Discovery',
-  series: 'Series',
-};
-
-/** Maps workflow mode keys → short governance posture summaries. */
-export const WORKFLOW_MODE_NOTES: Record<string, string> = {
-  hybrid:
-    'Hybrid keeps the Blueprint as the governing baseline while allowing later change through impact review and reconcile.',
-  quick_draft:
-    'Quick Draft uses the strongest lock posture. Downstream work expects a locked Blueprint and upstream changes require explicit reconcile.',
-  heavy_outliner:
-    'Heavy Outliner keeps Blueprint governance explicit while expecting a denser planning stack before drafting.',
-  discovery:
-    'Discovery keeps Blueprint governance explicit while allowing more structure to emerge during drafting and later reconcile.',
-  series:
-    'Series mode keeps Blueprint governance explicit while carrying stronger continuity and canon obligations across linked documents.',
-};
-
-export function formatWorkflowMode(mode: string): string {
-  return (
-    WORKFLOW_MODE_LABELS[mode] ??
-    mode.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-  );
-}
-
-export function formatWorkflowModeNote(
-  mode: string | null | undefined,
-  defaultMode = false,
-): string {
-  if (!mode) {
-    return defaultMode
-      ? 'Hybrid is the accepted default mode for the current governed workflow path.'
-      : 'Workflow mode changes defaults, warnings, and governance posture across the project.';
-  }
-  const base = WORKFLOW_MODE_NOTES[mode]
-    ?? `${formatWorkflowMode(mode)} changes defaults, warnings, and governance posture across the project.`;
-  if (defaultMode && mode === 'hybrid') {
-    return `${base} Hybrid is the accepted default mode.`;
-  }
-  return base;
-}
-
 /** Replace raw "unknown" fallback with writer-facing dash. */
 export function sanitizeFallback(value: string | null | undefined): string {
   if (!value || value === 'unknown') return '—';

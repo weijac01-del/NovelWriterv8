@@ -150,12 +150,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               : ' Review the findings below and consider the suggested revisions before finalizing your manuscript.'}
           </p>
         </div>
-
-      {workflowMode && (
-        <div className="gp-results-mode-note">
-          <strong>{formatWorkflowMode(workflowMode)} mode.</strong> {modeNote}
-        </div>
-      )}
       )}
       {qaStatus === 'passed' && (
         <div className="gp-results-gate-summary" style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
@@ -163,6 +157,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           <p style={{ margin: '0.25rem 0 0', color: 'var(--color-green-800, #166534)', fontSize: '0.875rem' }}>
             Your manuscript has cleared editorial checks. You may proceed to export your finished project.
           </p>
+        </div>
+      )}
+      {workflowMode && (
+        <div className="gp-results-mode-note">
+          <strong>{formatWorkflowMode(workflowMode)} mode.</strong> {modeNote}
         </div>
       )}
 
