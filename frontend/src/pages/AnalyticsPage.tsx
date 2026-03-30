@@ -5,6 +5,7 @@ import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
+import { useAppStore } from '../store/appStore';
 
 function formatDuration(ms: number | null): string {
   if (ms == null) return '—';
@@ -24,6 +25,8 @@ function passRateVariant(rate: number) {
 }
 
 export function AnalyticsPage() {
+  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+
   const analyticsQuery = useQuery({
     queryKey: ['pipeline-analytics'],
     queryFn: getPipelineAnalytics,
@@ -60,7 +63,11 @@ export function AnalyticsPage() {
       <div className="analytics-page">
         <div className="page-header">
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
-          <p className="page-subtitle">Progress & Quality — Track how your project is developing</p>
+          <p className="page-subtitle">
+            {currentProjectTitle
+              ? `${currentProjectTitle} — Track how your project is developing`
+              : 'Progress & Quality — Track how your project is developing'}
+          </p>
         </div>
         <Card title="No project data yet">
           <EmptyState
@@ -77,8 +84,8 @@ export function AnalyticsPage() {
         <h1 className="page-title">📈 Progress &amp; Quality</h1>
         <p className="page-subtitle">
           {data
-            ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : 'Progress & Quality — Track how your project is developing'}
+            ? `${currentProjectTitle ? currentProjectTitle + ' — ' : ''}${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+            : currentProjectTitle ? `${currentProjectTitle} — Track how your project is developing` : 'Progress & Quality — Track how your project is developing'}
         </p>
       </div>
 

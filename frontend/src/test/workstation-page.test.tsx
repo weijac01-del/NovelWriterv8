@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
+import { useAppStore } from '../store/appStore';
 import type { WorkstationGraphResponse } from '../types/api';
 
 vi.mock('../api/client', () => ({
@@ -1293,6 +1294,7 @@ function artifactFixture(artifactId: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  useAppStore.setState({ currentProjectId: 'PROJ-001', currentProjectTitle: 'Archive Siege' });
   vi.mocked(getWorkstationGraph).mockResolvedValue(graphFixture as never);
   vi.mocked(getWorkflowState).mockResolvedValue(workflowFixture as never);
   vi.mocked(getPlanningGrid).mockResolvedValue(planningFixture as never);

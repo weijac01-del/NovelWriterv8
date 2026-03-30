@@ -21,10 +21,13 @@ export function ArtifactBrowserPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const openInspector = useAppStore((s) => s.openInspector);
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
 
+  // Default the project filter to the current project if no explicit project param is set
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
-  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? '');
+  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? currentProjectId ?? '');
   const [runFilter, setRunFilter] = useState(() => searchParams.get('run') ?? '');
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
@@ -232,7 +235,9 @@ export function ArtifactBrowserPage() {
         <div>
           <h1 className="page-title">Documents</h1>
           <p className="page-subtitle">
-            Browse all project documents by type and status
+            {currentProjectTitle
+              ? `${currentProjectTitle} — Browse documents by type and status`
+              : 'Browse all project documents by type and status'}
           </p>
         </div>
         <div>

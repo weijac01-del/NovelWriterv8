@@ -42,6 +42,7 @@ function inferStepFromSession(session: GoldenPathRunDetail): GoldenPathStep {
 
 export function GoldenPathPage() {
   const addToast = useAppStore((s) => s.addToast);
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
 
@@ -63,6 +64,14 @@ export function GoldenPathPage() {
     enabled: isResume,
   });
   const resumedSession = isResume ? resumeQuery.data ?? null : null;
+
+  // Set project context from resumed session
+  useEffect(() => {
+    if (resumedSession?.project_id) {
+      setCurrentProject(resumedSession.project_id, resumedSession.project_title ?? resumedSession.project_id);
+    }
+  }, [resumedSession?.project_id, resumedSession?.project_title, setCurrentProject]);
+
   const baseStep = stepOverride ?? (resumedSession ? inferStepFromSession(resumedSession) : 'launch');
 
   const progressQuery = useQuery({
@@ -107,6 +116,9 @@ export function GoldenPathPage() {
       setActiveRunId(data.run_id);
       setSessionState(data);
       setStepOverride('concepts');
+      if (data.project_id) {
+        setCurrentProject(data.project_id, data.project_title ?? data.project_id);
+      }
       addToast('Concept development complete. Choose a concept to continue.', 'success');
       queryClient.invalidateQueries({ queryKey: ['runs'] });
     },
