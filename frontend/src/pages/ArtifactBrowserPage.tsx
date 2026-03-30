@@ -24,21 +24,28 @@ export function ArtifactBrowserPage() {
   const currentProjectId = useAppStore((s) => s.currentProjectId);
   const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
 
-  // Default the project filter to the current project if no explicit project param is set
+  const explicitScope = searchParams.get('scope');
+  const [scope, setScope] = useState<'project' | 'global'>(() => {
+    if (explicitScope === 'global') return 'global';
+    return currentProjectId ? 'project' : 'global';
+  });
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
-  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? currentProjectId ?? '');
+  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? '');
   const [runFilter, setRunFilter] = useState(() => searchParams.get('run') ?? '');
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
   const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
 
+  const effectiveScope = scope === 'project' && currentProjectId ? 'project' : 'global';
+
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['artifacts', search, typeFilter],
+    queryKey: ['artifacts', search, typeFilter, effectiveScope, currentProjectId],
     queryFn: () =>
       getArtifacts({
         query: search || undefined,
         artifact_type: typeFilter || undefined,
+        project_id: effectiveScope === 'project' ? currentProjectId ?? undefined : undefined,
       }),
   });
 
@@ -78,8 +85,9 @@ export function ArtifactBrowserPage() {
     if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
     if (lockFilter) next.set('lock', lockFilter);
     if (revisionFilter) next.set('revision', revisionFilter);
+    if (effectiveScope === 'global') next.set('scope', 'global');
     setSearchParams(next, { replace: true });
-  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, setSearchParams]);
+  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, effectiveScope, setSearchParams]);
 
   const projectOptions = useMemo(
     () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
@@ -235,12 +243,26 @@ export function ArtifactBrowserPage() {
         <div>
           <h1 className="page-title">Documents</h1>
           <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} — Browse documents by type and status`
-              : 'Browse all project documents by type and status'}
+            {effectiveScope === 'project'
+              ? `${currentProjectTitle ?? currentProjectId} — Project document library`
+              : 'Global document browser across all projects'}
           </p>
         </div>
-        <div>
+        <div className="flex gap-2">
+          <button
+            className={`btn btn-sm ${effectiveScope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setScope('project')}
+            disabled={!currentProjectId}
+            title={!currentProjectId ? 'Select a project first' : undefined}
+          >
+            Current Project
+          </button>
+          <button
+            className={`btn btn-sm ${effectiveScope === 'global' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setScope('global')}
+          >
+            All Projects
+          </button>
           <select className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
@@ -250,7 +272,7 @@ export function ArtifactBrowserPage() {
       </div>
 
       <p className="text-sm text-muted mb-4">
-        {filteredArtifacts.length} visible / {artifacts.length} total
+        {filteredArtifacts.length} visible / {artifacts.length} loaded
       </p>
 
       <div className="mb-4">

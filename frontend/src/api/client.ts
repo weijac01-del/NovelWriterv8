@@ -147,10 +147,21 @@ export const getRunDetail = (checkpointId: string) =>
   request<RunDetail>(`/api/runs/${encodeURIComponent(checkpointId)}`);
 
 // Artifacts
-export const getArtifacts = (params?: { query?: string; artifact_type?: string }) => {
+export const getArtifacts = (params?: {
+  query?: string;
+  artifact_type?: string;
+  project_id?: string;
+  run_id?: string;
+  lock_status?: string;
+  has_revisions?: boolean;
+}) => {
   const qs = new URLSearchParams();
   if (params?.query) qs.set('query', params.query);
   if (params?.artifact_type) qs.set('artifact_type', params.artifact_type);
+  if (params?.project_id) qs.set('project_id', params.project_id);
+  if (params?.run_id) qs.set('run_id', params.run_id);
+  if (params?.lock_status) qs.set('lock_status', params.lock_status);
+  if (params?.has_revisions != null) qs.set('has_revisions', String(params.has_revisions));
   const q = qs.toString();
   return request<ArtifactListResponse>(`/api/artifacts${q ? '?' + q : ''}`);
 };

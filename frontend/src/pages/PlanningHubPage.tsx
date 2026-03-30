@@ -10,8 +10,9 @@ export function PlanningHubPage() {
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['planning-boards'],
+    queryKey: ['planning-boards', currentProjectId],
     queryFn: getPlanningBoards,
+    enabled: !!currentProjectId,
   });
 
   if (isLoading) {
@@ -29,10 +30,7 @@ export function PlanningHubPage() {
   }
 
   const allBoards = data?.planning_boards ?? [];
-  // Filter to current project if selected
-  const boards = currentProjectId
-    ? allBoards.filter((b) => b.project_id === currentProjectId)
-    : allBoards;
+  const boards = allBoards.filter((b) => b.project_id === currentProjectId);
 
   const openWritingStudio = () => {
     if (currentProjectId) {
@@ -48,9 +46,7 @@ export function PlanningHubPage() {
         <div>
           <h1 className="page-title">Planning Board</h1>
           <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} — Focused structural planning with binder, outliner, and corkboard views`
-              : 'Focused structural planning reached from Workflow and Writing Studio — binder, outliner, and corkboard views'}
+            {`${currentProjectTitle ?? currentProjectId} — Focused structural planning with binder, outliner, and corkboard views`}
           </p>
         </div>
         <div className="page-actions">
@@ -71,9 +67,7 @@ export function PlanningHubPage() {
         <div className="card">
           <div className="card-body">
             <p className="text-sm text-muted">
-              {currentProjectId
-                ? 'No planning boards for this project yet. Start a guided workflow or create a new project to generate your first planning board.'
-                : 'No planning boards yet. Start a guided workflow or create a new project to generate your first planning board.'}
+              No planning boards for this project yet. Start a guided workflow or create a new project to generate your first planning board.
             </p>
             <div className="flex gap-2" style={{ marginTop: 12 }}>
               <Link className="btn btn-primary" to="/new-run">Start a New Project</Link>
@@ -104,7 +98,7 @@ export function PlanningHubPage() {
                         if (board.project_id) {
                           setCurrentProject(board.project_id);
                         }
-                        navigate(`/workstation?project_id=${encodeURIComponent(board.project_id)}&tab=planning`);
+                        navigate(`/workstation?project_id=${encodeURIComponent(board.project_id ?? '')}&tab=planning`);
                       }}
                     >
                       Writing Studio

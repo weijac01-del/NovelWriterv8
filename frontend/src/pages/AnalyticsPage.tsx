@@ -26,6 +26,7 @@ function passRateVariant(rate: number) {
 
 export function AnalyticsPage() {
   const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
 
   const analyticsQuery = useQuery({
     queryKey: ['pipeline-analytics'],
@@ -65,8 +66,8 @@ export function AnalyticsPage() {
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
           <p className="page-subtitle">
             {currentProjectTitle
-              ? `${currentProjectTitle} — Track how your project is developing`
-              : 'Progress & Quality — Track how your project is developing'}
+              ? `${currentProjectTitle} selected — analytics currently available at global scope`
+              : 'Progress & Quality — analytics currently available at global scope'}
           </p>
         </div>
         <Card title="No project data yet">
@@ -84,10 +85,21 @@ export function AnalyticsPage() {
         <h1 className="page-title">📈 Progress &amp; Quality</h1>
         <p className="page-subtitle">
           {data
-            ? `${currentProjectTitle ? currentProjectTitle + ' — ' : ''}${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : currentProjectTitle ? `${currentProjectTitle} — Track how your project is developing` : 'Progress & Quality — Track how your project is developing'}
+            ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+            : 'Progress & Quality — analytics currently available at global scope'}
         </p>
       </div>
+
+
+      {currentProjectId && (
+        <div className="card" style={{ marginBottom: '1rem' }}>
+          <div className="card-body">
+            <p className="text-sm text-muted">
+              {currentProjectTitle ?? currentProjectId} is selected, but backend analytics endpoints currently return global metrics across all projects.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (

@@ -169,7 +169,8 @@ img, svg {
 }
 
 .sidebar,
-.global-rail {
+.global-rail,
+.project-rail {
   width: var(--sidebar-width);
   background: var(--color-slate-800);
   color: var(--color-slate-300);
@@ -182,7 +183,8 @@ img, svg {
 }
 
 .sidebar.collapsed,
-.global-rail.collapsed {
+.global-rail.collapsed,
+.project-rail.collapsed {
   width: var(--sidebar-collapsed-width);
 }
 
@@ -1819,7 +1821,8 @@ img, svg {
 
 @media (max-width: 768px) {
   .sidebar,
-  .global-rail {
+  .global-rail,
+  .project-rail {
     position: fixed;
     left: 0;
     top: 0;
@@ -1830,7 +1833,8 @@ img, svg {
   }
 
   .sidebar.mobile-open,
-  .global-rail.mobile-open {
+  .global-rail.mobile-open,
+  .project-rail.mobile-open {
     transform: translateX(0);
   }
 
@@ -3497,6 +3501,53 @@ img, svg {
    Two-Rail Navigation: Project Context
    ============================================================ */
 
+
+.project-rail {
+  width: 260px;
+  background: var(--color-slate-900);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-rail.disabled {
+  opacity: 0.9;
+}
+
+.project-rail-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: var(--topbar-height);
+}
+
+.project-rail-title {
+  font-size: var(--text-xs);
+  color: var(--color-slate-400);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: var(--font-semibold);
+}
+
+.project-rail-switch {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius-md);
+  color: #fff;
+  cursor: pointer;
+}
+
+.project-rail.collapsed .project-rail-header {
+  padding: var(--space-3);
+}
+
+.project-rail.collapsed .project-rail-switch {
+  text-align: center;
+  padding: var(--space-2);
+}
 /* Project context badge in sidebar */
 .project-context-badge {
   display: flex;
