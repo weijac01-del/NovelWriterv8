@@ -2,7 +2,9 @@
 
 ## What This Is
 
-This directory contains **writer-facing templates** for every document type in the NovelWriter system. Each template provides a clean, fillable structure that a writer can use to develop their novel project — from initial story seed through editorial revision and publishing submission.
+This directory contains **writer-facing templates** for the approved templated packs in the NovelWriter system. Each template provides a clean, fillable structure that a writer can use to develop their novel project — from initial story seed through editorial revision and publishing submission.
+
+Not every pack in the system is represented here. Packs 8 and 9 are support and configuration layers, not writer-facing document families, and are intentionally excluded.
 
 ## How It Relates to the Other Layers
 
@@ -15,7 +17,7 @@ Templates translate definitions into practical, writer-ready documents. They are
 
 ## What's Here
 
-- **39 templates** across 8 packs, covering project foundation, structure planning, character development, world building, continuity tracking, editorial assessment, series planning, and publishing submission.
+- **43 templates** across 8 packs, covering project foundation, structure planning, character development, world building, continuity tracking, editorial assessment, series planning, and publishing submission.
 - **8 example files** demonstrating what good, filled-out documents look like — all using one coherent fictional project (*The Silence Itself*).
 - **Navigation files** (this README, an INDEX, and a MANIFEST) for easy orientation.
 
@@ -31,11 +33,11 @@ Templates translate definitions into practical, writer-ready documents. They are
 | 06 — Editorial Assessment + Revision Plan | `06_editorial_assessment_revision_plan/` | 6 |
 | 07 — Series Bible | `07_series_bible/` | 3 |
 | 10 — Publishing / Submission | `10_publishing_submission/` | 8 |
-| — | **Total** | **39** |
+| — | **Total** | **43** |
 
 ## What's Not Here
 
-**Packs 8 and 9** (Workflow Mode Bundles and Framework Overlays) are intentionally not templated. They are support and configuration layers — not writer-facing documents. They remain in the definition layer as internal system assets.
+**Pack 8 — Workflow Mode Bundles** and **Pack 9 — Framework Overlays** are intentionally not templated. They are support and configuration layers — not writer-facing document families. They remain in the definition layer as internal system assets and are out of scope for this template layer.
 
 ## Design Principles
 

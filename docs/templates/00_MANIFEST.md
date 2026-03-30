@@ -1,6 +1,6 @@
 # Template Layer — Manifest
 
-**Total templates:** 39
+**Total templates:** 43
 **Total examples:** 8
 **Total navigation files:** 5 (README, INDEX, MANIFEST, Examples README, Examples MANIFEST)
 
