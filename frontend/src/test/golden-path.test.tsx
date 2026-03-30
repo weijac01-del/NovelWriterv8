@@ -337,7 +337,7 @@ describe('Golden Path — Results Step', () => {
       expect(screen.getByText('CPT-001')).toBeInTheDocument();
       expect(screen.getByText('SPEC-001')).toBeInTheDocument();
       expect(screen.getByText('draft-ch1')).toBeInTheDocument();
-      expect(screen.getByText('qa-report')).toBeInTheDocument();
+      expect(screen.getByText(/qa-report/)).toBeInTheDocument();
     });
   });
 
@@ -359,7 +359,7 @@ describe('Golden Path — Results Step', () => {
       expect(screen.getByText('Story Concept')).toBeInTheDocument();
       expect(screen.getByText('Novel Blueprint')).toBeInTheDocument();
       expect(screen.getByText('Manuscript Draft')).toBeInTheDocument();
-      expect(screen.getByText('Editorial Review & Continuity')).toBeInTheDocument();
+      expect(screen.getByText('Editorial Review Checkpoint')).toBeInTheDocument();
     });
   });
 

@@ -128,12 +128,18 @@ The current repo includes:
 
 It also still has meaningful gaps. Do not overclaim.
 The visible gaps in the current repo include:
-- no full Blueprint review/edit checkpoint embedded in the Golden Path wizard before downstream execution,
-- incomplete live progress UX,
-- incomplete export-download UX,
-- limited planning visibility in the project flow,
 - AI drafting not yet the standard default Golden Path drafting mode,
-- and documentation drift in some onboarding files.
+- richer style-control UX still limited to genre presets,
+- upstream automation (trend harvesting, ingestion, retrieval) not implemented,
+- and some documentation may still drift from implementation over time.
+
+Gaps that have been addressed and should no longer be described as missing:
+- Blueprint review/edit checkpoint is now embedded in the Golden Path wizard as a pre-draft review step with approval gate.
+- Live progress UX now includes SSE streaming, polling fallback, live activity ticker, and stage descriptions.
+- Export download UX now includes ZIP package download, individual file downloads, and clear file categorization.
+- Planning visibility is now surfaced in the ProgressStep with chapter outlines, word targets, and a link to the Planning Board.
+- Editorial Review is now presented as an explicit checkpoint with status badges, gate summary banners, and issue display.
+- Surface hierarchy (Workflow / Writing Studio / Planning Board) is now clearly distinguished in navigation, dashboard, and page headers.
 
 ---
 

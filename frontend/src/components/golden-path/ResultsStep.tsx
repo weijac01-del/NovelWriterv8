@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getExportCenter, downloadExportZip } from '../../api/client';
+import { getExportCenter } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, ExportFile } from '../../types/api';
 import { formatExportFile } from '../../utils/displayLabels';
 
@@ -130,6 +130,27 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </span>
         )}
       </div>
+
+      {/* Editorial Review Gate Summary */}
+      {(qaStatus === 'failed' || qaStatus === 'issues') && (
+        <div className="gp-results-gate-summary" style={{ background: 'var(--color-red-50, #fef2f2)', border: '1px solid var(--color-red-200, #fecaca)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+          <strong style={{ color: 'var(--color-red-900, #7f1d1d)' }}>Editorial Review requires attention.</strong>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--color-red-800, #991b1b)', fontSize: '0.875rem' }}>
+            {issues.length} issue{issues.length !== 1 ? 's were' : ' was'} found during editorial assessment.
+            {revisionApplied
+              ? ' A revision plan has been prepared to address these findings. Review the details below.'
+              : ' Review the findings below and consider the suggested revisions before finalizing your manuscript.'}
+          </p>
+        </div>
+      )}
+      {qaStatus === 'passed' && (
+        <div className="gp-results-gate-summary" style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.5rem', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+          <strong style={{ color: 'var(--color-green-900, #14532d)' }}>Editorial Review passed.</strong>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--color-green-800, #166534)', fontSize: '0.875rem' }}>
+            Your manuscript has cleared editorial checks. You may proceed to export your finished project.
+          </p>
+        </div>
+      )}
 
       {/* Results cards */}
       <div className="gp-results-grid">

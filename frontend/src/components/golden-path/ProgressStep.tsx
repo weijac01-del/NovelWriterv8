@@ -274,6 +274,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             <p className="text-blue-800 font-medium text-lg">
               {PIPELINE_STAGES.find(s => s.key === currentRunningKey)?.label || 'Processing...'}
             </p>
+            <p className="text-sm text-blue-700 mt-0.5">
+              {PIPELINE_STAGES.find(s => s.key === currentRunningKey)?.description || ''}
+            </p>
             {elapsedMs > 0 && (
               <p className="text-xs text-blue-600 mt-1 font-mono">Time elapsed: {formatStageDuration(elapsedMs)}</p>
             )}

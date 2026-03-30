@@ -41,12 +41,16 @@ export function SpecReviewStep({
 
   return (
     <div className="gp-spec-review">
-      {/* Header */}
+      {/* Pre-Draft Review Banner */}
       <div className="gp-spec-review-header">
+        <span className="gp-status-badge gp-status-badge--info" style={{ marginBottom: '0.5rem', display: 'inline-block' }}>
+          Pre-Draft Review Checkpoint
+        </span>
         <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
         <p className="gp-spec-review-subtitle">
           The system has generated a complete Novel Blueprint from your chosen concept.
-          <strong> This is a pre-draft review. You must approve and lock this Blueprint before drafting can begin.</strong>
+          This is a <strong>required pre-draft checkpoint</strong>. Review the structure, characters, and arc below.
+          Nothing will be drafted until you approve and lock this Blueprint.
         </p>
         <p className="gp-spec-review-run-id">
           Workflow ID: <code>{runId}</code>
@@ -199,6 +203,11 @@ export function SpecReviewStep({
 
       {/* ── Panel 4: Approval Gate ── */}
       <div className="gp-spec-review-panel gp-spec-review-panel--approval">
+        <h3 className="gp-spec-review-panel-title">Blueprint Approval</h3>
+        <p className="gp-spec-review-panel-desc">
+          Locking this Blueprint will establish the governing baseline for all downstream work.
+          Planning, drafting, continuity checks, and editorial review will all be governed by what you approve here.
+        </p>
         <div className="gp-spec-review-approval">
           <label className="gp-spec-review-approval-label">
             <input

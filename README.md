@@ -116,13 +116,19 @@ Based on the current repo contents, NovelWriter now has:
 - and broad backend/frontend test coverage.
 
 It also still has important gaps and partial areas:
-- the web Golden Path does **not yet** include an explicit Blueprint review step before drafting,
-- progress updates are not yet fully live-consumed in the frontend,
-- export download behavior is still incomplete,
-- planning visibility in the Workflow wizard is limited,
 - AI-powered drafting is not yet the standard MVP drafting path,
 - mode-aware behavior (Hybrid default, Quick Draft) is not yet fully implemented,
+- richer style-control UX is still limited to genre presets,
+- upstream automation layers (trend harvesting, ingestion, retrieval) are not yet automated,
 - and some top-level docs are still being aligned to the accepted architecture canon.
+
+Areas that are now implemented and no longer outstanding:
+- the guided Workflow includes an explicit pre-draft Blueprint review step with approval gate,
+- live progress updates are consumed in the frontend via SSE with polling fallback,
+- export download is fully implemented with ZIP package and individual file downloads,
+- planning visibility is surfaced in the Workflow progress view,
+- Editorial Review is presented as an explicit checkpoint with status badges and gate summaries,
+- and the Workflow / Writing Studio / Planning Board surface hierarchy is clearly expressed.
 
 ---
 

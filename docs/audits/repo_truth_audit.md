@@ -246,21 +246,21 @@ Backend has `StylePreset` enum (literary, thriller, romance, fantasy, scifi, def
 
 ---
 
-## 14. Planning Visibility in UI — ⬛ Missing
+## 14. Planning Visibility in UI — ✅ Implemented
 
-`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The `ProgressStep` component tracks stage completion but **does not render planning documents**. Users cannot view or edit chapter plans before drafting begins.
-
----
-
-## 15. Export Trigger in UI — ⬛ Missing
-
-Backend has `GET /api/export-center` endpoint and `ExportBundler` produces files. Frontend has `getExportCenter()` API function. However, **no download button or export trigger exists** in the Golden Path results view. The results step shows documents grouped by type but does not offer a "Download EPUB" or "Download Bundle" action.
+`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The `ProgressStep` component now renders planning output when available, including chapter count, total word targets, arc summary, and the first three chapter outlines. A link to the Planning Board (within Writing Studio) is provided for detailed planning management.
 
 ---
 
-## 16. SSE Consumption — ⬛ Missing
+## 15. Export Trigger in UI — ✅ Implemented
 
-Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` (SSE). Frontend **does not consume SSE** — no `EventSource` usage found. The `ProgressStep` component shows a "Checking for updates…" message but relies on manual refetch or React Query stale-time, not live streaming. No `refetchInterval` is configured.
+Backend has `GET /api/export-center` endpoint and `ExportBundler` produces files. Frontend `ResultsStep` now includes a prominent ZIP download CTA (`/api/export-center/zip`), individual file downloads categorized as primary and supporting exports, file metadata (format, size), and a clear end-state experience with "What's Next?" navigation.
+
+---
+
+## 16. SSE Consumption — ✅ Implemented
+
+Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` (SSE). Frontend `ProgressStep` now consumes SSE events with automatic polling fallback. A live activity ticker displays the currently active stage with label, description, and elapsed time. Stage durations are tracked and displayed for completed stages.
 
 ---
 
@@ -274,13 +274,13 @@ Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` (SSE). 
 | Revision / Repair | ✅ Working | High — RevisionPipeline + SpanRepairEngine |
 | Continuity Tracking | ✅ Working | High — ledger with entities, timeline, threads |
 | Export Engine | ✅ Working | High — EPUB + JSON bundle |
-| Frontend / Web | ✅ Working | High — 11 routes, 26 tests |
+| Frontend / Web | ✅ Working | High — 11 routes, 84 tests (19 files) |
 | CLI | ✅ Working | High — 17 commands including serve |
 | Schema Layer | ✅ Working | High — strict Pydantic v2 models |
 | CI/CD | ✅ Working | High — 2-job GitHub Actions |
-| Documentation | 🟡 Partial | Medium — some doc-to-reality drift |
+| Documentation | ✅ Updated | High — current-reality docs aligned |
 | Demo / Fixtures | 🟡 Partial | Medium — smoke works, no showcase bundle |
 | Style Wizard UI | ⬛ Missing | — |
-| Planning Visibility UI | ⬛ Missing | — |
-| Export Trigger UI | ⬛ Missing | — |
-| SSE Consumption | ⬛ Missing | — |
+| Planning Visibility UI | ✅ Implemented | High — chapter outlines + word targets in ProgressStep |
+| Export Trigger UI | ✅ Implemented | High — ZIP download + individual files in ResultsStep |
+| SSE Consumption | ✅ Implemented | High — SSE + polling fallback + live ticker |

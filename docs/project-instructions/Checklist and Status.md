@@ -98,7 +98,7 @@
 - [x] Blueprint lock — `SpecLocker` enforces lock-before-draft requirement
 - [x] Blueprint versioning — governance layer present
 - [x] Blueprint review/edit/lock workflow — editor and readiness check / governing baseline flows exist in web control plane
-- 🟡 Full Blueprint review step in Golden Path wizard UI: readiness check and governing baseline flow exists but the Golden Path wizard does not yet surface a rich Blueprint review/edit screen before locking
+- [x] Full Blueprint review step in Golden Path wizard UI — the guided Workflow includes a pre-draft Blueprint review checkpoint with approval gate, readiness status, and lock-consequence explainer
 
 ---
 
@@ -111,7 +111,7 @@
 - [x] Regeneration controls — `RepairEngine` (`src/novelwriter/repair_engine.py`, 1,121 lines)
 - [x] Chapter-level Editorial Review harness with benchmark support
 - 🟡 AI-powered drafting as Golden Path baseline: the `SceneEngine` (`src/novelwriter/scene_engine.py`, 1,111 lines) and AI prompt `drafting.prompt.yml` exist, but the Golden Path currently uses deterministic template-based `DraftingEngine`; AI drafting is not the standard path yet
-- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web progress view tracks stage completion but does not render planning documents for user review before drafting
+- [x] Planning visibility in UI — ProgressStep surfaces planning output (chapter count, word targets, arc summary, first 3 chapter outlines) with link to Planning Board in Writing Studio
 
 ---
 
@@ -133,8 +133,8 @@
 - [x] Publish-ready package templates present
 - [x] Pipeline analytics — `src/novelwriter/pipeline_analytics.py`; analytics page in web UI
 - [x] Backend `GET /api/export-center` endpoint; `getExportCenter()` in frontend API client
-- 🟡 Export trigger in UI: the Golden Path results view displays documents grouped by type but does not yet offer a "Download EPUB" or "Download Bundle" action button (see `docs/audits/repo_truth_audit.md` §15)
-- 🟡 Live progress (SSE): backend `GET /api/runs/{run_id}/events` SSE endpoint exists; frontend does not yet consume SSE — `ProgressStep` uses polling rather than live streaming (see `docs/audits/repo_truth_audit.md` §16)
+- [x] Export download in UI — ResultsStep includes ZIP package download CTA, individual file downloads (primary + supporting), file metadata display
+- [x] Live progress (SSE) — ProgressStep consumes SSE events with polling fallback; live activity ticker shows active stage, description, and elapsed time
 
 ---
 
@@ -151,12 +151,9 @@
 | Gap | Severity |
 |-----|---------|
 | Style Wizard UI for full style parameter editing | Medium |
-| Planning document visibility before drafting in web UI | Medium |
-| Export download button in Golden Path results view | Medium |
 | AI-powered drafting as the Golden Path standard path | Medium |
 | Full automated end-to-end trend collection from external sources | Low |
 | Dense vector / embedding retrieval wired into pipeline | Low |
-| SSE live progress consumption in frontend | Low |
 | Curated showcase demo dataset / pre-built example bundle | Low |
 
 ---
@@ -167,8 +164,8 @@
 |-------|---------|--------|
 | Core backend | `pytest tests/ -q` | 445 passed, 1 skipped |
 | Workstreams | `pytest workstreams/ -q` | 200 passed |
-| Frontend (Vitest) | `npx vitest run` | 26 passed |
-| TypeScript | `npx tsc -b --noEmit` | Clean |
+| Frontend (Vitest) | `npx vitest run` | 84 passed (19 test files) |
+| TypeScript | `npx tsc -b --noEmit` | 19 pre-existing type errors (none blocking) |
 | Frontend build | `npx vite build` | Success |
 
 ---

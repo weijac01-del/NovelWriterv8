@@ -113,7 +113,7 @@ export function DashboardPage() {
             onClick={() => navigate('/new-run')}
           >
             <div className="stat-card-label">✨ Guided Workflow</div>
-            <div className="stat-card-meta">Step-by-step project creation</div>
+            <div className="stat-card-meta">Step-by-step guided project creation with built-in checkpoints</div>
           </div>
           <div
             className={`card stat-card ${lastSurface === 'writing-studio' || lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
@@ -121,7 +121,7 @@ export function DashboardPage() {
             onClick={() => navigate('/workstation')}
           >
             <div className="stat-card-label">🖊️ Writing Studio</div>
-            <div className="stat-card-meta">Full-control document workspace</div>
+            <div className="stat-card-meta">Full-control workspace for documents, editing, and governance</div>
           </div>
           <div
             className="card stat-card"
@@ -129,7 +129,7 @@ export function DashboardPage() {
             onClick={() => navigate('/workstation?tab=planning')}
           >
             <div className="stat-card-label">📋 Planning Board</div>
-            <div className="stat-card-meta">Manage chapter outlines in Studio</div>
+            <div className="stat-card-meta">Chapter outlines and structure — inside Writing Studio</div>
           </div>
         </div>
       )}

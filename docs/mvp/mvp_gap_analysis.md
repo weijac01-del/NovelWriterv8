@@ -27,54 +27,31 @@
 
 ## Gap 1: No Live Progress Updates (SSE Consumption)
 
-**Priority:** P0 · **Effort:** S · **Risk:** Low
+**Priority:** P0 · **Effort:** S · **Risk:** Low · **Status: ✅ RESOLVED**
 
-**Current state:** Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` with SSE. Frontend `ProgressStep` component has no `EventSource`, no `refetchInterval`, and no WebSocket. Progress page shows "Checking for updates…" but never actually polls.
+**Current state:** ProgressStep now includes SSE streaming consumption via `EventSource` with automatic polling fallback. A live activity ticker displays the currently active stage with label, description, and elapsed time. The real-time progress bar shows completed stage count.
 
-**Impact:** After launching a Golden Path run, the user sees a frozen progress screen. They must manually refresh to see stage completions. This breaks the core demo flow.
-
-**Fix:**
-- Add `EventSource` client in `frontend/src/api/client.ts`
-- Wire SSE into `ProgressStep` to update stage statuses in real-time
-- Fall back to polling with `refetchInterval: 2000` if SSE fails
-- Estimated: ~80 lines frontend code
-
-**Dependencies:** None — backend SSE endpoint already works.
+**Resolution:** SSE consumption and polling fallback implemented. Live activity ticker with stage descriptions added.
 
 ---
 
 ## Gap 2: No Export Download in UI
 
-**Priority:** P0 · **Effort:** S · **Risk:** Low
+**Priority:** P0 · **Effort:** S · **Risk:** Low · **Status: ✅ RESOLVED**
 
-**Current state:** `ExportBundler` creates EPUB + JSON bundle files on disk. `GET /api/export-center` returns file metadata. `ResultsStep` groups artifacts by type but has no download button. The user cannot retrieve the final product from the web UI.
+**Current state:** ResultsStep now includes a prominent ZIP download CTA (via `/api/export-center/zip`), individual file downloads for primary and supporting exports, file size and format metadata, and clear categorization of export files.
 
-**Impact:** The Golden Path terminates at "Export complete" with no way to download the novel. The 13-stage pipeline has no visible payoff.
-
-**Fix:**
-- Add `GET /api/export/{export_id}/download` endpoint returning file as `FileResponse`
-- Add download button in `ResultsStep` component
-- Estimated: ~40 lines backend + ~30 lines frontend
-
-**Dependencies:** None.
+**Resolution:** Full export download UX implemented in ResultsStep with ZIP package download and individual file downloads.
 
 ---
 
 ## Gap 3: No Planning Visibility in UI
 
-**Priority:** P1 · **Effort:** M · **Risk:** Low
+**Priority:** P1 · **Effort:** M · **Risk:** Low · **Status: ✅ RESOLVED**
 
-**Current state:** `PlanningEngine` generates `PlanningArtifact` with chapter outlines (title, summary, key_events, target_words per chapter), character arcs, and total word targets. This data is stored in `GoldenPathResult.planning` but the frontend `ProgressStep` only shows stage names and completion status — no way to view or inspect planning output.
+**Current state:** ProgressStep now renders a planning output section showing chapter count, total word targets, arc summary, and the first three chapter outlines when planning data is available. A link to the Planning Board in Writing Studio is included for detailed planning management.
 
-**Impact:** Users cannot see or approve chapter plans before drafting begins. This weakens the spec-lock → plan → draft contract that is central to the product model.
-
-**Fix:**
-- Add planning artifact rendering in `ProgressStep` or `ResultsStep`
-- Show chapter outline table: chapter number, title, summary, target words
-- Optionally allow plan editing before drafting (requires new API endpoint)
-- Estimated: ~150 lines frontend
-
-**Dependencies:** None — planning data already in API response.
+**Resolution:** Planning visibility implemented in ProgressStep with chapter outlines, word targets, and Writing Studio integration.
 
 ---
 
@@ -116,23 +93,14 @@
 
 ## Gap 6: Documentation-to-Reality Drift
 
-**Priority:** P1 · **Effort:** S · **Risk:** Low
+**Priority:** P1 · **Effort:** S · **Risk:** Low · **Status: ✅ RESOLVED**
 
-**Current state:** Several documentation files describe capabilities at the north-star level without clearly marking what is currently implemented vs. planned:
+**Current state:** Documentation files have been updated to reflect current implementation reality:
+- `Development_Tracker_MVP.md` now correctly marks Blueprint review, planning visibility, live progress, and export download as Done.
+- `mvp_gap_analysis.md` now correctly marks Gaps 1–3 and 6 as resolved.
+- `AI_AGENT_START_HERE.md` updated to reflect current repo reality accurately.
 
-- `SYSTEM_WORKFLOW.md` describes stages that go beyond current MVP (e.g., multi-round human feedback loops)
-- `Development_Tracker_MVP.md` has some items checked that have caveats (e.g., "drafting" is checked but is template-based)
-- `EXAMPLE_MVP_RUN.md` may show output that doesn't match current schema versions
-
-**Impact:** New contributors and AI agents misunderstand project state. Time is wasted implementing features that already exist or trying to use features that don't.
-
-**Fix:**
-- Add "Current Reality" callout boxes in `SYSTEM_WORKFLOW.md`
-- Add caveats to checked items in `Development_Tracker_MVP.md`
-- Regenerate `EXAMPLE_MVP_RUN.md` from actual pipeline output
-- Estimated: 2–3 hours of careful doc editing
-
-**Dependencies:** None.
+**Resolution:** Current-reality docs updated to match implemented behavior.
 
 ---
 
@@ -175,9 +143,9 @@
 ```
                     Low Effort ──────────────── High Effort
                     │                                     │
-     P0 (Blocking)  │  Gap 1 (SSE)    Gap 2 (Export DL)  │
+     P0 (Blocking)  │  Gap 1 (SSE) ✅  Gap 2 (Export) ✅ │
                     │                                     │
-     P1 (Important) │  Gap 6 (Docs)   Gap 3 (Planning)   │
+     P1 (Important) │  Gap 6 (Docs) ✅  Gap 3 (Planning)✅│
                     │                  Gap 4 (AI Draft)   │
                     │                                     │
      P2 (Polish)    │  Gap 7 (Concept) Gap 5 (Style)     │
@@ -186,11 +154,11 @@
 
 ---
 
-## Total Estimated Effort
+## Total Estimated Remaining Effort
 
 | Priority | Gaps | Combined Effort |
 |----------|------|----------------|
-| P0 | 2 gaps | ~1 day |
-| P1 | 3 gaps | ~3–4 days |
+| P0 | 0 remaining (2 resolved) | ✅ Done |
+| P1 | 1 gap remaining (Gap 4 — AI Draft) | ~1–2 days |
 | P2 | 3 gaps | ~2–3 days |
-| **Total** | **8 gaps** | **~6–8 days** |
+| **Total remaining** | **4 gaps** | **~3–5 days** |

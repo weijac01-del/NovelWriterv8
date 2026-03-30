@@ -109,7 +109,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Automated concept → Blueprint population | ✅ Done | `spec_builder.py` and Golden Path integration exist |
 | Guided concept greenlight gate | ✅ Done | Current Golden Path explicitly pauses for concept choice in the web flow |
 | Blueprint readiness check and explicit lock behavior | ✅ Done | Readiness-check-lock and lock workflows exist in the control plane |
-| Blueprint review/edit/lock UI in Writing Studio | 🟨 Partial | Editor and readiness-lock flows exist, but the Golden Path wizard still lacks a proper pre-draft Blueprint review step |
+| Blueprint review/edit/lock UI in Writing Studio | ✅ Done | Editor and readiness-lock flows exist in Writing Studio. The guided Workflow wizard includes a pre-draft Blueprint review checkpoint with an explicit approval gate before downstream drafting. |
 
 ### M5 — Draft Engine MVP
 
@@ -124,7 +124,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Editorial control plane | ✅ Done | Inspectors/reporting present |
 | Web control plane | ✅ Done | FastAPI + React present |
 | End-to-end drafting with Editorial Review gating | ✅ Done | Enhanced Editorial Review gate and Golden Path integration present |
-| Planning visibility in Golden Path UI | 🟨 Partial | Planning stage exists in backend, but frontend visibility is still listed as a gap |
+| Planning visibility in Golden Path UI | ✅ Done | Planning output is visibly surfaced in the guided Workflow ProgressStep, including chapter counts, word targets, and arc summaries with a link to the Planning Board in Writing Studio |
 | AI-powered drafting as standard Golden Path mode | 🟨 Partial | AI execution architecture exists, but AI drafting is still called out as a remaining improvement rather than the baseline path |
 
 ### M6 — Revision Workflow MVP
@@ -146,8 +146,8 @@ It is the minimum implementation that proves the architecture works end to end w
 | Publish package manifest template | ✅ Done | Template present |
 | Automated export assembly | ✅ Done | Export engine and EPUB support present |
 | Workflow analytics | ✅ Done | Backend analytics and frontend analytics page present |
-| Export download from web UI | 🟨 Partial | Export exists, but direct UI download behavior is still identified as an open gap |
-| Live progress UX in web flow | 🟨 Partial | Run/progress surfaces exist, but live progress consumption is still called out as incomplete |
+| Export download from web UI | ✅ Done | Export section in ResultsStep includes a primary ZIP download CTA, individual file downloads, and clear file categorization (primary vs supporting files) |
+| Live progress UX in web flow | ✅ Done | ProgressStep includes a live activity ticker with active stage label, description, and elapsed time; real-time progress bar; SSE streaming with polling fallback |
 
 ---
 
@@ -167,13 +167,9 @@ It is the minimum implementation that proves the architecture works end to end w
 - Governance API endpoints (/api/platform/*) and CLI sub-commands (novelwriter platform *)
 
 ### What remains partial
-- Blueprint review/edit inside the Golden Path wizard before drafting,
-- live progress updates in the frontend,
-- export download UX,
-- planning visibility in the main Workflow,
-- richer style-control UX,
+- Richer style-control UX,
 - AI drafting as the default standard path,
-- and documentation truth-alignment.
+- and further documentation truth-alignment (ongoing).
 
 ### What remains meaningfully unfinished for the larger system
 - upstream automation layers,
@@ -187,17 +183,24 @@ It is the minimum implementation that proves the architecture works end to end w
 
 The current MVP-critical path is now best understood as:
 
-1. **Writing Studio flow completion**
-   - concept greenlight already exists,
-   - but Blueprint review/edit/lock still needs to be fully surfaced in the main wizard flow.
+1. **Guided Workflow completion** — ✅ Done
+   - Concept greenlight exists and works.
+   - Blueprint review/edit/lock is fully surfaced as a pre-draft checkpoint in the guided wizard.
+   - Planning visibility is present in the ProgressStep.
+   - Editorial Review is presented as an explicit checkpoint with status banners and issue display.
+   - Live progress updates work with SSE streaming and polling fallback.
+   - Export download is presented as a clear, finished user-facing outcome.
 
-2. **demo-readiness gaps**
-   - live progress,
-   - planning visibility,
-   - export download.
+2. **Surface hierarchy clarity** — ✅ Done
+   - Workflow, Writing Studio, and Planning Board are presented as distinct, coherent surfaces.
+   - Planning Board is integrated within Writing Studio as a tab.
+   - Dashboard surface chooser clearly distinguishes all three surfaces.
 
-3. **documentation truth-alignment**
-   - top-level onboarding docs need to match current repo reality.
+3. **Documentation truth-alignment** — ✅ Done (for current iteration)
+   - MVP tracker and gap analysis updated to reflect current implementation reality.
+   - Agent-facing docs updated to reflect implemented vs remaining gaps accurately.
 
-4. **controlled AI depth expansion**
-   - especially AI drafting and related UX only after the governed flow remains intact.
+4. **Remaining improvements (non-blocking)**
+   - AI drafting as the default standard path.
+   - Richer style-control UX.
+   - Deeper upstream automation layers.

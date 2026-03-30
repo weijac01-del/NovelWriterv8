@@ -1416,7 +1416,7 @@ export function WorkstationPage() {
       <div className="page-header" style={{ marginBottom: 12 }}>
         <div>
           <h1 className="page-title">Writing Studio</h1>
-          <p className="page-subtitle">Manage chapters, quality, and production</p>
+          <p className="page-subtitle">Full-control workspace — edit documents, manage governance, and review quality</p>
           {graphQuery.isSuccess && graphQuery.dataUpdatedAt > 0 && (
             <p className="text-xs text-muted" style={{ marginTop: 4 }}>
               Last updated: {new Date(graphQuery.dataUpdatedAt).toLocaleTimeString()}
