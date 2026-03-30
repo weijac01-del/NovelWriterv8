@@ -1,1 +1,37 @@
-{"version":"v1","families":["voice_pack","diction_pack","scene_lexicon_pack","phrase_pattern_pack","editorial_rule_pack","narrative_graph"]}
+{
+  "version": "v1",
+  "families": [
+    "voice_pack",
+    "diction_pack",
+    "scene_lexicon_pack",
+    "phrase_pattern_pack",
+    "editorial_rule_pack",
+    "narrative_graph"
+  ],
+  "runtime_option_ingestion": {
+    "processed_on": "2026-03-30",
+    "source": "done/production_extraction_layer_v2/assets/framework_populated",
+    "families": [
+      "voice_pack",
+      "diction_pack",
+      "scene_lexicon_pack",
+      "phrase_pattern_pack",
+      "editorial_rule_pack",
+      "narrative_graph"
+    ],
+    "promoted_asset_ids": [
+      "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "DP-SEMANTIC-CORE-V1",
+      "ERP-SEMANTIC-GATING-V1",
+      "NG-HOLD2-STORY-SIMILARITY-V1",
+      "NG-INTERACTION-MOTIFS-V1",
+      "PPP-SCENE-MOVE-AGG-V1",
+      "PPP-SEMANTIC-DIALOGUE-V1",
+      "SLX-DIALOGUE-EXCHANGE-V1",
+      "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "VP-SEMANTIC-ARCHETYPE-V1"
+    ],
+    "report": "done/production_extraction_layer_v2/reports/runtime_option_ingestion_2026-03-30.json"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "id": "NG-HOLD2-STORY-SIMILARITY-V1",
+    "type": "narrative_graph",
+    "status": "draft",
+    "version": "v1.0",
+    "provenance": {
+      "source": "imported",
+      "rights": "unknown",
+      "notes": "Derived from hold 2 pairwise story-similarity matrices. Preserves only title-level labels and numeric edge weights."
+    }
+  },
+  "safe_use_posture": "qa_only",
+  "graph_type": "story_similarity_proxy_graph",
+  "source_trace": [
+    "Source Material/hold 2/alphebetized_story_order.csv",
+    "Source Material/hold 2/similarity_scores_*.csv"
+  ],
+  "graph_summary": {
+    "story_count": 90,
+    "axis_count": 12,
+    "float_axis_count": 11,
+    "binary_axis_count": 1,
+    "consensus_edge_selection_rules": [
+      "promote pairs that score at least 0.84 on four or more axes",
+      "retain author_match as a cluster flag, not as a standalone semantic edge"
+    ]
+  },
+  "axis_edge_density": [
+    {
+      "axis": "author",
+      "story_count": 90,
+      "pairs_ge_0_84": 299,
+      "pairs_ge_0_85": 299
+    },
+    {
+      "axis": "character_states",
+      "story_count": 81,
+      "pairs_ge_0_84": 82,
+      "pairs_ge_0_85": 31
+    },
+    {
+      "axis": "fandom_specific",
+      "story_count": 90,
+      "pairs_ge_0_84": 91,
+      "pairs_ge_0_85": 37
+    },
+    {
+      "axis": "fandoms",
+      "story_count": 90,
+      "pairs_ge_0_84": 692,
+      "pairs_ge_0_85": 622
+    },
+    {
+      "axis": "fanfiction_tone_and_content",
+      "story_count": 51,
+      "pairs_ge_0_84": 510,
+      "pairs_ge_0_85": 365
+    },
+    {
+      "axis": "overall_fandom_agnostic",
+      "story_count": 90,
+      "pairs_ge_0_84": 0,
+      "pairs_ge_0_85": 0
+    },
+    {
+      "axis": "overall_fandom_specific",
+      "story_count": 90,
+      "pairs_ge_0_84": 0,
+      "pairs_ge_0_85": 0
+    },
+    {
+      "axis": "plot",
+      "story_count": 90,
+      "pairs_ge_0_84": 3,
+      "pairs_ge_0_85": 1
+    },
+    {
+      "axis": "relationship_dynamics",
+      "story_count": 68,
+      "pairs_ge_0_84": 625,
+      "pairs_ge_0_85": 394
+    },
+    {
+      "axis": "style",
+      "story_count": 54,
+      "pairs_ge_0_84": 127,
+      "pairs_ge_0_85": 51
+    },
+    {
+      "axis": "theme",
+      "story_count": 54,
+      "pairs_ge_0_84": 229,
+      "pairs_ge_0_85": 169
+    },
+    {
+      "axis": "time",
+      "story_count": 15,
+      "pairs_ge_0_84": 57,
+      "pairs_ge_0_85": 35
+    }
+  ],
+  "consensus_edges": [
+    {
+      "a": "Maneater",
+      "b": "Towards a World That Never Was",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.842916,
+      "axes_ge_0_84": 6,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "style",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "greasedinah advent calendar!",
+      "b": "let me show you how to be loved",
+      "shared_axis_count": 7,
+      "mean_similarity": 0.865493,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Hiraeth",
+      "b": "I’m What’s Left When Children go to War",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.860391,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "I Swim for Brighter Days",
+      "b": "Look Me in the Heart",
+      "shared_axis_count": 8,
+      "mean_similarity": 0.844416,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Picking Up The Pieces",
+      "b": "Time Turns To Sand, And Yet We Persist",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.840356,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandom_specific",
+        "fandoms",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Are You My Mother?",
+      "b": "For Everything There Is A Season",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.839581,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "Artificial Interlude",
+      "b": "Jersey Devils",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.837768,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "style"
+      ],
+      "author_match": true
+    },
+    {
+      "a": "born to play this game",
+      "b": "Hiraeth",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.829636,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "Dawn of Redeeming Grace",
+      "b": "Jersey Devils",
+      "shared_axis_count": 10,
+      "mean_similarity": 0.828903,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "relationship_dynamics",
+        "style",
+        "time"
+      ],
+      "author_match": false
+    },
+    {
+      "a": "I Swim for Brighter Days",
+      "b": "Picking Up The Pieces",
+      "shared_axis_count": 9,
+      "mean_similarity": 0.823195,
+      "axes_ge_0_84": 4,
+      "high_axes": [
+        "fandoms",
+        "fanfiction_tone_and_content",
+        "relationship_dynamics",
+        "theme"
+      ],
+      "author_match": false
+    }
+  ],
+  "author_clusters": [
+    {
+      "size": 16,
+      "members": [
+        "a storm of memory",
+        "born to play this game",
+        "dove-feathered raven",
+        "dust in the wind",
+        "edge of the lion's den",
+        "found and lost",
+        "Frozen Thorns",
+        "keeper of untold tales",
+        "labyrinth heart",
+        "Log Report: Incident BJC-BJS-02-12-145",
+        "seeker of forgotten trails",
+        "Solarium",
+        "Superconductor",
+        "swept up in your hurricane",
+        "The Ruins of Val’Arnos",
+        "we enter the lion's den"
+      ]
+    },
+    {
+      "size": 13,
+      "members": [
+        "And the Man in the Moon",
+        "Covalence",
+        "Dawn of Redeeming Grace",
+        "Fast Car",
+        "First, Do No Harm",
+        "I Swim for Brighter Days",
+        "I Won't Give Up on Satisfaction",
+        "Look Me in the Heart",
+        "Love's Pure Light",
+        "She Came Along to Turn on Everyone",
+        "Thank You For Hearing Me",
+        "Uncomfortably Numb",
+        "You’re No God"
+      ]
+    },
+    {
+      "size": 7,
+      "members": [
+        "(Not) Giving Them Something to Talk About",
+        "A New Beginning (Aka Introducing the Slave and the Brat)",
+        "Addison's Princess (aka  Introducing The Sub)",
+        "And I Confess...",
+        "If Any Falls in Love...Will it Be Us?",
+        "New Year a New...You?",
+        "You Love Me Cause I Hate You"
+      ]
+    },
+    {
+      "size": 7,
+      "members": [
+        "A Passel of Backhoes",
+        "History of American Capitalism",
+        "Hot Neighbor and the Sunshine Baby",
+        "Only the Good Die Young",
+        "Stellate",
+        "The Charming Man",
+        "Unpredictable Synchronicity"
+      ]
+    },
+    {
+      "size": 7,
+      "members": [
+        "Artificial Interlude",
+        "Jersey Devils",
+        "Kiss Me, Kill Me",
+        "Picking Up The Pieces",
+        "Though The Truth May Vary",
+        "Time Turns To Sand, And Yet We Persist",
+        "Turnabout Best Women"
+      ]
+    }
+  ],
+  "graph_constraints": [
+    "Use this asset for QA retrieval, clustering, and analog review only.",
+    "Treat title labels as proxy nodes, not as reusable content.",
+    "Do not merge in the hold 2 parquet layer until its text-bearing payloads are abstracted."
+  ]
+}
