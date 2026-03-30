@@ -124,27 +124,25 @@ It also still has important gaps and partial areas:
 
 ---
 
-## Required Reading Order (Humans and AI)
+## Agent Startup Model (Tiered Reading + Validation)
 
-Before proposing architecture changes or making implementation claims, read in this order:
+To keep startup fast for small tasks while preserving rigor for risky work, classify tasks first:
 
-1. `README.md`
-2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/architecture/README.md` — architecture canon index
-4. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-5. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
-6. `docs/product/PRODUCT_FOUNDATION.md`
-7. `docs/product/SYSTEM_WORKFLOW.md`
-8. `docs/mvp/MVP_GOLDEN_PATH.md`
-9. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-10. `docs/mvp/Development_Tracker_MVP.md`
-11. `docs/mvp/Development_Tracker_Perfect.md`
-12. `docs/project-instructions/Project Overview.md`
-13. `docs/project-instructions/Checklist and Status.md`
+1. **Scoped** (small/local changes)
+2. **Moderate** (bounded multi-file or cross-layer feature work)
+3. **Architecture/Cross-cutting** (model/schema/governance/CI/setup/shared infra)
 
-The architecture canon defines the accepted product model. The product docs describe the foundation and workflow. The code is an implementation subset, currently mid-migration toward the canon.
+### Reading expectations
+- **Scoped:** touched files + immediate dependencies + minimum governing docs for that surface.
+- **Moderate:** impacted implementation + relevant canon/product docs for the changed surface.
+- **Architecture/Cross-cutting:** broad canon reading is required (architecture docs + product foundation/workflow + status trackers).
 
----
+### Validation expectations
+- **Scoped:** targeted checks only (default).
+- **Moderate:** broader impacted-layer checks.
+- **Architecture/Cross-cutting or high-risk final handoff:** full affected-stack validation; full repo suite is expected for shared setup/CI/schema/task-runner changes.
+
+Validation honesty is mandatory: always report exactly what was run and what was not run.
 
 ## Canonical Documents
 

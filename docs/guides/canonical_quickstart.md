@@ -1,6 +1,6 @@
 # NovelWriter — Developer Quickstart
 
-> Minimal install, run, and verification path for the current repo.
+> Minimal install/run path plus task-class validation guidance.
 
 ---
 
@@ -12,153 +12,93 @@
 
 ---
 
-## Option A: Using Makefile (Recommended)
+## Install Once
+
+### Option A: Makefile
 
 ```bash
 git clone <repo-url>
 cd NovelWriterv3
-
 make install
-make test
-make test-frontend
+```
+
+### Option B: Manual
+
+```bash
+python -m pip install -r requirements-dev.txt
+npm ci --prefix frontend
+```
+
+---
+
+## Run Locally
+
+```bash
 make dev
 ```
 
-Expected local endpoints:
+Expected endpoints:
 - Backend: `http://127.0.0.1:8000`
 - Frontend: `http://127.0.0.1:5173`
 
 ---
 
-## Option B: Manual Steps
+## Validation by Task Class
 
-### Backend
+Classify first (scoped / moderate / architecture-cross-cutting), then validate proportionally.
 
-```bash
-pip install -r requirements-dev.txt
-pytest -q
-novelwriter serve
-```
-
-### Frontend
+### Scoped (default)
+Run targeted checks for touched surfaces only (examples):
 
 ```bash
-cd frontend
-npm ci
-npx vitest run
-npm run dev
+pytest tests/<target_file_or_dir> -q
+npm test --prefix frontend -- <target test>
+ruff check <touched_paths>
 ```
 
----
-
-## Verify the Current Repo Reality
-
-### 1. Smoke-test the CLI path
+### Moderate
+Run broader impacted-layer checks (examples):
 
 ```bash
-novelwriter smoke
-novelwriter --help
+pytest tests/ -q
+npm test --prefix frontend
+(cd frontend && npx tsc -b --noEmit)
 ```
 
-### 2. Verify the one-shot backend Golden Path
+### Architecture / cross-cutting or high-risk handoff
+Run full suite:
 
 ```bash
-novelwriter run-golden-path --seed-idea "A cartographer who draws maps of the future"
+ruff check src tests && black --check src tests
+pytest tests/ -q
+export PYTHONPATH=.
+pytest workstreams/ -q
+npm test --prefix frontend
+(cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
 ```
 
-### 3. Verify the current web Golden Path
+You may also use:
 
-Open the frontend and use the current gated flow:
-1. start a new run,
-2. enter the launch inputs,
-3. wait for concept candidates,
-4. greenlight one concept,
-5. observe pipeline progression to results.
-
-Important: in the **current web flow**, concept selection is an explicit checkpoint.
-
----
-
-## Current Web Flow Reality
-
-The current repo supports:
-- Golden Path project creation,
-- paused project state awaiting concept greenlight,
-- continuation after greenlight,
-- document browsing and inspection,
-- editor/version/version tree/diff surfaces,
-- analytics views.
-
-The current repo does **not yet** fully solve:
-- rich Blueprint review/edit inside the wizard before downstream execution,
-- complete live progress UX,
-- direct export download UX,
-- or strong planning visibility in the project flow.
-
----
-
-## Useful CLI Commands
-
-| Command | Purpose |
-|---------|---------|
-| `serve` | Start web server |
-| `smoke` | Quick pipeline smoke test |
-| `run-golden-path` | Execute full Golden Path |
-| `run-pipeline` | Execute a named pipeline |
-| `spec-build` | AI-assisted spec generation |
-| `eval` | Run evaluation on content/artifacts |
-| `benchmark` | Run benchmark suite |
-| `export` | Export artifacts |
-| `export-schemas` | Dump JSON Schemas |
-| `providers` | List configured AI providers |
-| `research` | Run research pipeline |
-| `ingest` | Ingest corpus/research material |
-| `editorial-checkpoints` | List editorial checkpoints |
-| `editorial-run-report` | Generate run report |
-| `editorial-qa-report` | Generate QA report |
-| `editorial-ledger-report` | Generate continuity report |
-| `editorial-context-summary` | Summarize context bundle |
-
----
-
-## Repo Areas Most Relevant to Current MVP
-
-```text
-src/novelwriter/
-├── golden_path.py
-├── web/app.py
-├── eval_engine.py
-├── revision_engine.py
-├── export_engine.py
-├── spec_builder.py
-├── cli.py
-├── continuity_ledger.py
-└── ai/
-
-frontend/
-├── src/pages/
-├── src/components/golden-path/
-├── src/components/shared/
-├── src/api/client.ts
-└── src/test/
+```bash
+make test
+make test-frontend
+make lint
 ```
 
 ---
 
-## Recommended Reading After Setup
+## Validation Honesty (Strict)
 
-1. `docs/architecture/README.md` — architecture canon (controlling authority)
-2. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — terminology policy
-3. `README.md`
-4. `docs/guides/AI_AGENT_START_HERE.md`
-5. `docs/mvp/MVP_GOLDEN_PATH.md`
-6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-7. `docs/mvp/Development_Tracker_MVP.md`
-8. `docs/mvp/updated_mvp_execution_plan.md`
+- Report exact commands run.
+- Do not claim full validation unless full suite was run.
+- Call out failures and whether they are pre-existing, introduced, or environment-limited.
 
 ---
 
-## Operator Note
+## Recommended Reading by Scope
 
-Use this quickstart to understand **what the repo actually does now**.
-Do not use it to infer that every documented north-star feature is already implemented.
+- **Scoped:** touched files + minimum relevant governing docs.
+- **Moderate:** add relevant architecture/product docs for impacted surface.
+- **Architecture/Cross-cutting:** read architecture canon and product foundation/workflow docs before implementation claims.
+
+Primary references: `AGENTS.md`, `.github/copilot-instructions.md`, and `docs/guides/AI_AGENT_START_HERE.md`.

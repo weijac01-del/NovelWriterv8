@@ -2,7 +2,7 @@
 
 NovelWriter is **product-theory-first**, not app-shell-first.
 
-If you are an AI assistant, your first responsibility is to preserve the architecture canon as controlling authority, the terminology policy as binding for visible language, and the canonical product model:
+Preserve architecture canon as controlling authority, terminology policy for visible language, and the canonical governed lifecycle:
 
 **research → concept → greenlight → Blueprint → readiness check → governing baseline → plan → draft → continuity → Editorial Review → revision → export**
 
@@ -10,49 +10,59 @@ The writer is downstream of research and Blueprint governance.
 
 ---
 
-## Required Reading Before Implementation Work
+## Task Classification (Required)
 
-Read in this order before proposing or making code changes:
+Before coding, classify the task and choose proportional reading + validation.
 
-1. `README.md`
-2. `docs/guides/AI_AGENT_START_HERE.md`
-3. `docs/product/PRODUCT_FOUNDATION.md`
-4. `docs/product/SYSTEM_WORKFLOW.md`
-5. `docs/project-instructions/Project Overview.md`
-6. `docs/mvp/Development_Tracker_MVP.md`
-7. `docs/mvp/Development_Tracker_Perfect.md`
-8. `docs/project-instructions/Checklist and Status.md`
+### 1) Scoped task
+Examples: UI polish, isolated component/page changes, narrow docs edits, copy changes, small bug fixes.
 
----
+### 2) Moderate feature task
+Examples: page-level feature work, bounded API/route changes, bounded cross-file frontend/backend work.
 
-## Repo Operating Truth
+### 3) Architecture / cross-cutting task
+Examples: governance/model/schema changes, workflow/runtime architecture shifts, CI/setup/task-runner/shared infra changes.
 
-- Remote canonical default branch: `main`
-- Backend/runtime: Python package in `src/novelwriter/` with FastAPI + Typer
-- Frontend: React + TypeScript app in `frontend/`
-- Backend dependency install mechanism used by the repo today: `python -m pip install -r requirements-dev.txt`
-- Frontend dependency install mechanism used by the repo today: `npm ci --prefix frontend`
-- Existing CI lives in `.github/workflows/ci.yml` and runs backend pytest, frontend Vitest, frontend TypeScript type-check, and frontend production build
-
-Treat the remote default branch as source of truth. Before starting work, verify that your branch is based on current `origin/main` rather than assuming local branch state is current.
-
-Recommended branch-truth check:
-
-```bash
-git remote show origin
-git fetch origin main
-git rev-parse HEAD
-git rev-parse refs/remotes/origin/main
-git rev-list --left-right --count HEAD...refs/remotes/origin/main
-```
-
-Keep changes tightly scoped to the task. Do not broaden a setup/docs change into unrelated runtime cleanup.
+If scope expands, re-classify and escalate.
 
 ---
 
-## Required Setup Commands
+## Reading Policy
 
-Run these before claiming you can validate anything:
+### Scoped
+- Inspect touched files + immediate dependencies.
+- Read only minimum governing docs needed for that task.
+- Do **not** require full canon reading before small implementation work.
+
+### Moderate
+- Read impacted code paths and the most relevant canon/product docs for that surface.
+
+### Architecture / cross-cutting
+- Apply heavy reading bar before implementation claims.
+- Required sequence:
+  1. `docs/architecture/README.md`
+  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+  10. `README.md`
+  11. `docs/guides/AI_AGENT_START_HERE.md`
+  12. `docs/product/PRODUCT_FOUNDATION.md`
+  13. `docs/product/SYSTEM_WORKFLOW.md`
+  14. `docs/project-instructions/Project Overview.md`
+  15. `docs/mvp/Development_Tracker_MVP.md`
+  16. `docs/mvp/Development_Tracker_Perfect.md`
+  17. `docs/project-instructions/Checklist and Status.md`
+
+---
+
+## Setup Commands
+
+Run setup before claiming validation:
 
 ```bash
 python -m pip install --upgrade pip
@@ -60,7 +70,7 @@ python -m pip install -r requirements-dev.txt
 npm ci --prefix frontend
 ```
 
-For workstreams tests, the repo root must be importable:
+For workstreams tests, ensure import path:
 
 ```bash
 export PYTHONPATH=.
@@ -68,10 +78,20 @@ export PYTHONPATH=.
 
 ---
 
-## Validation Commands
+## Validation Policy
 
-### Run before changes to establish the baseline
+### Scoped (default)
+- Run targeted validation for touched areas.
+- No mandatory full baseline sweep before starting implementation.
 
+### Moderate
+- Run broader impacted-layer validation across affected backend/frontend/tests/type-check/build surfaces.
+
+### Architecture / cross-cutting + risky final handoff
+- Run full affected-stack validation.
+- For shared infra/setup/CI/schema/task-runner/dependency changes, full suite is expected before handoff.
+
+### Full-suite command set (preserved)
 ```bash
 ruff check src tests && black --check src tests
 pytest tests/ -q
@@ -81,11 +101,7 @@ npm test --prefix frontend
 (cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
 ```
 
-### Run after changes
-
-Re-run every command affected by your changes. If you touch shared setup, dependency, validation, backend, or frontend integration surfaces, rerun the full command set above.
-
-Repo-native command aliases also exist:
+Repo-native aliases:
 
 ```bash
 make install
@@ -94,28 +110,16 @@ make test-frontend
 make lint
 ```
 
-`make test` maps to backend pytest only. It does not replace frontend validation.
+`make test` maps to backend pytest only; it does not replace frontend checks.
 
 ---
 
-## Validation Honesty Rules
+## Validation Honesty Rules (Strict)
 
-- Do **not** claim validation passed if dependency installation failed.
-- Do **not** claim validation passed if a command failed, hung, or you skipped it.
-- If validation fails, report the exact command that failed and whether it appears to be:
-  - a pre-existing repo failure,
-  - a failure introduced by your change,
-  - blocked by missing secrets/services,
-  - or blocked by environment limitations.
-- If you only ran a subset of validations, say exactly which subset you ran.
-
----
-
-## Secrets and External Services
-
-- Standard backend/frontend validation does **not** require hardcoded secrets.
-- Real GitHub Models integration tests are gated by `GITHUB_MODELS_TOKEN`; do not invent or hardcode it.
-- Live queue mode may use Redis/Valkey via `NOVELWRITER_REDIS_URL`, but ordinary repo validation can run without Redis. Tests set degraded threadpool mode where needed.
+- Do **not** claim validation passed if installation failed.
+- Do **not** claim full validation if you ran only a subset.
+- If a command fails/hangs/is skipped, report the exact command and reason.
+- Classify failures as pre-existing, introduced by your change, or environment-limited.
 
 ---
 
@@ -125,10 +129,7 @@ make lint
 - Never weaken or hide Editorial Review gate behavior.
 - Never reframe style as author imitation.
 - Never collapse long-term vision, current reality, MVP, and Perfect into one state.
-- Never reintroduce the old universal lock-first worldview as the whole product truth.
-- Preserve the current MVP guided Workflow path as a protected compatibility path during migration.
-- Follow `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` for visible naming, but do not rename internal identifiers just to force terminology changes.
-- Require repo-grounded inspection before implementation claims, scope changes tightly, and do not overclaim completion.
-- Never optimize local UI/runtime convenience at the expense of product intent.
-
-When in doubt: prefer documented product architecture over local implementation convenience.
+- Never reintroduce the old universal lock-first worldview as total product truth.
+- Preserve the current MVP guided Workflow path as a compatibility path during migration.
+- Follow `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` for visible naming; do not rename internal identifiers unless explicitly required.
+- Keep changes tightly scoped and repo-grounded; do not overclaim completion.

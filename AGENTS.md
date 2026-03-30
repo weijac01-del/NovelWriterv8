@@ -1,4 +1,4 @@
-# AGENTS.md — Mandatory Startup Protocol
+# AGENTS.md — Agent Operating Protocol
 
 > Required for any AI agent operating in this repository.
 
@@ -16,48 +16,105 @@ The AI writer is downstream of research and Blueprint governance. Preserve that 
 
 ---
 
-## Required Reading Order (Strict)
+## 1) Classify the Task Before You Start
 
-Complete in order before inspecting or changing runtime/app code:
+Choose one class first. Re-classify if scope grows.
 
-1. `docs/architecture/README.md` — architecture canon overview (controlling authority)
-2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
-4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
-5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
-6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
-7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
-8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
-9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
-10. `README.md`
-11. `docs/guides/AI_AGENT_START_HERE.md`
-12. `docs/product/PRODUCT_FOUNDATION.md`
-13. `docs/product/SYSTEM_WORKFLOW.md`
-14. `docs/project-instructions/Project Overview.md`
-15. `docs/mvp/Development_Tracker_MVP.md`
-16. `docs/mvp/Development_Tracker_Perfect.md`
-17. `docs/project-instructions/Checklist and Status.md`
+### A. Scoped task (default)
+Examples: copy/label tweaks, narrow docs edits, small bug fixes, isolated component/page polish.
+
+### B. Moderate feature task
+Examples: page-level feature work, bounded route/API changes, cross-file changes across one product surface.
+
+### C. Architecture / cross-cutting task
+Examples: product-model changes, governance/state/schema changes, workflow/runtime architecture shifts, shared infra/setup/CI/task-runner changes.
 
 ---
 
-## Non-Negotiable Agent Rules
+## 2) Reading Policy by Task Class
+
+### Scoped
+- Read touched files and immediate dependencies first.
+- Read only the minimum governing docs needed for that surface.
+- Do **not** block small tasks on a full canon-library reading sweep.
+
+### Moderate
+- Read relevant implementation files plus the most relevant architecture/product docs for impacted surfaces.
+- Expand reading only where assumptions cross boundaries.
+
+### Architecture / cross-cutting
+- Use the full canon-heavy reading bar before implementation claims.
+- Required order for this class:
+  1. `docs/architecture/README.md`
+  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+  10. `README.md`
+  11. `docs/guides/AI_AGENT_START_HERE.md`
+  12. `docs/product/PRODUCT_FOUNDATION.md`
+  13. `docs/product/SYSTEM_WORKFLOW.md`
+  14. `docs/project-instructions/Project Overview.md`
+  15. `docs/mvp/Development_Tracker_MVP.md`
+  16. `docs/mvp/Development_Tracker_Perfect.md`
+  17. `docs/project-instructions/Checklist and Status.md`
+
+---
+
+## 3) Validation Policy by Task Class
+
+### Scoped
+- Run targeted validation for touched areas.
+- No mandatory full baseline suite before coding.
+- Escalate to broader validation if scope expands or shared/high-risk surfaces are touched.
+
+### Moderate
+- Run broader impacted-layer validation (backend/frontend/type-check/build/tests as relevant).
+- Run full suite when shared contracts, schemas, setup, or multiple core surfaces are affected.
+
+### Architecture / cross-cutting
+- Run full affected-stack validation, and usually the full repo suite.
+- For CI/setup/task-runner/dependency/schema/governance changes, treat full-suite validation as required before handoff.
+
+### Full-suite command set (preserved)
+```bash
+ruff check src tests && black --check src tests
+pytest tests/ -q
+export PYTHONPATH=.
+pytest workstreams/ -q
+npm test --prefix frontend
+(cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
+```
+
+Repo-native shortcuts remain available: `make install`, `make test`, `make test-frontend`, `make lint`.
+
+---
+
+## 4) Validation Honesty (Non-Negotiable)
+
+- Do **not** claim full validation if you ran only a subset.
+- Report exact commands run and their outcomes.
+- If a command fails, state whether it appears pre-existing, introduced by your change, or environment-limited.
+- Do **not** hide skipped checks; state what was not run and why.
+
+---
+
+## 5) Non-Negotiable Product Rules
 
 - Do not bypass Blueprint governance requirements.
 - Do not weaken Editorial Review/continuity/revision stages.
-- Do not reintroduce the old universal lock-first pipeline as the whole product truth — lock is document-level governing behavior, not universal stage closure.
-- Preserve the accepted direction, current repo reality, migration target, and protected MVP compatibility path as distinct concepts.
+- Do not reintroduce the old universal lock-first pipeline as the whole product truth.
+- Preserve accepted direction, current repo reality, migration target, and protected MVP compatibility path as distinct concepts.
 - Preserve the current MVP guided Workflow path as a valid governed compatibility path during migration.
 - Do not collapse **vision vs current reality vs MVP vs Perfect**.
 - Do not optimize local UI/runtime concerns while degrading product intent.
 - Do not claim unbuilt features are implemented.
-- Do repo-grounded inspection before making implementation claims or broad cleanup proposals.
-- Follow the canonical terminology policy (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`) for all visible naming. Use "Blueprint" (not "Spec"), "Document" (not "Artifact"), "Editorial Review" (not "QA"), "Writing Studio" (not "Workstation"), "Version Tree" (not "Lineage"), and other mappings defined there.
-- Do not rename internal identifiers, schema fields, or compatibility literals unless the task explicitly requires a verified migration-safe change.
+- Do repo-grounded inspection before implementation claims or broad cleanup proposals.
+- Follow canonical terminology policy (`docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`) for visible naming.
+- Do not rename internal identifiers, schema fields, or compatibility literals unless explicitly required and migration-safe.
 
-If docs and local convenience conflict, follow docs. Architecture canon docs in `docs/architecture/` are the controlling authority.
-
----
-
-## Why This Exists
-
-Historically, contributors over-focused on app/runtime surfaces and underweighted the foundational product model. This protocol prevents that regression.
+If docs and local convenience conflict, follow docs. For architecture/cross-cutting work, architecture canon docs in `docs/architecture/` are controlling authority.
