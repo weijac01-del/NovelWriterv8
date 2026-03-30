@@ -95,6 +95,15 @@ class SetupReport:
         }
 
 
+def _resolve_repo_path(repo_root: Path, *relative_paths: str) -> Path | None:
+    """Return the first existing path under the repo root."""
+    for relative_path in relative_paths:
+        candidate = repo_root / relative_path
+        if candidate.exists():
+            return candidate
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Individual check functions
 # ---------------------------------------------------------------------------
@@ -310,43 +319,28 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
     if repo_root is None:
         repo_root = Path.cwd()
     canonical = {
-        "README.md": [repo_root / "README.md"],
-        "AI_AGENT_START_HERE.md": [
-            repo_root / "AI_AGENT_START_HERE.md",
-            repo_root / "docs" / "guides" / "AI_AGENT_START_HERE.md",
-        ],
-        "MVP_GOLDEN_PATH.md": [
-            repo_root / "MVP_GOLDEN_PATH.md",
-            repo_root / "docs" / "mvp" / "MVP_GOLDEN_PATH.md",
-        ],
-        "MVP_ACCEPTANCE_CRITERIA.md": [
-            repo_root / "MVP_ACCEPTANCE_CRITERIA.md",
-            repo_root / "docs" / "mvp" / "MVP_ACCEPTANCE_CRITERIA.md",
-        ],
-        "PRODUCT_FOUNDATION.md": [
-            repo_root / "PRODUCT_FOUNDATION.md",
-            repo_root / "docs" / "product" / "PRODUCT_FOUNDATION.md",
-        ],
-        "SYSTEM_WORKFLOW.md": [
-            repo_root / "SYSTEM_WORKFLOW.md",
-            repo_root / "docs" / "product" / "SYSTEM_WORKFLOW.md",
-        ],
-        "MASTER_MANIFEST.json": [
-            repo_root / "MASTER_MANIFEST.json",
-            repo_root / "docs" / "MASTER_MANIFEST.json",
-        ],
-        "pyproject.toml": [repo_root / "pyproject.toml"],
+        "README.md": ("README.md",),
+        "AI_AGENT_START_HERE.md": ("AI_AGENT_START_HERE.md", "docs/guides/AI_AGENT_START_HERE.md"),
+        "MVP_GOLDEN_PATH.md": ("MVP_GOLDEN_PATH.md", "docs/mvp/MVP_GOLDEN_PATH.md"),
+        "MVP_ACCEPTANCE_CRITERIA.md": (
+            "MVP_ACCEPTANCE_CRITERIA.md",
+            "docs/mvp/MVP_ACCEPTANCE_CRITERIA.md",
+        ),
+        "PRODUCT_FOUNDATION.md": ("PRODUCT_FOUNDATION.md", "docs/product/PRODUCT_FOUNDATION.md"),
+        "SYSTEM_WORKFLOW.md": ("SYSTEM_WORKFLOW.md", "docs/product/SYSTEM_WORKFLOW.md"),
+        "MASTER_MANIFEST.json": ("MASTER_MANIFEST.json", "docs/MASTER_MANIFEST.json"),
+        "pyproject.toml": ("pyproject.toml",),
     }
     results: list[CheckResult] = []
     for fname, candidates in canonical.items():
-        existing = next((path for path in candidates if path.exists()), None)
-        if existing:
+        fpath = _resolve_repo_path(repo_root, *candidates)
+        if fpath is not None:
             results.append(
                 CheckResult(
                     name=f"file_{fname}",
                     status=CheckStatus.passed,
                     message=f"{fname} present",
-                    details=f"Found at {existing}",
+                    details=f"Resolved at {fpath}",
                 )
             )
         else:
@@ -355,7 +349,8 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
                     name=f"file_{fname}",
                     status=CheckStatus.warning,
                     message=f"{fname} missing from canonical locations",
-                    details="Checked: " + ", ".join(str(path) for path in candidates),
+                    details="Expected at one of: "
+                    + ", ".join(str(repo_root / candidate) for candidate in candidates),
                 )
             )
     return results
@@ -365,11 +360,7 @@ def check_governance_files(repo_root: Path | None = None) -> list[CheckResult]:
     """Verify governance policy files are present."""
     if repo_root is None:
         repo_root = Path.cwd()
-    gov_dir = repo_root / "governance"
-    if not gov_dir.exists():
-        docs_gov_dir = repo_root / "docs" / "governance"
-        if docs_gov_dir.exists():
-            gov_dir = docs_gov_dir
+    gov_dir = _resolve_repo_path(repo_root, "governance", "docs/governance")
     expected = [
         "policy_matrix.md",
         "risk_register.md",
@@ -381,13 +372,13 @@ def check_governance_files(repo_root: Path | None = None) -> list[CheckResult]:
         "trend_sources_policy.md",
     ]
     results: list[CheckResult] = []
-    if not gov_dir.exists():
+    if gov_dir is None:
         results.append(
             CheckResult(
                 name="governance_dir",
                 status=CheckStatus.failed,
-                message="governance/ directory missing",
-                remediation="Restore governance/ directory with policy files",
+                message="governance policy directory missing",
+                remediation="Restore docs/governance/ (or legacy governance/) with policy files",
             )
         )
         return results

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
@@ -76,6 +76,18 @@ interface BinderNodeData extends WorkstationBinderNode {
 
 const VALID_WORKSPACE_TABS = ['artifact', 'planning', 'raw'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
+type ArtifactDraftState = {
+  artifactId: string;
+  rawText: string;
+  jsonError: string | null;
+  createRevision: boolean;
+  validationErrors: ValidationError[];
+};
+type ChapterDraftState = {
+  packetId: string;
+  chapterDraftBuffer: string;
+  proposalDecisions: Record<string, 'commit' | 'reject'>;
+};
 
 function buildTree(nodes: WorkstationBinderNode[], rootId: string): BinderNodeData[] {
   const map = new Map<string, BinderNodeData>();
@@ -192,27 +204,23 @@ export function WorkstationPage() {
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
   const requestedWorkspaceTab = searchParams.get('tab');
-  const initialWorkspaceTab: WorkspaceTab = requestedWorkspaceTab
+  const initialWorkspaceTab: WorkspaceTab | null = requestedWorkspaceTab
     && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
-    ? (requestedWorkspaceTab as WorkspaceTab)
-    : 'artifact';
+    ? requestedWorkspaceTab as WorkspaceTab
+    : null;
 
-  const [selectedNode, setSelectedNode] = useState<WorkstationBinderNode | null>(null);
-  const [selectedSpecId, setSelectedSpecId] = useState('SPEC-000001');
-  const [selectedPacketKey, setSelectedPacketKey] = useState<string | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [selectedSpecIdOverride, setSelectedSpecIdOverride] = useState<string | null>(null);
+  const [manualPacketKey, setManualPacketKey] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
-  const [rawText, setRawText] = useState('');
-  const [jsonError, setJsonError] = useState<string | null>(null);
-  const [createRevision, setCreateRevision] = useState(false);
-  const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>(initialWorkspaceTab);
+  const [artifactDraft, setArtifactDraft] = useState<ArtifactDraftState | null>(null);
+  const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(initialWorkspaceTab);
   const [inspectorTab, setInspectorTab] = useState<'checkpoint' | 'history' | 'lineage' | 'diff' | 'export'>('checkpoint');
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
-  const [selectedControlPath, setSelectedControlPath] = useState('story_architecture.framework_id');
-  const [chapterDraftBuffer, setChapterDraftBuffer] = useState('');
-  const [proposalDecisions, setProposalDecisions] = useState<Record<string, 'commit' | 'reject'>>({});
+  const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
+  const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph'],
@@ -230,6 +238,15 @@ export function WorkstationPage() {
     queryFn: () => getChapterPackets(),
   });
 
+  const runtimeCatalog = graphQuery.data?.runtime_control_catalog;
+  const selectedControlPath = useMemo(() => {
+    const controls = runtimeCatalog?.controls ?? [];
+    if (selectedControlPathOverride && controls.some((control) => control.control_path === selectedControlPathOverride)) {
+      return selectedControlPathOverride;
+    }
+    return controls[0]?.control_path ?? selectedControlPathOverride ?? 'story_architecture.framework_id';
+  }, [runtimeCatalog?.controls, selectedControlPathOverride]);
+
   const runtimeControlDetailQuery = useQuery({
     queryKey: ['runtime-control-detail', selectedControlPath],
     queryFn: () => getRuntimeControlDetail(selectedControlPath),
@@ -241,11 +258,42 @@ export function WorkstationPage() {
     return buildTree(graphQuery.data.nodes, graphQuery.data.root_id);
   }, [graphQuery.data]);
 
+  const routeSelectedNode = useMemo(() => {
+    if (!graphQuery.data) return null;
+    const targetArtifactId = searchParams.get('artifact_id') ?? graphQuery.data.default_artifact_id ?? 'SPEC-000001';
+    const targetRowId = searchParams.get('row_id');
+    return graphQuery.data.nodes.find((candidate) =>
+      (targetRowId && candidate.planning_row_id === targetRowId)
+      || candidate.artifact_id === targetArtifactId,
+    ) ?? null;
+  }, [graphQuery.data, searchParams]);
+
+  const selectedNode = useMemo(() => {
+    if (!graphQuery.data) return null;
+    if (selectedNodeId) {
+      return graphQuery.data.nodes.find((candidate) => candidate.id === selectedNodeId) ?? routeSelectedNode;
+    }
+    return routeSelectedNode;
+  }, [graphQuery.data, routeSelectedNode, selectedNodeId]);
+
+  const selectedPacketKey = manualPacketKey ?? (selectedNode?.metadata?.packet_id != null
+    ? String(selectedNode.metadata.packet_id)
+    : null);
+
   const selectedPacket = useMemo(() => {
     const packetId = selectedPacketKey ?? String(selectedNode?.metadata?.packet_id ?? '');
     if (!packetId) return null;
     return chapterPacketsQuery.data?.packets.find((packet) => packet.packet_id === packetId) ?? null;
   }, [chapterPacketsQuery.data?.packets, selectedNode?.metadata, selectedPacketKey]);
+
+  const selectedSpecId = useMemo(() => {
+    if (selectedSpecIdOverride) return selectedSpecIdOverride;
+    if (selectedPacket?.spec_id) return selectedPacket.spec_id;
+    if (selectedNode?.artifact_id?.startsWith('SPEC-')) return selectedNode.artifact_id;
+    const requestedArtifactId = searchParams.get('artifact_id');
+    if (requestedArtifactId?.startsWith('SPEC-')) return requestedArtifactId;
+    return graphQuery.data?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id ?? 'SPEC-000001';
+  }, [graphQuery.data?.nodes, searchParams, selectedNode?.artifact_id, selectedPacket?.spec_id, selectedSpecIdOverride]);
 
   const artifactId = selectedPacket?.artifact_id
     ?? selectedNode?.artifact_id
@@ -296,79 +344,11 @@ export function WorkstationPage() {
     enabled: !!artifactId && !!diffRevision,
   });
 
-  useEffect(() => {
-    const payload = artifactQuery.data?.artifact;
-    if (!payload) return;
-    setRawText(JSON.stringify(payload, null, 2));
-    setJsonError(null);
-    setValidationErrors([]);
-    setCreateRevision(false);
-  }, [artifactQuery.data?.artifact]);
-
-  useEffect(() => {
-    if (!selectedPacket) return;
-    setChapterDraftBuffer(selectedPacket.manuscript_html ?? '');
-    const next: Record<string, 'commit' | 'reject'> = {};
-    selectedPacket.continuity_proposals
-      .filter((proposal) => proposal.status === 'pending')
-      .forEach((proposal) => {
-        next[proposal.proposal_id] = 'commit';
-      });
-    setProposalDecisions(next);
-  }, [selectedPacket]);
-
-  useEffect(() => {
-    if (!graphQuery.data || selectedNode) return;
-    const targetArtifactId = searchParams.get('artifact_id') ?? graphQuery.data.default_artifact_id ?? 'SPEC-000001';
-    const targetRowId = searchParams.get('row_id');
-    const node = graphQuery.data.nodes.find((candidate) =>
-      (targetRowId && candidate.planning_row_id === targetRowId)
-      || candidate.artifact_id === targetArtifactId,
-    );
-    if (!node) return;
-    setSelectedNode(node);
-    if (node.artifact_id?.startsWith('SPEC-')) setSelectedSpecId(node.artifact_id);
-    if (isChapterPacketNode(node)) {
-      setSelectedPacketKey(String(node.metadata?.packet_id ?? ''));
-      setWorkspaceTab('artifact');
-      return;
-    }
-    if (isPlanningNode(node)) setWorkspaceTab('planning');
-  }, [graphQuery.data, searchParams, selectedNode]);
-
-  useEffect(() => {
-    if (!graphQuery.data || !selectedPacketKey) return;
-    const refreshed = graphQuery.data.nodes.find((node) => String(node.metadata?.packet_id ?? '') === selectedPacketKey);
-    if (refreshed) setSelectedNode(refreshed);
-  }, [graphQuery.data, selectedPacketKey]);
-
-  useEffect(() => {
-    if (selectedPacket) {
-      setWorkspaceTab('artifact');
-      return;
-    }
-    const artifactType = artifactQuery.data?.artifact?.metadata?.type;
-    if (isPlanningNode(selectedNode) || artifactType === 'scene_plan' || artifactType === 'planning_board' || artifactType === 'interim_planning_board') {
-      setWorkspaceTab('planning');
-      return;
-    }
-    if (artifactType === 'manuscript') setWorkspaceTab('artifact');
-  }, [artifactQuery.data?.artifact?.metadata?.type, selectedNode, selectedPacket]);
-
-  useEffect(() => {
-    const catalog = graphQuery.data?.runtime_control_catalog;
-    if (!catalog?.controls?.length) return;
-    if (!catalog.controls.some((control) => control.control_path === selectedControlPath)) {
-      setSelectedControlPath(catalog.controls[0].control_path);
-    }
-  }, [graphQuery.data?.runtime_control_catalog, selectedControlPath]);
-
   const checkpointStates: WorkstationCheckpointState[] =
     workflowQuery.data?.checkpoints ?? graphQuery.data?.checkpoint_states ?? [];
   const currentCheckpoint = checkpointStates.find((item) => item.checkpoint_id === selectedCheckpointId)
     ?? checkpointStates[0];
   const currentCheckpointIndex = Math.max(0, checkpointStates.findIndex((item) => item.checkpoint_id === currentCheckpoint?.checkpoint_id));
-  const runtimeCatalog = graphQuery.data?.runtime_control_catalog;
   const runtimeControls = runtimeCatalog?.controls ?? graphQuery.data?.surfaced_runtime_controls ?? [];
   const exportActions = graphQuery.data?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
@@ -408,6 +388,51 @@ export function WorkstationPage() {
     artifactQuery.data?.revision?.history ?? [],
   );
 
+  const defaultArtifactDraft = useMemo<ArtifactDraftState | null>(() => {
+    if (!artifactPayload) return null;
+    return {
+      artifactId,
+      rawText: JSON.stringify(artifactPayload, null, 2),
+      jsonError: null,
+      createRevision: false,
+      validationErrors: [],
+    };
+  }, [artifactId, artifactPayload]);
+  const currentArtifactDraft = artifactDraft?.artifactId === artifactId
+    ? artifactDraft
+    : defaultArtifactDraft;
+  const rawText = currentArtifactDraft?.rawText ?? '';
+  const jsonError = currentArtifactDraft?.jsonError ?? null;
+  const createRevision = currentArtifactDraft?.createRevision ?? false;
+  const validationErrors = currentArtifactDraft?.validationErrors ?? [];
+
+  const defaultChapterDraft = useMemo<ChapterDraftState | null>(() => {
+    if (!selectedPacket) return null;
+    const next: Record<string, 'commit' | 'reject'> = {};
+    selectedPacket.continuity_proposals
+      .filter((proposal) => proposal.status === 'pending')
+      .forEach((proposal) => {
+        next[proposal.proposal_id] = 'commit';
+      });
+    return {
+      packetId: selectedPacket.packet_id,
+      chapterDraftBuffer: selectedPacket.manuscript_html ?? '',
+      proposalDecisions: next,
+    };
+  }, [selectedPacket]);
+  const currentChapterDraft = chapterDraftState?.packetId === selectedPacket?.packet_id
+    ? chapterDraftState
+    : defaultChapterDraft;
+  const chapterDraftBuffer = currentChapterDraft?.chapterDraftBuffer ?? '';
+  const proposalDecisions = currentChapterDraft?.proposalDecisions ?? {};
+
+  const derivedWorkspaceTab: WorkspaceTab = selectedPacket
+    ? 'artifact'
+    : isPlanningNode(selectedNode) || artifactType === 'scene_plan' || artifactType === 'planning_board' || artifactType === 'interim_planning_board'
+      ? 'planning'
+      : 'artifact';
+  const workspaceTab = workspaceTabOverride ?? derivedWorkspaceTab;
+
   let parsedPayload: Record<string, unknown> | null = null;
   try {
     parsedPayload = rawText ? JSON.parse(rawText) as Record<string, unknown> : null;
@@ -415,16 +440,36 @@ export function WorkstationPage() {
     parsedPayload = null;
   }
 
+  function updateArtifactDraft(
+    updater: (current: ArtifactDraftState) => ArtifactDraftState,
+  ) {
+    if (!defaultArtifactDraft) return;
+    setArtifactDraft((current) => {
+      const base = current?.artifactId === artifactId ? current ?? defaultArtifactDraft : defaultArtifactDraft;
+      return updater(base);
+    });
+  }
+
+  function updateChapterDraft(
+    updater: (current: ChapterDraftState) => ChapterDraftState,
+  ) {
+    if (!defaultChapterDraft) return;
+    setChapterDraftState((current) => {
+      const base = current?.packetId === selectedPacket?.packet_id ? current ?? defaultChapterDraft : defaultChapterDraft;
+      return updater(base);
+    });
+  }
+
   const selectNode = (node: WorkstationBinderNode) => {
-    setSelectedNode(node);
-    if (node.artifact_id?.startsWith('SPEC-')) setSelectedSpecId(node.artifact_id);
+    setSelectedNodeId(node.id);
+    if (node.artifact_id?.startsWith('SPEC-')) setSelectedSpecIdOverride(node.artifact_id);
     if (isChapterPacketNode(node)) {
-      setSelectedPacketKey(String(node.metadata?.packet_id ?? ''));
-      setWorkspaceTab('artifact');
+      setManualPacketKey(String(node.metadata?.packet_id ?? ''));
+      setWorkspaceTabOverride('artifact');
       return;
     }
-    setSelectedPacketKey(null);
-    setWorkspaceTab(isPlanningNode(node) ? 'planning' : 'artifact');
+    setManualPacketKey(null);
+    setWorkspaceTabOverride(isPlanningNode(node) ? 'planning' : 'artifact');
   };
 
   const selectPacket = (packet: ChapterPacket) => {
@@ -433,13 +478,16 @@ export function WorkstationPage() {
       selectNode(node);
       return;
     }
-    setSelectedPacketKey(packet.packet_id);
-    setWorkspaceTab('artifact');
+    setManualPacketKey(packet.packet_id);
+    setWorkspaceTabOverride('artifact');
   };
 
   const saveStructuredPayload = (nextPayload: Record<string, unknown>) => {
-    setRawText(JSON.stringify(nextPayload, null, 2));
-    setJsonError(null);
+    updateArtifactDraft((current) => ({
+      ...current,
+      rawText: JSON.stringify(nextPayload, null, 2),
+      jsonError: null,
+    }));
   };
 
   const applyRuntimeControlSelection = (
@@ -522,11 +570,17 @@ export function WorkstationPage() {
       try {
         parsed = JSON.parse(rawText) as Record<string, unknown>;
       } catch {
-        setJsonError('Invalid JSON syntax. Fix syntax errors before saving.');
+        updateArtifactDraft((current) => ({
+          ...current,
+          jsonError: 'Invalid JSON syntax. Fix syntax errors before saving.',
+        }));
         throw new Error('Invalid JSON syntax');
       }
       const validation = await validateArtifact(artifactId, parsed);
-      setValidationErrors(validation.errors ?? []);
+      updateArtifactDraft((current) => ({
+        ...current,
+        validationErrors: validation.errors ?? [],
+      }));
       if (!validation.ok) throw new Error('Backend validation failed');
       return saveArtifact(artifactId, {
         payload: parsed,
@@ -541,7 +595,10 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph'] });
       queryClient.invalidateQueries({ queryKey: ['planning-grid'] });
       queryClient.invalidateQueries({ queryKey: ['chapter-packets'] });
-      setCreateRevision(false);
+      updateArtifactDraft((current) => ({
+        ...current,
+        createRevision: false,
+      }));
     },
     onError: (error) => addToast(`Save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
@@ -549,7 +606,10 @@ export function WorkstationPage() {
   const lockSpecMutation = useMutation({
     mutationFn: () => validateAndLockArtifact(artifactId),
     onSuccess: (result) => {
-      setValidationErrors(result.errors ?? []);
+      updateArtifactDraft((current) => ({
+        ...current,
+        validationErrors: result.errors ?? [],
+      }));
       if (!result.ok) {
         addToast(`Blueprint validation blocked lock with ${result.errors?.length ?? 0} issue(s)`, 'warning');
         return;
@@ -878,7 +938,7 @@ export function WorkstationPage() {
               padding: 10,
               border: selectedControlPath === control.control_path ? '1px solid var(--color-border-strong, #4b5563)' : undefined,
             }}
-            onClick={() => setSelectedControlPath(control.control_path)}
+            onClick={() => setSelectedControlPathOverride(control.control_path)}
           >
               <div>
                 <div className="flex items-center gap-2">
@@ -1004,7 +1064,11 @@ export function WorkstationPage() {
           <button className="btn btn-secondary" onClick={() => chapterApprovalMutation.mutate('approved')} disabled={chapterApprovalMutation.isPending}>Approve</button>
           <button className="btn btn-ghost" onClick={() => chapterApprovalMutation.mutate('rejected')} disabled={chapterApprovalMutation.isPending}>Reject</button>
         </div>
-        <TiptapManuscriptEditor content={chapterDraftBuffer} disabled={false} onChange={(next) => setChapterDraftBuffer(next)} />
+        <TiptapManuscriptEditor
+          content={chapterDraftBuffer}
+          disabled={false}
+          onChange={(next) => updateChapterDraft((current) => ({ ...current, chapterDraftBuffer: next }))}
+        />
         <div className="card" style={{ padding: 12 }}>
           <p><strong>Chapter Brief</strong></p>
           <p className="text-xs text-muted">Locked blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</p>
@@ -1073,8 +1137,8 @@ export function WorkstationPage() {
               )) : null}
               {proposal.status === 'pending' && (
                 <div className="flex gap-2" style={{ marginTop: 6 }}>
-                  <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'commit' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => setProposalDecisions((current) => ({ ...current, [proposal.proposal_id]: 'commit' }))}>Commit</button>
-                  <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'reject' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => setProposalDecisions((current) => ({ ...current, [proposal.proposal_id]: 'reject' }))}>Reject</button>
+                  <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'commit' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => updateChapterDraft((current) => ({ ...current, proposalDecisions: { ...current.proposalDecisions, [proposal.proposal_id]: 'commit' } }))}>Commit</button>
+                  <button className={`btn ${proposalDecisions[proposal.proposal_id] === 'reject' ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => updateChapterDraft((current) => ({ ...current, proposalDecisions: { ...current.proposalDecisions, [proposal.proposal_id]: 'reject' } }))}>Reject</button>
                 </div>
               )}
               {proposal.validation_notes && <p className="text-xs text-muted">{proposal.validation_notes}</p>}
@@ -1268,7 +1332,11 @@ export function WorkstationPage() {
         <>
           <div className="flex items-center justify-between mb-2">
             <label className="text-xs text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <input type="checkbox" checked={createRevision} onChange={(e) => setCreateRevision(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={createRevision}
+                onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
+              />
               Save new version
             </label>
             <button className="btn btn-primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save document</button>
@@ -1280,8 +1348,11 @@ export function WorkstationPage() {
             defaultLanguage="json"
             value={rawText}
             onChange={(value) => {
-              setRawText(value ?? '');
-              setJsonError(null);
+              updateArtifactDraft((current) => ({
+                ...current,
+                rawText: value ?? '',
+                jsonError: null,
+              }));
             }}
             options={{ minimap: { enabled: false }, automaticLayout: true }}
           />
@@ -1526,9 +1597,9 @@ export function WorkstationPage() {
             </div>
           </div>
           <div className="flex gap-2 flex-wrap" style={{ marginTop: 12 }}>
-            <button className={`btn ${workspaceTab === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('artifact')}>Document</button>
-            <button className={`btn ${workspaceTab === 'planning' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('planning')}>Planning Board</button>
-            <button className={`btn ${workspaceTab === 'raw' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTab('raw')}>Advanced (JSON)</button>
+            <button className={`btn ${workspaceTab === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
+            <button className={`btn ${workspaceTab === 'planning' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
+            <button className={`btn ${workspaceTab === 'raw' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setWorkspaceTabOverride('raw')}>Advanced (JSON)</button>
             {isSpec && <button className="btn btn-secondary" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
             {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-secondary" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
             {!selectedPacket && <button className="btn btn-primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
