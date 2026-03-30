@@ -156,7 +156,7 @@ def test_context_inspector_and_examples(tmp_path: Path):
     assert spec.json()["runtime_controls"]["genre_bundle_id"] == "GB-THRILLER-PSYCHOLOGICAL-V1"
     assert spec.json()["relationships"]
     assert spec.json()["world_rules"]
-    assert spec.json()["mode_metadata"]["workflow_mode"] == "quick_draft"
+    assert spec.json()["mode_metadata"]["workflow_mode"] == "hybrid"
     assert spec.json()["governance"]["governing_state"] == "locked"
     assert spec.json()["compiled_governing_snapshot"]["snapshot_id"] == "GSNAP-SPEC-000001"
     assert spec.json()["schema_authority"]["authoritative_layer"] == "src/novelwriter/models.py"
@@ -208,7 +208,7 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     assert completed["selected_concept_id"] == choice
     assert completed["spec_summary"] is not None
     assert completed["spec_summary"]["valid"] is True
-    assert completed["spec_summary"]["workflow_mode"] == "quick_draft"
+    assert completed["spec_summary"]["workflow_mode"] == "hybrid"
     assert completed["spec_summary"]["governing_state"] in {"locked", "unlocked"}
     spec_detail = client.get(f"/api/artifacts/{completed['spec_id']}")
     assert spec_detail.status_code == 200

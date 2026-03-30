@@ -196,8 +196,7 @@ def test_semantic_batch_production_bundles_carry_downstream_metadata():
     bundle_outputs = [
         output
         for output in (
-            production_manifest["canonical_outputs"]
-            + production_manifest["gated_outputs"]
+            production_manifest["canonical_outputs"] + production_manifest["gated_outputs"]
         )
         if output["output_kind"] == "synthesis_bundle"
     ]

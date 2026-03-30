@@ -35,7 +35,9 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
-def _append_event(checkpoint_dir: str, run_id: str, event_type: str, payload: dict[str, Any]) -> None:
+def _append_event(
+    checkpoint_dir: str, run_id: str, event_type: str, payload: dict[str, Any]
+) -> None:
     event = {
         "event_type": event_type,
         "run_id": run_id,
@@ -148,12 +150,22 @@ def _workflow_payload(
         "status": "failed" if result.error else ("completed" if result.success else "running"),
         "semantic_stages": stages,
         "stage_completion": {"completed": completed, "total": len(stages)},
-        "artifact_links": [
-            {"label": "Locked Spec", "artifact_id": result.spec_id, "route": f"/artifacts/{result.spec_id}"}
-        ]
-        if result.spec_id
-        else [],
-        "warnings": [] if result.qa_passed is not False else ["QA checks reported failures; revision was applied."],
+        "artifact_links": (
+            [
+                {
+                    "label": "Locked Spec",
+                    "artifact_id": result.spec_id,
+                    "route": f"/artifacts/{result.spec_id}",
+                }
+            ]
+            if result.spec_id
+            else []
+        ),
+        "warnings": (
+            []
+            if result.qa_passed is not False
+            else ["QA checks reported failures; revision was applied."]
+        ),
         "next_required_action": (
             "Review exported artifacts and manuscript output."
             if result.success
@@ -193,9 +205,13 @@ def execute_locked_spec_job(
     existing_state = _load_json(state_path)
     resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("queue_mode")
     resolved_execution_mode = execution_mode or existing_state.get("execution_mode") or "unknown"
-    resolved_runtime_origin = runtime_origin or existing_state.get("runtime_origin") or "golden_path_session"
+    resolved_runtime_origin = (
+        runtime_origin or existing_state.get("runtime_origin") or "golden_path_session"
+    )
     resolved_seeded = seeded or bool(existing_state.get("seeded"))
-    resolved_queue_error = queue_error if queue_error is not None else existing_state.get("queue_error")
+    resolved_queue_error = (
+        queue_error if queue_error is not None else existing_state.get("queue_error")
+    )
 
     def _persist_progress(progress_result: GoldenPathResult) -> None:
         payload = _workflow_payload(

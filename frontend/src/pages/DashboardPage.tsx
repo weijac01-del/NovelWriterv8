@@ -121,15 +121,15 @@ export function DashboardPage() {
             onClick={() => navigate('/workstation')}
           >
             <div className="stat-card-label">🖊️ Writing Studio</div>
-            <div className="stat-card-meta">Full-control workspace for documents, planning, and governance</div>
+            <div className="stat-card-meta">Full-control workspace for document governance, review, versions, and export readiness</div>
           </div>
           <div
-            className="card stat-card"
+            className={`card stat-card ${lastSurface === 'planning-board' ? 'stat-card--highlighted' : ''}`}
             style={{ cursor: 'pointer' }}
-            onClick={() => navigate('/workstation?tab=planning')}
+            onClick={() => navigate('/planning')}
           >
             <div className="stat-card-label">📋 Planning Board</div>
-            <div className="stat-card-meta">Chapter outlines and structure — inside Writing Studio</div>
+            <div className="stat-card-meta">Focused structural planning with direct board access and Writing Studio handoff</div>
           </div>
         </div>
       )}
@@ -202,7 +202,7 @@ export function DashboardPage() {
             <button className="btn btn-primary" onClick={() => navigate('/workstation')}>
               🖊️ Open Writing Studio
             </button>
-            <button className="btn btn-secondary" onClick={() => navigate('/workstation?tab=planning')}>
+            <button className="btn btn-secondary" onClick={() => navigate('/planning')}>
               📋 Planning Board
             </button>
             <button className="btn btn-secondary" onClick={() => navigate('/runs')}>

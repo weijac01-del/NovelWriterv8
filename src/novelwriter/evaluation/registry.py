@@ -7,20 +7,22 @@ from typing import Any
 
 from novelwriter.evaluation.models import EvaluationResult
 
-VALID_CATEGORIES = frozenset({
-    "continuity",
-    "contradiction",
-    "style_fit",
-    "pacing",
-    "completeness",
-    "revision_delta",
-    "plan_specificity",
-    "placeholder_detection",
-    "narrative_voice",
-    "emotional_arc",
-    "dialogue_quality",
-    "editorial_rules",
-})
+VALID_CATEGORIES = frozenset(
+    {
+        "continuity",
+        "contradiction",
+        "style_fit",
+        "pacing",
+        "completeness",
+        "revision_delta",
+        "plan_specificity",
+        "placeholder_detection",
+        "narrative_voice",
+        "emotional_arc",
+        "dialogue_quality",
+        "editorial_rules",
+    }
+)
 
 
 class EvaluatorBase(ABC):
@@ -64,25 +66,18 @@ class EvaluationRegistry:
     def register(self, evaluator: EvaluatorBase) -> None:
         """Register an evaluator instance."""
         if evaluator.evaluator_id in self._evaluators:
-            raise ValueError(
-                f"Evaluator '{evaluator.evaluator_id}' already registered"
-            )
+            raise ValueError(f"Evaluator '{evaluator.evaluator_id}' already registered")
         self._evaluators[evaluator.evaluator_id] = evaluator
 
     def get(self, evaluator_id: str) -> EvaluatorBase:
         """Return an evaluator by ID, raising KeyError if missing."""
         if evaluator_id not in self._evaluators:
-            raise KeyError(
-                f"Evaluator '{evaluator_id}' not found in registry"
-            )
+            raise KeyError(f"Evaluator '{evaluator_id}' not found in registry")
         return self._evaluators[evaluator_id]
 
     def get_by_category(self, category: str) -> list[EvaluatorBase]:
         """Return all evaluators belonging to *category*."""
-        return [
-            e for e in self._evaluators.values()
-            if e.category == category
-        ]
+        return [e for e in self._evaluators.values() if e.category == category]
 
     def list_all(self) -> list[EvaluatorBase]:
         """Return every registered evaluator."""
@@ -99,19 +94,12 @@ class EvaluationRegistry:
                 errors.append("Evaluator has empty evaluator_id")
             if ev.category not in VALID_CATEGORIES:
                 errors.append(
-                    f"Evaluator '{ev.evaluator_id}' has invalid "
-                    f"category '{ev.category}'"
+                    f"Evaluator '{ev.evaluator_id}' has invalid " f"category '{ev.category}'"
                 )
             if not ev.required_inputs:
-                errors.append(
-                    f"Evaluator '{ev.evaluator_id}' has empty "
-                    f"required_inputs"
-                )
+                errors.append(f"Evaluator '{ev.evaluator_id}' has empty " f"required_inputs")
             if not ev.output_schema_name:
-                errors.append(
-                    f"Evaluator '{ev.evaluator_id}' has empty "
-                    f"output_schema_name"
-                )
+                errors.append(f"Evaluator '{ev.evaluator_id}' has empty " f"output_schema_name")
         return errors
 
 

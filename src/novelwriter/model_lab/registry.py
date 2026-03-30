@@ -3,6 +3,7 @@
 Manages model configurations per pipeline stage, enabling
 systematic comparison of models and their settings.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -10,6 +11,7 @@ from pydantic import BaseModel, Field
 
 class ModelConfig(BaseModel):
     """A registered model configuration."""
+
     config_id: str
     model_name: str
     provider: str = ""

@@ -128,7 +128,7 @@ class GitHubModelsProvider(AIProvider):
                 if response.status_code == 429:
                     # Rate limited — retry after brief delay
                     if attempt < self._max_retries:
-                        time.sleep(2 ** attempt)
+                        time.sleep(2**attempt)
                         continue
                 response.raise_for_status()
 
@@ -163,7 +163,7 @@ class GitHubModelsProvider(AIProvider):
             except httpx.HTTPStatusError as exc:
                 last_error = exc
                 if attempt < self._max_retries and exc.response.status_code >= 500:
-                    time.sleep(2 ** attempt)
+                    time.sleep(2**attempt)
                     continue
                 raise RuntimeError(
                     f"GitHub Models HTTP error: {exc.response.status_code} — "
@@ -171,9 +171,7 @@ class GitHubModelsProvider(AIProvider):
                 ) from exc
 
             except json.JSONDecodeError as exc:
-                raise RuntimeError(
-                    "GitHub Models returned invalid JSON response."
-                ) from exc
+                raise RuntimeError("GitHub Models returned invalid JSON response.") from exc
 
         # Should not reach here, but just in case
         raise RuntimeError(

@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 from difflib import unified_diff
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
@@ -26,7 +26,7 @@ from novelwriter.artifacts import EvalReport
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
-from novelwriter.models import ChapterPacket, NovelSpec, SpecChangeRequest
+from novelwriter.models import ChapterPacket, ModeMetadata, NovelSpec, SpecChangeRequest
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web.workflow_jobs import execute_locked_spec_job, workflow_runtime_metadata
@@ -289,7 +289,7 @@ def _runtime_control_markdown_options(
     return deepcopy(list(_runtime_control_markdown_options_cached(relative_parts, prefix)))
 
 
-@lru_cache(maxsize=None)
+@cache
 def _runtime_control_markdown_options_cached(
     relative_parts: tuple[str, ...], prefix: str
 ) -> tuple[dict[str, Any], ...]:
@@ -318,7 +318,7 @@ def _runtime_control_json_options(
     )
 
 
-@lru_cache(maxsize=None)
+@cache
 def _runtime_control_json_options_cached(
     relative_parts: tuple[str, ...],
     *,
@@ -893,6 +893,12 @@ def _archive_siege_active_spec() -> dict[str, Any]:
             for field in ("framework_id", "framework_notes"):
                 if not story_architecture.get(field) and defaults["story_architecture"].get(field):
                     story_architecture[field] = defaults["story_architecture"][field]
+                    changed = True
+        if "mode_metadata" in defaults:
+            mode_metadata = payload.setdefault("mode_metadata", {})
+            for field in ("workflow_mode", "default_mode", "stronger_lock_posture", "mode_note"):
+                if mode_metadata.get(field) != defaults["mode_metadata"].get(field):
+                    mode_metadata[field] = defaults["mode_metadata"][field]
                     changed = True
         if changed:
             _write_json(path, payload)
@@ -3794,6 +3800,8 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
             "spec_id": raw_spec.get("metadata", {}).get("id"),
             "lock_status": raw_spec.get("lock_status", "unlocked"),
             "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
+            "default_mode": mode_metadata.get("default_mode", False),
+            "mode_note": mode_metadata.get("mode_note"),
             "governing_state": governance.get(
                 "governing_state",
                 "locked" if raw_spec.get("lock_status") == "locked" else "unlocked",
@@ -4049,12 +4057,6 @@ def _archive_siege_concept_packets() -> list[dict[str, Any]]:
 def _archive_siege_seed_artifacts() -> dict[str, dict[str, Any]]:
     spec_payload = _archive_siege_spec_payload()
     predraft_artifacts = _archive_siege_predraft_artifacts(spec_payload)
-    scene_plan_payload = predraft_artifacts[ARCHIVE_SIEGE_SCENE_PLAN_ID]
-    planning_board_payload = predraft_artifacts[ARCHIVE_SIEGE_PLANNING_BOARD_ID]
-    rows = scene_plan_payload.get("rows", [])
-    chapters = planning_board_payload.get("chapters", [])
-    row_order = [row["id"] for row in rows]
-    chapter_order = [chapter["chapter_id"] for chapter in chapters]
     concepts = _archive_siege_concept_packets()
     artifacts: dict[str, dict[str, Any]] = {
         "PKT-000001": {
@@ -9749,6 +9751,17 @@ def create_app() -> FastAPI:
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
         spec_run = runner.build_spec(prepared, request.concept_id)
+        spec = spec_run.spec.model_copy(
+            update={
+                "mode_metadata": ModeMetadata(
+                    workflow_mode="quick_draft",
+                    default_mode=False,
+                    stronger_lock_posture=True,
+                    mode_note="Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile.",
+                )
+            }
+        )
+        spec_run = spec_run.model_copy(update={"spec": spec})
         _persist_artifact_record(spec_run.spec.model_dump(mode="json"))
         session = session.model_copy(
             update={

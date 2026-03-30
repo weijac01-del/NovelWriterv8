@@ -3,6 +3,7 @@
 Provides tools for inspecting graph runs, QA findings, context bundles,
 and generating self-contained HTML reports.
 """
+
 from __future__ import annotations
 
 import json
@@ -22,6 +23,7 @@ from novelwriter.artifacts import (
 # ---------------------------------------------------------------------------
 # RunInspector
 # ---------------------------------------------------------------------------
+
 
 class RunInspector:
     """Inspects graph runs, checkpoints, and execution traces."""
@@ -70,9 +72,7 @@ class RunInspector:
                 continue
         return None
 
-    def inspect_step(
-        self, checkpoint: CheckpointState, step_id: str
-    ) -> StepRecord | None:
+    def inspect_step(self, checkpoint: CheckpointState, step_id: str) -> StepRecord | None:
         """Get details of a specific step from a checkpoint."""
         for step in checkpoint.step_records:
             if step.step_id == step_id:
@@ -150,6 +150,7 @@ class RunInspector:
 # QAInspector
 # ---------------------------------------------------------------------------
 
+
 class QAInspector:
     """Inspects QA findings with evidence."""
 
@@ -175,9 +176,11 @@ class QAInspector:
         severity_order = ["critical", "high", "medium", "low", "info"]
         sorted_issues = sorted(
             all_issues,
-            key=lambda i: severity_order.index(i.severity.value)
-            if i.severity.value in severity_order
-            else len(severity_order),
+            key=lambda i: (
+                severity_order.index(i.severity.value)
+                if i.severity.value in severity_order
+                else len(severity_order)
+            ),
         )
         top_issues = [
             {
@@ -270,12 +273,11 @@ def _html_skeleton(title: str, body: str) -> str:
 # HTMLReportGenerator
 # ---------------------------------------------------------------------------
 
+
 class HTMLReportGenerator:
     """Generates self-contained HTML inspection reports."""
 
-    def generate_run_report(
-        self, checkpoint: CheckpointState, output_path: Path
-    ) -> Path:
+    def generate_run_report(self, checkpoint: CheckpointState, output_path: Path) -> Path:
         """Generate an HTML report for a pipeline run."""
         inspector = RunInspector(Path("."))
         timeline = inspector.get_step_timeline(checkpoint)
@@ -316,16 +318,12 @@ class HTMLReportGenerator:
             )
         body += state_section
 
-        html = _html_skeleton(
-            f"Run Report – {checkpoint.checkpoint_id}", body
-        )
+        html = _html_skeleton(f"Run Report – {checkpoint.checkpoint_id}", body)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(html, encoding="utf-8")
         return output_path
 
-    def generate_qa_report(
-        self, eval_report: EvalReport, output_path: Path
-    ) -> Path:
+    def generate_qa_report(self, eval_report: EvalReport, output_path: Path) -> Path:
         """Generate an HTML report for QA findings."""
         qa = QAInspector()
         summary = qa.summarize_eval_report(eval_report)
@@ -366,16 +364,12 @@ class HTMLReportGenerator:
             "</tr></thead><tbody>" + rows + "</tbody></table>"
         )
 
-        html = _html_skeleton(
-            f"QA Report – {eval_report.target_id}", body
-        )
+        html = _html_skeleton(f"QA Report – {eval_report.target_id}", body)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(html, encoding="utf-8")
         return output_path
 
-    def generate_ledger_report(
-        self, ledger_version: LedgerVersion, output_path: Path
-    ) -> Path:
+    def generate_ledger_report(self, ledger_version: LedgerVersion, output_path: Path) -> Path:
         """Generate an HTML report for continuity ledger state."""
         rows = ""
         for entry in ledger_version.entries:
@@ -415,9 +409,7 @@ class HTMLReportGenerator:
         output_path.write_text(html, encoding="utf-8")
         return output_path
 
-    def generate_comparison_report(
-        self, comparison: dict, output_path: Path
-    ) -> Path:
+    def generate_comparison_report(self, comparison: dict, output_path: Path) -> Path:
         """Generate an HTML report comparing two branches."""
         metrics = comparison.get("metric_comparison", {})
 
@@ -460,6 +452,7 @@ class HTMLReportGenerator:
 # ---------------------------------------------------------------------------
 # ContextBundleInspector
 # ---------------------------------------------------------------------------
+
 
 class ContextBundleInspector:
     """Inspects context bundles for debugging."""

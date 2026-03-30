@@ -24,6 +24,7 @@ EXAMPLES_DIR = SCHEMAS_DIR / "examples"
 # Existing: example-validation (expanded to cover all active examples)
 # ---------------------------------------------------------------------------
 
+
 def test_schema_examples_validate():
     for example_path in sorted(EXAMPLES_DIR.glob("*.json")):
         payload = json.loads(example_path.read_text())
@@ -44,6 +45,7 @@ def test_every_registered_model_has_example():
 # Wave 3 document model registration
 # ---------------------------------------------------------------------------
 
+
 def test_wave3_document_models_are_registered():
     expected_models = {
         "chapter_outline",
@@ -63,6 +65,7 @@ def test_wave3_document_models_are_registered():
 # ModeMetadata: canonical modes and description drift guard
 # ---------------------------------------------------------------------------
 
+
 def test_mode_metadata_accepts_canonical_modes():
     for workflow_mode in ("hybrid", "quick_draft", "heavy_outliner", "discovery", "series"):
         assert ModeMetadata(workflow_mode=workflow_mode).workflow_mode == workflow_mode
@@ -71,9 +74,9 @@ def test_mode_metadata_accepts_canonical_modes():
 def test_mode_metadata_docstring_not_stale():
     """ModeMetadata docstring must not limit modes to only Hybrid and Quick Draft."""
     doc = ModeMetadata.__doc__ or ""
-    assert "Hybrid and Quick Draft" not in doc, (
-        "ModeMetadata docstring still contains stale 'Hybrid and Quick Draft' wording"
-    )
+    assert (
+        "Hybrid and Quick Draft" not in doc
+    ), "ModeMetadata docstring still contains stale 'Hybrid and Quick Draft' wording"
 
 
 def test_mode_metadata_schema_description_not_stale():
@@ -175,6 +178,7 @@ def test_generated_schema_has_stable_id_pattern(schema_name, field):
 # Registry / model parity
 # ---------------------------------------------------------------------------
 
+
 def test_registry_entries_match_model_registry():
     """Every SCHEMA_REGISTRY.json entry must map to a model in SCHEMA_MODEL_REGISTRY."""
     registry = json.loads((PIPELINE_DIR / "SCHEMA_REGISTRY.json").read_text())
@@ -190,6 +194,7 @@ def test_registry_entries_match_model_registry():
 # ---------------------------------------------------------------------------
 # Manifest / registry parity
 # ---------------------------------------------------------------------------
+
 
 def test_manifest_schemas_match_registry():
     """Schema entries in MANIFEST.json must match SCHEMA_REGISTRY.json entries exactly."""
@@ -215,9 +220,7 @@ def test_manifest_examples_match_registry():
     registry = json.loads((PIPELINE_DIR / "SCHEMA_REGISTRY.json").read_text())
 
     manifest_example_stems = {
-        Path(e["path"]).stem
-        for e in manifest["entries"]
-        if e["type"] == "example"
+        Path(e["path"]).stem for e in manifest["entries"] if e["type"] == "example"
     }
     registry_names = {e["name"] for e in registry["entries"]}
     assert manifest_example_stems == registry_names, (
@@ -231,12 +234,10 @@ def test_manifest_examples_match_registry():
 # No ghost artifacts in active schemas directory
 # ---------------------------------------------------------------------------
 
+
 def test_no_ghost_schemas_in_active_directory():
     """Every .schema.json in the active schemas dir must be in SCHEMA_MODEL_REGISTRY."""
-    active_schemas = {
-        p.stem.replace(".schema", "")
-        for p in SCHEMAS_DIR.glob("*.schema.json")
-    }
+    active_schemas = {p.stem.replace(".schema", "") for p in SCHEMAS_DIR.glob("*.schema.json")}
     model_names = set(SCHEMA_MODEL_REGISTRY.keys())
     ghosts = active_schemas - model_names
     assert not ghosts, f"Ghost schemas in active directory: {ghosts}"

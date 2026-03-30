@@ -1,4 +1,5 @@
 """Human-readable report generation for NovelWriter AI evaluation results."""
+
 from __future__ import annotations
 
 import json

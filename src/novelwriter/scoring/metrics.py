@@ -4,6 +4,7 @@ Each pipeline stage has distinct quality dimensions that must be
 measured independently. This module defines the metric schemas,
 scoring logic, and aggregation for all eight AI-relevant stages.
 """
+
 from __future__ import annotations
 
 from enum import Enum

@@ -162,9 +162,7 @@ class PipelineAnalytics:
 
     def _save(self) -> None:
         data = [r.model_dump(mode="json") for r in self._runs]
-        self._data_path.write_text(
-            json.dumps(data, indent=2, default=str), encoding="utf-8"
-        )
+        self._data_path.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
 
     # -- recording ----------------------------------------------------------
 
@@ -186,7 +184,9 @@ class PipelineAnalytics:
             stage_metrics.append(
                 StageMetric(
                     stage=stage.stage,
-                    status=stage.status.value if hasattr(stage.status, "value") else str(stage.status),
+                    status=(
+                        stage.status.value if hasattr(stage.status, "value") else str(stage.status)
+                    ),
                     duration_ms=getattr(stage, "duration_ms", 0),
                     artifact_count=len(getattr(stage, "artifact_ids", [])),
                     summary=getattr(stage, "summary", ""),
@@ -341,9 +341,7 @@ class PipelineAnalytics:
             if sm.duration_ms > 0 and sm.status in ("success", "failed")
         )
         metrics_completeness = (
-            round(complete_stage_slots / total_stage_slots, 4)
-            if total_stage_slots > 0
-            else None
+            round(complete_stage_slots / total_stage_slots, 4) if total_stage_slots > 0 else None
         )
 
         return AnalyticsSummary(
@@ -415,11 +413,7 @@ class PipelineAnalytics:
             if run.qa_metric is None:
                 continue
             qm = run.qa_metric
-            pass_rate = (
-                round(qm.checks_passed / qm.checks_total, 4)
-                if qm.checks_total > 0
-                else 0.0
-            )
+            pass_rate = round(qm.checks_passed / qm.checks_total, 4) if qm.checks_total > 0 else 0.0
             trends.append(
                 QATrend(
                     run_id=run.run_id,

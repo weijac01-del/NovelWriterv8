@@ -3,6 +3,7 @@
 Compares prompt variants by running them against eval suites and
 producing comparative results including winners and regressions.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -55,9 +56,7 @@ class PromptComparison:
         stage are used.
         """
         if variant_ids:
-            variants = [
-                self._registry.get(stage, vid) for vid in variant_ids
-            ]
+            variants = [self._registry.get(stage, vid) for vid in variant_ids]
             variants = [v for v in variants if v is not None]
         else:
             variants = self._registry.list_variants(stage)
@@ -140,12 +139,8 @@ class PromptComparison:
             )
 
         if result.regressions:
-            lines.append(
-                f"\n⚠️  Regressions vs baseline: {', '.join(result.regressions)}"
-            )
+            lines.append(f"\n⚠️  Regressions vs baseline: {', '.join(result.regressions)}")
         if result.improvements:
-            lines.append(
-                f"📈 Improvements vs baseline: {', '.join(result.improvements)}"
-            )
+            lines.append(f"📈 Improvements vs baseline: {', '.join(result.improvements)}")
 
         return "\n".join(lines)

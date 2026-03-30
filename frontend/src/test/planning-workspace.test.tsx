@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithRoute } from './utils';
 import { PlanningWorkspacePage } from '../pages/PlanningWorkspacePage';
-import { reorderChapterIds } from '../pages/planningWorkspaceUtils';
+import { reorderChapterIds } from '../utils/planning';
 
 vi.mock('../api/client', () => ({
   getPlanningBoard: vi.fn(),

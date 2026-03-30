@@ -13,8 +13,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from novelwriter.ai.models import AILayerConfig, AIMode, InferenceRecord, StageConfig
 from novelwriter.ai.executor import AIExecutor
+from novelwriter.ai.models import AILayerConfig, AIMode, InferenceRecord
 
 
 class ExecutionProviderResult(BaseModel):

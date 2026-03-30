@@ -844,11 +844,15 @@ def normalize_test_set(
         dialogues = item.get("dialogues", [])
         speakers = [
             speaker
-            for speaker in unique_nonempty(item.get("major_characters", []) + [
-                character.get("name", "")
-                for character in item.get("key_characters", [])
-                if isinstance(character, dict)
-            ] + speakers_from_dialogues(dialogues))
+            for speaker in unique_nonempty(
+                item.get("major_characters", [])
+                + [
+                    character.get("name", "")
+                    for character in item.get("key_characters", [])
+                    if isinstance(character, dict)
+                ]
+                + speakers_from_dialogues(dialogues)
+            )
             if speaker != "Environment"
         ]
         book_slug = slugify(book_title)
@@ -1145,8 +1149,7 @@ def source_manifest_entry(
         "allowed_downstream_use": source_base["allowed_downstream_use"],
         "license_status": source_base["license_status"],
         "generated_record_counts": {
-            record_type: len(records)
-            for record_type, records in sorted(outputs.items())
+            record_type: len(records) for record_type, records in sorted(outputs.items())
         },
     }
 
@@ -1190,9 +1193,7 @@ def build_synthesis_bundle(
         move_pattern_counts.update([" > ".join(record["raw_payload"].get("move_pattern", []))])
     for record in outputs.get("semantic_relation_candidate", []):
         relation_counts.update(
-            [
-                f"{record['raw_payload']['left_entity']} ↔ {record['raw_payload']['right_entity']}"
-            ]
+            [f"{record['raw_payload']['left_entity']} ↔ {record['raw_payload']['right_entity']}"]
         )
 
     return {
@@ -1316,8 +1317,7 @@ def validate_outputs(outputs: dict[str, list[dict[str, Any]]]) -> dict[str, Any]
         "status": "pass" if not failures and not downstream_use_failures else "fail",
         "checked_at": datetime.now(UTC).isoformat(),
         "record_counts": {
-            record_type: len(records)
-            for record_type, records in sorted(outputs.items())
+            record_type: len(records) for record_type, records in sorted(outputs.items())
         },
         "missing_field_failures": failures,
         "downstream_use_failures": downstream_use_failures,
@@ -1422,9 +1422,11 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
                     (
                         raw_output_dir
                         if output_layer_for_record_type(record_type) == "raw_normalized"
-                        else evaluation_output_dir
-                        if output_layer_for_record_type(record_type) == "evaluation"
-                        else evidence_output_dir
+                        else (
+                            evaluation_output_dir
+                            if output_layer_for_record_type(record_type) == "evaluation"
+                            else evidence_output_dir
+                        )
                     )
                     .joinpath(f"{record_type}.jsonl")
                     .relative_to(batch_dir)
@@ -1461,7 +1463,9 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
         "canonical_outputs": {
             "raw_normalized": {
                 record_type: {
-                    "path": str(raw_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)),
+                    "path": str(
+                        raw_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)
+                    ),
                     "record_count": len(records),
                 }
                 for record_type, records in sorted(outputs.items())
@@ -1481,7 +1485,9 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
             "evaluation": {
                 record_type: {
                     "path": str(
-                        evaluation_output_dir.joinpath(f"{record_type}.jsonl").relative_to(batch_dir)
+                        evaluation_output_dir.joinpath(f"{record_type}.jsonl").relative_to(
+                            batch_dir
+                        )
                     ),
                     "record_count": len(records),
                     "allowed_downstream_use": "qa_only",
@@ -1541,8 +1547,7 @@ def run_batch(batch_dir: Path) -> dict[str, Any]:
         ],
         "validation_report": "validation/validation_report.json",
         "rerun_command": (
-            "python -m novelwriter.book_batch_normalizer "
-            f"--batch-dir '{batch_dir}'"
+            "python -m novelwriter.book_batch_normalizer " f"--batch-dir '{batch_dir}'"
         ),
     }
     write_json(batch_dir / "batch_manifest.json", manifest)

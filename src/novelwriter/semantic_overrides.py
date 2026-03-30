@@ -8,9 +8,35 @@ from __future__ import annotations
 import re
 
 _STOPWORDS = {
-    "about", "after", "against", "along", "also", "among", "around", "before", "between",
-    "could", "every", "from", "have", "into", "over", "their", "there", "these", "those",
-    "through", "under", "where", "while", "with", "would", "story", "novel", "setting", "appropriate",
+    "about",
+    "after",
+    "against",
+    "along",
+    "also",
+    "among",
+    "around",
+    "before",
+    "between",
+    "could",
+    "every",
+    "from",
+    "have",
+    "into",
+    "over",
+    "their",
+    "there",
+    "these",
+    "those",
+    "through",
+    "under",
+    "where",
+    "while",
+    "with",
+    "would",
+    "story",
+    "novel",
+    "setting",
+    "appropriate",
 }
 
 

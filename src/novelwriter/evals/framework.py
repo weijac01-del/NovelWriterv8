@@ -3,6 +3,7 @@
 Runs evaluation cases against AI stage outputs, producing structured
 StageScoreResult objects for each case.
 """
+
 from __future__ import annotations
 
 import json
@@ -19,6 +20,7 @@ from novelwriter.scoring.scorer import StageScorer
 
 class EvalCase(BaseModel):
     """A single evaluation test case for a stage."""
+
     case_id: str
     stage: Stage
     input_data: dict[str, Any]
@@ -29,6 +31,7 @@ class EvalCase(BaseModel):
 
 class EvalSuite(BaseModel):
     """A collection of eval cases for a stage."""
+
     suite_id: str
     stage: Stage
     cases: list[EvalCase]
@@ -41,13 +44,13 @@ class StageEvalFunction(Protocol):
     Takes the AI output (dict) and the expected properties (dict),
     returns raw metric scores {metric_name: float_score}.
     """
-    def __call__(
-        self, output: dict[str, Any], expected: dict[str, Any]
-    ) -> dict[str, float]: ...
+
+    def __call__(self, output: dict[str, Any], expected: dict[str, Any]) -> dict[str, float]: ...
 
 
 class EvalRun(BaseModel):
     """Result of running an eval suite."""
+
     suite_id: str
     stage: Stage
     results: list[StageScoreResult]
@@ -124,15 +127,14 @@ class EvalRunner:
         results = []
         for case in suite.cases:
             result = self.run_case(
-                case, model_id=model_id, prompt_variant=prompt_variant,
+                case,
+                model_id=model_id,
+                prompt_variant=prompt_variant,
             )
             results.append(result)
 
         passed = sum(1 for r in results if r.passed)
-        avg_score = (
-            sum(r.overall_score for r in results) / len(results)
-            if results else 0.0
-        )
+        avg_score = sum(r.overall_score for r in results) / len(results) if results else 0.0
 
         return EvalRun(
             suite_id=suite.suite_id,

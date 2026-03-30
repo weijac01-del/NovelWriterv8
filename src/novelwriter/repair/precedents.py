@@ -6,7 +6,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-_PRECEDENTS_PATH = Path(__file__).resolve().parents[3] / "libraries" / "repair_precedents" / "revision_precedents.json"
+_PRECEDENTS_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "libraries"
+    / "repair_precedents"
+    / "revision_precedents.json"
+)
 
 
 def load_revision_precedents() -> list[dict[str, Any]]:

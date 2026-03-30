@@ -152,19 +152,22 @@ Tracks: entities, timeline events, setup/payoff pairs, unresolved threads, chapt
 
 | Route | Page | Purpose |
 |-------|------|---------|
-| `/` | Redirect → `/new-run` | Default entry |
-| `/new-run` | `GoldenPathPage` | 4-step wizard (Launch → Concepts → Progress → Results) |
+| `/` | Redirect → `/dashboard` | Default entry |
+| `/new-run` | `GoldenPathPage` | 5-step guided Workflow (Launch → Concepts → Blueprint Review → Progress → Results) |
 | `/dashboard` | `DashboardPage` | Stats, recent runs, quick actions |
 | `/runs` | `RunsPage` | Run history with status filtering |
 | `/runs/:checkpointId` | `RunDetailPage` | Timeline, graph, issues, documents |
 | `/artifacts` | `ArtifactBrowserPage` | Browse/filter documents |
+| `/workstation` | `WorkstationPage` | Writing Studio with binder, planning, raw document, and export surfaces |
+| `/planning` | Redirect → `/workstation?tab=planning` | Planning Board reentry into Writing Studio |
 | `/artifacts/:artifactId` | `ArtifactDetailPage` | Rendered + raw + validation + history + version tree |
 | `/editor/:artifactId` | `EditorPage` | JSON editor with structured/raw modes, validate-and-lock |
 | `/compare/:a/:b` | `ComparePage` | Version diff |
 | `/analytics` | `AnalyticsPage` | Pipeline success rate, editorial review trends, word counts |
+| `/runs/:runId/planning` | `PlanningWorkspacePage` | Run-scoped Planning Board workspace |
 | `/settings` | `SettingsPage` | Provider configuration |
 
-**State:** Zustand (UI) + TanStack React Query (server). **26 tests pass.**
+**State:** Zustand (UI) + TanStack React Query (server). **14 routes; 26 tests pass.**
 
 ---
 
@@ -246,21 +249,21 @@ Backend has `StylePreset` enum (literary, thriller, romance, fantasy, scifi, def
 
 ---
 
-## 14. Planning Visibility in UI — ⬛ Missing
+## 14. Planning Visibility in UI — 🟨 Partial
 
-`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The `ProgressStep` component tracks stage completion but **does not render planning documents**. Users cannot view or edit chapter plans before drafting begins.
-
----
-
-## 15. Export Trigger in UI — ⬛ Missing
-
-Backend has `GET /api/export-center` endpoint and `ExportBundler` produces files. Frontend has `getExportCenter()` API function. However, **no download button or export trigger exists** in the Golden Path results view. The results step shows documents grouped by type but does not offer a "Download EPUB" or "Download Bundle" action.
+`PlanningEngine` generates `PlanningArtifact` with chapter outlines, character arcs, and word targets. The guided Workflow now surfaces planning summaries and Planning Board reentry in `ProgressStep`/`ResultsStep`, but it still does **not** provide a full pre-draft planning-document review/edit checkpoint inside the main wizard.
 
 ---
 
-## 16. SSE Consumption — ⬛ Missing
+## 15. Export Trigger in UI — ✅ Working
 
-Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` (SSE). Frontend **does not consume SSE** — no `EventSource` usage found. The `ProgressStep` component shows a "Checking for updates…" message but relies on manual refetch or React Query stale-time, not live streaming. No `refetchInterval` is configured.
+Backend has `GET /api/export-center` and download endpoints, and the Golden Path `ResultsStep` exposes a primary `.zip` package download plus individual export-file downloads from the results view.
+
+---
+
+## 16. SSE Consumption — ✅ Working
+
+Backend exposes SSE endpoints, and the Golden Path `ProgressStep` consumes `GET /api/golden-path/runs/{run_id}/workflow-events` through `EventSource` with React Query polling kept as fallback.
 
 ---
 
@@ -274,13 +277,13 @@ Backend exposes `GET /api/runs/{run_id}/events` as a `StreamingResponse` (SSE). 
 | Revision / Repair | ✅ Working | High — RevisionPipeline + SpanRepairEngine |
 | Continuity Tracking | ✅ Working | High — ledger with entities, timeline, threads |
 | Export Engine | ✅ Working | High — EPUB + JSON bundle |
-| Frontend / Web | ✅ Working | High — 11 routes, 26 tests |
+| Frontend / Web | ✅ Working | High — 14 routes, 26 tests |
 | CLI | ✅ Working | High — 17 commands including serve |
 | Schema Layer | ✅ Working | High — strict Pydantic v2 models |
 | CI/CD | ✅ Working | High — 2-job GitHub Actions |
 | Documentation | 🟡 Partial | Medium — some doc-to-reality drift |
 | Demo / Fixtures | 🟡 Partial | Medium — smoke works, no showcase bundle |
 | Style Wizard UI | ⬛ Missing | — |
-| Planning Visibility UI | ⬛ Missing | — |
-| Export Trigger UI | ⬛ Missing | — |
-| SSE Consumption | ⬛ Missing | — |
+| Planning Visibility UI | 🟨 Partial | — |
+| Export Trigger UI | ✅ Working | — |
+| SSE Consumption | ✅ Working | — |

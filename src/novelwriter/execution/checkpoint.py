@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Any
 
 from novelwriter.execution.models import ArtifactRef, CheckpointState
 
@@ -70,6 +69,5 @@ class CheckpointManager:
         if not self._dir.exists():
             return []
         return [
-            p.stem.replace(".checkpoint", "")
-            for p in sorted(self._dir.glob("*.checkpoint.json"))
+            p.stem.replace(".checkpoint", "") for p in sorted(self._dir.glob("*.checkpoint.json"))
         ]

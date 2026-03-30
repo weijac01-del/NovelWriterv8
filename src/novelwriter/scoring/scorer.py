@@ -1,4 +1,5 @@
 """Stage scorer: turns raw metric values into structured stage scores."""
+
 from __future__ import annotations
 
 from .metrics import (

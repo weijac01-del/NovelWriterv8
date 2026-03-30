@@ -335,7 +335,12 @@ def check_schema_definitions(repo_root: Path | None = None) -> ComponentHealth:
     start = time.monotonic()
     if repo_root is None:
         repo_root = Path.cwd()
-    schema_dir = _resolve_repo_path(repo_root, "schemas", "docs/schemas")
+    schema_dir = _resolve_repo_path(
+        repo_root,
+        "schemas",
+        "docs/schemas",
+        "pipeline/03_PIPELINE/schemas",
+    )
     if schema_dir is None:
         elapsed = (time.monotonic() - start) * 1000
         return ComponentHealth(
@@ -345,6 +350,8 @@ def check_schema_definitions(repo_root: Path | None = None) -> ComponentHealth:
             latency_ms=elapsed,
         )
     schema_files = list(schema_dir.glob("*.md"))
+    if not schema_files:
+        schema_files = list(schema_dir.glob("*.json"))
     elapsed = (time.monotonic() - start) * 1000
 
     if len(schema_files) >= 8:

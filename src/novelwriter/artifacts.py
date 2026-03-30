@@ -231,7 +231,9 @@ class SetupPayoffRegistry(BaseModel):
 
     metadata: BaseMetadata
     spec_id: str
-    entries: list[dict]  # Each: {entry_id, setup_text, payoff_text, setup_scene, payoff_scene, status}
+    entries: list[
+        dict
+    ]  # Each: {entry_id, setup_text, payoff_text, setup_scene, payoff_scene, status}
     total_setups: int
     resolved_count: int
     dangling_count: int

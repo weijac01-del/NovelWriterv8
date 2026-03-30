@@ -7,13 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from novelwriter.ai.models import AILayerConfig, AIMode
 from novelwriter.ai.providers.mock import MockAIProvider
 from novelwriter.execution import ArtifactRef, ExecutionEngine, RunStatus
 from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
 from novelwriter.stages import StageRegistry
-
 
 # ---------------------------------------------------------------------------
 # Mock response tests: scene_generation, bounded_drafting, revision
@@ -177,23 +175,29 @@ class TestPromptYamlFiles:
         from novelwriter.ai.prompts import PromptRegistry
 
         registry = PromptRegistry.load_defaults()
-        system, user = registry.render("scene_generation", {
-            "chapter_outlines_json": "[]",
-            "spec_summary": "A novel about maps.",
-            "style_controls": "literary fiction",
-        })
+        system, user = registry.render(
+            "scene_generation",
+            {
+                "chapter_outlines_json": "[]",
+                "spec_summary": "A novel about maps.",
+                "style_controls": "literary fiction",
+            },
+        )
         assert "scene" in system.lower() or "scene" in user.lower()
 
     def test_revision_prompt_loads(self):
         from novelwriter.ai.prompts import PromptRegistry
 
         registry = PromptRegistry.load_defaults()
-        system, user = registry.render("revision", {
-            "draft_text": "Sample draft.",
-            "revision_notes": "Fix pacing.",
-            "qa_feedback": "Pacing issue.",
-            "style_controls": "literary fiction",
-        })
+        system, user = registry.render(
+            "revision",
+            {
+                "draft_text": "Sample draft.",
+                "revision_notes": "Fix pacing.",
+                "qa_feedback": "Pacing issue.",
+                "style_controls": "literary fiction",
+            },
+        )
         assert "revis" in system.lower() or "revis" in user.lower()
 
 
@@ -207,6 +211,7 @@ class TestExecutionCLI:
 
     def test_list_stages_registered(self):
         from typer.testing import CliRunner
+
         from novelwriter.cli import app
 
         runner = CliRunner()
@@ -220,32 +225,46 @@ class TestExecutionCLI:
 
     def test_run_execution(self, tmp_path: Path):
         from typer.testing import CliRunner
+
         from novelwriter.cli import app
 
         runner = CliRunner()
-        result = runner.invoke(app, [
-            "run-execution",
-            "A mapmaker discovers moving roads.",
-            "--genre", "Fantasy",
-            "--stages", "concept_refinement",
-            "--checkpoint-dir", str(tmp_path / "ckpt"),
-            "--evidence-dir", str(tmp_path / "evidence"),
-        ])
+        result = runner.invoke(
+            app,
+            [
+                "run-execution",
+                "A mapmaker discovers moving roads.",
+                "--genre",
+                "Fantasy",
+                "--stages",
+                "concept_refinement",
+                "--checkpoint-dir",
+                str(tmp_path / "ckpt"),
+                "--evidence-dir",
+                str(tmp_path / "evidence"),
+            ],
+        )
         assert result.exit_code == 0
         assert "Execution Run:" in result.output
         assert "completed" in result.output.lower()
 
     def test_execution_status_not_found(self, tmp_path: Path):
         from typer.testing import CliRunner
+
         from novelwriter.cli import app
 
         runner = CliRunner()
-        result = runner.invoke(app, [
-            "execution-status",
-            "NONEXISTENT-RUN",
-            "--checkpoint-dir", str(tmp_path / "ckpt"),
-            "--evidence-dir", str(tmp_path / "evidence"),
-        ])
+        result = runner.invoke(
+            app,
+            [
+                "execution-status",
+                "NONEXISTENT-RUN",
+                "--checkpoint-dir",
+                str(tmp_path / "ckpt"),
+                "--evidence-dir",
+                str(tmp_path / "evidence"),
+            ],
+        )
         assert result.exit_code == 1
 
 
@@ -260,6 +279,7 @@ class TestExecutionAPI:
     @pytest.fixture()
     def client(self):
         from fastapi.testclient import TestClient
+
         from novelwriter.web.app import create_app
 
         test_app = create_app()
@@ -276,11 +296,14 @@ class TestExecutionAPI:
         assert "revision_regeneration" in stage_ids
 
     def test_run_execution(self, client):
-        resp = client.post("/api/execution/run", json={
-            "seed_idea": "A mapmaker discovers moving roads.",
-            "genre": "Fantasy",
-            "stage_ids": ["concept_refinement"],
-        })
+        resp = client.post(
+            "/api/execution/run",
+            json={
+                "seed_idea": "A mapmaker discovers moving roads.",
+                "genre": "Fantasy",
+                "stage_ids": ["concept_refinement"],
+            },
+        )
         assert resp.status_code == 200
         data = resp.json()
         assert data["status"] == "completed"

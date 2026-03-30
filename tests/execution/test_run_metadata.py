@@ -4,16 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.execution.engine import ExecutionEngine
 from novelwriter.execution.models import (
     ArtifactRef,
-    CheckpointState,
-    ExecutionRun,
     RunStatus,
-    StageOutcome,
 )
 from novelwriter.execution.provider_adapter import ExecutionProviderAdapter
-from novelwriter.execution.checkpoint import CheckpointManager
 from novelwriter.stages.registry import StageRegistry
 
 
@@ -94,7 +91,7 @@ class TestRunMetadata:
             initial_artifacts={"SEED-001": _seed_artifact()},
         )
         assert len(run.produced_artifacts) >= 1
-        for aid, art in run.produced_artifacts.items():
+        for _aid, art in run.produced_artifacts.items():
             assert art.artifact_type != ""
             assert art.stage_id == "concept_refinement"
             assert art.run_id == run.run_id
@@ -160,9 +157,7 @@ class TestArtifactLineage:
         assert run.status == RunStatus.completed
         assert len(run.produced_artifacts) >= 2
         # Each stage should have produced at least one artifact
-        stage_ids_producing = {
-            art.stage_id for art in run.produced_artifacts.values()
-        }
+        stage_ids_producing = {art.stage_id for art in run.produced_artifacts.values()}
         assert "concept_refinement" in stage_ids_producing
         assert "novel_spec_synthesis" in stage_ids_producing
 

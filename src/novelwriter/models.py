@@ -610,6 +610,7 @@ class NovelSpec(BaseModel):
     - New optional fields can be added for future resource-bank references
       without breaking current engines (use ``None`` defaults).
     """
+
     model_config = ConfigDict(
         extra="forbid",
         json_schema_extra={

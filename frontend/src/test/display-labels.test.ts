@@ -4,6 +4,8 @@ import {
   formatArtifactType,
   formatQAStatus,
   formatLockStatus,
+  formatWorkflowMode,
+  formatWorkflowModeNote,
   STAGE_LABELS,
   ARTIFACT_TYPE_LABELS,
 } from '../utils/displayLabels';
@@ -71,6 +73,19 @@ describe('displayLabels utilities', () => {
 
     it('title-cases unknown lock states as a fallback', () => {
       expect(formatLockStatus('partially_locked')).toBe('Partially Locked');
+    });
+  });
+
+  describe('workflow mode labels', () => {
+    it('maps canonical mode keys to writer-facing labels', () => {
+      expect(formatWorkflowMode('hybrid')).toBe('Hybrid');
+      expect(formatWorkflowMode('quick_draft')).toBe('Quick Draft');
+      expect(formatWorkflowMode('heavy_outliner')).toBe('Heavy Outliner');
+    });
+
+    it('provides governance-aware mode notes', () => {
+      expect(formatWorkflowModeNote('hybrid', true)).toContain('Hybrid is the accepted default mode');
+      expect(formatWorkflowModeNote('quick_draft')).toContain('strongest lock posture');
     });
   });
 });

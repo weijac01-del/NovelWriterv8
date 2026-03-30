@@ -29,10 +29,21 @@ export function PlanningHubPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Planning Board</h1>
-          <p className="page-subtitle">Organize your novel's structure — binder, outliner, and corkboard views</p>
+          <p className="page-subtitle">
+            Focused structural planning reached from Workflow and Writing Studio — binder, outliner, and corkboard views
+          </p>
         </div>
         <div className="page-actions">
           <Link className="btn btn-secondary" to="/workstation">Open Writing Studio</Link>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-body">
+          <p className="text-sm text-muted">
+            Planning Board is the dedicated structural-planning surface. Use it for chapter order, outline shaping,
+            and board-level planning, then return to Writing Studio for document governance, revision, and export work.
+          </p>
         </div>
       </div>
 

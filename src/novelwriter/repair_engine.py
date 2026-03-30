@@ -42,6 +42,7 @@ from novelwriter.providers import ProviderRegistry
 # Internal helpers
 # ---------------------------------------------------------------------------
 
+
 def _make_id(prefix: str) -> str:
     """Generate a stable artifact ID with the given prefix."""
     return f"{prefix}-{secrets.token_hex(3).upper()}"
@@ -265,15 +266,11 @@ class BlastRadiusAnalyzer:
                     seen_scenes.add(ref)
                     scenes.append(ref)
 
-        downstream = self._resolve_downstream(
-            scenes + chapters, artifact_graph
-        )
+        downstream = self._resolve_downstream(scenes + chapters, artifact_graph)
 
         total_artifacts = len(scenes) + len(chapters) + len(downstream)
         estimated_tokens = total_artifacts * _TOKENS_PER_ARTIFACT
-        risk_level = self._classify_risk(
-            len(scenes), len(chapters), len(downstream)
-        )
+        risk_level = self._classify_risk(len(scenes), len(chapters), len(downstream))
 
         return BlastRadiusEstimate(
             affected_scenes=scenes,
@@ -303,9 +300,7 @@ class BlastRadiusAnalyzer:
         return downstream
 
     @staticmethod
-    def _classify_risk(
-        scene_count: int, chapter_count: int, downstream_count: int
-    ) -> str:
+    def _classify_risk(scene_count: int, chapter_count: int, downstream_count: int) -> str:
         total = scene_count + chapter_count + downstream_count
         if total <= 2:
             return "low"
@@ -412,9 +407,7 @@ class RepairPlanner:
             return self._empty_plan(eval_report)
 
         clusters = self._clusterer.cluster(all_issues)
-        blast_radius = self._analyzer.estimate(
-            clusters, artifact_graph or {}
-        )
+        blast_radius = self._analyzer.estimate(clusters, artifact_graph or {})
         candidate_fixes = [self._selector.select(c) for c in clusters]
 
         plan_id = _make_id("RPLAN")
@@ -445,10 +438,7 @@ class RepairPlanner:
     def _all_low_severity(issues: list[EvalIssue]) -> bool:
         """Return ``True`` if every issue is *info* or *low* severity."""
         low_threshold = _SEVERITY_RANK[EvalSeverity.low]
-        return all(
-            _SEVERITY_RANK.get(i.severity, 0) <= low_threshold
-            for i in issues
-        )
+        return all(_SEVERITY_RANK.get(i.severity, 0) <= low_threshold for i in issues)
 
     def estimate_escalation_level(self, clusters: list[IssueCluster]) -> str:
         """Determine the repair escalation level based on issue severity.
@@ -581,25 +571,19 @@ class RepairExecutor:
         unresolved: list[str] = []
         new_artifacts: list[str] = []
 
-        cluster_map: dict[str, IssueCluster] = {
-            c.cluster_id: c for c in plan.issue_clusters
-        }
+        cluster_map: dict[str, IssueCluster] = {c.cluster_id: c for c in plan.issue_clusters}
 
         for fix in plan.candidate_fixes:
             cluster = cluster_map.get(fix.cluster_id)
             if cluster is None:
                 continue
-            step, step_resolved, step_new = self._execute_fix(
-                fix, cluster
-            )
+            step, step_resolved, step_new = self._execute_fix(fix, cluster)
             steps.append(step)
             resolved.extend(step_resolved)
             new_artifacts.extend(step_new)
 
         all_issue_ids = {
-            issue.issue_id
-            for cluster in plan.issue_clusters
-            for issue in cluster.issues
+            issue.issue_id for cluster in plan.issue_clusters for issue in cluster.issues
         }
         unresolved = sorted(all_issue_ids - set(resolved))
         success = len(unresolved) == 0
@@ -683,16 +667,10 @@ class RepairExecutor:
         cluster: IssueCluster,
     ) -> dict:
         """Route a strategy to the appropriate regenerator method."""
-        primary_ref = (
-            cluster.affected_artifacts[0]
-            if cluster.affected_artifacts
-            else "UNKNOWN"
-        )
+        primary_ref = cluster.affected_artifacts[0] if cluster.affected_artifacts else "UNKNOWN"
 
         if strategy == RepairStrategy.regenerate_scene:
-            return self._regenerator.regenerate_scene(
-                primary_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.regenerate_scene(primary_ref, cluster.issues, self._registry)
         if strategy == RepairStrategy.patch_continuity:
             fixes = [i.repair_hint for i in cluster.issues if i.repair_hint]
             return self._regenerator.patch_continuity(primary_ref, fixes)
@@ -701,29 +679,19 @@ class RepairExecutor:
                 (r for r in cluster.affected_artifacts if "CH" in r.upper()),
                 primary_ref,
             )
-            return self._regenerator.rewrite_ending(
-                chapter_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.rewrite_ending(chapter_ref, cluster.issues, self._registry)
         if strategy == RepairStrategy.fix_contradiction:
-            return self._regenerator.regenerate_scene(
-                primary_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.regenerate_scene(primary_ref, cluster.issues, self._registry)
         if strategy == RepairStrategy.repair_pov:
-            return self._regenerator.regenerate_scene(
-                primary_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.regenerate_scene(primary_ref, cluster.issues, self._registry)
         if strategy == RepairStrategy.fix_reveal_timing:
-            return self._regenerator.rewrite_ending(
-                primary_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.rewrite_ending(primary_ref, cluster.issues, self._registry)
         if strategy == RepairStrategy.rewrite_chapter_packet:
             chapter_ref = next(
                 (r for r in cluster.affected_artifacts if "CH" in r.upper()),
                 primary_ref,
             )
-            return self._regenerator.rewrite_ending(
-                chapter_ref, cluster.issues, self._registry
-            )
+            return self._regenerator.rewrite_ending(chapter_ref, cluster.issues, self._registry)
         # escalate_human or unknown – no automated fix
         return {
             "new_artifact_ids": [],
@@ -752,8 +720,7 @@ class BoundedRegenerator:
         """Regenerate a single scene addressing the listed issues."""
         provider = provider_registry.get_best_for_task("scene_regeneration")
         issue_descriptions = "\n".join(
-            f"- [{i.severity.value}] {i.description} (hint: {i.repair_hint})"
-            for i in issues
+            f"- [{i.severity.value}] {i.description} (hint: {i.repair_hint})" for i in issues
         )
         prompt = (
             f"Regenerate scene {scene_id} to fix the following issues while "
@@ -780,9 +747,7 @@ class BoundedRegenerator:
     ) -> dict:
         """Apply targeted continuity patches without full regeneration."""
         new_id = _make_id("PATCH")
-        patch_text = "\n".join(
-            f"[PATCH {idx + 1}] {fix}" for idx, fix in enumerate(fixes)
-        )
+        patch_text = "\n".join(f"[PATCH {idx + 1}] {fix}" for idx, fix in enumerate(fixes))
         return {
             "new_artifact_ids": [new_id],
             "content": patch_text,
@@ -803,8 +768,7 @@ class BoundedRegenerator:
         """Rewrite the ending section of a chapter to resolve issues."""
         provider = provider_registry.get_best_for_task("ending_rewrite")
         issue_descriptions = "\n".join(
-            f"- [{i.severity.value}] {i.description} (hint: {i.repair_hint})"
-            for i in issues
+            f"- [{i.severity.value}] {i.description} (hint: {i.repair_hint})" for i in issues
         )
         prompt = (
             f"Rewrite the ending of chapter {chapter_id} to resolve these "
@@ -834,9 +798,7 @@ class SpanRepairEngine:
     """Handles span-level (sentence/paragraph) repairs rather than full scene
     regeneration."""
 
-    def identify_repair_spans(
-        self, content: str, issues: list[EvalIssue]
-    ) -> list[dict]:
+    def identify_repair_spans(self, content: str, issues: list[EvalIssue]) -> list[dict]:
         """Identify specific text spans that need repair based on issue evidence.
 
         Uses case-insensitive search on ``issue.evidence`` to locate spans.
@@ -919,9 +881,7 @@ class SpanRepairEngine:
             replacement_span=response.text,
             patch_type="span",
             confidence=0.8,
-            rationale=(
-                f"Span repair for: {span['issue_description']}"
-            ),
+            rationale=(f"Span repair for: {span['issue_description']}"),
         )
 
     def apply_patches(self, content: str, patches: list[CandidatePatch]) -> str:
@@ -977,8 +937,7 @@ class RegressionChecker:
             else:
                 checks_failed += 1
                 new_issues.append(
-                    f"Word count changed by {ratio:.0%} "
-                    f"(original {orig_wc}, repaired {new_wc})"
+                    f"Word count changed by {ratio:.0%} " f"(original {orig_wc}, repaired {new_wc})"
                 )
         else:
             checks_passed += 1
@@ -993,9 +952,7 @@ class RegressionChecker:
             checks_passed += 1
         else:
             checks_failed += 1
-            new_issues.append(
-                f"Characters possibly dropped: {', '.join(sorted(missing_names))}"
-            )
+            new_issues.append(f"Characters possibly dropped: {', '.join(sorted(missing_names))}")
 
         # 3. Timeline integrity – temporal markers should not decrease
         checks_run += 1
@@ -1012,33 +969,20 @@ class RegressionChecker:
         checks_run += 1
         reintroduced = []
         for issue in original_issues:
-            if (
-                issue.evidence
-                and issue.evidence.lower() in repaired_content.lower()
-            ):
+            if issue.evidence and issue.evidence.lower() in repaired_content.lower():
                 reintroduced.append(issue.issue_id)
         if not reintroduced:
             checks_passed += 1
         else:
             checks_failed += 1
-            new_issues.append(
-                f"Original issue evidence still present: {', '.join(reintroduced)}"
-            )
+            new_issues.append(f"Original issue evidence still present: {', '.join(reintroduced)}")
 
         # 5. Style consistency – average sentence length should be similar
         checks_run += 1
         orig_sents = [s.strip() for s in original_content.split(".") if s.strip()]
         new_sents = [s.strip() for s in repaired_content.split(".") if s.strip()]
-        orig_avg = (
-            sum(len(s.split()) for s in orig_sents) / len(orig_sents)
-            if orig_sents
-            else 0
-        )
-        new_avg = (
-            sum(len(s.split()) for s in new_sents) / len(new_sents)
-            if new_sents
-            else 0
-        )
+        orig_avg = sum(len(s.split()) for s in orig_sents) / len(orig_sents) if orig_sents else 0
+        new_avg = sum(len(s.split()) for s in new_sents) / len(new_sents) if new_sents else 0
         if orig_avg == 0 or abs(new_avg - orig_avg) / max(orig_avg, 1) <= 0.5:
             checks_passed += 1
         else:
@@ -1086,9 +1030,7 @@ class IssueReportBuilder:
         for result in eval_report.evaluator_results:
             all_issues.extend(result.issues)
 
-        critical_count = sum(
-            1 for i in all_issues if i.severity == EvalSeverity.critical
-        )
+        critical_count = sum(1 for i in all_issues if i.severity == EvalSeverity.critical)
 
         structural_families = {
             EvalFamily.arc_progression,

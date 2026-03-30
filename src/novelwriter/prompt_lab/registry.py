@@ -3,6 +3,7 @@
 Stores and manages prompt variants per pipeline stage, enabling
 systematic comparison of prompt formulations.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field

@@ -12,6 +12,7 @@ const NAV_SECTIONS = [
   ]},
   { items: [
     { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
+    { to: '/planning', icon: '📋', label: 'Planning Board' },
   ]},
   { items: [{ to: '/analytics', icon: '📈', label: 'Progress & Quality' }] },
   { items: [{ to: '/settings', icon: '⚙️', label: 'Settings' }] },
@@ -20,12 +21,29 @@ const NAV_SECTIONS = [
 /**
  * Maps route paths to canonical primary surfaces for reentry tracking.
  */
-function surfaceFromPath(pathname: string): PrimarySurface | null {
+function surfaceFromLocation(pathname: string, search: string): PrimarySurface | null {
+  const params = new URLSearchParams(search);
+  const workstationPlanning = pathname.startsWith('/workstation') && params.get('tab') === 'planning';
+  if (workstationPlanning || pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
   if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
-  if (/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
   return null;
+}
+
+function navItemIsActive(to: string, pathname: string, search: string): boolean {
+  if (to === '/planning') {
+    const params = new URLSearchParams(search);
+    return pathname === '/planning'
+      || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)
+      || (pathname.startsWith('/workstation') && params.get('tab') === 'planning');
+  }
+  if (to === '/workstation') {
+    const params = new URLSearchParams(search);
+    return (pathname.startsWith('/workstation') && params.get('tab') !== 'planning')
+      || pathname.startsWith('/editor');
+  }
+  return pathname === to || pathname.startsWith(`${to}/`);
 }
 
 export function AppLayout() {
@@ -45,9 +63,9 @@ export function AppLayout() {
 
   // Track last-used surface for reentry
   useEffect(() => {
-    const surface = surfaceFromPath(location.pathname);
+    const surface = surfaceFromLocation(location.pathname, location.search);
     if (surface) setLastSurface(surface);
-  }, [location.pathname, setLastSurface]);
+  }, [location.pathname, location.search, setLastSurface]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -97,8 +115,8 @@ export function AppLayout() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  className={({ isActive }) =>
-                    `sidebar-link ${isActive ? 'active' : ''}`
+                  className={() =>
+                    `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
                   }
                 >
                   <span className="sidebar-link-icon">{item.icon}</span>

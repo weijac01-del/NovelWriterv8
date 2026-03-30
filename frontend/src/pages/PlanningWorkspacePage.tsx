@@ -6,7 +6,7 @@ import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrate
 import { CSS } from '@dnd-kit/utilities';
 import { getPlanningBoard, reorderPlanningBoard } from '../api/client';
 import type { PlanningBoardChapter } from '../types/api';
-import { reorderChapterIds } from './planningWorkspaceUtils';
+import { reorderChapterIds } from '../utils/planning';
 
 function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardChapter; selected: boolean; onSelect: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: chapter.chapter_id });

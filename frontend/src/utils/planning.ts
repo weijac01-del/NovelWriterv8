@@ -1,6 +1,10 @@
 import { arrayMove } from '@dnd-kit/sortable';
 
-export function reorderChapterIds(currentOrder: string[], activeId: string, overId: string | null): string[] {
+export function reorderChapterIds(
+  currentOrder: string[],
+  activeId: string,
+  overId: string | null,
+): string[] {
   if (!overId || activeId === overId) return currentOrder;
   const oldIndex = currentOrder.indexOf(activeId);
   const newIndex = currentOrder.indexOf(overId);

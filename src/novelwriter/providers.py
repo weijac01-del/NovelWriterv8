@@ -266,10 +266,9 @@ class MockProvider(ProviderInterface):
 
     def estimate_cost(self, input_tokens: int, output_tokens: int) -> float:
         """Mock provider has zero cost."""
-        return (
-            (input_tokens / 1000.0) * self._config.cost_per_1k_input
-            + (output_tokens / 1000.0) * self._config.cost_per_1k_output
-        )
+        return (input_tokens / 1000.0) * self._config.cost_per_1k_input + (
+            output_tokens / 1000.0
+        ) * self._config.cost_per_1k_output
 
     def get_config(self) -> ProviderConfig:
         """Return the mock provider configuration."""
@@ -325,15 +324,12 @@ class OfflineProvider(ProviderInterface):
             path = self._responses_dir / f"{task_type}.json"
             if not path.exists():
                 raise FileNotFoundError(
-                    f"No offline response file for task_type='{task_type}' "
-                    f"at {path}"
+                    f"No offline response file for task_type='{task_type}' " f"at {path}"
                 )
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
             if "text" not in data:
-                raise ValueError(
-                    f"Offline response file {path} must contain a 'text' key."
-                )
+                raise ValueError(f"Offline response file {path} must contain a 'text' key.")
             self._cache[task_type] = data
         return self._cache[task_type]
 
@@ -381,10 +377,9 @@ class OfflineProvider(ProviderInterface):
 
     def estimate_cost(self, input_tokens: int, output_tokens: int) -> float:
         """Offline provider has zero cost."""
-        return (
-            (input_tokens / 1000.0) * self._config.cost_per_1k_input
-            + (output_tokens / 1000.0) * self._config.cost_per_1k_output
-        )
+        return (input_tokens / 1000.0) * self._config.cost_per_1k_input + (
+            output_tokens / 1000.0
+        ) * self._config.cost_per_1k_output
 
     def get_config(self) -> ProviderConfig:
         """Return the offline provider configuration."""
@@ -454,8 +449,7 @@ class ProviderRegistry:
         for task_type, provider_id in routing.items():
             if provider_id not in self._providers:
                 raise KeyError(
-                    f"Cannot route task '{task_type}' to unregistered "
-                    f"provider '{provider_id}'."
+                    f"Cannot route task '{task_type}' to unregistered " f"provider '{provider_id}'."
                 )
         self._task_routing.update(routing)
 
@@ -562,9 +556,7 @@ class ProviderBenchmarker:
         """
         own_results = [r for r in results if r.provider_id == provider_id]
         if not own_results:
-            raise ValueError(
-                f"No benchmark results found for provider '{provider_id}'."
-            )
+            raise ValueError(f"No benchmark results found for provider '{provider_id}'.")
 
         aggregate_score = sum(r.score for r in own_results) / len(own_results)
         avg_latency = sum(r.latency_ms for r in own_results) / len(own_results)
@@ -607,9 +599,7 @@ class ProviderBenchmarker:
             "contradiction_detection": {"length": 0.3, "latency": 0.3, "content": 0.4},
             "evaluation_judging": {"length": 0.3, "latency": 0.2, "content": 0.5},
         }
-        weights = task_weights.get(
-            task_type, {"length": 0.4, "latency": 0.3, "content": 0.3}
-        )
+        weights = task_weights.get(task_type, {"length": 0.4, "latency": 0.3, "content": 0.3})
 
         score = (
             weights["length"] * length_score

@@ -75,12 +75,14 @@ def validate_concept_fidelity_in_spec(
     warnings: list[str] = []
 
     # 1. Theme carry-through: seed themes should appear somewhere in spec
-    spec_text = " ".join([
-        spec.story_architecture.theme_statement,
-        " ".join(spec.story_architecture.act_summaries),
-        " ".join(spec.qa_expectations),
-        spec.commercial_positioning.promise_statement,
-    ]).lower()
+    spec_text = " ".join(
+        [
+            spec.story_architecture.theme_statement,
+            " ".join(spec.story_architecture.act_summaries),
+            " ".join(spec.qa_expectations),
+            spec.commercial_positioning.promise_statement,
+        ]
+    ).lower()
 
     for theme in seed.themes:
         if theme.lower() not in spec_text:
@@ -93,36 +95,28 @@ def validate_concept_fidelity_in_spec(
             logger.warning("Seed fidelity: %s", msg)
 
     # 2. Setting carry-through
-    setting_text = " ".join([
-        spec.setting_plan.setting_overview,
-        " ".join(spec.setting_plan.locations),
-    ]).lower()
+    setting_text = " ".join(
+        [
+            spec.setting_plan.setting_overview,
+            " ".join(spec.setting_plan.locations),
+        ]
+    ).lower()
     if seed.setting and seed.setting.lower() not in setting_text:
-        msg = (
-            f"Seed setting '{seed.setting}' not reflected in spec "
-            f"setting_plan."
-        )
+        msg = f"Seed setting '{seed.setting}' not reflected in spec " f"setting_plan."
         warnings.append(msg)
         logger.warning("Seed fidelity: %s", msg)
 
     # 3. Concept differentiation signal
     diff_lower = concept.differentiation.lower()
     if diff_lower and diff_lower not in spec_text:
-        msg = (
-            f"Concept differentiation '{concept.differentiation}' "
-            f"not found in spec text."
-        )
+        msg = f"Concept differentiation '{concept.differentiation}' " f"not found in spec text."
         warnings.append(msg)
         logger.warning("Seed fidelity: %s", msg)
 
     # 4. Concept logline → promise alignment (keyword overlap)
-    logline_words = {
-        w.lower() for w in concept.logline.split() if len(w) > 3
-    }
+    logline_words = {w.lower() for w in concept.logline.split() if len(w) > 3}
     promise_words = {
-        w.lower()
-        for w in spec.commercial_positioning.promise_statement.split()
-        if len(w) > 3
+        w.lower() for w in spec.commercial_positioning.promise_statement.split() if len(w) > 3
     }
     if logline_words and not logline_words & promise_words:
         msg = (
@@ -141,6 +135,7 @@ def validate_concept_fidelity_in_spec(
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _make_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
@@ -191,28 +186,47 @@ def _metadata(
 # Default style parameters by genre.
 _DEFAULT_STYLE: dict[str, dict[str, float]] = {
     "thriller": {
-        "tone": 0.5, "diction": 0.4, "rhythm": 0.8,
-        "narration_distance": 0.6, "content_intensity": 0.7,
+        "tone": 0.5,
+        "diction": 0.4,
+        "rhythm": 0.8,
+        "narration_distance": 0.6,
+        "content_intensity": 0.7,
     },
     "romance": {
-        "tone": 0.3, "diction": 0.5, "rhythm": 0.5,
-        "narration_distance": 0.3, "content_intensity": 0.4,
+        "tone": 0.3,
+        "diction": 0.5,
+        "rhythm": 0.5,
+        "narration_distance": 0.3,
+        "content_intensity": 0.4,
     },
     "fantasy": {
-        "tone": 0.4, "diction": 0.6, "rhythm": 0.5,
-        "narration_distance": 0.5, "content_intensity": 0.5,
+        "tone": 0.4,
+        "diction": 0.6,
+        "rhythm": 0.5,
+        "narration_distance": 0.5,
+        "content_intensity": 0.5,
     },
     "scifi": {
-        "tone": 0.5, "diction": 0.6, "rhythm": 0.7,
-        "narration_distance": 0.6, "content_intensity": 0.5,
+        "tone": 0.5,
+        "diction": 0.6,
+        "rhythm": 0.7,
+        "narration_distance": 0.6,
+        "content_intensity": 0.5,
     },
     "literary": {
-        "tone": 0.3, "diction": 0.7, "rhythm": 0.6,
-        "narration_distance": 0.4, "content_intensity": 0.3,
+        "tone": 0.3,
+        "diction": 0.7,
+        "rhythm": 0.6,
+        "narration_distance": 0.4,
+        "content_intensity": 0.3,
     },
 }
 _FALLBACK_STYLE: dict[str, float] = {
-    "tone": 0.5, "diction": 0.5, "rhythm": 0.5, "narration_distance": 0.5, "content_intensity": 0.5,
+    "tone": 0.5,
+    "diction": 0.5,
+    "rhythm": 0.5,
+    "narration_distance": 0.5,
+    "content_intensity": 0.5,
 }
 
 
@@ -279,7 +293,8 @@ class SpecBuilder:
             self._executor = executor
         else:
             cfg = ai_config or AILayerConfig(
-                mode=AIMode.mock, persist_records=False,
+                mode=AIMode.mock,
+                persist_records=False,
             )
             self._executor = AIExecutor(cfg)
 
@@ -333,19 +348,24 @@ class SpecBuilder:
             if parsed is not None:
                 try:
                     spec = self._spec_from_ai(
-                        parsed, concept, seed,
+                        parsed,
+                        concept,
+                        seed,
                         genre=genre,
                         chapter_count=chapter_count,
                         target_word_count=target_word_count,
                         palette_id=palette_id,
                     )
                     return SpecBuildResult(
-                        spec=spec, ai_used=True, inference_record=record,
+                        spec=spec,
+                        ai_used=True,
+                        inference_record=record,
                     )
                 except Exception as exc:
                     issues.append(f"AI output parse failed: {exc}")
                     logger.warning(
-                        "AI spec parse failed; falling back to procedural: %s", exc,
+                        "AI spec parse failed; falling back to procedural: %s",
+                        exc,
                     )
             else:
                 issues.append("AI returned unparsed output; using fallback.")
@@ -354,14 +374,18 @@ class SpecBuilder:
 
         # Deterministic fallback
         spec = self._procedural_fallback(
-            concept, seed,
+            concept,
+            seed,
             genre=genre,
             chapter_count=chapter_count,
             target_word_count=target_word_count,
             palette_id=palette_id,
         )
         return SpecBuildResult(
-            spec=spec, ai_used=False, inference_record=record, issues=issues,
+            spec=spec,
+            ai_used=False,
+            inference_record=record,
+            issues=issues,
         )
 
     # ------------------------------------------------------------------
@@ -438,10 +462,13 @@ class SpecBuilder:
 
         # Story architecture
         act_summaries = data.get("act_summaries") or self._default_act_summaries(
-            chapter_count, characters, seed,
+            chapter_count,
+            characters,
+            seed,
         )
         theme_stmt = data.get("theme_statement") or (
-            f"A story about {' and '.join(seed.themes[:2])}" if seed.themes
+            f"A story about {' and '.join(seed.themes[:2])}"
+            if seed.themes
             else "A story about the human condition."
         )
         beat_model = data.get("beat_model", "3-act")
@@ -459,7 +486,8 @@ class SpecBuilder:
 
         spec = NovelSpec(
             metadata=_metadata(
-                "SPEC", "novel_spec",
+                "SPEC",
+                "novel_spec",
                 f"AI-generated Novel Spec — {data.get('title', concept.logline[:60])}",
                 depends_on=[concept.metadata.id],
             ),
@@ -468,19 +496,20 @@ class SpecBuilder:
                 genre=genre,
                 subgenre=data.get(
                     "subgenre",
-                    concept.trope_bundle.must[0]
-                    if concept.trope_bundle.must
-                    else genre,
+                    concept.trope_bundle.must[0] if concept.trope_bundle.must else genre,
                 ),
                 audience_segment=data.get(
-                    "target_audience", concept.target_audience,
+                    "target_audience",
+                    concept.target_audience,
                 ),
                 promise_statement=data.get(
-                    "reader_promise", concept.reader_promise,
+                    "reader_promise",
+                    concept.reader_promise,
                 ),
                 trope_bundle=concept.trope_bundle,
                 comps_shape=data.get(
-                    "comps_shape", [f"Comp in {genre} space"],
+                    "comps_shape",
+                    [f"Comp in {genre} space"],
                 ),
                 series_strategy=data.get("series_strategy", "Standalone"),
             ),
@@ -488,7 +517,8 @@ class SpecBuilder:
                 beat_model=beat_model,
                 act_summaries=act_summaries,
                 midpoint_turn=data.get(
-                    "midpoint_turn", "A revelation changes everything.",
+                    "midpoint_turn",
+                    "A revelation changes everything.",
                 ),
                 climax_design=data.get(
                     "climax_design",
@@ -500,14 +530,19 @@ class SpecBuilder:
             characters=characters,
             setting_plan=SettingPlan(
                 setting_overview=data.get(
-                    "setting_overview", seed.setting,
+                    "setting_overview",
+                    seed.setting,
                 ),
-                rules=data.get("setting_rules", [
-                    f"Consistent with {genre} conventions",
-                    "Internal logic must hold",
-                ]),
+                rules=data.get(
+                    "setting_rules",
+                    [
+                        f"Consistent with {genre} conventions",
+                        "Internal logic must hold",
+                    ],
+                ),
                 locations=data.get(
-                    "locations", [seed.setting, "Secondary location"],
+                    "locations",
+                    [seed.setting, "Secondary location"],
                 ),
             ),
             chapter_plan=ChapterPlan(
@@ -519,7 +554,8 @@ class SpecBuilder:
                     "Single POV" if len(characters) <= 2 else "Multiple POV",
                 ),
                 cliffhanger_cadence=data.get(
-                    "cliffhanger_cadence", "Every 3 chapters",
+                    "cliffhanger_cadence",
+                    "Every 3 chapters",
                 ),
             ),
             style_controls=StyleControls(
@@ -532,23 +568,35 @@ class SpecBuilder:
                 banned_moves=data.get("banned_moves", ["purple prose", "author mimicry"]),
             ),
             continuity_plan=ContinuityPlan(
-                canonical_facts=data.get("canonical_facts", [
-                    f"Story set in {seed.setting}",
-                    f"Protagonist is {characters[0].name}" if characters else "Protagonist TBD",
-                ]),
-                setup_payoff_pairs=data.get("setup_payoff_pairs", [
-                    f"{seed.themes[0] if seed.themes else 'mystery'} setup/payoff",
-                ]),
-                unresolved_threads=data.get("unresolved_threads", [
-                    f"What drives {characters[0].name}?" if characters else "Central question",
-                ]),
+                canonical_facts=data.get(
+                    "canonical_facts",
+                    [
+                        f"Story set in {seed.setting}",
+                        f"Protagonist is {characters[0].name}" if characters else "Protagonist TBD",
+                    ],
+                ),
+                setup_payoff_pairs=data.get(
+                    "setup_payoff_pairs",
+                    [
+                        f"{seed.themes[0] if seed.themes else 'mystery'} setup/payoff",
+                    ],
+                ),
+                unresolved_threads=data.get(
+                    "unresolved_threads",
+                    [
+                        f"What drives {characters[0].name}?" if characters else "Central question",
+                    ],
+                ),
             ),
-            qa_expectations=data.get("qa_expectations", [
-                "No POV inconsistencies",
-                "Continuity must hold across all chapters",
-                f"Style controls respected (tone={style_params['tone']})",
-                "No unresolved setups without payoffs",
-            ]),
+            qa_expectations=data.get(
+                "qa_expectations",
+                [
+                    "No POV inconsistencies",
+                    "Continuity must hold across all chapters",
+                    f"Style controls respected (tone={style_params['tone']})",
+                    "No unresolved setups without payoffs",
+                ],
+            ),
         )
         return spec
 
@@ -557,7 +605,9 @@ class SpecBuilder:
     # ------------------------------------------------------------------
 
     def _extract_characters(
-        self, data: dict[str, Any], seed: SeedPacket,
+        self,
+        data: dict[str, Any],
+        seed: SeedPacket,
     ) -> list[CharacterProfile]:
         """Extract character profiles from AI output, falling back to seed."""
         raw = data.get("characters", [])
@@ -566,15 +616,17 @@ class SpecBuilder:
         if isinstance(raw, list):
             for item in raw:
                 if isinstance(item, dict) and item.get("name"):
-                    profiles.append(CharacterProfile(
-                        character_id=_make_id("CHAR"),
-                        name=item["name"],
-                        role=item.get("role", "supporting"),
-                        wants=item.get("wants", "Central desire"),
-                        needs=item.get("needs", "Deep need"),
-                        wound=item.get("wound", "Past trauma"),
-                        arc=item.get("arc", "Transformation"),
-                    ))
+                    profiles.append(
+                        CharacterProfile(
+                            character_id=_make_id("CHAR"),
+                            name=item["name"],
+                            role=item.get("role", "supporting"),
+                            wants=item.get("wants", "Central desire"),
+                            needs=item.get("needs", "Deep need"),
+                            wound=item.get("wound", "Past trauma"),
+                            arc=item.get("arc", "Transformation"),
+                        )
+                    )
 
         # Fallback to seed characters
         if not profiles:
@@ -582,27 +634,31 @@ class SpecBuilder:
             theme_0 = seed.themes[0] if seed.themes else "the story"
             theme_last = seed.themes[-1] if seed.themes else "change"
             for i, name in enumerate(seed.characters[:5]):
-                profiles.append(CharacterProfile(
-                    character_id=_make_id("CHAR"),
-                    name=name,
-                    role=roles[i] if i < len(roles) else "supporting",
-                    wants=f"Central desire tied to {theme_0}",
-                    needs=f"What they truly need: acceptance of {theme_last}",
-                    wound=f"Past trauma related to {theme_0}",
-                    arc=f"Transformation from resistance to embracing {theme_0}",
-                ))
+                profiles.append(
+                    CharacterProfile(
+                        character_id=_make_id("CHAR"),
+                        name=name,
+                        role=roles[i] if i < len(roles) else "supporting",
+                        wants=f"Central desire tied to {theme_0}",
+                        needs=f"What they truly need: acceptance of {theme_last}",
+                        wound=f"Past trauma related to {theme_0}",
+                        arc=f"Transformation from resistance to embracing {theme_0}",
+                    )
+                )
 
         # Ensure at least one character
         if not profiles:
-            profiles.append(CharacterProfile(
-                character_id=_make_id("CHAR"),
-                name="Protagonist",
-                role="protagonist",
-                wants="To resolve the central conflict",
-                needs="To understand themselves",
-                wound="A past they cannot escape",
-                arc="From denial to acceptance",
-            ))
+            profiles.append(
+                CharacterProfile(
+                    character_id=_make_id("CHAR"),
+                    name="Protagonist",
+                    role="protagonist",
+                    wants="To resolve the central conflict",
+                    needs="To understand themselves",
+                    wound="A past they cannot escape",
+                    arc="From denial to acceptance",
+                )
+            )
 
         return profiles
 
@@ -647,7 +703,8 @@ class SpecBuilder:
 
         return NovelSpec(
             metadata=_metadata(
-                "SPEC", "novel_spec",
+                "SPEC",
+                "novel_spec",
                 f"Novel Spec for concept '{concept.logline[:60]}'",
                 depends_on=[concept.metadata.id],
             ),

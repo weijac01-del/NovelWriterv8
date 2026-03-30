@@ -184,7 +184,9 @@ class ExecutionEngine:
             checkpoint = self._load_checkpoint(resume_from)
             if checkpoint is not None:
                 run_id = checkpoint.run_id
-                started_at = checkpoint.step_records[0].started_at if checkpoint.step_records else started_at
+                started_at = (
+                    checkpoint.step_records[0].started_at if checkpoint.step_records else started_at
+                )
                 context.update(checkpoint.graph_state)
                 for rec in checkpoint.step_records:
                     if rec.status == StepStatus.completed:
@@ -254,7 +256,11 @@ class ExecutionEngine:
                 break
 
         if failure_step is None:
-            remaining = [s for s in order if s not in completed_ids and s not in {r.step_id for r in step_records}]
+            remaining = [
+                s
+                for s in order
+                if s not in completed_ids and s not in {r.step_id for r in step_records}
+            ]
             for sid in remaining:
                 step_records.append(
                     StepRecord(

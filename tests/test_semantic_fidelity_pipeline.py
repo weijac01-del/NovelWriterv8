@@ -1,5 +1,9 @@
-from novelwriter.golden_path import ConceptGenerator, GoldenPathInput, InputNormalizer, SpecGenerator
-
+from novelwriter.golden_path import (
+    ConceptGenerator,
+    GoldenPathInput,
+    InputNormalizer,
+    SpecGenerator,
+)
 
 BANNED_TOKENS = {
     "human condition",
@@ -37,13 +41,15 @@ def test_concept_and_spec_fallback_texts_avoid_generic_placeholders() -> None:
     concept = ConceptGenerator().generate(seed, research, genre=input_payload.genre, count=1)[0]
     spec = SpecGenerator().generate(concept, seed, input_payload)
 
-    corpus = "\n".join([
-        concept.logline,
-        concept.pitch,
-        concept.reader_promise,
-        spec.story_architecture.theme_statement,
-        spec.continuity_plan.canonical_facts[0],
-        spec.characters[0].name,
-    ]).lower()
+    corpus = "\n".join(
+        [
+            concept.logline,
+            concept.pitch,
+            concept.reader_promise,
+            spec.story_architecture.theme_statement,
+            spec.continuity_plan.canonical_facts[0],
+            spec.characters[0].name,
+        ]
+    ).lower()
     for token in BANNED_TOKENS:
         assert token not in corpus

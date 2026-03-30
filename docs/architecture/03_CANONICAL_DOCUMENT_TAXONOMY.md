@@ -3,7 +3,7 @@
 **Project:** PMJAK/NovelWriterv3  
 **Status:** Draft for canonization  
 **Date:** 2026-03-29  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT_v5.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES_v3.md`
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
 
 ## 1. Purpose
 
@@ -47,7 +47,7 @@ This taxonomy depends on one architectural rule:
 - compatibility behavior must be defined for older monolithic `novel_spec` variants,
 - and no major document should exist in one authority layer but not the others.
 
-The detailed rule set for that lives in `ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES_v3.md`.
+The detailed rule set for that lives in `ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`.
 
 ## 5. Orchestration Shell and the Novel Blueprint
 

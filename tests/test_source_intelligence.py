@@ -124,28 +124,34 @@ class TestSourceEntry:
 
 class TestGatingValidation:
     def test_unknown_license_blocks_direct_ingestion(self) -> None:
-        entry = SourceEntry(_make_source(
-            allowed_downstream_use="direct_structured_ingestion",
-            license_status="unknown",
-        ))
+        entry = SourceEntry(
+            _make_source(
+                allowed_downstream_use="direct_structured_ingestion",
+                license_status="unknown",
+            )
+        )
         violations = validate_downstream_use(entry)
         assert len(violations) == 1
         assert violations[0].rule == "unknown_license_direct_use"
 
     def test_restricted_license_must_be_quarantined(self) -> None:
-        entry = SourceEntry(_make_source(
-            allowed_downstream_use="abstraction_only",
-            license_status="restricted",
-        ))
+        entry = SourceEntry(
+            _make_source(
+                allowed_downstream_use="abstraction_only",
+                license_status="restricted",
+            )
+        )
         violations = validate_downstream_use(entry)
         assert len(violations) == 1
         assert violations[0].rule == "restricted_not_quarantined"
 
     def test_evaluation_class_must_be_qa_only(self) -> None:
-        entry = SourceEntry(_make_source(
-            allowed_downstream_use="abstraction_only",
-            supplement_class="evaluation_fixture",
-        ))
+        entry = SourceEntry(
+            _make_source(
+                allowed_downstream_use="abstraction_only",
+                supplement_class="evaluation_fixture",
+            )
+        )
         violations = validate_downstream_use(entry)
         assert len(violations) == 1
         assert violations[0].rule == "evaluation_class_not_qa_only"
@@ -156,10 +162,12 @@ class TestGatingValidation:
         assert violations == []
 
     def test_quarantined_restricted_is_valid(self) -> None:
-        entry = SourceEntry(_make_source(
-            allowed_downstream_use="quarantined",
-            license_status="restricted",
-        ))
+        entry = SourceEntry(
+            _make_source(
+                allowed_downstream_use="quarantined",
+                license_status="restricted",
+            )
+        )
         violations = validate_downstream_use(entry)
         assert violations == []
 
@@ -190,18 +198,21 @@ class TestSourceRegistry:
     def test_register_invalid_source_raises(self) -> None:
         reg = SourceRegistry()
         with pytest.raises(ValueError, match="Cannot register"):
-            reg.register(_make_source(
-                allowed_downstream_use="direct_structured_ingestion",
-                license_status="unknown",
-            ))
+            reg.register(
+                _make_source(
+                    allowed_downstream_use="direct_structured_ingestion",
+                    license_status="unknown",
+                )
+            )
         assert len(reg) == 0
         assert len(reg.violations) == 1
 
     def test_query_by_downstream_use(self) -> None:
         reg = SourceRegistry()
         reg.register(_make_source("s1", "Source 1", "abstraction_only"))
-        reg.register(_make_source("s2", "Source 2", "qa_only",
-                                  supplement_class="evaluation_fixture"))
+        reg.register(
+            _make_source("s2", "Source 2", "qa_only", supplement_class="evaluation_fixture")
+        )
         results = reg.query(allowed_downstream_use="abstraction_only")
         assert len(results) == 1
         assert results[0].source_id == "s1"
@@ -233,9 +244,12 @@ class TestSourceRegistry:
         manifest = {
             "sources_handled": [
                 _make_source("ok1", "OK Source"),
-                _make_source("bad1", "Bad Source",
-                             allowed_downstream_use="direct_structured_ingestion",
-                             license_status="unknown"),
+                _make_source(
+                    "bad1",
+                    "Bad Source",
+                    allowed_downstream_use="direct_structured_ingestion",
+                    license_status="unknown",
+                ),
             ],
         }
         manifest_path = tmp_path / "batch_manifest.json"
@@ -306,9 +320,7 @@ class TestEvidenceRecord:
 
 class TestRecordStore:
     def test_load_jsonl(self, tmp_path: Path) -> None:
-        records = [
-            _make_record(record_id=f"rec-{i}") for i in range(5)
-        ]
+        records = [_make_record(record_id=f"rec-{i}") for i in range(5)]
         path = tmp_path / "test.jsonl"
         _write_jsonl(path, records)
         store = RecordStore()
@@ -333,8 +345,10 @@ class TestRecordStore:
         )
         _write_jsonl(
             subdir / "signals.jsonl",
-            [_make_record(record_id=f"b-{i}", record_type="scene_diction_signal")
-             for i in range(2)],
+            [
+                _make_record(record_id=f"b-{i}", record_type="scene_diction_signal")
+                for i in range(2)
+            ],
         )
         store = RecordStore()
         count = store.load_directory(tmp_path)
@@ -385,8 +399,7 @@ class TestRecordStore:
         records = [
             _make_record(record_id="r1", extraction_confidence=0.9),
             _make_record(record_id="r2", extraction_confidence=0.3),
-            _make_record(record_id="r3", extraction_confidence=0.7,
-                         requires_human_review=True),
+            _make_record(record_id="r3", extraction_confidence=0.7, requires_human_review=True),
         ]
         path = tmp_path / "query.jsonl"
         _write_jsonl(path, records)
@@ -404,10 +417,8 @@ class TestRecordStore:
 
     def test_query_payload_contains(self, tmp_path: Path) -> None:
         records = [
-            _make_record(record_id="r1",
-                         raw_payload={"function": "investigation"}),
-            _make_record(record_id="r2",
-                         raw_payload={"function": "revelation"}),
+            _make_record(record_id="r1", raw_payload={"function": "investigation"}),
+            _make_record(record_id="r2", raw_payload={"function": "revelation"}),
         ]
         path = tmp_path / "payload.jsonl"
         _write_jsonl(path, records)
@@ -458,17 +469,19 @@ class TestSourceRetriever:
     def _setup(self, tmp_path: Path) -> tuple[SourceRetriever, RecordStore]:
         reg = SourceRegistry()
         reg.register(_make_source("src-ok", "OK Source"))
-        reg.register(_make_source("src-qa", "QA Source", "qa_only",
-                                  supplement_class="evaluation_fixture"))
+        reg.register(
+            _make_source("src-qa", "QA Source", "qa_only", supplement_class="evaluation_fixture")
+        )
 
         records = [
-            _make_record(record_id="r1", source_id="src-ok",
-                         extraction_confidence=0.8),
-            _make_record(record_id="r2", source_id="src-ok",
-                         extraction_confidence=0.4),
-            _make_record(record_id="r3", source_id="src-qa",
-                         allowed_downstream_use="qa_only",
-                         extraction_confidence=0.9),
+            _make_record(record_id="r1", source_id="src-ok", extraction_confidence=0.8),
+            _make_record(record_id="r2", source_id="src-ok", extraction_confidence=0.4),
+            _make_record(
+                record_id="r3",
+                source_id="src-qa",
+                allowed_downstream_use="qa_only",
+                extraction_confidence=0.9,
+            ),
         ]
         path = tmp_path / "evidence.jsonl"
         _write_jsonl(path, records)
@@ -488,8 +501,7 @@ class TestSourceRetriever:
         reg.register(_make_source("src-ok", "OK"))
         records = [
             _make_record(record_id="r1", source_id="src-ok"),
-            _make_record(record_id="r2", source_id="src-ok",
-                         allowed_downstream_use="quarantined"),
+            _make_record(record_id="r2", source_id="src-ok", allowed_downstream_use="quarantined"),
         ]
         path = tmp_path / "q.jsonl"
         _write_jsonl(path, records)
@@ -532,10 +544,13 @@ class TestLoadBatchOutputs:
         batch_dir = tmp_path / "batch"
         outputs = batch_dir / "outputs" / "evidence"
         outputs.mkdir(parents=True)
-        _write_jsonl(outputs / "candidates.jsonl", [
-            _make_record(record_id="r1", source_id="src-1"),
-            _make_record(record_id="r2", source_id="src-1"),
-        ])
+        _write_jsonl(
+            outputs / "candidates.jsonl",
+            [
+                _make_record(record_id="r1", source_id="src-1"),
+                _make_record(record_id="r2", source_id="src-1"),
+            ],
+        )
         manifest = {
             "batch_id": "test",
             "sources_handled": [
@@ -587,10 +602,13 @@ class TestPromotionPipeline:
         records = [
             EvidenceRecord(_make_record(record_id="r1", extraction_confidence=0.8)),
             EvidenceRecord(_make_record(record_id="r2", extraction_confidence=0.3)),
-            EvidenceRecord(_make_record(
-                record_id="r3", extraction_confidence=0.9,
-                requires_human_review=True,
-            )),
+            EvidenceRecord(
+                _make_record(
+                    record_id="r3",
+                    extraction_confidence=0.9,
+                    requires_human_review=True,
+                )
+            ),
         ]
         pipeline.intake(records)
         return pipeline, records
@@ -602,10 +620,12 @@ class TestPromotionPipeline:
     def test_intake_blocks_quarantined(self) -> None:
         reg = SourceRegistry()
         pipeline = PromotionPipeline(reg)
-        rec = EvidenceRecord(_make_record(
-            record_id="q1",
-            allowed_downstream_use="quarantined",
-        ))
+        rec = EvidenceRecord(
+            _make_record(
+                record_id="q1",
+                allowed_downstream_use="quarantined",
+            )
+        )
         pipeline.intake([rec])
         promo = pipeline.get("q1")
         assert promo is not None
@@ -773,8 +793,9 @@ class TestEndToEndIntegration:
             "batch_id": "integration_test",
             "production_status": "canonical_production_ready",
             "sources_handled": [
-                _make_source("src-alpha", "Alpha Corpus",
-                             supplement_class="omnibus_scene_database"),
+                _make_source(
+                    "src-alpha", "Alpha Corpus", supplement_class="omnibus_scene_database"
+                ),
                 _make_source("src-beta", "Beta Corpus"),
             ],
         }
@@ -849,9 +870,12 @@ class TestEndToEndIntegration:
         # Manifest with restricted-like source using quarantined downstream use
         manifest = {
             "sources_handled": [
-                _make_source("restricted-src", "Restricted Source",
-                             allowed_downstream_use="quarantined",
-                             license_status="unknown"),
+                _make_source(
+                    "restricted-src",
+                    "Restricted Source",
+                    allowed_downstream_use="quarantined",
+                    license_status="unknown",
+                ),
             ],
         }
         (batch_dir / "batch_manifest.json").write_text(json.dumps(manifest))

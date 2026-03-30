@@ -335,7 +335,8 @@ class TestSceneEngine:
             json.loads(
                 (
                     Path(__file__).resolve().parents[1]
-                    / "pipeline" / "03_PIPELINE"
+                    / "pipeline"
+                    / "03_PIPELINE"
                     / "schemas"
                     / "examples"
                     / "novel_spec.json"
@@ -714,6 +715,7 @@ class TestEndToEnd:
 
             # 4. Export
             export_engine = ExportEngine(output_base=tmp_path / "exports")
-            manifest = export_engine.export([trace, report], format=ExportFormat.json,
-                                            project_id="E2E-TEST")
+            manifest = export_engine.export(
+                [trace, report], format=ExportFormat.json, project_id="E2E-TEST"
+            )
             assert len(manifest.files_created) > 0

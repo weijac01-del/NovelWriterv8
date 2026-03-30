@@ -11,8 +11,8 @@ import { ResultsStep } from '../components/golden-path/ResultsStep';
 import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
+import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
 import type { GoldenPathRunDetail } from '../types/api';
-import { buildSeedIdea, sessionToRunDetail } from './goldenPathPageUtils';
 
 const POLL_INTERVAL_MS = 1500;
 

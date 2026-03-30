@@ -59,44 +59,34 @@ class ScorecardBuilder:
 
         for result in results:
             weight = self._weights.get(result.category, 1.0)
-            critical = sum(
-                1 for f in result.findings
-                if f.severity == Severity.critical
+            critical = sum(1 for f in result.findings if f.severity == Severity.critical)
+            high = sum(1 for f in result.findings if f.severity == Severity.high)
+            entries.append(
+                ScorecardEntry(
+                    category=result.category,
+                    score=result.score,
+                    passed=result.passed,
+                    weight=weight,
+                    findings_count=len(result.findings),
+                    critical_count=critical,
+                    high_count=high,
+                    evaluator_id=result.evaluator_id,
+                )
             )
-            high = sum(
-                1 for f in result.findings
-                if f.severity == Severity.high
-            )
-            entries.append(ScorecardEntry(
-                category=result.category,
-                score=result.score,
-                passed=result.passed,
-                weight=weight,
-                findings_count=len(result.findings),
-                critical_count=critical,
-                high_count=high,
-                evaluator_id=result.evaluator_id,
-            ))
             all_findings.extend(result.findings)
             evaluator_ids.append(result.evaluator_id)
 
         if not entries:
-            raise ValueError(
-                "Cannot build scorecard with no evaluation results"
-            )
+            raise ValueError("Cannot build scorecard with no evaluation results")
 
         overall = self._weighted_average(entries)
         passed = all(e.passed for e in entries)
 
-        recommendations = self._collect_recommendations(
-            all_findings
-        )
+        recommendations = self._collect_recommendations(all_findings)
 
         # Compute revision effectiveness score from revision_delta results
         metadata: dict[str, Any] = {}
-        revision_results = [
-            r for r in results if r.category == "revision_delta"
-        ]
+        revision_results = [r for r in results if r.category == "revision_delta"]
         if revision_results:
             rev_result = revision_results[0]
             total_issues = len(rev_result.metadata.get("issues_to_fix", []))
@@ -107,16 +97,12 @@ class ScorecardBuilder:
                     len(rev_result.findings) + 1,
                 )
             unresolved = sum(
-                1 for f in rev_result.findings
-                if "unaddressed" in f.title.lower()
-                or "still present" in f.title.lower()
+                1
+                for f in rev_result.findings
+                if "unaddressed" in f.title.lower() or "still present" in f.title.lower()
             )
             resolved = max(0, total_issues - unresolved)
-            effectiveness = (
-                round(resolved / total_issues, 3)
-                if total_issues > 0
-                else 1.0
-            )
+            effectiveness = round(resolved / total_issues, 3) if total_issues > 0 else 1.0
             metadata["revision_effectiveness_score"] = effectiveness
 
         return Scorecard(
@@ -159,11 +145,13 @@ class ScorecardBuilder:
                     a_wins += 1
                 else:
                     b_wins += 1
-                tradeoffs.append({
-                    "category": cat,
-                    "winner": better,
-                    "delta": round(abs(sa - sb), 3),
-                })
+                tradeoffs.append(
+                    {
+                        "category": cat,
+                        "winner": better,
+                        "delta": round(abs(sa - sb), 3),
+                    }
+                )
 
         if scorecard_a.overall_score > scorecard_b.overall_score + 0.05:
             winner = "a"
@@ -173,14 +161,10 @@ class ScorecardBuilder:
             winner = "tie"
 
         rationale_parts = [
-            f"Overall: A={scorecard_a.overall_score:.3f}, "
-            f"B={scorecard_b.overall_score:.3f}.",
+            f"Overall: A={scorecard_a.overall_score:.3f}, " f"B={scorecard_b.overall_score:.3f}.",
         ]
         if tradeoffs:
-            rationale_parts.append(
-                f"A wins {a_wins} categories, "
-                f"B wins {b_wins} categories."
-            )
+            rationale_parts.append(f"A wins {a_wins} categories, " f"B wins {b_wins} categories.")
 
         return ComparisonResult(
             comparison_id=_make_id(),
@@ -203,9 +187,7 @@ class ScorecardBuilder:
         total_weight = sum(e.weight for e in entries)
         if total_weight == 0:
             return 0.0
-        return sum(
-            e.score * e.weight for e in entries
-        ) / total_weight
+        return sum(e.score * e.weight for e in entries) / total_weight
 
     @staticmethod
     def _collect_recommendations(
@@ -213,9 +195,6 @@ class ScorecardBuilder:
     ) -> list[str]:
         recs: list[str] = []
         for f in findings:
-            if (
-                f.severity in (Severity.critical, Severity.high)
-                and f.recommendation
-            ):
+            if f.severity in (Severity.critical, Severity.high) and f.recommendation:
                 recs.append(f.recommendation)
         return recs

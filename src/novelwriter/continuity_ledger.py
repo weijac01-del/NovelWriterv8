@@ -130,8 +130,7 @@ class LedgerValidator:
             # Entry type check
             if entry.entry_type not in VALID_ENTRY_TYPES:
                 issues.append(
-                    f"Entry '{entry.entry_id}' has unknown entry_type "
-                    f"'{entry.entry_type}'."
+                    f"Entry '{entry.entry_id}' has unknown entry_type " f"'{entry.entry_type}'."
                 )
 
             # Value length check
@@ -179,17 +178,13 @@ class NarrativePresentGate:
     def __init__(self, scene_order: list[str]) -> None:
         """scene_order is the canonical ordered list of all scene IDs."""
         self._scene_order = list(scene_order)
-        self._index_map: dict[str, int] = {
-            sid: idx for idx, sid in enumerate(self._scene_order)
-        }
+        self._index_map: dict[str, int] = {sid: idx for idx, sid in enumerate(self._scene_order)}
 
     def _cutoff_index(self, current_scene: str) -> int | None:
         """Return the index of *current_scene* in the order, or None if unknown."""
         return self._index_map.get(current_scene)
 
-    def filter_entries(
-        self, entries: list[LedgerEntry], current_scene: str
-    ) -> list[LedgerEntry]:
+    def filter_entries(self, entries: list[LedgerEntry], current_scene: str) -> list[LedgerEntry]:
         """Return only entries from scenes at or before *current_scene* in the order."""
         cutoff = self._cutoff_index(current_scene)
         if cutoff is None:
@@ -257,9 +252,7 @@ class ContinuityLedgerV2:
     def get_entries_for_entity(self, entity_id: str) -> list[LedgerEntry]:
         return [e for e in self._entries if e.entity_id == entity_id]
 
-    def get_entries_up_to_scene(
-        self, scene_ref: str, scene_order: list[str]
-    ) -> list[LedgerEntry]:
+    def get_entries_up_to_scene(self, scene_ref: str, scene_order: list[str]) -> list[LedgerEntry]:
         """Narrative-present gating: only return entries from scenes up to and
         including *scene_ref*.  *scene_order* is an ordered list of scene IDs."""
         gate = NarrativePresentGate(scene_order)
@@ -300,9 +293,7 @@ class ContinuityLedgerV2:
             validation_notes="",
         )
 
-    def validate_candidate(
-        self, candidate: LedgerUpdateCandidate
-    ) -> tuple[bool, list[str]]:
+    def validate_candidate(self, candidate: LedgerUpdateCandidate) -> tuple[bool, list[str]]:
         """Validate a candidate update against anti-poisoning rules.
 
         Returns (is_valid, list of validation notes).
@@ -327,18 +318,14 @@ class ContinuityLedgerV2:
                 "Call validate_candidate() first and resolve any issues."
             )
         if candidate.candidate_id in self._committed_candidates:
-            raise ValueError(
-                f"Candidate '{candidate.candidate_id}' has already been committed."
-            )
+            raise ValueError(f"Candidate '{candidate.candidate_id}' has already been committed.")
 
         self._version += 1
 
         # Mark each entry as validated and stamp with the new version
         committed_entries: list[LedgerEntry] = []
         for entry in candidate.proposed_entries:
-            stamped = entry.model_copy(
-                update={"validated": True, "version": self._version}
-            )
+            stamped = entry.model_copy(update={"validated": True, "version": self._version})
             committed_entries.append(stamped)
 
         self._entries.extend(committed_entries)
@@ -372,9 +359,7 @@ class ContinuityLedgerV2:
 
     # -- convenience state views ---------------------------------------------
 
-    def _latest_by_entity_key(
-        self, entry_type: str
-    ) -> dict[tuple[str, str], LedgerEntry]:
+    def _latest_by_entity_key(self, entry_type: str) -> dict[tuple[str, str], LedgerEntry]:
         """Return the highest-version validated entry per (entity_id, key)."""
         best: dict[tuple[str, str], LedgerEntry] = {}
         for e in self._entries:
@@ -398,9 +383,7 @@ class ContinuityLedgerV2:
         result: dict[str, list[str]] = {}
         for e in self._entries:
             if e.entry_type == "knowledge" and e.validated:
-                result.setdefault(e.entity_id, []).append(
-                    f"{e.key}: {e.value}"
-                )
+                result.setdefault(e.entity_id, []).append(f"{e.key}: {e.value}")
         return result
 
     def get_object_custody(self) -> dict[str, str]:
@@ -433,15 +416,11 @@ class ContinuityLedgerV2:
 
     def get_timeline(self) -> list[LedgerEntry]:
         """Return timeline entries in insertion order."""
-        return [
-            e for e in self._entries if e.entry_type == "timeline" and e.validated
-        ]
+        return [e for e in self._entries if e.entry_type == "timeline" and e.validated]
 
     def get_reveal_status(self) -> list[LedgerEntry]:
         """Return reveal tracking entries."""
-        return [
-            e for e in self._entries if e.entry_type == "reveal" and e.validated
-        ]
+        return [e for e in self._entries if e.entry_type == "reveal" and e.validated]
 
     def get_active_conflicts(self) -> list[LedgerEntry]:
         """Return active conflict entries (not resolved by a completion entry)."""

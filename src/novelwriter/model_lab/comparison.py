@@ -3,6 +3,7 @@
 Compares model configurations per stage by running them against
 eval suites and producing comparative scorecards.
 """
+
 from __future__ import annotations
 
 from pydantic import BaseModel
@@ -15,6 +16,7 @@ from .registry import ModelRegistry
 
 class ModelStageResult(BaseModel):
     """Result for a single model on a single stage."""
+
     config_id: str
     model_name: str
     stage: Stage
@@ -27,6 +29,7 @@ class ModelStageResult(BaseModel):
 
 class ModelComparisonResult(BaseModel):
     """Result of comparing multiple models for a stage."""
+
     stage: Stage
     model_results: list[ModelStageResult]
     best_quality: str | None = None
@@ -70,31 +73,29 @@ class ModelComparison:
             avg = run.summary.get("avg_score", 0.0)
             pr = run.summary.get("pass_rate", 0.0)
 
-            latencies = [
-                r.latency_ms for r in run.results if r.latency_ms is not None
-            ]
-            avg_latency = (
-                sum(latencies) / len(latencies) if latencies else None
-            )
+            latencies = [r.latency_ms for r in run.results if r.latency_ms is not None]
+            avg_latency = sum(latencies) / len(latencies) if latencies else None
 
-            costs = [
-                r.cost_usd for r in run.results if r.cost_usd is not None
-            ]
+            costs = [r.cost_usd for r in run.results if r.cost_usd is not None]
             total_cost = sum(costs) if costs else None
 
-            model_results.append(ModelStageResult(
-                config_id=config.config_id,
-                model_name=config.model_name,
-                stage=stage,
-                avg_score=round(avg, 4),
-                pass_rate=round(pr, 4),
-                avg_latency_ms=round(avg_latency, 1) if avg_latency else None,
-                total_cost_usd=round(total_cost, 6) if total_cost else None,
-                eval_run=run,
-            ))
+            model_results.append(
+                ModelStageResult(
+                    config_id=config.config_id,
+                    model_name=config.model_name,
+                    stage=stage,
+                    avg_score=round(avg, 4),
+                    pass_rate=round(pr, 4),
+                    avg_latency_ms=round(avg_latency, 1) if avg_latency else None,
+                    total_cost_usd=round(total_cost, 6) if total_cost else None,
+                    eval_run=run,
+                )
+            )
 
         # Determine best-in-class
-        best_quality = max(model_results, key=lambda r: r.avg_score).config_id if model_results else None
+        best_quality = (
+            max(model_results, key=lambda r: r.avg_score).config_id if model_results else None
+        )
 
         costed = [r for r in model_results if r.total_cost_usd is not None and r.avg_score > 0.5]
         best_cost = min(costed, key=lambda r: r.total_cost_usd).config_id if costed else None
@@ -126,16 +127,12 @@ class ModelComparison:
             # Cost component (invert, normalize, weight 0.25)
             cost_score = 0.25  # default if no cost data
             if r.total_cost_usd is not None and r.total_cost_usd > 0:
-                max_cost = max(
-                    (x.total_cost_usd for x in results if x.total_cost_usd), default=1.0
-                )
+                max_cost = max((x.total_cost_usd for x in results if x.total_cost_usd), default=1.0)
                 cost_score = (1.0 - r.total_cost_usd / max_cost) * 0.25 if max_cost > 0 else 0.25
             # Speed component (invert, normalize, weight 0.25)
             speed_score = 0.25
             if r.avg_latency_ms is not None and r.avg_latency_ms > 0:
-                max_lat = max(
-                    (x.avg_latency_ms for x in results if x.avg_latency_ms), default=1.0
-                )
+                max_lat = max((x.avg_latency_ms for x in results if x.avg_latency_ms), default=1.0)
                 speed_score = (1.0 - r.avg_latency_ms / max_lat) * 0.25 if max_lat > 0 else 0.25
 
             scored.append((r.config_id, quality + cost_score + speed_score))
@@ -150,9 +147,7 @@ class ModelComparison:
             "",
             "Rankings by Quality:",
         ]
-        sorted_by_quality = sorted(
-            result.model_results, key=lambda r: r.avg_score, reverse=True
-        )
+        sorted_by_quality = sorted(result.model_results, key=lambda r: r.avg_score, reverse=True)
         for i, mr in enumerate(sorted_by_quality, 1):
             badges = []
             if mr.config_id == result.best_quality:
