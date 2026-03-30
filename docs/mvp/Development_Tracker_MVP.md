@@ -109,7 +109,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Automated concept → Blueprint population | ✅ Done | `spec_builder.py` and Golden Path integration exist |
 | Guided concept greenlight gate | ✅ Done | Current Golden Path explicitly pauses for concept choice in the web flow |
 | Blueprint readiness check and explicit lock behavior | ✅ Done | Readiness-check-lock and lock workflows exist in the control plane |
-| Blueprint review/edit/lock UI in Writing Studio | 🟨 Partial | Editor and readiness-lock flows exist, but the Golden Path wizard still lacks a proper pre-draft Blueprint review step |
+| Blueprint review/edit/lock UI in Writing Studio | ✅ Done | Writing Studio editor/readiness-lock flows exist, and the Golden Path now pauses at a pre-draft Blueprint review/lock step with editor re-entry |
 
 ### M5 — Draft Engine MVP
 
@@ -124,7 +124,7 @@ It is the minimum implementation that proves the architecture works end to end w
 | Editorial control plane | ✅ Done | Inspectors/reporting present |
 | Web control plane | ✅ Done | FastAPI + React present |
 | End-to-end drafting with Editorial Review gating | ✅ Done | Enhanced Editorial Review gate and Golden Path integration present |
-| Planning visibility in Golden Path UI | 🟨 Partial | Planning stage exists in backend, but frontend visibility is still listed as a gap |
+| Planning visibility in Golden Path UI | 🟨 Partial | Workflow progress/results surfaces show planning summaries and reentry links, but full planning-document review still lives in Planning Board / Writing Studio surfaces |
 | AI-powered drafting as standard Golden Path mode | 🟨 Partial | AI execution architecture exists, but AI drafting is still called out as a remaining improvement rather than the baseline path |
 
 ### M6 — Revision Workflow MVP
@@ -146,8 +146,8 @@ It is the minimum implementation that proves the architecture works end to end w
 | Publish package manifest template | ✅ Done | Template present |
 | Automated export assembly | ✅ Done | Export engine and EPUB support present |
 | Workflow analytics | ✅ Done | Backend analytics and frontend analytics page present |
-| Export download from web UI | 🟨 Partial | Export exists, but direct UI download behavior is still identified as an open gap |
-| Live progress UX in web flow | 🟨 Partial | Run/progress surfaces exist, but live progress consumption is still called out as incomplete |
+| Export download from web UI | ✅ Done | Golden Path results expose `.zip` package download plus individual export file downloads |
+| Live progress UX in web flow | ✅ Done | Golden Path progress uses SSE live updates with polling fallback |
 
 ---
 
@@ -167,9 +167,6 @@ It is the minimum implementation that proves the architecture works end to end w
 - Governance API endpoints (/api/platform/*) and CLI sub-commands (novelwriter platform *)
 
 ### What remains partial
-- Blueprint review/edit inside the Golden Path wizard before drafting,
-- live progress updates in the frontend,
-- export download UX,
 - planning visibility in the main Workflow,
 - richer style-control UX,
 - AI drafting as the default standard path,
@@ -188,13 +185,11 @@ It is the minimum implementation that proves the architecture works end to end w
 The current MVP-critical path is now best understood as:
 
 1. **Writing Studio flow completion**
-   - concept greenlight already exists,
-   - but Blueprint review/edit/lock still needs to be fully surfaced in the main wizard flow.
+   - concept greenlight and Blueprint review/edit/lock are in place,
+   - but planning visibility still needs a fuller in-Workflow review surface before drafting.
 
 2. **demo-readiness gaps**
-   - live progress,
-   - planning visibility,
-   - export download.
+   - planning visibility.
 
 3. **documentation truth-alignment**
    - top-level onboarding docs need to match current repo reality.

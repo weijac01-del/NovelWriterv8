@@ -98,7 +98,7 @@
 - [x] Blueprint lock — `SpecLocker` enforces lock-before-draft requirement
 - [x] Blueprint versioning — governance layer present
 - [x] Blueprint review/edit/lock workflow — editor and readiness check / governing baseline flows exist in web control plane
-- 🟡 Full Blueprint review step in Golden Path wizard UI: readiness check and governing baseline flow exists but the Golden Path wizard does not yet surface a rich Blueprint review/edit screen before locking
+- [x] Golden Path Blueprint review step: the guided Workflow now pauses for Blueprint review, editor re-entry, approval, and explicit lock before downstream execution
 
 ---
 
@@ -111,7 +111,7 @@
 - [x] Regeneration controls — `RepairEngine` (`src/novelwriter/repair_engine.py`, 1,121 lines)
 - [x] Chapter-level Editorial Review harness with benchmark support
 - 🟡 AI-powered drafting as Golden Path baseline: the `SceneEngine` (`src/novelwriter/scene_engine.py`, 1,111 lines) and AI prompt `drafting.prompt.yml` exist, but the Golden Path currently uses deterministic template-based `DraftingEngine`; AI drafting is not the standard path yet
-- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web progress view tracks stage completion but does not render planning documents for user review before drafting
+- 🟡 Planning visibility in UI: `PlanningEngine` generates chapter outlines and word targets; the web Workflow now shows planning summaries and Planning Board reentry, but it still does not offer a full pre-draft planning-document review surface inside the guided flow
 
 ---
 
@@ -152,11 +152,9 @@
 |-----|---------|
 | Style Wizard UI for full style parameter editing | Medium |
 | Planning document visibility before drafting in web UI | Medium |
-| Export download button in Golden Path results view | Medium |
 | AI-powered drafting as the Golden Path standard path | Medium |
 | Full automated end-to-end trend collection from external sources | Low |
 | Dense vector / embedding retrieval wired into pipeline | Low |
-| SSE live progress consumption in frontend | Low |
 | Curated showcase demo dataset / pre-built example bundle | Low |
 
 ---

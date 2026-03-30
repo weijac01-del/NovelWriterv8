@@ -116,6 +116,7 @@ Do not rename internal identifiers, schema fields, or compatibility literals unl
 
 The current repo includes:
 - a backend Golden Path implementation,
+- a guided web Workflow with Blueprint review/edit/lock, live progress, and export results surfaces,
 - a two-phase concept-preparation and greenlight flow,
 - a FastAPI control plane,
 - a React Writing Studio frontend,
@@ -128,10 +129,7 @@ The current repo includes:
 
 It also still has meaningful gaps. Do not overclaim.
 The visible gaps in the current repo include:
-- no full Blueprint review/edit checkpoint embedded in the Golden Path wizard before downstream execution,
-- incomplete live progress UX,
-- incomplete export-download UX,
-- limited planning visibility in the project flow,
+- limited planning visibility in the project flow before and during drafting,
 - AI drafting not yet the standard default Golden Path drafting mode,
 - and documentation drift in some onboarding files.
 

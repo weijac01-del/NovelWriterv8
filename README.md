@@ -105,6 +105,7 @@ Do not collapse those into one status statement.
 Based on the current repo contents, NovelWriter now has:
 - a real backend Golden Path implementation,
 - a gated concept-selection flow,
+- a guided web Workflow with Blueprint review/edit/lock, live progress, and export results surfaces,
 - a FastAPI control plane,
 - a React Writing Studio frontend,
 - document browser, editor, Version History, Version Tree, diff, and lock surfaces,
@@ -116,10 +117,7 @@ Based on the current repo contents, NovelWriter now has:
 - and broad backend/frontend test coverage.
 
 It also still has important gaps and partial areas:
-- the web Golden Path does **not yet** include an explicit Blueprint review step before drafting,
-- progress updates are not yet fully live-consumed in the frontend,
-- export download behavior is still incomplete,
-- planning visibility in the Workflow wizard is limited,
+- planning visibility in the Workflow wizard is still limited to summary/reentry surfaces rather than a full pre-draft planning review step,
 - AI-powered drafting is not yet the standard MVP drafting path,
 - mode-aware behavior (Hybrid default, Quick Draft) is not yet fully implemented,
 - and some top-level docs are still being aligned to the accepted architecture canon.

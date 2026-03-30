@@ -3,7 +3,7 @@
 **Project:** PMJAK/NovelWriterv3  
 **Status:** Draft for canonization  
 **Date:** 2026-03-29  
-**Depends on:** `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE_v4.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_ARTIFACT_BOUNDARIES_v2.md`  
+**Depends on:** `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`  
 **Source Basis:** `novelwriter_ui_terminology_mapping_matrix_2026-03-28.md`
 
 ## 1. Purpose
