@@ -2,9 +2,46 @@
 
 > **Purpose:** Authoritative item-level mapping of all source reservoir content into the NovelWriter 10-pack system.
 >
-> **Scope:** 4 source reservoirs · 200 source items · 3 waves · 5 phases · 10 packs
+> **Scope:** 4 source reservoirs · 200 source items · 3 waves · 5 phases · 10 packs + 15 pack-unassigned process-era archive items
 >
 > **Date:** 2026-03-30
+
+---
+
+## Destination-Layer Taxonomy
+
+| Destination layer | Meaning | Count |
+|---|---|---|
+| **Definition** | Source feeds a definition file directly | 8 |
+| **Template support** | Source feeds a template directly and stays upstream of writer-completed Documents | 10 |
+| **Document support source** | Source remains a supporting input for writer-completed Documents rather than becoming a Library Asset | 2 |
+| **Library Asset** | Source is retained or promoted as reusable internal support / overlay / preset content | 87 |
+| **Example** | Source is retained as a worked example / specimen rather than as template content | 3 |
+| **Archive / duplicate / stale / non-adopted** | Source is superseded, duplicate, stale, internal-only navigation/process material, or otherwise not adopted | 90 |
+
+---
+
+## Phase Coverage
+
+| Phase | How this matrix represents it |
+|---|---|
+| **1. Master source inventory** | Every inventoried item receives a numbered matrix row |
+| **2. Destination-layer classification** | `Destination Layer` column plus the taxonomy above |
+| **3. Pack mapping** | `Likely Pack` column assigns each item to one of the 10 packs or leaves it explicitly pack-unassigned |
+| **4. Specific target mapping** | `Specific Target Item` column points to the specific definition, template, document family, or support target |
+| **5. Promotion action** | `Promotion Action` and `Priority` columns make the downstream adoption order explicit |
+
+---
+
+## Rules and Deliverable Check
+
+| Requirement | Where it is made explicit |
+|---|---|
+| **Writer-facing templates stay clean** | Template-support rows are separated from Library Asset and Example rows |
+| **Packs 8 and 9 remain support layers** | Pack 8 and Pack 9 rows only land in support-layer outcomes (Definition, Library Asset, archive/non-adopted) |
+| **Definitions are not re-authored during mapping** | Definition rows are treated as source support, not definition rewrites |
+| **Duplicate content gets collapsed** | `Primary / Secondary / Duplicate` column and archive rows make the collapse explicit |
+| **Deliverable completeness** | This matrix is Deliverable 1 and cross-links to the pack summary, promotion queue, and archive list |
 
 ---
 
@@ -13,10 +50,11 @@
 | Term | Meaning |
 |------|--------|
 | **Definition** | Authoritative abstract structure in `docs/definitions/` |
-| **Template** | Fillable starter form derived from a Definition in `docs/templates/` |
-| **Document** | Populated durable thing created from a Template |
+| **Template support** | Source material used to shape a `docs/templates/` item while remaining upstream of writer-completed Documents |
+| **Document support source** | Source material retained as a support input for writer-completed Documents rather than promoted as a Library Asset |
 | **Library Asset** | Reusable internal support / overlay / preset content in `libraries/` |
-| **Example** | Populated specimen illustrating a Template |
+| **Example** | Populated specimen illustrating a Template or Document family |
+| **Archive / duplicate / stale / non-adopted** | Superseded, duplicate, stale, or deliberately non-adopted material |
 
 ---
 
@@ -26,25 +64,25 @@ Sources: `docs/schemas/` · `docs/schema-skeletons/`
 
 | # | Source Path | Source Reservoir | Source Item Name | Short Description | Format | Likely Pack | Specific Target Item | Destination Layer | Writer-Facing? | Primary / Secondary / Duplicate | Promotion Action | Priority | Notes |
 |---|-----------|-----------------|-----------------|-------------------|--------|------------|---------------------|------------------|---------------|-------------------------------|-----------------|----------|-------|
-| 1 | `docs/schemas/chapter_packet.md` | docs/schemas | Chapter Packet Schema | Schema defining the structured chapter draft packet | Markdown | Pack 2 — Structure Planning | chapter_outline.md, scene_brief.md | Definition | No | Primary | Use as support source | Next | Provides structural field reference for chapter and scene definitions |
-| 2 | `docs/schemas/continuity_ledger.md` | docs/schemas | Continuity Ledger Schema | Schema defining continuity tracking records | Markdown | Pack 5 — Continuity Ledger | continuity_ledger.md | Definition | No | Primary | Use as support source | Now | Direct structural input for the continuity ledger definition |
-| 3 | `docs/schemas/novel_spec.md` | docs/schemas | Novel Spec (Blueprint) Schema | Schema defining the locked Blueprint with 70+ fields | Markdown | Pack 1 — Project Foundation | concept_page.md, one_page_summary.md | Definition | No | Primary | Use as support source | Now | Comprehensive field reference; Blueprint maps to multiple Pack 1 definitions |
-| 4 | `docs/schemas/packet_concept.md` | docs/schemas | Concept Packet Schema | Schema for structured concept outputs | Markdown | Pack 1 — Project Foundation | concept_page.md | Definition | No | Primary | Use as support source | Now | Direct field reference for concept page definition |
-| 5 | `docs/schemas/packet_feedback.md` | docs/schemas | Feedback Packet Schema | Schema for structured feedback capture | Markdown | Pack 6 — Editorial Assessment + Revision Plan | editorial_assessment.md, beta_feedback_memo.md | Definition | No | Primary | Use as support source | Now | Direct structural input for editorial assessment and beta feedback definitions |
-| 6 | `docs/schemas/packet_research.md` | docs/schemas | Research Packet Schema | Schema for normalized research material | Markdown | Pack 4 — World / Setting / Research | research_packet.md | Definition | No | Primary | Use as support source | Now | Direct field reference for research packet definition |
-| 7 | `docs/schemas/packet_seed.md` | docs/schemas | Seed Packet Schema | Schema for minimal seed inputs | Markdown | Pack 1 — Project Foundation | seed_note.md | Definition | No | Primary | Use as support source | Now | Direct field reference for seed note definition |
-| 8 | `docs/schemas/qa_results.md` | docs/schemas | Editorial Review Results Schema | Schema for editorial review and assessment outcomes | Markdown | Pack 6 — Editorial Assessment + Revision Plan | editorial_assessment.md | Definition | No | Primary | Use as support source | Now | Direct structural input for editorial assessment definition |
-| 9 | `docs/schemas/revision_packet.md` | docs/schemas | Revision Packet Schema | Schema for structured revision passes | Markdown | Pack 6 — Editorial Assessment + Revision Plan | revision_plan.md, revision_pass_brief.md | Definition | No | Primary | Use as support source | Now | Direct structural input for revision plan and pass brief definitions |
-| 10 | `docs/schemas/style_palette.md` | docs/schemas | Style Palette Schema | Schema for parameterized style variables | Markdown | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines style parameters; maps to framework overlay configuration as support layer |
-| 11 | `docs/schemas/topic_signal.md` | docs/schemas | Topic Signal Schema | Schema for ranked market topic signals | Markdown | Pack 1 — Project Foundation | market_positioning_note.md | Definition | No | Primary | Use as support source | Next | Provides structural reference for market positioning definition |
+| 1 | `docs/schemas/chapter_packet.md` | docs/schemas | Chapter Packet Schema | Schema defining the structured chapter draft packet | Markdown | Pack 2 — Structure Planning | `docs/templates/02_structure_planning/chapter_outline.md`, `docs/templates/02_structure_planning/scene_brief.md` | Template support | No | Primary | Use as support source | Next | Structural field reference for the Pack 2 templates; remains upstream of writer-completed Documents |
+| 2 | `docs/schemas/continuity_ledger.md` | docs/schemas | Continuity Ledger Schema | Schema defining continuity tracking records | Markdown | Pack 5 — Continuity Ledger | `docs/templates/05_continuity_ledger/continuity_ledger.md` | Template support | No | Primary | Use as support source | Now | Structural field reference for the Pack 5 continuity-ledger template |
+| 3 | `docs/schemas/novel_spec.md` | docs/schemas | Novel Spec (Blueprint) Schema | Schema defining the locked Blueprint with 70+ fields | Markdown | Pack 1 — Project Foundation | `docs/templates/01_project_foundation/concept_page.md`, `docs/templates/01_project_foundation/one_page_summary.md` | Template support | No | Primary | Use as support source | Now | Blueprint field reference for the Pack 1 template set; the mapping does not re-author the definitions |
+| 4 | `docs/schemas/packet_concept.md` | docs/schemas | Concept Packet Schema | Schema for structured concept outputs | Markdown | Pack 1 — Project Foundation | `docs/templates/01_project_foundation/concept_page.md` | Template support | No | Primary | Use as support source | Now | Direct field reference for the concept-page template |
+| 5 | `docs/schemas/packet_feedback.md` | docs/schemas | Feedback Packet Schema | Schema for structured feedback capture | Markdown | Pack 6 — Editorial Assessment + Revision Plan | `docs/templates/06_editorial_assessment_revision_plan/editorial_assessment.md`, `docs/templates/06_editorial_assessment_revision_plan/beta_feedback.md` | Template support | No | Primary | Use as support source | Now | Direct structural input for the editorial-assessment and beta-feedback templates |
+| 6 | `docs/schemas/packet_research.md` | docs/schemas | Research Packet Schema | Schema for normalized research material | Markdown | Pack 4 — World / Setting / Research | `docs/templates/04_world_setting_research/research_notes.md` | Template support | No | Primary | Use as support source | Now | Direct field reference for the research-notes template |
+| 7 | `docs/schemas/packet_seed.md` | docs/schemas | Seed Packet Schema | Schema for minimal seed inputs | Markdown | Pack 1 — Project Foundation | `docs/templates/01_project_foundation/story_seed.md` | Template support | No | Primary | Use as support source | Now | Direct field reference for the story-seed template |
+| 8 | `docs/schemas/qa_results.md` | docs/schemas | Editorial Review Results Schema | Schema for editorial review and assessment outcomes | Markdown | Pack 6 — Editorial Assessment + Revision Plan | `docs/templates/06_editorial_assessment_revision_plan/editorial_assessment.md` | Template support | No | Primary | Use as support source | Now | Structural reference for the editorial-assessment template |
+| 9 | `docs/schemas/revision_packet.md` | docs/schemas | Revision Packet Schema | Schema for structured revision passes | Markdown | Pack 6 — Editorial Assessment + Revision Plan | `docs/templates/06_editorial_assessment_revision_plan/revision_plan.md`, `docs/templates/06_editorial_assessment_revision_plan/revision_pass_brief.md` | Template support | No | Primary | Use as support source | Now | Structural reference for the revision-plan and revision-pass-brief templates |
+| 10 | `docs/schemas/style_palette.md` | docs/schemas | Style Palette Schema | Schema for parameterized style variables | Markdown | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 11 | `docs/schemas/topic_signal.md` | docs/schemas | Topic Signal Schema | Schema for ranked market topic signals | Markdown | Pack 1 — Project Foundation | `docs/templates/01_project_foundation/market_positioning.md` | Template support | No | Primary | Use as support source | Next | Structural reference for the market-positioning template |
 | 12 | `docs/schema-skeletons/00_INDEX.md` | docs/schema-skeletons | Editorial Intelligence Schema Index | Index and summary of editorial schema skeleton pack v2 | Markdown | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Archive / duplicate / stale / non-adopted | No | Standalone | Keep internal only | Later | Navigation document for schema skeletons; value is archival once skeletons mapped |
-| 13 | `docs/schema-skeletons/01_editorial_asset_base_schema.md` | docs/schema-skeletons | Editorial Asset Base Schema | Shared base definitions and envelope for all editorial assets | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines reusable $defs (AssetId, Provenance, ContentLevel) for framework overlay assets |
-| 14 | `docs/schema-skeletons/02_scene_lexicon_pack_schema.md` | docs/schema-skeletons | Scene Lexicon Pack Schema | Scene-function schema for content-generation steering | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines scene lexicon pack structure for framework overlay system |
-| 15 | `docs/schema-skeletons/03_diction_pack_schema.md` | docs/schema-skeletons | Diction Pack Schema | Subject-matter diction schema for domain-authentic language | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines diction pack structure for framework overlay system |
-| 16 | `docs/schema-skeletons/04_editorial_rule_pack_schema.md` | docs/schema-skeletons | Editorial Rule Pack Schema | Reusable editorial do/don't schema for function-level control | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines editorial rule pack structure for framework overlay system |
-| 17 | `docs/schema-skeletons/05_voice_pack_schema.md` | docs/schema-skeletons | Voice Pack Schema | Archetypal and character-specific voice schema | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines voice pack structure for framework overlay system |
-| 18 | `docs/schema-skeletons/06_phrase_pattern_pack_schema.md` | docs/schema-skeletons | Phrase Pattern Pack Schema | Originality-safe phrase-pattern schema for abstract structural language | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines phrase pattern pack structure for framework overlay system |
-| 19 | `docs/schema-skeletons/07_editorial_asset_registry_schema.md` | docs/schema-skeletons | Editorial Asset Registry Schema | Registry schema for discoverable editorial intelligence assets | Markdown + JSON Schema | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Definition | No | Primary | Use as support source | Next | Defines asset registry structure; meta-schema for all editorial assets |
+| 13 | `docs/schema-skeletons/01_editorial_asset_base_schema.md` | docs/schema-skeletons | Editorial Asset Base Schema | Shared base definitions and envelope for all editorial assets | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 14 | `docs/schema-skeletons/02_scene_lexicon_pack_schema.md` | docs/schema-skeletons | Scene Lexicon Pack Schema | Scene-function schema for content-generation steering | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 15 | `docs/schema-skeletons/03_diction_pack_schema.md` | docs/schema-skeletons | Diction Pack Schema | Subject-matter diction schema for domain-authentic language | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 16 | `docs/schema-skeletons/04_editorial_rule_pack_schema.md` | docs/schema-skeletons | Editorial Rule Pack Schema | Reusable editorial do/don't schema for function-level control | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 17 | `docs/schema-skeletons/05_voice_pack_schema.md` | docs/schema-skeletons | Voice Pack Schema | Archetypal and character-specific voice schema | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 18 | `docs/schema-skeletons/06_phrase_pattern_pack_schema.md` | docs/schema-skeletons | Phrase Pattern Pack Schema | Originality-safe phrase-pattern schema for abstract structural language | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
+| 19 | `docs/schema-skeletons/07_editorial_asset_registry_schema.md` | docs/schema-skeletons | Editorial Asset Registry Schema | Registry schema for discoverable editorial intelligence assets | Markdown + JSON Schema | Pack 9 — Framework Overlays | `docs/definitions/definition-files/09_framework_overlays/framework_overlay_configuration.md` | Definition | No | Primary | Use as support source | Next | Definition input for the framework overlay configuration definition |
 
 **Wave 1 total: 19 items**
 
@@ -147,7 +185,7 @@ Source: `libraries/`
 
 | # | Source Path | Source Reservoir | Source Item Name | Short Description | Format | Likely Pack | Specific Target Item | Destination Layer | Writer-Facing? | Primary / Secondary / Duplicate | Promotion Action | Priority | Notes |
 |---|-----------|-----------------|-----------------|-------------------|--------|------------|---------------------|------------------|---------------|-------------------------------|-----------------|----------|-------|
-| 94 | `libraries/repair_precedents/revision_precedents.json` | libraries | Revision Precedents | Precedent-based data for revision and editorial assessment workflows | JSON | Pack 6 — Editorial Assessment + Revision Plan | revision_plan.md, editorial_assessment.md | Library Asset | No | Primary | Promote after rewrite | Next | Machine-formatted revision precedent data; needs rewrite to align with writer-facing revision plan language |
+| 94 | `libraries/repair_precedents/revision_precedents.json` | libraries | Revision Precedents | Precedent-based data for revision and editorial assessment workflows | JSON | Pack 6 — Editorial Assessment + Revision Plan | Revision Plan / Editorial Assessment document family | Document support source | No | Primary | Promote after rewrite | Next | Rewrite-required support source for writer-completed revision documents; not a standalone Library Asset |
 
 **Wave 2 total: 75 items**
 
@@ -172,7 +210,7 @@ Source: `done/production_extraction_layer_v2/`
 
 | # | Source Path | Source Reservoir | Source Item Name | Short Description | Format | Likely Pack | Specific Target Item | Destination Layer | Writer-Facing? | Primary / Secondary / Duplicate | Promotion Action | Priority | Notes |
 |---|-----------|-----------------|-----------------|-------------------|--------|------------|---------------------|------------------|---------------|-------------------------------|-----------------|----------|-------|
-| 101 | `done/production_extraction_layer_v2/assets/framework_populated/continuity_qa/CQA-SPEAKER-SIGNATURES-V1.json` | done/prod…v2 | Speaker Signatures (Continuity) | Speaker identification signatures for continuity tracking | JSON | Pack 5 — Continuity Ledger | continuity_ledger.md | Library Asset | No | Standalone | Promote after rewrite | Next | Unique asset; needs alignment with continuity ledger definition before adoption |
+| 101 | `done/production_extraction_layer_v2/assets/framework_populated/continuity_qa/CQA-SPEAKER-SIGNATURES-V1.json` | done/prod…v2 | Speaker Signatures (Continuity) | Speaker identification signatures for continuity tracking | JSON | Pack 5 — Continuity Ledger | Continuity Ledger document family | Document support source | No | Standalone | Promote after rewrite | Next | Rewrite-required support source for continuity-ledger documents; not promoted as a standalone Library Asset |
 | 102 | `done/production_extraction_layer_v2/assets/framework_populated/diction_pack/DP-GLOBAL-DICTION-SIGNALS-V1.json` | done/prod…v2 | Global Diction Signals (v2 copy) | Duplicate of libraries/editorial_packs version | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Archive / duplicate / stale / non-adopted | No | Duplicate | Duplicate | Later | Duplicate of libraries/editorial_packs/diction_pack/DP-GLOBAL-DICTION-SIGNALS-V1.json; libraries/ is primary |
 | 103 | `done/production_extraction_layer_v2/assets/framework_populated/diction_pack/DP-SEMANTIC-CORE-V1.json` | done/prod…v2 | Semantic Core Diction Pack | Core semantic diction signals not present in libraries/ | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Promote after rewrite | Next | Unique asset; candidate for promotion to libraries/editorial_packs/ after review |
 | 104 | `done/production_extraction_layer_v2/assets/framework_populated/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json` | done/prod…v2 | Semantic Gating Rules (v2 copy) | Duplicate of libraries/editorial_packs version | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Archive / duplicate / stale / non-adopted | No | Duplicate | Duplicate | Later | Duplicate of libraries/editorial_packs/editorial_rule_pack/ERP-SEMANTIC-GATING-V1.json |
@@ -267,20 +305,20 @@ All 34 style preset JSON files in `done/production_extraction_layer_v2/assets/st
 
 | # | Source Path | Source Reservoir | Source Item Name | Short Description | Format | Likely Pack | Specific Target Item | Destination Layer | Writer-Facing? | Primary / Secondary / Duplicate | Promotion Action | Priority | Notes |
 |---|-----------|-----------------|-----------------|-------------------|--------|------------|---------------------|------------------|---------------|-------------------------------|-----------------|----------|-------|
-| 177 | `done/production_extraction_layer_v2/assets/runtime_prompt_assets/novelwriter_pipeline_prompt_registry_v1.json` | done/prod…v2 | Prompt Registry | Registry of all prompts used in the writing workflow | JSON | Pack 8 — Workflow Mode Bundles | mode_configuration_record.md | Library Asset | No | Standalone | Keep internal only | Later | Internal prompt registry; supports workflow mode configuration as engine-layer reference |
+| 177 | `done/production_extraction_layer_v2/assets/runtime_prompt_assets/novelwriter_pipeline_prompt_registry_v1.json` | done/prod…v2 | Prompt Registry | Registry of all prompts used in the writing workflow | JSON | Pack 8 — Workflow Mode Bundles | mode_configuration_record.md | Library Asset | No | Standalone | Keep internal only | Later | Internal prompt registry; supports workflow mode configuration as an internal reference |
 
 ### Supplemental Synthesis Bundles
 
 | # | Source Path | Source Reservoir | Source Item Name | Short Description | Format | Likely Pack | Specific Target Item | Destination Layer | Writer-Facing? | Primary / Secondary / Duplicate | Promotion Action | Priority | Notes |
 |---|-----------|-----------------|-----------------|-------------------|--------|------------|---------------------|------------------|---------------|-------------------------------|-----------------|----------|-------|
-| 178 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/continuity_checkpoint_bundle.json` | done/prod…v2 | Continuity Checkpoint Bundle | Continuity checkpoints for editorial assessment | JSON | Pack 5 — Continuity Ledger | continuity_ledger.md | Library Asset | No | Standalone | Use as example seed | Next | Useful as example seed for continuity ledger population |
+| 178 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/continuity_checkpoint_bundle.json` | done/prod…v2 | Continuity Checkpoint Bundle | Continuity checkpoints for editorial assessment | JSON | Pack 5 — Continuity Ledger | Example companion for `docs/templates/05_continuity_ledger/continuity_ledger.md` | Example | No | Standalone | Use as example seed | Next | Example-seed source for continuity-ledger population rather than a reusable Library Asset |
 | 179 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/diction_pack_enrichment_bundle.json` | done/prod…v2 | Diction Pack Enrichment Bundle | Enrichment data for diction pack content | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Next | Enrichment material for diction overlay population |
 | 180 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/diction_pack_evidence_bundle.json` | done/prod…v2 | Diction Pack Evidence Bundle | Evidence base supporting diction pack selections | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Later | Supporting evidence for diction asset decisions; research-grade reference |
 | 181 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/narrative_graph_precursor_bundle.json` | done/prod…v2 | Narrative Graph Precursor Bundle | Precursor data for narrative interaction graph assets | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Next | Precursor data for narrative graph Library Asset development |
 | 182 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/omnibus_scene_database_precursor_bundle.json` | done/prod…v2 | Scene Database Precursor Bundle | Scene database precursor for scene lexicon development | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Later | Large precursor dataset; supports scene lexicon enrichment |
-| 183 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/persona_system_precursor_bundle.json` | done/prod…v2 | Persona System Precursor Bundle | Character persona system precursor data | JSON | Pack 3 — Character | character_document.md | Library Asset | No | Standalone | Use as example seed | Next | Persona data usable as example seed for character document templates |
+| 183 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/persona_system_precursor_bundle.json` | done/prod…v2 | Persona System Precursor Bundle | Character persona system precursor data | JSON | Pack 3 — Character | Example companion for `docs/templates/03_character/character_document.md` | Example | No | Standalone | Use as example seed | Next | Example-seed source for character-document population rather than a reusable Library Asset |
 | 184 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/phrase_pattern_pack_precursor_bundle.json` | done/prod…v2 | Phrase Pattern Precursor Bundle | Precursor data for phrase pattern pack development | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Later | Precursor data for phrase pattern Library Asset enrichment |
-| 185 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/qa_evaluation_fixture_bundle.json` | done/prod…v2 | Editorial Evaluation Fixture Bundle | Test fixtures for editorial assessment evaluation | JSON | Pack 6 — Editorial Assessment + Revision Plan | editorial_assessment.md | Example | No | Standalone | Use as example seed | Next | Test fixture data usable as example seeds for editorial assessment templates |
+| 185 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/qa_evaluation_fixture_bundle.json` | done/prod…v2 | Editorial Evaluation Fixture Bundle | Test fixtures for editorial assessment evaluation | JSON | Pack 6 — Editorial Assessment + Revision Plan | Example companion for `docs/templates/06_editorial_assessment_revision_plan/editorial_assessment.md` | Example | No | Standalone | Use as example seed | Next | Example-seed source for editorial-assessment population rather than template content |
 | 186 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/scene_lexicon_evidence_bundle.json` | done/prod…v2 | Scene Lexicon Evidence Bundle | Evidence base supporting scene lexicon selections | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Later | Supporting evidence for scene lexicon asset decisions |
 | 187 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/scene_lexicon_pack_enrichment_bundle.json` | done/prod…v2 | Scene Lexicon Enrichment Bundle | Enrichment data for scene lexicon content | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Use as support source | Next | Enrichment material for scene lexicon overlay population |
 | 188 | `done/production_extraction_layer_v2/assets/supplemental_synthesis_bundles/story_similarity_evaluation_bundle__hold_2.json` | done/prod…v2 | Story Similarity Evaluation (Hold 2) | Story similarity evaluation data — held for future review | JSON | Pack 9 — Framework Overlays | framework_overlay_configuration.md | Library Asset | No | Standalone | Keep internal only | Later | Held (hold-2) evaluation bundle; deferred pending future review |
@@ -316,10 +354,14 @@ All 11 report files in `done/production_extraction_layer_v2/reports/` are proces
 | Wave 1 items | 19 |
 | Wave 2 items | 75 |
 | Wave 3 items | 106 |
-| Mapped to Definition | 18 |
-| Mapped to Library Asset | 91 |
-| Mapped to Example | 1 |
-| Mapped to Archive / duplicate / stale | 90 |
+| Pack-assigned items | 185 |
+| Pack-unassigned process-era archive items | 15 |
+| Mapped to Definition | 8 |
+| Mapped to Template support | 10 |
+| Mapped to Document support source | 2 |
+| Mapped to Library Asset | 87 |
+| Mapped to Example | 3 |
+| Mapped to Archive / duplicate / stale / non-adopted | 90 |
 | Priority: Now | 78 |
 | Priority: Next | 24 |
 | Priority: Later | 98 |
