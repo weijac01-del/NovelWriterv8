@@ -20,6 +20,8 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
 
   return {
     checkpoint: {
+      project_id: session.project_id,
+      project_title: session.project_title ?? null,
       status:
         session.status === 'completed'
           ? 'completed'

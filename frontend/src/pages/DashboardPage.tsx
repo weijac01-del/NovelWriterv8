@@ -39,9 +39,16 @@ export function DashboardPage() {
   const runsColumns = [
     {
       key: 'checkpoint_id',
-      label: 'Project ID',
+      label: 'Workflow ID',
       render: (row: RunSummary) => (
         <span className="text-mono text-sm truncate">{row.checkpoint_id}</span>
+      ),
+    },
+    {
+      key: 'project_title',
+      label: 'Project',
+      render: (row: RunSummary) => (
+        <span className="text-sm">{row.project_title ?? row.project_id ?? '—'}</span>
       ),
     },
     {
@@ -76,7 +83,11 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              navigate('/workstation');
+              navigate(
+                row.project_id
+                  ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
+                  : '/workstation',
+              );
             }}
           >
             Writing Studio

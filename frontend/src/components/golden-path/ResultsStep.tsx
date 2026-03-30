@@ -32,6 +32,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exports: ExportFile[] = runExports.length > 0 ? runExports : allExports;
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
   const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
+  const projectId = (runDetail.checkpoint['project_id'] as string | undefined) ?? null;
+  const workstationLink = projectId ? `/workstation?project_id=${encodeURIComponent(projectId)}` : '/workstation';
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -504,7 +506,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           Continue in Writing Studio for full document governance, or open Planning Board for focused structural edits.
         </p>
         <div className="gp-results-next-options">
-          <Link to="/workstation" className="gp-results-next-option">
+          <Link to={workstationLink} className="gp-results-next-option">
             <span>🖊️</span> <span>Continue in Writing Studio</span>
           </Link>
           {specArtifacts.length > 0 && (
@@ -538,7 +540,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
       {/* Actions */}
       <div className="gp-results-actions">
-        <Link to="/workstation" className="btn btn-primary">
+        <Link to={workstationLink} className="btn btn-primary">
           🖊️ Open Writing Studio
         </Link>
         <Link to={`/runs/${encodeURIComponent(runId)}`} className="btn btn-secondary">

@@ -4869,6 +4869,9 @@ def _project_spec_id(project_id: str) -> str:
         detail = _golden_path_detail_payload(session)
         if isinstance(detail.get("spec_id"), str) and detail.get("spec_id"):
             return str(detail["spec_id"])
+        artifact_ids = [artifact_id for artifact_id in detail.get("artifact_ids", []) if isinstance(artifact_id, str)]
+        if artifact_ids:
+            return artifact_ids[0]
     raise HTTPException(status_code=404, detail="Project spec is not available yet.")
 
 

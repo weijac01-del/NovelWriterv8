@@ -40,11 +40,12 @@ export function RunsPage() {
   const runs = (data?.runs ?? []).filter((r) => {
     if (!search) return true;
     const q = search.toLowerCase();
-    return (
-      r.checkpoint_id.toLowerCase().includes(q) ||
-      r.project_id?.toLowerCase().includes(q) ||
-      r.status?.toLowerCase().includes(q)
-    );
+      return (
+        r.checkpoint_id.toLowerCase().includes(q) ||
+        r.project_id?.toLowerCase().includes(q) ||
+        r.project_title?.toLowerCase().includes(q) ||
+        r.status?.toLowerCase().includes(q)
+      );
   });
 
   const columns = [
@@ -66,7 +67,7 @@ export function RunsPage() {
       key: 'project_id',
       label: 'Project',
       render: (row: RunSummary) => (
-        <span className="text-sm">{row.project_id ?? '—'}</span>
+        <span className="text-sm">{row.project_title ?? row.project_id ?? '—'}</span>
       ),
     },
     {
@@ -94,7 +95,11 @@ export function RunsPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              navigate('/workstation');
+              navigate(
+                row.project_id
+                  ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
+                  : '/workstation',
+              );
             }}
           >
             Writing Studio

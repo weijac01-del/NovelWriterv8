@@ -74,6 +74,15 @@ export function PlanningHubPage() {
                   <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(board.run_id)}/planning`}>
                     Open Planning Board
                   </Link>
+                  {board.project_id && (
+                    <Link
+                      className="btn btn-ghost"
+                      style={{ marginLeft: 8 }}
+                      to={`/workstation?project_id=${encodeURIComponent(board.project_id)}&tab=planning`}
+                    >
+                      Writing Studio
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

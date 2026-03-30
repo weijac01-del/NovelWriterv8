@@ -70,7 +70,7 @@ export interface GoldenPathConceptCandidate {
 
 export interface GoldenPathRunDetail {
   run_id: string;
-  project_id: string;
+  project_id?: string;
   project_title?: string | null;
   status: string;
   created_at: string;

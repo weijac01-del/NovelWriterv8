@@ -113,7 +113,16 @@ export function PlanningWorkspacePage() {
         </div>
         <div className="page-actions">
           <Link className="btn btn-secondary" to="/planning">All Planning Boards</Link>
-          <Link className="btn btn-secondary" to="/workstation">Writing Studio</Link>
+          <Link
+            className="btn btn-secondary"
+            to={
+              data.project_id
+                ? `/workstation?project_id=${encodeURIComponent(data.project_id)}&tab=planning`
+                : '/workstation'
+            }
+          >
+            Writing Studio
+          </Link>
         </div>
       </div>
 
