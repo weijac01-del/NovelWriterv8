@@ -21,13 +21,20 @@ function statusVariant(status?: string) {
 
 export function RunsPage() {
   const navigate = useNavigate();
-  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['runs', statusFilter],
-    queryFn: () => getRuns(statusFilter ? { status: statusFilter } : undefined),
+    queryKey: ['runs', statusFilter, currentProjectId],
+    queryFn: () => {
+      const params: { status?: string; project_id?: string } = {};
+      if (statusFilter) params.status = statusFilter;
+      if (currentProjectId) params.project_id = currentProjectId;
+      return getRuns(Object.keys(params).length > 0 ? params : undefined);
+    },
   });
 
   const handleFilterChange = useCallback((_label: string, value: string) => {
@@ -97,11 +104,13 @@ export function RunsPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              if (row.project_id) setLastProjectId(row.project_id);
+              if (row.project_id) {
+                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+              }
               navigate(
                 row.project_id
                   ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
-                  : '/workstation',
+                  : '/projects',
               );
             }}
           >
@@ -111,7 +120,9 @@ export function RunsPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              if (row.project_id) setLastProjectId(row.project_id);
+              if (row.project_id) {
+                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+              }
               navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
             }}
           >
@@ -140,7 +151,9 @@ export function RunsPage() {
         <div>
           <h1 className="page-title">Workflow History</h1>
           <p className="page-subtitle">
-            Workflow History — Review past and current writing sessions
+            {currentProjectTitle
+              ? `${currentProjectTitle} — Review past and current writing sessions`
+              : 'Workflow History — Review past and current writing sessions'}
           </p>
         </div>
       </div>

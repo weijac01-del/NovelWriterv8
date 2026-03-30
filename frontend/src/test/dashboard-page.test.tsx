@@ -21,7 +21,12 @@ function LocationEcho() {
 describe('dashboard planning reentry', () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    useAppStore.setState({ lastSurface: 'planning-board', lastProjectId: 'PROJ-001' });
+    useAppStore.setState({
+      lastSurface: 'planning-board',
+      lastProjectId: 'PROJ-001',
+      currentProjectId: 'PROJ-001',
+      currentProjectTitle: 'Test Project',
+    });
     vi.mocked(getDashboard).mockResolvedValue({
       repair_queue: 1,
       recent_artifacts: 3,
@@ -53,7 +58,7 @@ describe('dashboard planning reentry', () => {
     );
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument());
-    await waitFor(() => expect(screen.queryByText('Loading recent projects…')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Loading recent workflows…')).not.toBeInTheDocument());
 
     const planningLabels = await screen.findAllByText('📋 Planning Board');
     const planningCard = planningLabels

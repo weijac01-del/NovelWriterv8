@@ -39,6 +39,13 @@ interface AppState {
   /** Last project identity used on a primary surface. Persisted for reentry routing. */
   lastProjectId: string | null;
   setLastProjectId: (projectId: string | null) => void;
+
+  /** Currently selected project ID — first-class app context. Persisted across reloads. */
+  currentProjectId: string | null;
+  /** Currently selected project title for display. Persisted across reloads. */
+  currentProjectTitle: string | null;
+  /** Set the active project context. Pass null to clear. */
+  setCurrentProject: (projectId: string | null, projectTitle?: string | null) => void;
 }
 
 let toastCounter = 0;
@@ -75,6 +82,15 @@ export const useAppStore = create<AppState>()(
       setLastSurface: (surface) => set({ lastSurface: surface }),
       lastProjectId: null,
       setLastProjectId: (projectId) => set({ lastProjectId: projectId }),
+
+      currentProjectId: null,
+      currentProjectTitle: null,
+      setCurrentProject: (projectId, projectTitle) =>
+        set({
+          currentProjectId: projectId,
+          currentProjectTitle: projectTitle ?? null,
+          lastProjectId: projectId,
+        }),
     }),
     {
       name: 'nw-app-ui-state',
@@ -83,6 +99,8 @@ export const useAppStore = create<AppState>()(
         searchQuery: state.searchQuery,
         lastSurface: state.lastSurface,
         lastProjectId: state.lastProjectId,
+        currentProjectId: state.currentProjectId,
+        currentProjectTitle: state.currentProjectTitle,
       }),
     },
   ),

@@ -21,8 +21,9 @@ function statusVariant(status?: string) {
 export function DashboardPage() {
   const navigate = useNavigate();
   const lastSurface = useAppStore((s) => s.lastSurface);
-  const lastProjectId = useAppStore((s) => s.lastProjectId);
-  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
 
   const dashboardQuery = useQuery({
     queryKey: ['dashboard'],
@@ -30,29 +31,27 @@ export function DashboardPage() {
   });
 
   const runsQuery = useQuery({
-    queryKey: ['runs'],
-    queryFn: () => getRuns(),
+    queryKey: ['runs', currentProjectId],
+    queryFn: () => getRuns(currentProjectId ? { project_id: currentProjectId } : undefined),
   });
 
   const data = dashboardQuery.data;
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? data?.recent_runs?.slice(0, 10) ?? [];
   const hasExistingWork = recentRuns.length > 0;
-  const preferredProjectId = lastProjectId ?? recentRuns.find((run) => run.project_id)?.project_id ?? null;
+
   const openWritingStudio = () => {
-    if (preferredProjectId) {
-      setLastProjectId(preferredProjectId);
-      navigate(`/workstation?project_id=${encodeURIComponent(preferredProjectId)}`);
+    if (currentProjectId) {
+      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}`);
       return;
     }
-    navigate('/workstation');
+    navigate('/projects');
   };
   const openPlanningBoard = () => {
-    if (preferredProjectId) {
-      setLastProjectId(preferredProjectId);
-      navigate(`/workstation?project_id=${encodeURIComponent(preferredProjectId)}&tab=planning`);
+    if (currentProjectId) {
+      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}&tab=planning`);
       return;
     }
-    navigate('/planning');
+    navigate('/projects');
   };
 
   const runsColumns = [
@@ -102,11 +101,13 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              if (row.project_id) setLastProjectId(row.project_id);
+              if (row.project_id) {
+                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+              }
               navigate(
                 row.project_id
                   ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
-                  : '/workstation',
+                  : '/projects',
               );
             }}
           >
@@ -116,7 +117,9 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              if (row.project_id) setLastProjectId(row.project_id);
+              if (row.project_id) {
+                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+              }
               navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
             }}
           >
@@ -132,7 +135,11 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Project Overview</h1>
-          <p className="page-subtitle">Your projects — continue where you left off or start something new</p>
+          <p className="page-subtitle">
+            {currentProjectTitle
+              ? `${currentProjectTitle} — continue where you left off or start something new`
+              : 'Your projects — continue where you left off or start something new'}
+          </p>
         </div>
       </div>
 
@@ -215,14 +222,14 @@ export function DashboardPage() {
       </div>
 
       {/* Recent projects table */}
-      <Card title="Recent Projects" subtitle="Resume an existing project or start a new workflow">
+      <Card title="Recent Workflows" subtitle="Resume an existing workflow or start a new one">
         {runsQuery.isLoading ? (
-          <LoadingSpinner message="Loading recent projects…" />
+          <LoadingSpinner message="Loading recent workflows…" />
         ) : (
           <DataTable<RunSummary>
             columns={runsColumns}
             data={recentRuns}
-            emptyMessage="No projects found — start a new project above"
+            emptyMessage="No workflows found for this project — start a new project above"
           />
         )}
       </Card>

@@ -1,12 +1,20 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+
+vi.mock('../api/client', () => ({
+  getProjects: vi.fn().mockResolvedValue({ projects: [] }),
+  getRuns: vi.fn().mockResolvedValue({ runs: [] }),
+}));
+
 import App from '../App';
 
 describe('app routes', () => {
-  it('redirects root route to project overview (hybrid default)', async () => {
+  it('redirects root route to project selection', async () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Project Overview' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+    );
   });
 });

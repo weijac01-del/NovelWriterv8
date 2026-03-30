@@ -202,7 +202,8 @@ export function WorkstationPage() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
-  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const storeProjectId = useAppStore((s) => s.currentProjectId);
   const requestedWorkspaceTab = searchParams.get('tab');
   const initialWorkspaceTab: WorkspaceTab | null = requestedWorkspaceTab
     && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
@@ -221,11 +222,24 @@ export function WorkstationPage() {
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
   const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
-  const projectId = searchParams.get('project_id') ?? 'PROJ-001';
 
+  // Resolve project ID: URL param takes precedence (deep link), then store context
+  const urlProjectId = searchParams.get('project_id');
+  const projectId = urlProjectId ?? storeProjectId ?? '';
+
+  // Sync: if URL has project_id, adopt it as current project context
   useEffect(() => {
-    setLastProjectId(projectId);
-  }, [projectId, setLastProjectId]);
+    if (urlProjectId && urlProjectId !== storeProjectId) {
+      setCurrentProject(urlProjectId);
+    }
+  }, [urlProjectId, storeProjectId, setCurrentProject]);
+
+  // If no project at all, redirect to project selection
+  useEffect(() => {
+    if (!projectId) {
+      navigate('/projects', { replace: true });
+    }
+  }, [projectId, navigate]);
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph', projectId],

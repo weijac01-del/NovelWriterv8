@@ -194,7 +194,7 @@ export const unlockArtifact = (id: string) =>
 export const getWorkstationGraph = (projectId: string) =>
   request<WorkstationGraphResponse>(`/api/workstation/project-graph?project_id=${encodeURIComponent(projectId)}`);
 
-export const renameBinderNode = (nodeId: string, title: string, projectId = 'PROJ-001') =>
+export const renameBinderNode = (nodeId: string, title: string, projectId : string) =>
   request<{ ok: boolean; node_id: string; title: string }>(
     `/api/workstation/project-graph/rename?project_id=${encodeURIComponent(projectId)}`,
     {
@@ -209,7 +209,7 @@ export const reorderBinderNodes = (
   options?: { projectId?: string; sortedMode?: boolean; filteredMode?: boolean },
 ) =>
   request<{ ok: boolean }>(
-    `/api/workstation/project-graph/reorder?project_id=${encodeURIComponent(options?.projectId ?? 'PROJ-001')}`,
+    `/api/workstation/project-graph/reorder?project_id=${encodeURIComponent(options?.projectId ?? '')}`,
     {
       method: 'PATCH',
       body: JSON.stringify({
@@ -224,7 +224,7 @@ export const reorderBinderNodes = (
 export const updateCheckpointDecision = (
   checkpointId: string,
   payload: { status: 'approved' | 'rejected' | 'pending' | 'defaulted'; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<{ ok: boolean }>(
     `/api/workstation/checkpoints/${encodeURIComponent(checkpointId)}?project_id=${encodeURIComponent(projectId)}`,
@@ -234,12 +234,12 @@ export const updateCheckpointDecision = (
     },
   );
 
-export const getRuntimeControlCatalog = (projectId = 'PROJ-001') =>
+export const getRuntimeControlCatalog = (projectId : string) =>
   request<RuntimeControlCatalogResponse>(
     `/api/workstation/runtime-controls/catalog?project_id=${encodeURIComponent(projectId)}`,
   );
 
-export const getRuntimeControlDetail = (controlPath: string, projectId = 'PROJ-001') =>
+export const getRuntimeControlDetail = (controlPath: string, projectId : string) =>
   request<RuntimeControlDetailResponse>(
     `/api/workstation/runtime-controls/detail?control_path=${encodeURIComponent(controlPath)}&project_id=${encodeURIComponent(projectId)}`,
   );
@@ -247,7 +247,7 @@ export const getRuntimeControlDetail = (controlPath: string, projectId = 'PROJ-0
 export const updateRuntimeControl = (
   controlPath: string,
   payload: { selectedId: string; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<RuntimeControlUpdateResponse>(
     `/api/workstation/runtime-controls/${encodeURIComponent(controlPath)}?project_id=${encodeURIComponent(projectId)}`,
@@ -262,7 +262,7 @@ export const updateRuntimeControl = (
 
 export const createSpecChangeRequest = (
   payload: { rationale: string; requestedChanges: Array<Record<string, unknown>> },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<{ ok: boolean; request_id: string; artifact: Record<string, unknown> }>(
     `/api/workstation/spec-change-requests?project_id=${encodeURIComponent(projectId)}`,
@@ -275,7 +275,7 @@ export const createSpecChangeRequest = (
     },
   );
 
-export const bootstrapChapterPackets = (projectId = 'PROJ-001') =>
+export const bootstrapChapterPackets = (projectId : string) =>
   request<ChapterPacketBootstrapResponse>(
     `/api/workstation/chapter-packets/bootstrap?project_id=${encodeURIComponent(projectId)}`,
     { method: 'POST' },
@@ -283,12 +283,12 @@ export const bootstrapChapterPackets = (projectId = 'PROJ-001') =>
 
 export const getChapterPackets = (params?: { projectId?: string; packetId?: string }) => {
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? 'PROJ-001');
+  query.set('project_id', params?.projectId ?? '');
   if (params?.packetId) query.set('packet_id', params.packetId);
   return request<ChapterPacketListResponse>(`/api/workstation/chapter-packets?${query.toString()}`);
 };
 
-export const getChapterPacketDetail = (packetRef: string, projectId = 'PROJ-001') =>
+export const getChapterPacketDetail = (packetRef: string, projectId : string) =>
   request<{ project_id: string; packet: ChapterPacketListResponse['packets'][number]; release_state: ChapterPacketListResponse['release_state'] }>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}?project_id=${encodeURIComponent(projectId)}`,
   );
@@ -296,7 +296,7 @@ export const getChapterPacketDetail = (packetRef: string, projectId = 'PROJ-001'
 export const updateChapterPacket = (
   packetRef: string,
   payload: { manuscriptHtml: string; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}?project_id=${encodeURIComponent(projectId)}`,
@@ -309,7 +309,7 @@ export const updateChapterPacket = (
     },
   );
 
-export const draftChapterPacket = (packetRef: string, projectId = 'PROJ-001') =>
+export const draftChapterPacket = (packetRef: string, projectId : string) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/draft?project_id=${encodeURIComponent(projectId)}`,
     { method: 'POST' },
@@ -318,7 +318,7 @@ export const draftChapterPacket = (packetRef: string, projectId = 'PROJ-001') =>
 export const reviewChapterPacketContinuity = (
   packetRef: string,
   payload: { decisions: Array<{ proposalId: string; decision: 'commit' | 'reject' }>; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/continuity/review?project_id=${encodeURIComponent(projectId)}`,
@@ -334,7 +334,7 @@ export const reviewChapterPacketContinuity = (
     },
   );
 
-export const rerunChapterPacketQa = (packetRef: string, projectId = 'PROJ-001') =>
+export const rerunChapterPacketQa = (packetRef: string, projectId : string) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/qa-rerun?project_id=${encodeURIComponent(projectId)}`,
     { method: 'POST' },
@@ -343,7 +343,7 @@ export const rerunChapterPacketQa = (packetRef: string, projectId = 'PROJ-001') 
 export const reviseChapterPacket = (
   packetRef: string,
   payload: { lane: 'developmental' | 'continuity' | 'line'; taskIds?: string[]; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/revision?project_id=${encodeURIComponent(projectId)}`,
@@ -357,7 +357,7 @@ export const reviseChapterPacket = (
     },
   );
 
-export const regenerateChapterPacket = (packetRef: string, projectId = 'PROJ-001') =>
+export const regenerateChapterPacket = (packetRef: string, projectId : string) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/regenerate?project_id=${encodeURIComponent(projectId)}`,
     { method: 'POST' },
@@ -366,7 +366,7 @@ export const regenerateChapterPacket = (packetRef: string, projectId = 'PROJ-001
 export const approveChapterPacket = (
   packetRef: string,
   payload: { status: 'approved' | 'rejected'; note?: string | null },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/approval?project_id=${encodeURIComponent(projectId)}`,
@@ -381,7 +381,7 @@ export const approveChapterPacket = (
 
 export const getPlanningGrid = (params?: { projectId?: string; specId?: string; sortBy?: string; filterStatus?: string }) => {
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? 'PROJ-001');
+  query.set('project_id', params?.projectId ?? '');
   if (params?.specId) query.set('spec_id', params.specId);
   if (params?.sortBy) query.set('sort_by', params.sortBy);
   if (params?.filterStatus) query.set('filter_status', params.filterStatus);
@@ -394,7 +394,7 @@ export const updatePlanningRow = (
   params?: { projectId?: string; specId?: string },
 ) => {
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? 'PROJ-001');
+  query.set('project_id', params?.projectId ?? '');
   if (params?.specId) query.set('spec_id', params.specId);
   return request<{ ok: boolean }>(`/api/workstation/planning-grid/${encodeURIComponent(rowId)}?${query.toString()}`, {
     method: 'PATCH',
@@ -407,7 +407,7 @@ export const reorderPlanningRows = (
   options?: { projectId?: string; specId?: string; sortedMode?: boolean; filteredMode?: boolean },
 ) => {
   const query = new URLSearchParams();
-  query.set('project_id', options?.projectId ?? 'PROJ-001');
+  query.set('project_id', options?.projectId ?? '');
   if (options?.specId) query.set('spec_id', options.specId);
   return request<{ ok: boolean }>(`/api/workstation/planning-grid/reorder?${query.toString()}`, {
     method: 'POST',
@@ -425,7 +425,7 @@ export const exportWorkstationPackage = (
     artifactId?: string | null;
     checkpointId?: string | null;
   },
-  projectId = 'PROJ-001',
+  projectId : string,
 ) =>
   request<WorkstationExportResponse>(`/api/workstation/export-package?project_id=${encodeURIComponent(projectId)}`, {
     method: 'POST',

@@ -1,8 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
+import { useAppStore } from '../store/appStore';
 
 export function PlanningHubPage() {
+  const navigate = useNavigate();
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['planning-boards'],
     queryFn: getPlanningBoards,
@@ -22,7 +28,19 @@ export function PlanningHubPage() {
     );
   }
 
-  const boards = data?.planning_boards ?? [];
+  const allBoards = data?.planning_boards ?? [];
+  // Filter to current project if selected
+  const boards = currentProjectId
+    ? allBoards.filter((b) => b.project_id === currentProjectId)
+    : allBoards;
+
+  const openWritingStudio = () => {
+    if (currentProjectId) {
+      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}`);
+    } else {
+      navigate('/projects');
+    }
+  };
 
   return (
     <div>
@@ -30,11 +48,13 @@ export function PlanningHubPage() {
         <div>
           <h1 className="page-title">Planning Board</h1>
           <p className="page-subtitle">
-            Focused structural planning reached from Workflow and Writing Studio — binder, outliner, and corkboard views
+            {currentProjectTitle
+              ? `${currentProjectTitle} — Focused structural planning with binder, outliner, and corkboard views`
+              : 'Focused structural planning reached from Workflow and Writing Studio — binder, outliner, and corkboard views'}
           </p>
         </div>
         <div className="page-actions">
-          <Link className="btn btn-secondary" to="/workstation">Open Writing Studio</Link>
+          <button className="btn btn-secondary" onClick={openWritingStudio}>Open Writing Studio</button>
         </div>
       </div>
 
@@ -51,11 +71,13 @@ export function PlanningHubPage() {
         <div className="card">
           <div className="card-body">
             <p className="text-sm text-muted">
-              No planning boards yet. Start a guided workflow or create a new project to generate your first planning board.
+              {currentProjectId
+                ? 'No planning boards for this project yet. Start a guided workflow or create a new project to generate your first planning board.'
+                : 'No planning boards yet. Start a guided workflow or create a new project to generate your first planning board.'}
             </p>
             <div className="flex gap-2" style={{ marginTop: 12 }}>
               <Link className="btn btn-primary" to="/new-run">Start a New Project</Link>
-              <Link className="btn btn-secondary" to="/workstation">Open Writing Studio</Link>
+              <button className="btn btn-secondary" onClick={openWritingStudio}>Open Writing Studio</button>
             </div>
           </div>
         </div>
@@ -75,13 +97,18 @@ export function PlanningHubPage() {
                     Open Planning Board
                   </Link>
                   {board.project_id && (
-                    <Link
+                    <button
                       className="btn btn-ghost"
                       style={{ marginLeft: 8 }}
-                      to={`/workstation?project_id=${encodeURIComponent(board.project_id)}&tab=planning`}
+                      onClick={() => {
+                        if (board.project_id) {
+                          setCurrentProject(board.project_id);
+                        }
+                        navigate(`/workstation?project_id=${encodeURIComponent(board.project_id)}&tab=planning`);
+                      }}
                     >
                       Writing Studio
-                    </Link>
+                    </button>
                   )}
                 </div>
               </div>
