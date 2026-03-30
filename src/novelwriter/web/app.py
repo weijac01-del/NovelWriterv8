@@ -10430,10 +10430,10 @@ def create_app() -> FastAPI:
         spec = spec_run.spec.model_copy(
             update={
                 "mode_metadata": ModeMetadata(
-                    workflow_mode="quick_draft",
-                    default_mode=False,
-                    stronger_lock_posture=True,
-                    mode_note="Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile.",
+                    workflow_mode="hybrid",
+                    default_mode=True,
+                    stronger_lock_posture=False,
+                    mode_note="Hybrid is the default operating mode; lock remains explicit for governing downstream work.",
                 )
             }
         )
