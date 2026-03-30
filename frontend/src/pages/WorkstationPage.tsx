@@ -72,6 +72,9 @@ interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
 }
 
+const VALID_WORKSPACE_TABS = ['artifact', 'planning', 'raw'] as const;
+type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
+
 function buildTree(nodes: WorkstationBinderNode[], rootId: string): BinderNodeData[] {
   const map = new Map<string, BinderNodeData>();
   nodes.forEach((node) => map.set(node.id, { ...node, children: [] }));
@@ -187,6 +190,10 @@ export function WorkstationPage() {
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
   const requestedWorkspaceTab = searchParams.get('tab');
+  const initialWorkspaceTab: WorkspaceTab = requestedWorkspaceTab
+    && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
+    ? (requestedWorkspaceTab as WorkspaceTab)
+    : 'artifact';
 
   const [selectedNode, setSelectedNode] = useState<WorkstationBinderNode | null>(null);
   const [selectedSpecId, setSelectedSpecId] = useState('SPEC-000001');
@@ -197,11 +204,7 @@ export function WorkstationPage() {
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [createRevision, setCreateRevision] = useState(false);
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const [workspaceTab, setWorkspaceTab] = useState<'artifact' | 'planning' | 'raw'>(
-    requestedWorkspaceTab === 'artifact' || requestedWorkspaceTab === 'planning' || requestedWorkspaceTab === 'raw'
-      ? requestedWorkspaceTab
-      : 'artifact',
-  );
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>(initialWorkspaceTab);
   const [inspectorTab, setInspectorTab] = useState<'checkpoint' | 'history' | 'lineage' | 'diff' | 'export'>('checkpoint');
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
@@ -600,7 +603,7 @@ export function WorkstationPage() {
     onError: (error) => addToast(`Control update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
-  const chapterMutationSuccess = (message: string) => {
+  const handleChapterMutationSuccess = (message: string) => {
     queryClient.invalidateQueries({ queryKey: ['chapter-packets'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-workstation'] });
     queryClient.invalidateQueries({ queryKey: ['artifact-history'] });
@@ -615,7 +618,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return updateChapterPacket(selectedPacket.packet_id, { manuscriptHtml: chapterDraftBuffer });
     },
-    onSuccess: () => chapterMutationSuccess('Chapter text saved'),
+    onSuccess: () => handleChapterMutationSuccess('Chapter text saved'),
     onError: (error) => addToast(`Chapter save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -624,7 +627,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return draftChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: () => chapterMutationSuccess('Chapter drafted from the locked blueprint'),
+    onSuccess: () => handleChapterMutationSuccess('Chapter drafted from the locked blueprint'),
     onError: (error) => addToast(`Draft failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -639,7 +642,7 @@ export function WorkstationPage() {
         })),
       });
     },
-    onSuccess: () => chapterMutationSuccess('Continuity review applied'),
+    onSuccess: () => handleChapterMutationSuccess('Continuity review applied'),
     onError: (error) => addToast(`Continuity review failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -648,7 +651,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return rerunChapterPacketQa(selectedPacket.packet_id);
     },
-    onSuccess: () => chapterMutationSuccess('Editorial check completed'),
+    onSuccess: () => handleChapterMutationSuccess('Editorial check completed'),
     onError: (error) => addToast(`Editorial check failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -660,7 +663,7 @@ export function WorkstationPage() {
         .map((task) => task.task_id);
       return reviseChapterPacket(selectedPacket.packet_id, { lane, taskIds });
     },
-    onSuccess: () => chapterMutationSuccess('Revision lane applied'),
+    onSuccess: () => handleChapterMutationSuccess('Revision lane applied'),
     onError: (error) => addToast(`Revision failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -669,7 +672,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return regenerateChapterPacket(selectedPacket.packet_id);
     },
-    onSuccess: () => chapterMutationSuccess('Redraft created a new chapter version'),
+    onSuccess: () => handleChapterMutationSuccess('Redraft created a new chapter version'),
     onError: (error) => addToast(`Regeneration failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
@@ -678,7 +681,7 @@ export function WorkstationPage() {
       if (!selectedPacket) throw new Error('No chapter packet selected');
       return approveChapterPacket(selectedPacket.packet_id, { status });
     },
-    onSuccess: (result) => chapterMutationSuccess(`Chapter ${result.packet.approval_status}`),
+    onSuccess: (result) => handleChapterMutationSuccess(`Chapter ${result.packet.approval_status}`),
     onError: (error) => addToast(`Approval failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 

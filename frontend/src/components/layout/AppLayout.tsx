@@ -22,7 +22,7 @@ const NAV_SECTIONS = [
  */
 function surfaceFromPath(pathname: string): PrimarySurface | null {
   if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
-  if (/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname) || pathname.startsWith('/planning')) return 'planning-board';
+  if (/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
   return null;
