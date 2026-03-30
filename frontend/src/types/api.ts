@@ -92,6 +92,8 @@ export interface GoldenPathSpecSummary {
   spec_id: string | null;
   lock_status: string;
   workflow_mode?: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series' | null;
+  default_mode?: boolean;
+  mode_note?: string | null;
   governing_state?: string | null;
   freshness_state?: string | null;
   genre: string | null;
