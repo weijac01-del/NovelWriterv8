@@ -181,7 +181,6 @@ The architecture canon defines the accepted product model. The product docs desc
 │   ├── schemas/         #   Schema documentation
 │   ├── qa/              #   Editorial Review checklists, rubrics, test cases
 │   └── ...              #   (proposals, templates, indexes, etc.)
-├── archive/             # Legacy/recovery files (historical reference)
 └── .github/             # CI/CD, PR templates, copilot instructions
 ```
 
