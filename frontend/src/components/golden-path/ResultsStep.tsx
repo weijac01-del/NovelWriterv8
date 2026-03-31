@@ -69,6 +69,19 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     governanceActions,
   } = useProjectHandoffState(projectId);
 
+  const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
+  const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
+  const qaPassed = runDetail.checkpoint['qa_passed'];
+  const workflowMode = specSummary?.workflow_mode ?? null;
+  const modeNote = specSummary?.mode_note ?? formatWorkflowModeNote(workflowMode, specSummary?.default_mode ?? false);
+  const qaStatus: string =
+    qaPassed === true ? 'passed'
+    : qaPassed === false ? 'failed'
+    : issues.length > 0 ? 'issues'
+    : isFailed ? 'failed'
+    : overallStatus === 'completed' ? 'passed'
+    : 'pending';
+
   // Governance-aware export readiness (supplements workflow-level check)
   const govExportQuery = useQuery({
     queryKey: ['governance-export-readiness', projectId],
@@ -127,19 +140,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     const lower = f.name.toLowerCase();
     return lower.includes('manuscript') || lower.includes('novel') || lower.includes('draft');
   });
-
-  const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
-  const revisionApplied = Boolean(runDetail.checkpoint['revision_applied']);
-  const qaPassed = runDetail.checkpoint['qa_passed'];
-  const workflowMode = specSummary?.workflow_mode ?? null;
-  const modeNote = specSummary?.mode_note ?? formatWorkflowModeNote(workflowMode, specSummary?.default_mode ?? false);
-  const qaStatus: string =
-    qaPassed === true ? 'passed'
-    : qaPassed === false ? 'failed'
-    : issues.length > 0 ? 'issues'
-    : isFailed ? 'failed'
-    : overallStatus === 'completed' ? 'passed'
-    : 'pending';
 
   const severityIcon = (severity: string) => {
     if (severity === 'error' || severity === 'critical') return '🔴';
