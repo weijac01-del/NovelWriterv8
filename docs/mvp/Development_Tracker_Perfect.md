@@ -13,7 +13,7 @@
 
 ## Interpretation Guardrail
 
-This tracker describes the **north-star destination** only. It is not a statement of what is currently implemented and it is not the MVP bar. Read alongside `Development_Tracker_MVP.md` and `Project Instructions/Checklist and Status.md`.
+This tracker describes the **north-star destination** only. It is not a statement of what is currently implemented and it is not the MVP bar. Read alongside `Development_Tracker_MVP.md` and `docs/project-instructions/Checklist and Status.md`.
 
 ---
 

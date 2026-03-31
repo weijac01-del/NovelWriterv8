@@ -310,7 +310,7 @@ This decision memo is accepted when it answers all of the following unambiguousl
 - Does `novel_spec` survive?
 - Do stages carry truth or do documents carry state?
 - What happens to the MVP guided workflow in the broader canon?
-- How is current repo behavior bridged to the migration target?
+- How does the current implementation preserve compatibility while following this product model?
 
 ## 18. Bottom Line
 

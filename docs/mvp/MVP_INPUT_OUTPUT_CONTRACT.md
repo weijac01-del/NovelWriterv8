@@ -64,6 +64,6 @@ A Workflow is output-complete only if final package includes:
 
 ## Future (Perfect-target, not MVP requirement)
 - Fully automated external trend connectors.
-- Full UI-led Blueprint editing/lock workflows.
+- Further Blueprint authoring ergonomics beyond the current guided review/edit/lock flow.
 - Fully automated multi-pass revision Workflow.
 - Rich visual orchestration/graph observability.

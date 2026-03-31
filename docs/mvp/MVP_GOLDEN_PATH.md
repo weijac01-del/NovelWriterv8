@@ -1,24 +1,24 @@
 # MVP Golden Path — Canonical Product Path (Official)
 
-> This document defines the **one official end-to-end way** NovelWriter is expected to work in MVP.
+> This document defines the **official guided MVP compatibility path** for NovelWriter.
 > If a behavior conflicts with this file, this file wins for MVP evaluation and demo purposes.
 
 > **Architecture note:** This guided path is the current MVP compatibility path within the broader
 > Workflow / Writing Studio / Quick Draft architecture defined in `PRODUCT_FOUNDATION.md` and
 > `SYSTEM_WORKFLOW.md`. Where the canon describes capabilities not yet implemented, this document
-> uses migration-safe wording that aligns with the target direction.
+> uses current-reality wording for the guided MVP evaluation path inside the broader product model.
 
 ---
 
 ## 1) MVP Definition (Exact)
 
-The NovelWriter MVP is a **single guided Workflow** where a user provides a minimal brief, the system produces and evaluates concepts, builds and locks a Novel Blueprint, drafts from that locked Blueprint, runs continuity + Editorial Review + revision, and exports a traceable package.
+The NovelWriter MVP is the **guided Workflow compatibility path** where a user provides a minimal brief, the system produces and evaluates concepts, builds and governs a Novel Blueprint, drafts from that governed Blueprint, runs continuity + Editorial Review + revision, and exports a traceable package.
 
 **Canonical stage order (MVP):**
 
 **input → normalize → concept → concept evaluation → Blueprint → readiness check/lock → planning → drafting → continuity → Editorial Review → revision → export**
 
-This is the official “how NovelWriter works today” path.
+This is the official guided path used for MVP evaluation and demo purposes today.
 
 ---
 

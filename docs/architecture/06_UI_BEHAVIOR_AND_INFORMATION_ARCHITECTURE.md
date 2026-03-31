@@ -1,8 +1,8 @@
 # UI Behavior and Information Architecture
 
-**Project:** PMJAK/NovelWriterv3
-**Status:** Active architecture reference (implemented navigation model reflected)
-**Date:** 2026-03-30
+**Project:** NovelWriter
+**Status:** Active canonical reference
+**Date:** 2026-03-31
 **Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model, Workflow Modes Spec
 
 ## 1. Purpose
@@ -134,16 +134,8 @@ Workflow should not:
 - imply no future change is possible after every lock point
 - trap writers away from Writing Studio
 
-### Keep the guided shell stable for now
-Do not expand the guided workflow into more steps yet.
-
-First:
-- fix meaning,
-- fix copy,
-- fix routing,
-- fix reentry,
-- fix context behavior,
-- and stabilize surface hierarchy.
+### Keep the guided shell coherent
+Do not expand the guided workflow into more steps unless surface meaning, routing, reentry, and context behavior remain coherent.
 
 ## 6. Writing Studio Behavior
 

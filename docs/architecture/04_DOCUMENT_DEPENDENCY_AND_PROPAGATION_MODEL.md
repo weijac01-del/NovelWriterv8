@@ -1,8 +1,8 @@
 # Document Dependency and Propagation Model
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** NovelWriter
+**Status:** Active canonical reference
+**Date:** 2026-03-31
 **Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy
 
 ## 1. Purpose
@@ -181,19 +181,19 @@ A canonical dependency example is:
 ## 12. Example Dependency Chains
 
 ### Default project planning chain
-Premise -> governs -> Beat Sheet  
-Beat Sheet -> governs -> Chapter Outline  
-Chapter Outline -> informs -> Chapter Brief  
-Character Document -> governs -> Character References in Chapter Brief  
-World Notes -> governs -> Continuity Ledger checks  
-Chapter Brief -> derives into -> Chapter Draft  
-Chapter Draft -> derives into -> Reverse Outline  
-Editorial Assessment -> informs -> Revision Plan  
+Premise -> governs -> Beat Sheet
+Beat Sheet -> governs -> Chapter Outline
+Chapter Outline -> informs -> Chapter Brief
+Character Document -> governs -> Character References in Chapter Brief
+World Notes -> governs -> Continuity Ledger checks
+Chapter Brief -> derives into -> Chapter Draft
+Chapter Draft -> derives into -> Reverse Outline
+Editorial Assessment -> informs -> Revision Plan
 Revision Plan -> governs -> Revision Pass Brief(s)
 
 ### Quick Draft chain
-Locked Governing Premise/Blueprint -> governs -> constrained planning payload  
-Constrained planning payload -> governs -> chapter generation  
+Locked Governing Premise/Blueprint -> governs -> constrained planning payload
+Constrained planning payload -> governs -> chapter generation
 Upstream change -> marks downstream stale/blocking faster than default mode
 
 ## 13. Visibility Rules

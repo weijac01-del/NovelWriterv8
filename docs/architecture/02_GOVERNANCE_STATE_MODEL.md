@@ -1,9 +1,9 @@
 # Governance State Model
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT_v5.md`
+**Project:** NovelWriter
+**Status:** Active canonical reference
+**Date:** 2026-03-31
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
 
 ## 1. Purpose
 
@@ -35,9 +35,9 @@ The system needs one shared model that explains:
 9. **Normalize overlapping vocabularies; do not explode them.**
 10. **Grow from current governance primitives; do not treat the repo as governance-empty.**
 
-## 3. Migration Discipline
+## 3. Compatibility Discipline
 
-The future governance model must be introduced with discipline.
+Governance evolution must preserve compatibility with the live system and avoid terminology drift.
 
 That means:
 - do not replace current lifecycle and lock fields in one shot,
@@ -47,7 +47,7 @@ That means:
 - map chapter-brief, approval, request, and lock concepts into the shared model rather than inventing parallel systems.
 
 ### Additive extension first
-During migration:
+During compatibility-sensitive evolution:
 - existing lifecycle and lock fields may remain in place,
 - new governance/review/freshness/export layers may be introduced additively,
 - backward-compatible mapping is preferred before hard replacement.
@@ -202,9 +202,9 @@ A reconcile/update pass may return:
 - or leave a document blocked
 
 ### 8.4 Review-gate / readiness transitions
-`not_checked -> in_review -> passed`  
-`not_checked -> in_review -> failed`  
-`failed -> passed` after repair  
+`not_checked -> in_review -> passed`
+`not_checked -> in_review -> failed`
+`failed -> passed` after repair
 `failed -> waived` only where policy allows
 
 ## 9. Downstream Impact Rules

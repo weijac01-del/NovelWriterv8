@@ -1,8 +1,8 @@
 # Canonical Document Taxonomy
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** NovelWriter
+**Status:** Active canonical reference
+**Date:** 2026-03-31
 **Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
 
 ## 1. Purpose
@@ -14,7 +14,7 @@ It exists because the current repo:
 - but still over-bundles too much substantive writing content into `novel_spec`,
 - and has drift between descriptive doc inventories and runtime/export/test document reality.
 
-This taxonomy sets the target object model for the product.
+This taxonomy sets the canonical object model for the product.
 
 ## 2. Core Principles
 
@@ -52,7 +52,7 @@ The detailed rule set for that lives in `ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT
 ## 5. Orchestration Shell and the Novel Blueprint
 
 ### `novel_spec`
-**Scope:** project  
+**Scope:** project
 **Role:** aggregate orchestration/governance shell
 
 `novel_spec` should contain:
@@ -91,77 +91,77 @@ The writer-facing governing design document should be called the **Novel Bluepri
 ### 6.1 Series-level documents
 
 #### Series Bible
-**Purpose:** master reference for a multi-book sequence  
-**Modes:** Series  
+**Purpose:** master reference for a multi-book sequence
+**Modes:** Series
 **First-class:** later / mode-specific
 
 #### Character Bible
-**Purpose:** persistent cross-book character canon  
-**Modes:** Series  
+**Purpose:** persistent cross-book character canon
+**Modes:** Series
 **First-class:** later / mode-specific
 
 #### World Bible
-**Purpose:** persistent cross-book world canon  
-**Modes:** Series, world-heavy projects  
+**Purpose:** persistent cross-book world canon
+**Modes:** Series, world-heavy projects
 **First-class:** later / mode-specific
 
 #### Series Arc Outline
-**Purpose:** multi-book structural plan  
-**Modes:** Series  
+**Purpose:** multi-book structural plan
+**Modes:** Series
 **First-class:** later / mode-specific
 
 ### 6.2 Project-level documents
 
 #### Premise
-**Purpose:** core project premise / project hook  
-**Modes:** all  
+**Purpose:** core project premise / project hook
+**Modes:** all
 **First-class:** yes
 
 #### Market Positioning
-**Purpose:** target audience, comps, positioning, constraints  
-**Modes:** all, especially commercial modes  
+**Purpose:** target audience, comps, positioning, constraints
+**Modes:** all, especially commercial modes
 **First-class:** yes
 
 #### Theme Statement / Controlling Idea
-**Purpose:** central argument/question/theme spine  
-**Modes:** optional but recommended  
+**Purpose:** central argument/question/theme spine
+**Modes:** optional but recommended
 **First-class:** yes
 
 #### Beat Sheet / Story Structure
-**Purpose:** high-level story architecture  
-**Modes:** Hybrid, Outliner, Quick Draft; optional in Discovery  
+**Purpose:** high-level story architecture
+**Modes:** Hybrid, Outliner, Quick Draft; optional in Discovery
 **First-class:** yes
 
 #### Chapter Outline
-**Purpose:** chapter-level structural plan  
-**Modes:** Outliner, Hybrid, Quick Draft; optional in Discovery  
+**Purpose:** chapter-level structural plan
+**Modes:** Outliner, Hybrid, Quick Draft; optional in Discovery
 **First-class:** yes, but migration may leave some chapter-planning structure inside the aggregate shell in the first pass
 
 #### Scene Cards
-**Purpose:** scene-level planning and rearrangement  
-**Modes:** Outliner strongly; optional elsewhere  
+**Purpose:** scene-level planning and rearrangement
+**Modes:** Outliner strongly; optional elsewhere
 **First-class:** later / optional
 
 #### World & Setting Notes
-**Purpose:** setting/world rules and reference  
-**Modes:** world-heavy projects, Series, Outliner/Hybrid  
+**Purpose:** setting/world rules and reference
+**Modes:** world-heavy projects, Series, Outliner/Hybrid
 **First-class:** yes
 
 #### Research Packet
-**Purpose:** sourced inputs, findings, support material  
-**Modes:** all  
+**Purpose:** sourced inputs, findings, support material
+**Modes:** all
 **First-class:** existing/retain
 
 #### Feedback Packet
-**Purpose:** external or internal feedback on target document  
-**Modes:** all  
+**Purpose:** external or internal feedback on target document
+**Modes:** all
 **First-class:** existing/retain
 
 ### 6.3 Character-level documents
 
 #### Character Document
-**Purpose:** one document per major character  
-**Modes:** all except minimal Discovery may defer it  
+**Purpose:** one document per major character
+**Modes:** all except minimal Discovery may defer it
 **First-class:** yes
 
 ##### High-value default fields
@@ -189,69 +189,69 @@ The writer-facing governing design document should be called the **Novel Bluepri
 ### 6.4 Draft / Execution documents
 
 #### Chapter Brief
-**Purpose:** governed downstream execution document for a chapter  
-**Modes:** all governed flows  
+**Purpose:** governed downstream execution document for a chapter
+**Modes:** all governed flows
 **First-class:** existing/retain
 
 **Important distinction:** `chapter_packet` is the technical object; the writer-facing meaning should increasingly be expressed as **Chapter Brief** when the product is naming the governed planning/execution document for a chapter.
 
 #### Chapter Draft
-**Purpose:** actual prose document for a chapter  
-**Modes:** all  
+**Purpose:** actual prose document for a chapter
+**Modes:** all
 **First-class:** yes / explicit distinction from chapter brief
 
 #### Continuity Ledger
-**Purpose:** live canon/reference document for facts established during drafting and revision  
-**Modes:** all  
+**Purpose:** live canon/reference document for facts established during drafting and revision
+**Modes:** all
 **First-class:** yes / retain but reframe as persistent document, not stage
 
 #### Reverse Outline
-**Purpose:** post-draft structural record of what was actually written  
-**Modes:** especially Hybrid and Discovery; useful elsewhere  
+**Purpose:** post-draft structural record of what was actually written
+**Modes:** especially Hybrid and Discovery; useful elsewhere
 **First-class:** yes
 
 ### 6.5 Editorial / Revision documents
 
 #### Editorial Assessment
-**Purpose:** structural/editorial diagnosis document  
-**Modes:** all  
+**Purpose:** structural/editorial diagnosis document
+**Modes:** all
 **First-class:** yes / retain as concept
 
 #### Revision Plan
-**Purpose:** project-level triage document translating editorial findings into ordered tasks  
-**Modes:** all  
+**Purpose:** project-level triage document translating editorial findings into ordered tasks
+**Modes:** all
 **First-class:** yes
 
 #### Revision Pass Brief
-**Purpose:** discrete repair-pass / revision-pass execution document  
-**Modes:** all governed flows  
+**Purpose:** discrete repair-pass / revision-pass execution document
+**Modes:** all governed flows
 **First-class:** yes conceptually; should become fully real across schema/model/example/test layers
 
 #### Editorial Review Results
-**Purpose:** structured quality findings  
-**Modes:** all  
+**Purpose:** structured quality findings
+**Modes:** all
 **First-class:** existing/retain
 
 #### External Editorial Memo / Inbox Item
-**Purpose:** ingest beta/editor/coach feedback in richer form than generic feedback snippet  
-**Modes:** all  
+**Purpose:** ingest beta/editor/coach feedback in richer form than generic feedback snippet
+**Modes:** all
 **First-class:** later, but should be planned for
 
 ### 6.6 Export / Output documents
 
 #### Export Package
-**Purpose:** assembled export bundle  
-**Modes:** all  
+**Purpose:** assembled export bundle
+**Modes:** all
 **First-class:** existing/retain
 
 #### Query / Submission Package
-**Purpose:** traditional publishing output set  
-**Modes:** optional path  
+**Purpose:** traditional publishing output set
+**Modes:** optional path
 **First-class:** later
 
 #### Publication Package
-**Purpose:** self-publishing / release support output set  
-**Modes:** optional path  
+**Purpose:** self-publishing / release support output set
+**Modes:** optional path
 **First-class:** later
 
 ## 7. Priority Promotion Order

@@ -1,9 +1,9 @@
 # ADR_0002 — Schema Authority and Document Boundaries
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Accepted  
-**Date:** 2026-03-29  
-**Decision Type:** Architecture decision record  
+**Project:** NovelWriter
+**Status:** Accepted canonical ADR
+**Date:** 2026-03-31
+**Decision Type:** Architecture decision record
 **Depends on:** ADR_0001 Workflow / Writing Studio / Quick Draft, Canonical Document Taxonomy
 
 ## 1. Purpose

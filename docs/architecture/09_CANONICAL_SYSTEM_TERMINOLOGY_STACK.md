@@ -1,25 +1,25 @@
-# 09_CANONICAL_SYSTEM_TERMINOLOGY_STACK_v1
+# 09_CANONICAL_SYSTEM_TERMINOLOGY_STACK
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Active canonical terminology addendum  
-**Date:** 2026-03-29
+**Project:** NovelWriter
+**Status:** Active canonical terminology reference
+**Date:** 2026-03-31
 
 This file defines the **canonical cross-layer terminology stack** for NovelWriter.
 
-It exists to solve a problem that `08_CANONICAL_TERMINOLOGY_POLICY_v1.md` does not fully solve on its own:
+It exists to solve a problem that `08_CANONICAL_TERMINOLOGY_POLICY.md` does not fully solve on its own:
 
 - `08` governs **writer-facing visible product language**
 - `09` governs **internal system language and cross-layer classification language**
 
-This file is about what things **are** in the system.  
+This file is about what things **are** in the system.
 It is not primarily about what labels the UI should show to writers.
 
-## Relationship to `08_CANONICAL_TERMINOLOGY_POLICY_v1.md`
+## Relationship to `08_CANONICAL_TERMINOLOGY_POLICY.md`
 
 Use these two files together:
 
-- **`08_CANONICAL_TERMINOLOGY_POLICY_v1.md`** controls **visible writer-facing language**
-- **`09_CANONICAL_SYSTEM_TERMINOLOGY_STACK_v1.md`** controls **internal architectural and cross-layer terminology**
+- **`08_CANONICAL_TERMINOLOGY_POLICY.md`** controls **visible writer-facing language**
+- **`09_CANONICAL_SYSTEM_TERMINOLOGY_STACK.md`** controls **internal architectural and cross-layer terminology**
 
 ### Authority rule between `08` and `09`
 
@@ -44,7 +44,7 @@ These files are complementary, not competing.
 
 ## Why this file exists
 
-NovelWriter is not just a frontend app or just a backend system.  
+NovelWriter is not just a frontend app or just a backend system.
 It is a document-governed novel-development system with:
 
 - a processing layer
@@ -216,14 +216,14 @@ These supporting terms should be used carefully and only where they are genuinel
 ## How these terms map to current NovelWriter work
 
 ### 1. Field-definition packages
-A field-definition package is a **Definition** layer artifact.  
+A field-definition package is a **Definition** layer artifact.
 It is not yet a template pack and not yet a populated document set.
 
 ### 2. Writer-facing pack files
 When a definition is converted into a fillable blank form, that output is a **Template**.
 
 ### 3. Filled examples
-When a template is populated with example content, that output is an **Example**.  
+When a template is populated with example content, that output is an **Example**.
 If it is then stored as a durable project item, it becomes a **Document**.
 
 ### 4. `libraries/`
@@ -308,7 +308,7 @@ This rule remains governed by `08`, but it is reaffirmed here because the termin
 - "The style preset is a document."
 - "The internal model name should appear in the UI because the backend uses it."
 - "The overlay is a workflow mode."
-- "The blueprint lock means the plan can no longer change."  
+- "The blueprint lock means the plan can no longer change."
   (This is included here because terminology drift often encodes product-model drift.)
 
 ## Practical naming rules for contributors
@@ -349,5 +349,5 @@ The canonical stack is:
 
 Use these as the default internal and cross-layer terminology anchors.
 
-Use `08_CANONICAL_TERMINOLOGY_POLICY_v1.md` to govern what the writer sees.  
+Use `08_CANONICAL_TERMINOLOGY_POLICY.md` to govern what the writer sees.
 Use this file to govern what the system calls things internally and across layers.
