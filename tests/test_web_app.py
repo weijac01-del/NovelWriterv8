@@ -1361,12 +1361,22 @@ def test_editor_schema_has_no_unresolved_refs(tmp_path: Path):
 
 
 def test_editor_schema_commercial_positioning_resolved(tmp_path: Path):
-    """CommercialPositioning must be fully inlined with its nested TropeBundle."""
+    """CommercialPositioning must be fully inlined with its nested TropeBundle.
+
+    Phase 5 made commercial_positioning Optional (nullable) on the Blueprint
+    aggregate-shell, so the schema may use ``anyOf`` with a null variant.
+    The test resolves through the anyOf to verify the object schema.
+    """
     client = _build_client(tmp_path)
     resp = client.get("/api/artifacts/SPEC-000001/editor-profile")
     assert resp.status_code == 200
     schema = resp.json()["json_schema"]
     cp = schema["properties"]["commercial_positioning"]
+    # Resolve through anyOf (Optional wrapping) if present
+    if "anyOf" in cp:
+        object_variants = [v for v in cp["anyOf"] if v.get("type") != "null" and "properties" in v]
+        assert object_variants, "commercial_positioning anyOf has no object variant"
+        cp = object_variants[0]
     assert "properties" in cp, "commercial_positioning not resolved to inline schema"
     assert "trope_bundle" in cp["properties"]
     tb = cp["properties"]["trope_bundle"]

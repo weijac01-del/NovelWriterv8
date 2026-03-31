@@ -1118,3 +1118,221 @@ export interface GovernanceGraphResponse {
   nodes: Record<string, { document_type: string }>;
   edges: GovernanceDependencyEdge[];
 }
+
+// ---------------------------------------------------------------------------
+// Phase 5 — Child Document types
+// ---------------------------------------------------------------------------
+
+/** Canonical child document type identifiers. */
+export type ChildDocumentType =
+  | 'market_positioning'
+  | 'story_structure'
+  | 'character_document'
+  | 'world_setting'
+  | 'chapter_outline_document'
+  | 'revision_plan';
+
+/** Lightweight reference to a governed child document held by the Blueprint shell. */
+export interface ChildDocumentSummary {
+  document_id: string;
+  document_type: ChildDocumentType;
+  version: string;
+  freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  summary: string;
+}
+
+/** Base metadata shared by all child documents. */
+export interface ChildDocumentMetadata {
+  id: string;
+  type: string;
+  status: string;
+  version: string;
+  created: string;
+  updated: string;
+  depends_on: string[];
+  tags: string[];
+  provenance: { source: string; rights: string };
+  summary: string;
+}
+
+/** Market-positioning child document. */
+export interface MarketPositioningDocument {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  genre: string;
+  subgenre: string;
+  audience_segment: string;
+  promise_statement: string;
+  trope_bundle: { must: string[]; prefer: string[]; avoid: string[] };
+  comps_shape: string[];
+  series_strategy: string;
+}
+
+/** Story-structure child document. */
+export interface StoryStructureDocument {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  beat_model: string;
+  framework_id: string | null;
+  framework_notes: string | null;
+  act_summaries: string[];
+  midpoint_turn: string;
+  climax_design: string;
+  theme_statement: string;
+  twist_budget: number;
+}
+
+/** Character child document. */
+export interface CharacterDocumentType {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  characters: Array<{
+    character_id: string;
+    name: string;
+    role: string;
+    wants: string;
+    needs: string;
+    wound: string;
+    arc: string;
+  }>;
+  relationships: Array<{
+    relationship_id: string;
+    character_ids: string[];
+    label: string;
+    dynamic: string;
+    public_face: string;
+    hidden_tension: string;
+    constraints: string[];
+  }>;
+}
+
+/** World-and-setting child document. */
+export interface WorldSettingDocumentType {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  setting_overview: string;
+  rules: string[];
+  locations: string[];
+  world_rules: Array<{
+    rule_id: string;
+    domain: string;
+    rule: string;
+    cost: string;
+    exception: string;
+    enforcement_notes: string;
+  }>;
+}
+
+/** Chapter-outline child document. */
+export interface ChapterOutlineDocumentType {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  chapter_count: number;
+  target_word_count: number;
+  chapter_targets: string[];
+  pov_plan: string;
+  cliffhanger_cadence: string;
+}
+
+/** Revision-plan child document. */
+export interface RevisionPlanDocumentType {
+  metadata: ChildDocumentMetadata;
+  parent_blueprint_id: string;
+  governance: GovernanceStateSnapshot | null;
+  dependencies: DocumentDependency[];
+  priorities: Array<{
+    priority: string;
+    goal: string;
+    guardrail: string;
+  }>;
+  non_regression_constraints: string[];
+}
+
+/** Union type for any child document. */
+export type ChildDocument =
+  | MarketPositioningDocument
+  | StoryStructureDocument
+  | CharacterDocumentType
+  | WorldSettingDocumentType
+  | ChapterOutlineDocumentType
+  | RevisionPlanDocumentType;
+
+/** Response from listing child documents. */
+export interface ChildDocumentListResponse {
+  project_id: string;
+  documents: Record<string, unknown>[];
+  total: number;
+}
+
+/** Response from retrieving a single child document. */
+export interface ChildDocumentResponse {
+  project_id: string;
+  document_type: ChildDocumentType;
+  document: Record<string, unknown>;
+}
+
+/** Response from Blueprint migration. */
+export interface MigrateResponse {
+  project_id: string;
+  migrated: boolean;
+  child_document_types: string[];
+  field_ownership: Record<string, string>;
+}
+
+/** Response from field ownership query. */
+export interface FieldOwnershipResponse {
+  project_id: string;
+  ownership: Record<string, string>;
+  is_legacy: boolean;
+}
+
+/** Response from child document types listing. */
+export interface ChildDocumentTypesResponse {
+  types: ChildDocumentType[];
+  field_ownership_map: Record<string, string[]>;
+}
+
+/** Response from governance registration. */
+export interface RegisterGovernanceResponse {
+  project_id: string;
+  edges_registered: number;
+  child_types: string[];
+}
+
+/** Export readiness response with child document status. */
+export interface ChildDocumentExportReadiness {
+  project_id: string;
+  ready: boolean;
+  blocking_reasons: string[];
+  child_status: Record<string, string>;
+}
+
+/** Display labels for child document types. */
+export const CHILD_DOCUMENT_LABELS: Record<ChildDocumentType, string> = {
+  market_positioning: 'Market Positioning',
+  story_structure: 'Story Structure',
+  character_document: 'Characters',
+  world_setting: 'World & Setting',
+  chapter_outline_document: 'Chapter Outline',
+  revision_plan: 'Revision Plan',
+};
+
+/** Display descriptions for child document types. */
+export const CHILD_DOCUMENT_DESCRIPTIONS: Record<ChildDocumentType, string> = {
+  market_positioning: 'Genre, audience, tropes, comp titles, and series strategy.',
+  story_structure: 'Beat model, act structure, theme, and plot design.',
+  character_document: 'Character profiles and inter-character relationships.',
+  world_setting: 'Setting overview, locations, world rules, and constraints.',
+  chapter_outline_document: 'Chapter count, targets, POV plan, and pacing.',
+  revision_plan: 'Revision priorities, goals, guardrails, and constraints.',
+};

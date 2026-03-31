@@ -9301,6 +9301,14 @@ def create_app() -> FastAPI:
     except ImportError:
         pass  # Governance engine not installed — non-fatal
 
+    # Mount Phase 5 child-document API endpoints
+    try:
+        from novelwriter.child_documents_api import child_documents_router
+
+        app.include_router(child_documents_router)
+    except ImportError:
+        pass  # Child-documents API not installed — non-fatal
+
     frontend_dist = REPO_ROOT / "frontend" / "dist"
 
     app.mount("/assets", StaticFiles(directory=WEB_STATIC_DIR), name="assets")

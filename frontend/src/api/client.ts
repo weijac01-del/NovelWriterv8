@@ -48,7 +48,16 @@ import type {
   ModeWarningsResponse,
   ModeReadinessResponse,
   ModePolicyRecord,
+  ChildDocumentListResponse,
+  ChildDocumentResponse,
+  ChildDocumentTypesResponse,
+  MigrateResponse,
+  FieldOwnershipResponse,
+  RegisterGovernanceResponse,
+  ChildDocumentExportReadiness,
 } from '../types/api';
+
+import type { ChildDocumentType } from '../types/api';
 
 class ApiError extends Error {
   status: number;
@@ -692,5 +701,69 @@ export const getProjectModeReadiness = (
     `/api/projects/${encodeURIComponent(projectId)}/mode/readiness${qs ? `?${qs}` : ''}`,
   );
 };
+
+// ---------------------------------------------------------------------------
+// Phase 5 — Child Document API
+// ---------------------------------------------------------------------------
+
+export const getChildDocumentTypes = () =>
+  request<ChildDocumentTypesResponse>('/api/child-documents/types');
+
+export const getChildDocumentLabels = () =>
+  request<{ labels: Record<string, string>; descriptions: Record<string, string> }>(
+    '/api/child-documents/labels',
+  );
+
+export const listChildDocuments = (projectId: string, documentType?: ChildDocumentType) => {
+  const qs = documentType ? `?document_type=${encodeURIComponent(documentType)}` : '';
+  return request<ChildDocumentListResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}${qs}`,
+  );
+};
+
+export const getChildDocument = (projectId: string, documentType: ChildDocumentType) =>
+  request<ChildDocumentResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/${encodeURIComponent(documentType)}`,
+  );
+
+export const saveChildDocument = (
+  projectId: string,
+  documentType: ChildDocumentType,
+  body: Record<string, unknown>,
+) =>
+  request<ChildDocumentResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/${encodeURIComponent(documentType)}`,
+    { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } },
+  );
+
+export const migrateBlueprint = (projectId: string, blueprint: Record<string, unknown>) =>
+  request<MigrateResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/migrate`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ project_id: projectId, blueprint }),
+      headers: { 'Content-Type': 'application/json' },
+    },
+  );
+
+export const getFieldOwnership = (projectId: string) =>
+  request<FieldOwnershipResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/field-ownership`,
+  );
+
+export const registerChildGovernance = (projectId: string, blueprintId: string) =>
+  request<RegisterGovernanceResponse>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/register-governance`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ project_id: projectId, blueprint_id: blueprintId }),
+      headers: { 'Content-Type': 'application/json' },
+    },
+  );
+
+export const getChildDocumentExportReadiness = (projectId: string) =>
+  request<ChildDocumentExportReadiness>(
+    `/api/child-documents/${encodeURIComponent(projectId)}/export-readiness`,
+  );
 
 export { ApiError };
