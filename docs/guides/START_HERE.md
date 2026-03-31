@@ -25,7 +25,7 @@ This page is a **routing/orientation surface**, not a competing status authority
 1. **Architecture canon controls model meaning and terminology:** `docs/architecture/*`.
 2. **Operational implementation truth hub:** `docs/mvp/Development_Tracker_MVP.md`.
 3. **MVP path + pass/fail + limitations:** `docs/mvp/MVP_GOLDEN_PATH.md`, `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`, `docs/mvp/MVP_KNOWN_LIMITATIONS.md`.
-4. **Dated audits are evidence, not evergreen truth:** `docs/audits/*`.
+4. **Dated audits are historical evidence, not evergreen truth:** `docs/audits/*`.
 
 If any lower-level doc conflicts with architecture canon, canon wins.
 
@@ -45,23 +45,29 @@ If any lower-level doc conflicts with architecture canon, canon wins.
 - React frontend (Writing Studio surfaces) in `frontend/`.
 - Project-first entry and context model:
   - `/` redirects to `/projects` (Project Selection),
-  - explicit project selection sets persistent current project context,
-  - project surfaces are accessed through selected project context.
-- Golden Path web flow with:
+  - explicit project selection sets persistent, truly project-scoped current project context,
+  - all project surfaces are accessed through selected project context.
+- Guided Workflow web flow with:
   - launch,
   - concept greenlight,
-  - progress view,
-  - results view.
+  - Blueprint review/edit/lock,
+  - live progress (SSE with polling fallback),
+  - results view with export download.
+- Writing Studio with project-generic chapter-factory runtime:
+  - bootstrap, draft, continuity review, QA, revision, approval.
+- Planning Board with corkboard/binder/outliner views and chapter reordering.
 - Document surfaces for:
   - browse,
   - detail,
   - edit,
   - readiness check,
-  - readiness check + governing baseline,
+  - governing baseline,
   - lock/unlock,
   - history,
   - version tree,
   - diff.
+- Governance / impact propagation / reconcile fully operational.
+- Mode layer fully real: Hybrid (default) and Quick Draft operational.
 - Analytics pages and endpoints.
 
 ## Where to go for specific questions
@@ -74,19 +80,26 @@ NovelWriter currently proves that a user can:
 3. greenlight one concept,
 4. continue into Blueprint generation,
 5. run a readiness check and establish a governing baseline for the Blueprint,
-6. draft under governed constraints,
+6. draft under governed constraints with AI-powered drafting,
 7. produce continuity and Editorial Review documents,
-8. optionally run revision,
-9. and export a traceable bundle.
+8. run structured multi-pass revision,
+9. and export a traceable bundle with EPUB + ZIP download.
 
-## What is still incomplete or partial
+The system also proves:
+- all three modes (Workflow, Writing Studio, Quick Draft) are real and behaviorally meaningful,
+- governance / impact propagation / reconcile are fully operational,
+- document-boundary migration is complete (Blueprint as governing shell, child documents as first-class),
+- Workflow-to-project continuity is fully complete across all surfaces,
+- Writing Studio provides project-generic chapter-factory runtime with full lifecycle.
 
-The repo is materially stronger than an early scaffold, but it is not the finished product.
-The most important remaining gaps visible in the current repo are:
+## What remains partial or deferred
 
-- richer style-control UX in the guided launch flow is still incomplete,
-- mode-aware behavior across all surfaces (especially beyond current Hybrid/Quick Draft scaffolding) is still incomplete,
-- some top-level onboarding docs still lag behind implementation reality.
+The following are **future enhancements**, not migration debt:
+
+- richer style-control UX (Style Wizard for full parameter editing) is still partial,
+- upstream automation (automated trend collection, dense vector retrieval) is future work,
+- deeper corpus-driven style/research automation is future work,
+- Heavy Outliner, Discovery, and Series modes are structurally defined but deferred.
 
 ## Quickstart
 
@@ -128,10 +141,8 @@ The most important remaining gaps visible in the current repo are:
 - `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` — terminology policy
 - `docs/guides/AI_AGENT_START_HERE.md` — mandatory agent guardrails
 - `docs/mvp/MVP_GOLDEN_PATH.md` — official current MVP sequence
-- `docs/mvp/Development_Tracker_MVP.md` — current near-term status tracking
+- `docs/mvp/Development_Tracker_MVP.md` — current implementation status tracking
 - `docs/guides/canonical_quickstart.md` — install/run/test path
-- `docs/architecture/frontend_workstation_audit.md` — current Writing Studio assessment
-- `docs/mvp/updated_mvp_execution_plan.md` — practical next-step plan
 
 ## Non-negotiables
 

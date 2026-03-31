@@ -2,19 +2,23 @@
 
 > Required onboarding for AI agents. Use this with `AGENTS.md`.
 
-NovelWriter is a **governed, document-first writing system** with three modes:
+NovelWriter is a **governed, document-first writing system** with three real operating modes:
 - **Workflow** (guided governed progression)
 - **Writing Studio** (full document control)
 - **Quick Draft** (constrained auxiliary drafting)
 
-The writer is downstream of research, concept selection, and Blueprint governance.
+All three modes are real, explicit, persisted, and behaviorally meaningful. The writer is downstream of research, concept selection, and Blueprint governance.
 
-Current app navigation reality to preserve in docs/code updates:
+Current app architecture to preserve in docs/code updates:
 - app entry is **project-first** (root route enters through Project Selection),
 - **Project Selection** is a first-class top-level surface,
-- **current project context** is explicit and persisted in app state,
-- navigation is conceptually two-level: **global nav** and **current-project nav**,
-- major project surfaces are project-scoped (Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality).
+- **current project context** is first-class, persistent, and truly project-scoped,
+- navigation is two-level: **global nav** and **current-project nav**,
+- major project surfaces are project-scoped and continuous: Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality, Export/Readiness,
+- governance / impact propagation / reconcile are fully operational and enforced,
+- mode layer is fully real with Hybrid (default) and Quick Draft operational; Heavy Outliner, Discovery, Series are deferred,
+- document-boundary migration is complete: Blueprint is a true governing shell with promoted child documents as first-class documents,
+- Workflow-to-project continuity is fully complete.
 
 ---
 
@@ -79,3 +83,6 @@ Full-suite commands are preserved in `.github/copilot-instructions.md` and `AGEN
 - Do not collapse vision/current reality/MVP/Perfect into one status.
 - Use canonical terminology for visible naming (Blueprint, Document, Editorial Review, Writing Studio, Version Tree).
 - Keep changes repo-grounded and scoped; do not overclaim implementation status.
+- Preserve the three-mode model (Workflow, Writing Studio, Quick Draft) as real, not aspirational.
+- Preserve document-boundary maturity: Blueprint is a true governing shell; child documents are first-class.
+- Preserve governance maturity: impact propagation and reconcile are operational and enforced.
