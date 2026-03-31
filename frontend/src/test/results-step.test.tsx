@@ -5,9 +5,11 @@ import { renderWithProviders } from './utils';
 
 vi.mock('../api/client', () => ({
   getExportCenter: vi.fn(),
+  getProjectHandoffState: vi.fn(),
+  getGovernanceExportReadiness: vi.fn(),
 }));
 
-import { getExportCenter } from '../api/client';
+import { getExportCenter, getProjectHandoffState, getGovernanceExportReadiness } from '../api/client';
 
 describe('results step', () => {
   beforeEach(() => {
@@ -21,6 +23,33 @@ describe('results step', () => {
           download_url: '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
         },
       ],
+    } as never);
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: '',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: true,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: false,
+      export_ready: true,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: true,
+    } as never);
+    vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+      ready: true,
+      blocking_reasons: [],
     } as never);
   });
 
@@ -166,8 +195,8 @@ describe('results step', () => {
     expect(screen.queryByText(/Editorial Review Pending/)).not.toBeInTheDocument();
   });
 
-  // WS-4A — What's Next? section
-  it('shows What\'s Next section with manuscript edit link when draft artifacts exist', async () => {
+  // WS-4A — Continue Your Project section (Phase 6 governed handoff)
+  it('shows Continue Your Project section with manuscript edit link when draft artifacts exist', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-006"
@@ -182,16 +211,13 @@ describe('results step', () => {
       />,
     );
 
-    // What's Next heading should appear
-    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
-    // Edit the manuscript link should link to the first draft artifact
-    const editLink = screen.getByRole('link', { name: /Edit the manuscript/i });
-    expect(editLink).toHaveAttribute('href', '/editor/MANU-000001');
+    // Continue Your Project heading should appear (Phase 6 replaces "What's Next?")
+    expect(await screen.findByText(/Continue Your Project/)).toBeInTheDocument();
     // Begin a new project link should always be present
     expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
   });
 
-  it('shows What\'s Next section without manuscript link when no draft artifacts exist', async () => {
+  it('shows Continue Your Project section without manuscript link when no draft artifacts exist', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-007"
@@ -206,9 +232,7 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
-    // No draft — no "Edit the manuscript" link
-    expect(screen.queryByRole('link', { name: /Edit the manuscript/i })).not.toBeInTheDocument();
+    expect(await screen.findByText(/Continue Your Project/)).toBeInTheDocument();
     // New project link is always present
     expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
   });

@@ -12,9 +12,11 @@ vi.mock('../api/client', () => ({
   lockAndContinueGoldenPath: vi.fn(),
   getExportCenter: vi.fn(),
   getWorkflowState: vi.fn(),
+  getProjectHandoffState: vi.fn(),
+  getGovernanceExportReadiness: vi.fn(),
 }));
 
-import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter, getWorkflowState } from '../api/client';
+import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter, getWorkflowState, getProjectHandoffState, getGovernanceExportReadiness } from '../api/client';
 
 const mockCreateRun = vi.mocked(createGoldenPathRun);
 const mockGetGoldenPathRun = vi.mocked(getGoldenPathRun);
@@ -22,9 +24,42 @@ const mockGreenlight = vi.mocked(greenlightGoldenPathConcept);
 const mockLockAndContinue = vi.mocked(lockAndContinueGoldenPath);
 const mockGetExportCenter = vi.mocked(getExportCenter);
 const mockGetWorkflowState = vi.mocked(getWorkflowState);
+const mockGetProjectHandoffState = vi.mocked(getProjectHandoffState);
+const mockGetGovernanceExportReadiness = vi.mocked(getGovernanceExportReadiness);
 
 function renderGoldenPath() {
   return renderWithProviders(<GoldenPathPage />, ['/new-run']);
+}
+
+/** Set up default Phase 6 handoff mocks so ResultsStep renders without errors. */
+function seedHandoffMocks() {
+  mockGetProjectHandoffState.mockResolvedValue({
+    project_id: '',
+    title: '',
+    status: 'active',
+    workflow_mode: null,
+    run_id: null,
+    spec_id: null,
+    workflow_status: 'completed',
+    spec_locked: true,
+    qa_passed: true,
+    revision_applied: false,
+    planning_ready: false,
+    has_editorial_issues: false,
+    export_ready: true,
+    export_blockers: [],
+    draft_ready: true,
+    draft_blockers: [],
+    governance_next_actions: [],
+    recommended_surfaces: [],
+    blockers: [],
+    is_workflow_complete: true,
+    is_export_ready: true,
+  } as never);
+  mockGetGovernanceExportReadiness.mockResolvedValue({
+    ready: true,
+    blocking_reasons: [],
+  } as never);
 }
 
 const awaitingResponse = {
@@ -147,6 +182,7 @@ const runningResponse = {
 describe('Golden Path — Launch Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockGetExportCenter.mockResolvedValue({ exports: [] });
     mockGetWorkflowState.mockResolvedValue({
       run_id: 'test-run-002',
@@ -234,12 +270,11 @@ describe('Golden Path — Launch Step', () => {
 describe('Golden Path — Concept Selection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
     mockGetExportCenter.mockResolvedValue({ exports: [] });
-  });
-
-  it('transitions to concept review after successful run creation', async () => {
+  });  it('transitions to concept review after successful run creation', async () => {
     const user = userEvent.setup();
 
     renderGoldenPath();
@@ -276,6 +311,7 @@ describe('Golden Path — Concept Selection', () => {
 describe('Golden Path — Results Step', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
     mockLockAndContinue.mockResolvedValue(runningResponse as never);
@@ -418,7 +454,8 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('View Workflow Details')).toBeInTheDocument();
       expect(screen.getByText('Browse All Documents')).toBeInTheDocument();
-      expect(screen.getByText(/Start Another Project/)).toBeInTheDocument();
+      // Phase 6: action bar now shows "Progress & Quality" instead of "Start Another Project"
+      expect(screen.getByTestId('open-progress-quality')).toBeInTheDocument();
     });
   });
 });
@@ -426,6 +463,7 @@ describe('Golden Path — Results Step', () => {
 describe('Golden Path — Spec Review Approval Gate', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
     mockLockAndContinue.mockResolvedValue(runningResponse as never);
@@ -477,6 +515,7 @@ describe('Golden Path — Spec Review Approval Gate', () => {
 describe('Golden Path — Export Download Button', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
     mockLockAndContinue.mockResolvedValue(runningResponse as never);
@@ -533,6 +572,7 @@ describe('Golden Path — Export Download Button', () => {
 describe('Golden Path — Error States', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    seedHandoffMocks();
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
     mockGreenlight.mockResolvedValue(specReviewResponse as never);
     mockGetGoldenPathRun.mockResolvedValue(completedResponse as never);
