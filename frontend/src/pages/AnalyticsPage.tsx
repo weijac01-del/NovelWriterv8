@@ -77,6 +77,7 @@ export function AnalyticsPage() {
   const trends = trendsQuery.data;
 
   const hasTrends = !!(trends && trends.trends && trends.trends.length > 0);
+  const partialError = analyticsQuery.isError || trendsQuery.isError;
 
   if ((!data || data.total_runs === 0) && !hasTrends) {
     return (
@@ -97,15 +98,15 @@ export function AnalyticsPage() {
   return (
     <div className="analytics-page">
       <div className="page-header">
-        <div className="flex items-center gap-2 flex-wrap">
-          <h1 className="page-title">📈 Progress &amp; Quality</h1>
+        <div className="analytics-heading">
+          <h1 className="page-title">Progress &amp; Quality</h1>
           <ModeIndicator compact />
+          <p className="page-subtitle">
+            {data
+              ? `${currentProjectTitle ?? currentProjectId} • ${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+              : `${currentProjectTitle ?? currentProjectId} — Progress & Quality`}
+          </p>
         </div>
-        <p className="page-subtitle">
-          {data
-            ? `${currentProjectTitle ?? currentProjectId} • ${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : `${currentProjectTitle ?? currentProjectId} — Progress & Quality`}
-        </p>
       </div>
 
       {/* Phase 3 — Governance overview */}
@@ -113,40 +114,46 @@ export function AnalyticsPage() {
         <GovernancePanel projectId={currentProjectId} />
       )}
 
+      {partialError && (
+        <div className="analytics-inline-alert" role="status">
+          Some sections could not be refreshed. Showing the latest available results.
+        </div>
+      )}
+
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (
       <div className="analytics-summary-grid">
-        <div className="stat-card">
+        <div className="stat-card analytics-stat-card analytics-stat-card--primary">
           <div className="stat-card-label">Total Workflows</div>
           <div className="stat-card-value">{data.total_runs}</div>
           <div className="stat-card-meta">
             {data.successful_runs} completed • {data.failed_runs} failed
           </div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card analytics-stat-card analytics-stat-card--primary">
           <div className="stat-card-label">Completion Rate</div>
           <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
           <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
         </div>
-        <div className="stat-card">
+        <div className="stat-card analytics-stat-card">
           <div className="stat-card-label">Editorial Pass Rate</div>
           <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
           <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
         </div>
-        <div className="stat-card">
+        <div className="stat-card analytics-stat-card">
           <div className="stat-card-label">Avg Word Count</div>
           <div className="stat-card-value">{Math.round(data.avg_word_count).toLocaleString()}</div>
           <div className="stat-card-meta">
             Avg {Math.round(data.avg_chapter_count)} chapters
           </div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card analytics-stat-card">
           <div className="stat-card-label">Revision Rate</div>
           <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
           <div className="stat-card-meta">Workflows requiring a revision plan</div>
         </div>
         {data.most_common_failure_stage ? (
-          <div className="stat-card">
+          <div className="stat-card analytics-stat-card">
             <div className="stat-card-label">Most Common Blocker</div>
             <div className="stat-card-value analytics-failure-stage">
               {formatStageLabel(data.most_common_failure_stage)}
@@ -164,7 +171,7 @@ export function AnalyticsPage() {
 
       {/* Stage Progress Table */}
       {data && data.stage_aggregates && data.stage_aggregates.length > 0 && (
-        <Card title="Stage Progress" subtitle="Completion rate and timing by stage">
+        <Card title="Stage Progress" subtitle="Completion rate and timing by stage" className="analytics-surface-card">
           <div className="analytics-table-wrapper">
             <table className="data-table">
               <thead>
@@ -204,6 +211,7 @@ export function AnalyticsPage() {
         <Card
           title="Editorial Trends"
           subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Revision rate: ${formatPercent(trends.revision_rate)}`}
+          className="analytics-surface-card"
         >
           <div className="analytics-trends">
             {trends.trends.map((trend) => (
@@ -234,7 +242,7 @@ export function AnalyticsPage() {
 
       {/* Genre Distribution */}
       {data && data.genre_distribution && Object.keys(data.genre_distribution).length > 0 && (
-        <Card title="Genre Distribution">
+        <Card title="Genre Distribution" className="analytics-surface-card">
           <div className="analytics-genre-grid">
             {Object.entries(data.genre_distribution)
               .sort(([, a], [, b]) => b - a)
