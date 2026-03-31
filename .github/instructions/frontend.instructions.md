@@ -30,6 +30,19 @@ Examples:
 - Read the relevant architecture/product docs for impacted behavior.
 - Use broader canon only when task scope truly requires it.
 
+## Validation policy
+
+### Scoped frontend task (default)
+- Validate only the touched frontend surface (relevant component/page tests, lint, or type-check scope when available).
+- Do not run backend setup/tests by default.
+- Do not run full frontend suite unless the task actually spans shared frontend contracts.
+
+### Moderate frontend task
+- Run broader frontend checks for impacted modules/routes and any directly integrated API surface.
+
+### Cross-cutting frontend task
+- Broader validation is allowed when changes truly cross shared contracts/state/governance boundaries.
+
 ## Rules
 - Do not make the repository/app interpretation UI-first.
 - Preserve spec review/edit/lock as the central user control path.

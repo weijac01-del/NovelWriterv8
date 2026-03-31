@@ -29,6 +29,19 @@ Examples:
 - Read the relevant architecture/product docs for impacted flow.
 - Use broad canon reading only for genuinely cross-cutting changes.
 
+## Validation policy
+
+### Scoped runtime task (default)
+- Run only backend/runtime checks relevant to touched modules/APIs/tests.
+- Do not run frontend setup/tests by default.
+- Do not run full baseline/full-suite checks unless shared contracts or cross-surface behavior are affected.
+
+### Moderate runtime task
+- Run broader backend/runtime validation for the impacted subsystem and directly connected interfaces.
+
+### Cross-cutting runtime task
+- Broader/full validation is appropriate only when governance/schema/CI/runtime architecture or shared dependencies are changed.
+
 ## Rules
 - Enforce lock-before-draft checks.
 - Preserve QA as blocking gates.

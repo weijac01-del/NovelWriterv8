@@ -28,6 +28,18 @@ Examples:
 - Read related product/workflow docs for impacted research stages.
 - Use broad canon reading only when the changes alter cross-surface rules.
 
+## Validation policy
+
+### Scoped research task (default)
+- Validate only touched research docs/procedures/references.
+- Do not run backend/frontend setup or full-suite tests for isolated research-doc updates.
+
+### Moderate research task
+- Run targeted checks only for directly impacted workflow references/implementations.
+
+### Cross-cutting research task
+- Broader validation is allowed only when policy changes propagate into runtime/governance behavior.
+
 ## Rules
 - Preserve provenance/rights requirements for all research inputs.
 - Preserve concept scoring and explicit greenlight logic.

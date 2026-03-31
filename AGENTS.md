@@ -18,7 +18,7 @@ The AI writer is downstream of research and Blueprint governance. Preserve that 
 
 ## 1) Classify the Task Before You Start
 
-Choose one class first. Re-classify only if scope grows.
+Choose one class first. **Scoped task is the default.** Re-classify only if scope grows.
 
 ### A. Scoped task (default)
 Examples:
@@ -41,6 +41,8 @@ Examples:
 - changes that alter canonical document taxonomy/dependency rules
 
 If scope expands into another class, escalate at that point.
+
+**Guardrail:** Architecture / cross-cutting is never a convenience default. Use it only when the change truly affects shared governance, schema, runtime architecture, CI/setup, or cross-surface contracts.
 
 ---
 
@@ -85,6 +87,11 @@ If scope expands into another class, escalate at that point.
 - Run targeted validation for touched areas only.
 - No mandatory full baseline suite for docs-only, copy-only, or small isolated fixes.
 - Escalate only if scope expands or shared/high-risk surfaces are touched.
+- **Task-relevant validation rules (required):**
+  - **Docs task:** validate only markdown structure, links, and directly affected references/claims.
+  - **Copy/UI text task:** validate only the touched UI surface (and any directly affected snapshots/tests if present).
+  - **Isolated frontend task:** run only relevant frontend checks for touched files/routes/components.
+  - **Isolated backend task:** run only relevant backend checks for touched modules/APIs/tests.
 
 ### Moderate
 - Run broader impacted-layer validation (backend/frontend/type-check/build/tests as relevant).
@@ -93,6 +100,7 @@ If scope expands into another class, escalate at that point.
 ### Architecture / cross-cutting
 - Run full affected-stack validation, and usually the full repo suite.
 - For CI/setup/task-runner/dependency/schema/governance changes, full-suite validation is required before handoff.
+- Cross-cutting status must be justified by the actual changed surfaces, not assumed up front.
 
 ### Full-suite command set (preserved)
 ```bash

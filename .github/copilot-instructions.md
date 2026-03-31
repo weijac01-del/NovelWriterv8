@@ -13,6 +13,7 @@ The writer is downstream of research and Blueprint governance.
 ## Task Classification (Required)
 
 Before coding, classify the task and choose proportional reading + validation.
+**Scoped task is the default.**
 
 ### 1) Scoped task (default)
 Examples:
@@ -35,6 +36,8 @@ Examples:
 - canonical taxonomy/dependency model changes
 
 If scope expands, re-classify and escalate then.
+
+Do not use architecture / cross-cutting as a lazy default. Use it only when the change actually impacts shared governance, schema, CI/setup, runtime architecture, or cross-surface contracts.
 
 ---
 
@@ -94,6 +97,11 @@ export PYTHONPATH=.
 ### Scoped (default)
 - Run targeted validation for touched areas.
 - No mandatory full baseline sweep for docs-only/copy-only/small isolated tasks.
+- Enforce task-relevant checks only:
+  - **Docs task:** validate markdown, links, and directly affected references/claims only.
+  - **Copy/UI text task:** validate only the touched UI surface.
+  - **Isolated frontend task:** run only relevant frontend checks for touched routes/components/files.
+  - **Isolated backend task:** run only relevant backend checks for touched modules/APIs/tests.
 
 ### Moderate
 - Run broader impacted-layer validation across affected backend/frontend/tests/type-check/build surfaces.
@@ -101,6 +109,7 @@ export PYTHONPATH=.
 ### Architecture / cross-cutting + risky final handoff
 - Run full affected-stack validation.
 - For shared infra/setup/CI/schema/task-runner/dependency changes, full suite is expected.
+- Cross-cutting scope must be explicitly justified by the actual change set.
 
 ### Full-suite command set (preserved)
 ```bash

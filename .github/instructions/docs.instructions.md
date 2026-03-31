@@ -43,6 +43,10 @@ Escalate only if the task actually grows.
 - No backend/frontend dependency installation by default.
 - No runtime/build/test validation required for pure wording/structure/navigation/organization edits.
 - Run lightweight doc checks only when available and relevant.
+- Task-relevant checks only:
+  - markdown formatting/structure in touched docs
+  - link/path validity for touched links
+  - directly affected references/claims only (no repo-wide runtime test sweep)
 
 ### Moderate docs task
 - Verify concrete implementation claims against code/config where referenced.
@@ -58,3 +62,4 @@ Escalate only if the task actually grows.
 - Do not weaken lock-before-draft, QA gating, continuity, or revision language.
 - Do not remove or demote foundational planning docs in `docs/project-instructions/`.
 - Report exactly what was and was not verified (validation honesty is mandatory).
+- Do not trigger full backend/frontend setup from docs-only scoped tasks.

@@ -27,6 +27,8 @@ jobs:
 
       - name: Lightweight default setup
         run: |
-          echo "Copilot default setup is intentionally minimal."
-          echo "Install Python/Node dependencies inside the task only when required by touched files and validations."
+          echo "Copilot default setup is intentionally minimal and scoped-task-first."
+          echo "Do not run full backend/frontend setup for docs-only or simple scoped tasks."
+          echo "Install Python/Node dependencies inside the task only when required by touched files and task-relevant validations."
+          echo "Reserve full setup and full-suite validation for cross-cutting/schema/CI/runtime/dependency work."
           echo "PYTHONPATH=${GITHUB_WORKSPACE}" >> "$GITHUB_ENV"
