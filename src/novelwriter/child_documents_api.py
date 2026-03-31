@@ -174,6 +174,181 @@ async def get_display_labels() -> dict[str, Any]:
     }
 
 
+@child_documents_router.post("/{project_id}/migrate")
+async def migrate_blueprint(
+    project_id: str,
+    body: MigrateRequest,
+) -> MigrateResponse:
+    """Migrate a legacy monolithic Blueprint to aggregate-shell + child documents.
+
+    Extracts inline substantive content into first-class child documents,
+    stores them, and returns the migration result.
+    """
+    try:
+        spec = NovelSpec.model_validate(body.blueprint)
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Invalid Blueprint: {exc}")
+
+    if not is_legacy_blueprint(spec):
+        return MigrateResponse(
+            project_id=project_id,
+            migrated=False,
+            child_document_types=[],
+            field_ownership=get_field_ownership(spec),
+        )
+
+    upgraded_spec, children = upgrade_legacy_blueprint(spec)
+
+    # Store the extracted child documents
+    store = _get_child_store(project_id)
+    child_types = []
+    for doc_type, child_doc in children.items():
+        store[doc_type] = child_doc.model_dump(mode="json")
+        child_types.append(doc_type)
+
+    # Store the upgraded spec
+    _upgraded_specs[project_id] = upgraded_spec.model_dump(mode="json")
+
+    return MigrateResponse(
+        project_id=project_id,
+        migrated=True,
+        child_document_types=child_types,
+        field_ownership=get_field_ownership(upgraded_spec),
+    )
+
+
+@child_documents_router.get("/{project_id}/field-ownership")
+async def get_project_field_ownership(
+    project_id: str,
+) -> FieldOwnershipResponse:
+    """Query field ownership for a project's Blueprint."""
+    spec_data = _upgraded_specs.get(project_id)
+    if spec_data is None:
+        return FieldOwnershipResponse(
+            project_id=project_id,
+            ownership={t: "not_present" for t in CHILD_DOCUMENT_TYPES},
+            is_legacy=False,
+        )
+    spec = NovelSpec.model_validate(spec_data)
+    return FieldOwnershipResponse(
+        project_id=project_id,
+        ownership=get_field_ownership(spec),
+        is_legacy=is_legacy_blueprint(spec),
+    )
+
+
+@child_documents_router.get("/{project_id}/export-readiness")
+async def check_export_readiness(
+    project_id: str,
+) -> ExportReadinessResponse:
+    """Check export readiness considering child document boundaries.
+
+    Verifies that all expected child documents exist and are in a valid
+    state for export. Respects governance freshness states.
+    """
+    store = _get_child_store(project_id)
+    blocking_reasons: list[str] = []
+    child_status: dict[str, str] = {}
+
+    for doc_type in CHILD_DOCUMENT_TYPES:
+        doc = store.get(doc_type)
+        if doc is None:
+            child_status[doc_type] = "missing"
+            # Missing child docs are not blocking — they may not have been
+            # extracted yet if the project predates the migration.
+            continue
+        gov = doc.get("governance")
+        if gov:
+            freshness = gov.get("freshness_state", "fresh")
+            export_state = gov.get("export_state", "ready")
+            if freshness in ("stale", "conflicting"):
+                blocking_reasons.append(
+                    f"{CHILD_DOCUMENT_LABELS.get(doc_type, doc_type)} is {freshness}"
+                )
+                child_status[doc_type] = freshness
+            elif export_state not in ("ready", "ready_with_warnings"):
+                blocking_reasons.append(
+                    f"{CHILD_DOCUMENT_LABELS.get(doc_type, doc_type)} export state: {export_state}"
+                )
+                child_status[doc_type] = export_state
+            else:
+                child_status[doc_type] = "ready"
+        else:
+            child_status[doc_type] = "ready"
+
+    return ExportReadinessResponse(
+        project_id=project_id,
+        ready=len(blocking_reasons) == 0,
+        blocking_reasons=blocking_reasons,
+        child_status=child_status,
+    )
+
+
+@child_documents_router.post("/{project_id}/register-governance")
+async def register_child_governance(
+    body: RegisterGovernanceRequest,
+) -> RegisterGovernanceResponse:
+    """Register dependency edges for child documents in the governance graph.
+
+    Creates Blueprint → child-doc 'governs' edges for all extracted child
+    documents in the project, enabling impact propagation and reconcile
+    across document boundaries.
+    """
+    project_id = body.project_id
+    blueprint_id = body.blueprint_id
+    store = _get_child_store(project_id)
+
+    if not store:
+        return RegisterGovernanceResponse(
+            project_id=project_id, edges_registered=0, child_types=[]
+        )
+
+    # Try to use the governance engine to register edges
+    edges_registered = 0
+    child_types = []
+    try:
+        from novelwriter.governance.api import _get_or_create_graph
+        from novelwriter.governance.models import DependencyEdge, GovernancePolicy, create_edge_id
+
+        graph = _get_or_create_graph(project_id)
+
+        for doc_type, doc_data in store.items():
+            doc_id = doc_data.get("metadata", {}).get("id", f"{doc_type.upper()}-UNKNOWN")
+            consequence = GovernancePolicy.consequence_for("governs")
+            edge = DependencyEdge(
+                edge_id=create_edge_id(),
+                project_id=project_id,
+                source_document_id=blueprint_id,
+                source_document_type="novel_spec",
+                target_document_id=doc_id,
+                target_document_type=doc_type,
+                relation="governs",
+                consequence_policy=consequence,
+                weight=10,
+                source_revision="0",
+                target_revision="0",
+            )
+            graph.add_edge(edge)
+            edges_registered += 1
+            child_types.append(doc_type)
+    except ImportError:
+        raise HTTPException(
+            status_code=503,
+            detail="Governance engine not available",
+        )
+
+    return RegisterGovernanceResponse(
+        project_id=project_id,
+        edges_registered=edges_registered,
+        child_types=child_types,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Wildcard routes — MUST come after all specific /{project_id}/xxx paths
+# ---------------------------------------------------------------------------
+
+
 @child_documents_router.get("/{project_id}")
 async def list_child_documents(
     project_id: str,
@@ -243,174 +418,4 @@ async def save_child_document(
         project_id=project_id,
         document_type=document_type,
         document=store[document_type],
-    )
-
-
-@child_documents_router.post("/{project_id}/migrate")
-async def migrate_blueprint(
-    project_id: str,
-    body: MigrateRequest,
-) -> MigrateResponse:
-    """Migrate a legacy monolithic Blueprint to aggregate-shell + child documents.
-
-    Extracts inline substantive content into first-class child documents,
-    stores them, and returns the migration result.
-    """
-    try:
-        spec = NovelSpec.model_validate(body.blueprint)
-    except Exception as exc:
-        raise HTTPException(status_code=422, detail=f"Invalid Blueprint: {exc}")
-
-    if not is_legacy_blueprint(spec):
-        return MigrateResponse(
-            project_id=project_id,
-            migrated=False,
-            child_document_types=[],
-            field_ownership=get_field_ownership(spec),
-        )
-
-    upgraded_spec, children = upgrade_legacy_blueprint(spec)
-
-    # Store the extracted child documents
-    store = _get_child_store(project_id)
-    child_types = []
-    for doc_type, child_doc in children.items():
-        store[doc_type] = child_doc.model_dump(mode="json")
-        child_types.append(doc_type)
-
-    # Store the upgraded spec
-    _upgraded_specs[project_id] = upgraded_spec.model_dump(mode="json")
-
-    return MigrateResponse(
-        project_id=project_id,
-        migrated=True,
-        child_document_types=child_types,
-        field_ownership=get_field_ownership(upgraded_spec),
-    )
-
-
-@child_documents_router.get("/{project_id}/field-ownership")
-async def get_project_field_ownership(
-    project_id: str,
-) -> FieldOwnershipResponse:
-    """Query field ownership for a project's Blueprint."""
-    spec_data = _upgraded_specs.get(project_id)
-    if spec_data is None:
-        return FieldOwnershipResponse(
-            project_id=project_id,
-            ownership={t: "not_present" for t in CHILD_DOCUMENT_TYPES},
-            is_legacy=False,
-        )
-    spec = NovelSpec.model_validate(spec_data)
-    return FieldOwnershipResponse(
-        project_id=project_id,
-        ownership=get_field_ownership(spec),
-        is_legacy=is_legacy_blueprint(spec),
-    )
-
-
-@child_documents_router.post("/{project_id}/register-governance")
-async def register_child_governance(
-    body: RegisterGovernanceRequest,
-) -> RegisterGovernanceResponse:
-    """Register dependency edges for child documents in the governance graph.
-
-    Creates Blueprint → child-doc 'governs' edges for all extracted child
-    documents in the project, enabling impact propagation and reconcile
-    across document boundaries.
-    """
-    project_id = body.project_id
-    blueprint_id = body.blueprint_id
-    store = _get_child_store(project_id)
-
-    if not store:
-        return RegisterGovernanceResponse(
-            project_id=project_id, edges_registered=0, child_types=[]
-        )
-
-    # Try to use the governance engine to register edges
-    edges_registered = 0
-    child_types = []
-    try:
-        from novelwriter.governance.api import _get_or_create_graph
-        from novelwriter.governance.models import DependencyEdge, GovernancePolicy, create_edge_id
-
-        graph = _get_or_create_graph(project_id)
-
-        for doc_type, doc_data in store.items():
-            doc_id = doc_data.get("metadata", {}).get("id", f"{doc_type.upper()}-UNKNOWN")
-            consequence = GovernancePolicy.consequence_for("governs")
-            edge = DependencyEdge(
-                edge_id=create_edge_id(),
-                project_id=project_id,
-                source_document_id=blueprint_id,
-                source_document_type="novel_spec",
-                target_document_id=doc_id,
-                target_document_type=doc_type,
-                relation="governs",
-                consequence_policy=consequence,
-                weight=10,
-                source_revision="0",
-                target_revision="0",
-            )
-            graph.add_edge(edge)
-            edges_registered += 1
-            child_types.append(doc_type)
-    except ImportError:
-        raise HTTPException(
-            status_code=503,
-            detail="Governance engine not available",
-        )
-
-    return RegisterGovernanceResponse(
-        project_id=project_id,
-        edges_registered=edges_registered,
-        child_types=child_types,
-    )
-
-
-@child_documents_router.get("/{project_id}/export-readiness")
-async def check_export_readiness(
-    project_id: str,
-) -> ExportReadinessResponse:
-    """Check export readiness considering child document boundaries.
-
-    Verifies that all expected child documents exist and are in a valid
-    state for export. Respects governance freshness states.
-    """
-    store = _get_child_store(project_id)
-    blocking_reasons: list[str] = []
-    child_status: dict[str, str] = {}
-
-    for doc_type in CHILD_DOCUMENT_TYPES:
-        doc = store.get(doc_type)
-        if doc is None:
-            child_status[doc_type] = "missing"
-            # Missing child docs are not blocking — they may not have been
-            # extracted yet if the project predates the migration.
-            continue
-        gov = doc.get("governance")
-        if gov:
-            freshness = gov.get("freshness_state", "fresh")
-            export_state = gov.get("export_state", "ready")
-            if freshness in ("stale", "conflicting"):
-                blocking_reasons.append(
-                    f"{CHILD_DOCUMENT_LABELS.get(doc_type, doc_type)} is {freshness}"
-                )
-                child_status[doc_type] = freshness
-            elif export_state not in ("ready", "ready_with_warnings"):
-                blocking_reasons.append(
-                    f"{CHILD_DOCUMENT_LABELS.get(doc_type, doc_type)} export state: {export_state}"
-                )
-                child_status[doc_type] = export_state
-            else:
-                child_status[doc_type] = "ready"
-        else:
-            child_status[doc_type] = "ready"
-
-    return ExportReadinessResponse(
-        project_id=project_id,
-        ready=len(blocking_reasons) == 0,
-        blocking_reasons=blocking_reasons,
-        child_status=child_status,
     )

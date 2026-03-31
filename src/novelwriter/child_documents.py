@@ -63,7 +63,7 @@ def _generate_id(prefix: str) -> str:
 
 def _make_metadata(doc_type: str, parent_id: str, summary: str = "") -> BaseMetadata:
     today = date.today()
-    prefix = doc_type.upper().replace("_", "-")[:8]
+    prefix = doc_type.upper().replace("_", "-")[:8].rstrip("-")
     return BaseMetadata(
         id=_generate_id(prefix),
         type=doc_type,

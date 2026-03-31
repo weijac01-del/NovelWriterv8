@@ -3540,7 +3540,8 @@ def _extract_planning_chapters(session: GoldenPathSessionState) -> list[dict]:
 
 def _planning_board_ids() -> list[str]:
     ids = []
-    for artifact_id in _all_artifact_ids():
+    for path in ARTIFACT_DIR.glob("*.json"):
+        artifact_id = path.stem
         if not artifact_id.startswith("PLAN-"):
             continue
         try:

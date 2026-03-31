@@ -272,7 +272,7 @@ class TestFieldOwnershipMap:
     def test_ownership_fields_exist_on_novel_spec(self):
         for doc_type, fields in FIELD_OWNERSHIP_MAP.items():
             for field in fields:
-                assert hasattr(NovelSpec, field), (
+                assert field in NovelSpec.model_fields, (
                     f"NovelSpec missing field '{field}' from FIELD_OWNERSHIP_MAP[{doc_type}]"
                 )
 
