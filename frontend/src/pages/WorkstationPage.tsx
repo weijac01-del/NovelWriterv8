@@ -152,15 +152,19 @@ function findFocusedPacketId(
   return fallback?.packet_id ?? null;
 }
 
+function formatFocusPacketLabel(packet: ChapterPacket): string {
+  return `${packet.chapter_number}. ${packet.title}`;
+}
+
 function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPacket | null): string | null {
   if (focus === 'editorial') {
     return selectedPacket
-      ? `Workflow handoff opened ${selectedPacket.title} so you can resolve editorial blockers and QA findings in project context.`
+      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can resolve editorial blockers and QA findings in project context.`
       : 'Workflow handoff opened Writing Studio so you can resolve editorial blockers in project context.';
   }
   if (focus === 'revision') {
     return selectedPacket
-      ? `Workflow handoff opened ${selectedPacket.title} so you can work through the active revision lane in the governed project flow.`
+      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can work through the active revision lane in the governed project flow.`
       : 'Workflow handoff opened Writing Studio so you can review the active revision plan in project context.';
   }
   if (focus === 'export') {

@@ -58,7 +58,16 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exportLink = projectPath('/workstation', { focus: 'export', inspector: 'export' });
 
   // Project handoff state — governed next-action intelligence
-  const { handoff, surfaces, blockers, isExportReady, hasEditorialIssues, governanceActions } = useProjectHandoffState(projectId);
+  const {
+    handoff,
+    surfaces,
+    blockers,
+    isLoading: handoffLoading,
+    isError: handoffError,
+    isExportReady,
+    hasEditorialIssues,
+    governanceActions,
+  } = useProjectHandoffState(projectId);
 
   // Governance-aware export readiness (supplements workflow-level check)
   const govExportQuery = useQuery({
@@ -67,8 +76,14 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     enabled: !!projectId && !isFailed,
     staleTime: 15_000,
   });
-  const govExportReady = govExportQuery.data?.ready ?? true;
-  const govExportBlockers = govExportQuery.data?.blocking_reasons ?? [];
+  const handoffExportBlockers = handoff?.export_blockers
+    ?? blockers.filter((blocker) => blocker.type === 'export').map((blocker) => blocker.message);
+  const govExportReady = govExportQuery.data?.ready ?? isExportReady;
+  const govExportBlockers = govExportQuery.data?.blocking_reasons ?? handoffExportBlockers;
+  const exportReady = qaStatus === 'passed'
+    && !hasEditorialIssues
+    && isExportReady
+    && (govExportQuery.data ? govExportReady : true);
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -449,7 +464,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           {/* Governance-aware readiness indicator */}
           {!isFailed && (
             <div className="gp-result-export-readiness" data-testid="export-readiness" style={{ marginBottom: '1rem' }}>
-              {isExportReady || (govExportReady && qaStatus === 'passed') ? (
+              {exportReady ? (
                 <div style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.375rem', padding: '0.75rem 1rem' }}>
                   <strong style={{ color: 'var(--color-green-800, #166534)' }}>✅ Project is ready for export.</strong>
                   <p style={{ margin: '0.25rem 0 0', fontSize: '0.875rem', color: 'var(--color-green-700, #15803d)' }}>
@@ -585,7 +600,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 🔄 A revision plan has been prepared. Review it in Writing Studio.
               </p>
             )}
-            {!govExportReady && govExportBlockers.length > 0 && (
+            {!exportReady && govExportBlockers.length > 0 && (
               <div className="gp-results-handoff-blockers" data-testid="export-blockers">
                 <strong style={{ color: 'var(--color-red-700, #b91c1c)' }}>Export blocked:</strong>
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem', fontSize: '0.875rem' }}>
@@ -621,9 +636,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </span>
               </Link>
             ))
+          ) : handoffLoading && projectId ? (
+            <div className="gp-results-next-loading text-sm text-muted" data-testid="handoff-loading">
+              Loading project-bound next steps…
+            </div>
           ) : (
             <>
-              {/* Fallback: static handoff options when handoff state is loading */}
+              {/* Fallback: static handoff options when handoff guidance is unavailable */}
               <Link to={workstationLink} className="gp-results-next-option gp-results-next-option--primary">
                 <span>🖊️</span> <span>Continue in Writing Studio</span>
               </Link>
