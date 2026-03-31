@@ -1,33 +1,39 @@
 # Documentation Directory
 
-> **Controlling authority:** The architecture documents in `docs/product/`
-> (`PRODUCT_FOUNDATION.md`, `SYSTEM_WORKFLOW.md`) define the canonical product
-> architecture. All other documentation is downstream of those documents.
+> **Controlling authority:** the architecture canon in `docs/architecture/` defines product-model meaning, terminology, governance semantics, and surface semantics.
+> Product docs, MVP docs, guides, trackers, and audits must align upward to that canon.
 
 All project documentation is organized under `docs/` in the following subdirectories:
 
 | Directory | Purpose |
 |-----------|---------|
-| `product/` | Core product vision, architecture, and design decisions — the canonical authority |
-| `mvp/` | MVP tracking, acceptance criteria, demo scripts, and execution plans |
-| `guides/` | Getting started guides, quickstarts, and onboarding (for humans and AI agents) |
-| `architecture/` | Technical architecture documents and design audits |
+| `architecture/` | Controlling architecture canon and terminology policy |
+| `product/` | Product thesis and governed lifecycle reference |
+| `mvp/` | Active MVP truth hub, compatibility-path docs, acceptance criteria, and north-star tracker |
+| `guides/` | Human and AI onboarding routers, quickstarts, and contributor guidance |
+| `project-instructions/` | Legacy planning docs, file-management rules, and thin routing bridges |
+| `audits/` | Historical audit snapshots and evidence logs |
 | `governance/` | Governance policies: provenance, rights, originality, risk |
-| `workflows/` | Workflow documentation (concept, drafting, revision, export, etc.) |
-| `schemas/` | Schema documentation for workflow documents (markdown descriptions) |
-| `qa/` | Editorial review checklists, suites, test cases, and rubrics |
-| `proposals/` | Design and feature proposals |
-| `templates/` | Templates for logging, version packets, and publish manifests |
-| `indexes/` | Index and manifest specification files |
-| `project-instructions/` | Original project instructions, checklists, and file management rules |
-| `build-packet/` | Build packet construction specs and extraction supplement guides |
-| `schema-skeletons/` | Editorial asset schema skeleton definitions |
-| `audits/` | Audit logs, recovery reports, and truth audits |
+| `workflows/` | Stage-specific workflow documents |
+| `schemas/` | Schema documentation |
+| `qa/` | Editorial Review checklists, suites, test cases, and rubrics |
+| `indexes/` | Index and manifest specifications |
+| `templates/` | Templates for logging, packets, and manifests |
 
-## Key Entry Points
+## Recommended entry points
 
-- **New contributors**: Start with [`guides/START_HERE.md`](guides/START_HERE.md)
-- **AI agents**: Start with [`guides/AI_AGENT_START_HERE.md`](guides/AI_AGENT_START_HERE.md)
-- **Product understanding**: Read [`product/PRODUCT_FOUNDATION.md`](product/PRODUCT_FOUNDATION.md)
-- **MVP status**: Check [`mvp/Development_Tracker_MVP.md`](mvp/Development_Tracker_MVP.md)
-- **Developer setup**: See [`guides/canonical_quickstart.md`](guides/canonical_quickstart.md)
+- **Top-level product orientation:** [`../README.md`](../README.md)
+- **Architecture canon:** [`architecture/README.md`](architecture/README.md)
+- **Human onboarding router:** [`guides/START_HERE.md`](guides/START_HERE.md)
+- **AI onboarding router:** [`guides/AI_AGENT_START_HERE.md`](guides/AI_AGENT_START_HERE.md)
+- **Current implementation truth hub:** [`mvp/Development_Tracker_MVP.md`](mvp/Development_Tracker_MVP.md)
+- **Developer setup:** [`guides/canonical_quickstart.md`](guides/canonical_quickstart.md)
+
+## Truth-layer rule
+
+Use these layers deliberately:
+
+- **Canon:** `docs/architecture/`
+- **Current reality:** `README.md` + `docs/mvp/Development_Tracker_MVP.md`
+- **MVP compatibility path:** `docs/mvp/MVP_GOLDEN_PATH.md` and related MVP evaluation docs
+- **Historical evidence:** dated files in `docs/audits/` and demoted legacy planning docs

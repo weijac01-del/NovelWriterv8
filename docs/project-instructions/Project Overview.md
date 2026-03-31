@@ -1,11 +1,14 @@
-## Project Overview: Variable-First Novel Generation System (Tech-Agnostic)
+## Historical Product Conception — Variable-First Novel Generation System (Tech-Agnostic)
 
-> **Reality alignment note (2026-03-30):** This document remains a tech-agnostic system-design overview.
-> For current implemented navigation behavior, use `README.md`,
-> `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`,
-> and `docs/mvp/Development_Tracker_MVP.md`.
+> **Status (2026-03-31): Historical concept/vision document.**
+> This file preserves an earlier tech-agnostic conception of the product. It is **not** the active source of truth for current routes, current surface hierarchy, mode maturity, governance maturity, or implementation status.
 >
-> Current implemented app behavior is project-first: users enter via Project Selection, choose a current project context, and then use project-scoped surfaces (Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality).
+> Use these files for active truth instead:
+> - `README.md` — top-level product story and current surface model
+> - `docs/architecture/README.md` — controlling architecture canon
+> - `docs/mvp/Development_Tracker_MVP.md` — current implementation truth hub
+>
+> The sections below may retain pre-implementation vocabulary such as phase planning, corpus modules, or conceptual system components. Read them as historical product framing and long-range design context, not as current operational documentation.
 
 ### Purpose
 

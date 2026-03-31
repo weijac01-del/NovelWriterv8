@@ -1,219 +1,200 @@
 # NovelWriter
 
-**NovelWriter is a governed, document-first writing system — not a single AI writing tool.**
+**NovelWriter is a governed, document-first writing system for novel projects.**
 
-It provides three ways to work:
+It is not a one-shot prompt-to-prose tool. It is a project-scoped control plane where research, concept choice, Blueprint governance, planning, drafting, continuity, Editorial Review, revision, and export all stay tied to the same governed project lifecycle.
 
-- **Workflow** — guided progression through a governed sequence of writing stages
-- **Writing Studio** — full document-graph control over the entire project
+NovelWriter provides three real ways to work:
+
+- **Workflow** — guided progression through the governed lifecycle
+- **Writing Studio** — full document-graph control for the active project
 - **Quick Draft** — a constrained auxiliary mode with stronger lock-first behavior
 
-All three modes are real, explicit, persisted, and behaviorally meaningful. The writer is downstream of research, concept evaluation, and governing design decisions.
+The writer is downstream of research, concept evaluation, and Blueprint governance.
 
 ---
 
-## Official MVP Evaluation Layer
+## What ships today
 
-The official MVP interpretation and pass/fail layer lives here:
+### Project-first control plane
 
-0. [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) — operational implementation truth hub
-1. [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
-2. [`MVP_INPUT_OUTPUT_CONTRACT.md`](docs/mvp/MVP_INPUT_OUTPUT_CONTRACT.md)
-3. [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md)
-4. [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md)
-5. [`EXAMPLE_MVP_RUN.md`](docs/mvp/EXAMPLE_MVP_RUN.md)
-6. [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
+NovelWriter now opens **project-first**:
+
+- `/` redirects to **Project Selection** (`/projects`)
+- selecting a project establishes persistent **current project context**
+- project work stays scoped to that selected project until the user switches context
+- navigation is split into **global navigation** and **current-project navigation**
+
+### Major project surfaces
+
+The live project rail exposes six project-scoped surfaces:
+
+| Surface | Route | Role |
+|---|---|---|
+| **Project Overview** | `/dashboard` | Current project status, blockers, next actions, and quick handoff |
+| **Workflow History** | `/runs` | Guided workflow sessions, history, and run-level drill-down |
+| **Documents** | `/artifacts` | Project document browser, detail views, editor, version history, and compare |
+| **Writing Studio** | `/workstation` | Full project-governance workspace for document review, drafting, revision, and export work |
+| **Planning Board** | `/planning`, `/runs/:runId/planning` | Structural planning, chapter order, and planning-focused editing |
+| **Progress & Quality** | `/analytics` | Metrics, editorial signals, and project-level quality visibility |
+
+**Export and readiness are live, but they are integrated capabilities rather than a seventh top-level rail item.**
+They surface through Project Overview state, Workflow results, document readiness checks, governance readiness endpoints, and Writing Studio export/readiness controls.
+
+### Governed lifecycle
+
+The governed lifecycle remains:
+
+**research → concept → greenlight → Blueprint → readiness check → governing baseline → plan → draft → continuity → Editorial Review → revision → export**
+
+The guided **Workflow** is the current MVP compatibility path through that lifecycle.
+**Writing Studio** is the full-control surface for working across the same governed project documents.
+**Quick Draft** is the stronger lock-first path for writers who want a more constrained experience.
+
+### Governance, modes, and document model
+
+Current implemented product truth:
+
+- governance, impact propagation, and reconcile behavior are live in the runtime and API layer
+- mode is explicit, persisted, and behaviorally meaningful
+- **Hybrid** is the default operational mode
+- **Quick Draft** is operational as the constrained auxiliary mode
+- **Heavy Outliner**, **Discovery**, and **Series** remain defined but deferred
+- the **Novel Blueprint** is the governing shell for the project and participates in a child-document-aware document graph
+- planning, drafting, continuity, Editorial Review, revision, and export all operate as continuous parts of the same project lifecycle
+
+### Editorial, revision, and export posture
+
+NovelWriter treats quality control as first-class product behavior:
+
+- **Readiness Check** establishes the governing baseline before drafting
+- **Editorial Review** is a blocking gate, not a suggestion layer
+- **Revision** is a structured stage with traceable deltas
+- **Export** produces a traceable package rather than a disconnected output dump
 
 ---
 
-## What NovelWriter Is
-
-NovelWriter is a **governed, document-first writing system** that turns research and structured editorial decisions into novel-length outputs.
-
-Strong novels are treated as the result of:
-- commercially aware and craft-aware upstream thinking,
-- explicit document generation and governance,
-- a governing Novel Blueprint (a true governing shell with promoted child documents as first-class documents) that constrains downstream work,
-- governed downstream drafting,
-- continuity tracking,
-- blocking Editorial Review,
-- structured revision,
-- and export with audit evidence.
-
-Core implications:
-- research is not decorative,
-- concept choice is not casual,
-- the Novel Blueprint is not optional,
-- draft generation is not phase zero,
-- and revision is a system stage, not an afterthought.
-
-At the product-navigation level, the app is **project-first**:
-- root entry starts at **Project Selection**,
-- users explicitly choose a project to establish **current project context** (first-class, persistent, and truly project-scoped),
-- and all project work surfaces are accessed through that selected context.
-
----
-
-## What NovelWriter Is Not
+## What NovelWriter is not
 
 NovelWriter is **not**:
-- a generic chatbot for fiction,
-- a one-shot prompt-to-prose tool,
-- a frontend shell with AI bolted on,
-- an author-imitation engine,
-- or a system where drafting begins before governing requirements are established.
 
-If you read this repo as "web app first, product model second," you will make bad decisions.
+- a generic fiction chatbot
+- a frontend shell with product theory bolted on later
+- a system where drafting starts before governing decisions exist
+- an author-imitation engine
+- a product where Workflow, Planning Board, Writing Studio, Documents, quality review, and export behave like separate adjacent apps
 
----
-
-## Canonical Workflow (Plain Language)
-
-In the governed Workflow progression:
-
-1. **Research / inspiration gathering** identifies commercially relevant signals and constraints.
-2. **Input collection + normalization** turns user and system inputs into structured packets.
-3. **Concept generation + evaluation** produces multiple candidate concepts with explicit scoring.
-4. **Human greenlight** selects the concept downstream work is allowed to use.
-5. **Novel Blueprint creation** builds the governing design document for story, cast, world, style, and continuity.
-6. **Readiness Check + governing baseline** enforces completeness and consistency; the Blueprint becomes the governing baseline for downstream work.
-7. **Planning** turns the governing Blueprint into chapter and scene structure.
-8. **Drafting** generates prose under governed constraints.
-9. **Continuity + Editorial Review** checks facts, structure, and narrative quality.
-10. **Revision** applies structured fixes guided by a Revision Plan.
-11. **Export** produces publishable output plus trace documents.
-
-**Workflow** provides this guided progression. **Writing Studio** provides full document-graph control where writers can work across all project documents without stage constraints. **Quick Draft** provides a constrained, lock-first fast path. All three are real operating modes with explicit mode policies, persisted mode state, and mode-aware surface behavior.
-
-For lifecycle detail, read [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md).
+If you read this repo as “UI first, product model second,” you will make bad decisions.
 
 ---
 
-## Layer Separation
+## Layer separation
 
-Keep these layers separate in all documentation and decision-making:
+Keep these layers separate in docs, code reviews, and planning:
 
-- **Architecture canon:** enduring product-model truth defined in `docs/architecture/`.
-- **Current reality:** what the repo actually implements now.
-- **MVP bar:** the minimum end-to-end proof the system satisfies.
-- **Perfect / north star:** the fuller target state (see `Development_Tracker_Perfect.md`).
-- **Roadmap / future ambition:** deferred capabilities not yet built.
+- **Architecture canon** — enduring product-model authority in `docs/architecture/`
+- **Current reality** — what the repo implements now
+- **MVP compatibility path** — the guided proof path used for current MVP evaluation
+- **Perfect / north star** — the longer-term automation target
+- **Historical context** — dated audits, migration notes, and retired planning snapshots
 
 Do not collapse those into one status statement.
 
 ---
 
-## Current Reality (System Snapshot)
+## Current reality vs. deferred work
 
-NovelWriter implements the following as current, stable product truth:
+### Settled current reality
 
-**Project identity and navigation:**
-- **project-first app entry** (root route redirects to Project Selection),
-- **Project Selection** as a first-class product surface,
-- persistent, truly project-scoped **current project context** (used across sessions and route reentry),
-- two-level navigation: **global navigation** + **current-project navigation**,
-- project-scoped continuous surfaces: **Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality, Export/Readiness**.
+NovelWriter currently provides:
 
-**Core product surfaces:**
-- a real backend Golden Path implementation with AI-powered drafting,
-- a gated concept-selection flow with explicit greenlight,
-- a guided web Workflow with Blueprint review/edit/lock, live progress (SSE), and export results surfaces,
-- Writing Studio with project-generic chapter-factory runtime (bootstrap, draft, continuity review, QA, revision, approval),
-- Planning Board with corkboard/binder/outliner views and chapter reordering,
-- document browser, editor, Version History, Version Tree, diff, and lock surfaces,
-- Readiness Check and governing baseline behavior for Blueprint documents,
-- Story Controls for governing pre-draft inputs.
+- project-first entry and persistent current-project context
+- real Workflow / Writing Studio / Quick Draft operating model
+- guided concept selection and Blueprint governance before drafting
+- Planning Board and Writing Studio continuity within the same project
+- document browsing, editing, readiness, history, version tree, and compare flows
+- governance-aware project state, editorial blockers, revision posture, and export readiness signals
+- export packaging through the live control plane and export APIs
 
-**Governance and architecture maturity:**
-- governance / impact propagation / reconcile fully operational and enforced (7-dimensional governance state model),
-- mode layer fully real, explicit, persisted, and behaviorally meaningful (Hybrid default, Quick Draft operational; Heavy Outliner, Discovery, Series deferred),
-- document-boundary migration complete (Blueprint is a true governing shell; promoted child documents are real first-class documents),
-- Editorial Review and revision pipelines operational as blocking gates,
-- Workflow-to-project continuity fully complete (all surfaces operate as continuous surfaces of the same governed project lifecycle),
-- export engine with EPUB + ZIP packaging and download from web UI.
+### Deferred or still-maturing areas
 
-**Infrastructure:**
-- FastAPI control plane with 40+ endpoints,
-- React frontend with mode-aware components,
-- broad backend/frontend test coverage,
-- working CLI with 17+ commands.
+These are **not** architecture-migration debt. They are current product gaps or future enhancements:
 
-**Remaining partial or deferred areas** (not migration debt — these are future enhancements):
-- richer style-control UX (Style Wizard for full parameter editing) is still partial,
-- upstream automation layers (automated trend collection, dense vector retrieval) are future work,
-- deeper corpus-driven style/research automation is future work.
+- richer style-control UX for full parameter editing
+- deeper upstream automation for trend collection and retrieval
+- fuller corpus-driven style/research automation
+- full operational rollout of Heavy Outliner, Discovery, and Series modes
 
 ---
 
-## Agent Startup Model (Tiered Reading + Validation)
+## Start here
 
-To keep startup fast for small tasks while preserving rigor for risky work, classify tasks first:
+### Human contributors
 
-1. **Scoped** (small/local changes)
-2. **Moderate** (bounded multi-file or cross-layer feature work)
-3. **Architecture/Cross-cutting** (model/schema/governance/CI/setup/shared infra)
+1. `README.md`
+2. `docs/architecture/README.md`
+3. `docs/guides/START_HERE.md`
+4. `docs/mvp/Development_Tracker_MVP.md`
+5. `docs/product/PRODUCT_FOUNDATION.md`
+6. `docs/product/SYSTEM_WORKFLOW.md`
+7. `docs/guides/canonical_quickstart.md`
 
-### Reading expectations
-- **Scoped:** touched files + immediate dependencies + minimum governing docs for that surface.
-- **Moderate:** impacted implementation + relevant canon/product docs for the changed surface.
-- **Architecture/Cross-cutting:** broad canon reading is required (architecture docs + product foundation/workflow + status trackers).
+### AI contributors
 
-### Validation expectations
-- **Scoped:** targeted checks only (default).
-- **Moderate:** broader impacted-layer checks.
-- **Architecture/Cross-cutting or high-risk final handoff:** full affected-stack validation; full repo suite is expected for shared setup/CI/schema/task-runner changes.
+1. `README.md`
+2. `AGENTS.md`
+3. `docs/guides/AI_AGENT_START_HERE.md`
+4. `docs/architecture/README.md`
+5. `docs/mvp/Development_Tracker_MVP.md`
 
-Validation honesty is mandatory: always report exactly what was run and what was not run.
+### Historical context only
 
-## Canonical Documents
+The following classes of docs are useful background, but they are **not** the current-truth layer:
 
-- **Architecture canon:** [`docs/architecture/README.md`](docs/architecture/README.md) — controlling architecture layer
-- **AI onboarding:** [`AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md), [`AGENTS.md`](AGENTS.md)
-- **Product thesis:** [`PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md)
-- **Workflow lifecycle:** [`SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
-- **Terminology policy:** [`08_CANONICAL_TERMINOLOGY_POLICY.md`](docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md)
-- **Official MVP path:** [`MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md), [`MVP_ACCEPTANCE_CRITERIA.md`](docs/mvp/MVP_ACCEPTANCE_CRITERIA.md), [`MVP_DEMO_SCRIPT.md`](docs/mvp/MVP_DEMO_SCRIPT.md), [`MVP_KNOWN_LIMITATIONS.md`](docs/mvp/MVP_KNOWN_LIMITATIONS.md)
-- **Current implementation truth hub:** [`Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md)
-- **Longer-term vision tracker:** [`Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
-- **Developer startup:** [`canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
+- dated audits in `docs/audits/`
+- historical project-instructions planning docs
+- milestone-completion snapshots superseded by the active tracker
 
 ---
 
-## Repository Structure
+## Canonical documents
 
-```
-├── src/                 # Python backend source code
-├── frontend/            # React/TypeScript frontend
+- **Architecture canon:** [`docs/architecture/README.md`](docs/architecture/README.md)
+- **Current implementation truth hub:** [`docs/mvp/Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md)
+- **Product thesis:** [`docs/product/PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md)
+- **Governed lifecycle:** [`docs/product/SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md)
+- **Human onboarding router:** [`docs/guides/START_HERE.md`](docs/guides/START_HERE.md)
+- **AI onboarding router:** [`docs/guides/AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md)
+- **MVP compatibility path:** [`docs/mvp/MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
+- **North-star tracker:** [`docs/mvp/Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
+- **Developer setup:** [`docs/guides/canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
+
+---
+
+## Repository structure
+
+```text
+├── src/                 # Python backend and runtime/control-plane logic
+├── frontend/            # React/TypeScript web control plane
 ├── tests/               # Backend test suite
-├── fixtures/            # Test fixtures (golden samples, edge cases)
-├── workstreams/         # Active workstream modules and tests
-├── scripts/             # Dev, run, and test scripts
-├── pipeline/            # Numbered pipeline stage directories (schemas, exports, etc.)
+├── workstreams/         # Workstream modules and tests
+├── scripts/             # Run, dev, and test helpers
+├── pipeline/            # Schemas, examples, exports, and pipeline assets
 ├── libraries/           # Genre bundles and style presets
-├── Source Material/     # Research data, raw data, working batches
-├── docs/                # All project documentation (see docs/README.md)
-│   ├── architecture/    #   Controlling architecture canon
-│   ├── product/         #   Core product vision and foundation
-│   ├── mvp/             #   MVP tracking and execution plans
-│   ├── guides/          #   Getting started and onboarding
-│   ├── governance/      #   Governance policies
-│   ├── workflows/       #   Workflow stage docs
-│   ├── schemas/         #   Schema documentation
-│   ├── qa/              #   Editorial Review checklists, rubrics, test cases
-│   └── ...              #   (proposals, templates, indexes, etc.)
-└── .github/             # CI/CD, PR templates, copilot instructions
+├── Source Material/     # Research and source-material inputs
+└── docs/                # Architecture canon, product docs, trackers, guides, audits
 ```
 
 ---
 
-## Non-Negotiable Invariants
+## Non-negotiable invariants
 
 1. **Research and governing design precede drafting.**
-2. **Concept selection is a governed decision, not an implicit side effect.**
-3. **The Novel Blueprint is the governing design document** — a true governing shell with promoted child documents as first-class documents.
-4. **Governance controls drafting.** In Hybrid mode, the Blueprint serves as a document-level governing baseline. In Quick Draft, hard lock is strongest. In Writing Studio, full document-graph control is available with governance preserved.
-5. **Mode is explicit, persisted, and behaviorally meaningful.** Each mode defines its own lock posture, document stack, planning rigor, stale handling, and readiness threshold.
-6. **Style is parameterized, not imitated.**
-7. **Continuity, Editorial Review, and revision are first-class blocking systems.**
-8. **Documents are durable, traceable, and versioned.**
-9. **All major surfaces operate as continuous surfaces of the same governed project lifecycle.**
+2. **Concept choice is explicit and governed.**
+3. **The Novel Blueprint governs downstream work.**
+4. **Readiness and governing-baseline behavior remain real product controls.**
+5. **Editorial Review and revision remain blocking systems.**
+6. **Documents are durable, traceable, and versioned.**
+7. **Mode is explicit, persisted, and behaviorally meaningful.**
+8. **Workflow, Planning Board, Writing Studio, Documents, and export/readiness behavior all belong to the same governed project lifecycle.**
+9. **Style is parameterized, not imitated.**

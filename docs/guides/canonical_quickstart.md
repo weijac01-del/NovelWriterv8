@@ -12,26 +12,27 @@
 
 ---
 
-## Install Once
+## Install once
 
 ### Option A: Makefile
 
 ```bash
 git clone <repo-url>
-cd NovelWriterv3
+cd NovelWriterv4
 make install
 ```
 
 ### Option B: Manual
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 npm ci --prefix frontend
 ```
 
 ---
 
-## Run Locally
+## Run locally
 
 ```bash
 make dev
@@ -43,7 +44,7 @@ Expected endpoints:
 
 ---
 
-## Validation by Task Class
+## Validation by task class
 
 Classify first (scoped / moderate / architecture-cross-cutting), then validate proportionally.
 
@@ -87,7 +88,7 @@ make lint
 
 ---
 
-## Validation Honesty (Strict)
+## Validation honesty
 
 - Report exact commands run.
 - Do not claim full validation unless full suite was run.
@@ -95,10 +96,10 @@ make lint
 
 ---
 
-## Recommended Reading by Scope
+## Recommended reading by scope
 
 - **Scoped:** touched files + minimum relevant governing docs.
-- **Moderate:** add relevant architecture/product docs for impacted surface.
-- **Architecture/Cross-cutting:** read architecture canon and product foundation/workflow docs before implementation claims.
+- **Moderate:** add relevant architecture/product docs for the impacted surface.
+- **Architecture / cross-cutting:** read architecture canon plus current-truth docs before implementation claims.
 
-Primary references: `AGENTS.md`, `.github/copilot-instructions.md`, and `docs/guides/AI_AGENT_START_HERE.md`.
+Primary references: `AGENTS.md`, `docs/guides/AI_AGENT_START_HERE.md`, and `docs/mvp/Development_Tracker_MVP.md`.

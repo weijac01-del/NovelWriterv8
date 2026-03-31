@@ -3,86 +3,66 @@
 > Required onboarding for AI agents. Use this with `AGENTS.md`.
 
 NovelWriter is a **governed, document-first writing system** with three real operating modes:
-- **Workflow** (guided governed progression)
-- **Writing Studio** (full document control)
-- **Quick Draft** (constrained auxiliary drafting)
 
-All three modes are real, explicit, persisted, and behaviorally meaningful. The writer is downstream of research, concept selection, and Blueprint governance.
+- **Workflow** — guided progression through the governed lifecycle
+- **Writing Studio** — full document-graph control for the active project
+- **Quick Draft** — constrained auxiliary mode with stronger lock-first behavior
 
-Current app architecture to preserve in docs/code updates:
-- app entry is **project-first** (root route enters through Project Selection),
-- **Project Selection** is a first-class top-level surface,
-- **current project context** is first-class, persistent, and truly project-scoped,
-- navigation is two-level: **global nav** and **current-project nav**,
-- major project surfaces are project-scoped and continuous: Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality, Export/Readiness,
-- governance / impact propagation / reconcile are fully operational and enforced,
-- mode layer is fully real with Hybrid (default) and Quick Draft operational; Heavy Outliner, Discovery, Series are deferred,
-- document-boundary migration is complete: Blueprint is a true governing shell with promoted child documents as first-class documents,
-- Workflow-to-project continuity is fully complete.
+## Current product model to preserve
 
----
+- app entry is **project-first** (`/` → `/projects`)
+- **Project Selection** establishes persistent, project-scoped current project context
+- navigation is two-level: **global navigation** + **current-project navigation**
+- current-project navigation exposes **Project Overview, Workflow History, Documents, Writing Studio, Planning Board, and Progress & Quality**
+- export/readiness is a **cross-surface capability** exposed through project state, Workflow results, document readiness flows, governance readiness, and Writing Studio controls
+- governance, impact propagation, and reconcile behavior are operational
+- mode is explicit, persisted, and behaviorally meaningful
+- the Blueprint is the governing shell inside a child-document-aware document graph
+- Workflow-to-project continuity is complete across active surfaces
 
-## Fast Operating Rule (Tiered)
+## Fast operating rule
 
-Before implementation, classify the task and match reading + validation effort to scope:
+Classify first, then match reading and validation effort to the task:
 
-1. **Scoped** (small/local, low blast radius)
-2. **Moderate** (bounded multi-file / cross-layer surface)
-3. **Architecture/Cross-cutting** (governance/schema/model/CI/setup/shared infra)
+1. **Scoped**
+2. **Moderate**
+3. **Architecture / cross-cutting**
 
-If scope grows, re-classify and escalate reading/validation.
+If scope grows, re-classify and escalate.
 
-Detailed rules live in `AGENTS.md` and `.github/copilot-instructions.md`.
-
----
-
-## Reading Policy
+## Reading policy
 
 ### Scoped
-Read touched files + immediate dependencies + only minimum controlling docs for that surface.
+Read touched files, immediate dependencies, and the minimum controlling docs for that surface.
 
 ### Moderate
-Read impacted implementation + relevant canon/product docs for that feature area.
+Read impacted implementation plus the most relevant canon/product docs.
 
-### Architecture/Cross-cutting
-Read the architecture canon broadly before implementation claims:
-- `docs/architecture/README.md`
-- `docs/architecture/01_...` through `08_...`
-- then `README.md`, product docs, and current tracker/status docs.
+### Architecture / cross-cutting
+Read the architecture canon broadly first, then `README.md`, product docs, and the active tracker/status docs.
 
----
-
-## Validation Policy
+## Validation policy
 
 ### Scoped
-Run targeted checks for touched surfaces. No mandatory full baseline suite before coding.
+Run targeted checks for touched areas.
 
 ### Moderate
-Run broader impacted-layer checks (tests/type-check/build/lint as applicable).
+Run broader impacted-layer checks.
 
-### Architecture/Cross-cutting or high-risk handoff
-Run full affected-stack validation, typically full repo suite.
+### Architecture / cross-cutting or high-risk handoff
+Run the full affected-stack validation suite and report exactly what happened.
 
-Full-suite commands are preserved in `.github/copilot-instructions.md` and `AGENTS.md`.
+## Validation honesty
 
----
+- State the exact commands run.
+- Do not claim full validation unless the full suite actually ran.
+- Call out pre-existing failures separately from regressions.
+- Do not use historical audits as proof of current reality.
 
-## Validation Honesty (Strict)
+## Non-negotiable invariants
 
-- State exactly what you ran.
-- Do not claim full validation unless full suite was actually run.
-- Report failures/blockers/environment limitations explicitly.
-- Distinguish pre-existing failures from regressions introduced by your change.
-
----
-
-## Non-Negotiable Product Invariants
-
-- Do not bypass Blueprint governance/readiness requirements.
+- Do not bypass Blueprint governance or readiness requirements.
 - Do not weaken continuity, Editorial Review, or revision gates.
-- Do not collapse vision/current reality/MVP/Perfect into one status.
-- Use canonical terminology for visible naming (Blueprint, Document, Editorial Review, Writing Studio, Version Tree).
-- Keep changes repo-grounded and scoped; do not overclaim implementation status.
-- Preserve the three-mode model (Workflow, Writing Studio, Quick Draft) as real, not aspirational.
-- Preserve document-boundary maturity: Blueprint is a true governing shell; child documents are first-class.
-- Preserve governance maturity: impact propagation and reconcile are operational and enforced.
+- Preserve the distinction between canon, current reality, MVP compatibility, historical context, and future ambition.
+- Use canonical visible terminology (Blueprint, Document, Writing Studio, Planning Board, Editorial Review, Progress & Quality).
+- Preserve the three-mode model as real, not aspirational.
