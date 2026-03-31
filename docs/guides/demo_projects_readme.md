@@ -2,7 +2,7 @@
 
 ## Overview
 
-NovelWriter ships with demo fixtures and CLI commands that let you exercise the full Golden Path Workflow without external AI providers. This document explains how to run demos, what output to expect, and how to validate results.
+NovelWriter ships with demo fixtures and CLI commands that let you exercise the current guided Workflow and project-scoped control plane without external AI providers. This document explains how to run demos, what output to expect, and how to validate results.
 
 ---
 
@@ -34,7 +34,7 @@ novelwriter run-golden-path \
 This command:
 
 1. Accepts a seed idea as a quoted string argument.
-2. Drives the idea through all 13 Golden Path stages (concept generation → evaluation → greenlight → Blueprint generation → Blueprint lock → planning → drafting → continuity → Editorial Review → repair → revision → export → manifest).
+2. Drives the idea through the governed Golden Path sequence (concept generation → evaluation → greenlight → Blueprint generation → readiness check / governing baseline → planning → drafting → continuity → Editorial Review → revision → export).
 3. Writes all documents to the specified `--output-dir`.
 
 ### Smoke Test
@@ -50,30 +50,34 @@ Validates schema examples and confirms the system can load and process fixture d
 1. **Start the server:**
 
    ```bash
-   novelwriter serve
-   ```
+    novelwriter serve
+    ```
 
-2. **Open the UI:** Navigate to `http://localhost:8000` (redirects to `/new-run`).
+2. **Open the UI:** Navigate to `http://localhost:8000` (the app enters through Project Selection at `/projects`).
 
-3. **Enter a seed idea** in the text area on the New Project page.
+3. **Start a new project** from Project Selection, then continue into the guided Workflow launch at `/new-run`.
 
-4. **Greenlight the concept** when prompted — this enforces the mandatory greenlight checkpoint.
+4. **Enter a seed idea** in the guided Workflow launch form and create the project.
 
-5. **Watch the Workflow** execute stage by stage. Progress is visible in the Workflow detail view.
+5. **Greenlight the concept** when prompted — this enforces the mandatory concept-selection checkpoint.
 
-Available frontend routes:
+6. **Review the Blueprint, readiness, and lock step** before downstream drafting begins.
+
+7. **Watch the Workflow** execute stage by stage. Progress is visible in the Workflow detail view, while project-scoped deep links reopen through the selected project context.
+
+Key frontend routes:
 
 | Route | Purpose |
 |---|---|
-| `/new-run` | Start a new Golden Path Workflow |
-| `/dashboard` | Overview of all Projects |
-| `/runs` | List of Workflow history |
+| `/projects` | Project Selection and current-project switching |
+| `/new-run` | Start a new guided Workflow for the selected or newly created project |
+| `/dashboard?project_id=...` | Project Overview |
+| `/runs?project_id=...` | Workflow History for a project |
 | `/runs/:checkpointId` | Detail view for a specific Workflow |
-| `/artifacts` | Browse all generated documents |
-| `/artifacts/:artifactId` | View a single document |
-| `/editor/:artifactId` | Edit a document |
-| `/compare/:artifactId/:otherRevision` | Diff two document versions |
-| `/analytics` | Progress & Quality |
+| `/artifacts?project_id=...` | Documents for a project |
+| `/workstation?project_id=...` | Writing Studio |
+| `/planning?project_id=...` | Planning Board |
+| `/analytics?project_id=...` | Progress & Quality |
 | `/settings` | Configuration |
 
 ---
@@ -122,10 +126,10 @@ This runs the Golden Path integration tests, verifying that:
 ### Broader Validation
 
 ```bash
-# All backend tests (298 tests)
+# All backend tests
 pytest tests/ -v
 
-# Frontend tests (26 tests)
+# Frontend tests
 cd frontend && npm test
 ```
 

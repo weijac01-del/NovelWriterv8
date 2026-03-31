@@ -1,0 +1,161 @@
+{
+  "fixture_id": "DOCBOUNDARY-PREP-001",
+  "purpose": "Document-boundary migration planning fixture for a project-scoped Blueprint shell without live authority cutover.",
+  "project": {
+    "project_id": "PROJ-BOUNDARY-001",
+    "title": "Boundary Weather",
+    "workflow_mode": "hybrid",
+    "is_demo": false
+  },
+  "blueprint_shell": {
+    "document_id": "SPEC-BOUNDARY-001",
+    "document_type": "novel_spec",
+    "writer_facing_name": "Novel Blueprint",
+    "inline_sections_still_authoritative": [
+      "commercial_positioning",
+      "story_architecture",
+      "characters",
+      "relationships",
+      "setting_plan",
+      "world_rules",
+      "chapter_plan",
+      "style_controls",
+      "runtime_controls",
+      "continuity_plan",
+      "qa_expectations",
+      "revision_posture",
+      "export_posture"
+    ],
+    "linked_documents": [
+      {
+        "document_id": "PLAN-BOUNDARY-001",
+        "document_type": "planning_artifact",
+        "role": "planning child",
+        "governing_relationship": "governing_child"
+      },
+      {
+        "document_id": "GSNAP-BOUNDARY-001",
+        "document_type": "compiled_governing_snapshot",
+        "role": "compiled downstream snapshot",
+        "governing_relationship": "compiled_snapshot"
+      }
+    ]
+  },
+  "candidate_child_documents": [
+    {
+      "document_type": "market_positioning",
+      "source_section": "commercial_positioning",
+      "reason": "Commercial positioning is a coherent upstream planning domain."
+    },
+    {
+      "document_type": "story_structure",
+      "source_section": "story_architecture",
+      "reason": "Story structure already behaves like a distinct governed planning layer."
+    },
+    {
+      "document_type": "character_document",
+      "source_section": "characters",
+      "reason": "Per-character governance and scoped updates fit child-document boundaries."
+    },
+    {
+      "document_type": "relationship_map",
+      "source_section": "relationships",
+      "reason": "Relationship logic can evolve independently from aggregate shell identity."
+    },
+    {
+      "document_type": "world_setting_notes",
+      "source_section": "setting_plan/world_rules",
+      "reason": "World governance is logically separate from Blueprint identity metadata."
+    },
+    {
+      "document_type": "chapter_outline",
+      "source_section": "chapter_plan",
+      "reason": "Planning changes should not require monolithic Blueprint rewrites."
+    },
+    {
+      "document_type": "story_controls",
+      "source_section": "runtime_controls",
+      "reason": "Current runtime controls already read like a distinct managed document."
+    },
+    {
+      "document_type": "revision_plan",
+      "source_section": "revision_posture",
+      "reason": "Revision posture cleanly maps to the downstream revision layer."
+    }
+  ],
+  "dependencies": [
+    {
+      "source_document_id": "SPEC-BOUNDARY-001",
+      "target_document_id": "PLAN-BOUNDARY-001",
+      "relation": "governs",
+      "impact_level": "material"
+    },
+    {
+      "source_document_id": "PLAN-BOUNDARY-001",
+      "target_document_id": "CHBRIEF-BOUNDARY-001",
+      "relation": "informs",
+      "impact_level": "material"
+    },
+    {
+      "source_document_id": "CHBRIEF-BOUNDARY-001",
+      "target_document_id": "CHDRAFT-BOUNDARY-001",
+      "relation": "derives_from",
+      "impact_level": "blocking"
+    },
+    {
+      "source_document_id": "CHDRAFT-BOUNDARY-001",
+      "target_document_id": "QA-BOUNDARY-001",
+      "relation": "depends_on",
+      "impact_level": "blocking"
+    }
+  ],
+  "runtime_surfaces": {
+    "workflow": {
+      "reads": [
+        "project_record",
+        "novel_spec",
+        "planning_artifact",
+        "compiled_governing_snapshot"
+      ],
+      "writes": [
+        "golden_path_session",
+        "project_record",
+        "novel_spec",
+        "planning_artifact",
+        "export_bundle"
+      ]
+    },
+    "writing_studio": {
+      "reads": [
+        "project_record",
+        "novel_spec",
+        "planning_artifact",
+        "chapter_packet",
+        "continuity_ledger",
+        "qa_results",
+        "revision_task_artifact"
+      ],
+      "writes": [
+        "workstation_state",
+        "novel_spec",
+        "planning_artifact",
+        "chapter_packet"
+      ]
+    },
+    "planning_board": {
+      "reads": [
+        "project_record",
+        "planning_artifact"
+      ],
+      "writes": [
+        "planning_artifact"
+      ]
+    }
+  },
+  "adapter_expectations": [
+    "Blueprint shell reader must prefer child documents when linked, then fall back to inline shell fields.",
+    "Child-document projection writer must log extraction provenance and keep compatibility references on the shell.",
+    "Chapter packet bridge must expose chapter brief and chapter draft views without breaking existing packet readers.",
+    "Project artifact registry bridge must support mixed old-shell and new-child-document layouts."
+  ]
+}

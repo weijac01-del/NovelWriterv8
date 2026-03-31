@@ -26,16 +26,16 @@
 
 ### Current system state (quick summary)
 
-The full pipeline is implemented and tested:
+The current MVP guided workflow and project-scoped control plane are implemented:
 
-- **Backend pipeline** — 13 stages in `GoldenPathRunner`, 445 backend tests pass
-- **Web control plane** — FastAPI (`src/novelwriter/web/app.py`) + React frontend (11 routes, 26 tests pass)
+- **Backend guided workflow** — Golden Path execution, Blueprint governance, planning, drafting, continuity, Editorial Review, revision, and export are wired through the current control plane
+- **Web control plane** — FastAPI (`src/novelwriter/web/app.py`) + React frontend with project-first entry, Project Selection, and project-scoped major surfaces
 - **CLI** — 17 commands (`novelwriter serve`, `novelwriter smoke`, `novelwriter source-registry`, etc.)
 - **Spec system** — SpecBuilder, SpecValidator, SpecLocker all wired into Golden Path
 - **QA layer** — 17 evaluators, blocking gate enforced before export
 - **Revision** — 3-pass automated revision pipeline (developmental, continuity, line)
 - **Export** — EPUB + JSON bundle via ExportBundler
-- **Workstreams** — 3 implemented (source intelligence, editorial intelligence, platform reliability); 200 workstream tests pass
+- **Workstreams** — source intelligence, editorial intelligence, and platform reliability modules are present with dedicated tests
 - **Navigation / context model** — project-first entry via Project Selection, persistent current project context, and separated global vs current-project navigation rails
 
 For the full audit of what is working, partial, and missing, read:
@@ -51,7 +51,7 @@ For the full audit of what is working, partial, and missing, read:
 1. `README.md` — project overview and quick start
 2. `docs/guides/AI_AGENT_START_HERE.md` — mandatory context for AI contributors
 3. `docs/product/PRODUCT_FOUNDATION.md` — product theory and invariants
-4. `docs/product/SYSTEM_WORKFLOW.md` — canonical pipeline stages (north-star + current MVP)
+4. `docs/product/SYSTEM_WORKFLOW.md` — canonical governed lifecycle (north-star + current MVP compatibility path)
 5. `docs/mvp/MVP_GOLDEN_PATH.md` — how the MVP run works today
 6. `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md` — what must pass for MVP sign-off
 7. `docs/mvp/MVP_KNOWN_LIMITATIONS.md` — honest current caveats
@@ -69,7 +69,7 @@ For the full audit of what is working, partial, and missing, read:
 
 When producing any new artifact (schema, packet template, spec template, scoring rubric, QA checklist, prompt set), it must:
 
-- fit into the **phase model** in `docs/product/SYSTEM_WORKFLOW.md`,
+- fit into the **governed lifecycle** in `docs/product/SYSTEM_WORKFLOW.md`,
 - have a clear place in the `pipeline/` folder structure (and be indexable),
 - be reflected in `docs/project-instructions/Checklist and Status.md` if it closes a gap.
 

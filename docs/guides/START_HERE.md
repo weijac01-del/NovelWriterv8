@@ -69,7 +69,7 @@ If any lower-level doc conflicts with architecture canon, canon wins.
 ## What the MVP currently proves
 
 NovelWriter currently proves that a user can:
-1. start a Golden Path project,
+1. start from Project Selection and launch a guided Workflow for a project,
 2. get multiple concept candidates,
 3. greenlight one concept,
 4. continue into Blueprint generation,
@@ -110,7 +110,7 @@ The most important remaining gaps visible in the current repo are:
 ### Frontend
 - React/Vite app in `frontend/`
 - Root route redirects to `/projects` (Project Selection)
-- Main workflow launch route is `/new-run`
+- Main workflow launch route is `/new-run` after project selection or new-project creation
 - Navigation is two-level:
   - global: Project Selection, New Project, Search, Settings
   - current project: Project Overview, Workflow History, Documents, Writing Studio, Planning Board, Progress & Quality

@@ -3655,6 +3655,49 @@ img, svg {
   gap: var(--space-4);
 }
 
+.project-selection-intro {
+  margin-top: var(--space-2);
+  max-width: 60ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.project-context-summary {
+  margin-bottom: var(--space-6);
+}
+
+.project-context-summary__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-context-summary__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.project-context-summary__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+.project-context-summary__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.project-context-summary__note {
+  max-width: 72ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
 .project-selection-card {
   display: flex;
   flex-direction: column;

@@ -21,10 +21,10 @@ summary: Contribution guidelines for ingesting corpora and creating packets.
 Before making any changes to this repository, read the foundational documents in this order:
 
 1. [`README.md`](README.md) — project overview and navigation.
-2. [`AI_AGENT_START_HERE.md`](AI_AGENT_START_HERE.md) — mandatory rules (applies to humans too).
-3. [`PRODUCT_FOUNDATION.md`](PRODUCT_FOUNDATION.md) — product thesis, architecture, and non-negotiable principles.
-4. [`SYSTEM_WORKFLOW.md`](SYSTEM_WORKFLOW.md) — canonical workflow lifecycle.
-5. [`Development_Tracker_MVP.md`](Development_Tracker_MVP.md) — current MVP status and priorities.
+2. [`docs/guides/AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md) — mandatory rules (applies to humans too).
+3. [`docs/product/PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md) — product thesis, architecture, and non-negotiable principles.
+4. [`docs/product/SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md) — canonical workflow lifecycle.
+5. [`docs/mvp/Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) — current MVP status and priorities.
 
 This reading ensures your contribution aligns with the product architecture and does not inadvertently weaken the workflow design.
 
@@ -33,13 +33,14 @@ This reading ensures your contribution aligns with the product architecture and 
 - **Traceability first**: every document must list inputs and provenance.
 - **Immutable outputs**: drafts, blueprints, and exports are write-once; revisions create new versions.
 - **Originality safety**: do not ingest copyrighted content for generation unless rights are explicit.
-- **Blueprint-first**: the Novel Blueprint is locked before any drafting begins. Do not bypass this.
+- **Project-first entry, Blueprint-governed work**: app entry is project-first, and project-scoped surfaces should respect explicit current-project context.
+- **Blueprint-first**: the current MVP guided workflow still enforces readiness check and governing baseline before drafting. Do not bypass this compatibility path.
 - **Editorial review gates are blocking**: failed editorial review checks prevent workflow progression, not just log warnings.
 - **Vision vs. reality**: preserve the distinction between what exists now and what the system aspires to become.
 
 > **Terminology policy:** Writer-facing visible language uses canonical product terms
 > (document, blueprint, workflow, version, editorial review). Internal code identifiers
-> and class names retain their technical names. See `docs/product/` for the controlling
+> and class names retain their technical names. See `docs/architecture/` for the controlling
 > architecture canon.
 
 ## Adding corpora or packets
@@ -57,9 +58,9 @@ This reading ensures your contribution aligns with the product architecture and 
 
 ## Code changes
 
-- Verify your change preserves the workflow architecture (research → concept → blueprint → lock → draft → editorial review → revise).
-- Verify your change does not bypass blueprint locking, editorial review gates, or traceability requirements.
-- Run `pytest` before submitting.
+- Verify your change preserves the governed lifecycle (research → concept → Blueprint → readiness check → governing baseline → plan → draft → Editorial Review → revision → export).
+- Verify your change does not bypass project selection, Blueprint governance, editorial review gates, or traceability requirements.
+- Run the relevant backend/frontend checks before submitting and report exactly what you ran.
 - Reference the relevant milestone (M0–M7) and workflow document for your change.
 
 ## Local Development Setup

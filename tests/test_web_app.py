@@ -61,13 +61,13 @@ def _build_client(tmp_path: Path) -> TestClient:
     return TestClient(app)
 
 
-def _seed_checkpoint(checkpoint_dir: Path) -> None:
+def _seed_checkpoint(checkpoint_dir: Path, project_id: str = "TEST-PROJ") -> None:
     reg = ProviderRegistry()
     mock = MockProvider()
     reg.register(mock.get_config().provider_id, mock)
     engine = ExecutionEngine(provider_registry=reg, checkpoint_dir=checkpoint_dir)
     graph = PipelineFactory.benchmark_pipeline()
-    engine.execute(graph=graph, project_id="TEST-PROJ", initial_context={})
+    engine.execute(graph=graph, project_id=project_id, initial_context={})
 
 
 def test_dashboard_and_runs_endpoints(tmp_path: Path):
@@ -152,6 +152,46 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
             break
         time.sleep(0.05)
     assert "run_completed" in events
+
+
+def test_run_filters_and_details_stay_project_scoped(tmp_path: Path):
+    client = _build_client(tmp_path)
+    _seed_checkpoint(web_app_module.CHECKPOINT_DIR, project_id="PROJ-ALPHA")
+    _seed_checkpoint(web_app_module.CHECKPOINT_DIR, project_id="PROJ-BETA")
+
+    alpha_runs = client.get("/api/runs", params={"project_id": "PROJ-ALPHA"})
+    assert alpha_runs.status_code == 200
+    alpha_run_rows = alpha_runs.json()["runs"]
+    assert alpha_run_rows
+    assert all(row["project_id"] == "PROJ-ALPHA" for row in alpha_run_rows)
+
+    beta_runs = client.get("/api/runs", params={"project_id": "PROJ-BETA"})
+    assert beta_runs.status_code == 200
+    beta_run_rows = beta_runs.json()["runs"]
+    assert beta_run_rows
+    assert all(row["project_id"] == "PROJ-BETA" for row in beta_run_rows)
+    alpha_detail = client.get(f"/api/runs/{alpha_run_rows[0]['checkpoint_id']}")
+    assert alpha_detail.status_code == 200
+    assert alpha_detail.json()["project_id"] == "PROJ-ALPHA"
+    assert alpha_detail.json()["project_title"] == "PROJ-ALPHA"
+
+
+def test_project_scoped_workstation_endpoints_require_explicit_project_id(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    graph = client.get("/api/workstation/project-graph")
+    assert graph.status_code == 400
+    assert (
+        graph.json()["detail"]
+        == "Project selection is required before loading this project-scoped surface."
+    )
+
+    runtime_controls = client.get("/api/workstation/runtime-controls/catalog")
+    assert runtime_controls.status_code == 400
+    assert (
+        runtime_controls.json()["detail"]
+        == "Project selection is required before loading this project-scoped surface."
+    )
 
 
 def test_context_inspector_and_examples(tmp_path: Path):
@@ -242,6 +282,37 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     assert final["spec_locked"] is True
     assert final["planning_summary"] is not None
     assert final["planning_summary"]["chapter_count"] == 6
+
+
+def test_demo_and_normal_project_records_remain_distinct(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A meticulous conservator discovers the museum labels are rewriting themselves overnight.",
+            "title": "Glass Index",
+            "genre": "Mystery",
+            "chapter_count": 4,
+            "target_word_count": 22000,
+        },
+    )
+    assert created.status_code == 200
+    created_body = created.json()
+
+    projects = client.get("/api/projects")
+    assert projects.status_code == 200
+    project_rows = {row["project_id"]: row for row in projects.json()["projects"]}
+
+    assert ARCHIVE_SIEGE_DEMO_PROJECT_ID in project_rows
+    assert project_rows[ARCHIVE_SIEGE_DEMO_PROJECT_ID]["is_demo"] is True
+    assert project_rows[ARCHIVE_SIEGE_DEMO_PROJECT_ID]["title"] == "Archive Siege"
+
+    created_project_id = created_body["project_id"]
+    assert created_project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    assert project_rows[created_project_id]["is_demo"] is False
+    assert project_rows[created_project_id]["title"] == "Glass Index"
 
 
 def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeypatch):

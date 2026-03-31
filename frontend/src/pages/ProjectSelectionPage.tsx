@@ -4,6 +4,8 @@ import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
+import { Card } from '../components/shared/Card';
+import { EmptyState } from '../components/shared/EmptyState';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
@@ -47,6 +49,16 @@ export function ProjectSelectionPage() {
     }
     if (recentProjects.length >= 5) break;
   }
+  const currentProjectRecord = currentProjectId
+    ? projects.find((project) => project.project_id === currentProjectId)
+    : null;
+  const currentRecentProject = currentProjectId
+    ? recentProjects.find((project) => project.project_id === currentProjectId)
+    : null;
+  const currentProjectTitle = currentProjectRecord?.title
+    ?? currentRecentProject?.project_title
+    ?? currentProjectId;
+  const currentProjectStatus = currentProjectRecord?.status ?? null;
 
   const handleSelectProject = (projectId: string, projectTitle?: string) => {
     setCurrentProject(projectId, projectTitle ?? projectId);
@@ -62,19 +74,56 @@ export function ProjectSelectionPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Project Selection</h1>
-          <p className="page-subtitle">Choose a project to work on, or start a new one</p>
+          <p className="page-subtitle">Choose a project to establish current project context, or start a new one</p>
+          <p className="project-selection-intro">
+            Project Overview, Workflow History, Documents, Writing Studio, Planning Board, and
+            Progress &amp; Quality all reopen against the project you select here.
+          </p>
         </div>
         <div className="page-actions">
-          {currentProjectId && (
-            <button className="btn btn-secondary" onClick={() => clearCurrentProject()}>
-              Clear Current Project
-            </button>
-          )}
           <button className="btn btn-primary" onClick={() => navigate('/new-run')}>
             ✨ New Project
           </button>
         </div>
       </div>
+
+      {currentProjectId && (
+        <Card
+          className="project-context-summary"
+          title="Current project"
+          subtitle="Project-scoped surfaces stay anchored to this context until you switch or clear it."
+          actions={(
+            <>
+              <button
+                className="btn btn-secondary"
+                onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}
+              >
+                Open Project Overview
+              </button>
+              <button className="btn btn-ghost" onClick={() => clearCurrentProject()}>
+                Clear Current Project
+              </button>
+            </>
+          )}
+        >
+          <div className="project-context-summary__content">
+            <div className="project-context-summary__title-row">
+              <div className="project-context-summary__title">{currentProjectTitle}</div>
+              <Badge label="Current" variant="success" />
+              {currentProjectStatus && (
+                <Badge label={currentProjectStatus} variant={statusVariant(currentProjectStatus)} />
+              )}
+            </div>
+            <div className="project-context-summary__meta">
+              <span className="text-mono text-sm">{currentProjectId}</span>
+            </div>
+            <p className="project-context-summary__note">
+              Use this project as the explicit home for guided workflows, document review,
+              planning, and quality checks. Switch projects here any time to keep views isolated.
+            </p>
+          </div>
+        </Card>
+      )}
 
       {recentProjects.length > 0 && (
         <div className="card" style={{ marginBottom: '1.5rem' }}>
@@ -116,12 +165,13 @@ export function ProjectSelectionPage() {
         </div>
         <div className="card-body">
           {projects.length === 0 && recentProjects.length === 0 ? (
-            <div className="empty-state">
-              <p className="text-muted">No projects yet. Start a new project to get going.</p>
-              <button className="btn btn-primary" onClick={() => navigate('/new-run')} style={{ marginTop: '1rem' }}>
-                ✨ Start a New Project
-              </button>
-            </div>
+            <EmptyState
+              message="No projects yet. Start a new project to establish project context and open the guided Workflow."
+              action={{
+                label: '✨ Start a New Project',
+                onClick: () => navigate('/new-run'),
+              }}
+            />
           ) : projects.length === 0 ? (
             <p className="text-sm text-muted">
               No registered projects found. Select a recent project above, or start a new one.
