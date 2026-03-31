@@ -527,7 +527,9 @@ def test_search_and_export_center(tmp_path: Path):
 def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    graph = client.get("/api/workstation/project-graph")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    graph = client.get("/api/workstation/project-graph", params=_ws_params)
     assert graph.status_code == 200
     body = graph.json()
     assert body["nodes"]
@@ -539,16 +541,18 @@ def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
 
     renamed = client.patch(
         "/api/workstation/project-graph/rename",
+        params=_ws_params,
         json={"node_id": node_id, "title": "Renamed Node"},
     )
     assert renamed.status_code == 200
-    reread = client.get("/api/workstation/project-graph")
+    reread = client.get("/api/workstation/project-graph", params=_ws_params)
     renamed_node = next(node for node in reread.json()["nodes"] if node["id"] == node_id)
     assert renamed_node["title"] == "Renamed Node"
 
     ordered_ids = [node["id"] for node in artifact_nodes][::-1]
     reordered = client.patch(
         "/api/workstation/project-graph/reorder",
+        params=_ws_params,
         json={
             "parent_id": "project::PROJ-001",
             "ordered_ids": ordered_ids,
@@ -557,7 +561,7 @@ def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
         },
     )
     assert reordered.status_code == 200
-    reread = client.get("/api/workstation/project-graph")
+    reread = client.get("/api/workstation/project-graph", params=_ws_params)
     expected_prefix = [node_id.replace("artifact::", "", 1) for node_id in ordered_ids]
     assert reread.json()["canonical_order"][: len(expected_prefix)] == expected_prefix
 
@@ -565,7 +569,9 @@ def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
 def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    graph = client.get("/api/workstation/project-graph")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    graph = client.get("/api/workstation/project-graph", params=_ws_params)
     assert graph.status_code == 200
     body = graph.json()
     assert body["project_title"] == "Archive Siege"
@@ -610,8 +616,11 @@ def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Pa
 def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
     client = _build_client(tmp_path)
 
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
     reviewed = client.patch(
         "/api/workstation/checkpoints/planning",
+        params=_ws_params,
         json={"status": "approved", "note": "Planning accepted for draft handoff."},
     )
     assert reviewed.status_code == 200
@@ -622,6 +631,7 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
 
     artifact_export = client.post(
         "/api/workstation/export-package",
+        params=_ws_params,
         json={"scope": "artifact", "artifact_id": "SPEC-000001", "checkpoint_id": "spec"},
     )
     assert artifact_export.status_code == 200
@@ -634,6 +644,7 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
 
     checkpoint_export = client.post(
         "/api/workstation/export-package",
+        params=_ws_params,
         json={
             "scope": "checkpoint",
             "artifact_id": "PLAN-ARCHIVE-SIEGE-DEFAULT",
@@ -657,7 +668,7 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
         "PLAN-ARCHIVE-SIEGE-DEFAULT",
     }.issubset(set(checkpoint_bundle["artifacts"]))
 
-    project_export = client.post("/api/workstation/export-package", json={"scope": "project"})
+    project_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "project"})
     assert project_export.status_code == 200
     assert project_export.json()["scope"] == "project"
     assert project_export.json()["label"] == "Project export: Archive Siege working bundle"
@@ -671,14 +682,16 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
     assert project_bundle["chapter_packets"]
     assert project_bundle["release_state"]
 
-    release_export = client.post("/api/workstation/export-package", json={"scope": "release"})
+    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
     assert release_export.status_code == 409
 
 
 def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_catalog(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    catalog = client.get("/api/workstation/runtime-controls/catalog")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    catalog = client.get("/api/workstation/runtime-controls/catalog", params=_ws_params)
     assert catalog.status_code == 200
     catalog_body = catalog.json()
     assert catalog_body["selected_framework_id"] == "save-the-cat"
@@ -704,7 +717,7 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
     detail = client.get(
         "/api/workstation/runtime-controls/detail",
-        params={"control_path": "runtime_controls.style_preset_id"},
+        params={"control_path": "runtime_controls.style_preset_id", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
     )
     assert detail.status_code == 200
     detail_body = detail.json()
@@ -715,12 +728,14 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
     locked_update = client.patch(
         "/api/workstation/runtime-controls/story_architecture.framework_id",
+        params=_ws_params,
         json={"selected_id": "4-act"},
     )
     assert locked_update.status_code == 409
 
     change_request = client.post(
         "/api/workstation/spec-change-requests",
+        params=_ws_params,
         json={
             "rationale": "Archive Siege should test a four-act escalation pass.",
             "requested_changes": [
@@ -738,9 +753,10 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
     assert change_request.json()["artifact"]["approval_status"] == "pending"
 
     client.post("/api/artifacts/SPEC-000001/unlock")
-    planning_before = client.get("/api/workstation/planning-grid").json()
+    planning_before = client.get("/api/workstation/planning-grid", params=_ws_params).json()
     update = client.patch(
         "/api/workstation/runtime-controls/story_architecture.framework_id",
+        params=_ws_params,
         json={"selected_id": "4-act"},
     )
     assert update.status_code == 200
@@ -751,7 +767,7 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
     assert spec_detail.status_code == 200
     assert spec_detail.json()["artifact"]["story_architecture"]["framework_id"] == "4-act"
 
-    planning_after = client.get("/api/workstation/planning-grid").json()
+    planning_after = client.get("/api/workstation/planning-grid", params=_ws_params).json()
     before_roles = [row["structure_role"] for row in planning_before["rows"]]
     after_roles = [row["structure_role"] for row in planning_after["rows"]]
     assert before_roles != after_roles
@@ -760,11 +776,13 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=_ws_params)
     assert bootstrap.status_code == 200
     assert bootstrap.json()["packet_count"] >= 3
 
-    packets = client.get("/api/workstation/chapter-packets")
+    packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert packets.status_code == 200
     packet_body = packets.json()
     assert packet_body["packets"]
@@ -773,16 +791,17 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
         packet for packet in packet_body["packets"] if packet["packet_id"] == "CHPK-ARCHIVE-002"
     )
 
-    blocked = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft")
+    blocked = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params)
     assert blocked.status_code == 409
 
     reviewed = client.patch(
         "/api/workstation/checkpoints/planning",
+        params=_ws_params,
         json={"status": "approved", "note": "Planning is approved for chapter production."},
     )
     assert reviewed.status_code == 200
 
-    drafted = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft")
+    drafted = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params)
     assert drafted.status_code == 200
     drafted_packet = drafted.json()["packet"]
     assert drafted_packet["queue_state"] == "continuity_review"
@@ -820,6 +839,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
 
     continuity = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/continuity/review",
+        params=_ws_params,
         json={
             "decisions": [
                 {
@@ -840,7 +860,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert ledger.status_code == 200
     assert ledger.json()["artifact"]["chapter_provenance"]
 
-    qa = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/qa-rerun")
+    qa = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/qa-rerun", params=_ws_params)
     assert qa.status_code == 200
     qa_packet = qa.json()["packet"]
     assert qa_packet["queue_state"] == "qa_blocked"
@@ -853,6 +873,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
 
     approved = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/approval",
+        params=_ws_params,
         json={"status": "approved"},
     )
     assert approved.status_code == 200
@@ -862,6 +883,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
 
     revision = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/revision",
+        params=_ws_params,
         json={
             "lane": "developmental",
             "task_ids": [task["task_id"] for task in chapter_two["revision_tasks"]],
@@ -881,7 +903,9 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
 ):
     client = _build_client(tmp_path)
 
-    seeded = client.get("/api/workstation/chapter-packets")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    seeded = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert seeded.status_code == 200
     for index, packet in enumerate(seeded.json()["packets"]):
         artifact_path = web_app_module.ARTIFACT_DIR / f"{packet['artifact_id']}.json"
@@ -909,7 +933,7 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
             payload["governing_matrix"]["predraft_refs"]["structure_model"]["revision_id"] = None
         artifact_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    release_export = client.post("/api/workstation/export-package", json={"scope": "release"})
+    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
     assert release_export.status_code == 409
     assert "provenance" in release_export.json()["detail"].lower()
 
@@ -917,7 +941,9 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
 def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    seeded = client.get("/api/workstation/chapter-packets")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    seeded = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert seeded.status_code == 200
     for packet in seeded.json()["packets"]:
         artifact_path = web_app_module.ARTIFACT_DIR / f"{packet['artifact_id']}.json"
@@ -943,7 +969,7 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
         ]
         artifact_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    release_export = client.post("/api/workstation/export-package", json={"scope": "release"})
+    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
     assert release_export.status_code == 200
     assert release_export.json()["scope"] == "release"
     assert release_export.json()["label"] == "Release export: Archive Siege"
@@ -972,7 +998,9 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
 def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     client = _build_client(tmp_path)
 
-    planning = client.get("/api/workstation/planning-grid")
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    planning = client.get("/api/workstation/planning-grid", params=_ws_params)
     assert planning.status_code == 200
     assert planning.json()["planning_artifact_id"] == "SCENES-000001"
     assert planning.json()["planning_model"] == "scene_plan"
@@ -987,18 +1015,18 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
 
     edited = client.patch(
         f"/api/workstation/planning-grid/{row_id}",
-        params={"spec_id": "SPEC-000001"},
+        params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
         json={"status": "drafting", "target_words": 1200},
     )
     assert edited.status_code == 200
-    refreshed = client.get("/api/workstation/planning-grid")
+    refreshed = client.get("/api/workstation/planning-grid", params=_ws_params)
     updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
     assert updated_row["status"] == "drafting"
     assert updated_row["target_words"] == 1200
 
     blocked = client.post(
         "/api/workstation/planning-grid/reorder",
-        params={"spec_id": "SPEC-000001"},
+        params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
         json={
             "ordered_ids": [row["id"] for row in rows],
             "sorted_mode": True,
@@ -1011,7 +1039,7 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     # Read-only planning request should not mutate persistent state.
     if state_file.exists():
         prior = state_file.read_text(encoding="utf-8")
-        readonly = client.get("/api/workstation/planning-grid", params={"sort_by": "target_words"})
+        readonly = client.get("/api/workstation/planning-grid", params={"sort_by": "target_words", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID})
         assert readonly.status_code == 200
         assert state_file.read_text(encoding="utf-8") == prior
 
