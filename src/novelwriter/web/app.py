@@ -907,7 +907,11 @@ def _archive_siege_active_spec() -> dict[str, Any]:
                     changed = True
         if "mode_metadata" in defaults:
             mode_metadata = payload.setdefault("mode_metadata", {})
-            for field in ("workflow_mode", "default_mode", "stronger_lock_posture", "mode_note"):
+            for field in (
+                "workflow_mode", "default_mode", "stronger_lock_posture", "mode_note",
+                "active_document_stack", "hidden_document_types", "required_before_drafting",
+                "mode_set_at", "mode_origin",
+            ):
                 if mode_metadata.get(field) != defaults["mode_metadata"].get(field):
                     mode_metadata[field] = defaults["mode_metadata"][field]
                     changed = True
@@ -929,15 +933,19 @@ def _archive_siege_mode_metadata(
     *,
     default_mode: bool = False,
 ) -> dict[str, Any]:
+    from novelwriter.mode_policy import get_mode_policy
+
+    policy = get_mode_policy(workflow_mode)
     return {
         "workflow_mode": workflow_mode,
-        "default_mode": default_mode,
-        "stronger_lock_posture": workflow_mode == "quick_draft",
-        "mode_note": (
-            "Quick Draft keeps the strongest lock posture; upstream changes require explicit reconcile."
-            if workflow_mode == "quick_draft"
-            else "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware."
-        ),
+        "default_mode": default_mode or policy.is_default,
+        "stronger_lock_posture": policy.stronger_lock_posture,
+        "mode_note": policy.description,
+        "active_document_stack": list(policy.active_document_stack),
+        "hidden_document_types": list(policy.hidden_document_types),
+        "required_before_drafting": list(policy.required_before_drafting),
+        "mode_set_at": "",
+        "mode_origin": "seed_data",
     }
 
 
@@ -4006,6 +4014,10 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
             "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
             "default_mode": mode_metadata.get("default_mode", False),
             "mode_note": mode_metadata.get("mode_note"),
+            "stronger_lock_posture": mode_metadata.get("stronger_lock_posture", False),
+            "active_document_stack": mode_metadata.get("active_document_stack", []),
+            "hidden_document_types": mode_metadata.get("hidden_document_types", []),
+            "required_before_drafting": mode_metadata.get("required_before_drafting", []),
             "governing_state": governance.get(
                 "governing_state",
                 "locked" if raw_spec.get("lock_status") == "locked" else "unlocked",
@@ -9447,6 +9459,198 @@ def create_app() -> FastAPI:
     def project_detail(project_id: str) -> dict:
         return _load_project_record(project_id).model_dump(mode="json")
 
+    # ------------------------------------------------------------------
+    # Mode policy API
+    # ------------------------------------------------------------------
+
+    @app.get("/api/mode-policy")
+    def mode_policy_list() -> dict:
+        """Return all mode policies with availability status."""
+        from novelwriter.mode_policy import (
+            DEFAULT_MODE,
+            SUPPORTED_MODES,
+            all_policies_with_availability,
+        )
+
+        return {
+            "default_mode": DEFAULT_MODE,
+            "supported_modes": list(SUPPORTED_MODES),
+            "policies": all_policies_with_availability(),
+        }
+
+    @app.get("/api/mode-policy/{mode}")
+    def mode_policy_detail(mode: str) -> dict:
+        """Return the full policy for a specific mode."""
+        from novelwriter.mode_policy import (
+            is_mode_deferred,
+            is_mode_supported,
+            get_mode_policy as _get_policy,
+            mode_policy_to_dict,
+        )
+
+        policy = _get_policy(mode)
+        result = mode_policy_to_dict(policy)
+        result["requested_mode"] = mode
+        result["resolved_to_default"] = mode != policy.mode
+        result["available"] = is_mode_supported(mode)
+        result["deferred"] = is_mode_deferred(mode)
+        return result
+
+    @app.get("/api/projects/{project_id}/mode")
+    def project_mode(project_id: str) -> dict:
+        """Return the resolved mode and policy for a project."""
+        from novelwriter.mode_policy import (
+            get_mode_policy as _get_policy,
+            mode_policy_to_dict,
+            resolve_effective_mode,
+        )
+
+        record = _load_project_record(project_id)
+        effective = resolve_effective_mode(record.workflow_mode)
+        policy = _get_policy(effective)
+        return {
+            "project_id": project_id,
+            "stored_mode": record.workflow_mode,
+            "effective_mode": effective,
+            "policy": mode_policy_to_dict(policy),
+        }
+
+    @app.post("/api/projects/{project_id}/mode")
+    def set_project_mode(project_id: str, request: dict) -> dict:
+        """Change the workflow mode for a project (with transition evaluation)."""
+        from novelwriter.mode_policy import (
+            evaluate_mode_transition,
+            get_mode_policy as _get_policy,
+            is_mode_supported,
+            mode_policy_to_dict,
+            resolve_effective_mode,
+        )
+
+        target_mode = request.get("target_mode", "")
+        if not target_mode:
+            raise HTTPException(status_code=422, detail="target_mode is required")
+
+        record = _load_project_record(project_id)
+        current_effective = resolve_effective_mode(record.workflow_mode)
+
+        transition = evaluate_mode_transition(
+            current_effective,
+            target_mode,
+            has_planning_work=request.get("has_planning_work", False),
+            has_draft_work=request.get("has_draft_work", False),
+            has_locked_documents=request.get("has_locked_documents", False),
+            has_unresolved_governance=request.get("has_unresolved_governance", False),
+        )
+
+        if not transition.allowed:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "message": "Mode transition not allowed",
+                    "warnings": transition.warnings,
+                    "source_mode": transition.source_mode,
+                    "target_mode": transition.target_mode,
+                },
+            )
+
+        # Apply the transition
+        stamp = datetime.now(tz=UTC).isoformat()
+        updated = record.model_copy(
+            update={
+                "workflow_mode": target_mode,
+                "updated_at": stamp,
+            }
+        )
+        _save_project_record(updated)
+
+        new_policy = _get_policy(target_mode)
+        return {
+            "project_id": project_id,
+            "previous_mode": current_effective,
+            "new_mode": target_mode,
+            "effective_mode": resolve_effective_mode(target_mode),
+            "policy": mode_policy_to_dict(new_policy),
+            "transition": {
+                "allowed": transition.allowed,
+                "warnings": transition.warnings,
+                "reconcile_required": transition.reconcile_required,
+                "governance_impact": transition.governance_impact,
+            },
+            "updated_at": stamp,
+        }
+
+    @app.get("/api/projects/{project_id}/mode/warnings")
+    def project_mode_warnings(
+        project_id: str,
+        has_stale_documents: bool = False,
+        has_missing_required: bool = False,
+        has_unlocked_blueprint: bool = False,
+        has_unresolved_governance: bool = False,
+    ) -> dict:
+        """Return mode-specific warnings for a project given its state."""
+        from novelwriter.mode_policy import (
+            get_mode_warnings,
+            resolve_effective_mode,
+        )
+
+        record = _load_project_record(project_id)
+        effective = resolve_effective_mode(record.workflow_mode)
+        warnings = get_mode_warnings(
+            effective,
+            has_stale_documents=has_stale_documents,
+            has_missing_required=has_missing_required,
+            has_unlocked_blueprint=has_unlocked_blueprint,
+            has_unresolved_governance=has_unresolved_governance,
+        )
+        return {
+            "project_id": project_id,
+            "effective_mode": effective,
+            "warnings": warnings,
+        }
+
+    @app.get("/api/projects/{project_id}/mode/readiness")
+    def project_mode_readiness(
+        project_id: str,
+        blueprint_locked: bool = False,
+        blueprint_approved: bool = False,
+    ) -> dict:
+        """Check drafting readiness under the project's current mode."""
+        from novelwriter.mode_policy import (
+            check_drafting_readiness,
+            get_lock_posture,
+            get_review_posture,
+            resolve_effective_mode,
+        )
+
+        record = _load_project_record(project_id)
+        effective = resolve_effective_mode(record.workflow_mode)
+
+        # Gather existing documents from project artifacts
+        existing_docs: list[str] = []
+        for path in sorted(ARTIFACT_DIR.glob(f"{project_id}--*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                atype = data.get("artifact_type") or data.get("type") or ""
+                if atype:
+                    existing_docs.append(atype)
+            except Exception:
+                pass
+
+        ready, blockers = check_drafting_readiness(
+            effective,
+            existing_documents=existing_docs,
+            blueprint_locked=blueprint_locked,
+            blueprint_approved=blueprint_approved,
+        )
+        return {
+            "project_id": project_id,
+            "effective_mode": effective,
+            "drafting_ready": ready,
+            "blockers": blockers,
+            "lock_posture": get_lock_posture(effective),
+            "review_posture": get_review_posture(effective),
+        }
+
     @app.get("/api/planning-boards")
     def planning_boards() -> dict:
         boards: list[dict] = []
@@ -11010,19 +11214,28 @@ def create_app() -> FastAPI:
     @app.post("/api/golden-path/runs/{run_id}/greenlight")
     def greenlight_golden_path_concept(run_id: str, request: GoldenPathGreenlightRequest) -> dict:
         from novelwriter.golden_path import GoldenPathRunner, PreparedConceptRun
+        from novelwriter.mode_policy import DEFAULT_MODE, get_mode_policy
 
         session = _load_golden_path_session(run_id)
         prepared = PreparedConceptRun.model_validate(session.prepared)
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
         spec_run = runner.build_spec(prepared, request.concept_id)
+
+        # Apply canonical default mode from centralized policy
+        default_policy = get_mode_policy(DEFAULT_MODE)
         spec = spec_run.spec.model_copy(
             update={
                 "mode_metadata": ModeMetadata(
-                    workflow_mode="hybrid",
-                    default_mode=True,
-                    stronger_lock_posture=False,
-                    mode_note="Hybrid is the default operating mode; lock remains explicit for governing downstream work.",
+                    workflow_mode=DEFAULT_MODE,
+                    default_mode=default_policy.is_default,
+                    stronger_lock_posture=default_policy.stronger_lock_posture,
+                    mode_note=default_policy.description,
+                    active_document_stack=list(default_policy.active_document_stack),
+                    hidden_document_types=list(default_policy.hidden_document_types),
+                    required_before_drafting=list(default_policy.required_before_drafting),
+                    mode_set_at=datetime.now(tz=UTC).isoformat(),
+                    mode_origin="project_creation",
                 )
             }
         )

@@ -55,7 +55,13 @@ class GovernanceStateSnapshot(BaseModel):
 
 
 class ModeMetadata(BaseModel):
-    """Project/workflow mode scaffolding for hybrid, quick_draft, heavy_outliner, discovery, and series modes."""
+    """Project/workflow mode configuration for hybrid, quick_draft, heavy_outliner, discovery, and series modes.
+
+    Hybrid is the default operating mode.  Quick Draft is a constrained
+    auxiliary mode with the strongest lock posture.  Heavy Outliner,
+    Discovery, and Series exist as conceptual modes but are not yet fully
+    operational (deferred).
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -63,6 +69,13 @@ class ModeMetadata(BaseModel):
     default_mode: bool = False
     stronger_lock_posture: bool = False
     mode_note: str = ""
+    # Recommended fields from architecture canon
+    active_document_stack: list[str] = Field(default_factory=list)
+    hidden_document_types: list[str] = Field(default_factory=list)
+    required_before_drafting: list[str] = Field(default_factory=list)
+    # Transition tracking
+    mode_set_at: str = ""
+    mode_origin: str = ""
 
 
 class ProjectRecord(BaseModel):
