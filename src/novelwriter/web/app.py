@@ -1908,7 +1908,7 @@ def _archive_siege_governing_matrix(
     resolved_predraft_refs = predraft_refs or _archive_siege_predraft_reference_payloads(spec)
     runtime_audit = runtime_control_audit or _archive_siege_runtime_control_audit(
         runtime,
-        spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        (spec.get("story_architecture") or {}).get("framework_id") or "save-the-cat",
     )
     resolved_row = row or _archive_siege_scene_plan_row_for_packet(
         packet, chapter_number=chapter_number, spec_payload=spec
@@ -2003,7 +2003,7 @@ def _archive_siege_governing_matrix(
     ]
 
     relevant_characters = []
-    for character in spec.get("characters", []):
+    for character in spec.get("characters") or []:
         name = str(character.get("name") or "")
         first_token = name.split()[0].lower() if name else ""
         mentioned = bool(name and name.lower() in chapter_text) or bool(
@@ -2034,7 +2034,7 @@ def _archive_siege_governing_matrix(
         str(character.get("character_id")) for character in relevant_characters
     }
 
-    relationship_entries = spec.get("relationships", [])
+    relationship_entries = spec.get("relationships") or []
     relevant_relationships = [
         relationship
         for relationship in relationship_entries
@@ -5082,9 +5082,9 @@ def _rewrite_project_copy(value: Any, project_id: str) -> Any:
 
 def _generic_runtime_controls_payload(project_id: str) -> dict[str, Any]:
     spec_payload = _project_spec_payload(project_id)
-    runtime = spec_payload.get("runtime_controls", {})
-    style_controls = spec_payload.get("style_controls", {})
-    selected = runtime.get("selected_packs", {})
+    runtime = spec_payload.get("runtime_controls") or {}
+    style_controls = spec_payload.get("style_controls") or {}
+    selected = runtime.get("selected_packs") or {}
     control_notes = runtime.get("control_notes")
     return {
         "genre_bundle_id": str(
@@ -5125,7 +5125,7 @@ def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
 
 def _project_selected_framework_id(project_id: str) -> str:
     spec_payload = _project_spec_payload(project_id)
-    return str(spec_payload.get("story_architecture", {}).get("framework_id") or "save-the-cat")
+    return str((spec_payload.get("story_architecture") or {}).get("framework_id") or "save-the-cat")
 
 
 def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
@@ -5292,14 +5292,14 @@ def _project_governing_context(
 ) -> dict[str, Any]:
     spec = spec_payload or _project_spec_payload(project_id)
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
-    framework_id = spec.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    framework_id = (spec.get("story_architecture") or {}).get("framework_id") or "save-the-cat"
     return {
         "spec": spec,
         "runtime_controls": runtime,
         "framework_id": framework_id,
         "governed_revision": str(
             spec.get("revision_id")
-            or spec.get("metadata", {}).get("id")
+            or (spec.get("metadata") or {}).get("id")
             or _project_spec_id(project_id)
         ),
         "predraft_refs": _project_predraft_reference_payloads(project_id, spec),
