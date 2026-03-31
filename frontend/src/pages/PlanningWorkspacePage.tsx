@@ -37,6 +37,7 @@ function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardC
       <ul>
         {chapter.key_events.slice(0, 3).map((event) => <li key={event}>{event}</li>)}
       </ul>
+      <div className="cork-card-hint">Drag to reorder</div>
     </article>
   );
 }
@@ -124,11 +125,11 @@ export function PlanningWorkspacePage() {
   }
 
   return (
-    <div>
+    <div className="planning-workspace-page">
       <div className="page-header">
         <div>
           <h1 className="page-title">Planning Board</h1>
-          <p className="text-sm text-muted">Organize your chapter structure using binder, outline, or corkboard views.</p>
+          <p className="page-subtitle">Organize chapter structure with focused binder, outliner, and corkboard views.</p>
         </div>
         <div className="page-actions">
           <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
@@ -141,26 +142,29 @@ export function PlanningWorkspacePage() {
         </div>
       </div>
 
-      <div className="planning-view-tabs" role="tablist" aria-label="planning views">
-        {(['binder', 'outliner', 'corkboard'] as const).map((candidate) => (
-          <button
-            key={candidate}
-            className={`planning-view-tab ${view === candidate ? 'active' : ''}`}
-            onClick={() => setView(candidate)}
-            role="tab"
-            aria-selected={view === candidate}
-          >
-            {candidate}
-          </button>
-        ))}
+      <div className="planning-toolbar">
+        <div className="planning-view-tabs" role="tablist" aria-label="planning views">
+          {(['binder', 'outliner', 'corkboard'] as const).map((candidate) => (
+            <button
+              key={candidate}
+              className={`planning-view-tab ${view === candidate ? 'active' : ''}`}
+              onClick={() => setView(candidate)}
+              role="tab"
+              aria-selected={view === candidate}
+            >
+              {candidate}
+            </button>
+          ))}
+        </div>
+        <p className="planning-toolbar-hint">Select a view to inspect structure, details, or sequence.</p>
       </div>
 
       {view === 'binder' && (
-        <div className="card" style={{ marginTop: 16 }}>
+        <div className="card planning-panel">
           <div className="card-header"><h3 className="card-title">Chapter Binder</h3></div>
           <div className="card-body">
             {orderedChapters.length === 0 ? (
-              <p className="text-sm text-muted">No chapters are available yet. Complete planning first.</p>
+              <p className="planning-empty">No chapters are available yet. Complete planning first.</p>
             ) : null}
             {orderedChapters.map((chapter) => (
               <button
@@ -169,7 +173,11 @@ export function PlanningWorkspacePage() {
                 onClick={() => setSelected(chapter.chapter_id)}
                 disabled={reorderMutation.isPending}
               >
-                <strong>Ch {chapter.chapter_number}</strong> — {chapter.title} <span className="text-muted">({chapter.emotional_arc})</span>
+                <div>
+                  <strong>Ch {chapter.chapter_number}</strong> — {chapter.title}
+                  <div className="binder-row-meta">Arc: {chapter.emotional_arc} • {chapter.word_count_target.toLocaleString()} words</div>
+                </div>
+                <span className="binder-row-chevron">›</span>
               </button>
             ))}
           </div>
@@ -177,7 +185,7 @@ export function PlanningWorkspacePage() {
       )}
 
       {view === 'outliner' && (
-        <div className="card" style={{ marginTop: 16 }}>
+        <div className="card planning-panel">
           <div className="card-header"><h3 className="card-title">Chapter Outline</h3></div>
           <div className="card-body">
             {orderedChapters.map((chapter) => (
@@ -196,7 +204,7 @@ export function PlanningWorkspacePage() {
           <SortableContext items={data.chapter_order} strategy={verticalListSortingStrategy}>
             <section className="cork-grid" data-testid="cork-grid">
               {orderedChapters.length === 0 ? (
-                <p className="text-sm text-muted">No corkboard cards yet. Planning artifacts will appear here.</p>
+                <p className="planning-empty">No corkboard cards yet. Planning artifacts will appear here.</p>
               ) : null}
               {orderedChapters.map((chapter) => (
                 <SortableCard

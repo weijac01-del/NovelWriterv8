@@ -83,7 +83,7 @@ export function AnalyticsPage() {
     return (
       <div className="analytics-page">
         <div className="page-header">
-          <h1 className="page-title">📈 Progress &amp; Quality</h1>
+          <h1 className="page-title">Progress &amp; Quality</h1>
           <p className="page-subtitle">{`${currentProjectTitle ?? currentProjectId} — No progress metrics recorded yet`}</p>
         </div>
         <Card title="No project data yet">
@@ -98,7 +98,7 @@ export function AnalyticsPage() {
   return (
     <div className="analytics-page">
       <div className="page-header">
-        <div className="analytics-heading">
+        <div className="flex items-center gap-2 flex-wrap">
           <h1 className="page-title">Progress &amp; Quality</h1>
           <ModeIndicator compact />
           <p className="page-subtitle">
@@ -122,46 +122,50 @@ export function AnalyticsPage() {
 
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (
-      <div className="analytics-summary-grid">
-        <div className="stat-card analytics-stat-card analytics-stat-card--primary">
-          <div className="stat-card-label">Total Workflows</div>
-          <div className="stat-card-value">{data.total_runs}</div>
-          <div className="stat-card-meta">
-            {data.successful_runs} completed • {data.failed_runs} failed
-          </div>
-        </div>
-        <div className="stat-card analytics-stat-card analytics-stat-card--primary">
-          <div className="stat-card-label">Completion Rate</div>
-          <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
-          <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
-        </div>
-        <div className="stat-card analytics-stat-card">
-          <div className="stat-card-label">Editorial Pass Rate</div>
-          <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
-          <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
-        </div>
-        <div className="stat-card analytics-stat-card">
-          <div className="stat-card-label">Avg Word Count</div>
-          <div className="stat-card-value">{Math.round(data.avg_word_count).toLocaleString()}</div>
-          <div className="stat-card-meta">
-            Avg {Math.round(data.avg_chapter_count)} chapters
-          </div>
-        </div>
-        <div className="stat-card analytics-stat-card">
-          <div className="stat-card-label">Revision Rate</div>
-          <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
-          <div className="stat-card-meta">Workflows requiring a revision plan</div>
-        </div>
-        {data.most_common_failure_stage ? (
-          <div className="stat-card analytics-stat-card">
-            <div className="stat-card-label">Most Common Blocker</div>
-            <div className="stat-card-value analytics-failure-stage">
-              {formatStageLabel(data.most_common_failure_stage)}
+        <>
+          <div className="analytics-kpi-grid">
+            <div className="analytics-kpi-card analytics-kpi-card--emphasis">
+              <div className="stat-card-label">Total Workflows</div>
+              <div className="stat-card-value">{data.total_runs}</div>
+              <div className="stat-card-meta">
+                {data.successful_runs} completed • {data.failed_runs} failed
+              </div>
             </div>
-            <Badge label="Attention" variant="warning" />
+            <div className="analytics-kpi-card analytics-kpi-card--emphasis">
+              <div className="stat-card-label">Completion Rate</div>
+              <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
+              <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
+            </div>
+            <div className="analytics-kpi-card analytics-kpi-card--emphasis">
+              <div className="stat-card-label">Editorial Pass Rate</div>
+              <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
+              <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
+            </div>
           </div>
-        ) : null}
-      </div>
+          <div className="analytics-summary-grid">
+            <div className="analytics-kpi-card">
+              <div className="stat-card-label">Avg Word Count</div>
+              <div className="stat-card-value">{Math.round(data.avg_word_count).toLocaleString()}</div>
+              <div className="stat-card-meta">
+                Avg {Math.round(data.avg_chapter_count)} chapters
+              </div>
+            </div>
+            <div className="analytics-kpi-card">
+              <div className="stat-card-label">Revision Rate</div>
+              <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
+              <div className="stat-card-meta">Workflows requiring a revision plan</div>
+            </div>
+            {data.most_common_failure_stage ? (
+              <div className="analytics-kpi-card">
+                <div className="stat-card-label">Most Common Blocker</div>
+                <div className="stat-card-value analytics-failure-stage">
+                  {formatStageLabel(data.most_common_failure_stage)}
+                </div>
+                <Badge label="Attention" variant="warning" />
+              </div>
+            ) : null}
+          </div>
+        </>
       )}
       {data && data.total_runs > 0 && data.total_runs < 3 && (
         <p className="text-xs text-muted" style={{ marginTop: 4, marginBottom: 8 }}>

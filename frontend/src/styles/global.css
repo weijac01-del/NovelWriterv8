@@ -2864,6 +2864,29 @@ img, svg {
   background: color-mix(in srgb, var(--color-bg-secondary) 40%, white);
 }
 
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.analytics-kpi-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-5);
+}
+
+.analytics-kpi-card .badge {
+  margin-top: var(--space-2);
+}
+
+.analytics-kpi-card--emphasis {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 90%, var(--color-primary-light) 10%) 0%, var(--color-bg) 100%);
+}
+
 .analytics-empty {
   text-align: center;
   color: var(--color-text-muted);
@@ -2871,7 +2894,7 @@ img, svg {
 }
 
 .analytics-failure-stage {
-  font-size: 0.85em;
+  font-size: var(--text-lg);
   text-transform: capitalize;
 }
 
@@ -2895,7 +2918,7 @@ img, svg {
 .analytics-trend-item {
   padding: var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-bg);
 }
 
@@ -2951,7 +2974,7 @@ img, svg {
   align-items: center;
   padding: var(--space-3) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-bg);
 }
 
@@ -2980,54 +3003,166 @@ img, svg {
 .cork-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 
 .cork-card {
-  border: 1px solid var(--border-color, #d9dde3);
-  background: #fffdf5;
-  border-radius: 10px;
-  padding: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
   cursor: grab;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .cork-card.selected {
-  outline: 2px solid #3b82f6;
+  border-color: color-mix(in srgb, var(--color-primary) 65%, white 35%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .cork-card-kicker {
-  font-size: 0.75rem;
-  color: #6b7280;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  font-weight: var(--font-medium);
 }
 
 .cork-meta {
-  font-size: 0.82rem;
-  color: #4b5563;
-  margin: 0.35rem 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
 }
 
 .binder-row {
   width: 100%;
   text-align: left;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: #fff;
-  padding: 10px;
-  margin-bottom: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .binder-row.active {
-  border-color: #3b82f6;
-  background: #eff6ff;
+  border-color: color-mix(in srgb, var(--color-primary) 55%, white 45%);
+  background: color-mix(in srgb, var(--color-primary-light) 14%, var(--color-bg) 86%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 14%, transparent);
 }
 
 .outline-item {
-  border-bottom: 1px solid #e5e7eb;
-  padding: 10px 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  background: var(--color-bg);
+}
+
+.outline-item:last-child {
+  margin-bottom: 0;
+}
+
+.planning-workspace-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.planning-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.planning-toolbar-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.planning-panel {
+  margin-top: 0;
+}
+
+.planning-empty {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  padding: var(--space-5) var(--space-2);
+  text-align: center;
+}
+
+.binder-row-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+.binder-row-chevron {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.cork-card-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-top: auto;
+}
+
+.planning-hub-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.planning-hub-intro {
+  margin-bottom: 0;
+}
+
+.planning-hub-stats {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.planning-hub-stats span {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+.planning-hub-row {
+  margin-bottom: var(--space-3);
+}
+
+.planning-hub-row:last-child {
+  margin-bottom: 0;
+}
+
+.planning-hub-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planning-hub-row-meta {
+  font-size: var(--text-xs);
+}
+
+.planning-hub-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 /* ----- Provider details grid (Settings page) ----- */
@@ -3471,15 +3606,15 @@ img, svg {
 /* --- Planning Board View Tabs --- */
 .planning-view-tabs {
   display: flex;
-  gap: 0;
-  background: var(--color-bg-secondary);
+  gap: var(--space-1);
+  background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 3px;
+  padding: 4px;
 }
 
 .planning-view-tab {
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   background: none;
   border: none;
   border-radius: var(--radius-md);
@@ -3494,12 +3629,12 @@ img, svg {
 
 .planning-view-tab:hover {
   color: var(--color-text);
-  background: var(--color-bg);
+  background: var(--color-bg-secondary);
 }
 
 .planning-view-tab.active {
   color: var(--color-text);
-  background: var(--color-bg);
+  background: var(--color-bg-secondary);
   box-shadow: var(--shadow-sm);
   font-weight: var(--font-semibold);
 }

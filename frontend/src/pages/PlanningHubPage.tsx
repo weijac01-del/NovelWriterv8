@@ -59,7 +59,7 @@ export function PlanningHubPage() {
   };
 
   return (
-    <div>
+    <div className="planning-hub-page">
       <div className="page-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -75,12 +75,15 @@ export function PlanningHubPage() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card planning-hub-intro">
         <div className="card-body">
           <p className="text-sm text-muted">
             Planning Board is the dedicated structural-planning surface. Use it for chapter order, outline shaping,
             and board-level planning, then return to Writing Studio for document governance, revision, and export work.
           </p>
+          <div className="planning-hub-stats">
+            <div><span>{boards.length}</span> active board{boards.length === 1 ? '' : 's'}</div>
+          </div>
         </div>
       </div>
 
@@ -100,21 +103,20 @@ export function PlanningHubPage() {
         <div className="card">
           <div className="card-body">
             {boards.map((board) => (
-              <div className="binder-row" key={board.artifact_id}>
-                <div>
+              <div className="binder-row planning-hub-row" key={board.artifact_id}>
+                <div className="planning-hub-row-main">
                   <strong>{board.branch_label || 'Planning Board'}</strong>
-                  <div className="text-sm text-muted">
+                  <div className="text-sm text-muted planning-hub-row-meta">
                     {board.chapter_count} {board.chapter_count === 1 ? 'chapter' : 'chapters'}
                   </div>
                 </div>
-                <div className="mt-2">
+                <div className="planning-hub-actions">
                   <Link className="btn btn-secondary" to={buildProjectPath(`/runs/${encodeURIComponent(board.run_id)}/planning`, board.project_id)}>
                     Open Planning Board
                   </Link>
                   {board.project_id && (
                     <button
                       className="btn btn-ghost"
-                      style={{ marginLeft: 8 }}
                       onClick={() => {
                         if (board.project_id) {
                           setCurrentProject(board.project_id);
