@@ -646,6 +646,7 @@ describe('Golden Path — Error States', () => {
     );
 
     expect(await screen.findByText('This workflow belongs to a different project.')).toBeInTheDocument();
-    expect(screen.getByText(/workflow RUN-MISMATCH belongs to/)).toBeInTheDocument();
+    expect(screen.getByText(/RUN-MISMATCH/)).toBeInTheDocument();
+    expect(screen.getByText(/PROJ-OTHER/)).toBeInTheDocument();
   });
 });

@@ -241,8 +241,8 @@ describe('results step', () => {
   it('separates exports into Primary Deliverables and Supporting Files sections', async () => {
     vi.mocked(getExportCenter).mockResolvedValue({
       exports: [
-        { name: 'manuscript.epub', path: '06_EXPORTS/manuscript.epub', size: 51200, format: 'epub', download_url: '/api/export-center/download?path=06_EXPORTS%2Fmanuscript.epub' },
-        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+        { name: 'manuscript.epub', path: '06_EXPORTS/RUN-008/manuscript.epub', size: 51200, format: 'epub', download_url: '/api/export-center/download?path=06_EXPORTS%2FRUN-008%2Fmanuscript.epub' },
+        { name: 'analytics.json', path: '06_EXPORTS/RUN-008/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2FRUN-008%2Fanalytics.json' },
       ],
     } as never);
 
@@ -268,7 +268,7 @@ describe('results step', () => {
   it('does not show Primary Deliverables or Supporting Files headings when only non-primary files exist', async () => {
     vi.mocked(getExportCenter).mockResolvedValue({
       exports: [
-        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+        { name: 'analytics.json', path: '06_EXPORTS/RUN-009/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2FRUN-009%2Fanalytics.json' },
       ],
     } as never);
 

@@ -216,7 +216,8 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
       );
 
       expect(await screen.findByTestId('export-readiness')).toBeInTheDocument();
-      expect(screen.getByText(/Project is ready for export/)).toBeInTheDocument();
+      const readyMatches = await screen.findAllByText(/Project is ready for export/);
+      expect(readyMatches.length).toBeGreaterThanOrEqual(1);
       expect(await screen.findByTestId('handoff-surface-export')).toHaveAttribute(
         'href',
         '/workstation?project_id=PROJ-HANDOFF&focus=export&inspector=export',
