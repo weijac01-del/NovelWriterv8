@@ -1,0 +1,52 @@
+{
+  "dependencies": [
+    {
+      "document_id": "SPEC-000001",
+      "document_type": "novel_spec",
+      "freshness_state": "fresh",
+      "impact_level": "material",
+      "reconcile_state": "not_required",
+      "relation": "derives_from",
+      "summary": "Derived from the governing Blueprint."
+    }
+  ],
+  "governance": {
+    "export_state": "ready",
+    "freshness_state": "fresh",
+    "governing_state": "governing",
+    "lifecycle_state": "active",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "review_state": "approved"
+  },
+  "metadata": {
+    "created": "2025-01-28",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "id": "REVPL-000001",
+    "provenance": {
+      "rights": "owned",
+      "source": "generated"
+    },
+    "status": "active",
+    "summary": "Revision plan for Archive Siege.",
+    "tags": [
+      "revision-plan"
+    ],
+    "type": "revision_plan",
+    "updated": "2025-01-28",
+    "version": "v1.0"
+  },
+  "non_regression_constraints": [
+    "Preserve locked framework beats and continuity obligations."
+  ],
+  "parent_blueprint_id": "SPEC-000001",
+  "priorities": [
+    {
+      "goal": "Clarify how evidence escalates public stakes.",
+      "guardrail": "Do not collapse the institutional process into exposition.",
+      "priority": "developmental"
+    }
+  ]
+}

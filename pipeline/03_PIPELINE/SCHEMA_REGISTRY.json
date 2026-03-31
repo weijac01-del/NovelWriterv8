@@ -30,7 +30,7 @@
       "version": "v1.0"
     },
     {
-      "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThis model carries both substantive content (commercial positioning, story\narchitecture, characters, etc.) and governance metadata (mode, dependencies,\ngoverning baseline, compiled snapshot).\n\nCurrent behavior: all substantive sections are embedded inline. The accepted\ndirection is to evolve toward an aggregate-shell where substantive content lives\nin governed child documents linked via ``linked_documents`` and\n``dependencies``, while this shell becomes primarily a reference-bearing\ngovernance container.\n\nTransition rules:\n- ``linked_documents`` already carry child-document references that downstream\n  engines can follow instead of reading inline sections directly.\n- ``dependencies`` already carry typed edges with freshness and reconcile state.\n- Inline substantive fields (story_architecture, characters, etc.) remain\n  authoritative for current engines until the forthcoming schema decomposition\n  migrates them to child documents.\n- Future schema work should decompose inline sections into governed child\n  documents and update ``linked_documents`` references accordingly.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
+      "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThe Blueprint is the governing root of the novel project. Substantive content\n(market positioning, story structure, characters, world/setting, chapter\noutline, revision plan) is progressively migrated to first-class child\ndocuments.  This shell retains lightweight ``child_document_summaries``\nreferences and governance/control metadata.\n\nBackward-compatible transition rules:\n- Inline substantive fields (``commercial_positioning``, ``story_architecture``,\n  ``characters``, etc.) are **Optional** \u2014 they remain populated in legacy\n  Blueprints and are set to ``None`` once authority transfers to a child\n  document.\n- ``child_document_summaries`` lists the governed child documents that now\n  hold authoritative content.\n- ``linked_documents`` and ``dependencies`` carry typed edges to child\n  documents with freshness and reconcile state.\n- Current engines may read inline fields when present; new engines should\n  prefer child documents when ``child_document_summaries`` is populated.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
       "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
       "name": "novel_spec",
       "schema_path": "pipeline/03_PIPELINE/schemas/novel_spec.schema.json",
@@ -112,11 +112,53 @@
       "name": "spec_change_request",
       "schema_path": "pipeline/03_PIPELINE/schemas/spec_change_request.schema.json",
       "version": "v1.0"
+    },
+    {
+      "description": "Market-positioning child document extracted from the Blueprint.",
+      "forward_compat_notes": "Additional market-analysis fields may be added.",
+      "name": "market_positioning",
+      "schema_path": "pipeline/03_PIPELINE/schemas/market_positioning.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Story-structure child document extracted from the Blueprint.",
+      "forward_compat_notes": "Additional beat-level detail fields may be added.",
+      "name": "story_structure",
+      "schema_path": "pipeline/03_PIPELINE/schemas/story_structure.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Character child document extracted from the Blueprint.",
+      "forward_compat_notes": "Character-arc tracking fields may be added.",
+      "name": "character_document",
+      "schema_path": "pipeline/03_PIPELINE/schemas/character_document.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "World-and-setting child document extracted from the Blueprint.",
+      "forward_compat_notes": "Map and timeline fields may be added.",
+      "name": "world_setting",
+      "schema_path": "pipeline/03_PIPELINE/schemas/world_setting.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Chapter-outline child document extracted from the Blueprint.",
+      "forward_compat_notes": "Per-chapter beat assignments may be added.",
+      "name": "chapter_outline_document",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_outline_document.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Revision-plan child document extracted from the Blueprint.",
+      "forward_compat_notes": "Revision-pass tracking fields may be added.",
+      "name": "revision_plan",
+      "schema_path": "pipeline/03_PIPELINE/schemas/revision_plan.schema.json",
+      "version": "v1.0"
     }
   ],
   "id": "REG-SCHEMA",
   "status": "active",
   "type": "schema_registry",
-  "updated": "2026-03-29",
+  "updated": "2026-03-31",
   "version": "v1.0"
 }

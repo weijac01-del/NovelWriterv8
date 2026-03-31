@@ -1,0 +1,69 @@
+{
+  "characters": [
+    {
+      "arc": "Isolation to collaboration",
+      "character_id": "CHAR-000001",
+      "name": "Dr. Lane",
+      "needs": "Learn to trust",
+      "role": "protagonist",
+      "wants": "Get the team home",
+      "wound": "Past betrayal"
+    }
+  ],
+  "dependencies": [
+    {
+      "document_id": "SPEC-000001",
+      "document_type": "novel_spec",
+      "freshness_state": "fresh",
+      "impact_level": "material",
+      "reconcile_state": "not_required",
+      "relation": "derives_from",
+      "summary": "Derived from the governing Blueprint."
+    }
+  ],
+  "governance": {
+    "export_state": "ready",
+    "freshness_state": "fresh",
+    "governing_state": "governing",
+    "lifecycle_state": "active",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "review_state": "approved"
+  },
+  "metadata": {
+    "created": "2025-01-28",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "id": "CHARDOC-000001",
+    "provenance": {
+      "rights": "owned",
+      "source": "generated"
+    },
+    "status": "active",
+    "summary": "Characters for Archive Siege.",
+    "tags": [
+      "character-document"
+    ],
+    "type": "character_document",
+    "updated": "2025-01-28",
+    "version": "v1.0"
+  },
+  "parent_blueprint_id": "SPEC-000001",
+  "relationships": [
+    {
+      "character_ids": [
+        "CHAR-000001",
+        "CHAR-000002"
+      ],
+      "constraints": [
+        "Trust must be earned through evidence."
+      ],
+      "dynamic": "Procedural archivist versus improvisational witness",
+      "hidden_tension": "Each fears the other will monetize the truth.",
+      "label": "Uneasy alliance",
+      "public_face": "Functional partnership under pressure",
+      "relationship_id": "REL-000001"
+    }
+  ]
+}

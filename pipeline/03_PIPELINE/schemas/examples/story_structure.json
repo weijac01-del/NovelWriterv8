@@ -1,0 +1,54 @@
+{
+  "act_summaries": [
+    "Act 1 setup",
+    "Act 2 escalation",
+    "Act 3 resolution"
+  ],
+  "beat_model": "3-act",
+  "climax_design": "Signal decoded under whiteout.",
+  "dependencies": [
+    {
+      "document_id": "SPEC-000001",
+      "document_type": "novel_spec",
+      "freshness_state": "fresh",
+      "impact_level": "material",
+      "reconcile_state": "not_required",
+      "relation": "derives_from",
+      "summary": "Derived from the governing Blueprint."
+    }
+  ],
+  "framework_id": "save-the-cat",
+  "framework_notes": "Default commercial thriller scaffold.",
+  "governance": {
+    "export_state": "ready",
+    "freshness_state": "fresh",
+    "governing_state": "governing",
+    "lifecycle_state": "active",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "review_state": "approved"
+  },
+  "metadata": {
+    "created": "2025-01-28",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "id": "STRUC-000001",
+    "provenance": {
+      "rights": "owned",
+      "source": "generated"
+    },
+    "status": "active",
+    "summary": "Story structure for Archive Siege.",
+    "tags": [
+      "story-structure"
+    ],
+    "type": "story_structure",
+    "updated": "2025-01-28",
+    "version": "v1.0"
+  },
+  "midpoint_turn": "Signal reveals betrayal.",
+  "parent_blueprint_id": "SPEC-000001",
+  "theme_statement": "Trust under pressure.",
+  "twist_budget": 2
+}

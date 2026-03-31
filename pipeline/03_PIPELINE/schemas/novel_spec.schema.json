@@ -169,6 +169,49 @@
       "title": "CharacterProfile",
       "type": "object"
     },
+    "ChildDocumentSummary": {
+      "additionalProperties": false,
+      "description": "Lightweight reference to a governed child document held by the Blueprint shell.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "version"
+      ],
+      "title": "ChildDocumentSummary",
+      "type": "object"
+    },
     "CommercialPositioning": {
       "additionalProperties": false,
       "properties": {
@@ -664,17 +707,48 @@
     },
     "ModeMetadata": {
       "additionalProperties": false,
-      "description": "Project/workflow mode scaffolding for hybrid, quick_draft, heavy_outliner, discovery, and series modes.",
+      "description": "Project/workflow mode configuration for hybrid, quick_draft, heavy_outliner, discovery, and series modes.\n\nHybrid is the default operating mode.  Quick Draft is a constrained\nauxiliary mode with the strongest lock posture.  Heavy Outliner,\nDiscovery, and Series exist as conceptual modes but are not yet fully\noperational (deferred).",
       "properties": {
+        "active_document_stack": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active Document Stack",
+          "type": "array"
+        },
         "default_mode": {
           "default": false,
           "title": "Default Mode",
           "type": "boolean"
         },
+        "hidden_document_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hidden Document Types",
+          "type": "array"
+        },
         "mode_note": {
           "default": "",
           "title": "Mode Note",
           "type": "string"
+        },
+        "mode_origin": {
+          "default": "",
+          "title": "Mode Origin",
+          "type": "string"
+        },
+        "mode_set_at": {
+          "default": "",
+          "title": "Mode Set At",
+          "type": "string"
+        },
+        "required_before_drafting": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Before Drafting",
+          "type": "array"
         },
         "stronger_lock_posture": {
           "default": false,
@@ -1234,7 +1308,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThis model carries both substantive content (commercial positioning, story\narchitecture, characters, etc.) and governance metadata (mode, dependencies,\ngoverning baseline, compiled snapshot).\n\nCurrent behavior: all substantive sections are embedded inline. The accepted\ndirection is to evolve toward an aggregate-shell where substantive content lives\nin governed child documents linked via ``linked_documents`` and\n``dependencies``, while this shell becomes primarily a reference-bearing\ngovernance container.\n\nTransition rules:\n- ``linked_documents`` already carry child-document references that downstream\n  engines can follow instead of reading inline sections directly.\n- ``dependencies`` already carry typed edges with freshness and reconcile state.\n- Inline substantive fields (story_architecture, characters, etc.) remain\n  authoritative for current engines until the forthcoming schema decomposition\n  migrates them to child documents.\n- Future schema work should decompose inline sections into governed child\n  documents and update ``linked_documents`` references accordingly.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
+  "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThe Blueprint is the governing root of the novel project. Substantive content\n(market positioning, story structure, characters, world/setting, chapter\noutline, revision plan) is progressively migrated to first-class child\ndocuments.  This shell retains lightweight ``child_document_summaries``\nreferences and governance/control metadata.\n\nBackward-compatible transition rules:\n- Inline substantive fields (``commercial_positioning``, ``story_architecture``,\n  ``characters``, etc.) are **Optional** \u2014 they remain populated in legacy\n  Blueprints and are set to ``None`` once authority transfers to a child\n  document.\n- ``child_document_summaries`` lists the governed child documents that now\n  hold authoritative content.\n- ``linked_documents`` and ``dependencies`` carry typed edges to child\n  documents with freshness and reconcile state.\n- Current engines may read inline fields when present; new engines should\n  prefer child documents when ``child_document_summaries`` is populated.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
   "examples": [
     {
       "chapter_plan": {
@@ -1256,6 +1330,50 @@
           "role": "protagonist",
           "wants": "Get the team home",
           "wound": "Past betrayal"
+        }
+      ],
+      "child_document_summaries": [
+        {
+          "document_id": "MKT-000001",
+          "document_type": "market_positioning",
+          "freshness_state": "fresh",
+          "summary": "Market positioning for Archive Siege.",
+          "version": "v1.0"
+        },
+        {
+          "document_id": "STRUC-000001",
+          "document_type": "story_structure",
+          "freshness_state": "fresh",
+          "summary": "Story structure / beat sheet for Archive Siege.",
+          "version": "v1.0"
+        },
+        {
+          "document_id": "CHAR-DOC-000001",
+          "document_type": "character_document",
+          "freshness_state": "fresh",
+          "summary": "Character document for Archive Siege.",
+          "version": "v1.0"
+        },
+        {
+          "document_id": "WORLD-000001",
+          "document_type": "world_setting",
+          "freshness_state": "fresh",
+          "summary": "World & setting notes for Archive Siege.",
+          "version": "v1.0"
+        },
+        {
+          "document_id": "CHOUTL-000001",
+          "document_type": "chapter_outline_document",
+          "freshness_state": "fresh",
+          "summary": "Chapter outline for Archive Siege.",
+          "version": "v1.0"
+        },
+        {
+          "document_id": "REVPLAN-000001",
+          "document_type": "revision_plan",
+          "freshness_state": "fresh",
+          "summary": "Revision plan for Archive Siege.",
+          "version": "v1.0"
         }
       ],
       "commercial_positioning": {
@@ -1535,17 +1653,48 @@
   "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
   "properties": {
     "chapter_plan": {
-      "$ref": "#/$defs/ChapterPlan"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChapterPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "characters": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/CharacterProfile"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Characters"
+    },
+    "child_document_summaries": {
       "items": {
-        "$ref": "#/$defs/CharacterProfile"
+        "$ref": "#/$defs/ChildDocumentSummary"
       },
-      "title": "Characters",
+      "title": "Child Document Summaries",
       "type": "array"
     },
     "commercial_positioning": {
-      "$ref": "#/$defs/CommercialPositioning"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CommercialPositioning"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "compiled_governing_snapshot": {
       "anyOf": [
@@ -1559,7 +1708,15 @@
       "default": null
     },
     "continuity_plan": {
-      "$ref": "#/$defs/ContinuityPlan"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContinuityPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "dependencies": {
       "items": {
@@ -1638,11 +1795,19 @@
       "type": "array"
     },
     "relationships": {
-      "items": {
-        "$ref": "#/$defs/RelationshipProfile"
-      },
-      "title": "Relationships",
-      "type": "array"
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/RelationshipProfile"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Relationships"
     },
     "revision_posture": {
       "anyOf": [
@@ -1678,33 +1843,57 @@
       "default": null
     },
     "setting_plan": {
-      "$ref": "#/$defs/SettingPlan"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SettingPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "story_architecture": {
-      "$ref": "#/$defs/StoryArchitecture"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StoryArchitecture"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "style_controls": {
-      "$ref": "#/$defs/StyleControls"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StyleControls"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "world_rules": {
-      "items": {
-        "$ref": "#/$defs/WorldRuleProfile"
-      },
-      "title": "World Rules",
-      "type": "array"
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/WorldRuleProfile"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "World Rules"
     }
   },
   "required": [
     "metadata",
-    "lock_status",
-    "commercial_positioning",
-    "story_architecture",
-    "characters",
-    "setting_plan",
-    "chapter_plan",
-    "style_controls",
-    "continuity_plan",
-    "qa_expectations"
+    "lock_status"
   ],
   "title": "novel_spec",
   "type": "object",

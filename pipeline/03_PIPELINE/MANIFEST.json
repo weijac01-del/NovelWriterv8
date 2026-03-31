@@ -108,6 +108,36 @@
       "id": "SCHEMA-SPEC-CHANGE-REQUEST"
     },
     {
+      "path": "schemas/market_positioning.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-MARKET-POSITIONING"
+    },
+    {
+      "path": "schemas/story_structure.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-STORY-STRUCTURE"
+    },
+    {
+      "path": "schemas/character_document.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-CHARACTER-DOCUMENT"
+    },
+    {
+      "path": "schemas/world_setting.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-WORLD-SETTING"
+    },
+    {
+      "path": "schemas/chapter_outline_document.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-CHAPTER-OUTLINE-DOCUMENT"
+    },
+    {
+      "path": "schemas/revision_plan.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-REVISION-PLAN"
+    },
+    {
       "path": "schemas/examples/seed_packet.json",
       "type": "example",
       "id": "EX-SEED-PACKET"
@@ -186,6 +216,36 @@
       "path": "schemas/examples/spec_change_request.json",
       "type": "example",
       "id": "EX-SPEC-CHANGE-REQUEST"
+    },
+    {
+      "path": "schemas/examples/market_positioning.json",
+      "type": "example",
+      "id": "EX-MARKET-POSITIONING"
+    },
+    {
+      "path": "schemas/examples/story_structure.json",
+      "type": "example",
+      "id": "EX-STORY-STRUCTURE"
+    },
+    {
+      "path": "schemas/examples/character_document.json",
+      "type": "example",
+      "id": "EX-CHARACTER-DOCUMENT"
+    },
+    {
+      "path": "schemas/examples/world_setting.json",
+      "type": "example",
+      "id": "EX-WORLD-SETTING"
+    },
+    {
+      "path": "schemas/examples/chapter_outline_document.json",
+      "type": "example",
+      "id": "EX-CHAPTER-OUTLINE-DOCUMENT"
+    },
+    {
+      "path": "schemas/examples/revision_plan.json",
+      "type": "example",
+      "id": "EX-REVISION-PLAN"
     }
   ]
 }
