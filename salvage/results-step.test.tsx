@@ -1,0 +1,269 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { screen } from '@testing-library/react';
+import { ResultsStep } from '../components/golden-path/ResultsStep';
+import { renderWithProviders } from './utils';
+
+vi.mock('../api/client', () => ({
+  getExportCenter: vi.fn(),
+}));
+
+import { getExportCenter } from '../api/client';
+
+describe('results step', () => {
+  beforeEach(() => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        {
+          name: 'novel.epub',
+          path: '06_EXPORTS/novel.epub',
+          size: 51200,
+          format: 'epub',
+          download_url: '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+        },
+      ],
+    } as never);
+  });
+
+  it('links spec artifacts into the review-and-lock workflow', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-001"
+        runDetail={{
+          checkpoint: {
+            status: 'completed',
+            project_id: 'PROJ-777',
+            planning_summary: {
+              spec_id: 'SPEC-000001',
+              arc_summary: 'A conspiracy hardens into open revolt.',
+              total_planned_words: 30000,
+              chapter_count: 3,
+              narrative_beats: ['hook', 'reversal'],
+              chapters: [
+                {
+                  chapter_id: 'CH-001',
+                  chapter_number: 1,
+                  title: 'Signal Fire',
+                  summary: 'The archive burns and the investigation begins.',
+                  pov_character: 'Emma',
+                  word_count_target: 5000,
+                  key_events: ['archive burns'],
+                  emotional_arc: 'Shock to resolve',
+                },
+              ],
+            },
+          },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001', 'CONCEPT-000001'],
+        }}
+      />,
+    );
+
+    const reviewLinks = await screen.findAllByRole('link', { name: /Review Blueprint/i });
+    expect(reviewLinks).toHaveLength(1);
+    expect(reviewLinks[0]).toHaveAttribute(
+      'href',
+      '/editor/SPEC-000001?project_id=PROJ-777&workflow=spec-review',
+    );
+    expect(await screen.findByText(/A conspiracy hardens into open revolt/)).toBeInTheDocument();
+    expect(screen.getByText('5,000')).toBeInTheDocument();
+    const downloadBtn = screen.getByTestId('export-download-novel.epub');
+    expect(downloadBtn).toHaveAttribute(
+      'href',
+      '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+    );
+    expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
+    expect(screen.getByRole('link', { name: /Open Planning Board in Writing Studio/i })).toHaveAttribute(
+      'href',
+      '/workstation?project_id=PROJ-777&tab=planning',
+    );
+  });
+
+  it('recognizes MANU-* artifacts as draft output', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-002"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['MANU-000001', 'SPEC-000001'],
+        }}
+      />,
+    );
+
+    // MANU-000001 should appear as a draft artifact link, not in "No draft artifacts found"
+    expect(await screen.findByText('MANU-000001')).toBeInTheDocument();
+    expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
+  });
+
+  it('shows manuscript presence from export files when no artifact IDs match', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'manuscript.md', path: '06_EXPORTS/RUN-003/manuscript.md', size: 20000, format: 'md' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-003"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    // Should show export-backed manuscript notice, not "No draft artifacts found"
+    expect(await screen.findByText(/Manuscript available in the Export Package below/)).toBeInTheDocument();
+    expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
+  });
+
+  it('shows Editorial Review Failed when qa_passed is false', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-004"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: false },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Editorial Review Failed/)).toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Passed/)).not.toBeInTheDocument();
+  });
+
+  it('shows Editorial Review Passed when qa_passed is true', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-005"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Editorial Review Passed/)).toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Failed/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Pending/)).not.toBeInTheDocument();
+  });
+
+  // WS-4A — What's Next? section
+  it('shows What\'s Next section with manuscript edit link when draft artifacts exist', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-006"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['MANU-000001', 'SPEC-000001'],
+        }}
+      />,
+    );
+
+    // What's Next heading should appear
+    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
+    // Edit the manuscript link should link to the first draft artifact
+    const editLink = screen.getByRole('link', { name: /Edit the manuscript/i });
+    expect(editLink).toHaveAttribute('href', '/editor/MANU-000001');
+    // Begin a new project link should always be present
+    expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
+  });
+
+  it('shows What\'s Next section without manuscript link when no draft artifacts exist', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-007"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/What.s Next\?/)).toBeInTheDocument();
+    // No draft — no "Edit the manuscript" link
+    expect(screen.queryByRole('link', { name: /Edit the manuscript/i })).not.toBeInTheDocument();
+    // New project link is always present
+    expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
+  });
+
+  // WS-4B — Export grouping into Primary Deliverables / Supporting Files
+  it('separates exports into Primary Deliverables and Supporting Files sections', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'manuscript.epub', path: '06_EXPORTS/manuscript.epub', size: 51200, format: 'epub', download_url: '/api/export-center/download?path=06_EXPORTS%2Fmanuscript.epub' },
+        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-008"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    // Both section headings should be visible
+    expect(await screen.findByText('Primary Deliverables')).toBeInTheDocument();
+    expect(screen.getByText('Supporting Files')).toBeInTheDocument();
+  });
+
+  it('does not show Primary Deliverables or Supporting Files headings when only non-primary files exist', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'analytics.json', path: '06_EXPORTS/analytics.json', size: 2048, format: 'json', download_url: '/api/export-center/download?path=06_EXPORTS%2Fanalytics.json' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-009"
+        runDetail={{
+          checkpoint: { status: 'completed', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    // No primary deliverables → only Supporting Files heading
+    expect(await screen.findByText('Supporting Files')).toBeInTheDocument();
+    expect(screen.queryByText('Primary Deliverables')).not.toBeInTheDocument();
+  });
+});
