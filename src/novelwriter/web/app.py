@@ -9281,6 +9281,14 @@ def create_app() -> FastAPI:
     except ImportError:
         pass  # Governance workstream not installed — non-fatal
 
+    # Mount Phase 3 governance engine API endpoints
+    try:
+        from novelwriter.governance.api import governance_router
+
+        app.include_router(governance_router)
+    except ImportError:
+        pass  # Governance engine not installed — non-fatal
+
     frontend_dist = REPO_ROOT / "frontend" / "dist"
 
     app.mount("/assets", StaticFiles(directory=WEB_STATIC_DIR), name="assets")
