@@ -274,8 +274,9 @@ class TestDraftingReadiness:
             blueprint_locked=True,
             blueprint_approved=True,
         )
-        # Some blockers but ready=True because threshold is standard
+        # Some blockers exist but ready=True because threshold is standard
         assert len(blockers) > 0
+        assert ready is True
 
     def test_quick_draft_strict_threshold(self):
         """Quick Draft strict threshold blocks on missing required docs."""

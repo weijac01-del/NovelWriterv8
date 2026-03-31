@@ -359,7 +359,7 @@ def evaluate_mode_transition(
             reconcile_required = True
         governance_impact = (
             "Governance relaxes: lock posture becomes standard, "
-            "stale handling becomes advisory-to-warning, review tolerance becomes standard."
+            "stale handling becomes warning, review tolerance becomes standard."
         )
 
     return ModeTransitionResult(
