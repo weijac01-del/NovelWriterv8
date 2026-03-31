@@ -475,3 +475,64 @@ export function formatImpactReportStatus(status: string): string {
     status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
+
+// ---------------------------------------------------------------------------
+// Handoff / Next-Surface labels
+// ---------------------------------------------------------------------------
+
+/** Maps workflow status to writer-facing project state. */
+export const PROJECT_STATE_LABELS: Record<string, string> = {
+  not_started: 'Not Started',
+  running: 'In Progress',
+  completed: 'Complete',
+  failed: 'Needs Attention',
+};
+
+export function formatProjectState(status: string): string {
+  return (
+    PROJECT_STATE_LABELS[status] ??
+    status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps surface identifiers to writer-facing surface names. */
+export const SURFACE_LABELS: Record<string, string> = {
+  workflow: 'Guided Workflow',
+  'writing-studio': 'Writing Studio',
+  'planning-board': 'Planning Board',
+  export: 'Export & Readiness',
+  dashboard: 'Project Dashboard',
+};
+
+export function formatSurfaceLabel(surface: string): string {
+  return (
+    SURFACE_LABELS[surface] ??
+    surface.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Surface description for explaining what each surface does. */
+export const SURFACE_DESCRIPTIONS: Record<string, string> = {
+  workflow: 'Guided step-by-step project creation',
+  'writing-studio': 'Full project workspace for documents, chapters, and governance',
+  'planning-board': 'Structural planning for chapters and narrative arc',
+  export: 'Package and download your finished project',
+  dashboard: 'Project overview and quick actions',
+};
+
+export function formatSurfaceDescription(surface: string): string {
+  return SURFACE_DESCRIPTIONS[surface] ?? '';
+}
+
+/** Icons for handoff surfaces. */
+export const SURFACE_ICONS: Record<string, string> = {
+  workflow: '🔄',
+  'writing-studio': '🖊️',
+  'planning-board': '📋',
+  export: '📦',
+  dashboard: '📊',
+};
+
+export function surfaceIcon(surface: string): string {
+  return SURFACE_ICONS[surface] ?? '→';
+}

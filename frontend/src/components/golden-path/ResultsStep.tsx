@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getExportCenter } from '../../api/client';
+import { getExportCenter, getGovernanceExportReadiness } from '../../api/client';
 import type { GoldenPathPlanningSummary, GoldenPathSpecSummary, RunDetail, ExportFile } from '../../types/api';
-import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
+import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote, surfaceIcon } from '../../utils/displayLabels';
 import { PlanningView } from './PlanningView';
 import { buildProjectPath } from '../../utils/projectRoutes';
+import { useProjectHandoffState, surfaceToPath } from '../../hooks/useProjectHandoffState';
 
 interface ResultsStepProps {
   runId: string;
@@ -40,7 +41,20 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     extra: Record<string, string | number | boolean | null | undefined> = {},
   ) => buildProjectPath(path, projectId, extra);
   const workstationLink = projectPath('/workstation');
-  const planningLink = projectPath(projectId ? '/workstation' : '/planning', projectId ? { tab: 'planning' } : {});
+  const planningLink = projectPath('/workstation', { tab: 'planning' });
+
+  // Project handoff state — governed next-action intelligence
+  const { handoff, surfaces, blockers, isExportReady, hasEditorialIssues, governanceActions } = useProjectHandoffState(projectId);
+
+  // Governance-aware export readiness (supplements workflow-level check)
+  const govExportQuery = useQuery({
+    queryKey: ['governance-export-readiness', projectId],
+    queryFn: () => getGovernanceExportReadiness(projectId!),
+    enabled: !!projectId && !isFailed,
+    staleTime: 15_000,
+  });
+  const govExportReady = govExportQuery.data?.ready ?? true;
+  const govExportBlockers = govExportQuery.data?.blocking_reasons ?? [];
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -293,7 +307,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
 
         {/* Editorial Review & Continuity Gate */}
-        <div className={`gp-result-card gp-result-card--wide ${qaStatus === 'failed' || qaStatus === 'issues' ? 'gp-result-card--attention' : ''}`}>
+        <div className={`gp-result-card gp-result-card--wide ${qaStatus === 'failed' || qaStatus === 'issues' ? 'gp-result-card--attention' : ''}`} data-testid="editorial-checkpoint">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🔍</span>
             <h3 className="gp-result-card-title">Editorial Review Checkpoint</h3>
@@ -342,6 +356,16 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                       </li>
                     )}
                   </ul>
+                  {/* Actionable editorial entry point */}
+                  <div className="gp-result-editorial-action" style={{ marginTop: '0.75rem' }}>
+                    <Link
+                      to={workstationLink}
+                      className="btn btn-secondary"
+                      data-testid="editorial-open-studio"
+                    >
+                      🖊️ Address Issues in Writing Studio →
+                    </Link>
+                  </div>
                 </div>
               )}
               
@@ -392,15 +416,44 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       )}
 
-      {/* Export Package section */}
+      {/* Export Package section — governance-aware */}
       <div className="gp-results-export">
         <div className="gp-result-card gp-result-card--wide gp-result-card--export">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📦</span>
-            <h3 className="gp-result-card-title">Final Export Package</h3>
+            <h3 className="gp-result-card-title">Export &amp; Readiness</h3>
           </div>
+          {/* Governance-aware readiness indicator */}
+          {!isFailed && (
+            <div className="gp-result-export-readiness" data-testid="export-readiness" style={{ marginBottom: '1rem' }}>
+              {isExportReady || (govExportReady && qaStatus === 'passed') ? (
+                <div style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.375rem', padding: '0.75rem 1rem' }}>
+                  <strong style={{ color: 'var(--color-green-800, #166534)' }}>✅ Project is ready for export.</strong>
+                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.875rem', color: 'var(--color-green-700, #15803d)' }}>
+                    All governed checks have passed. Download your finished project below.
+                  </p>
+                </div>
+              ) : (
+                <div style={{ background: 'var(--color-amber-50, #fffbeb)', border: '1px solid var(--color-amber-200, #fde68a)', borderRadius: '0.375rem', padding: '0.75rem 1rem' }}>
+                  <strong style={{ color: 'var(--color-amber-800, #92400e)' }}>⚠️ Export has unresolved prerequisites.</strong>
+                  {(govExportBlockers.length > 0 || blockers.length > 0 || hasEditorialIssues) && (
+                    <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem', fontSize: '0.875rem', color: 'var(--color-amber-700, #b45309)' }}>
+                      {hasEditorialIssues && <li>Editorial issues require review before export</li>}
+                      {govExportBlockers.map((r, i) => <li key={`gov-${i}`}>{r}</li>)}
+                      {blockers.map((b, i) => <li key={`blk-${i}`}>{b.message}</li>)}
+                    </ul>
+                  )}
+                  <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
+                    <Link to={workstationLink} style={{ fontWeight: 500 }}>Open Writing Studio →</Link> to resolve these before exporting.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
           <p className="gp-result-card-description">
-            Your guided workflow is complete. Download your finished project files below.
+            {isFailed
+              ? 'The workflow did not fully complete. Some export files may be available.'
+              : 'Download your finished project files below.'}
           </p>
           {exports.length > 0 ? (
             <div className="gp-result-export-section">
@@ -491,48 +544,86 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       )}
 
-      {/* What's Next? */}
-      <div className="gp-results-next">
-        <h3 className="gp-results-next-title">What's Next?</h3>
-        <p className="gp-result-card-description">
-          Continue in Writing Studio for full document governance, or open Planning Board for focused structural edits.
-        </p>
-        <div className="gp-results-next-options">
-          <Link to={workstationLink} className="gp-results-next-option">
-            <span>🖊️</span> <span>Continue in Writing Studio</span>
-          </Link>
-          {specArtifacts.length > 0 && (
-            <Link to={projectPath(`/artifacts/${encodeURIComponent(specArtifacts[0])}`)} className="gp-results-next-option">
-              <span>📘</span> <span>Open Governing Documents</span>
-            </Link>
+      {/* Governed Project Handoff — Next Actions */}
+      <div className="gp-results-next" data-testid="project-handoff">
+        <h3 className="gp-results-next-title">
+          {isFailed ? 'Recommended Next Steps' : 'Continue Your Project'}
+        </h3>
+        {/* Handoff state summary */}
+        {handoff && (
+          <div className="gp-results-handoff-summary" data-testid="handoff-summary">
+            {hasEditorialIssues && !handoff.revision_applied && (
+              <p className="gp-results-handoff-alert" style={{ color: 'var(--color-amber-700, #b45309)', fontWeight: 500 }}>
+                ⚠️ Editorial review identified issues. Address these before finalizing export.
+              </p>
+            )}
+            {handoff.revision_applied && (
+              <p className="gp-results-handoff-alert" style={{ color: 'var(--color-blue-700, #1d4ed8)', fontWeight: 500 }}>
+                🔄 A revision plan has been prepared. Review it in Writing Studio.
+              </p>
+            )}
+            {!govExportReady && govExportBlockers.length > 0 && (
+              <div className="gp-results-handoff-blockers" data-testid="export-blockers">
+                <strong style={{ color: 'var(--color-red-700, #b91c1c)' }}>Export blocked:</strong>
+                <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem', fontSize: '0.875rem' }}>
+                  {govExportBlockers.map((reason, i) => <li key={i}>{reason}</li>)}
+                </ul>
+              </div>
+            )}
+            {governanceActions.length > 0 && (
+              <div className="gp-results-governance-actions" data-testid="governance-actions">
+                <strong>Governance actions needed:</strong>
+                <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem', fontSize: '0.875rem' }}>
+                  {governanceActions.map((action, i) => <li key={i}>{action}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+        {/* Recommended surfaces from handoff state */}
+        <div className="gp-results-next-options" data-testid="recommended-surfaces">
+          {surfaces.length > 0 ? (
+            surfaces.map((s, i) => (
+              <Link
+                key={`${s.surface}-${i}`}
+                to={surfaceToPath(s, projectId)}
+                className={`gp-results-next-option ${i === 0 ? 'gp-results-next-option--primary' : ''}`}
+                data-testid={`handoff-surface-${s.surface}`}
+              >
+                <span>{surfaceIcon(s.surface)}</span>
+                <span>
+                  <strong>{s.label}</strong>
+                  <br />
+                  <span className="text-sm text-muted">{s.reason}</span>
+                </span>
+              </Link>
+            ))
+          ) : (
+            <>
+              {/* Fallback: static handoff options when handoff state is loading */}
+              <Link to={workstationLink} className="gp-results-next-option gp-results-next-option--primary">
+                <span>🖊️</span> <span>Continue in Writing Studio</span>
+              </Link>
+              {specArtifacts.length > 0 && (
+                <Link to={projectPath(`/artifacts/${encodeURIComponent(specArtifacts[0])}`)} className="gp-results-next-option">
+                  <span>📘</span> <span>Open Governing Documents</span>
+                </Link>
+              )}
+              <Link to={planningLink} className="gp-results-next-option">
+                <span>📋</span> <span>Open Planning Board</span>
+              </Link>
+            </>
           )}
-          {draftArtifacts.length > 0 && (
-            <Link to={projectPath(`/editor/${encodeURIComponent(draftArtifacts[0])}`)} className="gp-results-next-option">
-              <span>✏️</span> <span>Edit the manuscript</span>
-            </Link>
-          )}
-          {qaArtifacts.length > 0 && (
-            <Link to={projectPath(`/artifacts/${encodeURIComponent(qaArtifacts[0])}`)} className="gp-results-next-option">
-              <span>📊</span> <span>Review Editorial Assessment</span>
-            </Link>
-          )}
-          {revisionArtifacts.length > 0 && (
-            <Link to={projectPath(`/artifacts/${encodeURIComponent(revisionArtifacts[0])}`)} className="gp-results-next-option">
-              <span>🔄</span> <span>Review Revision Plan</span>
-            </Link>
-          )}
-          <Link to={planningLink} className="gp-results-next-option">
-            <span>📋</span> <span>Open Planning Board</span>
-          </Link>
-          <Link to="/new-run" className="gp-results-next-option">
+          {/* Always available: start another project */}
+          <Link to={projectPath('/new-run')} className="gp-results-next-option" data-testid="handoff-new-project">
             <span>🚀</span> <span>Begin a new project</span>
           </Link>
         </div>
       </div>
 
-      {/* Actions */}
+      {/* Actions bar */}
       <div className="gp-results-actions">
-        <Link to={workstationLink} className="btn btn-primary">
+        <Link to={workstationLink} className="btn btn-primary" data-testid="open-writing-studio">
           🖊️ Open Writing Studio
         </Link>
         <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)} className="btn btn-secondary">
@@ -541,8 +632,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <Link to={projectPath('/artifacts')} className="btn btn-secondary">
           Browse All Documents
         </Link>
-        <Link to="/new-run" className="btn btn-secondary">
-          🚀 Start Another Project
+        <Link to={projectPath('/analytics')} className="btn btn-secondary" data-testid="open-progress-quality">
+          📊 Progress &amp; Quality
         </Link>
       </div>
     </div>

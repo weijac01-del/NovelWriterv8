@@ -42,6 +42,7 @@ import type {
   GovernanceConsequenceItem,
   GovernanceReadiness,
   GovernanceGraphResponse,
+  ProjectHandoffState,
   ModePolicyListResponse,
   ProjectModeResponse,
   ModeTransitionResponse,
@@ -109,6 +110,9 @@ export const getProjects = () =>
 
 export const getProject = (projectId: string) =>
   request<ProjectRecord>(`/api/projects/${encodeURIComponent(projectId)}`);
+
+export const getProjectHandoffState = (projectId: string) =>
+  request<ProjectHandoffState>(`/api/projects/${encodeURIComponent(projectId)}/handoff-state`);
 
 export const createRun = (pipeline: string, projectId: string) =>
   request<{ run_id: string; status: string }>('/api/runs', {

@@ -1113,6 +1113,46 @@ export interface GovernanceReadiness {
   blocking_reasons: string[];
 }
 
+/** A recommended surface for the user to navigate to next. */
+export interface RecommendedSurface {
+  surface: 'workflow' | 'writing-studio' | 'planning-board' | 'export' | 'dashboard';
+  label: string;
+  reason: string;
+  priority: number;
+  params: Record<string, string | number | boolean>;
+}
+
+/** A blocker preventing the project from progressing. */
+export interface HandoffBlocker {
+  type: 'export' | 'draft' | 'governance' | 'editorial';
+  message: string;
+}
+
+/** Comprehensive project handoff state for cross-surface navigation. */
+export interface ProjectHandoffState {
+  project_id: string;
+  title: string;
+  status: string;
+  workflow_mode: string | null;
+  run_id: string | null;
+  spec_id: string | null;
+  workflow_status: 'not_started' | 'running' | 'completed' | 'failed';
+  spec_locked: boolean;
+  qa_passed: boolean | null;
+  revision_applied: boolean;
+  planning_ready: boolean;
+  has_editorial_issues: boolean;
+  export_ready: boolean;
+  export_blockers: string[];
+  draft_ready: boolean;
+  draft_blockers: string[];
+  governance_next_actions: string[];
+  recommended_surfaces: RecommendedSurface[];
+  blockers: HandoffBlocker[];
+  is_workflow_complete: boolean;
+  is_export_ready: boolean;
+}
+
 export interface GovernanceGraphResponse {
   project_id: string;
   nodes: Record<string, { document_type: string }>;
