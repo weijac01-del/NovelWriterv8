@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -61,7 +62,10 @@ export function PlanningHubPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Planning Board</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="page-title">Planning Board</h1>
+            <ModeIndicator compact />
+          </div>
           <p className="page-subtitle">
             {`${currentProjectTitle ?? currentProjectId} — Focused structural planning with binder, outliner, and corkboard views`}
           </p>

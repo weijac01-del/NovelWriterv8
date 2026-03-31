@@ -111,6 +111,10 @@ export interface GoldenPathSpecSummary {
   workflow_mode?: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series' | null;
   default_mode?: boolean;
   mode_note?: string | null;
+  stronger_lock_posture?: boolean;
+  active_document_stack?: string[];
+  hidden_document_types?: string[];
+  required_before_drafting?: string[];
   governing_state?: string | null;
   freshness_state?: string | null;
   genre: string | null;

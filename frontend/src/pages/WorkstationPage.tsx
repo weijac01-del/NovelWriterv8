@@ -48,6 +48,7 @@ import type {
   WorkstationCheckpointState,
 } from '../types/api';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 import { Badge } from '../components/shared/Badge';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -56,6 +57,8 @@ import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
+import ModeTransitionDialog from '../components/shared/ModeTransitionDialog';
+import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
@@ -807,14 +810,25 @@ export function WorkstationPage() {
   ];
 
   const [showSystemDetail, setShowSystemDetail] = useState(false);
+  const [showModeDialog, setShowModeDialog] = useState(false);
+
+  const handleModeTransitionConfirm = (targetMode: 'hybrid' | 'quick_draft') => {
+    // Optimistic store update — the real persistence happens via the API
+    useModeStore.getState().setMode(targetMode);
+    setShowModeDialog(false);
+    addToast(`Switched to ${targetMode === 'quick_draft' ? 'Quick Draft' : 'Hybrid'} mode`, 'success');
+  };
 
   const renderStageRail = () => (
     <div className="card ws-stage-rail" style={{ minHeight: 0 }}>
       {/* Mode indicator — real mode truth from store */}
       <div className="flex items-center gap-2 flex-wrap">
-        <ModeIndicator mode={workflowMode} compact />
+        <ModeIndicator mode={workflowMode} compact onRequestTransition={() => setShowModeDialog(true)} />
         <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
       </div>
+
+      {/* Mode-aware guidance */}
+      <ModeAwareGuidance showGuidance={false} />
 
       {/* Governance summary if relevant */}
       <GovernanceSummary
@@ -1632,6 +1646,11 @@ export function WorkstationPage() {
         </div>
         {renderInspector()}
       </div>
+      <ModeTransitionDialog
+        open={showModeDialog}
+        onClose={() => setShowModeDialog(false)}
+        onConfirm={handleModeTransitionConfirm}
+      />
     </div>
     </div>
   );

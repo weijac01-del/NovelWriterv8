@@ -4,6 +4,7 @@ import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -96,7 +97,10 @@ export function AnalyticsPage() {
   return (
     <div className="analytics-page">
       <div className="page-header">
-        <h1 className="page-title">📈 Progress &amp; Quality</h1>
+        <div className="flex items-center gap-2 flex-wrap">
+          <h1 className="page-title">📈 Progress &amp; Quality</h1>
+          <ModeIndicator compact />
+        </div>
         <p className="page-subtitle">
           {data
             ? `${currentProjectTitle ?? currentProjectId} • ${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
