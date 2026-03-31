@@ -107,7 +107,7 @@ function packetMatchesFocus(packet: ChapterPacket, focus: WorkstationFocus): boo
     return (
       packet.blocking_reasons.length > 0
       || packet.release_blockers.length > 0
-      || packet.qa_gate_results.some((gate) => gate.status !== 'pass' && gate.status !== 'passed')
+      || packet.qa_gate_results.some((gate) => gate.status !== 'pass')
       || packet.queue_state === 'qa_blocked'
       || packet.queue_state === 'revision_required'
     );
@@ -120,6 +120,36 @@ function packetMatchesFocus(packet: ChapterPacket, focus: WorkstationFocus): boo
     );
   }
   return packet.release_blockers.length > 0 || packet.approval_status !== 'approved';
+}
+
+function findFocusedPacketId(
+  packets: ChapterPacket[] | undefined,
+  focus: WorkstationFocus,
+): string | null {
+  if (!packets?.length) return null;
+  const prioritizedMatchers: Array<(packet: ChapterPacket) => boolean> = focus === 'editorial'
+    ? [
+      (packet) => packet.queue_state === 'revision_required' || packet.queue_state === 'qa_blocked',
+      (packet) => packet.qa_gate_results.some((gate) => gate.status === 'fail'),
+      (packet) => packet.release_blockers.length > 0,
+      (packet) => packet.blocking_reasons.length > 0,
+    ]
+    : focus === 'revision'
+      ? [
+        (packet) => packet.revision_tasks.some(isOutstandingRevisionTask),
+        (packet) => packet.queue_state === 'revision_required',
+        (packet) => packet.release_blockers.length > 0,
+      ]
+      : [
+        (packet) => packet.release_blockers.length > 0,
+        (packet) => packet.approval_status !== 'approved',
+      ];
+  for (const matcher of prioritizedMatchers) {
+    const match = packets.find(matcher);
+    if (match) return match.packet_id;
+  }
+  const fallback = packets.find((packet) => packetMatchesFocus(packet, focus));
+  return fallback?.packet_id ?? null;
 }
 
 function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPacket | null): string | null {
@@ -361,7 +391,7 @@ export function WorkstationPage() {
 
   const focusedPacketKey = useMemo(() => {
     if (!workstationFocus || manualPacketKey || selectedNode?.metadata?.packet_id != null) return null;
-    return chapterPacketsQuery.data?.packets.find((packet) => packetMatchesFocus(packet, workstationFocus))?.packet_id ?? null;
+    return findFocusedPacketId(chapterPacketsQuery.data?.packets, workstationFocus);
   }, [chapterPacketsQuery.data?.packets, manualPacketKey, selectedNode?.metadata?.packet_id, workstationFocus]);
   const selectedPacketKey = manualPacketKey ?? focusedPacketKey ?? (selectedNode?.metadata?.packet_id != null
     ? String(selectedNode.metadata.packet_id)

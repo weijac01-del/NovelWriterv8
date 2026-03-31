@@ -276,7 +276,7 @@ describe('results step', () => {
       <ResultsStep
         runId="RUN-009"
         runDetail={{
-          checkpoint: { status: 'completed', qa_passed: true },
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true },
           timeline: [],
           graph: { nodes: [], edges: [] },
           issues: [],
