@@ -74,7 +74,7 @@ export function ProjectSelectionPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Project Selection</h1>
-          <p className="page-subtitle">Choose a project to establish current project context, or start a new one</p>
+          <p className="page-subtitle">Choose a project to establish current project context, or start a new one.</p>
           <p className="project-selection-intro">
             Project Overview, Workflow History, Documents, Writing Studio, Planning Board, and
             Progress &amp; Quality all reopen against the project you select here.

@@ -154,7 +154,7 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     assert "run_completed" in events
 
 
-def test_run_filters_and_details_stay_project_scoped(tmp_path: Path):
+def test_runs_filtered_by_project_id(tmp_path: Path):
     client = _build_client(tmp_path)
     _seed_checkpoint(web_app_module.CHECKPOINT_DIR, project_id="PROJ-ALPHA")
     _seed_checkpoint(web_app_module.CHECKPOINT_DIR, project_id="PROJ-BETA")
@@ -176,7 +176,7 @@ def test_run_filters_and_details_stay_project_scoped(tmp_path: Path):
     assert alpha_detail.json()["project_title"] == "PROJ-ALPHA"
 
 
-def test_project_scoped_workstation_endpoints_require_explicit_project_id(tmp_path: Path):
+def test_workstation_endpoints_require_project_id(tmp_path: Path):
     client = _build_client(tmp_path)
 
     graph = client.get("/api/workstation/project-graph")
