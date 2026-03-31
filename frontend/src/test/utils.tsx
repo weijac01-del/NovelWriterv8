@@ -6,7 +6,7 @@ import { useAppStore } from '../store/appStore';
 import type { ProjectRecord } from '../types/api';
 
 export const DEFAULT_TEST_PROJECT: ProjectRecord = {
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   title: 'Test Project',
   status: 'active',
   workflow_mode: null,

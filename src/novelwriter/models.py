@@ -4,7 +4,7 @@ from datetime import date
 from enum import Enum
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 STABLE_ID_PATTERN = r"^[A-Z0-9]+(?:-[A-Z0-9]+)*$"
 VERSION_PATTERN = r"^v\d+\.\d+$"
@@ -94,6 +94,17 @@ class ProjectRecord(BaseModel):
     is_demo: bool = False
     created_at: str
     updated_at: str
+
+    @model_validator(mode="after")
+    def _reject_deferred_modes(self) -> ProjectRecord:
+        """Reject deferred (not yet operational) modes at model level."""
+        _SUPPORTED_PROJECT_MODES: set[str | None] = {"hybrid", "quick_draft", None}
+        if self.workflow_mode not in _SUPPORTED_PROJECT_MODES:
+            raise ValueError(
+                f"workflow_mode '{self.workflow_mode}' is not a supported project mode. "
+                f"Supported: hybrid, quick_draft (or null)."
+            )
+        return self
 
 
 class DocumentDependency(BaseModel):

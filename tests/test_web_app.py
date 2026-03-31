@@ -96,10 +96,6 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
 
     projects = client.get("/api/projects")
     assert projects.status_code == 200
-    assert any(
-        project["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
-        for project in projects.json()["projects"]
-    )
 
 
 def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
@@ -287,6 +283,10 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
 def test_demo_and_normal_project_records_remain_distinct(tmp_path: Path, monkeypatch):
     client = _build_client(tmp_path)
     monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+
+    # Explicitly seed the demo project via the dedicated demo endpoint
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     created = client.post(
         "/api/golden-path/runs",

@@ -1473,6 +1473,7 @@ const archiveSiegeProject = {
   title: 'Archive Siege',
   run_id: 'GPRUN-ARCHIVE-001',
   spec_id: 'SPEC-000001',
+  is_demo: true,
 };
 
 describe('Archive Siege workstation page', () => {

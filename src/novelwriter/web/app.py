@@ -9459,6 +9459,18 @@ def create_app() -> FastAPI:
     def project_detail(project_id: str) -> dict:
         return _load_project_record(project_id).model_dump(mode="json")
 
+    @app.post("/api/demo/seed")
+    def seed_demo_project() -> dict:
+        """Explicitly seed the Archive Siege demo project.
+
+        This is the only entry point that creates demo data.  Normal
+        product flows (project listing, loading) never auto-seed.
+        """
+        _ensure_archive_siege_seeded()
+        record = _archive_siege_project_record()
+        _save_project_record(record)
+        return record.model_dump(mode="json")
+
     @app.get("/api/projects/{project_id}/handoff-state")
     def project_handoff_state(project_id: str) -> dict:
         """Compute comprehensive project handoff state for cross-surface navigation.

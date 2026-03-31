@@ -272,16 +272,14 @@ def upgrade_legacy_blueprint(spec: NovelSpec) -> tuple[NovelSpec, dict[str, Any]
 
 
 def is_legacy_blueprint(spec: NovelSpec) -> bool:
-    """Check if a Blueprint still has inline substantive content (not yet migrated)."""
-    return any(
-        [
-            spec.commercial_positioning is not None,
-            spec.story_architecture is not None,
-            spec.characters is not None,
-            spec.setting_plan is not None,
-            spec.chapter_plan is not None,
-        ]
-    )
+    """Check if a Blueprint still has inline substantive content (not yet migrated).
+
+    Uses :data:`FIELD_OWNERSHIP_MAP` as the authoritative source of inline
+    fields so that partial migrations (e.g. missing ``revision_posture``)
+    are correctly detected.
+    """
+    all_inline_fields = [f for fields in FIELD_OWNERSHIP_MAP.values() for f in fields]
+    return any(getattr(spec, f, None) is not None for f in all_inline_fields)
 
 
 def get_field_ownership(spec: NovelSpec) -> dict[str, str]:
