@@ -20,12 +20,12 @@ NovelWriter addresses this with a governed system:
 
 **research → concept → Blueprint → governing baseline → plan → draft → continuity → Editorial Review → revision → export**
 
-The accepted product direction provides three ways to work within this governed model:
-- **Workflow** — guided progression through the stages above
-- **Writing Studio** — full document-graph control over the entire project
+The product provides three ways to work within that governed model:
+- **Workflow** — guided progression through the lifecycle above
+- **Writing Studio** — full document-graph control over the active project
 - **Quick Draft** — a constrained auxiliary mode with strongest lock-first behavior
 
-> **Migration note:** The current repo still operates primarily through the MVP guided workflow. The Workflow / Writing Studio / Quick Draft model is the accepted direction; implementation is in progress.
+Current product reality is project-first: users enter through Project Selection, establish current project context, and then move across continuous project surfaces rather than separate adjacent systems.
 
 ---
 
@@ -35,7 +35,7 @@ The accepted product direction provides three ways to work within this governed 
 2. **Concept generation/evaluation is explicit.** Multiple candidates are scored before committing.
 3. **Style capture is parameterized.** Tone/diction/rhythm/POV are controlled by Story Controls, not author imitation.
 4. **The Novel Blueprint is the governing design document.** It governs downstream generation behavior.
-5. **Governance controls drafting.** In default (Hybrid) mode, the Blueprint serves as a document-level governing baseline. In Quick Draft, hard lock is strongest. In Writing Studio, full document-graph control is available with governance preserved. The current MVP guided workflow enforces lock-before-draft as a governed compatibility path.
+5. **Governance controls drafting.** In Hybrid mode, the Blueprint serves as a document-level governing baseline. In Quick Draft, hard lock is strongest. In Writing Studio, full document-graph control is available with governance preserved. The guided Workflow remains the protected MVP compatibility path, not the whole product ontology.
 6. **Continuity, Editorial Review, and revision are first-class systems.** They are core stages, not cleanup tasks.
 
 ---
@@ -86,7 +86,7 @@ The Blueprint is:
 - **made governing** as the baseline for downstream work,
 - **change-controlled** after governing baseline is established.
 
-The internal technical object `novel_spec` remains as the orchestration shell; the writer-facing name is **Novel Blueprint**.
+The internal technical object `novel_spec` remains the orchestration shell; the writer-facing name is **Novel Blueprint**.
 
 ---
 
@@ -101,18 +101,16 @@ If governing controls are bypassed:
 - auditability degrades.
 
 How governance is enforced depends on the operating mode:
-- **Default (Hybrid) mode:** the Blueprint becomes a document-level governing baseline. Drafting should prefer governed documents. Changes to governing documents trigger impact analysis and reconcile flows.
+- **Default (Hybrid) mode:** the Blueprint becomes a document-level governing baseline. Drafting prefers governed documents. Changes to governing documents trigger impact analysis and reconcile flows.
 - **Quick Draft mode:** hard lock is strongest. Drafting requires a locked governing Blueprint. Unlocks produce strong warnings and stale/conflicting propagation.
-- **Writing Studio:** full document-graph control is available. Governance is preserved through document state, review gates, and impact-aware change behavior — not through universal stage closure.
-
-The current MVP guided workflow enforces lock-before-draft as the strongest governed path available today.
+- **Writing Studio:** full document-graph control is available. Governance is preserved through document state, review gates, dependency awareness, and impact-aware change behavior — not through universal stage closure.
 
 ---
 
 ## Continuity, Editorial Review, Revision as First-Class
 
 - **Continuity:** canonical fact tracking with explicit update rules.
-- **Editorial Review:** pass/fail checks at stage boundaries, functioning as blocking gates.
+- **Editorial Review:** pass/fail checks at chapter/manuscript levels, functioning as blocking gates.
 - **Revision:** structured revision passes guided by a Revision Plan, with logged deltas.
 
 NovelWriter quality depends on this triad, not on first-pass draft fluency alone.
@@ -122,9 +120,10 @@ NovelWriter quality depends on this triad, not on first-pass draft fluency alone
 ## Vision, MVP, and Current Reality
 
 Keep these separate in all planning and messaging:
-- **Vision:** full product architecture and destination.
+- **Vision / canon:** enduring product-model authority.
 - **Current reality:** what is implemented now.
-- **MVP:** minimum end-to-end proof of architecture.
-- **Perfect:** full automation north-star.
+- **MVP compatibility path:** the guided proof path used for evaluation.
+- **Perfect:** the fuller automation north-star.
+- **Historical context:** dated audits and demoted planning snapshots.
 
 This separation prevents overclaiming and preserves roadmap clarity.

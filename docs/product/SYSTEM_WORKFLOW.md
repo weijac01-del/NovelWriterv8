@@ -1,24 +1,28 @@
 # System Workflow — Governed Lifecycle
 
-> This document describes the canonical NovelWriter governed workflow lifecycle.
+> Canonical lifecycle reference for NovelWriter.
 
-NovelWriter is designed so upstream decisions constrain downstream generation. The stages below represent a governed progression — strongest in the current MVP guided path and in Quick Draft mode, and available as guided structure in the default Workflow surface.
+NovelWriter is designed so upstream decisions constrain downstream generation. The stages below define the governed lifecycle that the product preserves across Workflow, Writing Studio, and Quick Draft.
 
-> **Mode-aware note:** In the accepted canon, **Workflow** provides this guided stage-by-stage progression. **Writing Studio** provides full document-graph control where writers can work across all project documents without rigid stage ordering. **Quick Draft** enforces the strongest governed, lock-first version of this progression. The stages documented below remain the canonical reference for the governed path.
+- **Workflow** is the guided surface for moving through this lifecycle.
+- **Writing Studio** is the full-control surface for working across the same governed project documents.
+- **Quick Draft** is the constrained auxiliary mode with stronger lock-first behavior.
 
-## MVP Alignment (Official Canonical Path)
+## MVP compatibility path
 
-For current MVP expectations, this lifecycle is operationalized by:
-- `MVP_GOLDEN_PATH.md` (official stage-by-stage path),
-- `MVP_INPUT_OUTPUT_CONTRACT.md` (required inputs/outputs),
-- `MVP_ACCEPTANCE_CRITERIA.md` (pass/fail gate),
-- `MVP_DEMO_SCRIPT.md` and `EXAMPLE_MVP_RUN.md` (demoable reference behavior).
+The current MVP evaluation layer operationalizes this lifecycle through:
+- `MVP_GOLDEN_PATH.md`
+- `MVP_INPUT_OUTPUT_CONTRACT.md`
+- `MVP_ACCEPTANCE_CRITERIA.md`
+- `MVP_DEMO_SCRIPT.md`
+- `EXAMPLE_MVP_RUN.md`
 
-When evaluating "does NovelWriter work today?", use the MVP documents above as the canonical interpretation layer.
+Those files define the official **guided MVP compatibility path** and its pass/fail bar.
+They do **not** replace the broader product model described here.
 
 ---
 
-**Canonical governed order:**
+## Canonical governed order
 
 1. Market research / inspiration gathering
 2. Input collection
@@ -118,7 +122,7 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 **Why this stage exists:** establishes governed drafting boundaries.
 
-**Governance rule:** In the current MVP guided workflow and in Quick Draft mode, this stage enforces lock-before-draft as a hard gate. In default (Hybrid) mode, the Blueprint becomes a document-level governing baseline; changes trigger impact analysis and reconcile behavior rather than universal stage closure.
+**Governance rule:** In the guided MVP compatibility path and in Quick Draft mode, this stage enforces lock-before-draft as a hard gate. In default Hybrid mode, the Blueprint becomes a document-level governing baseline; later changes trigger impact analysis and reconcile behavior rather than pretending the whole project has become immutable forever.
 
 ---
 
@@ -130,7 +134,7 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 **Major outputs:** beat sheet, chapter outline, scene cards.
 
-**Why this stage exists:** operationalizes high-level Blueprint into chapter-level execution steps.
+**Why this stage exists:** operationalizes the high-level Blueprint into chapter-level execution steps.
 
 ---
 
@@ -194,10 +198,11 @@ When evaluating "does NovelWriter work today?", use the MVP documents above as t
 
 ---
 
-## Cross-Stage Invariants
+## Cross-stage invariants
 
-1. **Governance-first, not app-shell-first.** Product interpretation follows the governing document model. The stages above describe the governed progression; Writing Studio provides full document-graph control as an equally valid working surface.
-2. **Governance controls drafting.** In Workflow and Quick Draft, the governing Blueprint baseline constrains downstream generation. In Writing Studio, document-level governance and review gates serve the same purpose without universal stage closure.
-3. **Editorial Review gates are blocking controls, not optional hints.**
-4. **Continuity tracking is canonical, not advisory.**
-5. **Vision, MVP, and current-reality statements must remain distinct.**
+1. **Governance-first, not app-shell-first.**
+2. **The lifecycle is continuous across surfaces.** Workflow, Planning Board, Documents, Writing Studio, quality review, and export/readiness all belong to the same governed project.
+3. **Governance controls drafting.**
+4. **Editorial Review gates are blocking controls, not optional hints.**
+5. **Continuity tracking is canonical, not advisory.**
+6. **Canon, current reality, MVP compatibility, historical context, and future ambition must remain distinct.**

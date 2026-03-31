@@ -1,8 +1,8 @@
 # Workflow Modes Spec
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** NovelWriter  
+**Status:** Active canonical reference  
+**Date:** 2026-03-31  
 **Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model
 
 ## 1. Purpose
@@ -32,23 +32,21 @@ NovelWriter will support five named modes:
 4. **Series**
 5. **Quick Draft**
 
-## 4. First Implementation Modes
+## 4. Operational mode status
 
-The full target operating model includes multiple modes, but the first implementation-class split should be:
+Current operational status:
 
-- **Hybrid** (default)
-- **Quick Draft** (constrained)
+- **Hybrid** — operational default mode
+- **Quick Draft** — operational constrained auxiliary mode
+- **Heavy Outliner** — defined but deferred
+- **Discovery** — defined but deferred
+- **Series** — defined but deferred
 
-Other modes may exist at the conceptual and documentation level before they become deeply implemented behavioral branches.
+Deferred modes remain part of the canonical mode set, but they should be described as deferred until they gain full operational rollout.
 
-## 5. Mode as Metadata First
+## 5. Persistence and visibility rule
 
-The first pass of mode support may begin as explicit project/workflow metadata.
-
-That means:
-- the repo should carry mode visibly before deeply divergent behavior branches are implemented,
-- mode should be surfaced in project settings, headers, and context rails,
-- and this prevents hidden branching logic from accumulating.
+Mode is not aspirational metadata. It is persisted project state and must remain visible in project settings, headers, context rails, and mode-aware behavior.
 
 ## 6. Hybrid Mode (Default)
 
@@ -294,15 +292,9 @@ This workflow-modes document rejects:
 - making mode changes invisible
 - treating modes as entirely separate codebases
 
-## 15. Rollout Guidance
+## 15. Deferred-mode rule
 
-Recommended rollout order:
-1. Hybrid (default)
-2. Quick Draft
-3. Heavy Outliner / Discovery
-4. Series extensions
-
-This lets the product settle the default and constrained poles first.
+Heavy Outliner, Discovery, and Series remain valid canonical modes, but contributor-facing docs must describe them as **defined but deferred** until their operational rollout becomes real.
 
 ## 16. Open Questions
 

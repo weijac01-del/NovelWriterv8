@@ -1,4 +1,9 @@
-# NovelWriter — Repository Truth Audit
+# Historical Repository Truth Audit Snapshot
+
+> **Status:** historical snapshot / evidence only.
+> This file preserves a point-in-time audit view and may intentionally contain statements that were correct when written but are no longer current truth.
+> For active truth, use `README.md`, `docs/architecture/README.md`, and `docs/mvp/Development_Tracker_MVP.md`.
+
 
 > Generated from codebase inspection. Classifies every major system area
 > as **working**, **partial**, **stale**, **misleading**, or **missing**.

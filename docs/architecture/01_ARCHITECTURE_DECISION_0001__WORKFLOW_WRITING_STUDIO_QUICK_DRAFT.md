@@ -1,8 +1,8 @@
 # ARCHITECTURE_DECISION_0001 — Workflow, Writing Studio, Quick Draft
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** NovelWriter  
+**Status:** Active canonical decision  
+**Date:** 2026-03-31  
 **Decision Type:** Product operating model / architecture decision  
 **Primary follow-on docs:** Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model, Workflow Modes Spec, UI Behavior and Information Architecture, ADR_0002 Schema Authority and Document Boundaries
 
@@ -14,11 +14,9 @@ This document defines the canonical relationship among:
 - **Writing Studio**
 - **Quick Draft**
 
-It resolves the current mismatch between:
-1. the repo’s top-level canonical docs, which still describe NovelWriter as one universal lock-first pipeline, and  
-2. the current implementation, which already exposes a meaningful guided workflow surface and a richer document-governed studio surface.
+It defines the lasting relationship among the product’s guided surface, full-control surface, and constrained auxiliary mode.
 
-This document is the first source-of-truth file that all later architecture, schema, UI, and migration work must follow.
+This file is a controlling source-of-truth document for architecture, schema, UI, and terminology work.
 
 ## 2. Decision Summary
 
@@ -41,40 +39,19 @@ The system **does** abandon the idea that one universal stage-gated, lock-first 
 6. **Hybrid becomes the default operating mode.**
 7. **The current MVP guided workflow remains a valid governed path, but it is no longer treated as the universal truth of the entire product.**
 
-## 3. Why This Decision Exists
+## 3. Historical Rationale
 
-The repo currently contains two different product stories:
+This decision exists because NovelWriter needed one stable product-model statement that keeps contributors from collapsing the entire product into a single guided pipeline. The decision preserves the seriousness of lock, governance, continuity, Editorial Review, and revision while making the surface hierarchy explicit.
 
-- The top-level canon still presents a single official lock-before-draft pipeline.
-- The implemented surfaces already expose a guided workflow, a Writing Studio, chapter-level governance, version history, version tree, comparison views, Planning Board surfaces, blueprint change requests, Story Controls, and revision lanes.
+## 4. Final Operating Model
 
-Without one explicit decision memo, later work will continue to split between:
-- “pipeline-first universal workflow” thinking, and
-- “document-state, document-graph, multi-surface” thinking.
-
-This memo ends that ambiguity.
-
-## 4. Current Reality, Accepted Direction, Migration Target
-
-### Current repo reality
-- The repo still contains a protected MVP guided workflow.
-- Top-level canon still describes a universal lock-before-draft lifecycle.
-- Some engines and flows still rely on locked-blueprint assumptions.
-- Current code contains a mix of older and newer product-model layers.
-
-### Accepted direction
-- Workflow = guided focus surface.
-- Writing Studio = full document graph / override surface.
-- Quick Draft = constrained hard-lock mode.
-- Documents carry state.
-- Default product is not universal hard stage-lock.
-- Hard lock survives at document level and in constrained modes.
-
-### Migration target
-- The default product becomes document-governed and mode-aware.
-- The MVP guided workflow remains preserved.
-- The old universal lock-first canon is narrowed rather than globally denied.
-- Existing engine assumptions are bridged rather than broken abruptly.
+- **Workflow** is the guided focus surface.
+- **Writing Studio** is the canonical full-control environment for project documents and their relationships.
+- **Quick Draft** is the constrained auxiliary mode with stronger hard-lock behavior.
+- **Documents carry state.** Stages shape focus and order; documents remain the durable governed units.
+- **Hybrid** is the default operating mode.
+- **Hard lock remains valid** at the document level and is strongest in Quick Draft.
+- **The guided MVP Workflow remains preserved** as the official compatibility path without being treated as the whole product ontology.
 
 ## 5. Definitions
 
@@ -292,11 +269,11 @@ This decision changes the **product model**, not the product’s seriousness.
 ## 13. Architecture-Level Guardrails
 
 Do not:
-1. start by rewriting backend behavior before canon is settled,
-2. remove lock before a replacement governance model exists,
-3. collapse Workflow and Writing Studio into one muddy surface,
-4. destabilize the MVP path to satisfy the broader theory,
-5. treat the repo as if it already fully behaves like the migration target everywhere.
+1. reintroduce universal lock-first language as if it were the whole product truth,
+2. collapse Workflow and Writing Studio into one muddy surface,
+3. destabilize the MVP compatibility path while broadening the product model,
+4. let historical migration framing masquerade as current truth,
+5. weaken governance, continuity, Editorial Review, or revision while clarifying surface semantics.
 
 ## 14. What Is Explicitly Rejected
 
@@ -309,34 +286,17 @@ This architecture decision rejects the following as universal repo-wide truths:
 5. **The current MVP guided workflow should remain the unqualified default explanation of the full product forever.**
 6. **The correct response to flexibility is to discard governance.**
 
-## 15. Immediate Consequences
+## 15. Companion Canon Documents
 
-This decision requires the next docs to define:
-1. document state and transitions  
-2. document boundaries  
-3. dependency semantics  
-4. mode behavior  
-5. UI hierarchy and naming  
-6. schema authority and compatibility rules
+This decision is elaborated by the following active companion docs:
 
-It also implies later revision of:
-- `README.md`
-- `docs/product/PRODUCT_FOUNDATION.md`
-- `docs/product/SYSTEM_WORKFLOW.md`
-- `docs/mvp/MVP_GOLDEN_PATH.md`
-- `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
-- selected tracker/current-reality docs that are now stale
-
-## 16. Follow-On Document Order
-
-After this document, the next canonical docs and ADRs must be created in this order:
-
-1. `02_GOVERNANCE_STATE_MODEL_v5.md`
-2. `03_CANONICAL_DOCUMENT_TAXONOMY_v5.md`
-3. `04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL_v5.md`
-4. `05_WORKFLOW_MODES_SPEC_v5.md`
-5. `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE_v5.md`
+1. `02_GOVERNANCE_STATE_MODEL.md`
+2. `03_CANONICAL_DOCUMENT_TAXONOMY.md`
+3. `04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+4. `05_WORKFLOW_MODES_SPEC.md`
+5. `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
 6. `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+7. `08_CANONICAL_TERMINOLOGY_POLICY.md`
 
 ## 17. Acceptance Criteria
 

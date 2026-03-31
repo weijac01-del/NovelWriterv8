@@ -1,8 +1,8 @@
 # CANONICAL_TERMINOLOGY_POLICY
 
-**Project:** PMJAK/NovelWriterv3  
-**Status:** Draft for canonization  
-**Date:** 2026-03-29  
+**Project:** NovelWriter  
+**Status:** Active canonical policy  
+**Date:** 2026-03-31  
 **Depends on:** `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`  
 **Source Basis:** `novelwriter_ui_terminology_mapping_matrix_2026-03-28.md`
 
@@ -347,6 +347,11 @@ Do not use:
 
 At the main writer-facing navigation level unless the view is intentionally advanced.
 
+### 5.12 Export and readiness rule
+Use **Export**, **Export Readiness**, **Ready for Export**, or **Export Package** for integrated export behavior.
+
+Do not present **Export/Readiness** as a seventh top-level navigation label unless the product actually introduces a dedicated top-level surface. In current truth, export and readiness are integrated into project state, Workflow results, document readiness, governance readiness, and Writing Studio.
+
 ## 6. Field and Section Rules
 
 ### 6.1 Story structure language
@@ -476,6 +481,7 @@ Examples of acceptable internal-only technical terms:
 - `novel_spec`
 - `artifact_id`
 - `revision_id`
+- `qa_results`
 - `WorkstationPage`
 - `PlanningWorkspacePage`
 - `ArtifactStatus`

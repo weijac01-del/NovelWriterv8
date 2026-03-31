@@ -1,4 +1,9 @@
-# Living Truth / Status Documentation Audit (2026-03-30)
+# Historical Living Truth / Status Documentation Audit (2026-03-30)
+
+> **Status:** historical snapshot / evidence only.
+> This file preserves a point-in-time audit view and may intentionally contain statements that were correct when written but are no longer current truth.
+> For active truth, use `README.md`, `docs/architecture/README.md`, and `docs/mvp/Development_Tracker_MVP.md`.
+
 
 ## Scope and method
 - Seed files + expanded filename/content pattern scan via `rg` and repo-wide reference extraction via Python.
