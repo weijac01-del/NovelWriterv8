@@ -9468,6 +9468,182 @@ def create_app() -> FastAPI:
     def project_detail(project_id: str) -> dict:
         return _load_project_record(project_id).model_dump(mode="json")
 
+    @app.get("/api/projects/{project_id}/handoff-state")
+    def project_handoff_state(project_id: str) -> dict:
+        """Compute comprehensive project handoff state for cross-surface navigation.
+
+        Returns the current project posture including governance readiness,
+        editorial state, planning state, recommended next surfaces, and
+        any blockers that affect downstream navigation.
+        """
+        record = _load_project_record(project_id)
+        session = _golden_path_session_for_project(project_id)
+
+        # Base project info
+        result: dict = {
+            "project_id": project_id,
+            "title": record.title,
+            "status": record.status,
+            "workflow_mode": record.workflow_mode,
+            "run_id": record.run_id,
+            "spec_id": record.spec_id,
+        }
+
+        # Workflow completion state from session
+        workflow_status = "not_started"
+        spec_locked = False
+        qa_passed = None
+        revision_applied = False
+        planning_ready = False
+        has_editorial_issues = False
+
+        if session is not None:
+            workflow_status = session.status or "not_started"
+            result_data = session.result if isinstance(session.result, dict) else {}
+            spec_locked = bool(result_data.get("spec_locked", False))
+            qa_passed = result_data.get("qa_passed")
+            revision_applied = bool(result_data.get("revision_applied", False))
+            planning_summary = _golden_path_planning_summary(result_data)
+            planning_ready = planning_summary is not None and planning_summary.get("chapter_count", 0) > 0
+            error_info = result_data.get("error")
+            if isinstance(error_info, dict):
+                has_editorial_issues = len(error_info.get("issues", [])) > 0
+            elif qa_passed is False:
+                has_editorial_issues = True
+
+        result["workflow_status"] = workflow_status
+        result["spec_locked"] = spec_locked
+        result["qa_passed"] = qa_passed
+        result["revision_applied"] = revision_applied
+        result["planning_ready"] = planning_ready
+        result["has_editorial_issues"] = has_editorial_issues
+
+        # Governance readiness (best-effort)
+        export_ready = True
+        export_blockers: list = []
+        draft_ready = True
+        draft_blockers: list = []
+        governance_next_actions: list = []
+
+        try:
+            from novelwriter.governance.api import _get_or_create_engine
+            engine = _get_or_create_engine(project_id)
+            export_ok, export_reasons = engine.check_export_readiness(project_id)
+            export_ready = export_ok
+            export_blockers = export_reasons
+            summary = engine.compute_governance_summary(project_id)
+            governance_next_actions = summary.next_actions
+            if summary.draft_blocked:
+                draft_ready = False
+                draft_blockers.append("Governance blocks drafting — resolve blocking impacts first")
+            if summary.export_blocked:
+                export_ready = False
+        except Exception:
+            pass  # Governance engine may not be available
+
+        result["export_ready"] = export_ready
+        result["export_blockers"] = export_blockers
+        result["draft_ready"] = draft_ready
+        result["draft_blockers"] = draft_blockers
+        result["governance_next_actions"] = governance_next_actions
+
+        # Compute recommended next surfaces
+        recommended_surfaces: list = []
+        blockers: list = []
+
+        if workflow_status == "completed":
+            if has_editorial_issues and not revision_applied:
+                recommended_surfaces.append({
+                    "surface": "writing-studio",
+                    "label": "Review Editorial Issues",
+                    "reason": "Editorial review found issues that need attention",
+                    "priority": 1,
+                    "params": {"tab": "editorial"},
+                })
+            if revision_applied:
+                recommended_surfaces.append({
+                    "surface": "writing-studio",
+                    "label": "Review Revision Plan",
+                    "reason": "A revision plan has been prepared for your review",
+                    "priority": 1,
+                    "params": {},
+                })
+            if not export_ready:
+                for reason in export_blockers:
+                    blockers.append({"type": "export", "message": reason})
+                recommended_surfaces.append({
+                    "surface": "writing-studio",
+                    "label": "Resolve Export Blockers",
+                    "reason": "Project has unresolved issues blocking export",
+                    "priority": 2,
+                    "params": {},
+                })
+            if planning_ready and not has_editorial_issues:
+                recommended_surfaces.append({
+                    "surface": "planning-board",
+                    "label": "Review Planning Board",
+                    "reason": "Planning is complete and ready for review",
+                    "priority": 3,
+                    "params": {},
+                })
+            if export_ready and not has_editorial_issues:
+                recommended_surfaces.append({
+                    "surface": "export",
+                    "label": "Export Project",
+                    "reason": "Project is ready for export",
+                    "priority": 2,
+                    "params": {},
+                })
+            recommended_surfaces.append({
+                "surface": "writing-studio",
+                "label": "Open Writing Studio",
+                "reason": "Continue working in the full project workspace",
+                "priority": 4 if recommended_surfaces else 1,
+                "params": {},
+            })
+        elif workflow_status == "running":
+            recommended_surfaces.append({
+                "surface": "workflow",
+                "label": "Monitor Workflow Progress",
+                "reason": "Workflow is currently running",
+                "priority": 1,
+                "params": {},
+            })
+        elif workflow_status == "failed":
+            recommended_surfaces.append({
+                "surface": "writing-studio",
+                "label": "Review Partial Results",
+                "reason": "Workflow failed — review what was completed",
+                "priority": 1,
+                "params": {},
+            })
+            if planning_ready:
+                recommended_surfaces.append({
+                    "surface": "planning-board",
+                    "label": "Review Planning Board",
+                    "reason": "Planning was completed before the failure",
+                    "priority": 2,
+                    "params": {},
+                })
+        else:
+            recommended_surfaces.append({
+                "surface": "workflow",
+                "label": "Start Workflow",
+                "reason": "Begin the guided workflow for this project",
+                "priority": 1,
+                "params": {},
+            })
+
+        # Sort by priority
+        recommended_surfaces.sort(key=lambda s: s.get("priority", 99))
+
+        result["recommended_surfaces"] = recommended_surfaces
+        result["blockers"] = blockers
+        result["is_workflow_complete"] = workflow_status == "completed"
+        result["is_export_ready"] = export_ready and not has_editorial_issues and workflow_status == "completed"
+
+        return result
+
     # ------------------------------------------------------------------
     # Mode policy API
     # ------------------------------------------------------------------
