@@ -88,12 +88,16 @@ export function DashboardPage() {
       label: 'Open',
       render: (row: RunSummary) => (
         <div className="flex gap-2">
+          {(() => {
+            const targetProjectId = row.project_id ?? currentProjectId;
+            return (
+              <>
           <button
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
               if (row.project_id) setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-              navigate(buildProjectPath('/workstation', row.project_id ?? currentProjectId));
+              navigate(targetProjectId ? buildProjectPath('/workstation', targetProjectId) : '/projects');
             }}
           >
             Writing Studio
@@ -103,15 +107,20 @@ export function DashboardPage() {
             onClick={(e) => {
               e.stopPropagation();
               navigate(
-                buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
-                  run_id: row.checkpoint_id,
-                  resume: 1,
-                }),
+                targetProjectId
+                  ? buildProjectPath('/new-run', targetProjectId, {
+                    run_id: row.checkpoint_id,
+                    resume: 1,
+                  })
+                  : '/projects',
               );
             }}
           >
             Open Workflow
           </button>
+              </>
+            );
+          })()}
         </div>
       ),
     },

@@ -82,6 +82,9 @@ interface BinderNodeData extends WorkstationBinderNode {
 
 const VALID_WORKSPACE_TABS = ['artifact', 'planning', 'raw'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
+const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export'] as const;
+type InspectorTab = (typeof VALID_INSPECTOR_TABS)[number];
+type WorkstationFocus = 'editorial' | 'revision' | 'export';
 type ArtifactDraftState = {
   artifactId: string;
   rawText: string;
@@ -94,6 +97,47 @@ type ChapterDraftState = {
   chapterDraftBuffer: string;
   proposalDecisions: Record<string, 'commit' | 'reject'>;
 };
+
+function isOutstandingRevisionTask(task: { status?: string } | null | undefined): boolean {
+  return !!task && task.status !== 'completed';
+}
+
+function packetMatchesFocus(packet: ChapterPacket, focus: WorkstationFocus): boolean {
+  if (focus === 'editorial') {
+    return (
+      packet.blocking_reasons.length > 0
+      || packet.release_blockers.length > 0
+      || packet.qa_gate_results.some((gate) => gate.status !== 'pass' && gate.status !== 'passed')
+      || packet.queue_state === 'qa_blocked'
+      || packet.queue_state === 'revision_required'
+    );
+  }
+  if (focus === 'revision') {
+    return (
+      packet.revision_tasks.some(isOutstandingRevisionTask)
+      || packet.queue_state === 'revision_required'
+      || packet.release_blockers.length > 0
+    );
+  }
+  return packet.release_blockers.length > 0 || packet.approval_status !== 'approved';
+}
+
+function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPacket | null): string | null {
+  if (focus === 'editorial') {
+    return selectedPacket
+      ? `Workflow handoff opened ${selectedPacket.title} so you can resolve editorial blockers and QA findings in project context.`
+      : 'Workflow handoff opened Writing Studio so you can resolve editorial blockers in project context.';
+  }
+  if (focus === 'revision') {
+    return selectedPacket
+      ? `Workflow handoff opened ${selectedPacket.title} so you can work through the active revision lane in the governed project flow.`
+      : 'Workflow handoff opened Writing Studio so you can review the active revision plan in project context.';
+  }
+  if (focus === 'export') {
+    return 'Workflow handoff opened release readiness so you can review export blockers, approvals, and provenance before packaging.';
+  }
+  return null;
+}
 
 function buildTree(nodes: WorkstationBinderNode[], rootId: string): BinderNodeData[] {
   const map = new Map<string, BinderNodeData>();
@@ -217,10 +261,23 @@ export function WorkstationPage() {
     setCurrentProject,
   } = useResolvedProject();
   const requestedWorkspaceTab = searchParams.get('tab');
+  const requestedFocus = searchParams.get('focus');
+  const workstationFocus: WorkstationFocus | null = requestedFocus === 'editorial'
+    || requestedFocus === 'revision'
+    || requestedFocus === 'export'
+    ? requestedFocus
+    : null;
+  const requestedInspectorTab = searchParams.get('inspector');
   const initialWorkspaceTab: WorkspaceTab | null = requestedWorkspaceTab
     && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
     ? requestedWorkspaceTab as WorkspaceTab
     : null;
+  const initialInspectorTab: InspectorTab = requestedInspectorTab
+    && VALID_INSPECTOR_TABS.includes(requestedInspectorTab as InspectorTab)
+    ? requestedInspectorTab as InspectorTab
+    : workstationFocus === 'export'
+      ? 'export'
+      : 'checkpoint';
 
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedSpecIdOverride, setSelectedSpecIdOverride] = useState<string | null>(null);
@@ -229,7 +286,7 @@ export function WorkstationPage() {
   const [filterStatus, setFilterStatus] = useState('');
   const [artifactDraft, setArtifactDraft] = useState<ArtifactDraftState | null>(null);
   const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(initialWorkspaceTab);
-  const [inspectorTab, setInspectorTab] = useState<'checkpoint' | 'history' | 'lineage' | 'diff' | 'export'>('checkpoint');
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initialInspectorTab);
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
   const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
@@ -237,6 +294,14 @@ export function WorkstationPage() {
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
+
+  useEffect(() => {
+    setWorkspaceTabOverride(initialWorkspaceTab);
+  }, [initialWorkspaceTab]);
+
+  useEffect(() => {
+    setInspectorTab(initialInspectorTab);
+  }, [initialInspectorTab]);
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph', projectId],
@@ -294,7 +359,11 @@ export function WorkstationPage() {
     return routeSelectedNode;
   }, [graphQuery.data, routeSelectedNode, selectedNodeId]);
 
-  const selectedPacketKey = manualPacketKey ?? (selectedNode?.metadata?.packet_id != null
+  const focusedPacketKey = useMemo(() => {
+    if (!workstationFocus || manualPacketKey || selectedNode?.metadata?.packet_id != null) return null;
+    return chapterPacketsQuery.data?.packets.find((packet) => packetMatchesFocus(packet, workstationFocus))?.packet_id ?? null;
+  }, [chapterPacketsQuery.data?.packets, manualPacketKey, selectedNode?.metadata?.packet_id, workstationFocus]);
+  const selectedPacketKey = manualPacketKey ?? focusedPacketKey ?? (selectedNode?.metadata?.packet_id != null
     ? String(selectedNode.metadata.packet_id)
     : null);
 
@@ -457,7 +526,10 @@ export function WorkstationPage() {
     : isPlanningNode(selectedNode) || artifactType === 'scene_plan' || artifactType === 'planning_board' || artifactType === 'interim_planning_board'
       ? 'planning'
       : 'artifact';
-  const workspaceTab = workspaceTabOverride ?? derivedWorkspaceTab;
+  const workspaceTab = workstationFocus === 'export'
+    ? 'artifact'
+    : workspaceTabOverride ?? derivedWorkspaceTab;
+  const handoffFocusSummary = focusSummary(workstationFocus, selectedPacket);
 
   let parsedPayload: Record<string, unknown> | null = null;
   try {
@@ -1557,6 +1629,14 @@ export function WorkstationPage() {
           <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Project Overview</button>
         </div>
       </div>
+
+      {handoffFocusSummary && (
+        <div className="card" style={{ marginBottom: 16 }} data-testid="workstation-handoff-focus">
+          <div className="card-body">
+            <p className="text-sm text-muted">{handoffFocusSummary}</p>
+          </div>
+        </div>
+      )}
 
     <div style={{ display: 'grid', gridTemplateColumns: '260px minmax(0, 1fr) 300px', gap: 16, minHeight: 'calc(100vh - 160px)' }}>
       {/* Left column: stage rail + binder */}

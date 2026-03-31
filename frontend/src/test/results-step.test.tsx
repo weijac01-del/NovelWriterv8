@@ -17,10 +17,10 @@ describe('results step', () => {
       exports: [
         {
           name: 'novel.epub',
-          path: '06_EXPORTS/novel.epub',
+          path: '06_EXPORTS/proj-777/novel.epub',
           size: 51200,
           format: 'epub',
-          download_url: '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+          download_url: '/api/export-center/download?path=06_EXPORTS%2Fproj-777%2Fnovel.epub',
         },
       ],
     } as never);
@@ -101,7 +101,7 @@ describe('results step', () => {
     const downloadBtn = screen.getByTestId('export-download-novel.epub');
     expect(downloadBtn).toHaveAttribute(
       'href',
-      '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+      '/api/export-center/download?path=06_EXPORTS%2Fproj-777%2Fnovel.epub',
     );
     expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
     expect(screen.getByRole('link', { name: /Open Planning Board in Writing Studio/i })).toHaveAttribute(
@@ -289,5 +289,35 @@ describe('results step', () => {
     // No primary deliverables → only Supporting Files heading
     expect(await screen.findByText('Supporting Files')).toBeInTheDocument();
     expect(screen.queryByText('Primary Deliverables')).not.toBeInTheDocument();
+  });
+
+  it('does not surface exports from a different project when the current run has no matching files', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        {
+          name: 'other-project.epub',
+          path: '06_EXPORTS/proj-other/other-project.epub',
+          size: 1024,
+          format: 'epub',
+        },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-010"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText('No export files available yet')).toBeInTheDocument();
+    expect(screen.queryByText('other-project.epub')).not.toBeInTheDocument();
   });
 });

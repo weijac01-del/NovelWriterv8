@@ -1576,6 +1576,29 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('active');
   });
 
+  it('honors editorial handoff focus and opens the matching chapter context', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=editorial', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument());
+    expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument();
+    expect(screen.getByText('Revision Passes')).toBeInTheDocument();
+    expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
+  });
+
+  it('honors export handoff focus and opens release readiness immediately', async () => {
+    renderWithRoute(
+      <WorkstationPage />,
+      '/workstation',
+      '/workstation?focus=export&inspector=export',
+      { project: archiveSiegeProject },
+    );
+
+    await waitFor(() => expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument());
+    expect(screen.getByText(/opened release readiness/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Export Package' })).toHaveClass('active');
+    expect(screen.getByText('Export readiness')).toBeInTheDocument();
+  });
+
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 

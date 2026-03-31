@@ -13,6 +13,7 @@ import { ConceptSelectionStep } from '../components/golden-path/ConceptSelection
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathRunDetail } from '../types/api';
 import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
+import { getProjectIdFromSearch } from '../utils/projectRoutes';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 
 const POLL_INTERVAL_MS = 1500;
@@ -47,6 +48,7 @@ export function GoldenPathPage() {
   const setMode = useModeStore((s) => s.setMode);
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
+  const routeProjectId = getProjectIdFromSearch(`?${searchParams.toString()}`);
 
   // Support ?run_id=...&resume=1 for guided re-entry
   const resumeRunId = searchParams.get('run_id');
@@ -66,16 +68,22 @@ export function GoldenPathPage() {
     enabled: isResume,
   });
   const resumedSession = isResume ? resumeQuery.data ?? null : null;
+  const hasResumeProjectMismatch = Boolean(
+    isResume
+    && resumedSession?.project_id
+    && routeProjectId
+    && resumedSession.project_id !== routeProjectId,
+  );
 
   // Set project context and mode from resumed session
   useEffect(() => {
-    if (resumedSession?.project_id) {
+    if (resumedSession?.project_id && !hasResumeProjectMismatch) {
       setCurrentProject(resumedSession.project_id, resumedSession.project_title ?? resumedSession.project_id);
       // Hydrate mode from spec_summary when available
       const mode = resumedSession.spec_summary?.workflow_mode ?? null;
       setMode(mode);
     }
-  }, [resumedSession?.project_id, resumedSession?.project_title, resumedSession?.spec_summary?.workflow_mode, setCurrentProject, setMode]);
+  }, [hasResumeProjectMismatch, resumedSession?.project_id, resumedSession?.project_title, resumedSession?.spec_summary?.workflow_mode, setCurrentProject, setMode]);
 
   const baseStep = stepOverride ?? (resumedSession ? inferStepFromSession(resumedSession) : 'launch');
 
@@ -231,6 +239,21 @@ export function GoldenPathPage() {
           <div className="loading-state">
             <p className="text-muted">Opening workflow {resumeRunId}…</p>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (hasResumeProjectMismatch) {
+    return (
+      <div className="gp-page">
+        <div className="error-state">
+          <div className="error-state-icon">⚠️</div>
+          <p className="error-state-message">This workflow belongs to a different project.</p>
+          <p className="text-sm text-muted">
+            The link requested project <code>{routeProjectId}</code>, but workflow <code>{resumeRunId}</code> belongs to{' '}
+            <code>{resumedSession?.project_id}</code>. Return to the originating project and reopen the workflow there.
+          </p>
         </div>
       </div>
     );

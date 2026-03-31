@@ -19,6 +19,18 @@ function filterArtifactsByType(
   return [...new Set(artifacts.filter(matcher))];
 }
 
+function filterProjectExports(
+  exports: ExportFile[],
+  runId: string,
+  projectId: string | null,
+): ExportFile[] {
+  const runScoped = exports.filter((file) => file.path.includes(runId));
+  if (runScoped.length > 0) return runScoped;
+  if (!projectId) return [];
+  const projectPathToken = `/${projectId.toLowerCase()}/`;
+  return exports.filter((file) => file.path.toLowerCase().includes(projectPathToken));
+}
+
 export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exportQuery = useQuery({
     queryKey: ['exports'],
@@ -31,17 +43,19 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const issues = runDetail.issues ?? [];
   const continuity = runDetail.continuity ?? [];
   const allExports = exportQuery.data?.exports ?? [];
-  const runExports = allExports.filter((file) => file.path.includes(runId));
-  const exports: ExportFile[] = runExports.length > 0 ? runExports : allExports;
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
   const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
   const projectId = (runDetail.checkpoint['project_id'] as string | undefined) ?? null;
+  const exports = filterProjectExports(allExports, runId, projectId);
   const projectPath = (
     path: string,
     extra: Record<string, string | number | boolean | null | undefined> = {},
   ) => buildProjectPath(path, projectId, extra);
   const workstationLink = projectPath('/workstation');
   const planningLink = projectPath('/workstation', { tab: 'planning' });
+  const editorialLink = projectPath('/workstation', { focus: 'editorial' });
+  const revisionLink = projectPath('/workstation', { focus: 'revision' });
+  const exportLink = projectPath('/workstation', { focus: 'export', inspector: 'export' });
 
   // Project handoff state — governed next-action intelligence
   const { handoff, surfaces, blockers, isExportReady, hasEditorialIssues, governanceActions } = useProjectHandoffState(projectId);
@@ -359,7 +373,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                   {/* Actionable editorial entry point */}
                   <div className="gp-result-editorial-action" style={{ marginTop: '0.75rem' }}>
                     <Link
-                      to={workstationLink}
+                      to={editorialLink}
                       className="btn btn-secondary"
                       data-testid="editorial-open-studio"
                     >
@@ -412,6 +426,15 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </li>
               ))}
             </ul>
+            <div className="gp-result-editorial-action" style={{ marginTop: '0.75rem' }}>
+              <Link
+                to={revisionLink}
+                className="btn btn-secondary"
+                data-testid="revision-open-studio"
+              >
+                🔄 Review Revision Work in Writing Studio →
+              </Link>
+            </div>
           </div>
         </div>
       )}
@@ -444,7 +467,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                     </ul>
                   )}
                   <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
-                    <Link to={workstationLink} style={{ fontWeight: 500 }}>Open Writing Studio →</Link> to resolve these before exporting.
+                    <Link to={exportLink} style={{ fontWeight: 500 }}>Open release readiness in Writing Studio →</Link> to resolve these before exporting.
                   </p>
                 </div>
               )}

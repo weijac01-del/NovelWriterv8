@@ -2060,7 +2060,7 @@ def _archive_siege_governing_matrix(
         for relationship in relevant_relationships
     ]
 
-    world_entries = spec.get("world_rules", [])
+    world_entries = spec.get("world_rules") or []
     relevant_world_rules = []
     for world_rule in world_entries:
         domain = str(world_rule.get("domain") or "").lower()
@@ -2301,6 +2301,7 @@ def _sync_packet_governing_evidence(
     project_id = str(
         packet.get("trace_metadata", {}).get("project_id")
         or packet.get("project_id")
+        or (row or {}).get("project_id")
         or (
             ARCHIVE_SIEGE_DEMO_PROJECT_ID
             if str(packet.get("packet_id") or packet.get("artifact_id") or "").startswith(
@@ -5654,7 +5655,7 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
         workflow_runtime_metadata(
             queue_mode=_queue_mode(),
             execution_mode="demo_seed_snapshot",
-            runtime_origin="demo_seed",
+            runtime_origin="seeded_flagship",
             seeded=True,
             queue_error=None,
         )
@@ -9558,7 +9559,7 @@ def create_app() -> FastAPI:
                     "label": "Review Editorial Issues",
                     "reason": "Editorial review found issues that need attention",
                     "priority": 1,
-                    "params": {"tab": "editorial"},
+                    "params": {"focus": "editorial"},
                 })
             if revision_applied:
                 recommended_surfaces.append({
@@ -9566,17 +9567,17 @@ def create_app() -> FastAPI:
                     "label": "Review Revision Plan",
                     "reason": "A revision plan has been prepared for your review",
                     "priority": 1,
-                    "params": {},
+                    "params": {"focus": "revision"},
                 })
             if not export_ready:
                 for reason in export_blockers:
                     blockers.append({"type": "export", "message": reason})
                 recommended_surfaces.append({
-                    "surface": "writing-studio",
-                    "label": "Resolve Export Blockers",
+                    "surface": "export",
+                    "label": "Resolve Release Readiness",
                     "reason": "Project has unresolved issues blocking export",
                     "priority": 2,
-                    "params": {},
+                    "params": {"focus": "export", "inspector": "export"},
                 })
             if planning_ready and not has_editorial_issues:
                 recommended_surfaces.append({
@@ -9592,7 +9593,7 @@ def create_app() -> FastAPI:
                     "label": "Export Project",
                     "reason": "Project is ready for export",
                     "priority": 2,
-                    "params": {},
+                    "params": {"focus": "export", "inspector": "export"},
                 })
             recommended_surfaces.append({
                 "surface": "writing-studio",
@@ -9607,7 +9608,11 @@ def create_app() -> FastAPI:
                 "label": "Monitor Workflow Progress",
                 "reason": "Workflow is currently running",
                 "priority": 1,
-                "params": {},
+                "params": (
+                    {"run_id": record.run_id, "resume": 1}
+                    if record.run_id
+                    else {}
+                ),
             })
         elif workflow_status == "failed":
             recommended_surfaces.append({

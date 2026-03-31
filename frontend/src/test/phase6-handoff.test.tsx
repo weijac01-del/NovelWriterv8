@@ -141,9 +141,16 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
       expect(await screen.findByTestId('editorial-checkpoint')).toBeInTheDocument();
       expect(screen.getByText(/Plot hole found/)).toBeInTheDocument();
       // Actionable editorial entry point
-      expect(screen.getByTestId('editorial-open-studio')).toBeInTheDocument();
+      expect(screen.getByTestId('editorial-open-studio')).toHaveAttribute(
+        'href',
+        '/workstation?project_id=PROJ-HANDOFF&focus=editorial',
+      );
       // Handoff should show editorial alert (async - waits for handoff state to load)
       expect(await screen.findByTestId('handoff-summary')).toBeInTheDocument();
+      expect(screen.getByTestId('handoff-surface-writing-studio')).toHaveAttribute(
+        'href',
+        '/workstation?project_id=PROJ-HANDOFF&focus=editorial',
+      );
     });
   });
 
@@ -192,7 +199,17 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
 
   describe('Scenario 6: Export ready with governance clearance', () => {
     it('shows export ready state when all checks pass', async () => {
-      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState());
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState({
+        recommended_surfaces: [
+          {
+            surface: 'export',
+            label: 'Export Project',
+            reason: 'Project is ready for export',
+            priority: 1,
+            params: { focus: 'export', inspector: 'export' },
+          },
+        ],
+      }));
 
       renderWithProviders(
         <ResultsStep runId="RUN-READY" runDetail={defaultRunDetail() as never} />,
@@ -200,6 +217,10 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
 
       expect(await screen.findByTestId('export-readiness')).toBeInTheDocument();
       expect(screen.getByText(/Project is ready for export/)).toBeInTheDocument();
+      expect(screen.getByTestId('handoff-surface-export')).toHaveAttribute(
+        'href',
+        '/workstation?project_id=PROJ-HANDOFF&focus=export&inspector=export',
+      );
     });
   });
 

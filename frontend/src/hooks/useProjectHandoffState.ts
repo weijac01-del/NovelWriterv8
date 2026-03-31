@@ -3,6 +3,33 @@ import { getProjectHandoffState } from '../api/client';
 import type { ProjectHandoffState, RecommendedSurface } from '../types/api';
 import { buildProjectPath } from '../utils/projectRoutes';
 
+function normalizeSurfaceParams(surface: RecommendedSurface): Record<string, string | number | boolean> {
+  const params = { ...(surface.params ?? {}) };
+  if (surface.surface === 'export') {
+    delete params.tab;
+    return {
+      ...params,
+      focus: params.focus ?? 'export',
+      inspector: params.inspector ?? 'export',
+    };
+  }
+  if (surface.surface === 'writing-studio') {
+    if (params.tab === 'editorial') {
+      delete params.tab;
+      return { ...params, focus: 'editorial' };
+    }
+    if (params.tab === 'revision') {
+      delete params.tab;
+      return { ...params, focus: 'revision' };
+    }
+    if (params.tab === 'export') {
+      delete params.tab;
+      return { ...params, focus: 'export', inspector: 'export' };
+    }
+  }
+  return params;
+}
+
 /**
  * Resolves a recommended surface into a navigable path with project context.
  */
@@ -10,14 +37,17 @@ export function surfaceToPath(
   surface: RecommendedSurface,
   projectId: string | null,
 ): string {
-  const params = surface.params ?? {};
+  const params = normalizeSurfaceParams(surface);
+  if (!projectId && surface.surface !== 'workflow') {
+    return '/projects';
+  }
   switch (surface.surface) {
     case 'writing-studio':
       return buildProjectPath('/workstation', projectId, params);
     case 'planning-board':
       return buildProjectPath('/workstation', projectId, { tab: 'planning', ...params });
     case 'export':
-      return buildProjectPath('/workstation', projectId, { tab: 'export', ...params });
+      return buildProjectPath('/workstation', projectId, params);
     case 'workflow':
       return buildProjectPath('/new-run', projectId, params);
     case 'dashboard':

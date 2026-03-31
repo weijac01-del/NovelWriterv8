@@ -108,6 +108,10 @@ export function RunsPage() {
       label: 'Open',
       render: (row: RunSummary) => (
         <div className="flex gap-2">
+          {(() => {
+            const targetProjectId = row.project_id ?? currentProjectId;
+            return (
+              <>
           <button
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
@@ -116,8 +120,8 @@ export function RunsPage() {
                 setCurrentProject(row.project_id, row.project_title ?? row.project_id);
               }
               navigate(
-                row.project_id
-                  ? buildProjectPath('/workstation', row.project_id)
+                targetProjectId
+                  ? buildProjectPath('/workstation', targetProjectId)
                   : '/projects',
               );
             }}
@@ -131,14 +135,21 @@ export function RunsPage() {
               if (row.project_id) {
                 setCurrentProject(row.project_id, row.project_title ?? row.project_id);
               }
-              navigate(buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
-                run_id: row.checkpoint_id,
-                resume: 1,
-              }));
+              navigate(
+                targetProjectId
+                  ? buildProjectPath('/new-run', targetProjectId, {
+                    run_id: row.checkpoint_id,
+                    resume: 1,
+                  })
+                  : '/projects',
+              );
             }}
           >
             Open Workflow
           </button>
+              </>
+            );
+          })()}
         </div>
       ),
     },
@@ -209,10 +220,15 @@ export function RunsPage() {
             if (row.project_id) {
               setCurrentProject(row.project_id, row.project_title ?? row.project_id);
             }
-            navigate(buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
-              run_id: row.checkpoint_id,
-              resume: 1,
-            }));
+            const targetProjectId = row.project_id ?? currentProjectId;
+            navigate(
+              targetProjectId
+                ? buildProjectPath('/new-run', targetProjectId, {
+                  run_id: row.checkpoint_id,
+                  resume: 1,
+                })
+                : '/projects',
+            );
           }}
           emptyMessage="No workflows found"
         />

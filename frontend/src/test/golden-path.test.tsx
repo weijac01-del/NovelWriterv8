@@ -100,6 +100,8 @@ const awaitingResponse = {
   auto_selected_concept_id: 'CPT-001',
   selected_concept_id: null,
   artifact_ids: ['PKT-001', 'PKT-002', 'CPT-001', 'CPT-002'],
+  project_id: 'PROJ-001',
+  project_title: 'Archive Siege',
   spec_id: null,
   spec_locked: false,
   qa_passed: null,
@@ -144,6 +146,8 @@ const completedResponse = {
   auto_selected_concept_id: 'CPT-001',
   selected_concept_id: 'CPT-001',
   artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
+  project_id: 'PROJ-001',
+  project_title: 'Archive Siege',
   spec_id: 'SPEC-001',
   spec_locked: true,
   spec_summary: null,
@@ -409,10 +413,10 @@ describe('Golden Path — Results Step', () => {
       exports: [
         {
           name: 'novel.epub',
-          path: '06_EXPORTS/novel.epub',
+          path: '06_EXPORTS/proj-001/novel.epub',
           size: 51200,
           format: 'epub',
-          download_url: '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+          download_url: '/api/export-center/download?path=06_EXPORTS%2Fproj-001%2Fnovel.epub',
         },
       ],
     });
@@ -431,7 +435,7 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByTestId('export-download-novel.epub')).toHaveAttribute(
         'href',
-        '/api/export-center/download?path=06_EXPORTS%2Fnovel.epub',
+        '/api/export-center/download?path=06_EXPORTS%2Fproj-001%2Fnovel.epub',
       );
       expect(screen.getByText(/EPUB/)).toBeInTheDocument();
     });
@@ -626,5 +630,22 @@ describe('Golden Path — Error States', () => {
       expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();
       expect(screen.getByText('Pipeline crashed')).toBeInTheDocument();
     });
+  });
+
+  it('blocks resume when the workflow belongs to a different project than the route context', async () => {
+    mockGetGoldenPathRun.mockResolvedValue({
+      ...completedResponse,
+      run_id: 'RUN-MISMATCH',
+      project_id: 'PROJ-OTHER',
+      project_title: 'Other Project',
+    } as never);
+
+    renderWithProviders(
+      <GoldenPathPage />,
+      ['/new-run?project_id=PROJ-001&run_id=RUN-MISMATCH&resume=1'],
+    );
+
+    expect(await screen.findByText('This workflow belongs to a different project.')).toBeInTheDocument();
+    expect(screen.getByText(/workflow RUN-MISMATCH belongs to/)).toBeInTheDocument();
   });
 });
