@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web import app as web_app_module
+from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE_DIR = REPO_ROOT / "pipeline" / "03_PIPELINE" / "schemas" / "examples"
@@ -96,7 +97,7 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     projects = client.get("/api/projects")
     assert projects.status_code == 200
     assert any(
-        project["project_id"] == web_app_module.DEFAULT_PROJECT_ID
+        project["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
         for project in projects.json()["projects"]
     )
 
