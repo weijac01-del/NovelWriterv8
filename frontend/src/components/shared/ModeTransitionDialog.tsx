@@ -1,0 +1,179 @@
+/**
+ * ModeTransitionDialog — modal dialog for switching workflow modes.
+ *
+ * Shows available modes, highlights consequences, and requires explicit
+ * user confirmation before applying a transition.
+ */
+
+import { useState } from 'react';
+import { useModeStore, SUPPORTED_MODES, getFallbackPolicy } from '../../store/modeStore';
+import { formatWorkflowMode } from '../../utils/displayLabels';
+import type { SupportedMode } from '../../types/api';
+
+interface ModeTransitionDialogProps {
+  open: boolean;
+  onClose: () => void;
+  onConfirm: (targetMode: SupportedMode) => void;
+  /** Optional transition warnings returned by the API pre-check. */
+  transitionWarnings?: string[];
+  /** Optional governance impact description. */
+  governanceImpact?: string;
+  /** Whether the transition request is in-flight. */
+  loading?: boolean;
+}
+
+const MODE_COMPARISON: Record<SupportedMode, { strengths: string[]; tradeoffs: string[] }> = {
+  hybrid: {
+    strengths: [
+      'Balanced governance — structure without rigidity',
+      'Flexible upstream documents with impact-aware changes',
+      'Standard lock posture — lock available but not required before drafting',
+      'Moderate planning rigor with optional deeper planning',
+    ],
+    tradeoffs: [
+      'Stale documents produce warnings (not blockers)',
+      'Missing recommended documents don\'t block progress',
+    ],
+  },
+  quick_draft: {
+    strengths: [
+      'Fastest path to a draft with fewer choices',
+      'Strongest lock posture — clear governance boundaries',
+      'Strict readiness threshold ensures quality',
+      'Aggressive stale/blocking enforcement catches issues early',
+    ],
+    tradeoffs: [
+      'Blueprint must be locked before drafting',
+      'Stale documents are blocking (must be resolved)',
+      'Unlocking produces critical warnings',
+      'Less flexibility for upstream changes',
+    ],
+  },
+};
+
+export default function ModeTransitionDialog({
+  open,
+  onClose,
+  onConfirm,
+  transitionWarnings = [],
+  governanceImpact,
+  loading = false,
+}: ModeTransitionDialogProps) {
+  const currentMode = useModeStore((s) => s.effectiveMode);
+  const [selectedMode, setSelectedMode] = useState<SupportedMode | null>(null);
+
+  if (!open) return null;
+
+  const targetMode = selectedMode ?? (currentMode === 'hybrid' ? 'quick_draft' : 'hybrid');
+  const comparison = MODE_COMPARISON[targetMode];
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" role="dialog" aria-label="Change workflow mode">
+      <div className="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto">
+        <div className="p-6">
+          <h2 className="text-lg font-semibold mb-2">Change Workflow Mode</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Current mode: <strong>{formatWorkflowMode(currentMode)}</strong>
+          </p>
+
+          {/* Mode selection */}
+          <div className="space-y-2 mb-4">
+            {SUPPORTED_MODES.map((mode) => {
+              const policy = getFallbackPolicy(mode);
+              const isActive = mode === currentMode;
+              const isTarget = mode === targetMode;
+              return (
+                <button
+                  key={mode}
+                  onClick={() => setSelectedMode(mode)}
+                  disabled={isActive}
+                  className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                    isTarget && !isActive
+                      ? 'border-blue-500 bg-blue-50'
+                      : isActive
+                        ? 'border-gray-300 bg-gray-50 opacity-60 cursor-not-allowed'
+                        : 'border-gray-200 hover:border-blue-300'
+                  }`}
+                  aria-label={`Select ${policy.label} mode`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium">{policy.label}</span>
+                    {isActive && <span className="text-xs text-gray-500">(current)</span>}
+                    {policy.is_default && !isActive && <span className="text-xs text-gray-400">(default)</span>}
+                  </div>
+                  <p className="text-xs text-gray-600 mt-1">{policy.description}</p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* What changes */}
+          {targetMode !== currentMode && (
+            <div className="mb-4">
+              <h3 className="text-sm font-medium mb-2">What changes with {formatWorkflowMode(targetMode)}:</h3>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p className="font-medium text-green-700 mb-1">Strengths</p>
+                  <ul className="space-y-1">
+                    {comparison.strengths.map((s, i) => (
+                      <li key={i} className="text-gray-600">• {s}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-medium text-amber-700 mb-1">Trade-offs</p>
+                  <ul className="space-y-1">
+                    {comparison.tradeoffs.map((t, i) => (
+                      <li key={i} className="text-gray-600">• {t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Transition warnings */}
+          {transitionWarnings.length > 0 && (
+            <div className="mb-4 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              <p className="text-xs font-medium text-amber-800 mb-1">Transition Warnings</p>
+              <ul className="text-xs text-amber-700 space-y-1">
+                {transitionWarnings.map((w, i) => (
+                  <li key={i}>⚠ {w}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {governanceImpact && (
+            <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
+              <p className="text-xs font-medium text-blue-800 mb-1">Governance Impact</p>
+              <p className="text-xs text-blue-700">{governanceImpact}</p>
+            </div>
+          )}
+
+          <p className="text-xs text-gray-500 mb-4">
+            Mode changes affect governance posture, lock behavior, readiness requirements, and warnings across the project.
+          </p>
+        </div>
+
+        {/* Actions */}
+        <div className="flex justify-end gap-2 p-4 border-t">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+            disabled={loading}
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => onConfirm(targetMode)}
+            disabled={targetMode === currentMode || loading}
+            className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? 'Switching…' : `Switch to ${formatWorkflowMode(targetMode)}`}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

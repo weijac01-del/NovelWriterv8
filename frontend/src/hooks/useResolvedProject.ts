@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 import { getProject } from '../api/client';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
 import type { ProjectRecord } from '../types/api';
 
@@ -32,6 +33,8 @@ export function useResolvedProject(): ResolvedProjectContext {
   const storedProjectRecord = useAppStore((state) => state.currentProjectRecord);
   const setCurrentProject = useAppStore((state) => state.setCurrentProject);
   const clearCurrentProject = useAppStore((state) => state.clearCurrentProject);
+  const setMode = useModeStore((state) => state.setMode);
+  const resetMode = useModeStore((state) => state.resetMode);
 
   const requestedProjectId = routeProjectId ?? storedProjectId;
   const storedRecordMatches = storedProjectRecord?.project_id === requestedProjectId;
@@ -47,13 +50,16 @@ export function useResolvedProject(): ResolvedProjectContext {
   useEffect(() => {
     if (projectQuery.data) {
       setCurrentProject(projectQuery.data);
+      // Hydrate mode store from the resolved project record
+      setMode(projectQuery.data.workflow_mode);
     }
-  }, [projectQuery.data, setCurrentProject]);
+  }, [projectQuery.data, setCurrentProject, setMode]);
 
   useEffect(() => {
     if (!requestedProjectId || !projectQuery.isError) return;
     clearCurrentProject();
-  }, [clearCurrentProject, projectQuery.isError, requestedProjectId]);
+    resetMode();
+  }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId]);
 
   const currentProjectRecord = projectQuery.data
     ?? (storedRecordMatches ? storedProjectRecord : null);

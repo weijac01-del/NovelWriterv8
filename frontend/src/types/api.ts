@@ -481,6 +481,92 @@ export interface ModeMetadata {
   default_mode: boolean;
   stronger_lock_posture: boolean;
   mode_note?: string;
+  active_document_stack?: string[];
+  hidden_document_types?: string[];
+  required_before_drafting?: string[];
+  mode_set_at?: string;
+  mode_origin?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Mode policy types (from centralized mode_policy.py)
+// ---------------------------------------------------------------------------
+
+export type WorkflowMode = 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series';
+export type SupportedMode = 'hybrid' | 'quick_draft';
+
+export interface ModePolicyRecord {
+  mode: WorkflowMode;
+  label: string;
+  description: string;
+  is_default: boolean;
+  supported: boolean;
+  available?: boolean;
+  deferred_reason?: string | null;
+  active_document_stack: string[];
+  hidden_document_types: string[];
+  required_before_drafting: string[];
+  optional_documents: string[];
+  stronger_lock_posture: boolean;
+  lock_before_draft_required: boolean;
+  hard_lock_default: boolean;
+  review_tolerance: 'relaxed' | 'standard' | 'strict';
+  planning_rigor: 'minimal' | 'moderate' | 'thorough';
+  blueprint_approval_required: boolean;
+  readiness_threshold: 'relaxed' | 'standard' | 'strict';
+  unlock_warning_severity: 'info' | 'warning' | 'critical';
+  stale_handling: 'advisory' | 'warning' | 'blocking';
+  missing_doc_severity: 'info' | 'warning' | 'blocking';
+  guided_progression: boolean;
+  reentry_surface_preference: 'workflow' | 'writing_studio' | 'planning_board';
+}
+
+export interface ModePolicyListResponse {
+  default_mode: SupportedMode;
+  supported_modes: SupportedMode[];
+  policies: ModePolicyRecord[];
+}
+
+export interface ProjectModeResponse {
+  project_id: string;
+  stored_mode: WorkflowMode | null;
+  effective_mode: SupportedMode;
+  policy: ModePolicyRecord;
+}
+
+export interface ModeTransitionResponse {
+  project_id: string;
+  previous_mode: string;
+  new_mode: string;
+  effective_mode: SupportedMode;
+  policy: ModePolicyRecord;
+  transition: {
+    allowed: boolean;
+    warnings: string[];
+    reconcile_required: boolean;
+    governance_impact: string;
+  };
+  updated_at: string;
+}
+
+export interface ModeWarning {
+  severity: string;
+  message: string;
+}
+
+export interface ModeWarningsResponse {
+  project_id: string;
+  effective_mode: SupportedMode;
+  warnings: ModeWarning[];
+}
+
+export interface ModeReadinessResponse {
+  project_id: string;
+  effective_mode: SupportedMode;
+  drafting_ready: boolean;
+  blockers: string[];
+  lock_posture: Record<string, unknown>;
+  review_posture: Record<string, unknown>;
 }
 
 export interface DocumentDependency {

@@ -42,6 +42,12 @@ import type {
   GovernanceConsequenceItem,
   GovernanceReadiness,
   GovernanceGraphResponse,
+  ModePolicyListResponse,
+  ProjectModeResponse,
+  ModeTransitionResponse,
+  ModeWarningsResponse,
+  ModeReadinessResponse,
+  ModePolicyRecord,
 } from '../types/api';
 
 class ApiError extends Error {
@@ -617,5 +623,74 @@ export const getGovernanceGraph = (projectId: string) =>
   request<GovernanceGraphResponse>(
     `/api/governance/${encodeURIComponent(projectId)}/graph`,
   );
+
+// ---------------------------------------------------------------------------
+// Mode policy API
+// ---------------------------------------------------------------------------
+
+export const getModePolicies = () =>
+  request<ModePolicyListResponse>('/api/mode-policy');
+
+export const getModePolicy = (mode: string) =>
+  request<ModePolicyRecord & { requested_mode: string; resolved_to_default: boolean; available: boolean; deferred: boolean }>(
+    `/api/mode-policy/${encodeURIComponent(mode)}`,
+  );
+
+export const getProjectMode = (projectId: string) =>
+  request<ProjectModeResponse>(
+    `/api/projects/${encodeURIComponent(projectId)}/mode`,
+  );
+
+export const setProjectMode = (
+  projectId: string,
+  targetMode: string,
+  context?: {
+    has_planning_work?: boolean;
+    has_draft_work?: boolean;
+    has_locked_documents?: boolean;
+    has_unresolved_governance?: boolean;
+  },
+) =>
+  request<ModeTransitionResponse>(
+    `/api/projects/${encodeURIComponent(projectId)}/mode`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ target_mode: targetMode, ...context }),
+    },
+  );
+
+export const getProjectModeWarnings = (
+  projectId: string,
+  params?: {
+    has_stale_documents?: boolean;
+    has_missing_required?: boolean;
+    has_unlocked_blueprint?: boolean;
+    has_unresolved_governance?: boolean;
+  },
+) => {
+  const searchParams = new URLSearchParams();
+  if (params?.has_stale_documents) searchParams.set('has_stale_documents', 'true');
+  if (params?.has_missing_required) searchParams.set('has_missing_required', 'true');
+  if (params?.has_unlocked_blueprint) searchParams.set('has_unlocked_blueprint', 'true');
+  if (params?.has_unresolved_governance) searchParams.set('has_unresolved_governance', 'true');
+  const qs = searchParams.toString();
+  return request<ModeWarningsResponse>(
+    `/api/projects/${encodeURIComponent(projectId)}/mode/warnings${qs ? `?${qs}` : ''}`,
+  );
+};
+
+export const getProjectModeReadiness = (
+  projectId: string,
+  params?: { blueprint_locked?: boolean; blueprint_approved?: boolean },
+) => {
+  const searchParams = new URLSearchParams();
+  if (params?.blueprint_locked) searchParams.set('blueprint_locked', 'true');
+  if (params?.blueprint_approved) searchParams.set('blueprint_approved', 'true');
+  const qs = searchParams.toString();
+  return request<ModeReadinessResponse>(
+    `/api/projects/${encodeURIComponent(projectId)}/mode/readiness${qs ? `?${qs}` : ''}`,
+  );
+};
 
 export { ApiError };

@@ -55,6 +55,7 @@ import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
@@ -68,7 +69,6 @@ import {
   formatQueueState,
   formatReviewStatus,
   formatRevisionLane,
-  formatWorkflowMode,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -810,9 +810,9 @@ export function WorkstationPage() {
 
   const renderStageRail = () => (
     <div className="card ws-stage-rail" style={{ minHeight: 0 }}>
-      {/* Mode chip - subtle */}
+      {/* Mode indicator — real mode truth from store */}
       <div className="flex items-center gap-2 flex-wrap">
-        <Badge label={formatWorkflowMode(workflowMode ?? 'hybrid')} variant={workflowMode === 'quick_draft' ? 'warning' : 'info'} />
+        <ModeIndicator mode={workflowMode} compact />
         <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
       </div>
 

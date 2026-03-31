@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 import { StepIndicator } from '../components/golden-path/StepIndicator';
 import { LaunchStep } from '../components/golden-path/LaunchStep';
 import type { LaunchInput } from '../components/golden-path/LaunchStep';
@@ -43,6 +44,7 @@ function inferStepFromSession(session: GoldenPathRunDetail): GoldenPathStep {
 export function GoldenPathPage() {
   const addToast = useAppStore((s) => s.addToast);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const setMode = useModeStore((s) => s.setMode);
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
 
@@ -65,12 +67,15 @@ export function GoldenPathPage() {
   });
   const resumedSession = isResume ? resumeQuery.data ?? null : null;
 
-  // Set project context from resumed session
+  // Set project context and mode from resumed session
   useEffect(() => {
     if (resumedSession?.project_id) {
       setCurrentProject(resumedSession.project_id, resumedSession.project_title ?? resumedSession.project_id);
+      // Hydrate mode from spec_summary when available
+      const mode = resumedSession.spec_summary?.workflow_mode ?? null;
+      setMode(mode);
     }
-  }, [resumedSession?.project_id, resumedSession?.project_title, setCurrentProject]);
+  }, [resumedSession?.project_id, resumedSession?.project_title, resumedSession?.spec_summary?.workflow_mode, setCurrentProject, setMode]);
 
   const baseStep = stepOverride ?? (resumedSession ? inferStepFromSession(resumedSession) : 'launch');
 

@@ -2,10 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
 import { Card } from '../components/shared/Card';
 import { EmptyState } from '../components/shared/EmptyState';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
@@ -61,7 +63,10 @@ export function ProjectSelectionPage() {
   const currentProjectStatus = currentProjectRecord?.status ?? null;
 
   const handleSelectProject = (projectId: string, projectTitle?: string) => {
+    const selectedRecord = projects.find((p) => p.project_id === projectId);
     setCurrentProject(projectId, projectTitle ?? projectId);
+    // Hydrate mode store when selecting a project
+    useModeStore.getState().setMode(selectedRecord?.workflow_mode ?? null);
     navigate(buildProjectPath('/dashboard', projectId));
   };
 
@@ -112,6 +117,9 @@ export function ProjectSelectionPage() {
               <Badge label="Current" variant="success" />
               {currentProjectStatus && (
                 <Badge label={currentProjectStatus} variant={statusVariant(currentProjectStatus)} />
+              )}
+              {currentProjectRecord?.workflow_mode && (
+                <ModeIndicator mode={currentProjectRecord.workflow_mode} compact />
               )}
             </div>
             <div className="project-context-summary__meta">
