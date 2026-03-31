@@ -1,9 +1,8 @@
-import { useState, useCallback } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { getRuns } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
-import { FilterBar } from '../components/shared/FilterBar';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -19,6 +18,43 @@ function statusVariant(status?: string) {
     case 'pending': return 'warning' as const;
     default: return 'neutral' as const;
   }
+}
+
+function statusLabel(status?: string) {
+  if (!status) return 'Unknown';
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+function formatRunDate(iso?: string) {
+  if (!iso) return '—';
+  const date = new Date(iso);
+  return date.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatRelativeTime(iso?: string) {
+  if (!iso) return '';
+  const date = new Date(iso).getTime();
+  const diffSeconds = Math.round((Date.now() - date) / 1000);
+  const absSeconds = Math.abs(diffSeconds);
+
+  const units = [
+    { label: 'day', seconds: 86_400 },
+    { label: 'hour', seconds: 3_600 },
+    { label: 'minute', seconds: 60 },
+  ];
+
+  for (const unit of units) {
+    if (absSeconds >= unit.seconds) {
+      const value = Math.round(diffSeconds / unit.seconds);
+      return new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }).format(-value, unit.label as Intl.RelativeTimeFormatUnit);
+    }
+  }
+
+  return 'just now';
 }
 
 export function RunsPage() {
@@ -45,108 +81,120 @@ export function RunsPage() {
     enabled: hasProject,
   });
 
-  const handleFilterChange = useCallback((_label: string, value: string) => {
-    setStatusFilter(value);
-  }, []);
-
   const handleClear = useCallback(() => {
     setSearch('');
     setStatusFilter('');
   }, []);
 
-  const runs = (data?.runs ?? []).filter((r) => {
-    if (!search) return true;
-    const q = search.toLowerCase();
+  const runs = useMemo(() => {
+    return (data?.runs ?? []).filter((r) => {
+      if (!search) return true;
+      const q = search.toLowerCase();
       return (
         r.checkpoint_id.toLowerCase().includes(q) ||
         r.project_id?.toLowerCase().includes(q) ||
         r.project_title?.toLowerCase().includes(q) ||
         r.status?.toLowerCase().includes(q)
       );
-  });
+    });
+  }, [data?.runs, search]);
+
+  const statusCounts = useMemo(() => {
+    return runs.reduce<Record<string, number>>((acc, run) => {
+      const key = run.status ?? 'unknown';
+      acc[key] = (acc[key] ?? 0) + 1;
+      return acc;
+    }, {});
+  }, [runs]);
 
   const columns = [
     {
-      key: 'checkpoint_id',
-      label: 'Workflow ID',
+      key: 'workflow',
+      label: 'Workflow',
       render: (row: RunSummary) => (
-        <span className="text-mono text-sm">{row.checkpoint_id}</span>
+        <div className="runs-history-workflow-cell">
+          <span className="runs-history-workflow-id">{row.checkpoint_id}</span>
+          <span className="runs-history-workflow-time">{formatRelativeTime(row.created_at)}</span>
+        </div>
       ),
     },
     {
       key: 'status',
       label: 'Status',
       render: (row: RunSummary) => (
-        <Badge label={row.status ?? '—'} variant={statusVariant(row.status)} />
+        <Badge label={statusLabel(row.status)} variant={statusVariant(row.status)} />
       ),
     },
     {
       key: 'project_id',
       label: 'Project',
       render: (row: RunSummary) => (
-        <span className="text-sm">{row.project_title ?? row.project_id ?? '—'}</span>
+        <div className="runs-history-project-cell">
+          <span className="runs-history-project-title">{row.project_title ?? row.project_id ?? '—'}</span>
+          {row.project_title && row.project_id && (
+            <span className="runs-history-project-id">{row.project_id}</span>
+          )}
+        </div>
       ),
     },
     {
       key: 'created_at',
-      label: 'Created',
+      label: 'Started',
       render: (row: RunSummary) => (
-        <span className="text-sm text-muted">
-          {row.created_at ? new Date(row.created_at).toLocaleDateString() : '—'}
-        </span>
+        <span className="runs-history-date">{formatRunDate(row.created_at)}</span>
       ),
     },
     {
       key: 'token_total',
-      label: 'Tokens',
+      label: 'Usage',
       render: (row: RunSummary) => (
-        <span className="text-sm">{row.token_total?.toLocaleString() ?? '—'}</span>
+        <span className="runs-history-usage">{row.token_total?.toLocaleString() ? `${row.token_total.toLocaleString()} tokens` : '—'}</span>
       ),
     },
     {
       key: '_actions',
-      label: 'Open',
+      label: 'Actions',
       render: (row: RunSummary) => (
-        <div className="flex gap-2">
+        <div className="runs-history-actions">
           {(() => {
             const targetProjectId = row.project_id ?? currentProjectId;
             return (
               <>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              if (row.project_id) {
-                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-              }
-              navigate(
-                targetProjectId
-                  ? buildProjectPath('/workstation', targetProjectId)
-                  : '/projects',
-              );
-            }}
-          >
-            Writing Studio
-          </button>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              if (row.project_id) {
-                setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-              }
-              navigate(
-                targetProjectId
-                  ? buildProjectPath('/new-run', targetProjectId, {
-                    run_id: row.checkpoint_id,
-                    resume: 1,
-                  })
-                  : '/projects',
-              );
-            }}
-          >
-            Open Workflow
-          </button>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (row.project_id) {
+                      setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+                    }
+                    navigate(
+                      targetProjectId
+                        ? buildProjectPath('/workstation', targetProjectId)
+                        : '/projects',
+                    );
+                  }}
+                >
+                  Writing Studio
+                </button>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (row.project_id) {
+                      setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+                    }
+                    navigate(
+                      targetProjectId
+                        ? buildProjectPath('/new-run', targetProjectId, {
+                          run_id: row.checkpoint_id,
+                          resume: 1,
+                        })
+                        : '/projects',
+                    );
+                  }}
+                >
+                  Open Workflow
+                </button>
               </>
             );
           })()}
@@ -179,8 +227,8 @@ export function RunsPage() {
   }
 
   return (
-    <div>
-      <div className="page-header">
+    <div className="runs-history-page">
+      <div className="page-header runs-history-header">
         <div>
           <h1 className="page-title">Workflow History</h1>
           <p className="page-subtitle">
@@ -189,30 +237,55 @@ export function RunsPage() {
               : 'Workflow History — Review past and current writing sessions'}
           </p>
         </div>
+        <div className="runs-history-meta">
+          <span>{runs.length} workflow{runs.length === 1 ? '' : 's'}</span>
+        </div>
       </div>
 
-      <div className="mb-4">
-        <FilterBar
-          filters={[
-            {
-              label: 'Status',
-              value: statusFilter,
-              options: [
-                { label: 'Completed', value: 'completed' },
-                { label: 'Running', value: 'running' },
-                { label: 'Failed', value: 'failed' },
-                { label: 'Pending', value: 'pending' },
-              ],
-            },
-          ]}
-          searchValue={search}
-          onSearchChange={setSearch}
-          onFilterChange={handleFilterChange}
-          onClear={handleClear}
-        />
-      </div>
+      <section className="runs-history-toolbar" aria-label="Workflow history filters">
+        <label className="runs-history-search">
+          <span className="runs-history-control-label">Search</span>
+          <input
+            type="text"
+            className="input"
+            placeholder="Search by workflow, project, or status"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
 
-      <div className="card">
+        <label className="runs-history-filter">
+          <span className="runs-history-control-label">Status</span>
+          <select
+            className="select"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
+            <option value="">All statuses</option>
+            <option value="completed">Completed</option>
+            <option value="running">Running</option>
+            <option value="failed">Failed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </label>
+
+        <button
+          className="btn btn-ghost btn-sm runs-history-clear"
+          onClick={handleClear}
+          disabled={!search && !statusFilter}
+        >
+          Clear filters
+        </button>
+      </section>
+
+      <section className="runs-history-status-strip" aria-label="Workflow status summary">
+        <span className="runs-history-status-item">Completed: <strong>{statusCounts.completed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Running: <strong>{statusCounts.running ?? 0}</strong></span>
+        <span className="runs-history-status-item">Failed: <strong>{statusCounts.failed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Pending: <strong>{statusCounts.pending ?? 0}</strong></span>
+      </section>
+
+      <div className="card runs-history-table-card">
         <DataTable<RunSummary>
           columns={columns}
           data={runs}
@@ -230,7 +303,7 @@ export function RunsPage() {
                 : '/projects',
             );
           }}
-          emptyMessage="No workflows found"
+          emptyMessage="No workflows match your filters"
         />
       </div>
     </div>
