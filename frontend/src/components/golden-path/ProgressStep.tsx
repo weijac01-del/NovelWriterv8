@@ -219,9 +219,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
         </h2>
         <p className="gp-progress-subtitle">
           {isCompleted
-            ? 'All workflow stages finished successfully. Your project files are ready to review.'
+            ? 'All workflow stages finished successfully. Your project files are ready — proceed to the results view for next steps.'
             : isFailed
-              ? 'The workflow encountered an error. You can review what was completed below.'
+              ? 'The workflow encountered an error. Review what was completed below, then check results for partial outputs.'
               : 'NovelWriter is working through the workflow stages. This page updates automatically.'}
         </p>
         <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>

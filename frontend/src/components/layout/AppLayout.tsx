@@ -4,6 +4,8 @@ import { useAppStore } from '../../store/appStore';
 import { useResolvedProject } from '../../hooks/useResolvedProject';
 import { buildProjectPath, isProjectFacingPath } from '../../utils/projectRoutes';
 import type { PrimarySurface } from '../../store/appStore';
+import { useProjectHandoffState } from '../../hooks/useProjectHandoffState';
+import { formatProjectState } from '../../utils/displayLabels';
 
 const GLOBAL_NAV = [
   { to: '/projects', icon: '📚', label: 'Project Selection' },
@@ -68,6 +70,7 @@ export function AppLayout() {
   } = useResolvedProject();
   const activeProjectId = currentProjectId ?? requestedProjectId;
   const hasProject = resolution === 'resolved';
+  const { handoff } = useProjectHandoffState(hasProject ? activeProjectId : null);
 
   useEffect(() => {
     const surface = surfaceFromLocation(location.pathname, location.search);
@@ -137,6 +140,15 @@ export function AppLayout() {
           <button className="project-rail-switch" onClick={() => navigate('/projects')} title="Change project">
             {sidebarCollapsed ? '📖' : (currentProjectTitle ?? activeProjectId ?? 'Select Project')}
           </button>
+          {/* Phase 6: Project state indicator */}
+          {!sidebarCollapsed && hasProject && handoff && (
+            <div className="project-rail-status" data-testid="project-state-indicator">
+              <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
+              <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
+              {handoff.has_editorial_issues && <span className="project-state-badge" title="Editorial issues need attention">⚠️</span>}
+              {handoff.is_export_ready && <span className="project-state-badge" title="Ready for export">✅</span>}
+            </div>
+          )}
         </div>
         {hasProject ? (
           <nav className="sidebar-nav">

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getArtifacts, getRuns } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
@@ -11,6 +11,8 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
+import { surfaceIcon, formatProjectState } from '../utils/displayLabels';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -32,6 +34,8 @@ export function DashboardPage() {
     hasProject,
     setCurrentProject,
   } = useResolvedProject();
+
+  const { handoff, surfaces, blockers, isExportReady, isWorkflowComplete, hasEditorialIssues } = useProjectHandoffState(currentProjectId);
 
   const runsQuery = useQuery({
     queryKey: ['project-overview-runs', currentProjectId],
@@ -161,6 +165,46 @@ export function DashboardPage() {
           <div className="stat-card-meta">Across {artifactTotals.types} document types</div>
         </div>
       </div>
+
+      {/* Phase 6: Project Handoff State Banner */}
+      {handoff && (
+        <div className="card mt-4" data-testid="project-handoff-banner">
+          <div className="card-header">
+            <h3 className="card-title">Project Status</h3>
+            <div className="flex gap-2 flex-wrap">
+              <Badge label={formatProjectState(handoff.workflow_status)} variant={handoff.workflow_status === 'completed' ? 'success' : handoff.workflow_status === 'failed' ? 'error' : 'info'} />
+              {handoff.spec_locked && <Badge label="Blueprint Locked" variant="success" />}
+              {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
+              {isExportReady && <Badge label="Export Ready" variant="success" />}
+              {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" />}
+            </div>
+          </div>
+          {surfaces.length > 0 && (
+            <div className="card-body">
+              <p className="text-sm text-muted mb-2">Recommended next steps:</p>
+              <div className="flex gap-2 flex-wrap">
+                {surfaces.slice(0, 3).map((s, i) => (
+                  <Link
+                    key={`${s.surface}-${i}`}
+                    to={surfaceToPath(s, currentProjectId ?? null)}
+                    className={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    data-testid={`dashboard-handoff-${s.surface}`}
+                  >
+                    {surfaceIcon(s.surface)} {s.label}
+                  </Link>
+                ))}
+              </div>
+              {blockers.length > 0 && (
+                <div className="mt-2">
+                  <p className="text-sm" style={{ color: 'var(--color-red-700, #b91c1c)' }}>
+                    ⚠️ {blockers.length} blocker{blockers.length !== 1 ? 's' : ''}: {blockers.map(b => b.message).join('; ')}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       <Card title="Recent Workflows" subtitle="Most recent workflows for this project">
         <DataTable<RunSummary>
