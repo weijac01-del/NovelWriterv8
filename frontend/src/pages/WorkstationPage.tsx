@@ -54,12 +54,14 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
+import { useResolvedProject } from '../hooks/useResolvedProject';
 import {
   formatApprovalStatus,
   formatQueueState,
@@ -68,6 +70,7 @@ import {
   formatWorkflowMode,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
@@ -202,8 +205,13 @@ export function WorkstationPage() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
-  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
-  const storeProjectId = useAppStore((s) => s.currentProjectId);
+  const {
+    currentProjectId: resolvedProjectId,
+    requestedProjectId,
+    resolution,
+    hasProject,
+    setCurrentProject,
+  } = useResolvedProject();
   const requestedWorkspaceTab = searchParams.get('tab');
   const initialWorkspaceTab: WorkspaceTab | null = requestedWorkspaceTab
     && VALID_WORKSPACE_TABS.includes(requestedWorkspaceTab as WorkspaceTab)
@@ -224,37 +232,24 @@ export function WorkstationPage() {
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
-  const urlProjectId = searchParams.get('project_id');
-  const projectId = urlProjectId ?? storeProjectId ?? '';
-
-  // Sync: if URL has project_id, adopt it as current project context
-  useEffect(() => {
-    if (urlProjectId && urlProjectId !== storeProjectId) {
-      setCurrentProject(urlProjectId);
-    }
-  }, [urlProjectId, storeProjectId, setCurrentProject]);
-
-  // If no project at all, redirect to project selection
-  useEffect(() => {
-    if (!projectId) {
-      navigate('/projects', { replace: true });
-    }
-  }, [projectId, navigate]);
+  const projectId = hasProject ? (resolvedProjectId ?? '') : '';
 
   const graphQuery = useQuery({
     queryKey: ['workstation-graph', projectId],
     queryFn: () => getWorkstationGraph(projectId),
+    enabled: hasProject,
   });
 
   const workflowQuery = useQuery({
-    queryKey: ['workflow-state', projectId, graphQuery.data?.flagship_run_id],
-    queryFn: () => getWorkflowState(graphQuery.data!.flagship_run_id!),
-    enabled: !!graphQuery.data?.flagship_run_id,
+    queryKey: ['workflow-state', projectId, graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id],
+    queryFn: () => getWorkflowState((graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id)!),
+    enabled: !!(graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id),
   });
 
   const chapterPacketsQuery = useQuery({
     queryKey: ['chapter-packets', projectId],
     queryFn: () => getChapterPackets({ projectId }),
+    enabled: hasProject,
   });
 
   const runtimeCatalog = graphQuery.data?.runtime_control_catalog;
@@ -269,7 +264,7 @@ export function WorkstationPage() {
   const runtimeControlDetailQuery = useQuery({
     queryKey: ['runtime-control-detail', projectId, selectedControlPath],
     queryFn: () => getRuntimeControlDetail(selectedControlPath, projectId),
-    enabled: !!selectedControlPath,
+    enabled: hasProject && !!selectedControlPath,
   });
 
   const treeData = useMemo(() => {
@@ -331,38 +326,46 @@ export function WorkstationPage() {
         sortBy: sortBy || undefined,
         filterStatus: filterStatus || undefined,
       }),
-    enabled: !!selectedSpecId,
+    enabled: hasProject && !!selectedSpecId,
   });
 
   const artifactQuery = useQuery({
     queryKey: ['artifact-workstation', artifactId],
     queryFn: () => getArtifactDetail(artifactId),
-    enabled: !!artifactId,
+    enabled: hasProject && !!artifactId,
   });
 
   const editorProfileQuery = useQuery({
     queryKey: ['artifact-editor-profile', artifactId],
     queryFn: () => getArtifactEditorProfile(artifactId),
-    enabled: !!artifactId,
+    enabled: hasProject && !!artifactId,
   });
 
   const historyQuery = useQuery({
     queryKey: ['artifact-history', artifactId],
     queryFn: () => getArtifactHistory(artifactId),
-    enabled: !!artifactId,
+    enabled: hasProject && !!artifactId,
   });
 
   const lineageQuery = useQuery({
     queryKey: ['artifact-lineage', artifactId],
     queryFn: () => getArtifactLineage(artifactId),
-    enabled: !!artifactId,
+    enabled: hasProject && !!artifactId,
   });
 
   const diffQuery = useQuery({
     queryKey: ['artifact-diff', artifactId, diffRevision],
     queryFn: () => getArtifactDiff(artifactId, diffRevision),
-    enabled: !!artifactId && !!diffRevision,
+    enabled: hasProject && !!artifactId && !!diffRevision,
   });
+
+  useEffect(() => {
+    if (!graphQuery.data?.project_id) return;
+    setCurrentProject(
+      graphQuery.data.project_id,
+      graphQuery.data.project_title ?? graphQuery.data.project_id,
+    );
+  }, [graphQuery.data?.project_id, graphQuery.data?.project_title, setCurrentProject]);
 
   const checkpointStates: WorkstationCheckpointState[] =
     workflowQuery.data?.checkpoints ?? graphQuery.data?.checkpoint_states ?? [];
@@ -1503,6 +1506,17 @@ export function WorkstationPage() {
     );
   };
 
+  if (resolution === 'resolving') {
+    return <LoadingSpinner message="Resolving project context…" />;
+  }
+  if (!hasProject) {
+    return (
+      <ProjectContextGate
+        surfaceLabel="Writing Studio"
+        invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+      />
+    );
+  }
   if (graphQuery.isLoading) return <LoadingSpinner message="Loading Writing Studio…" />;
   if (graphQuery.isError) {
     return <EmptyState message="Failed to load Writing Studio binder." action={{ label: 'Retry', onClick: () => graphQuery.refetch() }} />;
@@ -1519,7 +1533,7 @@ export function WorkstationPage() {
         </div>
         <div className="project-context-bar-meta">
           <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
-          <button className="btn btn-ghost btn-sm" onClick={() => navigate('/dashboard')}>← Project Overview</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Project Overview</button>
         </div>
       </div>
 
@@ -1569,8 +1583,8 @@ export function WorkstationPage() {
             </div>
             <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
               <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
-              <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/artifacts/${encodeURIComponent(artifactId)}`)}>Details</button>
-              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(selectedNode.editor_route!)}>Full Editor</button>}
+              <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}>Details</button>
+              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
             </div>
           </div>
           <div className="ws-toolbar">

@@ -50,6 +50,12 @@ class ApiError extends Error {
   }
 }
 
+function withProjectQuery(path: string, projectId?: string | null): string {
+  if (!projectId) return path;
+  const separator = path.includes('?') ? '&' : '?';
+  return `${path}${separator}project_id=${encodeURIComponent(projectId)}`;
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const resp = await fetch(path, {
     headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
@@ -486,9 +492,17 @@ export const getExampleNovelSpec = () =>
 export const getPipelineAnalytics = () =>
   request<AnalyticsSummary>('/api/analytics/pipeline');
 
+export const getProjectPipelineAnalytics = (projectId: string) =>
+  request<AnalyticsSummary>(withProjectQuery('/api/analytics/pipeline', projectId));
+
 export const getQATrends = () =>
   request<{ trends: QATrend[]; overall_pass_rate: number; revision_rate: number }>(
     '/api/analytics/qa-trends',
+  );
+
+export const getProjectQATrends = (projectId: string) =>
+  request<{ trends: QATrend[]; overall_pass_rate: number; revision_rate: number }>(
+    withProjectQuery('/api/analytics/qa-trends', projectId),
   );
 
 // Evaluation & Repair subsystem

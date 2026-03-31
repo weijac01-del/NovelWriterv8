@@ -259,6 +259,7 @@ export function GoldenPathPage() {
             runId={runId}
             specSummary={session.spec_summary}
             specId={session.spec_id}
+            projectId={session.project_id ?? null}
             isSubmitting={lockMutation.isPending}
             onLockAndContinue={handleLockAndContinue}
           />

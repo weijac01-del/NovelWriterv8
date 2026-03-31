@@ -6,8 +6,10 @@ import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
-import { useAppStore } from '../store/appStore';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -21,20 +23,25 @@ function statusVariant(status?: string) {
 
 export function DashboardPage() {
   const navigate = useNavigate();
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
-  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const {
+    currentProjectId,
+    currentProjectTitle,
+    requestedProjectId,
+    resolution,
+    hasProject,
+    setCurrentProject,
+  } = useResolvedProject();
 
   const runsQuery = useQuery({
     queryKey: ['project-overview-runs', currentProjectId],
     queryFn: () => getRuns(currentProjectId ? { project_id: currentProjectId } : undefined),
-    enabled: !!currentProjectId,
+    enabled: hasProject,
   });
 
   const artifactsQuery = useQuery({
     queryKey: ['project-overview-artifacts', currentProjectId],
     queryFn: () => getArtifacts(currentProjectId ? { project_id: currentProjectId } : undefined),
-    enabled: !!currentProjectId,
+    enabled: hasProject,
   });
 
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
@@ -81,7 +88,7 @@ export function DashboardPage() {
             onClick={(e) => {
               e.stopPropagation();
               if (row.project_id) setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-              navigate('/workstation');
+              navigate(buildProjectPath('/workstation', row.project_id ?? currentProjectId));
             }}
           >
             Writing Studio
@@ -90,7 +97,12 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
+              navigate(
+                buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
+                  run_id: row.checkpoint_id,
+                  resume: 1,
+                }),
+              );
             }}
           >
             Open Workflow
@@ -100,14 +112,16 @@ export function DashboardPage() {
     },
   ];
 
-  if (!currentProjectId) {
+  if (resolution === 'resolving') {
+    return <LoadingSpinner message="Resolving project context…" />;
+  }
+
+  if (!hasProject) {
     return (
-      <div className="card">
-        <div className="card-body">
-          <h2>Select a project to open Project Overview.</h2>
-          <button className="btn btn-primary" onClick={() => navigate('/projects')}>Go to Project Selection</button>
-        </div>
-      </div>
+      <ProjectContextGate
+        surfaceLabel="Project Overview"
+        invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+      />
     );
   }
 
@@ -155,10 +169,10 @@ export function DashboardPage() {
       <div className="mt-6">
         <Card title="Quick Actions">
           <div className="flex gap-3">
-            <button className="btn btn-primary" onClick={() => navigate('/workstation')}>🖊️ Open Writing Studio</button>
-            <button className="btn btn-secondary" onClick={() => navigate('/planning')}>📋 Planning Board</button>
-            <button className="btn btn-secondary" onClick={() => navigate('/runs')}>🧭 Workflow History</button>
-            <button className="btn btn-secondary" onClick={() => navigate('/artifacts')}>📁 Open Documents</button>
+            <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/workstation', currentProjectId))}>🖊️ Open Writing Studio</button>
+            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/planning', currentProjectId))}>📋 Planning Board</button>
+            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', currentProjectId))}>🧭 Workflow History</button>
+            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', currentProjectId))}>📁 Open Documents</button>
           </div>
         </Card>
       </div>

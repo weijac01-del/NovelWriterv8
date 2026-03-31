@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { GoldenPathSpecSummary } from '../../types/api';
+import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface SpecReviewStepProps {
   runId: string;
   specSummary: GoldenPathSpecSummary;
   specId: string | null | undefined;
+  projectId?: string | null;
   isSubmitting: boolean;
   onLockAndContinue: () => void;
 }
@@ -14,6 +16,7 @@ export function SpecReviewStep({
   runId,
   specSummary,
   specId,
+  projectId,
   isSubmitting,
   onLockAndContinue,
 }: SpecReviewStepProps) {
@@ -193,7 +196,7 @@ export function SpecReviewStep({
             You can make detailed edits before locking the blueprint.
           </p>
           <Link
-            to={`/editor/${encodeURIComponent(specId)}?workflow=spec-review`}
+            to={buildProjectPath(`/editor/${encodeURIComponent(specId)}`, projectId, { workflow: 'spec-review' })}
             className="btn btn-secondary"
           >
             📝 Open Full Blueprint Editor

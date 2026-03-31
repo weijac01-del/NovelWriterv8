@@ -38,9 +38,12 @@ export interface ProjectRecord {
   spec_id?: string | null;
   created_at: string;
   updated_at: string;
+  is_demo?: boolean;
 }
 
 export interface RunDetail {
+  project_id?: string | null;
+  project_title?: string | null;
   checkpoint: Record<string, unknown>;
   timeline: Record<string, unknown>[];
   graph: { nodes: GraphNode[]; edges: GraphEdge[] };
@@ -272,6 +275,8 @@ export interface ArtifactListResponse {
 
 export interface ArtifactDetailResponse {
   artifact_id?: string;
+  project_id?: string | null;
+  project_title?: string | null;
   lock?: { status: string; locked_by?: string | null; locked_at?: string | null };
   revision?: { revision_id: string; parent_revision?: string | null; history: string[]; children?: string[] };
   validation?: ValidationResponse;
@@ -716,7 +721,8 @@ export interface WorkstationExportResponse {
 export interface WorkstationGraphResponse {
   project_id: string;
   project_title?: string;
-  flagship_run_id?: string;
+  run_id?: string | null;
+  flagship_run_id?: string | null;
   root_id: string;
   nodes: WorkstationBinderNode[];
   canonical_order: string[];

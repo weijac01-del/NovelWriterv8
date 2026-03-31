@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getArtifactDetail, getArtifactDiff, getArtifactHistory } from '../api/client';
@@ -5,10 +6,13 @@ import { Card } from '../components/shared/Card';
 import { MetadataRow } from '../components/shared/MetadataRow';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 export function ComparePage() {
   const { artifactId, otherRevision } = useParams<{ artifactId: string; otherRevision: string }>();
   const navigate = useNavigate();
+  const { currentProjectId, setCurrentProject } = useResolvedProject();
 
   const artifactQuery = useQuery({
     queryKey: ['artifact', artifactId],
@@ -28,6 +32,14 @@ export function ComparePage() {
     enabled: !!artifactId && !!otherRevision,
   });
 
+  useEffect(() => {
+    if (!artifactQuery.data?.project_id) return;
+    setCurrentProject(
+      artifactQuery.data.project_id,
+      artifactQuery.data.project_title ?? artifactQuery.data.project_id,
+    );
+  }, [artifactQuery.data?.project_id, artifactQuery.data?.project_title, setCurrentProject]);
+
   if (artifactQuery.isLoading || diffQuery.isLoading) return <LoadingSpinner message="Loading comparison…" />;
 
   if (artifactQuery.isError || diffQuery.isError) {
@@ -41,6 +53,7 @@ export function ComparePage() {
   }
 
   const artifact = artifactQuery.data?.artifact;
+  const artifactProjectId = artifactQuery.data?.project_id ?? currentProjectId;
   const diff = diffQuery.data?.diff ?? '';
   const revisions = (historyQuery.data?.revisions ?? artifact?.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
@@ -61,9 +74,9 @@ export function ComparePage() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/artifacts">Documents</Link>
+        <Link to={buildProjectPath('/artifacts', artifactProjectId)}>Documents</Link>
         <span className="breadcrumb-separator">/</span>
-        <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`}>{artifactId}</Link>
+        <Link to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId)}>{artifactId}</Link>
         <span className="breadcrumb-separator">/</span>
         <span>Compare</span>
       </div>
@@ -77,13 +90,13 @@ export function ComparePage() {
           <select
             className="select"
             value={otherRevision}
-            onChange={(e) => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(e.target.value)}`)}
+            onChange={(e) => navigate(buildProjectPath(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(e.target.value)}`, artifactProjectId))}
           >
             {(revisions.length > 0 ? revisions : [otherRevision ?? '']).map((rev) => (
               <option key={rev} value={rev}>{rev}</option>
             ))}
           </select>
-          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-secondary">← Back to Document</Link>
+          <Link to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId)} className="btn btn-secondary">← Back to Document</Link>
         </div>
       </div>
 

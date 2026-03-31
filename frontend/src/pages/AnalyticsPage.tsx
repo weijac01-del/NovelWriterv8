@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { getPipelineAnalytics, getQATrends } from '../api/client';
+import { getProjectPipelineAnalytics, getProjectQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
-import { useAppStore } from '../store/appStore';
+import { useResolvedProject } from '../hooks/useResolvedProject';
 
 function formatDuration(ms: number | null): string {
   if (ms == null) return '—';
@@ -25,21 +26,37 @@ function passRateVariant(rate: number) {
 }
 
 export function AnalyticsPage() {
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const {
+    currentProjectTitle,
+    currentProjectId,
+    requestedProjectId,
+    resolution,
+    hasProject,
+  } = useResolvedProject();
 
   const analyticsQuery = useQuery({
-    queryKey: ['pipeline-analytics'],
-    queryFn: getPipelineAnalytics,
+    queryKey: ['pipeline-analytics', currentProjectId],
+    queryFn: () => getProjectPipelineAnalytics(currentProjectId!),
+    enabled: hasProject,
   });
 
   const trendsQuery = useQuery({
-    queryKey: ['qa-trends'],
-    queryFn: getQATrends,
+    queryKey: ['qa-trends', currentProjectId],
+    queryFn: () => getProjectQATrends(currentProjectId!),
+    enabled: hasProject,
   });
 
-  if (analyticsQuery.isLoading && trendsQuery.isLoading) {
+  if (resolution === 'resolving' || (analyticsQuery.isLoading && trendsQuery.isLoading)) {
     return <LoadingSpinner message="Loading progress data…" />;
+  }
+
+  if (!hasProject) {
+    return (
+      <ProjectContextGate
+        surfaceLabel="Progress & Quality"
+        invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+      />
+    );
   }
 
   if (analyticsQuery.isError && trendsQuery.isError) {
@@ -64,11 +81,7 @@ export function AnalyticsPage() {
       <div className="analytics-page">
         <div className="page-header">
           <h1 className="page-title">📈 Progress &amp; Quality</h1>
-          <p className="page-subtitle">
-            {currentProjectTitle
-              ? `${currentProjectTitle} selected — analytics currently available at global scope`
-              : 'Progress & Quality — analytics currently available at global scope'}
-          </p>
+          <p className="page-subtitle">{`${currentProjectTitle ?? currentProjectId} — No progress metrics recorded yet`}</p>
         </div>
         <Card title="No project data yet">
           <EmptyState
@@ -85,21 +98,10 @@ export function AnalyticsPage() {
         <h1 className="page-title">📈 Progress &amp; Quality</h1>
         <p className="page-subtitle">
           {data
-            ? `${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
-            : 'Progress & Quality — analytics currently available at global scope'}
+            ? `${currentProjectTitle ?? currentProjectId} • ${data.total_runs} workflow${data.total_runs !== 1 ? 's' : ''} recorded${data.last_updated ? ` • Last updated ${new Date(data.last_updated).toLocaleDateString()}` : ''}`
+            : `${currentProjectTitle ?? currentProjectId} — Progress & Quality`}
         </p>
       </div>
-
-
-      {currentProjectId && (
-        <div className="card" style={{ marginBottom: '1rem' }}>
-          <div className="card-body">
-            <p className="text-sm text-muted">
-              {currentProjectTitle ?? currentProjectId} is selected, but backend analytics endpoints currently return global metrics across all projects.
-            </p>
-          </div>
-        </div>
-      )}
 
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (

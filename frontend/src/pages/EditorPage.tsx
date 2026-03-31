@@ -21,6 +21,8 @@ import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 interface EditorSectionProps {
   title: string;
@@ -112,6 +114,7 @@ export function EditorPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const addToast = useAppStore((s) => s.addToast);
+  const { currentProjectId, setCurrentProject } = useResolvedProject();
 
   const artifact = useEditorStore((s) => s.artifact);
   const originalPayload = useEditorStore((s) => s.originalPayload);
@@ -163,6 +166,13 @@ export function EditorPage() {
       loadArtifact(artifactData.data.artifact);
     }
   }, [artifactData.data, loadArtifact]);
+  useEffect(() => {
+    if (!artifactData.data?.project_id) return;
+    setCurrentProject(
+      artifactData.data.project_id,
+      artifactData.data.project_title ?? artifactData.data.project_id,
+    );
+  }, [artifactData.data?.project_id, artifactData.data?.project_title, setCurrentProject]);
   useEffect(() => {
     const canonicalMode = editorProfileQuery.data?.canonical_mode;
     if (canonicalMode && artifactId && initializedModeArtifactRef.current !== artifactId) {
@@ -315,6 +325,7 @@ export function EditorPage() {
 
   const isNovelSpec = isNovelSpecArtifact(parsedPayload);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
+  const artifactProjectId = artifactData.data?.project_id ?? currentProjectId;
 
   const renderStructuredField = (label: string, path: string, multiline = false) => {
     const value = getNestedValue(parsedPayload, path);
@@ -539,7 +550,7 @@ export function EditorPage() {
       {/* Editor header */}
       <div className="editor-header">
         <div className="editor-header-left">
-          <Link to={`/artifacts/${encodeURIComponent(artifactId!)}`} className="btn btn-ghost btn-sm">
+          <Link to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId)} className="btn btn-ghost btn-sm">
             ← Back
           </Link>
           <span className="font-semibold">
@@ -644,7 +655,7 @@ export function EditorPage() {
               if (isDirty) {
                 setConfirmDialog('discard');
               } else {
-                navigate(`/artifacts/${encodeURIComponent(artifactId!)}`);
+                navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId));
               }
             }}
           >

@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { globalSearch } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 export function SearchPage() {
   const navigate = useNavigate();
@@ -69,9 +70,9 @@ export function SearchPage() {
                   const action = () => {
                     if (projectId) setCurrentProject(projectId, projectTitle ?? projectId);
                     if (isRun) {
-                      navigate(`/new-run?run_id=${encodeURIComponent(result.id)}&resume=1`);
+                      navigate(buildProjectPath('/new-run', projectId, { run_id: result.id, resume: 1 }));
                     } else {
-                      navigate(`/artifacts/${encodeURIComponent(result.id)}`);
+                      navigate(buildProjectPath(`/artifacts/${encodeURIComponent(result.id)}`, projectId));
                     }
                   };
                   return (

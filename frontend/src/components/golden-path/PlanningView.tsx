@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { GoldenPathPlanningSummary } from '../../types/api';
+import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface PlanningViewProps {
   planningSummary: GoldenPathPlanningSummary;
@@ -8,9 +9,11 @@ interface PlanningViewProps {
 }
 
 export function PlanningView({ planningSummary, projectId, compact = false }: PlanningViewProps) {
-  const planningLink = projectId
-    ? `/workstation?project_id=${encodeURIComponent(projectId)}&tab=planning`
-    : '/planning';
+  const planningLink = buildProjectPath(
+    projectId ? '/workstation' : '/planning',
+    projectId,
+    projectId ? { tab: 'planning' } : {},
+  );
 
   const chapters = compact ? planningSummary.chapters.slice(0, 4) : planningSummary.chapters;
 

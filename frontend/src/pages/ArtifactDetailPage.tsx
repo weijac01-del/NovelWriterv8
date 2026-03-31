@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
@@ -27,6 +27,8 @@ import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError, EvaluationScorecard, RepairPlan } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
@@ -42,6 +44,7 @@ export function ArtifactDetailPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
   const navigate = useNavigate();
   const addToast = useAppStore((s) => s.addToast);
+  const { currentProjectId, currentProjectTitle, setCurrentProject } = useResolvedProject();
 
   const [activeTab, setActiveTab] = useState('overview');
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
@@ -147,6 +150,14 @@ export function ArtifactDetailPage() {
     },
   });
 
+  useEffect(() => {
+    if (!artifactQuery.data?.project_id) return;
+    setCurrentProject(
+      artifactQuery.data.project_id,
+      artifactQuery.data.project_title ?? artifactQuery.data.project_id,
+    );
+  }, [artifactQuery.data?.project_id, artifactQuery.data?.project_title, setCurrentProject]);
+
   if (artifactQuery.isLoading) return <LoadingSpinner message="Loading document…" />;
 
   if (artifactQuery.isError || !artifactQuery.data) {
@@ -160,6 +171,8 @@ export function ArtifactDetailPage() {
   }
 
   const artifact = artifactQuery.data.artifact;
+  const artifactProjectId = artifactQuery.data.project_id ?? currentProjectId;
+  const artifactProjectTitle = artifactQuery.data.project_title ?? currentProjectTitle ?? artifactProjectId;
   const isLocked = artifact.lock_status === 'locked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
@@ -361,7 +374,7 @@ export function ArtifactDetailPage() {
     if (historyQuery.isLoading) return <LoadingSpinner size="sm" message="Loading history…" />;
     return (
       <div className="flex flex-col gap-4">
-        <RevisionTimeline revisions={revisions} current={artifact.revision_id ?? ''} onSelect={(rev) => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(rev)}`)} />
+        <RevisionTimeline revisions={revisions} current={artifact.revision_id ?? ''} onSelect={(rev) => navigate(buildProjectPath(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(rev)}`, artifactProjectId))} />
         <div className="flex gap-2 flex-wrap">
           {revisions.filter((r) => r !== artifact.revision_id).map((rev) => (
             <button key={rev} className="btn btn-ghost btn-sm" onClick={() => setDiffRevision(rev)}>Compare to Version {rev}</button>
@@ -378,13 +391,13 @@ export function ArtifactDetailPage() {
 
     return (
       <Card title="Version Tree">
-        <MetadataRow label="Parent" value={lineage.parent_revision ? <Link to={`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(lineage.parent_revision)}`}>{lineage.parent_revision}</Link> : '—'} />
+        <MetadataRow label="Parent" value={lineage.parent_revision ? <Link to={buildProjectPath(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(lineage.parent_revision)}`, artifactProjectId)}>{lineage.parent_revision}</Link> : '—'} />
         <MetadataRow label="Current" value={artifact.revision_id ?? artifactId ?? '—'} />
         <MetadataRow
           label="Children"
           value={lineage.children.length > 0 ? (
             <div className="flex gap-2 flex-wrap">
-              {lineage.children.map((child) => <Link key={child} className="btn btn-ghost btn-sm" to={`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(child)}`}>{child}</Link>)}
+              {lineage.children.map((child) => <Link key={child} className="btn btn-ghost btn-sm" to={buildProjectPath(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(child)}`, artifactProjectId)}>{child}</Link>)}
             </div>
           ) : '—'}
         />
@@ -401,7 +414,7 @@ export function ArtifactDetailPage() {
           {revisions.filter((r) => r !== artifact.revision_id).map((rev) => <option key={rev} value={rev}>{rev}</option>)}
         </select>
         {diffRevision && (
-          <button className="btn btn-secondary btn-sm" onClick={() => navigate(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(diffRevision)}`)}>
+          <button className="btn btn-secondary btn-sm" onClick={() => navigate(buildProjectPath(`/compare/${encodeURIComponent(artifactId!)}/${encodeURIComponent(diffRevision)}`, artifactProjectId))}>
             Open Full Comparison
           </button>
         )}
@@ -433,7 +446,7 @@ export function ArtifactDetailPage() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/artifacts">Documents</Link>
+        <Link to={buildProjectPath('/artifacts', artifactProjectId)}>Documents</Link>
         <span className="breadcrumb-separator">/</span>
         <span>{artifactId}</span>
       </div>
@@ -441,7 +454,11 @@ export function ArtifactDetailPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">{artifactId}</h1>
-          <p className="page-subtitle">Document Detail — {formatArtifactType(artifact.metadata.type)}</p>
+          <p className="page-subtitle">
+            {artifactProjectTitle
+              ? `${artifactProjectTitle} — ${formatArtifactType(artifact.metadata.type)}`
+              : `Document Detail — ${formatArtifactType(artifact.metadata.type)}`}
+          </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
             <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />
@@ -450,11 +467,11 @@ export function ArtifactDetailPage() {
         </div>
 
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(`/editor/${encodeURIComponent(artifactId!)}`)}>✏️ Edit</button>
+          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ Edit</button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"
-              onClick={() => navigate(`/editor/${encodeURIComponent(artifactId!)}?workflow=spec-review`)}
+              onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId, { workflow: 'spec-review' }))}
             >
               📋 Review &amp; Lock Blueprint
             </button>

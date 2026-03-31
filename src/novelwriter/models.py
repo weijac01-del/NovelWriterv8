@@ -78,6 +78,7 @@ class ProjectRecord(BaseModel):
     ) = None
     run_id: str | None = None
     spec_id: StableId | None = None
+    is_demo: bool = False
     created_at: str
     updated_at: str
 

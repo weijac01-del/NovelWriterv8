@@ -6,8 +6,10 @@ import { DataTable } from '../components/shared/DataTable';
 import { FilterBar } from '../components/shared/FilterBar';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
-import { useAppStore } from '../store/appStore';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -21,9 +23,14 @@ function statusVariant(status?: string) {
 
 export function RunsPage() {
   const navigate = useNavigate();
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
-  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const {
+    currentProjectId,
+    currentProjectTitle,
+    requestedProjectId,
+    resolution,
+    hasProject,
+    setCurrentProject,
+  } = useResolvedProject();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
@@ -35,6 +42,7 @@ export function RunsPage() {
       if (currentProjectId) params.project_id = currentProjectId;
       return getRuns(Object.keys(params).length > 0 ? params : undefined);
     },
+    enabled: hasProject,
   });
 
   const handleFilterChange = useCallback((_label: string, value: string) => {
@@ -109,7 +117,7 @@ export function RunsPage() {
               }
               navigate(
                 row.project_id
-                  ? `/workstation?project_id=${encodeURIComponent(row.project_id)}`
+                  ? buildProjectPath('/workstation', row.project_id)
                   : '/projects',
               );
             }}
@@ -123,7 +131,10 @@ export function RunsPage() {
               if (row.project_id) {
                 setCurrentProject(row.project_id, row.project_title ?? row.project_id);
               }
-              navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`);
+              navigate(buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
+                run_id: row.checkpoint_id,
+                resume: 1,
+              }));
             }}
           >
             Open Workflow
@@ -132,6 +143,17 @@ export function RunsPage() {
       ),
     },
   ];
+
+  if (resolution === 'resolving') return <LoadingSpinner message="Resolving project context…" />;
+
+  if (!hasProject) {
+    return (
+      <ProjectContextGate
+        surfaceLabel="Workflow History"
+        invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+      />
+    );
+  }
 
   if (isLoading) return <LoadingSpinner message="Loading workflow history…" />;
 
@@ -183,9 +205,15 @@ export function RunsPage() {
         <DataTable<RunSummary>
           columns={columns}
           data={runs}
-          onRowClick={(row) =>
-            navigate(`/new-run?run_id=${encodeURIComponent(row.checkpoint_id)}&resume=1`)
-          }
+          onRowClick={(row) => {
+            if (row.project_id) {
+              setCurrentProject(row.project_id, row.project_title ?? row.project_id);
+            }
+            navigate(buildProjectPath('/new-run', row.project_id ?? currentProjectId, {
+              run_id: row.checkpoint_id,
+              resume: 1,
+            }));
+          }}
           emptyMessage="No workflows found"
         />
       </div>

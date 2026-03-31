@@ -4,6 +4,7 @@ import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -17,6 +18,7 @@ function statusVariant(status?: string) {
 export function ProjectSelectionPage() {
   const navigate = useNavigate();
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const clearCurrentProject = useAppStore((s) => s.clearCurrentProject);
   const currentProjectId = useAppStore((s) => s.currentProjectId);
 
   const projectsQuery = useQuery({
@@ -48,7 +50,7 @@ export function ProjectSelectionPage() {
 
   const handleSelectProject = (projectId: string, projectTitle?: string) => {
     setCurrentProject(projectId, projectTitle ?? projectId);
-    navigate('/dashboard');
+    navigate(buildProjectPath('/dashboard', projectId));
   };
 
   if (projectsQuery.isLoading && runsQuery.isLoading) {
@@ -63,6 +65,11 @@ export function ProjectSelectionPage() {
           <p className="page-subtitle">Choose a project to work on, or start a new one</p>
         </div>
         <div className="page-actions">
+          {currentProjectId && (
+            <button className="btn btn-secondary" onClick={() => clearCurrentProject()}>
+              Clear Current Project
+            </button>
+          )}
           <button className="btn btn-primary" onClick={() => navigate('/new-run')}>
             ✨ New Project
           </button>
@@ -147,7 +154,10 @@ export function ProjectSelectionPage() {
                     <td>
                       <button
                         className={`btn btn-sm ${currentProjectId === project.project_id ? 'btn-secondary' : 'btn-primary'}`}
-                        onClick={() => handleSelectProject(project.project_id, project.title)}
+                        onClick={() => {
+                          setCurrentProject(project);
+                          navigate(buildProjectPath('/dashboard', project.project_id));
+                        }}
                       >
                         {currentProjectId === project.project_id ? 'Current' : 'Select'}
                       </button>
