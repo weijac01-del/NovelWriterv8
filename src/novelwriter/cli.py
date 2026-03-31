@@ -192,7 +192,7 @@ def export_artifacts(
         REPO_ROOT / "pipeline" / "06_EXPORTS", help="Export output directory."
     ),
     fmt: str = typer.Option("json", help="Export format: json, markdown, or html."),
-    project_id: str = typer.Option("default", help="Project identifier."),
+    project_id: str = typer.Option(..., help="Project identifier."),
 ) -> None:
     """Export artifacts from a directory in the chosen format."""
     from pydantic import BaseModel as PydanticBase
@@ -258,7 +258,7 @@ def list_providers() -> None:
 @app.command("run-pipeline")
 def run_pipeline(
     pipeline: str = typer.Option("full", help="Pipeline: full, chapter, repair, benchmark."),
-    project_id: str = typer.Option("PROJ-001", help="Project identifier."),
+    project_id: str = typer.Option(..., help="Project identifier."),
     checkpoint_dir: Path = typer.Option(
         REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints", help="Checkpoint directory."
     ),

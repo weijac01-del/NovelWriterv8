@@ -3301,18 +3301,12 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
 
 
 def _load_project_record(project_id: str) -> ProjectRecord:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
-        _ensure_archive_siege_seeded()
     existing = _load_project_record_if_present(project_id)
     if existing is not None:
         return existing
     session = _golden_path_session_for_project(project_id)
     if session is not None:
         record = _project_record_from_session(session)
-        _save_project_record(record)
-        return record
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
-        record = _archive_siege_project_record()
         _save_project_record(record)
         return record
     raise HTTPException(status_code=404, detail="Project not found")
@@ -3334,10 +3328,6 @@ def _list_project_records() -> list[ProjectRecord]:
         ):
             records[record.project_id] = record
             _save_project_record(record)
-    _ensure_archive_siege_seeded()
-    seeded = _archive_siege_project_record()
-    records[seeded.project_id] = seeded
-    _save_project_record(seeded)
     return sorted(
         records.values(),
         key=lambda item: (item.updated_at or item.created_at or ""),
@@ -9709,6 +9699,7 @@ def create_app() -> FastAPI:
     def set_project_mode(project_id: str, request: dict) -> dict:
         """Change the workflow mode for a project (with transition evaluation)."""
         from novelwriter.mode_policy import (
+            SUPPORTED_MODES,
             evaluate_mode_transition,
             get_mode_policy as _get_policy,
             is_mode_supported,
@@ -9745,6 +9736,14 @@ def create_app() -> FastAPI:
 
         # Apply the transition
         stamp = datetime.now(tz=UTC).isoformat()
+
+        # Revalidate mode before persistence — reject unsupported/deferred modes
+        if not is_mode_supported(target_mode):
+            raise HTTPException(
+                status_code=422,
+                detail=f"Cannot persist unsupported mode '{target_mode}'. Supported modes: {', '.join(SUPPORTED_MODES)}.",
+            )
+
         updated = record.model_copy(
             update={
                 "workflow_mode": target_mode,

@@ -17,8 +17,11 @@ Deferred modes (exist conceptually, not yet fully operational):
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from typing import Literal
+
+_log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Canonical types
@@ -237,6 +240,8 @@ def resolve_effective_mode(mode: WorkflowMode | str | None) -> SupportedMode:
     """
     if mode in SUPPORTED_MODES:
         return mode  # type: ignore[return-value]
+    if mode:
+        _log.warning("Unsupported mode '%s' resolved to default '%s'", mode, DEFAULT_MODE)
     return DEFAULT_MODE
 
 
