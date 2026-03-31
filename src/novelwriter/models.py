@@ -610,28 +610,466 @@ class ExportPosture(BaseModel):
     release_bundle: ExportRequirement
 
 
+class ChildDocumentSummary(BaseModel):
+    """Lightweight reference to a governed child document held by the Blueprint shell."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: StableId
+    document_type: str
+    version: VersionString
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
+    summary: str = ""
+
+
+# ---------------------------------------------------------------------------
+# Child document models — first-class governed documents extracted from the
+# Blueprint.  Each carries its own metadata, governance snapshot, dependency
+# edges, and domain-specific content.
+# ---------------------------------------------------------------------------
+
+
+class MarketPositioningDocument(BaseModel):
+    """Market-positioning child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "MKT-000001",
+                        "type": "market_positioning",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["market-positioning"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Market positioning for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "genre": "Thriller",
+                    "subgenre": "Survival",
+                    "audience_segment": "Adult",
+                    "promise_statement": "A desperate survival mystery.",
+                    "trope_bundle": {
+                        "must": ["isolated setting"],
+                        "prefer": [],
+                        "avoid": ["aliens"],
+                    },
+                    "comps_shape": ["High-tension survival"],
+                    "series_strategy": "Standalone",
+                }
+            ],
+            "forward_compat_notes": "Additional market-analysis fields may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    genre: str
+    subgenre: str
+    audience_segment: str
+    promise_statement: str
+    trope_bundle: TropeBundle
+    comps_shape: list[str]
+    series_strategy: str
+
+
+class StoryStructureDocument(BaseModel):
+    """Story-structure child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "STRUC-000001",
+                        "type": "story_structure",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["story-structure"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Story structure for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "beat_model": "3-act",
+                    "framework_id": "save-the-cat",
+                    "framework_notes": "Default commercial thriller scaffold.",
+                    "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
+                    "midpoint_turn": "Signal reveals betrayal.",
+                    "climax_design": "Signal decoded under whiteout.",
+                    "theme_statement": "Trust under pressure.",
+                    "twist_budget": 2,
+                }
+            ],
+            "forward_compat_notes": "Additional beat-level detail fields may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    beat_model: str
+    framework_id: str | None = None
+    framework_notes: str | None = None
+    act_summaries: list[str]
+    midpoint_turn: str
+    climax_design: str
+    theme_statement: str
+    twist_budget: int
+
+
+class CharacterDocument(BaseModel):
+    """Character child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "CHARDOC-000001",
+                        "type": "character_document",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["character-document"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Characters for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "characters": [
+                        {
+                            "character_id": "CHAR-000001",
+                            "name": "Dr. Lane",
+                            "role": "protagonist",
+                            "wants": "Get the team home",
+                            "needs": "Learn to trust",
+                            "wound": "Past betrayal",
+                            "arc": "Isolation to collaboration",
+                        }
+                    ],
+                    "relationships": [
+                        {
+                            "relationship_id": "REL-000001",
+                            "character_ids": ["CHAR-000001", "CHAR-000002"],
+                            "label": "Uneasy alliance",
+                            "dynamic": "Procedural archivist versus improvisational witness",
+                            "public_face": "Functional partnership under pressure",
+                            "hidden_tension": "Each fears the other will monetize the truth.",
+                            "constraints": ["Trust must be earned through evidence."],
+                        }
+                    ],
+                }
+            ],
+            "forward_compat_notes": "Character-arc tracking fields may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    characters: list[CharacterProfile]
+    relationships: list[RelationshipProfile] = Field(default_factory=list)
+
+
+class WorldSettingDocument(BaseModel):
+    """World-and-setting child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "WORLD-000001",
+                        "type": "world_setting",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["world-setting"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "World and setting for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "setting_overview": "Remote arctic station",
+                    "rules": ["Whiteout conditions"],
+                    "locations": ["Comms room", "Generator bay"],
+                    "world_rules": [
+                        {
+                            "rule_id": "WRLD-000001",
+                            "domain": "archive-governance",
+                            "rule": "Official records flow through a provenance chain.",
+                            "cost": "Manual rewrite leaves a trace signature.",
+                            "exception": "Cold-storage mirror gaps can hide tampering.",
+                            "enforcement_notes": "Drafts and QA should make the evidence trail legible.",
+                        }
+                    ],
+                }
+            ],
+            "forward_compat_notes": "Map and timeline fields may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    setting_overview: str
+    rules: list[str]
+    locations: list[str]
+    world_rules: list[WorldRuleProfile] = Field(default_factory=list)
+
+
+class ChapterOutlineDocument(BaseModel):
+    """Chapter-outline child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "CHOUT-000001",
+                        "type": "chapter_outline_document",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["chapter-outline-document"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Chapter outline for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "chapter_count": 24,
+                    "target_word_count": 80000,
+                    "chapter_targets": ["Hook", "Escalation"],
+                    "pov_plan": "Single POV",
+                    "cliffhanger_cadence": "Every 3 chapters",
+                }
+            ],
+            "forward_compat_notes": "Per-chapter beat assignments may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    chapter_count: int
+    target_word_count: int
+    chapter_targets: list[str]
+    pov_plan: str
+    cliffhanger_cadence: str
+
+
+class RevisionPlanDocument(BaseModel):
+    """Revision-plan child document extracted from the Blueprint."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "REVPL-000001",
+                        "type": "revision_plan",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["SPEC-000001"],
+                        "tags": ["revision-plan"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Revision plan for Archive Siege.",
+                    },
+                    "parent_blueprint_id": "SPEC-000001",
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "SPEC-000001",
+                            "document_type": "novel_spec",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": "Derived from the governing Blueprint.",
+                        }
+                    ],
+                    "priorities": [
+                        {
+                            "priority": "developmental",
+                            "goal": "Clarify how evidence escalates public stakes.",
+                            "guardrail": "Do not collapse the institutional process into exposition.",
+                        }
+                    ],
+                    "non_regression_constraints": [
+                        "Preserve locked framework beats and continuity obligations."
+                    ],
+                }
+            ],
+            "forward_compat_notes": "Revision-pass tracking fields may be added.",
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_blueprint_id: StableId
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+    priorities: list[RevisionPriority] = Field(default_factory=list)
+    non_regression_constraints: list[str] = Field(default_factory=list)
+
+
 class NovelSpec(BaseModel):
     """Novel Blueprint — the aggregate-shell governing document.
 
-    This model carries both substantive content (commercial positioning, story
-    architecture, characters, etc.) and governance metadata (mode, dependencies,
-    governing baseline, compiled snapshot).
+    The Blueprint is the governing root of the novel project. Substantive content
+    (market positioning, story structure, characters, world/setting, chapter
+    outline, revision plan) is progressively migrated to first-class child
+    documents.  This shell retains lightweight ``child_document_summaries``
+    references and governance/control metadata.
 
-    Current behavior: all substantive sections are embedded inline. The accepted
-    direction is to evolve toward an aggregate-shell where substantive content lives
-    in governed child documents linked via ``linked_documents`` and
-    ``dependencies``, while this shell becomes primarily a reference-bearing
-    governance container.
-
-    Transition rules:
-    - ``linked_documents`` already carry child-document references that downstream
-      engines can follow instead of reading inline sections directly.
-    - ``dependencies`` already carry typed edges with freshness and reconcile state.
-    - Inline substantive fields (story_architecture, characters, etc.) remain
-      authoritative for current engines until the forthcoming schema decomposition
-      migrates them to child documents.
-    - Future schema work should decompose inline sections into governed child
-      documents and update ``linked_documents`` references accordingly.
+    Backward-compatible transition rules:
+    - Inline substantive fields (``commercial_positioning``, ``story_architecture``,
+      ``characters``, etc.) are **Optional** — they remain populated in legacy
+      Blueprints and are set to ``None`` once authority transfers to a child
+      document.
+    - ``child_document_summaries`` lists the governed child documents that now
+      hold authoritative content.
+    - ``linked_documents`` and ``dependencies`` carry typed edges to child
+      documents with freshness and reconcile state.
+    - Current engines may read inline fields when present; new engines should
+      prefer child documents when ``child_document_summaries`` is populated.
 
     Extension seams for future schema / knowledge-bank work:
     - ``runtime_controls`` can later reference knowledge-bank-backed resource packs.
@@ -755,6 +1193,50 @@ class NovelSpec(BaseModel):
                         "drift_status": "aligned",
                         "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist.",
                     },
+                    "child_document_summaries": [
+                        {
+                            "document_id": "MKT-000001",
+                            "document_type": "market_positioning",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "Market positioning for Archive Siege.",
+                        },
+                        {
+                            "document_id": "STRUC-000001",
+                            "document_type": "story_structure",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "Story structure / beat sheet for Archive Siege.",
+                        },
+                        {
+                            "document_id": "CHAR-DOC-000001",
+                            "document_type": "character_document",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "Character document for Archive Siege.",
+                        },
+                        {
+                            "document_id": "WORLD-000001",
+                            "document_type": "world_setting",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "World & setting notes for Archive Siege.",
+                        },
+                        {
+                            "document_id": "CHOUTL-000001",
+                            "document_type": "chapter_outline_document",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "Chapter outline for Archive Siege.",
+                        },
+                        {
+                            "document_id": "REVPLAN-000001",
+                            "document_type": "revision_plan",
+                            "version": "v1.0",
+                            "freshness_state": "fresh",
+                            "summary": "Revision plan for Archive Siege.",
+                        },
+                    ],
                     "commercial_positioning": {
                         "genre": "Thriller",
                         "subgenre": "Survival",
@@ -911,28 +1393,29 @@ class NovelSpec(BaseModel):
     compiled_governing_snapshot: CompiledGoverningSnapshot | None = None
     schema_authority: SchemaAuthorityRecord | None = None
 
-    # ── Inline substantive content (transitional) ──
-    # These sections are authoritative for current engines. Future schema
-    # decomposition will migrate them to governed child documents referenced
-    # via linked_documents. Do not add new substantive sections here; instead
-    # add child-document references to linked_documents.
-    commercial_positioning: CommercialPositioning
-    story_architecture: StoryArchitecture
-    characters: list[CharacterProfile]
-    relationships: list[RelationshipProfile] = Field(default_factory=list)
-    setting_plan: SettingPlan
-    world_rules: list[WorldRuleProfile] = Field(default_factory=list)
-    chapter_plan: ChapterPlan
+    # ── Child-document summary references ──
+    # Lightweight references to governed child documents that hold authoritative
+    # substantive content after the document-boundary migration.
+    child_document_summaries: list[ChildDocumentSummary] = Field(default_factory=list)
+
+    # ── Inline substantive content (transitional / legacy) ──
+    # These fields are Optional.  In legacy Blueprints they hold inline content;
+    # after migration authority transfers to child documents and these become None.
+    commercial_positioning: CommercialPositioning | None = None
+    story_architecture: StoryArchitecture | None = None
+    characters: list[CharacterProfile] | None = None
+    relationships: list[RelationshipProfile] | None = None
+    setting_plan: SettingPlan | None = None
+    world_rules: list[WorldRuleProfile] | None = None
+    chapter_plan: ChapterPlan | None = None
 
     # ── Control & configuration surfaces ──
-    # TODO(schema-redesign): style_controls and runtime_controls may later
-    # reference knowledge-bank-backed resource packs instead of inline values.
-    style_controls: StyleControls
+    style_controls: StyleControls | None = None
     runtime_controls: RuntimeControls | None = None
 
     # ── Quality & export governance ──
-    continuity_plan: ContinuityPlan
-    qa_expectations: list[str]
+    continuity_plan: ContinuityPlan | None = None
+    qa_expectations: list[str] = Field(default_factory=list)
     revision_posture: RevisionPosture | None = None
     export_posture: ExportPosture | None = None
 
@@ -1767,4 +2250,11 @@ SCHEMA_MODEL_REGISTRY = {
     "revision_log": RevisionLog,
     "chapter_packet": ChapterPacket,
     "spec_change_request": SpecChangeRequest,
+    # Phase 5 child documents
+    "market_positioning": MarketPositioningDocument,
+    "story_structure": StoryStructureDocument,
+    "character_document": CharacterDocument,
+    "world_setting": WorldSettingDocument,
+    "chapter_outline_document": ChapterOutlineDocument,
+    "revision_plan": RevisionPlanDocument,
 }
