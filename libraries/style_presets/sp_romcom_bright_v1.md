@@ -36,7 +36,6 @@ Readers get humor-forward romance with a cozy emotional landing.
 
 ## Repo Basis
 - Project Overview.md: tone sliders (comedic↔dark)
-- Author Style Variable Universe Design.pdf: humor level
 
 ## Assumptions
 - None.

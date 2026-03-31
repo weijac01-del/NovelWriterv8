@@ -37,7 +37,6 @@ Readers receive deep interiority and thematic resonance.
 ## Repo Basis
 - Guide to Writing a Fiction Novel.pdf: narrative time and interiority
 - Project Overview.md: tone/diction sliders
-- Author Style Variable Universe Design.pdf: interiority depth
 
 ## Assumptions
 - None.

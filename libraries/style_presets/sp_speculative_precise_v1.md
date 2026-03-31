@@ -37,7 +37,6 @@ Readers get credible speculation with understandable concepts.
 ## Repo Basis
 - Project Overview.md: diction slider
 - Guide to Writing a Fiction Novel.pdf: narrative clarity
-- Author Style Variable Universe Design.pdf: diction variables
 
 ## Assumptions
 - None.

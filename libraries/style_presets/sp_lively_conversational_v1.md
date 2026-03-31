@@ -36,7 +36,6 @@ Readers feel spoken-to with clarity and charm.
 
 ## Repo Basis
 - Project Overview.md: diction slider
-- Author Style Variable Universe Design.pdf: rhythm and dialogue variables
 
 ## Assumptions
 - None.

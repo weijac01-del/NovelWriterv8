@@ -37,7 +37,6 @@ Readers receive a buoyant, imaginative tone and child-friendly clarity.
 ## Repo Basis
 - Author-to-Style Palettes (Originality-safe): children’s whimsical style profile
 - Project Overview.md: tone sliders and diction ranges
-- Author Style Variable Universe Design.pdf: rhythm variables
 
 ## Assumptions
 - None.

@@ -36,7 +36,6 @@ Readers get crisp understanding of events and motives.
 
 ## Repo Basis
 - Project Overview.md: diction slider
-- Author Style Variable Universe Design.pdf: clarity and narrative distance variables
 
 ## Assumptions
 - None.

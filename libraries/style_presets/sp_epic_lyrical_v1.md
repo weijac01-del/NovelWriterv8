@@ -36,7 +36,6 @@ Readers get grandeur, layered imagery, and a sense of legend.
 
 ## Repo Basis
 - Project Overview.md: diction/rhythm sliders
-- Author Style Variable Universe Design.pdf: metaphor density and rhythm variables
 - Guide to Writing a Fiction Novel.pdf: classical structure notes
 
 ## Assumptions

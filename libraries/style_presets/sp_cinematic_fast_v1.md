@@ -35,9 +35,7 @@ Readers experience high momentum and clear action staging.
 - Emotional depth may lag if introspection is too sparse
 
 ## Repo Basis
-- Academic Novel Architecture Guide.pdf: pacing and engagement patterns
 - Project Overview.md: rhythm slider
-- Author Style Variable Universe Design.pdf: sentence rhythm variables
 
 ## Assumptions
 - None.

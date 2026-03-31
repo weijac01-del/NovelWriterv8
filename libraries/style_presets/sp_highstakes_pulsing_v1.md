@@ -35,7 +35,6 @@ Readers feel constant pressure and accelerating stakes.
 - Reader fatigue from constant intensity
 
 ## Repo Basis
-- Academic Novel Architecture Guide.pdf: engagement and pacing
 - Project Overview.md: rhythm slider
 
 ## Assumptions

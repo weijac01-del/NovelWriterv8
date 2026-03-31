@@ -35,7 +35,6 @@ Readers get momentum and clear action beats without losing character focus.
 - Character nuance may be compressed
 
 ## Repo Basis
-- Academic Novel Architecture Guide.pdf: pacing rhythms
 - Project Overview.md: rhythm slider
 
 ## Assumptions

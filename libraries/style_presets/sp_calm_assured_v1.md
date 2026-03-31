@@ -36,7 +36,6 @@ Readers experience a balanced, reliable narrative voice.
 
 ## Repo Basis
 - Project Overview.md: tone sliders
-- Author Style Variable Universe Design.pdf: rhythm variables
 
 ## Assumptions
 - None.

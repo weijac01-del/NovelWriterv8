@@ -36,7 +36,6 @@ Readers get humor and critique without heavy cynicism.
 
 ## Repo Basis
 - Project Overview.md: tone sliders (comedic↔dark)
-- Author Style Variable Universe Design.pdf: humor level variable
 
 ## Assumptions
 - ASSUMPTION: Satirical tone targets lighter darkness and moderate diction.

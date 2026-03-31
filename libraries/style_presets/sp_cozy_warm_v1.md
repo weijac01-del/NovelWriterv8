@@ -36,7 +36,6 @@ Readers feel safe, soothed, and rooted in community.
 
 ## Repo Basis
 - Project Overview.md: tone sliders (cozy↔gritty)
-- Author Style Variable Universe Design.pdf: narration distance
 
 ## Assumptions
 - None.

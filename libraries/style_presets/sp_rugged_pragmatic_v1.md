@@ -35,7 +35,6 @@ Readers get a no-nonsense voice suitable for survival or action plots.
 - Voice may feel too utilitarian
 
 ## Repo Basis
-- Author Style Variable Universe Design.pdf: diction and action orientation
 - Project Overview.md: rhythm slider
 
 ## Assumptions

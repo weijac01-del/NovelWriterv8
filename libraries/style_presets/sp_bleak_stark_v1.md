@@ -36,7 +36,6 @@ Readers feel the weight of bleak stakes without melodrama.
 
 ## Repo Basis
 - Project Overview.md: tone sliders (dark end)
-- Author Style Variable Universe Design.pdf: darkness level
 
 ## Assumptions
 - None.

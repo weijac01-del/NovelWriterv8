@@ -36,7 +36,6 @@ Readers get sophistication without losing dread and menace.
 
 ## Repo Basis
 - Project Overview.md: tone sliders
-- Author Style Variable Universe Design.pdf: darkness level
 
 ## Assumptions
 - None.

@@ -36,7 +36,6 @@ Readers feel encouraged and emotionally satisfied.
 
 ## Repo Basis
 - Project Overview.md: tone sliders
-- Author Style Variable Universe Design.pdf: affect variables
 
 ## Assumptions
 - None.

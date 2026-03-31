@@ -37,7 +37,6 @@ Readers get a sensual, emotionally charged narrative with clear intimacy beats.
 ## Repo Basis
 - Author-to-Style Palettes (Originality-safe): edgy modern romance style profile
 - Project Overview.md: content intensity sliders
-- Author Style Variable Universe Design.pdf: interiority and tone variables
 
 ## Assumptions
 - None.

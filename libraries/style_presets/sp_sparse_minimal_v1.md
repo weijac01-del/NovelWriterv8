@@ -35,7 +35,6 @@ Readers get sharp, uncluttered language and fast comprehension.
 - May feel emotionally distant
 
 ## Repo Basis
-- Author Style Variable Universe Design.pdf: sentence length and diction variables
 - Project Overview.md: rhythm slider
 
 ## Assumptions

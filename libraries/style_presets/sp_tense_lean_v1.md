@@ -37,7 +37,6 @@ Readers feel relentless forward motion and clean action readability.
 ## Repo Basis
 - Author-to-Style Palettes (Originality-safe): modern thriller style profile
 - Project Overview.md: tone/diction/voice ranges
-- Academic Novel Architecture Guide.pdf: pacing and engagement cues
 
 ## Assumptions
 - None.

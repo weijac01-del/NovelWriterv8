@@ -38,7 +38,6 @@ Readers get clean, elegant narration that foregrounds clues over melodrama.
 ## Repo Basis
 - Author-to-Style Palettes (Originality-safe): classical mystery style profile
 - Project Overview.md: tone/diction/voice ranges
-- Author Style Variable Universe Design.pdf: diction and narration distance variables
 
 ## Assumptions
 - None.

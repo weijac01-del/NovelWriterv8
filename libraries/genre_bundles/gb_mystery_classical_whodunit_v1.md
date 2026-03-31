@@ -58,9 +58,6 @@ A puzzle-first mystery with clean prose, intellectual suspense, and a surprise t
 ## Repo Basis
 - Project Overview.md → Writing craft corpus (genre conventions + reader contract) and commercial variables (audience + trope norms).
 - Project Overview.md → Tone/diction/voice range corpus (tone, diction, rhythm, narration distance, content intensity).
-- Guide to Writing a Fiction Novel_ A Craft-Focused, Cross-Genre Framework.pdf → structure guidance (classical vs modern structures, narrative time).
-- Academic Novel Architecture Guide.pdf → pacing/engagement architecture and escalation framing.
-- Master Storyteller GPT Specifications.pdf → QA and structural integrity goals (avoid drift, maintain consistency).
 
 ## Assumptions
 - ASSUMPTION: Chapter/word ranges reflect standard puzzle-mystery lengths.

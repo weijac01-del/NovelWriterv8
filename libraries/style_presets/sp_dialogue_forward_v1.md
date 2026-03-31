@@ -35,7 +35,6 @@ Readers get lively character exchange and forward momentum.
 - Too much dialogue can reduce scene grounding
 
 ## Repo Basis
-- Author Style Variable Universe Design.pdf: dialogue ratio
 - Project Overview.md: writing techniques
 
 ## Assumptions

@@ -36,7 +36,6 @@ Readers feel embedded in the protagonist’s interior experience.
 
 ## Repo Basis
 - Project Overview.md: narration distance slider
-- Author Style Variable Universe Design.pdf: interiority depth
 
 ## Assumptions
 - None.

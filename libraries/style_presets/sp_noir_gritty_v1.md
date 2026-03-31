@@ -36,7 +36,6 @@ Readers get grit, atmosphere, and moral ambiguity without sentimentality.
 
 ## Repo Basis
 - Project Overview.md: tone sliders (cozy↔gritty, sincere↔cynical)
-- Author Style Variable Universe Design.pdf: tone and diction variables
 
 ## Assumptions
 - ASSUMPTION: Noir tone emphasizes higher darkness and grit.

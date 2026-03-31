@@ -36,7 +36,6 @@ Readers are immersed in haunting mood and suspense.
 
 ## Repo Basis
 - Project Overview.md: tone sliders
-- Author Style Variable Universe Design.pdf: descriptive density variables
 
 ## Assumptions
 - None.

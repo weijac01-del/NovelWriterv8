@@ -35,7 +35,6 @@ Readers get immersive sensory detail and a luxurious voice.
 - Pacing drag from ornate prose
 
 ## Repo Basis
-- Author Style Variable Universe Design.pdf: metaphor density and descriptive density
 - Project Overview.md: diction/rhythm sliders
 
 ## Assumptions

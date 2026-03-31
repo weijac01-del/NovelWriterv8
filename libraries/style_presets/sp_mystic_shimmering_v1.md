@@ -35,7 +35,6 @@ Readers experience wonder and enchantment without losing clarity.
 - Overly abstract description
 
 ## Repo Basis
-- Author Style Variable Universe Design.pdf: sensory imagery variables
 - Project Overview.md: diction/rhythm sliders
 
 ## Assumptions

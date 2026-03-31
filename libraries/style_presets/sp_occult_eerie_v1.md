@@ -36,7 +36,6 @@ Readers experience mounting unease without losing clarity.
 
 ## Repo Basis
 - Project Overview.md: tone sliders
-- Author Style Variable Universe Design.pdf: sensory modality variables
 
 ## Assumptions
 - None.

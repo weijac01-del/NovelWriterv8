@@ -36,7 +36,6 @@ Readers gain clarity and context with measured emotional proximity.
 
 ## Repo Basis
 - Project Overview.md: narration distance slider
-- Author Style Variable Universe Design.pdf: narration distance variable
 
 ## Assumptions
 - None.

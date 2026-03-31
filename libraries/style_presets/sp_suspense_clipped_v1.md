@@ -35,7 +35,6 @@ Readers feel suspense through tight sentences and clear stakes.
 - Overuse of cliffhangers may feel manipulative
 
 ## Repo Basis
-- Academic Novel Architecture Guide.pdf: pacing cadences
 - Project Overview.md: rhythm slider
 
 ## Assumptions
