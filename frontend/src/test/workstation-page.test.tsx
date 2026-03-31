@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
 import type { WorkstationGraphResponse } from '../types/api';
 
@@ -1467,9 +1467,17 @@ beforeEach(() => {
   } as never);
 });
 
+const archiveSiegeProject = {
+  ...DEFAULT_TEST_PROJECT,
+  project_id: 'PROJ-001',
+  title: 'Archive Siege',
+  run_id: 'GPRUN-ARCHIVE-001',
+  spec_id: 'SPEC-000001',
+};
+
 describe('Archive Siege workstation page', () => {
   it('renders the flagship shell, exposes the pre-draft control matrix, and keeps release export visibly gated', async () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
 
@@ -1526,7 +1534,7 @@ describe('Archive Siege workstation page', () => {
   });
 
   it('opens pre-draft artifacts inside the workstation and supports structured save plus scene-plan editing', async () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Character Map')).toBeInTheDocument());
 
@@ -1562,14 +1570,14 @@ describe('Archive Siege workstation page', () => {
   });
 
   it('honors the planning tab route parameter for Writing Studio reentry', async () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning');
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
     expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('active');
   });
 
   it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Archive Siege' })).toBeInTheDocument());
 
@@ -1579,11 +1587,11 @@ describe('Archive Siege workstation page', () => {
     expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003', 'PROJ-001');
 
     await userEvent.click(screen.getByText('1. The Breach'));
-    await waitFor(() => expect(screen.getByText('Continuity updates')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Review continuity updates' })).toBeInTheDocument());
     expect(screen.getByText('Chapter Brief')).toBeInTheDocument();
-    expect(screen.getByText(/Locked blueprint version: SPEC-000001/i)).toBeInTheDocument();
-    expect(screen.getByText(/Planning rationale: Keep the ledger custody chain/i)).toBeInTheDocument();
-    expect(screen.getByText(/Continuity impact: If committed, the custody ledger updates/i)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint version: SPEC-000001/i)).toBeInTheDocument();
+    expect(screen.getByText(/POV: Reyes · Target: 1800 words/i)).toBeInTheDocument();
+    expect(screen.getByText('Mara Vale')).toBeInTheDocument();
     await userEvent.click(screen.getByText('update-manuscript'));
     await userEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
     expect(updateChapterPacket).toHaveBeenCalledWith(
@@ -1607,11 +1615,13 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getByText('2. Public Record'));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure pass' })).toBeInTheDocument());
-    expect(screen.getByText(/Why it matters: The governing structure and scene plan both require an explicit debate beat/i)).toBeInTheDocument();
-    expect(screen.getByText(/Closure requirements: Restore the public hearing escalation\., Preserve Reyes as the visible pressure lens\./i)).toBeInTheDocument();
-    expect(screen.getByText('Export readiness preview')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Run Story & Structure pass' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure' })).toBeInTheDocument());
+    expect(screen.getByText('Revision Passes')).toBeInTheDocument();
+    expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bring the chapter back into line with the planned debate beat\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Proposed fix: Add a visible public-hearing escalation paragraph\./i)).toBeInTheDocument();
+    expect(screen.getByText('Export Readiness')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Run Story & Structure' }));
     expect(reviseChapterPacket).toHaveBeenCalledWith(
       'CHPK-ARCHIVE-002',
       {

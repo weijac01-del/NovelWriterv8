@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import { ArtifactBrowserPage } from '../pages/ArtifactBrowserPage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
@@ -34,7 +34,7 @@ describe('artifact browser truth', () => {
       },
     } as never));
 
-    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts');
+    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     // Wait for the table to render
     await waitFor(() => {
@@ -60,7 +60,7 @@ describe('artifact browser truth', () => {
       },
     } as never));
 
-    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts');
+    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     await waitFor(() => {
       expect(screen.getByText('SPEC-000001')).toBeInTheDocument();
@@ -87,7 +87,7 @@ describe('artifact browser truth', () => {
       },
     } as never));
 
-    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts');
+    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     await waitFor(() => {
       expect(screen.getByText('ART-001')).toBeInTheDocument();

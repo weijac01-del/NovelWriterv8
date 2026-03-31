@@ -1201,7 +1201,7 @@ def _chapter_packet_brief_document(
     dependencies: list[dict[str, Any]],
 ) -> dict[str, Any]:
     chapter_number = int(packet.get("chapter_number") or 0)
-    packet_id = str(packet.get("packet_id") or _chapter_packet_identity(chapter_number))
+    packet_id = str(packet.get("packet_id") or f"CHPK-{chapter_number:03d}")
     return {
         "document_id": f"BRIEF-{packet_id}",
         "document_type": "chapter_brief",
@@ -1658,9 +1658,7 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
             ],
         ),
     }
-
-
-def _chapter_packet_identity(chapter_number: int, project_id: str = DEFAULT_PROJECT_ID) -> str:
+def _chapter_packet_identity(chapter_number: int, project_id: str) -> str:
     if project_id == DEFAULT_PROJECT_ID:
         return f"CHPK-ARCHIVE-{chapter_number:03d}"
     return f"CHPK-{project_id}-{chapter_number:03d}"
@@ -1672,7 +1670,7 @@ def _chapter_packet_revision_id(packet_id: str, revision_number: int) -> str:
 
 def _chapter_packet_current_ids(state: dict[str, Any]) -> dict[str, str]:
     mapping = state.setdefault("chapter_packet_current_ids", {})
-    project_id = str(state.get("project_id") or DEFAULT_PROJECT_ID)
+    project_id = str(state.get("project_id") or "")
     if project_id == DEFAULT_PROJECT_ID:
         for chapter in _archive_siege_planning_chapters():
             packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
@@ -2318,8 +2316,16 @@ def _sync_packet_governing_evidence(
     project_id = str(
         packet.get("trace_metadata", {}).get("project_id")
         or packet.get("project_id")
-        or DEFAULT_PROJECT_ID
+        or (
+            DEFAULT_PROJECT_ID
+            if str(packet.get("packet_id") or packet.get("artifact_id") or "").startswith(
+                "CHPK-ARCHIVE-"
+            )
+            else ""
+        )
     )
+    if not project_id:
+        raise ValueError("Chapter packet is missing project context.")
     spec = spec_payload or (
         _archive_siege_active_spec()
         if project_id == DEFAULT_PROJECT_ID
@@ -4777,10 +4783,12 @@ def _archive_siege_checkpoint_blueprint() -> list[dict[str, Any]]:
     ]
 
 
-def _archive_siege_project_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _archive_siege_project_state(project_id: str) -> dict[str, Any]:
     chapter_packet_current_ids = {
-        _chapter_packet_identity(chapter["chapter_number"]): _chapter_packet_identity(
-            chapter["chapter_number"]
+        _chapter_packet_identity(
+            chapter["chapter_number"], project_id
+        ): _chapter_packet_identity(
+            chapter["chapter_number"], project_id
         )
         for chapter in _archive_siege_planning_chapters()
     }
@@ -4873,7 +4881,7 @@ def _archive_siege_project_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[s
         "last_selected_artifact_id": ARCHIVE_SIEGE_SPEC_ID,
         "last_selected_row_id": "PLAN-SPEC-000001-001",
         "chapter_packet_current_ids": chapter_packet_current_ids,
-        "last_selected_chapter_packet_id": _chapter_packet_identity(2),
+        "last_selected_chapter_packet_id": _chapter_packet_identity(2, project_id),
     }
 
 
@@ -5529,10 +5537,10 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
     state = (
         json.loads(state_path.read_text(encoding="utf-8"))
         if state_path.exists()
-        else _archive_siege_project_state()
+        else _archive_siege_project_state(DEFAULT_PROJECT_ID)
     )
     chapter_packets = (
-        _list_chapter_packets()
+        _list_chapter_packets(DEFAULT_PROJECT_ID)
         if state_path.exists()
         else list(_chapter_packet_seed_payloads().values())
     )
@@ -5741,7 +5749,7 @@ def _ensure_archive_siege_seeded() -> None:
         )
         workstation_path = _workstation_state_path(DEFAULT_PROJECT_ID)
         if not workstation_path.exists():
-            _write_json(workstation_path, _archive_siege_project_state())
+        _write_json(workstation_path, _archive_siege_project_state(DEFAULT_PROJECT_ID))
         _archive_siege_export_seed_files()
     finally:
         _ARCHIVE_SIEGE_SEEDING = False
@@ -6730,7 +6738,7 @@ def _predraft_artifact_validation_errors(
     return errors
 
 
-def _predraft_validation_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _predraft_validation_state(project_id: str) -> dict[str, Any]:
     if project_id != DEFAULT_PROJECT_ID:
         spec = _project_spec_payload(project_id)
         planning_artifact = _project_planning_artifact(project_id)
@@ -7083,7 +7091,7 @@ def _save_workstation_state(project_id: str, state: dict) -> None:
     _write_json(_workstation_state_path(project_id), state)
 
 
-def _ensure_chapter_packets_seeded(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _ensure_chapter_packets_seeded(project_id: str) -> None:
     state = _load_workstation_state(project_id)
     current_ids = _chapter_packet_current_ids(state)
     rows = {row["chapter_number"]: row for row in _project_planning_rows(project_id)}
@@ -7163,7 +7171,7 @@ def _resolve_chapter_packet_artifact_id(
     return packet_ref
 
 
-def _load_chapter_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _load_chapter_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     artifact_id = _resolve_chapter_packet_artifact_id(packet_ref, project_id)
     payload = _seed_artifact_if_missing(artifact_id)
     if payload.get("metadata", {}).get("type") != "chapter_packet":
@@ -7171,7 +7179,7 @@ def _load_chapter_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) 
     return payload
 
 
-def _list_chapter_packets(project_id: str = DEFAULT_PROJECT_ID) -> list[dict[str, Any]]:
+def _list_chapter_packets(project_id: str) -> list[dict[str, Any]]:
     _ensure_chapter_packets_seeded(project_id)
     state = _load_workstation_state(project_id)
     current_ids = _chapter_packet_current_ids(state)
@@ -7296,7 +7304,7 @@ def _chapter_packet_release_state_from_packets(
     }
 
 
-def _chapter_packet_release_state(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _chapter_packet_release_state(project_id: str) -> dict[str, Any]:
     return _chapter_packet_release_state_from_packets(
         _list_chapter_packets(project_id), project_id
     )
@@ -7651,7 +7659,7 @@ def _build_pending_continuity_proposals(packet: dict[str, Any]) -> list[dict[str
     return proposals
 
 
-def _build_v2_ledger_from_packets(project_id: str = DEFAULT_PROJECT_ID) -> ContinuityLedgerV2:
+def _build_v2_ledger_from_packets(project_id: str) -> ContinuityLedgerV2:
     ledger = ContinuityLedgerV2(
         _project_continuity_ledger_id(project_id), _project_spec_id(project_id)
     )
@@ -7712,7 +7720,7 @@ def _project_runtime_artifact_payload(
     return payload
 
 
-def _refresh_continuity_ledger_artifact(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _refresh_continuity_ledger_artifact(project_id: str) -> dict[str, Any]:
     ledger = _build_v2_ledger_from_packets(project_id)
     snapshot = ledger.snapshot()
     artifact_id = _project_continuity_ledger_id(project_id)
@@ -7870,7 +7878,7 @@ def _evaluate_packet_qa(
     return packet_copy["qa_gate_results"]
 
 
-def _refresh_qa_artifact(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _refresh_qa_artifact(project_id: str) -> dict[str, Any]:
     packets = _list_chapter_packets(project_id)
     artifact_id = _project_qa_artifact_id(project_id)
     artifact = _project_runtime_artifact_payload(
@@ -7933,7 +7941,7 @@ def _refresh_qa_artifact(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]
     return artifact
 
 
-def _refresh_revision_artifact(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _refresh_revision_artifact(project_id: str) -> dict[str, Any]:
     packets = _list_chapter_packets(project_id)
     artifact_id = _project_revision_artifact_id(project_id)
     artifact = _project_runtime_artifact_payload(
@@ -7995,7 +8003,7 @@ def _refresh_revision_artifact(project_id: str = DEFAULT_PROJECT_ID) -> dict[str
     return artifact
 
 
-def _refresh_editorial_brief(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _refresh_editorial_brief(project_id: str) -> dict[str, Any]:
     packets = _list_chapter_packets(project_id)
     artifact_id = _project_editorial_brief_id(project_id)
     artifact = _project_runtime_artifact_payload(
@@ -8040,7 +8048,7 @@ def _refresh_editorial_brief(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, 
     return artifact
 
 
-def _refresh_export_manifest(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _refresh_export_manifest(project_id: str) -> dict[str, Any]:
     artifact_id = _project_export_manifest_id(project_id)
     artifact = _project_runtime_artifact_payload(
         artifact_id,
@@ -8087,7 +8095,7 @@ def _refresh_export_manifest(project_id: str = DEFAULT_PROJECT_ID) -> dict[str, 
     return artifact
 
 
-def _refresh_chapter_factory_derivatives(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _refresh_chapter_factory_derivatives(project_id: str) -> None:
     _refresh_continuity_ledger_artifact(project_id)
     _refresh_qa_artifact(project_id)
     _refresh_revision_artifact(project_id)
@@ -8095,16 +8103,16 @@ def _refresh_chapter_factory_derivatives(project_id: str = DEFAULT_PROJECT_ID) -
     _refresh_export_manifest(project_id)
 
 
-def _refresh_release_projection(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _refresh_release_projection(project_id: str) -> None:
     _refresh_export_manifest(project_id)
 
 
-def _refresh_post_continuity(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _refresh_post_continuity(project_id: str) -> None:
     _refresh_continuity_ledger_artifact(project_id)
     _refresh_export_manifest(project_id)
 
 
-def _refresh_post_qa(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _refresh_post_qa(project_id: str) -> None:
     _refresh_qa_artifact(project_id)
     _refresh_revision_artifact(project_id)
     _refresh_editorial_brief(project_id)
@@ -8336,7 +8344,7 @@ def _create_spec_change_request(
     return payload
 
 
-def _require_chapter_factory_upstream_gates(project_id: str = DEFAULT_PROJECT_ID) -> None:
+def _require_chapter_factory_upstream_gates(project_id: str) -> None:
     spec = _project_spec_payload(project_id)
     if spec.get("lock_status") != "locked":
         raise HTTPException(
@@ -8425,7 +8433,7 @@ def _update_packet_manuscript(
     return updated
 
 
-def _draft_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     row = _project_scene_plan_row_for_packet(project_id, packet)
@@ -8558,7 +8566,7 @@ def _review_packet_continuity(
     return updated
 
 
-def _rerun_packet_qa(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _rerun_packet_qa(packet_ref: str, project_id: str) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
@@ -8658,7 +8666,7 @@ def _apply_packet_revision(
     return updated
 
 
-def _regenerate_packet(packet_ref: str, project_id: str = DEFAULT_PROJECT_ID) -> dict[str, Any]:
+def _regenerate_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     row = _project_scene_plan_row_for_packet(project_id, packet)

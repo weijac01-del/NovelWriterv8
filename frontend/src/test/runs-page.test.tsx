@@ -3,7 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { RunsPage } from '../pages/RunsPage';
-import { renderWithProviders } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 
 vi.mock('../api/client', () => ({
   getRuns: vi.fn(),
@@ -36,6 +36,7 @@ describe('runs page', () => {
         <Route path="/new-run" element={<div>Run detail route</div>} />
       </Routes>,
       ['/runs'],
+      { project: DEFAULT_TEST_PROJECT },
     );
 
     await waitFor(() => {

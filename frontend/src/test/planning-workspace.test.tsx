@@ -17,6 +17,7 @@ const mockReorderPlanningBoard = vi.mocked(reorderPlanningBoard);
 
 const board = {
   run_id: 'GPRUN-1',
+  project_id: 'PROJ-001',
   spec_id: 'SPEC-1',
   artifact_id: 'PLAN-1',
   variant_key: 'default',

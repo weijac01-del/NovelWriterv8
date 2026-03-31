@@ -519,15 +519,16 @@ export function WorkstationPage() {
     summary?: string,
   ) => {
     const current = runtimeControls.find((control) => control.control_path === controlPath);
+    const activeProjectLabel = graphQuery.data?.project_title ?? projectId ?? 'the active project';
     if (current?.selected_id === selectedId) return;
     if (specLockStatus === 'locked') {
       specChangeRequestMutation.mutate({
-        rationale: `Change ${current?.group ?? controlPath} from ${current?.selected_id ?? 'default'} to ${selectedId} for Archive Siege.`,
+        rationale: `Change ${current?.group ?? controlPath} from ${current?.selected_id ?? 'default'} to ${selectedId} for ${activeProjectLabel}.`,
         requestedChanges: [{
           field_path: controlPath,
           current_value: current?.selected_id ?? null,
           requested_value: selectedId,
-          rationale: summary ?? `${label} selected from the surfaced Archive Siege control layer.`,
+          rationale: summary ?? `${label} selected from the surfaced runtime control layer for ${activeProjectLabel}.`,
         }],
       });
       return;

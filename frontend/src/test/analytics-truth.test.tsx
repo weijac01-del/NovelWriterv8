@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import { AnalyticsPage } from '../pages/AnalyticsPage';
-import { renderWithProviders } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 
 vi.mock('../api/client', () => ({
-  getPipelineAnalytics: vi.fn(),
-  getQATrends: vi.fn(),
+  getProjectPipelineAnalytics: vi.fn(),
+  getProjectQATrends: vi.fn(),
 }));
 
-import { getPipelineAnalytics, getQATrends } from '../api/client';
+import { getProjectPipelineAnalytics, getProjectQATrends } from '../api/client';
 
 describe('analytics page truth', () => {
   beforeEach(() => {
@@ -16,7 +16,7 @@ describe('analytics page truth', () => {
   });
 
   it('does not show "No Data Yet" when trends data exists even if analytics summary has zero runs', async () => {
-    vi.mocked(getPipelineAnalytics).mockResolvedValue({
+    vi.mocked(getProjectPipelineAnalytics).mockResolvedValue({
       total_runs: 0,
       successful_runs: 0,
       failed_runs: 0,
@@ -33,7 +33,7 @@ describe('analytics page truth', () => {
       last_updated: '',
     } as never);
 
-    vi.mocked(getQATrends).mockResolvedValue({
+    vi.mocked(getProjectQATrends).mockResolvedValue({
       trends: [
         {
           run_id: 'GPRUN-001',
@@ -50,7 +50,7 @@ describe('analytics page truth', () => {
       revision_rate: 0,
     } as never);
 
-    renderWithProviders(<AnalyticsPage />);
+    renderWithProviders(<AnalyticsPage />, ['/analytics'], { project: DEFAULT_TEST_PROJECT });
 
     // Should NOT show "No Data Yet" because trends exist
     await waitFor(() => {
@@ -61,7 +61,7 @@ describe('analytics page truth', () => {
   });
 
   it('shows "No Data Yet" when both analytics and trends are empty', async () => {
-    vi.mocked(getPipelineAnalytics).mockResolvedValue({
+    vi.mocked(getProjectPipelineAnalytics).mockResolvedValue({
       total_runs: 0,
       successful_runs: 0,
       failed_runs: 0,
@@ -78,19 +78,19 @@ describe('analytics page truth', () => {
       last_updated: '',
     } as never);
 
-    vi.mocked(getQATrends).mockResolvedValue({
+    vi.mocked(getProjectQATrends).mockResolvedValue({
       trends: [],
       overall_pass_rate: 0,
       revision_rate: 0,
     } as never);
 
-    renderWithProviders(<AnalyticsPage />);
+    renderWithProviders(<AnalyticsPage />, ['/analytics'], { project: DEFAULT_TEST_PROJECT });
 
     expect(await screen.findByText('No project data yet')).toBeInTheDocument();
   });
 
   it('renders analytics summary without crashing when stage_aggregates is present', async () => {
-    vi.mocked(getPipelineAnalytics).mockResolvedValue({
+    vi.mocked(getProjectPipelineAnalytics).mockResolvedValue({
       total_runs: 2,
       successful_runs: 1,
       failed_runs: 1,
@@ -109,13 +109,13 @@ describe('analytics page truth', () => {
       last_updated: '2026-01-15',
     } as never);
 
-    vi.mocked(getQATrends).mockResolvedValue({
+    vi.mocked(getProjectQATrends).mockResolvedValue({
       trends: [],
       overall_pass_rate: 0.5,
       revision_rate: 0.5,
     } as never);
 
-    renderWithProviders(<AnalyticsPage />);
+    renderWithProviders(<AnalyticsPage />, ['/analytics'], { project: DEFAULT_TEST_PROJECT });
 
     // Should render the analytics page title (not "No Data Yet")
     expect(await screen.findByText('Total Workflows')).toBeInTheDocument();
