@@ -3322,15 +3322,16 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
 }
 
 .project-context-bar-title {
-  font-size: var(--text-xl);
+  font-size: 1.3rem;
   font-weight: var(--font-bold);
   color: var(--color-text);
   display: flex;
@@ -3375,6 +3376,27 @@ img, svg {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
   font-weight: var(--font-semibold);
+}
+
+.ws-layout-grid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 300px;
+  gap: 18px;
+  min-height: calc(100vh - 170px);
+}
+
+.ws-left-column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.ws-center-column {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 12px;
+  min-height: 0;
 }
 
 /* --- Workstation Section Headers --- */
@@ -3603,6 +3625,22 @@ img, svg {
   flex-wrap: wrap;
 }
 
+.ws-revision-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-right: 6px;
+}
+
+.ws-main-workspace {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-5);
+  background: linear-gradient(180deg, #fff 0%, #fcfdff 100%);
+}
+
 /* --- Planning Board View Tabs --- */
 .planning-view-tabs {
   display: flex;
@@ -3610,7 +3648,8 @@ img, svg {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 4px;
+  padding: 3px;
+  width: fit-content;
 }
 
 .planning-view-tab {
@@ -3637,6 +3676,106 @@ img, svg {
   background: var(--color-bg-secondary);
   box-shadow: var(--shadow-sm);
   font-weight: var(--font-semibold);
+}
+
+.ws-planning-summary {
+  padding: 12px;
+  border: 1px solid var(--color-border-subtle, #e2e8f0);
+}
+
+.ws-planning-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ws-outliner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ws-outliner-item {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-outliner-item:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-outliner-index {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-secondary);
+  min-width: 44px;
+}
+
+.ws-outliner-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ws-outliner-title {
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+.ws-outliner-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.ws-corkboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ws-corkcard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #fffef8;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-corkcard h4 {
+  margin: 8px 0 6px;
+  font-size: var(--text-sm);
+}
+
+.ws-corkcard p {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.ws-corkcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ws-corkcard-chapter,
+.ws-corkcard-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
 }
 
 /* --- Structured data display (replaces raw JSON) --- */

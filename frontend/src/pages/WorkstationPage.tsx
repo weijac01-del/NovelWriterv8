@@ -4,7 +4,6 @@ import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
 import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';
 import type { ColDef, RowDragEndEvent } from '@ag-grid-community/core';
-import Editor from '@monaco-editor/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   approveChapterPacket,
@@ -80,7 +79,7 @@ interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
 }
 
-const VALID_WORKSPACE_TABS = ['artifact', 'planning', 'raw'] as const;
+const VALID_WORKSPACE_TABS = ['artifact', 'planning'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
 const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export'] as const;
 type InspectorTab = (typeof VALID_INSPECTOR_TABS)[number];
@@ -318,6 +317,7 @@ export function WorkstationPage() {
   const [manualPacketKey, setManualPacketKey] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+  const [planningView, setPlanningView] = useState<'binder' | 'outliner' | 'corkboard'>('binder');
   const [artifactDraft, setArtifactDraft] = useState<ArtifactDraftState | null>(null);
   const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(initialWorkspaceTab);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initialInspectorTab);
@@ -1322,9 +1322,11 @@ export function WorkstationPage() {
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
     if (!artifactPayload) return <EmptyState message="No open document selected." />;
     if (workspaceTab === 'planning') {
+      const planningRows = planningQuery.data?.rows ?? [];
+      const sortedRows = [...planningRows].sort((a, b) => a.order - b.order);
       return (
         <div className="flex flex-col gap-3">
-          <div className="card" style={{ padding: 12 }}>
+          <div className="card ws-planning-summary">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div>
                 <p><strong>Scene Planner</strong></p>
@@ -1359,7 +1361,7 @@ export function WorkstationPage() {
               <p key={reason} className="text-xs text-muted" style={{ marginTop: 6 }}>{reason}</p>
             ))}
           </div>
-          <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="ws-planning-topbar">
             <div className="flex items-center gap-2 flex-wrap">
               <label className="text-xs text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 Sort
@@ -1385,65 +1387,69 @@ export function WorkstationPage() {
             </div>
             <Badge label={planningQuery.data?.lock_status ?? 'unlocked'} variant={planningQuery.data?.lock_status === 'locked' ? 'locked' : 'unlocked'} />
           </div>
+          <div className="planning-view-tabs" role="tablist" aria-label="Planning view mode">
+            <button className={`planning-view-tab ${planningView === 'binder' ? 'active' : ''}`} onClick={() => setPlanningView('binder')}>Binder</button>
+            <button className={`planning-view-tab ${planningView === 'outliner' ? 'active' : ''}`} onClick={() => setPlanningView('outliner')}>Outliner</button>
+            <button className={`planning-view-tab ${planningView === 'corkboard' ? 'active' : ''}`} onClick={() => setPlanningView('corkboard')}>Corkboard</button>
+          </div>
           {planningQuery.isLoading ? (
             <LoadingSpinner size="sm" message="Loading scene plan…" />
           ) : (
             <>
               {planningQuery.data?.reorder_disabled_reason && <p className="text-xs text-muted">{planningQuery.data.reorder_disabled_reason}</p>}
               {planningQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted">{note}</p>)}
-              <div className="ag-theme-quartz" style={{ width: '100%', height: 360 }}>
-                <AgGridReact<PlanningRow>
-                  modules={[ClientSideRowModelModule]}
-                  rowData={planningQuery.data?.rows ?? []}
-                  getRowId={(params) => params.data.id}
-                  columnDefs={columnDefs}
-                  rowDragManaged={planningQuery.data?.reorder_enabled && planningQuery.data?.lock_status !== 'locked'}
-                  suppressMoveWhenRowDragging={!planningQuery.data?.reorder_enabled || planningQuery.data?.lock_status === 'locked'}
-                  animateRows
-                  onRowDragEnd={onPlanningDragEnd}
-                  onCellValueChanged={(event) => {
-                    if (planningQuery.data?.lock_status === 'locked') return;
-                    const field = event.colDef.field;
-                    if (!field) return;
-                    rowUpdateMutation.mutate({ id: event.data.id, patch: { [field]: event.newValue } });
-                  }}
-                />
-              </div>
+              {planningView === 'binder' && (
+                <div className="ag-theme-quartz" style={{ width: '100%', height: 360 }}>
+                  <AgGridReact<PlanningRow>
+                    modules={[ClientSideRowModelModule]}
+                    rowData={planningRows}
+                    getRowId={(params) => params.data.id}
+                    columnDefs={columnDefs}
+                    rowDragManaged={planningQuery.data?.reorder_enabled && planningQuery.data?.lock_status !== 'locked'}
+                    suppressMoveWhenRowDragging={!planningQuery.data?.reorder_enabled || planningQuery.data?.lock_status === 'locked'}
+                    animateRows
+                    onRowDragEnd={onPlanningDragEnd}
+                    onCellValueChanged={(event) => {
+                      if (planningQuery.data?.lock_status === 'locked') return;
+                      const field = event.colDef.field;
+                      if (!field) return;
+                      rowUpdateMutation.mutate({ id: event.data.id, patch: { [field]: event.newValue } });
+                    }}
+                  />
+                </div>
+              )}
+              {planningView === 'outliner' && (
+                <div className="ws-outliner-list">
+                  {sortedRows.map((row) => (
+                    <button key={row.id} className="ws-outliner-item" onClick={() => setFilterStatus(row.status)}>
+                      <span className="ws-outliner-index">Ch. {row.chapter_number}</span>
+                      <span className="ws-outliner-main">
+                        <span className="ws-outliner-title">{row.title || 'Untitled scene'}</span>
+                        <span className="ws-outliner-meta">{row.structure_role} · {row.pov} · {row.target_words} words</span>
+                      </span>
+                      <Badge label={row.status} variant={statusVariant(row.status)} />
+                    </button>
+                  ))}
+                </div>
+              )}
+              {planningView === 'corkboard' && (
+                <div className="ws-corkboard-grid">
+                  {sortedRows.map((row) => (
+                    <article key={row.id} className="ws-corkcard">
+                      <div className="ws-corkcard-head">
+                        <span className="ws-corkcard-chapter">Chapter {row.chapter_number}</span>
+                        <Badge label={row.status} variant={statusVariant(row.status)} />
+                      </div>
+                      <h4>{row.title || 'Untitled scene'}</h4>
+                      <p>{row.notes?.trim() || 'No scene notes yet. Add intent, conflict, and outcome to guide drafting.'}</p>
+                      <div className="ws-corkcard-meta">{row.structure_role} · {row.pov} · target {row.target_words} words</div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </>
           )}
         </div>
-      );
-    }
-    if (workspaceTab === 'raw') {
-      return (
-        <>
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <input
-                type="checkbox"
-                checked={createRevision}
-                onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
-              />
-              Save new version
-            </label>
-            <button className="btn btn-primary" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save document</button>
-          </div>
-          {jsonError && <p className="text-xs text-danger">{jsonError}</p>}
-          {validationErrors.length > 0 && <ValidationCallout errors={validationErrors} isValid={false} />}
-          <Editor
-            height="320px"
-            defaultLanguage="json"
-            value={rawText}
-            onChange={(value) => {
-              updateArtifactDraft((current) => ({
-                ...current,
-                rawText: value ?? '',
-                jsonError: null,
-              }));
-            }}
-            options={{ minimap: { enabled: false }, automaticLayout: true }}
-          />
-        </>
       );
     }
     if (isStructuredArtifact && parsedPayload && editorProfileQuery.data?.json_schema && editorProfileQuery.data?.ui_schema) {
@@ -1672,9 +1678,9 @@ export function WorkstationPage() {
         </div>
       )}
 
-    <div style={{ display: 'grid', gridTemplateColumns: '260px minmax(0, 1fr) 300px', gap: 16, minHeight: 'calc(100vh - 160px)' }}>
+    <div className="ws-layout-grid">
       {/* Left column: stage rail + binder */}
-      <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 12, minHeight: 0 }}>
+      <div className="ws-left-column">
         {renderStageRail()}
         <div className="card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
           <div className="ws-section-header" style={{ padding: '0 var(--space-2) var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
@@ -1709,12 +1715,12 @@ export function WorkstationPage() {
       </div>
 
       {/* Center column: document header + tabs + workspace */}
-      <div style={{ display: 'grid', gridTemplateRows: 'auto auto auto 1fr', gap: 12, minHeight: 0 }}>
+      <div className="ws-center-column">
         <div className="card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="ws-doc-title">{activeArtifactTitle}</div>
-              <div className="ws-doc-meta">{currentCheckpoint?.label ?? 'Review Gate'}</div>
+              <div className="ws-doc-meta">{currentCheckpoint?.label ?? 'Review Gate'} · {artifactId}</div>
             </div>
             <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
               <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
@@ -1726,9 +1732,16 @@ export function WorkstationPage() {
             <div className="ws-tabs">
               <button className={`ws-tab ${workspaceTab === 'artifact' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
               <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
-              <button className={`ws-tab ${workspaceTab === 'raw' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('raw')}>Source</button>
             </div>
             <div className="flex items-center gap-2">
+              <label className="ws-revision-toggle">
+                <input
+                  type="checkbox"
+                  checked={createRevision}
+                  onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
+                />
+                Save as revision
+              </label>
               {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
               {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
               {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
@@ -1739,7 +1752,11 @@ export function WorkstationPage() {
 
         {renderChapterQueue()}
         {showRuntimeControls && renderRuntimeControls(runtimeControls)}
-        <div className="card" style={{ minHeight: 0, overflow: 'auto', padding: 'var(--space-4)' }}>{renderArtifactWorkspace()}</div>
+        <div className="card ws-main-workspace">
+          {validationErrors.length > 0 && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
+          {jsonError && <p className="text-xs text-danger" style={{ marginBottom: 8 }}>{jsonError}</p>}
+          {renderArtifactWorkspace()}
+        </div>
       </div>
 
       {/* Right column: inspector */}
