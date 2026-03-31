@@ -5,6 +5,7 @@ import { getRuns } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -230,7 +231,10 @@ export function RunsPage() {
     <div className="runs-history-page">
       <div className="page-header runs-history-header">
         <div>
-          <h1 className="page-title">Workflow History</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="page-title">Workflow History</h1>
+            <ModeIndicator compact />
+          </div>
           <p className="page-subtitle">
             {currentProjectTitle
               ? `${currentProjectTitle} — Review past and current writing sessions`

@@ -94,7 +94,7 @@ export function PlanningHubPage() {
               No planning boards for this project yet. Start a guided workflow or create a new project to generate your first planning board.
             </p>
             <div className="flex gap-2" style={{ marginTop: 12 }}>
-              <Link className="btn btn-primary" to="/new-run">Start a New Project</Link>
+              <Link className="btn btn-primary" to={buildProjectPath('/new-run', currentProjectId)}>Start a Guided Workflow</Link>
               <button className="btn btn-secondary" onClick={openWritingStudio}>Open Writing Studio</button>
             </div>
           </div>

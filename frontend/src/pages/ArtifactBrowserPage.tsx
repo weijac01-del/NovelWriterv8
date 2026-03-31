@@ -6,6 +6,7 @@ import { DataTable } from '../components/shared/DataTable';
 import { FilterBar } from '../components/shared/FilterBar';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
@@ -273,7 +274,10 @@ export function ArtifactBrowserPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Documents</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="page-title">Documents</h1>
+            {effectiveScope === 'project' && <ModeIndicator compact />}
+          </div>
           <p className="page-subtitle">
             {effectiveScope === 'project'
               ? `${currentProjectTitle ?? currentProjectId} — Project document library`

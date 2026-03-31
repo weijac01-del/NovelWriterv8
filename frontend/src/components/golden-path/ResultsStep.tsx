@@ -63,7 +63,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     surfaces,
     blockers,
     isLoading: handoffLoading,
-    isError: handoffError,
     isExportReady,
     hasEditorialIssues,
     governanceActions,
