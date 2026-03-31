@@ -18,29 +18,43 @@ The AI writer is downstream of research and Blueprint governance. Preserve that 
 
 ## 1) Classify the Task Before You Start
 
-Choose one class first. Re-classify if scope grows.
+Choose one class first. Re-classify only if scope grows.
 
 ### A. Scoped task (default)
-Examples: copy/label tweaks, narrow docs edits, small bug fixes, isolated component/page polish.
+Examples:
+- docs-only wording/structure/navigation update
+- copy/UI text/label tweak
+- small bug fix in one file or one component
+- isolated page/component polish without shared contract changes
 
 ### B. Moderate feature task
-Examples: page-level feature work, bounded route/API changes, cross-file changes across one product surface.
+Examples:
+- page-level feature spanning several files in one product surface
+- bounded route/API change with matching UI updates
+- one-surface refactor touching multiple modules but not shared architecture
 
 ### C. Architecture / cross-cutting task
-Examples: product-model changes, governance/state/schema changes, workflow/runtime architecture shifts, shared infra/setup/CI/task-runner changes.
+Examples:
+- governance/state/schema model changes
+- workflow/runtime architecture shifts across surfaces
+- shared infra/setup/CI/task-runner changes
+- changes that alter canonical document taxonomy/dependency rules
+
+If scope expands into another class, escalate at that point.
 
 ---
 
 ## 2) Reading Policy by Task Class
 
-### Scoped
-- Read touched files and immediate dependencies first.
-- Read only the minimum governing docs needed for that surface.
-- Do **not** block small tasks on a full canon-library reading sweep.
+### Scoped (default)
+- Read touched files first.
+- Read immediate dependencies only as needed.
+- Read the minimum governing docs needed for accuracy.
+- Do **not** block simple tasks on broad canon sweeps.
 
 ### Moderate
-- Read relevant implementation files plus the most relevant architecture/product docs for impacted surfaces.
-- Expand reading only where assumptions cross boundaries.
+- Read impacted implementation files plus relevant architecture/product docs for that surface.
+- Expand reading only when assumptions cross boundaries.
 
 ### Architecture / cross-cutting
 - Use the full canon-heavy reading bar before implementation claims.
@@ -67,18 +81,18 @@ Examples: product-model changes, governance/state/schema changes, workflow/runti
 
 ## 3) Validation Policy by Task Class
 
-### Scoped
-- Run targeted validation for touched areas.
-- No mandatory full baseline suite before coding.
-- Escalate to broader validation if scope expands or shared/high-risk surfaces are touched.
+### Scoped (default)
+- Run targeted validation for touched areas only.
+- No mandatory full baseline suite for docs-only, copy-only, or small isolated fixes.
+- Escalate only if scope expands or shared/high-risk surfaces are touched.
 
 ### Moderate
 - Run broader impacted-layer validation (backend/frontend/type-check/build/tests as relevant).
-- Run full suite when shared contracts, schemas, setup, or multiple core surfaces are affected.
+- Run full suite only when shared contracts/schemas/setup or multiple core surfaces are affected.
 
 ### Architecture / cross-cutting
 - Run full affected-stack validation, and usually the full repo suite.
-- For CI/setup/task-runner/dependency/schema/governance changes, treat full-suite validation as required before handoff.
+- For CI/setup/task-runner/dependency/schema/governance changes, full-suite validation is required before handoff.
 
 ### Full-suite command set (preserved)
 ```bash

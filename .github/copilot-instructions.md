@@ -14,28 +14,39 @@ The writer is downstream of research and Blueprint governance.
 
 Before coding, classify the task and choose proportional reading + validation.
 
-### 1) Scoped task
-Examples: UI polish, isolated component/page changes, narrow docs edits, copy changes, small bug fixes.
+### 1) Scoped task (default)
+Examples:
+- docs-only wording/structure/navigation edits
+- copy/UI text/label updates
+- isolated component/page polish
+- small bug fix constrained to one surface
 
 ### 2) Moderate feature task
-Examples: page-level feature work, bounded API/route changes, bounded cross-file frontend/backend work.
+Examples:
+- page-level feature spanning multiple files
+- bounded API/route + UI integration in one product surface
+- cross-file refactor that does not change shared architecture/contracts
 
 ### 3) Architecture / cross-cutting task
-Examples: governance/model/schema changes, workflow/runtime architecture shifts, CI/setup/task-runner/shared infra changes.
+Examples:
+- governance/model/schema changes
+- workflow/runtime architecture shifts across surfaces
+- CI/setup/task-runner/shared infra changes
+- canonical taxonomy/dependency model changes
 
-If scope expands, re-classify and escalate.
+If scope expands, re-classify and escalate then.
 
 ---
 
 ## Reading Policy
 
-### Scoped
-- Inspect touched files + immediate dependencies.
+### Scoped (default)
+- Inspect touched files + immediate dependencies first.
 - Read only minimum governing docs needed for that task.
-- Do **not** require full canon reading before small implementation work.
+- Do **not** require broad canon reading before simple tasks.
 
 ### Moderate
-- Read impacted code paths and the most relevant canon/product docs for that surface.
+- Read impacted code paths and the most relevant canon/product docs for affected surfaces.
 
 ### Architecture / cross-cutting
 - Apply heavy reading bar before implementation claims.
@@ -60,19 +71,19 @@ If scope expands, re-classify and escalate.
 
 ---
 
-## Setup Commands
+## Setup Policy
 
-Run setup before claiming validation:
+- Do **not** assume backend + frontend installs are required for every task.
+- Install only what the chosen task class and changed files require.
+- For docs-only/copy-only tasks, no runtime dependency installation is required by default.
+- For code tasks, install only the relevant stack(s) needed for commands you actually run.
+
+Common optional commands when needed:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 npm ci --prefix frontend
-```
-
-For workstreams tests, ensure import path:
-
-```bash
 export PYTHONPATH=.
 ```
 
@@ -82,14 +93,14 @@ export PYTHONPATH=.
 
 ### Scoped (default)
 - Run targeted validation for touched areas.
-- No mandatory full baseline sweep before starting implementation.
+- No mandatory full baseline sweep for docs-only/copy-only/small isolated tasks.
 
 ### Moderate
 - Run broader impacted-layer validation across affected backend/frontend/tests/type-check/build surfaces.
 
 ### Architecture / cross-cutting + risky final handoff
 - Run full affected-stack validation.
-- For shared infra/setup/CI/schema/task-runner/dependency changes, full suite is expected before handoff.
+- For shared infra/setup/CI/schema/task-runner/dependency changes, full suite is expected.
 
 ### Full-suite command set (preserved)
 ```bash

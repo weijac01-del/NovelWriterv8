@@ -2,10 +2,32 @@
 
 Runtime code must implement the product architecture defined in root docs.
 
-## Read first
-1. `docs/product/PRODUCT_FOUNDATION.md`
-2. `docs/product/SYSTEM_WORKFLOW.md`
-3. `docs/mvp/Development_Tracker_MVP.md`
+## Classification first
+
+### Scoped runtime task (default)
+Examples:
+- isolated bug fix in one orchestrator module
+- narrow logging/error-message update
+
+### Moderate runtime task
+Examples:
+- bounded workflow behavior update within one subsystem
+- targeted API/service coordination changes
+
+### Cross-cutting runtime task
+Examples:
+- governance gate behavior changes across stages
+- schema/state/contract changes shared across runtime surfaces
+
+## Reading policy
+
+### Scoped runtime task (default)
+- Read touched runtime files first plus immediate dependencies.
+- Read only the minimum product docs needed for the specific behavior.
+
+### Moderate/Cross-cutting
+- Read the relevant architecture/product docs for impacted flow.
+- Use broad canon reading only for genuinely cross-cutting changes.
 
 ## Rules
 - Enforce lock-before-draft checks.
