@@ -1,22 +1,39 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
-import { useAppStore } from '../store/appStore';
+import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 export function PlanningHubPage() {
   const navigate = useNavigate();
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
-  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
+  const {
+    currentProjectId,
+    currentProjectTitle,
+    requestedProjectId,
+    resolution,
+    hasProject,
+    setCurrentProject,
+  } = useResolvedProject();
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['planning-boards', currentProjectId],
     queryFn: getPlanningBoards,
-    enabled: !!currentProjectId,
+    enabled: hasProject,
   });
 
-  if (isLoading) {
-    return <div>Loading planning boards…</div>;
+  if (resolution === 'resolving' || isLoading) {
+    return <LoadingSpinner message="Loading planning boards…" />;
+  }
+
+  if (!hasProject) {
+    return (
+      <ProjectContextGate
+        surfaceLabel="Planning Board"
+        invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+      />
+    );
   }
 
   if (isError) {
@@ -34,7 +51,7 @@ export function PlanningHubPage() {
 
   const openWritingStudio = () => {
     if (currentProjectId) {
-      navigate(`/workstation?project_id=${encodeURIComponent(currentProjectId)}`);
+      navigate(buildProjectPath('/workstation', currentProjectId));
     } else {
       navigate('/projects');
     }
@@ -87,7 +104,7 @@ export function PlanningHubPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <Link className="btn btn-secondary" to={`/runs/${encodeURIComponent(board.run_id)}/planning`}>
+                  <Link className="btn btn-secondary" to={buildProjectPath(`/runs/${encodeURIComponent(board.run_id)}/planning`, board.project_id)}>
                     Open Planning Board
                   </Link>
                   {board.project_id && (
@@ -98,7 +115,7 @@ export function PlanningHubPage() {
                         if (board.project_id) {
                           setCurrentProject(board.project_id);
                         }
-                        navigate(`/workstation?project_id=${encodeURIComponent(board.project_id ?? '')}&tab=planning`);
+                        navigate(buildProjectPath('/workstation', board.project_id, { tab: 'planning' }));
                       }}
                     >
                       Writing Studio

@@ -4,6 +4,7 @@ import { getExportCenter } from '../../api/client';
 import type { GoldenPathPlanningSummary, GoldenPathSpecSummary, RunDetail, ExportFile } from '../../types/api';
 import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
 import { PlanningView } from './PlanningView';
+import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface ResultsStepProps {
   runId: string;
@@ -34,8 +35,12 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
   const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
   const projectId = (runDetail.checkpoint['project_id'] as string | undefined) ?? null;
-  const workstationLink = projectId ? `/workstation?project_id=${encodeURIComponent(projectId)}` : '/workstation';
-  const planningLink = projectId ? `/workstation?project_id=${encodeURIComponent(projectId)}&tab=planning` : '/planning';
+  const projectPath = (
+    path: string,
+    extra: Record<string, string | number | boolean | null | undefined> = {},
+  ) => buildProjectPath(path, projectId, extra);
+  const workstationLink = projectPath('/workstation');
+  const planningLink = projectPath(projectId ? '/workstation' : '/planning', projectId ? { tab: 'planning' } : {});
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -111,7 +116,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             : 'Your guided workflow is complete. Below are all the outputs organized by stage.'}
         </p>
         <p className="gp-results-run-id">
-          Workflow: <Link to={`/runs/${encodeURIComponent(runId)}`}><code>{runId}</code></Link>
+          Workflow: <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)}><code>{runId}</code></Link>
         </p>
       </div>
 
@@ -184,7 +189,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {conceptArtifacts.map((id) => (
                 <li key={id}>
-                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     {id}
                   </Link>
                 </li>
@@ -208,12 +213,12 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {specArtifacts.map((id) => (
                 <li key={id}>
-                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     {id}
                   </Link>
                   {id.startsWith('SPEC-') && (
                     <Link
-                      to={`/editor/${encodeURIComponent(id)}?workflow=spec-review`}
+                      to={projectPath(`/editor/${encodeURIComponent(id)}`, { workflow: 'spec-review' })}
                       className="gp-result-review-link"
                     >
                       Review Blueprint →
@@ -248,7 +253,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {planningArtifacts.map((id) => (
                 <li key={id}>
-                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     {id}
                   </Link>
                 </li>
@@ -272,7 +277,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {draftArtifacts.map((id) => (
                 <li key={id}>
-                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     {id}
                   </Link>
                 </li>
@@ -331,7 +336,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                     ))}
                     {issues.length > 5 && (
                       <li className="gp-result-issue-more">
-                        <Link to={`/runs/${encodeURIComponent(runId)}`} className="gp-result-inline-link">
+                        <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)} className="gp-result-inline-link">
                           View all {issues.length} editorial findings →
                         </Link>
                       </li>
@@ -347,7 +352,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                    </div>
                  )}
                  {qaArtifacts.map((id) => (
-                   <Link key={id} to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                   <Link key={id} to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     📄 View Editorial Assessment ({id})
                   </Link>
                 ))}
@@ -377,7 +382,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {revisionArtifacts.map((id) => (
                 <li key={id}>
-                  <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                     {id}
                   </Link>
                 </li>
@@ -477,7 +482,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           <ul className="gp-result-artifact-list">
             {otherArtifacts.map((id) => (
               <li key={id}>
-                <Link to={`/artifacts/${encodeURIComponent(id)}`} className="gp-result-artifact-link">
+                <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
                   {id}
                 </Link>
               </li>
@@ -497,22 +502,22 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <span>🖊️</span> <span>Continue in Writing Studio</span>
           </Link>
           {specArtifacts.length > 0 && (
-            <Link to={`/artifacts/${encodeURIComponent(specArtifacts[0])}`} className="gp-results-next-option">
+            <Link to={projectPath(`/artifacts/${encodeURIComponent(specArtifacts[0])}`)} className="gp-results-next-option">
               <span>📘</span> <span>Open Governing Documents</span>
             </Link>
           )}
           {draftArtifacts.length > 0 && (
-            <Link to={`/editor/${encodeURIComponent(draftArtifacts[0])}`} className="gp-results-next-option">
+            <Link to={projectPath(`/editor/${encodeURIComponent(draftArtifacts[0])}`)} className="gp-results-next-option">
               <span>✏️</span> <span>Edit the manuscript</span>
             </Link>
           )}
           {qaArtifacts.length > 0 && (
-            <Link to={`/artifacts/${encodeURIComponent(qaArtifacts[0])}`} className="gp-results-next-option">
+            <Link to={projectPath(`/artifacts/${encodeURIComponent(qaArtifacts[0])}`)} className="gp-results-next-option">
               <span>📊</span> <span>Review Editorial Assessment</span>
             </Link>
           )}
           {revisionArtifacts.length > 0 && (
-            <Link to={`/artifacts/${encodeURIComponent(revisionArtifacts[0])}`} className="gp-results-next-option">
+            <Link to={projectPath(`/artifacts/${encodeURIComponent(revisionArtifacts[0])}`)} className="gp-results-next-option">
               <span>🔄</span> <span>Review Revision Plan</span>
             </Link>
           )}
@@ -530,10 +535,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <Link to={workstationLink} className="btn btn-primary">
           🖊️ Open Writing Studio
         </Link>
-        <Link to={`/runs/${encodeURIComponent(runId)}`} className="btn btn-secondary">
+        <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)} className="btn btn-secondary">
           View Workflow Details
         </Link>
-        <Link to="/artifacts" className="btn btn-secondary">
+        <Link to={projectPath('/artifacts')} className="btn btn-secondary">
           Browse All Documents
         </Link>
         <Link to="/new-run" className="btn btn-secondary">

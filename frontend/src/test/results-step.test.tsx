@@ -65,7 +65,7 @@ describe('results step', () => {
     expect(reviewLinks).toHaveLength(1);
     expect(reviewLinks[0]).toHaveAttribute(
       'href',
-      '/editor/SPEC-000001?workflow=spec-review',
+      '/editor/SPEC-000001?project_id=PROJ-777&workflow=spec-review',
     );
     expect(await screen.findByText(/A conspiracy hardens into open revolt/)).toBeInTheDocument();
     expect(screen.getByText('5,000')).toBeInTheDocument();

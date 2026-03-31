@@ -62,6 +62,8 @@ class RunMetrics(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     run_id: str
+    project_id: str | None = None
+    project_title: str | None = None
     recorded_at: str
     success: bool
     total_stages: int
@@ -208,6 +210,11 @@ class PipelineAnalytics:
 
         metrics = RunMetrics(
             run_id=getattr(result, "run_id", "unknown"),
+            project_id=getattr(result, "project_id", None),
+            project_title=(
+                getattr(result, "project_title", None)
+                or (getattr(user_input, "title", None) if user_input else None)
+            ),
             recorded_at=datetime.now(UTC).isoformat(),
             success=getattr(result, "success", False),
             total_stages=len(stage_metrics),
@@ -293,39 +300,41 @@ class PipelineAnalytics:
 
     # -- analysis -----------------------------------------------------------
 
-    def get_summary(self) -> AnalyticsSummary:
+    def get_summary(self, runs: list[RunMetrics] | None = None) -> AnalyticsSummary:
         """Compute aggregate analytics across all recorded runs."""
-        if not self._runs:
+        source_runs = list(runs) if runs is not None else list(self._runs)
+
+        if not source_runs:
             return AnalyticsSummary(last_updated=datetime.now(UTC).isoformat())
 
-        total = len(self._runs)
-        successful = sum(1 for r in self._runs if r.success)
+        total = len(source_runs)
+        successful = sum(1 for r in source_runs if r.success)
         failed = total - successful
 
-        word_counts = [r.total_word_count for r in self._runs if r.total_word_count > 0]
-        chapter_counts = [r.chapter_count for r in self._runs if r.chapter_count > 0]
-        durations = [r.total_duration_ms for r in self._runs if r.total_duration_ms > 0]
+        word_counts = [r.total_word_count for r in source_runs if r.total_word_count > 0]
+        chapter_counts = [r.chapter_count for r in source_runs if r.chapter_count > 0]
+        durations = [r.total_duration_ms for r in source_runs if r.total_duration_ms > 0]
 
         # QA stats
-        qa_runs = [r for r in self._runs if r.qa_metric is not None]
+        qa_runs = [r for r in source_runs if r.qa_metric is not None]
         qa_passed = sum(1 for r in qa_runs if r.qa_metric.overall_status == "pass")
         revision_count = sum(1 for r in qa_runs if r.qa_metric.revision_applied)
 
         # Stage aggregates
-        stage_aggregates = self._compute_stage_aggregates()
+        stage_aggregates = self._compute_stage_aggregates(source_runs)
 
         # QA trends
-        qa_trends = self._compute_qa_trends()
+        qa_trends = self._compute_qa_trends(source_runs)
 
         # Genre distribution
         genre_dist: dict[str, int] = {}
-        for r in self._runs:
+        for r in source_runs:
             if r.genre:
                 genre_dist[r.genre] = genre_dist.get(r.genre, 0) + 1
 
         # Most common failure stage
         failure_stages: dict[str, int] = {}
-        for r in self._runs:
+        for r in source_runs:
             for s in r.stage_metrics:
                 if s.status == "failed":
                     failure_stages[s.stage] = failure_stages.get(s.stage, 0) + 1
@@ -333,10 +342,10 @@ class PipelineAnalytics:
             max(failure_stages, key=lambda s: failure_stages[s]) if failure_stages else None
         )
 
-        total_stage_slots = sum(r.total_stages for r in self._runs)
+        total_stage_slots = sum(r.total_stages for r in source_runs)
         complete_stage_slots = sum(
             1
-            for r in self._runs
+            for r in source_runs
             for sm in r.stage_metrics
             if sm.duration_ms > 0 and sm.status in ("success", "failed")
         )
@@ -362,17 +371,20 @@ class PipelineAnalytics:
             metrics_completeness=metrics_completeness,
         )
 
-    def _compute_stage_aggregates(self) -> list[StageAggregate]:
+    def _compute_stage_aggregates(
+        self, runs: list[RunMetrics] | None = None
+    ) -> list[StageAggregate]:
         """Compute per-stage aggregate statistics."""
+        source_runs = list(runs) if runs is not None else list(self._runs)
         stage_data: dict[str, list[StageMetric]] = {}
-        for run in self._runs:
+        for run in source_runs:
             for sm in run.stage_metrics:
                 stage_data.setdefault(sm.stage, []).append(sm)
 
         aggregates: list[StageAggregate] = []
         # Maintain a stable stage ordering
         seen_order: list[str] = []
-        for run in self._runs:
+        for run in source_runs:
             for sm in run.stage_metrics:
                 if sm.stage not in seen_order:
                     seen_order.append(sm.stage)
@@ -406,10 +418,11 @@ class PipelineAnalytics:
 
         return aggregates
 
-    def _compute_qa_trends(self) -> list[QATrend]:
+    def _compute_qa_trends(self, runs: list[RunMetrics] | None = None) -> list[QATrend]:
         """Build QA trend timeline from recorded runs."""
+        source_runs = list(runs) if runs is not None else list(self._runs)
         trends: list[QATrend] = []
-        for run in self._runs:
+        for run in source_runs:
             if run.qa_metric is None:
                 continue
             qm = run.qa_metric
@@ -428,9 +441,18 @@ class PipelineAnalytics:
             )
         return trends
 
-    def get_runs(self) -> list[RunMetrics]:
+    def get_runs(
+        self,
+        project_id: str | None = None,
+        run_ids: set[str] | None = None,
+    ) -> list[RunMetrics]:
         """Return all recorded run metrics."""
-        return list(self._runs)
+        runs = list(self._runs)
+        if run_ids is not None:
+            runs = [run for run in runs if run.run_id in run_ids]
+        if project_id is not None:
+            runs = [run for run in runs if run.project_id == project_id]
+        return runs
 
     def get_run(self, run_id: str) -> RunMetrics | None:
         """Return metrics for a specific run."""

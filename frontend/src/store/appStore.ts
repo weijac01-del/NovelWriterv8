@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { ProjectRecord } from '../types/api';
 
 export interface Toast {
   id: string;
@@ -44,11 +45,41 @@ interface AppState {
   currentProjectId: string | null;
   /** Currently selected project title for display. Persisted across reloads. */
   currentProjectTitle: string | null;
-  /** Set the active project context. Pass null to clear. */
-  setCurrentProject: (projectId: string | null, projectTitle?: string | null) => void;
+  /** Resolved project record for the current project context. Persisted across reloads. */
+  currentProjectRecord: ProjectRecord | null;
+  /** Set the active project context. Pass a record for full hydration or an ID/title pair for provisional context. */
+  setCurrentProject: (project: ProjectRecord | string | null, projectTitle?: string | null) => void;
+  /** Clear the active project context without depending on convenience history fields. */
+  clearCurrentProject: () => void;
 }
 
 let toastCounter = 0;
+
+function normalizeProjectRecord(
+  project: ProjectRecord | string | null,
+  projectTitle?: string | null,
+  existingRecord?: ProjectRecord | null,
+): ProjectRecord | null {
+  if (!project) return null;
+  if (typeof project !== 'string') return project;
+  if (existingRecord?.project_id === project) {
+    return {
+      ...existingRecord,
+      title: projectTitle ?? existingRecord.title,
+    };
+  }
+  return {
+    project_id: project,
+    title: projectTitle ?? project,
+    status: existingRecord?.status ?? 'active',
+    workflow_mode: existingRecord?.workflow_mode ?? null,
+    run_id: existingRecord?.run_id ?? null,
+    spec_id: existingRecord?.spec_id ?? null,
+    created_at: existingRecord?.created_at ?? '',
+    updated_at: existingRecord?.updated_at ?? '',
+    is_demo: existingRecord?.is_demo ?? false,
+  };
+}
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -85,12 +116,24 @@ export const useAppStore = create<AppState>()(
 
       currentProjectId: null,
       currentProjectTitle: null,
-      setCurrentProject: (projectId, projectTitle) =>
-        set({
-          currentProjectId: projectId,
-          currentProjectTitle: projectTitle ?? null,
-          lastProjectId: projectId,
+      currentProjectRecord: null,
+      setCurrentProject: (project, projectTitle) =>
+        set((state) => {
+          const normalized = normalizeProjectRecord(project, projectTitle, state.currentProjectRecord);
+          return {
+            currentProjectId: normalized?.project_id ?? null,
+            currentProjectTitle: normalized?.title ?? null,
+            currentProjectRecord: normalized,
+            lastProjectId: normalized?.project_id ?? state.lastProjectId,
+          };
         }),
+      clearCurrentProject: () =>
+        set((state) => ({
+          currentProjectId: null,
+          currentProjectTitle: null,
+          currentProjectRecord: null,
+          lastProjectId: state.currentProjectId ?? state.lastProjectId,
+        })),
     }),
     {
       name: 'nw-app-ui-state',
@@ -101,6 +144,7 @@ export const useAppStore = create<AppState>()(
         lastProjectId: state.lastProjectId,
         currentProjectId: state.currentProjectId,
         currentProjectTitle: state.currentProjectTitle,
+        currentProjectRecord: state.currentProjectRecord,
       }),
     },
   ),

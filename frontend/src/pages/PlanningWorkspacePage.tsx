@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DndContext, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
@@ -7,6 +7,10 @@ import { CSS } from '@dnd-kit/utilities';
 import { getPlanningBoard, reorderPlanningBoard } from '../api/client';
 import type { PlanningBoardChapter } from '../types/api';
 import { reorderChapterIds } from '../utils/planning';
+import { useAppStore } from '../store/appStore';
+import { buildProjectPath } from '../utils/projectRoutes';
+import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 
 function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardChapter; selected: boolean; onSelect: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: chapter.chapter_id });
@@ -40,6 +44,7 @@ function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardC
 export function PlanningWorkspacePage() {
   const { runId } = useParams<{ runId: string }>();
   const queryClient = useQueryClient();
+  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const [view, setView] = useState<'binder' | 'outliner' | 'corkboard'>('corkboard');
 
   const {
@@ -71,6 +76,11 @@ export function PlanningWorkspacePage() {
 
   const selectedId = data?.selected_chapter_id ?? orderedChapters[0]?.chapter_id ?? null;
 
+  useEffect(() => {
+    if (!data?.project_id) return;
+    setCurrentProject(data.project_id);
+  }, [data?.project_id, setCurrentProject]);
+
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -90,7 +100,7 @@ export function PlanningWorkspacePage() {
     reorderMutation.mutate({ order: nextOrder, selectedId: selectedId });
   };
 
-  if (isLoading) return <div>Loading Planning Board…</div>;
+  if (isLoading) return <LoadingSpinner message="Loading planning board…" />;
 
   if (isError || !data) {
     return (
@@ -104,6 +114,15 @@ export function PlanningWorkspacePage() {
     );
   }
 
+  if (!data.project_id) {
+    return (
+      <ProjectContextGate
+        surfaceLabel="Planning Board"
+        message="This planning board is not linked to a project, so the app cannot safely open project-scoped actions from it."
+      />
+    );
+  }
+
   return (
     <div>
       <div className="page-header">
@@ -112,14 +131,10 @@ export function PlanningWorkspacePage() {
           <p className="text-sm text-muted">Organize your chapter structure using binder, outline, or corkboard views.</p>
         </div>
         <div className="page-actions">
-          <Link className="btn btn-secondary btn-sm" to="/planning">All Boards</Link>
+          <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
           <Link
             className="btn btn-secondary btn-sm"
-            to={
-              data.project_id
-                ? `/workstation?project_id=${encodeURIComponent(data.project_id)}&tab=planning`
-                : '/workstation'
-            }
+            to={buildProjectPath('/workstation', data.project_id, { tab: 'planning' })}
           >
             Writing Studio
           </Link>

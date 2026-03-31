@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ArtifactBrowserPage } from '../pages/ArtifactBrowserPage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
@@ -30,7 +30,7 @@ describe('artifact browser', () => {
   });
 
   it('renders artifacts and filters by project', async () => {
-    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts');
+    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
 
@@ -40,7 +40,7 @@ describe('artifact browser', () => {
   });
 
   it('derives type filter options from active artifact data', async () => {
-    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts');
+    renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
 
@@ -53,6 +53,7 @@ describe('artifact browser', () => {
       expect(vi.mocked(getArtifacts)).toHaveBeenLastCalledWith({
         query: undefined,
         artifact_type: 'normalized_brief',
+        project_id: 'PROJ-001',
       });
     });
   });

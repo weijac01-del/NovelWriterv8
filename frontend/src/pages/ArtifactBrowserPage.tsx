@@ -6,9 +6,12 @@ import { DataTable } from '../components/shared/DataTable';
 import { FilterBar } from '../components/shared/FilterBar';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 const SORT_OPTIONS = [
   { label: 'Document ID (A-Z)', value: 'id-asc' },
@@ -21,13 +24,12 @@ export function ArtifactBrowserPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const openInspector = useAppStore((s) => s.openInspector);
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
+  const { currentProjectId, currentProjectTitle, requestedProjectId, resolution, hasProject, setCurrentProject } = useResolvedProject();
 
   const explicitScope = searchParams.get('scope');
   const [scope, setScope] = useState<'project' | 'global'>(() => {
     if (explicitScope === 'global') return 'global';
-    return currentProjectId ? 'project' : 'global';
+    return 'project';
   });
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
@@ -37,7 +39,8 @@ export function ArtifactBrowserPage() {
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
   const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
 
-  const effectiveScope = scope === 'project' && currentProjectId ? 'project' : 'global';
+  const effectiveScope = scope === 'global' ? 'global' : 'project';
+  const canLoadArtifacts = effectiveScope === 'global' || hasProject;
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['artifacts', search, typeFilter, effectiveScope, currentProjectId],
@@ -47,6 +50,7 @@ export function ArtifactBrowserPage() {
         artifact_type: typeFilter || undefined,
         project_id: effectiveScope === 'project' ? currentProjectId ?? undefined : undefined,
       }),
+    enabled: canLoadArtifacts,
   });
 
   const artifacts = useMemo(() => data?.artifacts ?? [], [data?.artifacts]);
@@ -85,9 +89,9 @@ export function ArtifactBrowserPage() {
     if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
     if (lockFilter) next.set('lock', lockFilter);
     if (revisionFilter) next.set('revision', revisionFilter);
-    if (effectiveScope === 'global') next.set('scope', 'global');
+    if (scope === 'global') next.set('scope', 'global');
     setSearchParams(next, { replace: true });
-  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, effectiveScope, setSearchParams]);
+  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, scope, setSearchParams]);
 
   const projectOptions = useMemo(
     () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
@@ -215,7 +219,10 @@ export function ArtifactBrowserPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`/editor/${encodeURIComponent(row.artifact_id)}`);
+              if (row.project_id) {
+                setCurrentProject(row.project_id);
+              }
+              navigate(buildProjectPath(`/editor/${encodeURIComponent(row.artifact_id)}`, row.project_id ?? currentProjectId));
             }}
           >
             ✏️ Edit
@@ -224,6 +231,31 @@ export function ArtifactBrowserPage() {
       ),
     },
   ];
+
+  if (resolution === 'resolving' && scope !== 'global') return <LoadingSpinner message="Resolving project context…" />;
+
+  if (scope === 'project' && !hasProject) {
+    return (
+      <div>
+        <div className="page-header">
+          <div>
+            <h1 className="page-title">Documents</h1>
+            <p className="page-subtitle">Select a project for the project library, or open the explicitly global library.</p>
+          </div>
+          <div className="flex gap-2">
+            <button className="btn btn-secondary" onClick={() => setScope('global')}>
+              Open Global Library
+            </button>
+          </div>
+        </div>
+        <ProjectContextGate
+          surfaceLabel="Documents"
+          invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
+          secondaryAction={{ label: 'Open Global Library', onClick: () => setScope('global') }}
+        />
+      </div>
+    );
+  }
 
   if (isLoading) return <LoadingSpinner message="Loading documents…" />;
 
@@ -252,8 +284,8 @@ export function ArtifactBrowserPage() {
           <button
             className={`btn btn-sm ${effectiveScope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setScope('project')}
-            disabled={!currentProjectId}
-            title={!currentProjectId ? 'Select a project first' : undefined}
+            disabled={!hasProject}
+            title={!hasProject ? 'Select a project first' : undefined}
           >
             Current Project
           </button>
@@ -319,7 +351,12 @@ export function ArtifactBrowserPage() {
           <DataTable<ArtifactSummary>
             columns={columns}
             data={filteredArtifacts}
-            onRowClick={(row) => navigate(`/artifacts/${encodeURIComponent(row.artifact_id)}`)}
+            onRowClick={(row) => {
+              if (row.project_id) {
+                setCurrentProject(row.project_id);
+              }
+              navigate(buildProjectPath(`/artifacts/${encodeURIComponent(row.artifact_id)}`, row.project_id ?? currentProjectId));
+            }}
             emptyMessage="No documents found"
           />
         )}

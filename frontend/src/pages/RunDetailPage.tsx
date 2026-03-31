@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getRunDetail } from '../api/client';
@@ -5,6 +6,8 @@ import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { GraphNode, Issue } from '../types/api';
+import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -48,6 +51,7 @@ function severityVariant(severity: string) {
 export function RunDetailPage() {
   const { checkpointId } = useParams<{ checkpointId: string }>();
   const navigate = useNavigate();
+  const { currentProjectId, currentProjectTitle, setCurrentProject } = useResolvedProject();
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['run', checkpointId],
@@ -58,6 +62,11 @@ export function RunDetailPage() {
       return status === 'running' || status === 'pending' ? 5000 : false;
     },
   });
+
+  useEffect(() => {
+    if (!data?.project_id) return;
+    setCurrentProject(data.project_id, data.project_title ?? data.project_id);
+  }, [data?.project_id, data?.project_title, setCurrentProject]);
 
   if (isLoading) return <LoadingSpinner message="Loading run details…" />;
 
@@ -72,13 +81,15 @@ export function RunDetailPage() {
   }
 
   const checkpoint = data.checkpoint;
+  const runProjectId = data.project_id ?? currentProjectId;
+  const runProjectTitle = data.project_title ?? currentProjectTitle ?? runProjectId;
   const runStatus = (checkpoint['status'] as string) ?? 'unknown';
 
   return (
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to="/runs">Workflow History</Link>
+        <Link to={buildProjectPath('/runs', runProjectId)}>Workflow History</Link>
         <span className="breadcrumb-separator">/</span>
         <span>{checkpointId}</span>
       </div>
@@ -87,7 +98,11 @@ export function RunDetailPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">{checkpointId}</h1>
-          <p className="page-subtitle">Workflow Detail — Follow the progress of a single writing session</p>
+          <p className="page-subtitle">
+            {runProjectTitle
+              ? `${runProjectTitle} — Workflow Detail`
+              : 'Workflow Detail — Follow the progress of a single writing session'}
+          </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={runStatus} variant={statusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
@@ -98,7 +113,7 @@ export function RunDetailPage() {
           </div>
         </div>
         <div className="page-actions">
-          <button className="btn btn-secondary" onClick={() => navigate('/runs')}>
+          <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', runProjectId))}>
             ← Workflow History
           </button>
         </div>
@@ -190,7 +205,7 @@ export function RunDetailPage() {
             {data.artifacts.map((artifactId: string) => (
               <Link
                 key={artifactId}
-                to={`/artifacts/${encodeURIComponent(artifactId)}`}
+                to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
                 className="graph-node"
               >
                 <span>📦</span>
@@ -206,8 +221,8 @@ export function RunDetailPage() {
         <div className="mt-6">
           <Card title="What's Next?">
             <div className="flex gap-3 flex-wrap">
-              <button className="btn btn-primary" onClick={() => navigate(`/new-run?run_id=${encodeURIComponent(checkpointId!)}&resume=1`)}>Resume Workflow</button>
-              <button className="btn btn-secondary" onClick={() => navigate('/artifacts')}>Browse Documents</button>
+              <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/new-run', runProjectId, { run_id: checkpointId!, resume: 1 }))}>Resume Workflow</button>
+              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse Documents</button>
               <button className="btn btn-secondary" onClick={() => navigate('/new-run')}>Start New Project</button>
             </div>
           </Card>

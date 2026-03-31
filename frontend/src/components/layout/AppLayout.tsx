@@ -1,7 +1,8 @@
 import { useEffect, useCallback } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { getProject } from '../../api/client';
 import { useAppStore } from '../../store/appStore';
+import { useResolvedProject } from '../../hooks/useResolvedProject';
+import { buildProjectPath, isProjectFacingPath } from '../../utils/projectRoutes';
 import type { PrimarySurface } from '../../store/appStore';
 
 const GLOBAL_NAV = [
@@ -45,12 +46,6 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
-function isProjectSurface(pathname: string): boolean {
-  return ['/dashboard', '/runs', '/artifacts', '/workstation', '/planning', '/analytics'].some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  ) || pathname.startsWith('/editor');
-}
-
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -65,41 +60,19 @@ export function AppLayout() {
   const searchQuery = useAppStore((s) => s.searchQuery);
   const setSearchQuery = useAppStore((s) => s.setSearchQuery);
   const setLastSurface = useAppStore((s) => s.setLastSurface);
-  const currentProjectId = useAppStore((s) => s.currentProjectId);
-  const currentProjectTitle = useAppStore((s) => s.currentProjectTitle);
-  const setCurrentProject = useAppStore((s) => s.setCurrentProject);
-
-  const urlProjectId = new URLSearchParams(location.search).get('project_id');
-  const activeProjectId = urlProjectId ?? currentProjectId;
-  const hasProject = !!activeProjectId;
-
-  useEffect(() => {
-    let active = true;
-    if (!urlProjectId) return;
-    getProject(urlProjectId)
-      .then((project) => {
-        if (!active) return;
-        setCurrentProject(project.project_id, project.title ?? project.project_id);
-      })
-      .catch(() => {
-        if (!active) return;
-        setCurrentProject(urlProjectId, urlProjectId);
-      });
-    return () => {
-      active = false;
-    };
-  }, [urlProjectId, setCurrentProject]);
+  const {
+    currentProjectId,
+    currentProjectTitle,
+    requestedProjectId,
+    resolution,
+  } = useResolvedProject();
+  const activeProjectId = currentProjectId ?? requestedProjectId;
+  const hasProject = resolution === 'resolved';
 
   useEffect(() => {
     const surface = surfaceFromLocation(location.pathname, location.search);
     if (surface) setLastSurface(surface);
   }, [location.pathname, location.search, setLastSurface]);
-
-  useEffect(() => {
-    if (!hasProject && isProjectSurface(location.pathname)) {
-      navigate('/projects', { replace: true });
-    }
-  }, [hasProject, location.pathname, navigate]);
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -170,7 +143,7 @@ export function AppLayout() {
             {PROJECT_NAV.map((item) => (
               <NavLink
                 key={`project-${item.to}`}
-                to={item.to}
+                to={buildProjectPath(item.to, activeProjectId)}
                 className={() =>
                   `sidebar-link sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
                 }
@@ -183,7 +156,11 @@ export function AppLayout() {
         ) : (
           !sidebarCollapsed && (
             <div className="project-context-empty">
-              <div className="project-context-empty-text">Select a project to unlock project navigation.</div>
+              <div className="project-context-empty-text">
+                {resolution === 'invalid' && isProjectFacingPath(location.pathname)
+                  ? 'This route does not resolve to a valid project.'
+                  : 'Select a project to unlock project navigation.'}
+              </div>
               <button className="btn btn-sm btn-ghost" style={{ marginTop: '0.5rem' }} onClick={() => navigate('/projects')}>
                 Choose project
               </button>
