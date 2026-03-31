@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import pytest
 
+from novelwriter.governance.dependency_graph import DependencyGraph
 from novelwriter.governance.models import (
     DependencyEdge,
     GovernanceConsequence,
     GovernancePolicy,
-    GovernanceSummary,
     ImpactItem,
     ImpactReport,
     ReconcileRecord,
@@ -23,13 +23,12 @@ from novelwriter.governance.models import (
     create_report_id,
     severity_from_consequence,
 )
-from novelwriter.governance.dependency_graph import DependencyGraph
 from novelwriter.governance.propagation_engine import ImpactPropagationEngine
-
 
 # ---------------------------------------------------------------------------
 # Helper factories
 # ---------------------------------------------------------------------------
+
 
 def _edge(
     source: str = "DOC-001",
@@ -57,6 +56,7 @@ def _edge(
 # ===================================================================
 # 1. MODEL TESTS
 # ===================================================================
+
 
 class TestModels:
     """Verify data model construction and validation."""
@@ -158,6 +158,7 @@ class TestModels:
 # ===================================================================
 # 2. DEPENDENCY GRAPH TESTS
 # ===================================================================
+
 
 class TestDependencyGraph:
     """Verify dependency graph construction, traversal, and querying."""
@@ -318,6 +319,7 @@ class TestDependencyGraph:
 # 3. IMPACT PROPAGATION TESTS
 # ===================================================================
 
+
 class TestImpactPropagation:
     """Verify impact propagation engine behavior."""
 
@@ -345,9 +347,7 @@ class TestImpactPropagation:
 
     def test_impact_classification_blocking(self):
         _, engine = self._setup_simple()
-        report = engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001"
-        )
+        report = engine.propagate_change("BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001")
         chapter_items = [i for i in report.affected_items if i.document_id.startswith("CHAPTER")]
         for item in chapter_items:
             assert item.severity == "blocking"
@@ -355,45 +355,35 @@ class TestImpactPropagation:
 
     def test_impact_classification_material(self):
         _, engine = self._setup_simple()
-        report = engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001"
-        )
+        report = engine.propagate_change("BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001")
         outline_items = [i for i in report.affected_items if i.document_id == "OUTLINE-001"]
         assert len(outline_items) == 1
         assert outline_items[0].severity == "warning"
 
     def test_reconcile_records_created(self):
         _, engine = self._setup_simple()
-        engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001"
-        )
+        engine.propagate_change("BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001")
         records = engine.get_reconcile_records_by_project("PROJ-001")
         # blocking and material impacts create reconcile records
         assert len(records) >= 3
 
     def test_reconcile_records_by_document(self):
         _, engine = self._setup_simple()
-        engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001"
-        )
+        engine.propagate_change("BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001")
         records = engine.get_reconcile_records_by_document("CHAPTER-001")
         assert len(records) == 1
         assert records[0].upstream_cause_id == "BLUEPRINT-001"
 
     def test_get_impact_report(self):
         _, engine = self._setup_simple()
-        report = engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001"
-        )
+        report = engine.propagate_change("BLUEPRINT-001", "blueprint", "change", "v2.0", "PROJ-001")
         fetched = engine.get_impact_report(report.report_id)
         assert fetched is not None
         assert fetched.report_id == report.report_id
 
     def test_get_impact_reports_by_project(self):
         _, engine = self._setup_simple()
-        engine.propagate_change(
-            "BLUEPRINT-001", "blueprint", "change1", "v2.0", "PROJ-001"
-        )
+        engine.propagate_change("BLUEPRINT-001", "blueprint", "change1", "v2.0", "PROJ-001")
         reports = engine.get_impact_reports_by_project("PROJ-001")
         assert len(reports) == 1
         assert reports[0].project_id == "PROJ-001"
@@ -421,8 +411,8 @@ class TestImpactPropagation:
         g.add_edge(_edge("SPEC-001", "CH-001", policy="blocking"))
         g.add_edge(_edge("OUTLINE-001", "CH-001", policy="material"))
         engine = ImpactPropagationEngine(g)
-        r1 = engine.propagate_change("SPEC-001", "blueprint", "spec change", "v2.0", "PROJ-001")
-        r2 = engine.propagate_change("OUTLINE-001", "outline", "outline change", "v2.0", "PROJ-001")
+        engine.propagate_change("SPEC-001", "blueprint", "spec change", "v2.0", "PROJ-001")
+        engine.propagate_change("OUTLINE-001", "outline", "outline change", "v2.0", "PROJ-001")
         records = engine.get_reconcile_records_by_document("CH-001")
         assert len(records) == 2
         causes = {r.upstream_cause_id for r in records}
@@ -443,6 +433,7 @@ class TestImpactPropagation:
 # ===================================================================
 # 4. RECONCILE LIFECYCLE TESTS
 # ===================================================================
+
 
 class TestReconcileLifecycle:
     """Verify reconcile record lifecycle management."""
@@ -525,6 +516,7 @@ class TestReconcileLifecycle:
 # ===================================================================
 # 5. GOVERNANCE ENFORCEMENT TESTS
 # ===================================================================
+
 
 class TestGovernanceEnforcement:
     """Verify blocking/warning enforcement and readiness checks."""
@@ -611,6 +603,7 @@ class TestGovernanceEnforcement:
 # 6. PROJECT ISOLATION TESTS
 # ===================================================================
 
+
 class TestProjectIsolation:
     """Edge case 7: cross-project isolation."""
 
@@ -645,6 +638,7 @@ class TestProjectIsolation:
 # ===================================================================
 # 7. EDGE CASE TESTS
 # ===================================================================
+
 
 class TestEdgeCases:
     """Required edge case handling from spec."""
@@ -696,14 +690,16 @@ class TestEdgeCases:
 # 8. API INTEGRATION TESTS
 # ===================================================================
 
+
 class TestGovernanceAPI:
     """Test governance API router via FastAPI test client."""
 
     @pytest.fixture
     def client(self):
-        from fastapi.testclient import TestClient
-        from novelwriter.governance.api import governance_router, _graphs, _engines
         from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+
+        from novelwriter.governance.api import _engines, _graphs, governance_router
 
         # Clear module state
         _graphs.clear()
@@ -714,46 +710,58 @@ class TestGovernanceAPI:
         return TestClient(test_app)
 
     def test_register_dependency(self, client):
-        resp = client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
+        resp = client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
         assert resp.status_code == 201
         data = resp.json()
         assert data["source_document_id"] == "SPEC-001"
         assert data["target_document_id"] == "CH-001"
 
     def test_list_dependencies(self, client):
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
         resp = client.get("/api/governance/PROJ-001/dependencies")
         assert resp.status_code == 200
         assert len(resp.json()) == 1
 
     def test_propagate_and_get_report(self, client):
         # Setup dependency
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
         # Propagate change
-        resp = client.post("/api/governance/PROJ-001/propagate", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "change_description": "Character list updated",
-            "revision": "v2.0",
-        })
+        resp = client.post(
+            "/api/governance/PROJ-001/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "Character list updated",
+                "revision": "v2.0",
+            },
+        )
         assert resp.status_code == 200
         report = resp.json()
         assert len(report["affected_items"]) == 1
@@ -766,19 +774,25 @@ class TestGovernanceAPI:
 
     def test_reconcile_lifecycle_api(self, client):
         # Setup
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
-        client.post("/api/governance/PROJ-001/propagate", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "change_description": "Updated",
-            "revision": "v2.0",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
+        client.post(
+            "/api/governance/PROJ-001/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "Updated",
+                "revision": "v2.0",
+            },
+        )
 
         # List reconcile records
         resp = client.get("/api/governance/PROJ-001/reconcile")
@@ -788,26 +802,35 @@ class TestGovernanceAPI:
         record_id = records[0]["record_id"]
 
         # Resolve
-        resp2 = client.post(f"/api/governance/PROJ-001/reconcile/{record_id}/resolve", json={
-            "resolution_outcome": "Chapter updated to match spec",
-        })
+        resp2 = client.post(
+            f"/api/governance/PROJ-001/reconcile/{record_id}/resolve",
+            json={
+                "resolution_outcome": "Chapter updated to match spec",
+            },
+        )
         assert resp2.status_code == 200
         assert resp2.json()["status"] == "resolved"
 
     def test_governance_summary_api(self, client):
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
-        client.post("/api/governance/PROJ-001/propagate", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "change_description": "Updated",
-            "revision": "v2.0",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
+        client.post(
+            "/api/governance/PROJ-001/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "Updated",
+                "revision": "v2.0",
+            },
+        )
         resp = client.get("/api/governance/PROJ-001/summary")
         assert resp.status_code == 200
         summary = resp.json()
@@ -815,19 +838,25 @@ class TestGovernanceAPI:
         assert summary["unresolved_reconcile_count"] >= 1
 
     def test_export_readiness_api(self, client):
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
-        client.post("/api/governance/PROJ-001/propagate", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "change_description": "Updated",
-            "revision": "v2.0",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
+        client.post(
+            "/api/governance/PROJ-001/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "Updated",
+                "revision": "v2.0",
+            },
+        )
         resp = client.get("/api/governance/PROJ-001/readiness/export")
         assert resp.status_code == 200
         data = resp.json()
@@ -835,13 +864,16 @@ class TestGovernanceAPI:
         assert len(data["blocking_reasons"]) > 0
 
     def test_graph_endpoint(self, client):
-        client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
+        client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
         resp = client.get("/api/governance/PROJ-001/graph")
         assert resp.status_code == 200
         graph = resp.json()
@@ -849,13 +881,16 @@ class TestGovernanceAPI:
         assert len(graph["nodes"]) == 2
 
     def test_delete_dependency(self, client):
-        resp = client.post("/api/governance/PROJ-001/dependencies", json={
-            "source_document_id": "SPEC-001",
-            "source_document_type": "blueprint",
-            "target_document_id": "CH-001",
-            "target_document_type": "chapter_draft",
-            "relation": "governs",
-        })
+        resp = client.post(
+            "/api/governance/PROJ-001/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
         edge_id = resp.json()["edge_id"]
         resp2 = client.delete(f"/api/governance/PROJ-001/dependencies/{edge_id}")
         assert resp2.status_code == 200

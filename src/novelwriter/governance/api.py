@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Optional
-
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from .dependency_graph import DependencyGraph
-from .models import DependencyEdge, create_edge_id, _utcnow_iso
+from .models import DependencyEdge, GovernancePolicy, create_edge_id
 from .propagation_engine import ImpactPropagationEngine
 
 # ---------------------------------------------------------------------------
@@ -22,10 +20,10 @@ class AddDependencyRequest(BaseModel):
     target_document_id: str
     target_document_type: str
     relation: str
-    consequence_policy: Optional[str] = None
-    weight: Optional[int] = None
-    source_revision: Optional[str] = None
-    target_revision: Optional[str] = None
+    consequence_policy: str | None = None
+    weight: int | None = None
+    source_revision: str | None = None
+    target_revision: str | None = None
 
 
 class PropagateRequest(BaseModel):
@@ -84,6 +82,9 @@ governance_router = APIRouter(prefix="/api/governance", tags=["governance"])
 async def add_dependency(project_id: str, body: AddDependencyRequest):
     """Register a dependency edge."""
     graph = _get_or_create_graph(project_id)
+    consequence = body.consequence_policy or GovernancePolicy.consequence_for(body.relation)
+    weight_map = {"blocking": 10, "material": 7, "advisory": 3, "export_critical": 10}
+    weight = body.weight if body.weight is not None else weight_map.get(consequence, 5)
     edge = DependencyEdge(
         edge_id=create_edge_id(),
         project_id=project_id,
@@ -92,10 +93,10 @@ async def add_dependency(project_id: str, body: AddDependencyRequest):
         target_document_id=body.target_document_id,
         target_document_type=body.target_document_type,
         relation=body.relation,
-        **({"consequence_policy": body.consequence_policy} if body.consequence_policy is not None else {}),
-        **({"weight": body.weight} if body.weight is not None else {}),
-        **({"source_revision": body.source_revision} if body.source_revision is not None else {}),
-        **({"target_revision": body.target_revision} if body.target_revision is not None else {}),
+        consequence_policy=consequence,
+        weight=weight,
+        source_revision=body.source_revision or "0",
+        target_revision=body.target_revision or "0",
     )
     graph.add_edge(edge)
     return edge.model_dump()
@@ -182,8 +183,8 @@ async def get_impact_report(project_id: str, report_id: str):
 @governance_router.get("/{project_id}/reconcile")
 async def list_reconcile_records(
     project_id: str,
-    document_id: Optional[str] = Query(None),
-    status: Optional[str] = Query(None),
+    document_id: str | None = Query(None),
+    status: str | None = Query(None),
 ):
     """List reconcile records for a project."""
     engine = _get_or_create_engine(project_id)
@@ -222,7 +223,10 @@ async def dismiss_reconcile(project_id: str, record_id: str, body: DismissReques
     engine = _get_or_create_engine(project_id)
     record = engine.dismiss_reconcile(record_id, actor=body.actor)
     if record is None:
-        raise HTTPException(status_code=400, detail=f"Record {record_id} not found or dismiss not allowed")
+        raise HTTPException(
+            status_code=400,
+            detail=f"Record {record_id} not found or dismiss not allowed",
+        )
     return record.model_dump()
 
 
@@ -242,7 +246,7 @@ async def reopen_reconcile(project_id: str, record_id: str, body: ReopenRequest)
 @governance_router.get("/{project_id}/summary")
 async def get_governance_summary(
     project_id: str,
-    document_id: Optional[str] = Query(None),
+    document_id: str | None = Query(None),
 ):
     """Get governance summary for a project."""
     engine = _get_or_create_engine(project_id)

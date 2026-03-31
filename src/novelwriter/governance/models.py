@@ -116,10 +116,10 @@ class DependencyEdge(BaseModel):
         "material",
         "blocking",
         "export_critical",
-    ]
-    weight: int = Field(ge=1, le=10, description="Governance weight / severity (1–10)")
-    source_revision: str
-    target_revision: str
+    ] = "advisory"
+    weight: int = Field(default=5, ge=1, le=10, description="Governance weight / severity (1–10)")
+    source_revision: str = "0"
+    target_revision: str = "0"
     last_evaluated: str = Field(default_factory=_utcnow_iso)
     created_at: str = Field(default_factory=_utcnow_iso)
 

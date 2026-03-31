@@ -131,9 +131,7 @@ class ImpactPropagationEngine:
             is_direct = doc_id in direct_downstream
 
             if is_direct:
-                edges = self._graph.get_edges_between(
-                    source_document_id, doc_id
-                )
+                edges = self._graph.get_edges_between(source_document_id, doc_id)
             else:
                 # Multi-hop: consider edges from upstream nodes in the impact set
                 edges = [
@@ -160,17 +158,13 @@ class ImpactPropagationEngine:
             if relation == "conflicts_with":
                 classification: str = "conflicting"
             else:
-                classification = _CLASSIFICATION_FROM_SEVERITY.get(
-                    severity, "impacted"
-                )
+                classification = _CLASSIFICATION_FROM_SEVERITY.get(severity, "impacted")
 
             # Multi-hop: reduce severity by one level
             if not is_direct:
                 severity = _reduce_severity(severity)
                 if relation != "conflicts_with":
-                    classification = _CLASSIFICATION_FROM_SEVERITY.get(
-                        severity, "impacted"
-                    )
+                    classification = _CLASSIFICATION_FROM_SEVERITY.get(severity, "impacted")
 
             reconcile_required = severity in ("blocking", "warning")
 
@@ -193,12 +187,10 @@ class ImpactPropagationEngine:
                     impact_report_id=report.report_id,
                     reason=explanation,
                     required_action=(
-                        f"Review and reconcile {doc_type} '{doc_id}' "
-                        f"after upstream change"
+                        f"Review and reconcile {doc_type} '{doc_id}' after upstream change"
                     ),
                     recommended_action=(
-                        f"Re-evaluate {doc_id} against updated "
-                        f"{source_document_id}"
+                        f"Re-evaluate {doc_id} against updated {source_document_id}"
                     ),
                     status="created",
                 )
@@ -239,15 +231,9 @@ class ImpactPropagationEngine:
         """Retrieve a stored impact report by its ID."""
         return self._impact_reports.get(report_id)
 
-    def get_impact_reports_by_project(
-        self, project_id: str
-    ) -> list[ImpactReport]:
+    def get_impact_reports_by_project(self, project_id: str) -> list[ImpactReport]:
         """Return all impact reports for the given project."""
-        return [
-            r
-            for r in self._impact_reports.values()
-            if r.project_id == project_id
-        ]
+        return [r for r in self._impact_reports.values() if r.project_id == project_id]
 
     # ------------------------------------------------------------------
     # Reconcile queries
@@ -257,25 +243,13 @@ class ImpactPropagationEngine:
         """Retrieve a stored reconcile record by its ID."""
         return self._reconcile_records.get(record_id)
 
-    def get_reconcile_records_by_project(
-        self, project_id: str
-    ) -> list[ReconcileRecord]:
+    def get_reconcile_records_by_project(self, project_id: str) -> list[ReconcileRecord]:
         """Return all reconcile records for the given project."""
-        return [
-            r
-            for r in self._reconcile_records.values()
-            if r.project_id == project_id
-        ]
+        return [r for r in self._reconcile_records.values() if r.project_id == project_id]
 
-    def get_reconcile_records_by_document(
-        self, document_id: str
-    ) -> list[ReconcileRecord]:
+    def get_reconcile_records_by_document(self, document_id: str) -> list[ReconcileRecord]:
         """Return all reconcile records targeting a specific document."""
-        return [
-            r
-            for r in self._reconcile_records.values()
-            if r.source_document_id == document_id
-        ]
+        return [r for r in self._reconcile_records.values() if r.source_document_id == document_id]
 
     # ------------------------------------------------------------------
     # Reconcile lifecycle
@@ -319,9 +293,7 @@ class ImpactPropagationEngine:
         if rec is None:
             return None
 
-        severity, _policy = self._record_meta.get(
-            rec.record_id, ("informational", "advisory")
-        )
+        severity, _policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
         if severity == "blocking":
             return None
 
@@ -400,9 +372,7 @@ class ImpactPropagationEngine:
 
         # Unresolved reconcile records
         records = self._get_relevant_records(project_id, document_id)
-        unresolved_reconcile = sum(
-            1 for r in records if r.status in _UNRESOLVED_STATUSES
-        )
+        unresolved_reconcile = sum(1 for r in records if r.status in _UNRESOLVED_STATUSES)
 
         # Determine gate blockages from unresolved records
         export_blocked = False
@@ -412,9 +382,7 @@ class ImpactPropagationEngine:
         for rec in records:
             if rec.status not in _UNRESOLVED_STATUSES:
                 continue
-            severity, policy = self._record_meta.get(
-                rec.record_id, ("informational", "advisory")
-            )
+            severity, policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
             if severity == "blocking" or policy == "export_critical":
                 export_blocked = True
             if severity == "blocking":
@@ -426,17 +394,11 @@ class ImpactPropagationEngine:
         if stale > 0:
             next_actions.append(f"Reconcile {stale} stale document(s)")
         if sev_blocking > 0:
-            next_actions.append(
-                f"Resolve {sev_blocking} blocking impact(s) before export"
-            )
+            next_actions.append(f"Resolve {sev_blocking} blocking impact(s) before export")
         if conflicting > 0:
-            next_actions.append(
-                f"Resolve {conflicting} conflicting document(s)"
-            )
+            next_actions.append(f"Resolve {conflicting} conflicting document(s)")
         if unresolved_reconcile > 0:
-            next_actions.append(
-                f"{unresolved_reconcile} reconcile record(s) outstanding"
-            )
+            next_actions.append(f"{unresolved_reconcile} reconcile record(s) outstanding")
 
         return GovernanceSummary(
             project_id=project_id,
@@ -481,9 +443,7 @@ class ImpactPropagationEngine:
 
         consequences: list[GovernanceConsequence] = []
         for rec in records:
-            severity, policy = self._record_meta.get(
-                rec.record_id, ("informational", "advisory")
-            )
+            severity, policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
             cons = self._build_consequence(document_id, rec, severity, policy)
             self._consequences[cons.consequence_id] = cons
             consequences.append(cons)
@@ -509,9 +469,7 @@ class ImpactPropagationEngine:
         for rec in records:
             if rec.status not in _UNRESOLVED_STATUSES:
                 continue
-            severity, policy = self._record_meta.get(
-                rec.record_id, ("informational", "advisory")
-            )
+            severity, policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
             if severity == "blocking" or policy == "export_critical":
                 reasons.append(
                     f"Unresolved {policy} impact on "
@@ -534,10 +492,7 @@ class ImpactPropagationEngine:
         consequences = self.compute_consequences(document_id, project_id)
         for cons in consequences:
             if cons.blocks_drafting:
-                reasons.append(
-                    f"Blocked by {cons.consequence_type}: "
-                    f"{cons.source_description}"
-                )
+                reasons.append(f"Blocked by {cons.consequence_type}: {cons.source_description}")
         return (len(reasons) == 0, reasons)
 
     def check_lock_readiness(
@@ -555,10 +510,7 @@ class ImpactPropagationEngine:
         consequences = self.compute_consequences(document_id, project_id)
         for cons in consequences:
             if cons.blocks_lock:
-                reasons.append(
-                    f"Blocked by {cons.consequence_type}: "
-                    f"{cons.source_description}"
-                )
+                reasons.append(f"Blocked by {cons.consequence_type}: {cons.source_description}")
         return (len(reasons) == 0, reasons)
 
     # ------------------------------------------------------------------
@@ -602,9 +554,7 @@ class ImpactPropagationEngine:
         """Filter reconcile records by project and optionally by document."""
         records = self.get_reconcile_records_by_project(project_id)
         if document_id:
-            records = [
-                r for r in records if r.source_document_id == document_id
-            ]
+            records = [r for r in records if r.source_document_id == document_id]
         return records
 
     @staticmethod
