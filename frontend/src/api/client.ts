@@ -36,6 +36,12 @@ import type {
   WorkstationExportResponse,
   WorkstationGraphResponse,
   WorkflowState,
+  GovernanceProjectSummary,
+  GovernanceImpactReport,
+  GovernanceReconcileRecord,
+  GovernanceConsequenceItem,
+  GovernanceReadiness,
+  GovernanceGraphResponse,
 } from '../types/api';
 
 class ApiError extends Error {
@@ -551,5 +557,65 @@ export const createRepairPlan = (body: {
     method: 'POST',
     body: JSON.stringify(body),
   });
+
+// ---------------------------------------------------------------------------
+// Phase 3 — Governance Engine API
+// ---------------------------------------------------------------------------
+
+export const getGovernanceSummary = (projectId: string, documentId?: string) => {
+  const params = documentId ? `?document_id=${encodeURIComponent(documentId)}` : '';
+  return request<GovernanceProjectSummary>(
+    `/api/governance/${encodeURIComponent(projectId)}/summary${params}`,
+  );
+};
+
+export const getGovernanceImpactReports = (projectId: string) =>
+  request<GovernanceImpactReport[]>(
+    `/api/governance/${encodeURIComponent(projectId)}/impact-reports`,
+  );
+
+export const getGovernanceImpactReport = (projectId: string, reportId: string) =>
+  request<GovernanceImpactReport>(
+    `/api/governance/${encodeURIComponent(projectId)}/impact-reports/${encodeURIComponent(reportId)}`,
+  );
+
+export const getGovernanceReconcileRecords = (projectId: string, documentId?: string) => {
+  const params = documentId ? `?document_id=${encodeURIComponent(documentId)}` : '';
+  return request<GovernanceReconcileRecord[]>(
+    `/api/governance/${encodeURIComponent(projectId)}/reconcile${params}`,
+  );
+};
+
+export const resolveGovernanceReconcile = (projectId: string, recordId: string, resolutionOutcome: string) =>
+  request<GovernanceReconcileRecord>(
+    `/api/governance/${encodeURIComponent(projectId)}/reconcile/${encodeURIComponent(recordId)}/resolve`,
+    { method: 'POST', body: JSON.stringify({ resolution_outcome: resolutionOutcome, actor: 'user' }) },
+  );
+
+export const dismissGovernanceReconcile = (projectId: string, recordId: string) =>
+  request<GovernanceReconcileRecord>(
+    `/api/governance/${encodeURIComponent(projectId)}/reconcile/${encodeURIComponent(recordId)}/dismiss`,
+    { method: 'POST', body: JSON.stringify({ actor: 'user' }) },
+  );
+
+export const getGovernanceExportReadiness = (projectId: string) =>
+  request<GovernanceReadiness>(
+    `/api/governance/${encodeURIComponent(projectId)}/readiness/export`,
+  );
+
+export const getGovernanceDraftReadiness = (projectId: string, documentId: string) =>
+  request<GovernanceReadiness>(
+    `/api/governance/${encodeURIComponent(projectId)}/readiness/draft/${encodeURIComponent(documentId)}`,
+  );
+
+export const getGovernanceConsequences = (projectId: string, documentId: string) =>
+  request<GovernanceConsequenceItem[]>(
+    `/api/governance/${encodeURIComponent(projectId)}/consequences/${encodeURIComponent(documentId)}`,
+  );
+
+export const getGovernanceGraph = (projectId: string) =>
+  request<GovernanceGraphResponse>(
+    `/api/governance/${encodeURIComponent(projectId)}/graph`,
+  );
 
 export { ApiError };

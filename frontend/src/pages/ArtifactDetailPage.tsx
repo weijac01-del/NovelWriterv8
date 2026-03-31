@@ -18,6 +18,7 @@ import { Badge } from '../components/shared/Badge';
 import { Card } from '../components/shared/Card';
 import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ImpactSummary } from '../components/shared/ImpactSummary';
+import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { MetadataRow } from '../components/shared/MetadataRow';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
@@ -226,6 +227,15 @@ export function ArtifactDetailPage() {
       {/* Dependency / impact visibility */}
       {artifact.dependencies && artifact.dependencies.length > 0 && (
         <ImpactSummary dependencies={artifact.dependencies} />
+      )}
+
+      {/* Phase 3 — Governance engine panel */}
+      {artifactProjectId && (
+        <GovernancePanel
+          projectId={artifactProjectId}
+          documentId={artifact.metadata.id}
+          compact={false}
+        />
       )}
 
       <Card title="Source, Rights & Details">

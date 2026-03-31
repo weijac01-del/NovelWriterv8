@@ -53,6 +53,7 @@ import { DiffPanel } from '../components/shared/DiffPanel';
 import { EmptyState } from '../components/shared/EmptyState';
 import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ImpactSummary } from '../components/shared/ImpactSummary';
+import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
@@ -1502,6 +1503,11 @@ export function WorkstationPage() {
         {/* Dependency / impact visibility for current document */}
         {artifactDependencies.length > 0 && (
           <ImpactSummary dependencies={artifactDependencies} />
+        )}
+
+        {/* Phase 3 — Governance engine panel */}
+        {projectId && (
+          <GovernancePanel projectId={projectId} compact />
         )}
       </div>
     );

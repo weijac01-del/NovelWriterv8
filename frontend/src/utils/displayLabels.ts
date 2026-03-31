@@ -409,3 +409,69 @@ export function formatImpactLevel(level: string): string {
     level.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
+
+// ---------------------------------------------------------------------------
+// Phase 3 — Governance Engine display labels
+// ---------------------------------------------------------------------------
+
+/** Maps governance consequence types → writer-facing labels. */
+export const CONSEQUENCE_TYPE_LABELS: Record<string, string> = {
+  hard_blocker: 'Blocker',
+  soft_blocker: 'Soft Blocker',
+  warning: 'Warning',
+  informational: 'Info',
+};
+
+export function formatConsequenceType(type: string): string {
+  return (
+    CONSEQUENCE_TYPE_LABELS[type] ??
+    type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps impact classification values → writer-facing labels. */
+export const IMPACT_CLASSIFICATION_LABELS: Record<string, string> = {
+  stale: 'Needs Update',
+  impacted: 'May Be Affected',
+  conflicting: 'Has Conflicts',
+  blocked: 'Blocked',
+};
+
+export function formatImpactClassification(classification: string): string {
+  return (
+    IMPACT_CLASSIFICATION_LABELS[classification] ??
+    classification.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps reconcile record statuses → writer-facing labels. */
+export const RECONCILE_RECORD_STATUS_LABELS: Record<string, string> = {
+  created: 'New',
+  visible: 'Visible',
+  pending: 'Pending',
+  in_progress: 'In Progress',
+  resolved: 'Resolved',
+  dismissed: 'Dismissed',
+  re_opened: 'Re-opened',
+};
+
+export function formatReconcileRecordStatus(status: string): string {
+  return (
+    RECONCILE_RECORD_STATUS_LABELS[status] ??
+    status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}
+
+/** Maps impact report statuses → writer-facing labels. */
+export const IMPACT_REPORT_STATUS_LABELS: Record<string, string> = {
+  open: 'Open',
+  partially_resolved: 'Partially Resolved',
+  resolved: 'Resolved',
+};
+
+export function formatImpactReportStatus(status: string): string {
+  return (
+    IMPACT_REPORT_STATUS_LABELS[status] ??
+    status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

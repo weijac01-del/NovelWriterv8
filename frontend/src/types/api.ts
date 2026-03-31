@@ -918,3 +918,113 @@ export interface RepairPlan {
   priority_order: string[];
   created_at: string;
 }
+
+// ---------------------------------------------------------------------------
+// Phase 3 — Governance Engine types
+// ---------------------------------------------------------------------------
+
+export interface GovernanceDependencyEdge {
+  edge_id: string;
+  project_id: string;
+  source_document_id: string;
+  source_document_type: string;
+  target_document_id: string;
+  target_document_type: string;
+  relation: string;
+  consequence_policy: string;
+  weight: number;
+  source_revision: string;
+  target_revision: string;
+  last_evaluated: string;
+  created_at: string;
+}
+
+export interface GovernanceImpactItem {
+  document_id: string;
+  document_type: string;
+  dependency_type: string;
+  impact_classification: 'stale' | 'impacted' | 'conflicting' | 'blocked';
+  severity: 'blocking' | 'warning' | 'informational';
+  explanation: string;
+  reconcile_required: boolean;
+  reconcile_record_id: string | null;
+  resolved: boolean;
+}
+
+export interface GovernanceImpactReport {
+  report_id: string;
+  project_id: string;
+  triggering_document_id: string;
+  triggering_document_type: string;
+  triggering_change_description: string;
+  triggering_revision: string;
+  timestamp: string;
+  affected_items: GovernanceImpactItem[];
+  unresolved_count: number;
+  resolved_count: number;
+  status: 'open' | 'partially_resolved' | 'resolved';
+  summary: string;
+}
+
+export interface GovernanceReconcileRecord {
+  record_id: string;
+  project_id: string;
+  source_document_id: string;
+  source_document_type: string;
+  upstream_cause_id: string;
+  upstream_cause_type: string;
+  dependency_type: string;
+  impact_report_id: string;
+  reason: string;
+  required_action: string;
+  recommended_action: string;
+  status: 'created' | 'visible' | 'pending' | 'in_progress' | 'resolved' | 'dismissed' | 're_opened';
+  created_at: string;
+  resolved_at: string | null;
+  resolution_outcome: string | null;
+  actor: string;
+}
+
+export interface GovernanceConsequenceItem {
+  consequence_id: string;
+  document_id: string;
+  consequence_type: 'hard_blocker' | 'soft_blocker' | 'warning' | 'informational';
+  source_description: string;
+  blocks_drafting: boolean;
+  blocks_export: boolean;
+  blocks_lock: boolean;
+  blocks_approval: boolean;
+  requires_acknowledgment: boolean;
+  requires_reconcile: boolean;
+  can_be_deferred: boolean;
+}
+
+export interface GovernanceProjectSummary {
+  project_id: string;
+  document_id: string | null;
+  total_dependencies: number;
+  stale_count: number;
+  impacted_count: number;
+  conflicting_count: number;
+  blocking_count: number;
+  warning_count: number;
+  informational_count: number;
+  unresolved_reconcile_count: number;
+  open_impact_reports: number;
+  export_blocked: boolean;
+  draft_blocked: boolean;
+  lock_blocked: boolean;
+  next_actions: string[];
+  last_evaluated: string;
+}
+
+export interface GovernanceReadiness {
+  ready: boolean;
+  blocking_reasons: string[];
+}
+
+export interface GovernanceGraphResponse {
+  project_id: string;
+  nodes: Record<string, { document_type: string }>;
+  edges: GovernanceDependencyEdge[];
+}

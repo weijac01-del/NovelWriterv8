@@ -7,6 +7,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
+import { GovernancePanel } from '../components/shared/GovernancePanel';
 
 function formatDuration(ms: number | null): string {
   if (ms == null) return '—';
@@ -102,6 +103,11 @@ export function AnalyticsPage() {
             : `${currentProjectTitle ?? currentProjectId} — Progress & Quality`}
         </p>
       </div>
+
+      {/* Phase 3 — Governance overview */}
+      {currentProjectId && (
+        <GovernancePanel projectId={currentProjectId} />
+      )}
 
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (
