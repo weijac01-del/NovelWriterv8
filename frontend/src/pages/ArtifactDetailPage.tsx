@@ -477,6 +477,9 @@ export function ArtifactDetailPage() {
               ? `${artifactProjectTitle} — ${formatArtifactType(artifact.metadata.type)}`
               : `Document Detail — ${formatArtifactType(artifact.metadata.type)}`}
           </p>
+          <p className="text-xs text-muted">
+            Document Detail — review governance state, quality checks, revision history, and downstream impact before editing or export.
+          </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
             <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />

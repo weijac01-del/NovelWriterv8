@@ -673,6 +673,9 @@ export function EditorPage() {
           </button>
         </div>
       </div>
+      <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
+        Editor — make governed document updates, validate changes, and lock Blueprint-ready revisions before drafting.
+      </p>
       {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
         <div className="card mb-3">
           <h3 className="text-sm font-semibold mb-2">Dependency Impact Before Save / Lock</h3>

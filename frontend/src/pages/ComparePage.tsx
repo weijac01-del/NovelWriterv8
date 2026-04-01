@@ -85,6 +85,9 @@ export function ComparePage() {
         <div>
           <h1 className="page-title">Compare Versions</h1>
           <p className="page-subtitle">Comparing revision {artifact?.revision_id ?? 'current'} with revision {otherRevision} — see how the document changed between these versions</p>
+          <p className="text-xs text-muted">
+            Use this view to confirm exactly what changed before accepting, revising, or exporting the current document version.
+          </p>
         </div>
         <div className="page-actions">
           <select
