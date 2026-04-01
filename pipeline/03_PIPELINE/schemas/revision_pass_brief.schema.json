@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "ArtifactStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "locked",
+        "superseded",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "BaseMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable artifact identifier.",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "description": "Artifact type.",
+          "title": "Type",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "description": "Lifecycle status."
+        },
+        "version": {
+          "description": "Semantic version string.",
+          "pattern": "^v\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "created": {
+          "description": "Creation date.",
+          "format": "date",
+          "title": "Created",
+          "type": "string"
+        },
+        "updated": {
+          "description": "Last update date.",
+          "format": "date",
+          "title": "Updated",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Upstream IDs.",
+          "items": {
+            "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance",
+          "description": "Source and rights metadata."
+        },
+        "summary": {
+          "description": "Short description.",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "status",
+        "version",
+        "created",
+        "updated",
+        "provenance",
+        "summary"
+      ],
+      "title": "BaseMetadata",
+      "type": "object"
+    },
+    "DocumentDependency": {
+      "additionalProperties": false,
+      "description": "Typed dependency edge with freshness and reconcile scaffolding.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "governs",
+            "derives_from",
+            "references",
+            "informs",
+            "depends_on",
+            "snapshots",
+            "supersedes"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "impact_level": {
+          "default": "advisory",
+          "enum": [
+            "advisory",
+            "material",
+            "blocking",
+            "export_critical"
+          ],
+          "title": "Impact Level",
+          "type": "string"
+        },
+        "freshness_state": {
+          "default": "fresh",
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "default": "not_required",
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "relation"
+      ],
+      "title": "DocumentDependency",
+      "type": "object"
+    },
+    "GovernanceStateSnapshot": {
+      "additionalProperties": false,
+      "description": "Normalized governance interpretation layered over compatibility fields.",
+      "properties": {
+        "lifecycle_state": {
+          "enum": [
+            "draft",
+            "active",
+            "superseded",
+            "archived"
+          ],
+          "title": "Lifecycle State",
+          "type": "string"
+        },
+        "review_state": {
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "approved",
+            "rejected"
+          ],
+          "title": "Review State",
+          "type": "string"
+        },
+        "governing_state": {
+          "enum": [
+            "non_governing",
+            "governing",
+            "locked",
+            "unlocked"
+          ],
+          "title": "Governing State",
+          "type": "string"
+        },
+        "freshness_state": {
+          "enum": [
+            "fresh",
+            "impacted",
+            "stale",
+            "conflicting"
+          ],
+          "title": "Freshness State",
+          "type": "string"
+        },
+        "readiness_state": {
+          "enum": [
+            "not_checked",
+            "in_review",
+            "passed",
+            "failed",
+            "waived"
+          ],
+          "title": "Readiness State",
+          "type": "string"
+        },
+        "reconcile_state": {
+          "enum": [
+            "not_required",
+            "required",
+            "in_progress",
+            "completed"
+          ],
+          "title": "Reconcile State",
+          "type": "string"
+        },
+        "export_state": {
+          "enum": [
+            "not_ready",
+            "ready_with_warnings",
+            "ready",
+            "blocked"
+          ],
+          "title": "Export State",
+          "type": "string"
+        },
+        "compatibility_fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Compatibility Fields",
+          "type": "object"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lifecycle_state",
+        "review_state",
+        "governing_state",
+        "freshness_state",
+        "readiness_state",
+        "reconcile_state",
+        "export_state"
+      ],
+      "title": "GovernanceStateSnapshot",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ProvenanceSource",
+          "description": "Origin of the artifact."
+        },
+        "rights": {
+          "$ref": "#/$defs/ProvenanceRights",
+          "description": "Rights or allowed usage."
+        }
+      },
+      "required": [
+        "source",
+        "rights"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceRights": {
+      "enum": [
+        "public_domain",
+        "owned",
+        "licensed",
+        "unknown",
+        "do_not_use_for_generation"
+      ],
+      "title": "ProvenanceRights",
+      "type": "string"
+    },
+    "ProvenanceSource": {
+      "enum": [
+        "user",
+        "generated",
+        "imported",
+        "web",
+        "vendor",
+        "other"
+      ],
+      "title": "ProvenanceSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Governed revision-pass execution document.\n\nEach revision pass brief captures the intent, scope, and governing context\nfor a single pass through the manuscript (developmental, continuity, or\nline).  It is the revision-execution counterpart of :class:`ChapterBriefDocument`\n\u2014 a governed control document that carries its own governance state and\ndependency edges.\n\nSatisfies ADR_0002 \u00a79: the revision-pass execution document must be a\nreal first-class document across model, schema, example, and test layers.",
+  "examples": [
+    {
+      "dependencies": [
+        {
+          "document_id": "REVPL-000001",
+          "document_type": "revision_plan",
+          "freshness_state": "fresh",
+          "impact_level": "material",
+          "reconcile_state": "not_required",
+          "relation": "derives_from",
+          "summary": "Derived from the governing revision plan."
+        }
+      ],
+      "governance": {
+        "export_state": "ready",
+        "freshness_state": "fresh",
+        "governing_state": "governing",
+        "lifecycle_state": "active",
+        "readiness_state": "passed",
+        "reconcile_state": "not_required",
+        "review_state": "approved"
+      },
+      "governed_by_revision_plan_revision_id": "REVPL-000001",
+      "guardrails": [
+        "Do not collapse the institutional process into exposition."
+      ],
+      "metadata": {
+        "created": "2025-01-28",
+        "depends_on": [
+          "REVPL-000001"
+        ],
+        "id": "REVPB-000001",
+        "provenance": {
+          "rights": "owned",
+          "source": "generated"
+        },
+        "status": "active",
+        "summary": "Developmental pass 1 for Archive Siege.",
+        "tags": [
+          "revision-pass-brief"
+        ],
+        "type": "revision_pass_brief",
+        "updated": "2025-01-28",
+        "version": "v1.0"
+      },
+      "objectives": [
+        "Clarify how evidence escalates public stakes."
+      ],
+      "parent_revision_plan_id": "REVPL-000001",
+      "pass_number": 1,
+      "pass_type": "developmental",
+      "scope": "manuscript",
+      "target_document_ids": [
+        "CH-001",
+        "CH-002"
+      ]
+    }
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/BaseMetadata"
+    },
+    "parent_revision_plan_id": {
+      "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+      "title": "Parent Revision Plan Id",
+      "type": "string"
+    },
+    "governed_by_revision_plan_revision_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Governed By Revision Plan Revision Id"
+    },
+    "pass_type": {
+      "enum": [
+        "developmental",
+        "continuity",
+        "line"
+      ],
+      "title": "Pass Type",
+      "type": "string"
+    },
+    "pass_number": {
+      "default": 1,
+      "title": "Pass Number",
+      "type": "integer"
+    },
+    "scope": {
+      "default": "manuscript",
+      "enum": [
+        "chapter",
+        "manuscript"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "target_document_ids": {
+      "items": {
+        "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Target Document Ids",
+      "type": "array"
+    },
+    "objectives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+    },
+    "guardrails": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guardrails",
+      "type": "array"
+    },
+    "governance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GovernanceStateSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DocumentDependency"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    }
+  },
+  "required": [
+    "metadata",
+    "parent_revision_plan_id",
+    "pass_type"
+  ],
+  "title": "RevisionPassBriefDocument",
+  "type": "object"
+}

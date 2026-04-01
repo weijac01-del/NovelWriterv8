@@ -466,13 +466,15 @@ class TestEdgeCases:
 
 
 class TestRevisionExecutionSettlement:
-    """Revision-execution documents are explicitly deferred.
+    """Revision-pass-brief is a first-class governed document per ADR_0002 §9.
 
-    The revision_plan child document is first-class. However, revision-execution
-    artifacts (e.g., revision pass brief, revision execution log) are explicitly
-    deferred from the first extraction wave. They are NOT first-class child
-    documents in this phase. This test verifies that no false first-class
-    implication exists.
+    The revision_plan child document is first-class and extracted from the
+    Blueprint.  The revision_pass_brief is a first-class standalone governed
+    document that derives from the revision plan.  It is registered in the
+    schema model registry and has a corresponding example file.
+
+    revision_execution remains explicitly deferred from the first extraction
+    wave and is NOT a child document type.
     """
 
     def test_revision_plan_is_first_class(self):
@@ -480,17 +482,20 @@ class TestRevisionExecutionSettlement:
         assert (EXAMPLES_DIR / "revision_plan.json").exists()
         assert "revision_plan" in CHILD_DOCUMENT_TYPES
 
-    def test_revision_execution_not_in_child_types(self):
-        """Revision-execution artifacts are explicitly deferred."""
-        assert "revision_execution" not in CHILD_DOCUMENT_TYPES
-        assert "revision_pass_brief" not in CHILD_DOCUMENT_TYPES
-        assert "revision_execution" not in SCHEMA_MODEL_REGISTRY
-        assert "revision_pass_brief" not in SCHEMA_MODEL_REGISTRY
+    def test_revision_pass_brief_is_first_class(self):
+        """revision_pass_brief is a real governed document per ADR_0002 §9."""
+        assert "revision_pass_brief" in SCHEMA_MODEL_REGISTRY
+        assert (EXAMPLES_DIR / "revision_pass_brief.json").exists()
 
-    def test_no_revision_execution_example(self):
-        """No example file implies revision-execution is first-class."""
+    def test_revision_pass_brief_not_child_document(self):
+        """revision_pass_brief derives from revision_plan, not from the Blueprint."""
+        assert "revision_pass_brief" not in CHILD_DOCUMENT_TYPES
+
+    def test_revision_execution_still_deferred(self):
+        """revision_execution artifacts remain explicitly deferred."""
+        assert "revision_execution" not in CHILD_DOCUMENT_TYPES
+        assert "revision_execution" not in SCHEMA_MODEL_REGISTRY
         assert not (EXAMPLES_DIR / "revision_execution.json").exists()
-        assert not (EXAMPLES_DIR / "revision_pass_brief.json").exists()
 
 
 class TestLegacyBlueprintMigrationCoverage:

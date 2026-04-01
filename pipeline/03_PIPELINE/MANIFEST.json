@@ -138,6 +138,11 @@
       "id": "SCHEMA-REVISION-PLAN"
     },
     {
+      "path": "schemas/revision_pass_brief.schema.json",
+      "type": "schema",
+      "id": "SCHEMA-REVISION-PASS-BRIEF"
+    },
+    {
       "path": "schemas/examples/seed_packet.json",
       "type": "example",
       "id": "EX-SEED-PACKET"
@@ -246,6 +251,11 @@
       "path": "schemas/examples/revision_plan.json",
       "type": "example",
       "id": "EX-REVISION-PLAN"
+    },
+    {
+      "path": "schemas/examples/revision_pass_brief.json",
+      "type": "example",
+      "id": "EX-REVISION-PASS-BRIEF"
     }
   ]
 }

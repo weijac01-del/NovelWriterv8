@@ -1,0 +1,56 @@
+{
+  "dependencies": [
+    {
+      "document_id": "REVPL-000001",
+      "document_type": "revision_plan",
+      "freshness_state": "fresh",
+      "impact_level": "material",
+      "reconcile_state": "not_required",
+      "relation": "derives_from",
+      "summary": "Derived from the governing revision plan."
+    }
+  ],
+  "governance": {
+    "export_state": "ready",
+    "freshness_state": "fresh",
+    "governing_state": "governing",
+    "lifecycle_state": "active",
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "review_state": "approved"
+  },
+  "governed_by_revision_plan_revision_id": "REVPL-000001",
+  "guardrails": [
+    "Do not collapse the institutional process into exposition."
+  ],
+  "metadata": {
+    "created": "2025-01-28",
+    "depends_on": [
+      "REVPL-000001"
+    ],
+    "id": "REVPB-000001",
+    "provenance": {
+      "rights": "owned",
+      "source": "generated"
+    },
+    "status": "active",
+    "summary": "Developmental pass 1 for Archive Siege.",
+    "tags": [
+      "revision-pass-brief"
+    ],
+    "type": "revision_pass_brief",
+    "updated": "2025-01-28",
+    "version": "v1.0"
+  },
+  "objectives": [
+    "Clarify how evidence escalates public stakes."
+  ],
+  "parent_revision_plan_id": "REVPL-000001",
+  "pass_number": 1,
+  "pass_type": "developmental",
+  "scope": "manuscript",
+  "target_document_ids": [
+    "CH-001",
+    "CH-002"
+  ]
+}

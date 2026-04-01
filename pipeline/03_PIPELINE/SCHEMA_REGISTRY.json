@@ -154,6 +154,12 @@
       "name": "revision_plan",
       "schema_path": "pipeline/03_PIPELINE/schemas/revision_plan.schema.json",
       "version": "v1.0"
+    },
+    {
+      "description": "Governed revision-pass execution document per ADR_0002 §9.",
+      "name": "revision_pass_brief",
+      "schema_path": "pipeline/03_PIPELINE/schemas/revision_pass_brief.schema.json",
+      "version": "v1.0"
     }
   ],
   "id": "REG-SCHEMA",

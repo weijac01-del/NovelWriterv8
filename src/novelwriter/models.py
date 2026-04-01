@@ -1070,6 +1070,88 @@ class RevisionPlanDocument(BaseModel):
     non_regression_constraints: list[str] = Field(default_factory=list)
 
 
+class RevisionPassBriefDocument(BaseModel):
+    """Governed revision-pass execution document.
+
+    Each revision pass brief captures the intent, scope, and governing context
+    for a single pass through the manuscript (developmental, continuity, or
+    line).  It is the revision-execution counterpart of :class:`ChapterBriefDocument`
+    — a governed control document that carries its own governance state and
+    dependency edges.
+
+    Satisfies ADR_0002 §9: the revision-pass execution document must be a
+    real first-class document across model, schema, example, and test layers.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "metadata": {
+                        "id": "REVPB-000001",
+                        "type": "revision_pass_brief",
+                        "status": "active",
+                        "version": "v1.0",
+                        "created": "2025-01-28",
+                        "updated": "2025-01-28",
+                        "depends_on": ["REVPL-000001"],
+                        "tags": ["revision-pass-brief"],
+                        "provenance": {"source": "generated", "rights": "owned"},
+                        "summary": "Developmental pass 1 for Archive Siege.",
+                    },
+                    "parent_revision_plan_id": "REVPL-000001",
+                    "governed_by_revision_plan_revision_id": "REVPL-000001",
+                    "pass_type": "developmental",
+                    "pass_number": 1,
+                    "scope": "manuscript",
+                    "target_document_ids": ["CH-001", "CH-002"],
+                    "objectives": [
+                        "Clarify how evidence escalates public stakes."
+                    ],
+                    "guardrails": [
+                        "Do not collapse the institutional process into exposition."
+                    ],
+                    "governance": {
+                        "lifecycle_state": "active",
+                        "review_state": "approved",
+                        "governing_state": "governing",
+                        "freshness_state": "fresh",
+                        "readiness_state": "passed",
+                        "reconcile_state": "not_required",
+                        "export_state": "ready",
+                    },
+                    "dependencies": [
+                        {
+                            "document_id": "REVPL-000001",
+                            "document_type": "revision_plan",
+                            "relation": "derives_from",
+                            "impact_level": "material",
+                            "freshness_state": "fresh",
+                            "reconcile_state": "not_required",
+                            "summary": (
+                                "Derived from the governing revision plan."
+                            ),
+                        }
+                    ],
+                }
+            ],
+        },
+    )
+
+    metadata: BaseMetadata
+    parent_revision_plan_id: StableId
+    governed_by_revision_plan_revision_id: StableId | None = None
+    pass_type: Literal["developmental", "continuity", "line"]
+    pass_number: int = 1
+    scope: Literal["chapter", "manuscript"] = "manuscript"
+    target_document_ids: list[StableId] = Field(default_factory=list)
+    objectives: list[str] = Field(default_factory=list)
+    guardrails: list[str] = Field(default_factory=list)
+    governance: GovernanceStateSnapshot | None = None
+    dependencies: list[DocumentDependency] = Field(default_factory=list)
+
+
 class NovelSpec(BaseModel):
     """Novel Blueprint — the aggregate-shell governing document.
 
@@ -2383,4 +2465,5 @@ SCHEMA_MODEL_REGISTRY = {
     "world_setting": WorldSettingDocument,
     "chapter_outline_document": ChapterOutlineDocument,
     "revision_plan": RevisionPlanDocument,
+    "revision_pass_brief": RevisionPassBriefDocument,
 }
