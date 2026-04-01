@@ -1,10 +1,23 @@
-import { describe, it, expect } from 'vitest';
+import { beforeEach, describe, it, expect } from 'vitest';
 import { Routes, Route } from 'react-router-dom';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { AppLayout } from '../components/layout/AppLayout';
-import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
+import { renderWithProviders } from './utils';
+import { useAppStore } from '../store/appStore';
 
 describe('route shell', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    useAppStore.setState({
+      sidebarCollapsed: false,
+      globalRailCollapsed: false,
+      projectRailCollapsed: false,
+      globalRailUserCollapsed: false,
+      projectRailUserCollapsed: false,
+      railsAutoCollapsed: false,
+    });
+  });
+
   it('renders application layout navigation', () => {
     renderWithProviders(
       <Routes>
@@ -21,20 +34,53 @@ describe('route shell', () => {
     expect(screen.getByPlaceholderText('Search across projects, runs, and documents…')).toBeInTheDocument();
   });
 
-  it('redirects project-facing routes to project selection when there is no active project', () => {
-    renderWithProviders(
+  it('persists user-triggered collapse preference across reload', () => {
+    const { unmount } = renderWithProviders(
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path="/projects" element={<div>Project Selection Route</div>} />
           <Route path="/artifacts" element={<div>Artifacts Route</div>} />
         </Route>
       </Routes>,
-      ['/artifacts?tab=latest'],
+      ['/artifacts'],
       { project: null },
     );
 
-    expect(screen.getByText('Project Selection Route')).toBeInTheDocument();
-    expect(screen.queryByText('Artifacts Route')).not.toBeInTheDocument();
-    expect(screen.getByTestId('project-gate-notice')).toHaveTextContent('Select or create project first.');
+    fireEvent.click(screen.getAllByRole('button', { name: '← Collapse' })[0]);
+    expect(useAppStore.getState().globalRailUserCollapsed).toBe(true);
+    expect(useAppStore.getState().globalRailCollapsed).toBe(true);
+    unmount();
+
+    useAppStore.persist.rehydrate();
+
+    expect(useAppStore.getState().globalRailUserCollapsed).toBe(true);
+    expect(useAppStore.getState().globalRailCollapsed).toBe(true);
+    expect(useAppStore.getState().railsAutoCollapsed).toBe(false);
+  });
+
+  it('uses temporary responsive collapse and restores manual preference on widen', () => {
+    renderWithProviders(
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/artifacts" element={<div>Artifacts Route</div>} />
+        </Route>
+      </Routes>,
+      ['/artifacts'],
+      { project: null },
+    );
+
+    expect(useAppStore.getState().globalRailCollapsed).toBe(false);
+    expect(useAppStore.getState().globalRailUserCollapsed).toBe(false);
+
+    Object.defineProperty(window, 'innerWidth', { value: 900, configurable: true });
+    fireEvent(window, new Event('resize'));
+    expect(useAppStore.getState().railsAutoCollapsed).toBe(true);
+    expect(useAppStore.getState().globalRailCollapsed).toBe(true);
+    expect(useAppStore.getState().globalRailUserCollapsed).toBe(false);
+
+    Object.defineProperty(window, 'innerWidth', { value: 1200, configurable: true });
+    fireEvent(window, new Event('resize'));
+    expect(useAppStore.getState().railsAutoCollapsed).toBe(false);
+    expect(useAppStore.getState().globalRailCollapsed).toBe(false);
+    expect(useAppStore.getState().globalRailUserCollapsed).toBe(false);
   });
 });

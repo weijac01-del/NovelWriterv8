@@ -119,8 +119,8 @@
   --transition-slow: 300ms ease;
 
   /* Layout */
-  --sidebar-width: 216px;
-  --sidebar-collapsed-width: 60px;
+  --sidebar-width: 196px;
+  --sidebar-collapsed-width: 52px;
   --topbar-height: 56px;
   --inspector-width: 340px;
 }
@@ -183,7 +183,7 @@ img, svg {
 }
 
 .project-rail {
-  width: 220px;
+  width: 204px;
 }
 
 .sidebar.collapsed,

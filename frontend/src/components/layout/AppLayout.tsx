@@ -121,9 +121,7 @@ export function AppLayout() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 980) {
-        setRailsCollapsed(true);
-      }
+      setRailsCollapsed(window.innerWidth < 980);
     };
     handleResize();
     window.addEventListener('resize', handleResize);

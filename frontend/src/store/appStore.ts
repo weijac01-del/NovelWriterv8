@@ -36,6 +36,12 @@ interface AppState {
   globalRailCollapsed: boolean;
   /** Project rail collapsed state. */
   projectRailCollapsed: boolean;
+  /** User-selected global rail collapse preference (independent from responsive auto-collapse). */
+  globalRailUserCollapsed: boolean;
+  /** User-selected project rail collapse preference (independent from responsive auto-collapse). */
+  projectRailUserCollapsed: boolean;
+  /** Whether rails are currently forced collapsed due to narrow viewport. */
+  railsAutoCollapsed: boolean;
   /** Legacy toggle toggles both rails together. */
   toggleSidebar: () => void;
   toggleGlobalRail: () => void;
@@ -63,6 +69,16 @@ interface AppState {
 }
 
 let toastCounter = 0;
+
+function deriveRailState(globalRailUserCollapsed: boolean, projectRailUserCollapsed: boolean, railsAutoCollapsed: boolean) {
+  const globalRailCollapsed = railsAutoCollapsed ? true : globalRailUserCollapsed;
+  const projectRailCollapsed = railsAutoCollapsed ? true : projectRailUserCollapsed;
+  return {
+    globalRailCollapsed,
+    projectRailCollapsed,
+    sidebarCollapsed: globalRailCollapsed && projectRailCollapsed,
+  };
+}
 
 function normalizeProjectRecord(
   project: ProjectRecord | string | null,
@@ -118,37 +134,39 @@ export const useAppStore = create<AppState>()(
       sidebarCollapsed: false,
       globalRailCollapsed: false,
       projectRailCollapsed: false,
+      globalRailUserCollapsed: false,
+      projectRailUserCollapsed: false,
+      railsAutoCollapsed: false,
       toggleSidebar: () =>
         set((s) => {
-          const nextCollapsed = !(s.globalRailCollapsed && s.projectRailCollapsed);
+          const nextCollapsed = !(s.globalRailUserCollapsed && s.projectRailUserCollapsed);
           return {
-            sidebarCollapsed: nextCollapsed,
-            globalRailCollapsed: nextCollapsed,
-            projectRailCollapsed: nextCollapsed,
+            ...deriveRailState(nextCollapsed, nextCollapsed, s.railsAutoCollapsed),
+            globalRailUserCollapsed: nextCollapsed,
+            projectRailUserCollapsed: nextCollapsed,
           };
         }),
       toggleGlobalRail: () =>
         set((s) => {
-          const globalRailCollapsed = !s.globalRailCollapsed;
+          const globalRailUserCollapsed = !s.globalRailUserCollapsed;
           return {
-            globalRailCollapsed,
-            sidebarCollapsed: globalRailCollapsed && s.projectRailCollapsed,
+            ...deriveRailState(globalRailUserCollapsed, s.projectRailUserCollapsed, s.railsAutoCollapsed),
+            globalRailUserCollapsed,
           };
         }),
       toggleProjectRail: () =>
         set((s) => {
-          const projectRailCollapsed = !s.projectRailCollapsed;
+          const projectRailUserCollapsed = !s.projectRailUserCollapsed;
           return {
-            projectRailCollapsed,
-            sidebarCollapsed: s.globalRailCollapsed && projectRailCollapsed,
+            ...deriveRailState(s.globalRailUserCollapsed, projectRailUserCollapsed, s.railsAutoCollapsed),
+            projectRailUserCollapsed,
           };
         }),
       setRailsCollapsed: (collapsed) =>
-        set({
-          sidebarCollapsed: collapsed,
-          globalRailCollapsed: collapsed,
-          projectRailCollapsed: collapsed,
-        }),
+        set((s) => ({
+          ...deriveRailState(s.globalRailUserCollapsed, s.projectRailUserCollapsed, collapsed),
+          railsAutoCollapsed: collapsed,
+        })),
 
       lastSurface: 'dashboard',
       setLastSurface: (surface) => set({ lastSurface: surface }),
@@ -182,6 +200,8 @@ export const useAppStore = create<AppState>()(
         sidebarCollapsed: state.sidebarCollapsed,
         globalRailCollapsed: state.globalRailCollapsed,
         projectRailCollapsed: state.projectRailCollapsed,
+        globalRailUserCollapsed: state.globalRailUserCollapsed,
+        projectRailUserCollapsed: state.projectRailUserCollapsed,
         searchQuery: state.searchQuery,
         lastSurface: state.lastSurface,
         lastProjectId: state.lastProjectId,
@@ -194,6 +214,13 @@ export const useAppStore = create<AppState>()(
         const legacyCollapsed = state.sidebarCollapsed;
         if (state.globalRailCollapsed == null) state.globalRailCollapsed = legacyCollapsed;
         if (state.projectRailCollapsed == null) state.projectRailCollapsed = legacyCollapsed;
+        if (state.globalRailUserCollapsed == null) state.globalRailUserCollapsed = state.globalRailCollapsed;
+        if (state.projectRailUserCollapsed == null) state.projectRailUserCollapsed = state.projectRailCollapsed;
+        state.railsAutoCollapsed = false;
+        Object.assign(
+          state,
+          deriveRailState(state.globalRailUserCollapsed, state.projectRailUserCollapsed, state.railsAutoCollapsed),
+        );
       },
     },
   ),
