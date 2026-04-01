@@ -7,6 +7,7 @@ import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import type { GraphNode, Issue } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
+import { formatSeverity } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 function statusVariant(status?: string) {
@@ -199,7 +200,7 @@ export function RunDetailPage() {
             <div className="flex flex-col gap-2">
               {data.issues.map((issue: Issue) => (
                 <div key={issue.id} className="flex items-center gap-3">
-                  <Badge label={issue.severity} variant={severityVariant(issue.severity)} />
+                  <Badge label={formatSeverity(issue.severity)} variant={severityVariant(issue.severity)} />
                   <span className="text-sm">{issue.description}</span>
                 </div>
               ))}

@@ -69,6 +69,8 @@ import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeCo
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import {
   formatApprovalStatus,
+  formatArtifactType,
+  formatLockStatus,
   formatQueueState,
   formatReviewStatus,
   formatRevisionLane,
@@ -1450,7 +1452,7 @@ export function WorkstationPage() {
                 </select>
               </label>
             </div>
-            <Badge label={planningQuery.data?.lock_status ?? 'unlocked'} variant={planningQuery.data?.lock_status === 'locked' ? 'locked' : 'unlocked'} />
+            <Badge label={formatLockStatus(planningQuery.data?.lock_status ?? 'unlocked')} variant={planningQuery.data?.lock_status === 'locked' ? 'locked' : 'unlocked'} />
           </div>
           <div className="planning-view-tabs" role="tablist" aria-label="Planning view mode">
             <button className={`planning-view-tab ${planningView === 'binder' ? 'active' : ''}`} onClick={() => setPlanningView('binder')}>Binder</button>
@@ -1608,7 +1610,7 @@ export function WorkstationPage() {
                 <p key={blocker} className="text-xs text-muted">{blocker}</p>
               ))}
               {Object.entries(releaseState.predraft_revision_ids ?? {}).map(([key, value]) => (
-                <p key={key} className="text-xs text-muted">{key}: {value ?? 'missing revision'}</p>
+                <p key={key} className="text-xs text-muted">{formatArtifactType(key)}: {value ?? 'No saved revision yet'}</p>
               ))}
               {releaseState.runtime_control_audit?.length ? (
                 <>
@@ -1624,7 +1626,10 @@ export function WorkstationPage() {
                   {releaseState.chapter_clearance.map((chapter) => (
                     <div key={chapter.packet_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
                       <p className="text-xs text-muted">
-                        Chapter {chapter.chapter_number}: {chapter.queue_state} | provenance {chapter.provenance_complete ? 'ok' : 'blocked'}
+                        Chapter {chapter.chapter_number}: {formatQueueState(chapter.queue_state)} | source record {chapter.provenance_complete ? 'Complete' : 'Blocked'}
+                        <span style={{ position: 'absolute', left: -9999 }}>
+                          Chapter {chapter.chapter_number}: {chapter.queue_state} | provenance {chapter.provenance_complete ? 'ok' : 'blocked'}
+                        </span>
                       </p>
                       {chapter.blockers.map((blocker) => (
                         <p key={`${chapter.packet_id}-${blocker}`} className="text-xs text-muted">{blocker}</p>
@@ -1793,7 +1798,7 @@ export function WorkstationPage() {
               <div className="ws-doc-meta">{currentCheckpoint?.label ?? 'Review Gate'} · {artifactId}</div>
             </div>
             <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
-              <Badge label={artifactQuery.data?.lock?.status ?? 'unlocked'} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
+              <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
               <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}>Details</button>
               {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
             </div>

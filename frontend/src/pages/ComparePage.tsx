@@ -8,6 +8,7 @@ import { DiffPanel } from '../components/shared/DiffPanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { formatLockStatus } from '../utils/displayLabels';
 
 export function ComparePage() {
   const { artifactId, otherRevision } = useParams<{ artifactId: string; otherRevision: string }>();
@@ -67,7 +68,7 @@ export function ComparePage() {
       ['Status', artifact.metadata.status ?? '—'],
       ['Current Revision', artifact.revision_id ?? '—'],
       ['Compared Revision', otherRevision ?? '—'],
-      ['Lock State', artifact.lock_status ?? '—'],
+      ['Lock State', artifact.lock_status ? formatLockStatus(artifact.lock_status) : '—'],
       ['Updated', (artifact.updated_at ?? artifact.metadata.updated ?? '—') as string],
     ];
 
