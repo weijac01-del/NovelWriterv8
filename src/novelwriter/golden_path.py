@@ -107,6 +107,42 @@ def _metadata(
     )
 
 
+def _require_child_doc(child_docs: dict[str, Any] | None, key: str) -> Any | None:
+    """Return a child document by key.
+
+    Runtime rule:
+    - If *child_docs* is absent/empty, caller is in legacy mode and may read inline spec fields.
+    - If *child_docs* is present, the requested document must exist; no inline fallback.
+    """
+    if not child_docs:
+        return None
+    if key not in child_docs or child_docs[key] is None:
+        raise ValueError(
+            f"Missing required child document '{key}' for governed runtime. "
+            "Inline spec fallback is not permitted once child documents exist."
+        )
+    return child_docs[key]
+
+
+def _ensure_governed_runtime_docs(child_docs: dict[str, Any]) -> dict[str, Any]:
+    """Validate that core governed-runtime child documents are all present."""
+    required = (
+        "market_positioning",
+        "story_structure",
+        "character_document",
+        "world_setting",
+        "chapter_outline_document",
+    )
+    missing = [doc for doc in required if doc not in child_docs or child_docs[doc] is None]
+    if missing:
+        raise RuntimeError(
+            "Blueprint migration incomplete: missing required child documents: "
+            + ", ".join(missing)
+            + ". Governed runtime will not continue in a half-migrated authority state."
+        )
+    return child_docs
+
+
 # ---------------------------------------------------------------------------
 # Style presets
 # ---------------------------------------------------------------------------
@@ -999,9 +1035,9 @@ class PlanningEngine:
             raise ValueError("Cannot plan from an unlocked spec.")
 
         # Resolve runtime sources — child docs are authoritative for new runs.
-        _child_outline = (child_docs or {}).get("chapter_outline_document")
-        _child_chars = (child_docs or {}).get("character_document")
-        _child_world = (child_docs or {}).get("world_setting")
+        _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
+        _child_chars = _require_child_doc(child_docs, "character_document")
+        _child_world = _require_child_doc(child_docs, "world_setting")
 
         chapter_count = (
             _child_outline.chapter_count
@@ -1096,6 +1132,9 @@ class DraftingEngine:
 
     def __init__(self) -> None:
         self.last_generation_mode = "template"
+        self.last_requested_mode = "template"
+        self.last_provider_mode = "disabled"
+        self.last_template_fallback_chapters = 0
 
     def draft(
         self,
@@ -1114,8 +1153,8 @@ class DraftingEngine:
         if spec.lock_status != "locked":
             raise ValueError("Cannot draft from an unlocked spec.")
 
-        _child_chars = (child_docs or {}).get("character_document")
-        _child_world = (child_docs or {}).get("world_setting")
+        _child_chars = _require_child_doc(child_docs, "character_document")
+        _child_world = _require_child_doc(child_docs, "world_setting")
 
         characters = _child_chars.characters if _child_chars is not None else spec.characters
         setting = (
@@ -1129,6 +1168,9 @@ class DraftingEngine:
         pov_name = protagonist.name if protagonist else "the protagonist"
         previous_context = ""
         ai_used = False
+        template_fallback_chapters = 0
+        self.last_requested_mode = "ai" if use_ai_drafting else "template"
+        self.last_provider_mode = "disabled"
 
         for outline in planning.chapter_outlines:
             text = (
@@ -1145,6 +1187,8 @@ class DraftingEngine:
             if text:
                 ai_used = True
             else:
+                if use_ai_drafting:
+                    template_fallback_chapters += 1
                 text = self._generate_chapter_text(
                     outline, spec, pov_name, setting, child_docs=child_docs
                 )
@@ -1166,7 +1210,15 @@ class DraftingEngine:
             )
 
         total_words = sum(ch.word_count for ch in chapters)
-        self.last_generation_mode = "ai" if ai_used else "template"
+        self.last_template_fallback_chapters = template_fallback_chapters
+        if use_ai_drafting and ai_used and template_fallback_chapters == 0:
+            self.last_generation_mode = "ai"
+        elif use_ai_drafting and ai_used and template_fallback_chapters > 0:
+            self.last_generation_mode = "ai_with_template_fallback"
+        elif use_ai_drafting:
+            self.last_generation_mode = "template_fallback_only"
+        else:
+            self.last_generation_mode = "template"
         return DraftBundle(
             spec_id=spec.metadata.id,
             chapters=chapters,
@@ -1182,7 +1234,7 @@ class DraftingEngine:
         run_id: str,
         child_docs: dict[str, Any] | None = None,
     ) -> str | None:
-        _child_outline = (child_docs or {}).get("chapter_outline_document")
+        _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
         total_chapters = (
             _child_outline.chapter_count
             if _child_outline is not None
@@ -1193,6 +1245,7 @@ class DraftingEngine:
             if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN")
             else AIMode.mock
         )
+        self.last_provider_mode = mode.value
         executor = AIExecutor(
             AILayerConfig(
                 mode=mode,
@@ -1239,9 +1292,9 @@ class DraftingEngine:
         spec: NovelSpec,
         child_docs: dict[str, Any] | None = None,
     ) -> str:
-        _child_mkt = (child_docs or {}).get("market_positioning")
-        _child_struct = (child_docs or {}).get("story_structure")
-        _child_world = (child_docs or {}).get("world_setting")
+        _child_mkt = _require_child_doc(child_docs, "market_positioning")
+        _child_struct = _require_child_doc(child_docs, "story_structure")
+        _child_world = _require_child_doc(child_docs, "world_setting")
 
         genre = _child_mkt.genre if _child_mkt is not None else spec.commercial_positioning.genre
         audience = (
@@ -1293,8 +1346,8 @@ class DraftingEngine:
         template-based generation that incorporates spec details.
         """
         ch_num = outline.chapter_number
-        _child_outline = (child_docs or {}).get("chapter_outline_document")
-        _child_struct = (child_docs or {}).get("story_structure")
+        _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
+        _child_struct = _require_child_doc(child_docs, "story_structure")
 
         total_chapters = (
             _child_outline.chapter_count
@@ -1387,7 +1440,7 @@ class DraftingEngine:
         outline: ChapterOutline,
         child_docs: dict[str, Any] | None = None,
     ) -> list[str]:
-        _child_struct = (child_docs or {}).get("story_structure")
+        _child_struct = _require_child_doc(child_docs, "story_structure")
         midpoint = (
             _child_struct.midpoint_turn
             if _child_struct is not None
@@ -1451,8 +1504,8 @@ class ContinuityUpdater:
         When *child_docs* is provided (Phase 5 runtime), character and world
         data are read from extracted child documents rather than inline spec fields.
         """
-        _child_chars = (child_docs or {}).get("character_document")
-        _child_world = (child_docs or {}).get("world_setting")
+        _child_chars = _require_child_doc(child_docs, "character_document")
+        _child_world = _require_child_doc(child_docs, "world_setting")
 
         characters = _child_chars.characters if _child_chars is not None else spec.characters
         locations = (
@@ -1544,8 +1597,8 @@ class QAEvaluator:
         When *child_docs* is provided (Phase 5 runtime), substantive constraints
         are validated against extracted child documents rather than inline spec fields.
         """
-        _child_outline = (child_docs or {}).get("chapter_outline_document")
-        _child_chars = (child_docs or {}).get("character_document")
+        _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
+        _child_chars = _require_child_doc(child_docs, "character_document")
 
         checks: list[QaCheckResult] = []
 
@@ -2016,6 +2069,48 @@ class ExportBundler:
         )
 
 
+def _enforce_mode_policy_readiness(spec: NovelSpec, child_docs: dict[str, Any]) -> None:
+    """Enforce drafting readiness consistently for governed runtime."""
+    from novelwriter.mode_policy import check_drafting_readiness, get_mode_policy
+
+    effective_mode = spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
+    policy = get_mode_policy(effective_mode)
+    existing_documents: list[str] = ["premise"]
+    if "market_positioning" in child_docs:
+        existing_documents.append("market_positioning")
+    if "story_structure" in child_docs:
+        existing_documents.append("beat_sheet")
+    if "character_document" in child_docs:
+        existing_documents.append("character_documents")
+
+    drafting_ready, drafting_blockers = check_drafting_readiness(
+        effective_mode,
+        existing_documents=existing_documents,
+        blueprint_locked=spec.lock_status == "locked",
+        blueprint_approved=spec.lock_status == "locked",
+    )
+    if policy.lock_before_draft_required and spec.lock_status != "locked":
+        drafting_blockers.append(
+            f"{policy.label} mode requires lock-before-draft. Blueprint is not locked."
+        )
+    if not drafting_ready or drafting_blockers:
+        raise RuntimeError("Mode policy blocks drafting: " + "; ".join(drafting_blockers))
+
+
+def _enforce_export_governance(project_id: str | None) -> None:
+    """Check governance readiness before any export files are written."""
+    if not project_id:
+        raise RuntimeError(
+            "Export blocked: project_id is required for governance-checked file export."
+        )
+    from novelwriter.governance.api import _get_or_create_engine as _gov_engine
+
+    gov_engine = _gov_engine(project_id)
+    gov_ready, gov_reasons = gov_engine.check_export_readiness(project_id)
+    if not gov_ready:
+        raise RuntimeError("Export blocked by governance: " + "; ".join(gov_reasons))
+
+
 # ---------------------------------------------------------------------------
 # Golden Path Runner — the single orchestrator
 # ---------------------------------------------------------------------------
@@ -2272,39 +2367,8 @@ class GoldenPathRunner:
             # Inline spec fields are retained for backward compat but not used as authority.
             from novelwriter.child_documents import extract_child_documents
 
-            child_docs = extract_child_documents(spec)
-            try:
-                from novelwriter.mode_policy import check_drafting_readiness
-
-                effective_mode = (
-                    spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
-                )
-                existing_documents: list[str] = ["premise"]
-                if ("market_positioning" in child_docs) or (
-                    spec.commercial_positioning is not None
-                ):
-                    existing_documents.append("market_positioning")
-                if ("story_structure" in child_docs) or (spec.story_architecture is not None):
-                    existing_documents.append("beat_sheet")
-                if ("character_document" in child_docs) or bool(spec.characters):
-                    existing_documents.append("character_documents")
-
-                drafting_ready, drafting_blockers = check_drafting_readiness(
-                    effective_mode,
-                    existing_documents=existing_documents,
-                    blueprint_locked=spec.lock_status == "locked",
-                    blueprint_approved=spec.lock_status == "locked",
-                )
-                if not drafting_ready:
-                    raise RuntimeError(
-                        "Mode policy blocks drafting: " + "; ".join(drafting_blockers)
-                    )
-            except RuntimeError:
-                raise
-            except Exception:
-                # If the mode policy layer is unavailable for local/dev execution,
-                # keep the Golden Path operational under current compatibility rules.
-                pass
+            child_docs = _ensure_governed_runtime_docs(extract_child_documents(spec))
+            _enforce_mode_policy_readiness(spec, child_docs)
 
             # ---- Planning ----
             planner = PlanningEngine()
@@ -2332,7 +2396,19 @@ class GoldenPathRunner:
                 run_id=result.run_id,
                 child_docs=child_docs,
             )
-            _mode = "AI drafting" if drafter.last_generation_mode == "ai" else "template drafting"
+            _mode = (
+                "AI drafting"
+                if drafter.last_generation_mode == "ai"
+                else (
+                    "AI drafting with template fallback"
+                    if drafter.last_generation_mode == "ai_with_template_fallback"
+                    else (
+                        "template fallback (AI requested but unavailable)"
+                        if drafter.last_generation_mode == "template_fallback_only"
+                        else "template drafting"
+                    )
+                )
+            )
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2341,7 +2417,9 @@ class GoldenPathRunner:
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
                         f"{draft.total_word_count:,} words"
-                        f" total via {_mode}."
+                        f" total via {_mode}. "
+                        f"Requested={drafter.last_requested_mode}, provider={drafter.last_provider_mode}, "
+                        f"template_fallback_chapters={drafter.last_template_fallback_chapters}."
                     ),
                 )
             )
@@ -2440,26 +2518,11 @@ class GoldenPathRunner:
             # ---- Export readiness gate (F2) ----
             # Before writing any files, check governance/readiness blockers.
             # project_id comes from PreparedSpecRun.project_id (the authoritative
-            # project identity set at session creation time).  It is never derived
-            # from run_id.  If absent the gate is skipped — the run is not
-            # project-bound and there is nothing to check.
+            # project identity set at session creation time). It is never derived
+            # from run_id. File-writing export requires this governance identity.
             project_id = prepared_spec.project_id
-            if project_id:
-                try:
-                    from novelwriter.governance.api import _get_or_create_engine as _gov_engine
-
-                    gov_engine = _gov_engine(project_id)
-                    gov_ready, gov_reasons = gov_engine.check_export_readiness(project_id)
-                    if not gov_ready:
-                        raise RuntimeError(
-                            "Export blocked by governance: " + "; ".join(gov_reasons)
-                        )
-                except RuntimeError:
-                    raise
-                except Exception as exc:  # noqa: BLE001
-                    raise RuntimeError(
-                        "Export blocked because governance readiness could not be evaluated."
-                    ) from exc
+            if self.output_dir is not None:
+                _enforce_export_governance(project_id)
 
             # ---- Export ----
             bundler = ExportBundler()
@@ -2653,37 +2716,8 @@ class GoldenPathRunner:
             # ---- Phase 5: Extract child documents immediately after lock ----
             from novelwriter.child_documents import extract_child_documents
 
-            child_docs = extract_child_documents(spec)
-            try:
-                from novelwriter.mode_policy import check_drafting_readiness
-
-                effective_mode = (
-                    spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
-                )
-                existing_documents: list[str] = ["premise"]
-                if ("market_positioning" in child_docs) or (
-                    spec.commercial_positioning is not None
-                ):
-                    existing_documents.append("market_positioning")
-                if ("story_structure" in child_docs) or (spec.story_architecture is not None):
-                    existing_documents.append("beat_sheet")
-                if ("character_document" in child_docs) or bool(spec.characters):
-                    existing_documents.append("character_documents")
-
-                drafting_ready, drafting_blockers = check_drafting_readiness(
-                    effective_mode,
-                    existing_documents=existing_documents,
-                    blueprint_locked=spec.lock_status == "locked",
-                    blueprint_approved=spec.lock_status == "locked",
-                )
-                if not drafting_ready:
-                    raise RuntimeError(
-                        "Mode policy blocks drafting: " + "; ".join(drafting_blockers)
-                    )
-            except RuntimeError:
-                raise
-            except Exception:
-                pass
+            child_docs = _ensure_governed_runtime_docs(extract_child_documents(spec))
+            _enforce_mode_policy_readiness(spec, child_docs)
 
             # ---- Stage 9: Planning ----
             planner = PlanningEngine()
@@ -2710,7 +2744,19 @@ class GoldenPathRunner:
                 run_id=result.run_id,
                 child_docs=child_docs,
             )
-            _mode = "AI drafting" if drafter.last_generation_mode == "ai" else "template drafting"
+            _mode = (
+                "AI drafting"
+                if drafter.last_generation_mode == "ai"
+                else (
+                    "AI drafting with template fallback"
+                    if drafter.last_generation_mode == "ai_with_template_fallback"
+                    else (
+                        "template fallback (AI requested but unavailable)"
+                        if drafter.last_generation_mode == "template_fallback_only"
+                        else "template drafting"
+                    )
+                )
+            )
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2719,7 +2765,9 @@ class GoldenPathRunner:
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
                         f"{draft.total_word_count:,} words"
-                        f" total via {_mode}."
+                        f" total via {_mode}. "
+                        f"Requested={drafter.last_requested_mode}, provider={drafter.last_provider_mode}, "
+                        f"template_fallback_chapters={drafter.last_template_fallback_chapters}."
                     ),
                 )
             )
@@ -2808,6 +2856,8 @@ class GoldenPathRunner:
                 )
 
             # ---- Stage 13: Export ----
+            if self.output_dir is not None:
+                _enforce_export_governance(None)
             bundler = ExportBundler()
             export = bundler.export(
                 user_input,
