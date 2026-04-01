@@ -3337,10 +3337,26 @@ def _new_id(prefix: str) -> str:
 
 
 def _is_archive_siege_demo_project(project_id: str | None) -> bool:
+    """Return True when *project_id* is the Archive Siege demo project.
+
+    All demo-specific behaviour is gated behind this function and its
+    companion ``_is_archive_siege_demo_artifact``.  Demo data is never
+    auto-seeded; it is only created via the explicit ``POST /api/demo/seed``
+    endpoint.  Normal product flows never invoke demo helpers unless the
+    project ID matches the hard-coded demo constant.
+
+    This isolation pattern should be replaced with a proper per-project
+    ``is_demo`` flag when demo content is decoupled from the main app
+    module.
+    """
     return bool(project_id) and project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
 
 def _is_archive_siege_demo_artifact(artifact_id: str | None) -> bool:
+    """Return True when *artifact_id* belongs to the Archive Siege demo set.
+
+    See ``_is_archive_siege_demo_project`` for the isolation rationale.
+    """
     return bool(artifact_id) and artifact_id in ARCHIVE_SIEGE_DEMO_ARTIFACT_IDS
 
 
