@@ -19,6 +19,8 @@ import { SearchPage } from './pages/SearchPage';
 import { ProjectSetupPage } from './pages/ProjectSetupPage';
 import { useAppStore, reentryPathForSurface } from './store/appStore';
 import { buildProjectPath } from './utils/projectRoutes';
+import { Toaster } from 'sonner';
+import './styles/shell-polish.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -51,6 +53,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <Toaster position="top-right" richColors closeButton />
         <Routes>
           <Route element={<AppLayout />}>
             <Route path="/" element={<ReentryRedirect />} />

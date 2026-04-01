@@ -1,8 +1,10 @@
+import type { NavigationIconKey } from '../../lib/icons/navigationIcons';
+
 export type NavigationScope = 'global' | 'project';
 
 export interface NavigationContractItem {
   to: string;
-  icon: string;
+  icon: NavigationIconKey;
   label: string;
   scope: NavigationScope;
   tooltip: string;
@@ -12,7 +14,7 @@ export interface NavigationContractItem {
 export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/projects',
-    icon: '📚',
+    icon: 'projectSelection',
     label: 'Project Selection',
     scope: 'global',
     tooltip: 'Global action: choose or switch project context.',
@@ -20,7 +22,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/new-project',
-    icon: '✨',
+    icon: 'newProject',
     label: 'New Project',
     scope: 'global',
     tooltip: 'Global action: create a new project.',
@@ -28,7 +30,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/search',
-    icon: '🔍',
+    icon: 'search',
     label: 'Search',
     scope: 'global',
     tooltip: 'Global action: search across all projects.',
@@ -36,7 +38,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/settings',
-    icon: '⚙️',
+    icon: 'settings',
     label: 'Settings',
     scope: 'global',
     tooltip: 'Global action: manage workspace settings.',
@@ -47,7 +49,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
 export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/dashboard',
-    icon: '📊',
+    icon: 'projectOverview',
     label: 'Project Overview',
     scope: 'project',
     tooltip: 'Project action: view current project status.',
@@ -55,7 +57,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/runs',
-    icon: '🧭',
+    icon: 'workflowHistory',
     label: 'Workflow History',
     scope: 'project',
     tooltip: 'Project action: review workflow runs for this project.',
@@ -63,7 +65,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/artifacts',
-    icon: '📁',
+    icon: 'documents',
     label: 'Documents',
     scope: 'project',
     tooltip: 'Project action: browse this project\'s documents.',
@@ -71,7 +73,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/workstation',
-    icon: '🖊️',
+    icon: 'writingStudio',
     label: 'Writing Studio',
     scope: 'project',
     tooltip: 'Project action: edit and manage writing for this project.',
@@ -79,7 +81,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/planning',
-    icon: '📋',
+    icon: 'planningBoard',
     label: 'Planning Board',
     scope: 'project',
     tooltip: 'Project action: plan project work and milestones.',
@@ -87,7 +89,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   },
   {
     to: '/analytics',
-    icon: '📈',
+    icon: 'progressQuality',
     label: 'Progress & Quality',
     scope: 'project',
     tooltip: 'Project action: monitor quality and progress metrics.',
