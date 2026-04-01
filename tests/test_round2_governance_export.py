@@ -22,12 +22,10 @@ Covers:
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
-
 
 # ---------------------------------------------------------------------------
 # D1 + G2: Governance persistence (isolated per test)
@@ -45,16 +43,19 @@ class TestGovernancePersistence:
 
         graph = DependencyGraph(project_id)
         from novelwriter.governance.models import DependencyEdge
-        graph.add_edge(DependencyEdge(
-            project_id=project_id,
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+
+        graph.add_edge(
+            DependencyEdge(
+                project_id=project_id,
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         adapter = GovernancePersistenceAdapter(project_id, data_dir=data_dir)
         return engine, adapter
@@ -68,16 +69,19 @@ class TestGovernancePersistence:
         pid = "TEST-PERSIST-001"
         graph = DependencyGraph(pid)
         from novelwriter.governance.models import DependencyEdge
-        graph.add_edge(DependencyEdge(
-            project_id=pid,
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+
+        graph.add_edge(
+            DependencyEdge(
+                project_id=pid,
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         report = engine.propagate_change("SPEC-001", "blueprint", "Changed", "v2.0", pid)
         assert len(report.affected_items) > 0
@@ -102,16 +106,19 @@ class TestGovernancePersistence:
         for pid in ("TEST-PROJ-A", "TEST-PROJ-B"):
             graph = DependencyGraph(pid)
             from novelwriter.governance.models import DependencyEdge
-            graph.add_edge(DependencyEdge(
-                project_id=pid,
-                source_document_id="SRC-001",
-                source_document_type="blueprint",
-                target_document_id="TGT-001",
-                target_document_type="chapter_draft",
-                relation="governs",
-                consequence_policy="blocking",
-                weight=8,
-            ))
+
+            graph.add_edge(
+                DependencyEdge(
+                    project_id=pid,
+                    source_document_id="SRC-001",
+                    source_document_type="blueprint",
+                    target_document_id="TGT-001",
+                    target_document_type="chapter_draft",
+                    relation="governs",
+                    consequence_policy="blocking",
+                    weight=8,
+                )
+            )
             engine = ImpactPropagationEngine(graph)
             engine.propagate_change("SRC-001", "blueprint", f"Change for {pid}", "v1.0", pid)
             adapter = GovernancePersistenceAdapter(pid, data_dir=tmp_path)
@@ -218,16 +225,19 @@ class TestReconcileTransitions:
 
         graph = DependencyGraph("TRANS-TEST")
         from novelwriter.governance.models import DependencyEdge
-        graph.add_edge(DependencyEdge(
-            project_id="TRANS-TEST",
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+
+        graph.add_edge(
+            DependencyEdge(
+                project_id="TRANS-TEST",
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         engine.propagate_change("SPEC-001", "blueprint", "Changed", "v2.0", "TRANS-TEST")
         records = engine.get_reconcile_records_by_project("TRANS-TEST")
@@ -247,16 +257,18 @@ class TestReconcileTransitions:
 
         graph = DependencyGraph("DISMISS-TEST")
         # "material" consequence_policy maps to "warning" severity → reconcile record created
-        graph.add_edge(DependencyEdge(
-            project_id="DISMISS-TEST",
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="derives_from",  # default policy for derives_from is "material"
-            consequence_policy="material",
-            weight=5,
-        ))
+        graph.add_edge(
+            DependencyEdge(
+                project_id="DISMISS-TEST",
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="derives_from",  # default policy for derives_from is "material"
+                consequence_policy="material",
+                weight=5,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         engine.propagate_change("SPEC-001", "blueprint", "Changed", "v2.0", "DISMISS-TEST")
         records = engine.get_reconcile_records_by_project("DISMISS-TEST")
@@ -294,7 +306,15 @@ class TestReconcileTransitions:
         """RECONCILE_ALLOWED_TRANSITIONS covers all known statuses."""
         from novelwriter.governance.propagation_engine import RECONCILE_ALLOWED_TRANSITIONS
 
-        known_statuses = {"created", "visible", "pending", "in_progress", "re_opened", "resolved", "dismissed"}
+        known_statuses = {
+            "created",
+            "visible",
+            "pending",
+            "in_progress",
+            "re_opened",
+            "resolved",
+            "dismissed",
+        }
         assert known_statuses.issubset(set(RECONCILE_ALLOWED_TRANSITIONS.keys()))
 
 
@@ -406,16 +426,18 @@ class TestDocumentGovernanceState:
         from novelwriter.governance.propagation_engine import ImpactPropagationEngine
 
         graph = DependencyGraph("DOCSTATE-TEST")
-        graph.add_edge(DependencyEdge(
-            project_id="DOCSTATE-TEST",
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+        graph.add_edge(
+            DependencyEdge(
+                project_id="DOCSTATE-TEST",
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         engine.propagate_change("SPEC-001", "blueprint", "Changed", "v2.0", "DOCSTATE-TEST")
 
@@ -570,8 +592,6 @@ class TestGovernanceExportGate:
         _engines.clear()
         _adapters.clear()
 
-        from pydantic import BaseModel
-
         from novelwriter.export_engine import (
             ExportEngine,
             ExportFormat,
@@ -659,7 +679,11 @@ class TestPersistedModeValidation:
 
     def test_resolve_vs_validate_behave_differently(self):
         """resolve_effective_mode silently normalizes; validate_persisted_mode raises."""
-        from novelwriter.mode_policy import DEFAULT_MODE, resolve_effective_mode, validate_persisted_mode
+        from novelwriter.mode_policy import (
+            DEFAULT_MODE,
+            resolve_effective_mode,
+            validate_persisted_mode,
+        )
 
         # resolve_effective_mode silently normalizes
         assert resolve_effective_mode("heavy_outliner") == DEFAULT_MODE
@@ -679,7 +703,6 @@ class TestProjectIdentityDistinctFromRunId:
 
     def _make_session(self, project_id=None, run_id="RUN-00001"):
         """Create a minimal GoldenPathSessionState-like object."""
-        from unittest.mock import MagicMock
 
         session = MagicMock()
         session.project_id = project_id
@@ -724,9 +747,9 @@ class TestProjectIdentityDistinctFromRunId:
 
         session = self._make_session(project_id=None, run_id="RUN-IDENTITY-TEST")
         result = _golden_path_session_project_id(session)
-        assert result != "RUN-IDENTITY-TEST", (
-            "run_id must not be used as project_id in any normal flow"
-        )
+        assert (
+            result != "RUN-IDENTITY-TEST"
+        ), "run_id must not be used as project_id in any normal flow"
 
 
 # ---------------------------------------------------------------------------
@@ -739,8 +762,8 @@ class TestPacketModeDerivation:
 
     def test_project_mode_metadata_uses_project_record(self, tmp_path, monkeypatch):
         """_project_mode_metadata reads from the project record, not a hardcoded value."""
-        from novelwriter.web.app import CHECKPOINT_DIR, _project_mode_metadata
         from novelwriter.models import ProjectRecord
+        from novelwriter.web.app import CHECKPOINT_DIR, _project_mode_metadata
 
         # Create a project record with quick_draft mode
         record = ProjectRecord(
@@ -807,9 +830,9 @@ class TestGoldenPathChildDocumentCutover:
 
         # Modify the child doc in memory to detect which source is used
         if "chapter_outline_document" in child_docs:
-            child_docs["chapter_outline_document"].chapter_count = (
-                child_docs["chapter_outline_document"].chapter_count
-            )  # Use existing value to verify it round-trips
+            child_docs["chapter_outline_document"].chapter_count = child_docs[
+                "chapter_outline_document"
+            ].chapter_count  # Use existing value to verify it round-trips
 
         planner = PlanningEngine()
         result = planner.plan(spec, child_docs=child_docs)
@@ -892,7 +915,9 @@ class TestGoldenPathChildDocumentCutover:
 
         spec = self._make_locked_spec()
         child_docs = extract_child_documents(spec)
-        user_input = GoldenPathInput(title="Test Novel", seed_idea="Test seed idea for export bundler test.")
+        user_input = GoldenPathInput(
+            title="Test Novel", seed_idea="Test seed idea for export bundler test."
+        )
 
         planner = PlanningEngine()
         planning = planner.plan(spec, child_docs=child_docs)
@@ -978,16 +1003,19 @@ class TestGovernanceTestIsolation:
         pid = "ISOLATION-TEST"
         graph = DependencyGraph(pid)
         from novelwriter.governance.models import DependencyEdge
-        graph.add_edge(DependencyEdge(
-            project_id=pid,
-            source_document_id="SRC",
-            source_document_type="blueprint",
-            target_document_id="TGT",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+
+        graph.add_edge(
+            DependencyEdge(
+                project_id=pid,
+                source_document_id="SRC",
+                source_document_type="blueprint",
+                target_document_id="TGT",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         engine.propagate_change("SRC", "blueprint", "Change", "v1.0", pid)
         GovernancePersistenceAdapter(pid, data_dir=tmp_path).save_from(engine)
@@ -1019,16 +1047,18 @@ class TestGraphEdgesPersistAcrossRestart:
 
         pid = "EDGE-PERSIST-001"
         graph = DependencyGraph(pid)
-        graph.add_edge(DependencyEdge(
-            project_id=pid,
-            source_document_id="SPEC-A",
-            source_document_type="blueprint",
-            target_document_id="CH-A",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+        graph.add_edge(
+            DependencyEdge(
+                project_id=pid,
+                source_document_id="SPEC-A",
+                source_document_type="blueprint",
+                target_document_id="CH-A",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         # Propagate to generate some engine state too
         engine.propagate_change("SPEC-A", "blueprint", "Changed", "v2.0", pid)
@@ -1064,16 +1094,18 @@ class TestGraphEdgesPersistAcrossRestart:
         pid = "EDGE-PERSIST-002"
         graph = DependencyGraph(pid)
         for i in range(3):
-            graph.add_edge(DependencyEdge(
-                project_id=pid,
-                source_document_id="SPEC-001",
-                source_document_type="blueprint",
-                target_document_id=f"CH-{i:03d}",
-                target_document_type="chapter_draft",
-                relation="governs",
-                consequence_policy="blocking",
-                weight=8,
-            ))
+            graph.add_edge(
+                DependencyEdge(
+                    project_id=pid,
+                    source_document_id="SPEC-001",
+                    source_document_type="blueprint",
+                    target_document_id=f"CH-{i:03d}",
+                    target_document_type="chapter_draft",
+                    relation="governs",
+                    consequence_policy="blocking",
+                    weight=8,
+                )
+            )
         engine = ImpactPropagationEngine(graph)
         GovernancePersistenceAdapter(pid, data_dir=tmp_path).save_from(engine)
 
@@ -1092,16 +1124,18 @@ class TestGraphEdgesPersistAcrossRestart:
 
         pid = "EDGE-PERSIST-003"
         graph = DependencyGraph(pid)
-        graph.add_edge(DependencyEdge(
-            project_id=pid,
-            source_document_id="SPEC-001",
-            source_document_type="blueprint",
-            target_document_id="CH-001",
-            target_document_type="chapter_draft",
-            relation="governs",
-            consequence_policy="blocking",
-            weight=8,
-        ))
+        graph.add_edge(
+            DependencyEdge(
+                project_id=pid,
+                source_document_id="SPEC-001",
+                source_document_type="blueprint",
+                target_document_id="CH-001",
+                target_document_type="chapter_draft",
+                relation="governs",
+                consequence_policy="blocking",
+                weight=8,
+            )
+        )
         engine = ImpactPropagationEngine(graph)
         GovernancePersistenceAdapter(pid, data_dir=tmp_path).save_from(engine)
 
@@ -1414,8 +1448,10 @@ class TestChildDocumentsRouteProjectIdAuthority:
         """MigrateRequest body model no longer carries a project_id field."""
         from novelwriter.child_documents_api import MigrateRequest
 
-        assert not hasattr(MigrateRequest.model_fields, "project_id") or \
-               "project_id" not in MigrateRequest.model_fields
+        assert (
+            not hasattr(MigrateRequest.model_fields, "project_id")
+            or "project_id" not in MigrateRequest.model_fields
+        )
 
     def test_register_governance_uses_route_project_id(self, cd_client, tmp_path, monkeypatch):
         """register_child_governance uses the route project_id, not body project_id."""

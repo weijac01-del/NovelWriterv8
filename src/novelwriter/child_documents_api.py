@@ -19,7 +19,6 @@ from pydantic import BaseModel
 from novelwriter.child_documents import (
     CHILD_DOCUMENT_TYPES,
     FIELD_OWNERSHIP_MAP,
-    extract_child_documents,
     get_field_ownership,
     is_legacy_blueprint,
     upgrade_legacy_blueprint,
@@ -312,9 +311,7 @@ async def register_child_governance(
     store = _get_child_store(project_id)
 
     if not store:
-        return RegisterGovernanceResponse(
-            project_id=project_id, edges_registered=0, child_types=[]
-        )
+        return RegisterGovernanceResponse(project_id=project_id, edges_registered=0, child_types=[])
 
     # Try to use the governance engine to register edges
     edges_registered = 0
@@ -378,9 +375,7 @@ async def list_child_documents(
         docs = [v for k, v in store.items() if k == document_type]
     else:
         docs = list(store.values())
-    return ChildDocumentListResponse(
-        project_id=project_id, documents=docs, total=len(docs)
-    )
+    return ChildDocumentListResponse(project_id=project_id, documents=docs, total=len(docs))
 
 
 @child_documents_router.get("/{project_id}/{document_type}")
@@ -401,9 +396,7 @@ async def get_child_document(
             status_code=404,
             detail=f"No {document_type} document found for project {project_id}",
         )
-    return ChildDocumentResponse(
-        project_id=project_id, document_type=document_type, document=doc
-    )
+    return ChildDocumentResponse(project_id=project_id, document_type=document_type, document=doc)
 
 
 @child_documents_router.put("/{project_id}/{document_type}")

@@ -14,8 +14,6 @@ Covers:
 
 from __future__ import annotations
 
-import pytest
-
 from novelwriter.mode_policy import (
     ALL_MODES,
     DEFAULT_MODE,
@@ -38,7 +36,6 @@ from novelwriter.mode_policy import (
     resolve_effective_mode,
 )
 from novelwriter.models import ModeMetadata
-
 
 # ---------------------------------------------------------------------------
 # 1. Default mode correctness
@@ -183,8 +180,12 @@ class TestModeOperationalDifferences:
 
     def test_document_stacks_differ(self):
         """Document stacks are meaningfully different."""
-        assert len(HYBRID_POLICY.active_document_stack) > len(QUICK_DRAFT_POLICY.active_document_stack)
-        assert len(HYBRID_POLICY.required_before_drafting) > len(QUICK_DRAFT_POLICY.required_before_drafting)
+        assert len(HYBRID_POLICY.active_document_stack) > len(
+            QUICK_DRAFT_POLICY.active_document_stack
+        )
+        assert len(HYBRID_POLICY.required_before_drafting) > len(
+            QUICK_DRAFT_POLICY.required_before_drafting
+        )
         assert QUICK_DRAFT_POLICY.hidden_document_types  # Quick Draft hides some docs
         assert not HYBRID_POLICY.hidden_document_types  # Hybrid hides none
 
@@ -249,7 +250,12 @@ class TestDraftingReadiness:
     def test_hybrid_ready_with_all_docs_and_approval(self):
         ready, blockers = check_drafting_readiness(
             "hybrid",
-            existing_documents=["premise", "market_positioning", "beat_sheet", "character_documents"],
+            existing_documents=[
+                "premise",
+                "market_positioning",
+                "beat_sheet",
+                "character_documents",
+            ],
             blueprint_locked=True,
             blueprint_approved=True,
         )

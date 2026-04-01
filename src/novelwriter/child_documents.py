@@ -14,8 +14,8 @@ from typing import Any
 from novelwriter.models import (
     ArtifactStatus,
     BaseMetadata,
-    CharacterDocument,
     ChapterOutlineDocument,
+    CharacterDocument,
     ChildDocumentSummary,
     DocumentDependency,
     LinkedDocumentRef,
@@ -108,7 +108,9 @@ def extract_child_documents(spec: NovelSpec) -> dict[str, Any]:
     if spec.commercial_positioning is not None:
         cp = spec.commercial_positioning
         children["market_positioning"] = MarketPositioningDocument(
-            metadata=_make_metadata("market_positioning", parent_id, f"Market positioning for {parent_id}."),
+            metadata=_make_metadata(
+                "market_positioning", parent_id, f"Market positioning for {parent_id}."
+            ),
             parent_blueprint_id=parent_id,
             dependencies=[_make_child_dependency(parent_id)],
             genre=cp.genre,
@@ -123,7 +125,9 @@ def extract_child_documents(spec: NovelSpec) -> dict[str, Any]:
     if spec.story_architecture is not None:
         sa = spec.story_architecture
         children["story_structure"] = StoryStructureDocument(
-            metadata=_make_metadata("story_structure", parent_id, f"Story structure for {parent_id}."),
+            metadata=_make_metadata(
+                "story_structure", parent_id, f"Story structure for {parent_id}."
+            ),
             parent_blueprint_id=parent_id,
             dependencies=[_make_child_dependency(parent_id)],
             beat_model=sa.beat_model,
@@ -138,7 +142,9 @@ def extract_child_documents(spec: NovelSpec) -> dict[str, Any]:
 
     if spec.characters is not None:
         children["character_document"] = CharacterDocument(
-            metadata=_make_metadata("character_document", parent_id, f"Character document for {parent_id}."),
+            metadata=_make_metadata(
+                "character_document", parent_id, f"Character document for {parent_id}."
+            ),
             parent_blueprint_id=parent_id,
             dependencies=[_make_child_dependency(parent_id)],
             characters=spec.characters,
@@ -148,7 +154,9 @@ def extract_child_documents(spec: NovelSpec) -> dict[str, Any]:
     if spec.setting_plan is not None:
         sp = spec.setting_plan
         children["world_setting"] = WorldSettingDocument(
-            metadata=_make_metadata("world_setting", parent_id, f"World & setting for {parent_id}."),
+            metadata=_make_metadata(
+                "world_setting", parent_id, f"World & setting for {parent_id}."
+            ),
             parent_blueprint_id=parent_id,
             dependencies=[_make_child_dependency(parent_id)],
             setting_overview=sp.setting_overview,
@@ -160,7 +168,9 @@ def extract_child_documents(spec: NovelSpec) -> dict[str, Any]:
     if spec.chapter_plan is not None:
         cp2 = spec.chapter_plan
         children["chapter_outline_document"] = ChapterOutlineDocument(
-            metadata=_make_metadata("chapter_outline_document", parent_id, f"Chapter outline for {parent_id}."),
+            metadata=_make_metadata(
+                "chapter_outline_document", parent_id, f"Chapter outline for {parent_id}."
+            ),
             parent_blueprint_id=parent_id,
             dependencies=[_make_child_dependency(parent_id)],
             chapter_count=cp2.chapter_count,

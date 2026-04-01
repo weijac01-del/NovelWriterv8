@@ -30,8 +30,8 @@ from novelwriter.child_documents import (
 )
 from novelwriter.models import (
     SCHEMA_MODEL_REGISTRY,
-    CharacterDocument,
     ChapterOutlineDocument,
+    CharacterDocument,
     MarketPositioningDocument,
     NovelSpec,
     RevisionPlanDocument,
@@ -110,9 +110,9 @@ class TestUpgradeLegacyBlueprint:
             for doc_type, fields in FIELD_OWNERSHIP_MAP.items():
                 if doc_type in children:
                     for field in fields:
-                        assert getattr(upgraded, field) is None, (
-                            f"{field} should be None after upgrade"
-                        )
+                        assert (
+                            getattr(upgraded, field) is None
+                        ), f"{field} should be None after upgrade"
 
     def test_upgrade_populates_child_summaries(self):
         spec = _load_novel_spec_example()
@@ -251,9 +251,7 @@ class TestSchemaParity:
     def test_manifest_includes_all_child_examples(self):
         manifest = json.loads((PIPELINE_DIR / "MANIFEST.json").read_text())
         example_stems = {
-            Path(e["path"]).stem
-            for e in manifest["entries"]
-            if e["type"] == "example"
+            Path(e["path"]).stem for e in manifest["entries"] if e["type"] == "example"
         }
         for doc_type in CHILD_DOCUMENT_TYPES:
             assert doc_type in example_stems
@@ -272,9 +270,9 @@ class TestFieldOwnershipMap:
     def test_ownership_fields_exist_on_novel_spec(self):
         for doc_type, fields in FIELD_OWNERSHIP_MAP.items():
             for field in fields:
-                assert field in NovelSpec.model_fields, (
-                    f"NovelSpec missing field '{field}' from FIELD_OWNERSHIP_MAP[{doc_type}]"
-                )
+                assert (
+                    field in NovelSpec.model_fields
+                ), f"NovelSpec missing field '{field}' from FIELD_OWNERSHIP_MAP[{doc_type}]"
 
 
 # ---------------------------------------------------------------------------
@@ -286,6 +284,7 @@ class TestChildDocumentAPI:
     @pytest.fixture()
     def client(self, tmp_path):
         from starlette.testclient import TestClient
+
         from novelwriter.web.app import create_app
 
         app = create_app()
@@ -364,6 +363,7 @@ class TestGovernanceIntegration:
     @pytest.fixture()
     def client(self, tmp_path):
         from starlette.testclient import TestClient
+
         from novelwriter.web.app import create_app
 
         app = create_app()

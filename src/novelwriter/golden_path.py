@@ -26,6 +26,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from novelwriter.ai import AIExecutor
+from novelwriter.ai.models import AILayerConfig, AIMode, StageConfig
 from novelwriter.artifacts import EvalReport
 from novelwriter.eval_engine import EvalHarness, EvaluatorRegistry
 from novelwriter.models import (
@@ -62,8 +64,6 @@ from novelwriter.models import (
 )
 from novelwriter.pipeline_analytics import PipelineAnalytics
 from novelwriter.semantic_overrides import fallback_characters, fallback_setting, fallback_themes
-from novelwriter.ai import AIExecutor
-from novelwriter.ai.models import AILayerConfig, AIMode, StageConfig
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -1012,20 +1012,14 @@ class PlanningEngine:
             if _child_outline is not None
             else spec.chapter_plan.chapter_targets
         )
-        characters = (
-            _child_chars.characters
-            if _child_chars is not None
-            else spec.characters
-        )
+        characters = _child_chars.characters if _child_chars is not None else spec.characters
         setting_overview = (
             _child_world.setting_overview
             if _child_world is not None
             else spec.setting_plan.setting_overview
         )
         pov_plan = (
-            _child_outline.pov_plan
-            if _child_outline is not None
-            else spec.chapter_plan.pov_plan
+            _child_outline.pov_plan if _child_outline is not None else spec.chapter_plan.pov_plan
         )
 
         words_per_chapter = target_words // chapter_count
@@ -1121,7 +1115,11 @@ class DraftingEngine:
         _child_world = (child_docs or {}).get("world_setting")
 
         characters = _child_chars.characters if _child_chars is not None else spec.characters
-        setting = _child_world.setting_overview if _child_world is not None else spec.setting_plan.setting_overview
+        setting = (
+            _child_world.setting_overview
+            if _child_world is not None
+            else spec.setting_plan.setting_overview
+        )
 
         chapters: list[ChapterDraft] = []
         protagonist = characters[0] if characters else None
@@ -1144,7 +1142,9 @@ class DraftingEngine:
             if text:
                 ai_used = True
             else:
-                text = self._generate_chapter_text(outline, spec, pov_name, setting, child_docs=child_docs)
+                text = self._generate_chapter_text(
+                    outline, spec, pov_name, setting, child_docs=child_docs
+                )
             chapters.append(
                 ChapterDraft(
                     chapter_id=outline.chapter_id,
@@ -1241,9 +1241,21 @@ class DraftingEngine:
         _child_world = (child_docs or {}).get("world_setting")
 
         genre = _child_mkt.genre if _child_mkt is not None else spec.commercial_positioning.genre
-        audience = _child_mkt.audience_segment if _child_mkt is not None else spec.commercial_positioning.audience_segment
-        theme = _child_struct.theme_statement if _child_struct is not None else spec.story_architecture.theme_statement
-        setting_overview = _child_world.setting_overview if _child_world is not None else spec.setting_plan.setting_overview
+        audience = (
+            _child_mkt.audience_segment
+            if _child_mkt is not None
+            else spec.commercial_positioning.audience_segment
+        )
+        theme = (
+            _child_struct.theme_statement
+            if _child_struct is not None
+            else spec.story_architecture.theme_statement
+        )
+        setting_overview = (
+            _child_world.setting_overview
+            if _child_world is not None
+            else spec.setting_plan.setting_overview
+        )
 
         runtime_controls = spec.runtime_controls
         return "\n".join(
@@ -1299,7 +1311,9 @@ class DraftingEngine:
         elif ch_num == total_chapters:
             paragraphs.extend(self._closing_chapter(pov_name, setting, themes, outline))
         elif ch_num == total_chapters // 2:
-            paragraphs.extend(self._midpoint_chapter(pov_name, setting, spec, outline, child_docs=child_docs))
+            paragraphs.extend(
+                self._midpoint_chapter(pov_name, setting, spec, outline, child_docs=child_docs)
+            )
         else:
             paragraphs.extend(self._middle_chapter(pov_name, setting, themes, outline, ch_num))
 
@@ -1437,7 +1451,9 @@ class ContinuityUpdater:
         _child_world = (child_docs or {}).get("world_setting")
 
         characters = _child_chars.characters if _child_chars is not None else spec.characters
-        locations = _child_world.locations if _child_world is not None else spec.setting_plan.locations
+        locations = (
+            _child_world.locations if _child_world is not None else spec.setting_plan.locations
+        )
         setting_overview = (
             _child_world.setting_overview
             if _child_world is not None
@@ -1568,9 +1584,7 @@ class QAEvaluator:
         )
 
         # 3. Continuity entity coverage
-        characters_src = (
-            _child_chars.characters if _child_chars is not None else spec.characters
-        )
+        characters_src = _child_chars.characters if _child_chars is not None else spec.characters
         spec_chars = {c.name for c in characters_src}
         ledger_chars = {e.name for e in ledger.entities if e.entity_type == "character"}
         missing_chars = spec_chars - ledger_chars
@@ -2259,14 +2273,11 @@ class GoldenPathRunner:
                 from novelwriter.mode_policy import check_drafting_readiness
 
                 effective_mode = (
-                    spec.mode_metadata.workflow_mode
-                    if spec.mode_metadata is not None
-                    else "hybrid"
+                    spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
                 )
                 existing_documents: list[str] = ["premise"]
-                if (
-                    ("market_positioning" in child_docs)
-                    or (spec.commercial_positioning is not None)
+                if ("market_positioning" in child_docs) or (
+                    spec.commercial_positioning is not None
                 ):
                     existing_documents.append("market_positioning")
                 if ("story_structure" in child_docs) or (spec.story_architecture is not None):
@@ -2642,14 +2653,11 @@ class GoldenPathRunner:
                 from novelwriter.mode_policy import check_drafting_readiness
 
                 effective_mode = (
-                    spec.mode_metadata.workflow_mode
-                    if spec.mode_metadata is not None
-                    else "hybrid"
+                    spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
                 )
                 existing_documents: list[str] = ["premise"]
-                if (
-                    ("market_positioning" in child_docs)
-                    or (spec.commercial_positioning is not None)
+                if ("market_positioning" in child_docs) or (
+                    spec.commercial_positioning is not None
                 ):
                     existing_documents.append("market_positioning")
                 if ("story_structure" in child_docs) or (spec.story_architecture is not None):

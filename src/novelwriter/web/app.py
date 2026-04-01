@@ -118,6 +118,8 @@ RUNTIME_CONTROL_SELECTED_PACK_KEYS = (
     "editorial_rule_pack_id",
     "narrative_graph_id",
 )
+
+
 def _asset_repo_root() -> Path:
     if (REPO_ROOT / "libraries").exists() or (REPO_ROOT / "done").exists():
         return REPO_ROOT
@@ -573,8 +575,7 @@ def _archive_siege_runtime_control_signature(
 ) -> tuple[str, ...]:
     selection_map = _archive_siege_runtime_control_selection_map(runtime_controls, framework_id)
     return tuple(
-        selection_map.get(control_path, "")
-        for control_path in PROJECT_RUNTIME_CONTROL_PATHS
+        selection_map.get(control_path, "") for control_path in PROJECT_RUNTIME_CONTROL_PATHS
     )
 
 
@@ -607,9 +608,7 @@ def _archive_siege_runtime_control_surfaces_cached(
 ) -> tuple[dict[str, Any], ...]:
     selected_by_path = {
         control_path: selected_id
-        for control_path, selected_id in zip(
-            PROJECT_RUNTIME_CONTROL_PATHS, signature
-        )
+        for control_path, selected_id in zip(PROJECT_RUNTIME_CONTROL_PATHS, signature)
     }
     controls = []
     for definition in _archive_siege_runtime_control_definitions_cached():
@@ -908,9 +907,15 @@ def _archive_siege_active_spec() -> dict[str, Any]:
         if "mode_metadata" in defaults:
             mode_metadata = payload.setdefault("mode_metadata", {})
             for field in (
-                "workflow_mode", "default_mode", "stronger_lock_posture", "mode_note",
-                "active_document_stack", "hidden_document_types", "required_before_drafting",
-                "mode_set_at", "mode_origin",
+                "workflow_mode",
+                "default_mode",
+                "stronger_lock_posture",
+                "mode_note",
+                "active_document_stack",
+                "hidden_document_types",
+                "required_before_drafting",
+                "mode_set_at",
+                "mode_origin",
             ):
                 if mode_metadata.get(field) != defaults["mode_metadata"].get(field):
                     mode_metadata[field] = defaults["mode_metadata"][field]
@@ -956,7 +961,7 @@ def _project_mode_metadata(project_id: str) -> dict[str, Any]:
     hardcoded mode is injected into normal production flows.  Falls back to
     DEFAULT_MODE only when no record exists (e.g. project not yet persisted).
     """
-    from novelwriter.mode_policy import DEFAULT_MODE, get_mode_policy, resolve_effective_mode
+    from novelwriter.mode_policy import get_mode_policy, resolve_effective_mode
 
     record = _load_project_record_if_present(project_id)
     raw_mode = record.workflow_mode if record is not None else None
@@ -1669,6 +1674,8 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
             ],
         ),
     }
+
+
 def _chapter_packet_identity(chapter_number: int, project_id: str) -> str:
     if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
         return f"CHPK-ARCHIVE-{chapter_number:03d}"
@@ -2796,7 +2803,9 @@ def _chapter_packet_seed_payload(
         "manuscript_revision_ids": [
             manuscripts_id
             for number, manuscripts_id in (
-                {1: "MANU-000001", 2: "MANU-000002"} if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID else {}
+                {1: "MANU-000001", 2: "MANU-000002"}
+                if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+                else {}
             ).items()
             if number == chapter_number
         ],
@@ -4828,9 +4837,7 @@ def _archive_siege_checkpoint_blueprint() -> list[dict[str, Any]]:
 
 def _archive_siege_project_state(project_id: str) -> dict[str, Any]:
     chapter_packet_current_ids = {
-        _chapter_packet_identity(
-            chapter["chapter_number"], project_id
-        ): _chapter_packet_identity(
+        _chapter_packet_identity(chapter["chapter_number"], project_id): _chapter_packet_identity(
             chapter["chapter_number"], project_id
         )
         for chapter in _archive_siege_planning_chapters()
@@ -5118,10 +5125,7 @@ def _rewrite_project_copy(value: Any, project_id: str) -> Any:
     if isinstance(value, list):
         return [_rewrite_project_copy(item, project_id) for item in value]
     if isinstance(value, dict):
-        return {
-            key: _rewrite_project_copy(item, project_id)
-            for key, item in value.items()
-        }
+        return {key: _rewrite_project_copy(item, project_id) for key, item in value.items()}
     return value
 
 
@@ -6586,7 +6590,8 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
                 artifact_id,
                 checkpoint_id=checkpoint_id,
                 project_id=project_id,
-                producer_step=_project_checkpoint_for_artifact(project_id, artifact_id) or "runtime",
+                producer_step=_project_checkpoint_for_artifact(project_id, artifact_id)
+                or "runtime",
                 producer_type="runtime_artifact",
             )
         try:
@@ -7211,9 +7216,7 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
         _save_workstation_state(project_id, state)
 
 
-def _resolve_chapter_packet_artifact_id(
-    packet_ref: str, project_id: str
-) -> str:
+def _resolve_chapter_packet_artifact_id(packet_ref: str, project_id: str) -> str:
     _ensure_chapter_packets_seeded(project_id)
     state = _load_workstation_state(project_id)
     current_ids = _chapter_packet_current_ids(state)
@@ -7361,9 +7364,7 @@ def _chapter_packet_release_state_from_packets(
 
 
 def _chapter_packet_release_state(project_id: str) -> dict[str, Any]:
-    return _chapter_packet_release_state_from_packets(
-        _list_chapter_packets(project_id), project_id
-    )
+    return _chapter_packet_release_state_from_packets(_list_chapter_packets(project_id), project_id)
 
 
 def _chapter_packet_api_payload(
@@ -7826,9 +7827,7 @@ def _refresh_continuity_ledger_artifact(project_id: str) -> dict[str, Any]:
     return artifact
 
 
-def _evaluate_packet_qa(
-    packet: dict[str, Any], project_id: str
-) -> list[dict[str, Any]]:
+def _evaluate_packet_qa(packet: dict[str, Any], project_id: str) -> list[dict[str, Any]]:
     governing_matrix = packet.get("governing_matrix") or _archive_siege_governing_matrix(packet)
     plain = _manuscript_plain_text(packet.get("manuscript_html", ""))
     snapshot = packet.get("planning_snapshot", {})
@@ -7851,9 +7850,9 @@ def _evaluate_packet_qa(
     )
     blueprint_tokens = [
         token.lower()
-        for token in (
-            f"{snapshot.get('summary', '')} {' '.join(snapshot.get('key_events', []))}"
-        ).replace("/", " ").split()
+        for token in (f"{snapshot.get('summary', '')} {' '.join(snapshot.get('key_events', []))}")
+        .replace("/", " ")
+        .split()
         if len(token) >= 5
     ]
     spec_aligned = (
@@ -8239,9 +8238,9 @@ def _sync_chapter_packets_from_predraft(
         updated_packet = json.loads(json.dumps(packet))
         updated_packet["title"] = row.get("title", updated_packet.get("title"))
         updated_packet["governed_by_spec_revision_id"] = governed_revision
-        updated_packet["structure_artifact_id"] = context["predraft_refs"].get(
-            "structure_model", {}
-        ).get("artifact_id")
+        updated_packet["structure_artifact_id"] = (
+            context["predraft_refs"].get("structure_model", {}).get("artifact_id")
+        )
         updated_packet["scene_plan_artifact_id"] = context["predraft_refs"].get(
             "scene_plan", {}
         ).get("artifact_id") or _project_planning_artifact_id(project_id)
@@ -8314,9 +8313,7 @@ def _sync_archive_siege_predraft_artifacts(
     return payloads
 
 
-def _apply_framework_selection(
-    framework_id: str, project_id: str
-) -> dict[str, Any]:
+def _apply_framework_selection(framework_id: str, project_id: str) -> dict[str, Any]:
     if framework_id not in _interim_story_framework_values():
         raise HTTPException(status_code=400, detail="Unknown framework id.")
     spec_id = _project_spec_id(project_id)
@@ -9328,10 +9325,9 @@ def create_app() -> FastAPI:
         description="Local-first control plane for NovelWriter runtime.",
         lifespan=lifespan,
     )
-    strict_critical_router_policy = (
-        os.environ.get("NOVELWRITER_REQUIRE_CRITICAL_ROUTERS", "").strip().lower()
-        in {"1", "true", "yes", "on"}
-    )
+    strict_critical_router_policy = os.environ.get(
+        "NOVELWRITER_REQUIRE_CRITICAL_ROUTERS", ""
+    ).strip().lower() in {"1", "true", "yes", "on"}
     critical_router_status: dict[str, bool] = {
         "governance_router": False,
         "child_documents_router": False,
@@ -9577,7 +9573,9 @@ def create_app() -> FastAPI:
             qa_passed = result_data.get("qa_passed")
             revision_applied = bool(result_data.get("revision_applied", False))
             planning_summary = _golden_path_planning_summary(result_data)
-            planning_ready = planning_summary is not None and planning_summary.get("chapter_count", 0) > 0
+            planning_ready = (
+                planning_summary is not None and planning_summary.get("chapter_count", 0) > 0
+            )
             error_info = result_data.get("error")
             if isinstance(error_info, dict):
                 has_editorial_issues = len(error_info.get("issues", [])) > 0
@@ -9600,6 +9598,7 @@ def create_app() -> FastAPI:
 
         try:
             from novelwriter.governance.api import _get_or_create_engine
+
             engine = _get_or_create_engine(project_id)
             export_ok, export_reasons = engine.check_export_readiness(project_id)
             export_ready = export_ok
@@ -9626,90 +9625,106 @@ def create_app() -> FastAPI:
 
         if workflow_status == "completed":
             if has_editorial_issues and not revision_applied:
-                recommended_surfaces.append({
-                    "surface": "writing-studio",
-                    "label": "Review Editorial Issues",
-                    "reason": "Editorial review found issues that need attention",
-                    "priority": 1,
-                    "params": {"focus": "editorial"},
-                })
+                recommended_surfaces.append(
+                    {
+                        "surface": "writing-studio",
+                        "label": "Review Editorial Issues",
+                        "reason": "Editorial review found issues that need attention",
+                        "priority": 1,
+                        "params": {"focus": "editorial"},
+                    }
+                )
             if revision_applied:
-                recommended_surfaces.append({
-                    "surface": "writing-studio",
-                    "label": "Review Revision Plan",
-                    "reason": "A revision plan has been prepared for your review",
-                    "priority": 1,
-                    "params": {"focus": "revision"},
-                })
+                recommended_surfaces.append(
+                    {
+                        "surface": "writing-studio",
+                        "label": "Review Revision Plan",
+                        "reason": "A revision plan has been prepared for your review",
+                        "priority": 1,
+                        "params": {"focus": "revision"},
+                    }
+                )
             if not export_ready:
                 for reason in export_blockers:
                     blockers.append({"type": "export", "message": reason})
-                recommended_surfaces.append({
-                    "surface": "export",
-                    "label": "Resolve Release Readiness",
-                    "reason": "Project has unresolved issues blocking export",
-                    "priority": 2,
-                    "params": {"focus": "export", "inspector": "export"},
-                })
+                recommended_surfaces.append(
+                    {
+                        "surface": "export",
+                        "label": "Resolve Release Readiness",
+                        "reason": "Project has unresolved issues blocking export",
+                        "priority": 2,
+                        "params": {"focus": "export", "inspector": "export"},
+                    }
+                )
             if planning_ready and not has_editorial_issues:
-                recommended_surfaces.append({
-                    "surface": "planning-board",
-                    "label": "Review Planning Board",
-                    "reason": "Planning is complete and ready for review",
-                    "priority": 3,
-                    "params": {},
-                })
+                recommended_surfaces.append(
+                    {
+                        "surface": "planning-board",
+                        "label": "Review Planning Board",
+                        "reason": "Planning is complete and ready for review",
+                        "priority": 3,
+                        "params": {},
+                    }
+                )
             if export_ready and not has_editorial_issues:
-                recommended_surfaces.append({
-                    "surface": "export",
-                    "label": "Export Project",
-                    "reason": "Project is ready for export",
-                    "priority": 2,
-                    "params": {"focus": "export", "inspector": "export"},
-                })
-            recommended_surfaces.append({
-                "surface": "writing-studio",
-                "label": "Open Writing Studio",
-                "reason": "Continue working in the full project workspace",
-                "priority": 4 if recommended_surfaces else 1,
-                "params": {},
-            })
-        elif workflow_status == "running":
-            recommended_surfaces.append({
-                "surface": "workflow",
-                "label": "Monitor Workflow Progress",
-                "reason": "Workflow is currently running",
-                "priority": 1,
-                "params": (
-                    {"run_id": record.run_id, "resume": 1}
-                    if record.run_id
-                    else {}
-                ),
-            })
-        elif workflow_status == "failed":
-            recommended_surfaces.append({
-                "surface": "writing-studio",
-                "label": "Review Partial Results",
-                "reason": "Workflow failed — review what was completed",
-                "priority": 1,
-                "params": {},
-            })
-            if planning_ready:
-                recommended_surfaces.append({
-                    "surface": "planning-board",
-                    "label": "Review Planning Board",
-                    "reason": "Planning was completed before the failure",
-                    "priority": 2,
+                recommended_surfaces.append(
+                    {
+                        "surface": "export",
+                        "label": "Export Project",
+                        "reason": "Project is ready for export",
+                        "priority": 2,
+                        "params": {"focus": "export", "inspector": "export"},
+                    }
+                )
+            recommended_surfaces.append(
+                {
+                    "surface": "writing-studio",
+                    "label": "Open Writing Studio",
+                    "reason": "Continue working in the full project workspace",
+                    "priority": 4 if recommended_surfaces else 1,
                     "params": {},
-                })
+                }
+            )
+        elif workflow_status == "running":
+            recommended_surfaces.append(
+                {
+                    "surface": "workflow",
+                    "label": "Monitor Workflow Progress",
+                    "reason": "Workflow is currently running",
+                    "priority": 1,
+                    "params": ({"run_id": record.run_id, "resume": 1} if record.run_id else {}),
+                }
+            )
+        elif workflow_status == "failed":
+            recommended_surfaces.append(
+                {
+                    "surface": "writing-studio",
+                    "label": "Review Partial Results",
+                    "reason": "Workflow failed — review what was completed",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
+            if planning_ready:
+                recommended_surfaces.append(
+                    {
+                        "surface": "planning-board",
+                        "label": "Review Planning Board",
+                        "reason": "Planning was completed before the failure",
+                        "priority": 2,
+                        "params": {},
+                    }
+                )
         else:
-            recommended_surfaces.append({
-                "surface": "workflow",
-                "label": "Start Workflow",
-                "reason": "Begin the guided workflow for this project",
-                "priority": 1,
-                "params": {},
-            })
+            recommended_surfaces.append(
+                {
+                    "surface": "workflow",
+                    "label": "Start Workflow",
+                    "reason": "Begin the guided workflow for this project",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
 
         # Sort by priority
         recommended_surfaces.sort(key=lambda s: s.get("priority", 99))
@@ -9717,7 +9732,9 @@ def create_app() -> FastAPI:
         result["recommended_surfaces"] = recommended_surfaces
         result["blockers"] = blockers
         result["is_workflow_complete"] = workflow_status == "completed"
-        result["is_export_ready"] = export_ready and not has_editorial_issues and workflow_status == "completed"
+        result["is_export_ready"] = (
+            export_ready and not has_editorial_issues and workflow_status == "completed"
+        )
 
         return result
 
@@ -9744,9 +9761,11 @@ def create_app() -> FastAPI:
     def mode_policy_detail(mode: str) -> dict:
         """Return the full policy for a specific mode."""
         from novelwriter.mode_policy import (
+            get_mode_policy as _get_policy,
+        )
+        from novelwriter.mode_policy import (
             is_mode_deferred,
             is_mode_supported,
-            get_mode_policy as _get_policy,
             mode_policy_to_dict,
         )
 
@@ -9763,6 +9782,8 @@ def create_app() -> FastAPI:
         """Return the resolved mode and policy for a project."""
         from novelwriter.mode_policy import (
             get_mode_policy as _get_policy,
+        )
+        from novelwriter.mode_policy import (
             mode_policy_to_dict,
             resolve_effective_mode,
         )
@@ -9783,10 +9804,12 @@ def create_app() -> FastAPI:
         from novelwriter.mode_policy import (
             SUPPORTED_MODES,
             evaluate_mode_transition,
-            get_mode_policy as _get_policy,
             is_mode_supported,
             mode_policy_to_dict,
             resolve_effective_mode,
+        )
+        from novelwriter.mode_policy import (
+            get_mode_policy as _get_policy,
         )
 
         target_mode = request.get("target_mode", "")
@@ -9860,8 +9883,8 @@ def create_app() -> FastAPI:
     ) -> dict:
         """Return mode-specific warnings for a project given its state."""
         from novelwriter.mode_policy import (
-            get_mode_warnings,
             get_mode_policy,
+            get_mode_warnings,
             resolve_effective_mode,
         )
 
@@ -9971,9 +9994,7 @@ def create_app() -> FastAPI:
                 derived_blueprint_locked if blueprint_locked is None else blueprint_locked
             ),
             blueprint_approved=(
-                derived_blueprint_approved
-                if blueprint_approved is None
-                else blueprint_approved
+                derived_blueprint_approved if blueprint_approved is None else blueprint_approved
             ),
         )
         return {
@@ -9999,7 +10020,11 @@ def create_app() -> FastAPI:
                     "project_id": (
                         _golden_path_session_project_id(session)
                         if session is not None
-                        else (ARCHIVE_SIEGE_DEMO_PROJECT_ID if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID else None)
+                        else (
+                            ARCHIVE_SIEGE_DEMO_PROJECT_ID
+                            if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID
+                            else None
+                        )
                     ),
                     "spec_id": artifact.get("parent_spec_id"),
                     "variant_key": artifact.get("variant_key", "default"),
@@ -10439,7 +10464,8 @@ def create_app() -> FastAPI:
                 _sync_chapter_packets_from_predraft(
                     _project_planning_artifact(edited_project_id),
                     project_id=edited_project_id,
-                    note=request.revision_note or "Blueprint changes synchronized into chapter packet trace.",
+                    note=request.revision_note
+                    or "Blueprint changes synchronized into chapter packet trace.",
                 )
                 _refresh_chapter_factory_derivatives(edited_project_id)
         elif (
@@ -10930,9 +10956,7 @@ def create_app() -> FastAPI:
         }
 
     @app.get("/api/workstation/chapter-packets/{packet_ref}")
-    def workstation_chapter_packet_detail(
-        packet_ref: str, project_id: str | None = None
-    ) -> dict:
+    def workstation_chapter_packet_detail(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
         _ensure_chapter_packets_seeded(project_id)
         release_state = _chapter_packet_release_state(project_id)
@@ -10966,9 +10990,7 @@ def create_app() -> FastAPI:
         }
 
     @app.post("/api/workstation/chapter-packets/{packet_ref}/draft")
-    def workstation_draft_chapter_packet(
-        packet_ref: str, project_id: str | None = None
-    ) -> dict:
+    def workstation_draft_chapter_packet(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
         updated = _draft_packet(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
@@ -10999,9 +11021,7 @@ def create_app() -> FastAPI:
         }
 
     @app.post("/api/workstation/chapter-packets/{packet_ref}/qa-rerun")
-    def workstation_rerun_chapter_packet_qa(
-        packet_ref: str, project_id: str | None = None
-    ) -> dict:
+    def workstation_rerun_chapter_packet_qa(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
         updated = _rerun_packet_qa(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
@@ -11611,7 +11631,9 @@ def create_app() -> FastAPI:
         # gate can check governance readiness against the real project.
         session_project_id = _golden_path_session_project_id(session)
         patched_input = spec_run.input.model_copy(update={"enable_revision": True})
-        spec_run = spec_run.model_copy(update={"input": patched_input, "project_id": session_project_id})
+        spec_run = spec_run.model_copy(
+            update={"input": patched_input, "project_id": session_project_id}
+        )
         session = session.model_copy(
             update={
                 "status": "running",
@@ -11829,9 +11851,7 @@ def create_app() -> FastAPI:
 
     # -- Pipeline Analytics --------------------------------------------------
 
-    def _analytics_runs_for_project(
-        analytics: "PipelineAnalytics", project_id: str | None
-    ) -> list[Any]:
+    def _analytics_runs_for_project(analytics: Any, project_id: str | None) -> list[Any]:
         if not project_id:
             return analytics.get_runs()
         resolved_project_id = _require_project_id(project_id)

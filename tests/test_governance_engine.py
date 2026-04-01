@@ -696,7 +696,6 @@ class TestGovernanceAPI:
 
     @pytest.fixture
     def client(self, tmp_path, monkeypatch):
-        import os
 
         monkeypatch.setenv("NOVELWRITER_GOVERNANCE_DATA_DIR", str(tmp_path))
         from fastapi import FastAPI

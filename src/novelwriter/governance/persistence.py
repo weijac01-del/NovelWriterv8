@@ -27,7 +27,12 @@ def _default_data_dir() -> Path:
     if env:
         return Path(env)
     # Resolve relative to this file: src/novelwriter/governance/ → repo root
-    return Path(__file__).resolve().parent.parent.parent.parent / "pipeline" / "06_EXPORTS" / "governance_state"
+    return (
+        Path(__file__).resolve().parent.parent.parent.parent
+        / "pipeline"
+        / "06_EXPORTS"
+        / "governance_state"
+    )
 
 
 class GovernancePersistenceAdapter:
@@ -46,7 +51,7 @@ class GovernancePersistenceAdapter:
     # Public API
     # ------------------------------------------------------------------
 
-    def load_into(self, engine: "ImpactPropagationEngine") -> None:
+    def load_into(self, engine: ImpactPropagationEngine) -> None:
         """Load persisted state into *engine*, if a state file exists.
 
         Restores both the dependency graph edges and the engine state
@@ -88,28 +93,21 @@ class GovernancePersistenceAdapter:
             if isinstance(meta, list) and len(meta) == 2:  # type: ignore[arg-type]
                 engine._record_meta[record_id] = (meta[0], meta[1])
 
-    def save_from(self, engine: "ImpactPropagationEngine") -> None:
+    def save_from(self, engine: ImpactPropagationEngine) -> None:
         """Persist current *engine* state (graph edges + engine records) to disk."""
         self._project_dir.mkdir(parents=True, exist_ok=True)
 
         state: dict[str, Any] = {
             "project_id": self._project_id,
             # Dependency graph edges — must be persisted so graph survives restarts.
-            "dependency_edges": [
-                e.model_dump(mode="json") for e in engine._graph.get_all_edges()
-            ],
+            "dependency_edges": [e.model_dump(mode="json") for e in engine._graph.get_all_edges()],
             "impact_reports": {
-                rid: r.model_dump(mode="json")
-                for rid, r in engine._impact_reports.items()
+                rid: r.model_dump(mode="json") for rid, r in engine._impact_reports.items()
             },
             "reconcile_records": {
-                rid: r.model_dump(mode="json")
-                for rid, r in engine._reconcile_records.items()
+                rid: r.model_dump(mode="json") for rid, r in engine._reconcile_records.items()
             },
-            "record_meta": {
-                rid: list(meta)
-                for rid, meta in engine._record_meta.items()
-            },
+            "record_meta": {rid: list(meta) for rid, meta in engine._record_meta.items()},
         }
 
         self._state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")

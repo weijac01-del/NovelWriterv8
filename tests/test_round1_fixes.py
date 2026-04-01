@@ -20,13 +20,13 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from novelwriter.models import ModeMetadata, ProjectRecord
 from novelwriter.mode_policy import (
     DEFAULT_MODE,
     DEFERRED_MODES,
     SUPPORTED_MODES,
     resolve_effective_mode,
 )
+from novelwriter.models import ModeMetadata, ProjectRecord
 from novelwriter.web import app as web_app_module
 from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
@@ -170,15 +170,18 @@ class TestNoArchiveSiegeLeakage:
 
     def test_project_list_returns_real_projects(self, tmp_path: Path):
         client = _build_client(tmp_path)
-        _save_project_record(tmp_path, {
-            "project_id": "REAL-001",
-            "title": "Real Project",
-            "status": "active",
-            "workflow_mode": "hybrid",
-            "is_demo": False,
-            "created_at": "2026-01-01T00:00:00Z",
-            "updated_at": "2026-01-01T00:00:00Z",
-        })
+        _save_project_record(
+            tmp_path,
+            {
+                "project_id": "REAL-001",
+                "title": "Real Project",
+                "status": "active",
+                "workflow_mode": "hybrid",
+                "is_demo": False,
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+            },
+        )
         resp = client.get("/api/projects")
         assert resp.status_code == 200
         project_ids = [p["project_id"] for p in resp.json()["projects"]]
@@ -207,15 +210,18 @@ class TestNoArchiveSiegeLeakage:
 class TestSetProjectModeRevalidation:
     def test_set_supported_mode_succeeds(self, tmp_path: Path):
         client = _build_client(tmp_path)
-        _save_project_record(tmp_path, {
-            "project_id": "MODE-001",
-            "title": "Mode Test",
-            "status": "active",
-            "workflow_mode": "hybrid",
-            "is_demo": False,
-            "created_at": "2026-01-01T00:00:00Z",
-            "updated_at": "2026-01-01T00:00:00Z",
-        })
+        _save_project_record(
+            tmp_path,
+            {
+                "project_id": "MODE-001",
+                "title": "Mode Test",
+                "status": "active",
+                "workflow_mode": "hybrid",
+                "is_demo": False,
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+            },
+        )
         resp = client.post(
             "/api/projects/MODE-001/mode",
             json={"target_mode": "quick_draft"},
@@ -225,15 +231,18 @@ class TestSetProjectModeRevalidation:
 
     def test_set_deferred_mode_rejected(self, tmp_path: Path):
         client = _build_client(tmp_path)
-        _save_project_record(tmp_path, {
-            "project_id": "MODE-002",
-            "title": "Mode Test",
-            "status": "active",
-            "workflow_mode": "hybrid",
-            "is_demo": False,
-            "created_at": "2026-01-01T00:00:00Z",
-            "updated_at": "2026-01-01T00:00:00Z",
-        })
+        _save_project_record(
+            tmp_path,
+            {
+                "project_id": "MODE-002",
+                "title": "Mode Test",
+                "status": "active",
+                "workflow_mode": "hybrid",
+                "is_demo": False,
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+            },
+        )
         resp = client.post(
             "/api/projects/MODE-002/mode",
             json={"target_mode": "heavy_outliner"},
@@ -302,9 +311,9 @@ class TestIsLegacyBlueprintPartialMigration:
             spec_data[field_name] = {"_test": True}
             try:
                 spec = NovelSpec.model_validate(spec_data)
-                assert is_legacy_blueprint(spec) is True, (
-                    f"is_legacy_blueprint missed inline field '{field_name}'"
-                )
+                assert (
+                    is_legacy_blueprint(spec) is True
+                ), f"is_legacy_blueprint missed inline field '{field_name}'"
             except Exception:
                 # Some fields may require specific types; skip those
                 pass
