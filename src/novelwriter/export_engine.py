@@ -1233,14 +1233,12 @@ class ExportEngine:
     def __init__(
         self,
         output_base: Path,
-        governance_gate: GovernanceExportGate | None = None,
     ) -> None:
         self._output_base = output_base
         self._json_exporter = JsonExporter()
         self._md_exporter = MarkdownExporter()
         self._html_exporter = HtmlReportExporter()
         self._epub_exporter = EpubExporter()
-        self._governance_gate = governance_gate
 
     def _make_output_dir(self, fmt: ExportFormat, project_id: str) -> Path:
         ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -1253,9 +1251,9 @@ class ExportEngine:
         format: ExportFormat,
         project_id: str = "default",
     ) -> ExportManifest:
-        # Governance gate: fail fast before any files are written.
-        if self._governance_gate is not None:
-            self._governance_gate.check(artifacts)
+        # Governance gate: always enforced before any files are written.
+        gate = GovernanceExportGate(project_id)
+        gate.check(artifacts)
 
         out_dir = self._make_output_dir(format, project_id)
 

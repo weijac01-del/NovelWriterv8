@@ -235,8 +235,14 @@ def resolve_effective_mode(mode: WorkflowMode | str | None) -> SupportedMode:
     """Resolve a raw mode value to a supported mode.
 
     Unsupported/deferred modes and ``None`` resolve to the default mode.
-    For PERSISTED mode data, use :func:`validate_persisted_mode` instead —
-    that function raises rather than normalizing away the invalid state.
+
+    .. important::
+        This function is intended for **new or runtime-constructed** mode values
+        (e.g. constructing a default mode on project creation, or resolving a
+        user-supplied mode string from an API request).  Do **NOT** use it when
+        reading a previously persisted project mode — use
+        :func:`validate_persisted_mode` instead, which raises rather than
+        silently normalizing invalid persisted state.
     """
     if mode in SUPPORTED_MODES:
         return mode  # type: ignore[return-value]
@@ -261,6 +267,25 @@ def validate_persisted_mode(mode: WorkflowMode | str | None) -> SupportedMode:
         return DEFAULT_MODE
     if mode in SUPPORTED_MODES:
         return mode  # type: ignore[return-value]
+    if mode in DEFERRED_MODES:
+        _log.error(
+            "Persisted mode '%s' is a deferred (not yet operational) mode. "
+            "This project was saved with a mode that is not fully supported. "
+            "Use repair_persisted_mode() to migrate to a supported mode.",
+            mode,
+        )
+        raise ValueError(
+            f"Persisted mode '{mode}' is a deferred mode and is not operational. "
+            f"Supported: {', '.join(SUPPORTED_MODES)}. "
+            f"Use repair_persisted_mode() for data-migration contexts."
+        )
+    _log.error(
+        "Persisted mode '%s' is unrecognised and cannot be resolved. "
+        "Project data may be corrupt or from an incompatible version. "
+        "Supported modes: %s. Use repair_persisted_mode() to recover.",
+        mode,
+        ", ".join(SUPPORTED_MODES),
+    )
     raise ValueError(
         f"Persisted mode '{mode}' is not a supported project mode. "
         f"Supported: {', '.join(SUPPORTED_MODES)}. "
