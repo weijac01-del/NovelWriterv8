@@ -66,6 +66,8 @@ except Exception:  # pragma: no cover - optional dependency guard
     Redis = None
     Queue = None
 
+logger = logging.getLogger(__name__)
+
 SOURCE_REPO_ROOT = Path(__file__).resolve().parents[3]
 REPO_ROOT = SOURCE_REPO_ROOT
 CHECKPOINT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "checkpoints"
@@ -3390,6 +3392,43 @@ def _project_runtime_artifact_ids(project_id: str) -> list[str]:
         _project_editorial_brief_id(project_id),
         _project_export_manifest_id(project_id),
     ]
+
+
+def _enforce_governance_gate(
+    check_type: str,
+    project_id: str,
+    document_id: str | None = None,
+) -> None:
+    """Enforce governance readiness before draft/export/lock operations.
+
+    Raises ``HTTPException(409)`` when governance blocks the operation.
+    Silently permits the operation if the governance engine has not been
+    initialised for this project (graceful degradation).
+    """
+    try:
+        from novelwriter.governance.api import _get_or_create_engine
+
+        engine = _get_or_create_engine(project_id)
+    except Exception:
+        logger.debug("Governance engine unavailable for project %s — allowing operation", project_id)
+        return
+
+    if check_type == "draft":
+        if document_id is None:
+            return
+        ready, reasons = engine.check_draft_readiness(document_id, project_id)
+    elif check_type == "export":
+        ready, reasons = engine.check_export_readiness(project_id)
+    elif check_type == "lock":
+        if document_id is None:
+            return
+        ready, reasons = engine.check_lock_readiness(document_id, project_id)
+    else:
+        return
+
+    if not ready:
+        detail = f"Governance blocks {check_type}: " + "; ".join(reasons)
+        raise HTTPException(status_code=409, detail=detail)
 
 
 def _require_project_id(project_id: str | None) -> str:
@@ -9890,7 +9929,9 @@ def create_app() -> FastAPI:
             if summary.export_blocked:
                 export_ready = False
         except Exception:
-            pass  # Governance engine may not be available
+            logger.debug(
+                "Governance engine unavailable for project %s in handoff state", project_id
+            )
 
         result["export_ready"] = export_ready
         result["export_blockers"] = export_blockers
@@ -10198,7 +10239,7 @@ def create_app() -> FastAPI:
             derived_unresolved_governance = bool(summary.draft_blocked or summary.export_blocked)
             derived_stale_documents = bool(summary.blocking_impacts)
         except Exception:
-            pass
+            logger.debug("Governance engine unavailable for mode warnings in project %s", project_id)
         warnings = get_mode_warnings(
             effective,
             has_stale_documents=(
@@ -10562,8 +10603,14 @@ def create_app() -> FastAPI:
         return result
 
     @app.post("/api/artifacts/{artifact_id}/lock")
-    def artifact_lock(artifact_id: str, request: ArtifactLockRequest | None = None) -> dict:
+    def artifact_lock(
+        artifact_id: str,
+        request: ArtifactLockRequest | None = None,
+        project_id: str | None = None,
+    ) -> dict:
         request = request or ArtifactLockRequest()
+        if project_id:
+            _enforce_governance_gate("lock", project_id, document_id=artifact_id)
         artifact = _seed_artifact_if_missing(artifact_id)
         return _lock_payload(artifact_id, artifact, request)
 
@@ -11274,6 +11321,7 @@ def create_app() -> FastAPI:
     @app.post("/api/workstation/chapter-packets/{packet_ref}/draft")
     def workstation_draft_chapter_packet(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
+        _enforce_governance_gate("draft", project_id, document_id=packet_ref)
         updated = _draft_packet(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
         return {
@@ -11373,6 +11421,7 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _enforce_governance_gate("export", project_id)
         _ensure_chapter_packets_seeded(project_id)
         _refresh_chapter_factory_derivatives(project_id)
         state = _load_workstation_state(project_id)
