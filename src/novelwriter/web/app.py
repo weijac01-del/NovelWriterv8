@@ -151,27 +151,41 @@ def _story_framework_registry() -> list[dict[str, str]]:
         {
             "id": "3-act",
             "label": "3-Act",
-            "summary": "Classical setup, escalation, and resolution spine for clean act-turn governance.",
+            "summary": (
+                "Classical setup, escalation, and resolution spine for clean act-turn"
+                " governance."
+            ),
         },
         {
             "id": "4-act",
             "label": "4-Act",
-            "summary": "Commercial break-friendly escalation model with a more explicit second-half hinge.",
+            "summary": (
+                "Commercial break-friendly escalation model with a more explicit"
+                " second-half hinge."
+            ),
         },
         {
             "id": "hero-journey",
             "label": "Hero Journey",
-            "summary": "Mythic transformation scaffold with threshold, ordeal, and return emphasis.",
+            "summary": (
+                "Mythic transformation scaffold with threshold, ordeal, and return" " emphasis."
+            ),
         },
         {
             "id": "save-the-cat",
             "label": "Save the Cat",
-            "summary": "Beat-explicit commercial framework with catalyst, midpoint reversal, all-is-lost, and finale checkpoints.",
+            "summary": (
+                "Beat-explicit commercial framework with catalyst, midpoint reversal,"
+                " all-is-lost, and finale checkpoints."
+            ),
         },
         {
             "id": "snowflake",
             "label": "Snowflake",
-            "summary": "Expansion-first planning model that grows premise into progressively richer structural layers.",
+            "summary": (
+                "Expansion-first planning model that grows premise into progressively"
+                " richer structural layers."
+            ),
         },
     ]
 
@@ -376,25 +390,35 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "story_architecture.framework_id",
             "group": "Story Framework",
-            "default_behavior": "Archive Siege defaults to Save the Cat unless the writer actively selects another craft framework.",
+            "default_behavior": (
+                "Archive Siege defaults to Save the Cat unless the writer actively"
+                " selects another craft framework."
+            ),
             "options": _framework_runtime_control_options(),
         },
         {
             "control_path": "runtime_controls.genre_bundle_id",
             "group": "Genre Bundle",
-            "default_behavior": "Psychological thriller bundle sets commercial positioning and pacing defaults.",
+            "default_behavior": (
+                "Psychological thriller bundle sets commercial positioning and pacing" " defaults."
+            ),
             "options": _runtime_control_markdown_options(("libraries", "genre_bundles"), "gb"),
         },
         {
             "control_path": "runtime_controls.style_preset_id",
             "group": "Style Preset",
-            "default_behavior": "Suspense-clipped prose remains editable but is visible as the active preset.",
+            "default_behavior": (
+                "Suspense-clipped prose remains editable but is visible as the active" " preset."
+            ),
             "options": _runtime_control_markdown_options(("libraries", "style_presets"), "sp"),
         },
         {
             "control_path": "runtime_controls.selected_packs.voice_pack_id",
             "group": "Voice Pack",
-            "default_behavior": "Voice packs remain live control surfaces and feed draft trace, QA posture, and editorial context.",
+            "default_behavior": (
+                "Voice packs remain live control surfaces and feed draft trace, QA"
+                " posture, and editorial context."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "voice_pack"),
                 label_paths=("voice_label", "metadata.id"),
@@ -405,7 +429,10 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "runtime_controls.selected_packs.diction_pack_id",
             "group": "Diction Pack",
-            "default_behavior": "Diction packs steer register and clarity while remaining inspectable as governed controls.",
+            "default_behavior": (
+                "Diction packs steer register and clarity while remaining inspectable as"
+                " governed controls."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "diction_pack"),
                 label_paths=("reader_facing_goal", "metadata.id"),
@@ -416,7 +443,10 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "runtime_controls.selected_packs.scene_lexicon_pack_id",
             "group": "Scene Lexicon",
-            "default_behavior": "Scene lexicon packs keep scene-function and sensory expectations visible before drafting.",
+            "default_behavior": (
+                "Scene lexicon packs keep scene-function and sensory expectations visible"
+                " before drafting."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "scene_lexicon_pack"),
                 label_paths=("scene_function", "metadata.id"),
@@ -431,7 +461,10 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "runtime_controls.selected_packs.phrase_pattern_pack_id",
             "group": "Phrase Patterns",
-            "default_behavior": "Phrase-pattern packs remain abstract structural guides and never become hidden text donors.",
+            "default_behavior": (
+                "Phrase-pattern packs remain abstract structural guides and never become"
+                " hidden text donors."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "phrase_pattern_pack"),
                 label_paths=("pattern_family", "metadata.id"),
@@ -442,7 +475,9 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "runtime_controls.selected_packs.editorial_rule_pack_id",
             "group": "Editorial Rules",
-            "default_behavior": "Editorial-rule packs visibly constrain QA and downstream remediation posture.",
+            "default_behavior": (
+                "Editorial-rule packs visibly constrain QA and downstream remediation" " posture."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "editorial_rule_pack"),
                 label_paths=("function", "metadata.id"),
@@ -453,7 +488,10 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
         {
             "control_path": "runtime_controls.selected_packs.narrative_graph_id",
             "group": "Narrative Graph",
-            "default_behavior": "Narrative graphs stay selectable as structural audit inputs and remain abstraction-only where rights are unknown.",
+            "default_behavior": (
+                "Narrative graphs stay selectable as structural audit inputs and remain"
+                " abstraction-only where rights are unknown."
+            ),
             "options": _runtime_control_json_options(
                 ("libraries", "editorial_packs", "narrative_graph"),
                 label_paths=("graph_type", "metadata.id"),
@@ -645,7 +683,10 @@ def _archive_siege_runtime_control_surfaces_cached(
 
 def _archive_siege_seed_input() -> dict[str, Any]:
     return {
-        "seed_idea": "An archivist at a municipal memory exchange discovers the city's official history is being rewritten in real time.",
+        "seed_idea": (
+            "An archivist at a municipal memory exchange discovers the city's official"
+            " history is being rewritten in real time."
+        ),
         "title": ARCHIVE_SIEGE_PROJECT_TITLE,
         "genre": "Speculative Thriller",
         "chapter_count": 10,
@@ -664,7 +705,10 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-001",
             "chapter_number": 1,
             "title": "Inventory of the Dead",
-            "summary": "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+            "summary": (
+                "Mara discovers a casualty record that changed between shifts, proving"
+                " the archive is rewriting a riot victim out of civic memory."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7600,
             "key_events": [
@@ -678,7 +722,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-002",
             "chapter_number": 2,
             "title": "Chain of Custody",
-            "summary": "Supervisors frame the rewrite as routine synchronization while Jonah Reed arrives with evidence that private memory traders are buying access windows.",
+            "summary": (
+                "Supervisors frame the rewrite as routine synchronization while Jonah"
+                " Reed arrives with evidence that private memory traders are buying"
+                " access windows."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7800,
             "key_events": [
@@ -692,7 +740,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-003",
             "chapter_number": 3,
             "title": "Public Version",
-            "summary": "A second rewrite alters a labor history exhibit on opening night, pushing the problem into public view and exposing Mara to political retaliation.",
+            "summary": (
+                "A second rewrite alters a labor history exhibit on opening night,"
+                " pushing the problem into public view and exposing Mara to political"
+                " retaliation."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7900,
             "key_events": [
@@ -706,7 +758,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-004",
             "chapter_number": 4,
             "title": "The Missing Exception",
-            "summary": "Mara recovers proof that the archive is being altered from within the sealed provenance chain, turning institutional doubt into confirmed internal compromise.",
+            "summary": (
+                "Mara recovers proof that the archive is being altered from within the"
+                " sealed provenance chain, turning institutional doubt into confirmed"
+                " internal compromise."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 8000,
             "key_events": [
@@ -720,7 +776,10 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-005",
             "chapter_number": 5,
             "title": "Retention Schedule",
-            "summary": "The power bloc counters by initiating lawful records retention wipes, forcing Mara to decide which rules she will break to preserve evidence.",
+            "summary": (
+                "The power bloc counters by initiating lawful records retention wipes,"
+                " forcing Mara to decide which rules she will break to preserve evidence."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7900,
             "key_events": [
@@ -734,7 +793,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-006",
             "chapter_number": 6,
             "title": "Cold Storage Siege",
-            "summary": "Security locks down the archive district, trapping staff and turning the sublevels into a live siege where facts, not bullets, are the contested resource.",
+            "summary": (
+                "Security locks down the archive district, trapping staff and turning the"
+                " sublevels into a live siege where facts, not bullets, are the contested"
+                " resource."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7900,
             "key_events": [
@@ -748,7 +811,10 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-007",
             "chapter_number": 7,
             "title": "Licensed Memory",
-            "summary": "A surviving witness reveals how memory licenses reshaped public grief for profit, widening the moral stakes beyond the election fight.",
+            "summary": (
+                "A surviving witness reveals how memory licenses reshaped public grief"
+                " for profit, widening the moral stakes beyond the election fight."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 8000,
             "key_events": [
@@ -762,7 +828,10 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-008",
             "chapter_number": 8,
             "title": "Admissible Truth",
-            "summary": "Mara assembles a legally admissible evidence chain while every ally demands a different public strategy for release.",
+            "summary": (
+                "Mara assembles a legally admissible evidence chain while every ally"
+                " demands a different public strategy for release."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7900,
             "key_events": [
@@ -776,7 +845,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-009",
             "chapter_number": 9,
             "title": "Record of Hearing",
-            "summary": "At the public records hearing, Mara proves the city has been governing through rewritten history while the archive updates in real time behind the speakers.",
+            "summary": (
+                "At the public records hearing, Mara proves the city has been governing"
+                " through rewritten history while the archive updates in real time behind"
+                " the speakers."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 8400,
             "key_events": [
@@ -790,7 +863,11 @@ def _archive_siege_planning_chapters() -> list[dict[str, Any]]:
             "chapter_id": "CH-ARCHIVE-010",
             "chapter_number": 10,
             "title": "Public Record",
-            "summary": "The city survives the immediate scandal, but Mara accepts that safeguarding truth now requires an open, contested archive rather than a myth of neutral custody.",
+            "summary": (
+                "The city survives the immediate scandal, but Mara accepts that"
+                " safeguarding truth now requires an open, contested archive rather than"
+                " a myth of neutral custody."
+            ),
             "pov_character": "Mara Vale",
             "word_count_target": 7600,
             "key_events": [
@@ -984,10 +1061,13 @@ def _archive_siege_schema_authority() -> dict[str, Any]:
     return {
         "authoritative_layer": "src/novelwriter/models.py",
         "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
-        "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+        "documented_source": (
+            "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md"
+        ),
         "drift_status": "aligned",
         "first_class_document_expectation": (
-            "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist."
+            "Promote a document only after the authoritative Pydantic model, exported"
+            " example/schema, and tests exist."
         ),
     }
 
@@ -1013,7 +1093,10 @@ def _archive_siege_spec_linked_documents() -> list[dict[str, Any]]:
             "document_type": "compiled_governing_snapshot",
             "role": "compiled downstream lock snapshot",
             "governing_relationship": "compiled_snapshot",
-            "summary": "Current drafting/planning engines consume this locked compiled governing snapshot.",
+            "summary": (
+                "Current drafting/planning engines consume this locked compiled governing"
+                " snapshot."
+            ),
         },
     ]
 
@@ -1036,7 +1119,10 @@ def _archive_siege_spec_dependencies() -> list[dict[str, Any]]:
             "impact_level": "advisory",
             "freshness_state": "fresh",
             "reconcile_state": "not_required",
-            "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites.",
+            "summary": (
+                "Research remains upstream context that can trigger impact review without"
+                " silent Blueprint rewrites."
+            ),
         },
     ]
 
@@ -1059,7 +1145,10 @@ def _archive_siege_spec_governing_baseline(
         "reconcile_state": "not_required",
         "notes": [
             "The reviewed Blueprint baseline governs downstream planning and drafting.",
-            "Future upstream changes must mark the compiled snapshot stale until reconcile is complete.",
+            (
+                "Future upstream changes must mark the compiled snapshot stale until"
+                " reconcile is complete."
+            ),
         ],
     }
 
@@ -1097,8 +1186,14 @@ def _archive_siege_spec_governance(spec_payload: dict[str, Any] | None = None) -
             "lock_status": lock_status,
         },
         "notes": [
-            "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-            "Wave 2 keeps the current lock-before-draft MVP path while surfacing richer governance semantics.",
+            (
+                "Novel Blueprint remains editable only through explicit"
+                " unlock/change-control behavior."
+            ),
+            (
+                "Wave 2 keeps the current lock-before-draft MVP path while surfacing"
+                " richer governance semantics."
+            ),
         ],
     }
 
@@ -1130,7 +1225,10 @@ def _chapter_packet_governance(packet: dict[str, Any]) -> dict[str, Any]:
         readiness_state = "in_review"
     notes = [
         "Chapter Brief approval governs the paired chapter draft.",
-        "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+        (
+            "Upstream changes should mark the chapter packet stale or conflicting until"
+            " reconcile is explicit."
+        ),
     ]
     if blocking_reasons:
         notes.append(
@@ -1193,7 +1291,10 @@ def _chapter_packet_dependencies(
             "reconcile_state": str(
                 packet.get("governance", {}).get("reconcile_state") or "not_required"
             ),
-            "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs.",
+            "summary": (
+                "Current draft execution consumes the compiled governing snapshot, not a"
+                " silent live rewrite of upstream docs."
+            ),
         },
         *[
             {
@@ -1203,7 +1304,10 @@ def _chapter_packet_dependencies(
                 "impact_level": "advisory",
                 "freshness_state": "fresh",
                 "reconcile_state": "not_required",
-                "summary": f"Predraft reference '{ref.get('label') or key}' remains part of the chapter brief evidence set.",
+                "summary": (
+                    f"Predraft reference '{ref.get('label') or key}' remains part"
+                    " of the chapter brief evidence set."
+                ),
             }
             for key, ref in (matrix.get("predraft_refs") or {}).items()
         ],
@@ -1228,7 +1332,9 @@ def _chapter_packet_brief_document(
         "governing_matrix": matrix,
         "governance": governance,
         "dependencies": dependencies,
-        "summary": f"Governed execution brief for {packet.get('title') or f'Chapter {chapter_number}'}.",
+        "summary": (
+            "Governed execution brief for" f" {packet.get('title') or f'Chapter {chapter_number}'}."
+        ),
     }
 
 
@@ -1288,7 +1394,11 @@ def _archive_siege_scene_plan_rows(
                 "key_events": existing.get("key_events") or chapter["key_events"],
                 "emotional_arc": existing.get("emotional_arc") or chapter["emotional_arc"],
                 "planning_expectation": existing.get("planning_expectation")
-                or f"Deliver the {structure_role.lower()} beat while honoring {runtime['genre_bundle_id']} pacing and {runtime['style_preset_id']} line pressure.",
+                or (
+                    f"Deliver the {structure_role.lower()} beat while honoring"
+                    f" {runtime['genre_bundle_id']} pacing and"
+                    f" {runtime['style_preset_id']} line pressure."
+                ),
             }
         )
     return rows
@@ -1403,7 +1513,11 @@ def _archive_siege_character_map_payload(
                 **character,
                 "continuity_obligations": [
                     f"Preserve {character['name']}'s arc: {character['arc']}.",
-                    f"Scene pressure should reveal {character['needs'].lower()} while honoring the locked spec.",
+                    (
+                        "Scene pressure should reveal"
+                        f" {character['needs'].lower()} while honoring the locked"
+                        " spec."
+                    ),
                 ],
             }
             for character in spec.get("characters", [])
@@ -1476,7 +1590,10 @@ def _archive_siege_planning_notes_payload(
         "metadata": _archive_siege_metadata(
             ARCHIVE_SIEGE_PLANNING_NOTES_ID,
             "planning_notes",
-            "Archive Siege planning notes connecting spec, runtime controls, QA posture, and export posture.",
+            (
+                "Archive Siege planning notes connecting spec, runtime controls, QA"
+                " posture, and export posture."
+            ),
             depends_on=[
                 ARCHIVE_SIEGE_SPEC_ID,
                 ARCHIVE_SIEGE_STRUCTURE_ID,
@@ -1498,7 +1615,10 @@ def _archive_siege_planning_notes_payload(
             {
                 "note_id": "NOTE-ARCHIVE-002",
                 "label": "Runtime posture",
-                "text": f"Genre bundle {runtime['genre_bundle_id']} and style preset {runtime['style_preset_id']} are active and visible.",
+                "text": (
+                    f"Genre bundle {runtime['genre_bundle_id']} and style preset"
+                    f" {runtime['style_preset_id']} are active and visible."
+                ),
                 "source": "Runtime controls",
             },
             {
@@ -1609,9 +1729,16 @@ def _archive_siege_runtime_control_catalog() -> dict[str, Any]:
         ),
         "downstream_effects": {
             "spec_review": "Framework and active controls are editable in the surfaced Novel Spec.",
-            "planning": "Framework selection rewrites visible planning role labels and pacing notes.",
-            "draft_trace": "Chapter packets snapshot active framework and control selections at draft time.",
-            "qa": "Flagship QA gates reference the active framework, style, and editorial constraints.",
+            "planning": (
+                "Framework selection rewrites visible planning role labels and pacing" " notes."
+            ),
+            "draft_trace": (
+                "Chapter packets snapshot active framework and control selections at" " draft time."
+            ),
+            "qa": (
+                "Flagship QA gates reference the active framework, style, and editorial"
+                " constraints."
+            ),
             "editorial": "Editorial brief context reports the currently selected runtime controls.",
         },
     }
@@ -1650,12 +1777,18 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
     downstream_effects = {
         "story_architecture.framework_id": [
             "Updates visible framework selection in spec review.",
-            "Rewrites structure-model beats and scene-plan structure-role labels for Archive Siege chapters.",
+            (
+                "Rewrites structure-model beats and scene-plan structure-role labels for"
+                " Archive Siege chapters."
+            ),
             "Changes draft trace metadata and framework-alignment QA notes.",
         ],
         "runtime_controls.genre_bundle_id": [
             "Keeps commercial positioning visible as an active control surface.",
-            "Shapes structure-model pacing notes, QA expectation language, and editorial context notes.",
+            (
+                "Shapes structure-model pacing notes, QA expectation language, and"
+                " editorial context notes."
+            ),
         ],
         "runtime_controls.style_preset_id": [
             "Shapes draft trace metadata, line-level QA posture, and revision guardrails.",
@@ -1670,7 +1803,10 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
             control_path,
             [
                 "Feeds spec defaults, scene-plan expectations, and chapter-packet trace metadata.",
-                "Constrains QA/editorial analysis through structured abstraction mode where required.",
+                (
+                    "Constrains QA/editorial analysis through structured abstraction mode"
+                    " where required."
+                ),
             ],
         ),
     }
@@ -1723,10 +1859,9 @@ def _chapter_seed_html(chapter: dict[str, Any], *, existing_manuscript: str | No
     first = events[0] if events else chapter.get("summary", "")
     second = events[1] if len(events) > 1 else chapter.get("emotional_arc", "")
     summary = chapter.get("summary", "")
-    return (
-        f"<p>{summary}</p>"
-        f"<p>{first}. {second}</p>"
-        f"<p>{chapter.get('pov_character', 'The protagonist')} carries the chapter toward the next institutional turn.</p>"
+    return f"<p>{summary}</p>" f"<p>{first}. {second}</p>"(
+        f"<p>{chapter.get('pov_character', 'The protagonist')} carries the"
+        " chapter toward the next institutional turn.</p>"
     )
 
 
@@ -1984,7 +2119,10 @@ def _archive_siege_governing_matrix(
             "obligation_id": f"struct:{resolved_chapter_number:03d}:beat",
             "category": "structure",
             "label": f"{structure_role} beat must stay visible.",
-            "summary": f"Chapter {resolved_chapter_number} must perform the '{structure_role}' structural job set by the active framework.",
+            "summary": (
+                f"Chapter {resolved_chapter_number} must perform the"
+                f" '{structure_role}' structural job set by the active framework."
+            ),
             "source_ref_ids": ["predraft:structure_model", "predraft:scene_plan"],
             "expected_signals": [structure_role, chapter_summary],
         },
@@ -2083,10 +2221,14 @@ def _archive_siege_governing_matrix(
         relevant_relationships = relationship_entries[:1]
     relationship_obligations = [
         {
-            "obligation_id": f"relationship:{relationship['relationship_id']}:{resolved_chapter_number:03d}",
+            "obligation_id": (
+                f"relationship:{relationship['relationship_id']}:{resolved_chapter_number:03d}"
+            ),
             "category": "relationship",
             "label": relationship["label"],
-            "summary": f"{relationship['dynamic']} Hidden tension: {relationship['hidden_tension']}",
+            "summary": (
+                f"{relationship['dynamic']} Hidden tension:" f" {relationship['hidden_tension']}"
+            ),
             "source_ref_ids": ["predraft:relationship_map", "predraft:character_map"],
             "expected_signals": [relationship["dynamic"], *relationship.get("constraints", [])],
         }
@@ -2316,7 +2458,8 @@ def _enrich_continuity_proposal(
     enriched["impacted_refs"] = impacted_refs
     enriched["upstream_rationale"] = rationale
     enriched["ledger_effect_preview"] = (
-        f"{enriched.get('entry_type', 'entry')}::{enriched.get('entity_id', 'unknown')}::{enriched.get('key', '')} -> {enriched.get('value', '')}"
+        f"{enriched.get('entry_type', 'entry')}::{enriched.get('entity_id', 'unknown')}::{enriched.get('key', '')}"
+        f" -> {enriched.get('value', '')}"
     )
     return enriched
 
@@ -2516,7 +2659,9 @@ def _qa_gate_payloads(
                     else []
                 ),
                 "observed_signals": [],
-                "decision_basis": "Waiting for draft execution, continuity resolution, and a QA run.",
+                "decision_basis": (
+                    "Waiting for draft execution, continuity resolution, and a" " QA run."
+                ),
                 "failed_obligations": [],
             }
             for gate_id, label in definitions
@@ -2535,17 +2680,29 @@ def _qa_gate_payloads(
                 "notes": {
                     "pov-consistency": "Single close-third POV remains intact.",
                     "chapter-plan-alignment": (
-                        f"{chapter_title or f'Chapter {chapter_number}'} currently honors the visible planning role under the {framework_id} scaffold."
+                        f"{chapter_title or f'Chapter {chapter_number}'}"
+                        " currently honors the visible planning role under"
+                        f" the {framework_id} scaffold."
                     ),
-                    "locked-spec-compliance": "Current text stays within the locked governing Blueprint.",
-                    "continuity-conflict-detection": "No unresolved conflicts against committed continuity state.",
-                    "repetition-line-warning": "Line-level repetition stays within acceptable bounds.",
-                    "safety-originality-posture": "Text remains within the repo's originality-safe posture.",
+                    "locked-spec-compliance": (
+                        "Current text stays within the locked governing Blueprint."
+                    ),
+                    "continuity-conflict-detection": (
+                        "No unresolved conflicts against committed continuity state."
+                    ),
+                    "repetition-line-warning": (
+                        "Line-level repetition stays within acceptable bounds."
+                    ),
+                    "safety-originality-posture": (
+                        "Text remains within the repo's originality-safe posture."
+                    ),
                 }[gate_id],
                 "source_refs": source_refs,
                 "expected_signals": expected_signals,
                 "observed_signals": expected_signals[:2],
-                "decision_basis": "Current packet state indicates the chapter has cleared this gate.",
+                "decision_basis": (
+                    "Current packet state indicates the chapter has cleared this" " gate."
+                ),
                 "failed_obligations": [],
             }
         )
@@ -2646,7 +2803,10 @@ def _seed_continuity_proposals(
                 item["obligation_id"]
                 for item in (governing_matrix or {}).get("cast_obligations", [])[:1]
             ],
-            "upstream_rationale": "Protect the chapter's surfaced evidence shift against cast and scene obligations.",
+            "upstream_rationale": (
+                "Protect the chapter's surfaced evidence shift against cast and scene"
+                " obligations."
+            ),
             "ledger_effect_preview": f"knowledge::CHAR-000001::chapter-{chapter_number:03d}-proof",
         }
     ]
@@ -2675,7 +2835,10 @@ def _seed_continuity_proposals(
                         for item in (governing_matrix or {}).get("relationship_obligations", [])[:1]
                     ],
                 ],
-                "upstream_rationale": "Protect the chain-of-custody and alliance obligations after the Chapter 2 handoff.",
+                "upstream_rationale": (
+                    "Protect the chain-of-custody and alliance obligations after the"
+                    " Chapter 2 handoff."
+                ),
                 "ledger_effect_preview": "custody::OBJ-LEDGER-0001::holder -> Jonah Reed",
             }
         )
@@ -2781,7 +2944,10 @@ def _chapter_packet_seed_payload(
         "trace_metadata": {
             "framework_id": context["framework_id"],
             "framework_notes": context["spec"].get("story_architecture", {}).get("framework_notes")
-            or f"{_project_title(project_id)} defaults to Save the Cat until the writer changes the framework.",
+            or (
+                f"{_project_title(project_id)} defaults to Save the Cat until the"
+                " writer changes the framework."
+            ),
             "genre_bundle_id": context["runtime_controls"]["genre_bundle_id"],
             "style_preset_id": context["runtime_controls"]["style_preset_id"],
             "project_id": project_id,
