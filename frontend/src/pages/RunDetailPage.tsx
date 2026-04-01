@@ -20,15 +20,15 @@ function statusVariant(status?: string) {
 }
 
 function formatDuration(value: unknown): string {
-  if (value == null) return '';
+  if (value == null) return '—';
   if (typeof value === 'number') {
-    if (value === 0) return '';
+    if (value === 0) return '—';
     if (value < 1000) return `${Math.round(value)}ms`;
     if (value < 60_000) return `${(value / 1000).toFixed(1)}s`;
     return `${(value / 60_000).toFixed(1)}m`;
   }
   const s = String(value);
-  return s && s !== '0' ? s : '';
+  return s && s !== '0' ? s : '—';
 }
 
 function formatStatusLabel(value: unknown): string {
@@ -36,7 +36,7 @@ function formatStatusLabel(value: unknown): string {
   const s = String(value);
   // Backend sends numeric 0 or boolean false for non-started steps; treat as empty
   if (!s || s === '0' || s === 'false') return '';
-  return s;
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 function severityVariant(severity: string) {
@@ -97,12 +97,13 @@ export function RunDetailPage() {
       {/* Header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">{checkpointId}</h1>
+          <h1 className="page-title">Workflow Detail</h1>
           <p className="page-subtitle">
             {runProjectTitle
-              ? `${runProjectTitle} — Workflow Detail`
-              : 'Workflow Detail — Follow the progress of a single writing session'}
+              ? `${runProjectTitle} — Follow this workflow session from launch through handoff`
+              : 'Follow the progress of a single writing session from launch through handoff'}
           </p>
+          <p className="text-xs text-muted text-mono">Run ID: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={runStatus} variant={statusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
@@ -127,9 +128,11 @@ export function RunDetailPage() {
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
                 const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
+                const stepStatusRaw = String(step['status'] ?? '');
                 const stepStatus = formatStatusLabel(step['status']);
                 const stepDuration = formatDuration(step['duration_ms'] ?? step['duration']);
-                const detail = [stepStatus, stepDuration].filter(Boolean).join(' — ');
+                const retries = typeof step['retries'] === 'number' ? `${step['retries']} retr${step['retries'] === 1 ? 'y' : 'ies'}` : '— retries';
+                const noTimingOrRetry = stepDuration === '—' && retries === '— retries';
                 return (
                 <div key={stepKey} className="revision-item">
                   <span className="revision-dot" />
@@ -137,9 +140,12 @@ export function RunDetailPage() {
                     <div className="font-semibold text-sm">
                       {stepName ?? `Step ${i + 1}`}
                     </div>
-                    {detail && (
+                    {stepStatus && noTimingOrRetry && (
+                      <div className="text-xs text-muted">{stepStatusRaw || stepStatus}</div>
+                    )}
+                    {!noTimingOrRetry && (
                       <div className="text-xs text-muted">
-                        {detail}
+                        {[stepStatus, stepDuration, retries].filter(Boolean).join(' · ')}
                       </div>
                     )}
                   </div>
@@ -163,7 +169,7 @@ export function RunDetailPage() {
                     <div className="graph-node-info">
                       <div className="graph-node-label">{node.label}</div>
                       <div className="graph-node-meta">
-                        Tokens: {node.tokens ? node.tokens.toLocaleString() : '—'} · Cost: {node.cost ? `$${node.cost.toFixed(4)}` : '—'}
+                        Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : '—'} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : '—'} · Retries: {typeof node.retries === 'number' ? node.retries : '—'}
                       </div>
                       {(node.status === 'running' || node.status === 'pending') && (
                         <div className="text-xs text-muted" style={{ marginTop: 2 }}>
@@ -181,6 +187,10 @@ export function RunDetailPage() {
           </Card>
         </div>
       )}
+
+      <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+        Stage metrics display <strong>—</strong> when timing, token, retry, or cost data was not emitted by the runtime.
+      </p>
 
       {/* Issues */}
       {data.issues.length > 0 && (

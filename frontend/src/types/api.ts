@@ -58,7 +58,11 @@ export interface GoldenPathStage {
   artifact_ids: string[];
   summary: string;
   error?: string | null;
-  duration_ms?: number;
+  duration_ms?: number | null;
+  retries?: number | null;
+  token_usage?: number | null;
+  cost?: number | null;
+  metrics_completeness?: number | null;
 }
 
 export interface GoldenPathConceptCandidate {
@@ -212,9 +216,10 @@ export interface GraphNode {
   id: string;
   label: string;
   status: string;
-  tokens: number;
-  cost: number;
-  duration_ms?: number;
+  tokens?: number | null;
+  cost?: number | null;
+  duration_ms?: number | null;
+  retries?: number | null;
 }
 
 export interface GraphEdge {

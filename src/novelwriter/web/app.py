@@ -4092,13 +4092,25 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
     detail = _golden_path_detail_payload(session)
     workflow_state = _workflow_state_payload(session.run_id)
     stages = detail.get("stages", [])
+    def _stage_number(stage: dict[str, Any], key: str) -> int | None:
+        value = stage.get(key)
+        return value if isinstance(value, int) else None
+
+    def _stage_float(stage: dict[str, Any], key: str) -> float | None:
+        value = stage.get(key)
+        if isinstance(value, (int, float)):
+            return float(value)
+        return None
+
     graph_nodes = [
         {
             "id": stage.get("stage", f"stage-{index + 1}"),
             "label": stage.get("stage", f"stage-{index + 1}").replace("_", " ").title(),
             "status": _golden_path_stage_status(stage.get("status")),
-            "tokens": 0,
-            "cost": 0.0,
+            "tokens": _stage_number(stage, "token_usage"),
+            "cost": _stage_float(stage, "cost"),
+            "duration_ms": _stage_number(stage, "duration_ms"),
+            "retries": _stage_number(stage, "retries"),
         }
         for index, stage in enumerate(stages)
     ]
@@ -4112,9 +4124,14 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
             "status": _golden_path_stage_status(stage.get("status")),
             "started_at": None,
             "completed_at": None,
-            "duration": stage.get("duration_ms"),
-            "tokens": 0,
-            "cost": 0.0,
+            "duration": _stage_number(stage, "duration_ms"),
+            "duration_ms": _stage_number(stage, "duration_ms"),
+            "retries": _stage_number(stage, "retries"),
+            "token_usage": _stage_number(stage, "token_usage"),
+            "cost": _stage_float(stage, "cost"),
+            "metrics_completeness": (
+                1.0 if isinstance(stage.get("duration_ms"), int) else 0.0
+            ),
         }
         for index, stage in enumerate(stages)
     ]

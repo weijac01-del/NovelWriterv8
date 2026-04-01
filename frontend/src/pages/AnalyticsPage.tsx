@@ -224,6 +224,11 @@ export function AnalyticsPage() {
           Metrics are based on a small number of workflows and may not be fully representative.
         </p>
       )}
+      {data && (
+        <p className="text-xs text-muted" style={{ marginTop: 4, marginBottom: 8 }}>
+          Metrics completeness: {data.metrics_completeness == null ? '—' : `${(data.metrics_completeness * 100).toFixed(1)}%`} (missing values render as — in stage and run views).
+        </p>
+      )}
 
       {/* Stage Progress Table */}
       {data && data.stage_aggregates && data.stage_aggregates.length > 0 && (

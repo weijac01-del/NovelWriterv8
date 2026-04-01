@@ -1147,6 +1147,52 @@ export function WorkstationPage() {
     );
   };
 
+  const renderWriterActionBar = () => (
+    <div className="card ws-writer-action-bar" data-testid="workstation-writer-actions">
+      <div className="ws-section-header">
+        <div>
+          <div className="ws-section-title">Writer Actions</div>
+          <div className="ws-section-subtitle">Take the next governed step without opening system details.</div>
+        </div>
+      </div>
+      <div className="flex gap-2 flex-wrap writer-action-zone">
+        <button
+          className="btn btn-primary"
+          onClick={() => chapterDraftMutation.mutate()}
+          disabled={!selectedPacket || chapterDraftMutation.isPending}
+        >
+          Draft Chapter
+        </button>
+        <button
+          className="btn btn-secondary"
+          onClick={() => chapterQaMutation.mutate()}
+          disabled={!selectedPacket || chapterQaMutation.isPending}
+        >
+          Run Editorial Check
+        </button>
+        <button
+          className="btn btn-secondary"
+          onClick={() => chapterApprovalMutation.mutate('approved')}
+          disabled={!selectedPacket || chapterApprovalMutation.isPending}
+        >
+          Approve Chapter
+        </button>
+        <button
+          className="btn btn-secondary"
+          onClick={() => exportMutation.mutate('release')}
+          disabled={exportMutation.isPending}
+        >
+          Create Export
+        </button>
+      </div>
+      {!selectedPacket && (
+        <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+          Select a chapter from the queue to enable draft, editorial check, and approval actions.
+        </p>
+      )}
+    </div>
+  );
+
   const renderChapterConsole = () => {
     if (!selectedPacket) return <EmptyState message="Select a chapter to open the writing console." />;
     const pendingProposals = selectedPacket.continuity_proposals.filter((proposal) => proposal.status === 'pending');
@@ -1681,7 +1727,12 @@ export function WorkstationPage() {
       <div className="project-context-bar">
         <div className="project-context-bar-title">
           <span aria-hidden="true">📝</span>
-          <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h1>
+          <div>
+            <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h1>
+            <p className="text-xs text-muted" style={{ margin: 0 }}>
+              Writing Studio — Draft, review, revise, and approve your manuscript with Blueprint governance.
+            </p>
+          </div>
         </div>
         <div className="project-context-bar-meta">
           <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
@@ -1769,8 +1820,21 @@ export function WorkstationPage() {
           {graphQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>
 
-        {renderChapterQueue()}
-        {showRuntimeControls && renderRuntimeControls(runtimeControls)}
+        {renderWriterActionBar()}
+        <details className="card system-detail-zone">
+          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Chapter Queue</summary>
+          <div style={{ marginTop: 8 }}>
+            {renderChapterQueue()}
+          </div>
+        </details>
+        {showRuntimeControls && (
+          <details className="card system-detail-zone">
+            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Story Controls (Advanced)</summary>
+            <div style={{ marginTop: 8 }}>
+              {renderRuntimeControls(runtimeControls)}
+            </div>
+          </details>
+        )}
         <div className="card ws-main-workspace">
           {validationErrors.length > 0 && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
           {jsonError && <p className="text-xs text-danger" style={{ marginBottom: 8 }}>{jsonError}</p>}

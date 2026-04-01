@@ -240,8 +240,8 @@ export function ArtifactBrowserPage() {
       <div>
         <div className="page-header">
           <div>
-            <h1 className="page-title">Documents</h1>
-            <p className="page-subtitle">Select a project for the project library, or open the explicitly global library.</p>
+            <h1 className="page-title">Document Library</h1>
+            <p className="page-subtitle">Select a project to open its library, or switch to the global library across all projects.</p>
           </div>
           <div className="flex gap-2">
             <button className="btn btn-secondary" onClick={() => setScope('global')}>
@@ -275,13 +275,13 @@ export function ArtifactBrowserPage() {
       <div className="page-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Documents</h1>
+            <h1 className="page-title">Document Library</h1>
             {effectiveScope === 'project' && <ModeIndicator compact />}
           </div>
           <p className="page-subtitle">
             {effectiveScope === 'project'
-              ? `${currentProjectTitle ?? currentProjectId} — Project document library`
-              : 'Global document browser across all projects'}
+              ? `${currentProjectTitle ?? currentProjectId} — Project document library for governed writing artifacts`
+              : 'Global document library across all projects'}
           </p>
         </div>
         <div className="flex gap-2">
