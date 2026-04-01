@@ -13,6 +13,7 @@ import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
+import '../styles/workspace-density.css';
 
 const SORT_OPTIONS = [
   { label: 'Document ID (A-Z)', value: 'id-asc' },
@@ -198,7 +199,7 @@ export function ArtifactBrowserPage() {
       key: '_actions',
       label: 'Actions',
       render: (row: ArtifactSummary) => (
-        <div className="flex gap-2">
+        <div className="flex gap-2 workspace-library-actions">
           <button
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
@@ -273,8 +274,8 @@ export function ArtifactBrowserPage() {
   }
 
   return (
-    <div>
-      <div className="page-header">
+    <div className="workspace-density workspace-library-page">
+      <div className="page-header workspace-library-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Document Library</h1>
@@ -286,7 +287,7 @@ export function ArtifactBrowserPage() {
               : 'Global document library across all projects'}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 workspace-library-scope">
           <button
             className={`btn btn-sm ${effectiveScope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setScope('project')}
@@ -301,7 +302,7 @@ export function ArtifactBrowserPage() {
           >
             All Projects
           </button>
-          <select className="select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+          <select className="select workspace-library-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
             ))}
@@ -309,11 +310,11 @@ export function ArtifactBrowserPage() {
         </div>
       </div>
 
-      <p className="text-sm text-muted mb-4">
+      <p className="text-sm text-muted mb-4 workspace-library-count">
         {filteredArtifacts.length} visible / {artifacts.length} loaded
       </p>
 
-      <div className="mb-4">
+      <div className="mb-4 workspace-library-filter-row">
         <FilterBar
           filters={[
             {
@@ -347,7 +348,7 @@ export function ArtifactBrowserPage() {
         />
       </div>
 
-      <div className="card">
+      <div className="card workspace-library-table">
         {filteredArtifacts.length === 0 ? (
           <EmptyState
             message="No documents match the active filters."

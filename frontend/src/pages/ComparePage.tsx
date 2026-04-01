@@ -10,6 +10,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatLockStatus } from '../utils/displayLabels';
+import '../styles/workspace-density.css';
 
 function summarizeDiff(diff: string): { additions: number; deletions: number; changedBlocks: number } {
   let additions = 0;
@@ -110,7 +111,7 @@ export function ComparePage() {
   const diffSummary = summarizeDiff(diff);
 
   return (
-    <div>
+    <div className="workspace-density workspace-compare-page">
       <div className="breadcrumb">
         <Link to={buildProjectPath('/artifacts', artifactProjectId)}>Documents</Link>
         <span className="breadcrumb-separator">/</span>

@@ -31,6 +31,7 @@ import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import '../styles/workspace-density.css';
 
 const ARTIFACT_TABS = [
   { id: 'overview', label: 'Overview' },
@@ -465,7 +466,7 @@ export function ArtifactDetailPage() {
   };
 
   return (
-    <div>
+    <div className="workspace-density workspace-detail-page">
       <div className="breadcrumb">
         <Link to={buildProjectPath('/artifacts', artifactProjectId)}>Documents</Link>
         <span className="breadcrumb-separator">/</span>

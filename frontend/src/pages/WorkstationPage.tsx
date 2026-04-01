@@ -4,6 +4,7 @@ import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
 import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';
 import type { ColDef, RowDragEndEvent } from '@ag-grid-community/core';
+import { Group, Panel, Separator } from 'react-resizable-panels';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   approveChapterPacket,
@@ -77,6 +78,7 @@ import {
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
+import '../styles/workspace-density.css';
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
@@ -1940,11 +1942,11 @@ export function WorkstationPage() {
         </div>
       )}
 
-    <div className="ws-layout-grid">
+    <Group orientation="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
       {/* Left column: stage rail + binder */}
-      <div className="ws-left-column">
+      <Panel defaultSize={24} minSize={24} collapsible className="ws-left-column ws-density-column">
         {renderStageRail()}
-        <div className="card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
+        <div className="card ws-density-card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
           <div className="ws-section-header" style={{ padding: '0 var(--space-2) var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
             <div className="ws-section-title">Binder</div>
           </div>
@@ -1983,11 +1985,12 @@ export function WorkstationPage() {
             )}
           </div>
         </div>
-      </div>
+      </Panel>
+      <Separator className="ws-panel-resize-handle" />
 
       {/* Center column: document header + tabs + workspace */}
-      <div className="ws-center-column">
-        <div className="card" style={{ overflow: 'visible' }}>
+      <Panel defaultSize={54} minSize={42} className="ws-center-column ws-density-column">
+        <div className="card ws-density-card ws-center-top-card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="ws-doc-title">{currentWorkspaceTitle}</div>
@@ -2031,45 +2034,48 @@ export function WorkstationPage() {
         </div>
 
         {renderWriterActionBar()}
-        <details className="card system-detail-zone">
+        <details className="card system-detail-zone ws-density-card">
           <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Chapter Queue</summary>
           <div style={{ marginTop: 8 }}>
             {renderChapterQueue()}
           </div>
         </details>
         {showRuntimeControls && (
-          <details className="card system-detail-zone">
+          <details className="card system-detail-zone ws-density-card">
             <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Story Controls (Advanced)</summary>
             <div style={{ marginTop: 8 }}>
               {renderRuntimeControls(runtimeControls)}
             </div>
           </details>
         )}
-        <div className="card ws-main-workspace">
+        <div className="card ws-main-workspace ws-density-card">
           {validationErrors.length > 0 && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
           {jsonError && <p className="text-xs text-danger" style={{ marginBottom: 8 }}>{jsonError}</p>}
           {renderArtifactWorkspace()}
         </div>
-      </div>
+      </Panel>
+      <Separator className="ws-panel-resize-handle" />
 
       {/* Right column: inspector */}
-      <div className="card" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
-        <div className="ws-tabs" style={{ marginBottom: 12 }}>
-          {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
-            const tabLabel: Record<string, string> = {
-              checkpoint: 'Review Gate',
-              history: 'History',
-              lineage: 'Tree',
-              diff: 'Compare',
-              export: 'Export Package',
-            };
-            return (
-              <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
-            );
-          })}
+      <Panel defaultSize={25} minSize={18} collapsible className="ws-density-column">
+        <div className="card ws-density-card ws-inspector-panel" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
+          <div className="ws-tabs" style={{ marginBottom: 12 }}>
+            {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
+              const tabLabel: Record<string, string> = {
+                checkpoint: 'Review Gate',
+                history: 'History',
+                lineage: 'Tree',
+                diff: 'Compare',
+                export: 'Export Package',
+              };
+              return (
+                <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
+              );
+            })}
+          </div>
+          {renderInspector()}
         </div>
-        {renderInspector()}
-      </div>
+      </Panel>
       <ModeTransitionDialog
         open={showModeDialog}
         onClose={() => setShowModeDialog(false)}
@@ -2078,7 +2084,7 @@ export function WorkstationPage() {
         transitionWarnings={modeTransitionMutation.data?.transition.warnings ?? []}
         governanceImpact={modeTransitionMutation.data?.transition.governance_impact}
       />
-    </div>
+    </Group>
     </div>
   );
 }

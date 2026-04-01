@@ -27,6 +27,7 @@ import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactE
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import '../styles/workspace-density.css';
 
 interface EditorSectionProps {
   title: string;
@@ -534,7 +535,7 @@ export function EditorPage() {
   );
 
   return (
-    <div className="editor-wrapper">
+    <div className="editor-wrapper workspace-density workspace-editor-page">
       {isSpecReviewFlow && (
         <div className="card editor-spec-review-card">
           <div className="card-header">
