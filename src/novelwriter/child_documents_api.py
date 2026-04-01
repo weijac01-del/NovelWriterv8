@@ -11,6 +11,8 @@ Provides endpoints for:
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -29,21 +31,57 @@ from novelwriter.models import (
 )
 
 # ---------------------------------------------------------------------------
-# In-memory storage (production would use a database)
+# Durable local storage (project-state aligned file persistence)
 # ---------------------------------------------------------------------------
 
-# project_id → { doc_type → child_document_dict }
-_child_stores: dict[str, dict[str, dict[str, Any]]] = {}
+_STATE_ROOT = Path(__file__).resolve().parents[2] / "pipeline" / "06_EXPORTS" / "child_document_state"
+_STATE_ROOT.mkdir(parents=True, exist_ok=True)
 
-# project_id → upgraded NovelSpec dict
-_upgraded_specs: dict[str, dict[str, Any]] = {}
+
+def _project_state_dir(project_id: str) -> Path:
+    path = _STATE_ROOT / project_id
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _child_store_path(project_id: str) -> Path:
+    return _project_state_dir(project_id) / "child_documents.json"
+
+
+def _upgraded_spec_path(project_id: str) -> Path:
+    return _project_state_dir(project_id) / "upgraded_spec.json"
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
 
 def _get_child_store(project_id: str) -> dict[str, dict[str, Any]]:
-    """Return (or create) the child-document store for a project."""
-    if project_id not in _child_stores:
-        _child_stores[project_id] = {}
-    return _child_stores[project_id]
+    """Return the durable child-document store for a project."""
+    payload = _read_json(_child_store_path(project_id))
+    return payload if isinstance(payload, dict) else {}
+
+
+def _save_child_store(project_id: str, store: dict[str, dict[str, Any]]) -> None:
+    _write_json(_child_store_path(project_id), store)
+
+
+def _get_upgraded_spec(project_id: str) -> dict[str, Any] | None:
+    payload = _read_json(_upgraded_spec_path(project_id))
+    return payload or None
+
+
+def _save_upgraded_spec(project_id: str, spec_data: dict[str, Any]) -> None:
+    _write_json(_upgraded_spec_path(project_id), spec_data)
 
 
 # ---------------------------------------------------------------------------
@@ -202,9 +240,10 @@ async def migrate_blueprint(
     for doc_type, child_doc in children.items():
         store[doc_type] = child_doc.model_dump(mode="json")
         child_types.append(doc_type)
+    _save_child_store(project_id, store)
 
     # Store the upgraded spec
-    _upgraded_specs[project_id] = upgraded_spec.model_dump(mode="json")
+    _save_upgraded_spec(project_id, upgraded_spec.model_dump(mode="json"))
 
     return MigrateResponse(
         project_id=project_id,
@@ -219,7 +258,7 @@ async def get_project_field_ownership(
     project_id: str,
 ) -> FieldOwnershipResponse:
     """Query field ownership for a project's Blueprint."""
-    spec_data = _upgraded_specs.get(project_id)
+    spec_data = _get_upgraded_spec(project_id)
     if spec_data is None:
         return FieldOwnershipResponse(
             project_id=project_id,
@@ -282,8 +321,8 @@ async def check_export_readiness(
         gov_ready, gov_reasons = engine.check_export_readiness(project_id)
         if not gov_ready:
             blocking_reasons.extend(gov_reasons)
-    except Exception:  # noqa: BLE001 — best-effort; governance engine may not be initialised
-        pass
+    except Exception as exc:  # noqa: BLE001
+        blocking_reasons.append(f"Governance readiness unavailable: {exc}")
 
     return ExportReadinessResponse(
         project_id=project_id,
@@ -420,6 +459,7 @@ async def save_child_document(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     store = _get_child_store(project_id)
     store[document_type] = validated.model_dump(mode="json")
+    _save_child_store(project_id, store)
     return ChildDocumentResponse(
         project_id=project_id,
         document_type=document_type,

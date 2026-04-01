@@ -3507,7 +3507,12 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
     if not path.exists():
         return None
     try:
-        return ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        from novelwriter.mode_policy import validate_persisted_mode
+
+        record = ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        # Persisted mode must be strictly valid in normal runtime paths.
+        validate_persisted_mode(record.workflow_mode)
+        return record
     except Exception:  # noqa: BLE001 - best-effort runtime discovery
         return None
 
@@ -5867,7 +5872,7 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
     payload.update(
         workflow_runtime_metadata(
             queue_mode=_queue_mode(),
-            execution_mode="demo_seed_snapshot",
+            execution_mode="seeded_snapshot",
             runtime_origin="seeded_flagship",
             seeded=True,
             queue_error=None,

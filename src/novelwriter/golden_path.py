@@ -124,6 +124,24 @@ def _require_child_doc(child_docs: dict[str, Any] | None, key: str) -> Any | Non
     return child_docs[key]
 
 
+def _is_child_governed_spec(spec: NovelSpec) -> bool:
+    """Return True when the spec declares any authoritative child documents."""
+    return bool(spec.child_document_summaries)
+
+
+def _require_governed_child_docs(
+    spec: NovelSpec,
+    child_docs: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Fail closed when a child-governed spec is executed without child docs."""
+    if _is_child_governed_spec(spec) and not child_docs:
+        raise RuntimeError(
+            "Child-governed Blueprint cannot execute without child-document inputs. "
+            "Inline shell fields are not runtime authority."
+        )
+    return child_docs
+
+
 def _ensure_governed_runtime_docs(child_docs: dict[str, Any]) -> dict[str, Any]:
     """Validate that core governed-runtime child documents are all present."""
     required = (
@@ -1034,6 +1052,7 @@ class PlanningEngine:
         if spec.lock_status != "locked":
             raise ValueError("Cannot plan from an unlocked spec.")
 
+        child_docs = _require_governed_child_docs(spec, child_docs)
         # Resolve runtime sources — child docs are authoritative for new runs.
         _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
         _child_chars = _require_child_doc(child_docs, "character_document")
@@ -1153,6 +1172,7 @@ class DraftingEngine:
         if spec.lock_status != "locked":
             raise ValueError("Cannot draft from an unlocked spec.")
 
+        child_docs = _require_governed_child_docs(spec, child_docs)
         _child_chars = _require_child_doc(child_docs, "character_document")
         _child_world = _require_child_doc(child_docs, "world_setting")
 
@@ -1504,6 +1524,7 @@ class ContinuityUpdater:
         When *child_docs* is provided (Phase 5 runtime), character and world
         data are read from extracted child documents rather than inline spec fields.
         """
+        child_docs = _require_governed_child_docs(spec, child_docs)
         _child_chars = _require_child_doc(child_docs, "character_document")
         _child_world = _require_child_doc(child_docs, "world_setting")
 
@@ -1597,6 +1618,7 @@ class QAEvaluator:
         When *child_docs* is provided (Phase 5 runtime), substantive constraints
         are validated against extracted child documents rather than inline spec fields.
         """
+        child_docs = _require_governed_child_docs(spec, child_docs)
         _child_outline = _require_child_doc(child_docs, "chapter_outline_document")
         _child_chars = _require_child_doc(child_docs, "character_document")
 

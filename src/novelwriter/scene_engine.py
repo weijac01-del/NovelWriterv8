@@ -212,11 +212,13 @@ class ArcDecomposer:
             spec,
             child_docs,
             doc_type="character_document",
-            inline_value=spec,
+            inline_value=spec.characters,
             field_name="characters",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else spec.characters
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         act_summaries = story_structure.act_summaries
         num_arcs = len(act_summaries)
@@ -370,7 +372,7 @@ class SceneDecomposer:
             spec,
             child_docs,
             doc_type="character_document",
-            inline_value=spec,
+            inline_value=spec.characters,
             field_name="characters",
         )
         world_setting = _resolve_authoritative_value(
@@ -381,7 +383,9 @@ class SceneDecomposer:
             field_name="setting_plan",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else spec.characters
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
 
         chapter_word_target = chapter_outline.target_word_count // max(

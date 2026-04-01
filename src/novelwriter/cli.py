@@ -197,7 +197,7 @@ def export_artifacts(
     """Export artifacts from a directory in the chosen format."""
     from pydantic import BaseModel as PydanticBase
 
-    from novelwriter.export_engine import ExportEngine, ExportFormat
+    from novelwriter.export_engine import ExportEngine, ExportFormat, GovernanceExportGate
 
     artifacts: list[PydanticBase] = []
     for p in sorted(input_dir.glob("*.json")):
@@ -225,7 +225,7 @@ def export_artifacts(
         typer.echo(f"Unknown format '{fmt}'. Use json, markdown, or html.")
         raise typer.Exit(code=1) from None
 
-    engine = ExportEngine(output_base=output_dir)
+    engine = ExportEngine(output_base=output_dir, governance_gate=GovernanceExportGate(project_id))
     manifest = engine.export(artifacts=artifacts, format=export_fmt, project_id=project_id)
     typer.echo(f"Exported {len(manifest.artifacts_exported)} artifacts → {manifest.output_dir}")
 

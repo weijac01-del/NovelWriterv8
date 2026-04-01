@@ -81,8 +81,8 @@ class GovernanceExportGate:
                 blocking.extend(reasons)
         except GovernanceExportBlockedError:
             raise
-        except Exception:  # noqa: BLE001 — governance engine unavailable; skip
-            pass
+        except Exception as exc:  # noqa: BLE001
+            blocking.append(f"Governance readiness unavailable for '{self._project_id}': {exc}")
 
         # 2 + 3. Provenance and release-readiness checks on artifacts.
         if artifacts:
@@ -1253,9 +1253,9 @@ class ExportEngine:
         format: ExportFormat,
         project_id: str = "default",
     ) -> ExportManifest:
-        # Governance gate: fail fast before any files are written.
-        if self._governance_gate is not None:
-            self._governance_gate.check(artifacts)
+        # Governance gate: mandatory fail-fast before any files are written.
+        gate = self._governance_gate or GovernanceExportGate(project_id)
+        gate.check(artifacts)
 
         out_dir = self._make_output_dir(format, project_id)
 

@@ -17,7 +17,7 @@ from novelwriter.artifacts import (
     ProviderScorecard,
 )
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
-from novelwriter.export_engine import ExportEngine, ExportFormat
+from novelwriter.export_engine import ExportEngine, ExportFormat, GovernanceExportGate
 from novelwriter.providers import ProviderBenchmarker, ProviderRegistry
 
 
@@ -181,7 +181,11 @@ class ResearchRunner:
         self._benchmarker = ProviderBenchmarker(provider_registry)
         self._eval_registry = EvaluatorRegistry.create_default_registry()
         self._harness = EvalHarness(self._eval_registry)
-        self._export_engine = ExportEngine(output_dir)
+        # Export remains governance-enforced even for research outputs.
+        self._export_engine = ExportEngine(
+            output_dir,
+            governance_gate=GovernanceExportGate("research-runtime"),
+        )
 
     # -- public API ---------------------------------------------------------
 
