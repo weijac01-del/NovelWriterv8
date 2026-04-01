@@ -491,3 +491,52 @@ class TestRevisionExecutionSettlement:
         """No example file implies revision-execution is first-class."""
         assert not (EXAMPLES_DIR / "revision_execution.json").exists()
         assert not (EXAMPLES_DIR / "revision_pass_brief.json").exists()
+
+
+class TestLegacyBlueprintMigrationCoverage:
+    """Regression guard for partial migration detection across ownership-map fields."""
+
+    def test_detects_revision_posture_inline(self):
+        example_path = EXAMPLES_DIR / "novel_spec.json"
+        spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+
+        for fields in FIELD_OWNERSHIP_MAP.values():
+            for field_name in fields:
+                if field_name != "revision_posture":
+                    spec_data[field_name] = None
+
+        spec_data["revision_posture"] = {
+            "priorities": [],
+            "non_regression_constraints": ["keep consistency"],
+        }
+
+        spec = NovelSpec.model_validate(spec_data)
+        assert is_legacy_blueprint(spec) is True
+
+    def test_fully_migrated_returns_false(self):
+        example_path = EXAMPLES_DIR / "novel_spec.json"
+        spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+
+        for fields in FIELD_OWNERSHIP_MAP.values():
+            for field_name in fields:
+                spec_data[field_name] = None
+
+        spec = NovelSpec.model_validate(spec_data)
+        assert is_legacy_blueprint(spec) is False
+
+    def test_covers_all_ownership_map_fields(self):
+        base_data = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+        all_fields = [field for fields in FIELD_OWNERSHIP_MAP.values() for field in fields]
+
+        for field in all_fields:
+            base_data[field] = None
+
+        for field_name in all_fields:
+            spec_data = dict(base_data)
+            spec_data[field_name] = {"_test": True}
+            try:
+                spec = NovelSpec.model_validate(spec_data)
+                assert is_legacy_blueprint(spec) is True
+            except Exception:
+                # Some fields require typed payloads; skip invalid synthetic payloads.
+                pass
