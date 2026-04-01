@@ -9404,6 +9404,10 @@ def _artifact_detail_payload(
     refs_by_artifact: dict[str, list[dict]] | None = None,
 ) -> dict:
     artifact = _seed_artifact_if_missing(artifact_id)
+    if isinstance(artifact.get("dependencies"), list):
+        artifact["dependencies"] = [
+            _annotate_dependency_state(dep) for dep in artifact.get("dependencies", [])
+        ]
     refs = (refs_by_artifact or _get_artifact_refs()).get(artifact_id, [])
     primary_ref = refs[0] if refs else {}
     primary_project_id = primary_ref.get("project_id")
@@ -9440,6 +9444,55 @@ def _artifact_detail_payload(
     if include_raw:
         detail["artifact"] = artifact
     return detail
+
+
+def _annotate_dependency_state(dep: Any) -> dict[str, Any]:
+    """Add UI-facing dependency review metadata when legacy payloads omit it."""
+    if not isinstance(dep, dict):
+        return {
+            "document_id": str(dep),
+            "document_type": "unknown",
+            "relation": "references",
+            "impact_level": "advisory",
+            "freshness_state": "fresh",
+            "reconcile_state": "not_required",
+            "summary": "",
+            "needs_review": False,
+            "needs_reconcile": False,
+            "impact_summary": "No downstream impact reported.",
+            "impacted_surfaces": [],
+        }
+
+    normalized = dict(dep)
+    freshness_state = str(normalized.get("freshness_state") or "fresh")
+    reconcile_state = str(normalized.get("reconcile_state") or "not_required")
+    impact_level = str(normalized.get("impact_level") or "advisory")
+
+    needs_review = freshness_state in {"impacted", "stale", "conflicting"} or impact_level in {
+        "material",
+        "blocking",
+        "export_critical",
+    }
+    needs_reconcile = reconcile_state in {"required", "in_progress"}
+
+    if needs_reconcile:
+        impact_summary = (
+            "Downstream document requires explicit reconcile before it is fully aligned."
+        )
+    elif needs_review:
+        impact_summary = "Downstream document should be reviewed for consistency."
+    else:
+        impact_summary = "No downstream review action is currently required."
+
+    normalized["needs_review"] = bool(normalized.get("needs_review", needs_review))
+    normalized["needs_reconcile"] = bool(normalized.get("needs_reconcile", needs_reconcile))
+    normalized["impact_summary"] = str(normalized.get("impact_summary") or impact_summary)
+    normalized["impacted_surfaces"] = normalized.get("impacted_surfaces") or [
+        {"surface": "workflow", "label": "Workflow History", "path": "/runs"},
+        {"surface": "writing-studio", "label": "Writing Studio", "path": "/workstation"},
+        {"surface": "analytics", "label": "Progress & Quality", "path": "/analytics"},
+    ]
+    return normalized
 
 
 def _flatten_paths(value: Any, prefix: str = "") -> dict[str, Any]:

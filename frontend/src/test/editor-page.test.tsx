@@ -196,4 +196,35 @@ describe('editor page', () => {
     await userEvent.click(screen.getByRole('button', { name: /check and lock blueprint/i }));
     await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
+
+  it('shows downstream impact summary and surface links before save', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        ...novelSpecArtifact,
+        dependencies: [
+          {
+            document_id: 'CHAPTER-001',
+            document_type: 'chapter_packet',
+            relation: 'derives_from',
+            impact_level: 'material',
+            freshness_state: 'impacted',
+            reconcile_state: 'required',
+            summary: 'Chapter packet now trails the governing Blueprint.',
+            needs_review: true,
+            needs_reconcile: true,
+            impact_summary: 'Downstream chapter packet must be reconciled.',
+          },
+        ],
+      },
+    } as never);
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(screen.getByDisplayValue('Summary')).toBeInTheDocument());
+    await userEvent.type(screen.getByDisplayValue('Summary'), ' updated');
+    await waitFor(() => expect(screen.getByText(/Dependency Impact Before Save \/ Lock/i)).toBeInTheDocument());
+
+    expect(screen.getByRole('link', { name: 'Workflow History' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Writing Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Progress & Quality' })).toBeInTheDocument();
+    expect(screen.getAllByText(/must be reconciled/i).length).toBeGreaterThan(0);
+  });
 });

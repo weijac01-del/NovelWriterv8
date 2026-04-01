@@ -581,6 +581,14 @@ export interface DocumentDependency {
   freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
   reconcile_state: 'not_required' | 'required' | 'in_progress' | 'completed';
   summary?: string;
+  needs_review?: boolean;
+  needs_reconcile?: boolean;
+  impact_summary?: string;
+  impacted_surfaces?: Array<{
+    surface: 'workflow' | 'writing-studio' | 'analytics';
+    label: string;
+    path: string;
+  }>;
 }
 
 export interface GoverningObligation {

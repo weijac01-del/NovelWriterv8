@@ -17,6 +17,8 @@ import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DiffPanel } from '../components/shared/DiffPanel';
+import { ImpactSummary } from '../components/shared/ImpactSummary';
+import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
@@ -326,6 +328,14 @@ export function EditorPage() {
   const isNovelSpec = isNovelSpecArtifact(parsedPayload);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
   const artifactProjectId = artifactData.data?.project_id ?? currentProjectId;
+  const dependencies = artifact.dependencies ?? [];
+  const downstreamImpactErrors = dependencies
+    .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
+    .map((dep) => ({
+      field: dep.document_id,
+      type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
+      message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
+    }));
 
   const renderStructuredField = (label: string, path: string, multiline = false) => {
     const value = getNestedValue(parsedPayload, path);
@@ -663,6 +673,27 @@ export function EditorPage() {
           </button>
         </div>
       </div>
+      {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
+        <div className="card mb-3">
+          <h3 className="text-sm font-semibold mb-2">Dependency Impact Before Save / Lock</h3>
+          <ImpactSummary
+            dependencies={dependencies}
+            title="Downstream documents affected by this edit"
+            projectId={artifactProjectId}
+            showSurfaceLinks
+          />
+          {downstreamImpactErrors.length > 0 && (
+            <div className="mt-3">
+              <ValidationCallout errors={downstreamImpactErrors} isValid={false} />
+            </div>
+          )}
+          {artifactProjectId && (
+            <div className="mt-3">
+              <GovernancePanel projectId={artifactProjectId} documentId={artifact.metadata.id} compact />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Lock banner */}
       {isLocked && (

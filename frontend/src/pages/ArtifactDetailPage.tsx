@@ -179,6 +179,14 @@ export function ArtifactDetailPage() {
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
+  const dependencies = artifact.dependencies ?? [];
+  const downstreamReviewErrors: ValidationError[] = dependencies
+    .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
+    .map((dep) => ({
+      field: dep.document_id,
+      type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
+      message: dep.impact_summary ?? 'Downstream document requires review before governance-sensitive actions.',
+    }));
 
   const meaningfulPayload = Object.fromEntries(
     Object.entries(artifact).filter(([k]) => !['metadata', 'revision_id', 'parent_revision', 'revision_history', 'updated_by', 'updated_at', 'lock_status'].includes(k)),
@@ -225,8 +233,8 @@ export function ArtifactDetailPage() {
       )}
 
       {/* Dependency / impact visibility */}
-      {artifact.dependencies && artifact.dependencies.length > 0 && (
-        <ImpactSummary dependencies={artifact.dependencies} />
+      {dependencies.length > 0 && (
+        <ImpactSummary dependencies={dependencies} projectId={artifactProjectId} showSurfaceLinks />
       )}
 
       {/* Phase 3 — Governance engine panel */}
@@ -492,6 +500,26 @@ export function ArtifactDetailPage() {
           <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Run Readiness Check</button>
         </div>
       </div>
+      {dependencies.length > 0 && (
+        <Card title="Dependency Impact Before Save / Lock">
+          <ImpactSummary
+            dependencies={dependencies}
+            title="Downstream Impact Snapshot"
+            projectId={artifactProjectId}
+            showSurfaceLinks
+          />
+          {downstreamReviewErrors.length > 0 && (
+            <div className="mt-3">
+              <ValidationCallout errors={downstreamReviewErrors} isValid={false} />
+            </div>
+          )}
+          {artifactProjectId && (
+            <div className="mt-3">
+              <GovernancePanel projectId={artifactProjectId} documentId={artifact.metadata.id} compact />
+            </div>
+          )}
+        </Card>
+      )}
 
       <Tabs tabs={ARTIFACT_TABS} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
 

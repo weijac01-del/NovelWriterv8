@@ -5,6 +5,7 @@
  * so writers can see downstream consequences without navigating the full graph.
  */
 
+import { Link } from 'react-router-dom';
 import { Badge } from './Badge';
 import {
   formatFreshnessState,
@@ -12,6 +13,7 @@ import {
   formatDependencyRelation,
   formatImpactLevel,
 } from '../../utils/displayLabels';
+import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface DependencyItem {
   document_id: string;
@@ -21,11 +23,21 @@ interface DependencyItem {
   freshness_state?: string;
   reconcile_state?: string;
   summary?: string;
+  needs_review?: boolean;
+  needs_reconcile?: boolean;
+  impact_summary?: string;
+  impacted_surfaces?: Array<{
+    surface: 'workflow' | 'writing-studio' | 'analytics';
+    label: string;
+    path: string;
+  }>;
 }
 
 interface ImpactSummaryProps {
   dependencies: DependencyItem[];
   title?: string;
+  projectId?: string | null;
+  showSurfaceLinks?: boolean;
 }
 
 function freshnessVariant(state: string): 'success' | 'warning' | 'error' | 'neutral' {
@@ -38,14 +50,19 @@ function freshnessVariant(state: string): 'success' | 'warning' | 'error' | 'neu
   }
 }
 
-export function ImpactSummary({ dependencies, title = 'Linked Documents' }: ImpactSummaryProps) {
+export function ImpactSummary({
+  dependencies,
+  title = 'Linked Documents',
+  projectId,
+  showSurfaceLinks = false,
+}: ImpactSummaryProps) {
   if (!dependencies || dependencies.length === 0) return null;
 
   const impactedDeps = dependencies.filter(
     (d) => d.freshness_state && d.freshness_state !== 'fresh',
   );
   const reconcileRequired = dependencies.filter(
-    (d) => d.reconcile_state === 'required' || d.reconcile_state === 'in_progress',
+    (d) => d.needs_reconcile || d.reconcile_state === 'required' || d.reconcile_state === 'in_progress',
   );
 
   return (
@@ -98,10 +115,29 @@ export function ImpactSummary({ dependencies, title = 'Linked Documents' }: Impa
                   variant={dep.reconcile_state === 'required' ? 'warning' : 'info'}
                 />
               )}
+              {(dep.needs_reconcile || dep.needs_review || (dep.freshness_state && dep.freshness_state !== 'fresh')) && (
+                <Badge
+                  label={dep.needs_reconcile ? 'Needs Reconcile' : 'Needs Review'}
+                  variant={dep.needs_reconcile ? 'warning' : 'info'}
+                />
+              )}
             </div>
+            {dep.impact_summary && (
+              <p className="text-xs text-muted" style={{ margin: '4px 0 2px 88px', width: '100%' }}>
+                {dep.impact_summary}
+              </p>
+            )}
           </li>
         ))}
       </ul>
+      {showSurfaceLinks && (
+        <div className="mt-3 flex gap-2 flex-wrap">
+          <span className="text-xs text-muted">Review impacted surfaces:</span>
+          <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/runs', projectId ?? undefined)}>Workflow History</Link>
+          <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId ?? undefined)}>Writing Studio</Link>
+          <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/analytics', projectId ?? undefined)}>Progress &amp; Quality</Link>
+        </div>
+      )}
     </div>
   );
 }
