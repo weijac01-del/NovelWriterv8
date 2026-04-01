@@ -83,11 +83,20 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
     ...options,
   });
-  const data = await resp.json();
-  if (!resp.ok) {
-    throw new ApiError(resp.status, data.error || data.detail || 'Request failed');
+  const text = await resp.text();
+  let data: Record<string, unknown> | null = null;
+  if (text) {
+    try {
+      data = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      data = { detail: text };
+    }
   }
-  return data as T;
+  if (!resp.ok) {
+    const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
+    throw new ApiError(resp.status, String(detail || 'Request failed'));
+  }
+  return (data ?? {}) as T;
 }
 
 // Health
@@ -160,8 +169,10 @@ export const reorderPlanningBoard = (
 export const getWorkflowState = (runId: string) =>
   request<WorkflowState>(`/api/golden-path/runs/${encodeURIComponent(runId)}/workflow-state`);
 
-export const getPlanningBoards = () =>
-  request<{ planning_boards: PlanningBoardIndexEntry[] }>('/api/planning-boards');
+export const getPlanningBoards = (projectId?: string | null) =>
+  request<{ planning_boards: PlanningBoardIndexEntry[] }>(
+    withProjectQuery('/api/planning-boards', projectId),
+  );
 
 export const greenlightGoldenPathConcept = (runId: string, conceptId: string) =>
   request<GoldenPathRunDetail>(`/api/golden-path/runs/${encodeURIComponent(runId)}/greenlight`, {

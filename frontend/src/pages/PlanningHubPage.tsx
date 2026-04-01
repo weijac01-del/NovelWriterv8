@@ -20,7 +20,7 @@ export function PlanningHubPage() {
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['planning-boards', currentProjectId],
-    queryFn: getPlanningBoards,
+    queryFn: () => getPlanningBoards(currentProjectId),
     enabled: hasProject,
   });
 
@@ -47,8 +47,7 @@ export function PlanningHubPage() {
     );
   }
 
-  const allBoards = data?.planning_boards ?? [];
-  const boards = allBoards.filter((b) => b.project_id === currentProjectId);
+  const boards = data?.planning_boards ?? [];
 
   const openWritingStudio = () => {
     if (currentProjectId) {

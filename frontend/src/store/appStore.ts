@@ -30,8 +30,17 @@ interface AppState {
   setSearchOpen: (open: boolean) => void;
   setSearchQuery: (q: string) => void;
 
+  /** Legacy combined collapse state kept for compatibility. */
   sidebarCollapsed: boolean;
+  /** Global rail collapsed state. */
+  globalRailCollapsed: boolean;
+  /** Project rail collapsed state. */
+  projectRailCollapsed: boolean;
+  /** Legacy toggle toggles both rails together. */
   toggleSidebar: () => void;
+  toggleGlobalRail: () => void;
+  toggleProjectRail: () => void;
+  setRailsCollapsed: (collapsed: boolean) => void;
 
   /** Last primary surface the user interacted with. Persisted across sessions. */
   lastSurface: PrimarySurface;
@@ -107,7 +116,39 @@ export const useAppStore = create<AppState>()(
       setSearchQuery: (q) => set({ searchQuery: q }),
 
       sidebarCollapsed: false,
-      toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+      globalRailCollapsed: false,
+      projectRailCollapsed: false,
+      toggleSidebar: () =>
+        set((s) => {
+          const nextCollapsed = !(s.globalRailCollapsed && s.projectRailCollapsed);
+          return {
+            sidebarCollapsed: nextCollapsed,
+            globalRailCollapsed: nextCollapsed,
+            projectRailCollapsed: nextCollapsed,
+          };
+        }),
+      toggleGlobalRail: () =>
+        set((s) => {
+          const globalRailCollapsed = !s.globalRailCollapsed;
+          return {
+            globalRailCollapsed,
+            sidebarCollapsed: globalRailCollapsed && s.projectRailCollapsed,
+          };
+        }),
+      toggleProjectRail: () =>
+        set((s) => {
+          const projectRailCollapsed = !s.projectRailCollapsed;
+          return {
+            projectRailCollapsed,
+            sidebarCollapsed: s.globalRailCollapsed && projectRailCollapsed,
+          };
+        }),
+      setRailsCollapsed: (collapsed) =>
+        set({
+          sidebarCollapsed: collapsed,
+          globalRailCollapsed: collapsed,
+          projectRailCollapsed: collapsed,
+        }),
 
       lastSurface: 'dashboard',
       setLastSurface: (surface) => set({ lastSurface: surface }),
@@ -139,6 +180,8 @@ export const useAppStore = create<AppState>()(
       name: 'nw-app-ui-state',
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
+        globalRailCollapsed: state.globalRailCollapsed,
+        projectRailCollapsed: state.projectRailCollapsed,
         searchQuery: state.searchQuery,
         lastSurface: state.lastSurface,
         lastProjectId: state.lastProjectId,
@@ -146,6 +189,12 @@ export const useAppStore = create<AppState>()(
         currentProjectTitle: state.currentProjectTitle,
         currentProjectRecord: state.currentProjectRecord,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        const legacyCollapsed = state.sidebarCollapsed;
+        if (state.globalRailCollapsed == null) state.globalRailCollapsed = legacyCollapsed;
+        if (state.projectRailCollapsed == null) state.projectRailCollapsed = legacyCollapsed;
+      },
     },
   ),
 );

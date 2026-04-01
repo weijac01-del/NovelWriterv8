@@ -10177,25 +10177,28 @@ def create_app() -> FastAPI:
         }
 
     @app.get("/api/planning-boards")
-    def planning_boards() -> dict:
+    def planning_boards(project_id: str | None = None) -> dict:
         boards: list[dict] = []
         for artifact_id in _planning_board_ids():
             artifact = _seed_artifact_if_missing(artifact_id)
             metadata = artifact.get("metadata", {})
             session = _load_golden_path_session_if_present(str(artifact.get("run_id") or ""))
+            resolved_project_id = (
+                _golden_path_session_project_id(session)
+                if session is not None
+                else (
+                    ARCHIVE_SIEGE_DEMO_PROJECT_ID
+                    if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID
+                    else None
+                )
+            )
+            if project_id and resolved_project_id != project_id:
+                continue
             boards.append(
                 {
                     "artifact_id": artifact_id,
                     "run_id": artifact.get("run_id"),
-                    "project_id": (
-                        _golden_path_session_project_id(session)
-                        if session is not None
-                        else (
-                            ARCHIVE_SIEGE_DEMO_PROJECT_ID
-                            if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID
-                            else None
-                        )
-                    ),
+                    "project_id": resolved_project_id,
                     "spec_id": artifact.get("parent_spec_id"),
                     "variant_key": artifact.get("variant_key", "default"),
                     "branch_label": artifact.get("branch_label", "Default"),

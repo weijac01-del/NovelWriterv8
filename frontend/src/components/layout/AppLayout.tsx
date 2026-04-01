@@ -51,8 +51,11 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
-  const sidebarCollapsed = useAppStore((s) => s.sidebarCollapsed);
-  const toggleSidebar = useAppStore((s) => s.toggleSidebar);
+  const globalRailCollapsed = useAppStore((s) => s.globalRailCollapsed);
+  const projectRailCollapsed = useAppStore((s) => s.projectRailCollapsed);
+  const toggleGlobalRail = useAppStore((s) => s.toggleGlobalRail);
+  const toggleProjectRail = useAppStore((s) => s.toggleProjectRail);
+  const setRailsCollapsed = useAppStore((s) => s.setRailsCollapsed);
   const inspectorOpen = useAppStore((s) => s.inspectorOpen);
   const inspectorTitle = useAppStore((s) => s.inspectorTitle);
   const inspectorContent = useAppStore((s) => s.inspectorContent);
@@ -90,6 +93,17 @@ export function AppLayout() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 980) {
+        setRailsCollapsed(true);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [setRailsCollapsed]);
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -110,10 +124,10 @@ export function AppLayout() {
 
   return (
     <div className="app-layout">
-      <aside className={`global-rail ${sidebarCollapsed ? 'collapsed' : ''}`}>
+      <aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`}>
         <div className="sidebar-header">
           <span className="sidebar-logo-icon">📝</span>
-          {!sidebarCollapsed && <span className="sidebar-logo">NovelWriter</span>}
+          {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
         </div>
         <nav className="sidebar-nav">
           {GLOBAL_NAV.map((item) => (
@@ -123,25 +137,25 @@ export function AppLayout() {
               className={() => `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
             >
               <span className="sidebar-link-icon">{item.icon}</span>
-              {!sidebarCollapsed && <span>{item.label}</span>}
+              {!globalRailCollapsed && <span>{item.label}</span>}
             </NavLink>
           ))}
         </nav>
         <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
-            {sidebarCollapsed ? '→' : '← Collapse'}
+          <button className="sidebar-toggle-btn" onClick={toggleGlobalRail}>
+            {globalRailCollapsed ? '→ Expand' : '← Collapse'}
           </button>
         </div>
       </aside>
 
-      <aside className={`project-rail ${sidebarCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`}>
+      <aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`}>
         <div className="project-rail-header">
-          {!sidebarCollapsed && <div className="project-rail-title">Current Project</div>}
+          {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
           <button className="project-rail-switch" onClick={() => navigate('/projects')} title="Change project">
-            {sidebarCollapsed ? '📖' : (currentProjectTitle ?? activeProjectId ?? 'Select Project')}
+            {projectRailCollapsed ? '📖' : (currentProjectTitle ?? activeProjectId ?? 'Select Project')}
           </button>
           {/* Phase 6: Project state indicator */}
-          {!sidebarCollapsed && hasProject && handoff && (
+          {!projectRailCollapsed && hasProject && handoff && (
             <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
               <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
@@ -161,12 +175,12 @@ export function AppLayout() {
                 }
               >
                 <span className="sidebar-link-icon">{item.icon}</span>
-                {!sidebarCollapsed && <span>{item.label}</span>}
+                {!projectRailCollapsed && <span>{item.label}</span>}
               </NavLink>
             ))}
           </nav>
         ) : (
-          !sidebarCollapsed && (
+          !projectRailCollapsed && (
             <div className="project-context-empty">
               <div className="project-context-empty-text">
                 {resolution === 'invalid' && isProjectFacingPath(location.pathname)
@@ -179,6 +193,11 @@ export function AppLayout() {
             </div>
           )
         )}
+        <div className="sidebar-toggle">
+          <button className="sidebar-toggle-btn" onClick={toggleProjectRail}>
+            {projectRailCollapsed ? '→ Expand' : '← Collapse'}
+          </button>
+        </div>
       </aside>
 
       <div className="main-wrapper">

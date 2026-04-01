@@ -119,8 +119,8 @@
   --transition-slow: 300ms ease;
 
   /* Layout */
-  --sidebar-width: 240px;
-  --sidebar-collapsed-width: 64px;
+  --sidebar-width: 216px;
+  --sidebar-collapsed-width: 60px;
   --topbar-height: 56px;
   --inspector-width: 340px;
 }
@@ -180,6 +180,10 @@ img, svg {
   transition: width var(--transition-base);
   overflow: hidden;
   z-index: 20;
+}
+
+.project-rail {
+  width: 220px;
 }
 
 .sidebar.collapsed,
@@ -1813,6 +1817,11 @@ img, svg {
 
 /* ----- Responsive ----- */
 @media (max-width: 1024px) {
+  .global-rail,
+  .project-rail {
+    width: var(--sidebar-collapsed-width);
+  }
+
   .grid-stats {
     grid-template-columns: repeat(2, 1fr);
   }
