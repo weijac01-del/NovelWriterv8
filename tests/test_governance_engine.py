@@ -695,15 +695,19 @@ class TestGovernanceAPI:
     """Test governance API router via FastAPI test client."""
 
     @pytest.fixture
-    def client(self):
+    def client(self, tmp_path, monkeypatch):
+        import os
+
+        monkeypatch.setenv("NOVELWRITER_GOVERNANCE_DATA_DIR", str(tmp_path))
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
 
-        from novelwriter.governance.api import _engines, _graphs, governance_router
+        from novelwriter.governance.api import _adapters, _engines, _graphs, governance_router
 
         # Clear module state
         _graphs.clear()
         _engines.clear()
+        _adapters.clear()
 
         test_app = FastAPI()
         test_app.include_router(governance_router)

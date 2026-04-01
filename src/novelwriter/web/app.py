@@ -949,6 +949,32 @@ def _archive_siege_mode_metadata(
     }
 
 
+def _project_mode_metadata(project_id: str) -> dict[str, Any]:
+    """Build mode_metadata for *project_id* from its persisted project record.
+
+    Derives workflow_mode exclusively from the stored ProjectRecord so that no
+    hardcoded mode is injected into normal production flows.  Falls back to
+    DEFAULT_MODE only when no record exists (e.g. project not yet persisted).
+    """
+    from novelwriter.mode_policy import DEFAULT_MODE, get_mode_policy, resolve_effective_mode
+
+    record = _load_project_record_if_present(project_id)
+    raw_mode = record.workflow_mode if record is not None else None
+    workflow_mode = resolve_effective_mode(raw_mode)
+    policy = get_mode_policy(workflow_mode)
+    return {
+        "workflow_mode": workflow_mode,
+        "default_mode": policy.is_default,
+        "stronger_lock_posture": policy.stronger_lock_posture,
+        "mode_note": policy.description,
+        "active_document_stack": list(policy.active_document_stack),
+        "hidden_document_types": list(policy.hidden_document_types),
+        "required_before_drafting": list(policy.required_before_drafting),
+        "mode_set_at": record.updated_at if record is not None else "",
+        "mode_origin": "project_record",
+    }
+
+
 def _archive_siege_schema_authority() -> dict[str, Any]:
     return {
         "authoritative_layer": "src/novelwriter/models.py",
@@ -2326,7 +2352,7 @@ def _sync_packet_governing_evidence(
         predraft_refs=predraft_refs,
         runtime_control_audit=runtime_control_audit,
     )
-    packet["mode_metadata"] = _archive_siege_mode_metadata("quick_draft")
+    packet["mode_metadata"] = _project_mode_metadata(project_id)
     packet["governing_matrix"] = matrix
     packet["compiled_governing_snapshot"] = _project_compiled_snapshot(project_id, spec)
     governance = _chapter_packet_governance(packet)
@@ -3219,7 +3245,9 @@ def _save_golden_path_session(session: GoldenPathSessionState) -> None:
         session.model_dump_json(indent=2),
         encoding="utf-8",
     )
-    _save_project_record(_project_record_from_session(session))
+    record = _project_record_from_session(session)
+    if record is not None:
+        _save_project_record(record)
 
 
 def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
@@ -3256,7 +3284,16 @@ def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
     return sessions
 
 
-def _project_record_from_session(session: GoldenPathSessionState) -> ProjectRecord:
+def _project_record_from_session(session: GoldenPathSessionState) -> ProjectRecord | None:
+    """Build a ProjectRecord from a session.
+
+    Returns None when the session has no explicit project_id bound, so that
+    callers skip unbound sessions rather than persisting them under an
+    incorrect identity (e.g. run_id used as project_id).
+    """
+    project_id = _golden_path_session_project_id(session)
+    if project_id is None:
+        return None
     detail = _golden_path_detail_payload(session)
     spec_summary = detail.get("spec_summary") if isinstance(detail, dict) else None
     workflow_mode = (
@@ -3266,13 +3303,13 @@ def _project_record_from_session(session: GoldenPathSessionState) -> ProjectReco
     )
     spec_id = detail.get("spec_id")
     return ProjectRecord(
-        project_id=_golden_path_session_project_id(session),
+        project_id=project_id,
         title=_golden_path_session_project_title(session),
         status=str(detail.get("status") or session.status),
         workflow_mode=workflow_mode,
         run_id=session.run_id,
         spec_id=str(spec_id) if isinstance(spec_id, str) and spec_id else None,
-        is_demo=_golden_path_session_project_id(session) == ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+        is_demo=project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID,
         created_at=session.created_at,
         updated_at=str(detail.get("updated_at") or session.updated_at),
     )
@@ -3307,8 +3344,9 @@ def _load_project_record(project_id: str) -> ProjectRecord:
     session = _golden_path_session_for_project(project_id)
     if session is not None:
         record = _project_record_from_session(session)
-        _save_project_record(record)
-        return record
+        if record is not None:
+            _save_project_record(record)
+            return record
     raise HTTPException(status_code=404, detail="Project not found")
 
 
@@ -3322,6 +3360,9 @@ def _list_project_records() -> list[ProjectRecord]:
         records[record.project_id] = record
     for session in _list_golden_path_sessions():
         record = _project_record_from_session(session)
+        if record is None:
+            # Session has no explicit project_id; skip — do not register under run_id.
+            continue
         existing = records.get(record.project_id)
         if existing is None or (existing.updated_at or existing.created_at) < (
             record.updated_at or record.created_at
@@ -3346,11 +3387,20 @@ def _golden_path_session_project_title(session: GoldenPathSessionState) -> str:
     return session.run_id
 
 
-def _golden_path_session_project_id(session: GoldenPathSessionState) -> str:
+def _golden_path_session_project_id(session: GoldenPathSessionState) -> str | None:
+    """Return the project_id for a session, or None if not explicitly bound.
+
+    Never returns ``session.run_id`` as a substitute for a real project_id.
+    run_id is run identity, not project identity.  Callers that receive None
+    must not proceed as if a project_id is present.
+    """
     project_id = getattr(session, "project_id", None)
     if isinstance(project_id, str) and project_id.strip():
         return project_id
-    return ARCHIVE_SIEGE_DEMO_PROJECT_ID if session.run_id == ARCHIVE_SIEGE_RUN_ID else session.run_id
+    if session.run_id == ARCHIVE_SIEGE_RUN_ID:
+        return ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    # Do NOT fall back to session.run_id — run_id is not project identity.
+    return None
 
 
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
@@ -3360,7 +3410,8 @@ def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState 
             return _archive_siege_session_state()
         return None
     for session in _list_golden_path_sessions():
-        if _golden_path_session_project_id(session) == project_id:
+        session_pid = _golden_path_session_project_id(session)
+        if session_pid is not None and session_pid == project_id:
             return session
     return None
 
@@ -4153,7 +4204,7 @@ def _archive_siege_spec_payload() -> dict[str, Any]:
     payload["metadata"]["status"] = "locked"
     payload["metadata"]["summary"] = "Archive Siege locked flagship Novel Spec."
     payload["lock_status"] = "locked"
-    payload["mode_metadata"] = _archive_siege_mode_metadata("hybrid", default_mode=True)
+    payload["mode_metadata"] = _project_mode_metadata(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     payload["governance"] = _archive_siege_spec_governance(payload)
     payload["linked_documents"] = _archive_siege_spec_linked_documents()
     payload["dependencies"] = _archive_siege_spec_dependencies()

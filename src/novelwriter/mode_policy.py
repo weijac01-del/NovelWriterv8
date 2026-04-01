@@ -237,11 +237,54 @@ def resolve_effective_mode(mode: WorkflowMode | str | None) -> SupportedMode:
     """Resolve a raw mode value to a supported mode.
 
     Unsupported/deferred modes and ``None`` resolve to the default mode.
+    For PERSISTED mode data, use :func:`validate_persisted_mode` instead —
+    that function raises rather than normalizing away the invalid state.
     """
     if mode in SUPPORTED_MODES:
         return mode  # type: ignore[return-value]
     if mode:
         _log.warning("Unsupported mode '%s' resolved to default '%s'", mode, DEFAULT_MODE)
+    return DEFAULT_MODE
+
+
+def validate_persisted_mode(mode: WorkflowMode | str | None) -> SupportedMode:
+    """Validate a persisted project mode and raise if it is not a supported mode.
+
+    Use this function when reading back a mode that was previously persisted to
+    a project record.  Unlike :func:`resolve_effective_mode`, this function does
+    NOT silently fall back to the default mode — it raises :exc:`ValueError` so
+    that callers discover corrupt or unsupported persisted state rather than
+    quietly continuing under a mismatched mode.
+
+    Use :func:`repair_persisted_mode` for data-migration paths where a one-time
+    fallback is acceptable and should be explicitly logged.
+    """
+    if mode is None:
+        return DEFAULT_MODE
+    if mode in SUPPORTED_MODES:
+        return mode  # type: ignore[return-value]
+    raise ValueError(
+        f"Persisted mode '{mode}' is not a supported project mode. "
+        f"Supported: {', '.join(SUPPORTED_MODES)}. "
+        f"Use repair_persisted_mode() for data-migration contexts."
+    )
+
+
+def repair_persisted_mode(mode: WorkflowMode | str | None) -> SupportedMode:
+    """Repair an invalid persisted mode by falling back to DEFAULT_MODE.
+
+    FOR DATA MIGRATION ONLY — never call this in normal runtime flows.
+    Emits a ``WARNING`` level log before applying the fallback so that
+    migrations are traceable.
+    """
+    if mode is None or mode in SUPPORTED_MODES:
+        return mode or DEFAULT_MODE  # type: ignore[return-value]
+    _log.warning(
+        "MIGRATION: Repairing invalid persisted mode '%s' → '%s'. "
+        "This should only occur in data-migration paths, never in normal runtime.",
+        mode,
+        DEFAULT_MODE,
+    )
     return DEFAULT_MODE
 
 

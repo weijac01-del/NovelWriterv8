@@ -63,7 +63,7 @@ vi.mock('react-arborist', () => ({
           </button>
         ))}
         <button onClick={() => onRename({ id: firstArtifact.id, name: 'Renamed from test' })}>rename-first</button>
-        <button onClick={() => onMove({ dragIds: [firstArtifact.id], parentId: 'project::PROJ-001', index: 0 })}>move-first</button>
+        <button onClick={() => onMove({ dragIds: [firstArtifact.id], parentId: 'project::TEST-001', index: 0 })}>move-first</button>
       </div>
     );
   },
@@ -238,7 +238,7 @@ const runtimeControls = [
 ];
 
 const runtimeControlCatalog = {
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   spec_id: 'SPEC-000001',
   framework_registry: [
     { id: '3-act', label: '3-Act', summary: 'Classical setup, escalation, and resolution spine.' },
@@ -395,7 +395,7 @@ const governingMatrix = (
 });
 
 const chapterPacketsFixture = {
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   spec_id: 'SPEC-000001',
   packets: [
     {
@@ -746,10 +746,10 @@ const chapterPacketsFixture = {
 };
 
 const graphFixture: WorkstationGraphResponse = {
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   project_title: 'Archive Siege',
   flagship_run_id: 'GPRUN-ARCHIVE-SIEGE',
-  root_id: 'project::PROJ-001',
+  root_id: 'project::TEST-001',
   canonical_order: [
     'SPEC-000001',
     'STRUCT-000001',
@@ -767,7 +767,7 @@ const graphFixture: WorkstationGraphResponse = {
   active_checkpoint_id: 'spec',
   nodes: [
     {
-      id: 'project::PROJ-001',
+      id: 'project::TEST-001',
       parent_id: null,
       title: 'Archive Siege',
       kind: 'folder',
@@ -779,7 +779,7 @@ const graphFixture: WorkstationGraphResponse = {
     },
     {
       id: 'artifact::SPEC-000001',
-      parent_id: 'project::PROJ-001',
+      parent_id: 'project::TEST-001',
       title: 'Novel Spec',
       kind: 'spec',
       status: 'active',
@@ -789,8 +789,8 @@ const graphFixture: WorkstationGraphResponse = {
       editor_route: '/editor/SPEC-000001',
     },
     {
-      id: 'predraft::PROJ-001',
-      parent_id: 'project::PROJ-001',
+      id: 'predraft::TEST-001',
+      parent_id: 'project::TEST-001',
       title: 'Pre-Draft Controls',
       kind: 'folder',
       status: 'active',
@@ -847,7 +847,7 @@ const graphFixture: WorkstationGraphResponse = {
 graphFixture.nodes.push(
   {
     id: 'artifact::STRUCT-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Structure Model',
     kind: 'planning',
     status: 'active',
@@ -858,7 +858,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::SCENES-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Scene Plan',
     kind: 'planning',
     status: 'active',
@@ -905,7 +905,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::CHARMAP-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Character Map',
     kind: 'planning',
     status: 'active',
@@ -916,7 +916,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::RELMAP-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Relationship Map',
     kind: 'planning',
     status: 'active',
@@ -927,7 +927,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::WORLD-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'World Rules',
     kind: 'planning',
     status: 'active',
@@ -938,7 +938,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::NOTES-000001',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Planning Notes',
     kind: 'planning',
     status: 'active',
@@ -949,7 +949,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'artifact::PLAN-ARCHIVE-SIEGE-DEFAULT',
-    parent_id: 'predraft::PROJ-001',
+    parent_id: 'predraft::TEST-001',
     title: 'Planning Board',
     kind: 'planning',
     status: 'active',
@@ -959,8 +959,8 @@ graphFixture.nodes.push(
     editor_route: '/editor/PLAN-ARCHIVE-SIEGE-DEFAULT',
   },
   {
-    id: 'chapter-factory::PROJ-001',
-    parent_id: 'project::PROJ-001',
+    id: 'chapter-factory::TEST-001',
+    parent_id: 'project::TEST-001',
     title: 'Writing Studio',
     kind: 'folder',
     status: 'active',
@@ -971,7 +971,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'chapter-packet::CHPK-ARCHIVE-001',
-    parent_id: 'chapter-factory::PROJ-001',
+    parent_id: 'chapter-factory::TEST-001',
     title: 'Chapter 1: The Breach',
     kind: 'chapter',
     status: 'active',
@@ -982,7 +982,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'chapter-packet::CHPK-ARCHIVE-002',
-    parent_id: 'chapter-factory::PROJ-001',
+    parent_id: 'chapter-factory::TEST-001',
     title: 'Chapter 2: Public Record',
     kind: 'chapter',
     status: 'active',
@@ -993,7 +993,7 @@ graphFixture.nodes.push(
   },
   {
     id: 'chapter-packet::CHPK-ARCHIVE-003',
-    parent_id: 'chapter-factory::PROJ-001',
+    parent_id: 'chapter-factory::TEST-001',
     title: 'Chapter 3: Silent Catalog',
     kind: 'chapter',
     status: 'active',
@@ -1108,7 +1108,7 @@ const workflowFixture = {
 };
 
 const planningFixture = {
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   spec_id: 'SPEC-000001',
   planning_artifact_id: 'SCENES-000001',
   planning_model: 'scene_plan',
@@ -1294,7 +1294,7 @@ function artifactFixture(artifactId: string) {
 
 beforeEach(() => {
   vi.resetAllMocks();
-  useAppStore.setState({ currentProjectId: 'PROJ-001', currentProjectTitle: 'Archive Siege' });
+  useAppStore.setState({ currentProjectId: 'TEST-001', currentProjectTitle: 'Archive Siege' });
   vi.mocked(getWorkstationGraph).mockResolvedValue(graphFixture as never);
   vi.mocked(getWorkflowState).mockResolvedValue(workflowFixture as never);
   vi.mocked(getPlanningGrid).mockResolvedValue(planningFixture as never);
@@ -1469,7 +1469,7 @@ beforeEach(() => {
 
 const archiveSiegeProject = {
   ...DEFAULT_TEST_PROJECT,
-  project_id: 'PROJ-001',
+  project_id: 'TEST-001',
   title: 'Archive Siege',
   run_id: 'GPRUN-ARCHIVE-001',
   spec_id: 'SPEC-000001',
@@ -1504,7 +1504,7 @@ describe('Archive Siege workstation page', () => {
           }),
         ],
       }),
-      'PROJ-001',
+      'TEST-001',
     );
 
     await userEvent.click(screen.getByText('Genre Bundle'));
@@ -1530,7 +1530,7 @@ describe('Archive Siege workstation page', () => {
       scope: 'checkpoint',
       artifactId: 'SCENES-000001',
       checkpointId: 'planning',
-    }, 'PROJ-001');
+    }, 'TEST-001');
     expect(await screen.findByText('Archive Siege checkpoint export')).toBeInTheDocument();
   });
 
@@ -1558,7 +1558,7 @@ describe('Archive Siege workstation page', () => {
     expect(updatePlanningRow).toHaveBeenCalledWith(
       'PLAN-SPEC-000001-001',
       { status: 'drafting' },
-      { projectId: 'PROJ-001', specId: 'SPEC-000001' },
+      { projectId: 'TEST-001', specId: 'SPEC-000001' },
     );
 
     await userEvent.click(screen.getByText('Novel Spec'));
@@ -1608,7 +1608,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByText('3. Silent Catalog'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Generate Draft' })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: 'Generate Draft' }));
-    expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003', 'PROJ-001');
+    expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003', 'TEST-001');
 
     await userEvent.click(screen.getByText('1. The Breach'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Review continuity updates' })).toBeInTheDocument());
@@ -1621,7 +1621,7 @@ describe('Archive Siege workstation page', () => {
     expect(updateChapterPacket).toHaveBeenCalledWith(
       'CHPK-ARCHIVE-001',
       { manuscriptHtml: '<p>Edited manuscript</p>' },
-      'PROJ-001',
+      'TEST-001',
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Review continuity updates' }));
@@ -1635,7 +1635,7 @@ describe('Archive Siege workstation page', () => {
           },
         ],
       },
-      'PROJ-001',
+      'TEST-001',
     );
 
     await userEvent.click(screen.getByText('2. Public Record'));
@@ -1652,20 +1652,20 @@ describe('Archive Siege workstation page', () => {
         lane: 'developmental',
         taskIds: ['TASK-DEV-002'],
       },
-      'PROJ-001',
+      'TEST-001',
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Run Editorial Assessment' }));
-    expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'PROJ-001');
+    expect(rerunChapterPacketQa).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'TEST-001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Redraft Chapter' }));
-    expect(regenerateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'PROJ-001');
+    expect(regenerateChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-002', 'TEST-001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Approve' }));
     expect(approveChapterPacket).toHaveBeenCalledWith(
       'CHPK-ARCHIVE-002',
       { status: 'approved' },
-      'PROJ-001',
+      'TEST-001',
     );
   });
 });

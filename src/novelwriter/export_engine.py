@@ -39,26 +39,80 @@ class GovernanceExportGate:
     """Optional governance gate that can be injected into ExportEngine.
 
     When attached, :meth:`check` is called at the start of every export.
-    If the governance engine reports unresolved blockers, it raises
-    :exc:`GovernanceExportBlockedError` before any files are written.
+    Performs three distinct validations before any files are written:
+
+    1. Governance readiness — no unresolved blocking reconcile records.
+    2. Provenance/rights eligibility — no artifact carries
+       ``do_not_use_for_generation`` or ``unknown`` rights.
+    3. Release-readiness — no artifact is still in ``draft`` status
+       (draft artifacts have not been approved for export).
+
+    Raises :exc:`GovernanceExportBlockedError` if any check fails.
     """
+
+    # Rights that must not appear in any artifact being exported.
+    _BLOCKED_RIGHTS: frozenset[str] = frozenset({
+        "do_not_use_for_generation",
+        "unknown",
+    })
 
     def __init__(self, project_id: str) -> None:
         self._project_id = project_id
 
-    def check(self) -> None:
-        """Raise GovernanceExportBlockedError if governance blockers exist."""
+    def check(self, artifacts: list[BaseModel] | None = None) -> None:
+        """Raise GovernanceExportBlockedError if any gate fails.
+
+        Parameters
+        ----------
+        artifacts:
+            The list of Pydantic model instances about to be exported.
+            When provided, provenance and release-readiness checks are run
+            against these artifacts in addition to the governance check.
+        """
+        blocking: list[str] = []
+
+        # 1. Governance readiness check.
         try:
             from novelwriter.governance.api import _get_or_create_engine
 
             engine = _get_or_create_engine(self._project_id)
             ready, reasons = engine.check_export_readiness(self._project_id)
             if not ready:
-                raise GovernanceExportBlockedError(reasons)
+                blocking.extend(reasons)
         except GovernanceExportBlockedError:
             raise
-        except Exception:  # noqa: BLE001 — governance engine unavailable; allow export
+        except Exception:  # noqa: BLE001 — governance engine unavailable; skip
             pass
+
+        # 2 + 3. Provenance and release-readiness checks on artifacts.
+        if artifacts:
+            for artifact in artifacts:
+                metadata = getattr(artifact, "metadata", None)
+                if metadata is None:
+                    continue
+
+                # 2. Provenance / rights check.
+                provenance = getattr(metadata, "provenance", None)
+                if provenance is not None:
+                    rights = str(getattr(provenance, "rights", "") or "")
+                    if rights in self._BLOCKED_RIGHTS:
+                        artifact_id = getattr(metadata, "id", repr(artifact))
+                        blocking.append(
+                            f"Artifact '{artifact_id}' has export-ineligible provenance "
+                            f"rights: '{rights}'"
+                        )
+
+                # 3. Release-readiness check — artifact must not be in draft status.
+                status = getattr(metadata, "status", None)
+                if status is not None and str(status) == "draft":
+                    artifact_id = getattr(metadata, "id", repr(artifact))
+                    blocking.append(
+                        f"Artifact '{artifact_id}' is still in 'draft' status and "
+                        f"has not been approved for export"
+                    )
+
+        if blocking:
+            raise GovernanceExportBlockedError(blocking)
 
 
 # ---------------------------------------------------------------------------
@@ -1192,7 +1246,7 @@ class ExportEngine:
     ) -> ExportManifest:
         # Governance gate: fail fast before any files are written.
         if self._governance_gate is not None:
-            self._governance_gate.check()
+            self._governance_gate.check(artifacts)
 
         out_dir = self._make_output_dir(format, project_id)
 

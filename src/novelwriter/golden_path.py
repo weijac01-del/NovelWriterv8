@@ -1419,12 +1419,32 @@ class DraftingEngine:
 class ContinuityUpdater:
     """Stage 11: Update the continuity ledger after drafting."""
 
-    def update(self, spec: NovelSpec, draft: DraftBundle) -> ContinuityLedger:
-        """Create/update a continuity ledger based on the spec and draft content."""
+    def update(
+        self,
+        spec: NovelSpec,
+        draft: DraftBundle,
+        child_docs: dict[str, Any] | None = None,
+    ) -> ContinuityLedger:
+        """Create/update a continuity ledger based on the spec and draft content.
+
+        When *child_docs* is provided (Phase 5 runtime), character and world
+        data are read from extracted child documents rather than inline spec fields.
+        """
+        _child_chars = (child_docs or {}).get("character_document")
+        _child_world = (child_docs or {}).get("world_setting")
+
+        characters = _child_chars.characters if _child_chars is not None else spec.characters
+        locations = _child_world.locations if _child_world is not None else spec.setting_plan.locations
+        setting_overview = (
+            _child_world.setting_overview
+            if _child_world is not None
+            else spec.setting_plan.setting_overview
+        )
+
         entities: list[ContinuityEntity] = []
 
-        # Track characters from spec
-        for char in spec.characters:
+        # Track characters
+        for char in characters:
             entities.append(
                 ContinuityEntity(
                     entity_id=char.character_id,
@@ -1434,14 +1454,14 @@ class ContinuityUpdater:
                 )
             )
 
-        # Track key locations
-        for loc in spec.setting_plan.locations:
+        # Track key locations (use child_world if available)
+        for loc in locations:
             entities.append(
                 ContinuityEntity(
                     entity_id=_make_id("LOC"),
                     entity_type="location",
                     name=loc,
-                    details=f"Location in {spec.setting_plan.setting_overview}.",
+                    details=f"Location in {setting_overview}.",
                 )
             )
 
@@ -1494,12 +1514,24 @@ class QAEvaluator:
         spec: NovelSpec,
         draft: DraftBundle,
         ledger: ContinuityLedger,
+        child_docs: dict[str, Any] | None = None,
     ) -> QaResults:
-        """Run QA checks and return results."""
+        """Run QA checks and return results.
+
+        When *child_docs* is provided (Phase 5 runtime), substantive constraints
+        are validated against extracted child documents rather than inline spec fields.
+        """
+        _child_outline = (child_docs or {}).get("chapter_outline_document")
+        _child_chars = (child_docs or {}).get("character_document")
+
         checks: list[QaCheckResult] = []
 
         # 1. Word count check
-        target = spec.chapter_plan.target_word_count
+        target = (
+            _child_outline.target_word_count
+            if _child_outline is not None
+            else spec.chapter_plan.target_word_count
+        )
         actual = draft.total_word_count
         ratio = actual / target if target > 0 else 0
         wc_ok = self.MIN_WORD_COUNT_RATIO <= ratio <= self.MAX_WORD_COUNT_RATIO
@@ -1514,7 +1546,11 @@ class QAEvaluator:
         )
 
         # 2. Chapter count check
-        expected_chapters = spec.chapter_plan.chapter_count
+        expected_chapters = (
+            _child_outline.chapter_count
+            if _child_outline is not None
+            else spec.chapter_plan.chapter_count
+        )
         actual_chapters = len(draft.chapters)
         checks.append(
             QaCheckResult(
@@ -1529,7 +1565,10 @@ class QAEvaluator:
         )
 
         # 3. Continuity entity coverage
-        spec_chars = {c.name for c in spec.characters}
+        characters_src = (
+            _child_chars.characters if _child_chars is not None else spec.characters
+        )
+        spec_chars = {c.name for c in characters_src}
         ledger_chars = {e.name for e in ledger.entities if e.entity_type == "character"}
         missing_chars = spec_chars - ledger_chars
         checks.append(
@@ -1563,10 +1602,13 @@ class QAEvaluator:
         )
 
         # 5. POV consistency check (simple)
-        pov_plan = spec.chapter_plan.pov_plan.lower()
+        pov_plan_str = (
+            _child_outline.pov_plan if _child_outline is not None else spec.chapter_plan.pov_plan
+        )
+        pov_plan = pov_plan_str.lower()
         pov_ok = True
-        if "single" in pov_plan and spec.characters:
-            pov_name = spec.characters[0].name.lower()
+        if "single" in pov_plan and characters_src:
+            pov_name = characters_src[0].name.lower()
             for ch in draft.chapters:
                 # Check if each chapter's text references the POV character
                 if pov_name not in ch.draft_text.lower() and ch.chapter_number > 0:
@@ -1578,7 +1620,7 @@ class QAEvaluator:
                 status="pass" if pov_ok else "fail",
                 severity="high",
                 notes=(
-                    f"POV plan: {spec.chapter_plan.pov_plan}. "
+                    f"POV plan: {pov_plan_str}. "
                     f"{'Consistent.' if pov_ok else 'Inconsistency detected.'}"
                 ),
                 remediation="" if pov_ok else "Review chapters for POV violations.",
@@ -1824,8 +1866,14 @@ class ExportBundler:
         ledger: ContinuityLedger,
         output_dir: Path | None = None,
         revision_log: RevisionLog | None = None,
+        child_docs: dict[str, Any] | None = None,
     ) -> ExportBundle:
-        """Write export files and return an ExportBundle."""
+        """Write export files and return an ExportBundle.
+
+        When *child_docs* is provided (Phase 5 runtime), discrete child
+        documents are written alongside the spec shell rather than only
+        exporting the monolithic spec as substantive authority.
+        """
         export_id = _make_id("EXPORT")
         now = _now_iso()
         files_written: list[str] = []
@@ -1843,13 +1891,26 @@ class ExportBundler:
             manuscript_path.write_text("\n".join(manuscript_lines), encoding="utf-8")
             files_written.append(str(manuscript_path))
 
-            # 2. Write spec summary
+            # 2. Write spec summary (shell only)
             spec_path = output_dir / "spec.json"
             spec_path.write_text(
                 json.dumps(spec.model_dump(mode="json"), indent=2, default=str),
                 encoding="utf-8",
             )
             files_written.append(str(spec_path))
+
+            # 2b. Write discrete child documents alongside spec shell (Phase 5)
+            if child_docs:
+                child_docs_dir = output_dir / "child_documents"
+                child_docs_dir.mkdir(parents=True, exist_ok=True)
+                for doc_type, doc in child_docs.items():
+                    doc_path = child_docs_dir / f"{doc_type}.json"
+                    doc_data = doc.model_dump(mode="json") if hasattr(doc, "model_dump") else doc
+                    doc_path.write_text(
+                        json.dumps(doc_data, indent=2, default=str),
+                        encoding="utf-8",
+                    )
+                    files_written.append(str(doc_path))
 
             # 3. Write QA report
             qa_path = output_dir / "qa_report.md"
@@ -1910,6 +1971,7 @@ class ExportBundler:
                 "total_word_count": draft.total_word_count,
                 "qa_passed": qa.overall_status == "pass",
                 "revision_applied": revision_log is not None,
+                "child_documents_included": list(child_docs.keys()) if child_docs else [],
                 "files": [str(p) for p in files_written],
             }
             manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -2184,9 +2246,16 @@ class GoldenPathRunner:
             result = result.model_copy(update={"spec_locked": True, "stages": stages})
             publish_progress()
 
+            # ---- Phase 5: Extract child documents immediately after lock ----
+            # Child docs become the authoritative runtime source for all downstream stages.
+            # Inline spec fields are retained for backward compat but not used as authority.
+            from novelwriter.child_documents import extract_child_documents
+
+            child_docs = extract_child_documents(spec)
+
             # ---- Planning ----
             planner = PlanningEngine()
-            planning = planner.plan(spec)
+            planning = planner.plan(spec, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="planning",
@@ -2208,6 +2277,7 @@ class GoldenPathRunner:
                 planning,
                 use_ai_drafting=user_input.use_ai_drafting,
                 run_id=result.run_id,
+                child_docs=child_docs,
             )
             stages.append(
                 StageResult(
@@ -2226,7 +2296,7 @@ class GoldenPathRunner:
 
             # ---- Continuity update ----
             continuity_updater = ContinuityUpdater()
-            ledger = continuity_updater.update(spec, draft)
+            ledger = continuity_updater.update(spec, draft, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="continuity_update",
@@ -2252,7 +2322,7 @@ class GoldenPathRunner:
                 qa = qa_gate.evaluate(spec, draft, ledger)
             else:
                 qa_evaluator = QAEvaluator()
-                qa = qa_evaluator.evaluate(spec, draft, ledger)
+                qa = qa_evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="qa_evaluation",
@@ -2313,6 +2383,24 @@ class GoldenPathRunner:
                 )
                 publish_progress()
 
+            # ---- Export readiness gate (F2) ----
+            # Before writing any files, check governance/readiness blockers.
+            project_id = getattr(user_input, "project_id", None)
+            if project_id:
+                try:
+                    from novelwriter.governance.api import _get_or_create_engine as _gov_engine
+
+                    gov_engine = _gov_engine(project_id)
+                    gov_ready, gov_reasons = gov_engine.check_export_readiness(project_id)
+                    if not gov_ready:
+                        raise RuntimeError(
+                            "Export blocked by governance: " + "; ".join(gov_reasons)
+                        )
+                except RuntimeError:
+                    raise
+                except Exception:  # noqa: BLE001 — governance engine not initialized; allow
+                    pass
+
             # ---- Export ----
             bundler = ExportBundler()
             export = bundler.export(
@@ -2324,6 +2412,7 @@ class GoldenPathRunner:
                 ledger,
                 self.output_dir,
                 revision_log=result.revision_log,
+                child_docs=child_docs,
             )
             stages.append(
                 StageResult(
@@ -2501,9 +2590,14 @@ class GoldenPathRunner:
                 }
             )
 
+            # ---- Phase 5: Extract child documents immediately after lock ----
+            from novelwriter.child_documents import extract_child_documents
+
+            child_docs = extract_child_documents(spec)
+
             # ---- Stage 9: Planning ----
             planner = PlanningEngine()
-            planning = planner.plan(spec)
+            planning = planner.plan(spec, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="planning",
@@ -2524,6 +2618,7 @@ class GoldenPathRunner:
                 planning,
                 use_ai_drafting=user_input.use_ai_drafting,
                 run_id=result.run_id,
+                child_docs=child_docs,
             )
             stages.append(
                 StageResult(
@@ -2541,7 +2636,7 @@ class GoldenPathRunner:
 
             # ---- Stage 11: Continuity update ----
             continuity_updater = ContinuityUpdater()
-            ledger = continuity_updater.update(spec, draft)
+            ledger = continuity_updater.update(spec, draft, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="continuity_update",
@@ -2564,7 +2659,7 @@ class GoldenPathRunner:
                 qa = qa_gate.evaluate(spec, draft, ledger)
             else:
                 qa_evaluator = QAEvaluator()
-                qa = qa_evaluator.evaluate(spec, draft, ledger)
+                qa = qa_evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
             stages.append(
                 StageResult(
                     stage="qa_evaluation",
@@ -2632,6 +2727,7 @@ class GoldenPathRunner:
                 ledger,
                 self.output_dir,
                 revision_log=result.revision_log,
+                child_docs=child_docs,
             )
             stages.append(
                 StageResult(
