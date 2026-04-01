@@ -442,3 +442,27 @@ High-value tests to preserve before any cleanup:
 - Medium certainty: stale-contract flags where runtime semantics may have shifted.
 - Lower certainty: direct dead-contract status for a subset of legacy-style integration files without executing full passing suite in fully provisioned environment.
 
+
+---
+
+## 13) Cleanup Wave 3 Resolution Log (2026-04-01)
+
+Wave 3 final decisions for previously uncertain files:
+
+- **Keep**
+  - `tests/evaluation/test_evaluation_api.py` (API contract and persistence truth)
+  - `tests/test_book_batch_normalizer.py` (active source-intelligence batch contract)
+  - `tests/test_editorial_intelligence.py` (editorial governance/reporting domain contract)
+  - `tests/test_narrative_runtime.py` (runtime pipeline/orchestration continuity checks)
+  - `tests/test_quantum_leap.py` (QA/export/analytics integration coverage)
+  - `workstreams/platform_reliability_governance/tests/test_setup_validator.py` (platform reliability setup contract)
+
+- **Rewrite**
+  - `frontend/src/test/editorial-posture-summary.test.tsx` (moved from wording-bound checks to semantic control rendering + null-state behavior)
+
+- **Delete**
+  - `tests/test_character_dialogue_batch_normalizer.py` (legacy script-path harness rooted in `Source Material/Working`, not durable product-truth contract coverage)
+  - `tests/test_semantic_diction_batch.py` (fixture-heavy static artifact validation for working-material batch outputs; high stale-contract risk and low product-surface protection)
+
+Post-resolution note:
+- No remaining `Investigate Further` files from the Wave 3 required list are unresolved.
