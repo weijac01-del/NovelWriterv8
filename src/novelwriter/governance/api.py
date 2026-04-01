@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 from .dependency_graph import DependencyGraph
 from .models import DependencyEdge, GovernancePolicy, create_edge_id
-from .propagation_engine import ImpactPropagationEngine
+from .persistence import GovernancePersistenceAdapter
+from .propagation_engine import IllegalReconcileTransition, ImpactPropagationEngine
 
 # ---------------------------------------------------------------------------
 # Request body models
@@ -55,18 +56,44 @@ _engines: dict[str, ImpactPropagationEngine] = {}
 _graphs: dict[str, DependencyGraph] = {}
 
 
+def _persistence_adapter() -> GovernancePersistenceAdapter:
+    return GovernancePersistenceAdapter()
+
+
 def _get_or_create_engine(project_id: str) -> ImpactPropagationEngine:
-    if project_id not in _graphs:
-        _graphs[project_id] = DependencyGraph(project_id)
     if project_id not in _engines:
-        _engines[project_id] = ImpactPropagationEngine(_graphs[project_id])
+        loaded = _persistence_adapter().load(project_id) or {}
+        graph_payload = loaded.get("graph", {})
+        edges = [
+            DependencyEdge.model_validate(edge)
+            for edge in graph_payload.get("edges", [])
+            if isinstance(edge, dict)
+        ]
+        graph = DependencyGraph.build_from_edges(project_id, edges)
+        _graphs[project_id] = graph
+        engine = ImpactPropagationEngine(graph)
+        if isinstance(loaded.get("engine"), dict):
+            engine.load_state(loaded["engine"])
+        _engines[project_id] = engine
     return _engines[project_id]
 
 
 def _get_or_create_graph(project_id: str) -> DependencyGraph:
     if project_id not in _graphs:
-        _graphs[project_id] = DependencyGraph(project_id)
+        _get_or_create_engine(project_id)
     return _graphs[project_id]
+
+
+def _save_project_state(project_id: str) -> None:
+    if project_id not in _graphs or project_id not in _engines:
+        return
+    _persistence_adapter().save(
+        project_id,
+        {
+            "graph": _graphs[project_id].to_dict(),
+            "engine": _engines[project_id].export_state(),
+        },
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -99,6 +126,7 @@ async def add_dependency(project_id: str, body: AddDependencyRequest):
         target_revision=body.target_revision or "0",
     )
     graph.add_edge(edge)
+    _save_project_state(project_id)
     return edge.model_dump()
 
 
@@ -139,6 +167,7 @@ async def remove_dependency(project_id: str, edge_id: str):
     removed = graph.remove_edge(edge_id)
     if not removed:
         raise HTTPException(status_code=404, detail=f"Edge {edge_id} not found")
+    _save_project_state(project_id)
     return {"detail": "deleted"}
 
 
@@ -156,6 +185,7 @@ async def propagate_change(project_id: str, body: PropagateRequest):
         revision=body.revision,
         project_id=project_id,
     )
+    _save_project_state(project_id)
     return report.model_dump()
 
 
@@ -211,9 +241,13 @@ async def get_reconcile_record(project_id: str, record_id: str):
 async def resolve_reconcile(project_id: str, record_id: str, body: ResolveRequest):
     """Resolve a reconcile record."""
     engine = _get_or_create_engine(project_id)
-    record = engine.resolve_reconcile(record_id, body.resolution_outcome, actor=body.actor)
+    try:
+        record = engine.resolve_reconcile(record_id, body.resolution_outcome, actor=body.actor)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if record is None:
         raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    _save_project_state(project_id)
     return record.model_dump()
 
 
@@ -221,12 +255,13 @@ async def resolve_reconcile(project_id: str, record_id: str, body: ResolveReques
 async def dismiss_reconcile(project_id: str, record_id: str, body: DismissRequest):
     """Dismiss a reconcile record."""
     engine = _get_or_create_engine(project_id)
-    record = engine.dismiss_reconcile(record_id, actor=body.actor)
+    try:
+        record = engine.dismiss_reconcile(record_id, actor=body.actor)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if record is None:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Record {record_id} not found or dismiss not allowed",
-        )
+        raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    _save_project_state(project_id)
     return record.model_dump()
 
 
@@ -234,9 +269,13 @@ async def dismiss_reconcile(project_id: str, record_id: str, body: DismissReques
 async def reopen_reconcile(project_id: str, record_id: str, body: ReopenRequest):
     """Reopen a reconcile record."""
     engine = _get_or_create_engine(project_id)
-    record = engine.reopen_reconcile(record_id, reason=body.reason)
+    try:
+        record = engine.reopen_reconcile(record_id, reason=body.reason)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if record is None:
         raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    _save_project_state(project_id)
     return record.model_dump()
 
 

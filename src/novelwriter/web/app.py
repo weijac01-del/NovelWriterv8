@@ -3297,7 +3297,7 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
     try:
         return ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001 - best-effort runtime discovery
-        return None
+        raise HTTPException(status_code=422, detail="Invalid persisted project record")
 
 
 def _load_project_record(project_id: str) -> ProjectRecord:
@@ -3321,7 +3321,10 @@ def _list_project_records() -> list[ProjectRecord]:
             continue
         records[record.project_id] = record
     for session in _list_golden_path_sessions():
-        record = _project_record_from_session(session)
+        try:
+            record = _project_record_from_session(session)
+        except ValueError:
+            continue
         existing = records.get(record.project_id)
         if existing is None or (existing.updated_at or existing.created_at) < (
             record.updated_at or record.created_at
@@ -3350,7 +3353,9 @@ def _golden_path_session_project_id(session: GoldenPathSessionState) -> str:
     project_id = getattr(session, "project_id", None)
     if isinstance(project_id, str) and project_id.strip():
         return project_id
-    return ARCHIVE_SIEGE_DEMO_PROJECT_ID if session.run_id == ARCHIVE_SIEGE_RUN_ID else session.run_id
+    if session.run_id == ARCHIVE_SIEGE_RUN_ID:
+        return ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    raise ValueError(f"Golden Path session {session.run_id} has no bound project_id")
 
 
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
@@ -3360,8 +3365,11 @@ def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState 
             return _archive_siege_session_state()
         return None
     for session in _list_golden_path_sessions():
-        if _golden_path_session_project_id(session) == project_id:
-            return session
+        try:
+            if _golden_path_session_project_id(session) == project_id:
+                return session
+        except ValueError:
+            continue
     return None
 
 
@@ -3472,7 +3480,10 @@ def _list_runtime_runs(
         rows.append(enriched)
 
     for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
-        enriched = _golden_path_run_row(session)
+        try:
+            enriched = _golden_path_run_row(session)
+        except ValueError:
+            continue
         if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
             continue
         if project_id and enriched["project_id"] != project_id:
@@ -4003,10 +4014,11 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         raw_spec = spec_review.get("spec", {})
         mode_metadata = raw_spec.get("mode_metadata") or {}
         governance = raw_spec.get("governance") or {}
+        workflow_mode = mode_metadata.get("workflow_mode")
         spec_summary = {
             "spec_id": raw_spec.get("metadata", {}).get("id"),
             "lock_status": raw_spec.get("lock_status", "unlocked"),
-            "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
+            "workflow_mode": workflow_mode,
             "default_mode": mode_metadata.get("default_mode", False),
             "mode_note": mode_metadata.get("mode_note"),
             "stronger_lock_posture": mode_metadata.get("stronger_lock_posture", False),
@@ -9697,11 +9709,14 @@ def create_app() -> FastAPI:
         from novelwriter.mode_policy import (
             get_mode_policy as _get_policy,
             mode_policy_to_dict,
-            resolve_effective_mode,
+            require_supported_mode,
         )
 
         record = _load_project_record(project_id)
-        effective = resolve_effective_mode(record.workflow_mode)
+        try:
+            effective = require_supported_mode(record.workflow_mode)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         policy = _get_policy(effective)
         return {
             "project_id": project_id,
@@ -9719,7 +9734,7 @@ def create_app() -> FastAPI:
             get_mode_policy as _get_policy,
             is_mode_supported,
             mode_policy_to_dict,
-            resolve_effective_mode,
+            require_supported_mode,
         )
 
         target_mode = request.get("target_mode", "")
@@ -9727,7 +9742,10 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=422, detail="target_mode is required")
 
         record = _load_project_record(project_id)
-        current_effective = resolve_effective_mode(record.workflow_mode)
+        try:
+            current_effective = require_supported_mode(record.workflow_mode)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         transition = evaluate_mode_transition(
             current_effective,
@@ -9794,11 +9812,14 @@ def create_app() -> FastAPI:
         """Return mode-specific warnings for a project given its state."""
         from novelwriter.mode_policy import (
             get_mode_warnings,
-            resolve_effective_mode,
+            require_supported_mode,
         )
 
         record = _load_project_record(project_id)
-        effective = resolve_effective_mode(record.workflow_mode)
+        try:
+            effective = require_supported_mode(record.workflow_mode)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         warnings = get_mode_warnings(
             effective,
             has_stale_documents=has_stale_documents,
@@ -9823,11 +9844,14 @@ def create_app() -> FastAPI:
             check_drafting_readiness,
             get_lock_posture,
             get_review_posture,
-            resolve_effective_mode,
+            require_supported_mode,
         )
 
         record = _load_project_record(project_id)
-        effective = resolve_effective_mode(record.workflow_mode)
+        try:
+            effective = require_supported_mode(record.workflow_mode)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         # Gather existing documents from project artifacts
         existing_docs: list[str] = []
@@ -11418,7 +11442,7 @@ def create_app() -> FastAPI:
     @app.post("/api/golden-path/runs/{run_id}/greenlight")
     def greenlight_golden_path_concept(run_id: str, request: GoldenPathGreenlightRequest) -> dict:
         from novelwriter.golden_path import GoldenPathRunner, PreparedConceptRun
-        from novelwriter.mode_policy import DEFAULT_MODE, get_mode_policy
+        from novelwriter.mode_policy import DEFAULT_MODE, get_mode_policy, require_supported_mode
 
         session = _load_golden_path_session(run_id)
         prepared = PreparedConceptRun.model_validate(session.prepared)
@@ -11426,12 +11450,16 @@ def create_app() -> FastAPI:
         runner = GoldenPathRunner(output_dir=output_dir)
         spec_run = runner.build_spec(prepared, request.concept_id)
 
-        # Apply canonical default mode from centralized policy
-        default_policy = get_mode_policy(DEFAULT_MODE)
+        project_mode = DEFAULT_MODE
+        if session.project_id:
+            record = _load_project_record_if_present(session.project_id)
+            if record and record.workflow_mode:
+                project_mode = require_supported_mode(record.workflow_mode)
+        default_policy = get_mode_policy(project_mode)
         spec = spec_run.spec.model_copy(
             update={
                 "mode_metadata": ModeMetadata(
-                    workflow_mode=DEFAULT_MODE,
+                    workflow_mode=project_mode,
                     default_mode=default_policy.is_default,
                     stronger_lock_posture=default_policy.stronger_lock_posture,
                     mode_note=default_policy.description,

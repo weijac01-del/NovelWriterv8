@@ -63,6 +63,28 @@ def _artifact_type(artifact: BaseModel) -> str:
     return type(artifact).__name__
 
 
+def _release_and_provenance_blockers(artifacts: list[BaseModel]) -> list[str]:
+    blockers: list[str] = []
+    for idx, artifact in enumerate(artifacts):
+        aid = _artifact_id(artifact) or f"idx-{idx}"
+        meta = getattr(artifact, "metadata", None)
+        if meta is None:
+            continue
+        governance = getattr(artifact, "governance", None)
+        if governance is not None:
+            readiness = getattr(governance, "readiness_state", None)
+            export_state = getattr(governance, "export_state", None)
+            if readiness in {"failed", "in_review", "not_checked"}:
+                blockers.append(f"{aid} readiness_state={readiness}")
+            if export_state in {"blocked", "not_ready"}:
+                blockers.append(f"{aid} export_state={export_state}")
+        provenance = getattr(meta, "provenance", None)
+        rights = getattr(provenance, "rights", None) if provenance is not None else None
+        if rights in {"unknown", "do_not_use_for_generation"}:
+            blockers.append(f"{aid} rights={rights}")
+    return blockers
+
+
 def _safe_filename(name: str) -> str:
     return "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
 
@@ -1122,8 +1144,9 @@ class EpubExporter:
 class ExportEngine:
     """Main export orchestrator that delegates to format-specific exporters."""
 
-    def __init__(self, output_base: Path) -> None:
+    def __init__(self, output_base: Path, governance_gate: "GovernanceExportGate | None" = None) -> None:
         self._output_base = output_base
+        self._gate = CoreExportGate(governance_gate=governance_gate)
         self._json_exporter = JsonExporter()
         self._md_exporter = MarkdownExporter()
         self._html_exporter = HtmlReportExporter()
@@ -1140,6 +1163,7 @@ class ExportEngine:
         format: ExportFormat,
         project_id: str = "default",
     ) -> ExportManifest:
+        self._gate.check(project_id, artifacts)
         out_dir = self._make_output_dir(format, project_id)
 
         if format == ExportFormat.json:
@@ -1177,3 +1201,29 @@ class ExportEngine:
         project_id: str = "default",
     ) -> list[ExportManifest]:
         return [self.export(artifacts, fmt, project_id) for fmt in ExportFormat]
+
+
+class GovernanceExportBlockedError(RuntimeError):
+    pass
+
+
+class GovernanceExportGate:
+    def check(self, project_id: str) -> None:
+        from novelwriter.governance.api import _get_or_create_engine
+
+        engine = _get_or_create_engine(project_id)
+        ready, reasons = engine.check_export_readiness(project_id)
+        if not ready:
+            raise GovernanceExportBlockedError("; ".join(reasons))
+
+
+class CoreExportGate:
+    def __init__(self, governance_gate: GovernanceExportGate | None = None) -> None:
+        self._governance_gate = governance_gate
+
+    def check(self, project_id: str, artifacts: list[BaseModel]) -> None:
+        if self._governance_gate is not None:
+            self._governance_gate.check(project_id)
+        blockers = _release_and_provenance_blockers(artifacts)
+        if blockers:
+            raise GovernanceExportBlockedError("; ".join(blockers))

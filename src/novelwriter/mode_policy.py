@@ -245,6 +245,24 @@ def resolve_effective_mode(mode: WorkflowMode | str | None) -> SupportedMode:
     return DEFAULT_MODE
 
 
+def require_supported_mode(
+    mode: WorkflowMode | str | None,
+    *,
+    allow_repair_fallback: bool = False,
+) -> SupportedMode:
+    """Return a supported mode or raise for unsupported persisted states.
+
+    Normal runtime must reject unsupported/deferred persisted modes.
+    The optional repair fallback exists only for explicit migration tooling.
+    """
+    if mode in SUPPORTED_MODES:
+        return mode  # type: ignore[return-value]
+    if allow_repair_fallback:
+        _log.warning("Repairing unsupported persisted mode '%s' to '%s'", mode, DEFAULT_MODE)
+        return DEFAULT_MODE
+    raise ValueError(f"Unsupported persisted project mode '{mode}'")
+
+
 def is_mode_supported(mode: str | None) -> bool:
     """Return True if *mode* is fully supported (not deferred)."""
     return mode in SUPPORTED_MODES

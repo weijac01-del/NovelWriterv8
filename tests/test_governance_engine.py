@@ -512,6 +512,12 @@ class TestReconcileLifecycle:
         assert engine.dismiss_reconcile("NONEXISTENT", "user") is None
         assert engine.reopen_reconcile("NONEXISTENT", "reason") is None
 
+    def test_illegal_reopen_from_created_rejected(self):
+        engine = self._setup()
+        record = engine.get_reconcile_records_by_project("PROJ-001")[0]
+        with pytest.raises(Exception):
+            engine.reopen_reconcile(record.record_id, "invalid")
+
 
 # ===================================================================
 # 5. GOVERNANCE ENFORCEMENT TESTS
@@ -695,12 +701,13 @@ class TestGovernanceAPI:
     """Test governance API router via FastAPI test client."""
 
     @pytest.fixture
-    def client(self):
+    def client(self, tmp_path, monkeypatch):
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
 
         from novelwriter.governance.api import _engines, _graphs, governance_router
 
+        monkeypatch.setenv("NOVELWRITER_GOVERNANCE_DATA_DIR", str(tmp_path))
         # Clear module state
         _graphs.clear()
         _engines.clear()
@@ -708,6 +715,33 @@ class TestGovernanceAPI:
         test_app = FastAPI()
         test_app.include_router(governance_router)
         return TestClient(test_app)
+
+    def test_illegal_transition_returns_422(self, client):
+        client.post(
+            "/api/governance/PROJ-X/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
+        client.post(
+            "/api/governance/PROJ-X/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "Updated",
+                "revision": "v2.0",
+            },
+        )
+        record_id = client.get("/api/governance/PROJ-X/reconcile").json()[0]["record_id"]
+        resp = client.post(
+            f"/api/governance/PROJ-X/reconcile/{record_id}/reopen",
+            json={"reason": "illegal"},
+        )
+        assert resp.status_code == 422
 
     def test_register_dependency(self, client):
         resp = client.post(
@@ -879,6 +913,33 @@ class TestGovernanceAPI:
         graph = resp.json()
         assert graph["project_id"] == "PROJ-001"
         assert len(graph["nodes"]) == 2
+
+    def test_persistence_survives_module_cache_reset(self, client):
+        client.post(
+            "/api/governance/PROJ-PERSIST/dependencies",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "target_document_id": "CH-001",
+                "target_document_type": "chapter_draft",
+                "relation": "governs",
+            },
+        )
+        client.post(
+            "/api/governance/PROJ-PERSIST/propagate",
+            json={
+                "source_document_id": "SPEC-001",
+                "source_document_type": "blueprint",
+                "change_description": "change",
+                "revision": "v2",
+            },
+        )
+        from novelwriter.governance.api import _engines, _graphs
+
+        _engines.clear()
+        _graphs.clear()
+        records = client.get("/api/governance/PROJ-PERSIST/reconcile").json()
+        assert len(records) == 1
 
     def test_delete_dependency(self, client):
         resp = client.post(

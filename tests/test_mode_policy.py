@@ -35,6 +35,7 @@ from novelwriter.mode_policy import (
     is_mode_deferred,
     is_mode_supported,
     mode_policy_to_dict,
+    require_supported_mode,
     resolve_effective_mode,
 )
 from novelwriter.models import ModeMetadata
@@ -65,6 +66,13 @@ class TestDefaultMode:
     def test_resolve_effective_mode_deferred_returns_default(self):
         for mode in DEFERRED_MODES:
             assert resolve_effective_mode(mode) == "hybrid"
+
+    def test_require_supported_mode_rejects_deferred(self):
+        with pytest.raises(ValueError):
+            require_supported_mode("heavy_outliner")
+
+    def test_require_supported_mode_repair_fallback(self):
+        assert require_supported_mode("heavy_outliner", allow_repair_fallback=True) == "hybrid"
 
 
 # ---------------------------------------------------------------------------

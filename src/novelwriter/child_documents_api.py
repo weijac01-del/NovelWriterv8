@@ -276,6 +276,19 @@ async def check_export_readiness(
         else:
             child_status[doc_type] = "ready"
 
+    try:
+        from novelwriter.governance.api import _get_or_create_engine
+
+        engine = _get_or_create_engine(project_id)
+        gov_ready, gov_reasons = engine.check_export_readiness(project_id)
+        if not gov_ready:
+            blocking_reasons.extend(gov_reasons)
+            for rec in engine.get_reconcile_records_by_project(project_id):
+                if rec.status in {"created", "visible", "pending", "in_progress", "re_opened"}:
+                    child_status.setdefault(rec.source_document_type, "governance_blocked")
+    except Exception:
+        pass
+
     return ExportReadinessResponse(
         project_id=project_id,
         ready=len(blocking_reasons) == 0,

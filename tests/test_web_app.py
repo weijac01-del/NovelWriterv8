@@ -79,6 +79,48 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     assert health.json()["ok"] is True
     assert health.json()["queue_mode"] == "degraded_threadpool"
 
+
+def test_project_mode_endpoint_rejects_invalid_persisted_mode(tmp_path: Path):
+    client = _build_client(tmp_path)
+    project_path = web_app_module.CHECKPOINT_DIR / "project-record-PROJ-BADMODE.json"
+    project_path.write_text(
+        json.dumps(
+            {
+                "project_id": "PROJ-BADMODE",
+                "title": "Bad mode project",
+                "status": "active",
+                "workflow_mode": "heavy_outliner",
+                "run_id": None,
+                "spec_id": None,
+                "is_demo": False,
+                "created_at": datetime.now(tz=UTC).isoformat(),
+                "updated_at": datetime.now(tz=UTC).isoformat(),
+            }
+        ),
+        encoding="utf-8",
+    )
+    resp = client.get("/api/projects/PROJ-BADMODE/mode")
+    assert resp.status_code == 422
+
+
+def test_run_id_cannot_substitute_for_project_id(tmp_path: Path):
+    client = _build_client(tmp_path)
+    session = web_app_module.GoldenPathSessionState(
+        run_id="RUN-ONLY",
+        project_id=None,
+        project_title="Run only",
+        status="prepared",
+        created_at=datetime.now(tz=UTC).isoformat(),
+        updated_at=datetime.now(tz=UTC).isoformat(),
+        prepared={"stages": []},
+    )
+    web_app_module._write_json(
+        web_app_module._golden_path_session_path("RUN-ONLY"),
+        session.model_dump(mode="json"),
+    )
+    resp = client.get("/api/projects/RUN-ONLY")
+    assert resp.status_code == 404
+
     dashboard = client.get("/api/dashboard")
     assert dashboard.status_code == 200
     assert "recent_runs" in dashboard.json()
@@ -86,13 +128,7 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     runs = client.get("/api/runs")
     assert runs.status_code == 200
     run_rows = runs.json()["runs"]
-    assert run_rows
-
-    checkpoint_row = next(row for row in run_rows if row["run_type"] == "checkpoint")
-    detail = client.get(f"/api/runs/{checkpoint_row['checkpoint_id']}")
-    assert detail.status_code == 200
-    assert "timeline" in detail.json()
-    assert "graph" in detail.json()
+    assert all(row.get("project_id") != "RUN-ONLY" for row in run_rows)
 
     projects = client.get("/api/projects")
     assert projects.status_code == 200

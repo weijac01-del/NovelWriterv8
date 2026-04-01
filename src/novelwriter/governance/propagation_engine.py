@@ -8,6 +8,7 @@ graph to classify, record, and enforce downstream consequences.
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 from .dependency_graph import DependencyGraph
 from .models import (
@@ -42,6 +43,20 @@ _CLASSIFICATION_FROM_SEVERITY: dict[str, str] = {
 _UNRESOLVED_STATUSES: frozenset[str] = frozenset(
     {"created", "visible", "pending", "in_progress", "re_opened"}
 )
+
+RECONCILE_ALLOWED_TRANSITIONS: dict[str, set[str]] = {
+    "created": {"resolved", "dismissed"},
+    "visible": {"resolved", "dismissed"},
+    "pending": {"resolved", "dismissed"},
+    "in_progress": {"resolved", "dismissed"},
+    "resolved": {"re_opened"},
+    "dismissed": {"re_opened"},
+    "re_opened": {"resolved", "dismissed"},
+}
+
+
+class IllegalReconcileTransition(ValueError):
+    """Raised when a reconcile state transition is not allowed."""
 
 
 def _utcnow_iso() -> str:
@@ -86,6 +101,7 @@ class ImpactPropagationEngine:
         self._consequences: dict[str, GovernanceConsequence] = {}  # by consequence_id
         # Internal bookkeeping: record_id → (severity, consequence_policy)
         self._record_meta: dict[str, tuple[str, str]] = {}
+        self._document_governance_state: dict[str, dict[str, Any]] = {}
 
     # ------------------------------------------------------------------
     # Core propagation
@@ -210,6 +226,16 @@ class ImpactPropagationEngine:
                 reconcile_record_id=reconcile_record_id,
             )
             items.append(item)
+            self._document_governance_state[doc_id] = {
+                "document_id": doc_id,
+                "document_type": doc_type,
+                "impact_classification": classification,
+                "severity": severity,
+                "status": "unresolved" if reconcile_required else "clear",
+                "report_id": report.report_id,
+                "record_id": reconcile_record_id,
+                "updated_at": _utcnow_iso(),
+            }
 
         report.affected_items = items
         report.unresolved_count = unresolved
@@ -270,6 +296,7 @@ class ImpactPropagationEngine:
         rec = self._reconcile_records.get(record_id)
         if rec is None:
             return None
+        self._validate_transition(rec.status, "resolved")
 
         rec.status = "resolved"
         rec.resolved_at = _utcnow_iso()
@@ -277,6 +304,7 @@ class ImpactPropagationEngine:
         rec.actor = actor
 
         self._update_report_status(rec.impact_report_id)
+        self._refresh_document_governance_state(rec.source_document_id)
         return rec
 
     def dismiss_reconcile(
@@ -295,13 +323,17 @@ class ImpactPropagationEngine:
 
         severity, _policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
         if severity == "blocking":
-            return None
+            raise IllegalReconcileTransition(
+                f"Cannot dismiss blocking reconcile record {record_id}"
+            )
+        self._validate_transition(rec.status, "dismissed")
 
         rec.status = "dismissed"
         rec.resolved_at = _utcnow_iso()
         rec.actor = actor
 
         self._update_report_status(rec.impact_report_id)
+        self._refresh_document_governance_state(rec.source_document_id)
         return rec
 
     def reopen_reconcile(
@@ -317,6 +349,7 @@ class ImpactPropagationEngine:
         rec = self._reconcile_records.get(record_id)
         if rec is None:
             return None
+        self._validate_transition(rec.status, "re_opened")
 
         rec.status = "re_opened"
         rec.resolved_at = None
@@ -324,7 +357,15 @@ class ImpactPropagationEngine:
         rec.reason = reason
 
         self._update_report_status(rec.impact_report_id)
+        self._refresh_document_governance_state(rec.source_document_id)
         return rec
+
+    def _validate_transition(self, from_status: str, to_status: str) -> None:
+        allowed = RECONCILE_ALLOWED_TRANSITIONS.get(from_status, set())
+        if to_status not in allowed:
+            raise IllegalReconcileTransition(
+                f"Illegal reconcile transition: {from_status} -> {to_status}"
+            )
 
     # ------------------------------------------------------------------
     # Governance summary
@@ -538,13 +579,73 @@ class ImpactPropagationEngine:
 
         report.unresolved_count = unresolved
         report.resolved_count = resolved
-
         if unresolved == 0:
             report.status = "resolved"
         elif resolved > 0:
             report.status = "partially_resolved"
         else:
             report.status = "open"
+
+    def _refresh_document_governance_state(self, document_id: str) -> None:
+        records = [
+            r for r in self._reconcile_records.values() if r.source_document_id == document_id
+        ]
+        unresolved = [r for r in records if r.status in _UNRESOLVED_STATUSES]
+        latest = max(records, key=lambda r: r.created_at) if records else None
+        if latest is None:
+            return
+        severity, _policy = self._record_meta.get(latest.record_id, ("informational", "advisory"))
+        classification = _CLASSIFICATION_FROM_SEVERITY.get(severity, "impacted")
+        self._document_governance_state[document_id] = {
+            "document_id": document_id,
+            "document_type": latest.source_document_type,
+            "impact_classification": classification,
+            "severity": severity,
+            "status": "unresolved" if unresolved else "resolved",
+            "report_id": latest.impact_report_id,
+            "record_id": latest.record_id,
+            "updated_at": _utcnow_iso(),
+        }
+
+    def get_document_governance_state(self, document_id: str) -> dict[str, Any]:
+        """Return authoritative governance state projection for one document."""
+        if document_id not in self._document_governance_state:
+            return {
+                "document_id": document_id,
+                "status": "clear",
+                "impact_classification": "none",
+                "severity": "informational",
+            }
+        return self._document_governance_state[document_id]
+
+    def export_state(self) -> dict[str, Any]:
+        """Serialize engine state for durable persistence."""
+        return {
+            "impact_reports": [r.model_dump(mode="json") for r in self._impact_reports.values()],
+            "reconcile_records": [r.model_dump(mode="json") for r in self._reconcile_records.values()],
+            "consequences": [c.model_dump(mode="json") for c in self._consequences.values()],
+            "record_meta": self._record_meta,
+            "document_governance_state": self._document_governance_state,
+        }
+
+    def load_state(self, payload: dict[str, Any]) -> None:
+        """Load serialized state into this engine."""
+        self._impact_reports = {
+            r["report_id"]: ImpactReport.model_validate(r)
+            for r in payload.get("impact_reports", [])
+        }
+        self._reconcile_records = {
+            r["record_id"]: ReconcileRecord.model_validate(r)
+            for r in payload.get("reconcile_records", [])
+        }
+        self._consequences = {
+            c["consequence_id"]: GovernanceConsequence.model_validate(c)
+            for c in payload.get("consequences", [])
+        }
+        self._record_meta = {
+            k: tuple(v) for k, v in payload.get("record_meta", {}).items()
+        }
+        self._document_governance_state = payload.get("document_governance_state", {})
 
     def _get_relevant_records(
         self,
