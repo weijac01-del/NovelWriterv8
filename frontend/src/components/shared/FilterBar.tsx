@@ -27,13 +27,14 @@ export function FilterBar({
   const hasActiveFilters = searchValue || filters.some((f) => f.value !== '');
 
   return (
-    <div className="filter-bar">
+    <div className="filter-bar" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: 10, borderRadius: 12, border: '1px solid var(--color-border)', background: 'rgba(148, 163, 184, 0.06)' }}>
       <input
         type="text"
         className="input"
         placeholder="Search…"
         value={searchValue}
         onChange={(e) => onSearchChange(e.target.value)}
+        style={{ minWidth: 220, flex: '1 1 240px', background: 'var(--color-surface)' }}
       />
       {filters.map((filter) => (
         <select
@@ -41,6 +42,7 @@ export function FilterBar({
           className="select"
           value={filter.value}
           onChange={(e) => onFilterChange(filter.label, e.target.value)}
+          style={{ minWidth: 170, background: 'var(--color-surface)' }}
         >
           <option value="">{filter.label}</option>
           {filter.options.map((opt) => (
@@ -51,7 +53,7 @@ export function FilterBar({
         </select>
       ))}
       {hasActiveFilters && (
-        <button className="btn btn-ghost btn-sm" onClick={onClear}>
+        <button className="btn btn-ghost btn-sm" onClick={onClear} style={{ marginLeft: 'auto' }}>
           ✕ Clear
         </button>
       )}

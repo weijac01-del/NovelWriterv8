@@ -1,3 +1,5 @@
+import { Surface } from '../ui/surface';
+
 type EmptyStateVariant = 'empty' | 'error' | 'partial' | 'stale';
 
 const VARIANT_ICONS: Record<EmptyStateVariant, string> = {
@@ -27,18 +29,39 @@ interface EmptyStateProps {
   action?: EmptyStateAction;
 }
 
+const VARIANT_TONES: Record<EmptyStateVariant, string> = {
+  empty: 'rgba(100, 116, 139, 0.14)',
+  error: 'rgba(239, 68, 68, 0.14)',
+  partial: 'rgba(59, 130, 246, 0.14)',
+  stale: 'rgba(245, 158, 11, 0.14)',
+};
+
 export function EmptyState({ title, message, detail, variant = 'empty', action }: EmptyStateProps) {
   return (
-    <div className="empty-state">
-      <div className="empty-state-icon">{VARIANT_ICONS[variant]}</div>
-      {title && <h3 className="text-base font-semibold mb-2">{title}</h3>}
-      <p className="empty-state-message">{message ?? VARIANT_DEFAULT_MESSAGES[variant]}</p>
-      {detail && <p className="text-sm text-muted mt-1">{detail}</p>}
+    <Surface className="empty-state" style={{ padding: 24, textAlign: 'center' }}>
+      <div
+        className="empty-state-icon"
+        style={{
+          width: 52,
+          height: 52,
+          margin: '0 auto 14px',
+          borderRadius: 14,
+          display: 'grid',
+          placeItems: 'center',
+          background: VARIANT_TONES[variant],
+          fontSize: 24,
+        }}
+      >
+        {VARIANT_ICONS[variant]}
+      </div>
+      {title && <h3 className="text-base font-semibold mb-2" style={{ margin: '0 0 8px' }}>{title}</h3>}
+      <p className="empty-state-message" style={{ margin: 0, fontWeight: 500 }}>{message ?? VARIANT_DEFAULT_MESSAGES[variant]}</p>
+      {detail && <p className="text-sm text-muted mt-1" style={{ margin: '8px 0 0' }}>{detail}</p>}
       {action && (
-        <button className="btn btn-primary" onClick={action.onClick}>
+        <button className="btn btn-primary" onClick={action.onClick} style={{ marginTop: 16 }}>
           {action.label}
         </button>
       )}
-    </div>
+    </Surface>
   );
 }
