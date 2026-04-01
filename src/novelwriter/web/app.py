@@ -3355,7 +3355,10 @@ def _golden_path_session_project_id(session: GoldenPathSessionState) -> str:
 
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
     if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
-        return _archive_siege_session_state()
+        # Only return the demo session if it was explicitly seeded to disk
+        if _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists():
+            return _archive_siege_session_state()
+        return None
     for session in _list_golden_path_sessions():
         if _golden_path_session_project_id(session) == project_id:
             return session
