@@ -525,18 +525,32 @@ class TestLegacyBlueprintMigrationCoverage:
         assert is_legacy_blueprint(spec) is False
 
     def test_covers_all_ownership_map_fields(self):
+        from pydantic import ValidationError
+
         base_data = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text(encoding="utf-8"))
         all_fields = [field for fields in FIELD_OWNERSHIP_MAP.values() for field in fields]
+
+        # Capture the real example values before nulling out all legacy fields.
+        original_values = {field: base_data[field] for field in all_fields}
 
         for field in all_fields:
             base_data[field] = None
 
+        skipped: set[str] = set()
         for field_name in all_fields:
             spec_data = dict(base_data)
-            spec_data[field_name] = {"_test": True}
+            # Restore the real example value (valid typed payload) rather than a synthetic dict.
+            spec_data[field_name] = original_values[field_name]
             try:
                 spec = NovelSpec.model_validate(spec_data)
-                assert is_legacy_blueprint(spec) is True
-            except Exception:
-                # Some fields require typed payloads; skip invalid synthetic payloads.
-                pass
+                assert is_legacy_blueprint(spec) is True, (
+                    f"is_legacy_blueprint returned False even though {field_name!r} is populated"
+                )
+            except ValidationError:
+                # Field rejected the example value — schema may have changed; record for diagnosis.
+                skipped.add(field_name)
+
+        assert skipped == set(), (
+            f"Fields skipped due to ValidationError with their example values — "
+            f"schema may have changed; update the example or this test: {skipped!r}"
+        )

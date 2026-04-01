@@ -1,0 +1,313 @@
+{
+  "chapter_plan": null,
+  "characters": null,
+  "child_document_summaries": [
+    {
+      "document_id": "MARKET-P-CC82EE",
+      "document_type": "market_positioning",
+      "freshness_state": "fresh",
+      "summary": "Market positioning for SPEC-000001.",
+      "version": "v1.0"
+    },
+    {
+      "document_id": "STORY-ST-2EDF99",
+      "document_type": "story_structure",
+      "freshness_state": "fresh",
+      "summary": "Story structure for SPEC-000001.",
+      "version": "v1.0"
+    },
+    {
+      "document_id": "CHARACTE-21B4C2",
+      "document_type": "character_document",
+      "freshness_state": "fresh",
+      "summary": "Character document for SPEC-000001.",
+      "version": "v1.0"
+    },
+    {
+      "document_id": "WORLD-SE-B2AACE",
+      "document_type": "world_setting",
+      "freshness_state": "fresh",
+      "summary": "World & setting for SPEC-000001.",
+      "version": "v1.0"
+    },
+    {
+      "document_id": "CHAPTER-4BE0A0",
+      "document_type": "chapter_outline_document",
+      "freshness_state": "fresh",
+      "summary": "Chapter outline for SPEC-000001.",
+      "version": "v1.0"
+    },
+    {
+      "document_id": "REVISION-3AD69E",
+      "document_type": "revision_plan",
+      "freshness_state": "fresh",
+      "summary": "Revision plan for SPEC-000001.",
+      "version": "v1.0"
+    }
+  ],
+  "commercial_positioning": null,
+  "compiled_governing_snapshot": {
+    "compiled_from_revision_id": "SPEC-000001",
+    "freshness_state": "fresh",
+    "lock_status": "locked",
+    "reconcile_state": "not_required",
+    "snapshot_id": "GSNAP-SPEC-000001",
+    "source_document_ids": [
+      "SPEC-000001",
+      "STRUCT-000001",
+      "SCENES-000001"
+    ],
+    "stale_reasons": []
+  },
+  "continuity_plan": {
+    "canonical_facts": [
+      "The first confirmed rewrite hits a labor riot casualty list three days before the election debate.",
+      "Mara's predecessor disappeared after filing a provenance exception report.",
+      "The archive's cold storage sublevels are the only zone with unmirrored checksum history."
+    ],
+    "setup_payoff_pairs": [
+      "Corrupted casualty list / public hearing reveal of rewrite engine",
+      "Predecessor's vanished exception report / recovered checksum trail",
+      "Jonah's leaked market ledger / proof of buyer-side tampering"
+    ],
+    "unresolved_threads": [
+      "Who authorized the rewrite engine's original deployment?",
+      "Which records have already been irreversibly laundered?"
+    ]
+  },
+  "dependencies": [
+    {
+      "document_id": "CPT-000001",
+      "document_type": "concept_packet",
+      "freshness_state": "fresh",
+      "impact_level": "material",
+      "reconcile_state": "not_required",
+      "relation": "depends_on",
+      "summary": "The Blueprint preserves the approved concept direction and reader promise."
+    },
+    {
+      "document_id": "RSH-000001",
+      "document_type": "research_packet",
+      "freshness_state": "fresh",
+      "impact_level": "advisory",
+      "reconcile_state": "not_required",
+      "relation": "informs",
+      "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites."
+    }
+  ],
+  "export_posture": {
+    "release_bundle": {
+      "audit_notes": [
+        "Release exports must include the locked spec snapshot and QA/revision evidence.",
+        "Release manifest must state the originality-safe posture for imported packs."
+      ],
+      "required_artifacts": [
+        "novel_spec",
+        "scene_plan",
+        "chapter_packet",
+        "continuity_ledger",
+        "qa_results",
+        "revision_log",
+        "editorial_brief",
+        "export_manifest"
+      ],
+      "scope": "release"
+    },
+    "working_bundle": {
+      "audit_notes": [
+        "Checkpoint and working exports must retain the surfaced upstream planning matrix.",
+        "Runtime-control provenance must remain visible in working bundles."
+      ],
+      "required_artifacts": [
+        "novel_spec",
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "chapter_packet"
+      ],
+      "scope": "project"
+    }
+  },
+  "governance": {
+    "compatibility_fields": {
+      "lock_status": "locked",
+      "metadata.status": "locked"
+    },
+    "export_state": "ready_with_warnings",
+    "freshness_state": "fresh",
+    "governing_state": "locked",
+    "lifecycle_state": "active",
+    "notes": [
+      "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
+      "Hybrid is the default operating mode; lock remains explicit for governing downstream work."
+    ],
+    "readiness_state": "passed",
+    "reconcile_state": "not_required",
+    "review_state": "approved"
+  },
+  "governing_baseline": {
+    "approved_revision_id": "SPEC-000001",
+    "baseline_id": "GBASE-SPEC-000001",
+    "compiled_snapshot_id": "GSNAP-SPEC-000001",
+    "freshness_state": "fresh",
+    "notes": [
+      "The reviewed Blueprint baseline governs downstream planning and drafting.",
+      "Future upstream changes must mark the compiled snapshot stale until reconcile is complete."
+    ],
+    "reconcile_state": "not_required",
+    "source_document_ids": [
+      "SPEC-000001",
+      "STRUCT-000001",
+      "SCENES-000001"
+    ],
+    "status": "locked"
+  },
+  "linked_documents": [
+    {
+      "document_id": "STRUCT-000001",
+      "document_type": "structure_model",
+      "governing_relationship": "governing_child",
+      "role": "story structure child",
+      "summary": "Beat scaffold derived from the approved Blueprint."
+    },
+    {
+      "document_id": "SCENES-000001",
+      "document_type": "scene_plan",
+      "governing_relationship": "governing_child",
+      "role": "chapter planning child",
+      "summary": "Planning Board rows derived from the approved Blueprint."
+    },
+    {
+      "document_id": "GSNAP-SPEC-000001",
+      "document_type": "compiled_governing_snapshot",
+      "governing_relationship": "compiled_snapshot",
+      "role": "compiled downstream lock snapshot",
+      "summary": "Current drafting/planning engines consume this locked compiled governing snapshot."
+    },
+    {
+      "document_id": "MARKET-P-CC82EE",
+      "document_type": "market_positioning",
+      "governing_relationship": "governing_child",
+      "role": "market positioning child",
+      "summary": "Market positioning for SPEC-000001."
+    },
+    {
+      "document_id": "STORY-ST-2EDF99",
+      "document_type": "story_structure",
+      "governing_relationship": "governing_child",
+      "role": "story structure child",
+      "summary": "Story structure for SPEC-000001."
+    },
+    {
+      "document_id": "CHARACTE-21B4C2",
+      "document_type": "character_document",
+      "governing_relationship": "governing_child",
+      "role": "character document child",
+      "summary": "Character document for SPEC-000001."
+    },
+    {
+      "document_id": "WORLD-SE-B2AACE",
+      "document_type": "world_setting",
+      "governing_relationship": "governing_child",
+      "role": "world setting child",
+      "summary": "World & setting for SPEC-000001."
+    },
+    {
+      "document_id": "CHAPTER-4BE0A0",
+      "document_type": "chapter_outline_document",
+      "governing_relationship": "governing_child",
+      "role": "chapter outline document child",
+      "summary": "Chapter outline for SPEC-000001."
+    },
+    {
+      "document_id": "REVISION-3AD69E",
+      "document_type": "revision_plan",
+      "governing_relationship": "governing_child",
+      "role": "revision plan child",
+      "summary": "Revision plan for SPEC-000001."
+    }
+  ],
+  "lock_status": "locked",
+  "metadata": {
+    "created": "2025-01-28",
+    "depends_on": [
+      "CPT-000001"
+    ],
+    "id": "SPEC-000001",
+    "provenance": {
+      "rights": "owned",
+      "source": "generated"
+    },
+    "status": "locked",
+    "summary": "Archive Siege flagship Novel Spec.",
+    "tags": [
+      "spec",
+      "archive-siege",
+      "flagship"
+    ],
+    "type": "novel_spec",
+    "updated": "2025-01-28",
+    "version": "v1.0"
+  },
+  "mode_metadata": {
+    "active_document_stack": [],
+    "default_mode": true,
+    "hidden_document_types": [],
+    "mode_note": "Hybrid is the default operating mode; lock remains explicit for governing downstream work.",
+    "mode_origin": "",
+    "mode_set_at": "",
+    "required_before_drafting": [],
+    "stronger_lock_posture": false,
+    "workflow_mode": "hybrid"
+  },
+  "qa_expectations": [
+    "Maintain tight third-person POV discipline around Mara.",
+    "Every major revelation must be evidence-backed on the page.",
+    "Institutional stakes must escalate alongside personal cost.",
+    "Preserve originality posture by using imported packs as abstract guidance, not reusable text."
+  ],
+  "relationships": null,
+  "revision_posture": null,
+  "runtime_controls": {
+    "control_notes": [
+      "Framework, genre, and style defaults are surfaced as explicit controls rather than hidden generation settings.",
+      "Imported extraction packs remain inspectable and editable, but unknown-rights packs stay in structured abstraction mode."
+    ],
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "selected_packs": {
+      "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+      "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
+      "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+      "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"
+    },
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1"
+  },
+  "schema_authority": {
+    "authoritative_layer": "src/novelwriter/models.py",
+    "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+    "drift_status": "aligned",
+    "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
+    "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist."
+  },
+  "setting_plan": null,
+  "story_architecture": null,
+  "style_controls": {
+    "banned_moves": [
+      "unearned conspiracy omniscience",
+      "ornamental exposition",
+      "twist without evidence trail"
+    ],
+    "content_intensity": 0.61,
+    "diction": 0.48,
+    "narration_distance": 0.38,
+    "palette_id": "SP-SUSPENSE-CLIPPED-V1",
+    "rhythm": 0.79,
+    "tone": 0.62
+  },
+  "world_rules": null
+}
