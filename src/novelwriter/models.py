@@ -55,9 +55,10 @@ class GovernanceStateSnapshot(BaseModel):
 
 
 class ModeMetadata(BaseModel):
-    """Project/workflow mode configuration for hybrid, quick_draft, heavy_outliner, discovery, and series modes.
+    """Project/workflow mode configuration.
 
-    Hybrid is the default operating mode.  Quick Draft is a constrained
+    Covers hybrid, quick_draft, heavy_outliner, discovery, and series
+    modes.  Hybrid is the default operating mode.  Quick Draft is a constrained
     auxiliary mode with the strongest lock posture.  Heavy Outliner,
     Discovery, and Series exist as conceptual modes but are not yet fully
     operational (deferred).
@@ -240,7 +241,9 @@ class SeedPacket(BaseModel):
                     "extraction_notes": "Themes inferred from synopsis.",
                 }
             ],
-            "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
+            "forward_compat_notes": (
+                "Additional extraction fields may be added" " for richer seed analysis."
+            ),
         },
     )
 
@@ -295,7 +298,9 @@ class ConceptPacket(BaseModel):
                     "risk_flags": ["claustrophobic content"],
                 }
             ],
-            "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
+            "forward_compat_notes": (
+                "Scoring fields may be appended" " as the assessment module matures."
+            ),
         },
     )
 
@@ -911,7 +916,9 @@ class WorldSettingDocument(BaseModel):
                             "rule": "Official records flow through a provenance chain.",
                             "cost": "Manual rewrite leaves a trace signature.",
                             "exception": "Cold-storage mirror gaps can hide tampering.",
-                            "enforcement_notes": "Drafts and QA should make the evidence trail legible.",
+                            "enforcement_notes": (
+                                "Drafts and QA should make" " the evidence trail legible."
+                            ),
                         }
                     ],
                 }
@@ -1040,7 +1047,9 @@ class RevisionPlanDocument(BaseModel):
                         {
                             "priority": "developmental",
                             "goal": "Clarify how evidence escalates public stakes.",
-                            "guardrail": "Do not collapse the institutional process into exposition.",
+                            "guardrail": (
+                                "Do not collapse the institutional" " process into exposition."
+                            ),
                         }
                     ],
                     "non_regression_constraints": [
@@ -1113,7 +1122,11 @@ class NovelSpec(BaseModel):
                         "workflow_mode": "hybrid",
                         "default_mode": True,
                         "stronger_lock_posture": False,
-                        "mode_note": "Hybrid is the accepted default mode. Blueprint governance is explicit; upstream edits are impact-aware.",
+                        "mode_note": (
+                            "Hybrid is the accepted default mode."
+                            " Blueprint governance is explicit;"
+                            " upstream edits are impact-aware."
+                        ),
                     },
                     "governance": {
                         "lifecycle_state": "active",
@@ -1128,8 +1141,14 @@ class NovelSpec(BaseModel):
                             "lock_status": "locked",
                         },
                         "notes": [
-                            "Novel Blueprint remains editable only through explicit unlock/change-control behavior.",
-                            "Hybrid mode keeps Blueprint governance explicit while allowing impact-aware upstream edits.",
+                            (
+                                "Novel Blueprint remains editable only through"
+                                " explicit unlock/change-control behavior."
+                            ),
+                            (
+                                "Hybrid mode keeps Blueprint governance explicit"
+                                " while allowing impact-aware upstream edits."
+                            ),
                         ],
                     },
                     "linked_documents": [
@@ -1152,7 +1171,10 @@ class NovelSpec(BaseModel):
                             "document_type": "compiled_governing_snapshot",
                             "role": "compiled downstream lock snapshot",
                             "governing_relationship": "compiled_snapshot",
-                            "summary": "Current drafting/planning engines consume this locked compiled governing snapshot.",
+                            "summary": (
+                                "Current drafting/planning engines consume"
+                                " this locked compiled governing snapshot."
+                            ),
                         },
                     ],
                     "dependencies": [
@@ -1163,7 +1185,10 @@ class NovelSpec(BaseModel):
                             "impact_level": "material",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": "The Blueprint preserves the approved concept direction and reader promise.",
+                            "summary": (
+                                "The Blueprint preserves the approved"
+                                " concept direction and reader promise."
+                            ),
                         },
                         {
                             "document_id": "RSH-000001",
@@ -1172,7 +1197,11 @@ class NovelSpec(BaseModel):
                             "impact_level": "advisory",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": "Research remains upstream context that can trigger impact review without silent Blueprint rewrites.",
+                            "summary": (
+                                "Research remains upstream context that can"
+                                " trigger impact review without silent"
+                                " Blueprint rewrites."
+                            ),
                         },
                     ],
                     "governing_baseline": {
@@ -1184,8 +1213,15 @@ class NovelSpec(BaseModel):
                         "freshness_state": "fresh",
                         "reconcile_state": "not_required",
                         "notes": [
-                            "The reviewed Blueprint baseline governs downstream planning and drafting.",
-                            "Future upstream changes must mark the compiled snapshot stale until reconcile is complete.",
+                            (
+                                "The reviewed Blueprint baseline governs"
+                                " downstream planning and drafting."
+                            ),
+                            (
+                                "Future upstream changes must mark the"
+                                " compiled snapshot stale until"
+                                " reconcile is complete."
+                            ),
                         ],
                     },
                     "compiled_governing_snapshot": {
@@ -1200,9 +1236,17 @@ class NovelSpec(BaseModel):
                     "schema_authority": {
                         "authoritative_layer": "src/novelwriter/models.py",
                         "exported_examples_path": "pipeline/03_PIPELINE/schemas/examples",
-                        "documented_source": "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+                        "documented_source": (
+                            "docs/architecture/"
+                            "07_ADR_0002__SCHEMA_AUTHORITY"
+                            "_AND_DOCUMENT_BOUNDARIES.md"
+                        ),
                         "drift_status": "aligned",
-                        "first_class_document_expectation": "Promote a document only after the authoritative Pydantic model, exported example/schema, and tests exist.",
+                        "first_class_document_expectation": (
+                            "Promote a document only after the"
+                            " authoritative Pydantic model, exported"
+                            " example/schema, and tests exist."
+                        ),
                     },
                     "child_document_summaries": [
                         {
@@ -1264,7 +1308,11 @@ class NovelSpec(BaseModel):
                     "story_architecture": {
                         "beat_model": "3-act",
                         "framework_id": "save-the-cat",
-                        "framework_notes": "Default commercial thriller scaffold accepted with visible catalyst, midpoint, and finale checkpoints.",
+                        "framework_notes": (
+                            "Default commercial thriller scaffold accepted"
+                            " with visible catalyst, midpoint,"
+                            " and finale checkpoints."
+                        ),
                         "act_summaries": ["Act 1 setup", "Act 2 escalation", "Act 3 resolution"],
                         "midpoint_turn": "Signal reveals betrayal.",
                         "climax_design": "Signal decoded under whiteout.",
@@ -1304,10 +1352,21 @@ class NovelSpec(BaseModel):
                         {
                             "rule_id": "WRLD-000001",
                             "domain": "archive-governance",
-                            "rule": "Official records flow through a provenance chain that should be immutable.",
-                            "cost": "Any manual rewrite leaves a trace signature or requires inside access.",
-                            "exception": "Cold-storage mirror gaps can hide short windows of tampering.",
-                            "enforcement_notes": "Drafts and QA should make the evidence trail legible on the page.",
+                            "rule": (
+                                "Official records flow through a provenance"
+                                " chain that should be immutable."
+                            ),
+                            "cost": (
+                                "Any manual rewrite leaves a trace signature"
+                                " or requires inside access."
+                            ),
+                            "exception": (
+                                "Cold-storage mirror gaps can hide" " short windows of tampering."
+                            ),
+                            "enforcement_notes": (
+                                "Drafts and QA should make the evidence"
+                                " trail legible on the page."
+                            ),
                         }
                     ],
                     "chapter_plan": {
@@ -1338,8 +1397,15 @@ class NovelSpec(BaseModel):
                             "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
                         },
                         "control_notes": [
-                            "Imported extraction packs remain surfaced as inspectable structured controls.",
-                            "Unknown-rights packs stay in abstraction-only downstream mode unless explicitly cleared.",
+                            (
+                                "Imported extraction packs remain surfaced"
+                                " as inspectable structured controls."
+                            ),
+                            (
+                                "Unknown-rights packs stay in"
+                                " abstraction-only downstream mode"
+                                " unless explicitly cleared."
+                            ),
                         ],
                     },
                     "continuity_plan": {
@@ -1353,7 +1419,9 @@ class NovelSpec(BaseModel):
                             {
                                 "priority": "developmental",
                                 "goal": "Clarify how evidence escalates public stakes.",
-                                "guardrail": "Do not collapse the institutional process into exposition.",
+                                "guardrail": (
+                                    "Do not collapse the institutional" " process into exposition."
+                                ),
                             }
                         ],
                         "non_regression_constraints": [
@@ -1378,7 +1446,10 @@ class NovelSpec(BaseModel):
                                 "revision_log",
                             ],
                             "audit_notes": [
-                                "Release export must carry the locked spec snapshot and audit trail."
+                                (
+                                    "Release export must carry the locked"
+                                    " spec snapshot and audit trail."
+                                )
                             ],
                         },
                     },
@@ -1898,7 +1969,11 @@ class ChapterPacket(BaseModel):
                         "workflow_mode": "quick_draft",
                         "default_mode": False,
                         "stronger_lock_posture": True,
-                        "mode_note": "Chapter packets in the current MVP inherit the strongest lock posture while Hybrid mode groundwork is added.",
+                        "mode_note": (
+                            "Chapter packets in the current MVP inherit"
+                            " the strongest lock posture while Hybrid"
+                            " mode groundwork is added."
+                        ),
                     },
                     "governance": {
                         "lifecycle_state": "active",
@@ -1914,7 +1989,11 @@ class ChapterPacket(BaseModel):
                         },
                         "notes": [
                             "Chapter Brief approval governs the paired chapter draft.",
-                            "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+                            (
+                                "Upstream changes should mark the chapter"
+                                " packet stale or conflicting until"
+                                " reconcile is explicit."
+                            ),
                         ],
                     },
                     "dependencies": [
@@ -1925,7 +2004,10 @@ class ChapterPacket(BaseModel):
                             "impact_level": "blocking",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": "The approved Blueprint governs the chapter brief and downstream draft.",
+                            "summary": (
+                                "The approved Blueprint governs the"
+                                " chapter brief and downstream draft."
+                            ),
                         },
                         {
                             "document_id": "PLAN-SPEC-000001-001",
@@ -1934,7 +2016,9 @@ class ChapterPacket(BaseModel):
                             "impact_level": "material",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": "The chapter brief derives from the approved Planning Board row.",
+                            "summary": (
+                                "The chapter brief derives from" " the approved Planning Board row."
+                            ),
                         },
                         {
                             "document_id": "GSNAP-SPEC-000001",
@@ -1943,7 +2027,11 @@ class ChapterPacket(BaseModel):
                             "impact_level": "blocking",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs.",
+                            "summary": (
+                                "Current draft execution consumes the"
+                                " compiled governing snapshot, not a"
+                                " silent live rewrite of upstream docs."
+                            ),
                         },
                     ],
                     "compiled_governing_snapshot": {
@@ -1975,7 +2063,11 @@ class ChapterPacket(BaseModel):
                                 "obligation_id": "struct:hook",
                                 "category": "structure",
                                 "label": "Opening hook must foreground altered records.",
-                                "summary": "Chapter 1 must establish the archive-forensics problem as the visible engine.",
+                                "summary": (
+                                    "Chapter 1 must establish the"
+                                    " archive-forensics problem"
+                                    " as the visible engine."
+                                ),
                                 "source_ref_ids": ["predraft:structure_model"],
                                 "expected_signals": [
                                     "altered casualty list",
@@ -2023,7 +2115,9 @@ class ChapterPacket(BaseModel):
                         "framework_id": "save-the-cat",
                         "planning_mode": "locked-spec-driven",
                     },
-                    "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+                    "manuscript_html": (
+                        "<p>Mara preserved the altered" " casualty list before dawn.</p>"
+                    ),
                     "manuscript_revision_ids": ["MANU-000001"],
                     "chapter_brief": {
                         "document_id": "BRIEF-CHPK-ARCHIVE-001",
@@ -2060,7 +2154,11 @@ class ChapterPacket(BaseModel):
                                 "approval_status": "approved",
                             },
                             "notes": [
-                                "The chapter brief remains the governed execution plan for the paired prose draft."
+                                (
+                                    "The chapter brief remains the governed"
+                                    " execution plan for the paired"
+                                    " prose draft."
+                                )
                             ],
                         },
                         "dependencies": [],
@@ -2069,7 +2167,9 @@ class ChapterPacket(BaseModel):
                     "chapter_draft": {
                         "document_id": "MANU-000001",
                         "document_type": "chapter_draft",
-                        "manuscript_html": "<p>Mara preserved the altered casualty list before dawn.</p>",
+                        "manuscript_html": (
+                            "<p>Mara preserved the altered" " casualty list before dawn.</p>"
+                        ),
                         "manuscript_revision_ids": ["MANU-000001"],
                         "governance": {
                             "lifecycle_state": "active",
@@ -2081,7 +2181,11 @@ class ChapterPacket(BaseModel):
                             "export_state": "ready",
                             "compatibility_fields": {"manuscript_revision_ids": "MANU-000001"},
                             "notes": [
-                                "The chapter draft is the prose manuscript paired to the governed chapter brief."
+                                (
+                                    "The chapter draft is the prose"
+                                    " manuscript paired to the governed"
+                                    " chapter brief."
+                                )
                             ],
                         },
                         "dependencies": [],
@@ -2100,8 +2204,14 @@ class ChapterPacket(BaseModel):
                             "status": "committed",
                             "source_refs": ["predraft:structure_model", "predraft:scene_plan"],
                             "impacted_refs": ["cast:CHAR-000001", "world:ledger-custody"],
-                            "upstream_rationale": "The opening hook must preserve the evidence-chain trigger event.",
-                            "ledger_effect_preview": "Adds a knowledge entry tying Mara to the first preserved record.",
+                            "upstream_rationale": (
+                                "The opening hook must preserve"
+                                " the evidence-chain trigger event."
+                            ),
+                            "ledger_effect_preview": (
+                                "Adds a knowledge entry tying Mara"
+                                " to the first preserved record."
+                            ),
                         }
                     ],
                     "qa_gate_results": [
@@ -2120,7 +2230,9 @@ class ChapterPacket(BaseModel):
                                 "archive evidence chain",
                             ],
                             "observed_signals": ["altered casualty list", "archive evidence chain"],
-                            "decision_basis": "Expected structural and scene signals are present in the draft.",
+                            "decision_basis": (
+                                "Expected structural and scene signals" " are present in the draft."
+                            ),
                             "failed_obligations": [],
                         }
                     ],
@@ -2132,7 +2244,10 @@ class ChapterPacket(BaseModel):
                             "title": "Sharpen archive-forensics hook",
                             "description": "Keep the archive engine visible in the opening beats.",
                             "source_gate_id": "chapter-plan-alignment",
-                            "proposed_fix": "Move the altered casualty-list discovery into the opening paragraph.",
+                            "proposed_fix": (
+                                "Move the altered casualty-list discovery"
+                                " into the opening paragraph."
+                            ),
                             "accepted_changes": ["Moved the evidence discovery beat earlier."],
                             "rejected_changes": [],
                             "manuscript_revision_ids": ["MANU-000001"],
