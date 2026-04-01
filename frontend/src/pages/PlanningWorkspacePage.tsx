@@ -2,10 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DndContext, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
-import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { getPlanningBoard, reorderPlanningBoard } from '../api/client';
-import type { PlanningBoardChapter } from '../types/api';
 import { reorderChapterIds } from '../utils/planning';
 import { useAppStore } from '../store/appStore';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -14,36 +12,11 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
-
-function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardChapter; selected: boolean; onSelect: () => void }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: chapter.chapter_id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.75 : 1,
-  };
-  return (
-    <article
-      ref={setNodeRef}
-      style={style}
-      className={`cork-card ${selected ? 'selected' : ''}`}
-      onClick={onSelect}
-      {...attributes}
-      {...listeners}
-    >
-      <header>
-        <div className="cork-card-kicker">Chapter {chapter.chapter_number}</div>
-        <h4>{chapter.title}</h4>
-      </header>
-      <p>{chapter.summary}</p>
-      <div className="cork-meta">POV: {chapter.pov_character} · Target: {chapter.word_count_target.toLocaleString()} words</div>
-      <ul>
-        {chapter.key_events.slice(0, 3).map((event) => <li key={event}>{event}</li>)}
-      </ul>
-      <div className="cork-card-hint">Drag to reorder</div>
-    </article>
-  );
-}
+import { PlanningBoardTabs } from '../components/planning/PlanningBoardTabs';
+import { PlanningBinderRow } from '../components/planning/PlanningBinderRow';
+import { SortablePlanningCard } from '../components/planning/SortablePlanningCard';
+import type { PlanningBoardChapter } from '../types/api';
+import '../styles/planning-board.css';
 
 export function PlanningWorkspacePage() {
   const { runId } = useParams<{ runId: string }>();
@@ -101,7 +74,7 @@ export function PlanningWorkspacePage() {
     const overId = event.over?.id ? String(event.over.id) : null;
     const nextOrder = reorderChapterIds(data.chapter_order, activeId, overId);
     if (nextOrder === data.chapter_order) return;
-    reorderMutation.mutate({ order: nextOrder, selectedId: selectedId });
+    reorderMutation.mutate({ order: nextOrder, selectedId });
   };
 
   if (isLoading) return <LoadingSpinner message="Loading planning board…" />;
@@ -129,7 +102,7 @@ export function PlanningWorkspacePage() {
 
   return (
     <div className="planning-workspace-page">
-      <div className="page-header">
+      <div className="page-header planning-workspace-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Planning Board</h1>
@@ -152,42 +125,25 @@ export function PlanningWorkspacePage() {
       </div>
 
       <div className="planning-toolbar">
-        <div className="planning-view-tabs" role="tablist" aria-label="planning views">
-          {(['binder', 'outliner', 'corkboard'] as const).map((candidate) => (
-            <button
-              key={candidate}
-              className={`planning-view-tab ${view === candidate ? 'active' : ''}`}
-              onClick={() => setView(candidate)}
-              role="tab"
-              aria-selected={view === candidate}
-            >
-              {candidate}
-            </button>
-          ))}
-        </div>
+        <PlanningBoardTabs view={view} onChange={setView} />
         <p className="planning-toolbar-hint">Select a view to inspect structure, details, or sequence.</p>
       </div>
 
       {view === 'binder' && (
         <div className="card planning-panel">
           <div className="card-header"><h3 className="card-title">Chapter Binder</h3></div>
-          <div className="card-body">
+          <div className="card-body planning-binder-body">
             {orderedChapters.length === 0 ? (
               <p className="planning-empty">No chapters are available yet. Complete planning first.</p>
             ) : null}
             {orderedChapters.map((chapter) => (
-              <button
+              <PlanningBinderRow
                 key={chapter.chapter_id}
-                className={`binder-row ${selectedId === chapter.chapter_id ? 'active' : ''}`}
-                onClick={() => setSelected(chapter.chapter_id)}
+                chapter={chapter}
+                selected={selectedId === chapter.chapter_id}
+                onSelect={() => setSelected(chapter.chapter_id)}
                 disabled={reorderMutation.isPending}
-              >
-                <div>
-                  <strong>Ch {chapter.chapter_number}</strong> — {chapter.title}
-                  <div className="binder-row-meta">Arc: {chapter.emotional_arc} • {chapter.word_count_target.toLocaleString()} words</div>
-                </div>
-                <span className="binder-row-chevron">›</span>
-              </button>
+              />
             ))}
           </div>
         </div>
@@ -196,13 +152,25 @@ export function PlanningWorkspacePage() {
       {view === 'outliner' && (
         <div className="card planning-panel">
           <div className="card-header"><h3 className="card-title">Chapter Outline</h3></div>
-          <div className="card-body">
+          <div className="card-body planning-outline-body">
             {orderedChapters.map((chapter) => (
-              <div key={chapter.chapter_id} className="outline-item">
+              <article
+                key={chapter.chapter_id}
+                className={`outline-item ${selectedId === chapter.chapter_id ? 'active' : ''}`}
+                onClick={() => setSelected(chapter.chapter_id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setSelected(chapter.chapter_id);
+                  }
+                }}
+              >
                 <h4>Chapter {chapter.chapter_number}: {chapter.title}</h4>
                 <p>{chapter.summary}</p>
                 <p className="text-sm text-muted">POV {chapter.pov_character} · {chapter.word_count_target.toLocaleString()} words</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -216,7 +184,7 @@ export function PlanningWorkspacePage() {
                 <p className="planning-empty">No corkboard cards yet. Planning artifacts will appear here.</p>
               ) : null}
               {orderedChapters.map((chapter) => (
-                <SortableCard
+                <SortablePlanningCard
                   key={chapter.chapter_id}
                   chapter={chapter}
                   selected={selectedId === chapter.chapter_id}

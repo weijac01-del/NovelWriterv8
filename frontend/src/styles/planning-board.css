@@ -1,0 +1,272 @@
+.planning-hub-page,
+.planning-workspace-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.planning-hub-header,
+.planning-workspace-header {
+  align-items: flex-start;
+}
+
+.planning-hub-intro {
+  border: 1px solid var(--border-color);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg)) 0%, var(--card-bg) 48%);
+}
+
+.planning-hub-intro-body {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.planning-hub-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.planning-hub-stat-box {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  background: color-mix(in srgb, var(--surface-muted) 70%, transparent);
+  font-size: 0.9rem;
+}
+
+.planning-hub-stat-box span {
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+.planning-hub-board-list-body {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.planning-hub-board-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.85rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.planning-hub-board-row:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-color));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.planning-hub-board-row-main {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.planning-hub-board-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.planning-hub-board-title-wrap h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.planning-hub-board-run {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+
+.planning-hub-board-summary,
+.planning-hub-board-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.planning-hub-board-meta {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.planning-hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.planning-empty-state-card h3 {
+  margin: 0 0 0.4rem;
+}
+
+.planning-toolbar {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: var(--card-bg);
+}
+
+.planning-view-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 0.5rem;
+}
+
+.planning-view-tab {
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: transparent;
+  padding: 0.5rem 0.65rem;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease;
+}
+
+.planning-view-tab:hover {
+  transform: translateY(-1px);
+}
+
+.planning-view-tab.active {
+  border-color: color-mix(in srgb, var(--accent-primary) 60%, var(--border-color));
+  background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
+}
+
+.planning-view-tab-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.planning-view-tab-description {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.planning-binder-body,
+.planning-outline-body {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.planning-binder-row {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  background: var(--card-bg);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.planning-binder-row:hover,
+.planning-binder-row.active {
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+
+.planning-binder-row-primary h4 {
+  margin: 0.12rem 0 0;
+  font-size: 0.95rem;
+}
+
+.planning-binder-row-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.planning-binder-row-chevron {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+}
+
+.outline-item {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.7rem;
+  margin: 0;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.outline-item.active,
+.outline-item:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+  background: color-mix(in srgb, var(--accent-primary) 7%, var(--card-bg));
+}
+
+.cork-grid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.cork-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: var(--card-bg);
+  transition: border-color 140ms ease, box-shadow 160ms ease;
+}
+
+.cork-card.selected {
+  border-color: color-mix(in srgb, var(--accent-primary) 58%, var(--border-color));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+}
+
+.cork-card.dragging {
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.16);
+}
+
+.cork-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cork-card-header h4 {
+  margin: 0.2rem 0 0;
+}
+
+.cork-card-drag-handle {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.3rem 0.45rem;
+  background: color-mix(in srgb, var(--surface-muted) 75%, transparent);
+  color: var(--text-muted);
+  cursor: grab;
+  line-height: 1;
+}
+
+.cork-card-drag-handle:active {
+  cursor: grabbing;
+}
+
+.cork-card-select {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  margin-top: 0.5rem;
+  padding: 0;
+}
+
+.cork-card-hint {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
