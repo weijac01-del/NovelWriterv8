@@ -920,6 +920,13 @@ export function WorkstationPage() {
 
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
+  const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(Date.now());
+
+  useEffect(() => {
+    if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
+      setLastRefreshedAt(Date.now());
+    }
+  }, [graphQuery.data, chapterPacketsQuery.data, workflowQuery.data]);
 
   const modeTransitionMutation = useMutation({
     mutationFn: (targetMode: 'hybrid' | 'quick_draft') => {
@@ -944,6 +951,14 @@ export function WorkstationPage() {
 
   const handleModeTransitionConfirm = (targetMode: 'hybrid' | 'quick_draft') => {
     modeTransitionMutation.mutate(targetMode);
+  };
+
+  const refreshWorkstationData = () => {
+    queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
+    queryClient.invalidateQueries({ queryKey: ['chapter-packets', projectId] });
+    queryClient.invalidateQueries({ queryKey: ['workflow-state', projectId] });
+    queryClient.invalidateQueries({ queryKey: ['planning-grid', projectId] });
+    queryClient.invalidateQueries({ queryKey: ['runtime-control-detail', projectId] });
   };
 
   const renderStageRail = () => (
@@ -1155,6 +1170,10 @@ export function WorkstationPage() {
         <div>
           <div className="ws-section-title">Writer Actions</div>
           <div className="ws-section-subtitle">Take the next governed step without opening system details.</div>
+        </div>
+        <div className="text-xs text-muted">
+          Last updated {new Date(lastRefreshedAt).toLocaleTimeString()}
+          <button className="btn btn-ghost btn-sm" style={{ marginLeft: 8 }} onClick={refreshWorkstationData}>Refresh</button>
         </div>
       </div>
       <div className="flex gap-2 flex-wrap writer-action-zone">

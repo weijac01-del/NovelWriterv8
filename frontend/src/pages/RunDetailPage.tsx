@@ -23,12 +23,13 @@ function statusVariant(status?: string) {
 function formatDuration(value: unknown): string {
   if (value == null) return '—';
   if (typeof value === 'number') {
+    if (value === 0) return '—';
     if (value < 1000) return `${Math.round(value)}ms`;
     if (value < 60_000) return `${(value / 1000).toFixed(1)}s`;
     return `${(value / 60_000).toFixed(1)}m`;
   }
   const s = String(value);
-  return s ? s : '—';
+  return s && s !== '0' ? s : '—';
 }
 
 function formatStatusLabel(value: unknown): string {

@@ -71,6 +71,7 @@ export function ComparePage() {
       ['Lock State', artifact.lock_status ? formatLockStatus(artifact.lock_status) : '—'],
       ['Updated', (artifact.updated_at ?? artifact.metadata.updated ?? '—') as string],
     ];
+  const comparedUpdatedAt = (artifact?.updated_at ?? artifact?.metadata.updated) as string | undefined;
 
   return (
     <div>
@@ -89,6 +90,11 @@ export function ComparePage() {
           <p className="text-xs text-muted">
             Use this view to confirm exactly what changed before accepting, revising, or exporting the current document version.
           </p>
+          {comparedUpdatedAt && (
+            <p className="text-xs text-muted">
+              Current version updated {new Date(comparedUpdatedAt).toLocaleString()}.
+            </p>
+          )}
         </div>
         <div className="page-actions">
           <select

@@ -139,6 +139,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     const lower = f.name.toLowerCase();
     return lower.includes('manuscript') || lower.includes('novel') || lower.includes('draft');
   });
+  const primaryEditableArtifact = specArtifacts[0] ?? draftArtifacts[0] ?? artifacts[0] ?? null;
 
   const severityIcon = (severity: string) => {
     if (severity === 'error' || severity === 'critical') return '🔴';
@@ -671,8 +672,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           View Workflow Details
         </Link>
         <Link to={projectPath('/artifacts')} className="btn btn-secondary">
-          Browse All Documents
+          View in Document Library
         </Link>
+        {primaryEditableArtifact && (
+          <Link to={projectPath(`/editor/${encodeURIComponent(primaryEditableArtifact)}`)} className="btn btn-secondary">
+            Open in Editor
+          </Link>
+        )}
         <Link to={projectPath('/analytics')} className="btn btn-secondary" data-testid="open-progress-quality">
           📊 Progress &amp; Quality
         </Link>

@@ -156,6 +156,21 @@ export function AppLayout() {
     }
   };
 
+  const projectNavGroups: Array<{ label: string; items: typeof PROJECT_NAV_ITEMS }> = [
+    {
+      label: 'Create',
+      items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/workstation' || item.to === '/planning'),
+    },
+    {
+      label: 'Browse',
+      items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/dashboard' || item.to === '/runs' || item.to === '/artifacts'),
+    },
+    {
+      label: 'Analyze',
+      items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/analytics'),
+    },
+  ];
+
   return (
     <div className="app-layout">
       {/* ---- Global Rail ---- */}
@@ -208,20 +223,36 @@ export function AppLayout() {
         </div>
         {hasProject ? (
           <nav className="sidebar-nav">
-            {PROJECT_NAV_ITEMS.map((item) => (
-              <NavLink
-                key={`project-${item.to}`}
-                to={buildProjectPath(item.to, activeProjectId)}
-                className={() =>
-                  `sidebar-link sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
-                }
-                title={item.tooltip}
-                aria-label={item.ariaLabel}
-              >
-                <span className="sidebar-link-icon">{item.icon}</span>
-                {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
-              </NavLink>
+            {projectNavGroups.map((group) => (
+              <div key={group.label}>
+                {!projectRailCollapsed && <div className="sidebar-section-label">{group.label}</div>}
+                {group.items.map((item) => (
+                  <NavLink
+                    key={`project-${item.to}`}
+                    to={buildProjectPath(item.to, activeProjectId)}
+                    className={() =>
+                      `sidebar-link sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
+                    }
+                    title={item.tooltip}
+                    aria-label={item.ariaLabel}
+                  >
+                    <span className="sidebar-link-icon">{item.icon}</span>
+                    {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
+                  </NavLink>
+                ))}
+                {!projectRailCollapsed && <div className="sidebar-divider" />}
+              </div>
             ))}
+            {!projectRailCollapsed && <div className="sidebar-section-label">Configure</div>}
+            <NavLink
+              to="/settings"
+              className={() => `sidebar-link ${navItemIsActive('/settings', location.pathname, location.search) ? 'active' : ''}`}
+              title="Workspace settings"
+              aria-label="Settings (workspace configuration)"
+            >
+              <span className="sidebar-link-icon">⚙️</span>
+              {!projectRailCollapsed && <span className="sidebar-link-label">Settings</span>}
+            </NavLink>
           </nav>
         ) : (
           !projectRailCollapsed && (
