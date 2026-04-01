@@ -24,8 +24,8 @@ describe('dashboard project context behavior', () => {
     vi.resetAllMocks();
     useAppStore.setState({
       lastSurface: 'planning-board',
-      lastProjectId: 'PROJ-001',
-      currentProjectId: 'PROJ-001',
+      lastProjectId: 'TEST-001',
+      currentProjectId: 'TEST-001',
       currentProjectTitle: 'Test Project',
       currentProjectRecord: DEFAULT_TEST_PROJECT,
     });
@@ -35,7 +35,7 @@ describe('dashboard project context behavior', () => {
         {
           checkpoint_id: 'RUN-001',
           status: 'completed',
-          project_id: 'PROJ-001',
+          project_id: 'TEST-001',
           project_title: 'Test Project',
           created_at: '2026-01-01T00:00:00Z',
           token_total: 1234,
@@ -48,10 +48,10 @@ describe('dashboard project context behavior', () => {
           artifact_id: 'SPEC-000001',
           type: 'novel_spec',
           lock_status: 'locked',
-          project_id: 'PROJ-001',
+          project_id: 'TEST-001',
           checkpoint_id: 'RUN-001',
           producer_step: 'spec',
-          project_ids: ['PROJ-001'],
+          project_ids: ['TEST-001'],
           run_ids: ['RUN-001'],
           revision_id: 'SPEC-000001',
           revision_count: 1,
@@ -80,7 +80,7 @@ describe('dashboard project context behavior', () => {
     await user.click(screen.getByRole('button', { name: '📋 Planning Board' }));
 
     await waitFor(() =>
-      expect(screen.getByText('/planning?project_id=PROJ-001')).toBeInTheDocument(),
+      expect(screen.getByText('/planning?project_id=TEST-001')).toBeInTheDocument(),
     );
   });
 

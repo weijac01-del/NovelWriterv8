@@ -16,10 +16,10 @@ describe('project selection page', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     useAppStore.setState({
-      currentProjectId: 'PROJ-001',
+      currentProjectId: 'TEST-001',
       currentProjectTitle: 'Test Project',
       currentProjectRecord: DEFAULT_TEST_PROJECT,
-      lastProjectId: 'PROJ-001',
+      lastProjectId: 'TEST-001',
     });
     vi.mocked(getProjects).mockResolvedValue({
       projects: [
@@ -45,7 +45,7 @@ describe('project selection page', () => {
     );
     expect(screen.getByText('Current project')).toBeInTheDocument();
     expect(screen.getAllByText('Test Project')).toHaveLength(2);
-    expect(screen.getAllByText('PROJ-001')).toHaveLength(2);
+    expect(screen.getAllByText('TEST-001')).toHaveLength(2);
 
     await user.click(screen.getByRole('button', { name: 'Clear Current Project' }));
 

@@ -53,7 +53,7 @@ describe('artifact browser', () => {
       expect(vi.mocked(getArtifacts)).toHaveBeenLastCalledWith({
         query: undefined,
         artifact_type: 'normalized_brief',
-        project_id: 'PROJ-001',
+        project_id: 'TEST-001',
       });
     });
   });
