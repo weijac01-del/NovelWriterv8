@@ -62,14 +62,49 @@ import type { ChildDocumentType } from '../types/api';
 
 export class ApiError extends Error {
   status: number;
+  payload?: unknown;
   constructor(
     status: number,
     message: string,
+    payload?: unknown,
   ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.payload = payload;
   }
+}
+
+type GovernanceBlocker = {
+  reason?: string;
+  source_doc_state?: string;
+  required_action?: string;
+};
+
+type GovernanceErrorPayload = {
+  operation?: 'draft' | 'export' | 'lock' | string;
+  project_id?: string;
+  document_id?: string | null;
+  blockers?: GovernanceBlocker[];
+  warnings?: GovernanceBlocker[];
+  mode_context?: {
+    active_mode?: string;
+    posture?: string;
+  };
+};
+
+function formatGovernanceError(detail: GovernanceErrorPayload): string {
+  const operationLabel = detail.operation ? `${detail.operation} blocked by governance` : 'Governance blocked operation';
+  const blockers = (detail.blockers ?? [])
+    .map((blocker) => {
+      const reason = blocker.reason ?? 'Governance blocker';
+      const action = blocker.required_action ? `Action: ${blocker.required_action}` : '';
+      const source = blocker.source_doc_state ? `Source: ${blocker.source_doc_state}` : '';
+      return [reason, action, source].filter(Boolean).join(' · ');
+    })
+    .filter(Boolean);
+  if (blockers.length === 0) return operationLabel;
+  return `${operationLabel}: ${blockers.join(' | ')}`;
 }
 
 function withProjectQuery(path: string, projectId?: string | null): string {
@@ -94,7 +129,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   if (!resp.ok) {
     const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
-    throw new ApiError(resp.status, String(detail || 'Request failed'));
+    if (detail && typeof detail === 'object') {
+      const governancePayload = detail as GovernanceErrorPayload;
+      const message = Array.isArray(governancePayload.blockers)
+        ? formatGovernanceError(governancePayload)
+        : JSON.stringify(detail);
+      throw new ApiError(resp.status, message, detail);
+    }
+    throw new ApiError(resp.status, String(detail || 'Request failed'), detail);
   }
   return (data ?? {}) as T;
 }

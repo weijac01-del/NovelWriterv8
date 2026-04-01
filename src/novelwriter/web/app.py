@@ -3417,22 +3417,52 @@ def _enforce_governance_gate(
 ) -> None:
     """Enforce governance readiness before draft/export/lock operations.
 
-    Raises ``HTTPException(409)`` when governance blocks the operation.
-    Silently permits the operation if the governance engine has not been
-    initialised for this project (graceful degradation).
+    Raises ``HTTPException`` with a structured blocker payload whenever
+    governance cannot be evaluated or blocks the operation.
     """
-    # Import the governance engine lazily so deployments without governance
-    # configured can still operate (graceful degradation). Only treat an
-    # ImportError as "governance not configured"; all other errors should
-    # fail closed so governance cannot be bypassed due to runtime issues.
+    def _governance_error_payload(
+        *,
+        blockers: list[dict[str, str]],
+        warnings: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        mode_metadata = _project_mode_metadata(project_id)
+        return {
+            "operation": check_type,
+            "project_id": project_id,
+            "document_id": document_id,
+            "blockers": blockers,
+            "warnings": warnings or [],
+            "mode_context": {
+                "active_mode": str(mode_metadata.get("workflow_mode") or "unknown"),
+                "posture": (
+                    "stronger_lock"
+                    if bool(mode_metadata.get("stronger_lock_posture"))
+                    else "balanced"
+                ),
+            },
+        }
+
+    # Import the governance engine lazily. Import/initialisation failures
+    # are fail-closed so governance cannot be bypassed by runtime issues.
     try:
         from novelwriter.governance.api import _get_or_create_engine
-    except ImportError:
-        logger.debug(
-            "Governance engine not configured for project %s — allowing operation",
+    except ImportError as exc:
+        logger.exception(
+            "Governance engine import failed for project %s",
             project_id,
         )
-        return
+        raise HTTPException(
+            status_code=503,
+            detail=_governance_error_payload(
+                blockers=[
+                    {
+                        "reason": "Governance service unavailable (import failure).",
+                        "source_doc_state": "governance.engine",
+                        "required_action": "Restore governance service dependencies.",
+                    }
+                ]
+            ),
+        ) from exc
     except Exception as exc:
         logger.exception(
             "Unexpected error importing governance engine for project %s",
@@ -3440,7 +3470,15 @@ def _enforce_governance_gate(
         )
         raise HTTPException(
             status_code=503,
-            detail="Governance service unavailable",
+            detail=_governance_error_payload(
+                blockers=[
+                    {
+                        "reason": "Governance service unavailable (import error).",
+                        "source_doc_state": "governance.engine",
+                        "required_action": "Retry after governance service recovery.",
+                    }
+                ]
+            ),
         ) from exc
 
     try:
@@ -3452,7 +3490,15 @@ def _enforce_governance_gate(
         )
         raise HTTPException(
             status_code=503,
-            detail="Governance service unavailable",
+            detail=_governance_error_payload(
+                blockers=[
+                    {
+                        "reason": "Governance service unavailable (initialization error).",
+                        "source_doc_state": "governance.engine",
+                        "required_action": "Retry after governance initialization recovery.",
+                    }
+                ]
+            ),
         ) from exc
 
     if check_type == "draft":
@@ -3469,8 +3515,19 @@ def _enforce_governance_gate(
         raise RuntimeError(f"Unknown governance check_type: {check_type!r}")
 
     if not ready:
-        detail = f"Governance blocks {check_type}: " + "; ".join(reasons)
-        raise HTTPException(status_code=409, detail=detail)
+        raise HTTPException(
+            status_code=409,
+            detail=_governance_error_payload(
+                blockers=[
+                    {
+                        "reason": str(reason),
+                        "source_doc_state": "governance.readiness",
+                        "required_action": "Resolve governance blocker before retrying.",
+                    }
+                    for reason in reasons
+                ]
+            ),
+        )
 
 
 def _require_project_id(project_id: str | None) -> str:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1445,3 +1446,94 @@ def test_editor_schema_commercial_positioning_resolved(tmp_path: Path):
     assert "must" in tb["properties"]
     assert "prefer" in tb["properties"]
     assert "avoid" in tb["properties"]
+
+
+def test_governance_import_failure_blocks_operations(monkeypatch):
+    real_import = __import__
+
+    def _raising_import(name, *args, **kwargs):
+        if name == "novelwriter.governance.api":
+            raise ImportError("governance module missing")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr("builtins.__import__", _raising_import)
+
+    try:
+        web_app_module._enforce_governance_gate("export", "TEST-PROJ")
+        assert False, "Expected governance import failure to block operation"
+    except web_app_module.HTTPException as exc:
+        assert exc.status_code == 503
+        assert isinstance(exc.detail, dict)
+        assert exc.detail["operation"] == "export"
+        assert exc.detail["project_id"] == "TEST-PROJ"
+        assert exc.detail["document_id"] is None
+        assert exc.detail["blockers"]
+        blocker = exc.detail["blockers"][0]
+        assert blocker["reason"]
+        assert blocker["source_doc_state"] == "governance.engine"
+        assert blocker["required_action"]
+        assert exc.detail["warnings"] == []
+        assert exc.detail["mode_context"]["active_mode"] in {"hybrid", "quick_draft"}
+        assert exc.detail["mode_context"]["posture"] in {"balanced", "stronger_lock"}
+
+
+def test_governance_blocker_payload_shape_is_actionable(monkeypatch):
+    class _BlockingEngine:
+        def check_draft_readiness(self, document_id, project_id):
+            assert document_id == "DOC-1"
+            assert project_id == "TEST-PROJ"
+            return False, ["Planning approval is required before drafting."]
+
+    module_name = "novelwriter.governance.api"
+    original = sys.modules.get(module_name)
+    fake_module = type(
+        "FakeGovernanceApi",
+        (),
+        {"_get_or_create_engine": lambda _project: _BlockingEngine()},
+    )
+    monkeypatch.setitem(sys.modules, module_name, fake_module)
+
+    try:
+        web_app_module._enforce_governance_gate("draft", "TEST-PROJ", document_id="DOC-1")
+        assert False, "Expected governance blockers to raise HTTPException"
+    except web_app_module.HTTPException as exc:
+        assert exc.status_code == 409
+        detail = exc.detail
+        assert detail["operation"] == "draft"
+        assert detail["project_id"] == "TEST-PROJ"
+        assert detail["document_id"] == "DOC-1"
+        assert isinstance(detail["blockers"], list)
+        assert detail["blockers"][0] == {
+            "reason": "Planning approval is required before drafting.",
+            "source_doc_state": "governance.readiness",
+            "required_action": "Resolve governance blocker before retrying.",
+        }
+    finally:
+        if original is not None:
+            monkeypatch.setitem(sys.modules, module_name, original)
+        else:
+            sys.modules.pop(module_name, None)
+
+
+def test_governance_warning_only_posture_does_not_block(monkeypatch):
+    class _WarningEngine:
+        def check_export_readiness(self, project_id):
+            assert project_id == "TEST-PROJ"
+            return True, ["Advisory: reconcile stale planning rows."]
+
+    module_name = "novelwriter.governance.api"
+    original = sys.modules.get(module_name)
+    fake_module = type(
+        "FakeGovernanceApi",
+        (),
+        {"_get_or_create_engine": lambda _project: _WarningEngine()},
+    )
+    monkeypatch.setitem(sys.modules, module_name, fake_module)
+
+    try:
+        web_app_module._enforce_governance_gate("export", "TEST-PROJ")
+    finally:
+        if original is not None:
+            monkeypatch.setitem(sys.modules, module_name, original)
+        else:
+            sys.modules.pop(module_name, None)
