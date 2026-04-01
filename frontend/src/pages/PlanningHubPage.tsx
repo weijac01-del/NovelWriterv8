@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
+import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -82,6 +83,9 @@ export function PlanningHubPage() {
           </p>
           <div className="planning-hub-stats">
             <div><span>{boards.length}</span> active board{boards.length === 1 ? '' : 's'}</div>
+          </div>
+          <div style={{ marginTop: 10 }}>
+            <ModeAwareGuidance />
           </div>
         </div>
       </div>

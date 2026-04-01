@@ -28,6 +28,7 @@ import {
   reviewChapterPacketContinuity,
   reviseChapterPacket,
   saveArtifact,
+  setProjectMode,
   unlockArtifact,
   updateChapterPacket,
   updateCheckpointDecision,
@@ -918,11 +919,29 @@ export function WorkstationPage() {
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
 
+  const modeTransitionMutation = useMutation({
+    mutationFn: (targetMode: 'hybrid' | 'quick_draft') => {
+      if (!projectId) throw new Error('No project selected');
+      return setProjectMode(projectId, targetMode);
+    },
+    onSuccess: (result) => {
+      useModeStore.getState().setMode(result.new_mode, result.policy);
+      if (resolvedProjectId) {
+        queryClient.invalidateQueries({ queryKey: ['project-record', resolvedProjectId] });
+      }
+      queryClient.invalidateQueries({ queryKey: ['workflow-state', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['planning-boards', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
+      setShowModeDialog(false);
+      addToast(`Switched to ${result.policy.label} mode`, 'success');
+    },
+    onError: (error) => {
+      addToast(`Mode change failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
+    },
+  });
+
   const handleModeTransitionConfirm = (targetMode: 'hybrid' | 'quick_draft') => {
-    // Optimistic store update — the real persistence happens via the API
-    useModeStore.getState().setMode(targetMode);
-    setShowModeDialog(false);
-    addToast(`Switched to ${targetMode === 'quick_draft' ? 'Quick Draft' : 'Hybrid'} mode`, 'success');
+    modeTransitionMutation.mutate(targetMode);
   };
 
   const renderStageRail = () => (
@@ -1781,6 +1800,9 @@ export function WorkstationPage() {
         open={showModeDialog}
         onClose={() => setShowModeDialog(false)}
         onConfirm={handleModeTransitionConfirm}
+        loading={modeTransitionMutation.isPending}
+        transitionWarnings={modeTransitionMutation.data?.transition.warnings ?? []}
+        governanceImpact={modeTransitionMutation.data?.transition.governance_impact}
       />
     </div>
     </div>

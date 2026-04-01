@@ -10,6 +10,7 @@ import {
 
 describe('modeStore', () => {
   beforeEach(() => {
+    localStorage.clear();
     useModeStore.getState().resetMode();
   });
 
@@ -147,6 +148,16 @@ describe('modeStore', () => {
       expect(state.effectiveMode).toBe('hybrid');
       expect(state.policy).toBe(null);
       expect(state.hydrated).toBe(false);
+    });
+
+    it('persists project mode shape for cross-surface reentry', () => {
+      useModeStore.getState().setMode('quick_draft');
+      const raw = localStorage.getItem('nw-mode-state');
+      expect(raw).toBeTruthy();
+      const parsed = JSON.parse(raw ?? '{}');
+      expect(parsed.state.storedMode).toBe('quick_draft');
+      expect(parsed.state.effectiveMode).toBe('quick_draft');
+      expect(parsed.state.policy?.mode).toBe('quick_draft');
     });
   });
 });

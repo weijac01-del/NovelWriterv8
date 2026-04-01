@@ -51,6 +51,22 @@ const MODE_COMPARISON: Record<SupportedMode, { strengths: string[]; tradeoffs: s
   },
 };
 
+function describeStrictness(mode: SupportedMode): string {
+  return mode === 'quick_draft' ? 'Strict readiness gates and blocking stale checks' : 'Standard readiness gates with warning-level stale checks';
+}
+
+function describeReview(mode: SupportedMode): string {
+  return mode === 'quick_draft' ? 'Strict editorial tolerance; issues escalate earlier' : 'Standard editorial tolerance with balanced escalation';
+}
+
+function describeLock(mode: SupportedMode): string {
+  return mode === 'quick_draft' ? 'Blueprint lock required before drafting' : 'Blueprint lock recommended but not required before drafting';
+}
+
+function describeProgression(mode: SupportedMode): string {
+  return mode === 'quick_draft' ? 'Tighter guided progression with fewer optional branches' : 'Guided progression with more optional planning flexibility';
+}
+
 export default function ModeTransitionDialog({
   open,
   onClose,
@@ -66,6 +82,12 @@ export default function ModeTransitionDialog({
 
   const targetMode = selectedMode ?? (currentMode === 'hybrid' ? 'quick_draft' : 'hybrid');
   const comparison = MODE_COMPARISON[targetMode];
+  const beforeAfterRows = [
+    { label: 'Gate strictness', before: describeStrictness(currentMode), after: describeStrictness(targetMode) },
+    { label: 'Review expectations', before: describeReview(currentMode), after: describeReview(targetMode) },
+    { label: 'Lock posture', before: describeLock(currentMode), after: describeLock(targetMode) },
+    { label: 'Progression rules', before: describeProgression(currentMode), after: describeProgression(targetMode) },
+  ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" role="dialog" aria-label="Change workflow mode">
@@ -111,6 +133,26 @@ export default function ModeTransitionDialog({
           {targetMode !== currentMode && (
             <div className="mb-4">
               <h3 className="text-sm font-medium mb-2">What changes with {formatWorkflowMode(targetMode)}:</h3>
+              <div className="border border-gray-200 rounded-lg overflow-hidden mb-3">
+                <table className="w-full text-xs">
+                  <thead className="bg-gray-50 text-gray-600">
+                    <tr>
+                      <th className="text-left p-2">Effect</th>
+                      <th className="text-left p-2">Before ({formatWorkflowMode(currentMode)})</th>
+                      <th className="text-left p-2">After ({formatWorkflowMode(targetMode)})</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {beforeAfterRows.map((row) => (
+                      <tr key={row.label} className="border-t border-gray-100">
+                        <td className="p-2 font-medium text-gray-700">{row.label}</td>
+                        <td className="p-2 text-gray-600">{row.before}</td>
+                        <td className="p-2 text-gray-800">{row.after}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <p className="font-medium text-green-700 mb-1">Strengths</p>

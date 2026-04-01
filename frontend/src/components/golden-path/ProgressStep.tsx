@@ -3,6 +3,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getWorkflowState } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, WorkflowState } from '../../types/api';
 import { PlanningView } from './PlanningView';
+import ModeIndicator from '../shared/ModeIndicator';
+import ModeAwareGuidance from '../shared/ModeAwareGuidance';
+import { useModeStore } from '../../store/modeStore';
 
 interface ProgressStepProps {
   runId: string;
@@ -116,6 +119,7 @@ function formatStageDuration(ms: number): string {
 
 export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, onSSEComplete }: ProgressStepProps) {
   const queryClient = useQueryClient();
+  const setMode = useModeStore((s) => s.setMode);
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', runId],
     queryFn: () => getWorkflowState(runId),
@@ -163,6 +167,10 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       stream.close();
     };
   }, [onSSEComplete, queryClient, runId]);
+
+  useEffect(() => {
+    setMode(runDetail?.spec_summary?.workflow_mode ?? null);
+  }, [runDetail?.spec_summary?.workflow_mode, setMode]);
 
   const effectiveWorkflowState = workflowState;
   const stageStatuses = resolveStageStatuses(runDetail);
@@ -217,6 +225,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
         <h2 className="gp-progress-title">
           {isCompleted ? '✅ Workflow Complete' : isFailed ? '❌ Workflow Failed' : '🔄 Manuscript in Progress…'}
         </h2>
+        <ModeIndicator compact />
         <p className="gp-progress-subtitle">
           {isCompleted
             ? 'All workflow stages finished successfully. Your project files are ready — proceed to the results view for next steps.'
@@ -225,6 +234,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
               : 'NovelWriter is working through the workflow stages. This page updates automatically.'}
         </p>
         <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>
+        <ModeAwareGuidance />
       </div>
 
       {totalCount > 0 && (

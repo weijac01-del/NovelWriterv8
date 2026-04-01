@@ -11,6 +11,8 @@ import { useAppStore } from '../store/appStore';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import ModeIndicator from '../components/shared/ModeIndicator';
+import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 
 function SortableCard({ chapter, selected, onSelect }: { chapter: PlanningBoardChapter; selected: boolean; onSelect: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: chapter.chapter_id });
@@ -128,8 +130,14 @@ export function PlanningWorkspacePage() {
     <div className="planning-workspace-page">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Planning Board</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="page-title">Planning Board</h1>
+            <ModeIndicator compact />
+          </div>
           <p className="page-subtitle">Organize chapter structure with focused binder, outliner, and corkboard views.</p>
+          <div style={{ marginTop: 8 }}>
+            <ModeAwareGuidance />
+          </div>
         </div>
         <div className="page-actions">
           <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
