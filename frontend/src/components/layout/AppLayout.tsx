@@ -45,6 +45,13 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
+function formatInspectorValue(value: unknown): string {
+  if (value == null) return '—';
+  if (Array.isArray(value)) return value.length ? `${value.length} item${value.length === 1 ? '' : 's'}` : 'None';
+  if (typeof value === 'object') return 'View details in the corresponding page section.';
+  return String(value);
+}
+
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -190,6 +197,7 @@ export function AppLayout() {
             >
               <span className="sidebar-link-icon">{item.icon}</span>
               {!globalRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
+              {globalRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
             </NavLink>
           ))}
         </nav>
@@ -200,7 +208,7 @@ export function AppLayout() {
             aria-label={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
             title={globalRailCollapsed ? 'Expand' : 'Collapse'}
           >
-            {globalRailCollapsed ? '▸' : '◂'}
+            {globalRailCollapsed ? '⟫ Global' : '⟪ Global'}
           </button>
         </div>
       </aside>
@@ -238,6 +246,7 @@ export function AppLayout() {
                   >
                     <span className="sidebar-link-icon">{item.icon}</span>
                     {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
+                    {projectRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
                   </NavLink>
                 ))}
                 {!projectRailCollapsed && <div className="sidebar-divider" />}
@@ -252,6 +261,7 @@ export function AppLayout() {
             >
               <span className="sidebar-link-icon">⚙️</span>
               {!projectRailCollapsed && <span className="sidebar-link-label">Settings</span>}
+              {projectRailCollapsed && <span className="sidebar-link-collapsed-label">Settings</span>}
             </NavLink>
           </nav>
         ) : (
@@ -275,7 +285,7 @@ export function AppLayout() {
             aria-label={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
             title={projectRailCollapsed ? 'Expand' : 'Collapse'}
           >
-            {projectRailCollapsed ? '▸' : '◂'}
+            {projectRailCollapsed ? '⟫ Project' : '⟪ Project'}
           </button>
         </div>
       </aside>
@@ -298,16 +308,17 @@ export function AppLayout() {
           </form>
           <div className="topbar-actions">
             {hasProject && (
-              <span
-                className="topbar-project-indicator"
+              <button
+                type="button"
+                className="topbar-project-indicator topbar-project-indicator--minimal"
                 onClick={() => navigate('/projects')}
                 title="Change project"
                 data-testid="topbar-project-badge"
               >
-                📖 {currentProjectTitle ?? activeProjectId}
-              </span>
+                In project: {currentProjectTitle ?? activeProjectId}
+              </button>
             )}
-            <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
+            <button className="btn btn-secondary btn-sm" onClick={() => navigate('/new-project')}>
               ✨ New Project
             </button>
           </div>
@@ -340,7 +351,7 @@ export function AppLayout() {
                       <div key={key} className="structured-data-row">
                         <span className="structured-data-key">{key.replace(/_/g, ' ')}</span>
                         <span className="structured-data-value">
-                          {value == null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value)}
+                          {formatInspectorValue(value)}
                         </span>
                       </div>
                     ))}

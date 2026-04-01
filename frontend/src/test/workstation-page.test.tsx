@@ -1676,4 +1676,28 @@ describe('Archive Siege workstation page', () => {
       'TEST-001',
     );
   });
+
+  it('keeps Writing Studio usable when the binder graph request fails', async () => {
+    vi.mocked(getWorkstationGraph).mockRejectedValueOnce(new Error('network down') as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText(/Binder failed to load/i)).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+    expect(screen.getByText(/Mode effect:/i)).toBeInTheDocument();
+  });
+
+  it('shows scoped binder error when graph payload is malformed', async () => {
+    vi.mocked(getWorkstationGraph).mockResolvedValueOnce({
+      project_id: 'TEST-001',
+      project_title: 'Archive Siege',
+      root_id: null,
+      nodes: null,
+    } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText(/Binder data is incomplete/i)).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
 });

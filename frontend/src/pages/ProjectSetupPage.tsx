@@ -125,7 +125,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Core premise</div>
             <textarea
-              className="textarea"
+              className="textarea project-setup-textarea"
               rows={3}
               placeholder="One-paragraph premise for the story and its narrative promise."
               value={premise}
@@ -136,7 +136,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Audience and tone</div>
             <textarea
-              className="textarea"
+              className="textarea project-setup-textarea project-setup-textarea--compact"
               rows={2}
               placeholder="Target readers, tone, and positioning notes."
               value={audience}
@@ -147,7 +147,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Initial constraints</div>
             <textarea
-              className="textarea"
+              className="textarea project-setup-textarea project-setup-textarea--compact"
               rows={2}
               placeholder="Any guardrails, must-haves, or production constraints."
               value={constraints}

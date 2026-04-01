@@ -35,7 +35,7 @@ import {
   updatePlanningRow,
   updateRuntimeControl,
   validateArtifact,
-  validateAndLockArtifact,
+  validateAndLockArtifact
 } from '../api/client';
 import type {
   ChapterPacket,
@@ -188,6 +188,14 @@ function buildTree(nodes: WorkstationBinderNode[], rootId: string): BinderNodeDa
     }
   });
   return map.get(rootId)?.children ?? roots;
+}
+
+function getBinderErrorMessage(error: unknown, malformedPayload: boolean): string {
+  if (malformedPayload) return 'Binder data is incomplete. You can still use Writing Studio while retrying.';
+  if (typeof error === 'object' && error && 'status' in error && Number((error as { status?: number }).status) === 404) {
+    return 'Project context is invalid or stale. Re-select your project and retry binder loading.';
+  }
+  return 'Binder failed to load. Writing Studio remains available.';
 }
 
 function reorderWithinParent(ids: string[], moving: string[], index: number): string[] {
@@ -352,6 +360,14 @@ export function WorkstationPage() {
     queryFn: () => getWorkstationGraph(projectId),
     enabled: hasProject,
   });
+  const graphData = useMemo(() => {
+    const payload = graphQuery.data;
+    if (!payload) return null;
+    if (!Array.isArray(payload.nodes) || typeof payload.root_id !== 'string') return null;
+    return payload;
+  }, [graphQuery.data]);
+  const binderMalformed = !!graphQuery.data && !graphData;
+  const binderError = graphQuery.isError || binderMalformed;
 
   useEffect(() => {
     if (graphQuery.isError) {
@@ -360,9 +376,9 @@ export function WorkstationPage() {
   }, [graphQuery.isError, graphQuery.error]);
 
   const workflowQuery = useQuery({
-    queryKey: ['workflow-state', projectId, graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id],
-    queryFn: () => getWorkflowState((graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id)!),
-    enabled: !!(graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id),
+    queryKey: ['workflow-state', projectId, graphData?.run_id ?? graphData?.flagship_run_id],
+    queryFn: () => getWorkflowState((graphData?.run_id ?? graphData?.flagship_run_id)!),
+    enabled: !!(graphData?.run_id ?? graphData?.flagship_run_id),
   });
 
   const chapterPacketsQuery = useQuery({
@@ -371,7 +387,7 @@ export function WorkstationPage() {
     enabled: hasProject,
   });
 
-  const runtimeCatalog = graphQuery.data?.runtime_control_catalog;
+  const runtimeCatalog = graphData?.runtime_control_catalog;
   const selectedControlPath = useMemo(() => {
     const controls = runtimeCatalog?.controls ?? [];
     if (selectedControlPathOverride && controls.some((control) => control.control_path === selectedControlPathOverride)) {
@@ -387,27 +403,27 @@ export function WorkstationPage() {
   });
 
   const treeData = useMemo(() => {
-    if (!graphQuery.data) return [];
-    return buildTree(graphQuery.data.nodes, graphQuery.data.root_id);
-  }, [graphQuery.data]);
+    if (!graphData) return [];
+    return buildTree(graphData.nodes, graphData.root_id);
+  }, [graphData]);
 
   const routeSelectedNode = useMemo(() => {
-    if (!graphQuery.data) return null;
-    const targetArtifactId = searchParams.get('artifact_id') ?? graphQuery.data.default_artifact_id ?? null;
+    if (!graphData) return null;
+    const targetArtifactId = searchParams.get('artifact_id') ?? graphData.default_artifact_id ?? null;
     const targetRowId = searchParams.get('row_id');
-    return graphQuery.data.nodes.find((candidate) =>
+    return graphData.nodes.find((candidate) =>
       (targetRowId && candidate.planning_row_id === targetRowId)
       || candidate.artifact_id === targetArtifactId,
     ) ?? null;
-  }, [graphQuery.data, searchParams]);
+  }, [graphData, searchParams]);
 
   const selectedNode = useMemo(() => {
-    if (!graphQuery.data) return null;
+    if (!graphData) return null;
     if (selectedNodeId) {
-      return graphQuery.data.nodes.find((candidate) => candidate.id === selectedNodeId) ?? routeSelectedNode;
+      return graphData.nodes.find((candidate) => candidate.id === selectedNodeId) ?? routeSelectedNode;
     }
     return routeSelectedNode;
-  }, [graphQuery.data, routeSelectedNode, selectedNodeId]);
+  }, [graphData, routeSelectedNode, selectedNodeId]);
 
   const focusedPacketKey = useMemo(() => {
     if (!workstationFocus || manualPacketKey || selectedNode?.metadata?.packet_id != null) return null;
@@ -429,16 +445,16 @@ export function WorkstationPage() {
     if (selectedNode?.artifact_id?.startsWith('SPEC-')) return selectedNode.artifact_id;
     const requestedArtifactId = searchParams.get('artifact_id');
     if (requestedArtifactId?.startsWith('SPEC-')) return requestedArtifactId;
-    return graphQuery.data?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id ?? '';
-  }, [graphQuery.data?.nodes, searchParams, selectedNode?.artifact_id, selectedPacket?.spec_id, selectedSpecIdOverride]);
+    return graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id ?? '';
+  }, [graphData?.nodes, searchParams, selectedNode?.artifact_id, selectedPacket?.spec_id, selectedSpecIdOverride]);
 
   const artifactId = selectedPacket?.artifact_id
     ?? selectedNode?.artifact_id
     ?? searchParams.get('artifact_id')
-    ?? graphQuery.data?.default_artifact_id
+    ?? graphData?.default_artifact_id
     ?? selectedSpecId;
   const selectedCheckpointId = selectedPacket?.checkpoint_id
-    ?? String(selectedNode?.metadata?.checkpoint_id ?? graphQuery.data?.active_checkpoint_id ?? 'spec');
+    ?? String(selectedNode?.metadata?.checkpoint_id ?? graphData?.active_checkpoint_id ?? 'spec');
 
   const planningQuery = useQuery({
     queryKey: ['planning-grid', projectId, selectedSpecId, sortBy, filterStatus],
@@ -483,28 +499,28 @@ export function WorkstationPage() {
   });
 
   useEffect(() => {
-    if (!graphQuery.data?.project_id) return;
+    if (!graphData?.project_id) return;
     setCurrentProject(
-      graphQuery.data.project_id,
-      graphQuery.data.project_title ?? graphQuery.data.project_id,
+      graphData.project_id,
+      graphData.project_title ?? graphData.project_id,
     );
-  }, [graphQuery.data?.project_id, graphQuery.data?.project_title, setCurrentProject]);
+  }, [graphData?.project_id, graphData?.project_title, setCurrentProject]);
 
   const checkpointStates: WorkstationCheckpointState[] =
-    workflowQuery.data?.checkpoints ?? graphQuery.data?.checkpoint_states ?? [];
+    workflowQuery.data?.checkpoints ?? graphData?.checkpoint_states ?? [];
   const currentCheckpoint = checkpointStates.find((item) => item.checkpoint_id === selectedCheckpointId)
     ?? checkpointStates[0];
   const currentCheckpointIndex = Math.max(0, checkpointStates.findIndex((item) => item.checkpoint_id === currentCheckpoint?.checkpoint_id));
-  const runtimeControls = runtimeCatalog?.controls ?? graphQuery.data?.surfaced_runtime_controls ?? [];
-  const exportActions = graphQuery.data?.export_actions ?? [];
+  const runtimeControls = runtimeCatalog?.controls ?? graphData?.surfaced_runtime_controls ?? [];
+  const exportActions = graphData?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
   const artifactGovernance = selectedPacket?.governance ?? artifactQuery.data?.artifact?.governance;
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
-  const specNode = graphQuery.data?.nodes.find((node) => node.artifact_id === selectedSpecId)
-    ?? graphQuery.data?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
+  const specNode = graphData?.nodes.find((node) => node.artifact_id === selectedSpecId)
+    ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
   const isManuscript = artifactType === 'manuscript';
   const isStructuredArtifact = editorProfileQuery.data?.canonical_mode === 'structured';
@@ -512,14 +528,14 @@ export function WorkstationPage() {
     && runtimeControls.length > 0
     && (isSpec || selectedCheckpointId === 'planning' || isPredraftArtifactType(artifactType));
   const specLockStatus = specNode?.lock_status ?? 'unlocked';
-  const releaseState = chapterPacketsQuery.data?.release_state ?? graphQuery.data?.release_state;
+  const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title ?? selectedNode?.title ?? artifactId;
   const planningNode = useMemo(() => (
-    graphQuery.data?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
-      ?? graphQuery.data?.nodes.find((node) => isPlanningNode(node))
+    graphData?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
+      ?? graphData?.nodes.find((node) => isPlanningNode(node))
       ?? null
-  ), [graphQuery.data?.nodes]);
+  ), [graphData?.nodes]);
   const actionablePacket = useMemo(() => (
     chapterPackets.find((packet) => packet.queue_state === 'revision_required' || packet.queue_state === 'qa_blocked')
       ?? chapterPackets.find((packet) => packet.approval_status !== 'approved')
@@ -643,7 +659,7 @@ export function WorkstationPage() {
   };
 
   const selectPacket = (packet: ChapterPacket) => {
-    const node = graphQuery.data?.nodes.find((candidate) => String(candidate.metadata?.packet_id ?? '') === packet.packet_id);
+    const node = graphData?.nodes.find((candidate) => String(candidate.metadata?.packet_id ?? '') === packet.packet_id);
     if (node) {
       selectNode(node);
       return;
@@ -667,7 +683,7 @@ export function WorkstationPage() {
     summary?: string,
   ) => {
     const current = runtimeControls.find((control) => control.control_path === controlPath);
-    const activeProjectLabel = graphQuery.data?.project_title ?? projectId ?? 'the active project';
+    const activeProjectLabel = graphData?.project_title ?? projectId ?? 'the active project';
     if (current?.selected_id === selectedId) return;
     if (specLockStatus === 'locked') {
       specChangeRequestMutation.mutate({
@@ -921,8 +937,8 @@ export function WorkstationPage() {
   });
 
   const onTreeMove = (args: { dragIds: string[]; parentId: string | null; index: number }) => {
-    if (!args.parentId || !graphQuery.data) return;
-    const siblingIds = graphQuery.data.nodes
+    if (!args.parentId || !graphData) return;
+    const siblingIds = graphData.nodes
       .filter((node) => node.parent_id === args.parentId)
       .map((node) => node.id);
     const nextOrder = reorderWithinParent(siblingIds, args.dragIds, args.index);
@@ -1037,7 +1053,7 @@ export function WorkstationPage() {
               type="button"
               className={`ws-progress-item ${checkpoint.checkpoint_id === currentCheckpoint?.checkpoint_id ? 'current' : ''}`}
               onClick={() => {
-                const target = graphQuery.data?.nodes.find((node) => node.artifact_id === checkpoint.default_artifact_id);
+                const target = graphData?.nodes.find((node) => node.artifact_id === checkpoint.default_artifact_id);
                 if (target) selectNode(target);
                 setInspectorTab('checkpoint');
               }}
@@ -1897,9 +1913,16 @@ export function WorkstationPage() {
         <div className="project-context-bar-title">
           <span aria-hidden="true">📝</span>
           <div>
-            <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphQuery.data?.project_title ?? 'Writing Studio'}</h1>
+            <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
               Writing Studio — Draft, review, revise, and approve your manuscript with Blueprint governance.
+            </p>
+            <p className="text-xs text-muted" style={{ margin: 0 }}>
+              Mode effect: {workflowMode === 'quick_draft'
+                ? 'Quick Draft enforces strict lock and readiness requirements before chapter drafting.'
+                : workflowMode === 'hybrid'
+                  ? 'Hybrid mode keeps governance visible while allowing iterative drafting with advisory tolerance.'
+                  : 'Mode effect is being determined based on your project configuration…'}
             </p>
           </div>
         </div>
@@ -1926,12 +1949,12 @@ export function WorkstationPage() {
             <div className="ws-section-title">Binder</div>
           </div>
           <div style={{ height: 'calc(100% - 40px)', minHeight: 300 }}>
-            {graphQuery.isError ? (
+            {binderError ? (
               <div style={{ padding: 'var(--space-4)' }}>
-                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>Failed to load binder.</p>
+                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>{getBinderErrorMessage(graphQuery.error, binderMalformed)}</p>
                 <button className="btn btn-secondary btn-sm" onClick={() => graphQuery.refetch()}>Retry</button>
               </div>
-            ) : !graphQuery.data?.nodes?.length ? (
+            ) : !graphData?.nodes?.length ? (
               <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No project graph nodes available yet.</p>
             ) : (
             <Tree<BinderNodeData>
@@ -2004,7 +2027,7 @@ export function WorkstationPage() {
               </div>
             )}
           </div>
-          {graphQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
+          {graphData?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>
 
         {renderWriterActionBar()}

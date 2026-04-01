@@ -60,7 +60,7 @@ import type {
 
 import type { ChildDocumentType } from '../types/api';
 
-class ApiError extends Error {
+export class ApiError extends Error {
   status: number;
   constructor(
     status: number,

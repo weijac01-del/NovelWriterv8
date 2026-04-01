@@ -166,6 +166,9 @@ export function DashboardPage() {
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
+          <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
+            Active mode changes lock expectations, governance tolerance, and drafting readiness across this project.
+          </p>
         </div>
       </div>
 
@@ -306,16 +309,6 @@ export function DashboardPage() {
         />
       </Card>
 
-      <div className="mt-6">
-        <Card title="Quick Actions">
-          <div className="quick-actions">
-            <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/workstation', currentProjectId))}>🖊️ Open Writing Studio</button>
-            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/planning', currentProjectId))}>📋 Planning Board</button>
-            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', currentProjectId))}>🧭 Workflow History</button>
-            <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', currentProjectId))}>📁 Open Documents</button>
-          </div>
-        </Card>
-      </div>
     </div>
   );
 }

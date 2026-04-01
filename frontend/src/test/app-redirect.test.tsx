@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { useAppStore } from '../store/appStore';
 
 vi.mock('../api/client', () => ({
   getProjects: vi.fn().mockResolvedValue({ projects: [] }),
@@ -9,6 +10,13 @@ vi.mock('../api/client', () => ({
 import App from '../App';
 
 describe('app routes', () => {
+  beforeEach(() => {
+    useAppStore.setState({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      currentProjectRecord: null,
+    });
+  });
   it('redirects root route to project selection', async () => {
     window.history.pushState({}, '', '/');
     render(<App />);

@@ -57,11 +57,7 @@ export function ProjectSelectionPage() {
   const currentProjectRecord = currentProjectId
     ? projects.find((project) => project.project_id === currentProjectId)
     : null;
-  const currentRecentProject = currentProjectId
-    ? recentProjects.find((project) => project.project_id === currentProjectId)
-    : null;
   const currentProjectTitle = currentProjectRecord?.title
-    ?? currentRecentProject?.project_title
     ?? currentProjectId;
   const currentProjectStatus = currentProjectRecord?.status ?? null;
 
@@ -221,10 +217,10 @@ export function ProjectSelectionPage() {
                     </td>
                     <td>
                       <button
-                        className={`btn btn-sm ${currentProjectId === project.project_id ? 'btn-secondary' : 'btn-primary'}`}
+                        className="btn btn-sm btn-primary"
                         onClick={() => handleSelectProject(project.project_id, project.title)}
                       >
-                        {currentProjectId === project.project_id ? 'Current' : 'Select'}
+                        Open project
                       </button>
                     </td>
                   </tr>

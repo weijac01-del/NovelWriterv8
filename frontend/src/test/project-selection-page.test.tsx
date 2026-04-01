@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ProjectSelectionPage } from '../pages/ProjectSelectionPage';
 import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
@@ -38,14 +38,16 @@ describe('project selection page', () => {
   it('shows the current project summary and lets the user clear it explicitly', async () => {
     const user = userEvent.setup();
 
-    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects', { preserveProjectContext: true });
+    const { container } = renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects', { preserveProjectContext: true });
 
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
     );
     expect(screen.getByText('Current project')).toBeInTheDocument();
-    expect(screen.getAllByText('Test Project')).toHaveLength(2);
-    expect(screen.getAllByText('TEST-001')).toHaveLength(2);
+    const summaryCard = container.querySelector('.project-context-summary') as HTMLElement;
+    expect(within(summaryCard).getAllByText('Test Project')).toHaveLength(1);
+    expect(within(summaryCard).getAllByText('TEST-001')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Current' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Clear Current Project' }));
 
