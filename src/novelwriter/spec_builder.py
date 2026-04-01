@@ -60,10 +60,34 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 
+def _child_summary_types(spec: NovelSpec) -> set[str]:
+    return {summary.document_type for summary in spec.child_document_summaries}
+
+
+def _resolve_authoritative_value(
+    spec: NovelSpec,
+    child_docs: dict[str, Any] | None,
+    *,
+    doc_type: str,
+    inline_value: Any,
+    field_name: str,
+) -> Any:
+    child_types = _child_summary_types(spec)
+    child_doc = (child_docs or {}).get(doc_type)
+    if doc_type in child_types:
+        if child_doc is None:
+            raise ValueError(
+                f"Missing authoritative child document '{doc_type}' for field '{field_name}'."
+            )
+        return child_doc
+    return inline_value
+
+
 def validate_concept_fidelity_in_spec(
     spec: NovelSpec,
     concept: ConceptPacket,
     seed: SeedPacket,
+    child_docs: dict[str, Any] | None = None,
 ) -> list[str]:
     """Check that greenlit concept signals appear in the generated spec.
 
@@ -74,13 +98,35 @@ def validate_concept_fidelity_in_spec(
     """
     warnings: list[str] = []
 
+    story_structure = _resolve_authoritative_value(
+        spec,
+        child_docs,
+        doc_type="story_structure",
+        inline_value=spec.story_architecture,
+        field_name="story_architecture",
+    )
+    market_positioning = _resolve_authoritative_value(
+        spec,
+        child_docs,
+        doc_type="market_positioning",
+        inline_value=spec.commercial_positioning,
+        field_name="commercial_positioning",
+    )
+    world_setting = _resolve_authoritative_value(
+        spec,
+        child_docs,
+        doc_type="world_setting",
+        inline_value=spec.setting_plan,
+        field_name="setting_plan",
+    )
+
     # 1. Theme carry-through: seed themes should appear somewhere in spec
     spec_text = " ".join(
         [
-            spec.story_architecture.theme_statement,
-            " ".join(spec.story_architecture.act_summaries),
+            story_structure.theme_statement,
+            " ".join(story_structure.act_summaries),
             " ".join(spec.qa_expectations),
-            spec.commercial_positioning.promise_statement,
+            market_positioning.promise_statement,
         ]
     ).lower()
 
@@ -97,8 +143,8 @@ def validate_concept_fidelity_in_spec(
     # 2. Setting carry-through
     setting_text = " ".join(
         [
-            spec.setting_plan.setting_overview,
-            " ".join(spec.setting_plan.locations),
+            world_setting.setting_overview,
+            " ".join(world_setting.locations),
         ]
     ).lower()
     if seed.setting and seed.setting.lower() not in setting_text:
@@ -116,7 +162,7 @@ def validate_concept_fidelity_in_spec(
     # 4. Concept logline → promise alignment (keyword overlap)
     logline_words = {w.lower() for w in concept.logline.split() if len(w) > 3}
     promise_words = {
-        w.lower() for w in spec.commercial_positioning.promise_statement.split() if len(w) > 3
+        w.lower() for w in market_positioning.promise_statement.split() if len(w) > 3
     }
     if logline_words and not logline_words & promise_words:
         msg = (

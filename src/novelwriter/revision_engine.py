@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import secrets
 from datetime import UTC, date, datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from novelwriter.models import (
     ArtifactStatus,
@@ -84,6 +84,29 @@ TIME_MARKERS = [
     "By the end of the week",
 ]
 """Temporal markers inserted during continuity revision."""
+
+
+def _child_summary_types(spec: NovelSpec) -> set[str]:
+    return {summary.document_type for summary in spec.child_document_summaries}
+
+
+def _resolve_authoritative_value(
+    spec: NovelSpec,
+    child_docs: dict[str, Any] | None,
+    *,
+    doc_type: str,
+    inline_value: Any,
+    field_name: str,
+) -> Any:
+    child_types = _child_summary_types(spec)
+    child_doc = (child_docs or {}).get(doc_type)
+    if doc_type in child_types:
+        if child_doc is None:
+            raise ValueError(
+                f"Missing authoritative child document '{doc_type}' for field '{field_name}'."
+            )
+        return child_doc
+    return inline_value
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -199,6 +222,7 @@ class DevelopmentalReviser:
         draft: DraftBundle,
         planning: PlanningArtifact,
         issues: list[RevisionIssue],
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[DraftBundle, list[RevisionChange]]:
         """Apply developmental fixes and return updated draft + change log."""
         from novelwriter.golden_path import DraftBundle as DB
@@ -209,13 +233,31 @@ class DevelopmentalReviser:
 
         for issue in issues:
             if issue.check == "Draft content quality":
-                chapters, new_changes = self._fix_thin_chapters(chapters, spec, planning, issue)
+                chapters, new_changes = self._fix_thin_chapters(
+                    chapters,
+                    spec,
+                    planning,
+                    issue,
+                    child_docs=child_docs,
+                )
                 changes.extend(new_changes)
             elif issue.check == "Word count target":
-                chapters, new_changes = self._fix_word_count(chapters, spec, planning, issue)
+                chapters, new_changes = self._fix_word_count(
+                    chapters,
+                    spec,
+                    planning,
+                    issue,
+                    child_docs=child_docs,
+                )
                 changes.extend(new_changes)
             elif issue.check == "Chapter count":
-                chapters, new_changes = self._fix_chapter_count(chapters, spec, planning, issue)
+                chapters, new_changes = self._fix_chapter_count(
+                    chapters,
+                    spec,
+                    planning,
+                    issue,
+                    child_docs=child_docs,
+                )
                 changes.extend(new_changes)
 
         total_words = sum(ch.word_count for ch in chapters)
@@ -232,6 +274,7 @@ class DevelopmentalReviser:
         spec: NovelSpec,
         planning: PlanningArtifact,
         issue: RevisionIssue,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[list[ChapterDraft], list[RevisionChange]]:
         """Expand chapters with insufficient content."""
         from novelwriter.golden_path import ChapterDraft
@@ -240,9 +283,26 @@ class DevelopmentalReviser:
         changes: list[RevisionChange] = []
         new_chapters: list[ChapterDraft] = []
 
-        protagonist = spec.characters[0] if spec.characters else None
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        world_setting = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="world_setting",
+            inline_value=spec.setting_plan,
+            field_name="setting_plan",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
-        setting = spec.setting_plan.setting_overview
+        setting = world_setting.setting_overview
 
         for ch in chapters:
             if len(ch.draft_text.strip()) >= min_length:
@@ -303,18 +363,36 @@ class DevelopmentalReviser:
         spec: NovelSpec,
         planning: PlanningArtifact,
         issue: RevisionIssue,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[list[ChapterDraft], list[RevisionChange]]:
         """Adjust chapter lengths to meet word count targets."""
         from novelwriter.golden_path import ChapterDraft
 
-        target = spec.chapter_plan.target_word_count
+        chapter_outline = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="chapter_outline_document",
+            inline_value=spec.chapter_plan,
+            field_name="chapter_plan",
+        )
+        target = chapter_outline.target_word_count
         current = sum(ch.word_count for ch in chapters)
         changes: list[RevisionChange] = []
 
         if current >= target * WORD_COUNT_THRESHOLD_RATIO:
             return chapters, changes
 
-        protagonist = spec.characters[0] if spec.characters else None
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
 
         new_chapters: list[ChapterDraft] = []
@@ -358,20 +436,45 @@ class DevelopmentalReviser:
         spec: NovelSpec,
         planning: PlanningArtifact,
         issue: RevisionIssue,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[list[ChapterDraft], list[RevisionChange]]:
         """Add missing chapters to meet the expected count."""
         from novelwriter.golden_path import ChapterDraft
 
-        expected = spec.chapter_plan.chapter_count
+        chapter_outline = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="chapter_outline_document",
+            inline_value=spec.chapter_plan,
+            field_name="chapter_plan",
+        )
+        expected = chapter_outline.chapter_count
         current = len(chapters)
         changes: list[RevisionChange] = []
 
         if current >= expected:
             return chapters, changes
 
-        protagonist = spec.characters[0] if spec.characters else None
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        world_setting = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="world_setting",
+            inline_value=spec.setting_plan,
+            field_name="setting_plan",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
-        setting = spec.setting_plan.setting_overview
+        setting = world_setting.setting_overview
 
         new_chapters = list(chapters)
         for i in range(current, expected):
@@ -431,6 +534,7 @@ class ContinuityReviser:
         draft: DraftBundle,
         ledger: ContinuityLedger,
         issues: list[RevisionIssue],
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[DraftBundle, ContinuityLedger, list[RevisionChange]]:
         """Apply continuity fixes and return updated draft + ledger + changes."""
         from novelwriter.golden_path import ContinuityUpdater
@@ -439,7 +543,12 @@ class ContinuityReviser:
 
         for issue in issues:
             if issue.check == "Character continuity":
-                draft, new_changes = self._fix_character_continuity(spec, draft, issue)
+                draft, new_changes = self._fix_character_continuity(
+                    spec,
+                    draft,
+                    issue,
+                    child_docs=child_docs,
+                )
                 changes.extend(new_changes)
             elif issue.check == "Timeline completeness":
                 draft, new_changes = self._fix_timeline(spec, draft, issue)
@@ -447,7 +556,7 @@ class ContinuityReviser:
 
         # Rebuild ledger from revised draft
         updater = ContinuityUpdater()
-        ledger = updater.update(spec, draft)
+        ledger = updater.update(spec, draft, child_docs=child_docs)
 
         return draft, ledger, changes
 
@@ -456,13 +565,24 @@ class ContinuityReviser:
         spec: NovelSpec,
         draft: DraftBundle,
         issue: RevisionIssue,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[DraftBundle, list[RevisionChange]]:
         """Ensure all spec characters appear in the draft text."""
         from novelwriter.golden_path import ChapterDraft
         from novelwriter.golden_path import DraftBundle as DB
 
         # Find characters missing from draft
-        spec_chars = {c.name for c in spec.characters}
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        spec_chars = {c.name for c in characters}
         draft_text_all = " ".join(ch.draft_text for ch in draft.chapters)
         mentioned = {name for name in spec_chars if name.lower() in draft_text_all.lower()}
         missing = spec_chars - mentioned
@@ -477,7 +597,7 @@ class ContinuityReviser:
         # Distribute missing characters across chapters
         for idx, char_name in enumerate(missing_list):
             # Find the character profile for context
-            profile = next((c for c in spec.characters if c.name == char_name), None)
+            profile = next((c for c in characters if c.name == char_name), None)
             role = profile.role if profile else "a figure of importance"
 
             ch_idx = idx % len(chapters)
@@ -571,6 +691,7 @@ class LineReviser:
         spec: NovelSpec,
         draft: DraftBundle,
         issues: list[RevisionIssue],
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[DraftBundle, list[RevisionChange]]:
         """Apply line-level fixes and return updated draft + changes."""
         from novelwriter.golden_path import DraftBundle as DB
@@ -580,7 +701,12 @@ class LineReviser:
 
         for issue in issues:
             if issue.check == "POV consistency":
-                chapters, new_changes = self._fix_pov(spec, chapters, issue)
+                chapters, new_changes = self._fix_pov(
+                    spec,
+                    chapters,
+                    issue,
+                    child_docs=child_docs,
+                )
                 changes.extend(new_changes)
 
         total_words = sum(ch.word_count for ch in chapters)
@@ -591,15 +717,33 @@ class LineReviser:
         spec: NovelSpec,
         chapters: list[ChapterDraft],
         issue: RevisionIssue,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[list[ChapterDraft], list[RevisionChange]]:
         """Ensure POV character is referenced in every chapter."""
         from novelwriter.golden_path import ChapterDraft
 
-        pov_plan = spec.chapter_plan.pov_plan.lower()
-        if "single" not in pov_plan or not spec.characters:
+        chapter_outline = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="chapter_outline_document",
+            inline_value=spec.chapter_plan,
+            field_name="chapter_plan",
+        )
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        pov_plan = chapter_outline.pov_plan.lower()
+        if "single" not in pov_plan or not characters:
             return chapters, []
 
-        pov_name = spec.characters[0].name
+        pov_name = characters[0].name
         changes: list[RevisionChange] = []
         new_chapters: list[ChapterDraft] = []
 
@@ -679,6 +823,7 @@ class RevisionPipeline:
         planning: PlanningArtifact,
         ledger: ContinuityLedger,
         qa: QaResults,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[DraftBundle, ContinuityLedger, QaResults, RevisionLog]:
         """Execute the full revision pipeline.
 
@@ -710,13 +855,13 @@ class RevisionPipeline:
                 pass_number += 1
                 qa_before = qa.overall_status
                 draft, dev_changes = self._developmental.revise(
-                    spec, draft, planning, categories["developmental"]
+                    spec, draft, planning, categories["developmental"], child_docs=child_docs
                 )
                 # Re-evaluate after developmental pass
                 updater = ContinuityUpdater()
-                ledger = updater.update(spec, draft)
+                ledger = updater.update(spec, draft, child_docs=child_docs)
                 evaluator = QAEvaluator()
-                qa = evaluator.evaluate(spec, draft, ledger)
+                qa = evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
                 # Count how many originally-failing checks now pass
                 addressed_checks = {iss.check for iss in categories["developmental"]}
                 resolved = sum(
@@ -744,10 +889,10 @@ class RevisionPipeline:
                 pass_number += 1
                 qa_before = qa.overall_status
                 draft, ledger, cont_changes = self._continuity.revise(
-                    spec, draft, ledger, categories["continuity"]
+                    spec, draft, ledger, categories["continuity"], child_docs=child_docs
                 )
                 evaluator = QAEvaluator()
-                qa = evaluator.evaluate(spec, draft, ledger)
+                qa = evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
                 addressed_checks = {iss.check for iss in categories["continuity"]}
                 resolved = sum(
                     1 for c in qa.checks if c.check in addressed_checks and c.status == "pass"
@@ -773,11 +918,13 @@ class RevisionPipeline:
             if categories["line"]:
                 pass_number += 1
                 qa_before = qa.overall_status
-                draft, line_changes = self._line.revise(spec, draft, categories["line"])
+                draft, line_changes = self._line.revise(
+                    spec, draft, categories["line"], child_docs=child_docs
+                )
                 updater = ContinuityUpdater()
-                ledger = updater.update(spec, draft)
+                ledger = updater.update(spec, draft, child_docs=child_docs)
                 evaluator = QAEvaluator()
-                qa = evaluator.evaluate(spec, draft, ledger)
+                qa = evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
                 addressed_checks = {iss.check for iss in categories["line"]}
                 resolved = sum(
                     1 for c in qa.checks if c.check in addressed_checks and c.status == "pass"

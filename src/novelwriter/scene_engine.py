@@ -14,6 +14,7 @@ import re
 import secrets
 from datetime import UTC, date, datetime
 from pathlib import Path as _Path
+from typing import Any
 
 from novelwriter.artifacts import (
     ArcPacket,
@@ -55,6 +56,29 @@ _BEAT_MIN_WORD_LENGTH = 3
 
 _BEAT_MATCH_RATIO = 0.4
 """Fraction of significant beat words that must appear in the corpus to count as covered."""
+
+
+def _child_summary_types(spec: NovelSpec) -> set[str]:
+    return {summary.document_type for summary in spec.child_document_summaries}
+
+
+def _resolve_authoritative_value(
+    spec: NovelSpec,
+    child_docs: dict[str, Any] | None,
+    *,
+    doc_type: str,
+    inline_value: Any,
+    field_name: str,
+) -> Any:
+    child_types = _child_summary_types(spec)
+    child_doc = (child_docs or {}).get(doc_type)
+    if doc_type in child_types:
+        if child_doc is None:
+            raise ValueError(
+                f"Missing authoritative child document '{doc_type}' for field '{field_name}'."
+            )
+        return child_doc
+    return inline_value
 
 
 # ---------------------------------------------------------------------------
@@ -165,13 +189,41 @@ def check_placeholder_content(text: str) -> list[str]:
 class ArcDecomposer:
     """Decomposes a :class:`NovelSpec` into a list of :class:`ArcPacket` instances."""
 
-    def decompose(self, spec: NovelSpec) -> list[ArcPacket]:
-        act_summaries = spec.story_architecture.act_summaries
+    def decompose(
+        self,
+        spec: NovelSpec,
+        child_docs: dict[str, Any] | None = None,
+    ) -> list[ArcPacket]:
+        story_structure = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="story_structure",
+            inline_value=spec.story_architecture,
+            field_name="story_architecture",
+        )
+        chapter_outline = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="chapter_outline_document",
+            inline_value=spec.chapter_plan,
+            field_name="chapter_plan",
+        )
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+        act_summaries = story_structure.act_summaries
         num_arcs = len(act_summaries)
         if num_arcs == 0:
             return []
 
-        distribution = _distribute_chapters(spec.chapter_plan.chapter_count, num_arcs)
+        distribution = _distribute_chapters(chapter_outline.chapter_count, num_arcs)
         setup_pairs = spec.continuity_plan.setup_payoff_pairs
 
         arcs: list[ArcPacket] = []
@@ -181,9 +233,9 @@ class ArcDecomposer:
             arc_id = _make_id("ARC")
             chapter_ids = [_make_id("CH") for _ in range(chap_count)]
 
-            goals = self._build_goals(spec, arc_idx, num_arcs, summary)
-            tensions = self._build_tensions(spec, arc_idx, num_arcs)
-            resolution = self._build_resolution(spec, arc_idx, num_arcs, summary)
+            goals = self._build_goals(story_structure, characters, arc_idx, num_arcs, summary)
+            tensions = self._build_tensions(characters, spec, arc_idx, num_arcs)
+            resolution = self._build_resolution(story_structure, arc_idx, num_arcs, summary)
             payoffs = self._distribute_payoffs(setup_pairs, arc_idx, num_arcs)
 
             arc = ArcPacket(
@@ -209,10 +261,16 @@ class ArcDecomposer:
     # -- private helpers ------------------------------------------------------
 
     @staticmethod
-    def _build_goals(spec: NovelSpec, idx: int, total: int, summary: str) -> list[str]:
+    def _build_goals(
+        story_structure: Any,
+        characters: list[Any] | None,
+        idx: int,
+        total: int,
+        summary: str,
+    ) -> list[str]:
         goals = [summary]
-        chars = spec.characters
-        theme = spec.story_architecture.theme_statement
+        chars = characters or []
+        theme = story_structure.theme_statement
 
         if idx == 0:
             if chars:
@@ -220,18 +278,23 @@ class ArcDecomposer:
                 goals.append(f"Introduce {names}")
             goals.append(f"Establish theme: {theme}")
         elif idx == total - 1:
-            goals.append(f"Deliver climax: {spec.story_architecture.climax_design}")
+            goals.append(f"Deliver climax: {story_structure.climax_design}")
             goals.append(f"Resolve theme: {theme}")
         else:
-            goals.append(f"Develop midpoint: {spec.story_architecture.midpoint_turn}")
+            goals.append(f"Develop midpoint: {story_structure.midpoint_turn}")
             if chars:
                 goals.append(f"Deepen conflict for {chars[0].name}")
         return goals
 
     @staticmethod
-    def _build_tensions(spec: NovelSpec, idx: int, total: int) -> list[str]:
+    def _build_tensions(
+        characters: list[Any] | None,
+        spec: NovelSpec,
+        idx: int,
+        total: int,
+    ) -> list[str]:
         tensions: list[str] = []
-        for char in spec.characters:
+        for char in characters or []:
             tensions.append(f"{char.name}: wants {char.wants} vs needs {char.needs}")
         threads = spec.continuity_plan.unresolved_threads
         if threads:
@@ -241,9 +304,9 @@ class ArcDecomposer:
         return tensions if tensions else ["Narrative tension from premise"]
 
     @staticmethod
-    def _build_resolution(spec: NovelSpec, idx: int, total: int, summary: str) -> str:
+    def _build_resolution(story_structure: Any, idx: int, total: int, summary: str) -> str:
         if idx == total - 1:
-            return spec.story_architecture.climax_design
+            return story_structure.climax_design
         return f"Partial resolution of {summary[:80]}"
 
     @staticmethod
@@ -287,18 +350,56 @@ class SceneDecomposer:
         chapter_index: int,
         arc: ArcPacket,
         spec: NovelSpec,
+        child_docs: dict[str, Any] | None = None,
     ) -> list[ScenePacket]:
-        chapter_word_target = spec.chapter_plan.target_word_count // max(
-            spec.chapter_plan.chapter_count, 1
+        chapter_outline = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="chapter_outline_document",
+            inline_value=spec.chapter_plan,
+            field_name="chapter_plan",
+        )
+        story_structure = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="story_structure",
+            inline_value=spec.story_architecture,
+            field_name="story_architecture",
+        )
+        character_document = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="character_document",
+            inline_value=spec,
+            field_name="characters",
+        )
+        world_setting = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="world_setting",
+            inline_value=spec.setting_plan,
+            field_name="setting_plan",
+        )
+        characters = (
+            character_document.characters if hasattr(character_document, "characters") else spec.characters
+        )
+
+        chapter_word_target = chapter_outline.target_word_count // max(
+            chapter_outline.chapter_count, 1
         )
         scene_count = self._scene_count_for(chapter_word_target)
         words_per_scene = chapter_word_target // scene_count
 
-        local_idx = self._local_chapter_index(chapter_index, arc, spec)
+        local_idx = self._local_chapter_index(
+            chapter_index,
+            arc,
+            chapter_outline.chapter_count,
+            len(story_structure.act_summaries),
+        )
         chapter_id = arc.chapter_ids[local_idx]
 
-        pov = self._assign_pov(spec, chapter_index)
-        setting = self._pick_setting(spec, chapter_index)
+        pov = self._assign_pov(chapter_outline.pov_plan, characters, chapter_index)
+        setting = self._pick_setting(world_setting, chapter_index)
         emotional_pairs = _EMOTIONAL_ARCS[scene_count]
         pacing = _PACING_LABELS[scene_count]
 
@@ -342,30 +443,33 @@ class SceneDecomposer:
         return min(4, max(2, raw))
 
     @staticmethod
-    def _local_chapter_index(chapter_index: int, arc: ArcPacket, spec: NovelSpec) -> int:
+    def _local_chapter_index(
+        chapter_index: int,
+        arc: ArcPacket,
+        chapter_count: int,
+        num_arcs: int,
+    ) -> int:
         """Map a global *chapter_index* to the local position inside *arc*."""
-        total = spec.chapter_plan.chapter_count
-        num_arcs = len(spec.story_architecture.act_summaries)
-        distribution = _distribute_chapters(total, num_arcs)
+        distribution = _distribute_chapters(chapter_count, num_arcs)
         arc_start = sum(distribution[: arc.arc_number - 1])
         return chapter_index - arc_start
 
     @staticmethod
-    def _assign_pov(spec: NovelSpec, chapter_index: int) -> str:
-        if not spec.characters:
+    def _assign_pov(pov_plan: str, characters: list[Any] | None, chapter_index: int) -> str:
+        if not characters:
             return "Narrator"
-        pov_plan = spec.chapter_plan.pov_plan.lower()
-        if "single" in pov_plan:
-            protagonists = [c for c in spec.characters if c.role.lower() == "protagonist"]
-            return protagonists[0].name if protagonists else spec.characters[0].name
-        return spec.characters[chapter_index % len(spec.characters)].name
+        plan = pov_plan.lower()
+        if "single" in plan:
+            protagonists = [c for c in characters if c.role.lower() == "protagonist"]
+            return protagonists[0].name if protagonists else characters[0].name
+        return characters[chapter_index % len(characters)].name
 
     @staticmethod
-    def _pick_setting(spec: NovelSpec, chapter_index: int) -> str:
-        locations = spec.setting_plan.locations
+    def _pick_setting(world_setting: Any, chapter_index: int) -> str:
+        locations = world_setting.locations
         if locations:
             return locations[chapter_index % len(locations)]
-        return spec.setting_plan.setting_overview
+        return world_setting.setting_overview
 
     @staticmethod
     def _build_objectives(
@@ -656,8 +760,9 @@ class BeatTracker:
         spec: NovelSpec,
         arcs: list[ArcPacket],
         scenes: list[ScenePacket],
+        child_docs: dict[str, Any] | None = None,
     ) -> BeatCoverageReport:
-        beats_planned = self._extract_planned_beats(spec)
+        beats_planned = self._extract_planned_beats(spec, child_docs=child_docs)
         beats_covered = self._find_covered_beats(beats_planned, arcs, scenes)
         beats_missing = [b for b in beats_planned if b not in beats_covered]
         coverage_rate = len(beats_covered) / len(beats_planned) if beats_planned else 1.0
@@ -678,8 +783,14 @@ class BeatTracker:
         )
 
     @staticmethod
-    def _extract_planned_beats(spec: NovelSpec) -> list[str]:
-        arch = spec.story_architecture
+    def _extract_planned_beats(spec: NovelSpec, child_docs: dict[str, Any] | None = None) -> list[str]:
+        arch = _resolve_authoritative_value(
+            spec,
+            child_docs,
+            doc_type="story_structure",
+            inline_value=spec.story_architecture,
+            field_name="story_architecture",
+        )
         beats: list[str] = list(arch.act_summaries)
         if arch.midpoint_turn:
             beats.append(arch.midpoint_turn)
@@ -728,17 +839,23 @@ class NovelDecomposer:
     def decompose(
         self,
         spec: NovelSpec,
+        child_docs: dict[str, Any] | None = None,
     ) -> tuple[list[ArcPacket], list[list[ScenePacket]]]:
         arc_decomposer = ArcDecomposer()
         scene_decomposer = SceneDecomposer()
 
-        arcs = arc_decomposer.decompose(spec)
+        arcs = arc_decomposer.decompose(spec, child_docs=child_docs)
 
         all_scenes: list[list[ScenePacket]] = []
         global_chapter_idx = 0
         for arc in arcs:
             for _ in arc.chapter_ids:
-                chapter_scenes = scene_decomposer.decompose_chapter(global_chapter_idx, arc, spec)
+                chapter_scenes = scene_decomposer.decompose_chapter(
+                    global_chapter_idx,
+                    arc,
+                    spec,
+                    child_docs=child_docs,
+                )
                 all_scenes.append(chapter_scenes)
                 global_chapter_idx += 1
 
