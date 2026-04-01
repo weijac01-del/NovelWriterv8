@@ -456,6 +456,7 @@
     "parent_revision_plan_id",
     "pass_type"
   ],
-  "title": "RevisionPassBriefDocument",
+  "title": "revision_pass_brief",
+  "version": "v1.0",
   "type": "object"
 }

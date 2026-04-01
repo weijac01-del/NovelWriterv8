@@ -3421,13 +3421,39 @@ def _enforce_governance_gate(
     Silently permits the operation if the governance engine has not been
     initialised for this project (graceful degradation).
     """
+    # Import the governance engine lazily so deployments without governance
+    # configured can still operate (graceful degradation). Only treat an
+    # ImportError as "governance not configured"; all other errors should
+    # fail closed so governance cannot be bypassed due to runtime issues.
     try:
         from novelwriter.governance.api import _get_or_create_engine
-
-        engine = _get_or_create_engine(project_id)
-    except Exception:
-        logger.debug("Governance engine unavailable for project %s — allowing operation", project_id)
+    except ImportError:
+        logger.debug(
+            "Governance engine not configured for project %s — allowing operation",
+            project_id,
+        )
         return
+    except Exception as exc:
+        logger.exception(
+            "Unexpected error importing governance engine for project %s",
+            project_id,
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="Governance service unavailable",
+        ) from exc
+
+    try:
+        engine = _get_or_create_engine(project_id)
+    except Exception as exc:
+        logger.exception(
+            "Unexpected error initialising governance engine for project %s",
+            project_id,
+        )
+        raise HTTPException(
+            status_code=503,
+            detail="Governance service unavailable",
+        ) from exc
 
     if check_type == "draft":
         if document_id is None:
@@ -3440,7 +3466,7 @@ def _enforce_governance_gate(
             return
         ready, reasons = engine.check_lock_readiness(document_id, project_id)
     else:
-        return
+        raise RuntimeError(f"Unknown governance check_type: {check_type!r}")
 
     if not ready:
         detail = f"Governance blocks {check_type}: " + "; ".join(reasons)
@@ -10625,9 +10651,10 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         request = request or ArtifactLockRequest()
-        if project_id:
-            _enforce_governance_gate("lock", project_id, document_id=artifact_id)
         artifact = _seed_artifact_if_missing(artifact_id)
+        effective_project_id = project_id or (artifact.get("project_id") if isinstance(artifact, dict) else None)
+        if effective_project_id:
+            _enforce_governance_gate("lock", effective_project_id, document_id=artifact_id)
         return _lock_payload(artifact_id, artifact, request)
 
     @app.post("/api/artifacts/{artifact_id}/validate-lock")
