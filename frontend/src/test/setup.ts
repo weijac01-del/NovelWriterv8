@@ -1,4 +1,5 @@
-import '@testing-library/jest-dom/vitest'
+import '@testing-library/jest-dom/vitest';
+import { afterEach, vi } from 'vitest';
 
 class MockEventSource {
   url: string;
@@ -17,13 +18,20 @@ class MockEventSource {
     this.listeners[type] = (this.listeners[type] ?? []).filter((candidate) => candidate !== listener);
   }
 
+  dispatch(type: string, data: string) {
+    const event = new MessageEvent(type, { data });
+    (this.listeners[type] ?? []).forEach((listener) => listener(event));
+  }
+
   close() {}
 }
 
-Object.defineProperty(globalThis, 'EventSource', {
-  value: MockEventSource,
-  writable: true,
-});
+if (typeof globalThis.EventSource === 'undefined') {
+  Object.defineProperty(globalThis, 'EventSource', {
+    value: MockEventSource,
+    writable: true,
+  });
+}
 
 if (typeof document.elementFromPoint !== 'function') {
   Object.defineProperty(document, 'elementFromPoint', {
@@ -31,3 +39,7 @@ if (typeof document.elementFromPoint !== 'function') {
     writable: true,
   });
 }
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});

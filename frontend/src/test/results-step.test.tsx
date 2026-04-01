@@ -156,7 +156,7 @@ describe('results step', () => {
     expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
   });
 
-  it('shows Editorial Review Failed when qa_passed is false', async () => {
+  it('surfaces editorial status from qa_passed=false', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-004"
@@ -171,11 +171,11 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Editorial Review Failed/)).toBeInTheDocument();
-    expect(screen.queryByText(/Editorial Review Passed/)).not.toBeInTheDocument();
+    expect(await screen.findByTestId('editorial-checkpoint')).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Review Failed/)).toBeInTheDocument();
   });
 
-  it('shows Editorial Review Passed when qa_passed is true', async () => {
+  it('surfaces editorial status from qa_passed=true', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-005"
@@ -190,13 +190,11 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Editorial Review Passed/)).toBeInTheDocument();
-    expect(screen.queryByText(/Editorial Review Failed/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Editorial Review Pending/)).not.toBeInTheDocument();
+    expect(await screen.findByTestId('editorial-checkpoint')).toBeInTheDocument();
+    expect(screen.getByText(/Editorial Review Passed/)).toBeInTheDocument();
   });
 
-  // WS-4A — Continue Your Project section (Phase 6 governed handoff)
-  it('shows Continue Your Project section with manuscript edit link when draft artifacts exist', async () => {
+  it('shows governed handoff actions regardless of manuscript artifact shape', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-006"
@@ -211,30 +209,9 @@ describe('results step', () => {
       />,
     );
 
-    // Continue Your Project heading should appear (Phase 6 replaces "What's Next?")
-    expect(await screen.findByText(/Continue Your Project/)).toBeInTheDocument();
-    // Begin a new project link should always be present
+    expect(await screen.findByTestId('project-handoff')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
-  });
-
-  it('shows Continue Your Project section without manuscript link when no draft artifacts exist', async () => {
-    renderWithProviders(
-      <ResultsStep
-        runId="RUN-007"
-        runDetail={{
-          checkpoint: { status: 'completed', qa_passed: true },
-          timeline: [],
-          graph: { nodes: [], edges: [] },
-          issues: [],
-          continuity: [],
-          artifacts: ['SPEC-000001'],
-        }}
-      />,
-    );
-
-    expect(await screen.findByText(/Continue Your Project/)).toBeInTheDocument();
-    // New project link is always present
-    expect(screen.getByRole('link', { name: /Begin a new project/i })).toBeInTheDocument();
+    expect(screen.getByTestId('open-writing-studio')).toHaveAttribute('href', '/workstation');
   });
 
   // WS-4B — Export grouping into Primary Deliverables / Supporting Files

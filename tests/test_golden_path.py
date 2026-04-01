@@ -56,7 +56,7 @@ DEMO_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_path_d
 
 @pytest.fixture
 def demo_input() -> GoldenPathInput:
-    """Load the canonical demo fixture."""
+    """Load the demo-only fixture for narrative scenario coverage."""
     data = json.loads(DEMO_FIXTURE.read_text(encoding="utf-8"))
     return GoldenPathInput(**data)
 

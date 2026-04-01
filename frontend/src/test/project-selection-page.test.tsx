@@ -38,7 +38,7 @@ describe('project selection page', () => {
   it('shows the current project summary and lets the user clear it explicitly', async () => {
     const user = userEvent.setup();
 
-    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
+    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects', { preserveProjectContext: true });
 
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),

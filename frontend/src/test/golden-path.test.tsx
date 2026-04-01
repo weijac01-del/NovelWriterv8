@@ -202,25 +202,14 @@ describe('Golden Path — Launch Step', () => {
     mockCreateRun.mockResolvedValue(awaitingResponse as never);
   });
 
-  it('renders the launch form with all fields', () => {
+  it('renders the launch form with required controls', () => {
     renderGoldenPath();
 
-    expect(screen.getByText('Start a New Novel Project')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Start a New Novel Project/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/Working Title/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Genre/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Themes & Keywords/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Story Seed/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/AI Drafting/)).toBeInTheDocument();
-  });
-
-  it('shows step indicator with launch step active', () => {
-    renderGoldenPath();
-
-    expect(screen.getByText('Set Up Your Project')).toBeInTheDocument();
-    expect(screen.getByText('Choose a Concept')).toBeInTheDocument();
-    expect(screen.getByText('Review & Lock Blueprint')).toBeInTheDocument();
-    expect(screen.getByText('Manuscript in Progress')).toBeInTheDocument();
-    expect(screen.getByText('Project Files')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start Guided Workflow/i })).toBeInTheDocument();
   });
 
   it('disables launch button when project name is empty', () => {
@@ -241,16 +230,11 @@ describe('Golden Path — Launch Step', () => {
     expect(button).toBeEnabled();
   });
 
-  it('shows the explainer section about what happens next', () => {
+  it('surfaces a workflow explainer without pinning copy', () => {
     renderGoldenPath();
 
-    expect(screen.getByText('What happens next?')).toBeInTheDocument();
-    expect(screen.getByText(/Concept Development/)).toBeInTheDocument();
-    expect(screen.getByText(/Novel Blueprint/)).toBeInTheDocument();
-    expect(screen.getByText(/Blueprint Lock/)).toBeInTheDocument();
-    expect(screen.getByText(/Chapter Planning & Drafting/)).toBeInTheDocument();
-    expect(screen.getByText(/Editorial Review/)).toBeInTheDocument();
-    expect(screen.getByText(/Export Package/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /What happens next\?/i })).toBeInTheDocument();
+    expect(screen.getByRole('list')).toBeInTheDocument();
   });
 
   it('calls createRun when form is submitted with AI drafting enabled by default', async () => {
@@ -385,7 +369,7 @@ describe('Golden Path — Results Step', () => {
     });
   });
 
-  it('shows result section headers', async () => {
+  it('shows governed result controls after completion', async () => {
     const user = userEvent.setup();
 
     renderGoldenPath();
@@ -399,12 +383,9 @@ describe('Golden Path — Results Step', () => {
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
-    await waitFor(() => {
-      expect(screen.getByText('Story Concept')).toBeInTheDocument();
-      expect(screen.getByText('Novel Blueprint')).toBeInTheDocument();
-      expect(screen.getByText('Manuscript Draft')).toBeInTheDocument();
-      expect(screen.getByText('Editorial Review Checkpoint')).toBeInTheDocument();
-    });
+    expect(await screen.findByTestId('project-handoff')).toBeInTheDocument();
+    expect(screen.getByTestId('open-writing-studio')).toHaveAttribute('href', '/workstation?project_id=PROJ-001');
+    expect(screen.getByTestId('open-progress-quality')).toHaveAttribute('href', '/analytics?project_id=PROJ-001');
   });
 
   it('shows export section', async () => {

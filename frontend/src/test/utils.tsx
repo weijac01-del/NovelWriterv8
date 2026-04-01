@@ -9,7 +9,7 @@ export const DEFAULT_TEST_PROJECT: ProjectRecord = {
   project_id: 'TEST-001',
   title: 'Test Project',
   status: 'active',
-  workflow_mode: null,
+  workflow_mode: 'hybrid',
   run_id: null,
   spec_id: null,
   created_at: '2026-01-01T00:00:00Z',
@@ -19,17 +19,25 @@ export const DEFAULT_TEST_PROJECT: ProjectRecord = {
 
 interface RenderOptions {
   project?: ProjectRecord | null;
+  preserveProjectContext?: boolean;
+}
+
+function clearProjectContext() {
+  useAppStore.setState({
+    currentProjectId: null,
+    currentProjectTitle: null,
+    currentProjectRecord: null,
+    lastProjectId: null,
+  });
 }
 
 function seedProjectContext(queryClient: QueryClient, projectOption?: ProjectRecord | null) {
-  if (projectOption === undefined) return;
+  if (projectOption === undefined) {
+    clearProjectContext();
+    return;
+  }
   if (projectOption === null) {
-    useAppStore.setState({
-      currentProjectId: null,
-      currentProjectTitle: null,
-      currentProjectRecord: null,
-      lastProjectId: null,
-    });
+    clearProjectContext();
     return;
   }
   const project = projectOption;
@@ -53,7 +61,15 @@ export function renderWithProviders(
       mutations: { retry: false },
     },
   });
-  seedProjectContext(queryClient, options.project);
+  if (options.preserveProjectContext && options.project !== undefined) {
+    throw new Error(
+      'renderWithProviders: `preserveProjectContext` and `project` options are mutually exclusive. ' +
+        'Either provide a project to seed context, or set `preserveProjectContext` to true, but not both.',
+    );
+  }
+  if (!options.preserveProjectContext) {
+    seedProjectContext(queryClient, options.project);
+  }
 
   return render(
     <QueryClientProvider client={queryClient}>

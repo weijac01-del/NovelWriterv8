@@ -170,7 +170,8 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
         />,
       );
 
-      expect(await screen.findByText(/Revision Plan Ready/)).toBeInTheDocument();
+      expect(await screen.findByTestId('editorial-checkpoint')).toBeInTheDocument();
+      expect(screen.getByText(/Revision Plan Ready/)).toBeInTheDocument();
     });
   });
 
@@ -193,7 +194,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
 
       // Export readiness section should show blocked state
       expect(await screen.findByTestId('export-readiness')).toBeInTheDocument();
-      expect(await screen.findByText(/Export has unresolved prerequisites/)).toBeInTheDocument();
+      expect(screen.getByText(/Open release readiness in Writing Studio/)).toBeInTheDocument();
     });
   });
 
@@ -311,7 +312,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
         />,
       );
 
-      expect(await screen.findByText('Recommended Next Steps')).toBeInTheDocument();
+      expect(await screen.findByTestId('recommended-surfaces')).toBeInTheDocument();
     });
   });
 
