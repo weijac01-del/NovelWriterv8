@@ -15,6 +15,7 @@ Use this page to find the right truth layer quickly:
 - **Current implementation status:** `docs/mvp/Development_Tracker_MVP.md`
 - **MVP compatibility path and pass/fail gate:** `docs/mvp/MVP_GOLDEN_PATH.md`, `docs/mvp/MVP_ACCEPTANCE_CRITERIA.md`
 - **Historical audits and old migration notes:** `docs/audits/`
+- **Audit baseline routing index:** `docs/audits/AUDIT_BASELINE_INDEX.md`
 
 ---
 

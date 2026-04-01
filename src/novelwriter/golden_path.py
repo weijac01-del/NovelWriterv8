@@ -2255,6 +2255,41 @@ class GoldenPathRunner:
             from novelwriter.child_documents import extract_child_documents
 
             child_docs = extract_child_documents(spec)
+            try:
+                from novelwriter.mode_policy import check_drafting_readiness
+
+                effective_mode = (
+                    spec.mode_metadata.workflow_mode
+                    if spec.mode_metadata is not None
+                    else "hybrid"
+                )
+                existing_documents: list[str] = ["premise"]
+                if (
+                    ("market_positioning" in child_docs)
+                    or (spec.commercial_positioning is not None)
+                ):
+                    existing_documents.append("market_positioning")
+                if ("story_structure" in child_docs) or (spec.story_architecture is not None):
+                    existing_documents.append("beat_sheet")
+                if ("character_document" in child_docs) or bool(spec.characters):
+                    existing_documents.append("character_documents")
+
+                drafting_ready, drafting_blockers = check_drafting_readiness(
+                    effective_mode,
+                    existing_documents=existing_documents,
+                    blueprint_locked=spec.lock_status == "locked",
+                    blueprint_approved=spec.lock_status == "locked",
+                )
+                if not drafting_ready:
+                    raise RuntimeError(
+                        "Mode policy blocks drafting: " + "; ".join(drafting_blockers)
+                    )
+            except RuntimeError:
+                raise
+            except Exception:
+                # If the mode policy layer is unavailable for local/dev execution,
+                # keep the Golden Path operational under current compatibility rules.
+                pass
 
             # ---- Planning ----
             planner = PlanningEngine()
@@ -2405,8 +2440,10 @@ class GoldenPathRunner:
                         )
                 except RuntimeError:
                     raise
-                except Exception:  # noqa: BLE001 — governance engine not initialized; allow
-                    pass
+                except Exception as exc:  # noqa: BLE001
+                    raise RuntimeError(
+                        "Export blocked because governance readiness could not be evaluated."
+                    ) from exc
 
             # ---- Export ----
             bundler = ExportBundler()
@@ -2601,6 +2638,39 @@ class GoldenPathRunner:
             from novelwriter.child_documents import extract_child_documents
 
             child_docs = extract_child_documents(spec)
+            try:
+                from novelwriter.mode_policy import check_drafting_readiness
+
+                effective_mode = (
+                    spec.mode_metadata.workflow_mode
+                    if spec.mode_metadata is not None
+                    else "hybrid"
+                )
+                existing_documents: list[str] = ["premise"]
+                if (
+                    ("market_positioning" in child_docs)
+                    or (spec.commercial_positioning is not None)
+                ):
+                    existing_documents.append("market_positioning")
+                if ("story_structure" in child_docs) or (spec.story_architecture is not None):
+                    existing_documents.append("beat_sheet")
+                if ("character_document" in child_docs) or bool(spec.characters):
+                    existing_documents.append("character_documents")
+
+                drafting_ready, drafting_blockers = check_drafting_readiness(
+                    effective_mode,
+                    existing_documents=existing_documents,
+                    blueprint_locked=spec.lock_status == "locked",
+                    blueprint_approved=spec.lock_status == "locked",
+                )
+                if not drafting_ready:
+                    raise RuntimeError(
+                        "Mode policy blocks drafting: " + "; ".join(drafting_blockers)
+                    )
+            except RuntimeError:
+                raise
+            except Exception:
+                pass
 
             # ---- Stage 9: Planning ----
             planner = PlanningEngine()

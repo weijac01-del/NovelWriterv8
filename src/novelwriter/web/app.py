@@ -9328,6 +9328,14 @@ def create_app() -> FastAPI:
         description="Local-first control plane for NovelWriter runtime.",
         lifespan=lifespan,
     )
+    strict_critical_router_policy = (
+        os.environ.get("NOVELWRITER_REQUIRE_CRITICAL_ROUTERS", "").strip().lower()
+        in {"1", "true", "yes", "on"}
+    )
+    critical_router_status: dict[str, bool] = {
+        "governance_router": False,
+        "child_documents_router": False,
+    }
 
     # Mount platform reliability & governance API endpoints
     try:
@@ -9344,16 +9352,20 @@ def create_app() -> FastAPI:
         from novelwriter.governance.api import governance_router
 
         app.include_router(governance_router)
+        critical_router_status["governance_router"] = True
     except ImportError:
-        pass  # Governance engine not installed — non-fatal
+        if strict_critical_router_policy:
+            raise
 
     # Mount Phase 5 child-document API endpoints
     try:
         from novelwriter.child_documents_api import child_documents_router
 
         app.include_router(child_documents_router)
+        critical_router_status["child_documents_router"] = True
     except ImportError:
-        pass  # Child-documents API not installed — non-fatal
+        if strict_critical_router_policy:
+            raise
 
     frontend_dist = REPO_ROOT / "frontend" / "dist"
 
@@ -9380,6 +9392,10 @@ def create_app() -> FastAPI:
             "timestamp": datetime.now(tz=UTC).isoformat(),
             "queue_mode": mode,
             "queue_policy": ("rq_only" if mode == "required" else "rq_with_threadpool_fallback"),
+            "critical_router_policy": (
+                "required" if strict_critical_router_policy else "best_effort"
+            ),
+            "critical_routers": critical_router_status,
         }
 
     @app.get("/api/examples/novel-spec")
@@ -9837,25 +9853,68 @@ def create_app() -> FastAPI:
     @app.get("/api/projects/{project_id}/mode/warnings")
     def project_mode_warnings(
         project_id: str,
-        has_stale_documents: bool = False,
-        has_missing_required: bool = False,
-        has_unlocked_blueprint: bool = False,
-        has_unresolved_governance: bool = False,
+        has_stale_documents: bool | None = None,
+        has_missing_required: bool | None = None,
+        has_unlocked_blueprint: bool | None = None,
+        has_unresolved_governance: bool | None = None,
     ) -> dict:
         """Return mode-specific warnings for a project given its state."""
         from novelwriter.mode_policy import (
             get_mode_warnings,
+            get_mode_policy,
             resolve_effective_mode,
         )
 
         record = _load_project_record(project_id)
         effective = resolve_effective_mode(record.workflow_mode)
+        policy = get_mode_policy(effective)
+        existing_docs: set[str] = set()
+        for path in sorted(ARTIFACT_DIR.glob(f"{project_id}--*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                atype = str(data.get("artifact_type") or data.get("type") or "").strip()
+                if atype:
+                    existing_docs.add(atype)
+            except Exception:
+                continue
+        derived_missing_required = any(
+            doc not in existing_docs for doc in policy.required_before_drafting
+        )
+        derived_unlocked_blueprint = False
+        try:
+            spec = _project_spec_payload(project_id)
+            derived_unlocked_blueprint = str(spec.get("lock_status") or "").lower() != "locked"
+        except Exception:
+            derived_unlocked_blueprint = True
+        derived_stale_documents = False
+        derived_unresolved_governance = False
+        try:
+            from novelwriter.governance.api import _get_or_create_engine
+
+            engine = _get_or_create_engine(project_id)
+            summary = engine.compute_governance_summary(project_id)
+            derived_unresolved_governance = bool(summary.draft_blocked or summary.export_blocked)
+            derived_stale_documents = bool(summary.blocking_impacts)
+        except Exception:
+            pass
         warnings = get_mode_warnings(
             effective,
-            has_stale_documents=has_stale_documents,
-            has_missing_required=has_missing_required,
-            has_unlocked_blueprint=has_unlocked_blueprint,
-            has_unresolved_governance=has_unresolved_governance,
+            has_stale_documents=(
+                derived_stale_documents if has_stale_documents is None else has_stale_documents
+            ),
+            has_missing_required=(
+                derived_missing_required if has_missing_required is None else has_missing_required
+            ),
+            has_unlocked_blueprint=(
+                derived_unlocked_blueprint
+                if has_unlocked_blueprint is None
+                else has_unlocked_blueprint
+            ),
+            has_unresolved_governance=(
+                derived_unresolved_governance
+                if has_unresolved_governance is None
+                else has_unresolved_governance
+            ),
         )
         return {
             "project_id": project_id,
@@ -9866,8 +9925,8 @@ def create_app() -> FastAPI:
     @app.get("/api/projects/{project_id}/mode/readiness")
     def project_mode_readiness(
         project_id: str,
-        blueprint_locked: bool = False,
-        blueprint_approved: bool = False,
+        blueprint_locked: bool | None = None,
+        blueprint_approved: bool | None = None,
     ) -> dict:
         """Check drafting readiness under the project's current mode."""
         from novelwriter.mode_policy import (
@@ -9891,11 +9950,31 @@ def create_app() -> FastAPI:
             except Exception:
                 pass
 
+        derived_blueprint_locked = False
+        derived_blueprint_approved = False
+        try:
+            spec = _project_spec_payload(project_id)
+            derived_blueprint_locked = str(spec.get("lock_status") or "").lower() == "locked"
+            baseline = spec.get("governing_baseline") or {}
+            derived_blueprint_approved = str(baseline.get("status") or "").lower() in {
+                "approved",
+                "governing",
+                "locked",
+            }
+        except Exception:
+            pass
+
         ready, blockers = check_drafting_readiness(
             effective,
             existing_documents=existing_docs,
-            blueprint_locked=blueprint_locked,
-            blueprint_approved=blueprint_approved,
+            blueprint_locked=(
+                derived_blueprint_locked if blueprint_locked is None else blueprint_locked
+            ),
+            blueprint_approved=(
+                derived_blueprint_approved
+                if blueprint_approved is None
+                else blueprint_approved
+            ),
         )
         return {
             "project_id": project_id,

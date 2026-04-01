@@ -167,6 +167,7 @@ The following classes of docs are useful background, but they are **not** the cu
 - **AI onboarding router:** [`docs/guides/AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md)
 - **MVP compatibility path:** [`docs/mvp/MVP_GOLDEN_PATH.md`](docs/mvp/MVP_GOLDEN_PATH.md)
 - **North-star tracker:** [`docs/mvp/Development_Tracker_Perfect.md`](docs/mvp/Development_Tracker_Perfect.md)
+- **Audit baseline index:** [`docs/audits/AUDIT_BASELINE_INDEX.md`](docs/audits/AUDIT_BASELINE_INDEX.md)
 - **Developer setup:** [`docs/guides/canonical_quickstart.md`](docs/guides/canonical_quickstart.md)
 
 ---
