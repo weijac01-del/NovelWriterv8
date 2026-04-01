@@ -117,6 +117,16 @@ export const getRuns = (params?: { status?: string; project_id?: string }) => {
 export const getProjects = () =>
   request<{ projects: ProjectRecord[] }>('/api/projects');
 
+export const createProject = (body: {
+  title: string;
+  workflow_mode: 'hybrid' | 'quick_draft';
+  context: Record<string, string>;
+}) =>
+  request<ProjectRecord>('/api/projects', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+
 export const getProject = (projectId: string) =>
   request<ProjectRecord>(`/api/projects/${encodeURIComponent(projectId)}`);
 

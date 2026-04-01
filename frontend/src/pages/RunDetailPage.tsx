@@ -223,7 +223,7 @@ export function RunDetailPage() {
             <div className="flex gap-3 flex-wrap">
               <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/new-run', runProjectId, { run_id: checkpointId!, resume: 1 }))}>Resume Workflow</button>
               <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse Documents</button>
-              <button className="btn btn-secondary" onClick={() => navigate('/new-run')}>Start New Project</button>
+              <button className="btn btn-secondary" onClick={() => navigate('/new-project')}>Start New Project</button>
             </div>
           </Card>
         </div>

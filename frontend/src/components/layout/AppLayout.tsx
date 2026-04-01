@@ -9,7 +9,7 @@ import { formatProjectState } from '../../utils/displayLabels';
 
 const GLOBAL_NAV = [
   { to: '/projects', icon: '📚', label: 'Project Selection' },
-  { to: '/new-run', icon: '✨', label: 'New Project' },
+  { to: '/new-project', icon: '✨', label: 'New Project' },
   { to: '/search', icon: '🔍', label: 'Search' },
   { to: '/settings', icon: '⚙️', label: 'Settings' },
 ];
@@ -247,7 +247,7 @@ export function AppLayout() {
                 📖 {currentProjectTitle ?? activeProjectId}
               </span>
             )}
-            <button className="btn btn-primary" onClick={() => navigate('/new-run')}>
+            <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
               ✨ New Project
             </button>
           </div>

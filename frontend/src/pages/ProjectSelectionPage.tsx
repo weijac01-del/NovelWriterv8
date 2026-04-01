@@ -86,7 +86,7 @@ export function ProjectSelectionPage() {
           </p>
         </div>
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate('/new-run')}>
+          <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
             ✨ New Project
           </button>
         </div>
@@ -177,7 +177,7 @@ export function ProjectSelectionPage() {
               message="No projects yet. Start a new project to establish project context and open the guided Workflow."
               action={{
                 label: '✨ Start a New Project',
-                onClick: () => navigate('/new-run'),
+                onClick: () => navigate('/new-project'),
               }}
             />
           ) : projects.length === 0 ? (

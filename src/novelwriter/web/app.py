@@ -3070,6 +3070,14 @@ class ExecutionRunRequest(BaseModel):
     )
 
 
+class ProjectCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1, max_length=200)
+    workflow_mode: Literal["hybrid", "quick_draft"] = "hybrid"
+    context: dict[str, str] = Field(default_factory=dict)
+
+
 class ExecutionRegenRequest(BaseModel):
     """Request body for regenerating a stage output."""
 
@@ -9690,6 +9698,34 @@ def create_app() -> FastAPI:
     @app.get("/api/projects")
     def projects() -> dict:
         return {"projects": [record.model_dump(mode="json") for record in _list_project_records()]}
+
+    @app.post("/api/projects")
+    def create_project(request: ProjectCreateRequest) -> dict:
+        now = datetime.now(tz=UTC).isoformat()
+        title = request.title.strip()
+        project_id = _new_id("PROJ")
+        record = ProjectRecord(
+            project_id=project_id,
+            title=title,
+            status="draft",
+            workflow_mode=request.workflow_mode,
+            run_id=None,
+            spec_id=None,
+            is_demo=False,
+            created_at=now,
+            updated_at=now,
+        )
+        _save_project_record(record)
+        workstation_state = _default_workstation_state(project_id)
+        workstation_state["project_title"] = title
+        if request.context:
+            workstation_state["initial_context"] = {
+                key: value
+                for key, value in request.context.items()
+                if isinstance(key, str) and key.strip() and isinstance(value, str) and value.strip()
+            }
+        _save_workstation_state(project_id, workstation_state)
+        return record.model_dump(mode="json")
 
     @app.get("/api/projects/{project_id}")
     def project_detail(project_id: str) -> dict:
