@@ -194,6 +194,7 @@ describe('editor page', () => {
     await waitFor(() => expect(screen.getByText('Pre-Draft Review')).toBeInTheDocument());
 
     await userEvent.click(screen.getByRole('button', { name: /check and lock blueprint/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^confirm$/i }));
     await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
 

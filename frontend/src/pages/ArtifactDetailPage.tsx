@@ -24,6 +24,7 @@ import { DiffPanel } from '../components/shared/DiffPanel';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError, EvaluationScorecard, RepairPlan } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
@@ -163,11 +164,13 @@ export function ArtifactDetailPage() {
 
   if (artifactQuery.isError || !artifactQuery.data) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load document.</p>
-        <button className="btn btn-secondary" onClick={() => artifactQuery.refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load document detail"
+        message="This document is temporarily unavailable."
+        detail="Retry to restore governance context, revision history, and editor actions."
+        action={{ label: 'Retry', onClick: () => artifactQuery.refetch() }}
+      />
     );
   }
 

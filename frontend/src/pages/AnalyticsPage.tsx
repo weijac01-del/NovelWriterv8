@@ -66,13 +66,13 @@ export function AnalyticsPage() {
 
   if (analyticsQuery.isError && trendsQuery.isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load progress data.</p>
-        <button className="btn btn-secondary" onClick={() => analyticsQuery.refetch()}>
-          Retry
-        </button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load progress data"
+        message="Progress & Quality metrics are temporarily unavailable."
+        detail="Retry to restore pipeline analytics, QA trends, and governance readiness signals."
+        action={{ label: 'Retry', onClick: () => { analyticsQuery.refetch(); trendsQuery.refetch(); } }}
+      />
     );
   }
 
@@ -80,9 +80,10 @@ export function AnalyticsPage() {
   const trends = trendsQuery.data;
 
   const hasTrends = !!(trends && trends.trends && trends.trends.length > 0);
-  const partialError = analyticsQuery.isError || trendsQuery.isError;
+  const bothSettled = !analyticsQuery.isLoading && !trendsQuery.isLoading;
+  const partialError = bothSettled && (analyticsQuery.isError || trendsQuery.isError);
 
-  if ((!data || data.total_runs === 0) && !hasTrends) {
+  if (bothSettled && (!data || data.total_runs === 0) && !hasTrends) {
     return (
       <div className="analytics-page">
         <div className="page-header">
@@ -111,6 +112,16 @@ export function AnalyticsPage() {
           </p>
         </div>
       </div>
+      {partialError && (
+        <div className="mb-4">
+          <EmptyState
+            variant="partial"
+            title="Partial analytics available"
+            message="Some analytics panels may be missing because one data source failed to load."
+            action={{ label: 'Retry Missing Data', onClick: () => { analyticsQuery.refetch(); trendsQuery.refetch(); } }}
+          />
+        </div>
+      )}
 
       {/* Phase 3 — Governance overview */}
       {currentProjectId && (

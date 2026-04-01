@@ -297,4 +297,122 @@ describe('results step', () => {
     expect(await screen.findByText('No export files available yet')).toBeInTheDocument();
     expect(screen.queryByText('other-project.epub')).not.toBeInTheDocument();
   });
+
+  // Prioritized action checklist scenarios
+  it('shows editorial issue action first when hasEditorialIssues is true', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: true,
+      export_ready: false,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-011"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: false },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [{ id: 'i1', severity: 'error', message: 'Issue found', stage: 'qa' }],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    // The editorial resolution action should be present
+    expect(await screen.findByText(/Resolve editorial findings in Writing Studio/i)).toBeInTheDocument();
+    // Export blocker action should also be present
+    expect(screen.getByText(/Clear export blockers and governance prerequisites/i)).toBeInTheDocument();
+    // The editorial action should appear before the export action in the list
+    const checklist = (await screen.findByText(/Prioritized action checklist/i))
+      .closest('div')?.textContent ?? '';
+    const editorialIdx = checklist.indexOf('Resolve editorial findings');
+    const exportIdx = checklist.indexOf('Clear export blockers');
+    expect(editorialIdx).toBeGreaterThanOrEqual(0);
+    expect(editorialIdx).toBeLessThan(exportIdx);
+  });
+
+  it('shows spec-lock action when spec is not locked', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: false,
+      qa_passed: true,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: [],
+      draft_ready: false,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: false,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-012"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Complete blueprint readiness and lock/i)).toBeInTheDocument();
+  });
+
+  it('shows export-ready action when no blockers exist', async () => {
+    vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+      ready: true,
+      blocking_reasons: [],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-013"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Proceed to final export package/i)).toBeInTheDocument();
+  });
 });

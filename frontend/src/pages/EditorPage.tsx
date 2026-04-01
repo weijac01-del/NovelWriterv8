@@ -16,6 +16,7 @@ import { SaveStateIndicator } from '../components/shared/SaveStateIndicator';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
@@ -139,7 +140,7 @@ export function EditorPage() {
   const resetDirty = useEditorStore((s) => s.resetDirty);
   const discardChanges = useEditorStore((s) => s.discardChanges);
 
-  const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<'save-revision' | 'discard' | 'unlock' | 'lock-blueprint' | null>(null);
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [showAdvancedMode, setShowAdvancedMode] = useState(false);
   const initializedModeArtifactRef = useRef<string | null>(null);
@@ -310,11 +311,13 @@ export function EditorPage() {
 
   if (isError || !artifact) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load document for editing.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load editor document"
+        message="The document editor is temporarily unavailable."
+        detail="Retry to restore the current revision, governance checks, and edit actions."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 
@@ -336,6 +339,11 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
+  const modeGuidance = mode === 'structured'
+    ? 'Guided Editor keeps fields aligned to governance schema and is recommended for most revisions.'
+    : mode === 'manuscript'
+      ? 'Manuscript mode focuses on prose updates while preserving governed document context.'
+      : 'Advanced JSON mode bypasses guardrails; use only when a guided field is unavailable.';
 
   const renderStructuredField = (label: string, path: string, multiline = false) => {
     const value = getNestedValue(parsedPayload, path);
@@ -607,13 +615,16 @@ export function EditorPage() {
                 Advanced (JSON)
               </button>
             ) : (
-              <button
-                className="btn btn-sm btn-ghost"
-                onClick={() => setShowAdvancedMode(true)}
-                style={{ fontSize: 11 }}
-              >
-                Show Advanced
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => setShowAdvancedMode(true)}
+                  style={{ fontSize: 11 }}
+                >
+                  Show Advanced
+                </button>
+                <span className="text-xs text-muted">Raw JSON is intended for power users and debugging.</span>
+              </div>
             )}
           </div>
 
@@ -630,7 +641,7 @@ export function EditorPage() {
           {isSpecReviewFlow && !isLocked && (
             <button
               className="btn btn-primary btn-sm"
-              onClick={() => validateAndLockMutation.mutate()}
+              onClick={() => setConfirmDialog('lock-blueprint')}
               disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
               aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
               aria-label={
@@ -675,6 +686,9 @@ export function EditorPage() {
       </div>
       <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
         Editor — make governed document updates, validate changes, and lock Blueprint-ready revisions before drafting.
+      </p>
+      <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
+        {modeGuidance}
       </p>
       {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
         <div className="card mb-3">
@@ -739,6 +753,17 @@ export function EditorPage() {
         title="Unlock Document"
         message="Unlocking allows direct edits to the document. If this is a blueprint, unlocking may affect chapters that depend on it."
         onConfirm={() => unlockMutation.mutate()}
+        onCancel={() => setConfirmDialog(null)}
+      />
+      <ConfirmDialog
+        open={confirmDialog === 'lock-blueprint'}
+        title="Check and Lock Blueprint"
+        message="This action validates the blueprint and locks this version for governed drafting."
+        detail="After locking, direct edits are blocked until you unlock or save a new version. Downstream chapters rely on this approved blueprint."
+        onConfirm={() => {
+          validateAndLockMutation.mutate();
+          setConfirmDialog(null);
+        }}
         onCancel={() => setConfirmDialog(null)}
       />
     </div>

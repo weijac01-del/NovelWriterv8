@@ -5,6 +5,7 @@ import { getRuns } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
@@ -219,11 +220,13 @@ export function RunsPage() {
 
   if (isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load workflow history.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load workflow history"
+        message="Workflow History is unavailable right now."
+        detail="Retry to restore run status, timing, and handoff links."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 

@@ -6,9 +6,23 @@ import { Card } from '../components/shared/Card';
 import { MetadataRow } from '../components/shared/MetadataRow';
 import { DiffPanel } from '../components/shared/DiffPanel';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatLockStatus } from '../utils/displayLabels';
+
+function summarizeDiff(diff: string): { additions: number; deletions: number; changedBlocks: number } {
+  let additions = 0;
+  let deletions = 0;
+  let changedBlocks = 0;
+  const lines = diff.split('\n');
+  lines.forEach((line) => {
+    if (line.startsWith('+') && !line.startsWith('+++')) additions += 1;
+    if (line.startsWith('-') && !line.startsWith('---')) deletions += 1;
+    if (line.startsWith('@@')) changedBlocks += 1;
+  });
+  return { additions, deletions, changedBlocks };
+}
 
 export function ComparePage() {
   const { artifactId, otherRevision } = useParams<{ artifactId: string; otherRevision: string }>();
@@ -45,11 +59,19 @@ export function ComparePage() {
 
   if (artifactQuery.isError || diffQuery.isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load comparison data.</p>
-        <button className="btn btn-secondary" onClick={() => { artifactQuery.refetch(); diffQuery.refetch(); }}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load version comparison"
+        message="Compare data is temporarily unavailable."
+        detail="Retry to load revision metadata and side-by-side differences."
+        action={{
+          label: 'Retry',
+          onClick: () => {
+            artifactQuery.refetch();
+            diffQuery.refetch();
+          },
+        }}
+      />
     );
   }
 
@@ -59,6 +81,19 @@ export function ComparePage() {
   const revisions = (historyQuery.data?.revisions ?? artifact?.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
+  const revisionRows = (historyQuery.data?.revisions ?? artifact?.revision_history ?? [])
+    .map((revision) => {
+      if (typeof revision === 'string') {
+        return { revisionId: revision, updatedAt: null, updatedBy: null, lockStatus: null };
+      }
+      return {
+        revisionId: revision.revision_id,
+        updatedAt: revision.updated_at ?? null,
+        updatedBy: revision.updated_by ?? null,
+        lockStatus: revision.lock_status ?? null,
+      };
+    })
+    .filter((row) => row.revisionId);
 
   const comparableMetadata: Array<[string, string]> = !artifact
     ? []
@@ -72,6 +107,7 @@ export function ComparePage() {
       ['Updated', (artifact.updated_at ?? artifact.metadata.updated ?? '—') as string],
     ];
   const comparedUpdatedAt = (artifact?.updated_at ?? artifact?.metadata.updated) as string | undefined;
+  const diffSummary = summarizeDiff(diff);
 
   return (
     <div>
@@ -116,12 +152,49 @@ export function ComparePage() {
         </Card>
       </div>
 
+      <div className="mb-6">
+        <Card title="Change Summary" subtitle="Before accepting, revising, or exporting">
+          <div className="flex flex-wrap gap-2">
+            <span className="badge badge-success">+ {diffSummary.additions} additions</span>
+            <span className="badge badge-warning">- {diffSummary.deletions} removals</span>
+            <span className="badge badge-info">{diffSummary.changedBlocks} changed section{diffSummary.changedBlocks === 1 ? '' : 's'}</span>
+          </div>
+          <ol className="text-sm text-muted" style={{ marginTop: 10, paddingLeft: 18 }}>
+            <li>Confirm story intent is preserved for each changed section.</li>
+            <li>Verify no governed constraints were unintentionally removed.</li>
+            <li>If uncertain, return to Writing Studio and create a new revision before export.</li>
+          </ol>
+        </Card>
+      </div>
+
       <details className="system-detail-zone">
         <summary style={{ cursor: 'pointer', fontWeight: 600, marginBottom: 8 }}>Advanced: Raw Diff</summary>
         <Card title="Raw Diff">
           <DiffPanel diff={diff} />
         </Card>
       </details>
+
+      {revisionRows.length > 0 && (
+        <div className="mt-6">
+          <Card title="Revision Timeline" subtitle="Trust context for compare and acceptance decisions">
+            <div className="revision-timeline">
+              {revisionRows.map((row) => (
+                <div key={row.revisionId} className="revision-item">
+                  <span className="revision-dot" />
+                  <div>
+                    <div className="font-semibold text-sm">{row.revisionId}</div>
+                    <div className="text-xs text-muted">
+                      {(row.updatedAt ? new Date(row.updatedAt).toLocaleString() : 'Timestamp unavailable')}
+                      {row.updatedBy ? ` · by ${row.updatedBy}` : ''}
+                      {row.lockStatus ? ` · ${formatLockStatus(row.lockStatus)}` : ''}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

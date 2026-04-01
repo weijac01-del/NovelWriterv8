@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -40,11 +41,13 @@ export function PlanningHubPage() {
 
   if (isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Unable to load planning boards.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load planning boards"
+        message="Planning Board is temporarily unavailable for this project."
+        detail="Retry to load active planning boards and continue structural planning."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 

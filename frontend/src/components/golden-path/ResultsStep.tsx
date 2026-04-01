@@ -146,6 +146,14 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     if (severity === 'warning' || severity === 'high') return '🟡';
     return '🔵';
   };
+  const prioritizedNextActions: string[] = [];
+  if (hasEditorialIssues) prioritizedNextActions.push('Resolve editorial findings in Writing Studio.');
+  if (!specLocked) prioritizedNextActions.push('Complete blueprint readiness and lock before deeper drafting/export decisions.');
+  if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply the prepared revision plan.');
+  if (!exportReady) prioritizedNextActions.push('Clear export blockers and governance prerequisites.');
+  if (prioritizedNextActions.length === 0) {
+    prioritizedNextActions.push('Proceed to final export package and archive project outputs.');
+  }
 
   return (
     <div className="gp-results">
@@ -587,6 +595,17 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <h3 className="gp-results-next-title">
           {isFailed ? 'Recommended Next Steps' : 'Continue Your Project'}
         </h3>
+        <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+          What’s next: (1) resolve editorial/revision blockers, (2) confirm release readiness, (3) export the final package.
+        </p>
+        <div className="card mb-3" style={{ padding: '0.75rem 1rem' }}>
+          <h4 className="text-sm font-semibold mb-1">Prioritized action checklist</h4>
+          <ol className="text-sm text-muted" style={{ paddingLeft: '1rem', margin: 0 }}>
+            {prioritizedNextActions.map((action, index) => (
+              <li key={`${action}-${index}`}>{action}</li>
+            ))}
+          </ol>
+        </div>
         {/* Handoff state summary */}
         {handoff && (
           <div className="gp-results-handoff-summary" data-testid="handoff-summary">

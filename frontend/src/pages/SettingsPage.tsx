@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getProviders } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { formatProviderFieldLabel } from '../utils/displayLabels';
 import type { ProviderConfig } from '../types/api';
 
@@ -15,11 +16,13 @@ export function SettingsPage() {
 
   if (isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load writing engine configuration.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load writing engine settings"
+        message="Provider configuration is currently unavailable."
+        detail="Retry to restore provider details and runtime configuration."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 
@@ -69,10 +72,11 @@ export function SettingsPage() {
         })}
 
         {providers.length === 0 && (
-          <div className="empty-state">
-            <div className="empty-state-icon">⚙️</div>
-            <p className="empty-state-message">No writing engines are connected.</p>
-          </div>
+          <EmptyState
+            title="No writing engines connected"
+            message="Connect at least one provider to run guided workflows and Writing Studio actions."
+            detail="Once a provider is configured, engine details will appear here."
+          />
         )}
       </div>
     </div>

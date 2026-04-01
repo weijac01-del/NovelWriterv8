@@ -10,6 +10,7 @@ import { reorderChapterIds } from '../utils/planning';
 import { useAppStore } from '../store/appStore';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
@@ -107,13 +108,13 @@ export function PlanningWorkspacePage() {
 
   if (isError || !data) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Unable to load the Planning Board for this workflow.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>
-          Retry
-        </button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Planning Board unavailable"
+        message="Unable to load this workflow’s planning board."
+        detail="Retry to restore chapter order, structure views, and planning actions."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 

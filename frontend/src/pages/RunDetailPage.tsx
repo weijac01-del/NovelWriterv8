@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getRunDetail } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import type { GraphNode, Issue } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { formatSeverity } from '../utils/displayLabels';
@@ -49,11 +50,37 @@ function severityVariant(severity: string) {
   }
 }
 
+function summarizeRun(
+  timeline: Record<string, unknown>[],
+  issuesCount: number,
+): { completed: number; running: number; pending: number; failed: number; total: number; issues: number } {
+  let completed = 0;
+  let running = 0;
+  let pending = 0;
+  let failed = 0;
+  timeline.forEach((step) => {
+    const status = String(step.status ?? '').toLowerCase();
+    if (status === 'completed' || status === 'success') completed += 1;
+    else if (status === 'running') running += 1;
+    else if (status === 'pending' || status === 'waiting') pending += 1;
+    else if (status === 'failed' || status === 'error') failed += 1;
+  });
+  return {
+    completed,
+    running,
+    pending,
+    failed,
+    total: timeline.length,
+    issues: issuesCount,
+  };
+}
+
 export function RunDetailPage() {
   const { checkpointId } = useParams<{ checkpointId: string }>();
   const navigate = useNavigate();
   const { currentProjectId, currentProjectTitle, setCurrentProject } = useResolvedProject();
 
+  const [now, setNow] = useState(() => Date.now());
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['run', checkpointId],
     queryFn: () => getRunDetail(checkpointId!),
@@ -69,15 +96,31 @@ export function RunDetailPage() {
     setCurrentProject(data.project_id, data.project_title ?? data.project_id);
   }, [data?.project_id, data?.project_title, setCurrentProject]);
 
+  useEffect(() => {
+    const status = (data?.checkpoint?.['status'] as string | undefined) ?? '';
+    const isActive = status === 'running' || status === 'pending';
+
+    if (!isActive) {
+      // Ensure "now" is up to date at least once when the status is terminal.
+      setNow(Date.now());
+      return;
+    }
+
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [data?.checkpoint?.['status']]);
+
   if (isLoading) return <LoadingSpinner message="Loading run details…" />;
 
   if (isError || !data) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load run detail.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load workflow detail"
+        message="This workflow run is unavailable right now."
+        detail="Retry to restore timeline, stage metrics, and produced documents."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 
@@ -85,6 +128,18 @@ export function RunDetailPage() {
   const runProjectId = data.project_id ?? currentProjectId;
   const runProjectTitle = data.project_title ?? currentProjectTitle ?? runProjectId;
   const runStatus = (checkpoint['status'] as string) ?? 'unknown';
+  const startedAt = checkpoint['created_at'] ? new Date(checkpoint['created_at'] as string).getTime() : null;
+  const elapsedTime = (() => {
+    if (!startedAt) return null;
+    const elapsedMs = Math.max(0, now - startedAt);
+    const mins = Math.floor(elapsedMs / 60_000);
+    const secs = Math.floor((elapsedMs % 60_000) / 1000);
+    return `${mins}m ${secs.toString().padStart(2, '0')}s`;
+  })();
+  const updatedAt = checkpoint['updated_at'] ? new Date(checkpoint['updated_at'] as string) : null;
+  const isActive = runStatus === 'running' || runStatus === 'pending';
+  const stale = isActive && updatedAt ? (now - updatedAt.getTime()) > 45_000 : false;
+  const runSummary = summarizeRun(data.timeline, data.issues.length);
 
   return (
     <div>
@@ -112,13 +167,49 @@ export function RunDetailPage() {
                 {new Date(checkpoint['created_at'] as string).toLocaleString()}
               </span>
             ) : null}
+            {elapsedTime && (runStatus === 'running' || runStatus === 'pending') && (
+              <span className="text-sm text-muted" role="status">
+                Elapsed: {elapsedTime}
+              </span>
+            )}
           </div>
+          {updatedAt && (
+            <p className="text-xs text-muted">
+              Last updated: {updatedAt.toLocaleString()}
+            </p>
+          )}
+          {stale && (
+            <p className="text-xs" style={{ color: '#92400e' }}>
+              Data may be stale. Refresh to fetch the latest stage activity.
+            </p>
+          )}
         </div>
         <div className="page-actions">
+          <button className="btn btn-secondary" onClick={() => refetch()}>
+            Refresh
+          </button>
           <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', runProjectId))}>
             ← Workflow History
           </button>
         </div>
+      </div>
+
+      <div className="mb-6">
+        <Card title="Run Health Summary" subtitle="Current execution posture">
+          <div className="flex flex-wrap gap-2">
+            <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
+            <Badge label={`Running: ${runSummary.running}`} variant="info" />
+            <Badge label={`Pending: ${runSummary.pending}`} variant="warning" />
+            {runSummary.failed > 0 && <Badge label={`Failed: ${runSummary.failed}`} variant="error" />}
+            <Badge
+              label={`Editorial Issues: ${runSummary.issues}`}
+              variant={runSummary.issues > 0 ? 'warning' : 'success'}
+            />
+          </div>
+          <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+            Use this summary to decide whether to continue monitoring, open Writing Studio for fixes, or proceed to export checks.
+          </p>
+        </Card>
       </div>
 
       {/* Timeline */}

@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { RunDetailPage } from '../pages/RunDetailPage';
 import { renderWithRoute } from './utils';
 
@@ -116,5 +117,113 @@ describe('run detail page truth', () => {
       expect(screen.getByText('running')).toBeInTheDocument();
     });
     expect(screen.queryByText("What's Next?")).not.toBeInTheDocument();
+  });
+
+  it('shows elapsed time for running runs', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: { status: 'running', created_at: '2026-01-15T10:00:00Z' },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-006');
+
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toBeInTheDocument();
+    });
+    expect(screen.getByRole('status')).toHaveTextContent(/Elapsed:/);
+  });
+
+  it('does not show elapsed time for completed runs', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-007');
+
+    await waitFor(() => {
+      expect(screen.getByText('completed')).toBeInTheDocument();
+    });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('does not show stale warning for completed runs with old updated_at', async () => {
+    // updated_at is 2 minutes old — should not show stale for terminal runs
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: {
+        status: 'completed',
+        created_at: '2026-01-15T10:00:00Z',
+        updated_at: new Date(Date.now() - 120_000).toISOString(),
+      },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-008');
+
+    await waitFor(() => {
+      expect(screen.getByText('completed')).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Data may be stale/)).not.toBeInTheDocument();
+  });
+
+  it('shows stale warning for running runs when updated_at is old', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: {
+        status: 'running',
+        created_at: '2026-01-15T10:00:00Z',
+        updated_at: new Date(Date.now() - 60_000).toISOString(),
+      },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: [],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-009');
+
+    await waitFor(() => {
+      expect(screen.getByText(/Data may be stale/)).toBeInTheDocument();
+    });
+  });
+
+  it('Refresh button triggers a refetch', async () => {
+    const user = userEvent.setup();
+    let callCount = 0;
+    vi.mocked(getRunDetail).mockImplementation(async () => {
+      callCount += 1;
+      return {
+        checkpoint: { status: 'running' },
+        timeline: [],
+        graph: { nodes: [], edges: [] },
+        issues: [],
+        continuity: [],
+        artifacts: [],
+      } as never;
+    });
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-010');
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Refresh/i })).toBeInTheDocument();
+    });
+
+    const before = callCount;
+    await user.click(screen.getByRole('button', { name: /Refresh/i }));
+    await waitFor(() => {
+      expect(callCount).toBeGreaterThan(before);
+    });
   });
 });

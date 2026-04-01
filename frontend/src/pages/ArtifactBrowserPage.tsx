@@ -262,11 +262,13 @@ export function ArtifactBrowserPage() {
 
   if (isError) {
     return (
-      <div className="error-state">
-        <div className="error-state-icon">⚠️</div>
-        <p className="error-state-message">Failed to load documents.</p>
-        <button className="btn btn-secondary" onClick={() => refetch()}>Retry</button>
-      </div>
+      <EmptyState
+        variant="error"
+        title="Couldn’t load documents"
+        message="Document Library is temporarily unavailable."
+        detail="Retry to reload project documents and workflow outputs."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 

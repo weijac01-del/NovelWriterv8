@@ -46,4 +46,46 @@ describe('compare page', () => {
     expect(subtitle).toHaveTextContent('rev-2');
     expect(subtitle).toHaveTextContent('rev-1');
   });
+
+  it('shows Change Summary card with additions, removals, and changed sections', async () => {
+    // diff: 2 added lines, 1 removed line, 1 chunk header
+    vi.mocked(getArtifactDiff).mockResolvedValue({ diff: '@@\n+ line1\n+ line2\n- removed' } as never);
+
+    renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
+
+    await waitFor(() => expect(screen.getByText('Change Summary')).toBeInTheDocument());
+    expect(screen.getByText(/\+ 2 additions/)).toBeInTheDocument();
+    expect(screen.getByText(/- 1 removals/)).toBeInTheDocument();
+    expect(screen.getByText(/1 changed section/)).toBeInTheDocument();
+  });
+
+  it('shows Revision Timeline when history is available', async () => {
+    vi.mocked(getArtifactHistory).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      revisions: [
+        { revision_id: 'rev-1', updated_at: '2026-01-10T08:00:00Z', updated_by: 'alice', lock_status: 'locked' },
+        { revision_id: 'rev-2', updated_at: '2026-01-12T09:00:00Z', updated_by: 'bob', lock_status: 'unlocked' },
+      ],
+    } as never);
+
+    renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
+
+    await waitFor(() => expect(screen.getByText('Revision Timeline')).toBeInTheDocument());
+    // Both revision IDs should appear in the timeline (may also appear in the dropdown)
+    expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);
+    expect(screen.getByText(/alice/)).toBeInTheDocument();
+  });
+
+  it('shows Revision Timeline from artifact.revision_history when historyQuery fails', async () => {
+    // historyQuery fails so data is undefined; revisionRows should fall back to artifact.revision_history
+    vi.mocked(getArtifactHistory).mockRejectedValue(new Error('history unavailable'));
+
+    renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
+
+    await waitFor(() => expect(screen.getByText('Revision Timeline')).toBeInTheDocument());
+    // artifact.revision_history has ['rev-1', 'rev-2'], so both should appear in the timeline
+    expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);
+  });
 });
