@@ -82,7 +82,7 @@ interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
 }
 
-const VALID_WORKSPACE_TABS = ['artifact', 'planning'] as const;
+const VALID_WORKSPACE_TABS = ['overview', 'artifact', 'planning'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
 const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export'] as const;
 type InspectorTab = (typeof VALID_INSPECTOR_TABS)[number];
@@ -314,6 +314,11 @@ export function WorkstationPage() {
     : workstationFocus === 'export'
       ? 'export'
       : 'checkpoint';
+  const shouldPreferOverviewLanding = !requestedWorkspaceTab
+    && !requestedFocus
+    && !requestedInspectorTab
+    && !searchParams.get('artifact_id')
+    && !searchParams.get('row_id');
 
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedSpecIdOverride, setSelectedSpecIdOverride] = useState<string | null>(null);
@@ -322,7 +327,9 @@ export function WorkstationPage() {
   const [filterStatus, setFilterStatus] = useState('');
   const [planningView, setPlanningView] = useState<'binder' | 'outliner' | 'corkboard'>('binder');
   const [artifactDraft, setArtifactDraft] = useState<ArtifactDraftState | null>(null);
-  const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(initialWorkspaceTab);
+  const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(
+    initialWorkspaceTab ?? (shouldPreferOverviewLanding ? 'overview' : null),
+  );
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initialInspectorTab);
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
@@ -333,8 +340,8 @@ export function WorkstationPage() {
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
 
   useEffect(() => {
-    setWorkspaceTabOverride(initialWorkspaceTab);
-  }, [initialWorkspaceTab]);
+    setWorkspaceTabOverride(initialWorkspaceTab ?? (shouldPreferOverviewLanding ? 'overview' : null));
+  }, [initialWorkspaceTab, shouldPreferOverviewLanding]);
 
   useEffect(() => {
     setInspectorTab(initialInspectorTab);
@@ -500,7 +507,25 @@ export function WorkstationPage() {
     && (isSpec || selectedCheckpointId === 'planning' || isPredraftArtifactType(artifactType));
   const specLockStatus = specNode?.lock_status ?? 'unlocked';
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphQuery.data?.release_state;
+  const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title ?? selectedNode?.title ?? artifactId;
+  const planningNode = useMemo(() => (
+    graphQuery.data?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
+      ?? graphQuery.data?.nodes.find((node) => isPlanningNode(node))
+      ?? null
+  ), [graphQuery.data?.nodes]);
+  const actionablePacket = useMemo(() => (
+    chapterPackets.find((packet) => packet.queue_state === 'revision_required' || packet.queue_state === 'qa_blocked')
+      ?? chapterPackets.find((packet) => packet.approval_status !== 'approved')
+      ?? chapterPackets[0]
+      ?? null
+  ), [chapterPackets]);
+  const exportFocusPacket = useMemo(() => (
+    chapterPackets.find((packet) => packet.release_blockers.length > 0)
+      ?? chapterPackets.find((packet) => packet.approval_status !== 'approved')
+      ?? chapterPackets[0]
+      ?? null
+  ), [chapterPackets]);
   const planningValidationState = (
     currentCheckpoint?.validation_state
     ?? planningQuery.data?.validation_state
@@ -567,6 +592,10 @@ export function WorkstationPage() {
     ? 'artifact'
     : workspaceTabOverride ?? derivedWorkspaceTab;
   const handoffFocusSummary = focusSummary(workstationFocus, selectedPacket);
+  const currentWorkspaceTitle = workspaceTab === 'overview' ? 'Writing Studio overview' : activeArtifactTitle;
+  const currentWorkspaceMeta = workspaceTab === 'overview'
+    ? `${currentCheckpoint?.label ?? 'Review Gate'} · Governed project status and next actions`
+    : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId}`;
 
   let parsedPayload: Record<string, unknown> | null = null;
   try {
@@ -920,7 +949,7 @@ export function WorkstationPage() {
 
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
-  const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(Date.now());
+  const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
 
   useEffect(() => {
     if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
@@ -1404,6 +1433,123 @@ export function WorkstationPage() {
   };
 
   const renderArtifactWorkspace = () => {
+    if (workspaceTab === 'overview') {
+      return (
+        <div className="flex flex-col gap-3" data-testid="writing-studio-overview">
+          <div className="card" style={{ padding: 'var(--space-4)' }}>
+            <div className="ws-section-header">
+              <div>
+                <div className="ws-section-title">Writing Studio overview</div>
+                <div className="ws-section-subtitle">Open the governed surface you need from one landing page.</div>
+              </div>
+              <Badge
+                label={releaseState?.ready ? 'Export ready' : `Current gate: ${currentCheckpoint?.label ?? 'Review Gate'}`}
+                variant={releaseState?.ready ? 'success' : 'neutral'}
+              />
+            </div>
+            <p className="text-sm text-muted" style={{ margin: 0 }}>
+              Review Blueprint governance, planning readiness, chapter progress, and export status here, then jump into the exact Writing Studio context you need.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gap: 'var(--space-3)',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            }}
+          >
+            <div className="card" style={{ padding: 'var(--space-4)' }}>
+              <div className="ws-section-title">Blueprint governance</div>
+              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+                {specNode
+                  ? `${formatLockStatus(specLockStatus)} · ${currentCheckpoint?.summary ?? 'Review the governing Blueprint and checkpoint posture.'}`
+                  : 'Blueprint selection unavailable.'}
+              </p>
+              <button
+                className="btn btn-secondary btn-sm"
+                style={{ marginTop: 12 }}
+                onClick={() => specNode && selectNode(specNode)}
+                disabled={!specNode}
+              >
+                Open Blueprint
+              </button>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-4)' }}>
+              <div className="ws-section-title">Planning Board</div>
+              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+                {planningValidationState
+                  ? planningValidationState.ready
+                    ? `Ready ${planningValidationState.validated_count}/${planningValidationState.required_count} checked`
+                    : `Blocked ${planningValidationState.validated_count}/${planningValidationState.required_count} checked`
+                  : 'Planning readiness not loaded yet.'}
+              </p>
+              <button
+                className="btn btn-secondary btn-sm"
+                style={{ marginTop: 12 }}
+                onClick={() => {
+                  if (planningNode) selectNode(planningNode);
+                  setWorkspaceTabOverride('planning');
+                }}
+              >
+                Open Planning Board
+              </button>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-4)' }}>
+              <div className="ws-section-title">Chapter work</div>
+              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+                {chapterPackets.length
+                  ? `${releaseState?.approved_count ?? 0}/${releaseState?.total_count ?? chapterPackets.length} approved · Next ${actionablePacket ? formatFocusPacketLabel(actionablePacket) : 'chapter unavailable'}`
+                  : 'No chapter packets loaded yet.'}
+              </p>
+              <button
+                className="btn btn-secondary btn-sm"
+                style={{ marginTop: 12 }}
+                onClick={() => actionablePacket && selectPacket(actionablePacket)}
+                disabled={!actionablePacket}
+              >
+                Open next chapter
+              </button>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-4)' }}>
+              <div className="ws-section-title">Export readiness</div>
+              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+                {releaseState
+                  ? releaseState.ready
+                    ? 'Release bundle is ready to export.'
+                    : `${releaseState.blockers.length} blocker(s) still need resolution before governed export.`
+                  : 'Release readiness not loaded yet.'}
+              </p>
+              <button
+                className="btn btn-primary btn-sm"
+                style={{ marginTop: 12 }}
+                onClick={() => {
+                  if (exportFocusPacket) selectPacket(exportFocusPacket);
+                  setInspectorTab('export');
+                  setWorkspaceTabOverride('artifact');
+                }}
+              >
+                Open release readiness
+              </button>
+            </div>
+          </div>
+
+          {planningValidationState?.blocking_reasons?.length ? (
+            <div className="card" style={{ padding: 'var(--space-4)' }}>
+              <div className="ws-section-title">Readiness blockers</div>
+              <div className="flex flex-col gap-1" style={{ marginTop: 8 }}>
+                {planningValidationState.blocking_reasons.map((reason) => (
+                  <p key={reason} className="text-xs text-muted">{reason}</p>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      );
+    }
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
     if (!artifactPayload) return <EmptyState message="No open document selected." />;
@@ -1810,33 +1956,42 @@ export function WorkstationPage() {
         <div className="card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div className="ws-doc-title">{activeArtifactTitle}</div>
-              <div className="ws-doc-meta">{currentCheckpoint?.label ?? 'Review Gate'} · {artifactId}</div>
+              <div className="ws-doc-title">{currentWorkspaceTitle}</div>
+              <div className="ws-doc-meta">{currentWorkspaceMeta}</div>
             </div>
             <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
-              <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
-              <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}>Details</button>
-              {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
+              {workspaceTab === 'overview' ? (
+                <Badge label="Workspace hub" variant="neutral" />
+              ) : (
+                <>
+                  <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
+                  <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}>Details</button>
+                  {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
+                </>
+              )}
             </div>
           </div>
           <div className="ws-toolbar">
             <div className="ws-tabs">
+              <button className={`ws-tab ${workspaceTab === 'overview' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('overview')}>Overview</button>
               <button className={`ws-tab ${workspaceTab === 'artifact' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
               <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
             </div>
-            <div className="flex items-center gap-2">
-              <label className="ws-revision-toggle">
-                <input
-                  type="checkbox"
-                  checked={createRevision}
-                  onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
-                />
-                Save as revision
-              </label>
-              {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
-              {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
-              {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
-            </div>
+            {workspaceTab !== 'overview' && (
+              <div className="flex items-center gap-2">
+                <label className="ws-revision-toggle">
+                  <input
+                    type="checkbox"
+                    checked={createRevision}
+                    onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
+                  />
+                  Save as revision
+                </label>
+                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
+                {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
+                {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
+              </div>
+            )}
           </div>
           {graphQuery.data?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>

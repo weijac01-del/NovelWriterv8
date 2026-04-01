@@ -1481,6 +1481,14 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
+    expect(screen.getByTestId('writing-studio-overview')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Overview' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Planning Board' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open release readiness' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
+    await waitFor(() => expect(screen.getAllByText('Novel Spec').length).toBeGreaterThan(0));
 
     // System details are collapsed by default — expand them
     await userEvent.click(screen.getByRole('button', { name: /System details/i }));

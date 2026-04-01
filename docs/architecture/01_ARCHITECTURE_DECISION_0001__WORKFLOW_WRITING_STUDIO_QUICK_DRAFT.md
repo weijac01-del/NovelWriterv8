@@ -188,6 +188,12 @@ The bridge pattern is:
 4. planning and drafting engines use that locked compiled snapshot,
 5. if upstream documents change, the compiled snapshot becomes stale and requires reconcile or refresh behavior.
 
+### Interim-state interpretation
+- This bridge is the **current compatibility model** for engines that still expect locked downstream control surfaces.
+- It does **not** demote upstream documents; Blueprint governance and upstream document editing still remain authoritative in Writing Studio.
+- The compiled snapshot is an implementation bridge for planning, drafting, and export engines during migration, not the long-term product truth for all governed authoring behavior.
+- Reconcile, refresh, and reopen behavior exist because the upstream document graph remains real even while downstream engines still consume compiled state.
+
 ### Mode relationship
 - **Hybrid** may approve a governing baseline, then compile a locked downstream snapshot for current engines.
 - **Quick Draft** may hard-lock more directly and with fewer upstream degrees of freedom.
