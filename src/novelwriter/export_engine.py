@@ -348,7 +348,9 @@ def _render_eval_report_md(data: dict[str, Any]) -> str:
         er_meta = er.get("metadata", {})
         parts.append(f"### {er.get('family', '')} — {er_meta.get('id', '')}")
         parts.append(
-            f"Score: **{er.get('score', '')}** | Threshold: {er.get('pass_threshold', '')} | {'✅ Pass' if er.get('passed') else '❌ Fail'}"
+            f"Score: **{er.get('score', '')}** | "
+            f"Threshold: {er.get('pass_threshold', '')} | "
+            f"{'✅ Pass' if er.get('passed') else '❌ Fail'}"
         )
         parts.append("")
         issues = er.get("issues", [])
@@ -431,7 +433,9 @@ def _render_scene_packet_md(data: dict[str, Any]) -> str:
     meta = data.get("metadata", {})
     parts.append(f"# Scene Packet — {meta.get('id', 'unknown')}")
     parts.append(
-        f"**Arc**: {data.get('arc_id', '')} | **Chapter**: {data.get('chapter_id', '')} | **Scene #**: {data.get('scene_number', '')}"
+        f"**Arc**: {data.get('arc_id', '')} | "
+        f"**Chapter**: {data.get('chapter_id', '')} | "
+        f"**Scene #**: {data.get('scene_number', '')}"
     )
     parts.append(f"**POV**: {data.get('pov_character', '')}  ")
     parts.append(f"**Setting**: {data.get('setting_snapshot', '')}  ")
@@ -533,7 +537,8 @@ _CSS = """\
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 background:var(--bg);color:var(--fg);line-height:1.6;padding:2rem;max-width:1100px;margin:0 auto}
-h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.5rem;margin-bottom:1.5rem}
+h1{color:var(--accent);border-bottom:2px solid var(--accent);
+padding-bottom:.5rem;margin-bottom:1.5rem}
 h2{color:var(--accent);margin:1.5rem 0 .75rem}
 h3{margin:1rem 0 .5rem}
 table{width:100%;border-collapse:collapse;margin:1rem 0}
@@ -770,7 +775,8 @@ def _html_repair_plan(data: dict[str, Any]) -> str:
         parts.append(f"<h3>Cluster: {_h(cluster.get('cluster_id', ''))}</h3>")
         parts.append(f"<p><strong>Root cause:</strong> {_h(cluster.get('root_cause', ''))}</p>")
         parts.append(
-            f"<p><strong>Affected:</strong> {_h(', '.join(cluster.get('affected_artifacts', [])))}</p>"
+            "<p><strong>Affected:</strong> "
+            f"{_h(', '.join(cluster.get('affected_artifacts', [])))}</p>"
         )
         issues = cluster.get("issues", [])
         if issues:
@@ -821,7 +827,8 @@ def _html_scene_packet(data: dict[str, Any]) -> str:
 
     parts.append("<h3>Emotional Arc</h3>")
     parts.append(
-        f"<p>{_h(data.get('emotional_state_in', ''))} → {_h(data.get('emotional_state_out', ''))}</p>"
+        f"<p>{_h(data.get('emotional_state_in', ''))}"
+        f" → {_h(data.get('emotional_state_out', ''))}</p>"
     )
 
     objs = data.get("scene_objectives", [])
@@ -1161,7 +1168,8 @@ class EpubExporter:
         items = [
             '    <item id="style" href="style.css" media-type="text/css"/>',
             '    <item id="titlepage" href="title.xhtml" media-type="application/xhtml+xml"/>',
-            '    <item id="toc" href="toc.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+            '    <item id="toc" href="toc.xhtml"'
+            ' media-type="application/xhtml+xml" properties="nav"/>',
         ]
         spine_refs = ['    <itemref idref="titlepage"/>', '    <itemref idref="toc"/>']
 
@@ -1173,7 +1181,8 @@ class EpubExporter:
 
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BookId">\n'
+            '<package xmlns="http://www.idpf.org/2007/opf"'
+            ' version="3.0" unique-identifier="BookId">\n'
             '  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
             f'    <dc:identifier id="BookId">{self._escape_xml(book_id)}</dc:identifier>\n'
             f"    <dc:title>{self._escape_xml(title)}</dc:title>\n"

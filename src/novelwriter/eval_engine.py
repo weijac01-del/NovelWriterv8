@@ -176,7 +176,9 @@ class PovConsistencyEvaluator(Evaluator):
                             f"{fp} first-person vs {tp} third-person pronouns.",
                             evidence=f'"{snippet}..."',
                             location_ref=f"paragraph:{idx + 1}",
-                            repair_hint="Rewrite this paragraph using a single consistent point of view.",
+                            repair_hint=(
+                                "Rewrite this paragraph using a single" " consistent point of view."
+                            ),
                         )
                     )
 
@@ -353,7 +355,9 @@ class ContinuityIntegrityEvaluator(Evaluator):
                     description=f'Expected entity "{entity}" not found in content.',
                     evidence=f'Entity "{entity}" is absent from the text.',
                     location_ref="document:global",
-                    repair_hint=f'Ensure that "{entity}" is mentioned or referenced in this section.',
+                    repair_hint=(
+                        f'Ensure that "{entity}" is mentioned' " or referenced in this section."
+                    ),
                 )
             )
 
@@ -439,7 +443,10 @@ class PacingEvaluator(Evaluator):
                             severity=EvalSeverity.medium,
                             description=f"{consecutive_long} consecutive long paragraphs "
                             f"(>{self.long_para_threshold} words) ending at paragraph {idx + 1}.",
-                            evidence=f"Paragraph lengths: {para_lengths[max(0, idx - consecutive_long + 1):idx + 1]}",
+                            evidence=(
+                                "Paragraph lengths: "
+                                f"{para_lengths[max(0, idx - consecutive_long + 1):idx + 1]}"
+                            ),
                             location_ref=f"paragraph:{idx + 1}",
                             repair_hint="Break up long paragraphs or intersperse shorter ones "
                             "and dialogue to improve pacing.",
@@ -462,7 +469,9 @@ class PacingEvaluator(Evaluator):
                         severity=EvalSeverity.low,
                         description="Paragraph lengths are very uniform "
                         f"(coefficient of variation={cv:.2f}), creating monotonous pacing.",
-                        evidence=f"Mean paragraph length={mean_len:.0f} words, std_dev={std_dev:.1f}",
+                        evidence=(
+                            f"Mean paragraph length={mean_len:.0f}" f" words, std_dev={std_dev:.1f}"
+                        ),
                         location_ref="document:global",
                         repair_hint="Vary paragraph lengths to create more dynamic pacing.",
                     )
@@ -481,9 +490,11 @@ class PacingEvaluator(Evaluator):
                     severity=EvalSeverity.low,
                     description=f"Very low dialogue ratio ({dialogue_ratio:.1%}). "
                     "The text may feel overly expository.",
-                    evidence=f"Dialogue segments={dialogue_lines}, Total sentences~{total_sentences}",
+                    evidence=(
+                        f"Dialogue segments={dialogue_lines}," f" Total sentences~{total_sentences}"
+                    ),
                     location_ref="document:global",
-                    repair_hint="Add dialogue to break up exposition and improve pacing.",
+                    repair_hint=("Add dialogue to break up exposition" " and improve pacing."),
                 )
             )
             penalty += 0.1
@@ -495,9 +506,13 @@ class PacingEvaluator(Evaluator):
                     severity=EvalSeverity.low,
                     description=f"Very high dialogue ratio ({dialogue_ratio:.1%}). "
                     "The text may feel like a screenplay.",
-                    evidence=f"Dialogue segments={dialogue_lines}, Total sentences~{total_sentences}",
+                    evidence=(
+                        f"Dialogue segments={dialogue_lines}," f" Total sentences~{total_sentences}"
+                    ),
                     location_ref="document:global",
-                    repair_hint="Add narrative prose and description between dialogue segments.",
+                    repair_hint=(
+                        "Add narrative prose and description" " between dialogue segments."
+                    ),
                 )
             )
             penalty += 0.1
@@ -554,7 +569,10 @@ class StyleDriftEvaluator(Evaluator):
                         severity=_severity_for_ratio(min(drift / 2.0, 1.0)),
                         description=f"Sentence-length drift detected: window means range "
                         f"from {min_mean:.1f} to {max_mean:.1f} words (drift ratio={drift:.2f}).",
-                        evidence=f"Overall mean={overall_mean:.1f}, Window means={[round(m, 1) for m in window_means]}",
+                        evidence=(
+                            f"Overall mean={overall_mean:.1f},"
+                            f" Window means={[round(m, 1) for m in window_means]}"
+                        ),
                         location_ref="document:global",
                         repair_hint="Maintain more consistent sentence-length patterns "
                         "across the text to avoid style drift.",
@@ -584,7 +602,9 @@ class StyleDriftEvaluator(Evaluator):
                             evidence=f"Paragraph {idx + 1} advanced-word ratio={ratio:.3f}, "
                             f"document mean={mean_adv:.3f}",
                             location_ref=f"paragraph:{idx + 1}",
-                            repair_hint="Smooth out vocabulary level to maintain a consistent voice.",
+                            repair_hint=(
+                                "Smooth out vocabulary level to" " maintain a consistent voice."
+                            ),
                         )
                     )
                     penalty += 0.1
@@ -753,7 +773,10 @@ class TimelineConsistencyEvaluator(Evaluator):
                                 ),
                                 evidence=f'"{span1}" vs "{span2}"',
                                 location_ref=f"paragraph:{para_idx + 1}",
-                                repair_hint="Reorder temporal references to maintain chronological consistency.",
+                                repair_hint=(
+                                    "Reorder temporal references to"
+                                    " maintain chronological consistency."
+                                ),
                             )
                         )
 
@@ -951,7 +974,9 @@ class WorldRuleEvaluator(Evaluator):
                             ),
                             evidence=f'"...{span}..."',
                             location_ref=f"char:{match.start()}-{match.end()}",
-                            repair_hint=f"Remove or replace '{phrase}' to comply with: {rule_text}.",
+                            repair_hint=(
+                                f"Remove or replace '{phrase}'" f" to comply with: {rule_text}."
+                            ),
                         )
                     )
 
@@ -1217,7 +1242,8 @@ class PlanAdherenceEvaluator(Evaluator):
                         ),
                         evidence=(
                             f"Matched {matched}/{len(keywords)} keywords. "
-                            f"Missing: {[k for k in keywords if k.lower() not in content_lower][:5]}"
+                            "Missing: "
+                            f"{[k for k in keywords if k.lower() not in content_lower][:5]}"
                         ),
                         location_ref="document:global",
                         repair_hint=(

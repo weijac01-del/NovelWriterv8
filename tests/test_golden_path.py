@@ -625,7 +625,8 @@ class TestExport:
             assert manifest["project_title"] == "The Cartographer's Prophecy"
 
     def test_export_files_unicode_safe(self, demo_input, locked_spec, draft, qa, planning, ledger):
-        """Regression: exported files containing Unicode symbols must round-trip on all platforms."""
+        """Regression: exported files containing Unicode symbols
+        must round-trip on all platforms."""
         with tempfile.TemporaryDirectory() as tmpdir:
             out = Path(tmpdir)
             ExportBundler().export(

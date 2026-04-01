@@ -32,7 +32,10 @@ def test_seed_normalization_defaults_stay_seed_specific() -> None:
 def test_concept_and_spec_fallback_texts_avoid_generic_placeholders() -> None:
     input_payload = GoldenPathInput(
         title="Ledger Storm",
-        seed_idea="A memory broker hunts erased civic records while black-market tides erase districts.",
+        seed_idea=(
+            "A memory broker hunts erased civic records"
+            " while black-market tides erase districts."
+        ),
         genre="Thriller",
         chapter_count=9,
         target_word_count=36000,

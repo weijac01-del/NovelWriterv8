@@ -574,7 +574,9 @@ class LedgerEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     entry_id: str
-    entry_type: str  # "location", "knowledge", "custody", "relationship", "obligation", "timeline", "reveal", "conflict", "emotional"
+    # "location", "knowledge", "custody", "relationship",
+    # "obligation", "timeline", "reveal", "conflict", "emotional"
+    entry_type: str
     entity_id: str
     key: str
     value: str

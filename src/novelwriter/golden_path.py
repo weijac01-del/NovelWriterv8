@@ -573,8 +573,9 @@ class ConceptGenerator:
                 ),
                 "audience": f"Adult {genre.lower()} readers",
                 "promise": (
-                    f"A deeply personal story about {themes[0] if themes else 'seed-linked consequences'} "
-                    f"that will keep you thinking long after the last page."
+                    "A deeply personal story about "
+                    f"{themes[0] if themes else 'seed-linked consequences'}"
+                    " that will keep you thinking long after the last page."
                 ),
                 "tropes_must": [f"{genre.lower()} conventions"],
                 "tropes_prefer": ["unreliable narrator", "ticking clock"],
@@ -865,7 +866,12 @@ class SpecGenerator:
                 ),
                 theme_statement=(
                     "A story about "
-                    f"{' and '.join(seed.themes[:2]) if seed.themes else 'the seed-linked core conflict'}."
+                    + (
+                        " and ".join(seed.themes[:2])
+                        if seed.themes
+                        else "the seed-linked core conflict"
+                    )
+                    + "."
                 ),
                 twist_budget=2,
             ),
@@ -1261,7 +1267,8 @@ class DraftingEngine:
                 f"Audience: {audience}",
                 f"Theme: {theme}",
                 f"Setting: {setting_overview}",
-                f"Style preset ID: {(runtime_controls.style_preset_id if runtime_controls else None) or 'default'}",
+                "Style preset ID: "
+                f"{(runtime_controls.style_preset_id if runtime_controls else None) or 'default'}",
                 f"Style palette ID: {spec.style_controls.palette_id}",
                 f"Tone: {spec.style_controls.tone}",
                 f"Diction: {spec.style_controls.diction}",
@@ -2325,6 +2332,7 @@ class GoldenPathRunner:
                 run_id=result.run_id,
                 child_docs=child_docs,
             )
+            _mode = "AI drafting" if drafter.last_generation_mode == "ai" else "template drafting"
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2332,8 +2340,8 @@ class GoldenPathRunner:
                     artifact_ids=[draft.spec_id],
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
-                        f"{draft.total_word_count:,} words total via "
-                        f"{'AI drafting' if drafter.last_generation_mode == 'ai' else 'template drafting'}."
+                        f"{draft.total_word_count:,} words"
+                        f" total via {_mode}."
                     ),
                 )
             )
@@ -2702,6 +2710,7 @@ class GoldenPathRunner:
                 run_id=result.run_id,
                 child_docs=child_docs,
             )
+            _mode = "AI drafting" if drafter.last_generation_mode == "ai" else "template drafting"
             stages.append(
                 StageResult(
                     stage="drafting",
@@ -2709,8 +2718,8 @@ class GoldenPathRunner:
                     artifact_ids=[draft.spec_id],
                     summary=(
                         f"Drafted {len(draft.chapters)} chapters, "
-                        f"{draft.total_word_count:,} words total via "
-                        f"{'AI drafting' if drafter.last_generation_mode == 'ai' else 'template drafting'}."
+                        f"{draft.total_word_count:,} words"
+                        f" total via {_mode}."
                     ),
                 )
             )

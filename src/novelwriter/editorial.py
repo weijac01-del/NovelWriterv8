@@ -244,11 +244,13 @@ table{border-collapse:collapse;width:100%;margin:1rem 0}
 th,td{border:1px solid #d0d0d0;padding:.5rem .75rem;text-align:left}
 th{background:#e8e8e8}
 tr:nth-child(even){background:#f5f5f5}
-.badge{display:inline-block;padding:.15rem .5rem;border-radius:.25rem;font-size:.85rem;font-weight:600;color:#fff}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:.25rem;
+font-size:.85rem;font-weight:600;color:#fff}
 .badge-critical{background:#b91c1c}.badge-high{background:#dc2626}.badge-medium{background:#d97706}
 .badge-low{background:#2563eb}.badge-info{background:#6b7280}
 .metric{font-size:1.4rem;font-weight:700}
-.card{background:#fff;border:1px solid #e0e0e0;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:.5rem;
+padding:1rem 1.25rem;margin:.75rem 0}
 footer{margin-top:2rem;color:#888;font-size:.85rem}
 """
 
@@ -424,7 +426,8 @@ class HTMLReportGenerator:
 
         body += (
             "<h2>Metric Comparison</h2>"
-            "<table><thead><tr><th>Metric</th><th>Branch A</th><th>Branch B</th></tr></thead><tbody>"
+            "<table><thead><tr><th>Metric</th><th>Branch A</th>"
+            "<th>Branch B</th></tr></thead><tbody>"
             f"<tr><td>Total Tokens</td><td>{metrics.get('a_total_tokens', 0)}</td>"
             f"<td>{metrics.get('b_total_tokens', 0)}</td></tr>"
             f"<tr><td>Total Cost</td><td>{metrics.get('a_total_cost', 0)}</td>"

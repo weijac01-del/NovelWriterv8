@@ -697,7 +697,10 @@ class PipelineFactory:
                 agent_role=AgentRole.narrative_architect,
                 dependencies=["concept", "market"],
                 task_type="spec_drafting",
-                prompt_template="Draft a novel specification from concept: {concept} and market analysis: {market}",
+                prompt_template=(
+                    "Draft a novel specification from concept:"
+                    " {concept} and market analysis: {market}"
+                ),
             ),
             StepDefinition(
                 step_id="chapter_plan",
@@ -853,7 +856,9 @@ class PipelineFactory:
                 agent_role=AgentRole.repair_planner,
                 dependencies=["qa_initial", "contradiction_scan"],
                 task_type="repair_planning",
-                prompt_template="Plan repairs from QA: {qa_initial} and contradictions: {contradiction_scan}",
+                prompt_template=(
+                    "Plan repairs from QA: {qa_initial}" " and contradictions: {contradiction_scan}"
+                ),
             ),
             StepDefinition(
                 step_id="apply_repairs",
@@ -1043,7 +1048,9 @@ class PipelineFactory:
                 agent_role=AgentRole.repair_planner,
                 dependencies=["scene_qa", "continuity_update"],
                 task_type="repair_planning",
-                prompt_template="Plan repairs from QA: {scene_qa} and continuity: {continuity_update}",
+                prompt_template=(
+                    "Plan repairs from QA: {scene_qa}" " and continuity: {continuity_update}"
+                ),
             ),
             StepDefinition(
                 step_id="repair_execution",

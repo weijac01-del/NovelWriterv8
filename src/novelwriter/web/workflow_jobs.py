@@ -96,7 +96,9 @@ def _semantic_stages(result: GoldenPathResult) -> list[dict[str, Any]]:
             "id": "concepting",
             "label": "Concepting",
             "status": "completed",
-            "summary": "Concept generation, evaluation, and greenlight were completed before queueing.",
+            "summary": (
+                "Concept generation, evaluation, and" " greenlight were completed before queueing."
+            ),
         },
         {
             "id": "planning",

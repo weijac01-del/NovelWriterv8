@@ -640,7 +640,9 @@ def run_execution(
     for outcome in run.stage_outcomes:
         emoji = "✅" if outcome.status.value == "completed" else "❌"
         typer.echo(
-            f"  {emoji} {outcome.stage_id} ({outcome.duration_ms}ms, provider={outcome.provider_id})"
+            f"  {emoji} {outcome.stage_id}"
+            f" ({outcome.duration_ms}ms,"
+            f" provider={outcome.provider_id})"
         )
 
     typer.echo(f"\nArtifacts produced: {len(run.produced_artifacts)}")

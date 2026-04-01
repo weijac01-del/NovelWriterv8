@@ -228,7 +228,10 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     created = client.post(
         "/api/golden-path/runs",
         json={
-            "seed_idea": "A small-town archivist discovers the town's history is being rewritten in real time.",
+            "seed_idea": (
+                "A small-town archivist discovers the town's"
+                " history is being rewritten in real time."
+            ),
             "title": "Archive Siege",
             "genre": "Speculative Thriller",
             "chapter_count": 6,
@@ -291,7 +294,10 @@ def test_demo_and_normal_project_records_remain_distinct(tmp_path: Path, monkeyp
     created = client.post(
         "/api/golden-path/runs",
         json={
-            "seed_idea": "A meticulous conservator discovers the museum labels are rewriting themselves overnight.",
+            "seed_idea": (
+                "A meticulous conservator discovers the museum"
+                " labels are rewriting themselves overnight."
+            ),
             "title": "Glass Index",
             "genre": "Mystery",
             "chapter_count": 4,
@@ -321,7 +327,10 @@ def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeyp
     created = client.post(
         "/api/golden-path/runs",
         json={
-            "seed_idea": "A failing theater troupe discovers its scripts predict disasters before they happen.",
+            "seed_idea": (
+                "A failing theater troupe discovers its scripts"
+                " predict disasters before they happen."
+            ),
             "title": "Curtain Signals",
             "genre": "Drama",
             "chapter_count": 4,
@@ -384,7 +393,10 @@ def test_workflow_state_and_sse_events(tmp_path: Path, monkeypatch):
     created = client.post(
         "/api/golden-path/runs",
         json={
-            "seed_idea": "A retired smuggler must decode weather patterns hiding a map to a vanished city.",
+            "seed_idea": (
+                "A retired smuggler must decode weather"
+                " patterns hiding a map to a vanished city."
+            ),
             "title": "Storm Cipher",
             "genre": "Adventure",
             "chapter_count": 3,

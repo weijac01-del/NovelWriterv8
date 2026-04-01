@@ -336,7 +336,8 @@ def evaluate_mode_transition(
             allowed=False,
             warnings=[
                 f"{MODE_POLICY_REGISTRY[target_str].label} is not yet available. "
-                f"Supported modes: {', '.join(p.label for p in MODE_POLICY_REGISTRY.values() if p.supported)}."
+                "Supported modes: "
+                f"{', '.join(p.label for p in MODE_POLICY_REGISTRY.values() if p.supported)}."
             ],
             source_mode=source_resolved,
             target_mode=target_str,
@@ -546,7 +547,9 @@ def get_mode_warnings(
         warnings.append(
             {
                 "severity": "info",
-                "message": "Blueprint is not yet locked. Consider approving the governing baseline.",
+                "message": (
+                    "Blueprint is not yet locked." " Consider approving the governing baseline."
+                ),
             }
         )
 
