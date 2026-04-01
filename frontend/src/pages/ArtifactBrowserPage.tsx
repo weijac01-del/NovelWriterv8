@@ -159,7 +159,7 @@ export function ArtifactBrowserPage() {
     {
       key: 'artifact_id',
       label: 'Document ID',
-      render: (row: ArtifactSummary) => <span className="text-mono text-sm truncate">{row.artifact_id}</span>,
+      render: (row: ArtifactSummary) => <span className="text-mono text-sm truncate" title={row.artifact_id}>{row.artifact_id}</span>,
     },
     {
       key: 'type',
@@ -174,7 +174,7 @@ export function ArtifactBrowserPage() {
     {
       key: 'checkpoint_id',
       label: 'Workflow',
-      render: (row: ArtifactSummary) => <span className="text-sm text-mono">{row.checkpoint_id || '—'}</span>,
+      render: (row: ArtifactSummary) => <span className="text-sm text-mono truncate" title={row.checkpoint_id || undefined}>{row.checkpoint_id || '—'}</span>,
     },
     {
       key: 'revision',

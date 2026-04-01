@@ -62,7 +62,7 @@ export function DashboardPage() {
     {
       key: 'checkpoint_id',
       label: 'Workflow ID',
-      render: (row: RunSummary) => <span className="text-mono text-sm truncate">{row.checkpoint_id}</span>,
+      render: (row: RunSummary) => <span className="text-mono text-sm truncate" title={row.checkpoint_id}>{row.checkpoint_id}</span>,
     },
     {
       key: 'status',
@@ -205,7 +205,7 @@ export function DashboardPage() {
               </div>
               {blockers.length > 0 && (
                 <div className="mt-2">
-                  <p className="text-sm" style={{ color: 'var(--color-red-700, #b91c1c)' }}>
+                  <p className="text-sm text-error">
                     ⚠️ {blockers.length} blocker{blockers.length !== 1 ? 's' : ''}: {blockers.map(b => b.message).join('; ')}
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export function DashboardPage() {
 
       <div className="mt-6">
         <Card title="Quick Actions">
-          <div className="flex gap-3">
+          <div className="quick-actions">
             <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/workstation', currentProjectId))}>🖊️ Open Writing Studio</button>
             <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/planning', currentProjectId))}>📋 Planning Board</button>
             <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', currentProjectId))}>🧭 Workflow History</button>

@@ -300,7 +300,9 @@ img, svg {
 
 .topbar-search {
   position: relative;
-  width: 320px;
+  flex: 1;
+  max-width: 320px;
+  min-width: 180px;
 }
 
 .topbar-search-input {
@@ -355,6 +357,7 @@ img, svg {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  flex-shrink: 0;
 }
 
 /* Content area */
@@ -688,10 +691,12 @@ img, svg {
 
 .card-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--color-border);
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
 .card-header-text {
@@ -1594,6 +1599,8 @@ img, svg {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   margin-top: var(--space-1);
+  max-width: 80ch;
+  line-height: var(--leading-relaxed);
 }
 
 .page-actions {
@@ -1605,7 +1612,7 @@ img, svg {
 /* Grid layouts */
 .grid-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
@@ -3380,8 +3387,8 @@ img, svg {
 
 .ws-layout-grid {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 300px;
-  gap: 18px;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(220px, 270px);
+  gap: 14px;
   min-height: calc(100vh - 170px);
 }
 
@@ -3840,7 +3847,7 @@ img, svg {
 
 
 .project-rail {
-  width: 260px;
+  width: var(--sidebar-width);
   background: var(--color-slate-900);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -3875,6 +3882,10 @@ img, svg {
   border-radius: var(--radius-md);
   color: #fff;
   cursor: pointer;
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .project-rail.collapsed .project-rail-header {
@@ -4194,6 +4205,10 @@ img, svg {
 .runs-history-workflow-id {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .runs-history-workflow-time,
@@ -4227,5 +4242,59 @@ img, svg {
 
   .runs-history-clear {
     justify-self: start;
+  }
+}
+
+/* ----- Additional polish utilities ----- */
+
+/* Error text utility */
+.text-error { color: var(--color-error); }
+
+/* Data table: ensure truncated cells clip properly */
+.data-table .truncate {
+  display: block;
+  max-width: 200px;
+}
+
+/* Quick actions row */
+.quick-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Content area max-width on very wide screens */
+@media (min-width: 1600px) {
+  .main-content {
+    max-width: 1440px;
+  }
+}
+
+/* Workstation layout: 2-column fallback at mid-width */
+@media (max-width: 1200px) {
+  .ws-layout-grid {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(200px, 250px);
+    gap: 10px;
+  }
+}
+
+/* Topbar: prevent overflow at medium widths */
+@media (max-width: 860px) {
+  .topbar-search {
+    min-width: 140px;
+  }
+  .topbar-project-indicator {
+    max-width: 140px;
+  }
+}
+
+/* Page header: better vertical rhythm on narrow viewports */
+@media (max-width: 640px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page-actions {
+    width: 100%;
   }
 }
