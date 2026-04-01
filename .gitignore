@@ -19,6 +19,7 @@ pipeline/06_EXPORTS/artifacts/
 pipeline/06_EXPORTS/inference_records/
 pipeline/06_EXPORTS/execution_checkpoints/
 pipeline/06_EXPORTS/execution_evidence/
+pipeline/06_EXPORTS/child_document_state/
 
 # npm cache (never commit machine-generated package cache)
 .npm-cache/
