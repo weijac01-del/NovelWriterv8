@@ -353,6 +353,12 @@ export function WorkstationPage() {
     enabled: hasProject,
   });
 
+  useEffect(() => {
+    if (graphQuery.isError) {
+      console.error('[WorkstationPage] binder graph query failed:', graphQuery.error);
+    }
+  }, [graphQuery.isError, graphQuery.error]);
+
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', projectId, graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id],
     queryFn: () => getWorkflowState((graphQuery.data?.run_id ?? graphQuery.data?.flagship_run_id)!),
@@ -1883,10 +1889,6 @@ export function WorkstationPage() {
     );
   }
   if (graphQuery.isLoading) return <LoadingSpinner message="Loading Writing Studio…" />;
-  if (graphQuery.isError) {
-    return <EmptyState message="Failed to load Writing Studio binder." action={{ label: 'Retry', onClick: () => graphQuery.refetch() }} />;
-  }
-  if (!graphQuery.data?.nodes?.length) return <EmptyState message="No project graph nodes available yet." />;
 
   return (
     <div>
@@ -1924,6 +1926,14 @@ export function WorkstationPage() {
             <div className="ws-section-title">Binder</div>
           </div>
           <div style={{ height: 'calc(100% - 40px)', minHeight: 300 }}>
+            {graphQuery.isError ? (
+              <div style={{ padding: 'var(--space-4)' }}>
+                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>Failed to load binder.</p>
+                <button className="btn btn-secondary btn-sm" onClick={() => graphQuery.refetch()}>Retry</button>
+              </div>
+            ) : !graphQuery.data?.nodes?.length ? (
+              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No project graph nodes available yet.</p>
+            ) : (
             <Tree<BinderNodeData>
               data={treeData}
               idAccessor="id"
@@ -1947,6 +1957,7 @@ export function WorkstationPage() {
                 </div>
               )}
             </Tree>
+            )}
           </div>
         </div>
       </div>

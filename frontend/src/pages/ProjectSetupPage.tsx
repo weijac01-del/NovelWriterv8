@@ -86,7 +86,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Project title <span style={{ color: 'var(--color-error)' }}>*</span></div>
             <input
-              className="form-input"
+              className="input"
               placeholder="e.g., The Last Cartographer"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -125,7 +125,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Core premise</div>
             <textarea
-              className="form-input"
+              className="textarea"
               rows={3}
               placeholder="One-paragraph premise for the story and its narrative promise."
               value={premise}
@@ -136,7 +136,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Audience and tone</div>
             <textarea
-              className="form-input"
+              className="textarea"
               rows={2}
               placeholder="Target readers, tone, and positioning notes."
               value={audience}
@@ -147,7 +147,7 @@ export function ProjectSetupPage() {
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Initial constraints</div>
             <textarea
-              className="form-input"
+              className="textarea"
               rows={2}
               placeholder="Any guardrails, must-haves, or production constraints."
               value={constraints}

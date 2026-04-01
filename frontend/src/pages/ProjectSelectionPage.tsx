@@ -44,7 +44,7 @@ export function ProjectSelectionPage() {
   const recentProjectIds = new Set<string>();
   const recentProjects: Array<{ project_id: string; project_title?: string; last_activity?: string }> = [];
   for (const run of runs) {
-    if (run.project_id && !recentProjectIds.has(run.project_id)) {
+    if (run.project_id && !recentProjectIds.has(run.project_id) && run.project_id !== currentProjectId) {
       recentProjectIds.add(run.project_id);
       recentProjects.push({
         project_id: run.project_id,
