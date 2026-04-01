@@ -7,6 +7,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
@@ -1208,6 +1209,84 @@ def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
     assert locked.json()["ok"] is True
     assert locked.json()["artifact"]["lock_status"] == "locked"
     assert locked.json()["lock"]["locked_by"] == "tester-a"
+
+
+def test_artifact_validate_lock_blocks_when_governance_readiness_fails(tmp_path: Path):
+    client = _build_client(tmp_path)
+    calls: list[tuple[str, str, str | None]] = []
+    original_gate = web_app_module._enforce_governance_gate
+
+    def _blocked_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        calls.append((check_type, project_id, document_id))
+        raise HTTPException(status_code=409, detail="Governance blocks lock: missing approvals")
+
+    web_app_module._enforce_governance_gate = _blocked_gate
+    try:
+        response = client.post(
+            "/api/artifacts/SPEC-000001/validate-lock",
+            params={"project_id": "PROJ-GOV-LOCKED"},
+            json={"editor": "tester-a"},
+        )
+        assert response.status_code == 409
+        assert calls == [("lock", "PROJ-GOV-LOCKED", "SPEC-000001")]
+    finally:
+        web_app_module._enforce_governance_gate = original_gate
+
+
+def test_artifact_validate_lock_succeeds_when_governance_readiness_passes(tmp_path: Path):
+    client = _build_client(tmp_path)
+    calls: list[tuple[str, str, str | None]] = []
+    original_gate = web_app_module._enforce_governance_gate
+
+    def _passing_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        calls.append((check_type, project_id, document_id))
+
+    web_app_module._enforce_governance_gate = _passing_gate
+    try:
+        response = client.post(
+            "/api/artifacts/SPEC-000001/validate-lock",
+            params={"project_id": "PROJ-GOV-READY"},
+            json={"editor": "tester-a"},
+        )
+        assert response.status_code == 200
+        assert response.json()["ok"] is True
+        assert response.json()["artifact"]["lock_status"] == "locked"
+        assert response.json()["lock"]["locked_by"] == "tester-a"
+        assert calls == [("lock", "PROJ-GOV-READY", "SPEC-000001")]
+    finally:
+        web_app_module._enforce_governance_gate = original_gate
+
+
+def test_artifact_validate_lock_matches_lock_governance_inputs(tmp_path: Path):
+    client = _build_client(tmp_path)
+    calls: list[tuple[str, str, str | None]] = []
+    original_gate = web_app_module._enforce_governance_gate
+
+    def _capturing_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        calls.append((check_type, project_id, document_id))
+
+    web_app_module._enforce_governance_gate = _capturing_gate
+    try:
+        lock_response = client.post(
+            "/api/artifacts/SPEC-000001/lock",
+            params={"project_id": "PROJ-SHARED"},
+            json={"editor": "tester-a"},
+        )
+        assert lock_response.status_code == 200
+        client.post("/api/artifacts/SPEC-000001/unlock", json={"editor": "tester-a"})
+
+        validate_lock_response = client.post(
+            "/api/artifacts/SPEC-000001/validate-lock",
+            params={"project_id": "PROJ-SHARED"},
+            json={"editor": "tester-a"},
+        )
+        assert validate_lock_response.status_code == 200
+        assert calls == [
+            ("lock", "PROJ-SHARED", "SPEC-000001"),
+            ("lock", "PROJ-SHARED", "SPEC-000001"),
+        ]
+    finally:
+        web_app_module._enforce_governance_gate = original_gate
 
 
 def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):

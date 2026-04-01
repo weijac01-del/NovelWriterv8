@@ -3540,6 +3540,16 @@ def _require_project_id(project_id: str | None) -> str:
     )
 
 
+def _effective_artifact_project_id(
+    project_id: str | None, artifact: dict[str, Any] | None
+) -> str | None:
+    if project_id:
+        return project_id
+    if isinstance(artifact, dict):
+        return artifact.get("project_id")
+    return None
+
+
 def _golden_path_session_path(run_id: str) -> Path:
     return CHECKPOINT_DIR / f"golden-path-session-{run_id}.json"
 
@@ -10709,17 +10719,22 @@ def create_app() -> FastAPI:
     ) -> dict:
         request = request or ArtifactLockRequest()
         artifact = _seed_artifact_if_missing(artifact_id)
-        effective_project_id = project_id or (artifact.get("project_id") if isinstance(artifact, dict) else None)
+        effective_project_id = _effective_artifact_project_id(project_id, artifact)
         if effective_project_id:
             _enforce_governance_gate("lock", effective_project_id, document_id=artifact_id)
         return _lock_payload(artifact_id, artifact, request)
 
     @app.post("/api/artifacts/{artifact_id}/validate-lock")
     def artifact_validate_lock(
-        artifact_id: str, request: ArtifactLockRequest | None = None
+        artifact_id: str,
+        request: ArtifactLockRequest | None = None,
+        project_id: str | None = None,
     ) -> dict:
         request = request or ArtifactLockRequest()
         artifact = _seed_artifact_if_missing(artifact_id)
+        effective_project_id = _effective_artifact_project_id(project_id, artifact)
+        if effective_project_id:
+            _enforce_governance_gate("lock", effective_project_id, document_id=artifact_id)
         validation = _artifact_validation_result(artifact_id, artifact)
         if not validation["ok"]:
             return {
