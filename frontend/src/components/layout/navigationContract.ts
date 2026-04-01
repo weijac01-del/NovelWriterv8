@@ -19,7 +19,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     ariaLabel: 'Project Selection (global action)',
   },
   {
-    to: '/new-run',
+    to: '/new-project',
     icon: '✨',
     label: 'New Project',
     scope: 'global',

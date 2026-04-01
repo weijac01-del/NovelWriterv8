@@ -17,6 +17,8 @@ import { PlanningHubPage } from './pages/PlanningHubPage';
 import { ProjectSelectionPage } from './pages/ProjectSelectionPage';
 import { SearchPage } from './pages/SearchPage';
 import { ProjectSetupPage } from './pages/ProjectSetupPage';
+import { useAppStore, reentryPathForSurface } from './store/appStore';
+import { buildProjectPath } from './utils/projectRoutes';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,13 +29,31 @@ const queryClient = new QueryClient({
   },
 });
 
+/**
+ * On cold start, if the user has a stored project and last surface, redirect
+ * to that surface with the project context so they resume where they left off.
+ */
+function ReentryRedirect() {
+  const lastProjectId = useAppStore((s) => s.lastProjectId);
+  const currentProjectId = useAppStore((s) => s.currentProjectId);
+  const lastSurface = useAppStore((s) => s.lastSurface);
+  const projectId = currentProjectId ?? lastProjectId;
+
+  if (projectId && lastSurface) {
+    const path = reentryPathForSurface(lastSurface);
+    return <Navigate to={buildProjectPath(path, projectId)} replace />;
+  }
+
+  return <Navigate to="/projects" replace />;
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<Navigate to="/projects" replace />} />
+            <Route path="/" element={<ReentryRedirect />} />
             <Route path="/projects" element={<ProjectSelectionPage />} />
             <Route path="/new-project" element={<ProjectSetupPage />} />
             <Route path="/new-run" element={<GoldenPathPage />} />

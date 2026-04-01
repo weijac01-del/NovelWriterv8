@@ -2,7 +2,7 @@ import { beforeEach, describe, it, expect } from 'vitest';
 import { Routes, Route } from 'react-router-dom';
 import { fireEvent, screen } from '@testing-library/react';
 import { AppLayout } from '../components/layout/AppLayout';
-import { renderWithProviders } from './utils';
+import { renderWithProviders, DEFAULT_TEST_PROJECT } from './utils';
 import { useAppStore } from '../store/appStore';
 
 describe('route shell', () => {
@@ -38,14 +38,14 @@ describe('route shell', () => {
     const { unmount } = renderWithProviders(
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path="/artifacts" element={<div>Artifacts Route</div>} />
+          <Route path="/settings" element={<div>Settings Route</div>} />
         </Route>
       </Routes>,
-      ['/artifacts'],
+      ['/settings'],
       { project: null },
     );
 
-    fireEvent.click(screen.getAllByRole('button', { name: '← Collapse' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Collapse global navigation' })[0]);
     expect(useAppStore.getState().globalRailUserCollapsed).toBe(true);
     expect(useAppStore.getState().globalRailCollapsed).toBe(true);
     unmount();
@@ -61,10 +61,10 @@ describe('route shell', () => {
     renderWithProviders(
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path="/artifacts" element={<div>Artifacts Route</div>} />
+          <Route path="/settings" element={<div>Settings Route</div>} />
         </Route>
       </Routes>,
-      ['/artifacts'],
+      ['/settings'],
       { project: null },
     );
 

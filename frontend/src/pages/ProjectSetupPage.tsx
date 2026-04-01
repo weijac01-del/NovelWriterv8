@@ -8,6 +8,27 @@ import { buildProjectPath } from '../utils/projectRoutes';
 
 type SupportedSetupMode = 'hybrid' | 'quick_draft';
 
+const MODE_DESCRIPTIONS: Record<SupportedSetupMode, { summary: string; details: string[] }> = {
+  hybrid: {
+    summary: 'Balanced governance with flexible upstream documents and standard readiness gates.',
+    details: [
+      'Blueprint lock recommended but not required before drafting',
+      'Stale documents produce warnings (not hard blockers)',
+      'Standard editorial tolerance with moderate planning rigor',
+      'Optional deeper planning documents available',
+    ],
+  },
+  quick_draft: {
+    summary: 'Fastest path to a draft with the strongest lock posture and strict enforcement.',
+    details: [
+      'Blueprint must be locked before drafting',
+      'Stale documents are blocking and must be resolved',
+      'Strict readiness threshold and editorial tolerance',
+      'Fewer document branches — minimal planning overhead',
+    ],
+  },
+};
+
 export function ProjectSetupPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -47,6 +68,7 @@ export function ProjectSetupPage() {
   });
 
   const submitDisabled = !title.trim() || createProjectMutation.isPending;
+  const modeInfo = MODE_DESCRIPTIONS[workflowMode];
 
   return (
     <div>
@@ -54,7 +76,7 @@ export function ProjectSetupPage() {
         <div>
           <h1 className="page-title">New Project Setup</h1>
           <p className="page-subtitle">
-            Start by creating a project record, selecting operating mode, and capturing initial context.
+            Create a project record, select an operating mode, and capture initial context.
           </p>
         </div>
       </div>
@@ -62,26 +84,43 @@ export function ProjectSetupPage() {
       <div className="card" style={{ maxWidth: '860px' }}>
         <div className="card-body" style={{ display: 'grid', gap: '1rem' }}>
           <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Project title</div>
+            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Project title <span style={{ color: 'var(--color-error)' }}>*</span></div>
             <input
               className="form-input"
               placeholder="e.g., The Last Cartographer"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
+            {!title.trim() && <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>A title is required to create the project.</p>}
           </label>
 
-          <label>
+          <div>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Operating mode</div>
-            <select
-              className="form-input"
-              value={workflowMode}
-              onChange={(e) => setWorkflowMode(e.target.value as SupportedSetupMode)}
-            >
-              <option value="hybrid">Hybrid</option>
-              <option value="quick_draft">Quick Draft</option>
-            </select>
-          </label>
+            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <button
+                type="button"
+                className={`btn ${workflowMode === 'hybrid' ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setWorkflowMode('hybrid')}
+              >
+                Hybrid
+              </button>
+              <button
+                type="button"
+                className={`btn ${workflowMode === 'quick_draft' ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setWorkflowMode('quick_draft')}
+              >
+                Quick Draft
+              </button>
+            </div>
+            <div className="card" style={{ background: 'var(--color-bg-secondary)', padding: '0.75rem' }}>
+              <p className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 500 }}>{modeInfo.summary}</p>
+              <ul style={{ paddingLeft: '1.25rem', margin: 0 }}>
+                {modeInfo.details.map((detail, i) => (
+                  <li key={i} className="text-xs text-muted" style={{ marginBottom: '0.125rem' }}>{detail}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
           <label>
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Core premise</div>

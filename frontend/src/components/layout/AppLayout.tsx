@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore } from '../../store/appStore';
 import { useResolvedProject } from '../../hooks/useResolvedProject';
@@ -10,6 +10,15 @@ import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
+
+/** Routes considered deep-work surfaces where the project rail should auto-collapse. */
+const DEEP_WORKSPACE_PREFIXES = ['/workstation', '/editor', '/planning'];
+
+function isDeepWorkspacePath(pathname: string): boolean {
+  return DEEP_WORKSPACE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
 
 function surfaceFromLocation(pathname: string, search: string): PrimarySurface | null {
   const params = new URLSearchParams(search);
@@ -44,6 +53,7 @@ export function AppLayout() {
   const toggleGlobalRail = useAppStore((s) => s.toggleGlobalRail);
   const toggleProjectRail = useAppStore((s) => s.toggleProjectRail);
   const setRailsCollapsed = useAppStore((s) => s.setRailsCollapsed);
+  const setProjectRailUserCollapsed = useAppStore((s) => s.setProjectRailUserCollapsed);
   const inspectorOpen = useAppStore((s) => s.inspectorOpen);
   const inspectorTitle = useAppStore((s) => s.inspectorTitle);
   const inspectorContent = useAppStore((s) => s.inspectorContent);
@@ -64,6 +74,18 @@ export function AppLayout() {
   const projectPathBlocked = isProjectFacingPath(location.pathname) && !hasProject;
   const { handoff } = useProjectHandoffState(hasProject ? activeProjectId : null);
 
+  /* --- Deep workspace auto-collapse ----------------------------------- */
+  const prevPathRef = useRef(location.pathname);
+  useEffect(() => {
+    const wasDeep = isDeepWorkspacePath(prevPathRef.current);
+    const isDeep = isDeepWorkspacePath(location.pathname);
+    prevPathRef.current = location.pathname;
+    if (isDeep && !wasDeep) {
+      setProjectRailUserCollapsed(true);
+    }
+  }, [location.pathname, setProjectRailUserCollapsed]);
+
+  /* --- Project gate redirect ------------------------------------------ */
   useEffect(() => {
     if (!projectPathBlocked || resolution === 'resolving') return;
 
@@ -86,11 +108,13 @@ export function AppLayout() {
     && gateParams.get(PROJECT_GATE_PARAM) === '1'
     && !hasProject;
 
+  /* --- Surface tracking ----------------------------------------------- */
   useEffect(() => {
     const surface = surfaceFromLocation(location.pathname, location.search);
     if (surface) setLastSurface(surface);
   }, [location.pathname, location.search, setLastSurface]);
 
+  /* --- Keyboard shortcut ---------------------------------------------- */
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
@@ -104,6 +128,7 @@ export function AppLayout() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
+  /* --- Responsive auto-collapse --------------------------------------- */
   useEffect(() => {
     const handleResize = () => {
       setRailsCollapsed(window.innerWidth < 980);
@@ -133,7 +158,8 @@ export function AppLayout() {
 
   return (
     <div className="app-layout">
-      <aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`}>
+      {/* ---- Global Rail ---- */}
+      <aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`} data-testid="global-rail">
         <div className="sidebar-header">
           <span className="sidebar-logo-icon">📝</span>
           {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
@@ -148,24 +174,29 @@ export function AppLayout() {
               aria-label={item.ariaLabel}
             >
               <span className="sidebar-link-icon">{item.icon}</span>
-              {!globalRailCollapsed && <span>{item.label}</span>}
+              {!globalRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
             </NavLink>
           ))}
         </nav>
         <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn" onClick={toggleGlobalRail}>
-            {globalRailCollapsed ? '→ Expand' : '← Collapse'}
+          <button
+            className="sidebar-toggle-btn"
+            onClick={toggleGlobalRail}
+            aria-label={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
+            title={globalRailCollapsed ? 'Expand' : 'Collapse'}
+          >
+            {globalRailCollapsed ? '▸' : '◂'}
           </button>
         </div>
       </aside>
 
-      <aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`}>
+      {/* ---- Project Rail ---- */}
+      <aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail">
         <div className="project-rail-header">
           {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
           <button className="project-rail-switch" onClick={() => navigate('/projects')} title="Change project">
             {projectRailCollapsed ? '📖' : (currentProjectTitle ?? activeProjectId ?? 'Select Project')}
           </button>
-          {/* Phase 6: Project state indicator */}
           {!projectRailCollapsed && hasProject && handoff && (
             <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
@@ -188,7 +219,7 @@ export function AppLayout() {
                 aria-label={item.ariaLabel}
               >
                 <span className="sidebar-link-icon">{item.icon}</span>
-                {!projectRailCollapsed && <span>{item.label}</span>}
+                {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
               </NavLink>
             ))}
           </nav>
@@ -207,12 +238,18 @@ export function AppLayout() {
           )
         )}
         <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn" onClick={toggleProjectRail}>
-            {projectRailCollapsed ? '→ Expand' : '← Collapse'}
+          <button
+            className="sidebar-toggle-btn"
+            onClick={toggleProjectRail}
+            aria-label={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
+            title={projectRailCollapsed ? 'Expand' : 'Collapse'}
+          >
+            {projectRailCollapsed ? '▸' : '◂'}
           </button>
         </div>
       </aside>
 
+      {/* ---- Main Content Area ---- */}
       <div className="main-wrapper">
         <header className="topbar">
           <form className="topbar-search" onSubmit={handleSearchSubmit}>
@@ -230,7 +267,12 @@ export function AppLayout() {
           </form>
           <div className="topbar-actions">
             {hasProject && (
-              <span className="topbar-project-indicator" onClick={() => navigate('/projects')} title="Change project">
+              <span
+                className="topbar-project-indicator"
+                onClick={() => navigate('/projects')}
+                title="Change project"
+                data-testid="topbar-project-badge"
+              >
                 📖 {currentProjectTitle ?? activeProjectId}
               </span>
             )}

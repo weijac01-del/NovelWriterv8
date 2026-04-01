@@ -14,6 +14,20 @@ export interface Toast {
  */
 export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-board' | 'dashboard';
 
+/**
+ * Maps a persisted primary surface to the corresponding route path for session reentry.
+ */
+export function reentryPathForSurface(surface: PrimarySurface): string {
+  switch (surface) {
+    case 'writing-studio': return '/workstation';
+    case 'planning-board': return '/planning';
+    case 'workflow': return '/runs';
+    case 'dashboard':
+    default:
+      return '/dashboard';
+  }
+}
+
 interface AppState {
   inspectorOpen: boolean;
   inspectorTitle: string;
@@ -47,6 +61,8 @@ interface AppState {
   toggleGlobalRail: () => void;
   toggleProjectRail: () => void;
   setRailsCollapsed: (collapsed: boolean) => void;
+  /** Directly set the user preference for project rail collapsed state. */
+  setProjectRailUserCollapsed: (collapsed: boolean) => void;
 
   /** Last primary surface the user interacted with. Persisted across sessions. */
   lastSurface: PrimarySurface;
@@ -166,6 +182,11 @@ export const useAppStore = create<AppState>()(
         set((s) => ({
           ...deriveRailState(s.globalRailUserCollapsed, s.projectRailUserCollapsed, collapsed),
           railsAutoCollapsed: collapsed,
+        })),
+      setProjectRailUserCollapsed: (collapsed) =>
+        set((s) => ({
+          ...deriveRailState(s.globalRailUserCollapsed, collapsed, s.railsAutoCollapsed),
+          projectRailUserCollapsed: collapsed,
         })),
 
       lastSurface: 'dashboard',

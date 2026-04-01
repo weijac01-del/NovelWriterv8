@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
@@ -9,6 +9,7 @@ import { Card } from '../components/shared/Card';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { invalidateProjectScopedQueries } from '../utils/queryInvalidation';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -21,6 +22,7 @@ function statusVariant(status?: string) {
 
 export function ProjectSelectionPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const clearCurrentProject = useAppStore((s) => s.clearCurrentProject);
   const currentProjectId = useAppStore((s) => s.currentProjectId);
@@ -64,6 +66,10 @@ export function ProjectSelectionPage() {
 
   const handleSelectProject = (projectId: string, projectTitle?: string) => {
     const selectedRecord = projects.find((p) => p.project_id === projectId);
+    // Invalidate project-scoped caches when switching to a different project
+    if (currentProjectId && currentProjectId !== projectId) {
+      invalidateProjectScopedQueries(queryClient);
+    }
     setCurrentProject(projectId, projectTitle ?? projectId);
     // Hydrate mode store when selecting a project
     useModeStore.getState().setMode(selectedRecord?.workflow_mode ?? null);

@@ -3,7 +3,7 @@ import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from '../components/layout/naviga
 
 describe('navigation contract', () => {
   it('keeps global rail limited to global actions', () => {
-    expect(GLOBAL_NAV_ITEMS.map((item) => item.to)).toEqual(['/projects', '/new-run', '/search', '/settings']);
+    expect(GLOBAL_NAV_ITEMS.map((item) => item.to)).toEqual(['/projects', '/new-project', '/search', '/settings']);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.scope === 'global')).toBe(true);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.ariaLabel.includes('global action'))).toBe(true);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.tooltip.includes('Global action'))).toBe(true);
