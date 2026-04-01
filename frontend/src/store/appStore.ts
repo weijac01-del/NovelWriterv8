@@ -35,6 +35,10 @@ interface AppState {
   openInspector: (title: string, content: unknown) => void;
   closeInspector: () => void;
 
+  commandPaletteOpen: boolean;
+  openCommandPalette: () => void;
+  closeCommandPalette: () => void;
+
   toasts: Toast[];
   addToast: (message: string, type: Toast['type']) => void;
   removeToast: (id: string) => void;
@@ -131,6 +135,10 @@ export const useAppStore = create<AppState>()(
       openInspector: (title, content) =>
         set({ inspectorOpen: true, inspectorTitle: title, inspectorContent: content }),
       closeInspector: () => set({ inspectorOpen: false }),
+
+      commandPaletteOpen: false,
+      openCommandPalette: () => set({ commandPaletteOpen: true }),
+      closeCommandPalette: () => set({ commandPaletteOpen: false }),
 
       toasts: [],
       addToast: (message, type) => {

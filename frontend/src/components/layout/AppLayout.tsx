@@ -7,6 +7,7 @@ import type { PrimarySurface } from '../../store/appStore';
 import { useProjectHandoffState } from '../../hooks/useProjectHandoffState';
 import { formatProjectState } from '../../utils/displayLabels';
 import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
+import { CommandPalette } from './CommandPalette';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -52,6 +53,16 @@ function formatInspectorValue(value: unknown): string {
   return String(value);
 }
 
+function currentSurfaceLabel(pathname: string, search: string): string | null {
+  for (const item of PROJECT_NAV_ITEMS) {
+    if (navItemIsActive(item.to, pathname, search)) return item.label;
+  }
+  for (const item of GLOBAL_NAV_ITEMS) {
+    if (navItemIsActive(item.to, pathname, search)) return item.label;
+  }
+  return null;
+}
+
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -67,9 +78,10 @@ export function AppLayout() {
   const closeInspector = useAppStore((s) => s.closeInspector);
   const toasts = useAppStore((s) => s.toasts);
   const removeToast = useAppStore((s) => s.removeToast);
-  const searchQuery = useAppStore((s) => s.searchQuery);
-  const setSearchQuery = useAppStore((s) => s.setSearchQuery);
   const setLastSurface = useAppStore((s) => s.setLastSurface);
+  const commandPaletteOpen = useAppStore((s) => s.commandPaletteOpen);
+  const openCommandPalette = useAppStore((s) => s.openCommandPalette);
+  const closeCommandPalette = useAppStore((s) => s.closeCommandPalette);
   const {
     currentProjectId,
     currentProjectTitle,
@@ -80,6 +92,8 @@ export function AppLayout() {
   const hasProject = resolution === 'resolved';
   const projectPathBlocked = isProjectFacingPath(location.pathname) && !hasProject;
   const { handoff } = useProjectHandoffState(hasProject ? activeProjectId : null);
+
+  const surfaceLabel = currentSurfaceLabel(location.pathname, location.search);
 
   /* --- Deep workspace auto-collapse ----------------------------------- */
   const prevPathRef = useRef(location.pathname);
@@ -125,10 +139,9 @@ export function AppLayout() {
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
-      const input = document.querySelector<HTMLInputElement>('.topbar-search-input');
-      input?.focus();
+      openCommandPalette();
     }
-  }, []);
+  }, [openCommandPalette]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -144,15 +157,6 @@ export function AppLayout() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [setRailsCollapsed]);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-    } else {
-      navigate('/search');
-    }
-  };
 
   const toastIcon = (type: string) => {
     switch (type) {
@@ -183,10 +187,10 @@ export function AppLayout() {
       {/* ---- Global Rail ---- */}
       <aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`} data-testid="global-rail">
         <div className="sidebar-header">
-          <span className="sidebar-logo-icon">📝</span>
+          <span className="sidebar-logo-icon" aria-hidden="true">📝</span>
           {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
         </div>
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Global navigation">
           {GLOBAL_NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -194,8 +198,9 @@ export function AppLayout() {
               className={() => `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
               title={item.tooltip}
               aria-label={item.ariaLabel}
+              aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
             >
-              <span className="sidebar-link-icon">{item.icon}</span>
+              <span className="sidebar-link-icon" aria-hidden="true">{item.icon}</span>
               {!globalRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
               {globalRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
             </NavLink>
@@ -206,9 +211,12 @@ export function AppLayout() {
             className="sidebar-toggle-btn"
             onClick={toggleGlobalRail}
             aria-label={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
-            title={globalRailCollapsed ? 'Expand' : 'Collapse'}
+            title={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
           >
-            {globalRailCollapsed ? '⟫ Global' : '⟪ Global'}
+            <span className="sidebar-toggle-arrow" aria-hidden="true">
+              {globalRailCollapsed ? '›' : '‹'}
+            </span>
+            {!globalRailCollapsed && <span className="sidebar-toggle-label">Collapse</span>}
           </button>
         </div>
       </aside>
@@ -217,22 +225,31 @@ export function AppLayout() {
       <aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail">
         <div className="project-rail-header">
           {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
-          <button className="project-rail-switch" onClick={() => navigate('/projects')} title="Change project">
-            {projectRailCollapsed ? '📖' : (currentProjectTitle ?? activeProjectId ?? 'Select Project')}
+          <button
+            className={`project-rail-switch ${projectRailCollapsed ? 'project-rail-switch--icon' : ''}`}
+            onClick={() => navigate('/projects')}
+            title="Change project"
+            aria-label={projectRailCollapsed ? 'Change project' : undefined}
+            data-testid="project-rail-switch"
+          >
+            {projectRailCollapsed
+              ? <span aria-hidden="true">📖</span>
+              : <span className="project-rail-switch-name">{currentProjectTitle ?? activeProjectId ?? 'Select Project'}</span>
+            }
           </button>
           {!projectRailCollapsed && hasProject && handoff && (
             <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
               <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
-              {handoff.has_editorial_issues && <span className="project-state-badge" title="Editorial issues need attention">⚠️</span>}
-              {handoff.is_export_ready && <span className="project-state-badge" title="Ready for export">✅</span>}
+              {handoff.has_editorial_issues && <span className="project-state-badge" title="Editorial issues need attention" aria-label="Editorial issues">⚠️</span>}
+              {handoff.is_export_ready && <span className="project-state-badge" title="Ready for export" aria-label="Export ready">✅</span>}
             </div>
           )}
         </div>
         {hasProject ? (
-          <nav className="sidebar-nav">
+          <nav className="sidebar-nav" aria-label="Project navigation">
             {projectNavGroups.map((group) => (
-              <div key={group.label}>
+              <div key={group.label} className="sidebar-nav-group">
                 {!projectRailCollapsed && <div className="sidebar-section-label">{group.label}</div>}
                 {group.items.map((item) => (
                   <NavLink
@@ -243,8 +260,9 @@ export function AppLayout() {
                     }
                     title={item.tooltip}
                     aria-label={item.ariaLabel}
+                    aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
                   >
-                    <span className="sidebar-link-icon">{item.icon}</span>
+                    <span className="sidebar-link-icon" aria-hidden="true">{item.icon}</span>
                     {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
                     {projectRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
                   </NavLink>
@@ -258,8 +276,9 @@ export function AppLayout() {
               className={() => `sidebar-link ${navItemIsActive('/settings', location.pathname, location.search) ? 'active' : ''}`}
               title="Workspace settings"
               aria-label="Settings (workspace configuration)"
+              aria-current={navItemIsActive('/settings', location.pathname, location.search) ? 'page' : undefined}
             >
-              <span className="sidebar-link-icon">⚙️</span>
+              <span className="sidebar-link-icon" aria-hidden="true">⚙️</span>
               {!projectRailCollapsed && <span className="sidebar-link-label">Settings</span>}
               {projectRailCollapsed && <span className="sidebar-link-collapsed-label">Settings</span>}
             </NavLink>
@@ -283,9 +302,12 @@ export function AppLayout() {
             className="sidebar-toggle-btn"
             onClick={toggleProjectRail}
             aria-label={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
-            title={projectRailCollapsed ? 'Expand' : 'Collapse'}
+            title={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
           >
-            {projectRailCollapsed ? '⟫ Project' : '⟪ Project'}
+            <span className="sidebar-toggle-arrow" aria-hidden="true">
+              {projectRailCollapsed ? '›' : '‹'}
+            </span>
+            {!projectRailCollapsed && <span className="sidebar-toggle-label">Collapse</span>}
           </button>
         </div>
       </aside>
@@ -293,33 +315,46 @@ export function AppLayout() {
       {/* ---- Main Content Area ---- */}
       <div className="main-wrapper">
         <header className="topbar">
-          <form className="topbar-search" onSubmit={handleSearchSubmit}>
-            <span className="topbar-search-icon">🔍</span>
-            <input
-              id="topbar-search"
-              name="topbar_search"
-              type="text"
-              className="topbar-search-input"
-              placeholder="Search across projects, runs, and documents…"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <span className="topbar-search-hint">⌘K</span>
-          </form>
+          {/* Left: surface breadcrumb */}
+          <div className="topbar-surface">
+            {surfaceLabel && (
+              <span className="topbar-surface-label" data-testid="topbar-surface-label">
+                {surfaceLabel}
+              </span>
+            )}
+          </div>
+
+          {/* Center: command palette trigger */}
+          <button
+            type="button"
+            className="topbar-cmd-trigger"
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            data-testid="cmd-palette-trigger"
+          >
+            <span className="topbar-cmd-icon" aria-hidden="true">⌘</span>
+            <span className="topbar-cmd-placeholder">Go to surface, search…</span>
+            <kbd className="topbar-cmd-hint">⌘K</kbd>
+          </button>
+
+          {/* Right: project badge + new project */}
           <div className="topbar-actions">
             {hasProject && (
               <button
                 type="button"
-                className="topbar-project-indicator topbar-project-indicator--minimal"
+                className="topbar-project-indicator"
                 onClick={() => navigate('/projects')}
                 title="Change project"
                 data-testid="topbar-project-badge"
               >
-                In project: {currentProjectTitle ?? activeProjectId}
+                <span className="topbar-project-dot" aria-hidden="true" />
+                <span className="topbar-project-name">
+                  {currentProjectTitle ?? activeProjectId}
+                </span>
               </button>
             )}
             <button className="btn btn-secondary btn-sm" onClick={() => navigate('/new-project')}>
-              ✨ New Project
+              + New Project
             </button>
           </div>
         </header>
@@ -340,7 +375,7 @@ export function AppLayout() {
                 <h3 className="inspector-title">
                   {inspectorTitle === 'Artifact Quick View' ? 'Document Quick Preview' : inspectorTitle}
                 </h3>
-                <button className="inspector-close" onClick={closeInspector}>✕</button>
+                <button className="inspector-close" onClick={closeInspector} aria-label="Close inspector">✕</button>
               </div>
               <div className="inspector-body">
                 {typeof inspectorContent === 'string' ? (
@@ -365,12 +400,20 @@ export function AppLayout() {
         </div>
       </div>
 
+      {/* ---- Command Palette ---- */}
+      <CommandPalette
+        isOpen={commandPaletteOpen}
+        onClose={closeCommandPalette}
+        activeProjectId={activeProjectId}
+        currentProjectTitle={currentProjectTitle ?? undefined}
+      />
+
       <div className="toast-container">
         {toasts.map((toast) => (
           <div key={toast.id} className={`toast toast-${toast.type}`}>
-            <span className="toast-icon">{toastIcon(toast.type)}</span>
+            <span className="toast-icon" aria-hidden="true">{toastIcon(toast.type)}</span>
             <span className="toast-message">{toast.message}</span>
-            <button className="toast-dismiss" onClick={() => removeToast(toast.id)}>✕</button>
+            <button className="toast-dismiss" onClick={() => removeToast(toast.id)} aria-label="Dismiss notification">✕</button>
           </div>
         ))}
       </div>

@@ -790,5 +790,3 @@ export const getChildDocumentExportReadiness = (projectId: string) =>
   request<ChildDocumentExportReadiness>(
     `/api/child-documents/${encodeURIComponent(projectId)}/export-readiness`,
   );
-
-export { ApiError };
