@@ -11527,9 +11527,12 @@ def create_app() -> FastAPI:
                 detail=f"Cannot lock: spec validation failed — {'; '.join(spec_run.spec_issues)}",
             )
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
-        # Force enable_revision for MVP compliance (at least one revision pass)
+        # Force enable_revision for MVP compliance (at least one revision pass).
+        # Inject the session's project_id into the spec run so that the export
+        # gate can check governance readiness against the real project.
+        session_project_id = _golden_path_session_project_id(session)
         patched_input = spec_run.input.model_copy(update={"enable_revision": True})
-        spec_run = spec_run.model_copy(update={"input": patched_input})
+        spec_run = spec_run.model_copy(update={"input": patched_input, "project_id": session_project_id})
         session = session.model_copy(
             update={
                 "status": "running",

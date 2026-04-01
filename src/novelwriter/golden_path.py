@@ -339,6 +339,9 @@ class PreparedSpecRun(BaseModel):
     spec: NovelSpec
     spec_valid: bool
     spec_issues: list[str] = Field(default_factory=list)
+    # Optional project identity.  When set, the export gate checks governance
+    # readiness against this project.  Never substituted from run_id.
+    project_id: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -2385,7 +2388,11 @@ class GoldenPathRunner:
 
             # ---- Export readiness gate (F2) ----
             # Before writing any files, check governance/readiness blockers.
-            project_id = getattr(user_input, "project_id", None)
+            # project_id comes from PreparedSpecRun.project_id (the authoritative
+            # project identity set at session creation time).  It is never derived
+            # from run_id.  If absent the gate is skipped — the run is not
+            # project-bound and there is nothing to check.
+            project_id = prepared_spec.project_id
             if project_id:
                 try:
                     from novelwriter.governance.api import _get_or_create_engine as _gov_engine

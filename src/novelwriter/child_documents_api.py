@@ -55,7 +55,6 @@ def _get_child_store(project_id: str) -> dict[str, dict[str, Any]]:
 class MigrateRequest(BaseModel):
     """Request body for the Blueprint migration endpoint."""
 
-    project_id: str
     blueprint: dict[str, Any]
 
 
@@ -102,7 +101,6 @@ class ChildDocumentTypesResponse(BaseModel):
 class RegisterGovernanceRequest(BaseModel):
     """Request to register child-doc governance edges."""
 
-    project_id: str
     blueprint_id: str
 
 
@@ -298,6 +296,7 @@ async def check_export_readiness(
 
 @child_documents_router.post("/{project_id}/register-governance")
 async def register_child_governance(
+    project_id: str,
     body: RegisterGovernanceRequest,
 ) -> RegisterGovernanceResponse:
     """Register dependency edges for child documents in the governance graph.
@@ -305,8 +304,10 @@ async def register_child_governance(
     Creates Blueprint → child-doc 'governs' edges for all extracted child
     documents in the project, enabling impact propagation and reconcile
     across document boundaries.
+
+    The route ``project_id`` path parameter is authoritative.  The request
+    body no longer carries a redundant ``project_id`` field.
     """
-    project_id = body.project_id
     blueprint_id = body.blueprint_id
     store = _get_child_store(project_id)
 

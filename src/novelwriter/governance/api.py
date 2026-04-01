@@ -77,6 +77,7 @@ def _get_or_create_engine(
     if project_id not in _engines:
         engine = ImpactPropagationEngine(_graphs[project_id])
         adapter = GovernancePersistenceAdapter(project_id, data_dir=data_dir)
+        # load_into now restores both graph edges and engine state.
         adapter.load_into(engine)
         _engines[project_id] = engine
         _adapters[project_id] = adapter
@@ -84,7 +85,7 @@ def _get_or_create_engine(
 
 
 def _save_engine(project_id: str) -> None:
-    """Persist current engine state for *project_id* to disk."""
+    """Persist current engine state (graph + records) for *project_id* to disk."""
     engine = _engines.get(project_id)
     adapter = _adapters.get(project_id)
     if engine is not None and adapter is not None:
@@ -95,8 +96,13 @@ def _get_or_create_graph(
     project_id: str,
     data_dir: Path | None = None,
 ) -> DependencyGraph:
-    if project_id not in _graphs:
-        _graphs[project_id] = DependencyGraph(project_id)
+    """Return the dependency graph for *project_id*, initialising engine+adapter if needed.
+
+    Always delegates to ``_get_or_create_engine`` so that the persistence
+    adapter is registered and graph edges are loaded from disk on first access.
+    The engine is a side-effect that ensures the adapter is bound.
+    """
+    _get_or_create_engine(project_id, data_dir=data_dir)
     return _graphs[project_id]
 
 
@@ -130,6 +136,7 @@ async def add_dependency(project_id: str, body: AddDependencyRequest):
         target_revision=body.target_revision or "0",
     )
     graph.add_edge(edge)
+    _save_engine(project_id)
     return edge.model_dump()
 
 
@@ -170,6 +177,7 @@ async def remove_dependency(project_id: str, edge_id: str):
     removed = graph.remove_edge(edge_id)
     if not removed:
         raise HTTPException(status_code=404, detail=f"Edge {edge_id} not found")
+    _save_engine(project_id)
     return {"detail": "deleted"}
 
 

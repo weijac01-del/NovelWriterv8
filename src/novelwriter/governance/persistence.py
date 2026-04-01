@@ -1,8 +1,8 @@
 """Durable file-backed persistence adapter for governance engine state.
 
 Saves and loads the full engine state (impact reports, reconcile records,
-record metadata) to a per-project JSON file so that governance state
-survives process restarts.
+record metadata, **and dependency graph edges**) to a per-project JSON file
+so that governance state survives process restarts.
 
 Environment variable:
     NOVELWRITER_GOVERNANCE_DATA_DIR — override for the data directory root.
@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .propagation_engine import ImpactPropagationEngine
 
-from .models import ImpactReport, ReconcileRecord
+from .models import DependencyEdge, ImpactReport, ReconcileRecord
 
 
 def _default_data_dir() -> Path:
@@ -47,7 +47,12 @@ class GovernancePersistenceAdapter:
     # ------------------------------------------------------------------
 
     def load_into(self, engine: "ImpactPropagationEngine") -> None:
-        """Load persisted state into *engine*, if a state file exists."""
+        """Load persisted state into *engine*, if a state file exists.
+
+        Restores both the dependency graph edges and the engine state
+        (impact reports, reconcile records, record metadata) so that the
+        full governance context survives process restarts.
+        """
         if not self._state_file.exists():
             return
         try:
@@ -55,6 +60,14 @@ class GovernancePersistenceAdapter:
         except Exception:  # noqa: BLE001 — corrupt file; start fresh
             return
 
+        # --- 1. Restore dependency graph edges ---
+        for edata in raw.get("dependency_edges", []):
+            try:
+                engine._graph.add_edge(DependencyEdge.model_validate(edata))
+            except Exception:  # noqa: BLE001
+                pass
+
+        # --- 2. Restore engine state ---
         reports = raw.get("impact_reports", {})
         records = raw.get("reconcile_records", {})
         record_meta = raw.get("record_meta", {})
@@ -76,11 +89,15 @@ class GovernancePersistenceAdapter:
                 engine._record_meta[record_id] = (meta[0], meta[1])
 
     def save_from(self, engine: "ImpactPropagationEngine") -> None:
-        """Persist current *engine* state to disk."""
+        """Persist current *engine* state (graph edges + engine records) to disk."""
         self._project_dir.mkdir(parents=True, exist_ok=True)
 
         state: dict[str, Any] = {
             "project_id": self._project_id,
+            # Dependency graph edges — must be persisted so graph survives restarts.
+            "dependency_edges": [
+                e.model_dump(mode="json") for e in engine._graph.get_all_edges()
+            ],
             "impact_reports": {
                 rid: r.model_dump(mode="json")
                 for rid, r in engine._impact_reports.items()
