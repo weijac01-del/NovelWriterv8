@@ -23,31 +23,51 @@ _MOCK_RESPONSES: dict[str, str] = {
             "concepts": [
                 {
                     "title": "The Last Cartographer",
-                    "logline": "A cartographer discovers that the maps they draw reshape reality itself.",
+                    "logline": (
+                        "A cartographer discovers that the maps"
+                        " they draw reshape reality itself."
+                    ),
                     "genre": "Literary Fiction",
                     "themes": ["identity", "perception", "power of creation"],
                     "target_audience": "Adult literary fiction readers who enjoy magical realism",
-                    "reader_promise": "A mind-bending journey where the line between map and territory dissolves",
-                    "differentiation": "Unique premise combining cartography with reality manipulation",
+                    "reader_promise": (
+                        "A mind-bending journey where the line"
+                        " between map and territory dissolves"
+                    ),
+                    "differentiation": (
+                        "Unique premise combining cartography" " with reality manipulation"
+                    ),
                     "risk_flags": ["complex metaphysics may alienate casual readers"],
                 },
                 {
                     "title": "Meridian Lines",
-                    "logline": "Two rival mapmakers race to chart an unmappable territory that exists between dimensions.",
+                    "logline": (
+                        "Two rival mapmakers race to chart an"
+                        " unmappable territory that exists"
+                        " between dimensions."
+                    ),
                     "genre": "Literary Fiction",
                     "themes": ["rivalry", "discovery", "the unknown"],
                     "target_audience": "Readers of literary speculative fiction",
-                    "reader_promise": "An intellectual adventure that questions what we can truly know",
+                    "reader_promise": (
+                        "An intellectual adventure that questions" " what we can truly know"
+                    ),
                     "differentiation": "Dual protagonist structure with competing worldviews",
                     "risk_flags": ["pacing may be slow for thriller fans"],
                 },
                 {
                     "title": "Paper Territories",
-                    "logline": "A grieving cartographer finds solace mapping imaginary lands, until the lands start mapping back.",
+                    "logline": (
+                        "A grieving cartographer finds solace"
+                        " mapping imaginary lands, until the"
+                        " lands start mapping back."
+                    ),
                     "genre": "Literary Fiction",
                     "themes": ["grief", "healing", "imagination"],
                     "target_audience": "Literary fiction readers who enjoy emotional depth",
-                    "reader_promise": "A poignant exploration of how we navigate loss through creation",
+                    "reader_promise": (
+                        "A poignant exploration of how we" " navigate loss through creation"
+                    ),
                     "differentiation": "Emotional core wrapped in a fantastical premise",
                     "risk_flags": [],
                 },
@@ -67,7 +87,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                         "risk_profile": 0.70,
                     },
                     "total_score": 0.81,
-                    "explanation": "Strong premise with clear hook. Metaphysics need careful handling.",
+                    "explanation": (
+                        "Strong premise with clear hook." " Metaphysics need careful handling."
+                    ),
                 },
                 {
                     "concept_index": 1,
@@ -91,7 +113,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                         "risk_profile": 0.90,
                     },
                     "total_score": 0.85,
-                    "explanation": "Emotionally grounded with broad appeal. Most feasible to execute.",
+                    "explanation": (
+                        "Emotionally grounded with broad appeal." " Most feasible to execute."
+                    ),
                 },
             ],
             "recommendation": "Concept 3 (Paper Territories) scores highest overall.",
@@ -108,7 +132,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                 "Act 2: The imaginary lands begin manifesting, escalating stakes.",
                 "Act 3: Confrontation with the nature of creation and acceptance of loss.",
             ],
-            "theme_statement": "Grief can be transformed through creative acts into new understanding.",
+            "theme_statement": (
+                "Grief can be transformed through creative" " acts into new understanding."
+            ),
             "characters": [
                 {
                     "name": "Elena Marsh",
@@ -170,7 +196,11 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "chapter_number": 1,
                     "scene_number": 1,
                     "title": "Threshold",
-                    "summary": "Elena stands at the studio door, unable to enter for three months since Marcus died.",
+                    "summary": (
+                        "Elena stands at the studio door,"
+                        " unable to enter for three months"
+                        " since Marcus died."
+                    ),
                     "pov": "Elena",
                     "location": "Studio doorway",
                     "characters": ["Elena"],
@@ -182,7 +212,11 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "chapter_number": 1,
                     "scene_number": 2,
                     "title": "The Half-Finished Map",
-                    "summary": "Elena enters the studio and discovers Marcus's unfinished map on the drafting table.",
+                    "summary": (
+                        "Elena enters the studio and discovers"
+                        " Marcus's unfinished map on the"
+                        " drafting table."
+                    ),
                     "pov": "Elena",
                     "location": "Inside the studio",
                     "characters": ["Elena"],
@@ -194,7 +228,11 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "chapter_number": 1,
                     "scene_number": 3,
                     "title": "First Strokes",
-                    "summary": "Elena picks up a pen and begins extending the map into imaginary territory.",
+                    "summary": (
+                        "Elena picks up a pen and begins"
+                        " extending the map into imaginary"
+                        " territory."
+                    ),
                     "pov": "Elena",
                     "location": "Studio, drafting table",
                     "characters": ["Elena"],
@@ -238,7 +276,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "chapter_number": 1,
                     "change_type": "patch",
                     "description": "Removed redundant grief reference that echoed paragraph two.",
-                    "original_text": "She thought of Marcus again, the grief washing over her like a wave.",
+                    "original_text": (
+                        "She thought of Marcus again, the grief" " washing over her like a wave."
+                    ),
                     "revised_text": (
                         "The floorboards creaked — a sound so familiar it felt like a voice."
                     ),
@@ -277,7 +317,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "chapter_number": 1,
                     "change_type": "patch",
                     "description": "Removed redundant grief reference that echoed paragraph two.",
-                    "original_text": "She thought of Marcus again, the grief washing over her like a wave.",
+                    "original_text": (
+                        "She thought of Marcus again, the grief" " washing over her like a wave."
+                    ),
                     "revised_text": (
                         "The floorboards creaked — a sound so familiar it felt like a voice."
                     ),
@@ -384,7 +426,9 @@ _MOCK_RESPONSES: dict[str, str] = {
             "themes": ["identity", "creation", "loss"],
             "characters": ["Cartographer"],
             "setting": "A coastal studio town",
-            "genre_conventions": "Literary fiction emphasizing internal conflict and prose quality.",
+            "genre_conventions": (
+                "Literary fiction emphasizing internal" " conflict and prose quality."
+            ),
         }
     ),
     "editorial_style_analysis": json.dumps(
@@ -399,10 +443,22 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "finding_id": "style-001",
                     "severity": "medium",
                     "title": "Tone shift in middle chapters",
-                    "description": "Chapters 4-6 shift to a more detached tone compared to the intimate voice established in chapters 1-3.",
-                    "evidence": "Chapter 1 uses 'she felt' constructions; chapters 4-6 use more distant 'one might observe' phrasing.",
+                    "description": (
+                        "Chapters 4-6 shift to a more detached"
+                        " tone compared to the intimate voice"
+                        " established in chapters 1-3."
+                    ),
+                    "evidence": (
+                        "Chapter 1 uses 'she felt' constructions;"
+                        " chapters 4-6 use more distant"
+                        " 'one might observe' phrasing."
+                    ),
                     "location": "Chapters 4-6",
-                    "recommendation": "Revise middle chapters to maintain the intimate narrative distance established early.",
+                    "recommendation": (
+                        "Revise middle chapters to maintain the"
+                        " intimate narrative distance"
+                        " established early."
+                    ),
                 },
                 {
                     "finding_id": "style-002",
@@ -411,7 +467,9 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "description": "Minor vocabulary sophistication fluctuation between chapters.",
                     "evidence": "Chapter 2 uses simpler vocabulary than chapters 1 and 3.",
                     "location": "Chapter 2",
-                    "recommendation": "Review chapter 2 for vocabulary consistency with surrounding chapters.",
+                    "recommendation": (
+                        "Review chapter 2 for vocabulary" " consistency with surrounding chapters."
+                    ),
                 },
             ],
         }
@@ -462,17 +520,25 @@ _MOCK_RESPONSES: dict[str, str] = {
                     "category": "character_depth",
                     "severity": "medium",
                     "title": "Underdeveloped supporting character",
-                    "description": "David Chen lacks clear personal motivation beyond mentor archetype.",
+                    "description": (
+                        "David Chen lacks clear personal" " motivation beyond mentor archetype."
+                    ),
                     "evidence": "No scenes showing David's own stakes or vulnerabilities.",
                     "location": "Chapters 3-6",
-                    "recommendation": "Add a scene revealing David's personal connection to cartography.",
+                    "recommendation": (
+                        "Add a scene revealing David's personal" " connection to cartography."
+                    ),
                 },
                 {
                     "finding_id": "narr-002",
                     "category": "pacing",
                     "severity": "low",
                     "title": "Repetitive introspection in middle chapters",
-                    "description": "Elena's internal monologue repeats similar grief themes without progression.",
+                    "description": (
+                        "Elena's internal monologue repeats"
+                        " similar grief themes without"
+                        " progression."
+                    ),
                     "evidence": "Chapters 5 and 6 contain nearly identical reflections on loss.",
                     "location": "Chapters 5-6",
                     "recommendation": "Vary the emotional register of introspective passages.",
