@@ -586,9 +586,10 @@ class SceneDrafter:
 
     def __init__(self, provider_registry: ProviderRegistry) -> None:
         self._registry = provider_registry
+        self._scene_lexicon: dict = load_scene_lexicon()
 
     def draft(self, scene: ScenePacket, context: dict) -> SceneDraft:
-        prompt = self._build_prompt(scene, context)
+        prompt = self._build_prompt(scene, context, self._scene_lexicon)
         provider = self._registry.get_best_for_task("scene_drafting")
         response = provider.generate(prompt, "scene_drafting")
 
@@ -612,7 +613,7 @@ class SceneDrafter:
         )
 
     @staticmethod
-    def _build_prompt(scene: ScenePacket, context: dict) -> str:
+    def _build_prompt(scene: ScenePacket, context: dict, lexicon: dict | None = None) -> str:
         objectives_text = "; ".join(f"{o.type}: {o.description}" for o in scene.scene_objectives)
         lines = [
             f"Write a scene of approximately {scene.word_count_target} words.",
@@ -627,6 +628,19 @@ class SceneDrafter:
             lines.append(f"Information to reveal: {', '.join(scene.information_revealed)}.")
         for key, value in context.items():
             lines.append(f"{key}: {value}")
+        if lexicon:
+            signals = lexicon.get("signals")
+            if isinstance(signals, list) and signals:
+                signal_labels = [
+                    s.get("label") or s.get("name") or str(s)
+                    for s in signals
+                    if isinstance(s, dict) and (s.get("label") or s.get("name"))
+                ]
+                if signal_labels:
+                    signal_str = ", ".join(signal_labels[:10])
+                    lines.append(
+                        f"Scene variety signals (apply where relevant): {signal_str}."
+                    )
         return "\n".join(lines)
 
     @staticmethod

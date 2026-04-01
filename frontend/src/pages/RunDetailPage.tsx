@@ -176,6 +176,7 @@ export function RunDetailPage() {
           {updatedAt && (
             <p className="text-xs text-muted">
               Last updated: {updatedAt.toLocaleString()}
+              {isActive && ' · Refreshing every 5 seconds'}
             </p>
           )}
           {stale && (
@@ -261,7 +262,7 @@ export function RunDetailPage() {
                     <div className="graph-node-info">
                       <div className="graph-node-label">{node.label}</div>
                       <div className="graph-node-meta">
-                        Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : '—'} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : '—'} · Retries: {typeof node.retries === 'number' ? node.retries : '—'}
+                        Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : <span title="Unavailable">—</span>} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : <span title="Unavailable">—</span>} · Retries: {typeof node.retries === 'number' ? node.retries : <span title="Unavailable">—</span>}
                       </div>
                       {(node.status === 'running' || node.status === 'pending') && (
                         <div className="text-xs text-muted" style={{ marginTop: 2 }}>
@@ -324,9 +325,13 @@ export function RunDetailPage() {
           <Card title="What's Next?">
             <div className="flex gap-3 flex-wrap">
               <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/new-run', runProjectId, { run_id: checkpointId!, resume: 1 }))}>Resume Workflow</button>
+              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/workstation', runProjectId))}>Open in Writing Studio</button>
               <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse Documents</button>
               <button className="btn btn-secondary" onClick={() => navigate('/new-project')}>Start New Project</button>
             </div>
+            <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+              Open in Writing Studio to review, edit, or approve your documents with Blueprint governance.
+            </p>
           </Card>
         </div>
       )}

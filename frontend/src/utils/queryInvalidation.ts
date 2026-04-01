@@ -16,6 +16,17 @@ const PROJECT_SCOPED_PREFIXES = [
   'workstation',
   'artifacts',
   'governance',
+  'runs',
+  'run',
+  'workflow-state',
+  'chapter-packets',
+  'workstation-graph',
+  'artifact-workstation',
+  'artifact-editor',
+  'artifact-history',
+  'artifact-lineage',
+  'artifact-diff',
+  'planning-grid',
 ];
 
 /**

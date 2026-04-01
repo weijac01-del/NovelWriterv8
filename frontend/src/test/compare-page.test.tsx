@@ -74,7 +74,7 @@ describe('compare page', () => {
     // Both revision IDs should appear in the timeline (may also appear in the dropdown)
     expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
     expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);
-    expect(screen.getByText(/alice/)).toBeInTheDocument();
+    expect(screen.getAllByText(/alice/).length).toBeGreaterThan(0);
   });
 
   it('shows Revision Timeline from artifact.revision_history when historyQuery fails', async () => {

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
@@ -22,6 +22,7 @@ function statusVariant(status?: string) {
 
 export function ProjectSelectionPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const clearCurrentProject = useAppStore((s) => s.clearCurrentProject);
@@ -73,7 +74,10 @@ export function ProjectSelectionPage() {
     setCurrentProject(projectId, projectTitle ?? projectId);
     // Hydrate mode store when selecting a project
     useModeStore.getState().setMode(selectedRecord?.workflow_mode ?? null);
-    navigate(buildProjectPath('/dashboard', projectId));
+    // Replay return_to if set by the project gate redirect, otherwise go to dashboard
+    const params = new URLSearchParams(location.search);
+    const returnTo = params.get('return_to');
+    navigate(returnTo ?? buildProjectPath('/dashboard', projectId));
   };
 
   if (projectsQuery.isLoading && runsQuery.isLoading) {
@@ -218,10 +222,7 @@ export function ProjectSelectionPage() {
                     <td>
                       <button
                         className={`btn btn-sm ${currentProjectId === project.project_id ? 'btn-secondary' : 'btn-primary'}`}
-                        onClick={() => {
-                          setCurrentProject(project);
-                          navigate(buildProjectPath('/dashboard', project.project_id));
-                        }}
+                        onClick={() => handleSelectProject(project.project_id, project.title)}
                       >
                         {currentProjectId === project.project_id ? 'Current' : 'Select'}
                       </button>

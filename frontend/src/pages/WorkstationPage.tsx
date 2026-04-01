@@ -1645,10 +1645,7 @@ export function WorkstationPage() {
                   {releaseState.chapter_clearance.map((chapter) => (
                     <div key={chapter.packet_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
                       <p className="text-xs text-muted">
-                        Chapter {chapter.chapter_number}: {formatQueueState(chapter.queue_state)} | source record {chapter.provenance_complete ? 'Complete' : 'Blocked'}
-                        <span aria-hidden="true" style={{ position: 'absolute', left: -9999 }}>
-                          Chapter {chapter.chapter_number}: {chapter.queue_state} | provenance {chapter.provenance_complete ? 'ok' : 'blocked'}
-                        </span>
+                        Chapter {chapter.chapter_number}: {formatQueueState(chapter.queue_state)} | Source Document {chapter.provenance_complete ? 'Complete' : 'Blocked'}
                       </p>
                       {chapter.blockers.map((blocker) => (
                         <p key={`${chapter.packet_id}-${blocker}`} className="text-xs text-muted">{blocker}</p>

@@ -1524,7 +1524,7 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
     expect(screen.getAllByText(/Blueprint version: SPEC-000001/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/^Story controls record$/i)).toBeInTheDocument();
-    expect(screen.getByText(/Chapter 2: revision_required \| provenance ok/i)).toBeInTheDocument();
+    expect(screen.getByText(/Chapter 2: Needs Revision \| Source Document/i)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Export current checkpoint' }));
     expect(exportWorkstationPackage).toHaveBeenCalledWith({
       scope: 'checkpoint',

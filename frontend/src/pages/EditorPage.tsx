@@ -22,6 +22,7 @@ import { ImpactSummary } from '../components/shared/ImpactSummary';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
+import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -564,6 +565,18 @@ export function EditorPage() {
           </div>
         </div>
       )}
+
+      {/* Active editorial controls — show when the artifact carries governing matrix posture data */}
+      {(() => {
+        const govMatrix = (artifact as Record<string, unknown> | null | undefined)?.governing_matrix as Record<string, unknown> | null | undefined;
+        const posture = govMatrix?.editorial_posture as Record<string, unknown> | undefined;
+        if (!posture) return null;
+        return (
+          <div className="mb-4">
+            <EditorialPostureSummary editorialPosture={posture} />
+          </div>
+        );
+      })()}
 
       {/* Editor header */}
       <div className="editor-header">

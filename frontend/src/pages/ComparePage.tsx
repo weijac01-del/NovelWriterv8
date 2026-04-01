@@ -153,6 +153,36 @@ export function ComparePage() {
       </div>
 
       <div className="mb-6">
+        <Card title="Comparison Provenance" subtitle="Source identity for both versions being compared">
+          <div className="flex flex-col gap-2">
+            <div>
+              <span className="text-xs font-semibold text-muted" style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>Version A (Current)</span>
+              <p className="text-sm">{artifact?.revision_id ?? '—'}</p>
+              <p className="text-xs text-muted">
+                {comparedUpdatedAt ? new Date(comparedUpdatedAt).toLocaleString() : 'Timestamp unavailable'}
+              </p>
+            </div>
+            <div style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
+              <span className="text-xs font-semibold text-muted" style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>Version B (Compared)</span>
+              <p className="text-sm">{otherRevision ?? '—'}</p>
+              {(() => {
+                const otherRow = revisionRows.find((r) => r.revisionId === otherRevision);
+                return (
+                  <p className="text-xs text-muted">
+                    {otherRow?.updatedAt ? new Date(otherRow.updatedAt).toLocaleString() : 'Timestamp unavailable'}
+                    {otherRow?.updatedBy ? ` · by ${otherRow.updatedBy}` : ''}
+                  </p>
+                );
+              })()}
+            </div>
+            <p className="text-xs text-muted" style={{ marginTop: 4 }}>
+              Use this provenance block to confirm which version each side of the diff came from before accepting or exporting.
+            </p>
+          </div>
+        </Card>
+      </div>
+
+      <div className="mb-6">
         <Card title="Change Summary" subtitle="Before accepting, revising, or exporting">
           <div className="flex flex-wrap gap-2">
             <span className="badge badge-success">+ {diffSummary.additions} additions</span>
