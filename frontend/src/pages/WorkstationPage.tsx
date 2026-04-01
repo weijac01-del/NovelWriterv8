@@ -1627,7 +1627,7 @@ export function WorkstationPage() {
                     <div key={chapter.packet_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8 }}>
                       <p className="text-xs text-muted">
                         Chapter {chapter.chapter_number}: {formatQueueState(chapter.queue_state)} | source record {chapter.provenance_complete ? 'Complete' : 'Blocked'}
-                        <span style={{ position: 'absolute', left: -9999 }}>
+                        <span aria-hidden="true" style={{ position: 'absolute', left: -9999 }}>
                           Chapter {chapter.chapter_number}: {chapter.queue_state} | provenance {chapter.provenance_complete ? 'ok' : 'blocked'}
                         </span>
                       </p>

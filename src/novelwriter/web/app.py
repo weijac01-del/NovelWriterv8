@@ -4094,11 +4094,11 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
     stages = detail.get("stages", [])
     def _stage_number(stage: dict[str, Any], key: str) -> int | None:
         value = stage.get(key)
-        return value if isinstance(value, int) else None
+        return value if isinstance(value, int) and not isinstance(value, bool) else None
 
     def _stage_float(stage: dict[str, Any], key: str) -> float | None:
         value = stage.get(key)
-        if isinstance(value, (int, float)):
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
             return float(value)
         return None
 
@@ -4130,7 +4130,9 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
             "token_usage": _stage_number(stage, "token_usage"),
             "cost": _stage_float(stage, "cost"),
             "metrics_completeness": (
-                1.0 if isinstance(stage.get("duration_ms"), int) else 0.0
+                1.0
+                if isinstance(stage.get("duration_ms"), int) and not isinstance(stage.get("duration_ms"), bool) and stage.get("duration_ms") > 0
+                else 0.0
             ),
         }
         for index, stage in enumerate(stages)
