@@ -1859,7 +1859,9 @@ def _chapter_seed_html(chapter: dict[str, Any], *, existing_manuscript: str | No
     first = events[0] if events else chapter.get("summary", "")
     second = events[1] if len(events) > 1 else chapter.get("emotional_arc", "")
     summary = chapter.get("summary", "")
-    return f"<p>{summary}</p>" f"<p>{first}. {second}</p>"(
+    return (
+        f"<p>{summary}</p>"
+        f"<p>{first}. {second}</p>"
         f"<p>{chapter.get('pov_character', 'The protagonist')} carries the"
         " chapter toward the next institutional turn.</p>"
     )
@@ -2262,6 +2264,7 @@ def _archive_siege_governing_matrix(
         for rule in relevant_world_rules
     ]
 
+    revision_posture = spec.get("revision_posture") or {}
     return {
         "spec_revision_id": governed_revision,
         "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
@@ -2273,10 +2276,8 @@ def _archive_siege_governing_matrix(
         "world_rule_obligations": world_rule_obligations,
         "runtime_control_obligations": runtime_audit,
         "editorial_posture": {
-            "revision_priorities": spec.get("revision_posture", {}).get("priorities", []),
-            "non_regression_constraints": spec.get("revision_posture", {}).get(
-                "non_regression_constraints", []
-            ),
+            "revision_priorities": revision_posture.get("priorities", []),
+            "non_regression_constraints": revision_posture.get("non_regression_constraints", []),
             "export_posture": spec.get("export_posture", {}),
             "runtime_control_notes": runtime.get("control_notes", []),
         },

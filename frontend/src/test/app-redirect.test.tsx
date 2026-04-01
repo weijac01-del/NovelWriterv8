@@ -31,4 +31,19 @@ describe('app routes', () => {
     expect(decodeURIComponent(window.location.search)).toContain('return_to=/runs?filter=active');
     expect(screen.getByText('Select or create project first.')).toBeInTheDocument();
   });
+
+  it('preserves workstation return destination through project-gate redirect', async () => {
+    window.history.pushState({}, '', '/workstation?project_id=TEST-001&tab=binder');
+    render(<App />);
+
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+    );
+
+    expect(window.location.pathname).toBe('/projects');
+    expect(window.location.search).toContain('project_gate=1');
+    expect(decodeURIComponent(window.location.search)).toContain(
+      'return_to=/workstation?project_id=TEST-001&tab=binder',
+    );
+  });
 });

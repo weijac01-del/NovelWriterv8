@@ -722,7 +722,13 @@ class TestGoldenPathWithRevision:
                 enable_revision=True,
                 max_revision_cycles=2,
             )
-            result = GoldenPathRunner(output_dir=Path(tmpdir)).run(inp)
+            runner = GoldenPathRunner(output_dir=Path(tmpdir))
+            prepared = runner.prepare_concepts(inp)
+            selected = prepared.concept_candidates[0].concept.metadata.id
+            spec_run = runner.build_spec(prepared, selected).model_copy(
+                update={"project_id": "TEST-PROJ-REVISION"}
+            )
+            result = runner.complete_from_locked_spec(spec_run)
             assert result.success is True
 
             # Check that export files were written

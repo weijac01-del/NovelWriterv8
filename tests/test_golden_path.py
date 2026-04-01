@@ -654,10 +654,15 @@ class TestGoldenPathEndToEnd:
     """The most important test: prove the full path is runnable."""
 
     def test_full_golden_path_demo(self, demo_input: GoldenPathInput):
-        """Run the complete Golden Path with the canonical demo fixture."""
+        """Run the complete Golden Path with explicit project identity."""
         with tempfile.TemporaryDirectory() as tmpdir:
             runner = GoldenPathRunner(output_dir=Path(tmpdir))
-            result = runner.run(demo_input)
+            prepared = runner.prepare_concepts(demo_input)
+            selected = prepared.concept_candidates[0].concept.metadata.id
+            spec_run = runner.build_spec(prepared, selected).model_copy(
+                update={"project_id": "TEST-PROJ-GOLDEN-PATH"}
+            )
+            result = runner.complete_from_locked_spec(spec_run)
 
             # The run must succeed
             assert result.success, f"Golden Path failed: {result.error}"

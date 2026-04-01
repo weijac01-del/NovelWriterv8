@@ -1402,20 +1402,17 @@ class TestChildDocumentsRouteProjectIdAuthority:
     redundant project_id that could cause silent mismatches."""
 
     @pytest.fixture
-    def cd_client(self):
+    def cd_client(self, tmp_path, monkeypatch):
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
 
-        from novelwriter.child_documents_api import (
-            _child_stores,
-            _upgraded_specs,
-            child_documents_router,
-        )
-
-        _child_stores.clear()
-        _upgraded_specs.clear()
+        from novelwriter.child_documents_api import child_documents_router
 
         app = FastAPI()
+        monkeypatch.setattr(
+            "novelwriter.child_documents_api._STATE_ROOT",
+            tmp_path / "child_document_state",
+        )
         app.include_router(child_documents_router)
         return TestClient(app)
 
