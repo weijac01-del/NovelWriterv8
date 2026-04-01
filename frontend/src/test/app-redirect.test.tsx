@@ -17,4 +17,18 @@ describe('app routes', () => {
       expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
     );
   });
+
+  it('redirects project-facing routes to project selection with return destination', async () => {
+    window.history.pushState({}, '', '/runs?filter=active');
+    render(<App />);
+
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+    );
+
+    expect(window.location.pathname).toBe('/projects');
+    expect(window.location.search).toContain('project_gate=1');
+    expect(decodeURIComponent(window.location.search)).toContain('return_to=/runs?filter=active');
+    expect(screen.getByText('Select or create project first.')).toBeInTheDocument();
+  });
 });

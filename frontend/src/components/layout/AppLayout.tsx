@@ -23,6 +23,9 @@ const PROJECT_NAV = [
   { to: '/analytics', icon: '📈', label: 'Progress & Quality' },
 ];
 
+const RETURN_TO_PARAM = 'return_to';
+const PROJECT_GATE_PARAM = 'project_gate';
+
 function surfaceFromLocation(pathname: string, search: string): PrimarySurface | null {
   const params = new URLSearchParams(search);
   const workstationPlanning = pathname.startsWith('/workstation') && params.get('tab') === 'planning';
@@ -73,7 +76,30 @@ export function AppLayout() {
   } = useResolvedProject();
   const activeProjectId = currentProjectId ?? requestedProjectId;
   const hasProject = resolution === 'resolved';
+  const projectPathBlocked = isProjectFacingPath(location.pathname) && !hasProject;
   const { handoff } = useProjectHandoffState(hasProject ? activeProjectId : null);
+
+  useEffect(() => {
+    if (!projectPathBlocked || resolution === 'resolving') return;
+
+    const currentDestination = `${location.pathname}${location.search}`;
+    const params = new URLSearchParams();
+    params.set(PROJECT_GATE_PARAM, '1');
+    params.set(RETURN_TO_PARAM, currentDestination);
+
+    navigate(`/projects?${params.toString()}`, { replace: true });
+  }, [
+    location.pathname,
+    location.search,
+    navigate,
+    projectPathBlocked,
+    resolution,
+  ]);
+
+  const gateParams = new URLSearchParams(location.search);
+  const showProjectGateNotice = location.pathname === '/projects'
+    && gateParams.get(PROJECT_GATE_PARAM) === '1'
+    && !hasProject;
 
   useEffect(() => {
     const surface = surfaceFromLocation(location.pathname, location.search);
@@ -229,6 +255,11 @@ export function AppLayout() {
 
         <div className="content-area">
           <main className="main-content">
+            {showProjectGateNotice && (
+              <div className="project-context-empty" data-testid="project-gate-notice">
+                <div className="project-context-empty-text">Select or create project first.</div>
+              </div>
+            )}
             <Outlet />
           </main>
 
