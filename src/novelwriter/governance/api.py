@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
 from .dependency_graph import DependencyGraph
 from .models import DependencyEdge, GovernancePolicy, create_edge_id
-from .propagation_engine import ImpactPropagationEngine
+from .persistence import GovernancePersistenceAdapter
+from .propagation_engine import (
+    IllegalReconcileTransition,
+    ImpactPropagationEngine,
+)
+
+# ---------------------------------------------------------------------------
+# Request body models
+# ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # Request body models
@@ -48,22 +58,43 @@ class ReopenRequest(BaseModel):
 
 # ---------------------------------------------------------------------------
 # Module-level governance state.
-# In production this would be backed by a database; here we use in-memory stores.
+# Engines and graphs are backed by file-based persistence so that state
+# survives process restarts.  Multi-project isolation is preserved because
+# each project gets its own GovernancePersistenceAdapter and state file.
 # ---------------------------------------------------------------------------
 
 _engines: dict[str, ImpactPropagationEngine] = {}
 _graphs: dict[str, DependencyGraph] = {}
+_adapters: dict[str, GovernancePersistenceAdapter] = {}
 
 
-def _get_or_create_engine(project_id: str) -> ImpactPropagationEngine:
+def _get_or_create_engine(
+    project_id: str,
+    data_dir: Path | None = None,
+) -> ImpactPropagationEngine:
     if project_id not in _graphs:
         _graphs[project_id] = DependencyGraph(project_id)
     if project_id not in _engines:
-        _engines[project_id] = ImpactPropagationEngine(_graphs[project_id])
+        engine = ImpactPropagationEngine(_graphs[project_id])
+        adapter = GovernancePersistenceAdapter(project_id, data_dir=data_dir)
+        adapter.load_into(engine)
+        _engines[project_id] = engine
+        _adapters[project_id] = adapter
     return _engines[project_id]
 
 
-def _get_or_create_graph(project_id: str) -> DependencyGraph:
+def _save_engine(project_id: str) -> None:
+    """Persist current engine state for *project_id* to disk."""
+    engine = _engines.get(project_id)
+    adapter = _adapters.get(project_id)
+    if engine is not None and adapter is not None:
+        adapter.save_from(engine)
+
+
+def _get_or_create_graph(
+    project_id: str,
+    data_dir: Path | None = None,
+) -> DependencyGraph:
     if project_id not in _graphs:
         _graphs[project_id] = DependencyGraph(project_id)
     return _graphs[project_id]
@@ -156,6 +187,7 @@ async def propagate_change(project_id: str, body: PropagateRequest):
         revision=body.revision,
         project_id=project_id,
     )
+    _save_engine(project_id)
     return report.model_dump()
 
 
@@ -209,34 +241,65 @@ async def get_reconcile_record(project_id: str, record_id: str):
 
 @governance_router.post("/{project_id}/reconcile/{record_id}/resolve")
 async def resolve_reconcile(project_id: str, record_id: str, body: ResolveRequest):
-    """Resolve a reconcile record."""
+    """Resolve a reconcile record.
+
+    Returns 404 when the record does not exist.
+    Returns 422 when the transition from the current state to 'resolved' is illegal.
+    """
     engine = _get_or_create_engine(project_id)
-    record = engine.resolve_reconcile(record_id, body.resolution_outcome, actor=body.actor)
-    if record is None:
+    # Check existence first so we can return the correct 404/422 status.
+    existing = engine.get_reconcile_record(record_id)
+    if existing is None:
         raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    try:
+        record = engine.resolve_reconcile(record_id, body.resolution_outcome, actor=body.actor)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _save_engine(project_id)
     return record.model_dump()
 
 
 @governance_router.post("/{project_id}/reconcile/{record_id}/dismiss")
 async def dismiss_reconcile(project_id: str, record_id: str, body: DismissRequest):
-    """Dismiss a reconcile record."""
+    """Dismiss a reconcile record.
+
+    Returns 404 when the record does not exist.
+    Returns 422 when the transition is illegal or the severity is blocking.
+    """
     engine = _get_or_create_engine(project_id)
-    record = engine.dismiss_reconcile(record_id, actor=body.actor)
+    existing = engine.get_reconcile_record(record_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    try:
+        record = engine.dismiss_reconcile(record_id, actor=body.actor)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if record is None:
         raise HTTPException(
-            status_code=400,
-            detail=f"Record {record_id} not found or dismiss not allowed",
+            status_code=422,
+            detail=f"Record {record_id} cannot be dismissed: blocking severity",
         )
+    _save_engine(project_id)
     return record.model_dump()
 
 
 @governance_router.post("/{project_id}/reconcile/{record_id}/reopen")
 async def reopen_reconcile(project_id: str, record_id: str, body: ReopenRequest):
-    """Reopen a reconcile record."""
+    """Reopen a reconcile record.
+
+    Returns 404 when the record does not exist.
+    Returns 422 when the transition from the current state to 're_opened' is illegal
+    (e.g. trying to reopen a record that is still in 'created' state).
+    """
     engine = _get_or_create_engine(project_id)
-    record = engine.reopen_reconcile(record_id, reason=body.reason)
-    if record is None:
+    existing = engine.get_reconcile_record(record_id)
+    if existing is None:
         raise HTTPException(status_code=404, detail=f"Record {record_id} not found")
+    try:
+        record = engine.reopen_reconcile(record_id, reason=body.reason)
+    except IllegalReconcileTransition as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _save_engine(project_id)
     return record.model_dump()
 
 
@@ -287,6 +350,21 @@ async def check_lock_readiness(project_id: str, document_id: str):
     engine = _get_or_create_engine(project_id)
     ready, reasons = engine.check_lock_readiness(document_id, project_id)
     return {"ready": ready, "blocking_reasons": reasons}
+
+
+# --- Authoritative per-document governance state (D3) ----------------------
+
+
+@governance_router.get("/{project_id}/document-state/{document_id}")
+async def get_document_governance_state(project_id: str, document_id: str):
+    """Return the authoritative governance state projection for a document.
+
+    This is the canonical per-document state used by readiness checks and
+    export gates.  Unlike the summary endpoint, this reflects exactly what
+    is blocking *this specific document*.
+    """
+    engine = _get_or_create_engine(project_id)
+    return engine.get_document_governance_state(document_id, project_id)
 
 
 # --- Graph introspection ---------------------------------------------------

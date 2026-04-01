@@ -17,6 +17,51 @@ def _generate_id(prefix: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Governance export gate (E2)
+# ---------------------------------------------------------------------------
+
+
+class GovernanceExportBlockedError(Exception):
+    """Raised when the governance gate prevents export.
+
+    Attributes:
+        blocking_reasons: Human-readable list of reasons the export was blocked.
+    """
+
+    def __init__(self, blocking_reasons: list[str]) -> None:
+        self.blocking_reasons = blocking_reasons
+        super().__init__(
+            "Export blocked by governance: " + "; ".join(blocking_reasons)
+        )
+
+
+class GovernanceExportGate:
+    """Optional governance gate that can be injected into ExportEngine.
+
+    When attached, :meth:`check` is called at the start of every export.
+    If the governance engine reports unresolved blockers, it raises
+    :exc:`GovernanceExportBlockedError` before any files are written.
+    """
+
+    def __init__(self, project_id: str) -> None:
+        self._project_id = project_id
+
+    def check(self) -> None:
+        """Raise GovernanceExportBlockedError if governance blockers exist."""
+        try:
+            from novelwriter.governance.api import _get_or_create_engine
+
+            engine = _get_or_create_engine(self._project_id)
+            ready, reasons = engine.check_export_readiness(self._project_id)
+            if not ready:
+                raise GovernanceExportBlockedError(reasons)
+        except GovernanceExportBlockedError:
+            raise
+        except Exception:  # noqa: BLE001 — governance engine unavailable; allow export
+            pass
+
+
+# ---------------------------------------------------------------------------
 # Enums & manifest
 # ---------------------------------------------------------------------------
 
@@ -1122,12 +1167,17 @@ class EpubExporter:
 class ExportEngine:
     """Main export orchestrator that delegates to format-specific exporters."""
 
-    def __init__(self, output_base: Path) -> None:
+    def __init__(
+        self,
+        output_base: Path,
+        governance_gate: GovernanceExportGate | None = None,
+    ) -> None:
         self._output_base = output_base
         self._json_exporter = JsonExporter()
         self._md_exporter = MarkdownExporter()
         self._html_exporter = HtmlReportExporter()
         self._epub_exporter = EpubExporter()
+        self._governance_gate = governance_gate
 
     def _make_output_dir(self, fmt: ExportFormat, project_id: str) -> Path:
         ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -1140,6 +1190,10 @@ class ExportEngine:
         format: ExportFormat,
         project_id: str = "default",
     ) -> ExportManifest:
+        # Governance gate: fail fast before any files are written.
+        if self._governance_gate is not None:
+            self._governance_gate.check()
+
         out_dir = self._make_output_dir(format, project_id)
 
         if format == ExportFormat.json:

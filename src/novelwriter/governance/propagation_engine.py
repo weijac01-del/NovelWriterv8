@@ -8,6 +8,7 @@ graph to classify, record, and enforce downstream consequences.
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 from .dependency_graph import DependencyGraph
 from .models import (
@@ -22,6 +23,42 @@ from .models import (
     create_report_id,
     severity_from_consequence,
 )
+
+# ---------------------------------------------------------------------------
+# State-transition enforcement (D2)
+# ---------------------------------------------------------------------------
+
+# Map: current_status → set of allowed target statuses
+RECONCILE_ALLOWED_TRANSITIONS: dict[str, frozenset[str]] = {
+    "created": frozenset({"resolved", "dismissed"}),
+    "visible": frozenset({"resolved", "dismissed"}),
+    "pending": frozenset({"resolved", "dismissed"}),
+    "in_progress": frozenset({"resolved", "dismissed"}),
+    "re_opened": frozenset({"resolved", "dismissed"}),
+    "resolved": frozenset({"re_opened"}),
+    "dismissed": frozenset({"re_opened"}),
+}
+
+
+class IllegalReconcileTransition(Exception):
+    """Raised when a reconcile state transition is not permitted."""
+
+    def __init__(self, record_id: str, current_status: str, target_status: str) -> None:
+        self.record_id = record_id
+        self.current_status = current_status
+        self.target_status = target_status
+        super().__init__(
+            f"Illegal reconcile transition for record '{record_id}': "
+            f"'{current_status}' → '{target_status}' is not allowed."
+        )
+
+
+def _validate_transition(record: ReconcileRecord, target_status: str) -> None:
+    """Raise :exc:`IllegalReconcileTransition` if the transition is not allowed."""
+    allowed = RECONCILE_ALLOWED_TRANSITIONS.get(record.status, frozenset())
+    if target_status not in allowed:
+        raise IllegalReconcileTransition(record.record_id, record.status, target_status)
+
 
 # ---------------------------------------------------------------------------
 # Internal constants
@@ -266,10 +303,15 @@ class ImpactPropagationEngine:
         Transitions the record to ``"resolved"`` status, records the outcome
         and actor, and checks whether the parent ImpactReport can be marked
         as fully resolved.
+
+        Raises :exc:`IllegalReconcileTransition` if the current status does
+        not allow a ``"resolved"`` transition.
         """
         rec = self._reconcile_records.get(record_id)
         if rec is None:
             return None
+
+        _validate_transition(rec, "resolved")
 
         rec.status = "resolved"
         rec.resolved_at = _utcnow_iso()
@@ -288,10 +330,15 @@ class ImpactPropagationEngine:
 
         Returns ``None`` if the record is not found or the severity is too
         high for dismissal — blocking records cannot be dismissed.
+
+        Raises :exc:`IllegalReconcileTransition` if the current status does
+        not allow a ``"dismissed"`` transition.
         """
         rec = self._reconcile_records.get(record_id)
         if rec is None:
             return None
+
+        _validate_transition(rec, "dismissed")
 
         severity, _policy = self._record_meta.get(rec.record_id, ("informational", "advisory"))
         if severity == "blocking":
@@ -313,10 +360,15 @@ class ImpactPropagationEngine:
 
         Used when upstream conditions change again after a prior reconcile.
         Clears the previous resolution and sets a new reason.
+
+        Raises :exc:`IllegalReconcileTransition` if the current status does
+        not allow a ``"re_opened"`` transition (e.g. ``"created"``).
         """
         rec = self._reconcile_records.get(record_id)
         if rec is None:
             return None
+
+        _validate_transition(rec, "re_opened")
 
         rec.status = "re_opened"
         rec.resolved_at = None
@@ -512,6 +564,33 @@ class ImpactPropagationEngine:
             if cons.blocks_lock:
                 reasons.append(f"Blocked by {cons.consequence_type}: {cons.source_description}")
         return (len(reasons) == 0, reasons)
+
+    def get_document_governance_state(
+        self,
+        document_id: str,
+        project_id: str,
+    ) -> dict[str, Any]:
+        """Return authoritative governance state projection for a single document.
+
+        This is the canonical per-document governance state used by readiness
+        checks and export gates to determine whether a document is clear.
+        """
+        consequences = self.compute_consequences(document_id, project_id)
+        export_blocked = any(c.blocks_export for c in consequences)
+        draft_blocked = any(c.blocks_drafting for c in consequences)
+        lock_blocked = any(c.blocks_lock for c in consequences)
+        stale = any(c.consequence_type == "warning" for c in consequences)
+        blocking_count = sum(1 for c in consequences if c.blocks_export)
+        return {
+            "document_id": document_id,
+            "project_id": project_id,
+            "export_blocked": export_blocked,
+            "draft_blocked": draft_blocked,
+            "lock_blocked": lock_blocked,
+            "stale": stale,
+            "blocking_count": blocking_count,
+            "consequences": [c.model_dump() for c in consequences],
+        }
 
     # ------------------------------------------------------------------
     # Internal helpers

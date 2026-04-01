@@ -241,10 +241,11 @@ async def get_project_field_ownership(
 async def check_export_readiness(
     project_id: str,
 ) -> ExportReadinessResponse:
-    """Check export readiness considering child document boundaries.
+    """Check export readiness considering child document boundaries and governance blockers.
 
     Verifies that all expected child documents exist and are in a valid
-    state for export. Respects governance freshness states.
+    state for export. Also consults the governance engine for unresolved
+    blocking or export-critical reconcile items.
     """
     store = _get_child_store(project_id)
     blocking_reasons: list[str] = []
@@ -275,6 +276,17 @@ async def check_export_readiness(
                 child_status[doc_type] = "ready"
         else:
             child_status[doc_type] = "ready"
+
+    # Consult governance engine for unresolved blocking/material reconcile items.
+    try:
+        from novelwriter.governance.api import _get_or_create_engine
+
+        engine = _get_or_create_engine(project_id)
+        gov_ready, gov_reasons = engine.check_export_readiness(project_id)
+        if not gov_ready:
+            blocking_reasons.extend(gov_reasons)
+    except Exception:  # noqa: BLE001 — best-effort; governance engine may not be initialised
+        pass
 
     return ExportReadinessResponse(
         project_id=project_id,

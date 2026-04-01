@@ -975,15 +975,57 @@ class SpecLocker:
 class PlanningEngine:
     """Stage 9: Derive planning artifacts from a locked spec."""
 
-    def plan(self, spec: NovelSpec) -> PlanningArtifact:
-        """Generate chapter outlines and narrative beats from the locked spec."""
+    def plan(
+        self,
+        spec: NovelSpec,
+        child_docs: dict[str, Any] | None = None,
+    ) -> PlanningArtifact:
+        """Generate chapter outlines and narrative beats from the locked spec.
+
+        When *child_docs* is provided (Phase 5 runtime), substantive fields
+        are read from extracted child documents rather than inline spec fields.
+        Inline spec fields remain as the backward-compat fallback for legacy runs.
+        """
         if spec.lock_status != "locked":
             raise ValueError("Cannot plan from an unlocked spec.")
 
-        chapter_count = spec.chapter_plan.chapter_count
-        target_words = spec.chapter_plan.target_word_count
+        # Resolve runtime sources — child docs are authoritative for new runs.
+        _child_outline = (child_docs or {}).get("chapter_outline_document")
+        _child_chars = (child_docs or {}).get("character_document")
+        _child_world = (child_docs or {}).get("world_setting")
+
+        chapter_count = (
+            _child_outline.chapter_count
+            if _child_outline is not None
+            else spec.chapter_plan.chapter_count
+        )
+        target_words = (
+            _child_outline.target_word_count
+            if _child_outline is not None
+            else spec.chapter_plan.target_word_count
+        )
+        chapter_targets = (
+            _child_outline.chapter_targets
+            if _child_outline is not None
+            else spec.chapter_plan.chapter_targets
+        )
+        characters = (
+            _child_chars.characters
+            if _child_chars is not None
+            else spec.characters
+        )
+        setting_overview = (
+            _child_world.setting_overview
+            if _child_world is not None
+            else spec.setting_plan.setting_overview
+        )
+        pov_plan = (
+            _child_outline.pov_plan
+            if _child_outline is not None
+            else spec.chapter_plan.pov_plan
+        )
+
         words_per_chapter = target_words // chapter_count
-        characters = spec.characters
         protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "Narrator"
 
@@ -1007,8 +1049,8 @@ class PlanningEngine:
 
             # Get the chapter target if available
             target_text = (
-                spec.chapter_plan.chapter_targets[i]
-                if i < len(spec.chapter_plan.chapter_targets)
+                chapter_targets[i]
+                if i < len(chapter_targets)
                 else f"Ch{ch_num}: Continue narrative"
             )
 
@@ -1018,7 +1060,7 @@ class PlanningEngine:
                 title=f"Chapter {ch_num}",
                 summary=f"{act} — {target_text}. "
                 f"{'Introduce' if ch_num == 1 else 'Continue'} "
-                f"{pov_name}'s journey through {spec.setting_plan.setting_overview}.",
+                f"{pov_name}'s journey through {setting_overview}.",
                 pov_character=pov_name,
                 word_count_target=words_per_chapter,
                 key_events=[
@@ -1062,15 +1104,25 @@ class DraftingEngine:
         *,
         use_ai_drafting: bool = False,
         run_id: str = "",
+        child_docs: dict[str, Any] | None = None,
     ) -> DraftBundle:
-        """Produce draft text for every chapter in the plan."""
+        """Produce draft text for every chapter in the plan.
+
+        When *child_docs* is provided (Phase 5 runtime), substantive fields
+        are read from extracted child documents rather than inline spec fields.
+        """
         if spec.lock_status != "locked":
             raise ValueError("Cannot draft from an unlocked spec.")
 
+        _child_chars = (child_docs or {}).get("character_document")
+        _child_world = (child_docs or {}).get("world_setting")
+
+        characters = _child_chars.characters if _child_chars is not None else spec.characters
+        setting = _child_world.setting_overview if _child_world is not None else spec.setting_plan.setting_overview
+
         chapters: list[ChapterDraft] = []
-        protagonist = spec.characters[0] if spec.characters else None
+        protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
-        setting = spec.setting_plan.setting_overview
         previous_context = ""
         ai_used = False
 
@@ -1081,6 +1133,7 @@ class DraftingEngine:
                     spec,
                     previous_context=previous_context,
                     run_id=run_id,
+                    child_docs=child_docs,
                 )
                 if use_ai_drafting
                 else None
@@ -1088,7 +1141,7 @@ class DraftingEngine:
             if text:
                 ai_used = True
             else:
-                text = self._generate_chapter_text(outline, spec, pov_name, setting)
+                text = self._generate_chapter_text(outline, spec, pov_name, setting, child_docs=child_docs)
             chapters.append(
                 ChapterDraft(
                     chapter_id=outline.chapter_id,
@@ -1121,7 +1174,14 @@ class DraftingEngine:
         *,
         previous_context: str,
         run_id: str,
+        child_docs: dict[str, Any] | None = None,
     ) -> str | None:
+        _child_outline = (child_docs or {}).get("chapter_outline_document")
+        total_chapters = (
+            _child_outline.chapter_count
+            if _child_outline is not None
+            else spec.chapter_plan.chapter_count
+        )
         mode = (
             AIMode.real
             if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN")
@@ -1143,9 +1203,9 @@ class DraftingEngine:
             variables={
                 "chapter_outline": self._chapter_outline_prompt(outline),
                 "previous_context": previous_context or "No previous chapters yet.",
-                "style_guide": self._style_guide_prompt(spec),
+                "style_guide": self._style_guide_prompt(spec, child_docs=child_docs),
                 "chapter_number": str(outline.chapter_number),
-                "total_chapters": str(spec.chapter_plan.chapter_count),
+                "total_chapters": str(total_chapters),
             },
             run_id=run_id,
         )
@@ -1169,14 +1229,26 @@ class DraftingEngine:
         )
 
     @staticmethod
-    def _style_guide_prompt(spec: NovelSpec) -> str:
+    def _style_guide_prompt(
+        spec: NovelSpec,
+        child_docs: dict[str, Any] | None = None,
+    ) -> str:
+        _child_mkt = (child_docs or {}).get("market_positioning")
+        _child_struct = (child_docs or {}).get("story_structure")
+        _child_world = (child_docs or {}).get("world_setting")
+
+        genre = _child_mkt.genre if _child_mkt is not None else spec.commercial_positioning.genre
+        audience = _child_mkt.audience_segment if _child_mkt is not None else spec.commercial_positioning.audience_segment
+        theme = _child_struct.theme_statement if _child_struct is not None else spec.story_architecture.theme_statement
+        setting_overview = _child_world.setting_overview if _child_world is not None else spec.setting_plan.setting_overview
+
         runtime_controls = spec.runtime_controls
         return "\n".join(
             [
-                f"Genre: {spec.commercial_positioning.genre}",
-                f"Audience: {spec.commercial_positioning.audience_segment}",
-                f"Theme: {spec.story_architecture.theme_statement}",
-                f"Setting: {spec.setting_plan.setting_overview}",
+                f"Genre: {genre}",
+                f"Audience: {audience}",
+                f"Theme: {theme}",
+                f"Setting: {setting_overview}",
                 f"Style preset ID: {(runtime_controls.style_preset_id if runtime_controls else None) or 'default'}",
                 f"Style palette ID: {spec.style_controls.palette_id}",
                 f"Tone: {spec.style_controls.tone}",
@@ -1194,6 +1266,7 @@ class DraftingEngine:
         spec: NovelSpec,
         pov_name: str,
         setting: str,
+        child_docs: dict[str, Any] | None = None,
     ) -> str:
         """Generate narrative text for a single chapter.
 
@@ -1201,8 +1274,19 @@ class DraftingEngine:
         template-based generation that incorporates spec details.
         """
         ch_num = outline.chapter_number
-        total_chapters = spec.chapter_plan.chapter_count
-        themes = spec.story_architecture.theme_statement
+        _child_outline = (child_docs or {}).get("chapter_outline_document")
+        _child_struct = (child_docs or {}).get("story_structure")
+
+        total_chapters = (
+            _child_outline.chapter_count
+            if _child_outline is not None
+            else spec.chapter_plan.chapter_count
+        )
+        themes = (
+            _child_struct.theme_statement
+            if _child_struct is not None
+            else spec.story_architecture.theme_statement
+        )
 
         # Generate distinct content based on position in the story
         paragraphs: list[str] = []
@@ -1212,7 +1296,7 @@ class DraftingEngine:
         elif ch_num == total_chapters:
             paragraphs.extend(self._closing_chapter(pov_name, setting, themes, outline))
         elif ch_num == total_chapters // 2:
-            paragraphs.extend(self._midpoint_chapter(pov_name, setting, spec, outline))
+            paragraphs.extend(self._midpoint_chapter(pov_name, setting, spec, outline, child_docs=child_docs))
         else:
             paragraphs.extend(self._middle_chapter(pov_name, setting, themes, outline, ch_num))
 
@@ -1276,9 +1360,18 @@ class DraftingEngine:
 
     @staticmethod
     def _midpoint_chapter(
-        pov_name: str, setting: str, spec: NovelSpec, outline: ChapterOutline
+        pov_name: str,
+        setting: str,
+        spec: NovelSpec,
+        outline: ChapterOutline,
+        child_docs: dict[str, Any] | None = None,
     ) -> list[str]:
-        midpoint = spec.story_architecture.midpoint_turn
+        _child_struct = (child_docs or {}).get("story_structure")
+        midpoint = (
+            _child_struct.midpoint_turn
+            if _child_struct is not None
+            else spec.story_architecture.midpoint_turn
+        )
         return [
             f"Later, {pov_name} would try to identify the exact moment everything shifted. "
             f"It wasn't dramatic — no shattering glass, no thunder. Just a quiet "
