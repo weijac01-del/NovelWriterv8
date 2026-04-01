@@ -20,7 +20,7 @@ import os
 import secrets
 from collections.abc import Callable
 from datetime import UTC, date, datetime
-from enum import Enum, StrEnum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 

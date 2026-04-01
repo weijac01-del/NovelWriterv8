@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import secrets
 from datetime import UTC, datetime
-from enum import Enum, StrEnum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -30,9 +30,7 @@ class GovernanceExportBlockedError(Exception):
 
     def __init__(self, blocking_reasons: list[str]) -> None:
         self.blocking_reasons = blocking_reasons
-        super().__init__(
-            "Export blocked by governance: " + "; ".join(blocking_reasons)
-        )
+        super().__init__("Export blocked by governance: " + "; ".join(blocking_reasons))
 
 
 class GovernanceExportGate:
@@ -51,10 +49,12 @@ class GovernanceExportGate:
     """
 
     # Rights that must not appear in any artifact being exported.
-    _BLOCKED_RIGHTS: frozenset[str] = frozenset({
-        "do_not_use_for_generation",
-        "unknown",
-    })
+    _BLOCKED_RIGHTS: frozenset[str] = frozenset(
+        {
+            "do_not_use_for_generation",
+            "unknown",
+        }
+    )
 
     def __init__(self, project_id: str) -> None:
         self._project_id = project_id

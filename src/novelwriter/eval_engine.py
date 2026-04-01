@@ -12,7 +12,7 @@ import secrets
 from abc import ABC, abstractmethod
 from collections import Counter
 from datetime import UTC, date, datetime
-from enum import Enum, StrEnum
+from enum import StrEnum
 
 from novelwriter.artifacts import (
     BenchmarkRun,

@@ -126,9 +126,7 @@ class ModePolicy:
 
     # Progression
     guided_progression: bool = True
-    reentry_surface_preference: Literal[
-        "workflow", "writing_studio", "planning_board"
-    ] = "workflow"
+    reentry_surface_preference: Literal["workflow", "writing_studio", "planning_board"] = "workflow"
 
 
 # ---------------------------------------------------------------------------
@@ -443,7 +441,9 @@ def check_drafting_readiness(
     for doc in policy.required_before_drafting:
         if doc not in existing:
             severity = "Required" if policy.missing_doc_severity == "blocking" else "Recommended"
-            blockers.append(f"{severity}: '{doc}' is expected before drafting in {policy.label} mode.")
+            blockers.append(
+                f"{severity}: '{doc}' is expected before drafting in {policy.label} mode."
+            )
 
     # Lock-before-draft check
     if policy.lock_before_draft_required and not blueprint_locked:
@@ -494,8 +494,7 @@ def get_review_posture(mode: WorkflowMode | str | None) -> dict[str, object]:
         "stale_handling": policy.stale_handling,
         "readiness_threshold": policy.readiness_threshold,
         "description": (
-            "Strict review — stale documents are blocking, "
-            "readiness must be fully satisfied."
+            "Strict review — stale documents are blocking, " "readiness must be fully satisfied."
             if policy.review_tolerance == "strict"
             else "Standard review — stale documents produce warnings, "
             "readiness is recommended but not blocking."
@@ -537,22 +536,28 @@ def get_mode_warnings(
         warnings.append({"severity": sev, "message": msg})
 
     if has_unlocked_blueprint and policy.lock_before_draft_required:
-        warnings.append({
-            "severity": "blocking",
-            "message": f"{policy.label} mode requires a locked Blueprint before drafting.",
-        })
+        warnings.append(
+            {
+                "severity": "blocking",
+                "message": f"{policy.label} mode requires a locked Blueprint before drafting.",
+            }
+        )
     elif has_unlocked_blueprint:
-        warnings.append({
-            "severity": "info",
-            "message": "Blueprint is not yet locked. Consider approving the governing baseline.",
-        })
+        warnings.append(
+            {
+                "severity": "info",
+                "message": "Blueprint is not yet locked. Consider approving the governing baseline.",
+            }
+        )
 
     if has_unresolved_governance:
         sev = "blocking" if policy.review_tolerance == "strict" else "warning"
-        warnings.append({
-            "severity": sev,
-            "message": "Unresolved governance issues exist and should be addressed.",
-        })
+        warnings.append(
+            {
+                "severity": sev,
+                "message": "Unresolved governance issues exist and should be addressed.",
+            }
+        )
 
     return warnings
 
@@ -591,11 +596,7 @@ def mode_policy_to_dict(policy: ModePolicy) -> dict[str, object]:
 
 def all_supported_policies() -> list[dict[str, object]]:
     """Return serialised policy dicts for all supported (non-deferred) modes."""
-    return [
-        mode_policy_to_dict(p)
-        for p in MODE_POLICY_REGISTRY.values()
-        if p.supported
-    ]
+    return [mode_policy_to_dict(p) for p in MODE_POLICY_REGISTRY.values() if p.supported]
 
 
 def all_policies_with_availability() -> list[dict[str, object]]:

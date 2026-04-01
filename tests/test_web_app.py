@@ -668,7 +668,9 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
         "PLAN-ARCHIVE-SIEGE-DEFAULT",
     }.issubset(set(checkpoint_bundle["artifacts"]))
 
-    project_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "project"})
+    project_export = client.post(
+        "/api/workstation/export-package", params=_ws_params, json={"scope": "project"}
+    )
     assert project_export.status_code == 200
     assert project_export.json()["scope"] == "project"
     assert project_export.json()["label"] == "Project export: Archive Siege working bundle"
@@ -682,7 +684,9 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
     assert project_bundle["chapter_packets"]
     assert project_bundle["release_state"]
 
-    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
+    release_export = client.post(
+        "/api/workstation/export-package", params=_ws_params, json={"scope": "release"}
+    )
     assert release_export.status_code == 409
 
 
@@ -717,7 +721,10 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
     detail = client.get(
         "/api/workstation/runtime-controls/detail",
-        params={"control_path": "runtime_controls.style_preset_id", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        params={
+            "control_path": "runtime_controls.style_preset_id",
+            "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+        },
     )
     assert detail.status_code == 200
     detail_body = detail.json()
@@ -791,7 +798,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
         packet for packet in packet_body["packets"] if packet["packet_id"] == "CHPK-ARCHIVE-002"
     )
 
-    blocked = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params)
+    blocked = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params
+    )
     assert blocked.status_code == 409
 
     reviewed = client.patch(
@@ -801,7 +810,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     )
     assert reviewed.status_code == 200
 
-    drafted = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params)
+    drafted = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft", params=_ws_params
+    )
     assert drafted.status_code == 200
     drafted_packet = drafted.json()["packet"]
     assert drafted_packet["queue_state"] == "continuity_review"
@@ -861,7 +872,9 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert ledger.status_code == 200
     assert ledger.json()["artifact"]["chapter_provenance"]
 
-    qa = client.post("/api/workstation/chapter-packets/CHPK-ARCHIVE-003/qa-rerun", params=_ws_params)
+    qa = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/qa-rerun", params=_ws_params
+    )
     assert qa.status_code == 200
     qa_packet = qa.json()["packet"]
     assert qa_packet["queue_state"] == "qa_blocked"
@@ -934,7 +947,9 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
             payload["governing_matrix"]["predraft_refs"]["structure_model"]["revision_id"] = None
         artifact_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
+    release_export = client.post(
+        "/api/workstation/export-package", params=_ws_params, json={"scope": "release"}
+    )
     assert release_export.status_code == 409
     assert "provenance" in release_export.json()["detail"].lower()
 
@@ -970,7 +985,9 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
         ]
         artifact_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    release_export = client.post("/api/workstation/export-package", params=_ws_params, json={"scope": "release"})
+    release_export = client.post(
+        "/api/workstation/export-package", params=_ws_params, json={"scope": "release"}
+    )
     assert release_export.status_code == 200
     assert release_export.json()["scope"] == "release"
     assert release_export.json()["label"] == "Release export: Archive Siege"
@@ -1040,7 +1057,10 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     # Read-only planning request should not mutate persistent state.
     if state_file.exists():
         prior = state_file.read_text(encoding="utf-8")
-        readonly = client.get("/api/workstation/planning-grid", params={"sort_by": "target_words", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID})
+        readonly = client.get(
+            "/api/workstation/planning-grid",
+            params={"sort_by": "target_words", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        )
         assert readonly.status_code == 200
         assert state_file.read_text(encoding="utf-8") == prior
 

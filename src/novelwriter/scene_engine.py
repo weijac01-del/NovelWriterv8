@@ -175,7 +175,9 @@ class ArcDecomposer:
         setup_pairs = spec.continuity_plan.setup_payoff_pairs
 
         arcs: list[ArcPacket] = []
-        for arc_idx, (summary, chap_count) in enumerate(zip(act_summaries, distribution, strict=False)):
+        for arc_idx, (summary, chap_count) in enumerate(
+            zip(act_summaries, distribution, strict=False)
+        ):
             arc_id = _make_id("ARC")
             chapter_ids = [_make_id("CH") for _ in range(chap_count)]
 
