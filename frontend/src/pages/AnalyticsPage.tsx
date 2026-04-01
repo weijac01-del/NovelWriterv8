@@ -9,6 +9,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
+import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 
 function formatDuration(ms: number | null): string {
   if (ms == null) return '—';
@@ -35,6 +36,8 @@ export function AnalyticsPage() {
     resolution,
     hasProject,
   } = useResolvedProject();
+
+  const { blockers, isExportReady, isWorkflowComplete, hasEditorialIssues, handoff } = useProjectHandoffState(currentProjectId);
 
   const analyticsQuery = useQuery({
     queryKey: ['pipeline-analytics', currentProjectId],
@@ -111,7 +114,56 @@ export function AnalyticsPage() {
 
       {/* Phase 3 — Governance overview */}
       {currentProjectId && (
-        <GovernancePanel projectId={currentProjectId} />
+        <>
+          {/* Readiness Signals */}
+          {handoff && (
+            <div className="card mb-4" data-testid="readiness-signals">
+              <div className="card-header">
+                <h3 className="card-title">Readiness Signals</h3>
+              </div>
+              <div className="card-body">
+                <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+                  <div className="card stat-card">
+                    <div className="stat-card-label">Draft Ready</div>
+                    <div className="stat-card-value">{handoff.draft_ready ? '✅' : '❌'}</div>
+                    <div className="stat-card-meta">{handoff.draft_ready ? 'Ready for drafting' : 'Blocked'}</div>
+                  </div>
+                  <div className="card stat-card">
+                    <div className="stat-card-label">Export Ready</div>
+                    <div className="stat-card-value">{isExportReady ? '✅' : '❌'}</div>
+                    <div className="stat-card-meta">{isExportReady ? 'Ready for export' : 'Not ready'}</div>
+                  </div>
+                  <div className="card stat-card">
+                    <div className="stat-card-label">Workflow</div>
+                    <div className="stat-card-value">{isWorkflowComplete ? '✅' : '🔄'}</div>
+                    <div className="stat-card-meta">{isWorkflowComplete ? 'Complete' : 'In progress'}</div>
+                  </div>
+                </div>
+
+                {/* Blockers — hard stops */}
+                {blockers.length > 0 && (
+                  <div className="dashboard-alert dashboard-alert--error mb-2">
+                    <strong>Blockers ({blockers.length}):</strong>{' '}
+                    {blockers.map((b) => b.message).join('; ')}
+                  </div>
+                )}
+
+                {/* Editorial issues — warnings */}
+                {hasEditorialIssues && (
+                  <div className="dashboard-alert dashboard-alert--warning mb-2">
+                    <strong>Editorial Issues:</strong> There are unresolved editorial findings that need attention before export.
+                  </div>
+                )}
+
+                {blockers.length === 0 && !hasEditorialIssues && (
+                  <p className="text-sm text-muted">No blockers or outstanding issues. Project is in good standing.</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          <GovernancePanel projectId={currentProjectId} />
+        </>
       )}
 
       {partialError && (
