@@ -7,13 +7,13 @@ scoring logic, and aggregation for all eight AI-relevant stages.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 
-class Stage(str, Enum):
+class Stage(StrEnum):
     """NovelWriter AI pipeline stages."""
 
     CONCEPT_GENERATION = "concept_generation"

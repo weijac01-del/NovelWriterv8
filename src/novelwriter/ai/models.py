@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class AIMode(str, Enum):
+class AIMode(StrEnum):
     """Execution mode for the AI layer."""
 
     real = "real"
@@ -17,7 +17,7 @@ class AIMode(str, Enum):
     offline = "offline"
 
 
-class InferenceStatus(str, Enum):
+class InferenceStatus(StrEnum):
     """Outcome of a single inference call."""
 
     success = "success"

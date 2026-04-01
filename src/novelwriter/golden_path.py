@@ -20,7 +20,7 @@ import os
 import secrets
 from collections.abc import Callable
 from datetime import UTC, date, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -112,7 +112,7 @@ def _metadata(
 # ---------------------------------------------------------------------------
 
 
-class StylePreset(str, Enum):
+class StylePreset(StrEnum):
     """Pre-configured style palettes for quick selection."""
 
     literary = "literary"
@@ -249,7 +249,7 @@ class GoldenPathInput(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class StageStatus(str, Enum):
+class StageStatus(StrEnum):
     success = "success"
     failed = "failed"
 
@@ -1017,9 +1017,6 @@ class PlanningEngine:
             _child_world.setting_overview
             if _child_world is not None
             else spec.setting_plan.setting_overview
-        )
-        pov_plan = (
-            _child_outline.pov_plan if _child_outline is not None else spec.chapter_plan.pov_plan
         )
 
         words_per_chapter = target_words // chapter_count

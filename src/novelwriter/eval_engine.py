@@ -12,7 +12,7 @@ import secrets
 from abc import ABC, abstractmethod
 from collections import Counter
 from datetime import UTC, date, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 
 from novelwriter.artifacts import (
     BenchmarkRun,
@@ -32,7 +32,7 @@ from novelwriter.models import (
 )
 
 
-class NarrativeFailureCategory(str, Enum):
+class NarrativeFailureCategory(StrEnum):
     """Codified narrative failure taxonomy."""
 
     timeline_plot_logic = "timeline_plot_logic"

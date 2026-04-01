@@ -223,7 +223,7 @@ def export_artifacts(
         export_fmt = ExportFormat(fmt)
     except ValueError:
         typer.echo(f"Unknown format '{fmt}'. Use json, markdown, or html.")
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from None
 
     engine = ExportEngine(output_base=output_dir)
     manifest = engine.export(artifacts=artifacts, format=export_fmt, project_id=project_id)
@@ -435,7 +435,7 @@ def editorial_qa_report(
         report = EvalReport.model_validate_json(input_file.read_text())
     except ValidationError as exc:
         typer.echo(f"Failed to parse EvalReport JSON from {input_file}: {exc}")
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from None
     report_path = HTMLReportGenerator().generate_qa_report(report, output_path)
     typer.echo(f"QA report written to {report_path}")
 
@@ -458,7 +458,7 @@ def editorial_ledger_report(
         ledger = LedgerVersion.model_validate_json(input_file.read_text())
     except ValidationError as exc:
         typer.echo(f"Failed to parse LedgerVersion JSON from {input_file}: {exc}")
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from None
     report_path = HTMLReportGenerator().generate_ledger_report(ledger, output_path)
     typer.echo(f"Ledger report written to {report_path}")
 
@@ -477,7 +477,7 @@ def editorial_context_summary(
         bundle = ContextBundle.model_validate_json(input_file.read_text())
     except ValidationError as exc:
         typer.echo(f"Failed to parse ContextBundle JSON from {input_file}: {exc}")
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from None
     inspector = ContextBundleInspector()
     payload = {
         "summary": inspector.summarize_bundle(bundle),

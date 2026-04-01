@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import secrets
 from datetime import UTC, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -26,7 +26,7 @@ def _now_iso() -> str:
     return datetime.now(tz=UTC).isoformat()
 
 
-class RunStatus(str, Enum):
+class RunStatus(StrEnum):
     """Lifecycle status of an execution run."""
 
     pending = "pending"

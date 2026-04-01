@@ -11,7 +11,7 @@ import json
 import secrets
 import time
 from datetime import UTC, date, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -73,7 +73,7 @@ def _estimate_tokens(text: str) -> int:
 # ---------------------------------------------------------------------------
 
 
-class AgentRole(str, Enum):
+class AgentRole(StrEnum):
     concept_strategist = "concept_strategist"
     market_analyst = "market_analyst"
     narrative_architect = "narrative_architect"

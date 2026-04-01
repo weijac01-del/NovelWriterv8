@@ -82,20 +82,20 @@ class TestExtractChildDocuments:
     def test_child_metadata_has_valid_id(self):
         spec = _load_novel_spec_example()
         children = extract_child_documents(spec)
-        for doc_type, doc in children.items():
+        for _doc_type, doc in children.items():
             assert doc.metadata.id is not None
             assert len(doc.metadata.id) > 0
 
     def test_child_parent_blueprint_id_matches(self):
         spec = _load_novel_spec_example()
         children = extract_child_documents(spec)
-        for doc_type, doc in children.items():
+        for _doc_type, doc in children.items():
             assert doc.parent_blueprint_id == spec.metadata.id
 
     def test_child_dependency_points_to_parent(self):
         spec = _load_novel_spec_example()
         children = extract_child_documents(spec)
-        for doc_type, doc in children.items():
+        for _doc_type, doc in children.items():
             assert len(doc.dependencies) >= 1
             assert doc.dependencies[0].document_id == spec.metadata.id
             assert doc.dependencies[0].relation == "derives_from"

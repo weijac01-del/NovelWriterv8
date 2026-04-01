@@ -360,8 +360,6 @@ def evaluate_mode_transition(
             target_mode=target_str,
         )
 
-    target_policy = MODE_POLICY_REGISTRY[target_str]
-    source_policy = MODE_POLICY_REGISTRY[source_resolved]
     warnings: list[str] = []
     reconcile_required = False
     governance_impact = ""

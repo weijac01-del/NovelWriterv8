@@ -184,7 +184,7 @@ async def migrate_blueprint(
     try:
         spec = NovelSpec.model_validate(body.blueprint)
     except Exception as exc:
-        raise HTTPException(status_code=422, detail=f"Invalid Blueprint: {exc}")
+        raise HTTPException(status_code=422, detail=f"Invalid Blueprint: {exc}") from exc
 
     if not is_legacy_blueprint(spec):
         return MigrateResponse(
@@ -345,7 +345,7 @@ async def register_child_governance(
         raise HTTPException(
             status_code=503,
             detail="Governance engine not available",
-        )
+        ) from None
 
     return RegisterGovernanceResponse(
         project_id=project_id,
@@ -417,7 +417,7 @@ async def save_child_document(
     try:
         validated = model.model_validate(body)
     except Exception as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     store = _get_child_store(project_id)
     store[document_type] = validated.model_dump(mode="json")
     return ChildDocumentResponse(

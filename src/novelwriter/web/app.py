@@ -608,7 +608,7 @@ def _archive_siege_runtime_control_surfaces_cached(
 ) -> tuple[dict[str, Any], ...]:
     selected_by_path = {
         control_path: selected_id
-        for control_path, selected_id in zip(PROJECT_RUNTIME_CONTROL_PATHS, signature)
+        for control_path, selected_id in zip(PROJECT_RUNTIME_CONTROL_PATHS, signature, strict=False)
     }
     controls = []
     for definition in _archive_siege_runtime_control_definitions_cached():
@@ -3959,7 +3959,6 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
         }
         for warning in workflow_state.get("warnings", [])
     )
-    input_payload = detail.get("input") or {}
     checkpoint = {
         "run_id": session.run_id,
         "checkpoint_id": session.run_id,

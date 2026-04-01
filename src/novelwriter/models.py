@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -13,7 +13,7 @@ StableId = Annotated[str, Field(pattern=STABLE_ID_PATTERN)]
 VersionString = Annotated[str, Field(pattern=VERSION_PATTERN)]
 
 
-class ProvenanceSource(str, Enum):
+class ProvenanceSource(StrEnum):
     user = "user"
     generated = "generated"
     imported = "imported"
@@ -22,7 +22,7 @@ class ProvenanceSource(str, Enum):
     other = "other"
 
 
-class ProvenanceRights(str, Enum):
+class ProvenanceRights(StrEnum):
     public_domain = "public_domain"
     owned = "owned"
     licensed = "licensed"
@@ -30,7 +30,7 @@ class ProvenanceRights(str, Enum):
     do_not_use_for_generation = "do_not_use_for_generation"
 
 
-class ArtifactStatus(str, Enum):
+class ArtifactStatus(StrEnum):
     draft = "draft"
     active = "active"
     locked = "locked"

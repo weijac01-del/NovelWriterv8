@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -14,7 +14,7 @@ from novelwriter.models import BaseMetadata, StableId
 # ---------------------------------------------------------------------------
 
 
-class ContextSource(str, Enum):
+class ContextSource(StrEnum):
     canonical = "canonical"
     dynamic = "dynamic"
     chapter_local = "chapter_local"
@@ -244,7 +244,7 @@ class SetupPayoffRegistry(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class EvalFamily(str, Enum):
+class EvalFamily(StrEnum):
     narrative_consistency = "narrative_consistency"
     contradiction_detection = "contradiction_detection"
     continuity_integrity = "continuity_integrity"
@@ -265,7 +265,7 @@ class EvalFamily(str, Enum):
     plan_following = "plan_following"
 
 
-class EvalSeverity(str, Enum):
+class EvalSeverity(StrEnum):
     info = "info"
     low = "low"
     medium = "medium"
@@ -341,7 +341,7 @@ class BenchmarkRun(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class StepStatus(str, Enum):
+class StepStatus(StrEnum):
     pending = "pending"
     running = "running"
     completed = "completed"
@@ -402,7 +402,7 @@ class RunTrace(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class RepairStrategy(str, Enum):
+class RepairStrategy(StrEnum):
     regenerate_scene = "regenerate_scene"
     patch_continuity = "patch_continuity"
     rewrite_ending = "rewrite_ending"
@@ -508,7 +508,7 @@ class RegressionCheckReport(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class ProviderType(str, Enum):
+class ProviderType(StrEnum):
     mock = "mock"
     offline = "offline"
     openai = "openai"

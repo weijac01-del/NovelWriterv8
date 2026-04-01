@@ -932,7 +932,7 @@ class TestGoldenPathChildDocumentCutover:
         qa = evaluator.evaluate(spec, draft, ledger, child_docs=child_docs)
 
         bundler = ExportBundler()
-        export_bundle = bundler.export(
+        bundler.export(
             user_input,
             spec,
             draft,

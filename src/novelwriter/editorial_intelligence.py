@@ -18,7 +18,7 @@ import json
 import logging
 import uuid
 from datetime import UTC, datetime
-from enum import Enum
+from enum import Enum, StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +44,7 @@ NARRATIVE_ANALYSIS_SAMPLE_LENGTH = 300
 # ---------------------------------------------------------------------------
 
 
-class EditorialSeverity(str, Enum):
+class EditorialSeverity(StrEnum):
     """Severity level for editorial findings."""
 
     critical = "critical"
@@ -54,7 +54,7 @@ class EditorialSeverity(str, Enum):
     info = "info"
 
 
-class EditorialCategory(str, Enum):
+class EditorialCategory(StrEnum):
     """Category of editorial intelligence finding."""
 
     style_consistency = "style_consistency"
@@ -69,7 +69,7 @@ class EditorialCategory(str, Enum):
     reader_engagement = "reader_engagement"
 
 
-class DecisionType(str, Enum):
+class DecisionType(StrEnum):
     """Type of automated editorial decision."""
 
     recommendation = "recommendation"
@@ -78,7 +78,7 @@ class DecisionType(str, Enum):
     deferred = "deferred"
 
 
-class GateVerdict(str, Enum):
+class GateVerdict(StrEnum):
     """Verdict from the editorial gatekeeper."""
 
     approved = "approved"
