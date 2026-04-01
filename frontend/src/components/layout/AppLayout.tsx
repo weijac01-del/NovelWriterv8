@@ -6,22 +6,7 @@ import { buildProjectPath, isProjectFacingPath } from '../../utils/projectRoutes
 import type { PrimarySurface } from '../../store/appStore';
 import { useProjectHandoffState } from '../../hooks/useProjectHandoffState';
 import { formatProjectState } from '../../utils/displayLabels';
-
-const GLOBAL_NAV = [
-  { to: '/projects', icon: '📚', label: 'Project Selection' },
-  { to: '/new-project', icon: '✨', label: 'New Project' },
-  { to: '/search', icon: '🔍', label: 'Search' },
-  { to: '/settings', icon: '⚙️', label: 'Settings' },
-];
-
-const PROJECT_NAV = [
-  { to: '/dashboard', icon: '📊', label: 'Project Overview' },
-  { to: '/runs', icon: '🧭', label: 'Workflow History' },
-  { to: '/artifacts', icon: '📁', label: 'Documents' },
-  { to: '/workstation', icon: '🖊️', label: 'Writing Studio' },
-  { to: '/planning', icon: '📋', label: 'Planning Board' },
-  { to: '/analytics', icon: '📈', label: 'Progress & Quality' },
-];
+import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -154,11 +139,13 @@ export function AppLayout() {
           {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
         </div>
         <nav className="sidebar-nav">
-          {GLOBAL_NAV.map((item) => (
+          {GLOBAL_NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={() => `sidebar-link ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
+              title={item.tooltip}
+              aria-label={item.ariaLabel}
             >
               <span className="sidebar-link-icon">{item.icon}</span>
               {!globalRailCollapsed && <span>{item.label}</span>}
@@ -190,13 +177,15 @@ export function AppLayout() {
         </div>
         {hasProject ? (
           <nav className="sidebar-nav">
-            {PROJECT_NAV.map((item) => (
+            {PROJECT_NAV_ITEMS.map((item) => (
               <NavLink
                 key={`project-${item.to}`}
                 to={buildProjectPath(item.to, activeProjectId)}
                 className={() =>
                   `sidebar-link sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`
                 }
+                title={item.tooltip}
+                aria-label={item.ariaLabel}
               >
                 <span className="sidebar-link-icon">{item.icon}</span>
                 {!projectRailCollapsed && <span>{item.label}</span>}
