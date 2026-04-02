@@ -24,4 +24,22 @@ describe('RuntimeControlDetailSummary', () => {
     expect(screen.getByText(/thresholds/)).toBeInTheDocument();
     expect(screen.queryByText('[object Object]')).not.toBeInTheDocument();
   });
+
+  it('renders truthful empty selection copy when no option is selected yet', () => {
+    render(
+      <RuntimeControlDetailSummary
+        detail={{
+          control_path: 'story_architecture.framework_id',
+          group: 'Story Framework',
+          selected_id: '',
+          label: 'Unselected framework',
+          summary: 'No story framework has been selected yet.',
+          downstream_effects: ['Updates the selected story framework used by planning and governance.'],
+        }}
+      />,
+    );
+
+    expect(screen.getByText('Unselected framework')).toBeInTheDocument();
+    expect(screen.getByText('Selected: Not selected yet')).toBeInTheDocument();
+  });
 });

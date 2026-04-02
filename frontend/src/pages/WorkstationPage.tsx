@@ -357,6 +357,7 @@ export function WorkstationPage() {
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
   const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
+  const [selectedCheckpointIdOverride, setSelectedCheckpointIdOverride] = useState<string | null>(null);
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
@@ -409,6 +410,8 @@ export function WorkstationPage() {
     () => runtimeCatalog?.controls ?? graphData?.surfaced_runtime_controls ?? [],
     [runtimeCatalog?.controls, graphData?.surfaced_runtime_controls],
   );
+  const explicitArtifactId = searchParams.get('artifact_id');
+  const explicitRowId = searchParams.get('row_id');
   const selectedControlPath = useMemo<string | null>(() => {
     if (
       selectedControlPathOverride
@@ -437,13 +440,14 @@ export function WorkstationPage() {
 
   const routeSelectedNode = useMemo(() => {
     if (!graphData) return null;
-    const targetArtifactId = searchParams.get('artifact_id') ?? graphData.default_artifact_id ?? null;
-    const targetRowId = searchParams.get('row_id');
+    if (explicitRowId) {
+      return graphData.nodes.find((candidate) => candidate.planning_row_id === explicitRowId) ?? null;
+    }
+    if (!explicitArtifactId) return null;
     return graphData.nodes.find((candidate) =>
-      (targetRowId && candidate.planning_row_id === targetRowId)
-      || candidate.artifact_id === targetArtifactId,
+      candidate.artifact_id === explicitArtifactId,
     ) ?? null;
-  }, [graphData, searchParams]);
+  }, [explicitArtifactId, explicitRowId, graphData]);
 
   const selectedNode = useMemo(() => {
     if (!graphData) return null;
@@ -470,19 +474,41 @@ export function WorkstationPage() {
   const selectedSpecId = useMemo(() => {
     if (selectedSpecIdOverride) return selectedSpecIdOverride;
     if (selectedPacket?.spec_id) return selectedPacket.spec_id;
+    const selectedNodeSpecId = typeof selectedNode?.metadata?.spec_id === 'string'
+      ? selectedNode.metadata.spec_id
+      : null;
+    if (selectedNodeSpecId) return selectedNodeSpecId;
     if (selectedNode?.artifact_id?.startsWith('SPEC-')) return selectedNode.artifact_id;
-    const requestedArtifactId = searchParams.get('artifact_id');
-    if (requestedArtifactId?.startsWith('SPEC-')) return requestedArtifactId;
-    return graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id ?? '';
-  }, [graphData?.nodes, searchParams, selectedNode?.artifact_id, selectedPacket?.spec_id, selectedSpecIdOverride]);
+    if (explicitArtifactId?.startsWith('SPEC-')) return explicitArtifactId;
+    return runtimeCatalog?.spec_id
+      ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id
+      ?? '';
+  }, [
+    explicitArtifactId,
+    graphData?.nodes,
+    runtimeCatalog?.spec_id,
+    selectedNode?.artifact_id,
+    selectedNode?.metadata?.spec_id,
+    selectedPacket?.spec_id,
+    selectedSpecIdOverride,
+  ]);
 
   const artifactId = selectedPacket?.artifact_id
     ?? selectedNode?.artifact_id
-    ?? searchParams.get('artifact_id')
-    ?? graphData?.default_artifact_id
-    ?? selectedSpecId;
+    ?? explicitArtifactId
+    ?? '';
+  const selectedNodeCheckpointId = typeof selectedNode?.metadata?.checkpoint_id === 'string'
+    && selectedNode.metadata.checkpoint_id.length > 0
+    ? selectedNode.metadata.checkpoint_id
+    : null;
   const selectedCheckpointId = selectedPacket?.checkpoint_id
-    ?? String(selectedNode?.metadata?.checkpoint_id ?? graphData?.active_checkpoint_id ?? 'spec');
+    ?? selectedNodeCheckpointId
+    ?? selectedCheckpointIdOverride
+    ?? (workspaceTabOverride === 'planning' ? 'planning' : '');
+  const workflowCheckpointId = useMemo(() => {
+    const candidate = workflowQuery.data?.active_checkpoint_id ?? graphData?.active_checkpoint_id ?? null;
+    return typeof candidate === 'string' && candidate.length > 0 ? candidate : null;
+  }, [graphData?.active_checkpoint_id, workflowQuery.data?.active_checkpoint_id]);
 
   const planningQuery = useQuery({
     queryKey: ['planning-grid', projectId, selectedSpecId, sortBy, filterStatus],
@@ -536,9 +562,13 @@ export function WorkstationPage() {
 
   const checkpointStates: WorkstationCheckpointState[] =
     workflowQuery.data?.checkpoints ?? graphData?.checkpoint_states ?? [];
-  const currentCheckpoint = checkpointStates.find((item) => item.checkpoint_id === selectedCheckpointId)
-    ?? checkpointStates[0];
-  const currentCheckpointIndex = Math.max(0, checkpointStates.findIndex((item) => item.checkpoint_id === currentCheckpoint?.checkpoint_id));
+  const currentCheckpointId = selectedCheckpointId || workflowCheckpointId || '';
+  const currentCheckpoint = currentCheckpointId
+    ? checkpointStates.find((item) => item.checkpoint_id === currentCheckpointId) ?? null
+    : null;
+  const currentCheckpointIndex = currentCheckpointId
+    ? Math.max(0, checkpointStates.findIndex((item) => item.checkpoint_id === currentCheckpoint?.checkpoint_id))
+    : -1;
   const exportActions = graphData?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
@@ -546,6 +576,12 @@ export function WorkstationPage() {
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
+  const selectedFrameworkLabel = useMemo(() => {
+    if (!runtimeCatalog?.selected_framework_id) return null;
+    return runtimeCatalog.framework_registry.find(
+      (framework) => framework.id === runtimeCatalog.selected_framework_id,
+    )?.label ?? runtimeCatalog.selected_framework_id;
+  }, [runtimeCatalog?.framework_registry, runtimeCatalog?.selected_framework_id]);
   const specNode = graphData?.nodes.find((node) => node.artifact_id === selectedSpecId)
     ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
@@ -553,11 +589,18 @@ export function WorkstationPage() {
   const isStructuredArtifact = editorProfileQuery.data?.canonical_mode === 'structured';
   const showRuntimeControls = !selectedPacket
     && runtimeControls.length > 0
-    && (isSpec || selectedCheckpointId === 'planning' || isPredraftArtifactType(artifactType));
+    && (
+      workspaceTabOverride === 'overview'
+      || (!workspaceTabOverride && shouldPreferOverviewLanding)
+      || isSpec
+      || selectedCheckpointId === 'planning'
+      || workspaceTabOverride === 'planning'
+      || isPredraftArtifactType(artifactType)
+    );
   const specLockStatus = specNode?.lock_status ?? 'unlocked';
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
-  const activeArtifactTitle = selectedPacket?.title ?? selectedNode?.title ?? artifactId;
+  const activeArtifactTitle = selectedPacket?.title ?? selectedNode?.title ?? (artifactId || 'No open document selected');
   const planningNode = useMemo(() => (
     graphData?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
       ?? graphData?.nodes.find((node) => isPlanningNode(node))
@@ -641,10 +684,16 @@ export function WorkstationPage() {
     ? 'artifact'
     : workspaceTabOverride ?? derivedWorkspaceTab;
   const handoffFocusSummary = focusSummary(workstationFocus, selectedPacket);
-  const currentWorkspaceTitle = workspaceTab === 'overview' ? 'Writing Studio overview' : activeArtifactTitle;
+  const currentWorkspaceTitle = workspaceTab === 'overview'
+    ? 'Writing Studio overview'
+    : workspaceTab === 'planning'
+      ? 'Planning Board'
+      : activeArtifactTitle;
   const currentWorkspaceMeta = workspaceTab === 'overview'
     ? `${currentCheckpoint?.label ?? 'Review Gate'} · Governed project status and next actions`
-    : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId}`;
+    : workspaceTab === 'planning'
+      ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'No document selected'}`
+      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'No open document selected'}`;
 
   let parsedPayload: Record<string, unknown> | null = null;
   try {
@@ -674,6 +723,7 @@ export function WorkstationPage() {
   }
 
   const selectNode = (node: WorkstationBinderNode) => {
+    setSelectedCheckpointIdOverride(null);
     setSelectedNodeId(node.id);
     if (node.artifact_id?.startsWith('SPEC-')) setSelectedSpecIdOverride(node.artifact_id);
     if (isChapterPacketNode(node)) {
@@ -686,6 +736,7 @@ export function WorkstationPage() {
   };
 
   const selectPacket = (packet: ChapterPacket) => {
+    setSelectedCheckpointIdOverride(null);
     const node = graphData?.nodes.find((candidate) => String(candidate.metadata?.packet_id ?? '') === packet.packet_id);
     if (node) {
       selectNode(node);
@@ -847,8 +898,10 @@ export function WorkstationPage() {
   });
 
   const checkpointDecisionMutation = useMutation({
-    mutationFn: ({ status, note }: { status: 'approved' | 'rejected' | 'pending' | 'defaulted'; note?: string | null }) =>
-      updateCheckpointDecision(selectedCheckpointId, { status, note }, projectId),
+    mutationFn: ({ status, note }: { status: 'approved' | 'rejected' | 'pending' | 'defaulted'; note?: string | null }) => {
+      if (!selectedCheckpointId) throw new Error('No review gate selected');
+      return updateCheckpointDecision(selectedCheckpointId, { status, note }, projectId);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       queryClient.invalidateQueries({ queryKey: ['workflow-state', projectId] });
@@ -858,8 +911,30 @@ export function WorkstationPage() {
   });
 
   const exportMutation = useMutation({
-    mutationFn: (scope: 'artifact' | 'checkpoint' | 'project' | 'release') =>
-      exportWorkstationPackage({ scope, artifactId, checkpointId: selectedCheckpointId }, projectId),
+    mutationFn: ({
+      scope,
+      artifactIdOverride,
+      checkpointIdOverride,
+    }: {
+      scope: 'artifact' | 'checkpoint' | 'project' | 'release';
+      artifactIdOverride?: string | null;
+      checkpointIdOverride?: string | null;
+    }) => {
+      const resolvedArtifactId = artifactIdOverride ?? artifactId ?? null;
+      const resolvedCheckpointId = checkpointIdOverride ?? selectedCheckpointId ?? workflowCheckpointId ?? null;
+      if (scope === 'artifact' && !resolvedArtifactId) throw new Error('No document selected');
+      if ((scope === 'checkpoint' || scope === 'release') && !resolvedCheckpointId) {
+        throw new Error('No review gate selected');
+      }
+      return exportWorkstationPackage(
+        {
+          scope,
+          artifactId: resolvedArtifactId,
+          checkpointId: resolvedCheckpointId,
+        },
+        projectId,
+      );
+    },
     onSuccess: (result) => {
       setLatestExport({ label: result.label, download_url: result.download_url });
       addToast(`${result.label} ready`, 'success');
@@ -1091,27 +1166,38 @@ export function WorkstationPage() {
       <div>
         <div className="ws-section-title" style={{ marginBottom: 8 }}>Progress</div>
         <div className="ws-progress-list">
-          {checkpointStates.map((checkpoint) => (
-            <button
-              key={checkpoint.checkpoint_id}
-              type="button"
-              className={`ws-progress-item ${checkpoint.checkpoint_id === currentCheckpoint?.checkpoint_id ? 'current' : ''}`}
-              onClick={() => {
-                const target = graphData?.nodes.find((node) => node.artifact_id === checkpoint.default_artifact_id);
-                if (target) selectNode(target);
-                setInspectorTab('checkpoint');
-              }}
-            >
-              <span>{checkpoint.label}</span>
-              <span className="ws-progress-status">
-                {checkpoint.checkpoint_id === 'planning' && checkpoint.validation_state
-                  ? checkpoint.validation_state.ready
-                    ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                    : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                  : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
-              </span>
-            </button>
-          ))}
+          {checkpointStates.map((checkpoint) => {
+            const targetArtifactId = checkpoint.default_artifact_id ?? null;
+            const target = targetArtifactId
+              ? graphData?.nodes.find((node) => node.artifact_id === targetArtifactId) ?? null
+              : null;
+            return (
+              <button
+                key={checkpoint.checkpoint_id}
+                type="button"
+                className={`ws-progress-item ${checkpoint.checkpoint_id === currentCheckpoint?.checkpoint_id ? 'current' : ''}`}
+                onClick={() => {
+                  if (target) {
+                    selectNode(target);
+                  } else {
+                    setSelectedNodeId(null);
+                    setManualPacketKey(null);
+                    setSelectedCheckpointIdOverride(checkpoint.checkpoint_id);
+                  }
+                  setInspectorTab('checkpoint');
+                }}
+              >
+                <span>{checkpoint.label}</span>
+                <span className="ws-progress-status">
+                  {checkpoint.checkpoint_id === 'planning' && checkpoint.validation_state
+                    ? checkpoint.validation_state.ready
+                      ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                      : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
+                    : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -1160,7 +1246,11 @@ export function WorkstationPage() {
           <div className="ws-section-title">Story Controls</div>
           <div className="ws-section-subtitle">Blueprint-level story settings</div>
         </div>
-        {runtimeCatalog?.selected_framework_id && <Badge label={runtimeCatalog.selected_framework_id} variant="info" />}
+        {selectedFrameworkLabel ? (
+          <Badge label={selectedFrameworkLabel} variant="info" />
+        ) : runtimeCatalog?.framework_registry.length ? (
+          <Badge label="No framework selected" variant="neutral" />
+        ) : null}
       </div>
       <div className="flex gap-2 flex-wrap" style={{ marginBottom: 12 }}>
         {runtimeCatalog?.framework_registry.map((framework) => {
@@ -1179,6 +1269,11 @@ export function WorkstationPage() {
         })}
       </div>
       {runtimeCatalog?.governance_note && <p className="text-xs text-muted" style={{ marginBottom: 12 }}>{runtimeCatalog.governance_note}</p>}
+      {!runtimeCatalog?.selected_framework_id && runtimeCatalog?.framework_registry.length ? (
+        <p className="text-xs text-muted" style={{ marginBottom: 12 }}>
+          No framework is selected yet. Choose one when you want the Blueprint and planning labels to follow a named structure.
+        </p>
+      ) : null}
       <div className="flex flex-col gap-2">
         {controls.map((control) => (
           <button
@@ -1189,7 +1284,13 @@ export function WorkstationPage() {
           >
             <div style={{ minWidth: 0, overflow: 'hidden' }}>
               <div className="ws-control-chip-label truncate">{control.group}</div>
-              <div className="ws-control-chip-value truncate">{control.label}: {control.selected_id}</div>
+              <div className="ws-control-chip-value truncate">
+                {control.selected_id
+                  ? `${control.label}: ${control.selected_id}`
+                  : control.control_path === 'story_architecture.framework_id'
+                    ? 'No framework selected'
+                    : control.label}
+              </div>
             </div>
           </button>
         ))}
@@ -1328,8 +1429,8 @@ export function WorkstationPage() {
         </button>
         <button
           className="btn btn-secondary"
-          onClick={() => exportMutation.mutate('release')}
-          disabled={exportMutation.isPending}
+          onClick={() => exportMutation.mutate({ scope: 'release' })}
+          disabled={exportMutation.isPending || !currentCheckpointId}
         >
           Create Export
         </button>
@@ -1659,7 +1760,7 @@ export function WorkstationPage() {
     }
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
-    if (!artifactPayload) return <EmptyState message="No open document selected." />;
+    if (!artifactPayload && workspaceTab !== 'planning') return <EmptyState message="No open document selected." />;
     if (workspaceTab === 'planning') {
       const planningRows = planningQuery.data?.rows ?? [];
       const sortedRows = [...planningRows].sort((a, b) => a.order - b.order);
@@ -1682,7 +1783,7 @@ export function WorkstationPage() {
             </div>
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
-              <span>Story structure framework: {planningQuery.data?.framework_id ?? 'save-the-cat'}</span>
+              <span>Story structure framework: {selectedFrameworkLabel ?? 'Not selected'}</span>
               <span>Blueprint version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
               <span>Context: Planning Board inside Writing Studio</span>
             </div>
@@ -1814,7 +1915,7 @@ export function WorkstationPage() {
     }
     return (
       <div className="structured-data">
-        {Object.entries(artifactPayload).filter(([key]) => key !== 'metadata').map(([key, value]) => (
+        {Object.entries(artifactPayload ?? {}).filter(([key]) => key !== 'metadata').map(([key, value]) => (
           <div key={key} className="structured-data-row">
             <span className="structured-data-key">{key.replace(/_/g, ' ')}</span>
             <span className="structured-data-value">
@@ -1864,8 +1965,20 @@ export function WorkstationPage() {
             <button
               key={action.scope}
               className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => exportMutation.mutate(action.scope)}
-              disabled={exportMutation.isPending || action.available === false}
+              onClick={() => exportMutation.mutate({
+                scope: action.scope,
+                artifactIdOverride: artifactId ? null : action.artifact_id ?? null,
+                checkpointIdOverride: currentCheckpointId ? null : action.checkpoint_id ?? null,
+              })}
+              disabled={
+                exportMutation.isPending
+                || action.available === false
+                || (action.scope === 'artifact' && !(action.artifact_id ?? artifactId))
+                || (
+                  (action.scope === 'checkpoint' || action.scope === 'release')
+                  && !(action.checkpoint_id ?? currentCheckpointId)
+                )
+              }
               title={action.blocked_reason ?? action.description}
             >
               {action.label}
@@ -1926,17 +2039,25 @@ export function WorkstationPage() {
         </div>
       );
     }
+    if (!currentCheckpoint) {
+      return (
+        <div className="flex flex-col gap-3 text-sm">
+          <p><strong>No review gate selected.</strong></p>
+          <p>Select a document, chapter packet, or planning surface to inspect checkpoint details.</p>
+        </div>
+      );
+    }
     return (
       <div className="flex flex-col gap-3 text-sm">
-        <p><strong>{currentCheckpoint?.label ?? 'Review Gate'}</strong></p>
-        <p>{currentCheckpoint?.summary ?? 'Review gate state unavailable.'}</p>
-        <p className="text-xs text-muted">{currentCheckpoint?.default_behavior}</p>
-        {currentCheckpoint?.required_artifact_ids?.length ? (
+        <p><strong>{currentCheckpoint.label}</strong></p>
+        <p>{currentCheckpoint.summary}</p>
+        <p className="text-xs text-muted">{currentCheckpoint.default_behavior}</p>
+        {currentCheckpoint.required_artifact_ids?.length ? (
           <p className="text-xs text-muted">
             Required documents: {currentCheckpoint.required_artifact_ids.join(', ')}
           </p>
         ) : null}
-        {currentCheckpoint?.validation_state && (
+        {currentCheckpoint.validation_state && (
           <div className="card" style={{ padding: 12 }}>
             <p><strong>Gate readiness</strong></p>
             <p className="text-xs text-muted">
@@ -1955,15 +2076,15 @@ export function WorkstationPage() {
             ))}
           </div>
         )}
-        {currentCheckpoint?.blocking_reasons?.map((reason) => (
+        {currentCheckpoint.blocking_reasons?.map((reason) => (
           <p key={reason} className="text-xs text-muted">{reason}</p>
         ))}
         <div className="flex gap-2 flex-wrap">
-          <button className="btn btn-secondary btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'approved' })}>Approve</button>
-          <button className="btn btn-secondary btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'rejected' })}>Reject</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'defaulted' })}>Use suggested default</button>
+          <button className="btn btn-secondary btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'approved' })} disabled={!selectedCheckpointId || checkpointDecisionMutation.isPending}>Approve</button>
+          <button className="btn btn-secondary btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'rejected' })} disabled={!selectedCheckpointId || checkpointDecisionMutation.isPending}>Reject</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'defaulted' })} disabled={!selectedCheckpointId || checkpointDecisionMutation.isPending}>Use suggested default</button>
         </div>
-        <p className="text-xs text-muted">{currentCheckpoint?.review_note ?? 'No explicit review note recorded yet.'}</p>
+        <p className="text-xs text-muted">{currentCheckpoint.review_note ?? 'No explicit review note recorded yet.'}</p>
 
         {/* Dependency / impact visibility for current document */}
         {artifactDependencies.length > 0 && (
@@ -2085,7 +2206,13 @@ export function WorkstationPage() {
               ) : (
                 <>
                   <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
-                  <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}>Details</button>
+                  <button
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}
+                    disabled={!artifactId}
+                  >
+                    Details
+                  </button>
                   {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
                 </>
               )}
@@ -2107,9 +2234,9 @@ export function WorkstationPage() {
                   />
                   Save as revision
                 </label>
-                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending}>Check &amp; Lock Blueprint</button>}
-                {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending}>Unlock</button>}
-                {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>Save</button>}
+                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Check &amp; Lock Blueprint</button>}
+                {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}
+                {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>Save</button>}
               </div>
             )}
           </div>

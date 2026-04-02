@@ -1797,10 +1797,64 @@ describe('Archive Siege workstation page', () => {
       expect(screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i)).toBeInTheDocument();
     });
 
+    expect(screen.getByText('No open document selected.')).toBeInTheDocument();
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
     expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
     expect(getChapterPackets).not.toHaveBeenCalled();
     expect(getRuntimeControlDetail).not.toHaveBeenCalled();
+  });
+
+  it('does not auto-open the first document when the artifact workspace is requested without an explicit selection', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=artifact', {
+      project: archiveSiegeProject,
+    });
+
+    await waitFor(() => expect(screen.getByText('No open document selected.')).toBeInTheDocument());
+    expect(screen.queryByText(/Open document: Novel Spec/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Details' })).toBeDisabled();
+  });
+
+  it('shows an unselected framework state without implying Save the Cat is selected', async () => {
+    const graphWithUnselectedFramework = JSON.parse(JSON.stringify(graphFixture)) as WorkstationGraphResponse;
+    const controls = graphWithUnselectedFramework.runtime_control_catalog?.controls ?? [];
+    const frameworkControl = controls.find(
+      (control) => control.control_path === 'story_architecture.framework_id',
+    );
+    if (!frameworkControl || !graphWithUnselectedFramework.runtime_control_catalog) {
+      throw new Error('Framework control fixture is missing.');
+    }
+    frameworkControl.selected_id = '';
+    frameworkControl.label = 'Unselected framework';
+    frameworkControl.summary = 'No story framework has been selected yet.';
+    graphWithUnselectedFramework.runtime_control_catalog.selected_framework_id = null;
+    graphWithUnselectedFramework.runtime_control_catalog.controls = controls;
+    graphWithUnselectedFramework.surfaced_runtime_controls = controls;
+
+    vi.mocked(getWorkstationGraph).mockResolvedValue(graphWithUnselectedFramework as never);
+    vi.mocked(getRuntimeControlDetail).mockResolvedValue({
+      ...frameworkControl,
+      options: runtimeControlCatalog.framework_registry,
+      payload_preview: {
+        selected_id: '',
+        label: 'Unselected framework',
+      },
+      downstream_effects: [
+        'Updates the selected story framework used by planning and governance.',
+        'Shapes downstream pacing language, structure labels, and editorial context.',
+      ],
+    } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning', {
+      project: archiveSiegeProject,
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Story structure framework: Not selected')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Story structure framework: Save the Cat')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('Story Controls (Advanced)'));
+    expect(screen.getAllByText('No framework selected').length).toBeGreaterThan(0);
   });
 
   it('shows scoped binder error when graph payload is malformed', async () => {

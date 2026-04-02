@@ -382,7 +382,7 @@ export interface WorkstationCheckpointState {
   summary: string;
   default_behavior: string;
   artifact_ids: string[];
-  default_artifact_id: string;
+  default_artifact_id: string | null;
   lock_status: string;
   stage_status: string;
   review_status?: string;
@@ -832,8 +832,8 @@ export interface WorkstationGraphResponse {
   nodes: WorkstationBinderNode[];
   canonical_order: string[];
   revision: number;
-  default_artifact_id?: string;
-  active_checkpoint_id?: string;
+  default_artifact_id?: string | null;
+  active_checkpoint_id?: string | null;
   checkpoint_states?: WorkstationCheckpointState[];
   surfaced_runtime_controls?: RuntimeControlSurface[];
   runtime_control_catalog?: RuntimeControlCatalogResponse;

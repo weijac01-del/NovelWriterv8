@@ -586,7 +586,9 @@ def _archive_siege_runtime_control_selection_map(
         runtime.get("selected_packs", {}) if isinstance(runtime.get("selected_packs"), dict) else {}
     )
     return {
-        "story_architecture.framework_id": framework_id or _archive_siege_selected_framework_id(),
+        "story_architecture.framework_id": (
+            _archive_siege_selected_framework_id() if framework_id is None else framework_id
+        ),
         "runtime_controls.genre_bundle_id": str(runtime.get("genre_bundle_id") or ""),
         "runtime_controls.style_preset_id": str(runtime.get("style_preset_id") or ""),
         "runtime_controls.selected_packs.voice_pack_id": str(
@@ -662,17 +664,33 @@ def _archive_siege_runtime_control_surfaces_cached(
         selected_id = selected_by_path.get(definition["control_path"], "")
         options = definition.get("options", [])
         selected = next((option for option in options if option.get("id") == selected_id), None)
-        if selected is None and options:
+        if (
+            selected is None
+            and options
+            and not (
+                definition["control_path"] == "story_architecture.framework_id"
+                and not selected_id
+            )
+        ):
             selected = options[0]
             selected_id = str(selected.get("id", ""))
         if selected is None:
-            selected = {
-                "id": selected_id,
-                "label": selected_id or definition["group"],
-                "summary": "Runtime control metadata unavailable in this environment.",
-                "provenance": {"source": "repo", "rights": "unknown"},
-                "gating_status": "structured-abstraction-only",
-            }
+            if definition["control_path"] == "story_architecture.framework_id" and not selected_id:
+                selected = {
+                    "id": "",
+                    "label": "Unselected framework",
+                    "summary": "No story framework has been selected yet.",
+                    "provenance": {"source": "registry", "rights": "owned"},
+                    "gating_status": "direct-structured",
+                }
+            else:
+                selected = {
+                    "id": selected_id,
+                    "label": selected_id or definition["group"],
+                    "summary": "Runtime control metadata unavailable in this environment.",
+                    "provenance": {"source": "repo", "rights": "unknown"},
+                    "gating_status": "structured-abstraction-only",
+                }
         controls.append(
             {
                 "control_path": definition["control_path"],
@@ -688,6 +706,78 @@ def _archive_siege_runtime_control_surfaces_cached(
             }
         )
     return tuple(controls)
+
+
+def _generic_runtime_control_default_behavior(control_path: str, group: str) -> str:
+    if control_path == "story_architecture.framework_id":
+        return "No framework has been selected yet. Choose one to establish the project's governing structure."
+    return f"{group} remains an explicit project control surface."
+
+
+def _generic_runtime_control_downstream_effects(control_path: str) -> list[str]:
+    effects = {
+        "story_architecture.framework_id": [
+            "Updates the selected story framework used by planning and governance.",
+            "Shapes downstream pacing language, structure labels, and editorial context.",
+            "Feeds draft-trace metadata and framework-alignment QA notes.",
+        ],
+        "runtime_controls.genre_bundle_id": [
+            "Keeps the genre bundle visible as a selectable control surface.",
+            "Shapes planning expectations, QA posture, and editorial context.",
+        ],
+        "runtime_controls.style_preset_id": [
+            "Shapes draft-trace metadata, line-level QA posture, and revision guardrails.",
+            "Remains visible as an explicit style selection.",
+        ],
+    }
+    return effects.get(
+        control_path,
+        [
+            "Feeds project defaults and chapter-packet trace metadata.",
+            "Constrains QA and editorial analysis through structured controls when required.",
+        ],
+    )
+
+
+def _project_runtime_control_surface_copy(
+    surface: dict[str, Any], *, selected_framework_id: str | None
+) -> dict[str, Any]:
+    neutral = deepcopy(surface)
+    control_path = str(neutral.get("control_path") or "")
+    group = str(neutral.get("group") or control_path or "Runtime control")
+    neutral["default_behavior"] = _generic_runtime_control_default_behavior(control_path, group)
+    if control_path == "story_architecture.framework_id" and selected_framework_id is None:
+        neutral["selected_id"] = ""
+        neutral["label"] = "Unselected framework"
+        neutral["summary"] = "No story framework has been selected yet."
+        neutral["provenance"] = {"source": "registry", "rights": "owned"}
+        neutral["gating_status"] = "available-unselected"
+        neutral["source_path"] = None
+    return neutral
+
+
+def _runtime_control_audit_from_surfaces(
+    surfaces: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    audit: list[dict[str, Any]] = []
+    for surface in surfaces:
+        selected_id = str(surface.get("selected_id") or "")
+        provenance = surface.get("provenance") or {}
+        audit.append(
+            {
+                "ref_id": f"runtime:{surface['control_path']}",
+                "ref_type": "runtime_control",
+                "label": str(
+                    surface.get("label") or surface.get("group") or surface["control_path"]
+                ),
+                "artifact_id": selected_id or None,
+                "revision_id": selected_id or None,
+                "summary": str(surface.get("summary") or surface.get("default_behavior") or ""),
+                "governance_mode": str(surface.get("gating_status") or "active"),
+                "rights_posture": str(provenance.get("rights", "unknown")),
+            }
+        )
+    return audit
 
 
 def _archive_siege_seed_input() -> dict[str, Any]:
@@ -5631,25 +5721,33 @@ def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
     return _generic_runtime_controls_payload(project_id)
 
 
-def _project_selected_framework_id(project_id: str) -> str:
-    spec_payload = (
-        _read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload()
-        if _is_archive_siege_demo_project(project_id)
-        else _project_spec_payload(project_id)
-    )
-    return str((spec_payload.get("story_architecture") or {}).get("framework_id") or "save-the-cat")
+def _project_selected_framework_id(project_id: str) -> str | None:
+    if _is_archive_siege_demo_project(project_id):
+        return _archive_siege_selected_framework_id()
+    spec_id = _project_spec_id_if_available(project_id)
+    if spec_id is None:
+        return None
+    spec_payload = _read_artifact_if_exists(spec_id)
+    if not spec_payload:
+        return None
+    framework_id = (spec_payload.get("story_architecture") or {}).get("framework_id")
+    return str(framework_id) if isinstance(framework_id, str) and framework_id.strip() else None
 
 
 def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
+    selected_framework_id = _project_selected_framework_id(project_id)
+    if _is_archive_siege_demo_project(project_id):
+        return _archive_siege_runtime_control_surfaces()
     surfaces = _archive_siege_runtime_control_surfaces(
         _project_runtime_controls_payload(project_id),
-        _project_selected_framework_id(project_id),
+        selected_framework_id if selected_framework_id is not None else "",
     )
-    return (
-        surfaces
-        if _is_archive_siege_demo_project(project_id)
-        else [_rewrite_project_copy(surface, project_id) for surface in surfaces]
-    )
+    return [
+        _project_runtime_control_surface_copy(
+            surface, selected_framework_id=selected_framework_id
+        )
+        for surface in surfaces
+    ]
 
 
 def _runtime_control_downstream_effects() -> dict[str, str]:
@@ -5683,15 +5781,11 @@ def _project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
     if spec_id is None:
         return _empty_project_runtime_control_catalog(project_id)
     surfaces = _project_runtime_control_surfaces(project_id)
-    framework_surface = next(
-        (item for item in surfaces if item["control_path"] == "story_architecture.framework_id"),
-        {"selected_id": "save-the-cat"},
-    )
     return {
         "project_id": project_id,
         "spec_id": spec_id,
         "framework_registry": _story_framework_registry(),
-        "selected_framework_id": framework_surface["selected_id"],
+        "selected_framework_id": _project_selected_framework_id(project_id),
         "controls": surfaces,
         "surfaces": surfaces,
         "governance_note": (
@@ -5715,14 +5809,45 @@ def _project_runtime_control_detail(project_id: str, control_path: str) -> dict[
             status_code=404,
             detail="Runtime controls are not available until the project Blueprint exists.",
         )
-    detail = _archive_siege_runtime_control_detail(control_path)
-    if "project_id" in detail:
-        detail["project_id"] = project_id
-    return (
-        detail
-        if _is_archive_siege_demo_project(project_id)
-        else _rewrite_project_copy(detail, project_id)
+    if _is_archive_siege_demo_project(project_id):
+        detail = _archive_siege_runtime_control_detail(control_path)
+        if "project_id" in detail:
+            detail["project_id"] = project_id
+        return detail
+    surface = next(
+        (
+            item
+            for item in _project_runtime_control_surfaces(project_id)
+            if item["control_path"] == control_path
+        ),
+        None,
     )
+    if surface is None:
+        raise HTTPException(status_code=404, detail="Runtime control not found.")
+    preview: Any
+    source_path = surface.get("source_path")
+    if isinstance(source_path, str):
+        absolute = _asset_repo_root() / source_path
+        if absolute.exists():
+            if absolute.suffix.lower() == ".json":
+                preview = json.loads(absolute.read_text(encoding="utf-8"))
+            else:
+                preview = absolute.read_text(encoding="utf-8")
+        else:
+            preview = None
+    else:
+        preview = {
+            "selected_id": surface.get("selected_id") or None,
+            "label": surface.get("label"),
+            "summary": surface.get("summary"),
+        }
+    return {
+        **surface,
+        "project_id": project_id,
+        "payload_preview": preview,
+        "options": _project_runtime_control_options(control_path),
+        "downstream_effects": _generic_runtime_control_downstream_effects(control_path),
+    }
 
 
 def _empty_project_release_state(blocker: str) -> dict[str, Any]:
@@ -5880,10 +6005,7 @@ def _project_predraft_reference_payloads(
 def _project_runtime_control_audit(project_id: str) -> list[dict[str, Any]]:
     if _is_archive_siege_demo_project(project_id):
         return _archive_siege_runtime_control_audit()
-    return _archive_siege_runtime_control_audit(
-        _project_runtime_controls_payload(project_id),
-        _project_selected_framework_id(project_id),
-    )
+    return _runtime_control_audit_from_surfaces(_project_runtime_control_surfaces(project_id))
 
 
 def _project_governing_context(
@@ -5900,7 +6022,7 @@ def _project_governing_context(
         )
     )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
-    framework_id = (spec.get("story_architecture") or {}).get("framework_id") or "save-the-cat"
+    framework_id = _project_selected_framework_id(project_id) or "save-the-cat"
     return {
         "spec": spec,
         "runtime_controls": runtime,

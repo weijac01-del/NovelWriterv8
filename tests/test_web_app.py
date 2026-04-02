@@ -389,6 +389,85 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
         == "Runtime controls are not available until the project Blueprint exists."
     )
 
+    spec_id = "SPEC-PLAIN-001"
+    session_id = f"{project_id}-session"
+    web_app_module._write_json(
+        web_app_module._golden_path_session_path(session_id),
+        {
+            "run_id": session_id,
+            "project_id": project_id,
+            "project_title": "Plain Project",
+            "status": "completed",
+            "created_at": "2026-04-02T00:00:00Z",
+            "updated_at": "2026-04-02T00:00:00Z",
+            "prepared": {
+                "input": {
+                    "title": "Plain Project",
+                }
+            },
+            "spec_review": {},
+            "result": {
+                "spec_id": spec_id,
+                "spec_locked": False,
+                "qa_passed": False,
+                "revision_applied": False,
+                "stages": [],
+            },
+        },
+    )
+    web_app_module._write_json(
+        web_app_module._artifact_path(spec_id),
+        {
+            "metadata": {
+                "id": spec_id,
+                "type": "novel_spec",
+                "status": "active",
+                "version": "v1.0",
+                "created": "2026-04-02",
+                "updated": "2026-04-02",
+            },
+            "story_architecture": {
+                "theme_statement": "Truth remains governed by the project itself.",
+            },
+            "runtime_controls": {},
+            "style_controls": {},
+        },
+    )
+
+    seeded_catalog = client.get(
+        "/api/workstation/runtime-controls/catalog", params={"project_id": project_id}
+    )
+    assert seeded_catalog.status_code == 200
+    seeded_body = seeded_catalog.json()
+    assert seeded_body["selected_framework_id"] is None
+    framework_surface = next(
+        item
+        for item in seeded_body["controls"]
+        if item["control_path"] == "story_architecture.framework_id"
+    )
+    assert framework_surface["selected_id"] == ""
+    assert framework_surface["label"] == "Unselected framework"
+    assert "Archive Siege" not in framework_surface["default_behavior"]
+    assert "flagship" not in framework_surface["default_behavior"].lower()
+    assert "Archive Siege" not in seeded_body["governance_note"]
+
+    seeded_detail = client.get(
+        "/api/workstation/runtime-controls/detail",
+        params={
+            "project_id": project_id,
+            "control_path": "story_architecture.framework_id",
+        },
+    )
+    assert seeded_detail.status_code == 200
+    seeded_detail_body = seeded_detail.json()
+    assert seeded_detail_body["selected_id"] == ""
+    assert seeded_detail_body["label"] == "Unselected framework"
+    assert "Archive Siege" not in seeded_detail_body["default_behavior"]
+    assert all(
+        "Archive Siege" not in str(effect)
+        for effect in seeded_detail_body["downstream_effects"]
+    )
+
 
 def test_create_app_routes_avoid_scattered_demo_constant_branching():
     import inspect

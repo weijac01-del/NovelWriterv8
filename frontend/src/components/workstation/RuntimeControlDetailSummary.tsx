@@ -15,11 +15,12 @@ const formatValue = (value: unknown): string => {
 };
 
 export function RuntimeControlDetailSummary({ detail }: Props) {
+  const selectedLabel = detail.selected_id || 'Not selected yet';
   return (
     <div style={{ marginTop: 12, borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 12 }}>
       <p className="text-sm" style={{ fontWeight: 600 }}>{detail.label}</p>
       <p className="text-xs text-muted">{detail.summary}</p>
-      <p className="text-xs text-muted">Selected: {detail.selected_id}</p>
+      <p className="text-xs text-muted">Selected: {selectedLabel}</p>
       {detail.provenance && (
         <p className="text-xs text-muted">
           Source: {detail.provenance.source ?? '—'} · Rights: {detail.provenance.rights ?? '—'}
