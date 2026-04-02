@@ -10,8 +10,8 @@
 }
 
 .planning-hub-intro {
-  border: 1px solid var(--border-color);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg)) 0%, var(--card-bg) 48%);
+  border: 1px solid var(--color-border, #e2e8f0);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary, #2563eb) 6%, var(--color-bg, #ffffff)) 0%, var(--color-bg, #ffffff) 48%);
 }
 
 .planning-hub-intro-body {
@@ -26,10 +26,10 @@
 }
 
 .planning-hub-stat-box {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 10px;
   padding: 0.6rem 0.75rem;
-  background: color-mix(in srgb, var(--surface-muted) 70%, transparent);
+  background: color-mix(in srgb, var(--color-bg-secondary, #f8fafc) 70%, transparent);
   font-size: 0.9rem;
 }
 
@@ -47,14 +47,14 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 12px;
   padding: 0.85rem;
   transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .planning-hub-board-row:hover {
-  border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-color));
+  border-color: color-mix(in srgb, var(--color-primary, #2563eb) 50%, var(--color-border, #e2e8f0));
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   transform: translateY(-1px);
 }
@@ -77,8 +77,8 @@
 
 .planning-hub-board-run {
   font-size: 0.75rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
+  color: var(--color-text-secondary, #475569);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
 }
@@ -87,7 +87,7 @@
 .planning-hub-board-meta {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--color-text-secondary, #475569);
 }
 
 .planning-hub-board-meta {
@@ -108,10 +108,10 @@
 .planning-toolbar {
   display: grid;
   gap: 0.5rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 12px;
   padding: 0.65rem;
-  background: var(--card-bg);
+  background: var(--color-bg, #ffffff);
 }
 
 .planning-view-tabs {
@@ -122,7 +122,7 @@
 
 .planning-view-tab {
   text-align: left;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 10px;
   background: transparent;
   padding: 0.5rem 0.65rem;
@@ -134,8 +134,8 @@
 }
 
 .planning-view-tab.active {
-  border-color: color-mix(in srgb, var(--accent-primary) 60%, var(--border-color));
-  background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
+  border-color: color-mix(in srgb, var(--color-primary, #2563eb) 60%, var(--color-border, #e2e8f0));
+  background: color-mix(in srgb, var(--color-primary, #2563eb) 12%, var(--color-bg, #ffffff));
 }
 
 .planning-view-tab-label {
@@ -147,7 +147,7 @@
 .planning-view-tab-description {
   display: block;
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: var(--color-text-secondary, #475569);
   margin-top: 0.2rem;
 }
 
@@ -164,18 +164,18 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.3rem 0.8rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 10px;
   padding: 0.65rem 0.75rem;
-  background: var(--card-bg);
+  background: var(--color-bg, #ffffff);
   transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .planning-binder-row:hover,
 .planning-binder-row.active {
-  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
-  background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary, #2563eb) 55%, var(--color-border, #e2e8f0));
+  background: color-mix(in srgb, var(--color-primary, #2563eb) 8%, var(--color-bg, #ffffff));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary, #2563eb) 18%, transparent);
 }
 
 .planning-binder-row-primary h4 {
@@ -188,16 +188,16 @@
   display: flex;
   gap: 0.75rem;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--color-text-secondary, #475569);
 }
 
 .planning-binder-row-chevron {
-  color: var(--text-muted);
+  color: var(--color-text-secondary, #475569);
   font-size: 1.15rem;
 }
 
 .outline-item {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 10px;
   padding: 0.7rem;
   margin: 0;
@@ -206,8 +206,8 @@
 
 .outline-item.active,
 .outline-item:hover {
-  border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
-  background: color-mix(in srgb, var(--accent-primary) 7%, var(--card-bg));
+  border-color: color-mix(in srgb, var(--color-primary, #2563eb) 55%, var(--color-border, #e2e8f0));
+  background: color-mix(in srgb, var(--color-primary, #2563eb) 7%, var(--color-bg, #ffffff));
 }
 
 .cork-grid {
@@ -216,16 +216,16 @@
 }
 
 .cork-card {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 12px;
   padding: 0.7rem;
-  background: var(--card-bg);
+  background: var(--color-bg, #ffffff);
   transition: border-color 140ms ease, box-shadow 160ms ease;
 }
 
 .cork-card.selected {
-  border-color: color-mix(in srgb, var(--accent-primary) 58%, var(--border-color));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary, #2563eb) 58%, var(--color-border, #e2e8f0));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary, #2563eb) 20%, transparent);
 }
 
 .cork-card.dragging {
@@ -243,11 +243,11 @@
 }
 
 .cork-card-drag-handle {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border, #e2e8f0);
   border-radius: 8px;
   padding: 0.3rem 0.45rem;
-  background: color-mix(in srgb, var(--surface-muted) 75%, transparent);
-  color: var(--text-muted);
+  background: color-mix(in srgb, var(--color-bg-secondary, #f8fafc) 75%, transparent);
+  color: var(--color-text-secondary, #475569);
   cursor: grab;
   line-height: 1;
 }
@@ -268,5 +268,5 @@
 .cork-card-hint {
   margin-top: 0.45rem;
   font-size: 0.76rem;
-  color: var(--text-muted);
+  color: var(--color-text-secondary, #475569);
 }
