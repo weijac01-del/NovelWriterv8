@@ -29,6 +29,7 @@ Escalate only if the task actually grows.
 ### Docs-only scoped task (default)
 - Read touched docs first.
 - Read only directly relevant supporting docs for factual alignment.
+- Read `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before doc work that changes live behavior claims, contributor instructions, or repo status.
 - Do **not** require broad canon sweeps for ordinary documentation edits.
 
 ### Moderate docs task
@@ -58,8 +59,10 @@ Escalate only if the task actually grows.
 ## Rules
 - Preserve pipeline-first framing over app-shell framing.
 - Preserve writer-downstream framing.
-- Preserve distinction between vision, current reality, MVP, and Perfect.
+- Preserve distinction between architecture canon, current implementation truth, active issue tracking, archive/history, and future intent.
 - Do not weaken lock-before-draft, QA gating, continuity, or revision language.
-- Do not remove or demote foundational planning docs in `docs/project-instructions/`.
+- Resolve doc impact before handoff by updating `docs/CURRENT_STATE.md`, `docs/ACTIVE_ISSUES.md`, or `docs/status/DOC_IMPACT.yaml`.
+- Do not report completion until doc impact is resolved.
+- End completion messages with a `Doc impact` section.
 - Report exactly what was and was not verified (validation honesty is mandatory).
 - Do not trigger full backend/frontend setup from docs-only scoped tasks.

@@ -320,15 +320,10 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
         repo_root = Path.cwd()
     canonical = {
         "README.md": ("README.md",),
-        "AI_AGENT_START_HERE.md": ("AI_AGENT_START_HERE.md", "docs/guides/AI_AGENT_START_HERE.md"),
-        "MVP_GOLDEN_PATH.md": ("MVP_GOLDEN_PATH.md", "docs/mvp/MVP_GOLDEN_PATH.md"),
-        "MVP_ACCEPTANCE_CRITERIA.md": (
-            "MVP_ACCEPTANCE_CRITERIA.md",
-            "docs/mvp/MVP_ACCEPTANCE_CRITERIA.md",
-        ),
-        "PRODUCT_FOUNDATION.md": ("PRODUCT_FOUNDATION.md", "docs/product/PRODUCT_FOUNDATION.md"),
-        "SYSTEM_WORKFLOW.md": ("SYSTEM_WORKFLOW.md", "docs/product/SYSTEM_WORKFLOW.md"),
-        "MASTER_MANIFEST.json": ("MASTER_MANIFEST.json", "docs/MASTER_MANIFEST.json"),
+        "docs/architecture/README.md": ("docs/architecture/README.md",),
+        "docs/CURRENT_STATE.md": ("docs/CURRENT_STATE.md",),
+        "docs/ACTIVE_ISSUES.md": ("docs/ACTIVE_ISSUES.md",),
+        "docs/status/DOC_IMPACT.yaml": ("docs/status/DOC_IMPACT.yaml",),
         "pyproject.toml": ("pyproject.toml",),
     }
     results: list[CheckResult] = []

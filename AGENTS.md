@@ -52,32 +52,30 @@ If scope expands into another class, escalate at that point.
 - Read touched files first.
 - Read immediate dependencies only as needed.
 - Read the minimum governing docs needed for accuracy.
+- Read `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before work that can change live behavior, current implementation claims, or open issue status.
 - Do **not** block simple tasks on broad canon sweeps.
 
 ### Moderate
 - Read impacted implementation files plus relevant architecture/product docs for that surface.
+- Read `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before implementation or contributor-truth changes.
 - Expand reading only when assumptions cross boundaries.
 
 ### Architecture / cross-cutting
 - Use the full canon-heavy reading bar before implementation claims.
 - Required order for this class:
   1. `docs/architecture/README.md`
-  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
-  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
-  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
-  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
-  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
-  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
-  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
-  10. `README.md`
-  11. `docs/guides/AI_AGENT_START_HERE.md`
-  12. `docs/product/PRODUCT_FOUNDATION.md`
-  13. `docs/product/SYSTEM_WORKFLOW.md`
-  14. `docs/project-instructions/Project Overview.md`
-  15. `docs/mvp/Development_Tracker_MVP.md`
-  16. `docs/mvp/Development_Tracker_Perfect.md`
-  17. `docs/project-instructions/Checklist and Status.md`
+  2. `docs/CURRENT_STATE.md`
+  3. `docs/ACTIVE_ISSUES.md`
+  4. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  5. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  6. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  7. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  8. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  9. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  10. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  11. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+  12. `docs/architecture/09_CANONICAL_SYSTEM_TERMINOLOGY_STACK.md`
+  13. `README.md`
 
 ---
 
@@ -140,3 +138,18 @@ Repo-native shortcuts remain available: `make install`, `make test`, `make test-
 - Do not rename internal identifiers, schema fields, or compatibility literals unless explicitly required and migration-safe.
 
 If docs and local convenience conflict, follow docs. For architecture/cross-cutting work, architecture canon docs in `docs/architecture/` are controlling authority.
+
+---
+
+## 6) Documentation Governance / Doc Impact Resolution
+
+- `docs/CURRENT_STATE.md` is the authoritative current implementation truth.
+- `docs/ACTIVE_ISSUES.md` is the authoritative open issue ledger.
+- Before relevant work, read those status docs in addition to the proportional reading required by task class.
+- As the final repo-editing step, resolve doc impact by doing exactly one of the following:
+  - update `docs/CURRENT_STATE.md`
+  - update `docs/ACTIVE_ISSUES.md`
+  - update `docs/status/DOC_IMPACT.yaml` with `result: no_doc_impact` and a concrete justification
+- Do **not** report completion until doc impact is resolved.
+- Final completion messages must include a `Doc impact` section that states which path was taken.
+- Do **not** create parallel status trackers or leave stale authority references behind.

@@ -2,9 +2,9 @@
 id: DOC-CONTRIBUTING
 type: policy
 status: active
-version: v1.2
+version: v1.3
 created: 2025-01-28
-updated: 2026-03-31
+updated: 2026-04-02
 depends_on:
   - DOC-FILE-MANAGEMENT
 tags: [contributing, governance]
@@ -22,10 +22,9 @@ Before making changes, read these in order:
 
 1. [`README.md`](README.md) — current top-level product story and surface model
 2. [`docs/architecture/README.md`](docs/architecture/README.md) — controlling architecture canon
-3. [`docs/guides/AI_AGENT_START_HERE.md`](docs/guides/AI_AGENT_START_HERE.md) — contributor operating rules
-4. [`docs/product/PRODUCT_FOUNDATION.md`](docs/product/PRODUCT_FOUNDATION.md) — product thesis and invariants
-5. [`docs/product/SYSTEM_WORKFLOW.md`](docs/product/SYSTEM_WORKFLOW.md) — governed lifecycle
-6. [`docs/mvp/Development_Tracker_MVP.md`](docs/mvp/Development_Tracker_MVP.md) — active implementation truth hub
+3. [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md) — authoritative current implementation truth
+4. [`docs/ACTIVE_ISSUES.md`](docs/ACTIVE_ISSUES.md) — authoritative open issue ledger
+5. [`AGENTS.md`](AGENTS.md) — contributor/agent operating protocol for task classification, reading, validation, and doc impact
 
 If you need historical context, treat dated audits and old planning docs as historical evidence only.
 
@@ -59,6 +58,7 @@ If you need historical context, treat dated audits and old planning docs as hist
 - Preserve the project-first surface model and current-project context rules.
 - Do not reintroduce stale route names or obsolete surface hierarchies into contributor-facing docs.
 - If you touch truth docs, keep canon/current reality/historical/future layers explicit.
+- Resolve doc impact before you call work complete: update `docs/CURRENT_STATE.md`, update `docs/ACTIVE_ISSUES.md`, or record a justified `no_doc_impact` receipt in `docs/status/DOC_IMPACT.yaml`.
 
 ## Local development setup
 

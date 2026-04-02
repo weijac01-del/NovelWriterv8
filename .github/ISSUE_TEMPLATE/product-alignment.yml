@@ -12,7 +12,7 @@ body:
     attributes:
       label: Required reading completed
       options:
-        - label: I reviewed README.md, AI_AGENT_START_HERE.md, PRODUCT_FOUNDATION.md, and SYSTEM_WORKFLOW.md.
+        - label: I reviewed README.md, docs/architecture/README.md, docs/CURRENT_STATE.md, and docs/ACTIVE_ISSUES.md.
           required: true
   - type: textarea
     id: drift

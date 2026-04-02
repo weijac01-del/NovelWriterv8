@@ -79,5 +79,6 @@ The backend/runtime remains authoritative for state transitions and outcomes.
 
 - **Top-level product story:** [`../README.md`](../README.md)
 - **Architecture canon:** [`../docs/architecture/README.md`](../docs/architecture/README.md)
-- **Current implementation truth hub:** [`../docs/mvp/Development_Tracker_MVP.md`](../docs/mvp/Development_Tracker_MVP.md)
-- **Developer setup:** [`../docs/guides/canonical_quickstart.md`](../docs/guides/canonical_quickstart.md)
+- **Current implementation truth:** [`../docs/CURRENT_STATE.md`](../docs/CURRENT_STATE.md)
+- **Open issue ledger:** [`../docs/ACTIVE_ISSUES.md`](../docs/ACTIVE_ISSUES.md)
+- **Contributor protocol:** [`../AGENTS.md`](../AGENTS.md)

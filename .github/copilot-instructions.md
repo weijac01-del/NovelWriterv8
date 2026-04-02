@@ -46,31 +46,29 @@ Do not use architecture / cross-cutting as a lazy default. Use it only when the 
 ### Scoped (default)
 - Inspect touched files + immediate dependencies first.
 - Read only minimum governing docs needed for that task.
+- Read `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before work that can change live behavior, current implementation claims, or open issue status.
 - Do **not** require broad canon reading before simple tasks.
 
 ### Moderate
 - Read impacted code paths and the most relevant canon/product docs for affected surfaces.
+- Read `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before implementation or contributor-truth changes.
 
 ### Architecture / cross-cutting
 - Apply heavy reading bar before implementation claims.
 - Required sequence:
   1. `docs/architecture/README.md`
-  2. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
-  3. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
-  4. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
-  5. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
-  6. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
-  7. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
-  8. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
-  9. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
-  10. `README.md`
-  11. `docs/guides/AI_AGENT_START_HERE.md`
-  12. `docs/product/PRODUCT_FOUNDATION.md`
-  13. `docs/product/SYSTEM_WORKFLOW.md`
-  14. `docs/project-instructions/Project Overview.md`
-  15. `docs/mvp/Development_Tracker_MVP.md`
-  16. `docs/mvp/Development_Tracker_Perfect.md`
-  17. `docs/project-instructions/Checklist and Status.md`
+  2. `docs/CURRENT_STATE.md`
+  3. `docs/ACTIVE_ISSUES.md`
+  4. `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+  5. `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`
+  6. `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`
+  7. `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`
+  8. `docs/architecture/05_WORKFLOW_MODES_SPEC.md`
+  9. `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`
+  10. `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+  11. `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`
+  12. `docs/architecture/09_CANONICAL_SYSTEM_TERMINOLOGY_STACK.md`
+  13. `README.md`
 
 ---
 
@@ -140,6 +138,18 @@ make lint
 - Do **not** claim full validation if you ran only a subset.
 - If a command fails/hangs/is skipped, report the exact command and reason.
 - Classify failures as pre-existing, introduced by your change, or environment-limited.
+
+---
+
+## Documentation Governance / Doc Impact Resolution
+
+- `docs/CURRENT_STATE.md` is the authoritative current implementation truth.
+- `docs/ACTIVE_ISSUES.md` is the authoritative open issue ledger.
+- Before relevant work, read those status docs in addition to the task-class reading bar.
+- Final repo-editing step: either update `docs/CURRENT_STATE.md`, update `docs/ACTIVE_ISSUES.md`, or update `docs/status/DOC_IMPACT.yaml` with `result: no_doc_impact` plus a concrete justification.
+- Do not report completion until doc impact is resolved.
+- Final completion messages must include a `Doc impact` section.
+- Do not create parallel status trackers or leave stale authority references behind.
 
 ---
 

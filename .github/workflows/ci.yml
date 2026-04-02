@@ -6,6 +6,20 @@ on:
   pull_request:
 
 jobs:
+  doc-impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ensure origin/main is available
+        run: git fetch origin main --depth=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate documentation impact
+        run: python scripts/check_doc_impact.py
+
   python-tests:
     runs-on: ubuntu-latest
     strategy:

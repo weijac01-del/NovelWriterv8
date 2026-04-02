@@ -1,0 +1,11 @@
+# Update this receipt only when a change does not directly update
+# docs/CURRENT_STATE.md or docs/ACTIVE_ISSUES.md.
+
+result: pending
+current_state_updated: false
+active_issues_updated: false
+current_state_sections: []
+active_issues_changes: []
+justification: "Update this file only for a justified no_doc_impact result."
+related_code_paths: []
+verification_summary: []
