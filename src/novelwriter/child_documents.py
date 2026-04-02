@@ -42,6 +42,13 @@ CHILD_DOCUMENT_TYPES = (
     "revision_plan",
 )
 
+# Governed documents that are intentionally NOT Blueprint child documents.
+# These documents have authoritative schema/model presence, but they are
+# not extracted directly from ``novel_spec`` during child-document migration.
+GOVERNED_NON_CHILD_DOCUMENT_TYPES = (
+    "revision_pass_brief",
+)
+
 # Mapping from child doc type to the NovelSpec inline field(s) it replaces
 FIELD_OWNERSHIP_MAP: dict[str, list[str]] = {
     "market_positioning": ["commercial_positioning"],

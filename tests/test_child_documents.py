@@ -21,6 +21,7 @@ import pytest
 from novelwriter.child_documents import (
     CHILD_DOCUMENT_TYPES,
     FIELD_OWNERSHIP_MAP,
+    GOVERNED_NON_CHILD_DOCUMENT_TYPES,
     build_child_linked_refs,
     build_child_summaries,
     extract_child_documents,
@@ -295,6 +296,7 @@ class TestChildDocumentAPI:
         assert resp.status_code == 200
         data = resp.json()
         assert set(data["types"]) == set(CHILD_DOCUMENT_TYPES)
+        assert set(data["governed_non_child_types"]) == set(GOVERNED_NON_CHILD_DOCUMENT_TYPES)
 
     def test_get_labels(self, client):
         resp = client.get("/api/child-documents/labels")
@@ -317,6 +319,11 @@ class TestChildDocumentAPI:
 
     def test_invalid_document_type(self, client):
         resp = client.get("/api/child-documents/PROJ-EMPTY/nonexistent_type")
+        assert resp.status_code == 400
+
+
+    def test_revision_pass_brief_rejected_by_child_document_routes(self, client):
+        resp = client.get("/api/child-documents/PROJ-EMPTY/revision_pass_brief")
         assert resp.status_code == 400
 
     def test_save_and_retrieve_child_document(self, client):
@@ -466,15 +473,12 @@ class TestEdgeCases:
 
 
 class TestRevisionExecutionSettlement:
-    """Revision-pass-brief is a first-class governed document per ADR_0002 §9.
+    """Canonical rule: revision_pass_brief is governed but not a Blueprint child document.
 
-    The revision_plan child document is first-class and extracted from the
-    Blueprint.  The revision_pass_brief is a first-class standalone governed
-    document that derives from the revision plan.  It is registered in the
-    schema model registry and has a corresponding example file.
-
-    revision_execution remains explicitly deferred from the first extraction
-    wave and is NOT a child document type.
+    The revision_plan child document is extracted from the Blueprint.
+    revision_pass_brief is a first-class governed standalone document that
+    derives from revision work and remains outside child-document migration
+    and child-document CRUD routes by design.
     """
 
     def test_revision_plan_is_first_class(self):
@@ -488,7 +492,8 @@ class TestRevisionExecutionSettlement:
         assert (EXAMPLES_DIR / "revision_pass_brief.json").exists()
 
     def test_revision_pass_brief_not_child_document(self):
-        """revision_pass_brief derives from revision_plan, not from the Blueprint."""
+        """revision_pass_brief is intentionally excluded from child-doc registries."""
+        assert "revision_pass_brief" in GOVERNED_NON_CHILD_DOCUMENT_TYPES
         assert "revision_pass_brief" not in CHILD_DOCUMENT_TYPES
 
     def test_revision_execution_still_deferred(self):

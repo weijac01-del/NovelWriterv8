@@ -225,7 +225,9 @@ The writer-facing governing design document should be called the **Novel Bluepri
 #### Revision Pass Brief
 **Purpose:** discrete repair-pass / revision-pass execution document
 **Modes:** all governed flows
-**First-class:** yes conceptually; should become fully real across schema/model/example/test layers
+**First-class:** yes as a governed standalone document
+
+**Canonical boundary rule:** `revision_pass_brief` is **not** a Blueprint child document. It remains governed and first-class in schema/model/example/test layers, but it is intentionally excluded from Blueprint child-document extraction registries and child-document CRUD API flows.
 
 #### Editorial Review Results
 **Purpose:** structured quality findings

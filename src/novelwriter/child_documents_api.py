@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from novelwriter.child_documents import (
     CHILD_DOCUMENT_TYPES,
     FIELD_OWNERSHIP_MAP,
+    GOVERNED_NON_CHILD_DOCUMENT_TYPES,
     get_field_ownership,
     is_legacy_blueprint,
     upgrade_legacy_blueprint,
@@ -133,6 +134,7 @@ class ChildDocumentTypesResponse(BaseModel):
 
     types: list[str]
     field_ownership_map: dict[str, list[str]]
+    governed_non_child_types: list[str]
 
 
 class RegisterGovernanceRequest(BaseModel):
@@ -197,6 +199,7 @@ async def list_child_document_types() -> ChildDocumentTypesResponse:
     return ChildDocumentTypesResponse(
         types=list(CHILD_DOCUMENT_TYPES),
         field_ownership_map=FIELD_OWNERSHIP_MAP,
+        governed_non_child_types=list(GOVERNED_NON_CHILD_DOCUMENT_TYPES),
     )
 
 

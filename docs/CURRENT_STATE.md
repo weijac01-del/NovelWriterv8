@@ -20,3 +20,5 @@ This is the live source of truth for verified current repository status.
 ## Scope notes
 - This file records verified current truth, not a full repo-wide feature audit.
 - Historical materials outside the live docs surface remain background-only until explicitly revalidated.
+- `revision_pass_brief` is currently canonicalized as a governed standalone document (schema-backed) and intentionally excluded from Blueprint child-document registries and child-document API extraction/roundtrip flows.
+
