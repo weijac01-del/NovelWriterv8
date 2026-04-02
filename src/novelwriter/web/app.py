@@ -57,6 +57,7 @@ from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_STRUCTURE_ID,
     ARCHIVE_SIEGE_WORLD_RULES_ID,
 )
+from novelwriter.web.demo.archive_siege_provider import ArchiveSiegeProvider
 from novelwriter.web.workflow_jobs import execute_locked_spec_job, workflow_runtime_metadata
 
 try:
@@ -1815,7 +1816,7 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
 
 
 def _chapter_packet_identity(chapter_number: int, project_id: str) -> str:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return f"CHPK-ARCHIVE-{chapter_number:03d}"
     return f"CHPK-{project_id}-{chapter_number:03d}"
 
@@ -1827,7 +1828,7 @@ def _chapter_packet_revision_id(packet_id: str, revision_number: int) -> str:
 def _chapter_packet_current_ids(state: dict[str, Any]) -> dict[str, str]:
     mapping = state.setdefault("chapter_packet_current_ids", {})
     project_id = str(state.get("project_id") or "")
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         for chapter in _archive_siege_planning_chapters():
             packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
             mapping.setdefault(packet_id, packet_id)
@@ -3336,6 +3337,17 @@ def _new_id(prefix: str) -> str:
     return f"{prefix}-{secrets.token_hex(3).upper()}"
 
 
+@lru_cache(maxsize=1)
+def _archive_siege_demo_provider() -> ArchiveSiegeProvider:
+    return ArchiveSiegeProvider(
+        ensure_seeded=_ensure_archive_siege_seeded,
+        project_record=_archive_siege_project_record,
+        runtime_control_definitions_builder=_archive_siege_runtime_control_definitions,
+        runtime_control_options_builder=_archive_siege_runtime_control_options,
+        seed_artifacts_builder=_archive_siege_seed_artifacts,
+    )
+
+
 def _is_archive_siege_demo_project(project_id: str | None) -> bool:
     """Return True when *project_id* is the Archive Siege demo project.
 
@@ -3349,7 +3361,7 @@ def _is_archive_siege_demo_project(project_id: str | None) -> bool:
     ``is_demo`` flag when demo content is decoupled from the main app
     module.
     """
-    return bool(project_id) and project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    return _archive_siege_demo_provider().is_demo_project(project_id)
 
 
 def _is_archive_siege_demo_artifact(artifact_id: str | None) -> bool:
@@ -3357,7 +3369,7 @@ def _is_archive_siege_demo_artifact(artifact_id: str | None) -> bool:
 
     See ``_is_archive_siege_demo_project`` for the isolation rationale.
     """
-    return bool(artifact_id) and artifact_id in ARCHIVE_SIEGE_DEMO_ARTIFACT_IDS
+    return _archive_siege_demo_provider().is_demo_artifact(artifact_id)
 
 
 def _project_continuity_ledger_id(project_id: str) -> str:
@@ -3741,7 +3753,7 @@ def _golden_path_session_project_id(session: GoldenPathSessionState) -> str | No
 
 
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         # Only return the demo session if it was explicitly seeded to disk
         if _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists():
             return _archive_siege_session_state()
@@ -5386,7 +5398,7 @@ def _guided_project_state(session: GoldenPathSessionState) -> dict[str, Any]:
 
 
 def _default_workstation_state(project_id: str) -> dict[str, Any]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_project_state(project_id)
     session = _golden_path_session_for_project(project_id)
     if session is not None:
@@ -5428,7 +5440,7 @@ def _project_run_id(project_id: str) -> str | None:
 
 
 def _project_spec_id(project_id: str) -> str:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return ARCHIVE_SIEGE_SPEC_ID
     state = _default_workstation_state(project_id)
     spec_id = state.get("default_artifact_id")
@@ -5513,7 +5525,7 @@ def _generic_runtime_controls_payload(project_id: str) -> dict[str, Any]:
 
 
 def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_runtime_controls_payload()
     return _generic_runtime_controls_payload(project_id)
 
@@ -5589,7 +5601,7 @@ def _project_planning_rows(project_id: str) -> list[dict[str, Any]]:
 
 
 def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_planning_chapters()
     planning_artifact = _project_planning_artifact(project_id)
     chapters: list[dict[str, Any]] = []
@@ -5615,7 +5627,7 @@ def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
 def _project_compiled_snapshot(
     project_id: str, spec_payload: dict[str, Any] | None = None
 ) -> dict[str, Any]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_compiled_snapshot(spec_payload)
     spec = spec_payload or _project_spec_payload(project_id)
     spec_id = _project_spec_id(project_id)
@@ -5637,7 +5649,7 @@ def _project_compiled_snapshot(
 def _project_predraft_reference_payloads(
     project_id: str, spec_payload: dict[str, Any] | None = None
 ) -> dict[str, dict[str, Any]]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_predraft_reference_payloads(spec_payload)
     planning_artifact = _project_planning_artifact(project_id)
     planning_artifact_id = str(planning_artifact.get("metadata", {}).get("id") or "")
@@ -5672,7 +5684,7 @@ def _project_predraft_reference_payloads(
 
 
 def _project_runtime_control_audit(project_id: str) -> list[dict[str, Any]]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_runtime_control_audit()
     return _archive_siege_runtime_control_audit(
         _project_runtime_controls_payload(project_id),
@@ -5709,7 +5721,7 @@ def _project_scene_plan_row_for_packet(
     chapter_number: int | None = None,
     planning_row_id: str | None = None,
 ) -> dict[str, Any]:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_scene_plan_row_for_packet(
             packet,
             chapter_number=chapter_number,
@@ -5729,7 +5741,7 @@ def _project_scene_plan_row_for_packet(
 
 
 def _project_checkpoint_for_artifact(project_id: str, artifact_id: str | None) -> str | None:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         return _archive_siege_checkpoint_for_artifact(artifact_id)
     if not artifact_id:
         return None
@@ -7146,7 +7158,7 @@ def _predraft_artifact_validation_errors(
 
 
 def _predraft_validation_state(project_id: str) -> dict[str, Any]:
-    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if not _is_archive_siege_demo_project(project_id):
         spec = _project_spec_payload(project_id)
         planning_artifact = _project_planning_artifact(project_id)
         artifact_ids = [planning_artifact.get("metadata", {}).get("id")]
@@ -7445,7 +7457,7 @@ def _workstation_state_path(project_id: str) -> Path:
 
 
 def _load_workstation_state(project_id: str) -> dict:
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         _ensure_archive_siege_seeded()
     path = _workstation_state_path(project_id)
     if not path.exists():
@@ -7861,7 +7873,7 @@ def _archive_siege_release_bundle_payload(
     packets: list[dict[str, Any]],
     release_state: dict[str, Any],
 ) -> dict[str, Any]:
-    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if not _is_archive_siege_demo_project(project_id):
         return {
             "scope": "release",
             "project_id": project_id,
@@ -8688,7 +8700,7 @@ def _apply_framework_selection(framework_id: str, project_id: str) -> dict[str, 
     spec["updated_at"] = datetime.now(tz=UTC).isoformat()
     spec.setdefault("metadata", {})["updated"] = datetime.now(tz=UTC).date().isoformat()
     _write_json(_artifact_path(spec_id), spec)
-    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if _is_archive_siege_demo_project(project_id):
         _sync_archive_siege_predraft_artifacts(
             project_id,
             note=f"Framework changed to {framework_id}.",
@@ -9236,7 +9248,7 @@ def _workstation_checkpoint_payloads(
         ),
         "export": "running" if not active_release_state["ready"] else "completed",
     }
-    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+    if not _is_archive_siege_demo_project(project_id):
         spec_id = _project_spec_id(project_id)
         planning_id = _project_planning_artifact_id(project_id)
         blueprint = [
@@ -9959,9 +9971,7 @@ def create_app() -> FastAPI:
         This is the only entry point that creates demo data.  Normal
         product flows (project listing, loading) never auto-seed.
         """
-        _ensure_archive_siege_seeded()
-        record = _archive_siege_project_record()
-        _save_project_record(record)
+        record = _archive_siege_demo_provider().seed_project(_save_project_record)
         return record.model_dump(mode="json")
 
     @app.get("/api/projects/{project_id}/handoff-state")
@@ -10442,14 +10452,9 @@ def create_app() -> FastAPI:
             artifact = _seed_artifact_if_missing(artifact_id)
             metadata = artifact.get("metadata", {})
             session = _load_golden_path_session_if_present(str(artifact.get("run_id") or ""))
-            resolved_project_id = (
-                _golden_path_session_project_id(session)
-                if session is not None
-                else (
-                    ARCHIVE_SIEGE_DEMO_PROJECT_ID
-                    if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID
-                    else None
-                )
+            resolved_project_id = _archive_siege_demo_provider().planning_board_project_id(
+                artifact_id,
+                _golden_path_session_project_id(session) if session is not None else None,
             )
             if project_id and resolved_project_id != project_id:
                 continue
@@ -10898,9 +10903,9 @@ def create_app() -> FastAPI:
             None,
         )
         if edited_project_id and not request.create_revision and artifact_type == "novel_spec":
-            if edited_project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+            if _is_archive_siege_demo_project(edited_project_id):
                 _sync_archive_siege_predraft_artifacts(
-                    ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+                    edited_project_id,
                     note=request.revision_note
                     or "Locked-spec upstream changes synchronized into pre-draft controls.",
                 )
@@ -10917,7 +10922,7 @@ def create_app() -> FastAPI:
             and artifact_type in {"scene_plan", "interim_planning_board"}
             and not request.create_revision
         ):
-            if edited_project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+            if _is_archive_siege_demo_project(edited_project_id):
                 _sync_planning_board_from_scene_plan(payload)
             _sync_chapter_packets_from_predraft(
                 payload,
@@ -10957,24 +10962,20 @@ def create_app() -> FastAPI:
             or _project_checkpoint_for_artifact(project_id, active_artifact_id)
             or "spec"
         )
-        if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
-            artifact_ids = [
-                artifact_id
-                for artifact_id in sorted(_all_artifact_ids())
-                if artifact_id != ARCHIVE_SIEGE_INTERIM_PLAN_ID
-                and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
-                != "chapter_packet"
-            ]
-        else:
-            artifact_ids = [
+        artifact_ids = _archive_siege_demo_provider().project_graph_artifact_ids(
+            project_id=project_id,
+            binder_order=[
                 artifact_id
                 for artifact_id in state.get("binder_order", [])
                 if isinstance(artifact_id, str)
                 and artifact_id
                 and _artifact_path(artifact_id).exists()
-                and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
-                != "chapter_packet"
-            ]
+            ],
+            all_artifact_ids=sorted(_all_artifact_ids()),
+            artifact_type_for_id=lambda artifact_id: _seed_artifact_if_missing(artifact_id)
+            .get("metadata", {})
+            .get("type"),
+        )
         order = [item for item in state.get("binder_order", []) if item in artifact_ids]
         order.extend([item for item in artifact_ids if item not in order])
         chapter_packets = _list_chapter_packets(project_id)
@@ -11166,24 +11167,19 @@ def create_app() -> FastAPI:
             )
         state = _load_workstation_state(project_id)
         if request.parent_id.startswith("project::"):
-            known_artifacts = (
-                [
-                    artifact_id
-                    for artifact_id in sorted(_all_artifact_ids())
-                    if artifact_id != ARCHIVE_SIEGE_INTERIM_PLAN_ID
-                    and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
-                    != "chapter_packet"
-                ]
-                if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
-                else [
+            known_artifacts = _archive_siege_demo_provider().project_graph_artifact_ids(
+                project_id=project_id,
+                binder_order=[
                     artifact_id
                     for artifact_id in state.get("binder_order", [])
                     if isinstance(artifact_id, str)
                     and artifact_id
                     and _artifact_path(artifact_id).exists()
-                    and _seed_artifact_if_missing(artifact_id).get("metadata", {}).get("type")
-                    != "chapter_packet"
-                ]
+                ],
+                all_artifact_ids=sorted(_all_artifact_ids()),
+                artifact_type_for_id=lambda artifact_id: _seed_artifact_if_missing(artifact_id)
+                .get("metadata", {})
+                .get("type"),
             )
             ordered_artifacts = [
                 item.replace("artifact::", "", 1)
@@ -11328,7 +11324,7 @@ def create_app() -> FastAPI:
         spec["updated_at"] = datetime.now(tz=UTC).isoformat()
         spec.setdefault("metadata", {})["updated"] = datetime.now(tz=UTC).date().isoformat()
         _write_json(_artifact_path(spec_id), spec)
-        if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+        if _is_archive_siege_demo_project(project_id):
             _sync_archive_siege_predraft_artifacts(
                 project_id,
                 note=request.note or f"{control_path} updated to {request.selected_id}.",
@@ -11665,7 +11661,7 @@ def create_app() -> FastAPI:
                             ARCHIVE_SIEGE_PLANNING_BOARD_ID,
                         ]
                     }
-                    if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+                    if _is_archive_siege_demo_project(project_id)
                     else {
                         _project_planning_artifact_id(project_id): _project_planning_artifact(
                             project_id
@@ -11729,7 +11725,7 @@ def create_app() -> FastAPI:
             "planning_model": planning_artifact.get("metadata", {}).get("type", "scene_plan"),
             "planning_source": (
                 "Archive Siege scene_plan artifact"
-                if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+                if _is_archive_siege_demo_project(project_id)
                 else "Project-backed planning artifact"
             ),
             "rows": filtered_rows,
@@ -11779,7 +11775,7 @@ def create_app() -> FastAPI:
             datetime.now(tz=UTC).date().isoformat()
         )
         _write_json(_artifact_path(_planning_artifact_id(resolved_spec_id)), planning_artifact)
-        if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+        if _is_archive_siege_demo_project(project_id):
             _sync_planning_board_from_scene_plan(planning_artifact)
             _sync_chapter_packets_from_predraft(
                 planning_artifact,
@@ -11820,7 +11816,7 @@ def create_app() -> FastAPI:
             datetime.now(tz=UTC).date().isoformat()
         )
         _write_json(_artifact_path(_planning_artifact_id(resolved_spec_id)), planning_artifact)
-        if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+        if _is_archive_siege_demo_project(project_id):
             _sync_planning_board_from_scene_plan(planning_artifact)
             _sync_chapter_packets_from_predraft(
                 planning_artifact,

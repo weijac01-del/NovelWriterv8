@@ -323,6 +323,47 @@ def test_demo_and_normal_project_records_remain_distinct(tmp_path: Path, monkeyp
     assert project_rows[created_project_id]["title"] == "Glass Index"
 
 
+
+
+def test_demo_seed_route_still_wires_runtime_controls(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    assert seeded.json()["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+
+    runtime = client.get(
+        "/api/workstation/runtime-controls/catalog",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+    )
+    assert runtime.status_code == 200
+    payload = runtime.json()
+    assert payload["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    assert payload["surfaces"]
+
+
+def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    created = client.post(
+        "/api/projects",
+        json={"title": "Plain Project", "workflow_mode": "hybrid"},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+    assert project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID
+
+    graph = client.get("/api/workstation/project-graph", params={"project_id": project_id})
+    assert graph.status_code == 200
+    assert graph.json()["project_id"] == project_id
+
+
+def test_create_app_routes_avoid_scattered_demo_constant_branching():
+    import inspect
+
+    source = inspect.getsource(web_app_module.create_app)
+    assert "ARCHIVE_SIEGE_DEMO_PROJECT_ID" not in source
+
 def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeypatch):
     client = _build_client(tmp_path)
     monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
