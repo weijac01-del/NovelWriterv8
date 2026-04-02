@@ -154,7 +154,6 @@ export function AppLayout() {
 
   const ChevronGlobal = globalRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
   const ChevronProject = projectRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
-  const SettingsIcon = NAVIGATION_ICONS.settings;
   const ProjectBadgeIcon = NAVIGATION_ICONS.projectBadge;
   const StatusWarning = NAVIGATION_ICONS.statusWarning;
   const StatusOk = NAVIGATION_ICONS.statusOk;
@@ -233,12 +232,6 @@ export function AppLayout() {
                 {!projectRailCollapsed && <div className="sidebar-divider" />}
               </div>
             ))}
-            {!projectRailCollapsed && <div className="sidebar-section-label">Configure</div>}
-            <NavLink to="/settings" className={() => `sidebar-link shell-polish-focus ${navItemIsActive('/settings', location.pathname, location.search) ? 'active' : ''}`} title="Workspace settings" aria-label="Settings (workspace configuration)">
-              <span className="sidebar-link-icon" aria-hidden="true"><SettingsIcon size={16} /></span>
-              {!projectRailCollapsed && <span className="sidebar-link-label">Settings</span>}
-              {projectRailCollapsed && <span className="sidebar-link-collapsed-label">Settings</span>}
-            </NavLink>
           </nav>
         ) : !projectRailCollapsed && (
           <div className="project-context-empty">
