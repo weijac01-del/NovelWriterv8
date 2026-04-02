@@ -50,6 +50,7 @@ export interface RunDetail {
   issues: Issue[];
   continuity: GraphNode[];
   artifacts: string[];
+  spec_summary?: GoldenPathSpecSummary | null;
 }
 
 export interface GoldenPathStage {

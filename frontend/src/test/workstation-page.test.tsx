@@ -6,6 +6,12 @@ import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
 import type { WorkstationGraphResponse } from '../types/api';
 
+class ResizeObserverNoop {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+
 vi.mock('../api/client', () => ({
   approveChapterPacket: vi.fn(),
   createSpecChangeRequest: vi.fn(),
@@ -1477,6 +1483,11 @@ const archiveSiegeProject = {
 };
 
 describe('Archive Siege workstation page', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    globalThis.ResizeObserver = ResizeObserverNoop as typeof globalThis.ResizeObserver;
+  });
+
   it('renders the flagship shell, exposes the pre-draft control matrix, and keeps release export visibly gated', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 

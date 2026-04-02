@@ -44,7 +44,7 @@ vi.mock('sonner', () => ({
 
 vi.mock('framer-motion', () => {
   function attachMotionProps(
-    props: ComponentPropsWithoutRef<'div'> & {
+    props: Record<string, unknown> & {
       initial?: unknown;
       animate?: unknown;
       transition?: unknown;
@@ -75,15 +75,15 @@ vi.mock('framer-motion', () => {
   }
 
   function DivMotion(props: ComponentPropsWithoutRef<'div'>) {
-    return <div {...attachMotionProps(props)} />;
+    return <div {...(attachMotionProps(props as unknown as Record<string, unknown>) as ComponentPropsWithoutRef<'div'>)} />;
   }
 
   function AsideMotion(props: ComponentPropsWithoutRef<'aside'>) {
-    return <aside {...attachMotionProps(props as ComponentPropsWithoutRef<'div'>)} />;
+    return <aside {...(attachMotionProps(props as unknown as Record<string, unknown>) as ComponentPropsWithoutRef<'aside'>)} />;
   }
 
   function ButtonMotion(props: ComponentPropsWithoutRef<'button'>) {
-    return <button {...attachMotionProps(props as ComponentPropsWithoutRef<'div'>)} />;
+    return <button {...(attachMotionProps(props as unknown as Record<string, unknown>) as ComponentPropsWithoutRef<'button'>)} />;
   }
 
   return {

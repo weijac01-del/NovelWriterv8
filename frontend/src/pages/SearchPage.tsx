@@ -30,10 +30,12 @@ export function SearchPage() {
     enabled: query.trim().length >= 2,
   });
 
-  const allResults = searchQuery.data?.results ?? [];
   const results = useMemo(
-    () => (scope === 'all' ? allResults : allResults.filter((result) => result.kind === scope)),
-    [allResults, scope],
+    () => {
+      const allResults = searchQuery.data?.results ?? [];
+      return scope === 'all' ? allResults : allResults.filter((result) => result.kind === scope);
+    },
+    [scope, searchQuery.data?.results],
   );
 
   const grouped = useMemo(() => {
