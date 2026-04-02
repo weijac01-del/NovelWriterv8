@@ -439,10 +439,11 @@ export interface RuntimeControlOption {
 
 export interface RuntimeControlCatalogResponse {
   project_id: string;
-  spec_id: string;
+  spec_id: string | null;
   framework_registry: RuntimeControlOption[];
-  selected_framework_id: string;
+  selected_framework_id: string | null;
   controls: RuntimeControlSurface[];
+  surfaces?: RuntimeControlSurface[];
   governance_note: string;
   downstream_effects: Record<string, string>;
 }

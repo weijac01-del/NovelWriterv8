@@ -1853,7 +1853,11 @@ def _packet_state_checkpoint(queue_state: str) -> str:
     return "draft"
 
 
-def _seed_packet_queue_state(chapter_number: int) -> tuple[str, str]:
+def _seed_packet_queue_state(
+    chapter_number: int, *, project_id: str = ARCHIVE_SIEGE_DEMO_PROJECT_ID
+) -> tuple[str, str]:
+    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID:
+        return ("ready_to_draft", "pending")
     if chapter_number == 2:
         return ("revision_required", "pending")
     if chapter_number == 3:
@@ -2676,59 +2680,6 @@ def _qa_gate_payloads(
             }
             for gate_id, label in definitions
         ]
-    if queue_state == "revision_required":
-        results = []
-        for gate_id, label in definitions:
-            source_refs, expected_signals, failed_obligations = _gate_reference_bundle(
-                gate_id, governing_matrix or {}
-            )
-            is_failing = gate_id == "chapter-plan-alignment"
-            results.append(
-                {
-                    "gate_id": gate_id,
-                    "label": label,
-                    "status": "fail" if is_failing else "pass",
-                    "severity": "medium" if is_failing else "low",
-                    "notes": (
-                        f"{chapter_title or f'Chapter {chapter_number}'} still needs its visible planning role"
-                        f" to land more clearly under the {framework_id} scaffold."
-                        if is_failing
-                        else {
-                            "pov-consistency": "Single close-third POV remains intact.",
-                            "locked-spec-compliance": (
-                                "Current text stays within the locked governing Blueprint."
-                            ),
-                            "continuity-conflict-detection": (
-                                "No unresolved conflicts against committed continuity state."
-                            ),
-                            "repetition-line-warning": (
-                                "Line-level repetition stays within acceptable bounds."
-                            ),
-                            "safety-originality-posture": (
-                                "Text remains within the repo's originality-safe posture."
-                            ),
-                        }[gate_id]
-                    ),
-                    "remediation": (
-                        "Reinforce the chapter's visible structural job from the planning board."
-                        if is_failing
-                        else ""
-                    ),
-                    "blocking": True,
-                    "source_refs": source_refs,
-                    "expected_signals": expected_signals,
-                    "observed_signals": expected_signals[:1] if is_failing else expected_signals[:2],
-                    "decision_basis": (
-                        "Seeded revision state preserves the blocking QA signal that still needs"
-                        " a developmental pass."
-                        if is_failing
-                        else "Current packet state indicates the chapter has cleared this gate."
-                    ),
-                    "failed_obligations": failed_obligations if is_failing else [],
-                }
-            )
-        return results
-
     results = []
     for gate_id, label in definitions:
         source_refs, expected_signals, failed_obligations = _gate_reference_bundle(
@@ -2937,7 +2888,9 @@ def _chapter_packet_seed_payload(
 ) -> dict[str, Any]:
     chapter_number = chapter["chapter_number"]
     packet_id = _chapter_packet_identity(chapter_number, project_id)
-    queue_state, approval_status = _seed_packet_queue_state(chapter_number)
+    queue_state, approval_status = _seed_packet_queue_state(
+        chapter_number, project_id=project_id
+    )
     governing_matrix = _archive_siege_governing_matrix(
         {
             "chapter_number": chapter_number,
@@ -3053,6 +3006,18 @@ def _chapter_packet_seed_payload(
         "updated_by": "project-seed",
         "updated_at": "2026-03-27T12:00:00+00:00",
     }
+    if queue_state == "revision_required":
+        seeded_qa_gates = _evaluate_packet_qa(payload, project_id)
+        seeded_revision_tasks = _revision_tasks_from_gates(payload, seeded_qa_gates)
+        payload["qa_gate_results"] = seeded_qa_gates
+        payload["revision_tasks"] = seeded_revision_tasks
+        payload["revision_lane_summary"] = _revision_lane_summary(seeded_revision_tasks)
+        payload["blocking_reasons"] = _packet_blocking_reasons(
+            queue_state,
+            continuity_proposals,
+            seeded_qa_gates,
+            seeded_revision_tasks,
+        )
     return _sync_packet_governing_evidence(
         payload,
         row=row,
@@ -5628,15 +5593,15 @@ def _empty_project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
     return {
         "project_id": project_id,
         "spec_id": None,
-        "framework_registry": _story_framework_registry(),
-        "selected_framework_id": "save-the-cat",
+        "framework_registry": [],
+        "selected_framework_id": None,
         "controls": [],
         "surfaces": [],
         "governance_note": (
             f"{_project_title(project_id)} does not have a surfaced Blueprint yet, so runtime controls"
             " will appear after spec generation."
         ),
-        "downstream_effects": _runtime_control_downstream_effects(),
+        "downstream_effects": {},
     }
 
 
@@ -5669,6 +5634,14 @@ def _project_runtime_control_options(control_path: str) -> list[dict[str, Any]]:
 
 
 def _project_runtime_control_detail(project_id: str, control_path: str) -> dict[str, Any]:
+    if (
+        not _is_archive_siege_demo_project(project_id)
+        and _project_spec_id_if_available(project_id) is None
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="Runtime controls are not available until the project Blueprint exists.",
+        )
     detail = _archive_siege_runtime_control_detail(control_path)
     if "project_id" in detail:
         detail["project_id"] = project_id
@@ -9871,7 +9844,7 @@ def _flatten_paths(value: Any, prefix: str = "") -> dict[str, Any]:
         for key, nested in value.items():
             next_prefix = f"{prefix}.{key}" if prefix else str(key)
             flattened.update(_flatten_paths(nested, next_prefix))
-    return flattened
+        return flattened
     if isinstance(value, list):
         for idx, nested in enumerate(value):
             next_prefix = f"{prefix}[{idx}]"
@@ -11462,6 +11435,8 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/runtime-controls/catalog")
     def workstation_runtime_control_catalog(project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
+        if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
+            return _empty_project_runtime_control_catalog(project_id)
         _ensure_chapter_packets_seeded(project_id)
         return _project_runtime_control_catalog(project_id)
 
