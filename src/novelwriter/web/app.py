@@ -620,6 +620,12 @@ def _archive_siege_runtime_control_signature(
     )
 
 
+def _normalize_repo_source_path(path_value: Any) -> Any:
+    if isinstance(path_value, str):
+        return path_value.replace("\\", "/")
+    return path_value
+
+
 def _archive_siege_runtime_control_options(control_path: str) -> list[dict[str, Any]]:
     definition = _archive_siege_runtime_control_definition(control_path)
     return [
@@ -629,7 +635,7 @@ def _archive_siege_runtime_control_options(control_path: str) -> list[dict[str, 
             "summary": str(option.get("summary", "")),
             "provenance": option.get("provenance"),
             "gating_status": option.get("gating_status"),
-            "source_path": option.get("source_path"),
+            "source_path": _normalize_repo_source_path(option.get("source_path")),
         }
         for option in definition.get("options", [])
     ]
@@ -677,7 +683,7 @@ def _archive_siege_runtime_control_surfaces_cached(
                 "reader_promise": selected.get("reader_promise"),
                 "provenance": selected.get("provenance"),
                 "gating_status": selected.get("gating_status"),
-                "source_path": selected.get("source_path"),
+                "source_path": _normalize_repo_source_path(selected.get("source_path")),
                 "default_behavior": definition["default_behavior"],
             }
         )
@@ -2670,6 +2676,58 @@ def _qa_gate_payloads(
             }
             for gate_id, label in definitions
         ]
+    if queue_state == "revision_required":
+        results = []
+        for gate_id, label in definitions:
+            source_refs, expected_signals, failed_obligations = _gate_reference_bundle(
+                gate_id, governing_matrix or {}
+            )
+            is_failing = gate_id == "chapter-plan-alignment"
+            results.append(
+                {
+                    "gate_id": gate_id,
+                    "label": label,
+                    "status": "fail" if is_failing else "pass",
+                    "severity": "medium" if is_failing else "low",
+                    "notes": (
+                        f"{chapter_title or f'Chapter {chapter_number}'} still needs its visible planning role"
+                        f" to land more clearly under the {framework_id} scaffold."
+                        if is_failing
+                        else {
+                            "pov-consistency": "Single close-third POV remains intact.",
+                            "locked-spec-compliance": (
+                                "Current text stays within the locked governing Blueprint."
+                            ),
+                            "continuity-conflict-detection": (
+                                "No unresolved conflicts against committed continuity state."
+                            ),
+                            "repetition-line-warning": (
+                                "Line-level repetition stays within acceptable bounds."
+                            ),
+                            "safety-originality-posture": (
+                                "Text remains within the repo's originality-safe posture."
+                            ),
+                        }[gate_id]
+                    ),
+                    "remediation": (
+                        "Reinforce the chapter's visible structural job from the planning board."
+                        if is_failing
+                        else ""
+                    ),
+                    "blocking": True,
+                    "source_refs": source_refs,
+                    "expected_signals": expected_signals,
+                    "observed_signals": expected_signals[:1] if is_failing else expected_signals[:2],
+                    "decision_basis": (
+                        "Seeded revision state preserves the blocking QA signal that still needs"
+                        " a developmental pass."
+                        if is_failing
+                        else "Current packet state indicates the chapter has cleared this gate."
+                    ),
+                    "failed_obligations": failed_obligations if is_failing else [],
+                }
+            )
+        return results
 
     results = []
     for gate_id, label in definitions:
@@ -5466,6 +5524,15 @@ def _project_spec_payload(project_id: str) -> dict[str, Any]:
     return _seed_artifact_if_missing(spec_id)
 
 
+def _project_spec_id_if_available(project_id: str) -> str | None:
+    try:
+        return _project_spec_id(project_id)
+    except HTTPException as exc:
+        if exc.status_code == 404 and exc.detail == "Project spec is not available yet.":
+            return None
+        raise
+
+
 def _runtime_control_default_selection(control_path: str) -> str:
     options = _archive_siege_runtime_control_options(control_path)
     first = options[0] if options else {}
@@ -5547,7 +5614,36 @@ def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
     )
 
 
+def _runtime_control_downstream_effects() -> dict[str, str]:
+    return {
+        "spec_review": "Framework and active controls are editable in the surfaced Blueprint.",
+        "planning": "Framework selection rewrites visible planning role labels and pacing notes.",
+        "draft_trace": "Chapter packets snapshot active framework and control selections at draft time.",
+        "qa": "QA gates reference the active framework, style, and editorial constraints.",
+        "editorial": "Editorial brief context reports the currently selected runtime controls.",
+    }
+
+
+def _empty_project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
+    return {
+        "project_id": project_id,
+        "spec_id": None,
+        "framework_registry": _story_framework_registry(),
+        "selected_framework_id": "save-the-cat",
+        "controls": [],
+        "surfaces": [],
+        "governance_note": (
+            f"{_project_title(project_id)} does not have a surfaced Blueprint yet, so runtime controls"
+            " will appear after spec generation."
+        ),
+        "downstream_effects": _runtime_control_downstream_effects(),
+    }
+
+
 def _project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
+    spec_id = _project_spec_id_if_available(project_id)
+    if spec_id is None:
+        return _empty_project_runtime_control_catalog(project_id)
     surfaces = _project_runtime_control_surfaces(project_id)
     framework_surface = next(
         (item for item in surfaces if item["control_path"] == "story_architecture.framework_id"),
@@ -5555,21 +5651,16 @@ def _project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
     )
     return {
         "project_id": project_id,
-        "spec_id": _project_spec_id(project_id),
+        "spec_id": spec_id,
         "framework_registry": _story_framework_registry(),
         "selected_framework_id": framework_surface["selected_id"],
         "controls": surfaces,
+        "surfaces": surfaces,
         "governance_note": (
             f"{_project_title(project_id)} uses repo libraries and extracted packs as visible runtime controls. "
             "Unknown-rights assets remain abstraction-only downstream."
         ),
-        "downstream_effects": {
-            "spec_review": "Framework and active controls are editable in the surfaced Blueprint.",
-            "planning": "Framework selection rewrites visible planning role labels and pacing notes.",
-            "draft_trace": "Chapter packets snapshot active framework and control selections at draft time.",
-            "qa": "QA gates reference the active framework, style, and editorial constraints.",
-            "editorial": "Editorial brief context reports the currently selected runtime controls.",
-        },
+        "downstream_effects": _runtime_control_downstream_effects(),
     }
 
 
@@ -5586,6 +5677,63 @@ def _project_runtime_control_detail(project_id: str, control_path: str) -> dict[
         if _is_archive_siege_demo_project(project_id)
         else _rewrite_project_copy(detail, project_id)
     )
+
+
+def _empty_project_release_state(blocker: str) -> dict[str, Any]:
+    return {
+        "ready": False,
+        "approved_count": 0,
+        "total_count": 0,
+        "blockers": [blocker],
+        "provenance_complete": False,
+        "provenance_blockers": [blocker],
+        "chapter_clearance": [],
+        "governing_spec_revision_id": None,
+        "predraft_revision_ids": {},
+        "runtime_control_audit": [],
+    }
+
+
+def _empty_project_graph_payload(project_id: str, state: dict[str, Any]) -> dict[str, Any]:
+    root_id = f"project::{project_id}"
+    release_state = _empty_project_release_state("Project Blueprint is not available yet.")
+    return {
+        "project_id": project_id,
+        "project_title": state.get("project_title", _project_title(project_id)),
+        "run_id": state.get("run_id") or state.get("flagship_run_id") or _project_run_id(project_id),
+        "flagship_run_id": state.get("flagship_run_id")
+        or state.get("run_id")
+        or _project_run_id(project_id),
+        "root_id": root_id,
+        "nodes": [
+            {
+                "id": root_id,
+                "parent_id": None,
+                "title": state.get("binder_titles", {}).get(
+                    root_id, state.get("project_title", _project_title(project_id))
+                ),
+                "kind": "folder",
+                "status": "active",
+                "lock_status": "unlocked",
+                "artifact_id": None,
+                "editor_route": None,
+            }
+        ],
+        "canonical_order": [],
+        "revision": state.get("revision", 0),
+        "default_artifact_id": state.get("default_artifact_id"),
+        "active_checkpoint_id": state.get("active_checkpoint_id") or "spec",
+        "checkpoint_states": [],
+        "surfaced_runtime_controls": [],
+        "runtime_control_catalog": _empty_project_runtime_control_catalog(project_id),
+        "chapter_packets": [],
+        "release_state": release_state,
+        "export_actions": [],
+        "ambiguities": [
+            f"{_project_title(project_id)} has not generated a governing Blueprint yet.",
+            "Project-scoped workstation artifacts will appear after spec generation.",
+        ],
+    }
 
 
 def _project_planning_artifact_id(project_id: str) -> str:
@@ -6275,10 +6423,35 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
     raise HTTPException(status_code=404, detail="Artifact not found")
 
 
-def _validate_novel_spec(payload: dict) -> NovelSpec:
+def _spec_schema_payload(payload: dict) -> dict[str, Any]:
     schema_payload = {
-        key: value for key, value in payload.items() if key not in ARTIFACT_METADATA_FIELDS
+        key: deepcopy(value) for key, value in payload.items() if key not in ARTIFACT_METADATA_FIELDS
     }
+    dependencies = schema_payload.get("dependencies")
+    if isinstance(dependencies, list):
+        schema_payload["dependencies"] = [
+            (
+                {
+                    key: value
+                    for key, value in dependency.items()
+                    if key
+                    not in {
+                        "needs_review",
+                        "needs_reconcile",
+                        "impact_summary",
+                        "impacted_surfaces",
+                    }
+                }
+                if isinstance(dependency, dict)
+                else dependency
+            )
+            for dependency in dependencies
+        ]
+    return schema_payload
+
+
+def _validate_novel_spec(payload: dict) -> NovelSpec:
+    schema_payload = _spec_schema_payload(payload)
     try:
         return NovelSpec.model_validate(schema_payload)
     except ValidationError as exc:
@@ -7542,6 +7715,10 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
             continue
         existing = json.loads(packet_path.read_text(encoding="utf-8"))
         upgraded = json.loads(json.dumps(existing))
+        needs_revision_task_refresh = (
+            upgraded.get("queue_state") == "revision_required"
+            and not upgraded.get("revision_tasks")
+        )
         needs_upgrade = any(
             not upgraded.get(field)
             for field in (
@@ -7550,7 +7727,7 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
                 "scene_plan_artifact_id",
                 "governing_matrix",
             )
-        )
+        ) or needs_revision_task_refresh
         if needs_upgrade:
             payload = _chapter_packet_seed_payload(
                 chapter,
@@ -7566,6 +7743,14 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
             upgraded.setdefault("scene_plan_artifact_id", payload.get("scene_plan_artifact_id"))
             if not upgraded.get("governing_matrix"):
                 upgraded["governing_matrix"] = payload.get("governing_matrix")
+            if needs_revision_task_refresh:
+                upgraded["qa_gate_results"] = payload.get("qa_gate_results", [])
+                upgraded["revision_tasks"] = payload.get("revision_tasks", [])
+                upgraded["revision_lane_summary"] = payload.get("revision_lane_summary", [])
+                upgraded["blocking_reasons"] = payload.get(
+                    "blocking_reasons",
+                    upgraded.get("blocking_reasons", []),
+                )
         if upgraded != existing:
             _write_json(packet_path, upgraded)
             changed = True
@@ -8280,6 +8465,11 @@ def _evaluate_packet_qa(packet: dict[str, Any], project_id: str) -> list[dict[st
     }
     qa_gates.extend([pov_gate, plan_gate, spec_gate, continuity_gate, repetition_gate, safety_gate])
     packet_copy = {
+        "packet_id": packet.get("packet_id"),
+        "project_id": project_id,
+        "trace_metadata": {
+            "project_id": packet.get("trace_metadata", {}).get("project_id") or project_id
+        },
         "governing_matrix": governing_matrix,
         "manuscript_html": packet.get("manuscript_html", ""),
         "planning_snapshot": snapshot,
@@ -9681,7 +9871,7 @@ def _flatten_paths(value: Any, prefix: str = "") -> dict[str, Any]:
         for key, nested in value.items():
             next_prefix = f"{prefix}.{key}" if prefix else str(key)
             flattened.update(_flatten_paths(nested, next_prefix))
-        return flattened
+    return flattened
     if isinstance(value, list):
         for idx, nested in enumerate(value):
             next_prefix = f"{prefix}[{idx}]"
@@ -9702,9 +9892,7 @@ def _apply_lock_metadata(artifact: dict, editor: str, reason: str | None, status
 
 def _structured_validation_errors(payload: dict) -> list[dict]:
     """Return structured validation errors instead of raising."""
-    schema_payload = {
-        key: value for key, value in payload.items() if key not in ARTIFACT_METADATA_FIELDS
-    }
+    schema_payload = _spec_schema_payload(payload)
     try:
         NovelSpec.model_validate(schema_payload)
         return []
@@ -10950,9 +11138,11 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/project-graph")
     def workstation_project_graph(project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
+        state = _load_workstation_state(project_id)
+        if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
+            return _empty_project_graph_payload(project_id, state)
         _ensure_chapter_packets_seeded(project_id)
         _refresh_chapter_factory_derivatives(project_id)
-        state = _load_workstation_state(project_id)
         active_artifact_id = state.get(
             "last_selected_artifact_id",
             state.get("default_artifact_id", _project_spec_id(project_id)),
@@ -12082,6 +12272,11 @@ def create_app() -> FastAPI:
                     getattr(spec_run.spec.compiled_governing_snapshot, "snapshot_id", None)
                     or getattr(spec_run.spec.governing_baseline, "compiled_snapshot_id", None)
                 )
+                if not compiled_snapshot_id:
+                    compiled_snapshot_id = _project_compiled_snapshot(
+                        session_project_id,
+                        spec_run.spec.model_dump(mode="json"),
+                    ).get("snapshot_id")
                 if compiled_snapshot_id and compiled_snapshot_id not in lock_document_ids:
                     lock_document_ids.append(compiled_snapshot_id)
             for document_id in lock_document_ids:

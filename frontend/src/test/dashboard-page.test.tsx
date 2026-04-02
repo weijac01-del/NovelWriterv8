@@ -10,9 +10,10 @@ vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
   getProject: vi.fn(),
   getRuns: vi.fn(),
+  getProjectHandoffState: vi.fn(),
 }));
 
-import { getArtifacts, getProject, getRuns } from '../api/client';
+import { getArtifacts, getProject, getRuns, getProjectHandoffState } from '../api/client';
 
 function LocationEcho() {
   const location = useLocation();
@@ -30,6 +31,37 @@ describe('dashboard project context behavior', () => {
       currentProjectRecord: DEFAULT_TEST_PROJECT,
     });
     vi.mocked(getProject).mockResolvedValue(DEFAULT_TEST_PROJECT as never);
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'TEST-001',
+      title: 'Test Project',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      run_id: 'RUN-001',
+      spec_id: 'SPEC-1',
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: true,
+      revision_applied: true,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: true,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [
+        {
+          surface: 'planning-board',
+          label: 'Planning Board',
+          reason: 'Review chapter structure before continuing.',
+          priority: 1,
+          params: { tab: 'planning' },
+        },
+      ],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: true,
+    } as never);
     vi.mocked(getRuns).mockResolvedValue({
       runs: [
         {
@@ -67,7 +99,7 @@ describe('dashboard project context behavior', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/planning" element={<LocationEcho />} />
+        <Route path="/workstation" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard'],
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
@@ -77,10 +109,10 @@ describe('dashboard project context behavior', () => {
       expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument(),
     );
 
-    await user.click(screen.getByRole('button', { name: '📋 Planning Board' }));
+    await user.click(screen.getByTestId('dashboard-handoff-primary-planning-board'));
 
     await waitFor(() =>
-      expect(screen.getByText('/planning?project_id=TEST-001')).toBeInTheDocument(),
+      expect(screen.getByText('/workstation?project_id=TEST-001&tab=planning')).toBeInTheDocument(),
     );
   });
 

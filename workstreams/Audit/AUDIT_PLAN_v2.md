@@ -125,3 +125,64 @@ pytest workstreams/ -q
 npm test --prefix frontend
 (cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint)
 ```
+
+---
+
+## Live PR Ledger
+
+> This ledger is the execution-facing record for the 30 most recent merged authored PRs represented by the current `main` history.
+>
+> PR refs are listed when they were surfaced in live GitHub or commit metadata; rows marked `not surfaced` are still exact by commit SHA and title from `main`.
+
+### Inventory
+
+| # | Mainline commit | PR ref | Title | Touched areas | Validation track |
+|---|---|---|---|---|---|
+| 1 | `3cdd167` | `#78` | Update topbar shortcut hint by platform | `frontend/src/components/layout/TopbarCommandTrigger.tsx` | `Shell/Nav` |
+| 2 | `a2dbb75` | `#77` | Add AppLayout toast and reduced-motion tests | `frontend/src/test/app-layout-toast-motion.test.tsx`, `frontend/src/components/layout/AppLayout.tsx` | `Shell/Nav` |
+| 3 | `fef0eb0` | `#76` | Improve Planning Board tab a11y semantics and keyboard nav | `frontend/src/components/planning/*`, `frontend/src/pages/PlanningWorkspacePage.tsx` | `Shell/Nav` |
+| 4 | `6d9e58a` | `#75` | Remove duplicate Settings link from project rail | `frontend/src/components/layout/AppLayout.tsx` | `Shell/Nav` |
+| 5 | `12cf10f` | `#74` | Replace planning board CSS vars with global design tokens | `frontend/src/styles/planning-board.css` | `Shell/Nav` |
+| 6 | `39709dc` | `#73` | Guard command palette project entries when no active project is selected | `frontend/src/components/command/CommandPalette.tsx` | `Shell/Nav` |
+| 7 | `adcaac1` | `#72` | Unify command palette on cmdk implementation | `frontend/src/components/command/CommandPalette.tsx`, `frontend/src/styles/global.css`, `frontend/src/test/command-palette.test.tsx` | `Shell/Nav` |
+| 8 | `c5694db` | `#71` | Update Workstation panels to PanelGroup/PanelResizeHandle API | `frontend/src/pages/WorkstationPage.tsx` | `Writer/UI` |
+| 9 | `b9f4ef3` | `#70` | Canonicalize revision_pass_brief as governed non-child document | `src/novelwriter/child_documents.py`, `src/novelwriter/child_documents_api.py`, `tests/test_child_documents.py` | `Backend` |
+| 10 | `22eb144` | `#69` | Refactor Archive Siege demo wiring behind provider module | `src/novelwriter/web/app.py`, `src/novelwriter/web/demo/archive_siege_provider.py`, `tests/test_web_app.py` | `Backend` |
+| 11 | `5f27917` | `not surfaced` | Add governance lock gate checks before golden path run starts | `src/novelwriter/web/app.py`, `tests/test_web_app.py` | `Backend` |
+| 12 | `1242588` | `not surfaced` | Enforce governance gate for artifact validate-lock | `src/novelwriter/web/app.py`, `tests/test_web_app.py` | `Backend` |
+| 13 | `ba0c6a8` | `not surfaced` | Fail closed on governance gate errors with structured blocker payloads | `src/novelwriter/web/app.py`, `tests/test_web_app.py` | `Backend` |
+| 14 | `a5d1aed` | `#65` | Workspace density: 3-panel Writing Studio + denser Documents UI | `frontend/src/pages/WorkstationPage.tsx`, `frontend/src/styles/workspace-density.css` | `Writer/UI` |
+| 15 | `8f19456` | `not surfaced` | Polish Planning Board hub and workspace surfaces | `frontend/src/pages/PlanningWorkspacePage.tsx`, planning UI components | `Shell/Nav` |
+| 16 | `f6bd78f` | `not surfaced` | Polish app shell with cmdk palette, sonner toasts, and lucide icons | `frontend/src/components/layout/*`, `frontend/src/components/command/*`, icon utilities | `Shell/Nav` |
+| 17 | `128b5f3` | `not surfaced` | Polish shared UI primitives with compatible styling upgrades | shared frontend UI primitives and styles | `Writer/UI` |
+| 18 | `acb04e0` | `#61` | Shell & interaction layer completion pass: command palette, active states, topbar, rail density | `frontend/src/components/layout/*`, `frontend/src/components/command/*` | `Shell/Nav` |
+| 19 | `e58ebfc` | `#60` | Polish product surfaces and harden Writing Studio binder behavior | `frontend/src/pages/WorkstationPage.tsx`, binder behavior tests | `Writer/UI` |
+| 20 | `69374eb` | `not surfaced` | Fix binder error scope, fix form-input class, filter current project from recents | frontend layout, form styling, recent-project filtering | `Writer/UI` |
+| 21 | `70d0013` | `#56` | Fix 5 Copilot review issues from PR #56 | cross-cutting frontend fixes and tests | `Harness/Audit` |
+| 22 | `4e1a6fa` | `not surfaced` | Add Writing Studio overview landing | `frontend/src/pages/WorkstationPage.tsx` and related landing surface | `Writer/UI` |
+| 23 | `f2f2214` | `not surfaced` | Add demo isolation docstrings to Archive Siege helper functions | `src/novelwriter/web/demo/*` | `Backend` |
+| 24 | `1cdee88` | `not surfaced` | Promote RevisionPassBriefDocument to first-class governed document | `src/novelwriter/*`, docs, child-document tests | `Backend` |
+| 25 | `371fcf5` | `not surfaced` | Add governance enforcement gates to draft/export/lock endpoints | `src/novelwriter/web/app.py`, governance tests | `Backend` |
+| 26 | `dbb57b1` | `not surfaced` | Complete outstanding audit items: tracks A/B/C/D/F | audit docs and targeted follow-on implementation | `Harness/Audit` |
+| 27 | `2972f88` | `not surfaced` | Refine audit plan v2 into actionable shopping list | audit docs only | `Harness/Audit` |
+| 28 | `70bb895` | `not surfaced` | Add live-repo audit plan v2 | audit docs only | `Harness/Audit` |
+| 29 | `7668e47` | `not surfaced` | Test: wave4 stabilize suite and close project-identity gaps | `frontend/src/test/*`, `tests/test_*` harnesses | `Harness/Audit` |
+| 30 | `d2e8021` | `#52` | Add enhanced EmptyState and UX improvements for runs, compare, editor, and results | `frontend/src/pages/*`, `frontend/src/components/shared/EmptyState.tsx` | `Writer/UI` |
+
+### Validation Tracks
+
+- `Shell/Nav`: `npm test --prefix frontend -- src/test/command-palette.test.tsx src/test/app-layout-toast-motion.test.tsx src/test/planning-workspace.test.tsx src/test/dashboard-page.test.tsx src/test/app-routes.test.tsx src/test/app-redirect.test.tsx src/test/planning-route.test.tsx && npx tsc -b --noEmit`
+- `Writer/UI`: `npm run lint --prefix frontend && npm test --prefix frontend -- src/test/run-detail-truth.test.tsx src/test/workstation-page.test.tsx src/test/editor-page.test.tsx src/test/analytics-truth.test.tsx src/test/results-step.test.tsx`
+- `Backend`: `python -m pytest tests/test_mode_policy.py tests/test_child_documents.py tests/test_round2_governance_export.py tests/test_revision_engine.py tests/test_golden_path.py -q --basetemp=.pytest_tmp`
+- `Harness/Audit`: `python -m pytest tests/test_round1_mode_and_seed_regressions.py tests/test_web_app.py tests/test_round2_governance_export.py -q --basetemp=.pytest_tmp && npm test --prefix frontend -- src/test/golden-path.test.tsx src/test/phase6-handoff.test.tsx`
+
+### Evidence Table
+
+| Symptom | Reproduction command | Impacted PR(s) | Root cause | Fix commit | Validation result | Classification |
+|---|---|---|---|---|---|---|---|
+| Frontend dependencies were missing after checkout, causing module-resolution failures in shell/UI tests | `npm test --prefix frontend` before reinstalling deps | `#61`, `#63`, `#65`, `#71`, `#72`, `#77`, `#78` | `node_modules` did not match `frontend/package-lock.json` | `TBD` | `npm ci` restored dependency parity | `verification blocker` |
+| Frontend typecheck reported current drift in run detail, progress, and test files | `npx tsc -b --noEmit --prefix frontend` | `#52`, `#60`, `#61`, `#65`, `#71`, `#77` | UI/type contract drift across run-detail and shared test fixtures | `TBD` | Current baseline still needs code fixes | `direct regression` |
+| Frontend lint surfaced a React setState-in-effect warning and a stale test import | `npm run lint --prefix frontend` | `#52`, `#60`, `#71` | Effect and test-harness cleanup needed after recent UI work | `TBD` | Warning/error set is reproducible on current baseline | `direct regression` |
+| Backend pytest failed under the default temp root on Windows | `python -m pytest -q` | `#47`, `#50`, `#51`, `#52`, `#53`, `#56`, `#60`, `#61`, `#65`, `#69`, `#70` | `pytest` tempdir permissions under the default `%TEMP%` path | `TBD` | `--basetemp=.pytest_tmp` is the working normalization path | `verification blocker` |
+| Backend governance suites pass once pytest is normalized to a repo-writable temp base | `python -m pytest tests/test_mode_policy.py tests/test_child_documents.py tests/test_round2_governance_export.py -q --basetemp=.pytest_tmp` | `#51`, `#53`, `#56`, `#69`, `#70` | Baseline is sound once environment is normalized | `n/a` | Targeted suites passed in current workspace | `verification baseline` |
+| Audit docs already existed and need to be treated as inputs, not ground truth | `Get-ChildItem workstreams\\Audit -Force` | `#47`, `#49`, `#50` | Prior audit artifacts are present and partially overlapping | `n/a` | Existing plans were used as references only | `audit hygiene` |

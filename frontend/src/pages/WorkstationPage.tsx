@@ -84,6 +84,16 @@ interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
 }
 
+class ResizeObserverNoop {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+
+if (typeof window !== 'undefined' && typeof window.ResizeObserver === 'undefined') {
+  window.ResizeObserver = ResizeObserverNoop as typeof window.ResizeObserver;
+}
+
 type PanelGroupProps = Omit<ComponentProps<typeof Group>, 'orientation'> & {
   direction: 'horizontal' | 'vertical';
 };

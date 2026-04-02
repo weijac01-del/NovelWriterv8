@@ -178,9 +178,7 @@ describe('CommandPalette', () => {
 
   it('omits project commands when no project is active', () => {
     renderPalette({ isOpen: true, activeProjectId: null });
-    // Project surfaces should still appear in the cmdk palette even with no active project context.
-    expect(screen.getAllByTestId(/^cmd-item-project-/).length).toBeGreaterThan(0);
-    // Global commands should also appear.
+    expect(screen.queryAllByTestId(/^cmd-item-project-/)).toHaveLength(0);
     expect(screen.getAllByText('Project Selection').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('New Project').length).toBeGreaterThanOrEqual(1);
   });
@@ -210,7 +208,10 @@ describe('AppLayout — command palette integration', () => {
     });
   });
 
-  function renderShell(path: string = '/dashboard', project = DEFAULT_TEST_PROJECT) {
+  function renderShell(
+    path: string = '/dashboard',
+    project: typeof DEFAULT_TEST_PROJECT | null = DEFAULT_TEST_PROJECT,
+  ) {
     return renderWithProviders(
       <Routes>
         <Route element={<AppLayout />}>

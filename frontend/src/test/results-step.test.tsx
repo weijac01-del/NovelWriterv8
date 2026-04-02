@@ -331,7 +331,7 @@ describe('results step', () => {
           checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: false },
           timeline: [],
           graph: { nodes: [], edges: [] },
-          issues: [{ id: 'i1', severity: 'error', message: 'Issue found', stage: 'qa' }],
+          issues: [{ id: 'i1', severity: 'error', description: 'Issue found' }],
           continuity: [],
           artifacts: [],
         }}

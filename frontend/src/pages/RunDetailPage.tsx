@@ -24,7 +24,7 @@ function statusVariant(status?: string) {
 function formatDuration(value: unknown): string {
   if (value == null) return '—';
   if (typeof value === 'number') {
-    if (value === 0) return '—';
+    if (value === 0) return '0ms';
     if (value < 1000) return `${Math.round(value)}ms`;
     if (value < 60_000) return `${(value / 1000).toFixed(1)}s`;
     return `${(value / 60_000).toFixed(1)}m`;
@@ -91,24 +91,23 @@ export function RunDetailPage() {
     },
   });
 
-  useEffect(() => {
-    if (!data?.project_id) return;
-    setCurrentProject(data.project_id, data.project_title ?? data.project_id);
-  }, [data?.project_id, data?.project_title, setCurrentProject]);
+  const projectId = data?.project_id ?? null;
+  const projectTitle = data?.project_title ?? null;
 
   useEffect(() => {
-    const status = (data?.checkpoint?.['status'] as string | undefined) ?? '';
-    const isActive = status === 'running' || status === 'pending';
+    if (!projectId) return;
+    setCurrentProject(projectId, projectTitle ?? projectId);
+  }, [projectId, projectTitle, setCurrentProject]);
 
-    if (!isActive) {
-      // Ensure "now" is up to date at least once when the status is terminal.
-      setNow(Date.now());
-      return;
-    }
+  const checkpointStatus = (data?.checkpoint?.['status'] as string | undefined) ?? '';
+
+  useEffect(() => {
+    const isActive = checkpointStatus === 'running' || checkpointStatus === 'pending';
+    if (!isActive) return;
 
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
-  }, [data?.checkpoint?.['status']]);
+  }, [checkpointStatus]);
 
   if (isLoading) return <LoadingSpinner message="Loading run details…" />;
 
@@ -224,8 +223,8 @@ export function RunDetailPage() {
                 const stepStatusRaw = String(step['status'] ?? '');
                 const stepStatus = formatStatusLabel(step['status']);
                 const stepDuration = formatDuration(step['duration_ms'] ?? step['duration']);
-                const retries = typeof step['retries'] === 'number' ? `${step['retries']} retr${step['retries'] === 1 ? 'y' : 'ies'}` : '— retries';
-                const noTimingOrRetry = stepDuration === '—' && retries === '— retries';
+                const retries = typeof step['retries'] === 'number' ? `${step['retries']} retr${step['retries'] === 1 ? 'y' : 'ies'}` : '—';
+                const noTimingOrRetry = stepDuration === '—' && retries === '—';
                 return (
                 <div key={stepKey} className="revision-item">
                   <span className="revision-dot" />
