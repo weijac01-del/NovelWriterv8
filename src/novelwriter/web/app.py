@@ -739,6 +739,43 @@ def _generic_runtime_control_downstream_effects(control_path: str) -> list[str]:
     )
 
 
+def _selected_framework_id_from_spec(spec_payload: dict[str, Any] | None) -> str | None:
+    if not isinstance(spec_payload, dict):
+        return None
+    framework_id = (spec_payload.get("story_architecture") or {}).get("framework_id")
+    return str(framework_id).strip() if isinstance(framework_id, str) and framework_id.strip() else None
+
+
+def _project_framework_trace_note(
+    project_id: str, spec_payload: dict[str, Any], framework_id: str | None
+) -> str:
+    explicit_note = str(
+        ((spec_payload.get("story_architecture") or {}).get("framework_notes") or "")
+    ).strip()
+    if explicit_note:
+        return explicit_note
+    if isinstance(framework_id, str) and framework_id.strip():
+        return (
+            f"{_project_title(project_id)} is currently using the"
+            f" {framework_id.strip()} story framework."
+        )
+    return (
+        "No story framework has been selected yet. Planning and chapter-packet trace"
+        " should stay aligned to the explicit project planning rows until one is chosen."
+    )
+
+
+def _framework_scaffold_label(framework_id: str | None) -> str:
+    selected_framework_id = (
+        str(framework_id).strip() if isinstance(framework_id, str) and framework_id.strip() else ""
+    )
+    return (
+        f"the {selected_framework_id} scaffold"
+        if selected_framework_id
+        else "the current planning scaffold"
+    )
+
+
 def _project_runtime_control_surface_copy(
     surface: dict[str, Any], *, selected_framework_id: str | None
 ) -> dict[str, Any]:
@@ -2219,6 +2256,7 @@ def _archive_siege_governing_matrix(
     *,
     chapter_number: int | None = None,
     row: dict[str, Any] | None = None,
+    framework_id: str | None = None,
     spec_payload: dict[str, Any] | None = None,
     runtime_controls: dict[str, Any] | None = None,
     predraft_refs: dict[str, dict[str, Any]] | None = None,
@@ -2228,9 +2266,14 @@ def _archive_siege_governing_matrix(
     runtime = runtime_controls or _archive_siege_runtime_controls_payload()
     governed_revision = _archive_siege_active_spec_revision_id(spec)
     resolved_predraft_refs = predraft_refs or _archive_siege_predraft_reference_payloads(spec)
+    resolved_framework_id = (
+        str(framework_id).strip()
+        if framework_id is not None
+        else (_selected_framework_id_from_spec(spec) or "save-the-cat")
+    )
     runtime_audit = runtime_control_audit or _archive_siege_runtime_control_audit(
         runtime,
-        (spec.get("story_architecture") or {}).get("framework_id") or "save-the-cat",
+        resolved_framework_id,
     )
     resolved_row = row or _archive_siege_scene_plan_row_for_packet(
         packet, chapter_number=chapter_number, spec_payload=spec
@@ -2419,7 +2462,7 @@ def _archive_siege_governing_matrix(
     revision_posture = spec.get("revision_posture") or {}
     return {
         "spec_revision_id": governed_revision,
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": resolved_framework_id,
         "predraft_refs": resolved_predraft_refs,
         "structure_obligations": structure_obligations,
         "scene_obligations": scene_obligations,
@@ -2647,9 +2690,15 @@ def _sync_packet_governing_evidence(
         else _project_spec_payload(project_id)
     )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
+    selected_framework_id = _selected_framework_id_from_spec(spec)
     matrix = governing_matrix or _archive_siege_governing_matrix(
         packet,
         row=row or _project_scene_plan_row_for_packet(project_id, packet),
+        framework_id=(
+            selected_framework_id
+            if selected_framework_id is not None
+            else (None if project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID else "")
+        ),
         spec_payload=spec,
         runtime_controls=runtime,
         predraft_refs=predraft_refs,
@@ -2670,10 +2719,10 @@ def _sync_packet_governing_evidence(
     trace["project_id"] = project_id
     trace.setdefault("project_title", _project_title(project_id))
     trace["framework_id"] = matrix.get("framework_id")
-    trace["framework_notes"] = (
-        spec.get("story_architecture", {}).get("framework_notes")
-        or trace.get("framework_notes")
-        or f"{_project_title(project_id)} framework updated."
+    trace["framework_notes"] = trace.get("framework_notes") or _project_framework_trace_note(
+        project_id,
+        spec,
+        matrix.get("framework_id"),
     )
     trace["genre_bundle_id"] = runtime.get("genre_bundle_id")
     trace["style_preset_id"] = runtime.get("style_preset_id")
@@ -2770,7 +2819,7 @@ def _sync_packet_governing_evidence(
 def _qa_gate_payloads(
     queue_state: str,
     chapter_number: int,
-    framework_id: str,
+    framework_id: str | None,
     chapter_title: str,
     governing_matrix: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
@@ -2795,6 +2844,7 @@ def _qa_gate_payloads(
         ("repetition-line-warning", "Repetition / line-warning summary"),
         ("safety-originality-posture", "Safety / originality posture summary"),
     ]
+    scaffold_label = _framework_scaffold_label(framework_id)
     if queue_state in {"planned", "ready_to_draft", "drafting", "continuity_review"}:
         return [
             {
@@ -2834,7 +2884,7 @@ def _qa_gate_payloads(
                     "chapter-plan-alignment": (
                         f"{chapter_title or f'Chapter {chapter_number}'}"
                         " currently honors the visible planning role under"
-                        f" the {framework_id} scaffold."
+                        f" {scaffold_label}."
                     ),
                     "locked-spec-compliance": (
                         "Current text stays within the locked governing Blueprint."
@@ -3048,6 +3098,7 @@ def _chapter_packet_seed_payload(
             "title": chapter["title"],
         },
         row=row,
+        framework_id=context["framework_id"],
         spec_payload=context["spec"],
         runtime_controls=context["runtime_controls"],
         predraft_refs=context["predraft_refs"],
@@ -3101,10 +3152,8 @@ def _chapter_packet_seed_payload(
         "runtime_controls_snapshot": context["runtime_controls"],
         "trace_metadata": {
             "framework_id": context["framework_id"],
-            "framework_notes": context["spec"].get("story_architecture", {}).get("framework_notes")
-            or (
-                f"{_project_title(project_id)} defaults to Save the Cat until the"
-                " writer changes the framework."
+            "framework_notes": _project_framework_trace_note(
+                project_id, context["spec"], context["framework_id"]
             ),
             "genre_bundle_id": context["runtime_controls"]["genre_bundle_id"],
             "style_preset_id": context["runtime_controls"]["style_preset_id"],
@@ -5730,8 +5779,7 @@ def _project_selected_framework_id(project_id: str) -> str | None:
     spec_payload = _read_artifact_if_exists(spec_id)
     if not spec_payload:
         return None
-    framework_id = (spec_payload.get("story_architecture") or {}).get("framework_id")
-    return str(framework_id) if isinstance(framework_id, str) and framework_id.strip() else None
+    return _selected_framework_id_from_spec(spec_payload)
 
 
 def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
@@ -6022,7 +6070,11 @@ def _project_governing_context(
         )
     )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
-    framework_id = _project_selected_framework_id(project_id) or "save-the-cat"
+    framework_id = (
+        _selected_framework_id_from_spec(spec)
+        or _project_selected_framework_id(project_id)
+        or ""
+    )
     return {
         "spec": spec,
         "runtime_controls": runtime,
@@ -8918,10 +8970,7 @@ def _sync_chapter_packets_from_predraft(
     governed_revision = context["governed_revision"]
     runtime_controls = context["runtime_controls"]
     framework_id = context["framework_id"]
-    framework_notes = (
-        spec.get("story_architecture", {}).get("framework_notes")
-        or f"{_project_title(project_id)} framework updated."
-    )
+    framework_notes = _project_framework_trace_note(project_id, spec, framework_id)
 
     for packet in _list_chapter_packets(project_id):
         if packet.get("queue_state") == "approved" and packet.get("governing_matrix"):
@@ -9131,17 +9180,25 @@ def _generated_packet_draft_html(packet: dict[str, Any], *, regenerated: bool = 
     summary = snapshot.get("summary", "")
     key_events = snapshot.get("key_events", [])
     event_line = "; ".join(key_events[:3]) if key_events else summary
-    framework_id = trace.get("framework_id", "save-the-cat")
+    framework_id = str(trace.get("framework_id") or "").strip()
     project_title = str(trace.get("project_title") or packet.get("title") or "the current project")
     lead = (
         "Rebuilt under bounded regeneration"
         if regenerated
         else f"Drafted from the locked {project_title} Blueprint"
     )
+    framework_sentence = (
+        f"The {framework_id} scaffold stays visible as pressure moves from private evidence toward public proof."
+        if framework_id
+        else (
+            "No story framework has been selected yet, so the draft stays aligned"
+            " to the current planning scaffold."
+        )
+    )
     return (
         f"<p>{lead}, {pov} carries the {structure_role.lower()} through the archive district as the city's record-keepers try to narrow what counts as truth.</p>"
         f"<p>{summary}</p>"
-        f"<p>{event_line}. The {framework_id} scaffold stays visible as pressure moves from private evidence toward public proof.</p>"
+        f"<p>{event_line}. {framework_sentence}</p>"
     )
 
 
@@ -9161,7 +9218,7 @@ def _update_packet_manuscript(
     packet["qa_gate_results"] = _qa_gate_payloads(
         "continuity_review",
         packet["chapter_number"],
-        packet.get("trace_metadata", {}).get("framework_id", "save-the-cat"),
+        packet.get("trace_metadata", {}).get("framework_id"),
         packet["title"],
     )
     packet["revision_tasks"] = []
@@ -9211,7 +9268,7 @@ def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     packet["qa_gate_results"] = _qa_gate_payloads(
         "continuity_review",
         packet["chapter_number"],
-        packet.get("trace_metadata", {}).get("framework_id", "save-the-cat"),
+        packet.get("trace_metadata", {}).get("framework_id"),
         packet["title"],
         packet.get("governing_matrix"),
     )
@@ -9299,7 +9356,7 @@ def _review_packet_continuity(
     packet["qa_gate_results"] = _qa_gate_payloads(
         "qa_blocked",
         packet["chapter_number"],
-        packet.get("trace_metadata", {}).get("framework_id", "save-the-cat"),
+        packet.get("trace_metadata", {}).get("framework_id"),
         packet["title"],
         packet.get("governing_matrix"),
     )
@@ -9433,7 +9490,7 @@ def _regenerate_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     packet["qa_gate_results"] = _qa_gate_payloads(
         "continuity_review",
         packet["chapter_number"],
-        packet.get("trace_metadata", {}).get("framework_id", "save-the-cat"),
+        packet.get("trace_metadata", {}).get("framework_id"),
         packet["title"],
         packet.get("governing_matrix"),
     )

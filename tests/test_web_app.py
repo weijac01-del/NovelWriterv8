@@ -469,6 +469,96 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
     )
 
 
+def test_non_demo_project_packets_keep_framework_unselected_in_governing_trace(
+    tmp_path: Path,
+):
+    client = _build_client(tmp_path)
+
+    created = client.post(
+        "/api/projects",
+        json={"title": "Plain Project", "workflow_mode": "hybrid"},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    spec_id = "SPEC-PLAIN-TRACE-001"
+    session_id = f"{project_id}-session"
+    web_app_module._write_json(
+        web_app_module._golden_path_session_path(session_id),
+        {
+            "run_id": session_id,
+            "project_id": project_id,
+            "project_title": "Plain Project",
+            "status": "completed",
+            "created_at": "2026-04-02T00:00:00Z",
+            "updated_at": "2026-04-02T00:00:00Z",
+            "prepared": {"input": {"title": "Plain Project"}},
+            "spec_review": {},
+            "result": {
+                "spec_id": spec_id,
+                "spec_locked": False,
+                "qa_passed": False,
+                "revision_applied": False,
+                "stages": [],
+            },
+        },
+    )
+    web_app_module._write_json(
+        web_app_module._artifact_path(spec_id),
+        {
+            "metadata": {
+                "id": spec_id,
+                "type": "novel_spec",
+                "status": "active",
+                "version": "v1.0",
+                "created": "2026-04-02",
+                "updated": "2026-04-02",
+            },
+            "story_architecture": {
+                "theme_statement": "Truth remains governed by explicit project state.",
+                "framework_notes": "",
+            },
+            "runtime_controls": {},
+            "style_controls": {},
+            "chapter_plan": {
+                "chapter_count": 2,
+                "target_word_count": 4000,
+                "chapter_targets": ["Opening turn", "Complication"],
+                "pov_plan": "Lead",
+            },
+        },
+    )
+
+    context = web_app_module._project_governing_context(project_id)
+    assert context["framework_id"] == ""
+    framework_audit = next(
+        item
+        for item in context["runtime_control_audit"]
+        if item["ref_id"] == "runtime:story_architecture.framework_id"
+    )
+    assert framework_audit["artifact_id"] is None
+
+    bootstrapped = client.post(
+        "/api/workstation/chapter-packets/bootstrap",
+        params={"project_id": project_id},
+    )
+    assert bootstrapped.status_code == 200
+    packets = client.get(
+        "/api/workstation/chapter-packets",
+        params={"project_id": project_id},
+    )
+    assert packets.status_code == 200
+    packet = packets.json()["packets"][0]
+
+    assert packet["governing_matrix"]["framework_id"] == ""
+    assert packet["trace_metadata"]["framework_id"] == ""
+    assert "save-the-cat" not in packet["trace_metadata"]["framework_notes"].lower()
+
+    generated_html = web_app_module._generated_packet_draft_html(packet)
+    assert "save-the-cat" not in generated_html.lower()
+    assert "no story framework has been selected yet" in generated_html.lower()
+
+
 def test_create_app_routes_avoid_scattered_demo_constant_branching():
     import inspect
 
