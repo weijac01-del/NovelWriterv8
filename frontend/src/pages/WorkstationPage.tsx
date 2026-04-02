@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ComponentProps, type ReactElement } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
@@ -82,6 +82,18 @@ import '../styles/workspace-density.css';
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
+}
+
+type PanelGroupProps = Omit<ComponentProps<typeof Group>, 'orientation'> & {
+  direction: 'horizontal' | 'vertical';
+};
+
+function PanelGroup({ direction, ...props }: PanelGroupProps): ReactElement {
+  return <Group orientation={direction} {...props} />;
+}
+
+function PanelResizeHandle(props: ComponentProps<typeof Separator>): ReactElement {
+  return <Separator {...props} />;
 }
 
 const VALID_WORKSPACE_TABS = ['overview', 'artifact', 'planning'] as const;
@@ -1942,7 +1954,7 @@ export function WorkstationPage() {
         </div>
       )}
 
-    <Group orientation="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
+    <PanelGroup direction="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
       {/* Left column: stage rail + binder */}
       <Panel defaultSize={24} minSize={24} collapsible className="ws-left-column ws-density-column">
         {renderStageRail()}
@@ -1986,7 +1998,7 @@ export function WorkstationPage() {
           </div>
         </div>
       </Panel>
-      <Separator className="ws-panel-resize-handle" />
+      <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Center column: document header + tabs + workspace */}
       <Panel defaultSize={54} minSize={42} className="ws-center-column ws-density-column">
@@ -2054,7 +2066,7 @@ export function WorkstationPage() {
           {renderArtifactWorkspace()}
         </div>
       </Panel>
-      <Separator className="ws-panel-resize-handle" />
+      <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Right column: inspector */}
       <Panel defaultSize={25} minSize={18} collapsible className="ws-density-column">
@@ -2084,7 +2096,7 @@ export function WorkstationPage() {
         transitionWarnings={modeTransitionMutation.data?.transition.warnings ?? []}
         governanceImpact={modeTransitionMutation.data?.transition.governance_impact}
       />
-    </Group>
+    </PanelGroup>
     </div>
   );
 }
