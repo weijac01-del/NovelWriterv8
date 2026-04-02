@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { useAppStore } from '../store/appStore';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 
@@ -23,13 +23,8 @@ vi.mock('../api/client', () => ({
   getProjectHandoffState: vi.fn(),
 }));
 
-import { getProject, getRuns, getArtifacts } from '../api/client';
+import { getProject, getRuns } from '../api/client';
 import App from '../App';
-
-function LocationEcho() {
-  const location = useLocation();
-  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
-}
 
 describe('project context truth', () => {
   beforeEach(() => {
