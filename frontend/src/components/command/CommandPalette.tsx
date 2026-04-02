@@ -36,14 +36,18 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
   }, []);
 
   const projectContext = currentProjectTitle ?? activeProjectId ?? 'No active project';
+  const hasActiveProject = Boolean(activeProjectId);
 
   const navigateTo = (to: string, projectScoped: boolean) => {
-    const target = projectScoped && activeProjectId ? buildProjectPath(to, activeProjectId) : to;
+    if (projectScoped && !activeProjectId) {
+      return;
+    }
+    const target = projectScoped ? buildProjectPath(to, activeProjectId) : to;
     navigate(target);
     onClose();
   };
 
-  const projectItems = useMemo(() => PROJECT_NAV_ITEMS.map((item) => ({ ...item })), []);
+  const projectItems = useMemo(() => (hasActiveProject ? PROJECT_NAV_ITEMS.map((item) => ({ ...item })) : []), [hasActiveProject]);
 
   if (!isOpen) return null;
 
@@ -94,21 +98,25 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
               ))}
             </CommandPrimitive.Group>
 
-            <CommandPrimitive.Separator className="shell-cmdk-separator" />
+            {hasActiveProject && (
+              <>
+                <CommandPrimitive.Separator className="shell-cmdk-separator" />
 
-            <CommandPrimitive.Group heading="Project">
-              {projectItems.map((item) => (
-                <CommandPaletteItem
-                  key={`project-${item.to}`}
-                  icon={item.icon}
-                  label={item.label}
-                  description={`Current project: ${projectContext}`}
-                  keywords={[item.to, projectContext]}
-                  onSelect={() => navigateTo(item.to, true)}
-                  testId={`cmd-item-project-${item.to}`}
-                />
-              ))}
-            </CommandPrimitive.Group>
+                <CommandPrimitive.Group heading="Project">
+                  {projectItems.map((item) => (
+                    <CommandPaletteItem
+                      key={`project-${item.to}`}
+                      icon={item.icon}
+                      label={item.label}
+                      description={`Current project: ${projectContext}`}
+                      keywords={[item.to, projectContext]}
+                      onSelect={() => navigateTo(item.to, true)}
+                      testId={`cmd-item-project-${item.to}`}
+                    />
+                  ))}
+                </CommandPrimitive.Group>
+              </>
+            )}
           </CommandPrimitive.List>
         </CommandPrimitive>
       </motion.div>
