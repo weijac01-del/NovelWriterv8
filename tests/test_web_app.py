@@ -475,6 +475,121 @@ def test_golden_path_workflow_state_reports_threadpool_fallback(tmp_path: Path, 
     assert row["degraded_fallback_active"] is True
 
 
+def test_lock_and_continue_blocks_when_governance_lock_readiness_fails(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A lighthouse keeper decodes warnings hidden in foghorn patterns.",
+            "title": "Fog Signal",
+            "genre": "Thriller",
+            "chapter_count": 4,
+            "target_word_count": 22000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+
+    def _blocked_lock_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        raise web_app_module.HTTPException(
+            status_code=409,
+            detail=f"Governance blocks {check_type}: synthetic lock block for {document_id}",
+        )
+
+    monkeypatch.setattr(web_app_module, "_enforce_governance_gate", _blocked_lock_gate)
+    locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+    assert locked.status_code == 409
+    assert "Governance blocks lock" in locked.json()["detail"]
+
+    detail = client.get(f"/api/golden-path/runs/{run_id}")
+    assert detail.status_code == 200
+    assert detail.json()["status"] == "awaiting_spec_review"
+
+
+def test_lock_and_continue_preserves_mode_specific_lock_posture(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+    observed_calls: list[tuple[str, str, str | None]] = []
+
+    def _record_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        observed_calls.append((check_type, project_id, document_id))
+
+    monkeypatch.setattr(web_app_module, "_enforce_governance_gate", _record_gate)
+
+    def _make_awaiting_spec_run() -> tuple[str, str]:
+        created = client.post(
+            "/api/golden-path/runs",
+            json={
+                "seed_idea": "A radio host hears tomorrow's broadcasts one day early.",
+                "title": "Tomorrow FM",
+                "genre": "Speculative",
+                "chapter_count": 4,
+                "target_word_count": 18000,
+            },
+        ).json()
+        run_id = created["run_id"]
+        concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+        greenlit = client.post(
+            f"/api/golden-path/runs/{run_id}/greenlight",
+            json={"concept_id": concept_id},
+        ).json()
+        return run_id, greenlit["spec_id"]
+
+    hybrid_run_id, hybrid_spec_id = _make_awaiting_spec_run()
+    hybrid_session = web_app_module._load_golden_path_session(hybrid_run_id)
+    assert hybrid_session.spec_review["spec"]["mode_metadata"]["workflow_mode"] == "hybrid"
+    client.post(f"/api/golden-path/runs/{hybrid_run_id}/lock-and-continue")
+
+    hybrid_lock_docs = [call[2] for call in observed_calls if call[0] == "lock"]
+    assert hybrid_lock_docs == [hybrid_spec_id]
+
+    observed_calls.clear()
+    quick_run_id, quick_spec_id = _make_awaiting_spec_run()
+    quick_session = web_app_module._load_golden_path_session(quick_run_id)
+    quick_session.spec_review["spec"]["mode_metadata"]["workflow_mode"] = "quick_draft"
+    web_app_module._save_golden_path_session(quick_session)
+
+    client.post(f"/api/golden-path/runs/{quick_run_id}/lock-and-continue")
+
+    quick_lock_docs = [call[2] for call in observed_calls if call[0] == "lock"]
+    assert quick_lock_docs[0] == quick_spec_id
+    assert len(quick_lock_docs) == 2
+    assert quick_lock_docs[1].startswith("GSNAP-")
+
+
+def test_lock_and_continue_ready_state_still_succeeds(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "_rq_queue", lambda: _ImmediateQueue())
+    gate_calls: list[tuple[str, str, str | None]] = []
+
+    def _ready_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+        gate_calls.append((check_type, project_id, document_id))
+
+    monkeypatch.setattr(web_app_module, "_enforce_governance_gate", _ready_gate)
+
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "An heir receives letters from a future they caused.",
+            "title": "Postmarked Tomorrow",
+            "genre": "Drama",
+            "chapter_count": 3,
+            "target_word_count": 16000,
+        },
+    ).json()
+    run_id = created["run_id"]
+    concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
+    client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
+
+    locked = client.post(f"/api/golden-path/runs/{run_id}/lock-and-continue")
+    assert locked.status_code == 200
+    assert locked.json()["status"] == "running"
+    assert any(call[0] == "lock" for call in gate_calls)
+
+
 def test_archive_siege_workflow_state_exposes_checkpoint_visibility(tmp_path: Path):
     client = _build_client(tmp_path)
 

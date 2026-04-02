@@ -12054,6 +12054,7 @@ def create_app() -> FastAPI:
     @app.post("/api/golden-path/runs/{run_id}/lock-and-continue")
     def lock_and_continue_golden_path(run_id: str) -> dict:
         from novelwriter.golden_path import PreparedSpecRun
+        from novelwriter.mode_policy import get_mode_policy
 
         session = _load_golden_path_session(run_id)
         if session.status == "running":
@@ -12076,6 +12077,19 @@ def create_app() -> FastAPI:
         # Inject the session's project_id into the spec run so that the export
         # gate can check governance readiness against the real project.
         session_project_id = _golden_path_session_project_id(session)
+        if session_project_id:
+            mode = getattr(spec_run.spec.mode_metadata, "workflow_mode", None)
+            mode_policy = get_mode_policy(mode)
+            lock_document_ids: list[str] = [spec_run.spec.metadata.id]
+            if mode_policy.stronger_lock_posture:
+                compiled_snapshot_id = (
+                    getattr(spec_run.spec.compiled_governing_snapshot, "snapshot_id", None)
+                    or getattr(spec_run.spec.governing_baseline, "compiled_snapshot_id", None)
+                )
+                if compiled_snapshot_id and compiled_snapshot_id not in lock_document_ids:
+                    lock_document_ids.append(compiled_snapshot_id)
+            for document_id in lock_document_ids:
+                _enforce_governance_gate("lock", session_project_id, document_id=document_id)
         patched_input = spec_run.input.model_copy(update={"enable_revision": True})
         spec_run = spec_run.model_copy(
             update={"input": patched_input, "project_id": session_project_id}
