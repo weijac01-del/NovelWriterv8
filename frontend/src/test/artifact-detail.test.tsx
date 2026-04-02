@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ArtifactDetailPage } from '../pages/ArtifactDetailPage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
@@ -17,6 +18,11 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff, runEvaluation, createRepairPlan } from '../api/client';
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
 
 describe('artifact detail page', () => {
   beforeEach(() => {
@@ -128,5 +134,28 @@ describe('artifact detail page', () => {
     // RevisionTimeline should render "Version 1: rev-1" and "Version 2: rev-2"
     expect(await screen.findByText('Version 1: rev-1')).toBeInTheDocument();
     expect(screen.getByText('Version 2: rev-2')).toBeInTheDocument();
+  });
+
+  it('keeps projectless artifact links project-agnostic', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
+        <Route path="/editor/:artifactId" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts/artifact-a'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+
+    expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/artifacts');
+
+    await user.click(screen.getByRole('button', { name: /edit/i }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/editor/artifact-a'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
 });

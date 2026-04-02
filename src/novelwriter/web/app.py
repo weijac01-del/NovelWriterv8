@@ -1832,13 +1832,66 @@ def _chapter_packet_revision_id(packet_id: str, revision_number: int) -> str:
 
 
 def _chapter_packet_current_ids(state: dict[str, Any]) -> dict[str, str]:
-    mapping = state.setdefault("chapter_packet_current_ids", {})
-    project_id = str(state.get("project_id") or "")
+    mapping = state.get("chapter_packet_current_ids")
+    if not isinstance(mapping, dict):
+        return {}
+    current_ids: dict[str, str] = {}
+    for packet_id, artifact_id in mapping.items():
+        if isinstance(packet_id, str) and packet_id and isinstance(artifact_id, str) and artifact_id:
+            current_ids[packet_id] = artifact_id
+    return current_ids
+
+
+def _chapter_packet_matches_project(payload: dict[str, Any], project_id: str) -> bool:
+    if payload.get("metadata", {}).get("type") != "chapter_packet":
+        return False
+    trace_project_id = str((payload.get("trace_metadata") or {}).get("project_id") or "")
+    if trace_project_id:
+        return trace_project_id == project_id
+    packet_id = str(payload.get("packet_id") or payload.get("metadata", {}).get("id") or "")
+    if not packet_id:
+        return False
     if _is_archive_siege_demo_project(project_id):
-        for chapter in _archive_siege_planning_chapters():
-            packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
-            mapping.setdefault(packet_id, packet_id)
-    return mapping
+        return packet_id.startswith("CHPK-ARCHIVE-")
+    return packet_id.startswith(f"CHPK-{project_id}-")
+
+
+def _chapter_packet_sort_key(payload: dict[str, Any]) -> tuple[int, str, str]:
+    history = payload.get("revision_history")
+    history_len = len(history) if isinstance(history, list) else 0
+    updated_at = str(payload.get("updated_at") or "")
+    revision_id = str(payload.get("revision_id") or payload.get("metadata", {}).get("id") or "")
+    return (history_len, updated_at, revision_id)
+
+
+def _discover_chapter_packet_artifacts(project_id: str) -> dict[str, dict[str, Any]]:
+    packets: dict[str, dict[str, Any]] = {}
+    for path in ARTIFACT_DIR.glob("*.json"):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not _chapter_packet_matches_project(payload, project_id):
+            continue
+        packet_id = str(payload.get("packet_id") or "")
+        if not packet_id:
+            continue
+        existing = packets.get(packet_id)
+        if existing is None or _chapter_packet_sort_key(payload) > _chapter_packet_sort_key(existing):
+            packets[packet_id] = payload
+    return packets
+
+
+def _current_chapter_packet_artifacts(
+    project_id: str, state: dict[str, Any] | None = None
+) -> dict[str, dict[str, Any]]:
+    packets = _discover_chapter_packet_artifacts(project_id)
+    for packet_id, artifact_id in _chapter_packet_current_ids(state or {}).items():
+        path = _artifact_path(artifact_id)
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not _chapter_packet_matches_project(payload, project_id):
+            continue
+        packets[packet_id] = payload
+    return packets
 
 
 def _packet_state_checkpoint(queue_state: str) -> str:
@@ -1856,13 +1909,9 @@ def _packet_state_checkpoint(queue_state: str) -> str:
 def _seed_packet_queue_state(
     chapter_number: int, *, project_id: str = ARCHIVE_SIEGE_DEMO_PROJECT_ID
 ) -> tuple[str, str]:
-    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID:
-        return ("ready_to_draft", "pending")
-    if chapter_number == 2:
-        return ("revision_required", "pending")
-    if chapter_number == 3:
-        return ("ready_to_draft", "pending")
-    return ("approved", "approved")
+    _ = chapter_number
+    _ = project_id
+    return ("planned", "pending")
 
 
 def _chapter_seed_html(chapter: dict[str, Any], *, existing_manuscript: str | None = None) -> str:
@@ -2865,6 +2914,10 @@ def _packet_blocking_reasons(
     revision_tasks: list[dict[str, Any]],
 ) -> list[str]:
     reasons: list[str] = []
+    if queue_state == "planned":
+        reasons.append(
+            "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+        )
     if queue_state == "ready_to_draft":
         reasons.append(
             "Draft has not been executed from the locked spec and approved planning row yet."
@@ -4556,6 +4609,22 @@ def _artifact_path(artifact_id: str) -> Path:
     return ARTIFACT_DIR / f"{artifact_id}.json"
 
 
+def _read_artifact_if_exists(artifact_id: str) -> dict[str, Any] | None:
+    path = _artifact_path(artifact_id)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_artifact_for_view(artifact_id: str) -> dict[str, Any] | None:
+    payload = _read_artifact_if_exists(artifact_id)
+    if payload is not None:
+        return payload
+    if _is_archive_siege_demo_artifact(artifact_id):
+        return _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
+    return None
+
+
 def _write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -5563,7 +5632,11 @@ def _project_runtime_controls_payload(project_id: str) -> dict[str, Any]:
 
 
 def _project_selected_framework_id(project_id: str) -> str:
-    spec_payload = _project_spec_payload(project_id)
+    spec_payload = (
+        _read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload()
+        if _is_archive_siege_demo_project(project_id)
+        else _project_spec_payload(project_id)
+    )
     return str((spec_payload.get("story_architecture") or {}).get("framework_id") or "save-the-cat")
 
 
@@ -5818,7 +5891,14 @@ def _project_governing_context(
     spec_payload: dict[str, Any] | None = None,
     runtime_controls: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    spec = spec_payload or _project_spec_payload(project_id)
+    spec = (
+        spec_payload
+        or (
+            (_read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload())
+            if _is_archive_siege_demo_project(project_id)
+            else _project_spec_payload(project_id)
+        )
+    )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
     framework_id = (spec.get("story_architecture") or {}).get("framework_id") or "save-the-cat"
     return {
@@ -6443,26 +6523,7 @@ def _parse_datetime(value: str | None) -> datetime | None:
 
 
 def _all_artifact_ids() -> set[str]:
-    artifact_ids = {path.stem for path in ARTIFACT_DIR.glob("*.json")}
-    artifact_ids.update(_planning_board_ids())
-    for record in _list_project_records():
-        project_id = record.project_id
-        if record.spec_id:
-            artifact_ids.add(record.spec_id)
-            artifact_ids.add(_planning_artifact_id(record.spec_id))
-        artifact_ids.update(_project_runtime_artifact_ids(project_id))
-        try:
-            _ensure_chapter_packets_seeded(project_id)
-        except HTTPException:
-            continue
-        artifact_ids.update(
-            {
-                packet.get("metadata", {}).get("id")
-                for packet in _list_chapter_packets(project_id)
-                if packet.get("metadata", {}).get("id")
-            }
-        )
-    return artifact_ids
+    return {path.stem for path in ARTIFACT_DIR.glob("*.json")}
 
 
 def _looks_like_manuscript_artifact(payload: dict) -> bool:
@@ -7089,6 +7150,8 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
             producer_type="planning_board",
         )
         for artifact_id in _project_runtime_artifact_ids(project_id):
+            if not _artifact_path(artifact_id).exists():
+                continue
             _append_artifact_ref(
                 refs,
                 artifact_id,
@@ -7098,10 +7161,6 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
                 or "runtime",
                 producer_type="runtime_artifact",
             )
-        try:
-            _ensure_chapter_packets_seeded(project_id)
-        except HTTPException:
-            continue
         for packet in _list_chapter_packets(project_id):
             _append_artifact_ref(
                 refs,
@@ -7358,7 +7417,9 @@ def _predraft_validation_state(project_id: str) -> dict[str, Any]:
         )
 
     for artifact_id in artifact_ids:
-        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact = _read_artifact_for_view(artifact_id)
+        if artifact is None:
+            raise HTTPException(status_code=404, detail="Artifact not found")
         validation = _artifact_validation_result(artifact_id, artifact)
         artifact_states[artifact_id] = {
             "artifact_id": artifact_id,
@@ -7603,52 +7664,10 @@ def _workstation_state_path(project_id: str) -> Path:
 
 
 def _load_workstation_state(project_id: str) -> dict:
-    if _is_archive_siege_demo_project(project_id):
-        _ensure_archive_siege_seeded()
     path = _workstation_state_path(project_id)
     if not path.exists():
-        state = _default_workstation_state(project_id)
-        _chapter_packet_current_ids(state)
-        return state
-    state = json.loads(path.read_text(encoding="utf-8"))
-    default_state = _default_workstation_state(project_id)
-    changed = False
-    for key, value in default_state.items():
-        if key not in state:
-            state[key] = json.loads(json.dumps(value))
-            changed = True
-    existing_order = [
-        artifact_id for artifact_id in state.get("binder_order", []) if isinstance(artifact_id, str)
-    ]
-    merged_order = [
-        artifact_id
-        for artifact_id in existing_order
-        if artifact_id in default_state.get("binder_order", [])
-    ]
-    merged_order.extend(
-        [
-            artifact_id
-            for artifact_id in default_state.get("binder_order", [])
-            if artifact_id not in merged_order
-        ]
-    )
-    if merged_order != existing_order:
-        state["binder_order"] = merged_order
-        changed = True
-    binder_titles = state.setdefault("binder_titles", {})
-    for node_id, title in default_state.get("binder_titles", {}).items():
-        if node_id not in binder_titles:
-            binder_titles[node_id] = title
-            changed = True
-    checkpoint_reviews = state.setdefault("checkpoint_reviews", {})
-    for checkpoint_id, review in default_state.get("checkpoint_reviews", {}).items():
-        if checkpoint_id not in checkpoint_reviews:
-            checkpoint_reviews[checkpoint_id] = review
-            changed = True
-    _chapter_packet_current_ids(state)
-    if changed:
-        _write_json(path, state)
-    return state
+        return json.loads(json.dumps(_default_workstation_state(project_id)))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _save_workstation_state(project_id: str, state: dict) -> None:
@@ -7656,9 +7675,13 @@ def _save_workstation_state(project_id: str, state: dict) -> None:
     _write_json(_workstation_state_path(project_id), state)
 
 
-def _ensure_chapter_packets_seeded(project_id: str) -> None:
+def _bootstrap_chapter_packets(project_id: str) -> None:
     state = _load_workstation_state(project_id)
-    current_ids = _chapter_packet_current_ids(state)
+    current_packets = _current_chapter_packet_artifacts(project_id, state)
+    current_ids = {
+        packet_id: str(payload.get("metadata", {}).get("id") or packet_id)
+        for packet_id, payload in current_packets.items()
+    }
     rows = {row["chapter_number"]: row for row in _project_planning_rows(project_id)}
     manuscripts = (
         {
@@ -7672,8 +7695,8 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
     changed = False
     for chapter in _project_planning_chapters(project_id):
         packet_id = _chapter_packet_identity(chapter["chapter_number"], project_id)
-        current_ids.setdefault(packet_id, packet_id)
-        packet_path = _artifact_path(packet_id)
+        current_artifact_id = current_ids.get(packet_id) or packet_id
+        packet_path = _artifact_path(current_artifact_id)
         payload: dict[str, Any] | None = None
         if not packet_path.exists():
             payload = _chapter_packet_seed_payload(
@@ -7684,6 +7707,7 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
                 project_id=project_id,
             )
             _write_json(_artifact_path(packet_id), payload)
+            current_ids[packet_id] = packet_id
             changed = True
             continue
         existing = json.loads(packet_path.read_text(encoding="utf-8"))
@@ -7727,41 +7751,55 @@ def _ensure_chapter_packets_seeded(project_id: str) -> None:
         if upgraded != existing:
             _write_json(packet_path, upgraded)
             changed = True
-    if changed or "chapter_packet_current_ids" not in state:
+        current_ids[packet_id] = str(
+            upgraded.get("metadata", {}).get("id") or current_ids.get(packet_id) or packet_id
+        )
+    if changed or _chapter_packet_current_ids(state) != current_ids:
         state["chapter_packet_current_ids"] = current_ids
+        if not state.get("last_selected_chapter_packet_id") and current_ids:
+            expected_packet_ids = [
+                _chapter_packet_identity(chapter["chapter_number"], project_id)
+                for chapter in _project_planning_chapters(project_id)
+            ]
+            first_packet_id = next(
+                (packet_id for packet_id in expected_packet_ids if packet_id in current_ids),
+                next(iter(sorted(current_ids))),
+            )
+            state["last_selected_chapter_packet_id"] = first_packet_id
         _save_workstation_state(project_id, state)
 
 
+def _ensure_chapter_packets_seeded(project_id: str) -> None:
+    _bootstrap_chapter_packets(project_id)
+
+
 def _resolve_chapter_packet_artifact_id(packet_ref: str, project_id: str) -> str:
-    _ensure_chapter_packets_seeded(project_id)
     state = _load_workstation_state(project_id)
+    current_packets = _current_chapter_packet_artifacts(project_id, state)
+    if packet_ref in current_packets:
+        return str(current_packets[packet_ref].get("metadata", {}).get("id") or packet_ref)
     current_ids = _chapter_packet_current_ids(state)
-    if packet_ref in current_ids:
+    if packet_ref in current_ids and _artifact_path(current_ids[packet_ref]).exists():
         return current_ids[packet_ref]
-    if packet_ref in current_ids.values():
-        return packet_ref
-    artifact = _seed_artifact_if_missing(packet_ref)
-    if artifact.get("metadata", {}).get("type") != "chapter_packet":
-        raise HTTPException(status_code=404, detail="Chapter packet not found.")
-    return packet_ref
+    path = _artifact_path(packet_ref)
+    if path.exists():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if _chapter_packet_matches_project(payload, project_id):
+            return packet_ref
+    raise HTTPException(status_code=404, detail="Chapter packet not found.")
 
 
 def _load_chapter_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     artifact_id = _resolve_chapter_packet_artifact_id(packet_ref, project_id)
-    payload = _seed_artifact_if_missing(artifact_id)
+    payload = json.loads(_artifact_path(artifact_id).read_text(encoding="utf-8"))
     if payload.get("metadata", {}).get("type") != "chapter_packet":
         raise HTTPException(status_code=404, detail="Chapter packet not found.")
     return payload
 
 
 def _list_chapter_packets(project_id: str) -> list[dict[str, Any]]:
-    _ensure_chapter_packets_seeded(project_id)
     state = _load_workstation_state(project_id)
-    current_ids = _chapter_packet_current_ids(state)
-    packets = [
-        _seed_artifact_if_missing(artifact_id)
-        for packet_id, artifact_id in sorted(current_ids.items())
-    ]
+    packets = list(_current_chapter_packet_artifacts(project_id, state).values())
     packets.sort(key=lambda packet: int(packet.get("chapter_number") or 0))
     return packets
 
@@ -7785,13 +7823,27 @@ def _manuscript_plain_text(html: str) -> str:
 def _chapter_packet_release_state_from_packets(
     packets: list[dict[str, Any]], project_id: str
 ) -> dict[str, Any]:
-    blockers: list[str] = []
-    approved = 0
     context = _project_governing_context(project_id)
     governing_spec_revision_id = context["governed_revision"]
     predraft_refs = context["predraft_refs"]
     predraft_revision_ids = {key: ref.get("revision_id") for key, ref in predraft_refs.items()}
     runtime_control_audit = context["runtime_control_audit"]
+    if not packets:
+        blocker = "Chapter packets have not been bootstrapped yet."
+        return {
+            "ready": False,
+            "approved_count": 0,
+            "total_count": 0,
+            "blockers": [blocker],
+            "provenance_complete": False,
+            "provenance_blockers": [blocker],
+            "chapter_clearance": [],
+            "governing_spec_revision_id": governing_spec_revision_id,
+            "predraft_revision_ids": predraft_revision_ids,
+            "runtime_control_audit": runtime_control_audit,
+        }
+    blockers: list[str] = []
+    approved = 0
     provenance_blockers: list[str] = []
     if any(not revision_id for revision_id in predraft_revision_ids.values()):
         provenance_blockers.append("Pre-draft artifact revisions are incomplete.")
@@ -8165,6 +8217,7 @@ def _persist_packet_revision(
     state = _load_workstation_state(project_id)
     current_ids = _chapter_packet_current_ids(state)
     current_ids[packet["packet_id"]] = next_id
+    state["chapter_packet_current_ids"] = current_ids
     if state.get("last_selected_artifact_id") == current_id:
         state["last_selected_artifact_id"] = next_id
     _save_workstation_state(project_id, state)
@@ -9384,32 +9437,53 @@ def _workstation_checkpoint_payloads(
     packets = _list_chapter_packets(project_id)
     predraft_state = _predraft_validation_state(project_id)
     active_release_state = release_state or _chapter_packet_release_state(project_id)
+    has_packets = bool(packets)
     dynamic_stage_status = {
         "planning": "completed" if predraft_state["ready"] else "running",
         "draft": (
+            "pending"
+            if not has_packets
+            else (
             "running"
             if any(
                 packet.get("queue_state") in {"planned", "ready_to_draft", "drafting"}
                 for packet in packets
             )
             else "completed"
+            )
         ),
         "continuity": (
+            "pending"
+            if not has_packets
+            else (
             "running"
             if any(packet.get("queue_state") == "continuity_review" for packet in packets)
             else "completed"
+            )
         ),
         "qa": (
+            "pending"
+            if not has_packets
+            else (
             "running"
             if any(packet.get("queue_state") == "qa_blocked" for packet in packets)
             else "completed"
+            )
         ),
         "revision": (
+            "pending"
+            if not has_packets
+            else (
             "running"
             if any(packet.get("queue_state") == "revision_required" for packet in packets)
             else "completed"
+            )
         ),
-        "export": "running" if not active_release_state["ready"] else "completed",
+        "export": (
+            "pending"
+            if not has_packets
+            else ("running" if not active_release_state["ready"] else "completed")
+        ),
     }
     if not _is_archive_siege_demo_project(project_id):
         spec_id = _project_spec_id(project_id)
@@ -11114,8 +11188,19 @@ def create_app() -> FastAPI:
         state = _load_workstation_state(project_id)
         if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
             return _empty_project_graph_payload(project_id, state)
-        _ensure_chapter_packets_seeded(project_id)
-        _refresh_chapter_factory_derivatives(project_id)
+        demo_project = _is_archive_siege_demo_project(project_id)
+        def _graph_artifact_payload(artifact_id: str) -> dict[str, Any] | None:
+            return _read_artifact_for_view(artifact_id) if demo_project else _read_artifact_if_exists(artifact_id)
+
+        known_artifact_ids = set(_all_artifact_ids())
+        if demo_project:
+            known_artifact_ids.update(
+                artifact_id
+                for artifact_id in state.get("binder_order", [])
+                if isinstance(artifact_id, str)
+                and artifact_id
+                and _graph_artifact_payload(artifact_id) is not None
+            )
         active_artifact_id = state.get(
             "last_selected_artifact_id",
             state.get("default_artifact_id", _project_spec_id(project_id)),
@@ -11132,10 +11217,10 @@ def create_app() -> FastAPI:
                 for artifact_id in state.get("binder_order", [])
                 if isinstance(artifact_id, str)
                 and artifact_id
-                and _artifact_path(artifact_id).exists()
+                and _graph_artifact_payload(artifact_id) is not None
             ],
-            all_artifact_ids=sorted(_all_artifact_ids()),
-            artifact_type_for_id=lambda artifact_id: _seed_artifact_if_missing(artifact_id)
+            all_artifact_ids=sorted(known_artifact_ids),
+            artifact_type_for_id=lambda artifact_id: (_graph_artifact_payload(artifact_id) or {})
             .get("metadata", {})
             .get("type"),
         )
@@ -11175,7 +11260,9 @@ def create_app() -> FastAPI:
         }
 
         for artifact_id in order:
-            artifact = _seed_artifact_if_missing(artifact_id)
+            artifact = _graph_artifact_payload(artifact_id)
+            if artifact is None:
+                continue
             kind = _artifact_kind(artifact)
             checkpoint_id = _project_checkpoint_for_artifact(project_id, artifact_id)
             node_id = f"artifact::{artifact_id}"
@@ -11330,6 +11417,19 @@ def create_app() -> FastAPI:
             )
         state = _load_workstation_state(project_id)
         if request.parent_id.startswith("project::"):
+            demo_project = _is_archive_siege_demo_project(project_id)
+            def _graph_artifact_payload(artifact_id: str) -> dict[str, Any] | None:
+                return _read_artifact_for_view(artifact_id) if demo_project else _read_artifact_if_exists(artifact_id)
+
+            known_artifact_ids = set(_all_artifact_ids())
+            if demo_project:
+                known_artifact_ids.update(
+                    artifact_id
+                    for artifact_id in state.get("binder_order", [])
+                    if isinstance(artifact_id, str)
+                    and artifact_id
+                    and _graph_artifact_payload(artifact_id) is not None
+                )
             known_artifacts = _archive_siege_demo_provider().project_graph_artifact_ids(
                 project_id=project_id,
                 binder_order=[
@@ -11337,10 +11437,10 @@ def create_app() -> FastAPI:
                     for artifact_id in state.get("binder_order", [])
                     if isinstance(artifact_id, str)
                     and artifact_id
-                    and _artifact_path(artifact_id).exists()
+                    and _graph_artifact_payload(artifact_id) is not None
                 ],
-                all_artifact_ids=sorted(_all_artifact_ids()),
-                artifact_type_for_id=lambda artifact_id: _seed_artifact_if_missing(artifact_id)
+                all_artifact_ids=sorted(known_artifact_ids),
+                artifact_type_for_id=lambda artifact_id: (_graph_artifact_payload(artifact_id) or {})
                 .get("metadata", {})
                 .get("type"),
             )
@@ -11437,7 +11537,6 @@ def create_app() -> FastAPI:
         project_id = _require_project_id(project_id)
         if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
             return _empty_project_runtime_control_catalog(project_id)
-        _ensure_chapter_packets_seeded(project_id)
         return _project_runtime_control_catalog(project_id)
 
     @app.get("/api/workstation/runtime-controls/detail")
@@ -11525,7 +11624,8 @@ def create_app() -> FastAPI:
     @app.post("/api/workstation/chapter-packets/bootstrap")
     def workstation_chapter_packet_bootstrap(project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
-        _ensure_chapter_packets_seeded(project_id)
+        _bootstrap_chapter_packets(project_id)
+        _refresh_chapter_factory_derivatives(project_id)
         packets = _list_chapter_packets(project_id)
         return {
             "ok": True,
@@ -11540,7 +11640,6 @@ def create_app() -> FastAPI:
         project_id: str | None = None, packet_id: str | None = None
     ) -> dict:
         project_id = _require_project_id(project_id)
-        _ensure_chapter_packets_seeded(project_id)
         packets = _list_chapter_packets(project_id)
         release_state = _chapter_packet_release_state(project_id)
         selected = (
@@ -11563,7 +11662,6 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_chapter_packet_detail(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
-        _ensure_chapter_packets_seeded(project_id)
         release_state = _chapter_packet_release_state(project_id)
         return {
             "project_id": project_id,
@@ -11580,6 +11678,7 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _update_packet_manuscript(
             packet_ref,
             request.manuscript_html,
@@ -11597,6 +11696,7 @@ def create_app() -> FastAPI:
     @app.post("/api/workstation/chapter-packets/{packet_ref}/draft")
     def workstation_draft_chapter_packet(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         _enforce_governance_gate("draft", project_id, document_id=packet_ref)
         updated = _draft_packet(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
@@ -11613,6 +11713,7 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _review_packet_continuity(
             packet_ref,
             request.decisions,
@@ -11629,6 +11730,7 @@ def create_app() -> FastAPI:
     @app.post("/api/workstation/chapter-packets/{packet_ref}/qa-rerun")
     def workstation_rerun_chapter_packet_qa(packet_ref: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _rerun_packet_qa(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
         return {
@@ -11644,6 +11746,7 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _apply_packet_revision(
             packet_ref,
             request.lane,
@@ -11663,6 +11766,7 @@ def create_app() -> FastAPI:
         packet_ref: str, project_id: str | None = None
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _regenerate_packet(packet_ref, project_id)
         release_state = _chapter_packet_release_state(project_id)
         return {
@@ -11678,6 +11782,7 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
         updated = _approve_packet(
             packet_ref,
             request.status,

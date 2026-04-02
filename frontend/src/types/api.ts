@@ -241,7 +241,7 @@ export interface ArtifactSummary {
   type: string;
   producer_step: string;
   checkpoint_id: string;
-  project_id: string;
+  project_id?: string | null;
   project_ids?: string[];
   run_ids?: string[];
   lock_status?: string;

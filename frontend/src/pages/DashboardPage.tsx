@@ -103,7 +103,7 @@ export function DashboardPage() {
       render: (row: RunSummary) => (
         <div className="flex gap-2">
           {(() => {
-            const targetProjectId = row.project_id ?? currentProjectId;
+            const targetProjectId = row.project_id ?? null;
             return (
               <>
           <button
@@ -120,14 +120,10 @@ export function DashboardPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(
-                targetProjectId
-                  ? buildProjectPath('/new-run', targetProjectId, {
-                    run_id: row.checkpoint_id,
-                    resume: 1,
-                  })
-                  : '/projects',
-              );
+              navigate(buildProjectPath('/new-run', targetProjectId, {
+                run_id: row.checkpoint_id,
+                resume: 1,
+              }));
             }}
           >
             Open Workflow

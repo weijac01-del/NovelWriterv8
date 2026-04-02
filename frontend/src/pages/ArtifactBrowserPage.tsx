@@ -96,7 +96,14 @@ export function ArtifactBrowserPage() {
   }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, scope, setSearchParams]);
 
   const projectOptions = useMemo(
-    () => Array.from(new Set(artifacts.map((a) => a.project_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
+    () =>
+      Array.from(
+        new Set(
+          artifacts
+            .map((a) => a.project_id)
+            .filter((value): value is string => typeof value === 'string' && value.length > 0),
+        ),
+      ).map((v) => ({ label: v, value: v })),
     [artifacts],
   );
 
@@ -155,6 +162,13 @@ export function ArtifactBrowserPage() {
     setRevisionFilter('');
     setSortBy('id-asc');
   }, []);
+
+  const openArtifactRoute = useCallback((path: string, row: ArtifactSummary) => {
+    if (row.project_id) {
+      setCurrentProject(row.project_id);
+    }
+    navigate(buildProjectPath(path, row.project_id ?? null));
+  }, [navigate, setCurrentProject]);
 
   const columns = [
     {
@@ -221,10 +235,7 @@ export function ArtifactBrowserPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              if (row.project_id) {
-                setCurrentProject(row.project_id);
-              }
-              navigate(buildProjectPath(`/editor/${encodeURIComponent(row.artifact_id)}`, row.project_id ?? currentProjectId));
+              openArtifactRoute(`/editor/${encodeURIComponent(row.artifact_id)}`, row);
             }}
           >
             ✏️ Edit
@@ -359,10 +370,7 @@ export function ArtifactBrowserPage() {
             columns={columns}
             data={filteredArtifacts}
             onRowClick={(row) => {
-              if (row.project_id) {
-                setCurrentProject(row.project_id);
-              }
-              navigate(buildProjectPath(`/artifacts/${encodeURIComponent(row.artifact_id)}`, row.project_id ?? currentProjectId));
+              openArtifactRoute(`/artifacts/${encodeURIComponent(row.artifact_id)}`, row);
             }}
             emptyMessage="No documents found"
           />

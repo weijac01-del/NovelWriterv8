@@ -155,7 +155,7 @@ export function RunsPage() {
       render: (row: RunSummary) => (
         <div className="runs-history-actions">
           {(() => {
-            const targetProjectId = row.project_id ?? currentProjectId;
+            const targetProjectId = row.project_id ?? null;
             return (
               <>
                 <button
@@ -181,14 +181,10 @@ export function RunsPage() {
                     if (row.project_id) {
                       setCurrentProject(row.project_id, row.project_title ?? row.project_id);
                     }
-                    navigate(
-                      targetProjectId
-                        ? buildProjectPath('/new-run', targetProjectId, {
-                          run_id: row.checkpoint_id,
-                          resume: 1,
-                        })
-                        : '/projects',
-                    );
+                    navigate(buildProjectPath('/new-run', targetProjectId, {
+                      run_id: row.checkpoint_id,
+                      resume: 1,
+                    }));
                   }}
                 >
                   Open Workflow
@@ -296,15 +292,10 @@ export function RunsPage() {
             if (row.project_id) {
               setCurrentProject(row.project_id, row.project_title ?? row.project_id);
             }
-            const targetProjectId = row.project_id ?? currentProjectId;
-            navigate(
-              targetProjectId
-                ? buildProjectPath('/new-run', targetProjectId, {
-                  run_id: row.checkpoint_id,
-                  resume: 1,
-                })
-                : '/projects',
-            );
+            navigate(buildProjectPath('/new-run', row.project_id ?? null, {
+              run_id: row.checkpoint_id,
+              resume: 1,
+            }));
           }}
           emptyMessage="No workflows match your filters"
         />

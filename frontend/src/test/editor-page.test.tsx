@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { EditorPage } from '../pages/EditorPage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
@@ -14,6 +15,11 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifactDetail, getArtifactEditorProfile, saveArtifact, validateArtifact, validateAndLockArtifact } from '../api/client';
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
 
 const novelSpecArtifact = {
   metadata: {
@@ -227,5 +233,31 @@ describe('editor page', () => {
     expect(screen.getByRole('link', { name: 'Writing Studio' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Progress & Quality' })).toBeInTheDocument();
     expect(screen.getAllByText(/must be reconciled/i).length).toBeGreaterThan(0);
+  });
+
+  it('keeps projectless editor back-navigation project-agnostic', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/editor/:artifactId" element={<EditorPage />} />
+        <Route path="/artifacts/:artifactId" element={<LocationEcho />} />
+      </Routes>,
+      ['/editor/artifact-a'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+
+    expect(screen.getByRole('link', { name: /back/i })).toHaveAttribute(
+      'href',
+      '/artifacts/artifact-a',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Discard' }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/artifacts/artifact-a'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
 });

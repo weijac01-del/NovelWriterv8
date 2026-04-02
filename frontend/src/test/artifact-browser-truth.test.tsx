@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ArtifactBrowserPage } from '../pages/ArtifactBrowserPage';
-import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
@@ -9,6 +11,11 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifacts, getArtifactDetail } from '../api/client';
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
 
 describe('artifact browser truth', () => {
   beforeEach(() => {
@@ -101,5 +108,47 @@ describe('artifact browser truth', () => {
     // Should NOT show "Loading…" or "Unknown"
     expect(screen.queryByText('Loading…')).not.toBeInTheDocument();
     expect(screen.queryByText('Unknown')).not.toBeInTheDocument();
+  });
+
+  it('keeps projectless artifacts on project-agnostic editor routes', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'ART-001',
+          type: 'novel_spec',
+          producer_step: 'spec',
+          checkpoint_id: 'run-1',
+          project_id: null,
+        },
+      ],
+    } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        metadata: { id: 'ART-001', type: 'novel_spec', status: 'ok', version: '1', created: '', updated: '' },
+        revision_id: 'rev-1',
+        lock_status: 'unlocked',
+      },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts" element={<ArtifactBrowserPage />} />
+        <Route path="/editor/:artifactId" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts?scope=global'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('ART-001')).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole('button', { name: /edit/i }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/editor/ART-001'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
 });

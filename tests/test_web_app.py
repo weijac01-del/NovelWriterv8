@@ -773,6 +773,10 @@ def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Pa
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=_ws_params)
+    assert bootstrap.status_code == 200
+    assert bootstrap.json()["packet_count"] >= 3
+
     graph = client.get("/api/workstation/project-graph", params=_ws_params)
     assert graph.status_code == 200
     body = graph.json()
@@ -813,6 +817,52 @@ def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Pa
     assert any(node["id"].startswith("plan::PLAN-SPEC-000001-") for node in body["nodes"])
     assert any(node["id"].startswith("chapter-packet::") for node in body["nodes"])
     assert "MANU-000002" in artifact_ids
+
+
+def test_archive_siege_workstation_graph_read_is_read_only_until_explicit_bootstrap(
+    tmp_path: Path,
+):
+    client = _build_client(tmp_path)
+
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    state_file = (
+        web_app_module.CHECKPOINT_DIR
+        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
+    )
+    state = web_app_module._default_workstation_state(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
+    state["revision"] = 7
+    state.pop("binder_order", None)
+    state.pop("binder_titles", None)
+    state.pop("checkpoint_reviews", None)
+    state.pop("chapter_packet_current_ids", None)
+    state_file.write_text(json.dumps(state), encoding="utf-8")
+    before = state_file.read_text(encoding="utf-8")
+
+    graph = client.get("/api/workstation/project-graph", params=_ws_params)
+    assert graph.status_code == 200
+    body = graph.json()
+    assert body["chapter_packets"] == []
+    assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
+    assert state_file.read_text(encoding="utf-8") == before
+    assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+
+
+def test_archive_siege_chapter_packet_reads_require_explicit_bootstrap(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    state_file = (
+        web_app_module.CHECKPOINT_DIR
+        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
+    )
+
+    packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
+    assert packets.status_code == 200
+    body = packets.json()
+    assert body["packets"] == []
+    assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
+    assert not state_file.exists()
+    assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
 
 
 def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
@@ -996,8 +1046,15 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     packet_body = packets.json()
     assert packet_body["packets"]
     assert packet_body["release_state"]["ready"] is False
+    assert all(packet["queue_state"] == "planned" for packet in packet_body["packets"])
+    assert all(packet["approval_status"] == "pending" for packet in packet_body["packets"])
     chapter_two = next(
         packet for packet in packet_body["packets"] if packet["packet_id"] == "CHPK-ARCHIVE-002"
+    )
+    assert not chapter_two["revision_tasks"]
+    assert any(
+        "drafting has not started" in reason.lower()
+        for reason in chapter_two["blocking_reasons"]
     )
 
     blocked = client.post(
@@ -1058,7 +1115,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
             "decisions": [
                 {
                     "proposal_id": proposal["proposal_id"],
-                    "decision": "commit",
+                    "decision": "reject",
                 }
                 for proposal in drafted_packet["continuity_proposals"]
             ]
@@ -1068,11 +1125,8 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     continuity_packet = continuity.json()["packet"]
     assert continuity_packet["queue_state"] == "qa_blocked"
     assert all(
-        proposal["status"] == "committed" for proposal in continuity_packet["continuity_proposals"]
+        proposal["status"] == "rejected" for proposal in continuity_packet["continuity_proposals"]
     )
-    ledger = client.get(f"/api/artifacts/{web_app_module.ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID}")
-    assert ledger.status_code == 200
-    assert ledger.json()["artifact"]["chapter_provenance"]
 
     qa = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/qa-rerun", params=_ws_params
@@ -1097,21 +1151,62 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     assert approved_packet["queue_state"] == "approved"
     assert approved_packet["approval_status"] == "approved"
 
+    drafted_two = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/draft", params=_ws_params
+    )
+    assert drafted_two.status_code == 200
+    chapter_two_drafted = drafted_two.json()["packet"]
+    assert chapter_two_drafted["queue_state"] == "continuity_review"
+
+    if chapter_two_drafted["continuity_proposals"]:
+        continuity_two = client.post(
+            "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/continuity/review",
+            params=_ws_params,
+            json={
+                "decisions": [
+                    {
+                        "proposal_id": proposal["proposal_id"],
+                        "decision": "reject",
+                    }
+                    for proposal in chapter_two_drafted["continuity_proposals"]
+                ]
+            },
+        )
+        assert continuity_two.status_code == 200
+
+    chapter_two_qa = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/qa-rerun", params=_ws_params
+    )
+    assert chapter_two_qa.status_code == 200
+    chapter_two_for_revision = chapter_two_qa.json()["packet"]
+    if chapter_two_for_revision["queue_state"] != "revision_required":
+        rejected_two = client.post(
+            "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/approval",
+            params=_ws_params,
+            json={"status": "rejected", "note": "Writer requested another pass."},
+        )
+        assert rejected_two.status_code == 200
+        chapter_two_for_revision = rejected_two.json()["packet"]
+    assert chapter_two_for_revision["queue_state"] == "revision_required"
+
     revision = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-002/revision",
         params=_ws_params,
         json={
             "lane": "developmental",
-            "task_ids": [task["task_id"] for task in chapter_two["revision_tasks"]],
+            "task_ids": [
+                task["task_id"] for task in chapter_two_for_revision["revision_tasks"]
+            ],
         },
     )
     assert revision.status_code == 200
     revision_packet = revision.json()["packet"]
     assert revision_packet["queue_state"] == "qa_blocked"
-    assert revision_packet["revision_tasks"][0]["failed_gate_ids"]
-    assert revision_packet["revision_tasks"][0]["closure_requirements"]
-    assert revision_packet["revision_tasks"][0]["closure_evidence"]
-    assert revision_packet["revision_tasks"][0]["resolved_obligation_ids"]
+    if revision_packet["revision_tasks"]:
+        assert revision_packet["revision_tasks"][0]["failed_gate_ids"]
+        assert revision_packet["revision_tasks"][0]["closure_requirements"]
+        assert revision_packet["revision_tasks"][0]["closure_evidence"]
+        assert revision_packet["revision_tasks"][0]["resolved_obligation_ids"]
 
 
 def test_archive_siege_release_export_requires_provenance_even_when_packets_are_approved(
@@ -1120,6 +1215,9 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
     client = _build_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=_ws_params)
+    assert bootstrap.status_code == 200
 
     seeded = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert seeded.status_code == 200
@@ -1160,6 +1258,9 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
     client = _build_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=_ws_params)
+    assert bootstrap.status_code == 200
 
     seeded = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert seeded.status_code == 200

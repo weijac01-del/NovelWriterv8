@@ -119,7 +119,7 @@ export function EditorPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const addToast = useAppStore((s) => s.addToast);
-  const { currentProjectId, setCurrentProject } = useResolvedProject();
+  const { setCurrentProject } = useResolvedProject();
 
   const artifact = useEditorStore((s) => s.artifact);
   const originalPayload = useEditorStore((s) => s.originalPayload);
@@ -332,7 +332,7 @@ export function EditorPage() {
 
   const isNovelSpec = isNovelSpecArtifact(parsedPayload);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
-  const artifactProjectId = artifactData.data?.project_id ?? currentProjectId;
+  const artifactProjectId = artifactData.data?.project_id ?? null;
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')

@@ -47,7 +47,7 @@ export function ArtifactDetailPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
   const navigate = useNavigate();
   const addToast = useAppStore((s) => s.addToast);
-  const { currentProjectId, currentProjectTitle, setCurrentProject } = useResolvedProject();
+  const { setCurrentProject } = useResolvedProject();
 
   const [activeTab, setActiveTab] = useState('overview');
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
@@ -176,8 +176,8 @@ export function ArtifactDetailPage() {
   }
 
   const artifact = artifactQuery.data.artifact;
-  const artifactProjectId = artifactQuery.data.project_id ?? currentProjectId;
-  const artifactProjectTitle = artifactQuery.data.project_title ?? currentProjectTitle ?? artifactProjectId;
+  const artifactProjectId = artifactQuery.data.project_id ?? null;
+  const artifactProjectTitle = artifactQuery.data.project_title ?? artifactProjectId;
   const isLocked = artifact.lock_status === 'locked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(

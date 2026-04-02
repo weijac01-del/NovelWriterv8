@@ -28,7 +28,7 @@ function summarizeDiff(diff: string): { additions: number; deletions: number; ch
 export function ComparePage() {
   const { artifactId, otherRevision } = useParams<{ artifactId: string; otherRevision: string }>();
   const navigate = useNavigate();
-  const { currentProjectId, setCurrentProject } = useResolvedProject();
+  const { setCurrentProject } = useResolvedProject();
 
   const artifactQuery = useQuery({
     queryKey: ['artifact', artifactId],
@@ -77,7 +77,7 @@ export function ComparePage() {
   }
 
   const artifact = artifactQuery.data?.artifact;
-  const artifactProjectId = artifactQuery.data?.project_id ?? currentProjectId;
+  const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const diff = diffQuery.data?.diff ?? '';
   const revisions = (historyQuery.data?.revisions ?? artifact?.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),

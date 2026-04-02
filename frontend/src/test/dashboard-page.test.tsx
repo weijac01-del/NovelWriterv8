@@ -152,4 +152,37 @@ describe('dashboard project context behavior', () => {
       screen.getByText('The requested project "PROJ-MISSING" is not available. Choose a project to continue.'),
     ).toBeInTheDocument();
   });
+
+  it('keeps recent runs without a real project id on project-agnostic workflow routes', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getRuns).mockResolvedValue({
+      runs: [
+        {
+          checkpoint_id: 'RUN-UNSCOPED',
+          status: 'completed',
+          project_id: null,
+          project_title: null,
+          created_at: '2026-01-01T00:00:00Z',
+          token_total: 321,
+        },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/new-run" element={<LocationEcho />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
+    );
+
+    await waitFor(() => expect(screen.getByText('RUN-UNSCOPED')).toBeInTheDocument());
+
+    await user.click(screen.getByRole('button', { name: 'Open Workflow' }));
+
+    await waitFor(() =>
+      expect(screen.getByText('/new-run?run_id=RUN-UNSCOPED&resume=1')).toBeInTheDocument(),
+    );
+  });
 });

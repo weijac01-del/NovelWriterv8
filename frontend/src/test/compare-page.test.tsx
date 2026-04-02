@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ComparePage } from '../pages/ComparePage';
-import { renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
@@ -11,6 +12,20 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifactDetail, getArtifactDiff, getArtifactHistory } from '../api/client';
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
+
+function CompareWithLocation() {
+  return (
+    <>
+      <ComparePage />
+      <LocationEcho />
+    </>
+  );
+}
 
 describe('compare page', () => {
   beforeEach(() => {
@@ -87,5 +102,30 @@ describe('compare page', () => {
     // artifact.revision_history has ['rev-1', 'rev-2'], so both should appear in the timeline
     expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
     expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);
+  });
+
+  it('keeps projectless compare navigation project-agnostic', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/compare/:artifactId/:otherRevision" element={<CompareWithLocation />} />
+      </Routes>,
+      ['/compare/artifact-a/rev-1'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByText('Compare Versions')).toBeInTheDocument());
+
+    expect(screen.getByRole('link', { name: /back to document/i })).toHaveAttribute(
+      'href',
+      '/artifacts/artifact-a',
+    );
+
+    await user.selectOptions(screen.getByDisplayValue('rev-1'), 'rev-2');
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/compare/artifact-a/rev-2'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
 });

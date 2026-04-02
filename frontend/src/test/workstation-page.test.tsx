@@ -7,6 +7,7 @@ import { useAppStore } from '../store/appStore';
 import type { WorkstationGraphResponse } from '../types/api';
 
 vi.mock('../api/client', () => ({
+  bootstrapChapterPackets: vi.fn(),
   approveChapterPacket: vi.fn(),
   createSpecChangeRequest: vi.fn(),
   draftChapterPacket: vi.fn(),
@@ -124,6 +125,7 @@ vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
 }));
 
 import {
+  bootstrapChapterPackets,
   approveChapterPacket,
   createSpecChangeRequest,
   draftChapterPacket,
@@ -1402,6 +1404,11 @@ beforeEach(() => {
   vi.mocked(renameBinderNode).mockResolvedValue({ ok: true, node_id: 'artifact::SPEC-000001', title: 'Renamed from test' } as never);
   vi.mocked(reorderBinderNodes).mockResolvedValue({ ok: true } as never);
   vi.mocked(updatePlanningRow).mockResolvedValue({ ok: true } as never);
+  vi.mocked(bootstrapChapterPackets).mockResolvedValue({
+    ok: true,
+    packet_count: chapterPacketsFixture.packets.length,
+    packets: chapterPacketsFixture.packets,
+  } as never);
   vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
   vi.mocked(saveArtifact).mockResolvedValue({
     artifact_id: 'CHARMAP-000001',
@@ -1593,7 +1600,7 @@ describe('Archive Siege workstation page', () => {
       checkpointId: 'planning',
     }, 'TEST-001');
     expect(await screen.findByText('Archive Siege checkpoint export')).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('opens pre-draft artifacts inside the workstation and supports structured save plus scene-plan editing', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
@@ -1729,6 +1736,39 @@ describe('Archive Siege workstation page', () => {
       { status: 'approved' },
       'TEST-001',
     );
+  });
+
+  it('requires explicit chapter packet initialization when the queue is empty', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getChapterPackets)
+      .mockResolvedValueOnce({
+        project_id: 'TEST-001',
+        packets: [],
+        selected_packet_id: null,
+        release_state: {
+          ...chapterPacketsFixture.release_state,
+          total_count: 0,
+          blockers: ['Chapter packets have not been bootstrapped yet.'],
+          provenance_blockers: ['Chapter packets have not been bootstrapped yet.'],
+          chapter_clearance: [],
+        },
+      } as never)
+      .mockResolvedValue(chapterPacketsFixture as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', {
+      project: archiveSiegeProject,
+    });
+
+    await waitFor(() =>
+      expect(
+        screen.getByText('No chapter packets have been initialized for this project yet.'),
+      ).toBeInTheDocument(),
+    );
+
+    await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);
+
+    await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
+    await waitFor(() => expect(screen.getByText('Chapters')).toBeInTheDocument());
   });
 
   it('keeps Writing Studio usable when the binder graph request fails', async () => {

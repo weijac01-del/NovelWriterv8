@@ -8,6 +8,7 @@ import { Group, Panel, Separator } from 'react-resizable-panels';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   approveChapterPacket,
+  bootstrapChapterPackets,
   createSpecChangeRequest,
   draftChapterPacket,
   exportWorkstationPackage,
@@ -1026,6 +1027,23 @@ export function WorkstationPage() {
     },
   });
 
+  const chapterBootstrapMutation = useMutation({
+    mutationFn: () => {
+      if (!projectId) throw new Error('No project selected');
+      return bootstrapChapterPackets(projectId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['chapter-packets', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['workflow-state', projectId] });
+      addToast('Chapter packets initialized', 'success');
+    },
+    onError: (error) => addToast(
+      `Chapter packet initialization failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      'error',
+    ),
+  });
+
   const handleModeTransitionConfirm = (targetMode: 'hybrid' | 'quick_draft') => {
     modeTransitionMutation.mutate(targetMode);
   };
@@ -1219,6 +1237,25 @@ export function WorkstationPage() {
       );
     }
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
+    if (chapterPacketsQuery.data.packets.length === 0) {
+      return (
+        <div className="card" style={{ padding: 'var(--space-4)' }}>
+          <div className="ws-section-header">
+            <div>
+              <h3 className="ws-section-title">Chapter Queue</h3>
+              <p className="text-xs text-muted">No chapter packets have been initialized for this project yet.</p>
+            </div>
+          </div>
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => chapterBootstrapMutation.mutate()}
+            disabled={chapterBootstrapMutation.isPending}
+          >
+            {chapterBootstrapMutation.isPending ? 'Initializing…' : 'Initialize chapter packets'}
+          </button>
+        </div>
+      );
+    }
     return (
       <div className="card" style={{ padding: 'var(--space-4)' }}>
         <div className="ws-section-header">
@@ -1569,10 +1606,18 @@ export function WorkstationPage() {
               <button
                 className="btn btn-secondary btn-sm"
                 style={{ marginTop: 12 }}
-                onClick={() => actionablePacket && selectPacket(actionablePacket)}
-                disabled={!actionablePacket}
+                onClick={() => {
+                  if (chapterPackets.length === 0) {
+                    chapterBootstrapMutation.mutate();
+                    return;
+                  }
+                  if (actionablePacket) selectPacket(actionablePacket);
+                }}
+                disabled={chapterBootstrapMutation.isPending || (chapterPackets.length > 0 && !actionablePacket)}
               >
-                Open next chapter
+                {chapterPackets.length === 0
+                  ? (chapterBootstrapMutation.isPending ? 'Initializing…' : 'Initialize chapter packets')
+                  : 'Open next chapter'}
               </button>
             </div>
 
