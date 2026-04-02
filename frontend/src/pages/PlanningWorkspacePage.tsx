@@ -12,7 +12,8 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
-import { PlanningBoardTabs } from '../components/planning/PlanningBoardTabs';
+import { PlanningBoardTabs, type PlanningView } from '../components/planning/PlanningBoardTabs';
+import { getPlanningPanelId, getPlanningTabId } from '../components/planning/planningTabA11y';
 import { PlanningBinderRow } from '../components/planning/PlanningBinderRow';
 import { SortablePlanningCard } from '../components/planning/SortablePlanningCard';
 import type { PlanningBoardChapter } from '../types/api';
@@ -22,7 +23,7 @@ export function PlanningWorkspacePage() {
   const { runId } = useParams<{ runId: string }>();
   const queryClient = useQueryClient();
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
-  const [view, setView] = useState<'binder' | 'outliner' | 'corkboard'>('corkboard');
+  const [view, setView] = useState<PlanningView>('corkboard');
 
   const {
     data,
@@ -130,7 +131,12 @@ export function PlanningWorkspacePage() {
       </div>
 
       {view === 'binder' && (
-        <div className="card planning-panel">
+        <div
+          className="card planning-panel"
+          id={getPlanningPanelId('binder')}
+          role="tabpanel"
+          aria-labelledby={getPlanningTabId('binder')}
+        >
           <div className="card-header"><h3 className="card-title">Chapter Binder</h3></div>
           <div className="card-body planning-binder-body">
             {orderedChapters.length === 0 ? (
@@ -150,7 +156,12 @@ export function PlanningWorkspacePage() {
       )}
 
       {view === 'outliner' && (
-        <div className="card planning-panel">
+        <div
+          className="card planning-panel"
+          id={getPlanningPanelId('outliner')}
+          role="tabpanel"
+          aria-labelledby={getPlanningTabId('outliner')}
+        >
           <div className="card-header"><h3 className="card-title">Chapter Outline</h3></div>
           <div className="card-body planning-outline-body">
             {orderedChapters.map((chapter) => (
@@ -179,7 +190,13 @@ export function PlanningWorkspacePage() {
       {view === 'corkboard' && (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={data.chapter_order} strategy={verticalListSortingStrategy}>
-            <section className="cork-grid" data-testid="cork-grid">
+            <section
+              className="cork-grid"
+              data-testid="cork-grid"
+              id={getPlanningPanelId('corkboard')}
+              role="tabpanel"
+              aria-labelledby={getPlanningTabId('corkboard')}
+            >
               {orderedChapters.length === 0 ? (
                 <p className="planning-empty">No corkboard cards yet. Planning artifacts will appear here.</p>
               ) : null}
