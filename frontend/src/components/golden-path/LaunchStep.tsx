@@ -3,6 +3,7 @@ import { useState } from 'react';
 interface LaunchStepProps {
   onLaunch: (input: LaunchInput) => void;
   isSubmitting: boolean;
+  initialTitle?: string;
 }
 
 export interface LaunchInput {
@@ -26,8 +27,8 @@ const GENRE_OPTIONS = [
   'Other',
 ];
 
-export function LaunchStep({ onLaunch, isSubmitting }: LaunchStepProps) {
-  const [projectName, setProjectName] = useState('');
+export function LaunchStep({ onLaunch, isSubmitting, initialTitle = '' }: LaunchStepProps) {
+  const [projectName, setProjectName] = useState(initialTitle);
   const [genre, setGenre] = useState('');
   const [themes, setThemes] = useState('');
   const [seed, setSeed] = useState('');

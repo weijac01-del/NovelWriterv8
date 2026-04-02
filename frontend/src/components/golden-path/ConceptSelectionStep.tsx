@@ -75,10 +75,12 @@ export function ConceptSelectionStep({
 
               {candidate.concept.risk_flags.length > 0 && (
                 <div className="gp-concept-risks">
-                  <strong>Review Notes</strong>
-                  <p className="gp-concept-risks-text">
-                    {candidate.concept.risk_flags.join(' · ')}
-                  </p>
+                  <strong>Editorial Notes</strong>
+                  <ul className="gp-concept-risks-list">
+                    {candidate.concept.risk_flags.map((flag, idx) => (
+                      <li key={idx} className="gp-concept-risks-text">{flag}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 

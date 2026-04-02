@@ -91,11 +91,6 @@ export function ProjectSelectionPage() {
             Progress &amp; Quality all reopen against the project you select here.
           </p>
         </div>
-        <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
-            ✨ New Project
-          </button>
-        </div>
       </div>
 
       {currentProjectId && (

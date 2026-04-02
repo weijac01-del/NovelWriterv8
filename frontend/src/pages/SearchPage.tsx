@@ -66,7 +66,7 @@ export function SearchPage() {
           />
           <div className="flex gap-2 flex-wrap">
             <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('all')}>All</button>
-            <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('run')}>Workflow runs</button>
+            <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('run')}>Workflow Runs</button>
             <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('artifact')}>Documents</button>
           </div>
         </div>
@@ -76,7 +76,7 @@ export function SearchPage() {
         <EmptyState
           title="Search your writing workspace"
           message="Use at least 2 characters to search projects, workflow history, and governed documents."
-          detail="Tip: search by project title, artifact ID, run ID, or document type to narrow results quickly."
+          detail="Tip: search by project title, run ID, or document type to narrow results quickly."
         />
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />

@@ -253,7 +253,6 @@ export function AppLayout() {
           <TopbarCommandTrigger onClick={openCommandPalette} />
           <div className="topbar-actions">
             {hasProject && <TopbarProjectBadge label={currentProjectTitle ?? activeProjectId ?? 'Active project'} onClick={() => navigate('/projects')} />}
-            <button className="btn btn-secondary btn-sm shell-polish-focus" onClick={() => navigate('/new-project')}>New Project</button>
           </div>
         </header>
 

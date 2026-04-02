@@ -101,16 +101,16 @@ export function SpecReviewStep({
             <h3 className="gp-spec-review-card-title">📖 Market Positioning</h3>
             <dl className="gp-spec-review-dl">
               <div>
-                <dt>Genre</dt>
-                <dd>{specSummary.genre ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Genre</dt>
+                <dd className="gp-spec-review-dd">{specSummary.genre ?? '—'}</dd>
               </div>
               <div>
-                <dt>Audience</dt>
-                <dd>{specSummary.audience ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Audience</dt>
+                <dd className="gp-spec-review-dd">{specSummary.audience ?? '—'}</dd>
               </div>
               <div>
-                <dt>Promise</dt>
-                <dd>{specSummary.promise ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Promise</dt>
+                <dd className="gp-spec-review-dd">{specSummary.promise ?? '—'}</dd>
               </div>
             </dl>
           </div>
@@ -120,12 +120,12 @@ export function SpecReviewStep({
             <h3 className="gp-spec-review-card-title">🏗️ Story Structure</h3>
             <dl className="gp-spec-review-dl">
               <div>
-                <dt>Story Structure Framework</dt>
-                <dd>{specSummary.beat_model ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Story Structure Framework</dt>
+                <dd className="gp-spec-review-dd">{specSummary.beat_model ?? '—'}</dd>
               </div>
               <div>
-                <dt>Theme</dt>
-                <dd>{specSummary.theme ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Theme</dt>
+                <dd className="gp-spec-review-dd">{specSummary.theme ?? '—'}</dd>
               </div>
             </dl>
           </div>
@@ -135,12 +135,12 @@ export function SpecReviewStep({
             <h3 className="gp-spec-review-card-title">📋 Chapter Outline</h3>
             <dl className="gp-spec-review-dl">
               <div>
-                <dt>Chapters</dt>
-                <dd>{specSummary.chapter_count ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Chapters</dt>
+                <dd className="gp-spec-review-dd">{specSummary.chapter_count ?? '—'}</dd>
               </div>
               <div>
-                <dt>Target Words</dt>
-                <dd>{specSummary.target_word_count?.toLocaleString() ?? '—'}</dd>
+                <dt className="gp-spec-review-dt">Target Words</dt>
+                <dd className="gp-spec-review-dd">{specSummary.target_word_count?.toLocaleString() ?? '—'}</dd>
               </div>
             </dl>
           </div>
@@ -197,15 +197,16 @@ export function SpecReviewStep({
           Planning, drafting, continuity checks, and editorial review will all be governed by what you approve here.
         </p>
         <div className="gp-spec-review-approval">
-          <label className="gp-spec-review-approval-label">
+          <label className="gp-spec-review-approval-label" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
             <input
               type="checkbox"
               checked={reviewApproved}
               onChange={(e) => setReviewApproved(e.target.checked)}
               className="gp-spec-review-approval-checkbox"
               data-testid="spec-review-approval-checkbox"
+              style={{ marginTop: '0.15rem', flexShrink: 0 }}
             />
-            <span>
+            <span style={{ lineHeight: 1.5 }}>
               I have reviewed this blueprint and approve it for locking.
               Once locked, it becomes the governing blueprint for planning, drafting, continuity, and Editorial Review.
             </span>

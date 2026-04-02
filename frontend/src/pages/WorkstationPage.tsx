@@ -2148,7 +2148,7 @@ export function WorkstationPage() {
 
     <PanelGroup direction="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
       {/* Left column: stage rail + binder */}
-      <Panel defaultSize={24} minSize={24} collapsible className="ws-left-column ws-density-column">
+      <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
         {renderStageRail()}
         <div className="card ws-density-card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
           <div className="ws-section-header" style={{ padding: '0 var(--space-2) var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
@@ -2193,7 +2193,7 @@ export function WorkstationPage() {
       <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Center column: document header + tabs + workspace */}
-      <Panel defaultSize={54} minSize={42} className="ws-center-column ws-density-column">
+      <Panel defaultSize={60} minSize={48} className="ws-center-column ws-density-column">
         <div className="card ws-density-card ws-center-top-card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div style={{ minWidth: 0, flex: 1 }}>
@@ -2267,7 +2267,7 @@ export function WorkstationPage() {
       <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Right column: inspector */}
-      <Panel defaultSize={25} minSize={18} collapsible className="ws-density-column">
+      <Panel defaultSize={20} minSize={15} collapsible className="ws-density-column">
         <div className="card ws-density-card ws-inspector-panel" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
             {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {

@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
+import { useResolvedProject } from '../hooks/useResolvedProject';
 import { StepIndicator } from '../components/golden-path/StepIndicator';
 import { LaunchStep } from '../components/golden-path/LaunchStep';
 import type { LaunchInput } from '../components/golden-path/LaunchStep';
@@ -46,6 +47,7 @@ export function GoldenPathPage() {
   const addToast = useAppStore((s) => s.addToast);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const setMode = useModeStore((s) => s.setMode);
+  const { currentProjectTitle } = useResolvedProject();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const routeProjectId = getProjectIdFromSearch(`?${searchParams.toString()}`);
@@ -268,6 +270,7 @@ export function GoldenPathPage() {
           <LaunchStep
             onLaunch={handleLaunch}
             isSubmitting={createRunMutation.isPending}
+            initialTitle={currentProjectTitle ?? ''}
           />
         )}
 

@@ -50,7 +50,9 @@
 
 .ws-inspector-panel {
   height: 100%;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
 }
 
 .workspace-library-header {

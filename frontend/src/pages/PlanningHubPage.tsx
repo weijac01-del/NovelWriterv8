@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
@@ -12,7 +12,6 @@ import { PlanningHubBoardRow } from '../components/planning/PlanningHubBoardRow'
 import '../styles/planning-board.css';
 
 export function PlanningHubPage() {
-  const navigate = useNavigate();
   const {
     currentProjectId,
     currentProjectTitle,
@@ -55,14 +54,6 @@ export function PlanningHubPage() {
 
   const boards = data?.planning_boards ?? [];
 
-  const openWritingStudio = () => {
-    if (currentProjectId) {
-      navigate(buildProjectPath('/workstation', currentProjectId));
-    } else {
-      navigate('/projects');
-    }
-  };
-
   return (
     <div className="planning-hub-page">
       <div className="page-header planning-hub-header">
@@ -75,9 +66,6 @@ export function PlanningHubPage() {
             {`${currentProjectTitle ?? currentProjectId} — Focused structural planning with binder, outliner, and corkboard views`}
           </p>
         </div>
-        <div className="page-actions planning-hub-actions-top">
-          <button className="btn btn-secondary" onClick={openWritingStudio}>Open Writing Studio</button>
-        </div>
       </div>
 
       <section className="card planning-hub-intro">
@@ -88,7 +76,7 @@ export function PlanningHubPage() {
           </p>
           <div className="planning-hub-stats-grid">
             <div className="planning-hub-stat-box"><span>{boards.length}</span> Active boards</div>
-            <div className="planning-hub-stat-box">Project scope: <strong>{currentProjectTitle ?? 'Untitled project'}</strong></div>
+            <div className="planning-hub-stat-box">Project: <strong>{currentProjectTitle ?? 'Untitled project'}</strong></div>
           </div>
           <ModeAwareGuidance />
         </div>
@@ -103,7 +91,6 @@ export function PlanningHubPage() {
             </p>
             <div className="flex gap-2" style={{ marginTop: 12 }}>
               <Link className="btn btn-primary" to={buildProjectPath('/new-run', currentProjectId)}>Start a Guided Workflow</Link>
-              <button className="btn btn-secondary" onClick={openWritingStudio}>Open Writing Studio</button>
             </div>
           </div>
         </div>

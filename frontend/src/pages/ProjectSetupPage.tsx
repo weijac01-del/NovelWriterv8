@@ -38,9 +38,6 @@ export function ProjectSetupPage() {
 
   const [title, setTitle] = useState('');
   const [workflowMode, setWorkflowMode] = useState<SupportedSetupMode>('hybrid');
-  const [premise, setPremise] = useState('');
-  const [audience, setAudience] = useState('');
-  const [constraints, setConstraints] = useState('');
   const [createdProjectId, setCreatedProjectId] = useState<string | null>(null);
 
   const createProjectMutation = useMutation({
@@ -48,11 +45,7 @@ export function ProjectSetupPage() {
       createProject({
         title: title.trim(),
         workflow_mode: workflowMode,
-        context: {
-          premise: premise.trim(),
-          audience: audience.trim(),
-          constraints: constraints.trim(),
-        },
+        context: {},
       }),
     onSuccess: (project) => {
       setCreatedProjectId(project.project_id);
@@ -121,39 +114,6 @@ export function ProjectSetupPage() {
               </ul>
             </div>
           </div>
-
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Core premise</div>
-            <textarea
-              className="textarea project-setup-textarea"
-              rows={3}
-              placeholder="One-paragraph premise for the story and its narrative promise."
-              value={premise}
-              onChange={(e) => setPremise(e.target.value)}
-            />
-          </label>
-
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Audience and tone</div>
-            <textarea
-              className="textarea project-setup-textarea project-setup-textarea--compact"
-              rows={2}
-              placeholder="Target readers, tone, and positioning notes."
-              value={audience}
-              onChange={(e) => setAudience(e.target.value)}
-            />
-          </label>
-
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Initial constraints</div>
-            <textarea
-              className="textarea project-setup-textarea project-setup-textarea--compact"
-              rows={2}
-              placeholder="Any guardrails, must-haves, or production constraints."
-              value={constraints}
-              onChange={(e) => setConstraints(e.target.value)}
-            />
-          </label>
 
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" disabled={submitDisabled} onClick={() => createProjectMutation.mutate()}>

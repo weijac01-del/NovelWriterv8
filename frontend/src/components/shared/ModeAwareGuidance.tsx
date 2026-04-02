@@ -84,9 +84,9 @@ export default function ModeAwareGuidance({
           <p className="text-xs font-medium text-amber-800 mb-1">
             Drafting Readiness — {formatWorkflowMode(effectiveMode)} Mode
           </p>
-          <ul className="text-xs text-amber-700 space-y-0.5">
+          <ul className="text-xs text-amber-700 space-y-0.5" style={{ paddingLeft: '1rem', listStyleType: 'disc' }}>
             {blockers.map((b, i) => (
-              <li key={i}>• {b}</li>
+              <li key={i}>{b}</li>
             ))}
           </ul>
         </div>
@@ -108,9 +108,9 @@ export default function ModeAwareGuidance({
           </p>
           <p className="text-xs text-gray-600">{guidance}</p>
           {posture.length > 0 && (
-            <ul className="text-xs text-gray-500 mt-1.5 space-y-0.5">
+            <ul className="text-xs text-gray-500 mt-1.5 space-y-0.5" style={{ paddingLeft: '1rem', listStyleType: 'disc' }}>
               {posture.map((p, i) => (
-                <li key={i}>• {p}</li>
+                <li key={i}>{p}</li>
               ))}
             </ul>
           )}
