@@ -11,7 +11,6 @@ build/
 venv/
 .env
 .pytest_cache/
-.pytest_tmp/
 .pytest-fixture-tmp/
 .ruff_cache/
 *.log

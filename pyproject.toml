@@ -65,5 +65,5 @@ select = ["E", "F", "I", "UP", "B"]
 "src/novelwriter/web/app.py" = ["E501"]  # long string literals in data dicts; second-pass cleanup
 
 [tool.pytest.ini_options]
-addopts = "-ra --basetemp=.pytest_tmp"
+addopts = "-ra"
 testpaths = ["tests"]
