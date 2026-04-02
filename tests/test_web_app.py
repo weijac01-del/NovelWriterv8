@@ -355,7 +355,39 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
 
     graph = client.get("/api/workstation/project-graph", params={"project_id": project_id})
     assert graph.status_code == 200
-    assert graph.json()["project_id"] == project_id
+    body = graph.json()
+    assert body["project_id"] == project_id
+    assert body["root_id"] == f"project::{project_id}"
+    assert body["surfaced_runtime_controls"] == []
+    assert body["chapter_packets"] == []
+    assert body["runtime_control_catalog"]["spec_id"] is None
+    assert body["runtime_control_catalog"]["selected_framework_id"] is None
+    assert body["runtime_control_catalog"]["framework_registry"] == []
+    assert body["runtime_control_catalog"]["controls"] == []
+    assert body["release_state"]["blockers"] == ["Project Blueprint is not available yet."]
+
+    catalog = client.get(
+        "/api/workstation/runtime-controls/catalog", params={"project_id": project_id}
+    )
+    assert catalog.status_code == 200
+    catalog_body = catalog.json()
+    assert catalog_body["spec_id"] is None
+    assert catalog_body["selected_framework_id"] is None
+    assert catalog_body["framework_registry"] == []
+    assert catalog_body["controls"] == []
+
+    detail = client.get(
+        "/api/workstation/runtime-controls/detail",
+        params={
+            "project_id": project_id,
+            "control_path": "story_architecture.framework_id",
+        },
+    )
+    assert detail.status_code == 404
+    assert (
+        detail.json()["detail"]
+        == "Runtime controls are not available until the project Blueprint exists."
+    )
 
 
 def test_create_app_routes_avoid_scattered_demo_constant_branching():
@@ -1315,8 +1347,11 @@ def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
 
     diff = client.get(f"/api/artifacts/{revision_id}/diff/SPEC-000001")
     assert diff.status_code == 200
-    assert isinstance(diff.json()["diff"], str)
-    assert "changed_fields" in diff.json()
+    diff_body = diff.json()
+    assert isinstance(diff_body["diff"], str)
+    assert "changed_fields" in diff_body
+    assert diff_body["metadata"]["changed_field_count"] > 0
+    assert any(item["field"] == "revision_id" for item in diff_body["changed_fields"])
 
 
 def test_artifact_validate_and_lock_unlock(tmp_path: Path):

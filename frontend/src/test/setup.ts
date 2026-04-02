@@ -26,9 +26,22 @@ class MockEventSource {
   close() {}
 }
 
+class ResizeObserverNoop {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+
 if (typeof globalThis.EventSource === 'undefined') {
   Object.defineProperty(globalThis, 'EventSource', {
     value: MockEventSource,
+    writable: true,
+  });
+}
+
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  Object.defineProperty(globalThis, 'ResizeObserver', {
+    value: ResizeObserverNoop,
     writable: true,
   });
 }

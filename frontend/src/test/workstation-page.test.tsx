@@ -6,12 +6,6 @@ import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
 import type { WorkstationGraphResponse } from '../types/api';
 
-class ResizeObserverNoop {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
-}
-
 vi.mock('../api/client', () => ({
   approveChapterPacket: vi.fn(),
   createSpecChangeRequest: vi.fn(),
@@ -1482,12 +1476,60 @@ const archiveSiegeProject = {
   is_demo: true,
 };
 
-describe('Archive Siege workstation page', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    globalThis.ResizeObserver = ResizeObserverNoop as typeof globalThis.ResizeObserver;
-  });
+const emptyProjectGraphFixture: WorkstationGraphResponse = {
+  project_id: 'TEST-EMPTY',
+  project_title: 'Fresh Project',
+  run_id: null,
+  flagship_run_id: null,
+  root_id: 'project::TEST-EMPTY',
+  nodes: [
+    {
+      id: 'project::TEST-EMPTY',
+      parent_id: null,
+      title: 'Fresh Project',
+      kind: 'folder',
+      status: 'active',
+      lock_status: 'unlocked',
+      artifact_id: null,
+      editor_route: null,
+    },
+  ],
+  canonical_order: [],
+  revision: 0,
+  default_artifact_id: undefined,
+  active_checkpoint_id: 'spec',
+  checkpoint_states: [],
+  surfaced_runtime_controls: [],
+  runtime_control_catalog: {
+    project_id: 'TEST-EMPTY',
+    spec_id: null,
+    framework_registry: [],
+    selected_framework_id: null,
+    controls: [],
+    governance_note: 'Fresh Project does not have a surfaced Blueprint yet, so runtime controls will appear after spec generation.',
+    downstream_effects: {},
+  },
+  chapter_packets: [],
+  release_state: {
+    ready: false,
+    approved_count: 0,
+    total_count: 0,
+    blockers: ['Project Blueprint is not available yet.'],
+    provenance_complete: false,
+    provenance_blockers: ['Project Blueprint is not available yet.'],
+    chapter_clearance: [],
+    governing_spec_revision_id: null,
+    predraft_revision_ids: {},
+    runtime_control_audit: [],
+  },
+  export_actions: [],
+  ambiguities: [
+    'Fresh Project has not generated a governing Blueprint yet.',
+    'Project-scoped workstation artifacts will appear after spec generation.',
+  ],
+};
 
+describe('Archive Siege workstation page', () => {
   it('renders the flagship shell, exposes the pre-draft control matrix, and keeps release export visibly gated', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
@@ -1599,9 +1641,9 @@ describe('Archive Siege workstation page', () => {
   it('honors editorial handoff focus and opens the matching chapter context', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=editorial', { project: archiveSiegeProject });
 
-    await waitFor(() => expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument());
-    expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument();
-    expect(screen.getByText('Revision Passes')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument());
+    expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('Revision Passes')).toBeInTheDocument());
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
   });
 
@@ -1623,13 +1665,14 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Archive Siege' })).toBeInTheDocument());
+    await userEvent.click(screen.getByText('Chapter Queue'));
 
-    await userEvent.click(screen.getByText('3. Silent Catalog'));
+    await userEvent.click(await screen.findByRole('button', { name: /3\. Silent Catalog/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Generate Draft' })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: 'Generate Draft' }));
     expect(draftChapterPacket).toHaveBeenCalledWith('CHPK-ARCHIVE-003', 'TEST-001');
 
-    await userEvent.click(screen.getByText('1. The Breach'));
+    await userEvent.click(screen.getByRole('button', { name: /1\. The Breach/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Review continuity updates' })).toBeInTheDocument());
     expect(screen.getByText('Chapter Brief')).toBeInTheDocument();
     expect(screen.getByText(/Blueprint version: SPEC-000001/i)).toBeInTheDocument();
@@ -1657,7 +1700,7 @@ describe('Archive Siege workstation page', () => {
       'TEST-001',
     );
 
-    await userEvent.click(screen.getByText('2. Public Record'));
+    await userEvent.click(screen.getByRole('button', { name: /2\. Public Record/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure' })).toBeInTheDocument());
     expect(screen.getByText('Revision Passes')).toBeInTheDocument();
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
@@ -1698,6 +1741,28 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText(/Mode effect:/i)).toBeInTheDocument();
   });
 
+  it('keeps no-Blueprint projects truthful and skips runtime-control follow-on queries', async () => {
+    vi.mocked(getWorkstationGraph).mockResolvedValue(emptyProjectGraphFixture as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=editorial', {
+      project: {
+        ...DEFAULT_TEST_PROJECT,
+        project_id: 'TEST-EMPTY',
+        title: 'Fresh Project',
+        is_demo: false,
+      },
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i)).toBeInTheDocument();
+    });
+
+    expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
+    expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
+    expect(getChapterPackets).not.toHaveBeenCalled();
+    expect(getRuntimeControlDetail).not.toHaveBeenCalled();
+  });
+
   it('shows scoped binder error when graph payload is malformed', async () => {
     vi.mocked(getWorkstationGraph).mockResolvedValueOnce({
       project_id: 'TEST-001',
@@ -1711,4 +1776,5 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByText(/Binder data is incomplete/i)).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
   });
+
 });

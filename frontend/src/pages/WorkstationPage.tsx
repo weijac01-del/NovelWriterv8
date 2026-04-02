@@ -84,16 +84,6 @@ interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
 }
 
-class ResizeObserverNoop {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
-}
-
-if (typeof window !== 'undefined' && typeof window.ResizeObserver === 'undefined') {
-  window.ResizeObserver = ResizeObserverNoop as typeof window.ResizeObserver;
-}
-
 type PanelGroupProps = Omit<ComponentProps<typeof Group>, 'orientation'> & {
   direction: 'horizontal' | 'vertical';
 };
@@ -186,12 +176,12 @@ function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPac
   if (focus === 'editorial') {
     return selectedPacket
       ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can resolve editorial blockers and QA findings in project context.`
-      : 'Workflow handoff opened Writing Studio so you can resolve editorial blockers in project context.';
+      : null;
   }
   if (focus === 'revision') {
     return selectedPacket
       ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can work through the active revision lane in the governed project flow.`
-      : 'Workflow handoff opened Writing Studio so you can review the active revision plan in project context.';
+      : null;
   }
   if (focus === 'export') {
     return 'Workflow handoff opened release readiness so you can review export blockers, approvals, and provenance before packaging.';
@@ -405,25 +395,38 @@ export function WorkstationPage() {
     enabled: !!(graphData?.run_id ?? graphData?.flagship_run_id),
   });
 
+  const hasBlueprint = graphData?.runtime_control_catalog?.spec_id != null;
+
   const chapterPacketsQuery = useQuery({
     queryKey: ['chapter-packets', projectId],
     queryFn: () => getChapterPackets({ projectId }),
-    enabled: hasProject,
+    enabled: hasProject && hasBlueprint,
   });
 
   const runtimeCatalog = graphData?.runtime_control_catalog;
-  const selectedControlPath = useMemo(() => {
-    const controls = runtimeCatalog?.controls ?? [];
-    if (selectedControlPathOverride && controls.some((control) => control.control_path === selectedControlPathOverride)) {
+  const runtimeControls = useMemo(
+    () => runtimeCatalog?.controls ?? graphData?.surfaced_runtime_controls ?? [],
+    [runtimeCatalog?.controls, graphData?.surfaced_runtime_controls],
+  );
+  const selectedControlPath = useMemo<string | null>(() => {
+    if (
+      selectedControlPathOverride
+      && runtimeControls.some((control) => control.control_path === selectedControlPathOverride)
+    ) {
       return selectedControlPathOverride;
     }
-    return controls[0]?.control_path ?? selectedControlPathOverride ?? 'story_architecture.framework_id';
-  }, [runtimeCatalog?.controls, selectedControlPathOverride]);
+    return runtimeControls[0]?.control_path ?? null;
+  }, [runtimeControls, selectedControlPathOverride]);
 
   const runtimeControlDetailQuery = useQuery({
     queryKey: ['runtime-control-detail', projectId, selectedControlPath],
-    queryFn: () => getRuntimeControlDetail(selectedControlPath, projectId),
-    enabled: hasProject && !!selectedControlPath,
+    queryFn: () => {
+      if (!selectedControlPath) {
+        throw new Error('Runtime control selection is required.');
+      }
+      return getRuntimeControlDetail(selectedControlPath, projectId);
+    },
+    enabled: hasProject && selectedControlPath != null,
   });
 
   const treeData = useMemo(() => {
@@ -535,7 +538,6 @@ export function WorkstationPage() {
   const currentCheckpoint = checkpointStates.find((item) => item.checkpoint_id === selectedCheckpointId)
     ?? checkpointStates[0];
   const currentCheckpointIndex = Math.max(0, checkpointStates.findIndex((item) => item.checkpoint_id === currentCheckpoint?.checkpoint_id));
-  const runtimeControls = runtimeCatalog?.controls ?? graphData?.surfaced_runtime_controls ?? [];
   const exportActions = graphData?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
   const artifactType = artifactQuery.data?.artifact?.metadata?.type;
@@ -1174,7 +1176,7 @@ export function WorkstationPage() {
           </button>
         ))}
       </div>
-      {runtimeControlDetailQuery.data && (
+      {selectedControlPath && runtimeControlDetailQuery.data && (
         <>
           {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && selectedControlPath !== 'story_architecture.framework_id' && (
             <div className="flex gap-2 flex-wrap" style={{ marginTop: 10 }}>
@@ -1202,6 +1204,20 @@ export function WorkstationPage() {
   );
 
   const renderChapterQueue = () => {
+    if (!hasBlueprint) {
+      return (
+        <p className="text-sm text-muted">
+          Chapter packets will appear after Blueprint generation.
+        </p>
+      );
+    }
+    if (chapterPacketsQuery.isError) {
+      return (
+        <p className="text-sm text-danger">
+          Couldn&apos;t load the chapter queue.
+        </p>
+      );
+    }
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
     return (
       <div className="card" style={{ padding: 'var(--space-4)' }}>
