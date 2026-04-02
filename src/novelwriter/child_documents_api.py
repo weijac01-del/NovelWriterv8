@@ -39,9 +39,10 @@ _STATE_ROOT = Path(__file__).resolve().parents[2] / "pipeline" / "06_EXPORTS" / 
 _STATE_ROOT.mkdir(parents=True, exist_ok=True)
 
 
-def _project_state_dir(project_id: str) -> Path:
+def _project_state_dir(project_id: str, *, create: bool = False) -> Path:
     path = _STATE_ROOT / project_id
-    path.mkdir(parents=True, exist_ok=True)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
     return path
 
 
@@ -73,6 +74,7 @@ def _get_child_store(project_id: str) -> dict[str, dict[str, Any]]:
 
 
 def _save_child_store(project_id: str, store: dict[str, dict[str, Any]]) -> None:
+    _project_state_dir(project_id, create=True)
     _write_json(_child_store_path(project_id), store)
 
 
@@ -82,6 +84,7 @@ def _get_upgraded_spec(project_id: str) -> dict[str, Any] | None:
 
 
 def _save_upgraded_spec(project_id: str, spec_data: dict[str, Any]) -> None:
+    _project_state_dir(project_id, create=True)
     _write_json(_upgraded_spec_path(project_id), spec_data)
 
 

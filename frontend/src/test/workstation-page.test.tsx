@@ -1871,4 +1871,53 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
   });
 
+  it('clears node selection when checkpoint default_artifact_id does not match any graph node', async () => {
+    const ghostCheckpoint = {
+      checkpoint_id: 'ghost',
+      label: 'Ghost Checkpoint',
+      summary: 'Points to a non-existent artifact.',
+      default_behavior: 'Should clear selection.',
+      artifact_ids: [],
+      default_artifact_id: 'NONEXISTENT-999',
+      lock_status: 'unlocked',
+      stage_status: 'running',
+      review_status: 'pending',
+      review_note: null,
+    };
+
+    const graphWithBadCheckpoint = {
+      ...graphFixture,
+      checkpoint_states: [ghostCheckpoint],
+    };
+
+    // Include the ghost checkpoint in the workflow fixture so it persists
+    // after the workflow query resolves (workflow checkpoints take precedence).
+    const workflowWithGhost = {
+      ...workflowFixture,
+      checkpoints: [ghostCheckpoint],
+    };
+
+    vi.mocked(getWorkstationGraph).mockResolvedValueOnce(graphWithBadCheckpoint as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({ project_id: 'TEST-001', packets: [], release_state: graphFixture.release_state } as never);
+    vi.mocked(getWorkflowState).mockResolvedValue(workflowWithGhost as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText('Ghost Checkpoint')).toBeInTheDocument());
+
+    // Click the checkpoint button that has an invalid default_artifact_id
+    await userEvent.click(screen.getByText('Ghost Checkpoint'));
+
+    // Wait for the click effects to settle — checkpoint label should appear
+    // in both the progress button and the inspector panel.
+    await waitFor(() =>
+      expect(screen.getAllByText('Ghost Checkpoint').length).toBeGreaterThanOrEqual(1),
+    );
+
+    // GUARDRAIL: The ghost artifact ID must not trigger an artifact detail fetch.
+    // If it did, the auto-selection leaked a phantom target into the query layer.
+    expect(getArtifactDetail).not.toHaveBeenCalledWith('NONEXISTENT-999', expect.anything());
+    expect(screen.queryByText('NONEXISTENT-999')).not.toBeInTheDocument();
+  });
+
 });

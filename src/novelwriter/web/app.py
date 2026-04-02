@@ -38,11 +38,9 @@ from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_CHARACTER_MAP_ID,
     ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID,
-    ARCHIVE_SIEGE_DEMO_ARTIFACT_IDS,
     ARCHIVE_SIEGE_DEMO_PROJECT_ID,
     ARCHIVE_SIEGE_EDITORIAL_BRIEF_ID,
     ARCHIVE_SIEGE_EXPORT_MANIFEST_ID,
-    ARCHIVE_SIEGE_INTERIM_PLAN_ID,
     ARCHIVE_SIEGE_MANUSCRIPT_IDS,
     ARCHIVE_SIEGE_PLANNING_BOARD_ID,
     ARCHIVE_SIEGE_PLANNING_NOTES_ID,
@@ -548,15 +546,12 @@ def _archive_siege_runtime_controls_payload() -> dict[str, Any]:
     return payload
 
 
-def _archive_siege_selected_framework_id() -> str:
-    framework_id = "save-the-cat"
+def _archive_siege_selected_framework_id() -> str | None:
     spec_path = _artifact_path(ARCHIVE_SIEGE_SPEC_ID)
     if spec_path.exists():
         spec_payload = json.loads(spec_path.read_text(encoding="utf-8"))
-        framework_id = (
-            spec_payload.get("story_architecture", {}).get("framework_id") or framework_id
-        )
-    return framework_id
+        return _selected_framework_id_from_spec(spec_payload)
+    return _selected_framework_id_from_spec(_archive_siege_spec_payload())
 
 
 def _archive_siege_runtime_control_definition(control_path: str) -> dict[str, Any]:
@@ -750,7 +745,7 @@ def _project_framework_trace_note(
     project_id: str, spec_payload: dict[str, Any], framework_id: str | None
 ) -> str:
     explicit_note = str(
-        ((spec_payload.get("story_architecture") or {}).get("framework_notes") or "")
+        (spec_payload.get("story_architecture") or {}).get("framework_notes") or ""
     ).strip()
     if explicit_note:
         return explicit_note
@@ -1497,7 +1492,7 @@ def _archive_siege_scene_plan_rows(
 ) -> list[dict[str, Any]]:
     spec = spec_payload or _archive_siege_active_spec()
     base_chapters = _archive_siege_planning_chapters()
-    framework_id = spec.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    framework_id = _selected_framework_id_from_spec(spec)
     roles = _framework_planning_roles(framework_id, len(base_chapters))
     existing_by_id = {
         row["id"]: row for row in (existing_rows or []) if isinstance(row, dict) and row.get("id")
@@ -1548,7 +1543,7 @@ def _archive_siege_structure_model_payload(
     scene_rows = _archive_siege_scene_plan_rows(
         spec, existing_rows=(existing or {}).get("chapter_to_beat_map")
     )
-    framework_id = spec.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    framework_id = _selected_framework_id_from_spec(spec)
     framework_summary = next(
         (item["summary"] for item in _story_framework_registry() if item["id"] == framework_id),
         "Archive Siege framework scaffold.",
@@ -1614,7 +1609,7 @@ def _archive_siege_scene_plan_payload(
         ),
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "governed_by_spec_revision_id": _archive_siege_active_spec_revision_id(spec),
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": _selected_framework_id_from_spec(spec),
         "rows": rows,
         "canonical_order": [row["id"] for row in rows],
         "planning_source": "Archive Siege scene_plan",
@@ -1643,7 +1638,7 @@ def _archive_siege_character_map_payload(
         ),
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "governed_by_spec_revision_id": _archive_siege_active_spec_revision_id(spec),
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": _selected_framework_id_from_spec(spec),
         "entries": [
             {
                 **character,
@@ -1681,7 +1676,7 @@ def _archive_siege_relationship_map_payload(
         ),
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "governed_by_spec_revision_id": _archive_siege_active_spec_revision_id(spec),
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": _selected_framework_id_from_spec(spec),
         "entries": spec.get("relationships", []),
         "revision_id": ARCHIVE_SIEGE_RELATIONSHIP_MAP_ID,
         "parent_revision": None,
@@ -1706,7 +1701,7 @@ def _archive_siege_world_rules_artifact_payload(
         ),
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "governed_by_spec_revision_id": _archive_siege_active_spec_revision_id(spec),
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": _selected_framework_id_from_spec(spec),
         "entries": spec.get("world_rules", []),
         "revision_id": ARCHIVE_SIEGE_WORLD_RULES_ID,
         "parent_revision": None,
@@ -1739,7 +1734,7 @@ def _archive_siege_planning_notes_payload(
         ),
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "governed_by_spec_revision_id": _archive_siege_active_spec_revision_id(spec),
-        "framework_id": spec.get("story_architecture", {}).get("framework_id") or "save-the-cat",
+        "framework_id": _selected_framework_id_from_spec(spec),
         "notes": [
             {
                 "note_id": "NOTE-ARCHIVE-001",
@@ -1851,13 +1846,13 @@ def _archive_siege_runtime_control_catalog() -> dict[str, Any]:
     surfaces = _archive_siege_runtime_control_surfaces()
     framework_surface = next(
         (item for item in surfaces if item["control_path"] == "story_architecture.framework_id"),
-        {"selected_id": "save-the-cat"},
+        {},
     )
     return {
         "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "framework_registry": _story_framework_registry(),
-        "selected_framework_id": framework_surface["selected_id"],
+        "selected_framework_id": framework_surface.get("selected_id") or _archive_siege_selected_framework_id(),
         "controls": surfaces,
         "governance_note": (
             "Archive Siege uses repo libraries and extracted packs as visible runtime controls. "
@@ -2183,7 +2178,7 @@ def _archive_siege_governing_context(
 ) -> dict[str, Any]:
     spec = spec_payload or _archive_siege_active_spec()
     runtime = runtime_controls or _archive_siege_runtime_controls_payload()
-    framework_id = spec.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    framework_id = _selected_framework_id_from_spec(spec)
     return {
         "spec": spec,
         "runtime_controls": runtime,
@@ -2269,7 +2264,7 @@ def _archive_siege_governing_matrix(
     resolved_framework_id = (
         str(framework_id).strip()
         if framework_id is not None
-        else (_selected_framework_id_from_spec(spec) or "save-the-cat")
+        else _selected_framework_id_from_spec(spec)
     )
     runtime_audit = runtime_control_audit or _archive_siege_runtime_control_audit(
         runtime,
@@ -4154,7 +4149,7 @@ def _planning_board_ids() -> list[str]:
         if not artifact_id.startswith("PLAN-"):
             continue
         try:
-            artifact = _seed_artifact_if_missing(artifact_id)
+            artifact = _load_artifact_for_read(artifact_id)
         except HTTPException:
             continue
         if artifact.get("metadata", {}).get("type") == "planning_board":
@@ -4170,12 +4165,12 @@ def _find_planning_board(
     board_id: str | None = None,
 ) -> dict | None:
     if board_id:
-        artifact = _seed_artifact_if_missing(board_id)
+        artifact = _load_artifact_for_read(board_id)
         if artifact.get("metadata", {}).get("type") != "planning_board":
             return None
         return artifact
     for candidate_id in _planning_board_ids():
-        artifact = _seed_artifact_if_missing(candidate_id)
+        artifact = _load_artifact_for_read(candidate_id)
         if run_id and artifact.get("run_id") != run_id:
             continue
         if (
@@ -5694,7 +5689,7 @@ def _project_spec_id(project_id: str) -> str:
 
 def _project_spec_payload(project_id: str) -> dict[str, Any]:
     spec_id = _project_spec_id(project_id)
-    return _seed_artifact_if_missing(spec_id)
+    return _load_artifact_for_read(spec_id)
 
 
 def _project_spec_id_if_available(project_id: str) -> str | None:
@@ -5710,21 +5705,6 @@ def _runtime_control_default_selection(control_path: str) -> str:
     options = _archive_siege_runtime_control_options(control_path)
     first = options[0] if options else {}
     return str(first.get("id") or "")
-
-
-def _rewrite_project_copy(value: Any, project_id: str) -> Any:
-    project_title = _project_title(project_id)
-    if isinstance(value, str):
-        return (
-            value.replace("Archive Siege", project_title)
-            .replace("flagship", "project")
-            .replace("Flagship", "Project")
-        )
-    if isinstance(value, list):
-        return [_rewrite_project_copy(item, project_id) for item in value]
-    if isinstance(value, dict):
-        return {key: _rewrite_project_copy(item, project_id) for key, item in value.items()}
-    return value
 
 
 def _generic_runtime_controls_payload(project_id: str) -> dict[str, Any]:
@@ -6484,7 +6464,7 @@ def _archive_siege_export_seed_files() -> None:
                 "workflow": _archive_siege_workflow_payload(),
                 "runtime_controls": _archive_siege_runtime_control_surfaces(),
                 "predraft_artifacts": {
-                    artifact_id: _seed_artifact_if_missing(artifact_id)
+                    artifact_id: _load_artifact_for_read(artifact_id)
                     for artifact_id in [
                         *ARCHIVE_SIEGE_PREDRAFT_ARTIFACT_IDS,
                         ARCHIVE_SIEGE_PLANNING_BOARD_ID,
@@ -6580,22 +6560,27 @@ def _project_id_for_seedable_artifact(artifact_id: str) -> str | None:
     return None
 
 
-def _seed_artifact_if_missing(artifact_id: str) -> dict:
+def _load_artifact_for_read(artifact_id: str) -> dict:
+    """Read-only artifact loader: never writes to disk.
+
+    Returns the artifact payload from disk if it exists, or from the
+    in-memory demo provider for known demo artifacts.  Raises 404 if
+    the artifact cannot be found by any read-only path.
+    """
     path = _artifact_path(artifact_id)
     if path.exists():
         if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
             return _archive_siege_active_spec()
         return json.loads(path.read_text(encoding="utf-8"))
 
+    # Fall back to in-memory demo payloads — no disk writes.
     if _is_archive_siege_demo_artifact(artifact_id):
-        _ensure_archive_siege_seeded()
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
+        demo_payload = _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
+        if demo_payload is not None:
+            return demo_payload
 
     if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
-        payload = _archive_siege_spec_payload()
-        _write_json(path, payload)
-        return payload
+        return _archive_siege_spec_payload()
     if artifact_id in {
         ARCHIVE_SIEGE_STRUCTURE_ID,
         ARCHIVE_SIEGE_SCENE_PLAN_ID,
@@ -6606,12 +6591,10 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
         ARCHIVE_SIEGE_PLANNING_BOARD_ID,
     }:
         payload = _archive_siege_predraft_artifacts().get(artifact_id)
-        if payload is None:
-            raise HTTPException(status_code=404, detail="Artifact not found")
-        _write_json(path, payload)
-        return payload
+        if payload is not None:
+            return payload
     if artifact_id == "MANU-000001":
-        payload = {
+        return {
             "metadata": {
                 "id": artifact_id,
                 "type": "manuscript",
@@ -6634,20 +6617,32 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
             "updated_by": "system-seed",
             "updated_at": datetime.now(tz=UTC).isoformat(),
         }
-        _write_json(path, payload)
-        return payload
 
     project_id = _project_id_for_seedable_artifact(artifact_id)
     if project_id:
         if artifact_id == _project_planning_artifact_id(project_id):
-            return _seed_planning_artifact(_project_spec_id(project_id))
+            # Read-only: return existing planning artifact without creating it
+            planning_path = _artifact_path(artifact_id)
+            if planning_path.exists():
+                return json.loads(planning_path.read_text(encoding="utf-8"))
         if artifact_id in _project_runtime_artifact_ids(project_id):
-            _ensure_chapter_packets_seeded(project_id)
-            _refresh_chapter_factory_derivatives(project_id)
             if path.exists():
                 return json.loads(path.read_text(encoding="utf-8"))
 
     raise HTTPException(status_code=404, detail="Artifact not found")
+
+
+def _seed_artifact_if_missing(artifact_id: str) -> dict:
+    """Write-through artifact loader for POST/mutation paths only.
+
+    Callers that need write-through seeding (e.g. lock, save, unlock)
+    should use this.  GET/read endpoints should use _load_artifact_for_read.
+    """
+    payload = _load_artifact_for_read(artifact_id)
+    path = _artifact_path(artifact_id)
+    if not path.exists():
+        _write_json(path, payload)
+    return payload
 
 
 def _spec_schema_payload(payload: dict) -> dict[str, Any]:
@@ -7375,7 +7370,7 @@ def _predraft_artifact_validation_errors(
     errors: list[dict[str, Any]] = []
     artifact_type = payload.get("metadata", {}).get("type")
     governed_revision = _archive_siege_active_spec_revision_id(spec_payload)
-    framework_id = spec_payload.get("story_architecture", {}).get("framework_id") or "save-the-cat"
+    framework_id = _selected_framework_id_from_spec(spec_payload)
 
     if payload.get("spec_id") != ARCHIVE_SIEGE_SPEC_ID:
         errors.append(
@@ -7827,7 +7822,7 @@ def _artifact_children(artifact_id: str) -> list[str]:
     for candidate_id in _all_artifact_ids():
         if candidate_id == artifact_id:
             continue
-        candidate = _seed_artifact_if_missing(candidate_id)
+        candidate = _load_artifact_for_read(candidate_id)
         if candidate.get("parent_revision") == artifact_id:
             children.append(candidate_id)
     return sorted(children)
@@ -9980,7 +9975,7 @@ def _artifact_revision_entries(revision_ids: list[str]) -> list[dict]:
     entries = []
     current_id = revision_ids[-1] if revision_ids else None
     for rid in revision_ids:
-        payload = _seed_artifact_if_missing(rid)
+        payload = _load_artifact_for_read(rid)
         entries.append(
             {
                 "revision_id": rid,
@@ -9999,7 +9994,7 @@ def _artifact_detail_payload(
     include_raw: bool = True,
     refs_by_artifact: dict[str, list[dict]] | None = None,
 ) -> dict:
-    artifact = _seed_artifact_if_missing(artifact_id)
+    artifact = _load_artifact_for_read(artifact_id)
     if isinstance(artifact.get("dependencies"), list):
         artifact["dependencies"] = [
             _annotate_dependency_state(dep) for dep in artifact.get("dependencies", [])
@@ -10863,7 +10858,7 @@ def create_app() -> FastAPI:
     def planning_boards(project_id: str | None = None) -> dict:
         boards: list[dict] = []
         for artifact_id in _planning_board_ids():
-            artifact = _seed_artifact_if_missing(artifact_id)
+            artifact = _load_artifact_for_read(artifact_id)
             metadata = artifact.get("metadata", {})
             session = _load_golden_path_session_if_present(str(artifact.get("run_id") or ""))
             resolved_project_id = _archive_siege_demo_provider().planning_board_project_id(
@@ -11040,7 +11035,7 @@ def create_app() -> FastAPI:
         before_dt = _parse_datetime(updated_before)
 
         for artifact_id in sorted(_all_artifact_ids()):
-            artifact = _seed_artifact_if_missing(artifact_id)
+            artifact = _load_artifact_for_read(artifact_id)
             artifact_dt = _parse_datetime(artifact.get("updated_at"))
             artifact_refs = refs.get(artifact_id, [])
             primary_ref = artifact_refs[0] if artifact_refs else {}
@@ -11119,7 +11114,7 @@ def create_app() -> FastAPI:
 
     @app.get("/api/artifacts/{artifact_id}/editor-profile")
     def artifact_editor_profile(artifact_id: str) -> dict:
-        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact = _load_artifact_for_read(artifact_id)
         return _artifact_editor_profile(artifact_id, artifact)
 
     @app.post("/api/artifacts/{artifact_id}/validate")
@@ -11200,7 +11195,7 @@ def create_app() -> FastAPI:
 
     @app.get("/api/artifacts/{artifact_id}/history")
     def artifact_history(artifact_id: str) -> dict:
-        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact = _load_artifact_for_read(artifact_id)
         history = artifact.get("revision_history", [artifact_id])
         return {
             "artifact_id": artifact_id,
@@ -11210,9 +11205,9 @@ def create_app() -> FastAPI:
 
     @app.get("/api/artifacts/{artifact_id}/lineage")
     def artifact_lineage(artifact_id: str) -> dict:
-        artifact = _seed_artifact_if_missing(artifact_id)
+        artifact = _load_artifact_for_read(artifact_id)
         history = artifact.get("revision_history", [artifact_id])
-        revision_payloads = {rid: _seed_artifact_if_missing(rid) for rid in history}
+        revision_payloads = {rid: _load_artifact_for_read(rid) for rid in history}
         return {
             "artifact_id": artifact_id,
             "parent_revision": artifact.get("parent_revision"),
@@ -11230,8 +11225,8 @@ def create_app() -> FastAPI:
 
     @app.get("/api/artifacts/{artifact_id}/diff/{other_revision}")
     def artifact_diff(artifact_id: str, other_revision: str) -> dict:
-        current = _seed_artifact_if_missing(artifact_id)
-        other = _seed_artifact_if_missing(other_revision)
+        current = _load_artifact_for_read(artifact_id)
+        other = _load_artifact_for_read(other_revision)
         current_text = json.dumps(current, indent=2).splitlines()
         other_text = json.dumps(other, indent=2).splitlines()
         diff = "\n".join(

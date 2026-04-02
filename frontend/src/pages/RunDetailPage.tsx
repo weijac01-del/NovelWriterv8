@@ -78,7 +78,7 @@ function summarizeRun(
 export function RunDetailPage() {
   const { checkpointId } = useParams<{ checkpointId: string }>();
   const navigate = useNavigate();
-  const { currentProjectId, currentProjectTitle, setCurrentProject } = useResolvedProject();
+  const { currentProjectTitle, setCurrentProject } = useResolvedProject();
 
   const [now, setNow] = useState(() => Date.now());
   const { data, isLoading, isError, refetch } = useQuery({
@@ -124,8 +124,8 @@ export function RunDetailPage() {
   }
 
   const checkpoint = data.checkpoint;
-  const runProjectId = data.project_id ?? currentProjectId;
-  const runProjectTitle = data.project_title ?? currentProjectTitle ?? runProjectId;
+  const runProjectId = data.project_id ?? null;
+  const runProjectTitle = data.project_title ?? (runProjectId ? currentProjectTitle : null) ?? runProjectId;
   const runStatus = (checkpoint['status'] as string) ?? 'unknown';
   const startedAt = checkpoint['created_at'] ? new Date(checkpoint['created_at'] as string).getTime() : null;
   const elapsedTime = (() => {

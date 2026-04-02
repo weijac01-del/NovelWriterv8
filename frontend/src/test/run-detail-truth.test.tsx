@@ -226,4 +226,32 @@ describe('run detail page truth', () => {
       expect(callCount).toBeGreaterThan(before);
     });
   });
+
+  it('keeps projectless run links project-agnostic instead of borrowing currentProjectId', async () => {
+    // When data.project_id is absent, navigation links must not inherit currentProjectId
+    vi.mocked(getRunDetail).mockResolvedValue({
+      project_id: undefined,
+      project_title: undefined,
+      checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
+      timeline: [
+        { step: 'concept_evaluation', status: 'completed', duration_ms: 1200 },
+      ],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: ['ART-001'],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-NOPROJ');
+
+    await waitFor(() => {
+      expect(screen.getByText('completed')).toBeInTheDocument();
+    });
+
+    // The breadcrumb link to "Workflow History" must not include a project_id
+    const breadcrumbLink = screen.getByRole('link', { name: /Workflow History/i });
+    expect(breadcrumbLink).toBeInTheDocument();
+    const href = breadcrumbLink.getAttribute('href') ?? '';
+    expect(href).not.toContain('project_id');
+  });
 });

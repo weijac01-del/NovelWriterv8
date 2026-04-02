@@ -81,6 +81,83 @@ def test_project_load_missing_returns_404_without_creating_state(tmp_path: Path)
 
 
 # ---------------------------------------------------------------------------
+# Read/Write Purity — Artifact GETs
+# ---------------------------------------------------------------------------
+
+
+def test_artifact_detail_get_does_not_create_files_for_demo_artifacts(tmp_path: Path):
+    """GET /api/artifacts/{artifact_id} must not write demo artifacts to disk."""
+    client = _build_client(tmp_path)
+
+    artifact_dir = web_app_module.ARTIFACT_DIR
+    files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+
+    # Request a known demo artifact that does not exist on disk yet
+    client.get(f"/api/artifacts/{ARCHIVE_SIEGE_DEMO_PROJECT_ID}-SPEC")
+    # It's okay if this returns 404 — the point is it must NOT create files
+    files_after = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+    created = files_after - files_before
+
+    assert not created, (
+        f"GET artifact created files on disk: {[p.name for p in created]}"
+    )
+
+
+def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
+    """GET /api/artifacts/SPEC-000001 should return the demo spec payload
+    from in-memory data, without persisting it to the artifact directory."""
+    client = _build_client(tmp_path)
+
+    artifact_dir = web_app_module.ARTIFACT_DIR
+    spec_path = artifact_dir / "SPEC-000001.json"
+    assert not spec_path.exists(), "Precondition: spec file should not exist yet"
+
+    resp = client.get("/api/artifacts/SPEC-000001")
+    assert resp.status_code == 200
+
+    body = resp.json()
+    assert body["artifact_id"] == "SPEC-000001"
+    assert body["type"] == "novel_spec"
+    # The spec must NOT have been persisted to disk
+    assert not spec_path.exists(), (
+        "GET /api/artifacts/SPEC-000001 created the spec file on disk"
+    )
+
+
+def test_artifact_history_get_does_not_create_files(tmp_path: Path):
+    """GET /api/artifacts/{id}/history must not write to disk."""
+    client = _build_client(tmp_path)
+    artifact_dir = web_app_module.ARTIFACT_DIR
+    files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+
+    resp = client.get("/api/artifacts/SPEC-000001/history")
+    assert resp.status_code == 200
+
+    files_after = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+    created = files_after - files_before
+    assert not created, (
+        f"GET artifact history created files: {[p.name for p in created]}"
+    )
+
+
+def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
+    """GET /api/artifacts/{id}/diff/{other} must not write to disk."""
+    client = _build_client(tmp_path)
+
+    artifact_dir = web_app_module.ARTIFACT_DIR
+    files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+
+    resp = client.get("/api/artifacts/SPEC-000001/diff/SPEC-000001")
+    assert resp.status_code == 200
+
+    files_after = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
+    created = files_after - files_before
+    assert not created, (
+        f"GET artifact diff created files: {[p.name for p in created]}"
+    )
+
+
+# ---------------------------------------------------------------------------
 # Read/Write Purity — Workstation
 # ---------------------------------------------------------------------------
 
