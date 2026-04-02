@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useMemo } from 'react';
 import { NAVIGATION_ICONS } from '../../lib/icons/navigationIcons';
 
 interface TopbarCommandTriggerProps {
@@ -8,6 +9,16 @@ interface TopbarCommandTriggerProps {
 export function TopbarCommandTrigger({ onClick }: TopbarCommandTriggerProps) {
   const reduceMotion = useReducedMotion();
   const CommandIcon = NAVIGATION_ICONS.command;
+  const shortcutHint = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return 'Cmd/Ctrl+K';
+    }
+
+    const userAgentDataPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
+    const platform = userAgentDataPlatform ?? navigator.platform ?? navigator.userAgent;
+
+    return /(mac|iphone|ipad|ipod)/i.test(platform) ? '⌘K' : 'Ctrl+K';
+  }, []);
 
   return (
     <motion.button
@@ -21,7 +32,7 @@ export function TopbarCommandTrigger({ onClick }: TopbarCommandTriggerProps) {
     >
       <CommandIcon size={16} aria-hidden="true" />
       <span className="topbar-cmd-placeholder">Go to surface, search…</span>
-      <kbd className="topbar-cmd-hint">⌘K</kbd>
+      <kbd className="topbar-cmd-hint">{shortcutHint}</kbd>
     </motion.button>
   );
 }
