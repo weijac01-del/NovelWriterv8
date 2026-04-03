@@ -2250,9 +2250,11 @@ img, svg {
   .studio-focus-strip,
   .governance-summary-grid,
   .artifact-detail-grid,
+  .blueprint-guided-overview,
   .blueprint-guided-grid,
   .blueprint-guided-field-grid,
-  .blueprint-guided-slider-grid {
+  .blueprint-guided-slider-grid,
+  .blueprint-guided-nav {
     grid-template-columns: 1fr;
   }
 
@@ -4285,12 +4287,82 @@ img, svg {
   gap: var(--space-4);
 }
 
+.blueprint-guided-overview {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-4);
+}
+
+.blueprint-guided-progress-card {
+  border: 1px solid rgba(30, 64, 175, 0.12);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.98));
+  padding: var(--space-4);
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  gap: 6px;
+}
+
+.blueprint-guided-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.blueprint-guided-nav-button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  padding: 12px 14px;
+  color: var(--color-text);
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.blueprint-guided-nav-button:hover,
+.blueprint-guided-nav-button:focus-visible,
+.blueprint-guided-issue-link:hover,
+.blueprint-guided-issue-link:focus-visible,
+.blueprint-guided-inline-link:hover,
+.blueprint-guided-inline-link:focus-visible {
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.blueprint-guided-nav-button:focus-visible,
+.blueprint-guided-issue-link:focus-visible,
+.blueprint-guided-inline-link:focus-visible {
+  outline: none;
+}
+
+.blueprint-guided-nav-button.is-complete {
+  border-color: rgba(22, 163, 74, 0.28);
+  background: rgba(240, 253, 244, 0.8);
+}
+
+.blueprint-guided-nav-button span,
+.blueprint-guided-issue-link span {
+  font-weight: 600;
+}
+
+.blueprint-guided-nav-button small,
+.blueprint-guided-issue-link small {
+  color: var(--color-text-secondary);
+}
+
 .blueprint-guided-card {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), #fff);
   padding: var(--space-4);
   box-shadow: var(--shadow-xs);
+}
+
+.blueprint-guided-focus-target {
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .blueprint-guided-card--readiness {
@@ -4400,6 +4472,28 @@ img, svg {
 .blueprint-guided-errors {
   display: grid;
   gap: 4px;
+}
+
+.blueprint-guided-issue-link {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 10px 12px;
+  color: var(--color-text);
+}
+
+.blueprint-guided-inline-link {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .project-rail-header-top {

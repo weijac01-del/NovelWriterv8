@@ -291,11 +291,54 @@ describe('editor page', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() => expect(screen.getByTestId('blueprint-guided-editor')).toBeInTheDocument());
-    expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Premise & Positioning' })).toBeInTheDocument();
     expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
     expect(screen.getByText(/Current style direction/i)).toBeInTheDocument();
     expect(screen.getByText(/Current next action/i)).toBeInTheDocument();
     expect(screen.queryByText(/Schema Authority/i)).not.toBeInTheDocument();
+  });
+
+  it('turns readiness issues into jump links for the Blueprint editor', async () => {
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Blueprint Editor',
+      guided_surface: 'blueprint',
+      writer_sections: ['premise_positioning', 'story_structure', 'cast', 'world_continuity', 'chapter_outline', 'story_controls', 'readiness'],
+      json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
+      ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
+      manuscript_field: null,
+    } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        ...novelSpecArtifact,
+        commercial_positioning: {
+          ...novelSpecArtifact.commercial_positioning,
+          genre: '',
+        },
+      },
+    } as never);
+    vi.mocked(validateArtifact).mockResolvedValue({
+      ok: false,
+      errors: [{ field: 'commercial_positioning.genre', type: 'required', message: 'Genre is required.' }],
+    } as never);
+    Element.prototype.scrollIntoView = vi.fn();
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    await waitFor(() => expect(screen.getByTestId('blueprint-guided-editor')).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: /run readiness check/i }));
+    const issueLink = await waitFor(() => {
+      const link = document.querySelector('.blueprint-guided-issue-link') as HTMLButtonElement | null;
+      expect(link).not.toBeNull();
+      return link!;
+    });
+    await userEvent.click(issueLink);
+
+    const genreField = document.getElementById('blueprint-field-commercial-positioning-genre');
+    expect(genreField).toHaveClass('blueprint-guided-focus-target');
   });
 
   it('keeps projectless editor back-navigation project-agnostic', async () => {

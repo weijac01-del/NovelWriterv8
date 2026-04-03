@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { RuntimeControlOption, ValidationError } from '../../types/api';
 
 interface BlueprintGuidedEditorProps {
@@ -12,6 +13,118 @@ interface BlueprintGuidedEditorProps {
 type SectionStatus = 'complete' | 'attention';
 
 type CharacterEntry = Record<string, unknown>;
+type SectionKey = 'positioning' | 'structure' | 'cast' | 'world' | 'chapters' | 'controls';
+type BlueprintFieldDescriptor = { label: string; sectionKey: SectionKey };
+
+type BlueprintSection = {
+  key: SectionKey;
+  title: string;
+  description: string;
+  required: readonly string[];
+};
+
+const SECTIONS: readonly BlueprintSection[] = [
+  {
+    key: 'positioning',
+    title: 'Premise & Positioning',
+    description: 'Clarify the core promise, audience, and project focus before drafting.',
+    required: [
+      'metadata.summary',
+      'commercial_positioning.genre',
+      'commercial_positioning.audience_segment',
+      'commercial_positioning.promise_statement',
+    ],
+  },
+  {
+    key: 'structure',
+    title: 'Story Structure',
+    description: 'Shape the story spine, framework choice, and thematic direction.',
+    required: [
+      'story_architecture.beat_model',
+      'story_architecture.act_summaries',
+      'story_architecture.midpoint_turn',
+      'story_architecture.climax_design',
+      'story_architecture.theme_statement',
+    ],
+  },
+  {
+    key: 'cast',
+    title: 'Cast',
+    description: 'Define the core cast in story terms, not internal schema buckets.',
+    required: ['characters'],
+  },
+  {
+    key: 'world',
+    title: 'World & Continuity',
+    description: 'Capture setting rules, locations, and continuity anchors the draft must respect.',
+    required: [
+      'setting_plan.setting_overview',
+      'setting_plan.rules',
+      'continuity_plan.canonical_facts',
+    ],
+  },
+  {
+    key: 'chapters',
+    title: 'Chapter Outline',
+    description: 'Set chapter count, target length, and chapter-level intent.',
+    required: [
+      'chapter_plan.chapter_count',
+      'chapter_plan.target_word_count',
+      'chapter_plan.chapter_targets',
+    ],
+  },
+  {
+    key: 'controls',
+    title: 'Story Controls',
+    description: 'Tune framework and style guidance without exposing internal support packs.',
+    required: ['story_architecture.framework_id', 'style_controls.palette_id'],
+  },
+] as const;
+
+const FIELD_LABELS: Record<string, BlueprintFieldDescriptor> = {
+  'metadata.summary': { label: 'Blueprint focus', sectionKey: 'positioning' },
+  'commercial_positioning.genre': { label: 'Genre', sectionKey: 'positioning' },
+  'commercial_positioning.subgenre': { label: 'Subgenre', sectionKey: 'positioning' },
+  'commercial_positioning.audience_segment': { label: 'Audience', sectionKey: 'positioning' },
+  'commercial_positioning.promise_statement': { label: 'Promise', sectionKey: 'positioning' },
+  'commercial_positioning.series_strategy': { label: 'Series plan', sectionKey: 'positioning' },
+  'story_architecture.framework_id': { label: 'Story framework', sectionKey: 'structure' },
+  'story_architecture.beat_model': { label: 'Beat model', sectionKey: 'structure' },
+  'story_architecture.act_summaries': { label: 'Act summaries', sectionKey: 'structure' },
+  'story_architecture.midpoint_turn': { label: 'Midpoint turn', sectionKey: 'structure' },
+  'story_architecture.climax_design': { label: 'Climax design', sectionKey: 'structure' },
+  'story_architecture.theme_statement': { label: 'Theme statement', sectionKey: 'structure' },
+  'story_architecture.framework_notes': { label: 'Framework notes', sectionKey: 'structure' },
+  characters: { label: 'Core cast', sectionKey: 'cast' },
+  'setting_plan.setting_overview': { label: 'Setting overview', sectionKey: 'world' },
+  'setting_plan.rules': { label: 'Setting rules', sectionKey: 'world' },
+  'setting_plan.locations': { label: 'Key locations', sectionKey: 'world' },
+  'continuity_plan.canonical_facts': { label: 'Canonical facts', sectionKey: 'world' },
+  'continuity_plan.unresolved_threads': { label: 'Unresolved threads', sectionKey: 'world' },
+  'chapter_plan.chapter_count': { label: 'Chapter count', sectionKey: 'chapters' },
+  'chapter_plan.target_word_count': { label: 'Target word count', sectionKey: 'chapters' },
+  'chapter_plan.pov_plan': { label: 'POV plan', sectionKey: 'chapters' },
+  'chapter_plan.cliffhanger_cadence': { label: 'Cliffhanger cadence', sectionKey: 'chapters' },
+  'chapter_plan.chapter_targets': { label: 'Chapter targets', sectionKey: 'chapters' },
+  'style_controls.palette_id': { label: 'Current style direction', sectionKey: 'controls' },
+  'style_controls.tone': { label: 'Tone', sectionKey: 'controls' },
+  'style_controls.diction': { label: 'Diction', sectionKey: 'controls' },
+  'style_controls.rhythm': { label: 'Rhythm', sectionKey: 'controls' },
+  'style_controls.narration_distance': { label: 'Narration distance', sectionKey: 'controls' },
+  'style_controls.content_intensity': { label: 'Content intensity', sectionKey: 'controls' },
+  'style_controls.banned_moves': { label: 'Avoided moves', sectionKey: 'controls' },
+};
+
+const SECTION_PREFIXES: Array<{ prefix: string; sectionKey: SectionKey }> = [
+  { prefix: 'metadata.', sectionKey: 'positioning' },
+  { prefix: 'commercial_positioning.', sectionKey: 'positioning' },
+  { prefix: 'story_architecture.', sectionKey: 'structure' },
+  { prefix: 'characters', sectionKey: 'cast' },
+  { prefix: 'setting_plan.', sectionKey: 'world' },
+  { prefix: 'continuity_plan.', sectionKey: 'world' },
+  { prefix: 'chapter_plan.', sectionKey: 'chapters' },
+  { prefix: 'style_controls.', sectionKey: 'controls' },
+];
 
 const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -78,13 +191,78 @@ function asCharacters(value: unknown): CharacterEntry[] {
     : [];
 }
 
-function ErrorList({ errors, prefix }: { errors: ValidationError[]; prefix: string }) {
+function slugify(value: string): string {
+  return value.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+}
+
+function fieldAnchorId(path: string): string {
+  return `blueprint-field-${slugify(path)}`;
+}
+
+function sectionAnchorId(sectionKey: SectionKey): string {
+  return `blueprint-section-${sectionKey}`;
+}
+
+function describeField(path: string): BlueprintFieldDescriptor {
+  if (FIELD_LABELS[path]) return FIELD_LABELS[path];
+  if (/^characters\.\d+\./.test(path)) {
+    const field = path.split('.').at(-1) ?? 'entry';
+    const labelMap: Record<string, string> = {
+      name: 'Character name',
+      role: 'Character role',
+      wants: 'Outer goal',
+      needs: 'Inner need',
+      wound: 'Wound',
+      arc: 'Arc',
+    };
+    return { label: labelMap[field] ?? field, sectionKey: 'cast' };
+  }
+  const matchedPrefix = SECTION_PREFIXES.find(({ prefix }) => path === prefix.slice(0, -1) || path.startsWith(prefix));
+  return {
+    label: path.split('.').at(-1)?.replace(/_/g, ' ') ?? 'Field',
+    sectionKey: matchedPrefix?.sectionKey ?? 'positioning',
+  };
+}
+
+function buildSectionStatus(section: BlueprintSection, data: Record<string, unknown>, validationErrors: ValidationError[]) {
+  const completed = section.required.filter((path) => isFilled(getNestedValue(data, path))).length;
+  const errors = fieldErrorCount(validationErrors, section.required);
+  return {
+    completed,
+    errorCount: errors,
+    state: sectionStatus(errors, completed, section.required.length),
+  };
+}
+
+function ErrorList({
+  errors,
+  prefix,
+  onJumpToField,
+}: {
+  errors: ValidationError[];
+  prefix: string;
+  onJumpToField?: (fieldPath: string) => void;
+}) {
   const matching = errors.filter((error) => error.field === prefix || error.field.startsWith(`${prefix}.`));
   if (!matching.length) return null;
   return (
     <div className="blueprint-guided-errors">
       {matching.map((error, index) => (
-        <p key={`${prefix}-${index}`} className="form-error">{error.message}</p>
+        <p key={`${prefix}-${index}`} className="form-error">
+          {error.message}
+          {onJumpToField && (
+            <>
+              {' '}
+              <button
+                type="button"
+                className="blueprint-guided-inline-link"
+                onClick={() => onJumpToField(error.field)}
+              >
+                Go to field
+              </button>
+            </>
+          )}
+        </p>
       ))}
     </div>
   );
@@ -98,6 +276,7 @@ export function BlueprintGuidedEditor({
   styleLabel,
   onChange,
 }: BlueprintGuidedEditorProps) {
+  const [activeTargetId, setActiveTargetId] = useState<string | null>(null);
   const characters = asCharacters(data.characters);
   const chapterTargets = asStringArray(getNestedValue(data, 'chapter_plan.chapter_targets'));
   const settingRules = asStringArray(getNestedValue(data, 'setting_plan.rules'));
@@ -109,64 +288,34 @@ export function BlueprintGuidedEditor({
   const replaceArray = (path: string, value: unknown[]) => onChange(setNestedValue(data, path, value));
   const replaceCharacters = (nextCharacters: CharacterEntry[]) => onChange({ ...cloneData(data), characters: nextCharacters });
   const updateField = (path: string, value: unknown) => onChange(setNestedValue(data, path, value));
+  const sectionStatuses = SECTIONS.map((section) => ({ section, ...buildSectionStatus(section, data, validationErrors) }));
+  const completedSections = sectionStatuses.filter(({ state }) => state.status === 'complete').length;
+  const issueSummary = validationErrors.map((error, index) => ({
+    id: `${error.field}-${index}`,
+    field: error.field,
+    message: error.message,
+    ...describeField(error.field),
+  }));
 
-  const sections = [
-    {
-      key: 'positioning',
-      title: 'Premise & Positioning',
-      description: 'Clarify the core promise, audience, and project focus before drafting.',
-      required: [
-        'metadata.summary',
-        'commercial_positioning.genre',
-        'commercial_positioning.audience_segment',
-        'commercial_positioning.promise_statement',
-      ],
-    },
-    {
-      key: 'structure',
-      title: 'Story Structure',
-      description: 'Shape the story spine, framework choice, and thematic direction.',
-      required: [
-        'story_architecture.beat_model',
-        'story_architecture.act_summaries',
-        'story_architecture.midpoint_turn',
-        'story_architecture.climax_design',
-        'story_architecture.theme_statement',
-      ],
-    },
-    {
-      key: 'cast',
-      title: 'Cast',
-      description: 'Define the core cast in story terms, not internal schema buckets.',
-      required: ['characters'],
-    },
-    {
-      key: 'world',
-      title: 'World & Continuity',
-      description: 'Capture setting rules, locations, and continuity anchors the draft must respect.',
-      required: [
-        'setting_plan.setting_overview',
-        'setting_plan.rules',
-        'continuity_plan.canonical_facts',
-      ],
-    },
-    {
-      key: 'chapters',
-      title: 'Chapter Outline',
-      description: 'Set chapter count, target length, and chapter-level intent.',
-      required: [
-        'chapter_plan.chapter_count',
-        'chapter_plan.target_word_count',
-        'chapter_plan.chapter_targets',
-      ],
-    },
-    {
-      key: 'controls',
-      title: 'Story Controls',
-      description: 'Tune framework and style guidance without exposing internal support packs.',
-      required: ['story_architecture.framework_id', 'style_controls.palette_id'],
-    },
-  ] as const;
+  const scrollToId = (targetId: string) => {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.focus();
+    setActiveTargetId(targetId);
+  };
+
+  const jumpToSection = (sectionKey: SectionKey) => scrollToId(sectionAnchorId(sectionKey));
+  const jumpToField = (fieldPath: string) => {
+    const descriptor = describeField(fieldPath);
+    const fieldId = fieldAnchorId(fieldPath);
+    const fieldTarget = document.getElementById(fieldId);
+    if (fieldTarget) {
+      scrollToId(fieldId);
+      return;
+    }
+    jumpToSection(descriptor.sectionKey);
+  };
 
   const renderTextField = (
     label: string,
@@ -177,17 +326,26 @@ export function BlueprintGuidedEditor({
     const inputValue = value == null ? '' : String(value);
     const type = options?.type ?? 'text';
     const className = options?.multiline ? 'textarea' : 'input';
+    const anchorId = fieldAnchorId(path);
     if (readonly) {
       return (
-        <div className="blueprint-guided-field">
+        <div
+          id={anchorId}
+          tabIndex={-1}
+          className={`blueprint-guided-field ${activeTargetId === anchorId ? 'blueprint-guided-focus-target' : ''}`}
+        >
           <label className="form-label">{label}</label>
           <div className="blueprint-guided-static">{inputValue || '—'}</div>
-          <ErrorList errors={validationErrors} prefix={path} />
+          <ErrorList errors={validationErrors} prefix={path} onJumpToField={jumpToField} />
         </div>
       );
     }
     return (
-      <div className="blueprint-guided-field">
+      <div
+        id={anchorId}
+        tabIndex={-1}
+        className={`blueprint-guided-field ${activeTargetId === anchorId ? 'blueprint-guided-focus-target' : ''}`}
+      >
         <label className="form-label">{label}</label>
         {options?.multiline ? (
           <textarea
@@ -206,13 +364,17 @@ export function BlueprintGuidedEditor({
             onChange={(event) => updateField(path, type === 'number' ? Number(event.target.value || 0) : event.target.value)}
           />
         )}
-        <ErrorList errors={validationErrors} prefix={path} />
+        <ErrorList errors={validationErrors} prefix={path} onJumpToField={jumpToField} />
       </div>
     );
   };
 
   const renderStringList = (label: string, path: string, values: string[], placeholder: string) => (
-    <div className="blueprint-guided-field blueprint-guided-field--wide">
+    <div
+      id={fieldAnchorId(path)}
+      tabIndex={-1}
+      className={`blueprint-guided-field blueprint-guided-field--wide ${activeTargetId === fieldAnchorId(path) ? 'blueprint-guided-focus-target' : ''}`}
+    >
       <label className="form-label">{label}</label>
       <div className="blueprint-guided-token-list">
         {values.length ? values.map((value, index) => (
@@ -247,7 +409,7 @@ export function BlueprintGuidedEditor({
           }}
         />
       )}
-      <ErrorList errors={validationErrors} prefix={path} />
+      <ErrorList errors={validationErrors} prefix={path} onJumpToField={jumpToField} />
     </div>
   );
 
@@ -255,8 +417,13 @@ export function BlueprintGuidedEditor({
     const value = getNestedValue(data, path);
     const numericValue = typeof value === 'number' ? value : Number(value ?? 0);
     const clamped = Math.max(0, Math.min(1, Number.isFinite(numericValue) ? numericValue : 0));
+    const anchorId = fieldAnchorId(path);
     return (
-      <div className="blueprint-guided-slider">
+      <div
+        id={anchorId}
+        tabIndex={-1}
+        className={`blueprint-guided-slider ${activeTargetId === anchorId ? 'blueprint-guided-focus-target' : ''}`}
+      >
         <div className="blueprint-guided-slider-header">
           <label className="form-label">{label}</label>
           <span className="text-sm text-muted">{Math.round(clamped * 100)}%</span>
@@ -274,15 +441,20 @@ export function BlueprintGuidedEditor({
             onChange={(event) => updateField(path, Number(event.target.value))}
           />
         )}
-        <ErrorList errors={validationErrors} prefix={path} />
+        <ErrorList errors={validationErrors} prefix={path} onJumpToField={jumpToField} />
       </div>
     );
   };
 
   const renderFrameworkField = () => {
     const value = String(getNestedValue(data, 'story_architecture.framework_id') ?? '');
+    const anchorId = fieldAnchorId('story_architecture.framework_id');
     return (
-      <div className="blueprint-guided-field">
+      <div
+        id={anchorId}
+        tabIndex={-1}
+        className={`blueprint-guided-field ${activeTargetId === anchorId ? 'blueprint-guided-focus-target' : ''}`}
+      >
         <label className="form-label">Story framework</label>
         {readonly ? (
           <div className="blueprint-guided-static">
@@ -298,7 +470,7 @@ export function BlueprintGuidedEditor({
         ) : (
           <input className="input" value={value} onChange={(event) => updateField('story_architecture.framework_id', event.target.value)} />
         )}
-        <ErrorList errors={validationErrors} prefix="story_architecture.framework_id" />
+        <ErrorList errors={validationErrors} prefix="story_architecture.framework_id" onJumpToField={jumpToField} />
       </div>
     );
   };
@@ -326,7 +498,12 @@ export function BlueprintGuidedEditor({
             </div>
             <div className="blueprint-guided-field-grid">
               {['name', 'role', 'wants', 'needs', 'wound', 'arc'].map((field) => (
-                <div key={field} className="blueprint-guided-field">
+                <div
+                  key={field}
+                  id={fieldAnchorId(`characters.${index}.${field}`)}
+                  tabIndex={-1}
+                  className={`blueprint-guided-field ${activeTargetId === fieldAnchorId(`characters.${index}.${field}`) ? 'blueprint-guided-focus-target' : ''}`}
+                >
                   <label className="form-label">{field === 'wants' ? 'Outer goal' : field === 'needs' ? 'Inner need' : field[0].toUpperCase() + field.slice(1)}</label>
                   {readonly ? (
                     <div className="blueprint-guided-static">{String(character[field] ?? '—')}</div>
@@ -357,7 +534,7 @@ export function BlueprintGuidedEditor({
           + Add character
         </button>
       )}
-      <ErrorList errors={validationErrors} prefix="characters" />
+      <ErrorList errors={validationErrors} prefix="characters" onJumpToField={jumpToField} />
     </div>
   );
 
@@ -378,13 +555,38 @@ export function BlueprintGuidedEditor({
         </div>
       </div>
 
+      <section className="blueprint-guided-overview" aria-label="Blueprint progress">
+        <div className="blueprint-guided-progress-card">
+          <span className="blueprint-guided-static-label">Blueprint progress</span>
+          <strong>{completedSections} of {SECTIONS.length} writing sections are complete.</strong>
+          <p className="text-sm text-muted">
+            Move section by section. Fix readiness issues from the links below instead of dropping into raw source.
+          </p>
+        </div>
+        <div className="blueprint-guided-nav" role="navigation" aria-label="Jump to Blueprint section">
+          {sectionStatuses.map(({ section, errorCount, state }) => (
+            <button
+              key={section.key}
+              type="button"
+              className={`blueprint-guided-nav-button ${state.status === 'complete' ? 'is-complete' : ''}`}
+              onClick={() => jumpToSection(section.key)}
+            >
+              <span>{section.title}</span>
+              <small>{errorCount > 0 ? `${errorCount} issue${errorCount === 1 ? '' : 's'}` : state.label}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <div className="blueprint-guided-grid">
-        {sections.map((section) => {
-          const completed = section.required.filter((path) => isFilled(getNestedValue(data, path))).length;
-          const errors = fieldErrorCount(validationErrors, section.required);
-          const state = sectionStatus(errors, completed, section.required.length);
+        {sectionStatuses.map(({ section, state }) => {
           return (
-            <section key={section.key} className="blueprint-guided-card">
+            <section
+              key={section.key}
+              id={sectionAnchorId(section.key)}
+              tabIndex={-1}
+              className={`blueprint-guided-card ${activeTargetId === sectionAnchorId(section.key) ? 'blueprint-guided-focus-target' : ''}`}
+            >
               <div className="blueprint-guided-card-head">
                 <div>
                   <h3>{section.title}</h3>
@@ -483,7 +685,17 @@ export function BlueprintGuidedEditor({
             <strong>Current signals</strong>
             {validationErrors.length ? (
               <div className="blueprint-guided-errors">
-                {validationErrors.map((error, index) => <p key={`readiness-${index}`} className="form-error">{error.message}</p>)}
+                {issueSummary.map((issue) => (
+                  <button
+                    key={issue.id}
+                    type="button"
+                    className="blueprint-guided-issue-link"
+                    onClick={() => jumpToField(issue.field)}
+                  >
+                    <span>{issue.label}</span>
+                    <small>{issue.message}</small>
+                  </button>
+                ))}
               </div>
             ) : (
               <p className="text-sm text-muted">Save when ready, then run a readiness check from the action bar.</p>
