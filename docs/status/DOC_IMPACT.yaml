@@ -7,37 +7,28 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Demolition pass follow-up: fix two logical blockers in PR 91 without re-opening any
-  fail-open behavior.
-  (1) BLOCKER 1 — invalid editor profile path lied about Advanced mode:
-  Reordered the editor body conditional so `mode === 'raw'` is checked BEFORE
-  `editorProfileQuery.isError || !editorProfileQuery.data`. Raw mode now bypasses the
-  profile requirement — the user can activate it via the always-visible toolbar ⋯ button
-  and the raw editor will actually render. Guided and manuscript editors remain blocked when
-  the contract is invalid. The EmptyState message was updated to accurately describe what
-  is available ("Use Advanced (JSON) mode to inspect the document source, or retry to
-  restore guided editing").
-  (2) BLOCKER 2 — non-string arrays degraded into lossy string rendering:
-  Added an explicit Array.isArray check (for non-simple-string arrays) in renderStructuredField
-  immediately after the isSimpleStringArray early-return. Arrays of objects, numbers, or mixed
-  arrays now show the same "use Advanced (JSON) mode" blocking notice instead of falling
-  through to String(value ?? '') and rendering as [object Object],...
-  (3) Regression tests: added a new describe block in editor-page.test.tsx with 4 targeted
-  tests covering: invalid profile blocks guided but allows raw; null profile blocks guided;
-  complex arrays blocked not coerced; simple string arrays still use token list. Added
-  useEditorStore.getState().resetForNewArtifact() to beforeEach to prevent Zustand mode
-  state leaking between tests.
-  No architecture decisions, governance policy, schema authority, or CURRENT_STATE claims altered.
-  All demolition decisions from PR 91 preserved intact.
+  Test-only pass: editor contract guardrail test buildout.
+  Added adversarial test suite to catch the editor bug family (guessed modes,
+  guessed manuscript fields, schema-less structured fallback, payload-shape
+  inference, invalid manuscript content coercion, backend normalization).
+  No runtime behavior changed. No architecture decisions altered.
+  New test files added:
+    - frontend/src/test/editor-contract-guardrails.test.tsx (B1–B7: 31 tests, 1 intentionally red)
+    - frontend/src/test/editor-store-contract.test.ts (18 tests, 2 intentionally red)
+    - frontend/src/test/workstation-editor-contract.test.tsx (B8 cross-surface parity)
+    - tests/test_editor_contract_guardrails.py (C1–C4: 23 tests, all green)
+  Intentionally red tests (fail-closed contract, will pass after demolition):
+    - B5: novel_spec null schema must NOT render hardcoded guided sections
+    - B3: initial mode must not be 'structured' before profile is known
+    - B3: resetForNewArtifact must not reset mode to 'structured'
+  Existing bad tests rewritten:
+    - editor-page.test.tsx: removed schema-less structured fallback assumptions,
+      replaced with real MINIMAL_NOVEL_SPEC_JSON_SCHEMA + MINIMAL_NOVEL_SPEC_UI_SCHEMA
+    - tests/test_web_app.py: manuscript canonicalization rejection already fixed in prior pass
 related_code_paths:
-  - frontend/src/pages/EditorPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/test/editor-page.test.tsx
-  - src/novelwriter/web/app.py
-  - tests/test_web_app.py
+  - frontend/src/test/editor-contract-guardrails.test.tsx
+  - frontend/src/test/editor-store-contract.test.ts
+  - frontend/src/test/workstation-editor-contract.test.tsx
+  - tests/test_editor_contract_guardrails.py
   - docs/status/DOC_IMPACT.yaml
-verification_summary:
-  - "PYTHONPATH=. pytest tests/ -q → 956 passed, 3 skipped"
-  - "npm test --prefix frontend → 286 passed (40 test files, 4 new demolition regression tests)"
-  - "cd frontend && npx tsc -b --noEmit && npx vite build → passed"
-  - "cd frontend && npm run lint → 1 pre-existing error in ConceptSelectionStep.tsx (unrelated)"
