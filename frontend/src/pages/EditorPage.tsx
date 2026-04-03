@@ -350,9 +350,9 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
-  const guidedLabel = editorProfileQuery.data?.guided_label ?? 'Guided Editor';
+  const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
   const modeGuidance = mode === 'structured'
-    ? `${guidedLabel} keeps fields aligned to the document schema and is recommended for most edits.`
+    ? `${guidedLabel ?? 'Guided Editor'} keeps fields aligned to the document schema and is recommended for most edits.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
       : 'Advanced JSON mode shows the full document source. Intended for power users and troubleshooting.';
@@ -413,26 +413,29 @@ export function EditorPage() {
       );
     }
 
-    /* ── Complex objects / multiline strings → textarea ── */
-    const strValue = typeof value === 'object' && value !== null
-      ? JSON.stringify(value, null, 2)
-      : String(value ?? '');
+    /* ── Complex objects → not editable as text; show a read-only blocked notice ── */
+    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      return (
+        <div className="form-group">
+          <label className="form-label">{label}</label>
+          <p className="text-muted text-sm">
+            Structured object — use Advanced (JSON) mode to edit this field directly.
+          </p>
+        </div>
+      );
+    }
+
+    const strValue = String(value ?? '');
 
     return (
       <div className="form-group">
         <label className="form-label">{label}</label>
-        {multiline || (typeof value === 'object' && value !== null) ? (
+        {multiline ? (
           <textarea
             className={`textarea ${fieldErrors.length > 0 ? 'input-error' : ''}`}
             value={strValue}
-            onChange={(e) => {
-              let newValue: unknown = e.target.value;
-              if (typeof value === 'object' && value !== null) {
-                try { newValue = JSON.parse(e.target.value); } catch { newValue = e.target.value; }
-              }
-              handleStructuredChange(path, newValue);
-            }}
-            rows={typeof value === 'object' ? 6 : 3}
+            onChange={(e) => handleStructuredChange(path, e.target.value)}
+            rows={3}
           />
         ) : (
           <input
@@ -533,17 +536,12 @@ export function EditorPage() {
           </>
         )}
 
-        {/* Generic payload fields for non-novel-spec */}
+        {/* Non-novel-spec artifacts: guided editing not available without a schema contract */}
         {!isNovelSpec && (
           <EditorSection title="Document Data">
-            {Object.keys(parsedPayload)
-              .filter(
-                (k) =>
-                  k !== 'metadata' && k !== 'revision_id' && k !== 'parent_revision' &&
-                  k !== 'revision_history' && k !== 'updated_by' && k !== 'updated_at' &&
-                  k !== 'lock_status',
-              )
-              .map((key) => renderStructuredField(key.replace(/_/g, ' '), key, true))}
+            <p className="text-muted text-sm">
+              Guided editing is not available for this artifact type without a schema contract. Use Advanced (JSON) mode to edit the document source directly.
+            </p>
           </EditorSection>
         )}
 
@@ -558,14 +556,32 @@ export function EditorPage() {
   };
 
   const renderManuscriptEditor = () => {
-    const manuscriptField = editorProfileQuery.data?.manuscript_field ?? 'draft_text';
-    const manuscriptContent = getNestedValue(parsedPayload, manuscriptField);
+    const profile = editorProfileQuery.data;
+    if (!profile || !profile.manuscript_field) {
+      return (
+        <div className="editor-body">
+          <p className="text-muted text-sm">
+            Editor contract invalid: manuscript field is not specified. Editing is not available.
+          </p>
+        </div>
+      );
+    }
+    const manuscriptContent = getNestedValue(parsedPayload, profile.manuscript_field);
+    if (typeof manuscriptContent !== 'string') {
+      return (
+        <div className="editor-body">
+          <p className="text-muted text-sm">
+            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Advanced (JSON) mode or reload the document.
+          </p>
+        </div>
+      );
+    }
     return (
       <div className="editor-body">
         <TiptapManuscriptEditor
-          content={typeof manuscriptContent === 'string' ? manuscriptContent : ''}
+          content={manuscriptContent}
           disabled={isLocked}
-          onChange={(nextContent) => handleStructuredChange(manuscriptField, nextContent)}
+          onChange={(nextContent) => handleStructuredChange(profile.manuscript_field!, nextContent)}
         />
       </div>
     );
@@ -671,17 +687,17 @@ export function EditorPage() {
         </div>
 
         <div className="editor-header-right">
-          {/* Mode toggle */}
+          {/* Mode toggle — only show tabs known to the editor contract */}
           <div className="toolbar">
-            {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('structured') && (
+            {editorProfileQuery.data?.supported_modes?.includes('structured') && (
               <button
                 className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('structured')}
               >
-                {guidedLabel}
+                {guidedLabel ?? 'Guided Editor'}
               </button>
             )}
-            {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('manuscript') && (
+            {editorProfileQuery.data?.supported_modes?.includes('manuscript') && (
               <button
                 className={`btn btn-sm ${mode === 'manuscript' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('manuscript')}
@@ -803,8 +819,22 @@ export function EditorPage() {
         </div>
       )}
 
-      {/* Editor body */}
-      {mode === 'raw'
+      {/* Editor body — blocked until editor contract is known */}
+      {editorProfileQuery.isLoading ? (
+        <div className="editor-body">
+          <LoadingSpinner message="Loading editor contract…" />
+        </div>
+      ) : editorProfileQuery.isError || !editorProfileQuery.data ? (
+        <div className="editor-body">
+          <EmptyState
+            variant="error"
+            title="Editor contract invalid"
+            message="Editing is not currently available for this artifact."
+            detail="The editor profile could not be loaded. Use Advanced (JSON) mode or retry."
+            action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
+          />
+        </div>
+      ) : mode === 'raw'
         ? renderRawEditor()
         : mode === 'manuscript'
           ? renderManuscriptEditor()

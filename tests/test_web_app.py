@@ -1844,19 +1844,20 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert saved.status_code == 200
     assert saved.json()["artifact_id"].startswith("MANU-")
 
+    # Non-canonical manuscript payload shape (using 'manuscript.html' instead of
+    # 'manuscript_html') must now be REJECTED — save-time coercion was removed.
     rewrite_payload = json.loads(json.dumps(body))
     rewrite_payload.pop("manuscript_html", None)
     rewrite_payload["manuscript"] = {"html": "<p>Rewritten chapter prose.</p>"}
-    canonicalized = client.post(
+    rejected = client.post(
         "/api/artifacts/MANU-000001",
         json={"payload": rewrite_payload, "editor": "tester", "create_revision": False},
     )
-    assert canonicalized.status_code == 200
-    persisted = canonicalized.json()["artifact"]
-    assert "draft_text" not in persisted
-    assert persisted["manuscript_html"] == "<p>Rewritten chapter prose.</p>"
-    assert persisted["metadata"]["type"] == "manuscript"
-    assert persisted["word_count_estimate"] >= 3
+    assert rejected.status_code == 400, (
+        "Non-canonical manuscript_html shape must be rejected, not coerced"
+    )
+    detail = rejected.json().get("detail", {})
+    assert "manuscript_html" in str(detail)
 
 
 # --- Fix-1: SSE workflow-state robustness ---

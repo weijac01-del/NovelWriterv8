@@ -2014,7 +2014,16 @@ export function WorkstationPage() {
       );
     }
     if (isManuscript && parsedPayload) {
-      const manuscriptHtml = typeof parsedPayload.manuscript_html === 'string' ? parsedPayload.manuscript_html : '';
+      const manuscriptHtml = parsedPayload.manuscript_html;
+      if (typeof manuscriptHtml !== 'string') {
+        return (
+          <div className="structured-data">
+            <p className="text-muted text-sm">
+              Manuscript mode cannot render: <code>manuscript_html</code> is missing or not a string. Use the document editor or check the artifact state.
+            </p>
+          </div>
+        );
+      }
       return (
         <TiptapManuscriptEditor
           content={manuscriptHtml}
@@ -2025,18 +2034,9 @@ export function WorkstationPage() {
     }
     return (
       <div className="structured-data">
-        {Object.entries(artifactPayload ?? {}).filter(([key]) => key !== 'metadata').map(([key, value]) => (
-          <div key={key} className="structured-data-row">
-            <span className="structured-data-key">{key.replace(/_/g, ' ')}</span>
-            <span className="structured-data-value">
-              {value == null ? '—'
-                : typeof value === 'string' ? value
-                : Array.isArray(value) ? value.map(String).join(', ')
-                : typeof value === 'object' ? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${k}: ${String(v ?? '—')}`).join('; ')
-                : String(value)}
-            </span>
-          </div>
-        ))}
+        <p className="text-muted text-sm">
+          Editing is not currently available for this artifact type. Use the document editor for direct access.
+        </p>
       </div>
     );
   };

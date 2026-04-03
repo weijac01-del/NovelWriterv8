@@ -7,31 +7,33 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  PR #89 review-fix follow-up patch. Specific changes:
-  (1) CommandPalette now filters out `/projects` and `/new-project`, removing the remaining
-  non-global-rail bypass for project switching and project creation while preserving Search,
-  Settings, and valid project-scoped destinations; the shared global-rail navigation contract
-  remains unchanged;
-  (2) AppLayout/TopbarProjectBadge polish: the project-rail current-project display now uses a
-  dedicated non-interactive class name instead of the old switch/button styling, and the topbar
-  project badge no longer carries interactive focus styling classes; both remain informational only
-  with semantics and affordances aligned to their non-clickable behavior.
-  No architecture decisions, schema changes, governance policy, or CURRENT_STATE claims altered.
+  Demolition pass: remove fail-open editor behavior.
+  This pass deletes permissive/fallback editor behavior from the frontend and backend
+  without adding new features or changing the governing document taxonomy/architecture.
+  Specific changes:
+  (1) EditorPage: removed supported_modes guessing (?? ['structured','raw']), removed
+  manuscript_field fallback (?? 'draft_text'), removed empty-string coercion for manuscript
+  content, removed JSON-stringify textarea for complex objects, removed generic payload-key
+  iteration for non-novel-spec types, blocked editor body from rendering before editor
+  contract is loaded and validated;
+  (2) WorkstationPage: removed manuscript empty-string coercion, removed generic structured-data
+  fallback renderer (iterated all payload keys);
+  (3) Backend app.py: replaced catch-all generic "Structured Artifact Editor" profile for unknown
+  types with HTTP 422 unsupported, removed payload-shape-sniffing from _looks_like_manuscript_artifact
+  (kept only MANUSCRIPT_ARTIFACT_TYPES check), removed _canonicalize_manuscript_payload
+  save-time coercion (non-canonical payload shapes now rejected with HTTP 400);
+  (4) tests/test_web_app.py: updated test to expect 400 rejection for non-canonical manuscript
+  payload shape instead of 200 canonicalization.
+  No architecture decisions, governance policy, schema authority, or CURRENT_STATE claims altered.
+  The app is temporarily more restrictive rather than silently misleading.
 related_code_paths:
-  - frontend/src/components/command/CommandPalette.tsx
-  - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/components/layout/TopbarProjectBadge.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/test/command-palette.test.tsx
-  - frontend/src/test/app-redirect.test.tsx
-  - frontend/src/test/project-context-truth.test.tsx
-  - frontend/src/test/app-routes.test.tsx
-  - frontend/src/test/project-selection-page.test.tsx
+  - frontend/src/pages/EditorPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
+  - src/novelwriter/web/app.py
+  - tests/test_web_app.py
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
-  - `cd frontend && npm ci`
-  - `cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/project-selection-page.test.tsx src/test/app-redirect.test.tsx src/test/project-context-truth.test.tsx src/test/app-routes.test.tsx` → 54 passed
-  - `cd frontend && npx tsc -b --noEmit` → passed
-  - Command palette no longer exposes `/projects` or `/new-project`.
-  - Search and Settings remain available in the command palette.
-  - Project-rail current-project display and topbar project badge remain informational only and no longer use interactive styling hooks.
+  - "PYTHONPATH=. pytest tests/ -q → 956 passed, 3 skipped"
+  - "npm test --prefix frontend → 282 passed (40 test files)"
+  - "cd frontend && npx tsc -b --noEmit && npx vite build → passed"
+  - "cd frontend && npm run lint → 1 pre-existing error in ConceptSelectionStep.tsx (unrelated)"

@@ -6698,16 +6698,7 @@ def _all_artifact_ids() -> set[str]:
 def _looks_like_manuscript_artifact(payload: dict) -> bool:
     metadata = payload.get("metadata", {})
     artifact_type = metadata.get("type") if isinstance(metadata, dict) else None
-    if artifact_type in MANUSCRIPT_ARTIFACT_TYPES:
-        return True
-    # Tight detection: only explicit manuscript-oriented fields should trigger manuscript mode.
-    for key in ("draft_text", "manuscript_html"):
-        if isinstance(payload.get(key), str):
-            return True
-    manuscript_block = payload.get("manuscript")
-    if isinstance(manuscript_block, dict) and isinstance(manuscript_block.get("html"), str):
-        return True
-    return False
+    return artifact_type in MANUSCRIPT_ARTIFACT_TYPES
 
 
 def _manuscript_text_field(payload: dict) -> str:
@@ -7220,16 +7211,14 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "ui_schema": ui_schema,
             "manuscript_field": None,
         }
-    return {
-        "artifact_id": artifact_id,
-        "artifact_type": artifact.get("metadata", {}).get("type", "artifact"),
-        "canonical_mode": "structured",
-        "supported_modes": ["structured", "raw"],
-        "guided_label": "Structured Artifact Editor",
-        "json_schema": None,
-        "ui_schema": None,
-        "manuscript_field": None,
-    }
+    raise HTTPException(
+        status_code=422,
+        detail=(
+            f"Editing is not supported for artifact type '{artifact_type or 'unknown'}'. "
+            "No editor contract is defined for this artifact. "
+            "Unsupported artifact types must not render as editable."
+        ),
+    )
 
 
 def _append_artifact_ref(
@@ -11278,7 +11267,17 @@ def create_app() -> FastAPI:
         if artifact_id.startswith("SPEC-") or artifact_type == "novel_spec":
             validated_payload = _validate_novel_spec(request.payload).model_dump(mode="json")
         elif artifact_type == "manuscript" or artifact_id.startswith("MANU-"):
-            validated_payload = _canonicalize_manuscript_payload(request.payload, existing)
+            # Strict canonical shape enforcement: reject payloads that use non-canonical
+            # manuscript field names instead of silently coercing them.
+            if not isinstance(request.payload.get("manuscript_html"), str):
+                raise HTTPException(
+                    status_code=400,
+                    detail={
+                        "message": "Invalid manuscript payload shape. Expected 'manuscript_html' (string) to be present. Non-canonical field names are rejected and will not be coerced.",
+                        "ok": False,
+                        "errors": [{"field": "manuscript_html", "message": "Required string field 'manuscript_html' is missing or not a string.", "type": "invalid_manuscript_shape"}],
+                    },
+                )
 
         target_id = artifact_id
         parent_revision = request.parent_revision or artifact_id
