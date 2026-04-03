@@ -72,7 +72,7 @@ export function PlanningHubPage() {
         <div className="card-body planning-hub-intro-body">
           <p className="text-sm text-muted">
             Planning Board is the dedicated structural-planning surface. Use it for chapter order, outline shaping,
-            and board-level planning, then return to Writing Studio for document governance, revision, and export work.
+            and board-level planning, then return to Writing Studio for document governance, versioning, and export work.
           </p>
           <div className="planning-hub-stats-grid">
             <div className="planning-hub-stat-box"><span>{boards.length}</span> Active boards</div>

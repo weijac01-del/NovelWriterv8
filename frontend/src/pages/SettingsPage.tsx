@@ -6,6 +6,7 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { Badge } from '../components/shared/Badge';
 import { formatProviderFieldLabel } from '../utils/displayLabels';
+import { useAppStore } from '../store/appStore';
 import type { ProviderConfig } from '../types/api';
 
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
@@ -14,8 +15,16 @@ function providerStatus(provider: ProviderConfig): { label: string; variant: 'su
   return { label: 'Needs attention', variant: 'warning' };
 }
 
+const THEME_OPTIONS: Array<{ key: 'light' | 'dark' | 'system'; label: string; icon: string }> = [
+  { key: 'light', label: 'Light', icon: '☀️' },
+  { key: 'dark', label: 'Dark', icon: '🌙' },
+  { key: 'system', label: 'System', icon: '💻' },
+];
+
 export function SettingsPage() {
   const [showTechnical, setShowTechnical] = useState(false);
+  const theme = useAppStore((s) => s.theme);
+  const setTheme = useAppStore((s) => s.setTheme);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['providers'],
     queryFn: getProviders,
@@ -45,6 +54,24 @@ export function SettingsPage() {
         </div>
       </div>
 
+      {/* Theme selection */}
+      <Card title="Appearance" subtitle="Choose your preferred color theme.">
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
+          {THEME_OPTIONS.map((option) => (
+            <button
+              key={option.key}
+              className="theme-toggle"
+              onClick={() => setTheme(option.key)}
+              style={theme === option.key ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)', fontWeight: 600 } : undefined}
+            >
+              <span>{option.icon}</span>
+              <span>{option.label}</span>
+            </button>
+          ))}
+        </div>
+      </Card>
+
+      <div style={{ marginTop: 'var(--space-4)' }}>
       <Card title="Writing engines" subtitle="Provider status used by Workflow and Writing Studio.">
         <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
           <p className="text-sm text-muted">{providers.length} engine{providers.length === 1 ? '' : 's'} configured</p>
@@ -89,6 +116,7 @@ export function SettingsPage() {
           )}
         </div>
       </Card>
+      </div>
     </div>
   );
 }

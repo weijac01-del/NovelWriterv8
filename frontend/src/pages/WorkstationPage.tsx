@@ -896,7 +896,7 @@ export function WorkstationPage() {
         validationErrors: result.errors ?? [],
       }));
       if (!result.ok) {
-        addToast(`Blueprint validation blocked lock with ${result.errors?.length ?? 0} issue(s)`, 'warning');
+        addToast(`Readiness check blocked lock with ${result.errors?.length ?? 0} issue(s)`, 'warning');
         return;
       }
       queryClient.invalidateQueries({ queryKey: ['artifact-workstation', artifactId] });
@@ -1474,7 +1474,7 @@ export function WorkstationPage() {
     const predraftRefs = Object.values(governingMatrix?.predraft_refs ?? {});
     const runtimeControlRefs = governingMatrix?.runtime_control_obligations ?? [];
     const editorialPosture = (governingMatrix?.editorial_posture ?? {}) as Record<string, unknown>;
-    const traceMetadata = selectedPacket.trace_metadata as Record<string, unknown>;
+    const _traceMetadata = selectedPacket.trace_metadata as Record<string, unknown>;
     const releaseClearance = selectedPacket.release_clearance;
     const renderReferenceLines = (refs: GoverningReference[], emptyLabel: string) => {
       if (refs.length === 0) return <p className="ws-console-section-row">{emptyLabel}</p>;

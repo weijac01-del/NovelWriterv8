@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { GoldenPathSpecSummary } from '../../types/api';
 import { formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
@@ -13,6 +12,18 @@ interface SpecReviewStepProps {
   onLockAndContinue: () => void;
 }
 
+function healthLevel(isValid: boolean, issueCount: number): 'green' | 'amber' | 'red' {
+  if (!isValid) return 'red';
+  if (issueCount > 0) return 'amber';
+  return 'green';
+}
+
+const HEALTH_LABELS: Record<'green' | 'amber' | 'red', string> = {
+  green: '✅ Blueprint Ready',
+  amber: '⚠️ Minor Issues — Review Recommended',
+  red: '❌ Blueprint Needs Changes',
+};
+
 export function SpecReviewStep({
   runId,
   specSummary,
@@ -22,37 +33,27 @@ export function SpecReviewStep({
   onLockAndContinue,
 }: SpecReviewStepProps) {
   const isValid = specSummary.valid;
-  const [reviewApproved, setReviewApproved] = useState(false);
-  const canLock = isValid && reviewApproved && !isSubmitting;
+  const health = healthLevel(isValid, specSummary.issues.length);
+  const canLock = isValid && !isSubmitting;
   const workflowModeLabel = formatWorkflowMode(specSummary.workflow_mode ?? 'hybrid');
   const workflowModeNote = formatWorkflowModeNote(specSummary.workflow_mode, specSummary.default_mode);
 
   return (
     <div className="gp-spec-review">
-      {/* Pre-Draft Review Banner */}
+      {/* Confidence-building header */}
       <div className="gp-spec-review-header">
-        <span className="gp-status-badge gp-status-badge--info" style={{ marginBottom: '0.5rem', display: 'inline-block' }}>
-          Pre-Draft Review Checkpoint
-        </span>
-        <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
+        <h2 className="gp-spec-review-title">Your Novel Blueprint is Ready</h2>
         <p className="gp-spec-review-subtitle">
-          The system has generated a complete Novel Blueprint from your chosen concept.
-          This is a <strong>required pre-draft checkpoint</strong>. Review the structure, characters, and arc below.
-          Nothing will be drafted until you approve and lock this Blueprint.
-        </p>
-        <p className="gp-spec-review-run-id">
-          Workflow ID: <code>{runId}</code>
+          Review the key details below, then lock the Blueprint to start drafting.
+          Once locked, it becomes the governing baseline for all downstream work — but you can always unlock and revise later.
         </p>
       </div>
 
-      {/* ── Panel 1: Blueprint Readiness / State ── */}
+      {/* ── Blueprint Health Indicator ── */}
       <div className="gp-spec-review-panel gp-spec-review-panel--status">
         <div className="gp-spec-review-status">
-          <span className={`gp-status-badge ${isValid ? 'gp-status-badge--success' : 'gp-status-badge--error'}`}>
-            {isValid ? '✅ Blueprint Ready' : '❌ Blueprint Needs Changes'}
-          </span>
-          <span className="gp-status-badge gp-status-badge--info">
-            🔓 {specSummary.lock_status === 'locked' ? 'Locked' : 'Awaiting your approval'}
+          <span className={`health-indicator health-indicator--${health}`}>
+            {HEALTH_LABELS[health]}
           </span>
           <span className="gp-status-badge gp-status-badge--info">
             🧭 Mode: {workflowModeLabel}
@@ -74,18 +75,21 @@ export function SpecReviewStep({
           </div>
         )}
 
-        {/* Lock consequence explainer — near the top where it matters */}
+        {/* Lock consequence explainer — truthful per 06_UI §10 */}
         <div className="gp-spec-review-explainer">
-          <h3>What happens when you lock the blueprint?</h3>
+          <h3>What happens when you lock the Blueprint?</h3>
           <ol>
-            <li><strong>Blueprint Lock</strong> — The blueprint becomes the governing baseline for downstream work</li>
-            <li><strong>Planning Board</strong> — Chapter outlines and beat sheets are derived from the locked blueprint</li>
+            <li><strong>Governing Baseline</strong> — The Blueprint becomes the governing baseline for downstream work</li>
+            <li><strong>Planning Board</strong> — Chapter outlines and beat sheets are derived from the locked Blueprint</li>
             <li><strong>Manuscript Draft</strong> — Full chapter drafts are generated</li>
             <li><strong>Continuity Check</strong> — Facts, timeline, and threads are verified</li>
-            <li><strong>Editorial Assessment</strong> — Editorial review checks run against the draft</li>
-            <li><strong>Revision Plan</strong> — A revision plan is prepared for any editorial issues flagged</li>
+            <li><strong>Editorial Assessment</strong> — Editorial Review checks run against the draft</li>
+            <li><strong>Revision Plan</strong> — A Revision Plan is prepared for any editorial issues flagged</li>
             <li><strong>Export Package</strong> — Your finished project files are assembled for download</li>
           </ol>
+          <p className="text-xs text-muted" style={{ marginTop: 'var(--space-2)' }}>
+            Locking does not mean &quot;no changes after this point.&quot; You can unlock and revise later — changes may require reconciliation with downstream documents.
+          </p>
         </div>
       </div>
 
@@ -173,48 +177,19 @@ export function SpecReviewStep({
         </div>
       </div>
 
-      {/* ── Panel 3: Editor Action ── */}
+      {/* ── Editor Action ── */}
       {specId && (
         <div className="gp-spec-review-panel gp-spec-review-panel--editor">
-          <h3 className="gp-spec-review-panel-title">Edit Blueprint</h3>
-          <p className="gp-spec-review-panel-desc">
-            You can make detailed edits before locking the blueprint.
-          </p>
           <Link
             to={buildProjectPath(`/editor/${encodeURIComponent(specId)}`, projectId, { workflow: 'spec-review' })}
             className="btn btn-secondary"
           >
-            📝 Open Full Blueprint Editor
+            📝 I want to edit the Blueprint first
           </Link>
         </div>
       )}
 
-      {/* ── Panel 4: Approval Gate ── */}
-      <div className="gp-spec-review-panel gp-spec-review-panel--approval">
-        <h3 className="gp-spec-review-panel-title">Blueprint Approval</h3>
-        <p className="gp-spec-review-panel-desc">
-          Locking this Blueprint will establish the governing baseline for all downstream work.
-          Planning, drafting, continuity checks, and editorial review will all be governed by what you approve here.
-        </p>
-        <div className="gp-spec-review-approval">
-          <label className="gp-spec-review-approval-label" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
-            <input
-              type="checkbox"
-              checked={reviewApproved}
-              onChange={(e) => setReviewApproved(e.target.checked)}
-              className="gp-spec-review-approval-checkbox"
-              data-testid="spec-review-approval-checkbox"
-              style={{ marginTop: '0.15rem', flexShrink: 0 }}
-            />
-            <span style={{ lineHeight: 1.5 }}>
-              I have reviewed this blueprint and approve it for locking.
-              Once locked, it becomes the governing blueprint for planning, drafting, continuity, and Editorial Review.
-            </span>
-          </label>
-        </div>
-      </div>
-
-      {/* ── Panel 5: Lock Action ── */}
+      {/* ── Lock Action — simplified, no checkbox gate ── */}
       <div className="gp-spec-review-panel gp-spec-review-panel--lock">
         <div className="gp-spec-review-actions">
           <button
@@ -222,16 +197,11 @@ export function SpecReviewStep({
             disabled={!canLock}
             onClick={onLockAndContinue}
           >
-            {isSubmitting ? '🔄 Locking & Running Workflow…' : '🔒 Lock Blueprint & Continue'}
+            {isSubmitting ? '🔄 Locking & Running Workflow…' : '✨ Looks Good — Start Drafting'}
           </button>
           {!isValid && (
             <p className="gp-spec-review-lock-hint">
-              The blueprint must pass the readiness check before it can be locked.
-            </p>
-          )}
-          {isValid && !reviewApproved && (
-            <p className="gp-spec-review-lock-hint">
-              You must confirm your review above before locking.
+              The Blueprint must pass the Readiness Check before it can be locked.
             </p>
           )}
         </div>

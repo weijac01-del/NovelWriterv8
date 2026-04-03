@@ -43,6 +43,10 @@ interface AppState {
   addToast: (message: string, type: Toast['type']) => void;
   removeToast: (id: string) => void;
 
+  /** Theme preference: 'light', 'dark', or 'system' (follows OS). */
+  theme: 'light' | 'dark' | 'system';
+  setTheme: (theme: 'light' | 'dark' | 'system') => void;
+
   searchOpen: boolean;
   searchQuery: string;
   setSearchOpen: (open: boolean) => void;
@@ -150,6 +154,17 @@ export const useAppStore = create<AppState>()(
       },
       removeToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
+      theme: 'system',
+      setTheme: (theme) => {
+        set({ theme });
+        // Apply theme to document
+        if (theme === 'system') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      },
+
       searchOpen: false,
       searchQuery: '',
       setSearchOpen: (open) => set({ searchOpen: open }),
@@ -232,6 +247,7 @@ export const useAppStore = create<AppState>()(
         globalRailUserCollapsed: state.globalRailUserCollapsed,
         projectRailUserCollapsed: state.projectRailUserCollapsed,
         searchQuery: state.searchQuery,
+        theme: state.theme,
         lastSurface: state.lastSurface,
         lastProjectId: state.lastProjectId,
         currentProjectId: state.currentProjectId,
@@ -250,6 +266,13 @@ export const useAppStore = create<AppState>()(
           state,
           deriveRailState(state.globalRailUserCollapsed, state.projectRailUserCollapsed, state.railsAutoCollapsed),
         );
+        // Apply persisted theme on rehydration
+        const theme = state.theme ?? 'system';
+        if (theme !== 'system') {
+          document.documentElement.setAttribute('data-theme', theme);
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
       },
     },
   ),

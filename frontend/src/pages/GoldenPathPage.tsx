@@ -12,6 +12,7 @@ import { ProgressStep } from '../components/golden-path/ProgressStep';
 import { ResultsStep } from '../components/golden-path/ResultsStep';
 import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
+import { WorkflowContextRail } from '../components/shared/WorkflowContextRail';
 import type { GoldenPathRunDetail } from '../types/api';
 import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
@@ -163,7 +164,7 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. Continuing through planning, drafting, editorial review, revision, and export.', 'success');
+      addToast('Blueprint locked. Continuing through planning, drafting, Editorial Review, and export.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');
@@ -263,6 +264,7 @@ export function GoldenPathPage() {
 
   return (
     <div className="gp-page">
+      <WorkflowContextRail />
       <StepIndicator current={step} />
 
       <div className="gp-page-content">
