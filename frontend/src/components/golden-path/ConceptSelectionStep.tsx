@@ -10,7 +10,7 @@ interface ConceptSelectionStepProps {
 }
 
 export function ConceptSelectionStep({
-  runId,
+  runId: _runId,
   concepts,
   autoSelectedConceptId,
   selectedConceptId,

@@ -12,7 +12,7 @@ import { Badge } from './Badge';
  */
 export function WorkflowContextRail() {
   const { currentProjectId, currentProjectTitle } = useResolvedProject();
-  const mode = useModeStore((s) => s.mode);
+  const mode = useModeStore((s) => s.effectiveMode);
 
   if (!currentProjectId) return null;
 

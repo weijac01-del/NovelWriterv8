@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ProjectSelectionPage } from '../pages/ProjectSelectionPage';
 import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
@@ -35,23 +35,22 @@ describe('project selection page', () => {
     vi.mocked(getRuns).mockResolvedValue({ runs: [] } as never);
   });
 
-  it('shows the current project summary and lets the user clear it explicitly', async () => {
-    const user = userEvent.setup();
+  it('shows the current project card and project grid when projects exist', async () => {
+    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects', { preserveProjectContext: true });
 
-    const { container } = renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects', { preserveProjectContext: true });
-
+    // Should show the current project card
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+      expect(screen.getByText('Current Project')).toBeInTheDocument(),
     );
-    expect(screen.getByText('Current project')).toBeInTheDocument();
-    const summaryCard = container.querySelector('.project-context-summary') as HTMLElement;
-    expect(within(summaryCard).getAllByText('Test Project')).toHaveLength(1);
-    expect(within(summaryCard).getAllByText('TEST-001')).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Current' })).not.toBeInTheDocument();
+    expect(screen.getByText('Test Project')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Clear Current Project' }));
+    // Should show the project cards grid heading
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /Your Projects/ })).toBeInTheDocument(),
+    );
 
-    await waitFor(() => expect(useAppStore.getState().currentProjectId).toBeNull());
-    expect(screen.queryByText('Current project')).not.toBeInTheDocument();
+    // Should show both projects as cards + the "New Project" card
+    expect(screen.getByText('Second Project')).toBeInTheDocument();
+    expect(screen.getByText('New Project')).toBeInTheDocument();
   });
 });

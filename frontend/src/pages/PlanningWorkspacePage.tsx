@@ -198,7 +198,7 @@ export function PlanningWorkspacePage() {
               aria-labelledby={getPlanningTabId('corkboard')}
             >
               {orderedChapters.length === 0 ? (
-                <p className="planning-empty">No corkboard cards yet. Planning artifacts will appear here.</p>
+                <p className="planning-empty">No corkboard cards yet. Planning documents will appear here.</p>
               ) : null}
               {orderedChapters.map((chapter) => (
                 <SortablePlanningCard

@@ -25,7 +25,7 @@ const HEALTH_LABELS: Record<'green' | 'amber' | 'red', string> = {
 };
 
 export function SpecReviewStep({
-  runId,
+  runId: _runId,
   specSummary,
   specId,
   projectId,

@@ -43,7 +43,7 @@ describe('project context truth', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
     expect(window.location.pathname).toBe('/projects');
     expect(window.location.search).toContain('project_gate=1');
@@ -75,7 +75,7 @@ describe('project context truth', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
     // Root route successfully renders without requiring a project
     expect(window.location.pathname).toBe('/projects');
@@ -121,7 +121,7 @@ describe('project context truth', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
     // Should NOT auto-select lastProjectId as current
     expect(useAppStore.getState().currentProjectId).toBeNull();
@@ -132,7 +132,7 @@ describe('project context truth', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Selection' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
     expect(window.location.pathname).toBe('/projects');
     expect(decodeURIComponent(window.location.search)).toContain(

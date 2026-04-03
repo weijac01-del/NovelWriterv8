@@ -157,19 +157,56 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
   return (
     <div className="gp-results">
-      <div className="gp-results-header">
-        <h2 className="gp-results-title">
-          {isFailed ? '⚠️ Partial Project Files' : '📖 Project Files'}
-        </h2>
-        <p className="gp-results-subtitle">
-          {isFailed
-            ? 'The workflow did not complete fully. Here is what was produced before the error.'
-            : 'Your guided workflow is complete. Below are all the outputs organized by stage.'}
-        </p>
-        <p className="gp-results-run-id">
-          Workflow: <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)}><code>{runId}</code></Link>
-        </p>
-      </div>
+      {/* Celebration header for successful completions */}
+      {!isFailed && (
+        <div className="celebration-header">
+          <div className="celebration-emoji">🎉</div>
+          <h2 className="celebration-title">Your novel project is ready!</h2>
+          <p className="celebration-subtitle">
+            {runDetail.project_title ?? 'Your Novel'} — workflow complete
+          </p>
+          <div className="celebration-stats">
+            <div className="celebration-stat">
+              <div className="celebration-stat-value">{draftArtifacts.length}</div>
+              <div className="celebration-stat-label">Chapters Drafted</div>
+            </div>
+            <div className="celebration-stat">
+              <div className="celebration-stat-value">{specLocked ? '✓' : '—'}</div>
+              <div className="celebration-stat-label">Blueprint Locked</div>
+            </div>
+            <div className="celebration-stat">
+              <div className="celebration-stat-value">{qaStatus === 'passed' ? '✓' : issues.length > 0 ? issues.length : '—'}</div>
+              <div className="celebration-stat-label">Editorial Review</div>
+            </div>
+          </div>
+          <div className="celebration-actions">
+            <Link to={workstationLink} className="btn btn-primary">
+              Continue in Writing Studio
+            </Link>
+            <Link to={planningLink} className="btn btn-secondary">
+              Open Planning Board
+            </Link>
+            {exportReady && (
+              <Link to={exportLink} className="btn btn-secondary">
+                Download Export Package
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Failed workflow header */}
+      {isFailed && (
+        <div className="gp-results-header">
+          <h2 className="gp-results-title">⚠️ Partial Project Files</h2>
+          <p className="gp-results-subtitle">
+            The workflow did not complete fully. Here is what was produced before the error.
+          </p>
+          <p className="gp-results-run-id">
+            Workflow: <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)}><code>{runId}</code></Link>
+          </p>
+        </div>
+      )}
 
       {/* Status badges */}
         <div className="gp-results-status-bar">
