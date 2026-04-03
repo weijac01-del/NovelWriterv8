@@ -7,37 +7,40 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This change is a multi-pass frontend UI/UX polish: Writing Studio layout overhaul (native
-  <details> replaced with proper ARIA disclosure components, binder card layout improved,
-  inspector tabs shortened to fit narrow column, project context bar slimmed, hardcoded white
-  gradient removed from main workspace, left/center columns switched to flex fill),
-  terminology cleanup across 9 components (artifact→document, revision→version,
-  Revision Passes→Editorial Passes, Workstation→Writing Studio, etc.),
-  empty-state padding tightened, redundant New Project CTAs removed, export error copy fixed.
+  This change is a frontend UI/UX pass scoped to Writing Studio layout and a targeted
+  terminology correction pass. Specific changes:
+  (1) Writing Studio layout: native <details> elements replaced with ARIA disclosure
+  components, binder card flex layout, inspector tab labels shortened, project context bar
+  slimmed, left/center columns switched to flex fill, new CSS utility classes added;
+  (2) Canonical terminology corrections: artifact→document (export toast, several pages),
+  revision history item→version (ComparePage, history inspector), banned term "artifact ID"
+  removed from Search tip text, "Workstation"→"Writing Studio" in visible copy,
+  document icon updated in RunDetailPage;
+  (3) Redundant New Project CTA removed from ProjectSelectionPage empty-state body.
   No architecture decisions, schema changes, governance policy changes, or live
   implementation claims in CURRENT_STATE.md were altered. No open issues in ACTIVE_ISSUES.md
   were opened, closed, or changed.
+  Note: an earlier version of this receipt incorrectly described "Revision Passes→Editorial
+  Passes" as a terminology cleanup. That was a canon-breaking mistake and has been corrected
+  in a follow-up commit. The revision/editorial-review distinction is preserved.
 related_code_paths:
   - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/styles/global.css
-  - frontend/src/styles/workspace-density.css
   - frontend/src/pages/ProjectSelectionPage.tsx
+  - frontend/src/pages/ComparePage.tsx
+  - frontend/src/pages/RunDetailPage.tsx
   - frontend/src/pages/SearchPage.tsx
   - frontend/src/pages/AnalyticsPage.tsx
-  - frontend/src/pages/ComparePage.tsx
-  - frontend/src/pages/DashboardPage.tsx
   - frontend/src/pages/GoldenPathPage.tsx
-  - frontend/src/pages/RunDetailPage.tsx
   - frontend/src/components/golden-path/ProgressStep.tsx
-  - frontend/src/components/shared/EmptyState.tsx
   - frontend/src/components/shared/LoadingSpinner.tsx
+  - frontend/src/components/shared/EmptyState.tsx
   - frontend/src/components/shared/ValidationCallout.tsx
+  - frontend/src/pages/DashboardPage.tsx
   - frontend/src/test/workstation-page.test.tsx
   - frontend/src/test/workstation-truth.test.tsx
   - frontend/src/test/compare-page.test.tsx
 verification_summary:
   - All 275 frontend Vitest tests passed.
-  - No anti-fake-state assertions weakened or deleted in workstation-truth.test.tsx.
-  - Disclosure tests updated to open panels before asserting content (rule 4 compliance).
-  - UI label changes: ambiguous duplicate labels resolved (Story Controls inner title removed,
-    Approve Chapter distinguished from Approve, Export Manuscript distinguished from Export tab).
+  - Revision/Editorial Review canon distinction preserved and confirmed.
+  - No anti-fake-state assertions weakened or deleted.

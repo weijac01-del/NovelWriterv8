@@ -163,7 +163,7 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. Continuing through planning, drafting, editorial review, and export.', 'success');
+      addToast('Blueprint locked. Continuing through planning, drafting, editorial review, revision, and export.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');

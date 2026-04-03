@@ -1652,7 +1652,7 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument());
     expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText('Editorial Passes')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Revision Plan')).toBeInTheDocument());
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
   });
 
@@ -1711,7 +1711,7 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /2\. Public Record/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure' })).toBeInTheDocument());
-    expect(screen.getByText('Editorial Passes')).toBeInTheDocument();
+    expect(screen.getByText('Revision Plan')).toBeInTheDocument();
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
     expect(screen.getByText(/Bring the chapter back into line with the planned debate beat\./i)).toBeInTheDocument();
     expect(screen.getByText(/Proposed fix: Add a visible public-hearing escalation paragraph\./i)).toBeInTheDocument();
@@ -1761,13 +1761,13 @@ describe('Archive Siege workstation page', () => {
       project: archiveSiegeProject,
     });
 
+    // Wait for the page to render, then open the Chapter Queue disclosure before asserting its content
+    await screen.findByText('Chapter Queue');
+    await user.click(screen.getByText('Chapter Queue'));
     await waitFor(() =>
-      // Chapter Queue disclosure is collapsed by default — open it first
-      userEvent.click(screen.getByText('Chapter Queue')).then(() =>
-        expect(
-          screen.getByText('No chapter packets have been initialized for this project yet.'),
-        ).toBeInTheDocument(),
-      ),
+      expect(
+        screen.getByText('No chapter packets have been initialized for this project yet.'),
+      ).toBeInTheDocument(),
     );
 
     await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);

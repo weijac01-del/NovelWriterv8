@@ -29,7 +29,7 @@ const PIPELINE_STAGES = [
   { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
   { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
   { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Running editorial quality checks on the draft' },
-  { key: 'revision', label: 'Editorial Review', description: 'Addressing any editorial issues identified in the assessment' },
+  { key: 'revision', label: 'Revision Plan', description: 'Preparing the revision plan for any editorial issues flagged' },
   { key: 'export', label: 'Export Package', description: 'Assembling your export package for download' },
 ] as const;
 

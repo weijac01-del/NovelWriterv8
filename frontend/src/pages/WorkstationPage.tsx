@@ -1453,7 +1453,7 @@ export function WorkstationPage() {
           onClick={() => exportMutation.mutate({ scope: 'release' })}
           disabled={exportMutation.isPending || !currentCheckpointId}
         >
-          Export Manuscript
+          Export Package
         </button>
       </div>
       {!selectedPacket && (
@@ -1595,14 +1595,14 @@ export function WorkstationPage() {
         {/* Editorial passes */}
         <div className="ws-console-section">
           <div className="flex items-center justify-between">
-            <div className="ws-console-section-title">Editorial Passes</div>
+            <div className="ws-console-section-title">Revision Plan</div>
             <div className="flex gap-2 flex-wrap">
               {openLanes.map((lane) => (
                 <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {formatRevisionLane(lane)}</button>
               ))}
             </div>
           </div>
-          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No editorial tasks open.</p>}
+          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No revision tasks open.</p>}
           {selectedPacket.release_blockers.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               <p className="text-xs text-muted" style={{ fontWeight: 600 }}>Release blockers</p>
@@ -1629,7 +1629,7 @@ export function WorkstationPage() {
           <div className="ws-console-section-row">Source record: {releaseClearance?.provenance_complete ? '✓ Complete' : '✗ Incomplete'}</div>
           <div className="ws-console-section-row">Continuity: {releaseClearance?.continuity_cleared ? '✓ Cleared' : '⏳ Pending'}</div>
           <div className="ws-console-section-row">Editorial check: {releaseClearance?.qa_cleared ? '✓ Cleared' : '✗ Blocked'}</div>
-          <div className="ws-console-section-row">Editorial review: {releaseClearance?.revision_cleared ? '✓ Complete' : '⏳ Pending'}</div>
+          <div className="ws-console-section-row">Revision plan: {releaseClearance?.revision_cleared ? '✓ Complete' : '⏳ Pending'}</div>
           {releaseClearance?.blockers?.map((blocker) => (
             <div key={blocker} className="ws-console-section-row" style={{ color: 'var(--color-error)' }}>{blocker}</div>
           ))}
