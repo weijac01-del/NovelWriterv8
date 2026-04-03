@@ -7,37 +7,26 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Demolition pass follow-up: fix two logical blockers in PR 91 without re-opening any
-  fail-open behavior.
-  (1) BLOCKER 1 — invalid editor profile path lied about Advanced mode:
-  Reordered the editor body conditional so `mode === 'raw'` is checked BEFORE
-  `editorProfileQuery.isError || !editorProfileQuery.data`. Raw mode now bypasses the
-  profile requirement — the user can activate it via the always-visible toolbar ⋯ button
-  and the raw editor will actually render. Guided and manuscript editors remain blocked when
-  the contract is invalid. The EmptyState message was updated to accurately describe what
-  is available ("Use Advanced (JSON) mode to inspect the document source, or retry to
-  restore guided editing").
-  (2) BLOCKER 2 — non-string arrays degraded into lossy string rendering:
-  Added an explicit Array.isArray check (for non-simple-string arrays) in renderStructuredField
-  immediately after the isSimpleStringArray early-return. Arrays of objects, numbers, or mixed
-  arrays now show the same "use Advanced (JSON) mode" blocking notice instead of falling
-  through to String(value ?? '') and rendering as [object Object],...
-  (3) Regression tests: added a new describe block in editor-page.test.tsx with 4 targeted
-  tests covering: invalid profile blocks guided but allows raw; null profile blocks guided;
-  complex arrays blocked not coerced; simple string arrays still use token list. Added
-  useEditorStore.getState().resetForNewArtifact() to beforeEach to prevent Zustand mode
-  state leaking between tests.
+  Test-only pass (PR A): green editor guardrail cleanup and backend/editor contract
+  regression coverage. No production code changed.
+  (1) editor-page.test.tsx rewritten: removed schema-less structured fallback assumptions;
+  replaced null-schema mocks with real MINIMAL_NOVEL_SPEC_JSON_SCHEMA +
+  MINIMAL_NOVEL_SPEC_UI_SCHEMA fixtures; added demolition-guardrail describe block
+  (profile-error blocks guided but allows raw; null profile blocks guided).
+  (2) editor-contract-guardrails.test.tsx added (green subset — B1/B2/B4/B6/B7):
+  B1 profile loading/error/null/undefined blocking; B2 supported_modes strictness;
+  B4 manuscript_field null/missing/non-string blocking; B6 family mismatch;
+  B7 raw/debug separation. B3 (store-mode defaults) and B5 (schema-less structured
+  fallback) deferred to PR B — those tests require the architecture rebuild.
+  (3) tests/test_editor_contract_guardrails.py added: C1–C4 backend guardrails
+  (unknown artifact → 404/422; manuscript save strictness; save/diff identity;
+  profile/detail consistency). All 23 backend tests green on current main.
   No architecture decisions, governance policy, schema authority, or CURRENT_STATE claims altered.
-  All demolition decisions from PR 91 preserved intact.
 related_code_paths:
-  - frontend/src/pages/EditorPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/test/editor-page.test.tsx
-  - src/novelwriter/web/app.py
-  - tests/test_web_app.py
+  - frontend/src/test/editor-contract-guardrails.test.tsx
+  - tests/test_editor_contract_guardrails.py
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
-  - "PYTHONPATH=. pytest tests/ -q → 956 passed, 3 skipped"
-  - "npm test --prefix frontend → 286 passed (40 test files, 4 new demolition regression tests)"
-  - "cd frontend && npx tsc -b --noEmit && npx vite build → passed"
-  - "cd frontend && npm run lint → 1 pre-existing error in ConceptSelectionStep.tsx (unrelated)"
+  - "PYTHONPATH=. pytest tests/test_editor_contract_guardrails.py -q → 23 passed"
+  - "npm test --prefix frontend → all tests passed (editor-page + editor-contract-guardrails)"

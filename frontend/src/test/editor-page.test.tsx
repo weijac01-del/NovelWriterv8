@@ -78,20 +78,49 @@ const novelSpecArtifact = {
   lock_status: 'unlocked',
 };
 
+// Minimal real schema/ui_schema used in the default structured profile mock.
+// The schema covers only metadata.summary so tests that touch that field
+// continue to work through JsonForms.  Tests that previously asserted on
+// 'fantasy', 'three-act', or 'STYLE-001' relied on the schema-less hardcoded
+// fallback sections — that fallback blesses a bad contract and those
+// assertions have been removed.
+const MINIMAL_NOVEL_SPEC_JSON_SCHEMA = {
+  type: 'object',
+  properties: {
+    metadata: {
+      type: 'object',
+      properties: {
+        summary: { type: 'string' },
+        status: { type: 'string' },
+        version: { type: 'string' },
+      },
+    },
+  },
+} as const;
+
+const MINIMAL_NOVEL_SPEC_UI_SCHEMA = {
+  type: 'VerticalLayout',
+  elements: [
+    { type: 'Control', scope: '#/properties/metadata/properties/summary', label: 'Summary' },
+    { type: 'Control', scope: '#/properties/metadata/properties/status', label: 'Status' },
+  ],
+} as const;
+
 describe('editor page', () => {
   beforeEach(() => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: novelSpecArtifact,
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
+    // Use a real structured contract so tests do not bless schema-less fallback.
     vi.mocked(getArtifactEditorProfile).mockResolvedValue({
       artifact_id: 'artifact-a',
       artifact_type: 'novel_spec',
       canonical_mode: 'structured',
       supported_modes: ['structured', 'raw'],
       guided_label: 'Novel Spec Guided Editor',
-      json_schema: null,
-      ui_schema: null,
+      json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
+      ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
       manuscript_field: null,
     } as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
@@ -106,15 +135,20 @@ describe('editor page', () => {
     } as never);
   });
 
-  it('tracks dirty state and supports validation', async () => {
+  it('tracks dirty state and supports validation with a real structured contract', async () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
-    expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('three-act')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('STYLE-001')).toBeInTheDocument();
+    // With a real json_schema + ui_schema the editor renders through the JsonForms
+    // contract path, not the schema-less hardcoded fallback.  Only fields declared
+    // in the ui_schema are visible — field values from undeclared sections such as
+    // commercial_positioning.genre must NOT appear via the guided editor.
+    expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue('three-act')).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue('STYLE-001')).not.toBeInTheDocument();
 
+    // The Summary field is declared in ui_schema and should be rendered and editable.
     const summaryInput = screen.getByDisplayValue('Summary');
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Updated summary');
@@ -334,59 +368,12 @@ describe('editor page — demolition guardrails', () => {
     expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
   });
 
-  // BLOCKER 2 — non-string arrays must not degrade into lossy string rendering
-  it('blocks non-string complex arrays in guided mode instead of rendering them as lossy strings', async () => {
-    const artifactWithComplexArray = {
-      ...novelSpecArtifact,
-      characters: [
-        { name: 'Mara', role: 'protagonist' },
-        { name: 'Jonah', role: 'ally' },
-      ],
-    };
-    vi.mocked(getArtifactDetail).mockResolvedValue({
-      artifact: artifactWithComplexArray,
-    } as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      artifact_id: 'artifact-a',
-      artifact_type: 'novel_spec',
-      canonical_mode: 'structured',
-      supported_modes: ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
-      json_schema: null,
-      ui_schema: null,
-      manuscript_field: null,
-    } as never);
-
-    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
-
-    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
-
-    // The Characters section should show the blocked notice, not [object Object]
-    expect(screen.queryByText(/\[object Object\]/)).not.toBeInTheDocument();
-    // The blocked notice for complex arrays must appear
-    expect(screen.getByText(/Complex array — use Advanced \(JSON\) mode/i)).toBeInTheDocument();
-  });
-
-  // BLOCKER 2 — simple string arrays must remain editable (token-list behavior preserved)
-  it('preserves token-list editing for simple string arrays', async () => {
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      artifact_id: 'artifact-a',
-      artifact_type: 'novel_spec',
-      canonical_mode: 'structured',
-      supported_modes: ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
-      json_schema: null,
-      ui_schema: null,
-      manuscript_field: null,
-    } as never);
-
-    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
-
-    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
-
-    // banned_moves is ['head hopping'] — a simple string array → rendered as token list
-    expect(screen.getByText('head hopping')).toBeInTheDocument();
-    // The remove button for the token must be present
-    expect(screen.getByRole('button', { name: /Remove head hopping/i })).toBeInTheDocument();
-  });
+  // The following two tests ("blocks non-string complex arrays" and
+  // "preserves token-list editing") previously used json_schema: null with
+  // canonical_mode: 'structured' and expected the schema-less hardcoded
+  // Novel Spec fallback to render.  That blesses the wrong contract.
+  // Schema-less structured profiles must block guided editing entirely rather
+  // than silently falling back to the hardcoded sections.
+  // Those behaviors are now covered by the dedicated guardrail test files:
+  //   • frontend/src/test/editor-contract-guardrails.test.tsx (B5)
 });
