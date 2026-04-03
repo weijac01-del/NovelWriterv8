@@ -782,7 +782,7 @@ const graphFixture: WorkstationGraphResponse = {
     {
       id: 'artifact::SPEC-000001',
       parent_id: 'project::TEST-001',
-      title: 'Novel Spec',
+      title: 'Novel Blueprint',
       kind: 'spec',
       status: 'active',
       lock_status: 'locked',
@@ -1322,13 +1322,35 @@ beforeEach(() => {
         manuscript_field: 'manuscript_html',
       } as never;
     }
-    return {
-      artifact_id: artifactId,
-      artifact_type: artifactType,
-      canonical_mode: structuredIds.has(artifactId) ? 'structured' : 'raw',
-      supported_modes: structuredIds.has(artifactId) ? ['structured', 'raw'] : ['raw'],
-      json_schema: {
-        type: 'object',
+      return {
+        artifact_id: artifactId,
+        artifact_type: artifactType,
+        canonical_mode: structuredIds.has(artifactId) ? 'structured' : 'raw',
+        supported_modes: structuredIds.has(artifactId) ? ['structured', 'raw'] : ['raw'],
+        guided_surface: artifactId === 'SPEC-000001' ? 'blueprint' : 'jsonforms',
+        guided_label: artifactId === 'SPEC-000001' ? 'Blueprint Editor' : artifactType.replace(/_/g, ' '),
+        source_mode_label: 'Advanced Source',
+        field_options: artifactId === 'SPEC-000001' ? {
+          'style_controls.palette_id': [
+            { id: 'SP-SUSPENSE-CLIPPED-V1', label: 'Suspense Clipped', summary: 'Compressed, pressure-forward sentence behavior.' },
+          ],
+          'story_architecture.framework_id': runtimeControlCatalog.framework_registry,
+          'runtime_controls.genre_bundle_id': [
+            { id: 'GB-THRILLER-PSYCHOLOGICAL-V1', label: 'Psychological Thriller', summary: 'Commercial positioning and pressure pacing.' },
+            { id: 'GB-THRILLER-POLITICAL-V1', label: 'Political Pressure Thriller', summary: 'Civic escalation and public-trust pressure.' },
+          ],
+          'runtime_controls.style_preset_id': [
+            { id: 'SP-SUSPENSE-CLIPPED-V1', label: 'Suspense Clipped', summary: 'Compressed, pressure-forward sentence behavior.' },
+          ],
+          'runtime_controls.selected_packs.voice_pack_id': [],
+          'runtime_controls.selected_packs.diction_pack_id': [],
+          'runtime_controls.selected_packs.scene_lexicon_pack_id': [],
+          'runtime_controls.selected_packs.phrase_pattern_pack_id': [],
+          'runtime_controls.selected_packs.editorial_rule_pack_id': [],
+          'runtime_controls.selected_packs.narrative_graph_id': [],
+        } : {},
+        json_schema: {
+          type: 'object',
         properties: {
           story_architecture: { type: 'object', properties: {} },
           runtime_controls: { type: 'object', properties: {} },
@@ -1548,16 +1570,16 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByRole('button', { name: 'Open release readiness' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
-    await waitFor(() => expect(screen.getAllByText('Novel Spec').length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
 
     // System details are collapsed by default — expand them
     await userEvent.click(screen.getByRole('button', { name: /System details/i }));
-    expect(screen.getByText(/Open document: Novel Spec/i)).toBeInTheDocument();
+    expect(screen.getByText(/Open document: Novel Blueprint/i)).toBeInTheDocument();
     expect(screen.getByText(/Next review gate: Planning/i)).toBeInTheDocument();
     expect(screen.getByText(/Pre-draft readiness: Blocked \(4\/5\)/i)).toBeInTheDocument();
 
     // Story Controls disclosure is collapsed by default — open it before asserting its content
-    await userEvent.click(screen.getByText('Story Controls'));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Story Controls' })[0]);
     expect(screen.getByText('Pre-Draft Controls')).toBeInTheDocument();
     expect(screen.getByText('Structure Model')).toBeInTheDocument();
     expect(screen.getByText('Scene Plan')).toBeInTheDocument();
@@ -1577,7 +1599,7 @@ describe('Archive Siege workstation page', () => {
       'TEST-001',
     );
 
-    await userEvent.click(screen.getByText('Genre Bundle'));
+    await userEvent.click(screen.getAllByText('Genre Bundle')[0]);
     await waitFor(() => expect(screen.getByText(/Selected: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
     expect(screen.getByText(/Source: repo · Rights: owned/i)).toBeInTheDocument();
     expect(screen.getByText(/^Source: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
@@ -1631,7 +1653,7 @@ describe('Archive Siege workstation page', () => {
       { projectId: 'TEST-001', specId: 'SPEC-000001' },
     );
 
-    await userEvent.click(screen.getByText('Novel Spec'));
+    await userEvent.click(screen.getByText('Novel Blueprint'));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Check & Lock Blueprint' })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: 'Check & Lock Blueprint' }));
     expect(validateAndLockArtifact).toHaveBeenCalledWith('SPEC-000001');
@@ -1817,7 +1839,7 @@ describe('Archive Siege workstation page', () => {
     });
 
     await waitFor(() => expect(screen.getByText('No open document selected.')).toBeInTheDocument());
-    expect(screen.queryByText(/Open document: Novel Spec/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Open document: Novel Blueprint/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Details' })).toBeDisabled();
   });
 

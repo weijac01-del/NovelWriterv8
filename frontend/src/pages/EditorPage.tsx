@@ -23,32 +23,12 @@ import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
+import { BlueprintGuidedEditor } from '../components/editor/BlueprintGuidedEditor';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
-
-interface EditorSectionProps {
-  title: string;
-  children: React.ReactNode;
-  defaultOpen?: boolean;
-}
-
-function EditorSection({ title, children, defaultOpen = true }: EditorSectionProps) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <div className="editor-section">
-      <div className="editor-section-header" onClick={() => setOpen(!open)}>
-        <h3 className="editor-section-title">{title}</h3>
-        <span className={`editor-section-toggle ${open ? '' : 'collapsed'}`}>▾</span>
-      </div>
-      <div className={`editor-section-body ${open ? '' : 'collapsed'}`}>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, key) => {
@@ -351,120 +331,36 @@ export function EditorPage() {
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
   const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
+  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? 'Advanced Source';
+  const styleDirectionOptions = editorProfileQuery.data?.field_options?.['style_controls.palette_id'] ?? [];
+  const styleDirectionId = typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string'
+    ? String((parsedPayload.style_controls as Record<string, unknown>).palette_id)
+    : null;
+  const styleDirectionLabel = styleDirectionId
+    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? styleDirectionId
+    : null;
   const modeGuidance = mode === 'structured'
-    ? `${guidedLabel ?? 'Guided Editor'} keeps fields aligned to the document schema and is recommended for most edits.`
+    ? `${guidedLabel ?? 'Guided Editor'} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
-      : 'Advanced JSON mode shows the full document source. Intended for power users and troubleshooting.';
-
-  /** True when every element of an array is a plain string. */
-  const isSimpleStringArray = (v: unknown): v is string[] =>
-    Array.isArray(v) && v.every((item) => typeof item === 'string');
-
-  const renderStructuredField = (label: string, path: string, multiline = false) => {
-    const value = getNestedValue(parsedPayload, path);
-    const fieldErrors = validationErrors.filter((e) => e.field === path || e.field.startsWith(path + '.'));
-
-    /* ── Simple string-array → editable token list ── */
-    if (isSimpleStringArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <div className="field-token-list">
-            {value.length > 0 ? value.map((item, idx) => (
-              <span key={idx} className="field-token">
-                {item}
-                {!isLocked && (
-                  <button
-                    type="button"
-                    className="field-token-remove"
-                    aria-label={`Remove ${item}`}
-                    onClick={() => {
-                      const next = [...value];
-                      next.splice(idx, 1);
-                      handleStructuredChange(path, next);
-                    }}
-                  >×</button>
-                )}
-              </span>
-            )) : <span className="text-muted text-sm">None</span>}
-          </div>
-          {!isLocked && (
-            <input
-              type="text"
-              className={`input input-sm mt-1 ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-              placeholder={`Add ${label.toLowerCase()}…`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  const v = (e.target as HTMLInputElement).value.trim();
-                  if (v) {
-                    handleStructuredChange(path, [...value, v]);
-                    (e.target as HTMLInputElement).value = '';
-                  }
-                }
-              }}
-            />
-          )}
-          {fieldErrors.map((err, i) => (
-            <span key={i} className="form-error">{err.message}</span>
-          ))}
-        </div>
-      );
-    }
-
-    /* ── Complex objects → not editable as text; show a read-only blocked notice ── */
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <p className="text-muted text-sm">
-            Structured object — use Advanced (JSON) mode to edit this field directly.
-          </p>
-        </div>
-      );
-    }
-
-    /* ── Non-string arrays (objects, numbers, mixed) → blocked to prevent lossy rendering ── */
-    if (Array.isArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <p className="text-muted text-sm">
-            Complex array — use Advanced (JSON) mode to edit this field directly.
-          </p>
-        </div>
-      );
-    }
-
-    const strValue = String(value ?? '');
-
-    return (
-      <div className="form-group">
-        <label className="form-label">{label}</label>
-        {multiline ? (
-          <textarea
-            className={`textarea ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-            value={strValue}
-            onChange={(e) => handleStructuredChange(path, e.target.value)}
-            rows={3}
-          />
-        ) : (
-          <input
-            type="text"
-            className={`input ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-            value={strValue}
-            onChange={(e) => handleStructuredChange(path, e.target.value)}
-          />
-        )}
-        {fieldErrors.map((err, i) => (
-          <span key={i} className="form-error">{err.message}</span>
-        ))}
-      </div>
-    );
-  };
+      : 'Advanced Source shows the full document payload for power users and technical inspection.';
 
   const renderStructuredEditor = () => {
+    if (editorProfileQuery.data?.guided_surface === 'blueprint') {
+      return (
+        <BlueprintGuidedEditor
+          data={parsedPayload}
+          readonly={isLocked}
+          validationErrors={validationErrors}
+          profile={editorProfileQuery.data}
+          onChange={(next) => updatePayload(JSON.stringify(next, null, 2))}
+          onRequestAdvancedMode={() => {
+            setShowAdvancedMode(true);
+            setMode('raw');
+          }}
+        />
+      );
+    }
     const schema = editorProfileQuery.data?.json_schema as Record<string, unknown> | undefined;
     const uiSchema = editorProfileQuery.data?.ui_schema as Record<string, unknown> | undefined;
     if (schema && uiSchema) {
@@ -486,7 +382,7 @@ export function EditorPage() {
           variant="error"
           title="Editor contract invalid"
           message="Guided editing is not available for this artifact type without a schema contract."
-          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced (JSON) mode to edit the document source directly, or retry to restore guided editing."
+          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced Source to inspect the document payload directly, or retry to restore guided editing."
           action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
         />
       </div>
@@ -509,7 +405,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Advanced (JSON) mode or reload the document.
+            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Advanced Source or reload the document.
           </p>
         </div>
       );
@@ -566,7 +462,7 @@ export function EditorPage() {
           </div>
           <div className="card-body">
             <ol className="editor-spec-review-checklist">
-              <li>Confirm the story structure, cast, chapter outline, and style guide.</li>
+              <li>Confirm the premise, story structure, cast, world rules, chapter outline, and story controls.</li>
               <li>Save any edits to the current blueprint version.</li>
               <li>Run the readiness check and lock the blueprint to begin drafting.</li>
             </ol>
@@ -609,12 +505,12 @@ export function EditorPage() {
             label={isLocked ? 'Locked' : 'Unlocked'}
             variant={isLocked ? 'locked' : 'unlocked'}
           />
-          {typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string' && (
-            <Badge
-              label={`Style: ${(parsedPayload.style_controls as Record<string, unknown>).palette_id}`}
-              variant="info"
-            />
-          )}
+            {styleDirectionLabel && (
+              <Badge
+                label={`Style Direction: ${styleDirectionLabel}`}
+                variant="info"
+              />
+            )}
           {/* Only show SaveStateIndicator when it conveys a non-trivial state;
               "No changes" (idle) is suppressed when isDirty is true to avoid
               contradicting the "Unsaved changes" badge that follows. */}
@@ -648,14 +544,14 @@ export function EditorPage() {
                 className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('raw')}
               >
-                Advanced (JSON)
+                {sourceModeLabel}
               </button>
             ) : (
               <button
                 className="btn btn-sm btn-ghost text-xs"
                 onClick={() => setShowAdvancedMode(true)}
-                aria-label="Show advanced editor"
-                title="Show full document source for power-user editing"
+                aria-label="Show advanced source"
+                title="Show the full document source for power-user editing"
               >
                 ⋯
               </button>
@@ -770,7 +666,7 @@ export function EditorPage() {
             variant="error"
             title="Editor contract invalid"
             message="Guided and manuscript editing are not available for this artifact."
-            detail="The editor profile could not be loaded. Use Advanced (JSON) mode to inspect the document source, or retry to restore guided editing."
+            detail="The editor profile could not be loaded. Use Advanced Source to inspect the document payload, or retry to restore guided editing."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />
         </div>

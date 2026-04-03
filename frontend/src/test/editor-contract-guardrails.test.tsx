@@ -83,7 +83,9 @@ const realStructuredProfile = {
   artifact_type: 'novel_spec',
   canonical_mode: 'structured' as const,
   supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Novel Spec Guided Editor',
+  guided_label: 'Blueprint Editor',
+  guided_surface: 'blueprint' as const,
+  source_mode_label: 'Advanced Source',
   json_schema: {
     type: 'object',
     properties: {
@@ -95,6 +97,18 @@ const realStructuredProfile = {
     elements: [{ type: 'Control', scope: '#/properties/metadata/properties/summary', label: 'Summary' }],
   },
   manuscript_field: null,
+  field_options: {
+    'style_controls.palette_id': [{ id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' }],
+    'story_architecture.framework_id': [{ id: 'three-act', label: 'Three Act', summary: 'Classic setup, escalation, and resolution.' }],
+    'runtime_controls.genre_bundle_id': [],
+    'runtime_controls.style_preset_id': [],
+    'runtime_controls.selected_packs.voice_pack_id': [],
+    'runtime_controls.selected_packs.diction_pack_id': [],
+    'runtime_controls.selected_packs.scene_lexicon_pack_id': [],
+    'runtime_controls.selected_packs.phrase_pattern_pack_id': [],
+    'runtime_controls.selected_packs.editorial_rule_pack_id': [],
+    'runtime_controls.selected_packs.narrative_graph_id': [],
+  },
 };
 
 const manuscriptProfile = {
@@ -241,7 +255,7 @@ describe('B2 — supported mode strictness', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
 
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Novel Spec Guided Editor' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Blueprint Editor' })).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument();
   });
 });
@@ -460,19 +474,17 @@ describe('B7 — raw/debug separation', () => {
     // The raw textarea must not be visible initially
     expect(document.querySelector('.editor-raw')).toBeNull();
 
-    // The ⋯ compact toggle button must be present instead of "Advanced (JSON)" directly
-    expect(screen.getByRole('button', { name: /show advanced editor/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /advanced \(json\)/i })).not.toBeInTheDocument();
+    // The toolbar still keeps source secondary behind the compact toggle.
+    expect(screen.getByRole('button', { name: /show advanced source/i })).toBeInTheDocument();
   });
 
   it('raw editor is accessible after activating via the ⋯ toggle — not blocked by contract state', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue(realStructuredProfile as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
-    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
-
-    await userEvent.click(screen.getByRole('button', { name: /show advanced editor/i }));
-    await userEvent.click(screen.getByRole('button', { name: /advanced \(json\)/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /show advanced source/i })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: /show advanced source/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^advanced source$/i }));
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
@@ -488,11 +500,11 @@ describe('B7 — raw/debug separation', () => {
     await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
 
     // The ⋯ advanced toggle must still exist — raw is always accessible
-    const advancedToggle = screen.getByRole('button', { name: /show advanced editor/i });
+    const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
     expect(advancedToggle).toBeInTheDocument();
 
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /advanced \(json\)/i });
+    const advancedBtn = screen.getByRole('button', { name: /^advanced source$/i });
     await userEvent.click(advancedBtn);
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
@@ -558,7 +570,7 @@ describe('B5 — structured contract strictness', () => {
       artifact_type: 'novel_spec',
       canonical_mode: 'structured' as const,
       supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
+      guided_label: 'Blueprint Editor',
       json_schema: null,
       ui_schema: null,
       manuscript_field: null,

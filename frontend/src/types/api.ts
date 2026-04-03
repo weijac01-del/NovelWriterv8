@@ -301,7 +301,27 @@ export interface ArtifactEditorProfile {
   json_schema?: Record<string, unknown> | null;
   ui_schema?: Record<string, unknown> | null;
   guided_label?: string;
+  guided_surface?: 'blueprint' | 'jsonforms' | 'manuscript';
+  source_mode_label?: string;
+  writer_sections?: EditorProfileWriterSection[];
+  advanced_only_fields?: string[];
+  field_labels?: Record<string, string>;
+  field_options?: Record<string, EditorProfileFieldOption[]>;
   manuscript_field?: string | null;
+}
+
+export interface EditorProfileWriterSection {
+  id: string;
+  label: string;
+  description?: string;
+  field_paths: string[];
+  secondary?: boolean;
+}
+
+export interface EditorProfileFieldOption {
+  id: string;
+  label: string;
+  summary: string;
 }
 
 export interface ArtifactSaveRequest {

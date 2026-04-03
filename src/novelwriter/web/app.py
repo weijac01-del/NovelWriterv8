@@ -6725,18 +6725,21 @@ def _read_manuscript_text(payload: dict) -> str | None:
 def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
     def novel_spec_ui_schema(schema_properties: dict[str, Any]) -> dict:
         section_scopes: dict[str, list[str]] = {
-            "Positioning": ["commercial_positioning"],
-            "Story & Planning": ["story_architecture", "chapter_plan"],
-            "Characters & Continuity": [
+            "Premise & Positioning": ["commercial_positioning"],
+            "Story Structure": ["story_architecture"],
+            "Cast": [
                 "characters",
                 "relationships",
+            ],
+            "World & Continuity": [
                 "continuity_plan",
                 "setting_plan",
                 "world_rules",
             ],
-            "Style Controls": ["style_controls", "runtime_controls"],
+            "Chapter Outline": ["chapter_plan"],
+            "Story Controls": ["style_controls", "runtime_controls", "qa_expectations"],
             "Revision & Export": ["revision_posture", "export_posture"],
-            "Metadata": ["metadata", "lock_status"],
+            "Blueprint Details": ["metadata", "lock_status"],
         }
         consumed: set[str] = set()
         categories = []
@@ -6761,6 +6764,140 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                 }
             )
         return {"type": "Categorization", "elements": categories}
+
+    def novel_spec_writer_sections() -> list[dict[str, Any]]:
+        return [
+            {
+                "id": "premise-positioning",
+                "label": "Premise & Positioning",
+                "description": "Define the book promise, audience, and market stance.",
+                "field_paths": ["metadata.summary", "commercial_positioning"],
+            },
+            {
+                "id": "story-structure",
+                "label": "Story Structure",
+                "description": "Shape the governing structure, beats, and thematic turn.",
+                "field_paths": ["story_architecture"],
+            },
+            {
+                "id": "cast",
+                "label": "Cast",
+                "description": "Clarify character goals, arcs, and relationship pressure.",
+                "field_paths": ["characters", "relationships"],
+            },
+            {
+                "id": "world-continuity",
+                "label": "World & Continuity",
+                "description": "Capture setting, world rules, canon facts, and unresolved threads.",
+                "field_paths": ["setting_plan", "world_rules", "continuity_plan"],
+            },
+            {
+                "id": "chapter-outline",
+                "label": "Chapter Outline",
+                "description": "Set chapter count, POV approach, targets, and outline goals.",
+                "field_paths": ["chapter_plan"],
+            },
+            {
+                "id": "story-controls",
+                "label": "Story Controls",
+                "description": "Choose framework, style direction, and supporting control packs.",
+                "field_paths": ["story_architecture.framework_id", "style_controls", "runtime_controls", "qa_expectations"],
+            },
+            {
+                "id": "revision-export",
+                "label": "Revision & Export",
+                "description": "Record revision priorities, guardrails, and export requirements.",
+                "field_paths": ["revision_posture", "export_posture"],
+            },
+            {
+                "id": "blueprint-details",
+                "label": "Blueprint Details",
+                "description": "Secondary document context and version notes.",
+                "field_paths": ["metadata", "lock_status", "child_document_summaries"],
+                "secondary": True,
+            },
+        ]
+
+    def novel_spec_field_labels() -> dict[str, str]:
+        return {
+            "metadata.summary": "Blueprint Summary",
+            "metadata.status": "Document Status",
+            "metadata.version": "Document Version",
+            "metadata.tags": "Keywords",
+            "commercial_positioning.genre": "Genre",
+            "commercial_positioning.subgenre": "Subgenre",
+            "commercial_positioning.audience_segment": "Audience",
+            "commercial_positioning.promise_statement": "Reader Promise",
+            "commercial_positioning.trope_bundle.must": "Must-Have Tropes",
+            "commercial_positioning.trope_bundle.prefer": "Preferred Tropes",
+            "commercial_positioning.trope_bundle.avoid": "Avoid Tropes",
+            "commercial_positioning.comps_shape": "Comparable Shape",
+            "commercial_positioning.series_strategy": "Series Strategy",
+            "story_architecture.beat_model": "Beat Model",
+            "story_architecture.framework_id": "Story Framework",
+            "story_architecture.framework_notes": "Framework Notes",
+            "story_architecture.act_summaries": "Act Summaries",
+            "story_architecture.midpoint_turn": "Midpoint Turn",
+            "story_architecture.climax_design": "Climax Design",
+            "story_architecture.theme_statement": "Theme Statement",
+            "story_architecture.twist_budget": "Twist Budget",
+            "chapter_plan.chapter_count": "Chapter Count",
+            "chapter_plan.target_word_count": "Target Word Count",
+            "chapter_plan.chapter_targets": "Chapter Targets",
+            "chapter_plan.pov_plan": "POV Plan",
+            "chapter_plan.cliffhanger_cadence": "Cliffhanger Cadence",
+            "style_controls.palette_id": "Style Direction",
+            "style_controls.tone": "Tone",
+            "style_controls.diction": "Diction",
+            "style_controls.rhythm": "Rhythm",
+            "style_controls.narration_distance": "Narration Distance",
+            "style_controls.content_intensity": "Content Intensity",
+            "style_controls.banned_moves": "Avoid These Moves",
+            "runtime_controls.genre_bundle_id": "Genre Bundle",
+            "runtime_controls.style_preset_id": "Style Preset",
+            "runtime_controls.selected_packs.voice_pack_id": "Voice Pack",
+            "runtime_controls.selected_packs.diction_pack_id": "Diction Pack",
+            "runtime_controls.selected_packs.scene_lexicon_pack_id": "Scene Lexicon Pack",
+            "runtime_controls.selected_packs.phrase_pattern_pack_id": "Phrase Pattern Pack",
+            "runtime_controls.selected_packs.editorial_rule_pack_id": "Editorial Rules",
+            "runtime_controls.selected_packs.narrative_graph_id": "Narrative Graph",
+            "runtime_controls.control_notes": "Story Control Notes",
+            "qa_expectations": "Readiness Expectations",
+        }
+
+    def novel_spec_field_options() -> dict[str, list[dict[str, Any]]]:
+        return {
+            "story_architecture.framework_id": _archive_siege_runtime_control_options(
+                "story_architecture.framework_id"
+            ),
+            "style_controls.palette_id": _archive_siege_runtime_control_options(
+                "runtime_controls.style_preset_id"
+            ),
+            "runtime_controls.genre_bundle_id": _archive_siege_runtime_control_options(
+                "runtime_controls.genre_bundle_id"
+            ),
+            "runtime_controls.style_preset_id": _archive_siege_runtime_control_options(
+                "runtime_controls.style_preset_id"
+            ),
+            "runtime_controls.selected_packs.voice_pack_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.voice_pack_id"
+            ),
+            "runtime_controls.selected_packs.diction_pack_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.diction_pack_id"
+            ),
+            "runtime_controls.selected_packs.scene_lexicon_pack_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.scene_lexicon_pack_id"
+            ),
+            "runtime_controls.selected_packs.phrase_pattern_pack_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.phrase_pattern_pack_id"
+            ),
+            "runtime_controls.selected_packs.editorial_rule_pack_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.editorial_rule_pack_id"
+            ),
+            "runtime_controls.selected_packs.narrative_graph_id": _archive_siege_runtime_control_options(
+                "runtime_controls.selected_packs.narrative_graph_id"
+            ),
+        }
 
     def _resolve_refs(node: Any, defs: dict[str, Any]) -> Any:
         """Recursively resolve ``$ref`` pointers using *defs*."""
@@ -7165,7 +7302,21 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "artifact_type": artifact.get("metadata", {}).get("type", "novel_spec"),
             "canonical_mode": "structured",
             "supported_modes": ["structured", "raw"],
-            "guided_label": "Novel Spec Guided Editor",
+            "guided_label": "Blueprint Editor",
+            "guided_surface": "blueprint",
+            "source_mode_label": "Advanced Source",
+            "writer_sections": novel_spec_writer_sections(),
+            "advanced_only_fields": [
+                "governance",
+                "linked_documents",
+                "dependencies",
+                "mode_metadata",
+                "governing_baseline",
+                "compiled_governing_snapshot",
+                "schema_authority",
+            ],
+            "field_labels": novel_spec_field_labels(),
+            "field_options": novel_spec_field_options(),
             "json_schema": schema,
             "ui_schema": novel_spec_ui_schema(schema.get("properties", {})),
             "manuscript_field": None,
@@ -7177,6 +7328,8 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "canonical_mode": "manuscript",
             "supported_modes": ["manuscript", "raw"],
             "guided_label": "Manuscript Editor",
+            "guided_surface": "manuscript",
+            "source_mode_label": "Advanced Source",
             "json_schema": None,
             "ui_schema": None,
             "manuscript_field": _manuscript_text_field(artifact),
@@ -7188,6 +7341,8 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "canonical_mode": "structured",
             "supported_modes": ["structured", "raw"],
             "guided_label": "Chapter Packet Console",
+            "guided_surface": "jsonforms",
+            "source_mode_label": "Advanced Source",
             "json_schema": None,
             "ui_schema": None,
             "manuscript_field": "manuscript_html",
@@ -7207,6 +7362,8 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "canonical_mode": "structured",
             "supported_modes": ["structured", "raw"],
             "guided_label": artifact_type.replace("_", " ").title(),
+            "guided_surface": "jsonforms",
+            "source_mode_label": "Advanced Source",
             "json_schema": schema,
             "ui_schema": ui_schema,
             "manuscript_field": None,

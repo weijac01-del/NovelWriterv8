@@ -64,6 +64,7 @@ import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
+import { BlueprintGuidedEditor } from '../components/editor/BlueprintGuidedEditor';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
@@ -619,7 +620,8 @@ export function WorkstationPage() {
   const specLockStatus = specNode?.lock_status ?? 'unlocked';
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
-  const activeArtifactTitle = selectedPacket?.title ?? selectedNode?.title ?? (artifactId || 'No open document selected');
+  const activeArtifactTitle = selectedPacket?.title
+    ?? (artifactType ? formatArtifactType(artifactType) : selectedNode?.title ?? (artifactId || 'No open document selected'));
   const planningNode = useMemo(() => (
     graphData?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
       ?? graphData?.nodes.find((node) => isPlanningNode(node))
@@ -713,6 +715,10 @@ export function WorkstationPage() {
     : workspaceTab === 'planning'
       ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'No document selected'}`
       : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'No open document selected'}`;
+  const [showArtifactSource, setShowArtifactSource] = useState(false);
+  useEffect(() => {
+    setShowArtifactSource(false);
+  }, [artifactId, editorProfileQuery.data?.guided_surface]);
 
   let parsedPayload: Record<string, unknown> | null = null;
   try {
@@ -2013,6 +2019,39 @@ export function WorkstationPage() {
         </div>
       );
     }
+    if (editorProfileQuery.data?.guided_surface === 'blueprint' && parsedPayload) {
+      if (showArtifactSource) {
+        return (
+          <div className="structured-data">
+            <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+              Advanced Source is available for technical inspection, but the Blueprint editor remains the primary workspace.
+            </p>
+            <textarea
+              className="editor-raw"
+              value={rawText}
+              onChange={(event) =>
+                updateArtifactDraft((current) => ({
+                  ...current,
+                  rawText: event.target.value,
+                  jsonError: null,
+                }))}
+              spellCheck={false}
+              rows={28}
+            />
+          </div>
+        );
+      }
+      return (
+        <BlueprintGuidedEditor
+          data={parsedPayload}
+          readonly={artifactQuery.data?.lock?.status === 'locked'}
+          validationErrors={validationErrors}
+          profile={editorProfileQuery.data}
+          onChange={(next) => saveStructuredPayload(next)}
+          onRequestAdvancedMode={() => setShowArtifactSource(true)}
+        />
+      );
+    }
     if (isStructuredArtifact && parsedPayload && editorProfileQuery.data?.json_schema && editorProfileQuery.data?.ui_schema) {
       return (
         <JsonFormsArtifactEditor
@@ -2308,7 +2347,11 @@ export function WorkstationPage() {
                   className={`binder-node ${node.isSelected ? 'selected' : ''}`}
                 >
                   <span style={{ flexShrink: 0, fontSize: '0.95em' }}>{artifactIcon(node.data.kind)}</span>
-                  <span className="truncate" style={{ fontSize: 'var(--text-sm)' }}>{node.data.title}</span>
+                  <span className="truncate" style={{ fontSize: 'var(--text-sm)' }}>
+                    {typeof node.data.metadata?.type === 'string'
+                      ? formatArtifactType(node.data.metadata.type)
+                      : node.data.title}
+                  </span>
                 </div>
               )}
             </Tree>
@@ -2360,6 +2403,24 @@ export function WorkstationPage() {
                   />
                   Save as new version
                 </label>
+                {editorProfileQuery.data?.guided_surface === 'blueprint' && !selectedPacket ? (
+                  <>
+                    <button
+                      className={`btn btn-sm ${showArtifactSource ? 'btn-ghost' : 'btn-secondary'}`}
+                      onClick={() => setShowArtifactSource(false)}
+                      disabled={!artifactId}
+                    >
+                      {editorProfileQuery.data?.guided_label ?? 'Blueprint Editor'}
+                    </button>
+                    <button
+                      className={`btn btn-sm ${showArtifactSource ? 'btn-secondary' : 'btn-ghost'}`}
+                      onClick={() => setShowArtifactSource(true)}
+                      disabled={!artifactId}
+                    >
+                      {editorProfileQuery.data?.source_mode_label ?? 'Advanced Source'}
+                    </button>
+                  </>
+                ) : null}
                 {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Check &amp; Lock Blueprint</button>}
                 {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}
                 {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>Save</button>}
@@ -2403,7 +2464,7 @@ export function WorkstationPage() {
           </div>
         )}
         <div className="card ws-main-workspace ws-density-card">
-          {validationErrors.length > 0 && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
+          {validationErrors.length > 0 && editorProfileQuery.data?.guided_surface !== 'blueprint' && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
           {jsonError && <p className="text-xs text-danger" style={{ marginBottom: 8 }}>{jsonError}</p>}
           {renderArtifactWorkspace()}
         </div>

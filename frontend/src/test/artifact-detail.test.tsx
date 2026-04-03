@@ -7,6 +7,7 @@ import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './ut
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
+  getArtifactEditorProfile: vi.fn(),
   validateArtifact: vi.fn(),
   lockArtifact: vi.fn(),
   unlockArtifact: vi.fn(),
@@ -17,7 +18,7 @@ vi.mock('../api/client', () => ({
   createRepairPlan: vi.fn(),
 }));
 
-import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff, runEvaluation, createRepairPlan } from '../api/client';
+import { getArtifactDetail, getArtifactEditorProfile, getArtifactHistory, getArtifactLineage, getArtifactDiff, runEvaluation, createRepairPlan } from '../api/client';
 
 function LocationEcho() {
   const location = useLocation();
@@ -34,6 +35,20 @@ describe('artifact detail page', () => {
         lock_status: 'locked',
       },
     } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Blueprint Editor',
+      guided_surface: 'blueprint',
+      source_mode_label: 'Advanced Source',
+      field_options: {
+        'style_controls.palette_id': [{ id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' }],
+        'runtime_controls.genre_bundle_id': [],
+        'runtime_controls.style_preset_id': [],
+      },
+    } as never);
     vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'artifact-a', revisions: ['rev-1', 'rev-2'] } as never);
     vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'artifact-a', parent_revision: 'rev-1', children: [], revision_history: ['rev-1', 'rev-2'] } as never);
     vi.mocked(getArtifactDiff).mockResolvedValue({ diff: '+ change' } as never);
@@ -44,7 +59,7 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: 'Writer View' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Blueprint Summary' }));
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));

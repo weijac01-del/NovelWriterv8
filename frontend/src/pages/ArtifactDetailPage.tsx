@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   getArtifactDetail,
+  getArtifactEditorProfile,
   validateArtifact,
   lockArtifact,
   unlockArtifact,
@@ -26,7 +27,7 @@ import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
-import type { ValidationError, EvaluationScorecard, RepairPlan } from '../types/api';
+import type { ValidationError, EvaluationScorecard, RepairPlan, ArtifactEditorProfile } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -79,6 +80,11 @@ export function ArtifactDetailPage() {
     queryKey: ['diff', artifactId, diffRevision],
     queryFn: () => getArtifactDiff(artifactId!, diffRevision),
     enabled: !!artifactId && !!diffRevision && activeTab === 'diff',
+  });
+  const editorProfileQuery = useQuery<ArtifactEditorProfile>({
+    queryKey: ['artifact-detail-editor-profile', artifactId],
+    queryFn: () => getArtifactEditorProfile(artifactId!),
+    enabled: !!artifactId,
   });
 
   const validateMutation = useMutation({
@@ -183,6 +189,17 @@ export function ArtifactDetailPage() {
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
+  const artifactTabs = isNovelSpec
+    ? ARTIFACT_TABS.map((tab) => tab.id === 'rendered' ? { ...tab, label: 'Blueprint Summary' } : tab)
+    : ARTIFACT_TABS;
+  const optionLabelFor = (path: string, id: unknown) => {
+    if (typeof id !== 'string' || !id) return '—';
+    return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.label ?? id;
+  };
+  const optionSummaryFor = (path: string, id: unknown) => {
+    if (typeof id !== 'string' || !id) return null;
+    return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.summary ?? null;
+  };
   const dependencies = artifact.dependencies ?? [];
   const downstreamReviewErrors: ValidationError[] = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -281,12 +298,35 @@ export function ArtifactDetailPage() {
   const renderRendered = () => {
     const payload = artifact as Record<string, unknown>;
     if (artifact.metadata.type === 'novel_spec' || payload['story_architecture']) {
+      const styleControls = (payload['style_controls'] as Record<string, unknown>) ?? {};
+      const runtimeControls = (payload['runtime_controls'] as Record<string, unknown>) ?? {};
+      const chapterPlan = (payload['chapter_plan'] as Record<string, unknown>) ?? {};
+      const worldRules = Array.isArray(payload['world_rules']) ? payload['world_rules'] as Array<Record<string, unknown>> : [];
+      const characters = Array.isArray(payload['characters']) ? payload['characters'] as Array<Record<string, unknown>> : [];
       return (
         <div className="flex flex-col gap-4">
+          <Card title="Blueprint Summary">
+            <MetadataRow label="Project Promise" value={artifact.metadata.summary ?? '—'} />
+            <MetadataRow label="Genre" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.genre ?? '—')} />
+            <MetadataRow label="Audience" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.audience_segment ?? '—')} />
+            <MetadataRow label="Reader Promise" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.promise_statement ?? '—')} />
+          </Card>
           <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Characters">{renderCharacterList(payload['characters'])}</Card>
-          <Card title="Chapter Outline">{renderChapterList(payload['chapter_plan'])}</Card>
-          <Card title="Style Guide">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Cast">{renderCharacterList(characters)}</Card>
+          <Card title="World & Continuity">
+            <MetadataRow label="Setting" value={String((payload['setting_plan'] as Record<string, unknown> | undefined)?.setting_overview ?? '—')} />
+            <MetadataRow label="World Rules" value={worldRules.length ? `${worldRules.length} active rule${worldRules.length === 1 ? '' : 's'}` : '—'} />
+            <MetadataRow label="Continuity Threads" value={Array.isArray((payload['continuity_plan'] as Record<string, unknown> | undefined)?.unresolved_threads) ? String(((payload['continuity_plan'] as Record<string, unknown>).unresolved_threads as unknown[]).length) : '—'} />
+          </Card>
+          <Card title="Chapter Outline">{renderChapterList(chapterPlan)}</Card>
+          <Card title="Story Controls">
+            <MetadataRow label="Style Direction" value={optionLabelFor('style_controls.palette_id', styleControls.palette_id)} />
+            {optionSummaryFor('style_controls.palette_id', styleControls.palette_id) ? (
+              <MetadataRow label="Style Direction Notes" value={optionSummaryFor('style_controls.palette_id', styleControls.palette_id) ?? '—'} />
+            ) : null}
+            <MetadataRow label="Genre Bundle" value={optionLabelFor('runtime_controls.genre_bundle_id', runtimeControls.genre_bundle_id)} />
+            <MetadataRow label="Style Preset" value={optionLabelFor('runtime_controls.style_preset_id', runtimeControls.style_preset_id)} />
+          </Card>
         </div>
       );
     }
@@ -479,10 +519,12 @@ export function ArtifactDetailPage() {
           <p className="page-subtitle">
             {artifactProjectTitle
               ? `${artifactProjectTitle} — ${formatArtifactType(artifact.metadata.type)}`
-              : `Document Detail — ${formatArtifactType(artifact.metadata.type)}`}
+              : `${isNovelSpec ? 'Blueprint Detail' : 'Document Detail'} — ${formatArtifactType(artifact.metadata.type)}`}
           </p>
           <p className="text-xs text-muted">
-            Document Detail — review governance state, quality checks, revision history, and downstream impact before editing or export.
+            {isNovelSpec
+              ? 'Blueprint Detail — review the writer-facing summary, readiness, and downstream impact before editing or locking.'
+              : 'Document Detail — review governance state, quality checks, revision history, and downstream impact before editing or export.'}
           </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
@@ -492,7 +534,7 @@ export function ArtifactDetailPage() {
         </div>
 
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ Edit</button>
+          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>{isNovelSpec ? '✏️ Open Blueprint Editor' : '✏️ Edit'}</button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"
@@ -528,7 +570,7 @@ export function ArtifactDetailPage() {
         </Card>
       )}
 
-      <Tabs tabs={ARTIFACT_TABS} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
+      <Tabs tabs={artifactTabs} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
 
       <ConfirmDialog
         open={confirmLock !== null}

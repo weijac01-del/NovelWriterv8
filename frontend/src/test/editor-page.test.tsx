@@ -54,6 +54,16 @@ const novelSpecArtifact = {
     rules: ['Magic binds rulers to the land'],
     locations: ['Northwatch'],
   },
+  world_rules: [
+    {
+      rule_id: 'WR-001',
+      domain: 'Magic',
+      rule: 'Magic binds rulers to the land.',
+      cost: 'Every oath draws blood.',
+      exception: 'Unless the crown is broken.',
+      enforcement_notes: 'Public ceremonies make violations visible.',
+    },
+  ],
   chapter_plan: {
     chapter_count: 12,
     target_word_count: 90000,
@@ -106,6 +116,35 @@ const MINIMAL_NOVEL_SPEC_UI_SCHEMA = {
   ],
 } as const;
 
+const BLUEPRINT_PROFILE = {
+  artifact_id: 'artifact-a',
+  artifact_type: 'novel_spec',
+  canonical_mode: 'structured' as const,
+  supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
+  guided_label: 'Blueprint Editor',
+  guided_surface: 'blueprint' as const,
+  source_mode_label: 'Advanced Source',
+  json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
+  ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
+  manuscript_field: null,
+  field_options: {
+    'style_controls.palette_id': [
+      { id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' },
+    ],
+    'story_architecture.framework_id': [
+      { id: 'three-act', label: 'Three Act', summary: 'Classic setup, escalation, and resolution.' },
+    ],
+    'runtime_controls.genre_bundle_id': [],
+    'runtime_controls.style_preset_id': [],
+    'runtime_controls.selected_packs.voice_pack_id': [],
+    'runtime_controls.selected_packs.diction_pack_id': [],
+    'runtime_controls.selected_packs.scene_lexicon_pack_id': [],
+    'runtime_controls.selected_packs.phrase_pattern_pack_id': [],
+    'runtime_controls.selected_packs.editorial_rule_pack_id': [],
+    'runtime_controls.selected_packs.narrative_graph_id': [],
+  },
+} as const;
+
 describe('editor page', () => {
   beforeEach(() => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
@@ -113,16 +152,7 @@ describe('editor page', () => {
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
     // Use a real structured contract so tests do not bless schema-less fallback.
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      artifact_id: 'artifact-a',
-      artifact_type: 'novel_spec',
-      canonical_mode: 'structured',
-      supported_modes: ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
-      json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
-      ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
-      manuscript_field: null,
-    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(BLUEPRINT_PROFILE as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
       ok: true,
       errors: [],
@@ -140,16 +170,11 @@ describe('editor page', () => {
 
     await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
-    // With a real json_schema + ui_schema the editor renders through the JsonForms
-    // contract path, not the schema-less hardcoded fallback.  Only fields declared
-    // in the ui_schema are visible — field values from undeclared sections such as
-    // commercial_positioning.genre must NOT appear via the guided editor.
-    expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
-    expect(screen.queryByDisplayValue('three-act')).not.toBeInTheDocument();
-    expect(screen.queryByDisplayValue('STYLE-001')).not.toBeInTheDocument();
+    expect(screen.getByText('World Rules')).toBeInTheDocument();
+    expect(screen.getByLabelText('Style Direction')).toBeInTheDocument();
+    expect(screen.getAllByText('Suspense Clipped').length).toBeGreaterThan(0);
 
-    // The Summary field is declared in ui_schema and should be rendered and editable.
-    const summaryInput = screen.getByDisplayValue('Summary');
+    const summaryInput = screen.getByLabelText('Blueprint Summary');
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Updated summary');
 
@@ -192,7 +217,7 @@ describe('editor page', () => {
       artifact_type: 'novel_spec',
       canonical_mode: 'structured',
       supported_modes: ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
+      guided_label: 'Blueprint Editor',
       json_schema: {
         type: 'object',
         properties: {
@@ -207,6 +232,7 @@ describe('editor page', () => {
         scope: '#/properties/metadata/properties/summary',
       },
       manuscript_field: null,
+      guided_surface: 'jsonforms',
     } as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
@@ -216,9 +242,8 @@ describe('editor page', () => {
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Guided change');
 
-    // Raw mode is hidden behind the compact "⋯" advanced toggle button
-    await userEvent.click(screen.getByRole('button', { name: /show advanced editor/i }));
-    await userEvent.click(screen.getByRole('button', { name: /advanced \(json\)/i }));
+    await userEvent.click(screen.getByRole('button', { name: /show advanced source/i }));
+    await userEvent.click(screen.getByRole('button', { name: /advanced source/i }));
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
     expect(rawEditor?.value).toContain('Guided change');
@@ -234,6 +259,7 @@ describe('editor page', () => {
     await waitFor(() => expect(screen.getByText('Pre-Draft Review')).toBeInTheDocument());
 
     await userEvent.click(screen.getByRole('button', { name: /check and lock blueprint/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^confirm$/i })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: /^confirm$/i }));
     await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
   });
@@ -259,8 +285,8 @@ describe('editor page', () => {
       },
     } as never);
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
-    await waitFor(() => expect(screen.getByDisplayValue('Summary')).toBeInTheDocument());
-    await userEvent.type(screen.getByDisplayValue('Summary'), ' updated');
+    const summaryInput = await screen.findByLabelText('Blueprint Summary');
+    await userEvent.type(summaryInput, ' updated');
     await waitFor(() => expect(screen.getByText(/Dependency Impact Before Save \/ Lock/i)).toBeInTheDocument());
 
     expect(screen.getByRole('link', { name: 'Workflow History' })).toBeInTheDocument();
@@ -337,12 +363,12 @@ describe('editor page — demolition guardrails', () => {
     expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
 
     // The toolbar ⋯ button is still present so the user can activate Advanced mode
-    const advancedToggle = screen.getByRole('button', { name: /show advanced editor/i });
+    const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
     expect(advancedToggle).toBeInTheDocument();
 
     // Clicking ⋯ and then Advanced (JSON) must actually render the raw editor
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /advanced \(json\)/i });
+    const advancedBtn = screen.getByRole('button', { name: /advanced source/i });
     await userEvent.click(advancedBtn);
 
     // Raw editor is now visible — the contract-invalid path did not lie
