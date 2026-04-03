@@ -7,34 +7,37 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This change is a frontend UI/UX audit patch: removing duplicate New Project buttons,
-  fixing nav contrast/padding, fixing banned terminology (artifact ID → run ID or document ID),
-  casing corrections, removing unused setup fields (premise/audience/constraints not passed to
-  generation), eliminating redundant CTAs on Planning Board, fixing step indicator CSS overflow,
-  rebalancing Workstation panel sizes, and improving visual hierarchy in concept/blueprint review
-  cards. No architecture decisions, schema changes, governance policy changes, or live
+  This change is a multi-pass frontend UI/UX polish: Writing Studio layout overhaul (native
+  <details> replaced with proper ARIA disclosure components, binder card layout improved,
+  inspector tabs shortened to fit narrow column, project context bar slimmed, hardcoded white
+  gradient removed from main workspace, left/center columns switched to flex fill),
+  terminology cleanup across 9 components (artifact→document, revision→version,
+  Revision Passes→Editorial Passes, Workstation→Writing Studio, etc.),
+  empty-state padding tightened, redundant New Project CTAs removed, export error copy fixed.
+  No architecture decisions, schema changes, governance policy changes, or live
   implementation claims in CURRENT_STATE.md were altered. No open issues in ACTIVE_ISSUES.md
   were opened, closed, or changed.
 related_code_paths:
-  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/styles/global.css
+  - frontend/src/styles/workspace-density.css
   - frontend/src/pages/ProjectSelectionPage.tsx
   - frontend/src/pages/SearchPage.tsx
-  - frontend/src/pages/ProjectSetupPage.tsx
-  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/pages/AnalyticsPage.tsx
+  - frontend/src/pages/ComparePage.tsx
+  - frontend/src/pages/DashboardPage.tsx
   - frontend/src/pages/GoldenPathPage.tsx
-  - frontend/src/components/golden-path/LaunchStep.tsx
-  - frontend/src/components/golden-path/StepIndicator.tsx
-  - frontend/src/components/golden-path/ConceptSelectionStep.tsx
-  - frontend/src/components/golden-path/SpecReviewStep.tsx
-  - frontend/src/components/shared/ModeAwareGuidance.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/styles/workspace-density.css
+  - frontend/src/pages/RunDetailPage.tsx
+  - frontend/src/components/golden-path/ProgressStep.tsx
+  - frontend/src/components/shared/EmptyState.tsx
+  - frontend/src/components/shared/LoadingSpinner.tsx
+  - frontend/src/components/shared/ValidationCallout.tsx
+  - frontend/src/test/workstation-page.test.tsx
+  - frontend/src/test/workstation-truth.test.tsx
+  - frontend/src/test/compare-page.test.tsx
 verification_summary:
   - All 275 frontend Vitest tests passed.
-  - TypeScript build check clean (only pre-existing unused-var warnings in test files).
-  - ESLint clean (only pre-existing errors in unrelated test file).
-  - Verified premise/audience/constraints fields are stored in workstation_state.initial_context
-    only and are NOT passed to golden-path concept generation or blueprint generation.
-  - Verified Quick Draft allows multiple workflow runs per project; each golden-path run creates
-    a new project_id, so there is no one-run-per-project restriction in the backend.
+  - No anti-fake-state assertions weakened or deleted in workstation-truth.test.tsx.
+  - Disclosure tests updated to open panels before asserting content (rule 4 compliance).
+  - UI label changes: ambiguous duplicate labels resolved (Story Controls inner title removed,
+    Approve Chapter distinguished from Approve, Export Manuscript distinguished from Export tab).
