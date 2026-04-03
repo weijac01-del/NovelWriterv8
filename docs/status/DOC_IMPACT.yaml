@@ -7,26 +7,40 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Test-only pass (PR A): green editor guardrail cleanup and backend/editor contract
-  regression coverage. No production code changed.
-  (1) editor-page.test.tsx rewritten: removed schema-less structured fallback assumptions;
-  replaced null-schema mocks with real MINIMAL_NOVEL_SPEC_JSON_SCHEMA +
-  MINIMAL_NOVEL_SPEC_UI_SCHEMA fixtures; added demolition-guardrail describe block
-  (profile-error blocks guided but allows raw; null profile blocks guided).
-  (2) editor-contract-guardrails.test.tsx added (green subset — B1/B2/B4/B6/B7):
-  B1 profile loading/error/null/undefined blocking; B2 supported_modes strictness;
-  B4 manuscript_field null/missing/non-string blocking; B6 family mismatch;
-  B7 raw/debug separation. B3 (store-mode defaults) and B5 (schema-less structured
-  fallback) deferred to PR B — those tests require the architecture rebuild.
-  (3) tests/test_editor_contract_guardrails.py added: C1–C4 backend guardrails
-  (unknown artifact → 404/422; manuscript save strictness; save/diff identity;
-  profile/detail consistency). All 23 backend tests green on current main.
-  No architecture decisions, governance policy, schema authority, or CURRENT_STATE claims altered.
+  PR B — fail-closed editor rebuild plus deferred contract guardrail tests.
+  Production changes enforce the editor contract that was tested in PR A:
+  (1) editorStore: INITIAL_STATE.mode changed from 'structured' to null sentinel.
+  resetForNewArtifact returns mode to null, not 'structured'. EditorMode type
+  extended to include null.
+  (2) EditorPage: schema-less structured fallback (hardcoded Novel Spec sections)
+  removed. When json_schema or ui_schema is null, the structured editor now shows
+  an Editor contract invalid notice instead of rendering hardcoded Market Positioning,
+  Story Structure, etc.
+  (3) WorkstationPage: family selection changed from artifact-type inference
+  (isManuscript = artifactType === 'manuscript') to profile-driven
+  (isManuscript = profile.canonical_mode === 'manuscript'). Profile errors now
+  block editing entirely instead of falling through to manuscript/structured
+  rendering based on artifact type.
+  Deferred tests now included and green:
+  (a) editor-store-contract.test.ts (B3): 18 tests — fail-closed initial mode,
+  setMode lifecycle, loadArtifact isolation, resetForNewArtifact, payload lifecycle.
+  (b) editor-contract-guardrails.test.tsx (B5): 5 new tests — null-schema must
+  not render hardcoded sections, ui_schema-only incomplete contract, stringified
+  object fields.
+  (c) workstation-editor-contract.test.tsx (B8): 11 tests — structured + manuscript
+  contract parity, profile-driven family selection, profile loading state handling.
+  No architecture canon, governance policy, or CURRENT_STATE claims altered.
+  The rebuild enforces existing contract rules; it does not introduce new modes or surfaces.
 related_code_paths:
-  - frontend/src/test/editor-page.test.tsx
+  - frontend/src/store/editorStore.ts
+  - frontend/src/pages/EditorPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/editor-store-contract.test.ts
   - frontend/src/test/editor-contract-guardrails.test.tsx
-  - tests/test_editor_contract_guardrails.py
+  - frontend/src/test/workstation-editor-contract.test.tsx
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
-  - "PYTHONPATH=. pytest tests/test_editor_contract_guardrails.py -q → 23 passed"
-  - "npm test --prefix frontend → all tests passed (editor-page + editor-contract-guardrails)"
+  - "npx vitest run — 340 tests passed across 43 test files"
+  - "editor-store-contract.test.ts — 18 passed (B3 fail-closed initial mode)"
+  - "editor-contract-guardrails.test.tsx — 27 passed (B1/B2/B4/B5/B6/B7)"
+  - "workstation-editor-contract.test.tsx — 11 passed (B8 cross-surface parity)"

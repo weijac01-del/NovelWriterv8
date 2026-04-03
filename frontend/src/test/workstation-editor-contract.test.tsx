@@ -583,4 +583,3 @@ describe('B8 — WorkstationPage profile loading state handling', () => {
     });
   });
 });
-___BEGIN___COMMAND_DONE_MARKER___0
