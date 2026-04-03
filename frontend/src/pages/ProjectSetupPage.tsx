@@ -8,26 +8,27 @@ import { buildProjectPath } from '../utils/projectRoutes';
 
 type SupportedSetupMode = 'hybrid' | 'quick_draft';
 
-const MODE_DESCRIPTIONS: Record<SupportedSetupMode, { summary: string; details: string[] }> = {
-  hybrid: {
-    summary: 'Balanced governance with flexible upstream documents and standard readiness gates.',
-    details: [
-      'Blueprint lock recommended but not required before drafting',
-      'Stale documents produce warnings (not hard blockers)',
-      'Standard editorial tolerance with moderate planning rigor',
-      'Optional deeper planning documents available',
-    ],
+const MODE_OPTIONS: Array<{
+  key: SupportedSetupMode;
+  title: string;
+  subtitle: string;
+  description: string;
+  badge?: string;
+}> = [
+  {
+    key: 'hybrid',
+    title: 'Guided & Flexible',
+    subtitle: 'Full creative freedom with structured checkpoints.',
+    description: 'Edit your Blueprint anytime, revise as you go. Stale documents produce warnings, not hard blockers. Ideal for most writers.',
+    badge: 'Recommended',
   },
-  quick_draft: {
-    summary: 'Fastest path to a draft with the strongest lock posture and strict enforcement.',
-    details: [
-      'Blueprint must be locked before drafting',
-      'Stale documents are blocking and must be resolved',
-      'Strict readiness threshold and editorial tolerance',
-      'Fewer document branches — minimal planning overhead',
-    ],
+  {
+    key: 'quick_draft',
+    title: 'Fast & Focused',
+    subtitle: 'Streamlined path to a complete draft.',
+    description: 'Stronger locks, fewer decisions, faster output. Blueprint must be locked before drafting. Best when you want speed over flexibility.',
   },
-};
+];
 
 export function ProjectSetupPage() {
   const navigate = useNavigate();
@@ -38,7 +39,6 @@ export function ProjectSetupPage() {
 
   const [title, setTitle] = useState('');
   const [workflowMode, setWorkflowMode] = useState<SupportedSetupMode>('hybrid');
-  const [createdProjectId, setCreatedProjectId] = useState<string | null>(null);
 
   const createProjectMutation = useMutation({
     mutationFn: () =>
@@ -48,12 +48,12 @@ export function ProjectSetupPage() {
         context: {},
       }),
     onSuccess: (project) => {
-      setCreatedProjectId(project.project_id);
       setCurrentProject(project, project.title);
       setMode(project.workflow_mode ?? workflowMode);
       queryClient.invalidateQueries({ queryKey: ['projects'] });
-      addToast('Project created. Project context is now active.', 'success');
-      navigate(buildProjectPath('/dashboard', project.project_id));
+      addToast('Project created — opening guided Workflow.', 'success');
+      // Auto-advance directly to guided workflow
+      navigate(buildProjectPath('/new-run', project.project_id));
     },
     onError: (error: Error) => {
       addToast(`Failed to create project: ${error.message}`, 'error');
@@ -61,69 +61,78 @@ export function ProjectSetupPage() {
   });
 
   const submitDisabled = !title.trim() || createProjectMutation.isPending;
-  const modeInfo = MODE_DESCRIPTIONS[workflowMode];
 
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">New Project Setup</h1>
+          <h1 className="page-title">New Project</h1>
           <p className="page-subtitle">
-            Create a project record, select an operating mode, and capture initial context.
+            Give your novel a working title and choose how you want to work. You can always change details later.
           </p>
         </div>
       </div>
 
       <div className="card" style={{ maxWidth: '860px' }}>
-        <div className="card-body" style={{ display: 'grid', gap: '1rem' }}>
+        <div className="card-body" style={{ display: 'grid', gap: '1.25rem' }}>
+          {/* Title — only required field */}
           <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Project title <span style={{ color: 'var(--color-error)' }}>*</span></div>
+            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+              Working title <span style={{ color: 'var(--color-error)' }}>*</span>
+            </div>
             <input
               className="input"
               placeholder="e.g., The Last Cartographer"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
+              autoFocus
             />
-            {!title.trim() && <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>A title is required to create the project.</p>}
+            {!title.trim() && (
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                A working title is the only thing you need to get started.
+              </p>
+            )}
           </label>
 
+          {/* Mode selection — writer-intent framing */}
           <div>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>Operating mode</div>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-              <button
-                type="button"
-                className={`btn ${workflowMode === 'hybrid' ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setWorkflowMode('hybrid')}
-              >
-                Hybrid
-              </button>
-              <button
-                type="button"
-                className={`btn ${workflowMode === 'quick_draft' ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setWorkflowMode('quick_draft')}
-              >
-                Quick Draft
-              </button>
+            <div className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>
+              How do you want to work?
             </div>
-            <div className="card" style={{ background: 'var(--color-bg-secondary)', padding: '0.75rem' }}>
-              <p className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 500 }}>{modeInfo.summary}</p>
-              <ul style={{ paddingLeft: '1.25rem', margin: 0 }}>
-                {modeInfo.details.map((detail, i) => (
-                  <li key={i} className="text-xs text-muted" style={{ marginBottom: '0.125rem' }}>{detail}</li>
-                ))}
-              </ul>
+            <div className="mode-cards">
+              {MODE_OPTIONS.map((option) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  className={`mode-card ${workflowMode === option.key ? 'mode-card--selected' : ''}`}
+                  onClick={() => setWorkflowMode(option.key)}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <div className="mode-card-title">{option.title}</div>
+                    {option.badge && <span className="mode-card-badge">{option.badge}</span>}
+                  </div>
+                  <div className="mode-card-desc">
+                    <strong>{option.subtitle}</strong> {option.description}
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
 
+          {/* Time estimate */}
+          <div className="time-estimate">
+            ⏱ Your first draft outline in ~3 minutes
+          </div>
+
+          {/* Actions */}
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" disabled={submitDisabled} onClick={() => createProjectMutation.mutate()}>
-              {createProjectMutation.isPending ? 'Creating…' : 'Create Project'}
+            <button
+              className="btn btn-primary btn-lg"
+              disabled={submitDisabled}
+              onClick={() => createProjectMutation.mutate()}
+            >
+              {createProjectMutation.isPending ? 'Creating…' : 'Create Project & Start Workflow'}
             </button>
-            {createdProjectId && (
-              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/new-run', createdProjectId))}>
-                Continue to Workflow
-              </button>
-            )}
           </div>
         </div>
       </div>

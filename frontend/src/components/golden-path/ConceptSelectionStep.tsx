@@ -17,16 +17,26 @@ export function ConceptSelectionStep({
   isSubmitting,
   onGreenlight,
 }: ConceptSelectionStepProps) {
+  const recommendedId = autoSelectedConceptId ?? (concepts.length > 0 ? concepts[0].concept.metadata.id : null);
+
   return (
     <div className="gp-concepts">
       <div className="gp-concepts-header">
-        <h2 className="gp-concepts-title">Review Concepts &amp; Choose One</h2>
+        <h2 className="gp-concepts-title">Choose Your Concept</h2>
         <p className="gp-concepts-subtitle">
-          NovelWriter has completed concept development and scoring. Choose the concept you want to carry forward into the locked blueprint, drafting, editorial review, and export stages.
+          We generated {concepts.length} original concept{concepts.length === 1 ? '' : 's'} for your story. Pick the one that excites you most.
         </p>
-        <p className="gp-concepts-run-id">
-          Workflow ID: <code>{runId}</code>
-        </p>
+        {recommendedId && !isSubmitting && (
+          <div style={{ marginTop: 'var(--space-3)' }}>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => onGreenlight(recommendedId)}
+              style={{ gap: '0.5rem' }}
+            >
+              🎲 Surprise me — use the recommended concept
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="gp-concepts-grid">
