@@ -482,87 +482,13 @@ export function EditorPage() {
     }
     return (
       <div className="editor-body">
-        {/* Metadata section */}
-        <EditorSection title="Metadata">
-          {renderStructuredField('Summary', 'metadata.summary', true)}
-          {renderStructuredField('Status', 'metadata.status')}
-          {renderStructuredField('Version', 'metadata.version')}
-          {renderStructuredField('Tags', 'metadata.tags')}
-        </EditorSection>
-
-        {isNovelSpec && (
-          <>
-            <EditorSection title="Market Positioning">
-              {renderStructuredField('Genre', 'commercial_positioning.genre')}
-              {renderStructuredField('Subgenre', 'commercial_positioning.subgenre')}
-              {renderStructuredField('Target Audience', 'commercial_positioning.audience_segment')}
-              {renderStructuredField('Reader Promise', 'commercial_positioning.promise_statement', true)}
-              {renderStructuredField('Core Tropes', 'commercial_positioning.trope_bundle', true)}
-              {renderStructuredField('Comp Titles', 'commercial_positioning.comps_shape', true)}
-              {renderStructuredField('Series Plan', 'commercial_positioning.series_strategy', true)}
-            </EditorSection>
-
-            {/* Story Architecture */}
-            <EditorSection title="Story Structure">
-              {renderStructuredField('Story Structure Framework', 'story_architecture.beat_model')}
-              {renderStructuredField('Act Summaries', 'story_architecture.act_summaries', true)}
-              {renderStructuredField('Midpoint', 'story_architecture.midpoint_turn', true)}
-              {renderStructuredField('Climax', 'story_architecture.climax_design', true)}
-              {renderStructuredField('Theme', 'story_architecture.theme_statement', true)}
-              {renderStructuredField('Major Twists', 'story_architecture.twist_budget')}
-            </EditorSection>
-
-            {/* Characters */}
-            <EditorSection title="Characters">
-              {renderStructuredField('Characters', 'characters', true)}
-            </EditorSection>
-
-            {/* Settings */}
-            <EditorSection title="World & Setting">
-              {renderStructuredField('Setting Overview', 'setting_plan.setting_overview', true)}
-              {renderStructuredField('Rules', 'setting_plan.rules', true)}
-              {renderStructuredField('Locations', 'setting_plan.locations', true)}
-            </EditorSection>
-
-            {/* Chapter Plan */}
-            <EditorSection title="Chapter Outline">
-              {renderStructuredField('Chapter Outline', 'chapter_plan', true)}
-            </EditorSection>
-
-            {/* Style Controls */}
-            <EditorSection title="Style Guide">
-              {renderStructuredField('Style Preset', 'style_controls.palette_id')}
-              {renderStructuredField('Tone', 'style_controls.tone')}
-              {renderStructuredField('Diction', 'style_controls.diction')}
-              {renderStructuredField('Rhythm', 'style_controls.rhythm')}
-              {renderStructuredField('Narrative Distance', 'style_controls.narration_distance')}
-              {renderStructuredField('Content Intensity', 'style_controls.content_intensity')}
-              {renderStructuredField('Avoid', 'style_controls.banned_moves', true)}
-            </EditorSection>
-
-            <EditorSection title="Continuity Notes">
-              {renderStructuredField('Story Facts', 'continuity_plan.canonical_facts', true)}
-              {renderStructuredField('Setups & Payoffs', 'continuity_plan.setup_payoff_pairs', true)}
-              {renderStructuredField('Open Threads', 'continuity_plan.unresolved_threads', true)}
-            </EditorSection>
-          </>
-        )}
-
-        {/* Non-novel-spec artifacts: guided editing not available without a schema contract */}
-        {!isNovelSpec && (
-          <EditorSection title="Document Data">
-            <p className="text-muted text-sm">
-              Guided editing is not available for this artifact type without a schema contract. Use Advanced (JSON) mode to edit the document source directly.
-            </p>
-          </EditorSection>
-        )}
-
-        {/* Validation errors */}
-        {validationErrors.length > 0 && (
-          <div className="mt-4">
-            <ValidationCallout errors={validationErrors} isValid={false} />
-          </div>
-        )}
+        <EmptyState
+          variant="error"
+          title="Editor contract invalid"
+          message="Guided editing is not available for this artifact type without a schema contract."
+          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced (JSON) mode to edit the document source directly, or retry to restore guided editing."
+          action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
+        />
       </div>
     );
   };

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Artifact, ValidationError } from '../types/api';
 
-export type EditorMode = 'structured' | 'manuscript' | 'raw';
+export type EditorMode = 'structured' | 'manuscript' | 'raw' | null;
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface EditorState {
@@ -48,7 +48,7 @@ const INITIAL_STATE = {
   originalPayload: '',
   editedPayload: '',
   isDirty: false,
-  mode: 'structured' as EditorMode,
+  mode: null as EditorMode,
   saveState: 'idle' as SaveState,
   saveError: null,
   validationErrors: [] as ValidationError[],

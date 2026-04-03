@@ -604,7 +604,7 @@ export function WorkstationPage() {
   const specNode = graphData?.nodes.find((node) => node.artifact_id === selectedSpecId)
     ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
-  const isManuscript = artifactType === 'manuscript';
+  const isManuscript = editorProfileQuery.data?.canonical_mode === 'manuscript';
   const isStructuredArtifact = editorProfileQuery.data?.canonical_mode === 'structured';
   const showRuntimeControls = !selectedPacket
     && runtimeControls.length > 0
@@ -2002,6 +2002,17 @@ export function WorkstationPage() {
         </div>
       );
     }
+    /* ── Profile-driven editor family selection ─────────────────────────────── */
+    /* Block editing entirely when profile is missing or errored */
+    if (editorProfileQuery.isError || !editorProfileQuery.data) {
+      return (
+        <div className="structured-data">
+          <p className="text-muted text-sm">
+            Editing is not currently available for this artifact type. Use the document editor for direct access.
+          </p>
+        </div>
+      );
+    }
     if (isStructuredArtifact && parsedPayload && editorProfileQuery.data?.json_schema && editorProfileQuery.data?.ui_schema) {
       return (
         <JsonFormsArtifactEditor
@@ -2014,12 +2025,22 @@ export function WorkstationPage() {
       );
     }
     if (isManuscript && parsedPayload) {
-      const manuscriptHtml = parsedPayload.manuscript_html;
+      const manuscriptField = editorProfileQuery.data?.manuscript_field;
+      if (!manuscriptField) {
+        return (
+          <div className="structured-data">
+            <p className="text-muted text-sm">
+              Editor contract invalid: manuscript field is not specified. Use the document editor or check the artifact state.
+            </p>
+          </div>
+        );
+      }
+      const manuscriptHtml = parsedPayload[manuscriptField];
       if (typeof manuscriptHtml !== 'string') {
         return (
           <div className="structured-data">
             <p className="text-muted text-sm">
-              Manuscript mode cannot render: <code>manuscript_html</code> is missing or not a string. Use the document editor or check the artifact state.
+              Manuscript mode cannot render: <code>{manuscriptField}</code> is missing or not a string. Use the document editor or check the artifact state.
             </p>
           </div>
         );
@@ -2028,7 +2049,7 @@ export function WorkstationPage() {
         <TiptapManuscriptEditor
           content={manuscriptHtml}
           disabled={artifactQuery.data?.lock?.status === 'locked' && !createRevision}
-          onChange={(next) => saveStructuredPayload(setPayloadField(parsedPayload, 'manuscript_html', next))}
+          onChange={(next) => saveStructuredPayload(setPayloadField(parsedPayload, manuscriptField, next))}
         />
       );
     }

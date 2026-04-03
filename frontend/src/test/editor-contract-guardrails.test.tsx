@@ -1,16 +1,13 @@
 /**
  * editor-contract-guardrails.test.tsx
  *
- * Green guardrail test suite for the EditorPage editor contract.
+ * Adversarial test suite for the EditorPage editor contract.
  *
- * These tests assert the correct fail-closed editor contract and all pass
- * on current main.  Tests that require the architecture rebuild (B3 store-mode
- * defaults and B5 schema-less structured fallback) are deferred to PR B.
- *
- * Covered contract rules (green subset):
+ * Covered contract rules:
  *   B1  Editor profile loading / missing / malformed states
  *   B2  Supported-mode strictness
  *   B4  Manuscript contract strictness
+ *   B5  Structured contract strictness (schema-less → block)
  *   B6  Editor-family mismatch
  *   B7  Raw/debug separation
  */
@@ -513,5 +510,123 @@ describe('B7 — raw/debug separation', () => {
     expect(document.querySelector('.editor-raw')).toBeNull();
     // The error message must be the primary visible state
     expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument();
+  });
+});
+
+// ── B5: Structured contract strictness ───────────────────────────────────────
+
+describe('B5 — structured contract strictness', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useEditorStore.getState().resetForNewArtifact();
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: baseArtifact } as never);
+    vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
+    vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: baseArtifact, lock: { status: 'locked' } } as never);
+    vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'artifact-a', artifact: baseArtifact } as never);
+    // NOTE: getArtifactEditorProfile is NOT set here — each test sets it explicitly
+  });
+
+  it('renders JsonForms editor when structured profile has real json_schema and ui_schema', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: baseArtifact } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(realStructuredProfile as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(screen.getByDisplayValue('Story summary text')).toBeInTheDocument());
+    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+  });
+
+  it('does not show fields from outside the ui_schema in guided mode', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: baseArtifact } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(realStructuredProfile as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
+
+    // 'fantasy' is in commercial_positioning.genre, which is NOT in the ui_schema →
+    // it must NOT appear in the guided editor
+    await waitFor(() => expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument());
+    // 'STYLE-001' is in style_controls.palette_id — also not in ui_schema → must not appear
+    expect(screen.queryByDisplayValue('STYLE-001')).not.toBeInTheDocument();
+  });
+
+  it('novel_spec artifact with structured profile but null schema must NOT render hardcoded guided sections', async () => {
+    // null json_schema with canonical_mode=structured must block guided editing entirely,
+    // even for novel_spec artifacts. No hardcoded fallback sections.
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: baseArtifact } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured' as const,
+      supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
+      guided_label: 'Novel Spec Guided Editor',
+      json_schema: null,
+      ui_schema: null,
+      manuscript_field: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    // Wait for the editor title to render — confirms the artifact + profile loaded
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
+
+    await waitFor(() => {
+      // Hardcoded Novel Spec sections must NOT render when schema is null
+      expect(screen.queryByText(/Market Positioning/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Story Structure/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Chapter Outline/)).not.toBeInTheDocument();
+      // No field values from the hardcoded sections should be visible
+      expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
+      expect(screen.queryByDisplayValue('three-act')).not.toBeInTheDocument();
+      expect(screen.queryByDisplayValue('STYLE-001')).not.toBeInTheDocument();
+
+      // The editor must show a schema/contract unavailable notice
+      const schemaNotice = screen.queryByText(/Guided editing is not available.*schema contract/i)
+        ?? screen.queryByText(/schema contract/i)
+        ?? screen.queryByText(/Editor contract invalid/i)
+        ?? screen.queryByText(/not available.*artifact type/i);
+      expect(schemaNotice).not.toBeNull();
+    });
+  });
+
+  it('novel_spec artifact with null ui_schema (only json_schema present) must NOT render hardcoded sections', async () => {
+    // Having json_schema but null ui_schema is also an incomplete contract.
+    // Both must be present for the structured editor to render.
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: baseArtifact } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      ...realStructuredProfile,
+      ui_schema: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
+
+    await waitFor(() => {
+      // Even with json_schema present, if ui_schema is null, the structured editor
+      // must NOT render the hardcoded fallback sections.
+      expect(screen.queryByText(/Market Positioning/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Story Structure/)).not.toBeInTheDocument();
+    });
+  });
+
+  it('structured editor does not render raw JSON-stringified objects as normal text fields', async () => {
+    const artifactWithObject = {
+      ...baseArtifact,
+      metadata: {
+        ...baseArtifact.metadata,
+        summary: { nested: 'should not be stringified' },
+      },
+    };
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: artifactWithObject } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(realStructuredProfile as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+    await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
+
+    // The object value must NOT appear as a stringified JSON string in a text input
+    await waitFor(() => {
+      expect(screen.queryByDisplayValue(/nested.*should not/i)).not.toBeInTheDocument();
+      // JSON.stringify would produce something like {"nested":"should not..."}
+      expect(screen.queryByDisplayValue(/^\{/)).not.toBeInTheDocument();
+    });
   });
 });
