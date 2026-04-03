@@ -204,14 +204,14 @@ export function AppLayout() {
         <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
           <div className="project-rail-header">
             {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
-           <div
-             className={`project-rail-switch ${projectRailCollapsed ? 'project-rail-switch--icon' : ''}`}
+            <div
+             className={`project-rail-current ${projectRailCollapsed ? 'project-rail-current--icon' : ''}`}
              title="Current project"
              aria-label={projectRailCollapsed ? 'Current project' : undefined}
              data-testid="project-rail-current-project"
-           >
-             {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-switch-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
-           </div>
+            >
+             {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-current-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
+            </div>
            {!projectRailCollapsed && hasProject && handoff && (
              <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />

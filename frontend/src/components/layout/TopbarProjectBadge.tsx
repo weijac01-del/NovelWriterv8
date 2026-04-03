@@ -9,7 +9,7 @@ export function TopbarProjectBadge({ label }: TopbarProjectBadgeProps) {
 
   return (
     <div
-      className="topbar-project-indicator shell-polish-focus"
+      className="topbar-project-indicator"
       title="Current project"
       data-testid="topbar-project-badge"
     >

@@ -4776,8 +4776,8 @@ img, svg {
   }
 }
 
-/* ---- Project rail switch ---- */
-.project-rail-switch {
+/* ---- Project rail current project display ---- */
+.project-rail-current {
   display: flex;
   align-items: center;
   width: 100%;
@@ -4789,21 +4789,20 @@ img, svg {
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
   font-family: inherit;
-  cursor: pointer;
-  transition: background var(--transition-fast);
+  cursor: default;
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
 }
 
-.project-rail-switch--icon {
+.project-rail-current--icon {
   justify-content: center;
   width: 36px;
   height: 36px;
   padding: 0;
 }
 
-.project-rail-switch-name {
+.project-rail-current-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

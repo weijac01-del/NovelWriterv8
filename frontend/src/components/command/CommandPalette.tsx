@@ -6,6 +6,8 @@ import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from '../layout/navigationContrac
 import { buildProjectPath } from '../../utils/projectRoutes';
 import { CommandPaletteItem } from './CommandPaletteItem';
 
+const COMMAND_PALETTE_HIDDEN_GLOBAL_PATHS = new Set(['/projects', '/new-project']);
+
 class ResizeObserverNoop {
   observe() {}
   unobserve() {}
@@ -48,6 +50,10 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
   };
 
   const projectItems = useMemo(() => (hasActiveProject ? PROJECT_NAV_ITEMS.map((item) => ({ ...item })) : []), [hasActiveProject]);
+  const globalItems = useMemo(
+    () => GLOBAL_NAV_ITEMS.filter((item) => !COMMAND_PALETTE_HIDDEN_GLOBAL_PATHS.has(item.to)),
+    [],
+  );
 
   if (!isOpen) return null;
 
@@ -85,7 +91,7 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
             <CommandPrimitive.Empty className="shell-cmdk-empty">No matching destinations.</CommandPrimitive.Empty>
 
             <CommandPrimitive.Group heading="Global">
-              {GLOBAL_NAV_ITEMS.map((item) => (
+              {globalItems.map((item) => (
                 <CommandPaletteItem
                   key={`global-${item.to}`}
                   icon={item.icon}

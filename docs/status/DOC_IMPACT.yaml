@@ -7,43 +7,31 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  PR #89 review-fix patch. Specific changes:
-  (1) AppLayout: the global-rail Project Selection action is now the only project-switch path and
-  explicitly calls clearCurrentProject() before navigating to /projects, preserving lastProjectId;
-  the project-rail current-project control and topbar project badge are now informational only and
-  no longer navigate; project-rail empty state text points users to the global rail instead of
-  adding an alternate chooser action; project-gate notice now directs creation to the global rail;
-  (2) ProjectSelectionPage: removed all in-page New Project entry points (hero CTA and persistent
-  grid card) and narrowed empty-state copy to selection + guidance to use the global rail for
-  creation; existing project selection behavior remains unchanged;
-  (3) SpecReviewStep: restored truthful pre-draft checkpoint framing, reinstated explicit approval
-  checkbox gate before locking, removed contradictory success-first header copy, and ensured invalid
-  blueprints render only failure/readiness-warning state while lock action stays disabled;
-  (4) WorkflowContextRail: reduced the component comment/contract to match the fields actually
-  rendered (project title, mode, Writing Studio and Planning Board links);
-  (5) Dark mode parity: system dark now defines the same lower-level token palette as explicit dark
-  instead of only flipping semantic aliases, so explicit Dark and System dark resolve the same
-  component tokens in practice.
+  PR #89 review-fix follow-up patch. Specific changes:
+  (1) CommandPalette now filters out `/projects` and `/new-project`, removing the remaining
+  non-global-rail bypass for project switching and project creation while preserving Search,
+  Settings, and valid project-scoped destinations; the shared global-rail navigation contract
+  remains unchanged;
+  (2) AppLayout/TopbarProjectBadge polish: the project-rail current-project display now uses a
+  dedicated non-interactive class name instead of the old switch/button styling, and the topbar
+  project badge no longer carries interactive focus styling classes; both remain informational only
+  with semantics and affordances aligned to their non-clickable behavior.
   No architecture decisions, schema changes, governance policy, or CURRENT_STATE claims altered.
 related_code_paths:
+  - frontend/src/components/command/CommandPalette.tsx
   - frontend/src/components/layout/AppLayout.tsx
   - frontend/src/components/layout/TopbarProjectBadge.tsx
-  - frontend/src/components/shared/WorkflowContextRail.tsx
   - frontend/src/styles/global.css
-  - frontend/src/pages/ProjectSelectionPage.tsx
-  - frontend/src/components/golden-path/SpecReviewStep.tsx
   - frontend/src/test/command-palette.test.tsx
-  - frontend/src/test/project-selection-page.test.tsx
-  - frontend/src/test/golden-path.test.tsx
   - frontend/src/test/app-redirect.test.tsx
   - frontend/src/test/project-context-truth.test.tsx
   - frontend/src/test/app-routes.test.tsx
+  - frontend/src/test/project-selection-page.test.tsx
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
   - `cd frontend && npm ci`
-  - `cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/project-selection-page.test.tsx src/test/golden-path.test.tsx src/test/app-redirect.test.tsx` → 55 passed
-  - `cd frontend && npx vitest run src/test/project-context-truth.test.tsx src/test/app-routes.test.tsx` → 10 passed
+  - `cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/project-selection-page.test.tsx src/test/app-redirect.test.tsx src/test/project-context-truth.test.tsx src/test/app-routes.test.tsx` → 54 passed
   - `cd frontend && npx tsc -b --noEmit` → passed
-  - Global-rail Project Selection clears active project context while preserving lastProjectId.
-  - Project rail and topbar no longer act as project-switch shortcuts.
-  - Explicit Dark and System dark now define the same token set for existing dark-mode surfaces.
+  - Command palette no longer exposes `/projects` or `/new-project`.
+  - Search and Settings remain available in the command palette.
+  - Project-rail current-project display and topbar project badge remain informational only and no longer use interactive styling hooks.

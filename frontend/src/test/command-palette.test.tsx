@@ -75,11 +75,10 @@ describe('CommandPalette', () => {
     expect(screen.getAllByText('Progress & Quality').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('shows global commands (Project Selection, New Project, Search, Settings)', () => {
+  it('shows only allowed global commands in the palette', () => {
     renderPalette({ isOpen: true, activeProjectId: null });
-    // With no project, only global nav renders, so these should be unique
-    expect(screen.getAllByText('Project Selection').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('New Project').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('Project Selection')).not.toBeInTheDocument();
+    expect(screen.queryByText('New Project')).not.toBeInTheDocument();
     expect(screen.getAllByText('Search').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Settings').length).toBeGreaterThanOrEqual(1);
   });
@@ -139,12 +138,12 @@ describe('CommandPalette', () => {
     const input = screen.getByRole('combobox');
 
     // First item is selected by default.
-    const firstGlobalItem = screen.getByTestId(`cmd-item-global-${GLOBAL_NAV_ITEMS[0].to}`);
+    const firstGlobalItem = screen.getByTestId('cmd-item-global-/search');
     expect(firstGlobalItem).toHaveAttribute('data-selected', 'true');
 
     // ArrowDown moves to second item.
     fireEvent.keyDown(input, { key: 'ArrowDown' });
-    const secondGlobalItem = screen.getByTestId(`cmd-item-global-${GLOBAL_NAV_ITEMS[1].to}`);
+    const secondGlobalItem = screen.getByTestId('cmd-item-global-/settings');
     expect(secondGlobalItem).toHaveAttribute('data-selected', 'true');
     expect(firstGlobalItem).toHaveAttribute('data-selected', 'false');
 
@@ -180,19 +179,23 @@ describe('CommandPalette', () => {
   it('omits project commands when no project is active', () => {
     renderPalette({ isOpen: true, activeProjectId: null });
     expect(screen.queryAllByTestId(/^cmd-item-project-/)).toHaveLength(0);
-    expect(screen.getAllByText('Project Selection').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('New Project').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('Project Selection')).not.toBeInTheDocument();
+    expect(screen.queryByText('New Project')).not.toBeInTheDocument();
   });
 
-  it('preserves the canonical label set from the navigation contract', () => {
+  it('preserves project labels and the allowed global label subset in the palette', () => {
     const expectedProjectLabels = PROJECT_NAV_ITEMS.map((i) => i.label);
-    const expectedGlobalLabels = GLOBAL_NAV_ITEMS.map((i) => i.label);
+    const expectedGlobalLabels = GLOBAL_NAV_ITEMS
+      .filter((i) => i.to !== '/projects' && i.to !== '/new-project')
+      .map((i) => i.label);
 
     renderPalette({ isOpen: true, activeProjectId: 'TEST-001' });
 
     for (const label of [...expectedProjectLabels, ...expectedGlobalLabels]) {
       expect(screen.getAllByText(label).length).toBeGreaterThanOrEqual(1);
     }
+    expect(screen.queryByText('Project Selection')).not.toBeInTheDocument();
+    expect(screen.queryByText('New Project')).not.toBeInTheDocument();
   });
 });
 
@@ -326,9 +329,30 @@ describe('AppLayout — command palette integration', () => {
     fireEvent.keyDown(window, { key: 'k', metaKey: true });
 
     // Command palette items should be present (sidebar also has these labels, so check via testid)
+    expect(screen.queryByTestId('cmd-item-global-/projects')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('cmd-item-global-/new-project')).not.toBeInTheDocument();
+    expect(screen.getByTestId('cmd-item-global-/search')).toBeInTheDocument();
+    expect(screen.getByTestId('cmd-item-global-/settings')).toBeInTheDocument();
     expect(screen.getByTestId(`cmd-item-project-/workstation`)).toBeInTheDocument();
     expect(screen.getByTestId(`cmd-item-project-/planning`)).toBeInTheDocument();
     expect(screen.getByTestId(`cmd-item-project-/dashboard`)).toBeInTheDocument();
+  });
+
+  it('topbar project badge remains non-interactive in semantics and styling hooks', () => {
+    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
+    const badge = screen.getByTestId('topbar-project-badge');
+    expect(badge.tagName).toBe('DIV');
+    expect(badge).not.toHaveClass('shell-polish-focus');
+    expect(badge).toHaveAttribute('title', 'Current project');
+  });
+
+  it('project rail current-project display remains informational in semantics and styling hooks', () => {
+    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
+    const display = screen.getByTestId('project-rail-current-project');
+    expect(display.tagName).toBe('DIV');
+    expect(display).toHaveClass('project-rail-current');
+    expect(display).not.toHaveClass('project-rail-switch');
+    expect(display).toHaveAttribute('title', 'Current project');
   });
 });
 
