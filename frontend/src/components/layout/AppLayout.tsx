@@ -172,8 +172,18 @@ export function AppLayout() {
     <div className="app-layout">
       <motion.aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`} data-testid="global-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
         <div className="sidebar-header">
-          <span className="sidebar-logo-icon" aria-hidden="true">NW</span>
-          {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
+          <div className="sidebar-brand">
+            <span className="sidebar-logo-icon" aria-hidden="true">NW</span>
+            {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
+          </div>
+          <button
+            className="sidebar-header-toggle shell-polish-focus"
+            onClick={toggleGlobalRail}
+            aria-label={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
+            title={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}
+          >
+            <ChevronGlobal size={16} />
+          </button>
         </div>
         <nav className="sidebar-nav" aria-label="Global navigation">
           {GLOBAL_NAV_ITEMS.map((item) => {
@@ -198,17 +208,21 @@ export function AppLayout() {
             );
           })}
         </nav>
-        <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn shell-polish-focus" onClick={toggleGlobalRail} aria-label={globalRailCollapsed ? 'Expand global navigation' : 'Collapse global navigation'}>
-            <span className="sidebar-toggle-arrow" aria-hidden="true"><ChevronGlobal size={16} /></span>
-            {!globalRailCollapsed && <span className="sidebar-toggle-label">Collapse</span>}
-          </button>
-        </div>
       </motion.aside>
 
         <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
           <div className="project-rail-header">
-            {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
+            <div className="project-rail-header-row">
+              {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
+              <button
+                className="sidebar-header-toggle shell-polish-focus"
+                onClick={toggleProjectRail}
+                aria-label={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
+                title={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}
+              >
+                <ChevronProject size={16} />
+              </button>
+            </div>
             <div
              className={`project-rail-current ${projectRailCollapsed ? 'project-rail-current--icon' : ''}`}
              title="Current project"
@@ -257,12 +271,6 @@ export function AppLayout() {
             <div className="project-context-empty-text">{resolution === 'invalid' && isProjectFacingPath(location.pathname) ? 'This route does not resolve to a valid project.' : 'Use Project Selection in the global rail to choose a project.'}</div>
           </div>
         )}
-        <div className="sidebar-toggle">
-          <button className="sidebar-toggle-btn shell-polish-focus" onClick={toggleProjectRail} aria-label={projectRailCollapsed ? 'Expand project navigation' : 'Collapse project navigation'}>
-            <span className="sidebar-toggle-arrow" aria-hidden="true"><ChevronProject size={16} /></span>
-            {!projectRailCollapsed && <span className="sidebar-toggle-label">Collapse</span>}
-          </button>
-        </div>
       </motion.aside>
 
       <div className="main-wrapper">

@@ -15,12 +15,19 @@ const formatValue = (value: unknown): string => {
 };
 
 export function RuntimeControlDetailSummary({ detail }: Props) {
-  const selectedLabel = detail.selected_id || 'Not selected yet';
+  const detailRecord = detail as unknown as Record<string, unknown>;
+  const selectedLabelFromApi = typeof detailRecord.selected_label === 'string'
+    ? (detailRecord.selected_label as string)
+    : null;
+  const selectedLabel = selectedLabelFromApi?.trim() || detail.selected_id?.trim() || 'Not selected yet';
   return (
     <div style={{ marginTop: 12, borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 12 }}>
       <p className="text-sm" style={{ fontWeight: 600 }}>{detail.label}</p>
       <p className="text-xs text-muted">{detail.summary}</p>
-      <p className="text-xs text-muted">Selected: {selectedLabel}</p>
+      <p className="text-xs text-muted">Current setting: {selectedLabel}</p>
+      {!selectedLabelFromApi && detail.selected_id && (
+        <p className="text-xs text-muted">Selection ID: {detail.selected_id}</p>
+      )}
       {detail.provenance && (
         <p className="text-xs text-muted">
           Source: {detail.provenance.source ?? '—'} · Rights: {detail.provenance.rights ?? '—'}

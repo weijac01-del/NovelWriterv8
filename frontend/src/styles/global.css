@@ -380,10 +380,37 @@ img, svg {
 .sidebar-header {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  justify-content: space-between;
   padding: var(--space-4) var(--space-4);
   height: var(--topbar-height);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sidebar-header-toggle {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-slate-200);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.sidebar-header-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .sidebar-logo {
@@ -1152,19 +1179,25 @@ img, svg {
 }
 
 /* ----- Tabs ----- */
+.tabs-shell {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
 .tabs-list {
   display: flex;
-  gap: 0;
-  border-bottom: 2px solid var(--color-border);
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
   overflow-x: auto;
+  padding: var(--space-2);
 }
 
 .tab-btn {
-  padding: var(--space-3) var(--space-4);
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
   color: var(--color-text-secondary);
@@ -1176,16 +1209,52 @@ img, svg {
 
 .tab-btn:hover {
   color: var(--color-text);
+  background: var(--color-bg-secondary);
 }
 
 .tab-btn.active {
   color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg));
+  font-weight: var(--font-semibold);
 }
 
 .tab-content {
-  padding: var(--space-5) 0;
+  padding: var(--space-4);
 }
+
+.governance-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.governance-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  background: var(--color-bg);
+}
+
+.governance-card-title {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-1);
+}
+
+.governance-card-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+.governance-card--success { background: color-mix(in srgb, var(--color-success-light) 70%, var(--color-bg)); }
+.governance-card--warning { background: color-mix(in srgb, var(--color-warning-light) 70%, var(--color-bg)); }
+.governance-card--error { background: color-mix(in srgb, var(--color-error-light) 70%, var(--color-bg)); }
+.governance-card--info { background: color-mix(in srgb, var(--color-primary-light) 70%, var(--color-bg)); }
+.governance-card--locked { background: var(--color-bg-secondary); }
 
 /* ----- Toolbar ----- */
 .toolbar {
@@ -4311,6 +4380,13 @@ img, svg {
   min-height: var(--topbar-height);
 }
 
+.project-rail-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .project-rail-title {
   font-size: var(--text-xs);
   color: var(--color-slate-400);
@@ -5427,6 +5503,14 @@ a:focus-visible {
 [data-theme="dark"] .sidebar-toggle-btn {
   border-color: rgba(255, 255, 255, 0.10);
   color: var(--color-slate-400);
+}
+[data-theme="dark"] .sidebar-header-toggle {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .sidebar-header-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
 }
 [data-theme="dark"] .project-rail-header {
   border-bottom-color: rgba(255, 255, 255, 0.06);

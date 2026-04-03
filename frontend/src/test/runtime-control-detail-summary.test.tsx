@@ -40,6 +40,6 @@ describe('RuntimeControlDetailSummary', () => {
     );
 
     expect(screen.getByText('Unselected framework')).toBeInTheDocument();
-    expect(screen.getByText('Selected: Not selected yet')).toBeInTheDocument();
+    expect(screen.getByText('Current setting: Not selected yet')).toBeInTheDocument();
   });
 });

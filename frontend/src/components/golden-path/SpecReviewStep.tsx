@@ -47,13 +47,13 @@ export function SpecReviewStep({
       <div className="gp-spec-review-panel gp-spec-review-panel--status">
         <div className="gp-spec-review-status">
           <span className={`gp-status-badge ${isValid ? 'gp-status-badge--success' : 'gp-status-badge--error'}`}>
-            {isValid ? '✅ Blueprint Ready' : '❌ Blueprint Needs Changes'}
+            {isValid ? 'Blueprint ready' : 'Blueprint needs changes'}
           </span>
           <span className="gp-status-badge gp-status-badge--info">
-            🔓 {specSummary.lock_status === 'locked' ? 'Locked' : 'Awaiting your approval'}
+            {specSummary.lock_status === 'locked' ? 'Locked' : 'Awaiting your approval'}
           </span>
           <span className="gp-status-badge gp-status-badge--info">
-            🧭 Mode: {workflowModeLabel}
+            Mode: {workflowModeLabel}
           </span>
         </div>
         <p className="text-sm text-muted">
@@ -63,7 +63,7 @@ export function SpecReviewStep({
         {/* Readiness issues */}
         {specSummary.issues.length > 0 && (
           <div className="gp-spec-review-issues">
-            <h3>⚠️ Readiness Issues</h3>
+            <h3>Readiness issues</h3>
             <ul>
               {specSummary.issues.map((issue) => (
                 <li key={issue}>{issue}</li>
@@ -180,7 +180,7 @@ export function SpecReviewStep({
             to={buildProjectPath(`/editor/${encodeURIComponent(specId)}`, projectId, { workflow: 'spec-review' })}
             className="btn btn-secondary"
           >
-            📝 Open Full Blueprint Editor
+            Open full Blueprint Editor
           </Link>
         </div>
       )}
@@ -216,7 +216,7 @@ export function SpecReviewStep({
             disabled={!canLock}
             onClick={onLockAndContinue}
           >
-            {isSubmitting ? '🔄 Locking & Running Workflow…' : '🔒 Lock Blueprint & Continue'}
+            {isSubmitting ? 'Locking and continuing…' : 'Lock Blueprint and continue'}
           </button>
           {!isValid && (
             <p className="gp-spec-review-lock-hint">

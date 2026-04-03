@@ -53,31 +53,62 @@ export function GovernanceSummary({
     return null;
   }
 
+  if (compact) {
+    return (
+      <div className="flex gap-2 flex-wrap" data-testid="governance-summary">
+        {workflowMode && (
+          <Badge
+            label={`Mode: ${formatWorkflowMode(workflowMode)}`}
+            variant="info"
+          />
+        )}
+        {governingState && (
+          <Badge
+            label={formatGoverningState(governingState)}
+            variant={governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral'}
+          />
+        )}
+        {freshnessState && freshnessState !== 'fresh' && (
+          <Badge
+            label={formatFreshnessState(freshnessState)}
+            variant={freshnessVariant(freshnessState)}
+          />
+        )}
+        {reconcileState && reconcileState !== 'not_required' && (
+          <Badge
+            label={formatReconcileState(reconcileState)}
+            variant={reconcileVariant(reconcileState)}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="flex gap-2 flex-wrap" data-testid="governance-summary">
+    <div className="governance-summary" data-testid="governance-summary">
       {workflowMode && (
-        <Badge
-          label={`Mode: ${formatWorkflowMode(workflowMode)}`}
-          variant="info"
-        />
+        <article className="governance-card governance-card--info">
+          <p className="governance-card-title">Workflow mode</p>
+          <p className="governance-card-value">{formatWorkflowMode(workflowMode)}</p>
+        </article>
       )}
       {governingState && (
-        <Badge
-          label={compact ? formatGoverningState(governingState) : `State: ${formatGoverningState(governingState)}`}
-          variant={governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral'}
-        />
+        <article className={`governance-card governance-card--${governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral'}`}>
+          <p className="governance-card-title">Governance state</p>
+          <p className="governance-card-value">{formatGoverningState(governingState)}</p>
+        </article>
       )}
-      {freshnessState && freshnessState !== 'fresh' && (
-        <Badge
-          label={formatFreshnessState(freshnessState)}
-          variant={freshnessVariant(freshnessState)}
-        />
+      {freshnessState && (
+        <article className={`governance-card governance-card--${freshnessVariant(freshnessState)}`}>
+          <p className="governance-card-title">Freshness</p>
+          <p className="governance-card-value">{formatFreshnessState(freshnessState)}</p>
+        </article>
       )}
-      {reconcileState && reconcileState !== 'not_required' && (
-        <Badge
-          label={formatReconcileState(reconcileState)}
-          variant={reconcileVariant(reconcileState)}
-        />
+      {reconcileState && (
+        <article className={`governance-card governance-card--${reconcileVariant(reconcileState)}`}>
+          <p className="governance-card-title">Reconcile</p>
+          <p className="governance-card-value">{formatReconcileState(reconcileState)}</p>
+        </article>
       )}
     </div>
   );
