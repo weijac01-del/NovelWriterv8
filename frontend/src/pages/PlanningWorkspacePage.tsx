@@ -111,7 +111,7 @@ export function PlanningWorkspacePage() {
           </div>
           <p className="page-subtitle">Organize chapter structure with focused binder, outliner, and corkboard views.</p>
           <div style={{ marginTop: 8 }}>
-            <ModeAwareGuidance />
+            <ModeAwareGuidance showGuidance={false} />
           </div>
         </div>
         <div className="page-actions">
@@ -127,7 +127,6 @@ export function PlanningWorkspacePage() {
 
       <div className="planning-toolbar">
         <PlanningBoardTabs view={view} onChange={setView} />
-        <p className="planning-toolbar-hint">Select a view to inspect structure, details, or sequence.</p>
       </div>
 
       {view === 'binder' && (

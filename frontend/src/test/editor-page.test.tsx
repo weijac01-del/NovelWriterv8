@@ -182,8 +182,8 @@ describe('editor page', () => {
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Guided change');
 
-    // Raw mode is hidden behind "Show Advanced" toggle
-    await userEvent.click(screen.getByRole('button', { name: /show advanced/i }));
+    // Raw mode is hidden behind the compact "⋯" advanced toggle button
+    await userEvent.click(screen.getByRole('button', { name: /show advanced editor/i }));
     await userEvent.click(screen.getByRole('button', { name: /advanced \(json\)/i }));
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();

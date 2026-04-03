@@ -85,6 +85,13 @@ export function ProjectSelectionPage() {
 
   return (
     <div>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Projects</h1>
+          <p className="page-subtitle">Select a project to open its governed writing workspace.</p>
+        </div>
+      </div>
+
       {/* ── Welcome Back Banner (returning users with a previous project) ── */}
       {lastProject && lastProjectActivity && (
         <div className="welcome-back-banner">

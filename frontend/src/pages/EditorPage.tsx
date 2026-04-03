@@ -661,7 +661,12 @@ export function EditorPage() {
               variant="info"
             />
           )}
-          <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
+          {/* Only show SaveStateIndicator when it conveys a non-trivial state;
+              "No changes" (idle) is suppressed when isDirty is true to avoid
+              contradicting the "Unsaved changes" badge that follows. */}
+          {(saveState !== 'idle' || !isDirty) && (
+            <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
+          )}
           {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
         </div>
 
@@ -695,6 +700,7 @@ export function EditorPage() {
               <button
                 className="btn btn-sm btn-ghost text-xs"
                 onClick={() => setShowAdvancedMode(true)}
+                aria-label="Show advanced editor"
                 title="Show full document source for power-user editing"
               >
                 ⋯

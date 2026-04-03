@@ -5,7 +5,6 @@ import { globalSearch } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
-import { Badge } from '../components/shared/Badge';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 const KIND_LABELS: Record<string, string> = { run: 'Workflow run', artifact: 'Document' };
@@ -113,13 +112,18 @@ export function SearchPage() {
                         return (
                           <div key={`${result.kind}-${result.id}`} className="binder-row">
                             <div>
-                              <strong>{result.id}</strong>
+                              <strong>
+                                {typeof summary.title === 'string' && summary.title
+                                  ? summary.title
+                                  : result.id}
+                              </strong>
                               <div className="text-sm text-muted">
-                                {projectTitle ? `${projectTitle} • ` : ''}{KIND_LABELS[result.kind] ?? result.kind}
+                                {projectTitle ? `${projectTitle} · ` : ''}
+                                {KIND_LABELS[result.kind] ?? result.kind}
+                                {result.id !== summary.title ? ` · ${result.id}` : ''}
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
-                              {projectId && <Badge label={projectId} variant="neutral" />}
                               <button className="btn btn-secondary btn-sm" onClick={action}>{result.kind === 'run' ? 'Open Workflow' : 'Open Document'}</button>
                             </div>
                           </div>
