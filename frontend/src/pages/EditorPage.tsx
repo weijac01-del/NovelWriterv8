@@ -122,6 +122,7 @@ export function EditorPage() {
   const { setCurrentProject } = useResolvedProject();
 
   const artifact = useEditorStore((s) => s.artifact);
+  const loadedArtifactId = useEditorStore((s) => s.loadedArtifactId);
   const originalPayload = useEditorStore((s) => s.originalPayload);
   const mode = useEditorStore((s) => s.mode);
   const setMode = useEditorStore((s) => s.setMode);
@@ -133,6 +134,7 @@ export function EditorPage() {
   const isValidating = useEditorStore((s) => s.isValidating);
   const isLocked = useEditorStore((s) => s.isLocked);
   const loadArtifact = useEditorStore((s) => s.loadArtifact);
+  const resetForNewArtifact = useEditorStore((s) => s.resetForNewArtifact);
   const updatePayload = useEditorStore((s) => s.updatePayload);
   const markSaving = useEditorStore((s) => s.markSaving);
   const markSaved = useEditorStore((s) => s.markSaved);
@@ -147,37 +149,44 @@ export function EditorPage() {
   const [showAdvancedMode, setShowAdvancedMode] = useState(false);
   const initializedModeArtifactRef = useRef<string | null>(null);
 
-  const { isLoading, isError, refetch } = useQuery({
+  /* ── Reset store when artifact ID changes to prevent cross-artifact state leakage ── */
+  useEffect(() => {
+    if (artifactId && loadedArtifactId && loadedArtifactId !== artifactId) {
+      resetForNewArtifact();
+    }
+  }, [artifactId, loadedArtifactId, resetForNewArtifact]);
+
+  /* ── Single query for artifact detail (eliminates the duplicate-key bug) ── */
+  const artifactQuery = useQuery({
     queryKey: ['artifact-editor', artifactId],
     queryFn: () => getArtifactDetail(artifactId!),
     enabled: !!artifactId,
-    select: (data) => data.artifact,
-    placeholderData: undefined,
   });
+  const isLoading = artifactQuery.isLoading;
+  const isError = artifactQuery.isError;
+  const refetch = artifactQuery.refetch;
+
   const editorProfileQuery = useQuery({
     queryKey: ['artifact-editor-profile', artifactId],
     queryFn: () => getArtifactEditorProfile(artifactId!),
     enabled: !!artifactId,
   });
 
-  const artifactData = useQuery({
-    queryKey: ['artifact-editor', artifactId],
-    queryFn: () => getArtifactDetail(artifactId!),
-    enabled: !!artifactId,
-  });
-
   useEffect(() => {
-    if (artifactData.data?.artifact) {
-      loadArtifact(artifactData.data.artifact);
-    }
-  }, [artifactData.data, loadArtifact]);
+    const incoming = artifactQuery.data?.artifact;
+    if (!incoming) return;
+    /* Identity guard: only load if the incoming artifact matches the URL */
+    const incomingId = incoming.metadata?.id;
+    if (incomingId && artifactId && incomingId !== artifactId) return;
+    loadArtifact(incoming);
+  }, [artifactQuery.data, loadArtifact, artifactId]);
   useEffect(() => {
-    if (!artifactData.data?.project_id) return;
+    if (!artifactQuery.data?.project_id) return;
     setCurrentProject(
-      artifactData.data.project_id,
-      artifactData.data.project_title ?? artifactData.data.project_id,
+      artifactQuery.data.project_id,
+      artifactQuery.data.project_title ?? artifactQuery.data.project_id,
     );
-  }, [artifactData.data?.project_id, artifactData.data?.project_title, setCurrentProject]);
+  }, [artifactQuery.data?.project_id, artifactQuery.data?.project_title, setCurrentProject]);
   useEffect(() => {
     const canonicalMode = editorProfileQuery.data?.canonical_mode;
     if (canonicalMode && artifactId && initializedModeArtifactRef.current !== artifactId) {
@@ -332,7 +341,7 @@ export function EditorPage() {
 
   const isNovelSpec = isNovelSpecArtifact(parsedPayload);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
-  const artifactProjectId = artifactData.data?.project_id ?? null;
+  const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -341,19 +350,73 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
+  const guidedLabel = editorProfileQuery.data?.guided_label ?? 'Guided Editor';
   const modeGuidance = mode === 'structured'
-    ? 'Guided Editor keeps fields aligned to governance schema and is recommended for most revisions.'
+    ? `${guidedLabel} keeps fields aligned to the document schema and is recommended for most edits.`
     : mode === 'manuscript'
-      ? 'Manuscript mode focuses on prose updates while preserving governed document context.'
-      : 'Advanced JSON mode bypasses guardrails; use only when a guided field is unavailable.';
+      ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
+      : 'Advanced JSON mode shows the full document source. Intended for power users and troubleshooting.';
+
+  /** True when every element of an array is a plain string. */
+  const isSimpleStringArray = (v: unknown): v is string[] =>
+    Array.isArray(v) && v.every((item) => typeof item === 'string');
 
   const renderStructuredField = (label: string, path: string, multiline = false) => {
     const value = getNestedValue(parsedPayload, path);
+    const fieldErrors = validationErrors.filter((e) => e.field === path || e.field.startsWith(path + '.'));
+
+    /* ── Simple string-array → editable token list ── */
+    if (isSimpleStringArray(value)) {
+      return (
+        <div className="form-group">
+          <label className="form-label">{label}</label>
+          <div className="field-token-list">
+            {value.length > 0 ? value.map((item, idx) => (
+              <span key={idx} className="field-token">
+                {item}
+                {!isLocked && (
+                  <button
+                    type="button"
+                    className="field-token-remove"
+                    aria-label={`Remove ${item}`}
+                    onClick={() => {
+                      const next = [...value];
+                      next.splice(idx, 1);
+                      handleStructuredChange(path, next);
+                    }}
+                  >×</button>
+                )}
+              </span>
+            )) : <span className="text-muted text-sm">None</span>}
+          </div>
+          {!isLocked && (
+            <input
+              type="text"
+              className={`input input-sm mt-1 ${fieldErrors.length > 0 ? 'input-error' : ''}`}
+              placeholder={`Add ${label.toLowerCase()}…`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  const v = (e.target as HTMLInputElement).value.trim();
+                  if (v) {
+                    handleStructuredChange(path, [...value, v]);
+                    (e.target as HTMLInputElement).value = '';
+                  }
+                }
+              }}
+            />
+          )}
+          {fieldErrors.map((err, i) => (
+            <span key={i} className="form-error">{err.message}</span>
+          ))}
+        </div>
+      );
+    }
+
+    /* ── Complex objects / multiline strings → textarea ── */
     const strValue = typeof value === 'object' && value !== null
       ? JSON.stringify(value, null, 2)
       : String(value ?? '');
-
-    const fieldErrors = validationErrors.filter((e) => e.field === path || e.field.startsWith(path + '.'));
 
     return (
       <div className="form-group">
@@ -610,7 +673,7 @@ export function EditorPage() {
                 className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('structured')}
               >
-                Guided Editor
+                {guidedLabel}
               </button>
             )}
             {(editorProfileQuery.data?.supported_modes ?? ['structured', 'raw']).includes('manuscript') && (
@@ -621,7 +684,7 @@ export function EditorPage() {
                 Manuscript
               </button>
             )}
-            {showAdvancedMode ? (
+            {showAdvancedMode || mode === 'raw' ? (
               <button
                 className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('raw')}
@@ -629,16 +692,13 @@ export function EditorPage() {
                 Advanced (JSON)
               </button>
             ) : (
-              <div className="flex items-center gap-2">
-                <button
-                  className="btn btn-sm btn-ghost"
-                  onClick={() => setShowAdvancedMode(true)}
-                  style={{ fontSize: 11 }}
-                >
-                  Show Advanced
-                </button>
-                <span className="text-xs text-muted">Raw JSON is intended for power users and debugging.</span>
-              </div>
+              <button
+                className="btn btn-sm btn-ghost text-xs"
+                onClick={() => setShowAdvancedMode(true)}
+                title="Show full document source for power-user editing"
+              >
+                ⋯
+              </button>
             )}
           </div>
 
@@ -699,7 +759,7 @@ export function EditorPage() {
         </div>
       </div>
       <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
-        Editor — make governed document updates, validate changes, and lock Blueprint-ready revisions before drafting.
+        Edit this document, check for issues, and save when ready.
       </p>
       <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
         {modeGuidance}

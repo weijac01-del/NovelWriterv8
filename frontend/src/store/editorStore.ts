@@ -7,6 +7,8 @@ export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 interface EditorState {
   // Current artifact
   artifact: Artifact | null;
+  /** The artifact ID currently loaded — used to guard against cross-artifact state. */
+  loadedArtifactId: string | null;
   originalPayload: string;
   editedPayload: string;
   isDirty: boolean;
@@ -28,6 +30,8 @@ interface EditorState {
 
   // Actions
   loadArtifact: (artifact: Artifact) => void;
+  /** Reset the store to empty state — call when artifactId changes before new data loads. */
+  resetForNewArtifact: () => void;
   updatePayload: (payload: string) => void;
   markSaving: () => void;
   markSaved: () => void;
@@ -38,24 +42,31 @@ interface EditorState {
   discardChanges: () => void;
 }
 
-export const useEditorStore = create<EditorState>((set) => ({
+const INITIAL_STATE = {
   artifact: null,
+  loadedArtifactId: null,
   originalPayload: '',
   editedPayload: '',
   isDirty: false,
-  mode: 'structured',
-  saveState: 'idle',
+  mode: 'structured' as EditorMode,
+  saveState: 'idle' as SaveState,
   saveError: null,
-  validationErrors: [],
+  validationErrors: [] as ValidationError[],
   isValidating: false,
   isLocked: false,
+};
+
+export const useEditorStore = create<EditorState>((set) => ({
+  ...INITIAL_STATE,
 
   setMode: (mode) => set({ mode }),
 
   loadArtifact: (artifact) => {
     const payload = JSON.stringify(artifact, null, 2);
+    const artifactId = artifact.metadata?.id ?? null;
     set({
       artifact,
+      loadedArtifactId: artifactId,
       originalPayload: payload,
       editedPayload: payload,
       isDirty: false,
@@ -65,6 +76,8 @@ export const useEditorStore = create<EditorState>((set) => ({
       isLocked: artifact.lock_status === 'locked',
     });
   },
+
+  resetForNewArtifact: () => set(INITIAL_STATE),
 
   updatePayload: (payload) =>
     set((s) => ({
