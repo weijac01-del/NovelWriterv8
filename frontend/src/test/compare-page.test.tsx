@@ -57,7 +57,7 @@ describe('compare page', () => {
 
     await waitFor(() => expect(screen.getByText('Compare Versions')).toBeInTheDocument());
     // The page subtitle should describe both revisions in a single sentence
-    const subtitle = screen.getByText(/Comparing revision/i);
+    const subtitle = screen.getByText(/Comparing version/i);
     expect(subtitle).toHaveTextContent('rev-2');
     expect(subtitle).toHaveTextContent('rev-1');
   });
@@ -85,7 +85,7 @@ describe('compare page', () => {
 
     renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
 
-    await waitFor(() => expect(screen.getByText('Revision Timeline')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Version History')).toBeInTheDocument());
     // Both revision IDs should appear in the timeline (may also appear in the dropdown)
     expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
     expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);
@@ -98,7 +98,7 @@ describe('compare page', () => {
 
     renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
 
-    await waitFor(() => expect(screen.getByText('Revision Timeline')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Version History')).toBeInTheDocument());
     // artifact.revision_history has ['rev-1', 'rev-2'], so both should appear in the timeline
     expect(screen.getAllByText('rev-1').length).toBeGreaterThan(0);
     expect(screen.getAllByText('rev-2').length).toBeGreaterThan(0);

@@ -248,10 +248,10 @@ img, svg {
 }
 
 .sidebar-link.active {
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(59, 130, 246, 0.24);
   color: #ffffff;
   border-left: 3px solid var(--color-blue-400);
-  padding-left: calc(var(--space-2) + 3px);
+  padding-left: calc(var(--space-3) + 3px);
 }
 
 .sidebar-link.active .sidebar-link-icon {
@@ -281,7 +281,7 @@ img, svg {
 
 .global-rail.collapsed .sidebar-link.active,
 .project-rail.collapsed .sidebar-link.active {
-  background: rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.30);
   border-left-color: var(--color-blue-400);
   padding-left: calc(var(--space-2) - 3px);
 }
@@ -304,9 +304,9 @@ img, svg {
   width: 100%;
   padding: var(--space-1) var(--space-2);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-md);
-  color: var(--color-slate-300);
+  color: var(--color-slate-200);
   cursor: pointer;
   font-size: var(--text-xs);
   transition: all var(--transition-fast);
@@ -314,9 +314,9 @@ img, svg {
 }
 
 .sidebar-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .sidebar-toggle-arrow {
@@ -1623,8 +1623,8 @@ img, svg {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
-  padding: var(--space-12) var(--space-6);
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
   text-align: center;
 }
 
@@ -1636,7 +1636,7 @@ img, svg {
 .empty-state-message {
   font-size: var(--text-base);
   color: var(--color-text-secondary);
-  max-width: 320px;
+  max-width: 480px;
 }
 
 /* ----- Confirm Dialog / Modal ----- */
@@ -4107,7 +4107,7 @@ img, svg {
 /* Project rail section label */
 .sidebar-section-label {
   font-size: var(--text-xs);
-  color: var(--color-slate-500);
+  color: var(--color-slate-400);
   font-weight: var(--font-semibold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -4530,7 +4530,7 @@ img, svg {
 }
 
 .sidebar-link .sidebar-link-icon {
-  opacity: 0.75;
+  opacity: 0.85;
   transition: opacity var(--transition-fast);
 }
 

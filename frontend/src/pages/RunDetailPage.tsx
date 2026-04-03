@@ -310,7 +310,7 @@ export function RunDetailPage() {
                 to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
                 className="graph-node"
               >
-                <span>📦</span>
+                <span>📄</span>
                 <span className="text-mono text-sm">{artifactId}</span>
               </Link>
             ))}

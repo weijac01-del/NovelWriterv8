@@ -176,12 +176,12 @@ function formatFocusPacketLabel(packet: ChapterPacket): string {
 function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPacket | null): string | null {
   if (focus === 'editorial') {
     return selectedPacket
-      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can resolve editorial blockers and QA findings in project context.`
+      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can resolve editorial blockers and findings in project context.`
       : null;
   }
   if (focus === 'revision') {
     return selectedPacket
-      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can work through the active revision lane in the governed project flow.`
+      ? `Workflow handoff opened ${formatFocusPacketLabel(selectedPacket)} so you can work through the active editorial pass in the governed project flow.`
       : null;
   }
   if (focus === 'export') {
@@ -856,7 +856,7 @@ export function WorkstationPage() {
       });
     },
     onSuccess: (result) => {
-      addToast(createRevision ? `Saved as revision ${result.artifact_id}` : 'Document saved', 'success');
+      addToast(createRevision ? `Saved as new version (${result.artifact_id})` : 'Document saved', 'success');
       queryClient.invalidateQueries({ queryKey: ['artifact-workstation', artifactId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       queryClient.invalidateQueries({ queryKey: ['planning-grid', projectId] });
@@ -939,7 +939,13 @@ export function WorkstationPage() {
       setLatestExport({ label: result.label, download_url: result.download_url });
       addToast(`${result.label} ready`, 'success');
     },
-    onError: (error) => addToast(`Export failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => {
+      const raw = error instanceof Error ? error.message : 'Unknown error';
+      const writerMsg = raw
+        .replace(/\bArtifact not found\b/gi, 'Document not found')
+        .replace(/\bartifact\b/gi, 'document');
+      addToast(`Export failed: ${writerMsg}`, 'error');
+    },
   });
 
   const runtimeControlMutation = useMutation({
@@ -1016,8 +1022,8 @@ export function WorkstationPage() {
         .map((task) => task.task_id);
       return reviseChapterPacket(selectedPacket.packet_id, { lane, taskIds }, projectId);
     },
-    onSuccess: () => handleChapterMutationSuccess('Revision lane applied'),
-    onError: (error) => addToast(`Revision failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onSuccess: () => handleChapterMutationSuccess('Editorial pass applied'),
+    onError: (error) => addToast(`Editorial pass failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
   const chapterRegenerateMutation = useMutation({
@@ -1573,10 +1579,10 @@ export function WorkstationPage() {
           ))}
         </div>
 
-        {/* Revision passes */}
+        {/* Editorial passes */}
         <div className="ws-console-section">
           <div className="flex items-center justify-between">
-            <div className="ws-console-section-title">Revision Passes</div>
+            <div className="ws-console-section-title">Editorial Passes</div>
             <div className="flex gap-2 flex-wrap">
               {openLanes.map((lane) => (
                 <button key={lane} className="btn btn-secondary btn-sm" onClick={() => chapterRevisionMutation.mutate(lane)} disabled={chapterRevisionMutation.isPending}>Run {formatRevisionLane(lane)}</button>
@@ -1938,9 +1944,9 @@ export function WorkstationPage() {
     if (inspectorTab === 'lineage') {
       return (
         <div className="text-sm">
-          <p><strong>Parent:</strong> {lineageQuery.data?.parent_revision ?? '—'}</p>
-          <p><strong>Children:</strong> {(lineageQuery.data?.children ?? []).join(', ') || '—'}</p>
-          <p><strong>History:</strong> {(lineageQuery.data?.revision_history ?? []).join(' → ') || '—'}</p>
+          <p><strong>Parent version:</strong> {lineageQuery.data?.parent_revision ?? '—'}</p>
+          <p><strong>Derived versions:</strong> {(lineageQuery.data?.children ?? []).join(', ') || '—'}</p>
+          <p><strong>Version history:</strong> {(lineageQuery.data?.revision_history ?? []).join(' → ') || '—'}</p>
         </div>
       );
     }
@@ -1995,7 +2001,7 @@ export function WorkstationPage() {
                 <p key={blocker} className="text-xs text-muted">{blocker}</p>
               ))}
               {Object.entries(releaseState.predraft_revision_ids ?? {}).map(([key, value]) => (
-                <p key={key} className="text-xs text-muted">{formatArtifactType(key)}: {value ?? 'No saved revision yet'}</p>
+                <p key={key} className="text-xs text-muted">{formatArtifactType(key)}: {value ?? 'No saved version yet'}</p>
               ))}
               {releaseState.runtime_control_audit?.length ? (
                 <>
@@ -2068,7 +2074,7 @@ export function WorkstationPage() {
             </p>
             {Object.values(currentCheckpoint.validation_state.artifact_states).map((artifactState) => (
               <p key={artifactState.artifact_id} className="text-xs text-muted">
-                {artifactState.artifact_id}: {artifactState.ok ? 'valid' : `blocked (${artifactState.error_count} errors)`}
+                {formatArtifactType(artifactState.artifact_type ?? artifactState.artifact_id)}: {artifactState.ok ? 'ready' : `blocked (${artifactState.error_count} issue${artifactState.error_count === 1 ? '' : 's'})`}
               </p>
             ))}
             {currentCheckpoint.validation_state.missing_control_paths?.map((path) => (
@@ -2232,7 +2238,7 @@ export function WorkstationPage() {
                     checked={createRevision}
                     onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
                   />
-                  Save as revision
+                  Save as new version
                 </label>
                 {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Check &amp; Lock Blueprint</button>}
                 {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}

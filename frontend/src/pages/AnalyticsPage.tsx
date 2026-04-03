@@ -214,9 +214,9 @@ export function AnalyticsPage() {
               </div>
             </div>
             <div className="analytics-kpi-card">
-              <div className="stat-card-label">Revision Rate</div>
+              <div className="stat-card-label">Rework Rate</div>
               <div className="stat-card-value">{formatPercent(data.revision_rate)}</div>
-              <div className="stat-card-meta">Workflows requiring a revision plan</div>
+              <div className="stat-card-meta">Workflows requiring editorial rework</div>
             </div>
             {data.most_common_failure_stage ? (
               <div className="analytics-kpi-card">
@@ -282,7 +282,7 @@ export function AnalyticsPage() {
       {trends && trends.trends.length > 0 && (
         <Card
           title="Editorial Trends"
-          subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Revision rate: ${formatPercent(trends.revision_rate)}`}
+          subtitle={`Overall pass rate: ${formatPercent(trends.overall_pass_rate)} • Rework rate: ${formatPercent(trends.revision_rate)}`}
           className="analytics-surface-card"
         >
           <div className="analytics-trends">

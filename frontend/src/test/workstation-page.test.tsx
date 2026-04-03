@@ -1650,7 +1650,7 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument());
     expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText('Revision Passes')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Editorial Passes')).toBeInTheDocument());
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
   });
 
@@ -1709,7 +1709,7 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /2\. Public Record/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Run Story & Structure' })).toBeInTheDocument());
-    expect(screen.getByText('Revision Passes')).toBeInTheDocument();
+    expect(screen.getByText('Editorial Passes')).toBeInTheDocument();
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
     expect(screen.getByText(/Bring the chapter back into line with the planned debate beat\./i)).toBeInTheDocument();
     expect(screen.getByText(/Proposed fix: Add a visible public-hearing escalation paragraph\./i)).toBeInTheDocument();

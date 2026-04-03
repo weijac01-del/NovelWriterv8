@@ -177,8 +177,8 @@ export function DashboardPage() {
               <Badge label={formatProjectState(handoff.workflow_status)} variant={handoff.workflow_status === 'completed' ? 'success' : handoff.workflow_status === 'failed' ? 'error' : 'info'} />
               {handoff.spec_locked && <Badge label="Blueprint Locked" variant="success" />}
               {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
-              {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: QA checks passed, revision gates cleared, and Blueprint is locked." />}
-              {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve all QA issues and pass revision gates before exporting." />}
+              {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: editorial checks passed, readiness gates cleared, and Blueprint is locked." />}
+              {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve editorial issues and pass all readiness gates before exporting." />}
             </div>
           </div>
           <div className="card-body">

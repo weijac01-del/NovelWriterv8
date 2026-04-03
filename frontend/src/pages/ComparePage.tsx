@@ -123,7 +123,7 @@ export function ComparePage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Compare Versions</h1>
-          <p className="page-subtitle">Comparing revision {artifact?.revision_id ?? 'current'} with revision {otherRevision} — see how the document changed between these versions</p>
+          <p className="page-subtitle">Comparing version {artifact?.revision_id ?? 'current'} with version {otherRevision} — see how the document changed between these versions</p>
           <p className="text-xs text-muted">
             Use this view to confirm exactly what changed before accepting, revising, or exporting the current document version.
           </p>
@@ -193,7 +193,7 @@ export function ComparePage() {
           <ol className="text-sm text-muted" style={{ marginTop: 10, paddingLeft: 18 }}>
             <li>Confirm story intent is preserved for each changed section.</li>
             <li>Verify no governed constraints were unintentionally removed.</li>
-            <li>If uncertain, return to Writing Studio and create a new revision before export.</li>
+            <li>If uncertain, return to Writing Studio and save a new version before exporting.</li>
           </ol>
         </Card>
       </div>
@@ -207,7 +207,7 @@ export function ComparePage() {
 
       {revisionRows.length > 0 && (
         <div className="mt-6">
-          <Card title="Revision Timeline" subtitle="Trust context for compare and acceptance decisions">
+          <Card title="Version History" subtitle="Trust context for compare and acceptance decisions">
             <div className="revision-timeline">
               {revisionRows.map((row) => (
                 <div key={row.revisionId} className="revision-item">

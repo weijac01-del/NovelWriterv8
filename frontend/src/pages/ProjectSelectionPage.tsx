@@ -175,11 +175,7 @@ export function ProjectSelectionPage() {
         <div className="card-body">
           {projects.length === 0 && recentProjects.length === 0 ? (
             <EmptyState
-              message="No projects yet. Start a new project to establish project context and open the guided Workflow."
-              action={{
-                label: '✨ Start a New Project',
-                onClick: () => navigate('/new-project'),
-              }}
+              message="No projects yet. Use New Project in the navigation to create your first project and open the guided Workflow."
             />
           ) : projects.length === 0 ? (
             <p className="text-sm text-muted">

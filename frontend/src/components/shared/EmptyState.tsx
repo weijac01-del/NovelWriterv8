@@ -38,7 +38,7 @@ const VARIANT_TONES: Record<EmptyStateVariant, string> = {
 
 export function EmptyState({ title, message, detail, variant = 'empty', action }: EmptyStateProps) {
   return (
-    <Surface className="empty-state" style={{ padding: 24, textAlign: 'center' }}>
+    <Surface className="empty-state" style={{ padding: '20px 24px', textAlign: 'center' }}>
       <div
         className="empty-state-icon"
         style={{
