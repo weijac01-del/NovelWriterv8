@@ -294,6 +294,7 @@ describe('editor page', () => {
     expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
     expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
     expect(screen.getByText(/Current style direction/i)).toBeInTheDocument();
+    expect(screen.getByText(/Current next action/i)).toBeInTheDocument();
     expect(screen.queryByText(/Schema Authority/i)).not.toBeInTheDocument();
   });
 

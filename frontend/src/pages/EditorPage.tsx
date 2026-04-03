@@ -336,6 +336,9 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
+  const selectedStyleLabel = runtimeControlCatalogQuery.data?.controls?.find(
+    (control) => control.control_path === 'runtime_controls.style_preset_id',
+  )?.label ?? null;
   const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
   const modeGuidance = mode === 'structured'
     ? `${guidedLabel ?? 'Guided Editor'} keeps the Blueprint focused on writer-facing sections and is recommended for most edits.`
@@ -510,9 +513,9 @@ export function EditorPage() {
               <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
             )}
             {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
-            {runtimeControlCatalogQuery.data?.controls?.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label && (
+            {selectedStyleLabel && (
               <Badge
-                label={`Style: ${runtimeControlCatalogQuery.data.controls.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label}`}
+                label={`Style: ${selectedStyleLabel}`}
                 variant="info"
               />
             )}
@@ -624,6 +627,41 @@ export function EditorPage() {
         <p className="text-xs text-muted" role="status">
         {modeGuidance}
         </p>
+      </div>
+      <div className="editor-status-grid">
+        <div className="editor-status-card">
+          <span className="editor-status-label">Save posture</span>
+          <strong>{isDirty ? 'You have unsaved Blueprint changes.' : 'The current Blueprint is synced.'}</strong>
+          <p className="text-sm text-muted">
+            {isDirty
+              ? 'Save before running readiness or locking so the governing version matches what you reviewed.'
+              : 'You can continue editing or move into readiness when the Blueprint feels solid.'}
+          </p>
+        </div>
+        <div className="editor-status-card">
+          <span className="editor-status-label">Readiness</span>
+          <strong>{validationErrors.length ? `${validationErrors.length} issues still need attention.` : 'No readiness issues are recorded in this session.'}</strong>
+          <p className="text-sm text-muted">
+            Use the readiness check after editing to confirm the Blueprint is complete enough for governed drafting.
+          </p>
+        </div>
+        <div className="editor-status-card editor-status-card--emphasis">
+          <span className="editor-status-label">Current next action</span>
+          <strong>
+            {isLocked
+              ? 'This Blueprint is locked for drafting.'
+              : isDirty
+                ? 'Save the Blueprint.'
+                : 'Run readiness, then lock when approved.'}
+          </strong>
+          <p className="text-sm text-muted">
+            {isLocked
+              ? 'Unlock or save a new version only when the governing baseline truly needs to change.'
+              : selectedStyleLabel
+                ? `Current style direction: ${selectedStyleLabel}.`
+                : 'Keep editing in the guided Blueprint surface rather than raw source mode.'}
+          </p>
+        </div>
       </div>
       {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
         <div className="card mb-3">

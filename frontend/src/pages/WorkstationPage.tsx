@@ -2279,6 +2279,27 @@ export function WorkstationPage() {
           <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Overview</button>
         </div>
       </div>
+      <div className="studio-focus-strip">
+        <div className="studio-focus-card studio-focus-card--emphasis">
+          <span className="studio-focus-label">Workspace focus</span>
+          <strong>{currentWorkspaceTitle}</strong>
+          <p className="text-sm text-muted">{currentWorkspaceMeta}</p>
+        </div>
+        <div className="studio-focus-card">
+          <span className="studio-focus-label">Current next action</span>
+          <strong>{currentCheckpoint?.label ?? 'Review Gate'}</strong>
+          <p className="text-sm text-muted">
+            {handoffFocusSummary ?? 'Keep Blueprint editing, planning, and governance work aligned inside this studio surface.'}
+          </p>
+        </div>
+        <div className="studio-focus-card">
+          <span className="studio-focus-label">Blueprint posture</span>
+          <strong>{specLockStatus === 'locked' ? 'Blueprint locked for governed drafting.' : 'Blueprint open for editing and readiness work.'}</strong>
+          <p className="text-sm text-muted">
+            {selectedStyleLabel ? `Current style direction: ${selectedStyleLabel}.` : 'No style direction is currently surfaced.'}
+          </p>
+        </div>
+      </div>
 
       {handoffFocusSummary && (
         <div className="card ws-handoff-banner" data-testid="workstation-handoff-focus">
@@ -2357,7 +2378,7 @@ export function WorkstationPage() {
                   >
                     Details
                   </button>
-                  {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
+                  {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>{isSpec ? 'Open Blueprint Editor' : 'Full Editor'}</button>}
                 </>
               )}
             </div>

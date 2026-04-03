@@ -48,9 +48,11 @@ describe('artifact detail page', () => {
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
+    expect(screen.getByText(/Current next action/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open blueprint editor/i })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Writer View' }));
-    expect(screen.getByText('Story Structure')).toBeInTheDocument();
+    expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));
     expect(screen.getByRole('option', { name: 'Select a version to compare…' })).toBeInTheDocument();

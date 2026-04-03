@@ -14,13 +14,15 @@ interface TabsProps {
 
 export function Tabs({ tabs, activeTab, onTabChange, children }: TabsProps) {
   return (
-    <div>
-      <div className="tabs-list">
+    <div className="tabs-shell">
+      <div className="tabs-list" role="tablist" aria-label="Document sections">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
             onClick={() => onTabChange(tab.id)}
+            role="tab"
+            aria-selected={activeTab === tab.id}
           >
             {tab.label}
           </button>

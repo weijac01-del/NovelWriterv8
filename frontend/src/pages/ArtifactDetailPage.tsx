@@ -186,6 +186,11 @@ export function ArtifactDetailPage() {
   const artifactProjectTitle = artifactQuery.data.project_title ?? artifactProjectId;
   const isLocked = artifact.lock_status === 'locked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
+  const selectedStyleLabel = runtimeControlCatalogQuery.data?.controls?.find(
+    (control) => control.control_path === 'runtime_controls.style_preset_id',
+  )?.label
+    ?? ((artifact.style_controls as Record<string, unknown> | undefined)?.palette_id as string | undefined)
+    ?? null;
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
@@ -220,6 +225,33 @@ export function ArtifactDetailPage() {
 
   const renderOverview = () => (
     <div className="artifact-detail-stack">
+      <div className="artifact-detail-state-grid">
+        <div className="artifact-detail-state-card artifact-detail-state-card--emphasis">
+          <span className="artifact-detail-state-label">Current next action</span>
+          <strong>
+            {isLocked
+              ? 'Blueprint is locked and ready to govern downstream work.'
+              : dependencies.length > 0
+                ? 'Review impact, then edit or run readiness.'
+                : 'Edit the Blueprint or run readiness next.'}
+          </strong>
+          <p className="text-sm text-muted">
+            {isLocked
+              ? 'Unlock only when the governing baseline truly needs to change.'
+              : 'Use the editor for real changes. This page is the checkpoint and impact overview.'}
+          </p>
+        </div>
+        <div className="artifact-detail-state-card">
+          <span className="artifact-detail-state-label">Readiness signal</span>
+          <strong>{isValid === null ? 'Not checked in this session.' : isValid ? 'Passed in this session.' : `${validationErrors.length} issue(s) need attention.`}</strong>
+          <p className="text-sm text-muted">Readiness and governance belong after editing, not instead of editing.</p>
+        </div>
+        <div className="artifact-detail-state-card">
+          <span className="artifact-detail-state-label">Downstream impact</span>
+          <strong>{dependencies.length ? `${dependencies.length} linked document(s) depend on this artifact.` : 'No linked document impact is currently recorded.'}</strong>
+          <p className="text-sm text-muted">Use impact review before locking, approving, or making governance-sensitive changes.</p>
+        </div>
+      </div>
       <div className="artifact-detail-grid">
         <Card
           title={isNovelSpec ? 'Blueprint Summary' : 'Working Summary'}
@@ -237,9 +269,7 @@ export function ArtifactDetailPage() {
               <MetadataRow label="Blueprint focus" value={artifact.metadata.summary ?? '—'} />
               <MetadataRow
                 label="Style direction"
-                value={runtimeControlCatalogQuery.data?.controls?.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label
-                  ?? ((artifact.style_controls as Record<string, unknown> | undefined)?.palette_id as string | undefined)
-                  ?? '—'}
+                value={selectedStyleLabel ?? '—'}
               />
             </>
           )}
@@ -324,10 +354,25 @@ export function ArtifactDetailPage() {
     if (artifact.metadata.type === 'novel_spec' || payload['story_architecture']) {
       return (
         <div className="flex flex-col gap-4">
+          <Card title="Premise & Positioning">
+            <MetadataRow label="Blueprint focus" value={artifact.metadata.summary ?? '—'} />
+            <MetadataRow label="Genre" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.genre ?? '—')} />
+            <MetadataRow label="Audience" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.audience_segment ?? '—')} />
+            <MetadataRow label="Promise" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.promise_statement ?? '—')} />
+          </Card>
           <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
-          <Card title="Characters">{renderCharacterList(payload['characters'])}</Card>
+          <Card title="Cast">{renderCharacterList(payload['characters'])}</Card>
+          <Card title="World & Continuity">
+            {renderObjectFields({
+              ...((payload['setting_plan'] as Record<string, unknown>) ?? {}),
+              ...((payload['continuity_plan'] as Record<string, unknown>) ?? {}),
+            })}
+          </Card>
           <Card title="Chapter Outline">{renderChapterList(payload['chapter_plan'])}</Card>
-          <Card title="Style Guide">{renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}</Card>
+          <Card title="Story Controls">
+            <MetadataRow label="Style direction" value={selectedStyleLabel ?? '—'} />
+            {renderObjectFields((payload['style_controls'] as Record<string, unknown>) ?? {})}
+          </Card>
         </div>
       );
     }
@@ -495,7 +540,7 @@ export function ArtifactDetailPage() {
     rendered: renderRendered,
     raw: () => (
       <div className="flex flex-col gap-4">
-        <Card title="Document Source Data">
+        <Card title="Technical Source Data" subtitle="This is secondary inspection data, not the primary writer-facing workflow.">
           {renderObjectFields(meaningfulPayload)}
         </Card>
       </div>
@@ -533,7 +578,7 @@ export function ArtifactDetailPage() {
         </div>
 
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ Open Editor</button>
+          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ {isNovelSpec ? 'Open Blueprint Editor' : 'Open Editor'}</button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"

@@ -53,6 +53,61 @@ export function GovernanceSummary({
     return null;
   }
 
+  const items = [
+    workflowMode ? {
+      key: 'mode',
+      title: 'Workflow mode',
+      value: formatWorkflowMode(workflowMode),
+      detail: 'The active governance posture for this document.',
+      variant: 'info' as const,
+    } : null,
+    governingState ? {
+      key: 'governing',
+      title: 'Document state',
+      value: formatGoverningState(governingState),
+      detail: governingState === 'locked'
+        ? 'This version is serving as the governing baseline.'
+        : 'This document can still change before the next governed step.',
+      variant: (governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral') as const,
+    } : null,
+    freshnessState && freshnessState !== 'fresh' ? {
+      key: 'freshness',
+      title: 'Downstream freshness',
+      value: formatFreshnessState(freshnessState),
+      detail: 'Signals whether linked work is still aligned with this document.',
+      variant: freshnessVariant(freshnessState),
+    } : null,
+    reconcileState && reconcileState !== 'not_required' ? {
+      key: 'reconcile',
+      title: 'Reconcile status',
+      value: formatReconcileState(reconcileState),
+      detail: 'Shows whether follow-on review or reconcile work is required.',
+      variant: reconcileVariant(reconcileState),
+    } : null,
+  ].filter(Boolean) as Array<{
+    key: string;
+    title: string;
+    value: string;
+    detail: string;
+    variant: 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'locked';
+  }>;
+
+  if (!items.length) return null;
+
+  if (!compact) {
+    return (
+      <div className="governance-summary-grid" data-testid="governance-summary">
+        {items.map((item) => (
+          <div key={item.key} className={`governance-summary-card governance-summary-card--${item.variant}`}>
+            <span className="governance-summary-title">{item.title}</span>
+            <strong className="governance-summary-value">{item.value}</strong>
+            <span className="governance-summary-detail">{item.detail}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="flex gap-2 flex-wrap" data-testid="governance-summary">
       {workflowMode && (
