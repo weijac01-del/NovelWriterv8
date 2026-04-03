@@ -14,6 +14,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Routes, Route } from 'react-router-dom';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { AppLayout } from '../components/layout/AppLayout';
 import { CommandPalette } from '../components/command/CommandPalette';
 import { renderWithProviders, DEFAULT_TEST_PROJECT } from './utils';
@@ -269,6 +270,41 @@ describe('AppLayout — command palette integration', () => {
   it('does not show the project badge when no project is active', () => {
     renderShell('/projects', null);
     expect(screen.queryByTestId('topbar-project-badge')).not.toBeInTheDocument();
+  });
+
+  it('global rail project selection clears active project context before navigation', async () => {
+    const user = userEvent.setup();
+    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
+
+    expect(useAppStore.getState().currentProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
+    await user.click(screen.getByRole('link', { name: /project selection \(global action\)/i }));
+
+    expect(await screen.findByText('Projects Route')).toBeInTheDocument();
+    expect(useAppStore.getState().currentProjectId).toBeNull();
+    expect(useAppStore.getState().currentProjectTitle).toBeNull();
+    expect(useAppStore.getState().lastProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
+  });
+
+  it('project rail current-project control is informational and does not switch projects', async () => {
+    const user = userEvent.setup();
+    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
+
+    await user.click(screen.getByTestId('project-rail-current-project'));
+
+    expect(screen.getByText('Dashboard Route')).toBeInTheDocument();
+    expect(useAppStore.getState().currentProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
+    expect(screen.queryByText('Projects Route')).not.toBeInTheDocument();
+  });
+
+  it('topbar project badge is informational and does not switch projects', async () => {
+    const user = userEvent.setup();
+    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
+
+    await user.click(screen.getByTestId('topbar-project-badge'));
+
+    expect(screen.getByText('Dashboard Route')).toBeInTheDocument();
+    expect(useAppStore.getState().currentProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
+    expect(screen.queryByText('Projects Route')).not.toBeInTheDocument();
   });
 
   it('shows the correct surface label for the active surface', async () => {

@@ -108,35 +108,8 @@ export function ProjectSelectionPage() {
         <div className="hero-section">
           <h1 className="hero-title">Your next novel starts here</h1>
           <p className="hero-subtitle">
-            From concept to manuscript — AI-powered, writer-governed.
-            NovelWriter develops concepts, builds your Blueprint, plans chapters,
-            drafts your manuscript, and runs Editorial Review — all automatically.
+            Select an existing project to continue. If you need a new project, use the New Project action in the global rail.
           </p>
-          <div className="hero-actions">
-            <button
-              className="btn btn-primary btn-lg"
-              onClick={() => navigate('/new-project')}
-            >
-              Create Your First Project
-            </button>
-          </div>
-          <div className="hero-features">
-            <div className="hero-feature">
-              <div className="hero-feature-icon">💡</div>
-              <div className="hero-feature-label">AI-Generated Concepts</div>
-              <div className="hero-feature-desc">Multiple story concepts scored and ranked for you to choose from</div>
-            </div>
-            <div className="hero-feature">
-              <div className="hero-feature-icon">📋</div>
-              <div className="hero-feature-label">Governed Blueprint</div>
-              <div className="hero-feature-desc">A detailed Novel Blueprint locks your vision as the governing baseline</div>
-            </div>
-            <div className="hero-feature">
-              <div className="hero-feature-icon">📖</div>
-              <div className="hero-feature-label">Full Manuscript</div>
-              <div className="hero-feature-desc">Chapter planning, drafting, Editorial Review, and export — end to end</div>
-            </div>
-          </div>
         </div>
       )}
 
@@ -212,17 +185,6 @@ export function ProjectSelectionPage() {
               );
             })}
 
-            {/* Persistent "New Project" card */}
-            <button
-              className="project-card project-card--new"
-              onClick={() => navigate('/new-project')}
-            >
-              <div className="project-card-new-icon">＋</div>
-              <div className="project-card-title">New Project</div>
-              <div className="project-card-meta" style={{ justifyContent: 'center' }}>
-                <span>Start a new novel</span>
-              </div>
-            </button>
           </div>
         </>
       )}

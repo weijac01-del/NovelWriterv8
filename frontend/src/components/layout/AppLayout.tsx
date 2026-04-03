@@ -80,6 +80,7 @@ export function AppLayout() {
   const toasts = useAppStore((s) => s.toasts);
   const removeToast = useAppStore((s) => s.removeToast);
   const setLastSurface = useAppStore((s) => s.setLastSurface);
+  const clearCurrentProject = useAppStore((s) => s.clearCurrentProject);
   const commandPaletteOpen = useAppStore((s) => s.commandPaletteOpen);
   const openCommandPalette = useAppStore((s) => s.openCommandPalette);
   const closeCommandPalette = useAppStore((s) => s.closeCommandPalette);
@@ -157,6 +158,10 @@ export function AppLayout() {
   const ProjectBadgeIcon = NAVIGATION_ICONS.projectBadge;
   const StatusWarning = NAVIGATION_ICONS.statusWarning;
   const StatusOk = NAVIGATION_ICONS.statusOk;
+  const handleProjectSelection = useCallback(() => {
+    clearCurrentProject();
+    navigate('/projects');
+  }, [clearCurrentProject, navigate]);
 
   return (
     <div className="app-layout">
@@ -172,6 +177,10 @@ export function AppLayout() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={item.to === '/projects' ? (event) => {
+                  event.preventDefault();
+                  handleProjectSelection();
+                } : undefined}
                 className={() => `sidebar-link shell-polish-focus ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
                 title={item.tooltip}
                 aria-label={item.ariaLabel}
@@ -192,14 +201,19 @@ export function AppLayout() {
         </div>
       </motion.aside>
 
-      <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
-        <div className="project-rail-header">
-          {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
-          <button className={`project-rail-switch shell-polish-focus ${projectRailCollapsed ? 'project-rail-switch--icon' : ''}`} onClick={() => navigate('/projects')} title="Change project" aria-label={projectRailCollapsed ? 'Change project' : undefined}>
-            {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-switch-name">{currentProjectTitle ?? activeProjectId ?? 'Select Project'}</span>}
-          </button>
-          {!projectRailCollapsed && hasProject && handoff && (
-            <div className="project-rail-status" data-testid="project-state-indicator">
+        <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
+          <div className="project-rail-header">
+            {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
+           <div
+             className={`project-rail-switch ${projectRailCollapsed ? 'project-rail-switch--icon' : ''}`}
+             title="Current project"
+             aria-label={projectRailCollapsed ? 'Current project' : undefined}
+             data-testid="project-rail-current-project"
+           >
+             {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-switch-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
+           </div>
+           {!projectRailCollapsed && hasProject && handoff && (
+             <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
               <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
               {handoff.has_editorial_issues && <StatusWarning size={14} aria-label="Editorial issues" />}
@@ -235,8 +249,7 @@ export function AppLayout() {
           </nav>
         ) : !projectRailCollapsed && (
           <div className="project-context-empty">
-            <div className="project-context-empty-text">{resolution === 'invalid' && isProjectFacingPath(location.pathname) ? 'This route does not resolve to a valid project.' : 'Select a project to unlock project navigation.'}</div>
-            <button className="btn btn-sm btn-ghost" style={{ marginTop: '0.5rem' }} onClick={() => navigate('/projects')}>Choose project</button>
+            <div className="project-context-empty-text">{resolution === 'invalid' && isProjectFacingPath(location.pathname) ? 'This route does not resolve to a valid project.' : 'Use Project Selection in the global rail to choose a project.'}</div>
           </div>
         )}
         <div className="sidebar-toggle">
@@ -252,13 +265,13 @@ export function AppLayout() {
           <div className="topbar-surface">{surfaceLabel && <span className="topbar-surface-label" data-testid="topbar-surface-label">{surfaceLabel}</span>}</div>
           <TopbarCommandTrigger onClick={openCommandPalette} />
           <div className="topbar-actions">
-            {hasProject && <TopbarProjectBadge label={currentProjectTitle ?? activeProjectId ?? 'Active project'} onClick={() => navigate('/projects')} />}
+            {hasProject && <TopbarProjectBadge label={currentProjectTitle ?? activeProjectId ?? 'Active project'} />}
           </div>
         </header>
 
         <div className="content-area">
           <main className="main-content">
-            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Select or create project first.</div></div>}
+            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Select a project first. Use New Project in the global rail to create one.</div></div>}
             <Outlet />
           </main>
 

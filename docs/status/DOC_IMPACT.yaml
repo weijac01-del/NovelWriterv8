@@ -7,40 +7,43 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  UI/UX overhaul continuation pass — Writing Studio overview redesign + dark mode badge contrast audit. Specific changes:
-  (1) Writing Studio overview landing redesign: header card now shows project title + active
-  checkpoint label from real graphData/checkpointStates; surface cards (Blueprint, Planning Board,
-  Chapter work, Export readiness) each have a left-accent border color and an in-card status Badge
-  driven by real state (specLockStatus, planningValidationState, releaseState); Chapter work card
-  adds a real progress bar (approvedCount/totalCount) using releaseState; accentBorder() helper
-  derives color from computed status — no hardcoded colors, all from CSS variables;
-  (2) Dark mode badge contrast: Badge.tsx hardcoded hex text colors (#166534, #92400e, etc.)
-  replaced with CSS var(--badge-{variant}-text) that resolve correctly in both light and dark mode;
-  semantic badge/status variables added to :root (light), [data-theme="dark"], and
-  @media(prefers-color-scheme:dark); gp-status-badge CSS variants updated to use these variables
-  without hardcoded fallbacks; gp-status-badge--error defined (was used in ResultsStep but missing);
-  (3) Prior sessions: micro-interaction polish (btn:focus-visible, a:focus-visible, page-enter
-  animation, card transition), dead CSS removal (skeleton, onboarding-checklist),
-  terminology fix (QA→editorial trends).
+  PR #89 review-fix patch. Specific changes:
+  (1) AppLayout: the global-rail Project Selection action is now the only project-switch path and
+  explicitly calls clearCurrentProject() before navigating to /projects, preserving lastProjectId;
+  the project-rail current-project control and topbar project badge are now informational only and
+  no longer navigate; project-rail empty state text points users to the global rail instead of
+  adding an alternate chooser action; project-gate notice now directs creation to the global rail;
+  (2) ProjectSelectionPage: removed all in-page New Project entry points (hero CTA and persistent
+  grid card) and narrowed empty-state copy to selection + guidance to use the global rail for
+  creation; existing project selection behavior remains unchanged;
+  (3) SpecReviewStep: restored truthful pre-draft checkpoint framing, reinstated explicit approval
+  checkbox gate before locking, removed contradictory success-first header copy, and ensured invalid
+  blueprints render only failure/readiness-warning state while lock action stays disabled;
+  (4) WorkflowContextRail: reduced the component comment/contract to match the fields actually
+  rendered (project title, mode, Writing Studio and Planning Board links);
+  (5) Dark mode parity: system dark now defines the same lower-level token palette as explicit dark
+  instead of only flipping semantic aliases, so explicit Dark and System dark resolve the same
+  component tokens in practice.
   No architecture decisions, schema changes, governance policy, or CURRENT_STATE claims altered.
 related_code_paths:
+  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/components/layout/TopbarProjectBadge.tsx
+  - frontend/src/components/shared/WorkflowContextRail.tsx
   - frontend/src/styles/global.css
-  - frontend/src/components/shared/Badge.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/AnalyticsPage.tsx
-  - frontend/src/pages/SettingsPage.tsx
   - frontend/src/pages/ProjectSelectionPage.tsx
-  - frontend/src/pages/ProjectSetupPage.tsx
-  - frontend/src/pages/PlanningWorkspacePage.tsx
-  - frontend/src/components/golden-path/ResultsStep.tsx
   - frontend/src/components/golden-path/SpecReviewStep.tsx
-  - frontend/src/components/golden-path/StepIndicator.tsx
-  - frontend/src/store/appStore.ts
+  - frontend/src/test/command-palette.test.tsx
+  - frontend/src/test/project-selection-page.test.tsx
+  - frontend/src/test/golden-path.test.tsx
+  - frontend/src/test/app-redirect.test.tsx
+  - frontend/src/test/project-context-truth.test.tsx
+  - frontend/src/test/app-routes.test.tsx
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
-  - All 275 frontend Vitest tests pass (40 test files).
-  - TypeScript clean: 0 errors.
-  - Badge.tsx uses CSS variables for text color — dark-mode adaptive.
-  - gp-status-badge--error now defined (was referenced in ResultsStep but missing).
-  - Writing Studio overview all data driven from real state (no fabricated values).
-  - No anti-fake-state assertions weakened or deleted.
+  - `cd frontend && npm ci`
+  - `cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/project-selection-page.test.tsx src/test/golden-path.test.tsx src/test/app-redirect.test.tsx` → 55 passed
+  - `cd frontend && npx vitest run src/test/project-context-truth.test.tsx src/test/app-routes.test.tsx` → 10 passed
+  - `cd frontend && npx tsc -b --noEmit` → passed
+  - Global-rail Project Selection clears active project context while preserving lastProjectId.
+  - Project rail and topbar no longer act as project-switch shortcuts.
+  - Explicit Dark and System dark now define the same token set for existing dark-mode surfaces.

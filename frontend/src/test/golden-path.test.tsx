@@ -318,13 +318,12 @@ describe('Golden Path — Results Step', () => {
 
     // Should transition to blueprint review
     await waitFor(() => {
-      expect(screen.getByText('Your Novel Blueprint is Ready')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     expect(screen.getByText('🧭 Mode: Quick Draft')).toBeInTheDocument();
 
-    // Lock button should be directly enabled (no checkbox gate)
-    // Lock and continue
-    await user.click(screen.getByRole('button', { name: /Looks Good — Start Drafting/i }));
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       expect(mockGetGoldenPathRun).toHaveBeenCalledWith('test-run-002');
@@ -348,7 +347,7 @@ describe('Golden Path — Spec Review Confidence Flow', () => {
     mockGetExportCenter.mockResolvedValue({ exports: [] });
   });
 
-  it('lock button is enabled when blueprint is valid (no checkbox gate)', async () => {
+  it('requires explicit approval before a valid blueprint can be locked', async () => {
     const user = userEvent.setup();
 
     renderGoldenPath();
@@ -358,16 +357,26 @@ describe('Golden Path — Spec Review Confidence Flow', () => {
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
-      expect(screen.getByText('Your Novel Blueprint is Ready')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
-    // Lock button should be enabled immediately for valid blueprints
-    const lockButton = screen.getByRole('button', { name: /Looks Good — Start Drafting/i });
+    const lockButton = screen.getByRole('button', { name: /Lock Blueprint & Continue/i });
+    expect(lockButton).toBeDisabled();
+    expect(screen.getByText(/You must confirm your review above before locking/i)).toBeInTheDocument();
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     expect(lockButton).toBeEnabled();
   });
 
-  it('shows health indicator for blueprint readiness', async () => {
+  it('invalid blueprints never render a ready header', async () => {
     const user = userEvent.setup();
+    mockGreenlight.mockResolvedValue({
+      ...specReviewResponse,
+      spec_summary: {
+        ...specReviewResponse.spec_summary,
+        valid: false,
+        issues: ['Missing chapter outline'],
+      },
+    } as never);
 
     renderGoldenPath();
 
@@ -376,11 +385,12 @@ describe('Golden Path — Spec Review Confidence Flow', () => {
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
-      expect(screen.getByText('Your Novel Blueprint is Ready')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
-
-    // Should show health indicator for valid blueprint
-    expect(screen.getByText(/Blueprint Ready/)).toBeInTheDocument();
+    expect(screen.queryByText('Your Novel Blueprint is Ready')).not.toBeInTheDocument();
+    expect(screen.getByText(/Blueprint Needs Changes/)).toBeInTheDocument();
+    expect(screen.getByText(/Missing chapter outline/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Lock Blueprint & Continue/i })).toBeDisabled();
   });
 });
 
@@ -433,9 +443,10 @@ describe('Golden Path — Error States', () => {
     await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
-      expect(screen.getByText('Your Novel Blueprint is Ready')).toBeInTheDocument();
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
-    await user.click(screen.getByRole('button', { name: /Looks Good — Start Drafting/i }));
+    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();

@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Route, Routes } from 'react-router-dom';
 import { ProjectSelectionPage } from '../pages/ProjectSelectionPage';
-import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
 
 vi.mock('../api/client', () => ({
@@ -49,8 +51,46 @@ describe('project selection page', () => {
       expect(screen.getByRole('heading', { name: /Your Projects/ })).toBeInTheDocument(),
     );
 
-    // Should show both projects as cards + the "New Project" card
+    // Should show both projects as cards and no duplicate creation CTA
     expect(screen.getByText('Second Project')).toBeInTheDocument();
-    expect(screen.getByText('New Project')).toBeInTheDocument();
+    expect(screen.queryByText('New Project')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
+  });
+
+  it('does not render in-page new project CTAs when no projects exist', async () => {
+    vi.mocked(getProjects).mockResolvedValue({ projects: [] } as never);
+    useAppStore.setState({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      currentProjectRecord: null,
+      lastProjectId: null,
+    });
+
+    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
+
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/use the New Project action in the global rail/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
+  });
+
+  it('selecting an existing project still navigates to that project dashboard', async () => {
+    const user = userEvent.setup();
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/projects" element={<ProjectSelectionPage />} />
+        <Route path="/dashboard" element={<div>Dashboard Route</div>} />
+      </Routes>,
+      ['/projects'],
+      { preserveProjectContext: true },
+    );
+
+    await user.click(await screen.findByRole('button', { name: /Second Project/i }));
+
+    expect(await screen.findByText('Dashboard Route')).toBeInTheDocument();
+    expect(useAppStore.getState().currentProjectId).toBe('PROJ-002');
   });
 });

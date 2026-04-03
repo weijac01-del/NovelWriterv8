@@ -7,8 +7,8 @@ import { Badge } from './Badge';
 
 /**
  * Mandatory shared context rail for Workflow-focused views.
- * Per 06_UI §5: shows project title, active mode, genre, premise,
- * governing baseline status, and quick links to other surfaces.
+ * Renders the current project title, active mode, and quick links to
+ * Writing Studio and Planning Board when project context is resolved.
  */
 export function WorkflowContextRail() {
   const { currentProjectId, currentProjectTitle } = useResolvedProject();
