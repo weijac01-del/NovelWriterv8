@@ -43,6 +43,11 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
     const params = new URLSearchParams(search);
     return (pathname.startsWith('/workstation') && params.get('tab') !== 'planning') || pathname.startsWith('/editor');
   }
+  if (to === '/runs') {
+    /* Exclude /runs/:id/planning — that belongs to Planning Board, not Workflow History */
+    return (pathname === '/runs' || pathname.startsWith('/runs/'))
+      && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
+  }
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
