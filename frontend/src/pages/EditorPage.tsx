@@ -425,6 +425,18 @@ export function EditorPage() {
       );
     }
 
+    /* ── Non-string arrays (objects, numbers, mixed) → blocked to prevent lossy rendering ── */
+    if (Array.isArray(value)) {
+      return (
+        <div className="form-group">
+          <label className="form-label">{label}</label>
+          <p className="text-muted text-sm">
+            Complex array — use Advanced (JSON) mode to edit this field directly.
+          </p>
+        </div>
+      );
+    }
+
     const strValue = String(value ?? '');
 
     return (
@@ -819,26 +831,26 @@ export function EditorPage() {
         </div>
       )}
 
-      {/* Editor body — blocked until editor contract is known */}
-      {editorProfileQuery.isLoading ? (
+      {/* Editor body — raw/debug mode bypasses profile requirement; guided/manuscript require a valid contract */}
+      {editorProfileQuery.isLoading && mode !== 'raw' ? (
         <div className="editor-body">
           <LoadingSpinner message="Loading editor contract…" />
         </div>
+      ) : mode === 'raw' ? (
+        renderRawEditor()
       ) : editorProfileQuery.isError || !editorProfileQuery.data ? (
         <div className="editor-body">
           <EmptyState
             variant="error"
             title="Editor contract invalid"
-            message="Editing is not currently available for this artifact."
-            detail="The editor profile could not be loaded. Use Advanced (JSON) mode or retry."
+            message="Guided and manuscript editing are not available for this artifact."
+            detail="The editor profile could not be loaded. Use Advanced (JSON) mode to inspect the document source, or retry to restore guided editing."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />
         </div>
-      ) : mode === 'raw'
-        ? renderRawEditor()
-        : mode === 'manuscript'
-          ? renderManuscriptEditor()
-          : renderStructuredEditor()}
+      ) : mode === 'manuscript'
+        ? renderManuscriptEditor()
+        : renderStructuredEditor()}
 
       {/* Confirm dialogs */}
       <ConfirmDialog

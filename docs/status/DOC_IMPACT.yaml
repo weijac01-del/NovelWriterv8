@@ -7,33 +7,37 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Demolition pass: remove fail-open editor behavior.
-  This pass deletes permissive/fallback editor behavior from the frontend and backend
-  without adding new features or changing the governing document taxonomy/architecture.
-  Specific changes:
-  (1) EditorPage: removed supported_modes guessing (?? ['structured','raw']), removed
-  manuscript_field fallback (?? 'draft_text'), removed empty-string coercion for manuscript
-  content, removed JSON-stringify textarea for complex objects, removed generic payload-key
-  iteration for non-novel-spec types, blocked editor body from rendering before editor
-  contract is loaded and validated;
-  (2) WorkstationPage: removed manuscript empty-string coercion, removed generic structured-data
-  fallback renderer (iterated all payload keys);
-  (3) Backend app.py: replaced catch-all generic "Structured Artifact Editor" profile for unknown
-  types with HTTP 422 unsupported, removed payload-shape-sniffing from _looks_like_manuscript_artifact
-  (kept only MANUSCRIPT_ARTIFACT_TYPES check), removed _canonicalize_manuscript_payload
-  save-time coercion (non-canonical payload shapes now rejected with HTTP 400);
-  (4) tests/test_web_app.py: updated test to expect 400 rejection for non-canonical manuscript
-  payload shape instead of 200 canonicalization.
+  Demolition pass follow-up: fix two logical blockers in PR 91 without re-opening any
+  fail-open behavior.
+  (1) BLOCKER 1 — invalid editor profile path lied about Advanced mode:
+  Reordered the editor body conditional so `mode === 'raw'` is checked BEFORE
+  `editorProfileQuery.isError || !editorProfileQuery.data`. Raw mode now bypasses the
+  profile requirement — the user can activate it via the always-visible toolbar ⋯ button
+  and the raw editor will actually render. Guided and manuscript editors remain blocked when
+  the contract is invalid. The EmptyState message was updated to accurately describe what
+  is available ("Use Advanced (JSON) mode to inspect the document source, or retry to
+  restore guided editing").
+  (2) BLOCKER 2 — non-string arrays degraded into lossy string rendering:
+  Added an explicit Array.isArray check (for non-simple-string arrays) in renderStructuredField
+  immediately after the isSimpleStringArray early-return. Arrays of objects, numbers, or mixed
+  arrays now show the same "use Advanced (JSON) mode" blocking notice instead of falling
+  through to String(value ?? '') and rendering as [object Object],...
+  (3) Regression tests: added a new describe block in editor-page.test.tsx with 4 targeted
+  tests covering: invalid profile blocks guided but allows raw; null profile blocks guided;
+  complex arrays blocked not coerced; simple string arrays still use token list. Added
+  useEditorStore.getState().resetForNewArtifact() to beforeEach to prevent Zustand mode
+  state leaking between tests.
   No architecture decisions, governance policy, schema authority, or CURRENT_STATE claims altered.
-  The app is temporarily more restrictive rather than silently misleading.
+  All demolition decisions from PR 91 preserved intact.
 related_code_paths:
   - frontend/src/pages/EditorPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/editor-page.test.tsx
   - src/novelwriter/web/app.py
   - tests/test_web_app.py
   - docs/status/DOC_IMPACT.yaml
 verification_summary:
   - "PYTHONPATH=. pytest tests/ -q → 956 passed, 3 skipped"
-  - "npm test --prefix frontend → 282 passed (40 test files)"
+  - "npm test --prefix frontend → 286 passed (40 test files, 4 new demolition regression tests)"
   - "cd frontend && npx tsc -b --noEmit && npx vite build → passed"
   - "cd frontend && npm run lint → 1 pre-existing error in ConceptSelectionStep.tsx (unrelated)"

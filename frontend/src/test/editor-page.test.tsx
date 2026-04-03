@@ -261,3 +261,132 @@ describe('editor page', () => {
     expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
 });
+
+// ── PR 91 demolition regression tests ───────────────────────────────────────────────────────────
+
+import { useEditorStore } from '../store/editorStore';
+
+describe('editor page — demolition guardrails', () => {
+  beforeEach(() => {
+    // Reset Zustand store between tests — it is a module-level singleton and mode state
+    // leaks between tests if not explicitly cleared.
+    useEditorStore.getState().resetForNewArtifact();
+
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: novelSpecArtifact,
+    } as never);
+    vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
+    vi.mocked(validateAndLockArtifact).mockResolvedValue({
+      ok: true,
+      errors: [],
+      artifact: { ...novelSpecArtifact, lock_status: 'locked' },
+      lock: { status: 'locked', locked_by: 'control-plane' },
+    } as never);
+    vi.mocked(saveArtifact).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact: novelSpecArtifact,
+    } as never);
+  });
+
+  // BLOCKER 1 — invalid profile path must not lie about Advanced mode
+  it('blocks guided editing when editor profile errors but still renders raw mode after user activates it', async () => {
+    vi.mocked(getArtifactEditorProfile).mockRejectedValue(new Error('422 Unsupported artifact type'));
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    // Artifact detail loaded, but profile failed → show invalid-contract state
+    await waitFor(() =>
+      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
+    );
+    // Guided and manuscript editing are blocked
+    expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
+    expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
+
+    // The toolbar ⋯ button is still present so the user can activate Advanced mode
+    const advancedToggle = screen.getByRole('button', { name: /show advanced editor/i });
+    expect(advancedToggle).toBeInTheDocument();
+
+    // Clicking ⋯ and then Advanced (JSON) must actually render the raw editor
+    await userEvent.click(advancedToggle);
+    const advancedBtn = screen.getByRole('button', { name: /advanced \(json\)/i });
+    await userEvent.click(advancedBtn);
+
+    // Raw editor is now visible — the contract-invalid path did not lie
+    const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
+    expect(rawEditor).not.toBeNull();
+
+    // The "Editor contract invalid" message is gone once raw mode is active
+    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+  });
+
+  it('does not render structured or manuscript editor when profile returns no data', async () => {
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(null as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    await waitFor(() =>
+      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
+    );
+
+    // Structured guided inputs must not render
+    expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
+    // Manuscript editor must not render
+    expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
+  });
+
+  // BLOCKER 2 — non-string arrays must not degrade into lossy string rendering
+  it('blocks non-string complex arrays in guided mode instead of rendering them as lossy strings', async () => {
+    const artifactWithComplexArray = {
+      ...novelSpecArtifact,
+      characters: [
+        { name: 'Mara', role: 'protagonist' },
+        { name: 'Jonah', role: 'ally' },
+      ],
+    };
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: artifactWithComplexArray,
+    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Novel Spec Guided Editor',
+      json_schema: null,
+      ui_schema: null,
+      manuscript_field: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+
+    // The Characters section should show the blocked notice, not [object Object]
+    expect(screen.queryByText(/\[object Object\]/)).not.toBeInTheDocument();
+    // The blocked notice for complex arrays must appear
+    expect(screen.getByText(/Complex array — use Advanced \(JSON\) mode/i)).toBeInTheDocument();
+  });
+
+  // BLOCKER 2 — simple string arrays must remain editable (token-list behavior preserved)
+  it('preserves token-list editing for simple string arrays', async () => {
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      guided_label: 'Novel Spec Guided Editor',
+      json_schema: null,
+      ui_schema: null,
+      manuscript_field: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+
+    // banned_moves is ['head hopping'] — a simple string array → rendered as token list
+    expect(screen.getByText('head hopping')).toBeInTheDocument();
+    // The remove button for the token must be present
+    expect(screen.getByRole('button', { name: /Remove head hopping/i })).toBeInTheDocument();
+  });
+});
