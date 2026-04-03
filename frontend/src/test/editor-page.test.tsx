@@ -160,7 +160,7 @@ describe('editor page', () => {
 
     expect(screen.getByText('Unsaved changes')).toBeInTheDocument();
 
-    await userEvent.click(screen.getAllByRole('button', { name: /check for issues/i })[0]);
+    await userEvent.click(screen.getByRole('button', { name: /run readiness check/i }));
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
   });
 
@@ -293,7 +293,7 @@ describe('editor page', () => {
     await waitFor(() => expect(screen.getByTestId('blueprint-guided-editor')).toBeInTheDocument());
     expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
     expect(screen.getByDisplayValue('fantasy')).toBeInTheDocument();
-    expect(screen.getByText(/Suspense Clipped/)).toBeInTheDocument();
+    expect(screen.getByText(/Current style direction/i)).toBeInTheDocument();
     expect(screen.queryByText(/Schema Authority/i)).not.toBeInTheDocument();
   });
 

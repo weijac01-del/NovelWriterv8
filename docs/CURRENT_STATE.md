@@ -26,6 +26,9 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 - Backend runtime: the repo contains FastAPI-backed project, workflow, artifact, workstation, analytics, evaluation, repair, export, and execution endpoints under `src/novelwriter/`.
 - Frontend control plane: the React/Vite app exposes Project Selection, new project setup, Workflow launch/history/detail, Project Overview, Documents browser/detail, editor, compare, Planning Board, Writing Studio, Progress & Quality, search, and settings routes.
+- The Novel Blueprint editor now has a writer-facing guided surface for premise/positioning, story structure, cast, world/continuity, chapter outline, story controls, and readiness; internal shell sections are no longer primary guided-editing content.
+- Advanced JSON/source editing remains available, but it is explicitly secondary to the guided Blueprint editor.
+- The document detail and Writing Studio surfaces now emphasize writer task flow, linked-document impact, and Blueprint editing posture more than raw metadata presentation.
 - Governance/runtime controls: centralized mode policy, governance propagation, evaluation, repair, source-intelligence, and truth-guardrail code paths are present and covered by targeted tests.
 - Operational modes: `hybrid` is the default supported mode and `quick_draft` is the supported constrained mode.
 - Validation surface: backend pytest coverage, frontend Vitest coverage, TypeScript build, lint commands, and CI jobs are present in repo.

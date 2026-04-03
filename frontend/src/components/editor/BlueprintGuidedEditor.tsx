@@ -53,7 +53,7 @@ function isFilled(value: unknown): boolean {
   return value != null;
 }
 
-function fieldErrorCount(errors: ValidationError[], prefixes: string[]): number {
+function fieldErrorCount(errors: ValidationError[], prefixes: readonly string[]): number {
   return errors.filter((error) => prefixes.some((prefix) => error.field === prefix || error.field.startsWith(`${prefix}.`))).length;
 }
 
@@ -286,7 +286,7 @@ export function BlueprintGuidedEditor({
         <label className="form-label">Story framework</label>
         {readonly ? (
           <div className="blueprint-guided-static">
-            {frameworkOptions.find((option) => option.id === value)?.label ?? value || 'Not selected yet'}
+            {(frameworkOptions.find((option) => option.id === value)?.label ?? value) || 'Not selected yet'}
           </div>
         ) : frameworkOptions.length ? (
           <select className="select" value={value} onChange={(event) => updateField('story_architecture.framework_id', event.target.value)}>

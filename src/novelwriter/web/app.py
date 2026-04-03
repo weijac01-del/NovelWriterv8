@@ -663,8 +663,7 @@ def _archive_siege_runtime_control_surfaces_cached(
             selected is None
             and options
             and not (
-                definition["control_path"] == "story_architecture.framework_id"
-                and not selected_id
+                definition["control_path"] == "story_architecture.framework_id" and not selected_id
             )
         ):
             selected = options[0]
@@ -738,7 +737,11 @@ def _selected_framework_id_from_spec(spec_payload: dict[str, Any] | None) -> str
     if not isinstance(spec_payload, dict):
         return None
     framework_id = (spec_payload.get("story_architecture") or {}).get("framework_id")
-    return str(framework_id).strip() if isinstance(framework_id, str) and framework_id.strip() else None
+    return (
+        str(framework_id).strip()
+        if isinstance(framework_id, str) and framework_id.strip()
+        else None
+    )
 
 
 def _project_framework_trace_note(
@@ -1852,7 +1855,8 @@ def _archive_siege_runtime_control_catalog() -> dict[str, Any]:
         "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
         "spec_id": ARCHIVE_SIEGE_SPEC_ID,
         "framework_registry": _story_framework_registry(),
-        "selected_framework_id": framework_surface.get("selected_id") or _archive_siege_selected_framework_id(),
+        "selected_framework_id": framework_surface.get("selected_id")
+        or _archive_siege_selected_framework_id(),
         "controls": surfaces,
         "governance_note": (
             "Archive Siege uses repo libraries and extracted packs as visible runtime controls. "
@@ -1959,7 +1963,12 @@ def _chapter_packet_current_ids(state: dict[str, Any]) -> dict[str, str]:
         return {}
     current_ids: dict[str, str] = {}
     for packet_id, artifact_id in mapping.items():
-        if isinstance(packet_id, str) and packet_id and isinstance(artifact_id, str) and artifact_id:
+        if (
+            isinstance(packet_id, str)
+            and packet_id
+            and isinstance(artifact_id, str)
+            and artifact_id
+        ):
             current_ids[packet_id] = artifact_id
     return current_ids
 
@@ -1996,7 +2005,9 @@ def _discover_chapter_packet_artifacts(project_id: str) -> dict[str, dict[str, A
         if not packet_id:
             continue
         existing = packets.get(packet_id)
-        if existing is None or _chapter_packet_sort_key(payload) > _chapter_packet_sort_key(existing):
+        if existing is None or _chapter_packet_sort_key(payload) > _chapter_packet_sort_key(
+            existing
+        ):
             packets[packet_id] = payload
     return packets
 
@@ -3076,9 +3087,7 @@ def _chapter_packet_seed_payload(
 ) -> dict[str, Any]:
     chapter_number = chapter["chapter_number"]
     packet_id = _chapter_packet_identity(chapter_number, project_id)
-    queue_state, approval_status = _seed_packet_queue_state(
-        chapter_number, project_id=project_id
-    )
+    queue_state, approval_status = _seed_packet_queue_state(chapter_number, project_id=project_id)
     governing_matrix = _archive_siege_governing_matrix(
         {
             "chapter_number": chapter_number,
@@ -3642,6 +3651,7 @@ def _enforce_governance_gate(
     Raises ``HTTPException`` with a structured blocker payload whenever
     governance cannot be evaluated or blocks the operation.
     """
+
     def _governance_error_payload(
         *,
         blockers: list[dict[str, str]],
@@ -4463,6 +4473,7 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
     detail = _golden_path_detail_payload(session)
     workflow_state = _workflow_state_payload(session.run_id)
     stages = detail.get("stages", [])
+
     def _stage_number(stage: dict[str, Any], key: str) -> int | None:
         value = stage.get(key)
         return value if isinstance(value, int) and not isinstance(value, bool) else None
@@ -4502,7 +4513,9 @@ def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
             "cost": _stage_float(stage, "cost"),
             "metrics_completeness": (
                 1.0
-                if isinstance(stage.get("duration_ms"), int) and not isinstance(stage.get("duration_ms"), bool) and stage.get("duration_ms") > 0
+                if isinstance(stage.get("duration_ms"), int)
+                and not isinstance(stage.get("duration_ms"), bool)
+                and stage.get("duration_ms") > 0
                 else 0.0
             ),
         }
@@ -5771,9 +5784,7 @@ def _project_runtime_control_surfaces(project_id: str) -> list[dict[str, Any]]:
         selected_framework_id if selected_framework_id is not None else "",
     )
     return [
-        _project_runtime_control_surface_copy(
-            surface, selected_framework_id=selected_framework_id
-        )
+        _project_runtime_control_surface_copy(surface, selected_framework_id=selected_framework_id)
         for surface in surfaces
     ]
 
@@ -5899,7 +5910,9 @@ def _empty_project_graph_payload(project_id: str, state: dict[str, Any]) -> dict
     return {
         "project_id": project_id,
         "project_title": state.get("project_title", _project_title(project_id)),
-        "run_id": state.get("run_id") or state.get("flagship_run_id") or _project_run_id(project_id),
+        "run_id": state.get("run_id")
+        or state.get("flagship_run_id")
+        or _project_run_id(project_id),
         "flagship_run_id": state.get("flagship_run_id")
         or state.get("run_id")
         or _project_run_id(project_id),
@@ -6041,19 +6054,14 @@ def _project_governing_context(
     spec_payload: dict[str, Any] | None = None,
     runtime_controls: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    spec = (
-        spec_payload
-        or (
-            (_read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload())
-            if _is_archive_siege_demo_project(project_id)
-            else _project_spec_payload(project_id)
-        )
+    spec = spec_payload or (
+        (_read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload())
+        if _is_archive_siege_demo_project(project_id)
+        else _project_spec_payload(project_id)
     )
     runtime = runtime_controls or _project_runtime_controls_payload(project_id)
     framework_id = (
-        _selected_framework_id_from_spec(spec)
-        or _project_selected_framework_id(project_id)
-        or ""
+        _selected_framework_id_from_spec(spec) or _project_selected_framework_id(project_id) or ""
     )
     return {
         "spec": spec,
@@ -6647,7 +6655,9 @@ def _seed_artifact_if_missing(artifact_id: str) -> dict:
 
 def _spec_schema_payload(payload: dict) -> dict[str, Any]:
     schema_payload = {
-        key: deepcopy(value) for key, value in payload.items() if key not in ARTIFACT_METADATA_FIELDS
+        key: deepcopy(value)
+        for key, value in payload.items()
+        if key not in ARTIFACT_METADATA_FIELDS
     }
     dependencies = schema_payload.get("dependencies")
     if isinstance(dependencies, list):
@@ -7861,19 +7871,21 @@ def _bootstrap_chapter_packets(project_id: str) -> None:
             continue
         existing = json.loads(packet_path.read_text(encoding="utf-8"))
         upgraded = json.loads(json.dumps(existing))
-        needs_revision_task_refresh = (
-            upgraded.get("queue_state") == "revision_required"
-            and not upgraded.get("revision_tasks")
-        )
-        needs_upgrade = any(
-            not upgraded.get(field)
-            for field in (
-                "governed_by_spec_revision_id",
-                "structure_artifact_id",
-                "scene_plan_artifact_id",
-                "governing_matrix",
+        needs_revision_task_refresh = upgraded.get(
+            "queue_state"
+        ) == "revision_required" and not upgraded.get("revision_tasks")
+        needs_upgrade = (
+            any(
+                not upgraded.get(field)
+                for field in (
+                    "governed_by_spec_revision_id",
+                    "structure_artifact_id",
+                    "scene_plan_artifact_id",
+                    "governing_matrix",
+                )
             )
-        ) or needs_revision_task_refresh
+            or needs_revision_task_refresh
+        )
         if needs_upgrade:
             payload = _chapter_packet_seed_payload(
                 chapter,
@@ -9598,39 +9610,39 @@ def _workstation_checkpoint_payloads(
             "pending"
             if not has_packets
             else (
-            "running"
-            if any(
-                packet.get("queue_state") in {"planned", "ready_to_draft", "drafting"}
-                for packet in packets
-            )
-            else "completed"
+                "running"
+                if any(
+                    packet.get("queue_state") in {"planned", "ready_to_draft", "drafting"}
+                    for packet in packets
+                )
+                else "completed"
             )
         ),
         "continuity": (
             "pending"
             if not has_packets
             else (
-            "running"
-            if any(packet.get("queue_state") == "continuity_review" for packet in packets)
-            else "completed"
+                "running"
+                if any(packet.get("queue_state") == "continuity_review" for packet in packets)
+                else "completed"
             )
         ),
         "qa": (
             "pending"
             if not has_packets
             else (
-            "running"
-            if any(packet.get("queue_state") == "qa_blocked" for packet in packets)
-            else "completed"
+                "running"
+                if any(packet.get("queue_state") == "qa_blocked" for packet in packets)
+                else "completed"
             )
         ),
         "revision": (
             "pending"
             if not has_packets
             else (
-            "running"
-            if any(packet.get("queue_state") == "revision_required" for packet in packets)
-            else "completed"
+                "running"
+                if any(packet.get("queue_state") == "revision_required" for packet in packets)
+                else "completed"
             )
         ),
         "export": (
@@ -10747,7 +10759,9 @@ def create_app() -> FastAPI:
             derived_unresolved_governance = bool(summary.draft_blocked or summary.export_blocked)
             derived_stale_documents = bool(summary.blocking_impacts)
         except Exception:
-            logger.debug("Governance engine unavailable for mode warnings in project %s", project_id)
+            logger.debug(
+                "Governance engine unavailable for mode warnings in project %s", project_id
+            )
         warnings = get_mode_warnings(
             effective,
             has_stale_documents=(
@@ -11266,7 +11280,13 @@ def create_app() -> FastAPI:
                     detail={
                         "message": "Invalid manuscript payload shape. Expected 'manuscript_html' (string) to be present. Non-canonical field names are rejected and will not be coerced.",
                         "ok": False,
-                        "errors": [{"field": "manuscript_html", "message": "Required string field 'manuscript_html' is missing or not a string.", "type": "invalid_manuscript_shape"}],
+                        "errors": [
+                            {
+                                "field": "manuscript_html",
+                                "message": "Required string field 'manuscript_html' is missing or not a string.",
+                                "type": "invalid_manuscript_shape",
+                            }
+                        ],
                     },
                 )
 
@@ -11350,11 +11370,19 @@ def create_app() -> FastAPI:
     def workstation_project_graph(project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
         state = _load_workstation_state(project_id)
-        if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
+        if (
+            not _is_archive_siege_demo_project(project_id)
+            and _project_spec_id_if_available(project_id) is None
+        ):
             return _empty_project_graph_payload(project_id, state)
         demo_project = _is_archive_siege_demo_project(project_id)
+
         def _graph_artifact_payload(artifact_id: str) -> dict[str, Any] | None:
-            return _read_artifact_for_view(artifact_id) if demo_project else _read_artifact_if_exists(artifact_id)
+            return (
+                _read_artifact_for_view(artifact_id)
+                if demo_project
+                else _read_artifact_if_exists(artifact_id)
+            )
 
         known_artifact_ids = set(_all_artifact_ids())
         if demo_project:
@@ -11582,8 +11610,13 @@ def create_app() -> FastAPI:
         state = _load_workstation_state(project_id)
         if request.parent_id.startswith("project::"):
             demo_project = _is_archive_siege_demo_project(project_id)
+
             def _graph_artifact_payload(artifact_id: str) -> dict[str, Any] | None:
-                return _read_artifact_for_view(artifact_id) if demo_project else _read_artifact_if_exists(artifact_id)
+                return (
+                    _read_artifact_for_view(artifact_id)
+                    if demo_project
+                    else _read_artifact_if_exists(artifact_id)
+                )
 
             known_artifact_ids = set(_all_artifact_ids())
             if demo_project:
@@ -11604,7 +11637,9 @@ def create_app() -> FastAPI:
                     and _graph_artifact_payload(artifact_id) is not None
                 ],
                 all_artifact_ids=sorted(known_artifact_ids),
-                artifact_type_for_id=lambda artifact_id: (_graph_artifact_payload(artifact_id) or {})
+                artifact_type_for_id=lambda artifact_id: (
+                    _graph_artifact_payload(artifact_id) or {}
+                )
                 .get("metadata", {})
                 .get("type"),
             )
@@ -11699,7 +11734,10 @@ def create_app() -> FastAPI:
     @app.get("/api/workstation/runtime-controls/catalog")
     def workstation_runtime_control_catalog(project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
-        if not _is_archive_siege_demo_project(project_id) and _project_spec_id_if_available(project_id) is None:
+        if (
+            not _is_archive_siege_demo_project(project_id)
+            and _project_spec_id_if_available(project_id) is None
+        ):
             return _empty_project_runtime_control_catalog(project_id)
         return _project_runtime_control_catalog(project_id)
 
@@ -12512,10 +12550,9 @@ def create_app() -> FastAPI:
             mode_policy = get_mode_policy(mode)
             lock_document_ids: list[str] = [spec_run.spec.metadata.id]
             if mode_policy.stronger_lock_posture:
-                compiled_snapshot_id = (
-                    getattr(spec_run.spec.compiled_governing_snapshot, "snapshot_id", None)
-                    or getattr(spec_run.spec.governing_baseline, "compiled_snapshot_id", None)
-                )
+                compiled_snapshot_id = getattr(
+                    spec_run.spec.compiled_governing_snapshot, "snapshot_id", None
+                ) or getattr(spec_run.spec.governing_baseline, "compiled_snapshot_id", None)
                 if not compiled_snapshot_id:
                     compiled_snapshot_id = _project_compiled_snapshot(
                         session_project_id,
