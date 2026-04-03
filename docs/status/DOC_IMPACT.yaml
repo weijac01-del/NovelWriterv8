@@ -7,17 +7,10 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass only applies visual and wording polish on existing frontend surfaces
-  (rails, tabs, governance summary cards, runtime-control summary language, and
-  spec-review copy tone) without changing implementation truth, architecture
-  claims, or open-issue status tracked in CURRENT_STATE and ACTIVE_ISSUES.
+  This pass adds a terminology audit report and does not change implementation
+  behavior, architecture truth, or open-issue status.
 related_code_paths:
+  - docs/audits/terminology-audit-2026-04-03.md
   - docs/status/DOC_IMPACT.yaml
-  - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/components/shared/Tabs.tsx
-  - frontend/src/components/shared/GovernanceSummary.tsx
-  - frontend/src/components/workstation/RuntimeControlDetailSummary.tsx
-  - frontend/src/components/golden-path/SpecReviewStep.tsx
-  - frontend/src/styles/global.css
 verification_summary:
-  - "Targeted frontend checks run for layout/tabs/governance/workstation/editor/artifact rendering surfaces."
+  - "Audit-only documentation update; no runtime/frontend/backend code changed."

@@ -154,33 +154,33 @@ describe('B1 — editor profile loading states', () => {
     resolveProfile(realStructuredProfile);
   });
 
-  it('shows Editor contract invalid when profile request errors — guided editor must not render', async () => {
+  it('shows Guided editing unavailable when profile request errors — guided editor must not render', async () => {
     vi.mocked(getArtifactEditorProfile).mockRejectedValue(new Error('422 Unsupported artifact type'));
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument());
 
     // No guided editing must be possible in this state
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
     expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
   });
 
-  it('shows Editor contract invalid when profile resolves to null — no guessed editor', async () => {
+  it('shows Guided editing unavailable when profile resolves to null — no guessed editor', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue(null as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument());
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
   });
 
-  it('shows Editor contract invalid when profile resolves to undefined — no guessed editor', async () => {
+  it('shows Guided editing unavailable when profile resolves to undefined — no guessed editor', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue(undefined as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument());
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
   });
 
@@ -192,7 +192,7 @@ describe('B1 — editor profile loading states', () => {
     await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
     // Profile is present and has a real schema — guided editor renders
     await waitFor(() => expect(screen.getByDisplayValue('Story summary text')).toBeInTheDocument());
-    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Guided editing unavailable/i)).not.toBeInTheDocument();
   });
 });
 
@@ -228,7 +228,7 @@ describe('B2 — supported mode strictness', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument());
 
     // structured toggle must NOT appear unless profile includes 'structured'
-    expect(screen.queryByRole('button', { name: /Novel Spec Guided Editor|Guided Editor/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Blueprint Editor|Guided Editor/i })).not.toBeInTheDocument();
   });
 
   it('does not show Guided Editor toggle when supported_modes only includes manuscript and raw', async () => {
@@ -242,7 +242,7 @@ describe('B2 — supported mode strictness', () => {
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
 
     // No structured/guided toggle should appear
-    expect(screen.queryByRole('button', { name: /Guided Editor|Novel Spec/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Guided Editor|Novel Blueprint/i })).not.toBeInTheDocument();
   });
 
   it('shows both Guided Editor and Manuscript toggles when profile includes both', async () => {
@@ -285,8 +285,8 @@ describe('B4 — manuscript contract strictness', () => {
     // The profile has canonical_mode: 'manuscript' so the page sets mode to 'manuscript'.
     await waitFor(() => {
       // The manuscript render path must show the contract-invalid notice
-      const modeError = screen.queryByText(/Editor contract invalid: manuscript field is not specified/i)
-        ?? screen.queryByText(/manuscript field.*not specified/i);
+      const modeError = screen.queryByText(/Guided editing is unavailable because manuscript content is not configured/i)
+        ?? screen.queryByText(/manuscript content is not configured/i);
       expect(modeError).not.toBeNull();
     });
 
@@ -372,7 +372,7 @@ describe('B4 — manuscript contract strictness', () => {
 
     // The error messages must NOT appear for valid empty content
     expect(screen.queryByText(/manuscript mode cannot render/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Editor contract invalid: manuscript field/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Guided editing unavailable: manuscript field/i)).not.toBeInTheDocument();
   });
 
   it('renders valid manuscript editor for non-empty string content', async () => {
@@ -497,7 +497,7 @@ describe('B7 — raw/debug separation', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument());
 
     // The ⋯ advanced toggle must still exist — raw is always accessible
     const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
@@ -516,12 +516,12 @@ describe('B7 — raw/debug separation', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument());
 
     // Raw textarea must NOT be visible as a fallback default
     expect(document.querySelector('.editor-raw')).toBeNull();
     // The error message must be the primary visible state
-    expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument();
+    expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument();
   });
 });
 
@@ -544,7 +544,7 @@ describe('B5 — structured contract strictness', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(screen.getByDisplayValue('Story summary text')).toBeInTheDocument());
-    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Guided editing unavailable/i)).not.toBeInTheDocument();
   });
 
   it('does not show fields from outside the ui_schema in guided mode', async () => {
@@ -582,7 +582,7 @@ describe('B5 — structured contract strictness', () => {
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
 
     await waitFor(() => {
-      // Hardcoded Novel Spec sections must NOT render when schema is null
+      // Hardcoded Novel Blueprint sections must NOT render when schema is null
       expect(screen.queryByText(/Market Positioning/)).not.toBeInTheDocument();
       expect(screen.queryByText(/Story Structure/)).not.toBeInTheDocument();
       expect(screen.queryByText(/Chapter Outline/)).not.toBeInTheDocument();
@@ -594,7 +594,7 @@ describe('B5 — structured contract strictness', () => {
       // The editor must show a schema/contract unavailable notice
       const schemaNotice = screen.queryByText(/Guided editing is not available.*schema contract/i)
         ?? screen.queryByText(/schema contract/i)
-        ?? screen.queryByText(/Editor contract invalid/i)
+        ?? screen.queryByText(/Guided editing unavailable/i)
         ?? screen.queryByText(/not available.*artifact type/i);
       expect(schemaNotice).not.toBeNull();
     });

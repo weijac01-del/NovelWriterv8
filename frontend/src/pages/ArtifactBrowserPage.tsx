@@ -294,7 +294,7 @@ export function ArtifactBrowserPage() {
           </div>
           <p className="page-subtitle">
             {effectiveScope === 'project'
-              ? `${currentProjectTitle ?? currentProjectId} — Project document library for governed writing artifacts`
+              ? `${currentProjectTitle ?? currentProjectId} — Project document library for governed writing documents`
               : 'Global document library across all projects'}
           </p>
         </div>

@@ -380,9 +380,9 @@ export function EditorPage() {
       <div className="editor-body">
         <EmptyState
           variant="error"
-          title="Editor contract invalid"
-          message="Guided editing is not available for this artifact type without a schema contract."
-          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced Source to inspect the document payload directly, or retry to restore guided editing."
+          title="Guided editing unavailable"
+          message="Guided editing is not available for this document right now."
+          detail="Guided editing needs this document's guided configuration. Use Advanced Source for direct access, or retry to restore guided editing."
           action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
         />
       </div>
@@ -395,7 +395,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Editor contract invalid: manuscript field is not specified. Editing is not available.
+            Guided editing is unavailable because manuscript content is not configured for this document.
           </p>
         </div>
       );
@@ -664,9 +664,9 @@ export function EditorPage() {
         <div className="editor-body">
           <EmptyState
             variant="error"
-            title="Editor contract invalid"
-            message="Guided and manuscript editing are not available for this artifact."
-            detail="The editor profile could not be loaded. Use Advanced Source to inspect the document payload, or retry to restore guided editing."
+            title="Guided editing unavailable"
+            message="Guided and manuscript editing are not available for this document right now."
+            detail="The guided configuration could not be loaded. Use Advanced Source for direct access, or retry to restore guided editing."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />
         </div>

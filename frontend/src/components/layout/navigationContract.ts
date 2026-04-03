@@ -60,7 +60,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'workflowHistory',
     label: 'Workflow History',
     scope: 'project',
-    tooltip: 'Project action: review workflow runs for this project.',
+    tooltip: 'Project action: review workflows for this project.',
     ariaLabel: 'Workflow History (project action)',
   },
   {

@@ -45,7 +45,7 @@ describe('compare page', () => {
     renderWithRoute(<ComparePage />, '/compare/:artifactId/:otherRevision', '/compare/artifact-a/rev-1');
 
     await waitFor(() => expect(screen.getByText('Metadata Comparison')).toBeInTheDocument());
-    expect(screen.getByText('Raw Diff')).toBeInTheDocument();
+    expect(screen.getByText('Source Diff')).toBeInTheDocument();
 
     await userEvent.selectOptions(screen.getByDisplayValue('rev-1'), 'rev-2');
     expect(screen.getByRole('link', { name: /back to document/i })).toBeInTheDocument();

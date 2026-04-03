@@ -146,7 +146,7 @@ const minimalGraph = {
     {
       id: 'artifact::SPEC-TEST-001',
       parent_id: `project::${PROJECT_ID}`,
-      title: 'Novel Spec',
+      title: 'Novel Blueprint',
       kind: 'spec',
       status: 'ready',
       lock_status: 'unlocked',
@@ -230,7 +230,7 @@ const realStructuredProfile = {
   artifact_type: 'novel_spec',
   canonical_mode: 'structured' as const,
   supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Novel Spec Guided Editor',
+  guided_label: 'Blueprint Editor',
   json_schema: {
     type: 'object',
     properties: {
@@ -305,8 +305,8 @@ describe('B8 — WorkstationPage structured editor contract', () => {
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
 
-    await waitFor(() => expect(screen.getByText('Novel Spec')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Spec'));
+    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
+    await userEvent.click(screen.getByText('Novel Blueprint'));
     await waitFor(() => expect(screen.getByText('json-forms-editor')).toBeInTheDocument());
 
     // Guided editing renders only when schema contract is present
@@ -323,8 +323,8 @@ describe('B8 — WorkstationPage structured editor contract', () => {
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
 
-    await waitFor(() => expect(screen.getByText('Novel Spec')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Spec'));
+    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
+    await userEvent.click(screen.getByText('Novel Blueprint'));
 
     await waitFor(() => {
       // Without a real schema, JsonForms editor must NOT render
@@ -343,8 +343,8 @@ describe('B8 — WorkstationPage structured editor contract', () => {
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
 
-    await waitFor(() => expect(screen.getByText('Novel Spec')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Spec'));
+    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
+    await userEvent.click(screen.getByText('Novel Blueprint'));
 
     await waitFor(() => {
       expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
@@ -477,7 +477,7 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       // The correct post-demolition behavior: show a contract-unavailable error state.
       const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
       const manuscriptCannotRender = screen.queryByText(/Manuscript mode cannot render/i);
-      const contractInvalid = screen.queryByText(/Editor contract invalid/i)
+      const contractInvalid = screen.queryByText(/Guided editing is unavailable/i)
         ?? screen.queryByText(/editor.*not available/i);
 
       // At least one of these error states must be shown — no silent manuscript rendering
@@ -522,7 +522,7 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       // Must show a schema/contract unavailable notice
       const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
       const schemaNotice = screen.queryByText(/schema/i);
-      const contractError = screen.queryByText(/Editor contract invalid/i);
+      const contractError = screen.queryByText(/Guided editing is unavailable/i);
       const hasBlockingNotice = editingNotAvailable || schemaNotice || contractError;
       expect(hasBlockingNotice).not.toBeNull();
     });

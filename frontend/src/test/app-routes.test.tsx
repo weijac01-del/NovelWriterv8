@@ -22,7 +22,7 @@ describe('route shell', () => {
     renderWithProviders(
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path="/artifacts" element={<div>Artifacts Route</div>} />
+          <Route path="/artifacts" element={<div>Documents Route</div>} />
         </Route>
       </Routes>,
       ['/artifacts'],
@@ -30,7 +30,7 @@ describe('route shell', () => {
     );
 
     expect(screen.getByText('NovelWriter')).toBeInTheDocument();
-    expect(screen.getByText('Artifacts Route')).toBeInTheDocument();
+    expect(screen.getByText('Documents Route')).toBeInTheDocument();
     // Command palette trigger replaced the old search input
     expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
   });

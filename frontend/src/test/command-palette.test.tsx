@@ -221,7 +221,7 @@ describe('AppLayout — command palette integration', () => {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<div>Dashboard Route</div>} />
           <Route path="/workstation" element={<div>Workstation Route</div>} />
-          <Route path="/runs" element={<div>Runs Route</div>} />
+          <Route path="/runs" element={<div>Workflow History Route</div>} />
           <Route path="/analytics" element={<div>Analytics Route</div>} />
           <Route path="/projects" element={<div>Projects Route</div>} />
           <Route path="/settings" element={<div>Settings Route</div>} />
@@ -374,7 +374,7 @@ describe('AppLayout — nav active states', () => {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<div>Dashboard</div>} />
           <Route path="/workstation" element={<div>Workstation</div>} />
-          <Route path="/runs" element={<div>Runs</div>} />
+          <Route path="/runs" element={<div>Workflow History</div>} />
           <Route path="/analytics" element={<div>Analytics</div>} />
           <Route path="/projects" element={<div>Projects</div>} />
           <Route path="/settings" element={<div>Settings</div>} />

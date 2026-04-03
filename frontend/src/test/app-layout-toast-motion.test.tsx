@@ -101,7 +101,7 @@ function shellRoutes(): ReactNode {
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<div>Dashboard</div>} />
-        <Route path="/runs" element={<div>Runs</div>} />
+        <Route path="/runs" element={<div>Workflow History</div>} />
         <Route path="/projects" element={<div>Projects</div>} />
         <Route path="/settings" element={<div>Settings</div>} />
       </Route>
@@ -143,7 +143,7 @@ describe('AppLayout toasts', () => {
     fireEvent.click(screen.getByRole('link', { name: /workflow history/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Runs')).toBeInTheDocument();
+      expect(screen.getAllByText('Workflow History').length).toBeGreaterThan(0);
     });
 
     expect(sonnerToastFns.success).toHaveBeenCalledTimes(1);

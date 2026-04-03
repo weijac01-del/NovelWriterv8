@@ -158,7 +158,7 @@ export function RunDetailPage() {
               ? `${runProjectTitle} — Follow this workflow session from launch through handoff`
               : 'Follow the progress of a single writing session from launch through handoff'}
           </p>
-          <p className="text-xs text-muted text-mono">Run ID: {checkpointId}</p>
+          <p className="text-xs text-muted text-mono">Workflow ID: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={runStatus} variant={statusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
@@ -195,7 +195,7 @@ export function RunDetailPage() {
       </div>
 
       <div className="mb-6">
-        <Card title="Run Health Summary" subtitle="Current execution posture">
+        <Card title="Workflow Health Summary" subtitle="Current execution posture">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />

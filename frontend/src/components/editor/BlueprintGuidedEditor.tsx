@@ -94,8 +94,8 @@ const DEFAULT_FIELD_LABELS: Record<string, string> = {
   'commercial_positioning.trope_bundle.prefer': 'Preferred Tropes',
   'commercial_positioning.trope_bundle.avoid': 'Avoid Tropes',
   'commercial_positioning.comps_shape': 'Comparable Shape',
-  'commercial_positioning.series_strategy': 'Series Strategy',
-  'story_architecture.beat_model': 'Beat Model',
+  'commercial_positioning.series_strategy': 'Series Plan',
+  'story_architecture.beat_model': 'Story Structure Framework',
   'story_architecture.framework_id': 'Story Framework',
   'story_architecture.framework_notes': 'Framework Notes',
   'story_architecture.act_summaries': 'Act Summaries',
@@ -775,9 +775,9 @@ export function BlueprintGuidedEditor({
             ))}
           </div>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-            <StringListEditor path="continuity_plan.canonical_facts" items={ensureArray(continuityPlan.canonical_facts) as string[]} readonly={readonly} label="Canonical Facts" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.canonical_facts', value)} errors={validationErrors} />
-            <StringListEditor path="continuity_plan.setup_payoff_pairs" items={ensureArray(continuityPlan.setup_payoff_pairs) as string[]} readonly={readonly} label="Setup / Payoff Pairs" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.setup_payoff_pairs', value)} errors={validationErrors} />
-            <StringListEditor path="continuity_plan.unresolved_threads" items={ensureArray(continuityPlan.unresolved_threads) as string[]} readonly={readonly} label="Unresolved Threads" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.unresolved_threads', value)} errors={validationErrors} />
+            <StringListEditor path="continuity_plan.canonical_facts" items={ensureArray(continuityPlan.canonical_facts) as string[]} readonly={readonly} label="Story Facts" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.canonical_facts', value)} errors={validationErrors} />
+            <StringListEditor path="continuity_plan.setup_payoff_pairs" items={ensureArray(continuityPlan.setup_payoff_pairs) as string[]} readonly={readonly} label="Setups & Payoffs" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.setup_payoff_pairs', value)} errors={validationErrors} />
+            <StringListEditor path="continuity_plan.unresolved_threads" items={ensureArray(continuityPlan.unresolved_threads) as string[]} readonly={readonly} label="Open Threads" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('continuity_plan.unresolved_threads', value)} errors={validationErrors} />
           </div>
         </div>
       ))}

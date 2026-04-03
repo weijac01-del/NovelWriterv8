@@ -323,6 +323,32 @@ function summarizeReference(ref: GoverningReference): string {
   return `${ref.label}${locator ? ` (${locator})` : ''}${posture ? ` - ${posture}` : ''}`;
 }
 
+function formatBlueprintVersion(value: string | null | undefined): string {
+  if (!value) return '—';
+  if (/^SPEC-/i.test(value)) return value.replace(/^SPEC-/i, 'Blueprint-');
+  return value;
+}
+
+function formatStoryControlPath(path: string): string {
+  const KNOWN_PATHS: Record<string, string> = {
+    'runtime_controls.genre_bundle_id': 'Genre Bundle',
+    'runtime_controls.style_preset_id': 'Style Preset',
+    'runtime_controls.selected_packs.voice_pack_id': 'Voice Pack',
+    'runtime_controls.selected_packs.diction_pack_id': 'Diction Pack',
+    'runtime_controls.selected_packs.scene_lexicon_pack_id': 'Scene Lexicon Pack',
+    'runtime_controls.selected_packs.phrase_pattern_pack_id': 'Phrase Pattern Pack',
+    'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules Pack',
+    'runtime_controls.selected_packs.narrative_graph_id': 'Narrative Graph',
+  };
+  if (KNOWN_PATHS[path]) return KNOWN_PATHS[path];
+  return path
+    .replace(/^runtime_controls\./, '')
+    .split('.')
+    .map((segment) => segment.replace(/_/g, ' '))
+    .map((segment) => segment.replace(/\b\w/g, (char) => char.toUpperCase()))
+    .join(' → ');
+}
+
 function summarizeObligation(obligation: GoverningObligation): string {
   return `${obligation.label}: ${obligation.summary}`;
 }
@@ -1522,7 +1548,7 @@ export function WorkstationPage() {
         {/* Chapter brief — consolidated from multiple cards */}
         <div className="ws-console-section">
           <div className="ws-console-section-title">Chapter Brief</div>
-          <div className="ws-console-section-row">Blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</div>
+          <div className="ws-console-section-row">Blueprint Version: {formatBlueprintVersion(governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? null)}</div>
           {selectedFrameworkLabel && <div className="ws-console-section-row">Framework: {selectedFrameworkLabel}</div>}
           <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')}</div>
           <div className="ws-console-section-row">POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
@@ -1900,7 +1926,7 @@ export function WorkstationPage() {
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
               <span>Story structure framework: {selectedFrameworkLabel ?? 'Not selected'}</span>
-              <span>Blueprint version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
+              <span>Blueprint Version: {formatBlueprintVersion(planningQuery.data?.governed_by_spec_revision_id ?? null)}</span>
               <span>Context: Planning Board inside Writing Studio</span>
             </div>
             {planningValidationState?.required_artifact_ids?.length ? (
@@ -1910,7 +1936,7 @@ export function WorkstationPage() {
             ) : null}
             {planningValidationState?.missing_control_paths?.map((path) => (
               <p key={path} className="text-xs text-muted" style={{ marginTop: 6 }}>
-                Missing story control: {path}
+                Missing Story Control: {formatStoryControlPath(path)}
               </p>
             ))}
             {planningValidationState?.blocking_reasons?.map((reason) => (
@@ -2069,7 +2095,7 @@ export function WorkstationPage() {
         return (
           <div className="structured-data">
             <p className="text-muted text-sm">
-              Editor contract invalid: manuscript field is not specified. Use the document editor or check the artifact state.
+              Guided editing is unavailable because manuscript content is not configured for this document.
             </p>
           </div>
         );
@@ -2159,7 +2185,7 @@ export function WorkstationPage() {
             <div className="card" style={{ padding: 12 }}>
               <p><strong>Export readiness</strong></p>
               <p className="text-xs text-muted">Approved chapters: {releaseState.approved_count}/{releaseState.total_count}</p>
-              <p className="text-xs text-muted">Blueprint version: {releaseState.governing_spec_revision_id ?? '—'}</p>
+              <p className="text-xs text-muted">Blueprint Version: {formatBlueprintVersion(releaseState.governing_spec_revision_id ?? null)}</p>
               <p className="text-xs text-muted">Source record: {releaseState.provenance_complete ? 'complete' : 'blocked'}</p>
               {releaseState.provenance_blockers?.map((blocker) => (
                 <p key={blocker} className="text-xs text-muted">{blocker}</p>
@@ -2242,7 +2268,7 @@ export function WorkstationPage() {
               </p>
             ))}
             {currentCheckpoint.validation_state.missing_control_paths?.map((path) => (
-              <p key={path} className="text-xs text-muted">Missing story control: {path}</p>
+              <p key={path} className="text-xs text-muted">Missing Story Control: {formatStoryControlPath(path)}</p>
             ))}
           </div>
         )}

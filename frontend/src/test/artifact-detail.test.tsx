@@ -59,10 +59,10 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: 'Blueprint Summary' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Blueprint Summary' }));
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Compare Versions' }));
     expect(screen.getByRole('option', { name: 'Select a version to compare…' })).toBeInTheDocument();
   });
 
@@ -118,13 +118,13 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
     // Switch to Readiness tab
-    await userEvent.click(screen.getByRole('button', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
 
     // Run evaluation
     await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
-    await waitFor(() => expect(screen.getByText(/Scorecard/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editorial Summary/)).toBeInTheDocument());
     expect(screen.getByText('Long sentences')).toBeInTheDocument();
-    expect(screen.getByText(/Evidence:/)).toBeInTheDocument();
+    expect(screen.getByText(/Examples:/)).toBeInTheDocument();
 
     // Generate revision plan button should now be visible
     const repairBtn = screen.getByRole('button', { name: '🔧 Generate Revision Plan' });
@@ -144,7 +144,7 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
     // Switch to the Version History tab
-    await userEvent.click(screen.getByRole('button', { name: 'Version History' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Version History' }));
 
     // RevisionTimeline should render "Version 1: rev-1" and "Version 2: rev-2"
     expect(await screen.findByText('Version 1: rev-1')).toBeInTheDocument();

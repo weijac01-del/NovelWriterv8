@@ -279,7 +279,7 @@ export function DashboardPage() {
       {/* Key Outputs */}
       <div className="grid-stats">
         <div className="card stat-card">
-          <div className="stat-card-label">Workflow Runs</div>
+          <div className="stat-card-label">Workflows</div>
           <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
         </div>
         <div className="card stat-card">
