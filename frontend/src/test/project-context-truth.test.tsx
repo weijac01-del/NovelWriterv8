@@ -23,12 +23,13 @@ vi.mock('../api/client', () => ({
   getProjectHandoffState: vi.fn(),
 }));
 
-import { getProject, getRuns } from '../api/client';
+import { getProject, getProjects, getRuns } from '../api/client';
 import App from '../App';
 
 describe('project context truth', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    vi.mocked(getProjects).mockResolvedValue({ projects: [] } as never);
     vi.mocked(getRuns).mockResolvedValue({ runs: [] } as never);
     useAppStore.setState({
       currentProjectId: null,

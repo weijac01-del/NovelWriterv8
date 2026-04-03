@@ -322,9 +322,7 @@ describe('Golden Path — Results Step', () => {
     });
     expect(screen.getByText('🧭 Mode: Quick Draft')).toBeInTheDocument();
 
-    // Approve blueprint review before locking
-    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-
+    // Lock button should be directly enabled (no checkbox gate)
     // Lock and continue
     await user.click(screen.getByRole('button', { name: /Looks Good — Start Drafting/i }));
 
@@ -333,7 +331,7 @@ describe('Golden Path — Results Step', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText('📖 Project Files')).toBeInTheDocument();
+      expect(screen.getByText(/Your novel project is ready/)).toBeInTheDocument();
     });
   });
 
@@ -437,7 +435,6 @@ describe('Golden Path — Error States', () => {
     await waitFor(() => {
       expect(screen.getByText('Your Novel Blueprint is Ready')).toBeInTheDocument();
     });
-    await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Looks Good — Start Drafting/i }));
 
     await waitFor(() => {

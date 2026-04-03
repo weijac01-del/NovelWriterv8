@@ -4,12 +4,12 @@ interface StepIndicatorProps {
   current: GoldenPathStep;
 }
 
-const STEPS: { key: GoldenPathStep; label: string; number: number; estimate: string }[] = [
-  { key: 'launch', label: 'Set Up Your Project', number: 1, estimate: '~30 seconds' },
-  { key: 'concepts', label: 'Choose a Concept', number: 2, estimate: '~30 seconds' },
-  { key: 'spec-review', label: 'Review & Lock Blueprint', number: 3, estimate: '~1 minute' },
-  { key: 'progress', label: 'Manuscript in Progress', number: 4, estimate: '~2 minutes' },
-  { key: 'results', label: 'Project Files', number: 5, estimate: '' },
+const STEPS: { key: GoldenPathStep; label: string; number: number }[] = [
+  { key: 'launch', label: 'Set Up Your Project', number: 1 },
+  { key: 'concepts', label: 'Choose a Concept', number: 2 },
+  { key: 'spec-review', label: 'Review & Lock Blueprint', number: 3 },
+  { key: 'progress', label: 'Manuscript in Progress', number: 4 },
+  { key: 'results', label: 'Project Files', number: 5 },
 ];
 
 function stepIndex(step: GoldenPathStep) {
@@ -18,7 +18,6 @@ function stepIndex(step: GoldenPathStep) {
 
 export function StepIndicator({ current }: StepIndicatorProps) {
   const currentIdx = stepIndex(current);
-  const currentStep = STEPS[currentIdx];
 
   return (
     <div className="gp-step-indicator" role="navigation" aria-label="Guided workflow progress">
@@ -39,16 +38,14 @@ export function StepIndicator({ current }: StepIndicatorProps) {
           </div>
         );
       })}
-      {currentStep?.estimate && (
-        <div className="gp-step-estimate" style={{
-          textAlign: 'center',
-          fontSize: 'var(--text-xs)',
-          color: 'var(--color-text-tertiary)',
-          marginTop: 'var(--space-2)',
-        }}>
-          Step {currentStep.number} of {STEPS.length} — {currentStep.label} ({currentStep.estimate})
-        </div>
-      )}
+      <div style={{
+        textAlign: 'center',
+        fontSize: 'var(--text-xs)',
+        color: 'var(--color-text-tertiary)',
+        marginTop: 'var(--space-2)',
+      }}>
+        Step {(currentIdx + 1)} of {STEPS.length}
+      </div>
     </div>
   );
 }

@@ -119,11 +119,6 @@ export function ProjectSetupPage() {
             </div>
           </div>
 
-          {/* Time estimate */}
-          <div className="time-estimate">
-            ⏱ Your first draft outline in ~3 minutes
-          </div>
-
           {/* Actions */}
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             <button

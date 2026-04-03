@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { ProjectSelectionPage } from '../pages/ProjectSelectionPage';
 import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
@@ -42,7 +41,8 @@ describe('project selection page', () => {
     await waitFor(() =>
       expect(screen.getByText('Current Project')).toBeInTheDocument(),
     );
-    expect(screen.getByText('Test Project')).toBeInTheDocument();
+    // "Test Project" appears in both the current project card and the project grid
+    expect(screen.getAllByText('Test Project').length).toBeGreaterThanOrEqual(1);
 
     // Should show the project cards grid heading
     await waitFor(() =>
