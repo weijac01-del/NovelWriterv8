@@ -659,16 +659,6 @@ def _archive_siege_runtime_control_surfaces_cached(
         selected_id = selected_by_path.get(definition["control_path"], "")
         options = definition.get("options", [])
         selected = next((option for option in options if option.get("id") == selected_id), None)
-        if (
-            selected is None
-            and options
-            and not (
-                definition["control_path"] == "story_architecture.framework_id"
-                and not selected_id
-            )
-        ):
-            selected = options[0]
-            selected_id = str(selected.get("id", ""))
         if selected is None:
             if definition["control_path"] == "story_architecture.framework_id" and not selected_id:
                 selected = {
@@ -677,6 +667,14 @@ def _archive_siege_runtime_control_surfaces_cached(
                     "summary": "No story framework has been selected yet.",
                     "provenance": {"source": "registry", "rights": "owned"},
                     "gating_status": "direct-structured",
+                }
+            elif not selected_id:
+                selected = {
+                    "id": "",
+                    "label": f"Unselected {definition['group']}",
+                    "summary": "No selection has been recorded for this runtime control yet.",
+                    "provenance": {"source": "repo", "rights": "unknown"},
+                    "gating_status": "available-unselected",
                 }
             else:
                 selected = {

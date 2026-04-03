@@ -35,12 +35,15 @@ export default function ModeIndicator({
   onRequestTransition,
 }: ModeIndicatorProps) {
   const storeMode = useModeStore((s) => s.effectiveMode);
+  const storedMode = useModeStore((s) => s.storedMode);
   const policy = useModeStore((s) => s.policy);
 
-  const rawMode = modeProp ?? storeMode;
+  const rawMode = modeProp ?? storedMode ?? storeMode;
   const effective = resolveEffectiveMode(rawMode);
   const supported = isModeSupported(rawMode);
-  const label = formatWorkflowMode(effective);
+  const label = supported
+    ? formatWorkflowMode(effective)
+    : (rawMode ? formatWorkflowMode(String(rawMode)) : 'Mode unavailable');
   const badgeStyle = supported
     ? MODE_BADGE_STYLES[effective] ?? MODE_BADGE_STYLES.hybrid
     : DEFERRED_BADGE_STYLE;
@@ -49,7 +52,7 @@ export default function ModeIndicator({
     return (
       <span
         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeStyle}`}
-        title={policy?.description ?? formatWorkflowModeNote(effective)}
+        title={policy?.description ?? formatWorkflowModeNote(supported ? effective : rawMode)}
         role="status"
         aria-label={`Workflow mode: ${label}`}
       >
@@ -86,7 +89,7 @@ export default function ModeIndicator({
       </div>
       {showNote && (
         <p className="text-xs text-gray-600 max-w-md">
-          {policy?.description ?? formatWorkflowModeNote(effective)}
+          {policy?.description ?? formatWorkflowModeNote(supported ? effective : rawMode)}
         </p>
       )}
     </div>

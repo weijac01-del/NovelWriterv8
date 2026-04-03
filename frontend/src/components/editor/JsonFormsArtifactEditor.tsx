@@ -61,6 +61,16 @@ export function JsonFormsArtifactEditor({
   readonly,
   onChange,
 }: JsonFormsArtifactEditorProps) {
+  const handleChange = (changed: unknown) => {
+    if (changed && typeof changed === 'object' && !Array.isArray(changed)) {
+      onChange(changed as Record<string, unknown>);
+      return;
+    }
+    // Guardrail: never coerce malformed/empty JsonForms payloads into {}
+    // because that can silently erase visible document truth.
+    onChange(data);
+  };
+
   return (
     <div className="jsonforms-shell">
       <JsonForms
@@ -71,7 +81,7 @@ export function JsonFormsArtifactEditor({
         renderers={[...vanillaRenderers, sliderRendererEntry]}
         readonly={readonly}
         validationMode="ValidateAndShow"
-        onChange={({ data: changed }) => onChange((changed ?? {}) as Record<string, unknown>)}
+        onChange={({ data: changed }) => handleChange(changed)}
       />
     </div>
   );

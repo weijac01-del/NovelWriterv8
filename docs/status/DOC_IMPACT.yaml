@@ -7,17 +7,19 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass only applies visual and wording polish on existing frontend surfaces
-  (rails, tabs, governance summary cards, runtime-control summary language, and
-  spec-review copy tone) without changing implementation truth, architecture
-  claims, or open-issue status tracked in CURRENT_STATE and ACTIVE_ISSUES.
+  This pass tightens fail-open behavior in frontend/backend runtime-control,
+  mode-display, and evaluation/editing guardrail paths plus aligned tests, but
+  does not change canonical product scope, architecture decisions, or the
+  currently tracked open-issue ledger entries.
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
-  - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/components/shared/Tabs.tsx
-  - frontend/src/components/shared/GovernanceSummary.tsx
-  - frontend/src/components/workstation/RuntimeControlDetailSummary.tsx
-  - frontend/src/components/golden-path/SpecReviewStep.tsx
-  - frontend/src/styles/global.css
+  - frontend/src/components/editor/JsonFormsArtifactEditor.tsx
+  - frontend/src/components/shared/ModeIndicator.tsx
+  - frontend/src/components/shared/WorkflowContextRail.tsx
+  - frontend/src/pages/ArtifactDetailPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/mode-indicator.test.tsx
+  - frontend/src/test/workstation-page.test.tsx
+  - src/novelwriter/web/app.py
 verification_summary:
-  - "Targeted frontend checks run for layout/tabs/governance/workstation/editor/artifact rendering surfaces."
+  - "Targeted frontend tests run for workstation and mode-indicator fail-open guardrails."

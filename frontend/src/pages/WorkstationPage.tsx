@@ -439,7 +439,7 @@ export function WorkstationPage() {
     ) {
       return selectedControlPathOverride;
     }
-    return runtimeControls[0]?.control_path ?? null;
+    return null;
   }, [runtimeControls, selectedControlPathOverride]);
 
   const runtimeControlDetailQuery = useQuery({
@@ -498,16 +498,11 @@ export function WorkstationPage() {
       ? selectedNode.metadata.spec_id
       : null;
     if (selectedNodeSpecId) return selectedNodeSpecId;
-    if (selectedNode?.artifact_id?.startsWith('SPEC-')) return selectedNode.artifact_id;
     if (explicitArtifactId?.startsWith('SPEC-')) return explicitArtifactId;
-    return runtimeCatalog?.spec_id
-      ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id
-      ?? '';
+    return runtimeCatalog?.spec_id ?? '';
   }, [
     explicitArtifactId,
-    graphData?.nodes,
     runtimeCatalog?.spec_id,
-    selectedNode?.artifact_id,
     selectedNode?.metadata?.spec_id,
     selectedPacket?.spec_id,
     selectedSpecIdOverride,
@@ -1325,6 +1320,11 @@ export function WorkstationPage() {
           </button>
         ))}
       </div>
+      {!selectedControlPath && controls.length > 0 && (
+        <p className="text-xs text-muted" style={{ marginTop: 10 }}>
+          Select a story control to inspect its details and available options.
+        </p>
+      )}
       {selectedControlPath && runtimeControlDetailQuery.data && (
         <>
           {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && selectedControlPath !== 'story_architecture.framework_id' && (

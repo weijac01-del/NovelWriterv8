@@ -104,12 +104,21 @@ export function ArtifactDetailPage() {
   const evaluationMutation = useMutation({
     mutationFn: () => {
       const artifact = artifactQuery.data?.artifact;
-      const text = artifact?.draft_text ?? artifact?.manuscript_html ?? artifact?.text ?? '';
+      if (!artifact) {
+        throw new Error('Document payload unavailable for editorial assessment.');
+      }
+      if (typeof artifact?.artifact_type !== 'string' || artifact.artifact_type.trim().length === 0) {
+        throw new Error('Document type unavailable for editorial assessment.');
+      }
+      const text = artifact?.draft_text ?? artifact?.manuscript_html ?? artifact?.text;
+      if (typeof text !== 'string' || text.trim().length === 0) {
+        throw new Error('Document text unavailable for editorial assessment.');
+      }
       return runEvaluation({
         artifact_id: artifactId!,
-        artifact_type: typeof artifact?.artifact_type === 'string' ? artifact.artifact_type : 'generic',
-        text: typeof text === 'string' ? text : JSON.stringify(text),
-        artifacts: artifact ? { ...artifact } : {},
+        artifact_type: artifact.artifact_type,
+        text,
+        artifacts: { ...artifact },
       });
     },
     onSuccess: (result) => {

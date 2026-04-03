@@ -50,11 +50,10 @@ describe('ModeIndicator', () => {
     expect(screen.queryByRole('button', { name: /Change workflow mode/ })).not.toBeInTheDocument();
   });
 
-  it('resolves deferred mode to hybrid for display', () => {
+  it('renders deferred mode label without coercing to hybrid', () => {
     useModeStore.getState().setMode('heavy_outliner');
     renderWithProviders(<ModeIndicator compact />);
-    // Effective mode is hybrid since heavy_outliner is deferred
-    expect(screen.getByRole('status')).toHaveTextContent('Hybrid');
+    expect(screen.getByRole('status')).toHaveTextContent('Heavy Outliner');
   });
 
   it('shows deferred badge styling for unsupported mode prop', () => {

@@ -12,11 +12,12 @@ import { Badge } from './Badge';
  */
 export function WorkflowContextRail() {
   const { currentProjectId, currentProjectTitle } = useResolvedProject();
-  const mode = useModeStore((s) => s.effectiveMode);
+  const storedMode = useModeStore((s) => s.storedMode);
+  const hydrated = useModeStore((s) => s.hydrated);
 
   if (!currentProjectId) return null;
 
-  const modeLabel = formatWorkflowMode(mode ?? 'hybrid');
+  const modeLabel = hydrated && storedMode ? formatWorkflowMode(storedMode) : 'Mode unavailable';
 
   return (
     <div className="workflow-context-rail" data-testid="workflow-context-rail">
