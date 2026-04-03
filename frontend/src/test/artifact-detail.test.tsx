@@ -51,10 +51,10 @@ describe('artifact detail page', () => {
     expect(screen.getByText(/Current next action/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /open blueprint editor/i })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Writer View' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Writer View' }));
     expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Compare Versions' }));
     expect(screen.getByRole('option', { name: 'Select a version to compare…' })).toBeInTheDocument();
   });
 
@@ -110,7 +110,7 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     // Switch to Readiness tab
-    await userEvent.click(screen.getByRole('button', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
 
     // Run evaluation
     await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
@@ -136,7 +136,7 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     // Switch to the Version History tab
-    await userEvent.click(screen.getByRole('button', { name: 'Version History' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Version History' }));
 
     // RevisionTimeline should render "Version 1: rev-1" and "Version 2: rev-2"
     expect(await screen.findByText('Version 1: rev-1')).toBeInTheDocument();

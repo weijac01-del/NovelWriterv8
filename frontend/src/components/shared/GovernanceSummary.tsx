@@ -68,7 +68,7 @@ export function GovernanceSummary({
       detail: governingState === 'locked'
         ? 'This version is serving as the governing baseline.'
         : 'This document can still change before the next governed step.',
-      variant: (governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral') as const,
+      variant: governingState === 'locked' ? 'locked' : governingState === 'governing' ? 'success' : 'neutral',
     } : null,
     freshnessState && freshnessState !== 'fresh' ? {
       key: 'freshness',
