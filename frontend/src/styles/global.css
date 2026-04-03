@@ -67,6 +67,26 @@
   --color-error: var(--color-red-600);
   --color-error-light: var(--color-red-50);
 
+  /* Semantic badge text colors — light mode (dark text on light-tinted bg) */
+  --badge-success-text: #166534;
+  --badge-warning-text: #92400e;
+  --badge-error-text:   #991b1b;
+  --badge-info-text:    #1d4ed8;
+  --badge-neutral-text: #334155;
+  --badge-locked-text:  #334155;
+  --badge-unlocked-text:#065f46;
+
+  /* Semantic status text/bg for gp-status-badge and health indicators */
+  --color-text-success: #166534;
+  --color-text-warning: #92400e;
+  --color-text-error:   #991b1b;
+  --color-text-info:    #1e40af;
+  --color-bg-success:   #dcfce7;
+  --color-bg-warning:   #fef3c7;
+  --color-bg-error:     #fee2e2;
+  --color-bg-info:      #dbeafe;
+  --color-bg-muted:     var(--color-slate-100);
+
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
@@ -185,6 +205,26 @@
 
   --color-surface: #1e293b;
 
+  /* Semantic badge text colors — dark mode (light text on dark-tinted bg) */
+  --badge-success-text: #86efac;
+  --badge-warning-text: #fcd34d;
+  --badge-error-text:   #fca5a5;
+  --badge-info-text:    #93bbfd;
+  --badge-neutral-text: #cbd5e1;
+  --badge-locked-text:  #cbd5e1;
+  --badge-unlocked-text:#6ee7b7;
+
+  /* Semantic status text/bg for gp-status-badge — dark mode */
+  --color-text-success: #86efac;
+  --color-text-warning: #fcd34d;
+  --color-text-error:   #fca5a5;
+  --color-text-info:    #93bbfd;
+  --color-bg-success:   rgba(34, 197, 94, 0.15);
+  --color-bg-warning:   rgba(245, 158, 11, 0.15);
+  --color-bg-error:     rgba(239, 68, 68, 0.15);
+  --color-bg-info:      rgba(59, 130, 246, 0.15);
+  --color-bg-muted:     #1e293b;
+
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
@@ -212,6 +252,23 @@
     --color-error: #f87171;
     --color-error-light: rgba(239, 68, 68, 0.1);
     --color-surface: #1e293b;
+    /* Semantic badge/status colors — system dark mode */
+    --badge-success-text: #86efac;
+    --badge-warning-text: #fcd34d;
+    --badge-error-text:   #fca5a5;
+    --badge-info-text:    #93bbfd;
+    --badge-neutral-text: #cbd5e1;
+    --badge-locked-text:  #cbd5e1;
+    --badge-unlocked-text:#6ee7b7;
+    --color-text-success: #86efac;
+    --color-text-warning: #fcd34d;
+    --color-text-error:   #fca5a5;
+    --color-text-info:    #93bbfd;
+    --color-bg-success:   rgba(34, 197, 94, 0.15);
+    --color-bg-warning:   rgba(245, 158, 11, 0.15);
+    --color-bg-error:     rgba(239, 68, 68, 0.15);
+    --color-bg-info:      rgba(59, 130, 246, 0.15);
+    --color-bg-muted:     #1e293b;
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
@@ -2606,23 +2663,28 @@ img, svg {
 }
 
 .gp-status-badge--success {
-  background: var(--color-bg-success, #dcfce7);
-  color: var(--color-text-success, #166534);
+  background: var(--color-bg-success);
+  color: var(--color-text-success);
 }
 
 .gp-status-badge--warning {
-  background: var(--color-bg-warning, #fef3c7);
-  color: var(--color-text-warning, #92400e);
+  background: var(--color-bg-warning);
+  color: var(--color-text-warning);
 }
 
 .gp-status-badge--pending {
-  background: var(--color-bg-muted, #f1f5f9);
-  color: var(--color-text-secondary, #64748b);
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
 }
 
 .gp-status-badge--info {
-  background: var(--color-bg-info, #dbeafe);
-  color: var(--color-text-info, #1e40af);
+  background: var(--color-bg-info);
+  color: var(--color-text-info);
+}
+
+.gp-status-badge--error {
+  background: var(--color-bg-error);
+  color: var(--color-text-error);
 }
 
 .gp-results-grid {

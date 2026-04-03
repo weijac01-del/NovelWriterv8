@@ -1648,24 +1648,61 @@ export function WorkstationPage() {
 
   const renderArtifactWorkspace = () => {
     if (workspaceTab === 'overview') {
+      // Compute per-card status for left-accent and badge
+      const blueprintStatus = specNode
+        ? (specLockStatus === 'locked' ? 'success' : 'warning')
+        : 'neutral';
+      const planningStatus = planningValidationState
+        ? (planningValidationState.ready ? 'success' : 'warning')
+        : 'neutral';
+      const approvedCount = releaseState?.approved_count ?? 0;
+      const totalCount = releaseState?.total_count ?? chapterPackets.length;
+      const chapterProgressPct = totalCount > 0 ? Math.round((approvedCount / totalCount) * 100) : 0;
+      const chapterStatus = chapterPackets.length === 0
+        ? 'neutral'
+        : chapterProgressPct === 100 ? 'success' : 'info';
+      const exportStatus = releaseState
+        ? (releaseState.ready ? 'success' : releaseState.blockers.length > 0 ? 'error' : 'warning')
+        : 'neutral';
+
+      // Status border accent helper
+      const accentBorder = (status: 'success' | 'warning' | 'error' | 'info' | 'neutral') => {
+        const map = {
+          success: 'var(--color-success)',
+          warning: 'var(--color-warning)',
+          error:   'var(--color-error)',
+          info:    'var(--color-primary)',
+          neutral: 'var(--color-border)',
+        };
+        return { borderLeft: `3px solid ${map[status]}` };
+      };
+
       return (
         <div className="flex flex-col gap-3" data-testid="writing-studio-overview">
+          {/* Header — project + stage + lock status */}
           <div className="card" style={{ padding: 'var(--space-4)' }}>
             <div className="ws-section-header">
               <div>
-                <div className="ws-section-title">Writing Studio overview</div>
-                <div className="ws-section-subtitle">Open the governed surface you need from one landing page.</div>
+                <div className="ws-section-title">Writing Studio</div>
+                <div className="ws-section-subtitle">
+                  {graphData?.project_title ?? 'Project overview'}
+                  {currentCheckpoint?.label ? ` · ${currentCheckpoint.label}` : ''}
+                </div>
               </div>
-              <Badge
-                label={releaseState?.ready ? 'Export ready' : `Current gate: ${currentCheckpoint?.label ?? 'Review Gate'}`}
-                variant={releaseState?.ready ? 'success' : 'neutral'}
-              />
+              <div className="flex gap-2 flex-wrap">
+                <Badge
+                  label={specLockStatus === 'locked' ? 'Blueprint locked' : 'Blueprint unlocked'}
+                  variant={specLockStatus === 'locked' ? 'locked' : 'unlocked'}
+                />
+                {releaseState?.ready && <Badge label="Export ready" variant="success" />}
+              </div>
             </div>
-            <p className="text-sm text-muted" style={{ margin: 0 }}>
-              Review Blueprint governance, planning readiness, chapter progress, and export status here, then jump into the exact Writing Studio context you need.
-            </p>
+            {currentCheckpoint?.summary && (
+              <p className="text-sm text-muted" style={{ margin: 0 }}>{currentCheckpoint.summary}</p>
+            )}
           </div>
 
+          {/* Surface cards grid */}
           <div
             style={{
               display: 'grid',
@@ -1673,11 +1710,18 @@ export function WorkstationPage() {
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             }}
           >
-            <div className="card" style={{ padding: 'var(--space-4)' }}>
-              <div className="ws-section-title">Blueprint governance</div>
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+            {/* Blueprint governance */}
+            <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder(blueprintStatus) }}>
+              <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+                <div className="ws-section-title" style={{ marginBottom: 0 }}>Blueprint</div>
+                <Badge
+                  label={specLockStatus === 'locked' ? 'Locked' : 'Unlocked'}
+                  variant={specLockStatus === 'locked' ? 'success' : 'warning'}
+                />
+              </div>
+              <p className="text-xs text-muted">
                 {specNode
-                  ? `${formatLockStatus(specLockStatus)} · ${currentCheckpoint?.summary ?? 'Review the governing Blueprint and checkpoint posture.'}`
+                  ? currentCheckpoint?.summary ?? 'Review the governing Blueprint and checkpoint posture.'
                   : 'Blueprint selection unavailable.'}
               </p>
               <button
@@ -1690,13 +1734,20 @@ export function WorkstationPage() {
               </button>
             </div>
 
-            <div className="card" style={{ padding: 'var(--space-4)' }}>
-              <div className="ws-section-title">Planning Board</div>
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+            {/* Planning Board */}
+            <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder(planningStatus) }}>
+              <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+                <div className="ws-section-title" style={{ marginBottom: 0 }}>Planning Board</div>
+                {planningValidationState && (
+                  <Badge
+                    label={planningValidationState.ready ? 'Ready' : 'Blocked'}
+                    variant={planningValidationState.ready ? 'success' : 'warning'}
+                  />
+                )}
+              </div>
+              <p className="text-xs text-muted">
                 {planningValidationState
-                  ? planningValidationState.ready
-                    ? `Ready ${planningValidationState.validated_count}/${planningValidationState.required_count} checked`
-                    : `Blocked ${planningValidationState.validated_count}/${planningValidationState.required_count} checked`
+                  ? `${planningValidationState.validated_count}/${planningValidationState.required_count} checks passed`
                   : 'Planning readiness not loaded yet.'}
               </p>
               <button
@@ -1711,11 +1762,46 @@ export function WorkstationPage() {
               </button>
             </div>
 
-            <div className="card" style={{ padding: 'var(--space-4)' }}>
-              <div className="ws-section-title">Chapter work</div>
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+            {/* Chapter work */}
+            <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder(chapterStatus) }}>
+              <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+                <div className="ws-section-title" style={{ marginBottom: 0 }}>Chapter work</div>
+                {chapterPackets.length > 0 && (
+                  <Badge
+                    label={`${approvedCount}/${totalCount}`}
+                    variant={chapterStatus}
+                  />
+                )}
+              </div>
+              {chapterPackets.length > 0 && totalCount > 0 && (
+                <div
+                  role="progressbar"
+                  aria-valuenow={chapterProgressPct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Chapter approval progress: ${chapterProgressPct}%`}
+                  style={{
+                    height: 4,
+                    background: 'var(--color-border)',
+                    borderRadius: 'var(--radius-full)',
+                    overflow: 'hidden',
+                    marginBottom: 8,
+                  }}
+                >
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${chapterProgressPct}%`,
+                      background: chapterProgressPct === 100 ? 'var(--color-success)' : 'var(--color-primary)',
+                      borderRadius: 'var(--radius-full)',
+                      transition: 'width var(--transition-base)',
+                    }}
+                  />
+                </div>
+              )}
+              <p className="text-xs text-muted">
                 {chapterPackets.length
-                  ? `${releaseState?.approved_count ?? 0}/${releaseState?.total_count ?? chapterPackets.length} approved · Next ${actionablePacket ? formatFocusPacketLabel(actionablePacket) : 'chapter unavailable'}`
+                  ? `${approvedCount}/${totalCount} approved · Next: ${actionablePacket ? formatFocusPacketLabel(actionablePacket) : 'all done'}`
                   : 'No chapter packets loaded yet.'}
               </p>
               <button
@@ -1736,9 +1822,18 @@ export function WorkstationPage() {
               </button>
             </div>
 
-            <div className="card" style={{ padding: 'var(--space-4)' }}>
-              <div className="ws-section-title">Export readiness</div>
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+            {/* Export readiness */}
+            <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder(exportStatus) }}>
+              <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+                <div className="ws-section-title" style={{ marginBottom: 0 }}>Export readiness</div>
+                {releaseState && (
+                  <Badge
+                    label={releaseState.ready ? 'Ready' : `${releaseState.blockers.length} blocker${releaseState.blockers.length !== 1 ? 's' : ''}`}
+                    variant={exportStatus}
+                  />
+                )}
+              </div>
+              <p className="text-xs text-muted">
                 {releaseState
                   ? releaseState.ready
                     ? 'Release bundle is ready to export.'
@@ -1759,8 +1854,9 @@ export function WorkstationPage() {
             </div>
           </div>
 
+          {/* Readiness blockers list */}
           {planningValidationState?.blocking_reasons?.length ? (
-            <div className="card" style={{ padding: 'var(--space-4)' }}>
+            <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder('error') }}>
               <div className="ws-section-title">Readiness blockers</div>
               <div className="flex flex-col gap-1" style={{ marginTop: 8 }}>
                 {planningValidationState.blocking_reasons.map((reason) => (
