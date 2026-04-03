@@ -3330,10 +3330,20 @@ img, svg {
 }
 
 /* ----- Binder node selection state ----- */
-.binder-node.selected {
-  background: var(--color-primary-subtle, #eff6ff);
+.binder-node {
   border-radius: var(--radius-sm);
-  outline: 1px solid var(--color-primary, #3b82f6);
+  transition: background var(--transition-fast);
+}
+
+.binder-node:hover {
+  background: var(--color-bg-secondary);
+}
+
+.binder-node.selected {
+  background: var(--color-primary-light, #eff6ff);
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-primary, #3b82f6);
+  outline-offset: -1px;
 }
 
 /* ----- Concept card spacing ----- */
@@ -3479,11 +3489,11 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-5);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   box-shadow: var(--shadow-sm);
 }
 
@@ -3507,10 +3517,11 @@ img, svg {
   display: flex;
   gap: 0;
   border-bottom: 2px solid var(--color-border);
+  flex-wrap: wrap;
 }
 
 .ws-tab {
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -3543,16 +3554,17 @@ img, svg {
 }
 
 .ws-left-column {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   min-height: 0;
+  height: 100%;
 }
 
 .ws-center-column {
-  display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   min-height: 0;
 }
 
@@ -3792,10 +3804,136 @@ img, svg {
 }
 
 .ws-main-workspace {
-  min-height: 0;
+  flex: 1;
+  min-height: 200px;
   overflow: auto;
   padding: var(--space-5);
-  background: linear-gradient(180deg, #fff 0%, #fcfdff 100%);
+  background: var(--color-bg);
+}
+
+/* --- Handoff banner (slim, no card-body padding) --- */
+.ws-handoff-banner {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+/* --- Binder card layout --- */
+.ws-binder-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ws-binder-header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  min-height: 36px;
+}
+
+.ws-binder-tree {
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+/* --- Disclosure accordion card (center column) --- */
+.ws-disclosure-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ws-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.ws-disclosure-trigger:hover {
+  background: var(--color-bg-secondary);
+}
+
+.ws-disclosure-chevron {
+  font-size: 1rem;
+  color: var(--color-text-tertiary);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ws-disclosure-body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- Console disclosure (inside chapter console) --- */
+.ws-console-disclosure {
+  border: 1px solid var(--color-border);
+}
+
+.ws-console-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.ws-console-disclosure-body {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.ws-console-section-group-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.ws-console-section-group-label:first-child {
+  margin-top: 0;
+}
+
+/* --- Divider items inside console sections --- */
+.ws-console-divider-item {
+  border-top: 1px solid var(--color-border-subtle, #e2e8f0);
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* --- Writer action bar --- */
+.ws-writer-action-bar {
+  padding: var(--space-3) var(--space-4);
+}
+
+.ws-action-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
 }
 
 /* --- Planning Board View Tabs --- */

@@ -1555,10 +1555,12 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText(/Open document: Novel Spec/i)).toBeInTheDocument();
     expect(screen.getByText(/Next review gate: Planning/i)).toBeInTheDocument();
     expect(screen.getByText(/Pre-draft readiness: Blocked \(4\/5\)/i)).toBeInTheDocument();
+
+    // Story Controls disclosure is collapsed by default — open it before asserting its content
+    await userEvent.click(screen.getByText('Story Controls'));
     expect(screen.getByText('Pre-Draft Controls')).toBeInTheDocument();
     expect(screen.getByText('Structure Model')).toBeInTheDocument();
     expect(screen.getByText('Scene Plan')).toBeInTheDocument();
-    expect(screen.getByText('Story Controls')).toBeInTheDocument();
     expect(screen.getByText(/Unknown-rights assets remain abstraction-only downstream\./i)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: '4-Act' }));
@@ -1587,7 +1589,7 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Missing story control: runtime_controls\.selected_packs\.editorial_rule_pack_id/i).length).toBeGreaterThan(0);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Export Package' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Export' }));
     expect(screen.getByRole('button', { name: 'Export governed release bundle' })).toBeDisabled();
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
     expect(screen.getAllByText(/Blueprint version: SPEC-000001/i).length).toBeGreaterThan(0);
@@ -1664,7 +1666,7 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument());
     expect(screen.getByText(/opened release readiness/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Export Package' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'Export' })).toHaveClass('active');
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
   });
 
@@ -1760,15 +1762,18 @@ describe('Archive Siege workstation page', () => {
     });
 
     await waitFor(() =>
-      expect(
-        screen.getByText('No chapter packets have been initialized for this project yet.'),
-      ).toBeInTheDocument(),
+      // Chapter Queue disclosure is collapsed by default — open it first
+      userEvent.click(screen.getByText('Chapter Queue')).then(() =>
+        expect(
+          screen.getByText('No chapter packets have been initialized for this project yet.'),
+        ).toBeInTheDocument(),
+      ),
     );
 
     await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);
 
     await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
-    await waitFor(() => expect(screen.getByText('Chapters')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Chapter Queue')).toBeInTheDocument());
   });
 
   it('keeps Writing Studio usable when the binder graph request fails', async () => {
@@ -1778,7 +1783,7 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getByText(/Binder failed to load/i)).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
-    expect(screen.getByText(/Mode effect:/i)).toBeInTheDocument();
+    expect(screen.getByTestId('ws-context-bar')).toBeInTheDocument();
   });
 
   it('keeps no-Blueprint projects truthful and skips runtime-control follow-on queries', async () => {
@@ -1798,6 +1803,8 @@ describe('Archive Siege workstation page', () => {
     });
 
     expect(screen.getByText('No open document selected.')).toBeInTheDocument();
+    // Chapter Queue disclosure is collapsed by default — open it before asserting its content
+    await userEvent.click(screen.getByText('Chapter Queue'));
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
     expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
     expect(getChapterPackets).not.toHaveBeenCalled();
@@ -1853,7 +1860,7 @@ describe('Archive Siege workstation page', () => {
     });
     expect(screen.queryByText('Story structure framework: Save the Cat')).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByText('Story Controls (Advanced)'));
+    await userEvent.click(screen.getByText('Story Controls'));
     expect(screen.getAllByText('No framework selected').length).toBeGreaterThan(0);
   });
 

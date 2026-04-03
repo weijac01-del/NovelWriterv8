@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ComponentProps, type ReactElement } from 'react';
+import { useEffect, useMemo, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Tree } from 'react-arborist';
 import { AgGridReact } from '@ag-grid-community/react';
@@ -80,6 +80,25 @@ import {
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
+
+/** Inline disclosure widget used inside the chapter console — replaces <details> */
+function ConsoleDisclosure({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="ws-console-section ws-console-disclosure">
+      <button
+        type="button"
+        className="ws-console-disclosure-trigger"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>{title}</span>
+        <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+      </button>
+      {open && <div className="ws-console-disclosure-body">{children}</div>}
+    </div>
+  );
+}
 
 interface BinderNodeData extends WorkstationBinderNode {
   children?: BinderNodeData[];
@@ -1080,6 +1099,8 @@ export function WorkstationPage() {
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
+  const [chapterQueueOpen, setChapterQueueOpen] = useState(false);
+  const [storyControlsOpen, setStoryControlsOpen] = useState(false);
 
   useEffect(() => {
     if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
@@ -1246,12 +1267,9 @@ export function WorkstationPage() {
   );
 
   const renderRuntimeControls = (controls: RuntimeControlSurface[]) => (
-    <div className="card" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
-      <div className="ws-section-header">
-        <div>
-          <div className="ws-section-title">Story Controls</div>
-          <div className="ws-section-subtitle">Blueprint-level story settings</div>
-        </div>
+    <div style={{ minHeight: 0 }}>
+      <div className="ws-section-header" style={{ paddingBottom: 'var(--space-2)', marginBottom: 'var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
+        <div className="ws-section-subtitle">Blueprint-level story settings</div>
         {selectedFrameworkLabel ? (
           <Badge label={selectedFrameworkLabel} variant="info" />
         ) : runtimeCatalog?.framework_registry.length ? (
@@ -1401,44 +1419,41 @@ export function WorkstationPage() {
 
   const renderWriterActionBar = () => (
     <div className="card ws-writer-action-bar" data-testid="workstation-writer-actions">
-      <div className="ws-section-header">
-        <div>
-          <div className="ws-section-title">Writer Actions</div>
-          <div className="ws-section-subtitle">Take the next governed step without opening system details.</div>
-        </div>
-        <div className="text-xs text-muted">
-          Last updated {new Date(lastRefreshedAt).toLocaleTimeString()}
-          <button className="btn btn-ghost btn-sm" style={{ marginLeft: 8 }} onClick={refreshWorkstationData}>Refresh</button>
+      <div className="ws-action-bar-header">
+        <div className="ws-section-title">Actions</div>
+        <div className="text-xs text-muted" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          Updated {new Date(lastRefreshedAt).toLocaleTimeString()}
+          <button className="btn btn-ghost btn-sm" onClick={refreshWorkstationData} style={{ padding: '2px 8px' }}>↻</button>
         </div>
       </div>
       <div className="flex gap-2 flex-wrap writer-action-zone">
         <button
-          className="btn btn-primary"
+          className="btn btn-primary btn-sm"
           onClick={() => chapterDraftMutation.mutate()}
           disabled={!selectedPacket || chapterDraftMutation.isPending}
         >
           Draft Chapter
         </button>
         <button
-          className="btn btn-secondary"
+          className="btn btn-secondary btn-sm"
           onClick={() => chapterQaMutation.mutate()}
           disabled={!selectedPacket || chapterQaMutation.isPending}
         >
-          Run Editorial Check
+          Editorial Check
         </button>
         <button
-          className="btn btn-secondary"
+          className="btn btn-secondary btn-sm"
           onClick={() => chapterApprovalMutation.mutate('approved')}
           disabled={!selectedPacket || chapterApprovalMutation.isPending}
         >
           Approve Chapter
         </button>
         <button
-          className="btn btn-secondary"
+          className="btn btn-ghost btn-sm"
           onClick={() => exportMutation.mutate({ scope: 'release' })}
           disabled={exportMutation.isPending || !currentCheckpointId}
         >
-          Create Export
+          Export Manuscript
         </button>
       </div>
       {!selectedPacket && (
@@ -1503,7 +1518,7 @@ export function WorkstationPage() {
         <div className="ws-console-section">
           <div className="ws-console-section-title">Chapter Brief</div>
           <div className="ws-console-section-row">Blueprint version: {governingMatrix?.spec_revision_id ?? selectedPacket.governed_by_spec_revision_id ?? '—'}</div>
-          <div className="ws-console-section-row">Framework: {governingMatrix?.framework_id ?? String(traceMetadata.framework_id ?? '—')}</div>
+          {selectedFrameworkLabel && <div className="ws-console-section-row">Framework: {selectedFrameworkLabel}</div>}
           <div className="ws-console-section-row">Role: {String(selectedPacket.planning_snapshot.structure_role ?? '—')}</div>
           <div className="ws-console-section-row">POV: {String(selectedPacket.planning_snapshot.pov ?? '—')} · Target: {String(selectedPacket.planning_snapshot.target_words ?? '—')} words</div>
           {selectedPacket.planning_snapshot.summary != null && (
@@ -1512,26 +1527,23 @@ export function WorkstationPage() {
           <EditorialPostureSummary editorialPosture={editorialPosture} />
         </div>
 
-        {/* Requirements — collapsed version */}
-        <details className="ws-console-section">
-          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Requirements &amp; References</summary>
-          <div style={{ marginTop: 8 }}>
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: 4 }}>Planning references</p>
-            {renderReferenceLines(predraftRefs, 'No planning references attached.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Story structure</p>
-            {renderObligationLines(governingMatrix?.structure_obligations ?? [], 'No story structure requirements.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Scenes</p>
-            {renderObligationLines(governingMatrix?.scene_obligations ?? [], 'No scene requirements.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Cast</p>
-            {renderObligationLines(governingMatrix?.cast_obligations ?? [], 'No cast requirements.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Relationships</p>
-            {renderObligationLines(governingMatrix?.relationship_obligations ?? [], 'No relationship requirements.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>World rules</p>
-            {renderObligationLines(governingMatrix?.world_rule_obligations ?? [], 'No world rules.')}
-            <p className="text-xs text-muted" style={{ fontWeight: 600, marginTop: 10, marginBottom: 4 }}>Story controls</p>
-            {renderReferenceLines(runtimeControlRefs, 'No story controls attached.')}
-          </div>
-        </details>
+        {/* Requirements — proper disclosure */}
+        <ConsoleDisclosure title="Requirements &amp; References">
+          <p className="ws-console-section-group-label">Planning references</p>
+          {renderReferenceLines(predraftRefs, 'No planning references attached.')}
+          <p className="ws-console-section-group-label">Story structure</p>
+          {renderObligationLines(governingMatrix?.structure_obligations ?? [], 'No story structure requirements.')}
+          <p className="ws-console-section-group-label">Scenes</p>
+          {renderObligationLines(governingMatrix?.scene_obligations ?? [], 'No scene requirements.')}
+          <p className="ws-console-section-group-label">Cast</p>
+          {renderObligationLines(governingMatrix?.cast_obligations ?? [], 'No cast requirements.')}
+          <p className="ws-console-section-group-label">Relationships</p>
+          {renderObligationLines(governingMatrix?.relationship_obligations ?? [], 'No relationship requirements.')}
+          <p className="ws-console-section-group-label">World rules</p>
+          {renderObligationLines(governingMatrix?.world_rule_obligations ?? [], 'No world rules.')}
+          <p className="ws-console-section-group-label">Story controls</p>
+          {renderReferenceLines(runtimeControlRefs, 'No story controls attached.')}
+        </ConsoleDisclosure>
 
         {/* Continuity updates */}
         <div className="ws-console-section">
@@ -1541,7 +1553,7 @@ export function WorkstationPage() {
           </div>
           {selectedPacket.continuity_proposals.length === 0 && <p className="ws-console-section-row">No continuity proposals active.</p>}
           {selectedPacket.continuity_proposals.map((proposal) => (
-            <div key={proposal.proposal_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+            <div key={proposal.proposal_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
                 <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'neutral'} />
                 <span className="text-sm" style={{ fontWeight: 500 }}>{proposal.label}</span>
@@ -1567,8 +1579,9 @@ export function WorkstationPage() {
               ))}
             </div>
           )}
+          {selectedPacket.qa_gate_results.length === 0 && <p className="ws-console-section-row">No editorial checks recorded yet.</p>}
           {selectedPacket.qa_gate_results.map((gate) => (
-            <div key={gate.gate_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+            <div key={gate.gate_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
                 <Badge label={gate.status} variant={statusVariant(gate.status)} />
                 <span className="text-sm" style={{ fontWeight: 500 }}>{gate.label}</span>
@@ -1589,7 +1602,7 @@ export function WorkstationPage() {
               ))}
             </div>
           </div>
-          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No revision tasks open.</p>}
+          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No editorial tasks open.</p>}
           {selectedPacket.release_blockers.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               <p className="text-xs text-muted" style={{ fontWeight: 600 }}>Release blockers</p>
@@ -1599,7 +1612,7 @@ export function WorkstationPage() {
             </div>
           )}
           {selectedPacket.revision_tasks.map((task) => (
-            <div key={task.task_id} style={{ borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 8, marginTop: 8 }}>
+            <div key={task.task_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
                 <Badge label={formatRevisionLane(task.lane)} variant="info" />
                 <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'neutral'} />
@@ -1611,29 +1624,25 @@ export function WorkstationPage() {
           ))}
         </div>
 
-        {/* Export readiness — collapsed */}
-        <details className="ws-console-section">
-          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Export Readiness</summary>
-          <div style={{ marginTop: 8 }}>
-            <div className="ws-console-section-row">Source record: {releaseClearance?.provenance_complete ? '✓ Complete' : '✗ Incomplete'}</div>
-            <div className="ws-console-section-row">Continuity: {releaseClearance?.continuity_cleared ? '✓ Cleared' : '⏳ Pending'}</div>
-            <div className="ws-console-section-row">Editorial check: {releaseClearance?.qa_cleared ? '✓ Cleared' : '✗ Blocked'}</div>
-            <div className="ws-console-section-row">Revisions: {releaseClearance?.revision_cleared ? '✓ Complete' : '⏳ Pending'}</div>
-            {releaseClearance?.blockers?.map((blocker) => (
-              <div key={blocker} className="ws-console-section-row" style={{ color: 'var(--color-error)' }}>{blocker}</div>
-            ))}
-          </div>
-        </details>
+        {/* Export readiness — disclosure */}
+        <ConsoleDisclosure title="Export Readiness">
+          <div className="ws-console-section-row">Source record: {releaseClearance?.provenance_complete ? '✓ Complete' : '✗ Incomplete'}</div>
+          <div className="ws-console-section-row">Continuity: {releaseClearance?.continuity_cleared ? '✓ Cleared' : '⏳ Pending'}</div>
+          <div className="ws-console-section-row">Editorial check: {releaseClearance?.qa_cleared ? '✓ Cleared' : '✗ Blocked'}</div>
+          <div className="ws-console-section-row">Editorial review: {releaseClearance?.revision_cleared ? '✓ Complete' : '⏳ Pending'}</div>
+          {releaseClearance?.blockers?.map((blocker) => (
+            <div key={blocker} className="ws-console-section-row" style={{ color: 'var(--color-error)' }}>{blocker}</div>
+          ))}
+        </ConsoleDisclosure>
 
-        {/* Status history — collapsed */}
-        <details className="ws-console-section">
-          <summary className="ws-console-section-title" style={{ cursor: 'pointer', userSelect: 'none' }}>Status History</summary>
-          <div style={{ marginTop: 8 }}>
-            {selectedPacket.state_history.map((entry) => (
+        {/* Status history — disclosure */}
+        <ConsoleDisclosure title="Status History">
+          {selectedPacket.state_history.length === 0
+            ? <div className="ws-console-section-row">No status history yet.</div>
+            : selectedPacket.state_history.map((entry) => (
               <div key={`${entry.state}-${entry.changed_at}`} className="ws-console-section-row">{entry.state}: {entry.note}</div>
             ))}
-          </div>
-        </details>
+        </ConsoleDisclosure>
       </div>
     );
   };
@@ -2121,34 +2130,25 @@ export function WorkstationPage() {
   return (
     <div>
       {/* Project context bar - always visible */}
-      <div className="project-context-bar">
+      <div className="project-context-bar" data-testid="ws-context-bar">
         <div className="project-context-bar-title">
           <span aria-hidden="true">📝</span>
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio — Draft, review, revise, and approve your manuscript with Blueprint governance.
-            </p>
-            <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Mode effect: {workflowMode === 'quick_draft'
-                ? 'Quick Draft enforces strict lock and readiness requirements before chapter drafting.'
-                : workflowMode === 'hybrid'
-                  ? 'Hybrid mode keeps governance visible while allowing iterative drafting with advisory tolerance.'
-                  : 'Mode effect is being determined based on your project configuration…'}
+              Writing Studio · {workflowMode === 'quick_draft' ? 'Quick Draft' : workflowMode === 'hybrid' ? 'Hybrid' : 'Governed'} mode
             </p>
           </div>
         </div>
         <div className="project-context-bar-meta">
           <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
-          <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Project Overview</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Overview</button>
         </div>
       </div>
 
       {handoffFocusSummary && (
-        <div className="card" style={{ marginBottom: 16 }} data-testid="workstation-handoff-focus">
-          <div className="card-body">
-            <p className="text-sm text-muted">{handoffFocusSummary}</p>
-          </div>
+        <div className="card ws-handoff-banner" data-testid="workstation-handoff-focus">
+          <p className="text-sm text-muted">{handoffFocusSummary}</p>
         </div>
       )}
 
@@ -2156,27 +2156,27 @@ export function WorkstationPage() {
       {/* Left column: stage rail + binder */}
       <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
         {renderStageRail()}
-        <div className="card ws-density-card" style={{ overflow: 'hidden', padding: 'var(--space-3)' }}>
-          <div className="ws-section-header" style={{ padding: '0 var(--space-2) var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
+        <div className="card ws-binder-card ws-density-card">
+          <div className="ws-binder-header">
             <div className="ws-section-title">Binder</div>
           </div>
-          <div style={{ height: 'calc(100% - 40px)', minHeight: 300 }}>
+          <div className="ws-binder-tree">
             {binderError ? (
               <div style={{ padding: 'var(--space-4)' }}>
                 <p className="text-sm text-muted" style={{ marginBottom: 8 }}>{getBinderErrorMessage(graphQuery.error, binderMalformed)}</p>
                 <button className="btn btn-secondary btn-sm" onClick={() => graphQuery.refetch()}>Retry</button>
               </div>
             ) : !graphData?.nodes?.length ? (
-              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No project graph nodes available yet.</p>
+              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No documents available yet.</p>
             ) : (
             <Tree<BinderNodeData>
               data={treeData}
               idAccessor="id"
               childrenAccessor="children"
-              width={240}
-              height={500}
+              width={260}
+              height={480}
               indent={16}
-              rowHeight={32}
+              rowHeight={34}
               onMove={(args) => onTreeMove({ dragIds: args.dragIds as string[], parentId: args.parentId as string | null, index: args.index })}
               onRename={({ id, name }) => renameMutation.mutate({ nodeId: String(id), title: name.trim() || 'Untitled' })}
               onSelect={(nodes) => {
@@ -2186,9 +2186,13 @@ export function WorkstationPage() {
               }}
             >
               {({ node, style, dragHandle }) => (
-                <div style={{ ...style, display: 'flex', alignItems: 'center', paddingInline: 8 }} ref={dragHandle} className={`binder-node ${node.isSelected ? 'selected' : ''}`}>
-                  <span style={{ marginRight: 6 }}>{artifactIcon(node.data.kind)}</span>
-                  <span className="truncate">{node.data.title}</span>
+                <div
+                  style={{ ...style, display: 'flex', alignItems: 'center', paddingInline: 8, gap: 6 }}
+                  ref={dragHandle}
+                  className={`binder-node ${node.isSelected ? 'selected' : ''}`}
+                >
+                  <span style={{ flexShrink: 0, fontSize: '0.95em' }}>{artifactIcon(node.data.kind)}</span>
+                  <span className="truncate" style={{ fontSize: 'var(--text-sm)' }}>{node.data.title}</span>
                 </div>
               )}
             </Tree>
@@ -2250,19 +2254,37 @@ export function WorkstationPage() {
         </div>
 
         {renderWriterActionBar()}
-        <details className="card system-detail-zone ws-density-card">
-          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Chapter Queue</summary>
-          <div style={{ marginTop: 8 }}>
-            {renderChapterQueue()}
-          </div>
-        </details>
-        {showRuntimeControls && (
-          <details className="card system-detail-zone ws-density-card">
-            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Story Controls (Advanced)</summary>
-            <div style={{ marginTop: 8 }}>
-              {renderRuntimeControls(runtimeControls)}
+        <div className="card ws-disclosure-card ws-density-card">
+          <button
+            className="ws-disclosure-trigger"
+            aria-expanded={chapterQueueOpen}
+            onClick={() => setChapterQueueOpen((v) => !v)}
+          >
+            <span>Chapter Queue</span>
+            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: chapterQueueOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+          </button>
+          {chapterQueueOpen && (
+            <div className="ws-disclosure-body">
+              {renderChapterQueue()}
             </div>
-          </details>
+          )}
+        </div>
+        {showRuntimeControls && (
+          <div className="card ws-disclosure-card ws-density-card">
+            <button
+              className="ws-disclosure-trigger"
+              aria-expanded={storyControlsOpen}
+              onClick={() => setStoryControlsOpen((v) => !v)}
+            >
+              <span>Story Controls</span>
+              <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: storyControlsOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+            </button>
+            {storyControlsOpen && (
+              <div className="ws-disclosure-body">
+                {renderRuntimeControls(runtimeControls)}
+              </div>
+            )}
+          </div>
         )}
         <div className="card ws-main-workspace ws-density-card">
           {validationErrors.length > 0 && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
@@ -2278,11 +2300,11 @@ export function WorkstationPage() {
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
             {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
               const tabLabel: Record<string, string> = {
-                checkpoint: 'Review Gate',
+                checkpoint: 'Gate',
                 history: 'History',
                 lineage: 'Tree',
                 diff: 'Compare',
-                export: 'Export Package',
+                export: 'Export',
               };
               return (
                 <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
