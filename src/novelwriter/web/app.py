@@ -6725,41 +6725,22 @@ def _read_manuscript_text(payload: dict) -> str | None:
 def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
     def novel_spec_ui_schema(schema_properties: dict[str, Any]) -> dict:
         section_scopes: dict[str, list[str]] = {
-            "Positioning": ["commercial_positioning"],
-            "Story & Planning": ["story_architecture", "chapter_plan"],
-            "Characters & Continuity": [
-                "characters",
-                "relationships",
-                "continuity_plan",
-                "setting_plan",
-                "world_rules",
-            ],
-            "Style Controls": ["style_controls", "runtime_controls"],
-            "Revision & Export": ["revision_posture", "export_posture"],
-            "Metadata": ["metadata", "lock_status"],
+            "Premise & Positioning": ["metadata", "commercial_positioning"],
+            "Story Structure": ["story_architecture"],
+            "Cast": ["characters"],
+            "World & Continuity": ["setting_plan", "world_rules", "continuity_plan"],
+            "Chapter Outline": ["chapter_plan"],
+            "Story Controls": ["style_controls"],
         }
-        consumed: set[str] = set()
         categories = []
         for label, keys in section_scopes.items():
             elements = []
             for key in keys:
                 if key not in schema_properties:
                     continue
-                consumed.add(key)
                 elements.append({"type": "Control", "scope": f"#/properties/{key}"})
             if elements:
                 categories.append({"type": "Category", "label": label, "elements": elements})
-
-        # Future-proof fallback: expose any newly added schema sections automatically.
-        remaining_keys = [key for key in schema_properties if key not in consumed]
-        for key in remaining_keys:
-            categories.append(
-                {
-                    "type": "Category",
-                    "label": key.replace("_", " ").title(),
-                    "elements": [{"type": "Control", "scope": f"#/properties/{key}"}],
-                }
-            )
         return {"type": "Categorization", "elements": categories}
 
     def _resolve_refs(node: Any, defs: dict[str, Any]) -> Any:
@@ -7165,7 +7146,17 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "artifact_type": artifact.get("metadata", {}).get("type", "novel_spec"),
             "canonical_mode": "structured",
             "supported_modes": ["structured", "raw"],
-            "guided_label": "Novel Spec Guided Editor",
+            "guided_label": "Blueprint Editor",
+            "guided_surface": "blueprint",
+            "writer_sections": [
+                "premise_positioning",
+                "story_structure",
+                "cast",
+                "world_continuity",
+                "chapter_outline",
+                "story_controls",
+                "readiness",
+            ],
             "json_schema": schema,
             "ui_schema": novel_spec_ui_schema(schema.get("properties", {})),
             "manuscript_field": None,

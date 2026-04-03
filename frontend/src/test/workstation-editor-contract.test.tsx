@@ -230,7 +230,7 @@ const realStructuredProfile = {
   artifact_type: 'novel_spec',
   canonical_mode: 'structured' as const,
   supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Novel Spec Guided Editor',
+  guided_label: 'Blueprint Editor',
   json_schema: {
     type: 'object',
     properties: {

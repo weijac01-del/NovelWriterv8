@@ -357,7 +357,7 @@ img, svg {
 .global-rail,
 .project-rail {
   width: var(--sidebar-width);
-  background: var(--color-slate-900);
+  background: linear-gradient(180deg, #172032 0%, #131b2b 100%);
   color: var(--color-slate-300);
   display: flex;
   flex-direction: column;
@@ -380,10 +380,18 @@ img, svg {
 .sidebar-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-4);
   height: var(--topbar-height);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .sidebar-logo {
@@ -498,6 +506,15 @@ img, svg {
   line-height: 1.5;
 }
 
+.sidebar-toggle-btn--header {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .sidebar-toggle-btn:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
@@ -531,7 +548,7 @@ img, svg {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   flex-shrink: 0;
   z-index: 10;
 }
@@ -663,7 +680,7 @@ img, svg {
 .main-content {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4);
   min-width: 0;
 }
 
@@ -1294,6 +1311,7 @@ img, svg {
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: var(--space-3);
 }
 
 .editor-header {
@@ -1301,10 +1319,12 @@ img, svg {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5);
   background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
   flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
 }
 
 .editor-header-left {
@@ -1320,15 +1340,81 @@ img, svg {
   gap: var(--space-2);
 }
 
+.editor-header--reframed {
+  align-items: flex-start;
+}
+
+.editor-header-left--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.editor-header-right--clustered {
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.editor-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.editor-page-title {
+  font-size: clamp(1.5rem, 1.4rem + 0.35vw, 1.9rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.editor-page-subtitle {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.editor-state-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.editor-action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-action-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.editor-primary-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
 .editor-body {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
 }
 
 .editor-raw {
   width: 100%;
-  min-height: 500px;
+  min-height: 320px;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: var(--leading-relaxed);
@@ -1336,8 +1422,8 @@ img, svg {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   resize: vertical;
-  background: var(--color-slate-950);
-  color: var(--color-green-500);
+  background: #162034;
+  color: #d7f8d9;
   tab-size: 2;
 }
 
@@ -1400,20 +1486,53 @@ img, svg {
   color: var(--color-amber-700);
 }
 
-.editor-spec-review-card {
-  margin-bottom: var(--space-4);
+.editor-spec-review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
 }
 
-.editor-spec-review-checklist {
-  margin: 0;
-  padding-left: 1.25rem;
+.editor-spec-review-copy {
   display: grid;
+  gap: 4px;
+}
+
+.editor-spec-review-state {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 }
 
 .jsonforms-shell {
   display: grid;
   gap: var(--space-4);
+}
+
+.editor-guidance-strip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-1);
+  flex-wrap: wrap;
+}
+
+.editor-advanced-shell {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.editor-advanced-callout {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
 }
 
 .jsonforms-shell fieldset {
@@ -2082,6 +2201,13 @@ img, svg {
   .global-rail,
   .project-rail {
     width: var(--sidebar-collapsed-width);
+  }
+
+  .artifact-detail-grid,
+  .blueprint-guided-grid,
+  .blueprint-guided-field-grid,
+  .blueprint-guided-slider-grid {
+    grid-template-columns: 1fr;
   }
 
   .grid-stats {
@@ -3647,7 +3773,7 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -3667,7 +3793,7 @@ img, svg {
 .project-context-bar-meta {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 /* --- Workstation Segment Tabs --- */
@@ -3706,7 +3832,7 @@ img, svg {
 
 .ws-layout-grid {
   display: grid;
-  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(220px, 270px);
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1.2fr) minmax(220px, 260px);
   gap: 14px;
   min-height: calc(100vh - 170px);
 }
@@ -3754,6 +3880,7 @@ img, svg {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.04), transparent);
 }
 
 .ws-next-action {
@@ -3973,6 +4100,202 @@ img, svg {
 .ws-handoff-banner {
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-3);
+}
+
+.artifact-detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.artifact-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.artifact-detail-checklist {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.artifact-detail-tabs {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  box-shadow: var(--shadow-xs);
+}
+
+.blueprint-guided-editor {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.blueprint-guided-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.blueprint-guided-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.blueprint-guided-subtitle {
+  margin: 4px 0 0;
+  max-width: 70ch;
+  color: var(--color-text-secondary);
+}
+
+.blueprint-guided-step-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blueprint-guided-step-list span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.blueprint-guided-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.blueprint-guided-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), #fff);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-xs);
+}
+
+.blueprint-guided-card--readiness {
+  grid-column: 1 / -1;
+}
+
+.blueprint-guided-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.blueprint-guided-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.blueprint-guided-card-head p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.blueprint-guided-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.blueprint-guided-field {
+  display: grid;
+  gap: 6px;
+}
+
+.blueprint-guided-field--wide {
+  grid-column: 1 / -1;
+}
+
+.blueprint-guided-static,
+.blueprint-guided-static-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  padding: 10px 12px;
+}
+
+.blueprint-guided-static-card {
+  display: grid;
+  gap: 4px;
+}
+
+.blueprint-guided-static-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-tertiary);
+}
+
+.blueprint-guided-token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blueprint-guided-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.blueprint-guided-slider,
+.blueprint-guided-controls,
+.blueprint-guided-readiness-list,
+.blueprint-guided-character-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.blueprint-guided-slider-header,
+.blueprint-guided-character-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.blueprint-guided-character-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  padding: var(--space-3);
+}
+
+.blueprint-guided-character-card h4 {
+  margin: 0;
+}
+
+.blueprint-guided-empty {
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+}
+
+.blueprint-guided-errors {
+  display: grid;
+  gap: 4px;
+}
+
+.project-rail-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 /* --- Binder card layout --- */

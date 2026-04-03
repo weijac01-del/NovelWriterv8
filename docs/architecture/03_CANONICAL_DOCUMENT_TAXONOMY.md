@@ -81,6 +81,11 @@ Illustrative reference-bearing fields may eventually include:
 ### Writer-facing interpretation
 The writer-facing governing design document should be called the **Novel Blueprint** or **Blueprint**. The technical shell `novel_spec` remains behind that visible concept.
 
+### Guided-editor interpretation
+The normal guided Blueprint editor should prioritize writer tasks such as premise, story structure, cast, world, chapter outline, and story controls.
+
+Internal shell fields such as schema authority, compiled governing snapshots, child-document registries, provenance internals, dependency internals, and lock metadata are not primary guided-editing content.
+
 ### Compatibility Rule for `novel_spec_v1`
 - older specs must remain readable during migration,
 - migration to the aggregate model should log extracted child documents,

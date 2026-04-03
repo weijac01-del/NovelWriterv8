@@ -104,6 +104,10 @@ When describing the governing design document currently known internally as the 
 - **Blueprint**
 - **Novel Blueprint** when full clarity is needed
 
+When describing the normal guided editing surface for that document, prefer:
+- **Blueprint Editor**
+- **Blueprint checkpoint**
+
 Do not use:
 - Spec
 - Novel Spec
@@ -247,6 +251,14 @@ Do not use:
 - Spec Lock
 - Validate & Lock Spec
 - Review & Lock Spec
+
+Do not surface internal shell labels such as:
+- Schema Authority
+- Compiled Governing Snapshot
+- Child Document Summaries
+- Mode Metadata
+
+as primary writer-facing guided-editor section names.
 
 ### 5.5 Version rule
 Use **Version** wherever history or comparison is visible to the writer.

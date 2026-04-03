@@ -31,13 +31,13 @@ export function SpecReviewStep({
     <div className="gp-spec-review">
       <div className="gp-spec-review-header">
         <span className="gp-status-badge gp-status-badge--info" style={{ marginBottom: '0.5rem', display: 'inline-block' }}>
-          Pre-Draft Review Checkpoint
+          Blueprint checkpoint
         </span>
         <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
         <p className="gp-spec-review-subtitle">
           The system has generated a complete Novel Blueprint from your chosen concept.
-          This is a <strong>required pre-draft checkpoint</strong>. Review the structure, characters, and arc below.
-          Nothing will be drafted until you approve and lock this Blueprint.
+          This is the <strong>Blueprint checkpoint before drafting</strong>. Review the structure, cast, chapter direction, and style guidance below.
+          When you need real editing, open the full Blueprint editor. Locking happens after you finish editing and run readiness.
         </p>
         <p className="gp-spec-review-run-id">
           Workflow ID: <code>{runId}</code>
@@ -174,13 +174,13 @@ export function SpecReviewStep({
         <div className="gp-spec-review-panel gp-spec-review-panel--editor">
           <h3 className="gp-spec-review-panel-title">Edit Blueprint</h3>
           <p className="gp-spec-review-panel-desc">
-            You can make detailed edits before locking the blueprint.
+            Use the full Blueprint editor for actual field editing, then return here to confirm and lock.
           </p>
           <Link
             to={buildProjectPath(`/editor/${encodeURIComponent(specId)}`, projectId, { workflow: 'spec-review' })}
             className="btn btn-secondary"
           >
-            📝 Open Full Blueprint Editor
+            📝 Open Blueprint Editor
           </Link>
         </div>
       )}
@@ -188,7 +188,7 @@ export function SpecReviewStep({
       <div className="gp-spec-review-panel gp-spec-review-panel--approval">
         <h3 className="gp-spec-review-panel-title">Blueprint Approval</h3>
         <p className="gp-spec-review-panel-desc">
-          Locking this Blueprint will establish the governing baseline for all downstream work.
+          Locking this Blueprint will establish the governing baseline for all downstream work after editing is complete.
           Planning, drafting, continuity checks, and editorial review will all be governed by what you approve here.
         </p>
         <div className="gp-spec-review-approval">

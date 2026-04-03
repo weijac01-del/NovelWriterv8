@@ -26,6 +26,7 @@ vi.mock('../api/client', () => ({
   getArtifactEditorProfile: vi.fn(),
   getArtifactHistory: vi.fn(),
   getArtifactLineage: vi.fn(),
+  getRuntimeControlCatalog: vi.fn(),
   getProject: vi.fn(),
   getProjectHandoffState: vi.fn(),
   getRuns: vi.fn(),
@@ -43,6 +44,7 @@ import {
   getArtifactDiff,
   getArtifactEditorProfile,
   getArtifactHistory,
+  getRuntimeControlCatalog,
   getArtifacts,
   getRuns,
 } from '../api/client';
@@ -219,6 +221,7 @@ describe('project routing truth', () => {
         lock_status: 'unlocked',
       },
     } as never);
+    vi.mocked(getRuntimeControlCatalog).mockResolvedValue({ controls: [], framework_registry: [] } as never);
     vi.mocked(getArtifactHistory).mockResolvedValue({
       revisions: [
         { revision_id: 'rev-1', created_at: '2026-01-01T00:00:00Z', revision_number: 1 },
@@ -236,7 +239,7 @@ describe('project routing truth', () => {
     );
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument(),
     );
     // Back link
     expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/artifacts');
@@ -323,11 +326,16 @@ describe('project routing truth', () => {
         lock_status: 'unlocked',
       },
     } as never);
+    vi.mocked(getRuntimeControlCatalog).mockResolvedValue({ controls: [], framework_registry: [] } as never);
     vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      schema: {},
+      artifact_id: 'artifact-a',
+      artifact_type: 'novel_spec',
+      canonical_mode: 'structured',
+      supported_modes: ['structured', 'raw'],
+      json_schema: {},
       ui_schema: {},
-      data: {},
-      format: 'json-forms',
+      guided_label: 'Guided Editor',
+      manuscript_field: null,
     } as never);
 
     renderWithProviders(

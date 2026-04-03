@@ -4,6 +4,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   getArtifactDetail,
   getArtifactEditorProfile,
+  getRuntimeControlCatalog,
   saveArtifact,
   validateArtifact,
   validateAndLockArtifact,
@@ -24,31 +25,11 @@ import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType } from '../utils/displayLabels';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
+import { BlueprintGuidedEditor } from '../components/editor/BlueprintGuidedEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
-
-interface EditorSectionProps {
-  title: string;
-  children: React.ReactNode;
-  defaultOpen?: boolean;
-}
-
-function EditorSection({ title, children, defaultOpen = true }: EditorSectionProps) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <div className="editor-section">
-      <div className="editor-section-header" onClick={() => setOpen(!open)}>
-        <h3 className="editor-section-title">{title}</h3>
-        <span className={`editor-section-toggle ${open ? '' : 'collapsed'}`}>▾</span>
-      </div>
-      <div className={`editor-section-body ${open ? '' : 'collapsed'}`}>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, key) => {
@@ -170,6 +151,11 @@ export function EditorPage() {
     queryKey: ['artifact-editor-profile', artifactId],
     queryFn: () => getArtifactEditorProfile(artifactId!),
     enabled: !!artifactId,
+  });
+  const runtimeControlCatalogQuery = useQuery({
+    queryKey: ['runtime-control-catalog', artifactQuery.data?.project_id],
+    queryFn: () => getRuntimeControlCatalog(artifactQuery.data!.project_id!),
+    enabled: !!artifactQuery.data?.project_id && editorProfileQuery.data?.guided_surface === 'blueprint',
   });
 
   useEffect(() => {
@@ -352,121 +338,32 @@ export function EditorPage() {
     }));
   const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
   const modeGuidance = mode === 'structured'
-    ? `${guidedLabel ?? 'Guided Editor'} keeps fields aligned to the document schema and is recommended for most edits.`
+    ? `${guidedLabel ?? 'Guided Editor'} keeps the Blueprint focused on writer-facing sections and is recommended for most edits.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
-      : 'Advanced JSON mode shows the full document source. Intended for power users and troubleshooting.';
-
-  /** True when every element of an array is a plain string. */
-  const isSimpleStringArray = (v: unknown): v is string[] =>
-    Array.isArray(v) && v.every((item) => typeof item === 'string');
-
-  const renderStructuredField = (label: string, path: string, multiline = false) => {
-    const value = getNestedValue(parsedPayload, path);
-    const fieldErrors = validationErrors.filter((e) => e.field === path || e.field.startsWith(path + '.'));
-
-    /* ── Simple string-array → editable token list ── */
-    if (isSimpleStringArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <div className="field-token-list">
-            {value.length > 0 ? value.map((item, idx) => (
-              <span key={idx} className="field-token">
-                {item}
-                {!isLocked && (
-                  <button
-                    type="button"
-                    className="field-token-remove"
-                    aria-label={`Remove ${item}`}
-                    onClick={() => {
-                      const next = [...value];
-                      next.splice(idx, 1);
-                      handleStructuredChange(path, next);
-                    }}
-                  >×</button>
-                )}
-              </span>
-            )) : <span className="text-muted text-sm">None</span>}
-          </div>
-          {!isLocked && (
-            <input
-              type="text"
-              className={`input input-sm mt-1 ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-              placeholder={`Add ${label.toLowerCase()}…`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  const v = (e.target as HTMLInputElement).value.trim();
-                  if (v) {
-                    handleStructuredChange(path, [...value, v]);
-                    (e.target as HTMLInputElement).value = '';
-                  }
-                }
-              }}
-            />
-          )}
-          {fieldErrors.map((err, i) => (
-            <span key={i} className="form-error">{err.message}</span>
-          ))}
-        </div>
-      );
-    }
-
-    /* ── Complex objects → not editable as text; show a read-only blocked notice ── */
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <p className="text-muted text-sm">
-            Structured object — use Advanced (JSON) mode to edit this field directly.
-          </p>
-        </div>
-      );
-    }
-
-    /* ── Non-string arrays (objects, numbers, mixed) → blocked to prevent lossy rendering ── */
-    if (Array.isArray(value)) {
-      return (
-        <div className="form-group">
-          <label className="form-label">{label}</label>
-          <p className="text-muted text-sm">
-            Complex array — use Advanced (JSON) mode to edit this field directly.
-          </p>
-        </div>
-      );
-    }
-
-    const strValue = String(value ?? '');
-
-    return (
-      <div className="form-group">
-        <label className="form-label">{label}</label>
-        {multiline ? (
-          <textarea
-            className={`textarea ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-            value={strValue}
-            onChange={(e) => handleStructuredChange(path, e.target.value)}
-            rows={3}
-          />
-        ) : (
-          <input
-            type="text"
-            className={`input ${fieldErrors.length > 0 ? 'input-error' : ''}`}
-            value={strValue}
-            onChange={(e) => handleStructuredChange(path, e.target.value)}
-          />
-        )}
-        {fieldErrors.map((err, i) => (
-          <span key={i} className="form-error">{err.message}</span>
-        ))}
-      </div>
-    );
-  };
+      : 'Source mode shows the full document JSON. Use it only for advanced troubleshooting or contract-level edits.';
 
   const renderStructuredEditor = () => {
     const schema = editorProfileQuery.data?.json_schema as Record<string, unknown> | undefined;
     const uiSchema = editorProfileQuery.data?.ui_schema as Record<string, unknown> | undefined;
+    if (editorProfileQuery.data?.guided_surface === 'blueprint') {
+      const frameworkOptions = runtimeControlCatalogQuery.data?.framework_registry ?? [];
+      const styleLabel = runtimeControlCatalogQuery.data?.controls?.find(
+        (control) => control.control_path === 'runtime_controls.style_preset_id',
+      )?.label ?? null;
+      return (
+        <div className="editor-body">
+          <BlueprintGuidedEditor
+            data={parsedPayload}
+            readonly={isLocked}
+            validationErrors={validationErrors}
+            frameworkOptions={frameworkOptions}
+            styleLabel={styleLabel}
+            onChange={(next) => updatePayload(JSON.stringify(next, null, 2))}
+          />
+        </div>
+      );
+    }
     if (schema && uiSchema) {
       return (
         <div className="editor-body">
@@ -486,7 +383,7 @@ export function EditorPage() {
           variant="error"
           title="Editor contract invalid"
           message="Guided editing is not available for this artifact type without a schema contract."
-          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced (JSON) mode to edit the document source directly, or retry to restore guided editing."
+          detail="The structured editor requires both a JSON schema and a UI schema. Use Source (advanced) mode to edit the document source directly, or retry to restore guided editing."
           action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
         />
       </div>
@@ -509,7 +406,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Advanced (JSON) mode or reload the document.
+            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Source (advanced) mode or reload the document.
           </p>
         </div>
       );
@@ -527,24 +424,33 @@ export function EditorPage() {
 
   const renderRawEditor = () => (
     <div className="editor-body">
-      <textarea
-        className="editor-raw"
-        value={editedPayload}
-        onChange={(e) => {
-          updatePayload(e.target.value);
-          try {
-            JSON.parse(e.target.value);
-            setJsonError(null);
-          } catch {
-            setJsonError('Invalid JSON syntax');
-          }
-        }}
-        spellCheck={false}
-      />
+      <div className="editor-advanced-shell">
+        <div className="editor-advanced-callout">
+          <strong>Advanced source editing</strong>
+          <p className="text-sm text-muted">
+            This is the raw document source for troubleshooting and contract-level edits.
+            Most Blueprint work should stay in the guided editor.
+          </p>
+        </div>
+        <textarea
+          className="editor-raw"
+          value={editedPayload}
+          onChange={(e) => {
+            updatePayload(e.target.value);
+            try {
+              JSON.parse(e.target.value);
+              setJsonError(null);
+            } catch {
+              setJsonError('Invalid JSON syntax');
+            }
+          }}
+          spellCheck={false}
+        />
+      </div>
       {jsonError && <p className="form-error mt-2">{jsonError}</p>}
       {isDirty && (
         <div className="mt-4">
-          <h4 className="mb-2">Unsaved vs Saved</h4>
+          <h4 className="mb-2">Current source changes</h4>
           <DiffPanel diff={createLocalDiff(originalPayload, editedPayload)} />
         </div>
       )}
@@ -554,32 +460,15 @@ export function EditorPage() {
   return (
     <div className="editor-wrapper workspace-density workspace-editor-page">
       {isSpecReviewFlow && (
-        <div className="card editor-spec-review-card">
-          <div className="card-header">
-            <div className="card-header-text">
-              <h2 className="card-title">Pre-Draft Review</h2>
-              <p className="card-subtitle">
-                Review the governing blueprint, run the readiness check, and lock it before drafting.
-              </p>
-            </div>
-            <Badge label={isLocked ? 'Blueprint Locked' : 'Awaiting Approval'} variant={isLocked ? 'success' : 'warning'} />
+        <div className="editor-spec-review-bar">
+          <div className="editor-spec-review-copy">
+            <strong>Blueprint checkpoint</strong>
+            <p className="text-sm text-muted">
+              Edit the Blueprint here, save your changes, run a readiness check, then lock it for governed drafting.
+            </p>
           </div>
-          <div className="card-body">
-            <ol className="editor-spec-review-checklist">
-              <li>Confirm the story structure, cast, chapter outline, and style guide.</li>
-              <li>Save any edits to the current blueprint version.</li>
-              <li>Run the readiness check and lock the blueprint to begin drafting.</li>
-            </ol>
-            {isDirty && (
-              <p className="text-muted text-sm" role="status">
-                Save your edits before locking so the checked document exactly matches the approved blueprint.
-              </p>
-            )}
-            {isLocked && (
-              <p className="text-muted text-sm">
-                This blueprint is locked. You can return to the document details page or save a new version if changes are needed.
-              </p>
-            )}
+          <div className="editor-spec-review-state">
+            <Badge label={isLocked ? 'Blueprint locked' : isDirty ? 'Save before readiness' : 'Ready for readiness check'} variant={isLocked ? 'success' : isDirty ? 'warning' : 'info'} />
           </div>
         </div>
       )}
@@ -597,36 +486,43 @@ export function EditorPage() {
       })()}
 
       {/* Editor header */}
-      <div className="editor-header">
-        <div className="editor-header-left">
-          <Link to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId)} className="btn btn-ghost btn-sm">
-            ← Back
-          </Link>
-          <span className="font-semibold">
-            {artifact?.metadata?.type ? `Edit ${formatArtifactType(artifact.metadata.type as string)}` : artifactId}
-          </span>
-          <Badge
-            label={isLocked ? 'Locked' : 'Unlocked'}
-            variant={isLocked ? 'locked' : 'unlocked'}
-          />
-          {typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string' && (
+      <div className="editor-header editor-header--reframed">
+        <div className="editor-header-left editor-header-left--stacked">
+          <div className="editor-title-row">
+            <Link to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId)} className="btn btn-ghost btn-sm">
+              ← Back to document
+            </Link>
+            <div>
+              <h1 className="editor-page-title">
+                {artifact?.metadata?.type ? `Edit ${formatArtifactType(artifact.metadata.type as string)}` : 'Edit document'}
+              </h1>
+              <p className="editor-page-subtitle">
+                {artifact?.metadata?.id ? `${artifact.metadata.id} · Writer-facing editing surface` : 'Writer-facing editing surface'}
+              </p>
+            </div>
+          </div>
+          <div className="editor-state-row">
             <Badge
-              label={`Style: ${(parsedPayload.style_controls as Record<string, unknown>).palette_id}`}
-              variant="info"
+              label={isLocked ? 'Locked for drafting' : 'Open for editing'}
+              variant={isLocked ? 'locked' : 'unlocked'}
             />
-          )}
-          {/* Only show SaveStateIndicator when it conveys a non-trivial state;
-              "No changes" (idle) is suppressed when isDirty is true to avoid
-              contradicting the "Unsaved changes" badge that follows. */}
-          {(saveState !== 'idle' || !isDirty) && (
-            <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
-          )}
-          {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
+            {(saveState !== 'idle' || !isDirty) && (
+              <SaveStateIndicator state={saveState} error={saveError ?? undefined} />
+            )}
+            {isDirty && <span className="badge badge-warning">Unsaved changes</span>}
+            {runtimeControlCatalogQuery.data?.controls?.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label && (
+              <Badge
+                label={`Style: ${runtimeControlCatalogQuery.data.controls.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label}`}
+                variant="info"
+              />
+            )}
+          </div>
         </div>
 
-        <div className="editor-header-right">
-          {/* Mode toggle — only show tabs known to the editor contract */}
-          <div className="toolbar">
+        <div className="editor-header-right editor-header-right--clustered">
+          <div className="editor-action-group">
+            <span className="editor-action-group-label">Editing surface</span>
+            <div className="toolbar">
             {editorProfileQuery.data?.supported_modes?.includes('structured') && (
               <button
                 className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
@@ -648,85 +544,90 @@ export function EditorPage() {
                 className={`btn btn-sm ${mode === 'raw' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('raw')}
               >
-                Advanced (JSON)
+                Source (advanced)
               </button>
             ) : (
               <button
                 className="btn btn-sm btn-ghost text-xs"
                 onClick={() => setShowAdvancedMode(true)}
-                aria-label="Show advanced editor"
+                aria-label="Show advanced source editor"
                 title="Show full document source for power-user editing"
               >
-                ⋯
+                Source…
               </button>
             )}
+            </div>
           </div>
-
-          <div className="toolbar-divider" />
-
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={() => validateMutation.mutate()}
-            disabled={isValidating}
-            title="Check that all required fields are complete and consistent"
-          >
-            {isValidating ? '…' : '✓'} Check for Issues
-          </button>
-          {isSpecReviewFlow && !isLocked && (
-            <button
-              className="btn btn-primary btn-sm"
-              onClick={() => setConfirmDialog('lock-blueprint')}
-              disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
-              aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
-              aria-label={
-                isDirty
-                  ? 'Check and lock blueprint disabled until edits are saved'
-                  : 'Check and lock blueprint'
-              }
-              title={isDirty ? 'Save your edits before locking the blueprint.' : undefined}
-            >
-              {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Check & Lock Blueprint'}
-            </button>
-          )}
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={handleSave}
-            disabled={!isDirty || saveMutation.isPending}
-          >
-            💾 Save
-          </button>
-          {isLocked && (
-            <button
-              className="btn btn-secondary btn-sm"
-              onClick={() => setConfirmDialog('save-revision')}
-              disabled={!isDirty || saveMutation.isPending}
-            >
-              📋 Save New Version
-            </button>
-          )}
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={() => {
-              if (isDirty) {
-                setConfirmDialog('discard');
-              } else {
-                navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId));
-              }
-            }}
-          >
-            Discard
-          </button>
+          <div className="editor-action-group">
+            <span className="editor-action-group-label">Next step</span>
+            <div className="editor-primary-actions">
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => validateMutation.mutate()}
+                disabled={isValidating}
+                title="Check that all required fields are complete and consistent"
+              >
+                {isValidating ? '…' : '✓'} Run Readiness Check
+              </button>
+              {isSpecReviewFlow && !isLocked && (
+                <button
+                  className="btn btn-primary btn-sm"
+                  onClick={() => setConfirmDialog('lock-blueprint')}
+                  disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
+                  aria-disabled={isDirty || saveMutation.isPending || validateAndLockMutation.isPending}
+                  aria-label={
+                    isDirty
+                      ? 'Check and lock blueprint disabled until edits are saved'
+                      : 'Check and lock blueprint'
+                  }
+                  title={isDirty ? 'Save your edits before locking the blueprint.' : undefined}
+                >
+                  {validateAndLockMutation.isPending ? '🔒 Locking…' : '🔒 Lock Blueprint'}
+                </button>
+              )}
+              <button
+                className="btn btn-primary btn-sm"
+                onClick={handleSave}
+                disabled={!isDirty || saveMutation.isPending}
+              >
+                💾 Save
+              </button>
+              {isLocked && (
+                <button
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setConfirmDialog('save-revision')}
+                  disabled={!isDirty || saveMutation.isPending}
+                >
+                  📋 Save New Version
+                </button>
+              )}
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  if (isDirty) {
+                    setConfirmDialog('discard');
+                  } else {
+                    navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId));
+                  }
+                }}
+              >
+                Discard
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-      <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
-        Edit this document, check for issues, and save when ready.
-      </p>
-      <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
+      <div className="editor-guidance-strip">
+        <p className="text-xs text-muted">
+          Edit the Blueprint, save your changes, then move into readiness and lock when the story plan feels solid.
+        </p>
+        <p className="text-xs text-muted" role="status">
         {modeGuidance}
-      </p>
+        </p>
+      </div>
       {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
         <div className="card mb-3">
-          <h3 className="text-sm font-semibold mb-2">Dependency Impact Before Save / Lock</h3>
+          <h3 className="text-sm font-semibold mb-2">Downstream impact to review before saving or locking</h3>
           <ImpactSummary
             dependencies={dependencies}
             title="Downstream documents affected by this edit"
@@ -770,7 +671,7 @@ export function EditorPage() {
             variant="error"
             title="Editor contract invalid"
             message="Guided and manuscript editing are not available for this artifact."
-            detail="The editor profile could not be loaded. Use Advanced (JSON) mode to inspect the document source, or retry to restore guided editing."
+            detail="The editor profile could not be loaded. Use Source (advanced) mode to inspect the document source, or retry to restore guided editing."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />
         </div>

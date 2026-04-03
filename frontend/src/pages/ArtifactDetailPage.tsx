@@ -11,6 +11,7 @@ import {
   getArtifactDiff,
   runEvaluation,
   createRepairPlan,
+  getRuntimeControlCatalog,
 } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { Tabs } from '../components/shared/Tabs';
@@ -79,6 +80,11 @@ export function ArtifactDetailPage() {
     queryKey: ['diff', artifactId, diffRevision],
     queryFn: () => getArtifactDiff(artifactId!, diffRevision),
     enabled: !!artifactId && !!diffRevision && activeTab === 'diff',
+  });
+  const runtimeControlCatalogQuery = useQuery({
+    queryKey: ['runtime-control-catalog', artifactQuery.data?.project_id],
+    queryFn: () => getRuntimeControlCatalog(artifactQuery.data!.project_id!),
+    enabled: !!artifactQuery.data?.project_id && isNovelSpecArtifact(artifactQuery.data?.artifact),
   });
 
   const validateMutation = useMutation({
@@ -213,49 +219,84 @@ export function ArtifactDetailPage() {
   );
 
   const renderOverview = () => (
-    <div className="flex flex-col gap-6">
-      <Card title="Document Overview">
-        <MetadataRow label="Document ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
-        <MetadataRow label="Document Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
-        <MetadataRow label="Lock Status" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
-        <MetadataRow label="Version" value={artifact.revision_id ?? '—'} />
-        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '—'} />
-        <MetadataRow label="Edited By" value={artifact.updated_by ?? '—'} />
-        <MetadataRow label="Last Edited" value={artifact.updated_at ?? '—'} />
-      </Card>
+    <div className="artifact-detail-stack">
+      <div className="artifact-detail-grid">
+        <Card
+          title={isNovelSpec ? 'Blueprint Summary' : 'Working Summary'}
+          subtitle={isNovelSpec
+            ? 'Review the current Blueprint, then edit, run readiness, or lock from the action bar.'
+            : 'Start from the current document state, then move into readiness, history, or editing.'}
+        >
+          <MetadataRow label="Document" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
+          <MetadataRow label="Reference" value={<span className="text-mono">{artifact.metadata.id}</span>} />
+          <MetadataRow label="Lock posture" value={<Badge label={isLocked ? 'Locked for drafting' : 'Open for editing'} variant={isLocked ? 'locked' : 'unlocked'} />} />
+          <MetadataRow label="Current version" value={artifact.revision_id ?? '—'} />
+          <MetadataRow label="Last edited" value={artifact.updated_at ?? artifact.metadata.updated ?? '—'} />
+          {isNovelSpec && (
+            <>
+              <MetadataRow label="Blueprint focus" value={artifact.metadata.summary ?? '—'} />
+              <MetadataRow
+                label="Style direction"
+                value={runtimeControlCatalogQuery.data?.controls?.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label
+                  ?? ((artifact.style_controls as Record<string, unknown> | undefined)?.palette_id as string | undefined)
+                  ?? '—'}
+              />
+            </>
+          )}
+        </Card>
 
-      {/* Governance & freshness state */}
-      {artifact.governance && (
-        <Card title="Governance State">
+        <Card title="Readiness & Governance" subtitle="Use these signals to decide whether to edit, reconcile, or approve next.">
           <GovernanceSummary
-            freshnessState={artifact.governance.freshness_state}
-            reconcileState={artifact.governance.reconcile_state}
-            governingState={artifact.governance.governing_state}
+            freshnessState={artifact.governance?.freshness_state}
+            reconcileState={artifact.governance?.reconcile_state}
+            governingState={artifact.governance?.governing_state}
             workflowMode={artifact.mode_metadata?.workflow_mode}
           />
+          <div className="artifact-detail-checklist">
+            <p><strong>Next action:</strong> {dependencies.length > 0 ? 'Review downstream impact before governance-sensitive changes.' : 'Edit or run readiness when you are ready.'}</p>
+            <p><strong>Readiness:</strong> {isValid === null ? 'Not checked in this session.' : isValid ? 'Passed in this session.' : `${validationErrors.length} issue(s) need attention.`}</p>
+          </div>
+        </Card>
+      </div>
+
+      {(dependencies.length > 0 || artifactProjectId) && (
+        <Card title="Linked Documents & Impact" subtitle="Keep downstream planning and drafting aligned with this document.">
+          {dependencies.length > 0 ? (
+            <>
+              <ImpactSummary dependencies={dependencies} projectId={artifactProjectId} showSurfaceLinks />
+              {downstreamReviewErrors.length > 0 && (
+                <div className="mt-3">
+                  <ValidationCallout errors={downstreamReviewErrors} isValid={false} />
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-muted">No downstream impact is currently recorded for this document.</p>
+          )}
+          {artifactProjectId && (
+            <div className="mt-3">
+              <GovernancePanel
+                projectId={artifactProjectId}
+                documentId={artifact.metadata.id}
+                compact={false}
+              />
+            </div>
+          )}
         </Card>
       )}
 
-      {/* Dependency / impact visibility */}
-      {dependencies.length > 0 && (
-        <ImpactSummary dependencies={dependencies} projectId={artifactProjectId} showSurfaceLinks />
-      )}
-
-      {/* Phase 3 — Governance engine panel */}
-      {artifactProjectId && (
-        <GovernancePanel
-          projectId={artifactProjectId}
-          documentId={artifact.metadata.id}
-          compact={false}
-        />
-      )}
-
-      <Card title="Source, Rights & Details">
+      <Card
+        title="Document Details"
+        subtitle="Technical metadata remains available, but it is secondary to the writer task."
+        collapsible
+        defaultCollapsed
+      >
         <MetadataRow label="Status" value={artifact.metadata.status} />
         <MetadataRow label="Version" value={artifact.metadata.version} />
         <MetadataRow label="Created" value={artifact.metadata.created} />
         <MetadataRow label="Updated" value={artifact.metadata.updated} />
-        <MetadataRow label="Summary" value={artifact.metadata.summary ?? '—'} />
+        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '—'} />
+        <MetadataRow label="Edited By" value={artifact.updated_by ?? '—'} />
         <MetadataRow label="Linked Documents" value={(artifact.metadata.depends_on ?? []).join(', ') || '—'} />
         <MetadataRow label="Keywords" value={(artifact.metadata.tags ?? []).join(', ') || '—'} />
         <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '—'} />
@@ -475,60 +516,41 @@ export function ArtifactDetailPage() {
 
       <div className="page-header">
         <div>
-          <h1 className="page-title">{artifactId}</h1>
+          <h1 className="page-title">{formatArtifactType(artifact.metadata.type)}</h1>
           <p className="page-subtitle">
             {artifactProjectTitle
               ? `${artifactProjectTitle} — ${formatArtifactType(artifact.metadata.type)}`
-              : `Document Detail — ${formatArtifactType(artifact.metadata.type)}`}
+              : `Document detail — ${formatArtifactType(artifact.metadata.type)}`}
           </p>
           <p className="text-xs text-muted">
-            Document Detail — review governance state, quality checks, revision history, and downstream impact before editing or export.
+            Reference {artifactId} · Review the current document, linked impact, readiness, and version path before editing or export.
           </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
-            <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />
+            <Badge label={isLocked ? 'Locked for drafting' : 'Open for editing'} variant={isLocked ? 'locked' : 'unlocked'} />
             {artifact.revision_id && <span className="text-sm text-muted text-mono">rev: {artifact.revision_id}</span>}
           </div>
         </div>
 
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ Edit</button>
+          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>✏️ Open Editor</button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"
               onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId, { workflow: 'spec-review' }))}
             >
-              📋 Review &amp; Lock Blueprint
+              📋 Open Blueprint Checkpoint
             </button>
           )}
           <button className="btn btn-secondary" onClick={() => setConfirmLock(isLocked ? 'unlock' : 'lock')}>
-            {isLocked ? '🔓 Unlock' : '🔒 Lock'}
+            {isLocked ? '🔓 Unlock' : '🔒 Lock for Drafting'}
           </button>
           <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Run Readiness Check</button>
         </div>
       </div>
-      {dependencies.length > 0 && (
-        <Card title="Dependency Impact Before Save / Lock">
-          <ImpactSummary
-            dependencies={dependencies}
-            title="Downstream Impact Snapshot"
-            projectId={artifactProjectId}
-            showSurfaceLinks
-          />
-          {downstreamReviewErrors.length > 0 && (
-            <div className="mt-3">
-              <ValidationCallout errors={downstreamReviewErrors} isValid={false} />
-            </div>
-          )}
-          {artifactProjectId && (
-            <div className="mt-3">
-              <GovernancePanel projectId={artifactProjectId} documentId={artifact.metadata.id} compact />
-            </div>
-          )}
-        </Card>
-      )}
-
-      <Tabs tabs={ARTIFACT_TABS} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
+      <div className="artifact-detail-tabs">
+        <Tabs tabs={ARTIFACT_TABS} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
+      </div>
 
       <ConfirmDialog
         open={confirmLock !== null}

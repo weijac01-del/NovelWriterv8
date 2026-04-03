@@ -65,6 +65,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { RevisionTimeline } from '../components/shared/RevisionTimeline';
 import { ValidationCallout } from '../components/shared/ValidationCallout';
 import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactEditor';
+import { BlueprintGuidedEditor } from '../components/editor/BlueprintGuidedEditor';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
@@ -601,6 +602,10 @@ export function WorkstationPage() {
       (framework) => framework.id === runtimeCatalog.selected_framework_id,
     )?.label ?? runtimeCatalog.selected_framework_id;
   }, [runtimeCatalog?.framework_registry, runtimeCatalog?.selected_framework_id]);
+  const selectedStyleLabel = useMemo(
+    () => runtimeControls.find((control) => control.control_path === 'runtime_controls.style_preset_id')?.label ?? null,
+    [runtimeControls],
+  );
   const specNode = graphData?.nodes.find((node) => node.artifact_id === selectedSpecId)
     ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
@@ -2013,6 +2018,18 @@ export function WorkstationPage() {
         </div>
       );
     }
+    if (isSpec && parsedPayload && editorProfileQuery.data?.guided_surface === 'blueprint') {
+      return (
+        <BlueprintGuidedEditor
+          data={parsedPayload}
+          readonly={artifactQuery.data?.lock?.status === 'locked' && !createRevision}
+          validationErrors={validationErrors}
+          frameworkOptions={runtimeCatalog?.framework_registry ?? []}
+          styleLabel={selectedStyleLabel}
+          onChange={(next) => saveStructuredPayload(next)}
+        />
+      );
+    }
     if (isStructuredArtifact && parsedPayload && editorProfileQuery.data?.json_schema && editorProfileQuery.data?.ui_schema) {
       return (
         <JsonFormsArtifactEditor
@@ -2252,12 +2269,13 @@ export function WorkstationPage() {
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio · {workflowMode === 'quick_draft' ? 'Quick Draft' : workflowMode === 'hybrid' ? 'Hybrid' : 'Governed'} mode
+              Writing Studio · {workflowMode === 'quick_draft' ? 'Quick Draft' : workflowMode === 'hybrid' ? 'Hybrid' : 'Governed'} mode · Blueprint, planning, and governance in one workspace
             </p>
           </div>
         </div>
         <div className="project-context-bar-meta">
           <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
+          {selectedStyleLabel && <Badge label={`Style: ${selectedStyleLabel}`} variant="info" />}
           <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Overview</button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './ut
 
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
+  getRuntimeControlCatalog: vi.fn(),
   validateArtifact: vi.fn(),
   lockArtifact: vi.fn(),
   unlockArtifact: vi.fn(),
@@ -17,7 +18,7 @@ vi.mock('../api/client', () => ({
   createRepairPlan: vi.fn(),
 }));
 
-import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff, runEvaluation, createRepairPlan } from '../api/client';
+import { getArtifactDetail, getArtifactHistory, getArtifactLineage, getArtifactDiff, getRuntimeControlCatalog, runEvaluation, createRepairPlan } from '../api/client';
 
 function LocationEcho() {
   const location = useLocation();
@@ -34,6 +35,10 @@ describe('artifact detail page', () => {
         lock_status: 'locked',
       },
     } as never);
+    vi.mocked(getRuntimeControlCatalog).mockResolvedValue({
+      controls: [{ control_path: 'runtime_controls.style_preset_id', label: 'Suspense Clipped', selected_id: 'STYLE-001', group: 'Style', summary: 'Taut and sharp' }],
+      framework_registry: [],
+    } as never);
     vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'artifact-a', revisions: ['rev-1', 'rev-2'] } as never);
     vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'artifact-a', parent_revision: 'rev-1', children: [], revision_history: ['rev-1', 'rev-2'] } as never);
     vi.mocked(getArtifactDiff).mockResolvedValue({ diff: '+ change' } as never);
@@ -42,7 +47,7 @@ describe('artifact detail page', () => {
   it('shows rendered and diff tabs', async () => {
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     await userEvent.click(screen.getByRole('button', { name: 'Writer View' }));
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
@@ -100,7 +105,7 @@ describe('artifact detail page', () => {
     } as never);
 
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     // Switch to Readiness tab
     await userEvent.click(screen.getByRole('button', { name: 'Readiness' }));
@@ -126,7 +131,7 @@ describe('artifact detail page', () => {
   it('shows Version History tab with labeled revision entries', async () => {
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     // Switch to the Version History tab
     await userEvent.click(screen.getByRole('button', { name: 'Version History' }));
@@ -147,7 +152,7 @@ describe('artifact detail page', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Novel Blueprint' })).toBeInTheDocument());
 
     expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/artifacts');
 

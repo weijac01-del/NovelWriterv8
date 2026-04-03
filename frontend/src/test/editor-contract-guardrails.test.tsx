@@ -21,6 +21,7 @@ import { useEditorStore } from '../store/editorStore';
 vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn(),
   getArtifactEditorProfile: vi.fn(),
+  getRuntimeControlCatalog: vi.fn(),
   saveArtifact: vi.fn(),
   validateArtifact: vi.fn(),
   validateAndLockArtifact: vi.fn(),
@@ -30,6 +31,7 @@ vi.mock('../api/client', () => ({
 import {
   getArtifactDetail,
   getArtifactEditorProfile,
+  getRuntimeControlCatalog,
   saveArtifact,
   validateArtifact,
   validateAndLockArtifact,
@@ -83,7 +85,7 @@ const realStructuredProfile = {
   artifact_type: 'novel_spec',
   canonical_mode: 'structured' as const,
   supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Novel Spec Guided Editor',
+  guided_label: 'Blueprint Editor',
   json_schema: {
     type: 'object',
     properties: {
@@ -118,6 +120,7 @@ describe('B1 — editor profile loading states', () => {
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: baseArtifact, lock: { status: 'locked' } } as never);
     vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'artifact-a', artifact: baseArtifact } as never);
+    vi.mocked(getRuntimeControlCatalog).mockResolvedValue({ controls: [], framework_registry: [] } as never);
   });
 
   it('shows a loading indicator while the editor profile is still fetching, not a premature guided editor', async () => {
@@ -214,7 +217,7 @@ describe('B2 — supported mode strictness', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument());
 
     // structured toggle must NOT appear unless profile includes 'structured'
-    expect(screen.queryByRole('button', { name: /Novel Spec Guided Editor|Guided Editor/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Blueprint Editor|Guided Editor/i })).not.toBeInTheDocument();
   });
 
   it('does not show Guided Editor toggle when supported_modes only includes manuscript and raw', async () => {
@@ -241,7 +244,7 @@ describe('B2 — supported mode strictness', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
 
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Novel Spec Guided Editor' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Blueprint Editor' })).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Manuscript' })).toBeInTheDocument();
   });
 });
@@ -461,7 +464,7 @@ describe('B7 — raw/debug separation', () => {
     expect(document.querySelector('.editor-raw')).toBeNull();
 
     // The ⋯ compact toggle button must be present instead of "Advanced (JSON)" directly
-    expect(screen.getByRole('button', { name: /show advanced editor/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /show advanced source editor/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /advanced \(json\)/i })).not.toBeInTheDocument();
   });
 
@@ -471,7 +474,7 @@ describe('B7 — raw/debug separation', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
 
-    await userEvent.click(screen.getByRole('button', { name: /show advanced editor/i }));
+    await userEvent.click(screen.getByRole('button', { name: /show advanced source editor/i }));
     await userEvent.click(screen.getByRole('button', { name: /advanced \(json\)/i }));
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
@@ -488,7 +491,7 @@ describe('B7 — raw/debug separation', () => {
     await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
 
     // The ⋯ advanced toggle must still exist — raw is always accessible
-    const advancedToggle = screen.getByRole('button', { name: /show advanced editor/i });
+    const advancedToggle = screen.getByRole('button', { name: /show advanced source editor/i });
     expect(advancedToggle).toBeInTheDocument();
 
     await userEvent.click(advancedToggle);
@@ -558,7 +561,7 @@ describe('B5 — structured contract strictness', () => {
       artifact_type: 'novel_spec',
       canonical_mode: 'structured' as const,
       supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-      guided_label: 'Novel Spec Guided Editor',
+      guided_label: 'Blueprint Editor',
       json_schema: null,
       ui_schema: null,
       manuscript_field: null,

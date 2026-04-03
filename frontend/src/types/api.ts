@@ -301,6 +301,8 @@ export interface ArtifactEditorProfile {
   json_schema?: Record<string, unknown> | null;
   ui_schema?: Record<string, unknown> | null;
   guided_label?: string;
+  guided_surface?: 'blueprint' | 'structured';
+  writer_sections?: string[];
   manuscript_field?: string | null;
 }
 
