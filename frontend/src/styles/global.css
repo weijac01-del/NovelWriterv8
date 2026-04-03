@@ -1685,33 +1685,6 @@ img, svg {
   color: var(--color-text-tertiary);
 }
 
-.skeleton {
-  background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 50%, var(--color-slate-100) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-  border-radius: var(--radius-md);
-}
-
-.skeleton-text {
-  height: 14px;
-  margin-bottom: var(--space-2);
-}
-
-.skeleton-title {
-  height: 20px;
-  width: 60%;
-  margin-bottom: var(--space-3);
-}
-
-.skeleton-card {
-  height: 120px;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
 /* ----- Empty State ----- */
 .empty-state {
   display: flex;
@@ -4757,6 +4730,34 @@ img, svg {
   transform: scale(0.98);
 }
 
+/* Button keyboard focus ring — visible when navigating by keyboard */
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Link keyboard focus ring */
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Page content entry — subtle fade-in when the main content area mounts */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.main-content > * {
+  animation: page-enter 0.18s ease-out both;
+}
+
+/* Card hover lift for cards that are interactive (contain buttons / are themselves clickable) */
+.card {
+  transition: box-shadow var(--transition-fast);
+}
+
 /* Sidebar link hover icon brighten */
 .sidebar-link:hover .sidebar-link-icon {
   opacity: 1;
@@ -5202,34 +5203,6 @@ img, svg {
   color: var(--color-text);
 }
 
-/* Onboarding checklist */
-.onboarding-checklist {
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg);
-  margin-bottom: var(--space-4);
-}
-.onboarding-checklist-title {
-  font-weight: var(--font-semibold);
-  margin-bottom: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
-.onboarding-checklist-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  padding: var(--space-1) 0;
-  color: var(--color-text-secondary);
-}
-.onboarding-checklist-item--done {
-  color: var(--color-success);
-  text-decoration: line-through;
-  opacity: 0.7;
-}
-
 /* Blueprint health indicator */
 .health-indicator {
   display: inline-flex;
@@ -5251,28 +5224,4 @@ img, svg {
 .health-indicator--red {
   background: var(--color-error-light);
   color: var(--color-error);
-}
-
-/* Skeleton loading */
-@keyframes skeleton-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-.skeleton {
-  background: var(--color-bg-tertiary);
-  border-radius: var(--radius-md);
-  animation: skeleton-pulse 1.5s ease-in-out infinite;
-}
-.skeleton-text {
-  height: 14px;
-  margin-bottom: var(--space-2);
-}
-.skeleton-title {
-  height: 24px;
-  width: 60%;
-  margin-bottom: var(--space-3);
-}
-.skeleton-card {
-  height: 120px;
-  border-radius: var(--radius-xl);
 }

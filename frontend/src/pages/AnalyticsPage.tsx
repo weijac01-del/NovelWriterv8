@@ -70,7 +70,7 @@ export function AnalyticsPage() {
         variant="error"
         title="Couldn’t load progress data"
         message="Progress & Quality metrics are temporarily unavailable."
-        detail="Retry to restore pipeline analytics, QA trends, and governance readiness signals."
+        detail="Retry to restore pipeline analytics, editorial trends, and governance readiness signals."
         action={{ label: 'Retry', onClick: () => { analyticsQuery.refetch(); trendsQuery.refetch(); } }}
       />
     );
