@@ -169,6 +169,18 @@ Do not use:
 
 Except in internal or developer-only contexts.
 
+### 4.10a Advanced Source
+When exposing raw document payload access to writers, only use:
+- **Advanced Source**
+- **Source** where the surrounding surface already makes the advanced posture clear
+
+Do not use:
+- JSON
+- Raw JSON
+- Debug JSON
+
+Except in internal or developer-only contexts.
+
 ### 4.11 Version Tree
 When describing visible version relationships, only use: **Version Tree**
 
@@ -186,6 +198,16 @@ Do not use:
 - Control Surface
 
 Except in internal or developer-only contexts.
+
+### 4.13 Blueprint Editor
+When naming the main writer-facing guided Blueprint editing surface, only use:
+- **Blueprint Editor**
+- **Blueprint guided editor** in explanatory copy
+
+Do not use:
+- Novel Spec Guided Editor
+- Guided spec editor
+- Schema editor
 
 ## 5. System-Wide Usage Rules
 

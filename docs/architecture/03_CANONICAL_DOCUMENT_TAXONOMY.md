@@ -81,6 +81,20 @@ Illustrative reference-bearing fields may eventually include:
 ### Writer-facing interpretation
 The writer-facing governing design document should be called the **Novel Blueprint** or **Blueprint**. The technical shell `novel_spec` remains behind that visible concept.
 
+### Current guided Blueprint editing posture
+The live product now treats the Blueprint as a writer-facing guided editor rather than a schema-outline review shell.
+
+That guided Blueprint surface is expected to cover, in writer terms:
+- premise / positioning
+- story structure
+- cast
+- world / continuity
+- chapter outline
+- story controls
+- revision / export posture
+
+Readiness issues for Blueprint work should route back to the concrete guided field or section whenever those controls are writer-editable. Advanced Source remains available for secondary technical inspection, not as the practical primary editing path.
+
 ### Compatibility Rule for `novel_spec_v1`
 - older specs must remain readable during migration,
 - migration to the aggregate model should log extracted child documents,

@@ -11,8 +11,8 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 ## Last verified
 
-- Commit: `9b07b8ea1bfc0d66df346a57a6f66d72fcff6cf6`
-- Verified on: `2026-04-02`
+- Commit: `953d694`
+- Verified on: `2026-04-03`
 - Basis: direct repo inspection of `src/`, `frontend/`, `tests/`, `scripts/`, `.github/`, and contributor-facing docs.
 
 ## What is true now
@@ -26,6 +26,9 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 - Backend runtime: the repo contains FastAPI-backed project, workflow, artifact, workstation, analytics, evaluation, repair, export, and execution endpoints under `src/novelwriter/`.
 - Frontend control plane: the React/Vite app exposes Project Selection, new project setup, Workflow launch/history/detail, Project Overview, Documents browser/detail, editor, compare, Planning Board, Writing Studio, Progress & Quality, search, and settings routes.
+- Blueprint editing: `novel_spec` now ships with a writer-facing `Blueprint Editor` profile and a real guided Blueprint surface in both EditorPage and Writing Studio. The guided surface covers premise/positioning, story structure, cast, world rules, chapter outline, story controls, revision/export posture, and readiness-linked field jumps while keeping Advanced Source secondary.
+- Readiness routing: Blueprint readiness issues now point back to concrete guided controls when the field is writer-editable and reserve advanced/source fallback for explicitly technical metadata only.
+- Blueprint detail framing: Document Detail now presents Blueprint Summary, story controls, world/continuity, and Blueprint entry actions in writer-facing language, with source data remaining secondary.
 - Governance/runtime controls: centralized mode policy, governance propagation, evaluation, repair, source-intelligence, and truth-guardrail code paths are present and covered by targeted tests.
 - Operational modes: `hybrid` is the default supported mode and `quick_draft` is the supported constrained mode.
 - Validation surface: backend pytest coverage, frontend Vitest coverage, TypeScript build, lint commands, and CI jobs are present in repo.
@@ -34,7 +37,7 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 - The older doc surfaces previously referenced under `docs/guides/`, `docs/product/`, `docs/project-instructions/`, and `docs/mvp/` do not exist in the live repo and are not authoritative.
 - `heavy_outliner`, `discovery`, and `series` remain canon-defined but deferred, not operational modes.
-- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist even where writer-facing canon prefers product-language labels.
+- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist behind the product, but the main Blueprint surfaces now prefer Blueprint / Story Controls / Advanced Source terminology.
 
 ## Current implementation lane
 

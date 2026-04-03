@@ -1,46 +1,38 @@
 # Update this receipt only when a change does not directly update
 # docs/CURRENT_STATE.md or docs/ACTIVE_ISSUES.md.
 
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - Implemented now
+  - Not yet real now
 active_issues_changes: []
 justification: >
-  PR B — fail-closed editor rebuild plus deferred contract guardrail tests.
-  Production changes enforce the editor contract that was tested in PR A:
-  (1) editorStore: INITIAL_STATE.mode changed from 'structured' to null sentinel.
-  resetForNewArtifact returns mode to null, not 'structured'. EditorMode type
-  extended to include null.
-  (2) EditorPage: schema-less structured fallback (hardcoded Novel Spec sections)
-  removed. When json_schema or ui_schema is null, the structured editor now shows
-  an Editor contract invalid notice instead of rendering hardcoded Market Positioning,
-  Story Structure, etc.
-  (3) WorkstationPage: family selection changed from artifact-type inference
-  (isManuscript = artifactType === 'manuscript') to profile-driven
-  (isManuscript = profile.canonical_mode === 'manuscript'). Profile errors now
-  block editing entirely instead of falling through to manuscript/structured
-  rendering based on artifact type.
-  Deferred tests now included and green:
-  (a) editor-store-contract.test.ts (B3): 18 tests — fail-closed initial mode,
-  setMode lifecycle, loadArtifact isolation, resetForNewArtifact, payload lifecycle.
-  (b) editor-contract-guardrails.test.tsx (B5): 5 new tests — null-schema must
-  not render hardcoded sections, ui_schema-only incomplete contract, stringified
-  object fields.
-  (c) workstation-editor-contract.test.tsx (B8): 11 tests — structured + manuscript
-  contract parity, profile-driven family selection, profile loading state handling.
-  No architecture canon, governance policy, or CURRENT_STATE claims altered.
-  The rebuild enforces existing contract rules; it does not introduce new modes or surfaces.
+  PR 95 now lands a real writer-facing Blueprint editor surface, backend profile
+  metadata for guided Blueprint sections and Advanced Source posture, readiness
+  routing back to concrete Blueprint controls, and matching writer-facing
+  Artifact Detail / Writing Studio framing. CURRENT_STATE, taxonomy, and
+  terminology policy were updated to reflect that this is now live behavior.
 related_code_paths:
+  - docs/CURRENT_STATE.md
+  - docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md
+  - docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md
+  - docs/status/DOC_IMPACT.yaml
   - frontend/src/store/editorStore.ts
   - frontend/src/pages/EditorPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/test/editor-store-contract.test.ts
+  - frontend/src/pages/ArtifactDetailPage.tsx
   - frontend/src/test/editor-contract-guardrails.test.tsx
+  - frontend/src/test/editor-page.test.tsx
+  - frontend/src/test/workstation-page.test.tsx
+  - frontend/src/test/artifact-detail.test.tsx
   - frontend/src/test/workstation-editor-contract.test.tsx
-  - docs/status/DOC_IMPACT.yaml
+  - frontend/src/components/editor/BlueprintGuidedEditor.tsx
+  - src/novelwriter/web/app.py
+  - tests/test_editor_contract_guardrails.py
+  - tests/test_web_app.py
 verification_summary:
-  - "npx vitest run — 340 tests passed across 43 test files"
-  - "editor-store-contract.test.ts — 18 passed (B3 fail-closed initial mode)"
-  - "editor-contract-guardrails.test.tsx — 27 passed (B1/B2/B4/B5/B6/B7)"
-  - "workstation-editor-contract.test.tsx — 11 passed (B8 cross-surface parity)"
+  - "frontend tsc --noEmit passed"
+  - "pytest tests/test_web_app.py::test_editor_profile_and_manuscript_revision_flow tests/test_editor_contract_guardrails.py -q passed"
+  - "vitest: editor-page + editor-contract-guardrails + workstation-editor-contract + workstation-page + artifact-detail passed (63 tests)"

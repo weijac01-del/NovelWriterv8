@@ -1796,6 +1796,18 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert profile["canonical_mode"] == "structured"
     assert "json_schema" in profile
     assert profile["supported_modes"] == ["structured", "raw"]
+    assert profile["guided_surface"] == "blueprint"
+    assert profile["guided_label"] == "Blueprint Editor"
+    assert profile["source_mode_label"] == "Advanced Source"
+    assert {section["id"] for section in profile["writer_sections"]} >= {
+        "premise-positioning",
+        "story-structure",
+        "cast",
+        "world-continuity",
+        "chapter-outline",
+        "story-controls",
+    }
+    assert profile["field_labels"]["style_controls.palette_id"] == "Style Direction"
     style_palette_enum = profile["json_schema"]["properties"]["style_controls"]["properties"][
         "palette_id"
     ]["enum"]
@@ -1815,11 +1827,13 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert "world_rules" in profile["json_schema"]["properties"]
     assert "revision_posture" in profile["json_schema"]["properties"]
     assert "export_posture" in profile["json_schema"]["properties"]
+    assert any(option["label"] for option in profile["field_options"]["style_controls.palette_id"])
 
     structure_profile = client.get("/api/artifacts/STRUCT-000001/editor-profile")
     assert structure_profile.status_code == 200
     assert structure_profile.json()["canonical_mode"] == "structured"
     assert "json_schema" in structure_profile.json()
+    assert structure_profile.json()["guided_surface"] == "jsonforms"
 
     manuscript = client.get("/api/artifacts/MANU-000001")
     assert manuscript.status_code == 200
@@ -1830,6 +1844,7 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert manuscript_profile.status_code == 200
     assert manuscript_profile.json()["canonical_mode"] == "manuscript"
     assert manuscript_profile.json()["manuscript_field"] == "manuscript_html"
+    assert manuscript_profile.json()["guided_surface"] == "manuscript"
 
     invalid_payload = json.loads(json.dumps(body))
     invalid_payload["manuscript_html"] = "   "

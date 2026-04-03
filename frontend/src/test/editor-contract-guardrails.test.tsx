@@ -484,7 +484,7 @@ describe('B7 — raw/debug separation', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(screen.getByRole('button', { name: /show advanced source/i })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: /show advanced source/i }));
-    await userEvent.click(screen.getByRole('button', { name: /^advanced source$/i }));
+    await userEvent.click(screen.getAllByRole('button', { name: /^advanced source$/i })[0]);
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
@@ -504,7 +504,7 @@ describe('B7 — raw/debug separation', () => {
     expect(advancedToggle).toBeInTheDocument();
 
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /^advanced source$/i });
+    const advancedBtn = screen.getAllByRole('button', { name: /^advanced source$/i })[0];
     await userEvent.click(advancedBtn);
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;

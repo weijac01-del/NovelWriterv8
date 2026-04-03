@@ -99,6 +99,23 @@ class TestEditorProfileEndpointStrictness:
         assert profile["manuscript_field"] is None, (
             "Novel spec must not claim a manuscript_field"
         )
+        assert profile["guided_surface"] == "blueprint", (
+            "Novel spec must declare the writer-facing blueprint guided surface"
+        )
+        assert profile["guided_label"] == "Blueprint Editor"
+        assert profile["source_mode_label"] == "Advanced Source"
+        assert isinstance(profile.get("writer_sections"), list) and profile["writer_sections"], (
+            "Novel spec profile must declare writer-facing Blueprint sections"
+        )
+        section_ids = {section["id"] for section in profile["writer_sections"]}
+        assert {"premise-positioning", "story-structure", "cast", "world-continuity", "chapter-outline", "story-controls"} <= section_ids
+        field_labels = profile.get("field_labels", {})
+        assert field_labels.get("style_controls.palette_id") == "Style Direction"
+        assert field_labels.get("runtime_controls.selected_packs.editorial_rule_pack_id") == "Editorial Rules"
+        field_options = profile.get("field_options", {})
+        assert any(option["label"] for option in field_options.get("style_controls.palette_id", [])), (
+            "Novel spec profile must provide writer-facing style direction options"
+        )
 
     def test_manuscript_profile_has_explicit_manuscript_field_declared(
         self, tmp_path: Path
