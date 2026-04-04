@@ -622,7 +622,7 @@ export function EditorPage() {
       </p>
       {dependencies.length > 0 && (isDirty || isSpecReviewFlow) && (
         <div className="card mb-3">
-          <h3 className="text-sm font-semibold mb-2">Dependency Impact Before Save / Lock</h3>
+          <h3 className="text-sm font-semibold mb-2">Documents Affected by This Change</h3>
           <ImpactSummary
             dependencies={dependencies}
             title="Downstream documents affected by this edit"

@@ -12,15 +12,15 @@ describe('RuntimeControlDetailSummary', () => {
           group: 'Editorial Rules',
           selected_id: 'ERP-SEMANTIC-GATING-V1',
           label: 'Semantic gating',
-          summary: 'QA gating signals',
-          downstream_effects: ['Affects QA gate outcomes'],
+          summary: 'Editorial gating signals',
+          downstream_effects: ['Affects editorial gate outcomes'],
           payload_preview: { thresholds: { drift: 0.2 } },
         }}
       />,
     );
 
     expect(screen.getByText('Semantic gating')).toBeInTheDocument();
-    expect(screen.getByText(/Affects QA gate outcomes/i)).toBeInTheDocument();
+    expect(screen.getByText(/Affects editorial gate outcomes/i)).toBeInTheDocument();
     expect(screen.getByText(/thresholds/)).toBeInTheDocument();
     expect(screen.queryByText('[object Object]')).not.toBeInTheDocument();
   });

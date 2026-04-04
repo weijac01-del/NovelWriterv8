@@ -351,7 +351,7 @@ export function ArtifactDetailPage() {
         {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Editorial Assessment'}
       </button>
       {scorecard && (
-        <Card title={`Scorecard — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
+        <Card title={`Editorial Assessment — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
           <div className="flex flex-col gap-3">
             <div className="flex gap-2 flex-wrap">
               {scorecard.entries.map((entry) => (
@@ -463,7 +463,7 @@ export function ArtifactDetailPage() {
             </div>
           ) : '—'}
         />
-        <MetadataRow label="Version Chain" value={(lineage.revision_history ?? []).join(' → ') || '—'} />
+        <MetadataRow label="Version History" value={(lineage.revision_history ?? []).join(' → ') || '—'} />
       </Card>
     );
   };
@@ -529,7 +529,7 @@ export function ArtifactDetailPage() {
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
             <Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />
-            {artifact.revision_id && <span className="text-sm text-muted text-mono">rev: {artifact.revision_id}</span>}
+            {artifact.revision_id && <span className="text-sm text-muted text-mono">Version: {artifact.revision_id}</span>}
           </div>
         </div>
 
@@ -550,7 +550,7 @@ export function ArtifactDetailPage() {
         </div>
       </div>
       {dependencies.length > 0 && (
-        <Card title="Dependency Impact Before Save / Lock">
+        <Card title="Documents Affected by This Change">
           <ImpactSummary
             dependencies={dependencies}
             title="Downstream Impact Snapshot"

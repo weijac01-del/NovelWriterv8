@@ -195,7 +195,7 @@ export function RunDetailPage() {
       </div>
 
       <div className="mb-6">
-        <Card title="Workflow Health Summary" subtitle="Current execution posture">
+        <Card title="Workflow Health Summary" subtitle="Current workflow status">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />
@@ -252,7 +252,7 @@ export function RunDetailPage() {
       {/* Graph visualization */}
       {data.graph.nodes.length > 0 && (
         <div className="mb-6">
-          <Card title="Workflow Map" subtitle="Stage execution overview">
+          <Card title="Workflow Map" subtitle="Stage progress overview">
             <div className="graph-node-list">
               {data.graph.nodes.map((node: GraphNode, i: number) => (
                 <div key={node.id}>

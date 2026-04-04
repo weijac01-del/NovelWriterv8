@@ -256,7 +256,7 @@ const runtimeControlCatalog = {
     spec_review: 'Framework and active controls are editable in the surfaced Novel Blueprint.',
     planning: 'Framework selection rewrites visible planning role labels and pacing notes.',
     draft_trace: 'Chapter packets snapshot active framework and control selections at draft time.',
-    qa: 'Flagship QA gates reference the active framework, style, and editorial constraints.',
+    qa: 'Flagship editorial gates reference the active framework, style, and editorial constraints.',
     editorial: 'Editorial brief context reports the currently selected runtime controls.',
   },
 };
@@ -467,12 +467,12 @@ const chapterPacketsFixture = {
           label: 'POV consistency',
           status: 'pending',
           severity: 'medium',
-          notes: 'Run QA after continuity review.',
+          notes: 'Run editorial review after continuity review.',
           remediation: 'Complete continuity review first.',
           blocking: true,
           source_refs: [predraftRefs.scene_plan],
           expected_signals: ['Reyes remains the only POV lens.'],
-          observed_signals: ['QA deferred until continuity review resolves custody references.'],
+          observed_signals: ['Editorial review deferred until continuity review resolves custody references.'],
           decision_basis: 'POV gate is waiting on continuity review because the governing scene plan is not yet fully committed.',
           failed_obligations: ['scene-1'],
         },
@@ -483,7 +483,7 @@ const chapterPacketsFixture = {
         { lane: 'continuity', open_count: 0, completed_count: 0, rejected_count: 0 },
         { lane: 'line', open_count: 0, completed_count: 0, rejected_count: 0 },
       ],
-      blocking_reasons: ['Resolve pending continuity proposals before QA.'],
+      blocking_reasons: ['Resolve pending continuity proposals before editorial review.'],
       regeneration_budget: 2,
       regeneration_used: 0,
       state_history: [
@@ -589,11 +589,11 @@ const chapterPacketsFixture = {
         { lane: 'continuity', open_count: 0, completed_count: 0, rejected_count: 0 },
         { lane: 'line', open_count: 0, completed_count: 0, rejected_count: 0 },
       ],
-      blocking_reasons: ['Revision lane work is required before QA can clear the chapter.'],
+      blocking_reasons: ['Revision lane work is required before editorial review can clear the chapter.'],
       regeneration_budget: 2,
       regeneration_used: 1,
       state_history: [
-        { state: 'qa_blocked', changed_at: '2026-03-27T12:10:00Z', note: 'QA surfaced blocking alignment issues.' },
+        { state: 'qa_blocked', changed_at: '2026-03-27T12:10:00Z', note: 'Editorial review surfaced blocking alignment issues.' },
         { state: 'revision_required', changed_at: '2026-03-27T12:11:00Z', note: 'Developmental revision required.' },
       ],
       checkpoint_id: 'revision',
@@ -690,7 +690,7 @@ const chapterPacketsFixture = {
     ready: false,
     approved_count: 0,
     total_count: 3,
-    blockers: ['Chapter 2: revision_required (Revision lane work is required before QA can clear the chapter.)'],
+    blockers: ['Chapter 2: revision_required (Revision lane work is required before editorial review can clear the chapter.)'],
     provenance_complete: false,
     provenance_blockers: ['Runtime-control audit requires final release clearance.'],
     governing_spec_revision_id: 'SPEC-000001',
@@ -1009,7 +1009,7 @@ graphFixture.nodes.push(
 graphFixture.checkpoint_states = [
   {
     checkpoint_id: 'spec',
-    label: 'Spec',
+    label: 'Blueprint',
     summary: 'Review and lock the governed Archive Siege spec.',
     default_behavior: 'Use the surfaced Save the Cat scaffold if the writer does not steer.',
     artifact_ids: ['SPEC-000001'],
@@ -1017,7 +1017,7 @@ graphFixture.checkpoint_states = [
     lock_status: 'locked',
     stage_status: 'completed',
     review_status: 'approved',
-    review_note: 'Spec accepted for flagship path.',
+    review_note: 'Blueprint accepted for flagship path.',
   },
   {
     checkpoint_id: 'planning',
@@ -1049,7 +1049,7 @@ graphFixture.checkpoint_states = [
   {
     checkpoint_id: 'continuity',
     label: 'Continuity',
-    summary: 'Review proposed continuity ledger updates before QA.',
+    summary: 'Review proposed continuity ledger updates before editorial review.',
     default_behavior: 'Pending continuity proposals remain explicit until committed or rejected.',
     artifact_ids: ['CHPK-ARCHIVE-001'],
     default_artifact_id: 'CHPK-ARCHIVE-001',
@@ -1060,9 +1060,9 @@ graphFixture.checkpoint_states = [
   },
   {
     checkpoint_id: 'qa',
-    label: 'QA',
-    summary: 'Run the fixed flagship QA gates and resolve blockers.',
-    default_behavior: 'QA stays blocking until gates pass.',
+    label: 'Editorial Review',
+    summary: 'Run the fixed flagship editorial gates and resolve blockers.',
+    default_behavior: 'Editorial review stays blocking until gates pass.',
     artifact_ids: ['CHPK-ARCHIVE-002'],
     default_artifact_id: 'CHPK-ARCHIVE-002',
     lock_status: 'unlocked',
@@ -1275,7 +1275,7 @@ function artifactFixture(artifactId: string) {
       ],
       revision_posture: {
         priorities: [{ label: 'Maintain thriller pressure', description: 'Do not flatten scene tension.' }],
-        non_regression_constraints: ['Do not erase surfaced continuity or QA trace.'],
+        non_regression_constraints: ['Do not erase surfaced continuity or editorial trace.'],
       },
       export_posture: {
         working_bundle_requirements: ['Include surfaced planning and runtime-control provenance.'],
@@ -1373,7 +1373,7 @@ beforeEach(() => {
         downstream_effects: [
           'Updates visible framework selection in blueprint review.',
           'Rewrites structure-model beats and scene-plan structure-role labels for Archive Siege chapters.',
-          'Changes draft trace metadata and framework-alignment QA notes.',
+          'Changes draft trace metadata and framework-alignment editorial notes.',
         ],
       } as never;
     }
@@ -1402,7 +1402,7 @@ beforeEach(() => {
       payload_preview: { selected_id: surface.selected_id, source_path: surface.source_path },
       downstream_effects: [
         'Feeds spec defaults, scene-plan expectations, and chapter-packet trace metadata.',
-        'Constrains QA/editorial analysis through structured abstraction mode where required.',
+        'Constrains editorial analysis through structured abstraction mode where required.',
       ],
     } as never;
   });
@@ -1692,7 +1692,7 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
   });
 
-  it('drives the governed chapter factory through draft, continuity, revision, QA, regeneration, and approval', async () => {
+  it('drives the governed chapter factory through draft, continuity, revision, editorial review, regeneration, and approval', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Archive Siege' })).toBeInTheDocument());

@@ -2371,7 +2371,7 @@ export function WorkstationPage() {
             </div>
             <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
               {workspaceTab === 'overview' ? (
-                <Badge label="Workspace hub" variant="neutral" />
+                <Badge label="Writing Studio" variant="neutral" />
               ) : (
                 <>
                   <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
@@ -2477,7 +2477,7 @@ export function WorkstationPage() {
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
             {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
               const tabLabel: Record<string, string> = {
-                checkpoint: 'Gate',
+                checkpoint: 'Readiness',
                 history: 'History',
                 lineage: 'Tree',
                 diff: 'Compare',

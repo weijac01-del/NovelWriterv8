@@ -287,7 +287,7 @@ describe('editor page', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     const summaryInput = await screen.findByLabelText('Blueprint Summary');
     await userEvent.type(summaryInput, ' updated');
-    await waitFor(() => expect(screen.getByText(/Dependency Impact Before Save \/ Lock/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Documents Affected by This Change/i)).toBeInTheDocument());
 
     expect(screen.getByRole('link', { name: 'Workflow History' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Writing Studio' })).toBeInTheDocument();
@@ -366,7 +366,7 @@ describe('editor page — demolition guardrails', () => {
     const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
     expect(advancedToggle).toBeInTheDocument();
 
-    // Clicking ⋯ and then Advanced (JSON) must actually render the raw editor
+    // Clicking ⋯ and then Advanced Source must actually render the raw editor
     await userEvent.click(advancedToggle);
     const advancedBtn = screen.getByRole('button', { name: /advanced source/i });
     await userEvent.click(advancedBtn);
@@ -398,6 +398,8 @@ describe('editor page — demolition guardrails', () => {
   // "preserves token-list editing") previously used json_schema: null with
   // canonical_mode: 'structured' and expected the schema-less hardcoded
   // Novel Spec fallback to render.  That blesses the wrong contract.
+  // → Note: "Novel Spec" here refers to the internal schema key per §8;
+  //   the writer-facing term is "Novel Blueprint".
   // Schema-less structured profiles must block guided editing entirely rather
   // than silently falling back to the hardcoded sections.
   // Those behaviors are now covered by the dedicated guardrail test files:
