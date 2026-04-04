@@ -273,8 +273,8 @@ export function ArtifactDetailPage() {
         <MetadataRow label="Created" value={artifact.metadata.created} />
         <MetadataRow label="Updated" value={artifact.metadata.updated} />
         <MetadataRow label="Summary" value={artifact.metadata.summary ?? '[Not available]'} />
-        <MetadataRow label="Linked Documents" value={(artifact.metadata.depends_on ?? []).length > 0 ? (artifact.metadata.depends_on ?? []).join(', ') : '[None]'} />
-        <MetadataRow label="Keywords" value={(artifact.metadata.tags ?? []).length > 0 ? (artifact.metadata.tags ?? []).join(', ') : '[None]'} />
+        <MetadataRow label="Linked Documents" value={(() => { const docs = artifact.metadata.depends_on ?? []; return docs.length > 0 ? docs.join(', ') : '[None]'; })()} />
+        <MetadataRow label="Keywords" value={(() => { const tags = artifact.metadata.tags ?? []; return tags.length > 0 ? tags.join(', ') : '[None]'; })()} />
         <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '[Not available]'} />
         <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? '[Not available]'} />
       </Card>

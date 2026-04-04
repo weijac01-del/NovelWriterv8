@@ -169,7 +169,7 @@ export function formatExportFile(fileName: string): { label: string; description
   // Fall back to cleaned-up file name with warning marker
   const base = fileName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
   return {
-    label: `[Unrecognized export: ${base}]`,
+    label: `[Unknown export file: ${base}]`,
     description: 'Unrecognized project file — verify this file belongs to the current workflow.',
   };
 }

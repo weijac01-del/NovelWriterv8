@@ -2203,7 +2203,7 @@ export function WorkstationPage() {
           <p>Status: {formatQueueState(selectedPacket.queue_state)}</p>
           <p>Approval: {formatApprovalStatus(selectedPacket.approval_status)}</p>
           <p>Source record: {selectedPacket.release_clearance?.provenance_complete ? 'Complete' : 'Incomplete'}</p>
-          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.length > 0 ? selectedPacket.blocking_reasons.join(' ') : '[No blocking data available]'}</p>
+          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.length > 0 ? selectedPacket.blocking_reasons.join(' ') : '[No blockers]'}</p>
           {selectedPacket.release_clearance?.blockers?.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
           {selectedPacket.release_blockers.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
         </div>
