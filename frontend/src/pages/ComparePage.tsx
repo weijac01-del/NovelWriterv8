@@ -102,8 +102,8 @@ export function ComparePage() {
       ['Document ID', artifactId ?? '—'],
       ['Type', artifact.metadata.type ?? '—'],
       ['Status', artifact.metadata.status ?? '—'],
-      ['Current Revision', artifact.revision_id ?? '—'],
-      ['Compared Revision', otherRevision ?? '—'],
+      ['Current Version', artifact.revision_id ?? '—'],
+      ['Compared Version', otherRevision ?? '—'],
       ['Lock State', artifact.lock_status ? formatLockStatus(artifact.lock_status) : '—'],
       ['Updated', (artifact.updated_at ?? artifact.metadata.updated ?? '—') as string],
     ];

@@ -336,7 +336,7 @@ describe('Golden Path — Results Step', () => {
 
 });
 
-describe('Golden Path — Spec Review Confidence Flow', () => {
+describe('Golden Path — Blueprint Review Confidence Flow', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     seedHandoffMocks();
@@ -433,7 +433,7 @@ describe('Golden Path — Error States', () => {
       artifact_ids: ['CPT-001'],
       spec_locked: false,
       qa_passed: false,
-      error: 'Pipeline crashed',
+      error: 'Workflow failed',
       success: false,
     } as never);
 
@@ -450,7 +450,7 @@ describe('Golden Path — Error States', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();
-      expect(screen.getByText('Pipeline crashed')).toBeInTheDocument();
+      expect(screen.getByText('Workflow failed')).toBeInTheDocument();
     });
   });
 
