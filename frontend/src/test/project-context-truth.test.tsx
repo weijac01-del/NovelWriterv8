@@ -67,7 +67,7 @@ describe('project context truth', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
     expect(
-      await screen.findByText('This link does not resolve to a valid project.'),
+      await screen.findByText('This project could not be found.'),
     ).toBeInTheDocument();
   });
 
@@ -111,7 +111,7 @@ describe('project context truth', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-INVALID'));
     expect(
-      await screen.findByText('This link does not resolve to a valid project.'),
+      await screen.findByText('This project could not be found.'),
     ).toBeInTheDocument();
   });
 

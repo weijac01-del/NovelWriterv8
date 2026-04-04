@@ -1788,7 +1788,7 @@ describe('Archive Siege workstation page', () => {
     await user.click(screen.getByText('Chapter Queue'));
     await waitFor(() =>
       expect(
-        screen.getByText('No chapter packets have been initialized for this project yet.'),
+        screen.getByText(/Your project has no chapters yet/i),
       ).toBeInTheDocument(),
     );
 
