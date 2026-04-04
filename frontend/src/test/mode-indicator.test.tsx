@@ -58,7 +58,14 @@ describe('ModeIndicator', () => {
 
   it('shows deferred badge styling for unsupported mode prop', () => {
     renderWithProviders(<ModeIndicator mode="heavy_outliner" />);
-    // For deferred modes the label is the resolved effective mode
+    expect(screen.getByRole('status')).toHaveTextContent('Heavy Outliner');
+    expect(screen.getByText(/deferred/i)).toBeInTheDocument();
+  });
+
+  it('uses raw unsupported mode in note/tooltip path instead of coercing to hybrid note', () => {
+    renderWithProviders(<ModeIndicator mode="experimental_mode" showNote />);
+    expect(screen.getByRole('status')).toHaveTextContent('Experimental Mode');
+    expect(screen.getByText(/Experimental Mode changes defaults/i)).toBeInTheDocument();
     expect(screen.getByRole('status')).toBeInTheDocument();
   });
 });

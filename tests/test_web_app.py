@@ -450,6 +450,19 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
     assert "Archive Siege" not in framework_surface["default_behavior"]
     assert "flagship" not in framework_surface["default_behavior"].lower()
     assert "Archive Siege" not in seeded_body["governance_note"]
+    genre_surface = next(
+        item
+        for item in seeded_body["controls"]
+        if item["control_path"] == "runtime_controls.genre_bundle_id"
+    )
+    assert genre_surface["selected_id"] == ""
+    assert genre_surface["label"] == "Unselected Genre Bundle"
+    assert (
+        genre_surface["summary"]
+        == "No selection has been recorded for this runtime control yet."
+    )
+    assert genre_surface["gating_status"] == "available-unselected"
+    assert genre_surface["provenance"]["rights"] == "unknown"
 
     seeded_detail = client.get(
         "/api/workstation/runtime-controls/detail",
@@ -467,6 +480,19 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
         "Archive Siege" not in str(effect)
         for effect in seeded_detail_body["downstream_effects"]
     )
+    seeded_genre_detail = client.get(
+        "/api/workstation/runtime-controls/detail",
+        params={
+            "project_id": project_id,
+            "control_path": "runtime_controls.genre_bundle_id",
+        },
+    )
+    assert seeded_genre_detail.status_code == 200
+    seeded_genre_detail_body = seeded_genre_detail.json()
+    assert seeded_genre_detail_body["selected_id"] == ""
+    assert seeded_genre_detail_body["label"] == "Unselected Genre Bundle"
+    assert seeded_genre_detail_body["gating_status"] == "available-unselected"
+    assert seeded_genre_detail_body["provenance"]["rights"] == "unknown"
 
 
 def test_non_demo_project_packets_keep_framework_unselected_in_governing_trace(

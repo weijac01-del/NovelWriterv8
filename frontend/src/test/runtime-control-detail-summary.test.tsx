@@ -42,4 +42,27 @@ describe('RuntimeControlDetailSummary', () => {
     expect(screen.getByText('Unselected framework')).toBeInTheDocument();
     expect(screen.getByText('Current setting: Not selected yet')).toBeInTheDocument();
   });
+
+  it('renders generic unselected placeholder semantics without implying a real selection', () => {
+    render(
+      <RuntimeControlDetailSummary
+        detail={{
+          control_path: 'runtime_controls.genre_bundle_id',
+          group: 'Genre Bundle',
+          selected_id: '',
+          label: 'Unselected Genre Bundle',
+          summary: 'No selection has been recorded for this runtime control yet.',
+          gating_status: 'available-unselected',
+          provenance: { source: 'repo', rights: 'unknown' },
+          downstream_effects: ['Shapes planning expectations and editorial context.'],
+          default_behavior: 'Genre Bundle remains an explicit project control surface.',
+        }}
+      />,
+    );
+
+    expect(screen.getByText('Unselected Genre Bundle')).toBeInTheDocument();
+    expect(screen.getByText('Current setting: Not selected yet')).toBeInTheDocument();
+    expect(screen.getByText('Source: repo · Rights: unknown')).toBeInTheDocument();
+    expect(screen.queryByText(/Selection ID:/i)).not.toBeInTheDocument();
+  });
 });

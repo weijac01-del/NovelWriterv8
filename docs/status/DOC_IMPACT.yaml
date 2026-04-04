@@ -19,7 +19,12 @@ related_code_paths:
   - frontend/src/pages/ArtifactDetailPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/test/mode-indicator.test.tsx
+  - frontend/src/test/artifact-detail.test.tsx
+  - frontend/src/test/runtime-control-detail-summary.test.tsx
+  - frontend/src/test/workflow-context-rail.test.tsx
   - frontend/src/test/workstation-page.test.tsx
   - src/novelwriter/web/app.py
+  - tests/test_web_app.py
 verification_summary:
-  - "Targeted frontend tests run for workstation and mode-indicator fail-open guardrails."
+  - "Targeted frontend tests run for artifact-detail, mode-indicator, workflow-context-rail, runtime-control detail summary, and workstation guardrails."
+  - "Backend runtime-control placeholder semantics validated in test_web_app route-level tests (not runnable in this container due missing httpx)."

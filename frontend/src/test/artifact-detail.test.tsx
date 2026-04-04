@@ -27,9 +27,12 @@ function LocationEcho() {
 
 describe('artifact detail page', () => {
   beforeEach(() => {
+    vi.resetAllMocks();
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
         metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        artifact_type: 'novel_spec',
+        draft_text: 'The archive doors sealed behind Mara.',
         revision_id: 'rev-2',
         revision_history: ['rev-1', 'rev-2'],
         lock_status: 'locked',
@@ -59,10 +62,10 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    await userEvent.click(screen.getByRole('button', { name: 'Blueprint Summary' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Blueprint Summary' }));
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Compare Versions' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Compare Versions' }));
     expect(screen.getByRole('option', { name: 'Select a version to compare…' })).toBeInTheDocument();
   });
 
@@ -118,7 +121,7 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
     // Switch to Readiness tab
-    await userEvent.click(screen.getByRole('button', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
 
     // Run evaluation
     await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
@@ -137,6 +140,77 @@ describe('artifact detail page', () => {
     expect(screen.getByText(/patch_text/)).toBeInTheDocument();
   });
 
+  it('blocks editorial assessment when artifact_type is missing', async () => {
+    vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => {
+      if (artifactId === 'artifact-missing-type') {
+        return {
+          artifact: {
+            metadata: { id: 'artifact-missing-type', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+            draft_text: 'Valid text but no artifact_type should fail closed.',
+            revision_id: 'rev-2',
+            lock_status: 'locked',
+          },
+        } as never;
+      }
+      return {
+        artifact: {
+          metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+          artifact_type: 'novel_spec',
+          draft_text: 'The archive doors sealed behind Mara.',
+          revision_id: 'rev-2',
+          revision_history: ['rev-1', 'rev-2'],
+          lock_status: 'locked',
+        },
+      } as never;
+    });
+
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-missing-type');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-missing-type' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
+
+    await waitFor(() => {
+      expect(runEvaluation).not.toHaveBeenCalled();
+    });
+    expect(screen.queryByText(/Scorecard/)).not.toBeInTheDocument();
+  });
+
+  it('blocks editorial assessment when text is missing or empty', async () => {
+    vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => {
+      if (artifactId === 'artifact-empty-text') {
+        return {
+          artifact: {
+            metadata: { id: 'artifact-empty-text', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+            artifact_type: 'novel_spec',
+            draft_text: '   ',
+            revision_id: 'rev-2',
+            lock_status: 'locked',
+          },
+        } as never;
+      }
+      return {
+        artifact: {
+          metadata: { id: 'artifact-a', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+          artifact_type: 'novel_spec',
+          draft_text: 'The archive doors sealed behind Mara.',
+          revision_id: 'rev-2',
+          revision_history: ['rev-1', 'rev-2'],
+          lock_status: 'locked',
+        },
+      } as never;
+    });
+
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-empty-text');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-empty-text' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
+
+    await waitFor(() => {
+      expect(runEvaluation).not.toHaveBeenCalled();
+    });
+    expect(screen.queryByText(/Scorecard/)).not.toBeInTheDocument();
+  });
+
   // WS-4C — RevisionTimeline shows "Version N: {rev}" labels in Version History tab
   it('shows Version History tab with labeled revision entries', async () => {
     renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-a');
@@ -144,7 +218,7 @@ describe('artifact detail page', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
     // Switch to the Version History tab
-    await userEvent.click(screen.getByRole('button', { name: 'Version History' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Version History' }));
 
     // RevisionTimeline should render "Version 1: rev-1" and "Version 2: rev-2"
     expect(await screen.findByText('Version 1: rev-1')).toBeInTheDocument();
