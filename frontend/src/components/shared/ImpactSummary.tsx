@@ -46,7 +46,7 @@ function freshnessVariant(state: string): 'success' | 'warning' | 'error' | 'neu
     case 'impacted': return 'warning';
     case 'stale': return 'error';
     case 'conflicting': return 'error';
-    default: return 'neutral';
+    default: return 'warning';
   }
 }
 

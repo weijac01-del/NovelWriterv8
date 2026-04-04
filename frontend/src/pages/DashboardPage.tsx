@@ -161,7 +161,7 @@ export function DashboardPage() {
             <h1 className="page-title">Project Overview</h1>
             <ModeIndicator compact />
           </div>
-          <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
+          <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             Active mode changes lock expectations, governance tolerance, and drafting readiness across this project.
           </p>

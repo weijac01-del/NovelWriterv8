@@ -698,7 +698,7 @@ export function BlueprintGuidedEditor({
             {characters.map((character, index) => (
               <div key={`character-${index}`} style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }} data-blueprint-path={`characters.${index}`} id={pathId(`characters.${index}`)}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{String(character.name ?? `Character ${index + 1}`)}</strong>
+                  <strong>{String(character.name ?? `[Unnamed character ${index + 1}]`)}</strong>
                   {!readonly ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeListItem('characters', index)}>Remove</button> : null}
                 </div>
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
@@ -721,7 +721,7 @@ export function BlueprintGuidedEditor({
             {relationships.map((relationship, index) => (
               <div key={`relationship-${index}`} style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }} data-blueprint-path={`relationships.${index}`} id={pathId(`relationships.${index}`)}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{String(relationship.label ?? `Relationship ${index + 1}`)}</strong>
+                  <strong>{String(relationship.label ?? `[Unnamed relationship ${index + 1}]`)}</strong>
                   {!readonly ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeListItem('relationships', index)}>Remove</button> : null}
                 </div>
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
@@ -756,7 +756,7 @@ export function BlueprintGuidedEditor({
             {worldRules.map((rule, index) => (
               <div key={`world-rule-${index}`} style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }} data-blueprint-path={`world_rules.${index}`} id={pathId(`world_rules.${index}`)}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{String(rule.rule || rule.domain || `Rule ${index + 1}`)}</strong>
+                  <strong>{String(rule.rule || rule.domain || `[Unnamed rule ${index + 1}]`)}</strong>
                   {!readonly ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeListItem('world_rules', index)}>Remove</button> : null}
                 </div>
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
@@ -882,7 +882,7 @@ export function BlueprintGuidedEditor({
             {renderTextField('metadata.version', 'metadata.version')}
             <div data-blueprint-path="lock_status" id={pathId('lock_status')} style={{ display: 'grid', gap: 6 }}>
               <label className="form-label">Lock status</label>
-              <div className="text-sm text-muted">{String(getValue(data, 'lock_status') ?? 'unlocked')}</div>
+              <div className="text-sm text-muted">{String(getValue(data, 'lock_status') ?? '[Lock status unavailable]')}</div>
             </div>
           </div>
           <StringListEditor path="metadata.tags" items={ensureArray(metadata.tags) as string[]} readonly={readonly} label={labels['metadata.tags']} draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('metadata.tags', value)} errors={validationErrors} />

@@ -235,10 +235,10 @@ export function ArtifactDetailPage() {
         <MetadataRow label="Document ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
         <MetadataRow label="Document Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
         <MetadataRow label="Lock Status" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
-        <MetadataRow label="Version" value={artifact.revision_id ?? '—'} />
-        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '—'} />
-        <MetadataRow label="Edited By" value={artifact.updated_by ?? '—'} />
-        <MetadataRow label="Last Edited" value={artifact.updated_at ?? '—'} />
+        <MetadataRow label="Version" value={artifact.revision_id ?? '[Not available]'} />
+        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '[Not available]'} />
+        <MetadataRow label="Edited By" value={artifact.updated_by ?? '[Not available]'} />
+        <MetadataRow label="Last Edited" value={artifact.updated_at ?? '[Not available]'} />
       </Card>
 
       {/* Governance & freshness state */}
@@ -272,11 +272,11 @@ export function ArtifactDetailPage() {
         <MetadataRow label="Version" value={artifact.metadata.version} />
         <MetadataRow label="Created" value={artifact.metadata.created} />
         <MetadataRow label="Updated" value={artifact.metadata.updated} />
-        <MetadataRow label="Summary" value={artifact.metadata.summary ?? '—'} />
-        <MetadataRow label="Linked Documents" value={(artifact.metadata.depends_on ?? []).join(', ') || '—'} />
-        <MetadataRow label="Keywords" value={(artifact.metadata.tags ?? []).join(', ') || '—'} />
-        <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '—'} />
-        <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? '—'} />
+        <MetadataRow label="Summary" value={artifact.metadata.summary ?? '[Not available]'} />
+        <MetadataRow label="Linked Documents" value={(artifact.metadata.depends_on ?? []).length > 0 ? (artifact.metadata.depends_on ?? []).join(', ') : '[None]'} />
+        <MetadataRow label="Keywords" value={(artifact.metadata.tags ?? []).length > 0 ? (artifact.metadata.tags ?? []).join(', ') : '[None]'} />
+        <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '[Not available]'} />
+        <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? '[Not available]'} />
       </Card>
     </div>
   );
@@ -284,14 +284,14 @@ export function ArtifactDetailPage() {
   const renderCharacterList = (characters: unknown) => {
     if (!Array.isArray(characters)) return renderObjectFields((characters as Record<string, unknown>) ?? {});
     return (characters as Array<Record<string, unknown>>).map((char, i) => (
-      <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1}`)} value={String(char.role ?? char.description ?? '—')} />
+      <MetadataRow key={i} label={String(char.name ?? `[Unnamed character ${i + 1}]`)} value={String(char.role ?? char.description ?? '[Not available]')} />
     ));
   };
 
   const renderChapterList = (chapters: unknown) => {
     if (!Array.isArray(chapters)) return renderObjectFields((chapters as Record<string, unknown>) ?? {});
     return (chapters as Array<Record<string, unknown>>).map((ch, i) => (
-      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '—')} — ${String(ch.summary ?? ch.structure_role ?? '—')}`} />
+      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '[Untitled]')} — ${String(ch.summary ?? ch.structure_role ?? '[Not available]')}`} />
     ));
   };
 

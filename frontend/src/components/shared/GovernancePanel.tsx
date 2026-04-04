@@ -47,7 +47,7 @@ function severityVariant(severity: string): 'error' | 'warning' | 'info' | 'neut
     case 'blocking': return 'error';
     case 'warning': return 'warning';
     case 'informational': return 'info';
-    default: return 'neutral';
+    default: return 'warning';
   }
 }
 
@@ -56,7 +56,7 @@ function reportStatusVariant(status: string): 'error' | 'warning' | 'success' | 
     case 'open': return 'error';
     case 'partially_resolved': return 'warning';
     case 'resolved': return 'success';
-    default: return 'neutral';
+    default: return 'warning';
   }
 }
 
@@ -74,7 +74,7 @@ function reconcileStatusVariant(status: string): 'error' | 'warning' | 'info' | 
     case 'dismissed':
       return 'neutral';
     default:
-      return 'neutral';
+      return 'warning';
   }
 }
 
