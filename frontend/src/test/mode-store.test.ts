@@ -108,8 +108,9 @@ describe('modeStore', () => {
       expect(state.hydrated).toBe(false);
     });
 
-    it('setMode hydrates the store with a supported mode', () => {
-      useModeStore.getState().setMode('quick_draft');
+    it('setMode hydrates the store with a supported mode and real policy', () => {
+      const policy = getFallbackPolicy('quick_draft');
+      useModeStore.getState().setMode('quick_draft', policy);
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('quick_draft');
       expect(state.effectiveMode).toBe('quick_draft');
@@ -118,20 +119,31 @@ describe('modeStore', () => {
       expect(state.policy?.mode).toBe('quick_draft');
     });
 
-    it('setMode resolves deferred modes to default', () => {
+    it('setMode does NOT mark hydrated when no policy is provided (fallback used)', () => {
+      useModeStore.getState().setMode('quick_draft');
+      const state = useModeStore.getState();
+      expect(state.storedMode).toBe('quick_draft');
+      expect(state.effectiveMode).toBe('quick_draft');
+      expect(state.hydrated).toBe(false);
+      expect(state.policy).not.toBeNull();
+      expect(state.policy?.mode).toBe('quick_draft');
+    });
+
+    it('setMode resolves deferred modes to default (not hydrated without real policy)', () => {
       useModeStore.getState().setMode('heavy_outliner');
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('heavy_outliner');
       expect(state.effectiveMode).toBe('hybrid');
       expect(state.policy?.mode).toBe('hybrid');
+      expect(state.hydrated).toBe(false);
     });
 
-    it('setMode with null resolves to default', () => {
+    it('setMode with null resolves to default (not hydrated without real policy)', () => {
       useModeStore.getState().setMode(null);
       const state = useModeStore.getState();
       expect(state.storedMode).toBe(null);
       expect(state.effectiveMode).toBe('hybrid');
-      expect(state.hydrated).toBe(true);
+      expect(state.hydrated).toBe(false);
     });
 
     it('setMode accepts a policy override', () => {

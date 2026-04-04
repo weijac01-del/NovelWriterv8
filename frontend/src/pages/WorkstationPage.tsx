@@ -1980,7 +1980,7 @@ export function WorkstationPage() {
                     <button key={row.id} className="ws-outliner-item" onClick={() => setFilterStatus(row.status)}>
                       <span className="ws-outliner-index">Ch. {row.chapter_number}</span>
                       <span className="ws-outliner-main">
-                        <span className="ws-outliner-title">{row.title || 'Untitled scene'}</span>
+                        <span className="ws-outliner-title">{row.title || '[Untitled]'}</span>
                         <span className="ws-outliner-meta">{row.structure_role} · {row.pov} · {row.target_words} words</span>
                       </span>
                       <Badge label={row.status} variant={statusVariant(row.status)} />
@@ -1996,8 +1996,8 @@ export function WorkstationPage() {
                         <span className="ws-corkcard-chapter">Chapter {row.chapter_number}</span>
                         <Badge label={row.status} variant={statusVariant(row.status)} />
                       </div>
-                      <h4>{row.title || 'Untitled scene'}</h4>
-                      <p>{row.notes?.trim() || 'No scene notes yet. Add intent, conflict, and outcome to guide drafting.'}</p>
+                      <h4>{row.title || '[Untitled]'}</h4>
+                      <p>{row.notes?.trim() || '[No scene notes]'}</p>
                       <div className="ws-corkcard-meta">{row.structure_role} · {row.pov} · target {row.target_words} words</div>
                     </article>
                   ))}
@@ -2203,7 +2203,7 @@ export function WorkstationPage() {
           <p>Status: {formatQueueState(selectedPacket.queue_state)}</p>
           <p>Approval: {formatApprovalStatus(selectedPacket.approval_status)}</p>
           <p>Source record: {selectedPacket.release_clearance?.provenance_complete ? 'Complete' : 'Incomplete'}</p>
-          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No blockers — ready for your next action.'}</p>
+          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.length > 0 ? selectedPacket.blocking_reasons.join(' ') : '[No blockers]'}</p>
           {selectedPacket.release_clearance?.blockers?.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
           {selectedPacket.release_blockers.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
         </div>

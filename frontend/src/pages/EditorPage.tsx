@@ -331,16 +331,16 @@ export function EditorPage() {
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
   const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
-  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? 'Advanced Source';
+  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? '[Source mode unavailable]';
   const styleDirectionOptions = editorProfileQuery.data?.field_options?.['style_controls.palette_id'] ?? [];
   const styleDirectionId = typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string'
     ? String((parsedPayload.style_controls as Record<string, unknown>).palette_id)
     : null;
   const styleDirectionLabel = styleDirectionId
-    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? styleDirectionId
+    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? `[Unknown style: ${styleDirectionId}]`
     : null;
   const modeGuidance = mode === 'structured'
-    ? `${guidedLabel ?? 'Guided Editor'} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
+    ? `${guidedLabel ?? '[Editor label unavailable]'} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
       : 'Source view shows the raw document data. Use it for precise changes not available in the guided editor.';

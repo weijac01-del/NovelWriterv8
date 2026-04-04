@@ -28,7 +28,7 @@ function freshnessVariant(state: string): 'success' | 'warning' | 'error' | 'inf
     case 'impacted': return 'warning';
     case 'stale': return 'error';
     case 'conflicting': return 'error';
-    default: return 'neutral';
+    default: return 'warning';
   }
 }
 
@@ -38,7 +38,7 @@ function reconcileVariant(state: string): 'success' | 'warning' | 'error' | 'inf
     case 'required': return 'warning';
     case 'in_progress': return 'info';
     case 'completed': return 'success';
-    default: return 'neutral';
+    default: return 'warning';
   }
 }
 

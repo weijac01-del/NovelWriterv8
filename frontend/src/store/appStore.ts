@@ -119,8 +119,8 @@ function normalizeProjectRecord(
   }
   return {
     project_id: project,
-    title: projectTitle ?? project,
-    status: existingRecord?.status ?? 'active',
+    title: projectTitle ?? `${project} [loading]`,
+    status: existingRecord?.status ?? 'unknown',
     workflow_mode: existingRecord?.workflow_mode ?? null,
     run_id: existingRecord?.run_id ?? null,
     spec_id: existingRecord?.spec_id ?? null,

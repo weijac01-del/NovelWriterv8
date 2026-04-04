@@ -21,9 +21,9 @@ describe('displayLabels utilities', () => {
       expect(formatStageLabel('revision')).toBe('Revision Plan');
     });
 
-    it('title-cases unknown stage keys as a fallback', () => {
-      expect(formatStageLabel('some_unknown_stage')).toBe('Some Unknown Stage');
-      expect(formatStageLabel('my_custom_step')).toBe('My Custom Step');
+    it('returns warning label for unknown stage keys instead of title-casing', () => {
+      expect(formatStageLabel('some_unknown_stage')).toBe('[Unknown stage: some_unknown_stage]');
+      expect(formatStageLabel('my_custom_step')).toBe('[Unknown stage: my_custom_step]');
     });
 
     it('covers every key in STAGE_LABELS map', () => {
@@ -42,8 +42,8 @@ describe('displayLabels utilities', () => {
       expect(formatArtifactType('revision')).toBe('Revision Plan');
     });
 
-    it('title-cases unknown artifact types as a fallback', () => {
-      expect(formatArtifactType('my_custom_artifact')).toBe('My Custom Artifact');
+    it('returns warning label for unknown artifact types instead of title-casing', () => {
+      expect(formatArtifactType('my_custom_artifact')).toBe('[Unknown type: my_custom_artifact]');
     });
 
     it('covers every key in ARTIFACT_TYPE_LABELS map', () => {
@@ -59,9 +59,9 @@ describe('displayLabels utilities', () => {
       expect(formatQAStatus('fail')).toBe('Failed');
     });
 
-    it('title-cases other status strings as a fallback', () => {
-      expect(formatQAStatus('in_progress')).toBe('In Progress');
-      expect(formatQAStatus('pending')).toBe('Pending');
+    it('returns warning label for unknown QA statuses instead of title-casing', () => {
+      expect(formatQAStatus('in_progress')).toBe('[Unknown QA status: in_progress]');
+      expect(formatQAStatus('pending')).toBe('[Unknown QA status: pending]');
     });
   });
 
@@ -71,8 +71,8 @@ describe('displayLabels utilities', () => {
       expect(formatLockStatus('unlocked')).toBe('Unlocked');
     });
 
-    it('title-cases unknown lock states as a fallback', () => {
-      expect(formatLockStatus('partially_locked')).toBe('Partially Locked');
+    it('returns warning label for unknown lock states instead of title-casing', () => {
+      expect(formatLockStatus('partially_locked')).toBe('[Unknown lock status: partially_locked]');
     });
   });
 

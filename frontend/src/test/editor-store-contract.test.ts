@@ -89,10 +89,18 @@ describe('editorStore — loadArtifact must not touch mode', () => {
     expect(useEditorStore.getState().loadedArtifactId).toBe('EXPECTED-ID');
   });
 
-  it('loadArtifact sets isLocked when lock_status is locked', () => {
+  it('loadArtifact sets isLocked (fail-closed) for non-unlocked lock_status', () => {
     useEditorStore.getState().loadArtifact({
       metadata: { id: 'LOCKED-001', type: 'novel_spec', status: 'ready', version: '1', created: '', updated: '', summary: '' },
       lock_status: 'locked',
+    } as never);
+    expect(useEditorStore.getState().isLocked).toBe(true);
+  });
+
+  it('loadArtifact sets isLocked for unrecognized lock_status (fail-closed)', () => {
+    useEditorStore.getState().loadArtifact({
+      metadata: { id: 'PENDING-001', type: 'novel_spec', status: 'ready', version: '1', created: '', updated: '', summary: '' },
+      lock_status: 'locked_pending_approval',
     } as never);
     expect(useEditorStore.getState().isLocked).toBe(true);
   });

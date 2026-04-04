@@ -73,7 +73,7 @@ export const useEditorStore = create<EditorState>((set) => ({
       saveState: 'idle',
       saveError: null,
       validationErrors: [],
-      isLocked: artifact.lock_status === 'locked',
+      isLocked: artifact.lock_status !== 'unlocked',
     });
   },
 

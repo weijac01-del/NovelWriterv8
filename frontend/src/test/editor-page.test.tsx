@@ -218,6 +218,7 @@ describe('editor page', () => {
       canonical_mode: 'structured',
       supported_modes: ['structured', 'raw'],
       guided_label: 'Blueprint Editor',
+      source_mode_label: 'Advanced Source',
       json_schema: {
         type: 'object',
         properties: {
@@ -368,7 +369,7 @@ describe('editor page — demolition guardrails', () => {
 
     // Clicking ⋯ and then Advanced Source must actually render the raw editor
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /advanced source/i });
+    const advancedBtn = screen.getByRole('button', { name: /source mode unavailable/i });
     await userEvent.click(advancedBtn);
 
     // Raw editor is now visible — the contract-invalid path did not lie
