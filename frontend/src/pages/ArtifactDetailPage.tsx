@@ -351,7 +351,7 @@ export function ArtifactDetailPage() {
         {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Editorial Assessment'}
       </button>
       {scorecard && (
-        <Card title={`Editorial Summary — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
+        <Card title={`Scorecard — ${scorecard.passed ? '✅ Passed' : '❌ Failed'} (${Math.round(scorecard.overall_score * 100)}%)`}>
           <div className="flex flex-col gap-3">
             <div className="flex gap-2 flex-wrap">
               {scorecard.entries.map((entry) => (
@@ -370,7 +370,7 @@ export function ArtifactDetailPage() {
                     <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{f.description}</div>
                     {f.evidence && f.evidence.length > 0 && (
                       <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>
-                        <em>Examples:</em> {f.evidence.join('; ')}
+                        <em>Evidence:</em> {f.evidence.join('; ')}
                       </div>
                     )}
                     {f.recommendation && <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>💡 {f.recommendation}</div>}
@@ -416,7 +416,7 @@ export function ArtifactDetailPage() {
                     </div>
                     <div style={{ fontSize: '0.875rem', color: '#4b5563' }}>{rec.description}</div>
                     <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.25rem' }}>
-                      Suggested revision approach: <strong>{rec.repair_strategy}</strong> · Estimated impact: <strong>{rec.estimated_blast_radius}</strong> · Confidence level: {Math.round(rec.confidence * 100)}%
+                      Revision approach: <strong>{rec.repair_strategy}</strong> · Scope of change: <strong>{rec.estimated_blast_radius}</strong> · Confidence: {Math.round(rec.confidence * 100)}%
                     </div>
                     <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.25rem' }}>
                       {rec.requires_regeneration && <Badge variant="error" label="Redraft" />}

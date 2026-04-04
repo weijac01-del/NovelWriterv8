@@ -122,9 +122,9 @@ describe('artifact detail page', () => {
 
     // Run evaluation
     await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
-    await waitFor(() => expect(screen.getByText(/Editorial Summary/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Scorecard/)).toBeInTheDocument());
     expect(screen.getByText('Long sentences')).toBeInTheDocument();
-    expect(screen.getByText(/Examples:/)).toBeInTheDocument();
+    expect(screen.getByText(/Evidence:/)).toBeInTheDocument();
 
     // Generate revision plan button should now be visible
     const repairBtn = screen.getByRole('button', { name: '🔧 Generate Revision Plan' });

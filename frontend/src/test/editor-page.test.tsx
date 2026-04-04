@@ -356,7 +356,7 @@ describe('editor page — demolition guardrails', () => {
 
     // Artifact detail loaded, but profile failed → show invalid-contract state
     await waitFor(() =>
-      expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument(),
+      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
     );
     // Guided and manuscript editing are blocked
     expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
@@ -376,7 +376,7 @@ describe('editor page — demolition guardrails', () => {
     expect(rawEditor).not.toBeNull();
 
     // The "Editor contract invalid" message is gone once raw mode is active
-    expect(screen.queryByText(/Guided editing unavailable/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
   });
 
   it('does not render structured or manuscript editor when profile returns no data', async () => {
@@ -385,7 +385,7 @@ describe('editor page — demolition guardrails', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() =>
-      expect(screen.getByText(/Guided editing unavailable/i)).toBeInTheDocument(),
+      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
     );
 
     // Structured guided inputs must not render

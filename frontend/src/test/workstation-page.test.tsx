@@ -1609,12 +1609,12 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
     expect(screen.getByText(/Required planning documents:/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Missing Story Control: Editorial Rules Pack/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Missing Story Control: runtime_controls.selected_packs.editorial_rule_pack_id/i).length).toBeGreaterThan(0);
 
     await userEvent.click(screen.getByRole('button', { name: 'Export' }));
     expect(screen.getByRole('button', { name: 'Export governed release bundle' })).toBeDisabled();
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
-    expect(screen.getAllByText(/Blueprint Version: Blueprint-000001/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Blueprint Version: SPEC-000001/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/^Story controls record$/i)).toBeInTheDocument();
     expect(screen.getByText(/Chapter 2: Needs Revision \| Source Document/i)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Export current checkpoint' }));
@@ -1706,7 +1706,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByRole('button', { name: /1\. The Breach/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Review continuity updates' })).toBeInTheDocument());
     expect(screen.getByText('Chapter Brief')).toBeInTheDocument();
-    expect(screen.getByText(/Blueprint Version: Blueprint-000001/i)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint Version: SPEC-000001/i)).toBeInTheDocument();
     expect(screen.getByText(/POV: Reyes · Target: 1800 words/i)).toBeInTheDocument();
     expect(screen.getByText('Mara Vale')).toBeInTheDocument();
     await userEvent.click(screen.getByText('update-manuscript'));
