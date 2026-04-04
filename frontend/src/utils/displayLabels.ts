@@ -48,6 +48,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   concept: 'Story Concept',
   chapter_draft: 'Chapter Draft',
   chapter_plan: 'Chapter Outline',
+  chapter_packet: 'Chapter Packet',
   continuity_ledger: 'Continuity Record',
   qa_evaluation: 'Editorial Assessment',
   revision: 'Revision Plan',
@@ -56,6 +57,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   editorial_style: 'Style Guide',
   editorial_narrative: 'Narrative Guide',
   input_normalization: 'Project Intake',
+  normalized_brief: 'Normalized Brief',
   scene: 'Scene',
   beat_sheet: 'Beat Sheet',
 };
