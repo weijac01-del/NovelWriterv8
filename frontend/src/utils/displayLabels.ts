@@ -287,9 +287,9 @@ export function formatFreshnessState(state: string): string {
 /** Maps reconcile state values → writer-facing labels. */
 export const RECONCILE_STATE_LABELS: Record<string, string> = {
   not_required: 'No Action Needed',
-  required: 'Reconcile Required',
-  in_progress: 'Reconcile In Progress',
-  completed: 'Reconcile Complete',
+  required: 'Review Needed',
+  in_progress: 'Review In Progress',
+  completed: 'Review Complete',
 };
 
 export function formatReconcileState(state: string): string {

@@ -297,7 +297,7 @@ export function RunsPage() {
               resume: 1,
             }));
           }}
-          emptyMessage="No workflows match your filters"
+          emptyMessage="Try a different search term or adjust the status filter to find matching workflows."
         />
       </div>
     </div>

@@ -122,7 +122,7 @@ describe('artifact detail page', () => {
 
     // Run evaluation
     await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
-    await waitFor(() => expect(screen.getByText(/Scorecard/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editorial Assessment —/)).toBeInTheDocument());
     expect(screen.getByText('Long sentences')).toBeInTheDocument();
     expect(screen.getByText(/Evidence:/)).toBeInTheDocument();
 

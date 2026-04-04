@@ -146,7 +146,7 @@ export function SpecReviewStep({
           <div className="gp-spec-review-card">
             <h3 className="gp-spec-review-card-title">🌍 Setting</h3>
             <p className="gp-spec-review-setting">
-              {specSummary.setting ?? 'No setting overview available.'}
+              {specSummary.setting ?? 'Setting details will be populated once the Blueprint is fully generated.'}
             </p>
           </div>
 
@@ -164,7 +164,7 @@ export function SpecReviewStep({
                 ))}
               </div>
             ) : (
-              <p className="gp-result-empty">No characters defined yet</p>
+              <p className="gp-result-empty">Characters will be populated once the Blueprint is fully generated. Review your story seed if you expected a cast.</p>
             )}
           </div>
         </div>

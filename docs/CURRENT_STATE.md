@@ -35,6 +35,7 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 - Fail-closed mode hydration: `modeStore` no longer marks `hydrated: true` when using a fallback policy without real API data, preventing downstream components from treating guessed governance posture as confirmed truth.
 - Fail-closed governance badges: unknown freshness/reconcile/severity states now render with `warning` styling instead of neutral gray, making unrecognized governance states visually urgent rather than benign.
 - Provisional project records: `appStore.normalizeProjectRecord` now uses `'unknown'` status (not `'active'`) and appends `[loading]` to project titles when constructing provisional records from an ID alone.
+- Terminology alignment is now complete across all primary writer-facing surfaces. All confirmed violations (Revision → Version, Scorecard → Editorial Assessment, execution → workflow, pipeline → workflow, Workspace hub → Writing Studio, Gate → Readiness, Reconcile → Review, Version Chain → Version History, Dependency Impact → Documents Affected) have been resolved. Test fixtures have been updated to match. Only pre-existing golden-path test failures (unrelated to terminology) remain.
 - Governance/runtime controls: centralized mode policy, governance propagation, evaluation, repair, source-intelligence, and truth-guardrail code paths are present and covered by targeted tests.
 - Operational modes: `hybrid` is the default supported mode and `quick_draft` is the supported constrained mode.
 - Validation surface: backend pytest coverage, frontend Vitest coverage, TypeScript build, lint commands, and CI jobs are present in repo.
@@ -43,7 +44,7 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 - The older doc surfaces previously referenced under `docs/guides/`, `docs/product/`, `docs/project-instructions/`, and `docs/mvp/` do not exist in the live repo and are not authoritative.
 - `heavy_outliner`, `discovery`, and `series` remain canon-defined but deferred, not operational modes.
-- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist behind the product, but the main Blueprint surfaces now prefer Blueprint / Story Controls / Advanced Source terminology.
+- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist behind the product as permitted by §8, but all writer-facing surfaces now use canonical terminology (Blueprint, Story Controls, Editorial Review, Version, Advanced Source, Writing Studio, Readiness).
 
 ## Current implementation lane
 

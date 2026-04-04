@@ -129,7 +129,7 @@ export function ProjectSelectionPage() {
             <div className="card-header">
               <div className="card-header-text">
                 <h3 className="card-title">Current Project</h3>
-                <p className="card-subtitle">Project-scoped surfaces stay anchored to this context until you switch.</p>
+                <p className="card-subtitle">Your workspace, documents, and workflows stay focused on this project until you switch.</p>
               </div>
               <div className="page-actions" style={{ display: 'flex', gap: 8 }}>
                 <button

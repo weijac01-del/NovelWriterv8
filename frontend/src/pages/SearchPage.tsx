@@ -51,7 +51,7 @@ export function SearchPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Search</h1>
-          <p className="page-subtitle">Find workflows and documents, then jump back into the right project context.</p>
+          <p className="page-subtitle">Search across your projects, workflows, and documents to pick up where you left off.</p>
         </div>
       </div>
 

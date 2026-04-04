@@ -284,7 +284,7 @@ export function AppLayout() {
 
         <div className="content-area">
           <main className="main-content">
-            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Select a project first. Use New Project in the global rail to create one.</div></div>}
+            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Open an existing project or create a new one to get started.</div></div>}
             <Outlet />
           </main>
 

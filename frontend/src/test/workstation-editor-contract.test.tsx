@@ -330,7 +330,7 @@ describe('B8 — WorkstationPage structured editor contract', () => {
       // Without a real schema, JsonForms editor must NOT render
       expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
       // A schema-unavailable notice must appear
-      expect(screen.getByText(/Editing is not currently available/i)).toBeInTheDocument();
+      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
     });
   });
 
@@ -348,7 +348,7 @@ describe('B8 — WorkstationPage structured editor contract', () => {
 
     await waitFor(() => {
       expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-      expect(screen.getByText(/Editing is not currently available/i)).toBeInTheDocument();
+      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
     });
   });
 });
@@ -381,7 +381,7 @@ describe('B8 — WorkstationPage manuscript editor contract', () => {
       expect(manuscriptSurface).not.toBeNull();
     });
 
-    expect(screen.queryByText(/Manuscript mode cannot render/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Manuscript content could not be displayed/i)).not.toBeInTheDocument();
   });
 
   it('shows manuscript cannot render when manuscript_html is missing from payload', async () => {
@@ -395,7 +395,7 @@ describe('B8 — WorkstationPage manuscript editor contract', () => {
     await userEvent.click(screen.getByText('Manuscript'));
 
     await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript mode cannot render/i)
+      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
         ?? screen.queryByText(/manuscript_html.*missing/i);
       expect(errorMsg).not.toBeNull();
     });
@@ -414,7 +414,7 @@ describe('B8 — WorkstationPage manuscript editor contract', () => {
     await userEvent.click(screen.getByText('Manuscript'));
 
     await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript mode cannot render/i)
+      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
         ?? screen.queryByText(/not a string/i);
       expect(errorMsg).not.toBeNull();
     });
@@ -433,7 +433,7 @@ describe('B8 — WorkstationPage manuscript editor contract', () => {
     await userEvent.click(screen.getByText('Manuscript'));
 
     await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript mode cannot render/i)
+      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
         ?? screen.queryByText(/not a string/i);
       expect(errorMsg).not.toBeNull();
     });
@@ -475,10 +475,10 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       // Pre-demolition: the code renders the manuscript editor or "not available" depending
       // on whether isManuscript is true and parsedPayload exists.
       // The correct post-demolition behavior: show a contract-unavailable error state.
-      const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
-      const manuscriptCannotRender = screen.queryByText(/Manuscript mode cannot render/i);
-      const contractInvalid = screen.queryByText(/Editor contract invalid/i)
-        ?? screen.queryByText(/editor.*not available/i);
+      const editingNotAvailable = screen.queryByText(/guided editor could not load|does not have a guided editor/i);
+      const manuscriptCannotRender = screen.queryByText(/Manuscript content could not be displayed/i);
+      const contractInvalid = screen.queryByText(/Guided editor unavailable/i)
+        ?? screen.queryByText(/guided editor could not load/i);
 
       // At least one of these error states must be shown — no silent manuscript rendering
       const hasBlockingNotice = editingNotAvailable || manuscriptCannotRender || contractInvalid;
@@ -520,9 +520,9 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
 
       // Must show a schema/contract unavailable notice
-      const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
+      const editingNotAvailable = screen.queryByText(/guided editor could not load|does not have a guided editor/i);
       const schemaNotice = screen.queryByText(/schema/i);
-      const contractError = screen.queryByText(/Editor contract invalid/i);
+      const contractError = screen.queryByText(/Guided editor unavailable/i);
       const hasBlockingNotice = editingNotAvailable || schemaNotice || contractError;
       expect(hasBlockingNotice).not.toBeNull();
     });
@@ -564,7 +564,7 @@ describe('B8 — WorkstationPage profile loading state handling', () => {
     await waitFor(() => {
       // Without a schema contract, structured editing must be unavailable
       expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-      expect(screen.getByText(/Editing is not currently available/i)).toBeInTheDocument();
+      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
     });
   });
 

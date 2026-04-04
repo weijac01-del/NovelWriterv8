@@ -288,7 +288,7 @@ describe('editor page', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     const summaryInput = await screen.findByLabelText('Blueprint Summary');
     await userEvent.type(summaryInput, ' updated');
-    await waitFor(() => expect(screen.getByText(/Dependency Impact Before Save \/ Lock/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Documents Affected by This Change/i)).toBeInTheDocument());
 
     expect(screen.getByRole('link', { name: 'Workflow History' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Writing Studio' })).toBeInTheDocument();
@@ -357,7 +357,7 @@ describe('editor page — demolition guardrails', () => {
 
     // Artifact detail loaded, but profile failed → show invalid-contract state
     await waitFor(() =>
-      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
+      expect(screen.getByText(/Guided editor unavailable/i)).toBeInTheDocument(),
     );
     // Guided and manuscript editing are blocked
     expect(screen.queryByDisplayValue('fantasy')).not.toBeInTheDocument();
@@ -367,7 +367,7 @@ describe('editor page — demolition guardrails', () => {
     const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
     expect(advancedToggle).toBeInTheDocument();
 
-    // Clicking ⋯ and then Advanced (JSON) must actually render the raw editor
+    // Clicking ⋯ and then Advanced Source must actually render the raw editor
     await userEvent.click(advancedToggle);
     const advancedBtn = screen.getByRole('button', { name: /source mode unavailable/i });
     await userEvent.click(advancedBtn);
@@ -376,8 +376,8 @@ describe('editor page — demolition guardrails', () => {
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;
     expect(rawEditor).not.toBeNull();
 
-    // The "Editor contract invalid" message is gone once raw mode is active
-    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+    // The "Guided editor unavailable" message is gone once raw mode is active
+    expect(screen.queryByText(/Guided editor unavailable/i)).not.toBeInTheDocument();
   });
 
   it('does not render structured or manuscript editor when profile returns no data', async () => {
@@ -386,7 +386,7 @@ describe('editor page — demolition guardrails', () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
     await waitFor(() =>
-      expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument(),
+      expect(screen.getByText(/Guided editor unavailable/i)).toBeInTheDocument(),
     );
 
     // Structured guided inputs must not render
@@ -399,6 +399,8 @@ describe('editor page — demolition guardrails', () => {
   // "preserves token-list editing") previously used json_schema: null with
   // canonical_mode: 'structured' and expected the schema-less hardcoded
   // Novel Spec fallback to render.  That blesses the wrong contract.
+  // → Note: "Novel Spec" here refers to the internal schema key per §8;
+  //   the writer-facing term is "Novel Blueprint".
   // Schema-less structured profiles must block guided editing entirely rather
   // than silently falling back to the hardcoded sections.
   // Those behaviors are now covered by the dedicated guardrail test files:

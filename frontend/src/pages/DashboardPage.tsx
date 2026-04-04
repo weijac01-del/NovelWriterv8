@@ -301,7 +301,7 @@ export function DashboardPage() {
         <DataTable<RunSummary>
           columns={runsColumns}
           data={recentRuns}
-          emptyMessage="No workflows found for this project."
+          emptyMessage="Start a guided workflow to see your project history here."
         />
       </Card>
 
