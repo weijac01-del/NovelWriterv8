@@ -18,12 +18,12 @@ export function ProjectContextGate({
 }: ProjectContextGateProps) {
   const navigate = useNavigate();
   const title = invalidProjectId
-    ? 'This link does not resolve to a valid project.'
-    : `Select a project to open ${surfaceLabel}.`;
+    ? 'This project could not be found.'
+    : `Open a project to start using ${surfaceLabel}.`;
   const detail = message
     ?? (invalidProjectId
-      ? `The requested project "${invalidProjectId}" is not available. Choose a project to continue.`
-      : `${surfaceLabel} always works against an active project. Choose a project first, or use an explicitly global view where available.`);
+      ? `The project "${invalidProjectId}" is no longer available or the link is incorrect. Choose an existing project to continue your work.`
+      : `${surfaceLabel} requires an active project context. Choose a project below, or create a new one to get started.`);
 
   return (
     <div className="card">

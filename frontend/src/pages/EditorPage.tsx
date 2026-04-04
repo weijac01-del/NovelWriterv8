@@ -261,7 +261,7 @@ export function EditorPage() {
       addToast('Blueprint checked and locked. Drafting is now available.', 'success');
     },
     onError: (error) => {
-      const message = error instanceof Error ? error.message : 'Unknown error';
+      const message = error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection';
       addToast(`Failed to check and lock blueprint: ${message}`, 'error');
     },
   });
@@ -272,7 +272,7 @@ export function EditorPage() {
       setJsonError(null);
       return parsed;
     } catch {
-      setJsonError('Invalid JSON syntax');
+      setJsonError('The document source has a formatting error — fix the issue before saving.');
       return null;
     }
   }, [editedPayload]);
@@ -284,7 +284,7 @@ export function EditorPage() {
         const updated = setNestedValue(current, path, value);
         updatePayload(JSON.stringify(updated, null, 2));
       } catch {
-        addToast('Failed to update field', 'error');
+        addToast('Could not apply this field change — try again or switch to Source view.', 'error');
       }
     },
     [editedPayload, updatePayload, addToast],
@@ -343,7 +343,7 @@ export function EditorPage() {
     ? `${guidedLabel ?? 'Guided Editor'} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
-      : 'Advanced Source shows the full document payload for power users and technical inspection.';
+      : 'Source view shows the raw document data. Use it for precise changes not available in the guided editor.';
 
   const renderStructuredEditor = () => {
     if (editorProfileQuery.data?.guided_surface === 'blueprint') {
@@ -380,9 +380,9 @@ export function EditorPage() {
       <div className="editor-body">
         <EmptyState
           variant="error"
-          title="Editor contract invalid"
-          message="Guided editing is not available for this artifact type without a schema contract."
-          detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced Source to inspect the document payload directly, or retry to restore guided editing."
+          title="Guided editor unavailable"
+          message="This document type requires a schema definition that is not yet configured."
+          detail="Use Source view to inspect and edit the document directly, or retry to restore the guided editor."
           action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
         />
       </div>
@@ -395,7 +395,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Editor contract invalid: manuscript field is not specified. Editing is not available.
+            The manuscript editor cannot load — the document is missing a required writing field. Switch to Source view or reload the document.
           </p>
         </div>
       );
@@ -405,7 +405,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Manuscript mode cannot render: the expected manuscript field does not contain a string value. Use Advanced Source or reload the document.
+            Manuscript content could not be displayed — the expected writing field is in an unexpected format. Switch to Source view or reload the document.
           </p>
         </div>
       );
@@ -432,7 +432,7 @@ export function EditorPage() {
             JSON.parse(e.target.value);
             setJsonError(null);
           } catch {
-            setJsonError('Invalid JSON syntax');
+            setJsonError('The document source has a formatting error — fix the issue before saving.');
           }
         }}
         spellCheck={false}
@@ -615,7 +615,7 @@ export function EditorPage() {
         </div>
       </div>
       <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
-        Edit this document, check for issues, and save when ready.
+        Review and refine this document using the guided editor. Run readiness checks to validate before saving or locking.
       </p>
       <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
         {modeGuidance}
@@ -664,9 +664,9 @@ export function EditorPage() {
         <div className="editor-body">
           <EmptyState
             variant="error"
-            title="Editor contract invalid"
-            message="Guided and manuscript editing are not available for this artifact."
-            detail="The editor profile could not be loaded. Use Advanced Source to inspect the document payload, or retry to restore guided editing."
+            title="Guided editor unavailable"
+            message="The editor configuration could not be loaded for this document."
+            detail="Switch to Source view to inspect and edit the document directly, or retry to restore the guided editor."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />
         </div>

@@ -50,7 +50,7 @@ export function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Manage connected writing engines and workspace behavior.</p>
+          <p className="page-subtitle">Configure your writing engines and workspace preferences.</p>
         </div>
       </div>
 
@@ -109,9 +109,9 @@ export function SettingsPage() {
 
           {providers.length === 0 && (
             <EmptyState
-              title="No writing engines connected"
-              message="Connect at least one provider to run guided workflows and Writing Studio actions."
-              detail="Once configured, provider status and availability will appear here."
+              title="No writing engines available"
+              message="Connect at least one writing engine to run guided workflows and Writing Studio actions."
+              detail="Once a provider is configured, its status and availability will appear here."
             />
           )}
         </div>

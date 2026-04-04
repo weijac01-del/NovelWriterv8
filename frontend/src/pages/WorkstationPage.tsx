@@ -621,7 +621,7 @@ export function WorkstationPage() {
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title
-    ?? (artifactType ? formatArtifactType(artifactType) : selectedNode?.title ?? (artifactId || 'No open document selected'));
+    ?? (artifactType ? formatArtifactType(artifactType) : selectedNode?.title ?? (artifactId || 'Writing Studio'));
   const planningNode = useMemo(() => (
     graphData?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
       ?? graphData?.nodes.find((node) => isPlanningNode(node))
@@ -713,8 +713,8 @@ export function WorkstationPage() {
   const currentWorkspaceMeta = workspaceTab === 'overview'
     ? `${currentCheckpoint?.label ?? 'Review Gate'} · Governed project status and next actions`
     : workspaceTab === 'planning'
-      ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'No document selected'}`
-      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'No open document selected'}`;
+      ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'Ready for document selection'}`
+      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'Ready for document selection'}`;
   const [showArtifactSource, setShowArtifactSource] = useState(false);
   useEffect(() => {
     setShowArtifactSource(false);
@@ -809,14 +809,14 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       addToast('Binder rename saved', 'success');
     },
-    onError: (error) => addToast(`Rename failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Rename failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const specChangeRequestMutation = useMutation({
     mutationFn: ({ rationale, requestedChanges }: { rationale: string; requestedChanges: Array<{ field_path: string; current_value: string | null; requested_value: string; rationale: string }> }) =>
       createSpecChangeRequest({ rationale, requestedChanges }, projectId),
     onSuccess: (result) => addToast(`Blueprint change request ${result.request_id} created`, 'success'),
-    onError: (error) => addToast(`Blueprint change request failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Blueprint change request failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const reorderMutation = useMutation({
@@ -826,7 +826,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       addToast('Binder order persisted', 'success');
     },
-    onError: (error) => addToast(`Reorder blocked: ${error instanceof Error ? error.message : 'Unknown error'}`, 'warning'),
+    onError: (error) => addToast(`Reorder blocked: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'warning'),
   });
 
   const rowUpdateMutation = useMutation({
@@ -836,7 +836,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['planning-grid', projectId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
     },
-    onError: (error) => addToast(`Planning update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Planning update failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const planningReorderMutation = useMutation({
@@ -852,7 +852,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       addToast('Canonical manuscript order saved', 'success');
     },
-    onError: (error) => addToast(`Canonical reorder blocked: ${error instanceof Error ? error.message : 'Unknown error'}`, 'warning'),
+    onError: (error) => addToast(`Canonical reorder blocked: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'warning'),
   });
 
   const saveMutation = useMutation({
@@ -863,9 +863,9 @@ export function WorkstationPage() {
       } catch {
         updateArtifactDraft((current) => ({
           ...current,
-          jsonError: 'Invalid JSON syntax. Fix syntax errors before saving.',
+          jsonError: 'The document source has a formatting error. Fix the issue in Source view before saving.',
         }));
-        throw new Error('Invalid JSON syntax');
+        throw new Error('Document source has a formatting error');
       }
       const validation = await validateArtifact(artifactId, parsed);
       updateArtifactDraft((current) => ({
@@ -891,7 +891,7 @@ export function WorkstationPage() {
         createRevision: false,
       }));
     },
-    onError: (error) => addToast(`Save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Save failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const lockSpecMutation = useMutation({
@@ -909,7 +909,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       addToast('Blueprint checked and locked', 'success');
     },
-    onError: (error) => addToast(`Blueprint lock failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Blueprint lock failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const unlockMutation = useMutation({
@@ -919,7 +919,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
       addToast('Document unlocked', 'success');
     },
-    onError: (error) => addToast(`Unlock failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Unlock failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const checkpointDecisionMutation = useMutation({
@@ -932,7 +932,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['workflow-state', projectId] });
       addToast('Review gate updated', 'success');
     },
-    onError: (error) => addToast(`Review gate update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Review gate update failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const exportMutation = useMutation({
@@ -965,7 +965,7 @@ export function WorkstationPage() {
       addToast(`${result.label} ready`, 'success');
     },
     onError: (error) => {
-      const raw = error instanceof Error ? error.message : 'Unknown error';
+      const raw = error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection';
       const writerMsg = raw
         .replace(/\bArtifact not found\b/gi, 'Document not found')
         .replace(/\bartifact\b/gi, 'document');
@@ -984,7 +984,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['runtime-control-detail', projectId] });
       addToast('Story control updated', 'success');
     },
-    onError: (error) => addToast(`Control update failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Control update failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const handleChapterMutationSuccess = (message: string) => {
@@ -1003,7 +1003,7 @@ export function WorkstationPage() {
       return updateChapterPacket(selectedPacket.packet_id, { manuscriptHtml: chapterDraftBuffer }, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Chapter text saved'),
-    onError: (error) => addToast(`Chapter save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Chapter save failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const chapterDraftMutation = useMutation({
@@ -1012,7 +1012,7 @@ export function WorkstationPage() {
       return draftChapterPacket(selectedPacket.packet_id, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Chapter drafted from the locked blueprint'),
-    onError: (error) => addToast(`Draft failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Draft failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const continuityMutation = useMutation({
@@ -1027,7 +1027,7 @@ export function WorkstationPage() {
       }, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Continuity review applied'),
-    onError: (error) => addToast(`Continuity review failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Continuity review failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const chapterQaMutation = useMutation({
@@ -1036,7 +1036,7 @@ export function WorkstationPage() {
       return rerunChapterPacketQa(selectedPacket.packet_id, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Editorial check completed'),
-    onError: (error) => addToast(`Editorial check failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Editorial check failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const chapterRevisionMutation = useMutation({
@@ -1048,7 +1048,7 @@ export function WorkstationPage() {
       return reviseChapterPacket(selectedPacket.packet_id, { lane, taskIds }, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Editorial pass applied'),
-    onError: (error) => addToast(`Editorial pass failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Editorial pass failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const chapterRegenerateMutation = useMutation({
@@ -1057,7 +1057,7 @@ export function WorkstationPage() {
       return regenerateChapterPacket(selectedPacket.packet_id, projectId);
     },
     onSuccess: () => handleChapterMutationSuccess('Redraft created a new chapter version'),
-    onError: (error) => addToast(`Regeneration failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Regeneration failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const chapterApprovalMutation = useMutation({
@@ -1066,7 +1066,7 @@ export function WorkstationPage() {
       return approveChapterPacket(selectedPacket.packet_id, { status }, projectId);
     },
     onSuccess: (result) => handleChapterMutationSuccess(`Chapter ${result.packet.approval_status}`),
-    onError: (error) => addToast(`Approval failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Approval failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
   });
 
   const onTreeMove = (args: { dragIds: string[]; parentId: string | null; index: number }) => {
@@ -1131,7 +1131,7 @@ export function WorkstationPage() {
       addToast(`Switched to ${result.policy.label} mode`, 'success');
     },
     onError: (error) => {
-      addToast(`Mode change failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
+      addToast(`Mode change failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error');
     },
   });
 
@@ -1147,7 +1147,7 @@ export function WorkstationPage() {
       addToast('Chapter packets initialized', 'success');
     },
     onError: (error) => addToast(
-      `Chapter packet initialization failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      `Chapter packet initialization failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`,
       'error',
     ),
   });
@@ -1188,7 +1188,7 @@ export function WorkstationPage() {
       <div className="ws-next-action">
         <div className="ws-next-action-label">Next step</div>
         <div className="ws-next-action-text">
-          {workflowQuery.data?.next_required_action ?? 'Review the current document and decide whether to steer or accept defaults.'}
+          {workflowQuery.data?.next_required_action ?? 'Open a document from the Binder, or use the Overview to find your next action.'}
         </div>
         {planningValidationState?.blocking_reasons?.slice(0, 2).map((reason) => (
           <p key={reason} className="text-xs text-muted" style={{ marginTop: 4 }}>{reason}</p>
@@ -1374,7 +1374,7 @@ export function WorkstationPage() {
           <div className="ws-section-header">
             <div>
               <h3 className="ws-section-title">Chapter Queue</h3>
-              <p className="text-xs text-muted">No chapter packets have been initialized for this project yet.</p>
+              <p className="text-xs text-muted">Your project has no chapters yet. Initialize chapter packets from the locked Blueprint to start planning and drafting.</p>
             </div>
           </div>
           <button
@@ -1471,7 +1471,7 @@ export function WorkstationPage() {
   );
 
   const renderChapterConsole = () => {
-    if (!selectedPacket) return <EmptyState message="Select a chapter to open the writing console." />;
+    if (!selectedPacket) return <EmptyState message="Choose a chapter from the Chapter Queue above to open the writing console — where you draft, review, and approve each chapter." />;
     const pendingProposals = selectedPacket.continuity_proposals.filter((proposal) => proposal.status === 'pending');
     const openLanes = (['developmental', 'continuity', 'line'] as const).filter((lane) =>
       selectedPacket.revision_tasks.some((task) => task.lane === lane && task.status !== 'completed'),
@@ -1556,7 +1556,7 @@ export function WorkstationPage() {
             <div className="ws-console-section-title">Continuity Updates</div>
             {pendingProposals.length > 0 && <button className="btn btn-secondary btn-sm" onClick={() => continuityMutation.mutate()} disabled={continuityMutation.isPending}>Review continuity updates</button>}
           </div>
-          {selectedPacket.continuity_proposals.length === 0 && <p className="ws-console-section-row">No continuity proposals active.</p>}
+          {selectedPacket.continuity_proposals.length === 0 && <p className="ws-console-section-row">Continuity checks will appear here after drafting. Run a continuity review to detect timeline and factual inconsistencies.</p>}
           {selectedPacket.continuity_proposals.map((proposal) => (
             <div key={proposal.proposal_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
@@ -1584,7 +1584,7 @@ export function WorkstationPage() {
               ))}
             </div>
           )}
-          {selectedPacket.qa_gate_results.length === 0 && <p className="ws-console-section-row">No editorial checks recorded yet.</p>}
+          {selectedPacket.qa_gate_results.length === 0 && <p className="ws-console-section-row">Editorial checks will appear here after a QA evaluation pass. Run an editorial check to assess narrative quality.</p>}
           {selectedPacket.qa_gate_results.map((gate) => (
             <div key={gate.gate_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
@@ -1607,7 +1607,7 @@ export function WorkstationPage() {
               ))}
             </div>
           </div>
-          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">No revision tasks open.</p>}
+          {selectedPacket.revision_tasks.length === 0 && <p className="ws-console-section-row">Revision tasks will appear here after editorial assessment. Run editorial checks first, then generate a revision plan to address any findings.</p>}
           {selectedPacket.release_blockers.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               <p className="text-xs text-muted" style={{ fontWeight: 600 }}>Release blockers</p>
@@ -1643,7 +1643,7 @@ export function WorkstationPage() {
         {/* Status history — disclosure */}
         <ConsoleDisclosure title="Status History">
           {selectedPacket.state_history.length === 0
-            ? <div className="ws-console-section-row">No status history yet.</div>
+            ? <div className="ws-console-section-row">State transitions will be recorded as this chapter moves through drafting, review, and approval.</div>
             : selectedPacket.state_history.map((entry) => (
               <div key={`${entry.state}-${entry.changed_at}`} className="ws-console-section-row">{entry.state}: {entry.note}</div>
             ))}
@@ -1728,7 +1728,7 @@ export function WorkstationPage() {
               <p className="text-xs text-muted">
                 {specNode
                   ? currentCheckpoint?.summary ?? 'Review the governing Blueprint and checkpoint posture.'
-                  : 'Blueprint selection unavailable.'}
+                  : 'Run a guided workflow to generate your Blueprint — the governing baseline for all downstream work.'}
               </p>
               <button
                 className="btn btn-secondary btn-sm"
@@ -1754,7 +1754,7 @@ export function WorkstationPage() {
               <p className="text-xs text-muted">
                 {planningValidationState
                   ? `${planningValidationState.validated_count}/${planningValidationState.required_count} checks passed`
-                  : 'Planning readiness not loaded yet.'}
+                  : 'Checking planning readiness — this updates once the Blueprint is locked.'}
               </p>
               <button
                 className="btn btn-secondary btn-sm"
@@ -1808,7 +1808,7 @@ export function WorkstationPage() {
               <p className="text-xs text-muted">
                 {chapterPackets.length
                   ? `${approvedCount}/${totalCount} approved · Next: ${actionablePacket ? formatFocusPacketLabel(actionablePacket) : 'all done'}`
-                  : 'No chapter packets loaded yet.'}
+                  : 'Initialize chapters from the locked Blueprint to begin drafting and tracking progress.'}
               </p>
               <button
                 className="btn btn-secondary btn-sm"
@@ -1844,7 +1844,7 @@ export function WorkstationPage() {
                   ? releaseState.ready
                     ? 'Release bundle is ready to export.'
                     : `${releaseState.blockers.length} blocker(s) still need resolution before governed export.`
-                  : 'Release readiness not loaded yet.'}
+                  : 'Checking release readiness — complete chapters and editorial checks to unlock export.'}
               </p>
               <button
                 className="btn btn-primary btn-sm"
@@ -1876,7 +1876,7 @@ export function WorkstationPage() {
     }
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
-    if (!artifactPayload && workspaceTab !== 'planning') return <EmptyState message="No open document selected." />;
+    if (!artifactPayload && workspaceTab !== 'planning') return <EmptyState title="Open a document to begin" message="Choose a document from the Binder on the left, or use the Overview tab to find your next action." detail="The Binder shows all project documents — your Blueprint, chapters, and planning boards." />;
     if (workspaceTab === 'planning') {
       const planningRows = planningQuery.data?.rows ?? [];
       const sortedRows = [...planningRows].sort((a, b) => a.order - b.order);
@@ -2014,7 +2014,7 @@ export function WorkstationPage() {
       return (
         <div className="structured-data">
           <p className="text-muted text-sm">
-            Editing is not currently available for this artifact type. Use the document editor for direct access.
+            The guided editor could not load for this document type. Open it in the full Editor to view or edit directly, or retry to restore the guided workspace.
           </p>
         </div>
       );
@@ -2024,7 +2024,7 @@ export function WorkstationPage() {
         return (
           <div className="structured-data">
             <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-              Advanced Source is available for technical inspection, but the Blueprint editor remains the primary workspace.
+              Source view shows the raw document data. The Blueprint editor above is the primary workspace — use this for precise changes or debugging.
             </p>
             <textarea
               className="editor-raw"
@@ -2069,7 +2069,7 @@ export function WorkstationPage() {
         return (
           <div className="structured-data">
             <p className="text-muted text-sm">
-              Editor contract invalid: manuscript field is not specified. Use the document editor or check the artifact state.
+              The manuscript editor cannot load — the document is missing a required writing field. Open this document in the full Editor for direct access, or check that the Blueprint is valid.
             </p>
           </div>
         );
@@ -2079,7 +2079,7 @@ export function WorkstationPage() {
         return (
           <div className="structured-data">
             <p className="text-muted text-sm">
-              Manuscript mode cannot render: <code>{manuscriptField}</code> is missing or not a string. Use the document editor or check the artifact state.
+              Manuscript content could not be displayed — the expected writing field (<code>{manuscriptField}</code>) is missing or in an unexpected format. Open this document in the full Editor, or check the artifact state.
             </p>
           </div>
         );
@@ -2095,7 +2095,7 @@ export function WorkstationPage() {
     return (
       <div className="structured-data">
         <p className="text-muted text-sm">
-          Editing is not currently available for this artifact type. Use the document editor for direct access.
+          This document type does not have a guided editor available. Open it in the full Editor to view or edit its contents directly.
         </p>
       </div>
     );
@@ -2212,8 +2212,8 @@ export function WorkstationPage() {
     if (!currentCheckpoint) {
       return (
         <div className="flex flex-col gap-3 text-sm">
-          <p><strong>No review gate selected.</strong></p>
-          <p>Select a document, chapter packet, or planning surface to inspect checkpoint details.</p>
+          <p><strong>Review gate details</strong></p>
+          <p>Open a document, chapter, or planning surface from the Binder to see its governance checkpoint and approval status here.</p>
         </div>
       );
     }
@@ -2322,7 +2322,7 @@ export function WorkstationPage() {
                 <button className="btn btn-secondary btn-sm" onClick={() => graphQuery.refetch()}>Retry</button>
               </div>
             ) : !graphData?.nodes?.length ? (
-              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No documents available yet.</p>
+              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>Start a guided workflow to generate project documents — your Blueprint, chapters, and planning boards will appear here.</p>
             ) : (
             <Tree<BinderNodeData>
               data={treeData}
