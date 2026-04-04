@@ -563,6 +563,16 @@ def test_non_demo_project_packets_keep_framework_unselected_in_governing_trace(
         if item["ref_id"] == "runtime:story_architecture.framework_id"
     )
     assert framework_audit["artifact_id"] is None
+    genre_audit = next(
+        item
+        for item in context["runtime_control_audit"]
+        if item["ref_id"] == "runtime:runtime_controls.genre_bundle_id"
+    )
+    assert genre_audit["artifact_id"] is None
+    assert genre_audit["revision_id"] is None
+    assert genre_audit["label"] == "Unselected Genre Bundle"
+    assert genre_audit["governance_mode"] == "available-unselected"
+    assert genre_audit["rights_posture"] == "unknown"
 
     bootstrapped = client.post(
         "/api/workstation/chapter-packets/bootstrap",

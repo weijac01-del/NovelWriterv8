@@ -180,6 +180,46 @@ describe('artifact detail page', () => {
     );
   });
 
+  it('allows editorial assessment when artifact_type is present and text provides content', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        metadata: { id: 'artifact-text-field', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        artifact_type: 'novel_spec',
+        text: 'Fallback plain-text content is present.',
+        revision_id: 'rev-2',
+        lock_status: 'locked',
+      },
+    } as never);
+    vi.mocked(runEvaluation).mockResolvedValue({
+      scorecard: {
+        scorecard_id: 'sc-text',
+        target_artifact_id: 'artifact-text-field',
+        target_artifact_type: 'novel_spec',
+        overall_score: 0.8,
+        passed: true,
+        entries: [],
+        findings: [],
+        recommendations: [],
+        evaluated_at: '2026-01-01T00:00:00Z',
+        evaluator_ids: [],
+      },
+    } as never);
+
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/artifact-text-field');
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-text-field' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('tab', { name: 'Readiness' }));
+    await userEvent.click(screen.getByRole('button', { name: '📊 Run Editorial Assessment' }));
+
+    await waitFor(() => expect(runEvaluation).toHaveBeenCalled());
+    expect(runEvaluation).toHaveBeenCalledWith(
+      expect.objectContaining({
+        artifact_id: 'artifact-text-field',
+        artifact_type: 'novel_spec',
+        text: 'Fallback plain-text content is present.',
+      }),
+    );
+  });
+
   it('blocks editorial assessment when artifact_type is missing', async () => {
     vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => {
       if (artifactId === 'artifact-missing-type') {
