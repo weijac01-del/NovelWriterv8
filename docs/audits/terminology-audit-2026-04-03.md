@@ -2,6 +2,7 @@
 - Writer-facing product language must use canonical terms from `08_CANONICAL_TERMINOLOGY_POLICY.md`: **Workflow** (not run/pipeline), **Document** (not artifact), **Blueprint** (not spec), **Writing Studio** (not workstation), **Readiness / Readiness Check** (not validation), **Advanced Source / Source** (not raw JSON), **Version / Version Tree** (not revision/lineage labels), **Story Controls** (not runtime controls), and **Planning Board** (not planning hub/workspace).
 - Section-level preferred writer-facing labels are binding in visible fields: **Story Structure / Story Structure Framework / Beat Sheet / Chapter Outline**, **Market Positioning / Target Audience / Reader Promise / Comp Titles / Series Plan**, and **World & Setting / Continuity Notes / Story Facts / Setups & Payoffs / Open Threads**.
 - Mixed visible terminology on one surface is disallowed (e.g., Workflow + Run, Blueprint + Spec, Document + Artifact).
+- Implementation boundary for terminology sweeps: normalize writer-facing copy only; do not rewrite internal IDs or heuristically transform backend key/path values as display policy.
 
 2. Confirmed direct terminology violations
 - File: `frontend/src/pages/RunDetailPage.tsx`

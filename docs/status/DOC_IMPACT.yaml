@@ -7,8 +7,8 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass adds a terminology audit report and does not change implementation
-  behavior, architecture truth, or open-issue status.
+  This pass clarifies terminology-audit implementation boundaries and does not
+  change implementation behavior, architecture truth, or open-issue status.
 related_code_paths:
   - docs/audits/terminology-audit-2026-04-03.md
   - docs/status/DOC_IMPACT.yaml
