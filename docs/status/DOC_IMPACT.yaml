@@ -26,5 +26,6 @@ related_code_paths:
   - src/novelwriter/web/app.py
   - tests/test_web_app.py
 verification_summary:
-  - "Targeted frontend tests run for artifact-detail, mode-indicator, workflow-context-rail, runtime-control detail summary, and workstation guardrails."
+  - "Targeted frontend tests run for artifact-detail (explicit evaluation success/failure envelope), mode-indicator, workflow-context-rail, runtime-control detail summary, and workstation guardrails."
+  - "Workstation runtime-control detail now has explicit test coverage for backend unselected genre placeholder semantics (selected_id empty, no Selection ID display, unknown-rights provenance)."
   - "Backend runtime-control placeholder semantics validated in test_web_app route-level tests (not runnable in this container due missing httpx)."

@@ -1886,6 +1886,57 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getAllByText('No framework selected').length).toBeGreaterThan(0);
   });
 
+  it('treats backend unselected genre placeholders as truly unselected in runtime control detail', async () => {
+    const graphWithUnselectedGenre = JSON.parse(JSON.stringify(graphFixture)) as WorkstationGraphResponse;
+    const controls = graphWithUnselectedGenre.runtime_control_catalog?.controls ?? [];
+    const genreControl = controls.find(
+      (control) => control.control_path === 'runtime_controls.genre_bundle_id',
+    );
+    if (!genreControl || !graphWithUnselectedGenre.runtime_control_catalog) {
+      throw new Error('Genre Bundle control fixture is missing.');
+    }
+    genreControl.selected_id = '';
+    genreControl.label = 'Unselected Genre Bundle';
+    genreControl.summary = 'No selection has been recorded for this runtime control yet.';
+    genreControl.gating_status = 'available-unselected';
+    genreControl.provenance = { source: 'repo', rights: 'unknown' };
+    graphWithUnselectedGenre.runtime_control_catalog.controls = controls;
+    graphWithUnselectedGenre.surfaced_runtime_controls = controls;
+
+    vi.mocked(getWorkstationGraph).mockResolvedValue(graphWithUnselectedGenre as never);
+    vi.mocked(getRuntimeControlDetail).mockResolvedValue({
+      ...genreControl,
+      options: [
+        {
+          id: 'GB-THRILLER-PSYCHOLOGICAL-V1',
+          label: 'Psychological Thriller',
+          summary: 'Suspicion-driven pressure with institutional paranoia.',
+        },
+      ],
+      payload_preview: {
+        selected_id: '',
+        label: 'Unselected Genre Bundle',
+      },
+      default_behavior: 'Genre Bundle remains an explicit project control surface.',
+      downstream_effects: ['Shapes planning expectations and editorial context.'],
+    } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning', {
+      project: archiveSiegeProject,
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Archive Siege')).toBeInTheDocument();
+    });
+    await userEvent.click(screen.getAllByRole('button', { name: 'Story Controls' })[0]);
+    await userEvent.click(screen.getAllByText('Genre Bundle')[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Current setting: Not selected yet')).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Selection ID:/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Source: repo · Rights: unknown')).toBeInTheDocument();
+  });
+
   it('shows scoped binder error when graph payload is malformed', async () => {
     vi.mocked(getWorkstationGraph).mockResolvedValueOnce({
       project_id: 'TEST-001',
