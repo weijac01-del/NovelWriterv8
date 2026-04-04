@@ -2,6 +2,8 @@
 
 ## How to use this audit
 - This artifact is meant to drive a **targeted UX remediation backlog** across copy, state rendering, and test expectations.
+- **Supersession note:** This document supersedes the earlier fallback-UX draft that previously lived at `docs/status/UX_FALLBACK_AUDIT_2026-04-03.md`.
+- Operational intent: this queue is intended to drive **both** a focused copy-only pass **and** a broader UX/state remediation pass for high-risk primary surfaces.
 - Use the `Remediation type` field to split work into:
   - `copy-only` sweeps,
   - `rendering/state issue` fixes,
@@ -204,12 +206,12 @@ This audit flags UI states that read as scaffold/fallback/admin-shell behavior r
 
 ## 5) Surfaces likely to render hollow/underdesigned (explicit interpretation section)
 
-> These items are interpretation based on confirmed code patterns. They are not claims that every render is currently broken.
+> These items are strictly implementation inferences from code patterns. They are **not** confirmed live rendering defects and should not be triaged as production incidents without runtime verification.
 
 ### S-01 Workstation high-density null-state pattern
 - **File:** `frontend/src/pages/WorkstationPage.tsx`
 - **Observed code pattern:** Multiple independent panels with `No ...` fallback lines.
-- **Interpretation:** Under sparse data, the screen risks reading as disconnected null modules rather than guided workflow.
+- **Interpretation (non-defect inference):** Under sparse data, this may read as disconnected null modules rather than a guided workflow.
 - **Evidence classification:** Interpretation from confirmed code path.
 - **Remediation type:** rendering/state issue + needs product decision.
 - **Recommended fix direction:** Define surface-level fallback hierarchy with one dominant next-action card.
@@ -217,7 +219,7 @@ This audit flags UI states that read as scaffold/fallback/admin-shell behavior r
 ### S-02 Editor fallback hierarchy inversion
 - **File:** `frontend/src/pages/EditorPage.tsx`
 - **Observed code pattern:** Contract failures push toward advanced/source fallback.
-- **Interpretation:** Secondary technical surface can appear more actionable than intended primary guided surface.
+- **Interpretation (non-defect inference):** Secondary technical surfaces may appear more actionable than the intended primary guided surface.
 - **Evidence classification:** Interpretation from confirmed code path.
 - **Remediation type:** rendering/state issue + needs product decision.
 - **Recommended fix direction:** Keep Advanced Source secondary even in failure states; prioritize writer-safe recovery.
@@ -225,7 +227,7 @@ This audit flags UI states that read as scaffold/fallback/admin-shell behavior r
 ### S-03 AppLayout inspector placeholder
 - **File:** `frontend/src/components/layout/AppLayout.tsx`
 - **Observed code pattern:** `No content to display.` inspector fallback.
-- **Interpretation:** Side rail can look like unimplemented shell space.
+- **Interpretation (non-defect inference):** The side rail may read as unimplemented shell space under low-content contexts.
 - **Evidence classification:** Interpretation from confirmed live copy.
 - **Remediation type:** copy-only.
 - **Recommended fix direction:** Add context-sensitive inspector-empty guidance.

@@ -17,4 +17,4 @@ related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - docs/audits/ui-fallback-audit-2026-04-03.md
 verification_summary:
-  - "Reviewed and restructured the audit artifact for evidence/actionability; no runtime code paths changed."
+  - "Reviewed and tightened audit governance language (supersession note, interpretation guardrails, operational intent); no runtime code paths changed."
