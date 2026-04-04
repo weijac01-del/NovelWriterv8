@@ -88,9 +88,9 @@ export function AnalyticsPage() {
       <div className="analytics-page">
         <div className="page-header">
           <h1 className="page-title">Progress &amp; Quality</h1>
-          <p className="page-subtitle">{`${currentProjectTitle ?? currentProjectId} — No progress metrics recorded yet`}</p>
+          <p className="page-subtitle">{`${currentProjectTitle ?? currentProjectId} — No progress metrics are recorded yet`}</p>
         </div>
-        <Card title="No project data yet">
+        <Card title="No project metrics available yet">
           <EmptyState
             message="Complete a guided workflow to start collecting progress and editorial data. Metrics are recorded automatically for each workflow."
           />

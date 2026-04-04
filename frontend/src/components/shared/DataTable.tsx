@@ -20,7 +20,7 @@ export function DataTable<T>({
   columns,
   data,
   onRowClick,
-  emptyMessage = 'No data available',
+  emptyMessage = 'No records are available for this view',
   rowKey,
 }: DataTableProps<T>) {
   const getRowKey = (row: T, idx: number): string => {

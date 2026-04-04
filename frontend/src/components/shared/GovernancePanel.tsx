@@ -115,7 +115,7 @@ function CompactGovernanceSummary({ summary }: { summary: GovernanceProjectSumma
 
 function ImpactReportList({ reports }: { reports: GovernanceImpactReport[] }) {
   if (reports.length === 0) {
-    return <p className="text-xs text-muted">No impact reports.</p>;
+    return <p className="text-xs text-muted">No governance impact reports are open.</p>;
   }
 
   return (
@@ -201,7 +201,7 @@ function ReconcileRecordList({
   );
 
   if (records.length === 0) {
-    return <p className="text-xs text-muted">No reconcile actions required.</p>;
+    return <p className="text-xs text-muted">No governance reconcile actions are currently required.</p>;
   }
 
   return (

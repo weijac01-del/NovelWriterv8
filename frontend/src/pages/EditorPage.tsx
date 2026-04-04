@@ -229,9 +229,9 @@ export function EditorPage() {
       setConfirmDialog(null);
     },
     onError: (err) => {
-      const message = err instanceof Error ? err.message : 'Save failed';
+      const message = err instanceof Error ? err.message : 'Could not save revision';
       markSaveError(message);
-      addToast(`Save failed: ${message}`, 'error');
+      addToast(`Could not save revision: ${message}`, 'error');
       setConfirmDialog(null);
     },
   });
@@ -380,8 +380,8 @@ export function EditorPage() {
       <div className="editor-body">
         <EmptyState
           variant="error"
-          title="Editor contract invalid"
-          message="Guided editing is not available for this artifact type without a schema contract."
+          title="Editor profile unavailable"
+          message="Guided editing is unavailable because this document is missing a valid editor schema profile."
           detail="The structured editor requires both a JSON schema and a UI schema. Use Advanced Source to inspect the document payload directly, or retry to restore guided editing."
           action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
         />
@@ -395,7 +395,7 @@ export function EditorPage() {
       return (
         <div className="editor-body">
           <p className="text-muted text-sm">
-            Editor contract invalid: manuscript field is not specified. Editing is not available.
+            Manuscript mode is unavailable because the editor profile does not define a manuscript field.
           </p>
         </div>
       );
@@ -615,7 +615,7 @@ export function EditorPage() {
         </div>
       </div>
       <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
-        Edit this document, check for issues, and save when ready.
+        Update this document, run readiness checks, and save when this revision is ready for governed workflow.
       </p>
       <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
         {modeGuidance}
@@ -664,8 +664,8 @@ export function EditorPage() {
         <div className="editor-body">
           <EmptyState
             variant="error"
-            title="Editor contract invalid"
-            message="Guided and manuscript editing are not available for this artifact."
+            title="Editor profile unavailable"
+            message="Guided and manuscript editing are unavailable because the editor profile could not be loaded for this artifact."
             detail="The editor profile could not be loaded. Use Advanced Source to inspect the document payload, or retry to restore guided editing."
             action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
           />

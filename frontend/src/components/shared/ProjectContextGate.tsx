@@ -22,7 +22,7 @@ export function ProjectContextGate({
     : `Select a project to open ${surfaceLabel}.`;
   const detail = message
     ?? (invalidProjectId
-      ? `The requested project "${invalidProjectId}" is not available. Choose a project to continue.`
+      ? `The requested project "${invalidProjectId}" could not be opened. Re-select a project to restore context.`
       : `${surfaceLabel} always works against an active project. Choose a project first, or use an explicitly global view where available.`);
 
   return (

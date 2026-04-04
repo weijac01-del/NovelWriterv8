@@ -477,7 +477,7 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       // The correct post-demolition behavior: show a contract-unavailable error state.
       const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
       const manuscriptCannotRender = screen.queryByText(/Manuscript mode cannot render/i);
-      const contractInvalid = screen.queryByText(/Editor contract invalid/i)
+      const contractInvalid = screen.queryByText(/Editor profile unavailable/i)
         ?? screen.queryByText(/editor.*not available/i);
 
       // At least one of these error states must be shown — no silent manuscript rendering
@@ -522,7 +522,7 @@ describe('B8 — WorkstationPage must use profile canonical_mode, not artifact t
       // Must show a schema/contract unavailable notice
       const editingNotAvailable = screen.queryByText(/Editing is not currently available/i);
       const schemaNotice = screen.queryByText(/schema/i);
-      const contractError = screen.queryByText(/Editor contract invalid/i);
+      const contractError = screen.queryByText(/Editor profile unavailable/i);
       const hasBlockingNotice = editingNotAvailable || schemaNotice || contractError;
       expect(hasBlockingNotice).not.toBeNull();
     });

@@ -149,7 +149,7 @@ describe('dashboard project context behavior', () => {
       await screen.findByText('This link does not resolve to a valid project.'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('The requested project "PROJ-MISSING" is not available. Choose a project to continue.'),
+      screen.getByText('The requested project "PROJ-MISSING" could not be opened. Re-select a project to restore context.'),
     ).toBeInTheDocument();
   });
 

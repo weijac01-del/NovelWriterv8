@@ -4,10 +4,10 @@ interface SaveStateIndicatorProps {
 }
 
 const labels: Record<SaveStateIndicatorProps['state'], string> = {
-  idle: 'No changes',
+  idle: 'All changes saved',
   saving: 'Saving…',
   saved: 'Saved',
-  error: 'Save failed',
+  error: 'Could not save changes',
 };
 
 export function SaveStateIndicator({ state, error }: SaveStateIndicatorProps) {

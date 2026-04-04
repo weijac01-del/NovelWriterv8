@@ -86,7 +86,7 @@ describe('analytics page truth', () => {
 
     renderWithProviders(<AnalyticsPage />, ['/analytics'], { project: DEFAULT_TEST_PROJECT });
 
-    expect(await screen.findByText('No project data yet')).toBeInTheDocument();
+    expect(await screen.findByText('No project metrics available yet')).toBeInTheDocument();
   });
 
   it('renders analytics summary without crashing when stage_aggregates is present', async () => {

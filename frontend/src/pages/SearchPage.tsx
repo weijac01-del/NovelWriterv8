@@ -87,7 +87,7 @@ export function SearchPage() {
           <div className="card-body">
             {results.length === 0 ? (
               <EmptyState
-                title="No matches yet"
+                title="No results found"
                 message="Try a broader term or switch the result scope."
                 detail="Search checks workflow run records and document metadata across all projects."
               />

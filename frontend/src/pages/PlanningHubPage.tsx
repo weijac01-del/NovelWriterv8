@@ -85,7 +85,7 @@ export function PlanningHubPage() {
       {boards.length === 0 ? (
         <div className="card planning-empty-state-card">
           <div className="card-body">
-            <h3>No planning boards yet</h3>
+            <h3>No planning boards are available yet</h3>
             <p className="text-sm text-muted">
               Start a guided workflow to generate your first board, then come back to sequence chapters and refine structure.
             </p>

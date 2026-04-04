@@ -154,33 +154,33 @@ describe('B1 — editor profile loading states', () => {
     resolveProfile(realStructuredProfile);
   });
 
-  it('shows Editor contract invalid when profile request errors — guided editor must not render', async () => {
+  it('shows Editor profile unavailable when profile request errors — guided editor must not render', async () => {
     vi.mocked(getArtifactEditorProfile).mockRejectedValue(new Error('422 Unsupported artifact type'));
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument());
 
     // No guided editing must be possible in this state
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
     expect(screen.queryByRole('toolbar', { name: /manuscript formatting controls/i })).not.toBeInTheDocument();
   });
 
-  it('shows Editor contract invalid when profile resolves to null — no guessed editor', async () => {
+  it('shows Editor profile unavailable when profile resolves to null — no guessed editor', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue(null as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument());
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
   });
 
-  it('shows Editor contract invalid when profile resolves to undefined — no guessed editor', async () => {
+  it('shows Editor profile unavailable when profile resolves to undefined — no guessed editor', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue(undefined as never);
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument());
     expect(screen.queryByDisplayValue('Story summary text')).not.toBeInTheDocument();
   });
 
@@ -192,7 +192,7 @@ describe('B1 — editor profile loading states', () => {
     await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
     // Profile is present and has a real schema — guided editor renders
     await waitFor(() => expect(screen.getByDisplayValue('Story summary text')).toBeInTheDocument());
-    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editor profile unavailable/i)).not.toBeInTheDocument();
   });
 });
 
@@ -285,7 +285,7 @@ describe('B4 — manuscript contract strictness', () => {
     // The profile has canonical_mode: 'manuscript' so the page sets mode to 'manuscript'.
     await waitFor(() => {
       // The manuscript render path must show the contract-invalid notice
-      const modeError = screen.queryByText(/Editor contract invalid: manuscript field is not specified/i)
+      const modeError = screen.queryByText(/Manuscript mode is unavailable because the editor profile does not define a manuscript field/i)
         ?? screen.queryByText(/manuscript field.*not specified/i);
       expect(modeError).not.toBeNull();
     });
@@ -372,7 +372,7 @@ describe('B4 — manuscript contract strictness', () => {
 
     // The error messages must NOT appear for valid empty content
     expect(screen.queryByText(/manuscript mode cannot render/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Editor contract invalid: manuscript field/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Manuscript mode is unavailable because the editor profile does not define a manuscript field/i)).not.toBeInTheDocument();
   });
 
   it('renders valid manuscript editor for non-empty string content', async () => {
@@ -497,7 +497,7 @@ describe('B7 — raw/debug separation', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument());
 
     // The ⋯ advanced toggle must still exist — raw is always accessible
     const advancedToggle = screen.getByRole('button', { name: /show advanced source/i });
@@ -516,12 +516,12 @@ describe('B7 — raw/debug separation', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument());
 
     // Raw textarea must NOT be visible as a fallback default
     expect(document.querySelector('.editor-raw')).toBeNull();
     // The error message must be the primary visible state
-    expect(screen.getByText(/Editor contract invalid/i)).toBeInTheDocument();
+    expect(screen.getByText(/Editor profile unavailable/i)).toBeInTheDocument();
   });
 });
 
@@ -544,7 +544,7 @@ describe('B5 — structured contract strictness', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     await waitFor(() => expect(screen.getByDisplayValue('Story summary text')).toBeInTheDocument());
-    expect(screen.queryByText(/Editor contract invalid/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editor profile unavailable/i)).not.toBeInTheDocument();
   });
 
   it('does not show fields from outside the ui_schema in guided mode', async () => {
@@ -592,9 +592,9 @@ describe('B5 — structured contract strictness', () => {
       expect(screen.queryByDisplayValue('STYLE-001')).not.toBeInTheDocument();
 
       // The editor must show a schema/contract unavailable notice
-      const schemaNotice = screen.queryByText(/Guided editing is not available.*schema contract/i)
+      const schemaNotice = screen.queryByText(/Guided editing is unavailable because this document is missing a valid editor schema profile/i)
         ?? screen.queryByText(/schema contract/i)
-        ?? screen.queryByText(/Editor contract invalid/i)
+        ?? screen.queryByText(/Editor profile unavailable/i)
         ?? screen.queryByText(/not available.*artifact type/i);
       expect(schemaNotice).not.toBeNull();
     });

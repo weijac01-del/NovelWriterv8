@@ -294,7 +294,7 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText('No export files available yet')).toBeInTheDocument();
+    expect(await screen.findByText('No export files are currently available for this run')).toBeInTheDocument();
     expect(screen.queryByText('other-project.epub')).not.toBeInTheDocument();
   });
 

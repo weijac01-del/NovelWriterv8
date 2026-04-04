@@ -10,10 +10,10 @@ const VARIANT_ICONS: Record<EmptyStateVariant, string> = {
 };
 
 const VARIANT_DEFAULT_MESSAGES: Record<EmptyStateVariant, string> = {
-  empty: 'Nothing here yet.',
-  error: 'Something went wrong.',
-  partial: 'Only partial data is available.',
-  stale: 'This data may be outdated.',
+  empty: 'No content is available for this step yet.',
+  error: 'We could not load this writing surface.',
+  partial: 'Only part of this writing data is available.',
+  stale: 'This view may be out of date. Refresh to confirm current state.',
 };
 
 interface EmptyStateAction {

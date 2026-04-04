@@ -139,7 +139,7 @@ export function PlanningWorkspacePage() {
           <div className="card-header"><h3 className="card-title">Chapter Binder</h3></div>
           <div className="card-body planning-binder-body">
             {orderedChapters.length === 0 ? (
-              <p className="planning-empty">No chapters are available yet. Complete planning first.</p>
+              <p className="planning-empty">No chapter entries are available yet. Complete planning generation to populate this board.</p>
             ) : null}
             {orderedChapters.map((chapter) => (
               <PlanningBinderRow
@@ -197,7 +197,7 @@ export function PlanningWorkspacePage() {
               aria-labelledby={getPlanningTabId('corkboard')}
             >
               {orderedChapters.length === 0 ? (
-                <p className="planning-empty">No corkboard cards yet. Planning documents will appear here.</p>
+                <p className="planning-empty">No corkboard cards are available yet. Planning documents will appear here after chapter planning is generated.</p>
               ) : null}
               {orderedChapters.map((chapter) => (
                 <SortablePlanningCard

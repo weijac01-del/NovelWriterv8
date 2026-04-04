@@ -284,7 +284,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               ))}
             </ul>
           ) : (
-            <p className="gp-result-empty">No concept documents found</p>
+            <p className="gp-result-empty">No concept documents were generated for this run</p>
           )}
         </div>
 
@@ -316,7 +316,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               ))}
             </ul>
           ) : (
-            <p className="gp-result-empty">No blueprint document found</p>
+            <p className="gp-result-empty">No Blueprint document was generated for this run</p>
           )}
         </div>
 
@@ -376,7 +376,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               Manuscript available in the Export Package below.
             </p>
           ) : (
-            <p className="gp-result-empty">No manuscript draft is available yet</p>
+            <p className="gp-result-empty">No manuscript draft is currently available for this run</p>
           )}
         </div>
 
@@ -457,11 +457,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               </div>
               
               {qaArtifacts.length === 0 && issues.length === 0 && continuity.length === 0 && (
-                <p className="gp-result-empty">No editorial review notes are available yet</p>
+                <p className="gp-result-empty">No editorial review notes are available for this run</p>
               )}
             </div>
           ) : (
-            <p className="gp-result-empty">No editorial review notes are available yet</p>
+            <p className="gp-result-empty">No editorial review notes are available for this run</p>
           )}
         </div>
       </div>
@@ -606,7 +606,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               })()}
             </div>
           ) : (
-            <p className="gp-result-empty">No export files available yet</p>
+            <p className="gp-result-empty">No export files are currently available for this run</p>
           )}
         </div>
       </div>

@@ -1600,7 +1600,7 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getAllByText('Genre Bundle')[0]);
-    await waitFor(() => expect(screen.getByText(/Selected: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Current setting: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
     expect(screen.getByText(/Source: repo · Rights: owned/i)).toBeInTheDocument();
     expect(screen.getByText(/^Source: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
@@ -1788,7 +1788,7 @@ describe('Archive Siege workstation page', () => {
     await user.click(screen.getByText('Chapter Queue'));
     await waitFor(() =>
       expect(
-        screen.getByText('No chapter packets have been initialized for this project yet.'),
+        screen.getByText('Chapter packets are not initialized yet. Initialize packets to begin chapter drafting.'),
       ).toBeInTheDocument(),
     );
 
@@ -1824,7 +1824,7 @@ describe('Archive Siege workstation page', () => {
       expect(screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i)).toBeInTheDocument();
     });
 
-    expect(screen.getByText('No open document selected.')).toBeInTheDocument();
+    expect(screen.getByText('Select a document to continue in Writing Studio.')).toBeInTheDocument();
     // Chapter Queue disclosure is collapsed by default — open it before asserting its content
     await userEvent.click(screen.getByText('Chapter Queue'));
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
@@ -1838,7 +1838,7 @@ describe('Archive Siege workstation page', () => {
       project: archiveSiegeProject,
     });
 
-    await waitFor(() => expect(screen.getByText('No open document selected.')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Select a document to continue in Writing Studio.')).toBeInTheDocument());
     expect(screen.queryByText(/Open document: Novel Blueprint/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Details' })).toBeDisabled();
   });
@@ -1883,7 +1883,7 @@ describe('Archive Siege workstation page', () => {
     expect(screen.queryByText('Story structure framework: Save the Cat')).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Story Controls'));
-    expect(screen.getAllByText('No framework selected').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Framework not selected').length).toBeGreaterThan(0);
   });
 
   it('shows scoped binder error when graph payload is malformed', async () => {

@@ -621,7 +621,7 @@ export function WorkstationPage() {
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title
-    ?? (artifactType ? formatArtifactType(artifactType) : selectedNode?.title ?? (artifactId || 'No open document selected'));
+    ?? (artifactType ? formatArtifactType(artifactType) : selectedNode?.title ?? (artifactId || 'Select a document to continue in Writing Studio'));
   const planningNode = useMemo(() => (
     graphData?.nodes.find((node) => node.metadata?.type === 'planning_board' || node.metadata?.type === 'interim_planning_board')
       ?? graphData?.nodes.find((node) => isPlanningNode(node))
@@ -714,7 +714,7 @@ export function WorkstationPage() {
     ? `${currentCheckpoint?.label ?? 'Review Gate'} · Governed project status and next actions`
     : workspaceTab === 'planning'
       ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'No document selected'}`
-      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'No open document selected'}`;
+      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'Select a document to continue in Writing Studio'}`;
   const [showArtifactSource, setShowArtifactSource] = useState(false);
   useEffect(() => {
     setShowArtifactSource(false);
@@ -891,7 +891,7 @@ export function WorkstationPage() {
         createRevision: false,
       }));
     },
-    onError: (error) => addToast(`Save failed: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
+    onError: (error) => addToast(`Could not save revision: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error'),
   });
 
   const lockSpecMutation = useMutation({
@@ -924,7 +924,7 @@ export function WorkstationPage() {
 
   const checkpointDecisionMutation = useMutation({
     mutationFn: ({ status, note }: { status: 'approved' | 'rejected' | 'pending' | 'defaulted'; note?: string | null }) => {
-      if (!selectedCheckpointId) throw new Error('No review gate selected');
+      if (!selectedCheckpointId) throw new Error('Select a review gate to inspect checkpoint requirements');
       return updateCheckpointDecision(selectedCheckpointId, { status, note }, projectId);
     },
     onSuccess: () => {
@@ -949,7 +949,7 @@ export function WorkstationPage() {
       const resolvedCheckpointId = checkpointIdOverride ?? selectedCheckpointId ?? workflowCheckpointId ?? null;
       if (scope === 'artifact' && !resolvedArtifactId) throw new Error('No document selected');
       if ((scope === 'checkpoint' || scope === 'release') && !resolvedCheckpointId) {
-        throw new Error('No review gate selected');
+        throw new Error('Select a review gate to inspect checkpoint requirements');
       }
       return exportWorkstationPackage(
         {
@@ -1279,7 +1279,7 @@ export function WorkstationPage() {
         {selectedFrameworkLabel ? (
           <Badge label={selectedFrameworkLabel} variant="info" />
         ) : runtimeCatalog?.framework_registry.length ? (
-          <Badge label="No framework selected" variant="neutral" />
+          <Badge label="Framework not selected" variant="neutral" />
         ) : null}
       </div>
       <div className="flex gap-2 flex-wrap" style={{ marginBottom: 12 }}>
@@ -1301,7 +1301,7 @@ export function WorkstationPage() {
       {runtimeCatalog?.governance_note && <p className="text-xs text-muted" style={{ marginBottom: 12 }}>{runtimeCatalog.governance_note}</p>}
       {!runtimeCatalog?.selected_framework_id && runtimeCatalog?.framework_registry.length ? (
         <p className="text-xs text-muted" style={{ marginBottom: 12 }}>
-          No framework is selected yet. Choose one when you want the Blueprint and planning labels to follow a named structure.
+          A story framework is not selected yet. Choose one to align Blueprint guidance and planning labels.
         </p>
       ) : null}
       <div className="flex flex-col gap-2">
@@ -1318,7 +1318,7 @@ export function WorkstationPage() {
                 {control.selected_id
                   ? `${control.label}: ${control.selected_id}`
                   : control.control_path === 'story_architecture.framework_id'
-                    ? 'No framework selected'
+                    ? 'Framework not selected'
                     : control.label}
               </div>
             </div>
@@ -1374,7 +1374,7 @@ export function WorkstationPage() {
           <div className="ws-section-header">
             <div>
               <h3 className="ws-section-title">Chapter Queue</h3>
-              <p className="text-xs text-muted">No chapter packets have been initialized for this project yet.</p>
+              <p className="text-xs text-muted">Chapter packets are not initialized yet. Initialize packets to begin chapter drafting.</p>
             </div>
           </div>
           <button
@@ -1876,7 +1876,7 @@ export function WorkstationPage() {
     }
     if (selectedPacket && workspaceTab === 'artifact') return renderChapterConsole();
     if (artifactQuery.isLoading) return <LoadingSpinner size="sm" message="Loading document…" />;
-    if (!artifactPayload && workspaceTab !== 'planning') return <EmptyState message="No open document selected." />;
+    if (!artifactPayload && workspaceTab !== 'planning') return <EmptyState message="Select a document to continue in Writing Studio." />;
     if (workspaceTab === 'planning') {
       const planningRows = planningQuery.data?.rows ?? [];
       const sortedRows = [...planningRows].sort((a, b) => a.order - b.order);
@@ -1997,7 +1997,7 @@ export function WorkstationPage() {
                         <Badge label={row.status} variant={statusVariant(row.status)} />
                       </div>
                       <h4>{row.title || 'Untitled scene'}</h4>
-                      <p>{row.notes?.trim() || 'No scene notes yet. Add intent, conflict, and outcome to guide drafting.'}</p>
+                      <p>{row.notes?.trim() || 'Scene notes are empty. Add intent, conflict, and outcome to guide drafting.'}</p>
                       <div className="ws-corkcard-meta">{row.structure_role} · {row.pov} · target {row.target_words} words</div>
                     </article>
                   ))}
@@ -2069,7 +2069,7 @@ export function WorkstationPage() {
         return (
           <div className="structured-data">
             <p className="text-muted text-sm">
-              Editor contract invalid: manuscript field is not specified. Use the document editor or check the artifact state.
+              Manuscript editing is unavailable because this artifact is missing a valid manuscript field in its editor profile.
             </p>
           </div>
         );
@@ -2124,7 +2124,7 @@ export function WorkstationPage() {
             ))}
           </select>
           {diffQuery.isLoading && <LoadingSpinner size="sm" message="Preparing diff…" />}
-          {!diffQuery.isLoading && diffQuery.data?.diff ? <DiffPanel diff={diffQuery.data.diff} /> : (!diffQuery.isLoading && <p className="text-xs text-muted">Choose a revision to compare.</p>)}
+          {!diffQuery.isLoading && diffQuery.data?.diff ? <DiffPanel diff={diffQuery.data.diff} /> : (!diffQuery.isLoading && <p className="text-xs text-muted">Select a saved revision to compare changes.</p>)}
         </>
       );
     }
@@ -2203,7 +2203,7 @@ export function WorkstationPage() {
           <p>Status: {formatQueueState(selectedPacket.queue_state)}</p>
           <p>Approval: {formatApprovalStatus(selectedPacket.approval_status)}</p>
           <p>Source record: {selectedPacket.release_clearance?.provenance_complete ? 'Complete' : 'Incomplete'}</p>
-          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No blockers — ready for your next action.'}</p>
+          <p className="text-xs text-muted">{selectedPacket.blocking_reasons.join(' ') || 'No blockers are recorded for this chapter packet. Continue with the next governed action.'}</p>
           {selectedPacket.release_clearance?.blockers?.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
           {selectedPacket.release_blockers.map((blocker) => <p key={blocker} className="text-xs text-muted">{blocker}</p>)}
         </div>
@@ -2212,7 +2212,7 @@ export function WorkstationPage() {
     if (!currentCheckpoint) {
       return (
         <div className="flex flex-col gap-3 text-sm">
-          <p><strong>No review gate selected.</strong></p>
+          <p><strong>Select a review gate to inspect checkpoint requirements.</strong></p>
           <p>Select a document, chapter packet, or planning surface to inspect checkpoint details.</p>
         </div>
       );
@@ -2254,7 +2254,7 @@ export function WorkstationPage() {
           <button className="btn btn-secondary btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'rejected' })} disabled={!selectedCheckpointId || checkpointDecisionMutation.isPending}>Reject</button>
           <button className="btn btn-ghost btn-sm" onClick={() => checkpointDecisionMutation.mutate({ status: 'defaulted' })} disabled={!selectedCheckpointId || checkpointDecisionMutation.isPending}>Use suggested default</button>
         </div>
-        <p className="text-xs text-muted">{currentCheckpoint.review_note ?? 'No explicit review note recorded yet.'}</p>
+        <p className="text-xs text-muted">{currentCheckpoint.review_note ?? 'No review note has been recorded for this gate yet.'}</p>
 
         {/* Dependency / impact visibility for current document */}
         {artifactDependencies.length > 0 && (
@@ -2322,7 +2322,7 @@ export function WorkstationPage() {
                 <button className="btn btn-secondary btn-sm" onClick={() => graphQuery.refetch()}>Retry</button>
               </div>
             ) : !graphData?.nodes?.length ? (
-              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No documents available yet.</p>
+              <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>No project documents are available yet. Generate or import a Blueprint to populate this binder.</p>
             ) : (
             <Tree<BinderNodeData>
               data={treeData}
