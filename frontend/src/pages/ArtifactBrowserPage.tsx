@@ -253,7 +253,7 @@ export function ArtifactBrowserPage() {
         <div className="page-header">
           <div>
             <h1 className="page-title">Document Library</h1>
-            <p className="page-subtitle">Select a project to open its library, or switch to the global library across all projects.</p>
+            <p className="page-subtitle">Browse and manage all project documents — Blueprints, chapters, planning boards, and more.</p>
           </div>
           <div className="flex gap-2">
             <button className="btn btn-secondary" onClick={() => setScope('global')}>
@@ -303,7 +303,7 @@ export function ArtifactBrowserPage() {
             className={`btn btn-sm ${effectiveScope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setScope('project')}
             disabled={!hasProject}
-            title={!hasProject ? 'Select a project first' : undefined}
+            title={!hasProject ? 'Open a project to filter by project scope' : undefined}
           >
             Current Project
           </button>

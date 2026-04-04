@@ -1824,7 +1824,7 @@ describe('Archive Siege workstation page', () => {
       expect(screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i)).toBeInTheDocument();
     });
 
-    expect(screen.getByText('No open document selected.')).toBeInTheDocument();
+    expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
     // Chapter Queue disclosure is collapsed by default — open it before asserting its content
     await userEvent.click(screen.getByText('Chapter Queue'));
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
@@ -1838,7 +1838,7 @@ describe('Archive Siege workstation page', () => {
       project: archiveSiegeProject,
     });
 
-    await waitFor(() => expect(screen.getByText('No open document selected.')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Open a document to begin')).toBeInTheDocument());
     expect(screen.queryByText(/Open document: Novel Blueprint/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Details' })).toBeDisabled();
   });

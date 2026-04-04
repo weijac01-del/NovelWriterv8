@@ -126,7 +126,7 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(
-      await screen.findByText('Select a project to open Project Overview.'),
+      await screen.findByText('Open a project to start using Project Overview.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose Project' })).toBeInTheDocument();
     expect(getRuns).not.toHaveBeenCalled();
@@ -146,10 +146,10 @@ describe('dashboard project context behavior', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
     expect(
-      await screen.findByText('This link does not resolve to a valid project.'),
+      await screen.findByText('This project could not be found.'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('The requested project "PROJ-MISSING" is not available. Choose a project to continue.'),
+      screen.getByText('The project "PROJ-MISSING" is no longer available or the link is incorrect. Choose an existing project to continue your work.'),
     ).toBeInTheDocument();
   });
 

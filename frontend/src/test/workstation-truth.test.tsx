@@ -164,7 +164,7 @@ describe('workstation truth', () => {
     });
 
     expect(
-      screen.getByText('Select a project to open Writing Studio.'),
+      screen.getByText('Open a project to start using Writing Studio.'),
     ).toBeInTheDocument();
   });
 
@@ -186,7 +186,7 @@ describe('workstation truth', () => {
       ).toBeInTheDocument();
     });
 
-    expect(screen.getByText('No open document selected.')).toBeInTheDocument();
+    expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
 
     // Chapter Queue disclosure is collapsed by default — open it before asserting its content
     await userEvent.click(screen.getByText('Chapter Queue'));
@@ -298,7 +298,7 @@ describe('workstation truth', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText('No chapter packets have been initialized for this project yet.'),
+        screen.getByText(/Your project has no chapters yet/i),
       ).toBeInTheDocument(),
     );
 

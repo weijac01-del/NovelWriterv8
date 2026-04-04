@@ -37,7 +37,7 @@ describe('app routes', () => {
     expect(window.location.pathname).toBe('/projects');
     expect(window.location.search).toContain('project_gate=1');
     expect(decodeURIComponent(window.location.search)).toContain('return_to=/runs?filter=active');
-    expect(screen.getByText('Select a project first. Use New Project in the global rail to create one.')).toBeInTheDocument();
+    expect(screen.getByText('Open an existing project or create a new one to get started.')).toBeInTheDocument();
   });
 
   it('preserves workstation return destination through project-gate redirect', async () => {
