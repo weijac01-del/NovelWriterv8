@@ -29,6 +29,8 @@ function surfaceFromLocation(pathname: string, search: string): PrimarySurface |
   if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
+  if (pathname === '/blueprint' || pathname.startsWith('/blueprint/')) return 'blueprint';
+  if (pathname === '/export' || pathname.startsWith('/export/')) return 'export';
   return null;
 }
 
@@ -43,10 +45,19 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
     const params = new URLSearchParams(search);
     return (pathname.startsWith('/workstation') && params.get('tab') !== 'planning') || pathname.startsWith('/editor');
   }
-  if (to === '/runs') {
-    /* Exclude /runs/:id/planning — that belongs to Planning Board, not Workflow History */
-    return (pathname === '/runs' || pathname.startsWith('/runs/'))
-      && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
+  if (to === '/blueprint') {
+    return pathname === '/blueprint' || pathname.startsWith('/blueprint/');
+  }
+  if (to === '/export') {
+    return pathname === '/export' || pathname.startsWith('/export/');
+  }
+  if (to === '/dashboard') {
+    /* Home is also active for legacy /runs and /artifacts child views */
+    return pathname === '/dashboard'
+      || ((pathname === '/runs' || pathname.startsWith('/runs/'))
+        && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname))
+      || pathname === '/artifacts' || pathname.startsWith('/artifacts/')
+      || pathname === '/analytics' || pathname.startsWith('/analytics/');
   }
   return pathname === to || pathname.startsWith(`${to}/`);
 }
@@ -152,12 +163,6 @@ export function AppLayout() {
     return () => window.removeEventListener('resize', handleResize);
   }, [setRailsCollapsed]);
 
-  const projectNavGroups: Array<{ label: string; items: typeof PROJECT_NAV_ITEMS }> = [
-    { label: 'Write', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/workstation' || item.to === '/planning') },
-    { label: 'Manage', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/dashboard' || item.to === '/runs' || item.to === '/artifacts') },
-    { label: 'Track', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/analytics') },
-  ];
-
   const ChevronGlobal = globalRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
   const ChevronProject = projectRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
   const ProjectBadgeIcon = NAVIGATION_ICONS.projectBadge;
@@ -210,7 +215,8 @@ export function AppLayout() {
         </nav>
       </motion.aside>
 
-        <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''} ${hasProject ? '' : 'disabled'}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
+        {hasProject && (
+        <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
           <div className="project-rail-header">
             <div className="project-rail-header-row">
               {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
@@ -231,7 +237,7 @@ export function AppLayout() {
             >
              {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-current-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
             </div>
-           {!projectRailCollapsed && hasProject && handoff && (
+           {!projectRailCollapsed && handoff && (
              <div className="project-rail-status" data-testid="project-state-indicator">
               <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
               <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
@@ -240,38 +246,27 @@ export function AppLayout() {
             </div>
           )}
         </div>
-        {hasProject ? (
           <nav className="sidebar-nav" aria-label="Project navigation">
-            {projectNavGroups.map((group) => (
-              <div key={group.label} className="sidebar-nav-group">
-                {!projectRailCollapsed && <div className="sidebar-section-label">{group.label}</div>}
-                {group.items.map((item) => {
-                  const Icon = NAVIGATION_ICONS[item.icon];
-                  return (
-                    <NavLink
-                      key={`project-${item.to}`}
-                      to={buildProjectPath(item.to, activeProjectId)}
-                      className={() => `sidebar-link shell-polish-focus sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
-                      title={item.tooltip}
-                      aria-label={item.ariaLabel}
-                      aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
-                    >
-                      <span className="sidebar-link-icon" aria-hidden="true"><Icon size={16} /></span>
-                      {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
-                      {projectRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
-                    </NavLink>
-                  );
-                })}
-                {!projectRailCollapsed && <div className="sidebar-divider" />}
-              </div>
-            ))}
+            {PROJECT_NAV_ITEMS.map((item) => {
+              const Icon = NAVIGATION_ICONS[item.icon];
+              return (
+                <NavLink
+                  key={`project-${item.to}`}
+                  to={buildProjectPath(item.to, activeProjectId)}
+                  className={() => `sidebar-link shell-polish-focus sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
+                  title={item.tooltip}
+                  aria-label={item.ariaLabel}
+                  aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
+                >
+                  <span className="sidebar-link-icon" aria-hidden="true"><Icon size={16} /></span>
+                  {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
+                  {projectRailCollapsed && <span className="sidebar-link-collapsed-label">{item.label}</span>}
+                </NavLink>
+              );
+            })}
           </nav>
-        ) : !projectRailCollapsed && (
-          <div className="project-context-empty">
-            <div className="project-context-empty-text">{resolution === 'invalid' && isProjectFacingPath(location.pathname) ? 'This route does not resolve to a valid project.' : 'Use Project Selection in the global rail to choose a project.'}</div>
-          </div>
+        </motion.aside>
         )}
-      </motion.aside>
 
       <div className="main-wrapper">
         <header className="topbar">

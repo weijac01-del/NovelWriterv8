@@ -16,6 +16,9 @@ import {
   Library,
   BadgeCheck,
   AlertTriangle,
+  FileText,
+  PackageCheck,
+  Home,
 } from 'lucide-react';
 
 export type NavigationIconKey =
@@ -29,6 +32,9 @@ export type NavigationIconKey =
   | 'writingStudio'
   | 'planningBoard'
   | 'progressQuality'
+  | 'home'
+  | 'blueprint'
+  | 'export'
   | 'command'
   | 'chevronLeft'
   | 'chevronRight'
@@ -47,6 +53,9 @@ export const NAVIGATION_ICONS: Record<NavigationIconKey, LucideIcon> = {
   writingStudio: PenSquare,
   planningBoard: ClipboardList,
   progressQuality: LineChart,
+  home: Home,
+  blueprint: FileText,
+  export: PackageCheck,
   command: Command,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,

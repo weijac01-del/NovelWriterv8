@@ -2,6 +2,7 @@ export const PROJECT_QUERY_PARAM = 'project_id';
 
 const PROJECT_SURFACE_PREFIXES = [
   '/dashboard',
+  '/blueprint',
   '/runs',
   '/artifacts',
   '/workstation',
@@ -9,6 +10,7 @@ const PROJECT_SURFACE_PREFIXES = [
   '/analytics',
   '/editor',
   '/compare',
+  '/export',
 ];
 
 export function getProjectIdFromSearch(search: string): string | null {

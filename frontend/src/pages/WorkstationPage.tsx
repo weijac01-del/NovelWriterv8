@@ -383,6 +383,7 @@ export function WorkstationPage() {
   const [selectedControlPathOverride, setSelectedControlPathOverride] = useState<string | null>(null);
   const [selectedCheckpointIdOverride, setSelectedCheckpointIdOverride] = useState<string | null>(null);
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
+  const [binderSearch, setBinderSearch] = useState('');
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
@@ -461,6 +462,24 @@ export function WorkstationPage() {
     if (!graphData) return [];
     return buildTree(graphData.nodes, graphData.root_id);
   }, [graphData]);
+
+  const filteredTreeData = useMemo(() => {
+    if (!binderSearch.trim()) return treeData;
+    const q = binderSearch.toLowerCase();
+    function filterNode(nodes: BinderNodeData[]): BinderNodeData[] {
+      return nodes.reduce<BinderNodeData[]>((acc, node) => {
+        const titleMatch = node.title?.toLowerCase().includes(q);
+        const typeMatch = typeof node.metadata?.type === 'string'
+          && formatArtifactType(node.metadata.type).toLowerCase().includes(q);
+        const childFiltered = node.children ? filterNode(node.children) : [];
+        if (titleMatch || typeMatch || childFiltered.length > 0) {
+          acc.push({ ...node, children: childFiltered.length > 0 ? childFiltered : node.children });
+        }
+        return acc;
+      }, []);
+    }
+    return filterNode(treeData);
+  }, [treeData, binderSearch]);
 
   const routeSelectedNode = useMemo(() => {
     if (!graphData) return null;
@@ -2340,6 +2359,17 @@ export function WorkstationPage() {
           <div className="ws-binder-header">
             <div className="ws-section-title">Binder</div>
           </div>
+          <div style={{ padding: '4px 8px 0' }}>
+            <input
+              type="text"
+              className="input"
+              placeholder="Search documents…"
+              value={binderSearch}
+              onChange={(e) => setBinderSearch(e.target.value)}
+              style={{ fontSize: 'var(--text-xs)', padding: '4px 8px', width: '100%' }}
+              aria-label="Search documents in binder"
+            />
+          </div>
           <div className="ws-binder-tree">
             {binderError ? (
               <div style={{ padding: 'var(--space-4)' }}>
@@ -2350,7 +2380,7 @@ export function WorkstationPage() {
               <p className="text-sm text-muted" style={{ padding: 'var(--space-4)' }}>Start a guided workflow to generate project documents — your Blueprint, chapters, and planning boards will appear here.</p>
             ) : (
             <Tree<BinderNodeData>
-              data={treeData}
+              data={filteredTreeData}
               idAccessor="id"
               childrenAccessor="children"
               width={260}
