@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppLayout } from './components/layout/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
+import { BlueprintPage } from './pages/BlueprintPage';
+import { ExportPage } from './pages/ExportPage';
 import { RunsPage } from './pages/RunsPage';
 import { RunDetailPage } from './pages/RunDetailPage';
 import { ArtifactBrowserPage } from './pages/ArtifactBrowserPage';
@@ -61,6 +63,8 @@ export default function App() {
             <Route path="/new-project" element={<ProjectSetupPage />} />
             <Route path="/new-run" element={<GoldenPathPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/blueprint" element={<BlueprintPage />} />
+            <Route path="/export" element={<ExportPage />} />
             <Route path="/runs" element={<RunsPage />} />
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
             <Route path="/artifacts" element={<ArtifactBrowserPage />} />

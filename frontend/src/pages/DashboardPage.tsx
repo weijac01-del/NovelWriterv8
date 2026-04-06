@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { getArtifacts, getGovernanceSummary, getRuns } from '../api/client';
+import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
@@ -56,7 +56,22 @@ export function DashboardPage() {
     enabled: hasProject,
   });
 
+  const analyticsQuery = useQuery({
+    queryKey: ['home-pipeline-analytics', currentProjectId],
+    queryFn: () => getProjectPipelineAnalytics(currentProjectId!),
+    enabled: hasProject,
+  });
+
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
+  const allRuns = runsQuery.data?.runs ?? [];
+  const runStatusCounts = useMemo(() => {
+    return allRuns.reduce<Record<string, number>>((acc, run) => {
+      const key = run.status ?? 'unknown';
+      acc[key] = (acc[key] ?? 0) + 1;
+      return acc;
+    }, {});
+  }, [allRuns]);
+  const analyticsData = analyticsQuery.data;
   const artifactTotals = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
     const locked = artifacts.filter((a) => a.lock_status === 'locked').length;
@@ -148,7 +163,7 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Project Overview</h1>
+            <h1 className="page-title">Home</h1>
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
@@ -193,11 +208,11 @@ export function DashboardPage() {
                 </div>
               ))}
               <Link
-                to={buildProjectPath('/analytics', currentProjectId)}
+                to={buildProjectPath('/export', currentProjectId)}
                 className="btn btn-secondary btn-sm"
-                data-testid="dashboard-progress-quality"
+                data-testid="dashboard-export"
               >
-                📈 Progress &amp; Quality
+                📦 Export
               </Link>
             </div>
           </div>
@@ -292,6 +307,82 @@ export function DashboardPage() {
           emptyMessage="Start a guided workflow to see your project history here."
         />
       </Card>
+
+      {/* Workflow Status Summary — absorbed from Workflow History */}
+      {allRuns.length > 0 && (
+        <div className="card mb-4" data-testid="workflow-status-summary">
+          <div className="card-header">
+            <h3 className="card-title">Workflow Summary</h3>
+            <Link
+              to={buildProjectPath('/runs', currentProjectId)}
+              className="btn btn-ghost btn-sm"
+            >
+              View All Workflows
+            </Link>
+          </div>
+          <div className="card-body">
+            <div className="grid-stats">
+              <div className="card stat-card">
+                <div className="stat-card-label">Completed</div>
+                <div className="stat-card-value">{runStatusCounts.completed ?? 0}</div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Running</div>
+                <div className="stat-card-value">{runStatusCounts.running ?? 0}</div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Failed</div>
+                <div className={`stat-card-value ${(runStatusCounts.failed ?? 0) > 0 ? 'text-error' : ''}`}>{runStatusCounts.failed ?? 0}</div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Pending</div>
+                <div className="stat-card-value">{runStatusCounts.pending ?? 0}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Progress & Quality Summary — absorbed from Analytics */}
+      {analyticsData && analyticsData.total_runs > 0 && (
+        <div className="card mb-4" data-testid="progress-quality-summary">
+          <div className="card-header">
+            <h3 className="card-title">Progress &amp; Quality</h3>
+            <Link
+              to={buildProjectPath('/analytics', currentProjectId)}
+              className="btn btn-ghost btn-sm"
+            >
+              View Details
+            </Link>
+          </div>
+          <div className="card-body">
+            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+              <div className="card stat-card">
+                <div className="stat-card-label">Completion Rate</div>
+                <div className="stat-card-value">{(analyticsData.success_rate * 100).toFixed(1)}%</div>
+                <Badge label={analyticsData.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={analyticsData.success_rate >= 0.8 ? 'success' : 'warning'} />
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Editorial Quality</div>
+                <div className="stat-card-value">{(analyticsData.qa_pass_rate * 100).toFixed(1)}%</div>
+                <Badge label={analyticsData.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={analyticsData.qa_pass_rate >= 0.7 ? 'success' : 'warning'} />
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Export Ready</div>
+                <div className="stat-card-value">
+                  <Badge label={isExportReady ? 'Ready' : 'Not Ready'} variant={isExportReady ? 'success' : 'error'} />
+                </div>
+              </div>
+            </div>
+            {handoff?.draft_ready != null && (
+              <div className="flex gap-2 flex-wrap" style={{ marginTop: 4 }}>
+                <Badge label={handoff.draft_ready ? 'Draft Ready' : 'Draft Blocked'} variant={handoff.draft_ready ? 'success' : 'error'} />
+                <Badge label={isWorkflowComplete ? 'Workflow Complete' : 'Workflow In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   );
