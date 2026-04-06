@@ -7,26 +7,34 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass replaces all generic, placeholder, and fallback user-visible copy
-  strings across the frontend with product-aware alternatives. No runtime
-  architecture, governance behavior, or implementation capability is changed —
-  only the human-facing text in empty states, error messages, subtitles,
-  fallbacks, and test assertions.
+  This pass adds a supplementary walkthrough document under docs/audits that
+  explains the already-implemented current frontend user flow. It does not
+  change runtime behavior, canonical architecture authority, current-state
+  truth, or the active issue ledger.
 related_code_paths:
-  - frontend/src/components/shared/EmptyState.tsx
-  - frontend/src/components/shared/ProjectContextGate.tsx
+  - docs/audits/current-state-user-workflow-walkthrough-2026-04-06.md
+  - docs/CURRENT_STATE.md
+  - docs/ACTIVE_ISSUES.md
+  - frontend/src/App.tsx
   - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/EditorPage.tsx
+  - frontend/src/components/layout/navigationContract.ts
+  - frontend/src/hooks/useResolvedProject.ts
+  - frontend/src/hooks/useProjectHandoffState.ts
+  - frontend/src/pages/ProjectSelectionPage.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/GoldenPathPage.tsx
   - frontend/src/pages/DashboardPage.tsx
+  - frontend/src/pages/RunsPage.tsx
+  - frontend/src/pages/RunDetailPage.tsx
+  - frontend/src/pages/ArtifactBrowserPage.tsx
+  - frontend/src/pages/ArtifactDetailPage.tsx
+  - frontend/src/pages/EditorPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/pages/PlanningHubPage.tsx
   - frontend/src/pages/PlanningWorkspacePage.tsx
-  - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/pages/AnalyticsPage.tsx
   - frontend/src/pages/SearchPage.tsx
-  - frontend/src/pages/RunsPage.tsx
-  - frontend/src/pages/ProjectSelectionPage.tsx
-  - frontend/src/pages/ArtifactBrowserPage.tsx
-  - frontend/src/components/golden-path/SpecReviewStep.tsx
+  - frontend/src/pages/SettingsPage.tsx
 verification_summary:
-  - "Copy-only change; no runtime behavior or architecture modified."
-  - "TypeScript compiles clean; Vite build passes; 336/340 tests pass (4 pre-existing golden-path failures unrelated to this change)."
+  - "Docs-only change; no runtime behavior or architecture modified."
+  - "Walkthrough claims were derived from direct inspection of current frontend routes, stores, hooks, and page wiring."
