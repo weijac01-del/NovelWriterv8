@@ -1878,7 +1878,7 @@ describe('Archive Siege workstation page', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText('Story structure framework: Not selected')).toBeInTheDocument();
+      expect(screen.getByText('Story structure framework: Unselected framework')).toBeInTheDocument();
     });
     expect(screen.queryByText('Story structure framework: Save the Cat')).not.toBeInTheDocument();
 

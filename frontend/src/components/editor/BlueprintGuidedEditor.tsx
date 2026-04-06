@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type {
   ArtifactEditorProfile,
   EditorProfileFieldOption,
@@ -197,18 +197,15 @@ export function BlueprintGuidedEditor({
   onChange,
   onRequestAdvancedMode,
 }: BlueprintGuidedEditorProps) {
-  const sections = profile?.writer_sections ?? [];
+  const sections = useMemo(
+    () => profile?.writer_sections ?? [],
+    [profile?.writer_sections],
+  );
   const labels = profile?.field_labels ?? {};
   const advancedOnlyFields = profile?.advanced_only_fields ?? [];
   const fieldOptions = profile?.field_options ?? {};
   const [draftValues, setDraftValues] = useState<StringMap>({});
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>(
-    () => Object.fromEntries(sections.map((section) => [section.id, true])),
-  );
-
-  useEffect(() => {
-    setOpenSections(Object.fromEntries(sections.map((section) => [section.id, true])));
-  }, [sections]);
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
 
   const update = (path: string, value: unknown) => onChange(setValue(data, path, value));
   const updateListItem = (path: string, index: number, key: string, value: unknown) => {
@@ -459,13 +456,14 @@ export function BlueprintGuidedEditor({
 
   const renderSection = (section: EditorProfileWriterSection, content: ReactNode) => {
     const issueCount = sectionIssueCount(validationErrors, section);
+    const sectionIsOpen = openSections[section.id] ?? true;
     return (
       <section key={section.id} id={sectionId(section.id)} style={sectionCardStyle}>
         <button
           type="button"
           className="btn btn-ghost"
           onClick={() => setOpenSections((current) => ({ ...current, [section.id]: !current[section.id] }))}
-          style={{ width: '100%', justifyContent: 'space-between', padding: 0, marginBottom: openSections[section.id] ? 12 : 0 }}
+          style={{ width: '100%', justifyContent: 'space-between', padding: 0, marginBottom: sectionIsOpen ? 12 : 0 }}
         >
           <span style={{ display: 'grid', gap: 4, textAlign: 'left' }}>
             <span style={{ fontWeight: 700 }}>{section.label}</span>
@@ -473,10 +471,10 @@ export function BlueprintGuidedEditor({
           </span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {issueCount > 0 ? <Badge label={`${issueCount} issue${issueCount === 1 ? '' : 's'}`} variant="warning" /> : null}
-            <span aria-hidden="true">{openSections[section.id] ? '▾' : '▸'}</span>
+            <span aria-hidden="true">{sectionIsOpen ? '▾' : '▸'}</span>
           </span>
         </button>
-        {openSections[section.id] ? content : null}
+        {sectionIsOpen ? content : null}
       </section>
     );
   };

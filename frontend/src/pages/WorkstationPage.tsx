@@ -504,7 +504,6 @@ export function WorkstationPage() {
     return runtimeCatalog?.spec_id ?? '';
   }, [
     explicitArtifactId,
-    graphData?.nodes,
     runtimeCatalog?.spec_id,
     selectedNode?.artifact_id,
     selectedNode?.metadata?.spec_id,
