@@ -101,6 +101,7 @@ function shellRoutes(): ReactNode {
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<div>Dashboard</div>} />
+        <Route path="/workstation" element={<div>Writing Studio</div>} />
         <Route path="/runs" element={<div>Workflow History</div>} />
         <Route path="/projects" element={<div>Projects</div>} />
         <Route path="/settings" element={<div>Settings</div>} />
@@ -140,10 +141,10 @@ describe('AppLayout toasts', () => {
     });
 
     useAppStore.setState({ inspectorOpen: true, inspectorTitle: 'Inspector', inspectorContent: 'Body' });
-    fireEvent.click(screen.getByRole('link', { name: /workflow history/i }));
+    fireEvent.click(screen.getByRole('link', { name: /writing studio/i }));
 
     await waitFor(() => {
-      expect(screen.getAllByText('Workflow History').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Writing Studio').length).toBeGreaterThan(0);
     });
 
     expect(sonnerToastFns.success).toHaveBeenCalledTimes(1);

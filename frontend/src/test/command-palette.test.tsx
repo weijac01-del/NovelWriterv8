@@ -69,10 +69,9 @@ describe('CommandPalette', () => {
     const itemLabels = screen.getAllByText('Writing Studio');
     expect(itemLabels.length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Planning Board').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Project Overview').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Workflow History').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Documents').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Progress & Quality').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Home').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Blueprint').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Export').length).toBeGreaterThanOrEqual(1);
   });
 
   it('shows only allowed global commands in the palette', () => {
@@ -101,7 +100,7 @@ describe('CommandPalette', () => {
     fireEvent.change(input, { target: { value: 'Writing' } });
     expect(screen.getByText('Writing Studio')).toBeInTheDocument();
     // Non-matching items should not be present
-    expect(screen.queryByText('Progress & Quality')).not.toBeInTheDocument();
+    expect(screen.queryByText('Export')).not.toBeInTheDocument();
   });
 
   it('shows empty state when query matches nothing', () => {
@@ -313,7 +312,7 @@ describe('AppLayout — command palette integration', () => {
   it('shows the correct surface label for the active surface', async () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
     await waitFor(() => {
-      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Project Overview');
+      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Home');
     });
   });
 
@@ -387,7 +386,7 @@ describe('AppLayout — nav active states', () => {
 
   it('marks the Dashboard link as active on /dashboard', () => {
     renderShell('/dashboard');
-    const link = screen.getByRole('link', { name: /project overview/i });
+    const link = screen.getByRole('link', { name: /home/i });
     expect(link).toHaveClass('active');
   });
 
@@ -397,9 +396,9 @@ describe('AppLayout — nav active states', () => {
     expect(link).toHaveClass('active');
   });
 
-  it('marks the Workflow History link as active on /runs', () => {
+  it('marks the Home link as active on /runs (child view)', () => {
     renderShell('/runs');
-    const link = screen.getByRole('link', { name: /workflow history/i });
+    const link = screen.getByRole('link', { name: /home/i });
     expect(link).toHaveClass('active');
   });
 
@@ -411,7 +410,7 @@ describe('AppLayout — nav active states', () => {
     expect(useAppStore.getState().projectRailCollapsed).toBe(true);
 
     // The active link should still have the active class
-    const link = screen.getByRole('link', { name: /project overview/i });
+    const link = screen.getByRole('link', { name: /home/i });
     expect(link).toHaveClass('active');
   });
 });
@@ -461,7 +460,16 @@ describe('AppLayout — rail collapse behavior', () => {
   });
 
   it('collapses the project rail when the collapse button is clicked', () => {
-    renderShell();
+    // Project rail is only rendered when a project is selected
+    renderWithProviders(
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<div>Dashboard</div>} />
+        </Route>
+      </Routes>,
+      ['/dashboard'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
     const rail = screen.getByTestId('project-rail');
     expect(rail).not.toHaveClass('collapsed');
 
