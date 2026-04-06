@@ -2,32 +2,27 @@
 # docs/CURRENT_STATE.md or docs/ACTIVE_ISSUES.md.
 
 result: no_doc_impact
-current_state_updated: false
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - "Frontend control plane description updated for 5-surface IA"
 active_issues_changes: []
 justification: >
-  This pass restores canonical writer-facing terminology on existing frontend
-  surfaces after a UI copy refactor drifted from architecture canon. It does
-  not change runtime behavior, architecture authority, current-state truth, or
-  the active issue ledger; it only realigns visible product language and keeps
-  non-terminology UI cleanup intact.
+  docs/CURRENT_STATE.md was updated earlier in this branch to reflect the new
+  5-surface project navigation (Home, Blueprint, Writing Studio, Planning Board,
+  Export) and the demotion of Workflow History, Documents, and Progress & Quality
+  to child/detail routes. No further doc changes needed.
 related_code_paths:
-  - docs/architecture/README.md
-  - docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md
   - docs/CURRENT_STATE.md
-  - docs/ACTIVE_ISSUES.md
-  - frontend/src/components/layout/AppLayout.tsx
   - frontend/src/components/layout/navigationContract.ts
-  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/pages/BlueprintPage.tsx
+  - frontend/src/pages/ExportPage.tsx
   - frontend/src/pages/DashboardPage.tsx
-  - frontend/src/pages/RunsPage.tsx
-  - frontend/src/pages/RunDetailPage.tsx
-  - frontend/src/pages/ArtifactBrowserPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/AnalyticsPage.tsx
-  - frontend/src/utils/displayLabels.ts
+  - frontend/src/store/appStore.ts
+  - frontend/src/App.tsx
 verification_summary:
-  - "User-facing terminology was realigned to canon without changing runtime behavior."
-  - "Targeted frontend validation passed: `npx vitest run src/test/display-labels.test.ts src/test/navigation-contract.test.ts src/test/analytics-truth.test.tsx src/test/artifact-browser.test.tsx src/test/artifact-browser-truth.test.tsx src/test/dashboard-page.test.tsx src/test/runs-page.test.tsx src/test/run-detail-truth.test.tsx src/test/workstation-page.test.tsx`."
+  - "Full frontend test suite passes: 351/351 tests green."
   - "Frontend type-check passed: `cd frontend && npx tsc -b --noEmit`."
+  - "Blueprint page only surfaces artifact-based documents with real Writing Studio edit support."
