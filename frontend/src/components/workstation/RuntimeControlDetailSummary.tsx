@@ -30,7 +30,7 @@ export function RuntimeControlDetailSummary({ detail }: Props) {
           Source: {detail.provenance.source ?? '—'} · Rights: {detail.provenance.rights ?? '—'}
         </p>
       )}
-      {detail.source_path && <p className="text-xs text-muted">Source notes: {detail.source_path}</p>}
+      {detail.source_path && <p className="text-xs text-muted">Reference path: {detail.source_path}</p>}
       {detail.default_behavior && <p className="text-xs text-muted">Default: {detail.default_behavior}</p>}
       {detail.downstream_effects.length > 0 && (
         <div style={{ marginTop: 6 }}>
