@@ -42,7 +42,7 @@ const mockSummary: GovernanceProjectSummary = {
   export_blocked: true,
   draft_blocked: true,
   lock_blocked: true,
-  next_actions: ['Reconcile 2 stale documents', 'Resolve 1 blocking impact before export'],
+  next_actions: ['Review 2 stale documents', 'Resolve 1 blocking impact before export'],
   last_evaluated: '2026-01-01T00:00:00Z',
 };
 
@@ -66,7 +66,7 @@ describe('GovernancePanel', () => {
 
     expect(screen.getByText('1 Blocker')).toBeTruthy();
     expect(screen.getByText('2 Warnings')).toBeTruthy();
-    expect(screen.getByText('3 Reconcile Pending')).toBeTruthy();
+    expect(screen.getByText('3 Review Pending')).toBeTruthy();
     expect(screen.getByText('Export Blocked')).toBeTruthy();
   });
 
@@ -88,7 +88,7 @@ describe('GovernancePanel', () => {
 
     // Next actions should be visible
     expect(screen.getByText('What to Do Next')).toBeTruthy();
-    expect(screen.getByText('Reconcile 2 stale documents')).toBeTruthy();
+    expect(screen.getByText('Review 2 stale documents')).toBeTruthy();
   });
 
   it('renders nothing when summary is empty/no data', async () => {

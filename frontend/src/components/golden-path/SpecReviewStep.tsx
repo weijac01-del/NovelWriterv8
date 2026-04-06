@@ -40,7 +40,7 @@ export function SpecReviewStep({
           Nothing will be drafted until you approve and lock this Blueprint.
         </p>
         <p className="gp-spec-review-run-id">
-          Workflow ID: <code>{runId}</code>
+          Workflow reference: <code>{runId}</code>
         </p>
       </div>
 
@@ -102,11 +102,11 @@ export function SpecReviewStep({
                 <dd className="gp-spec-review-dd">{specSummary.genre ?? '—'}</dd>
               </div>
               <div>
-                <dt className="gp-spec-review-dt">Audience</dt>
+                <dt className="gp-spec-review-dt">Target Audience</dt>
                 <dd className="gp-spec-review-dd">{specSummary.audience ?? '—'}</dd>
               </div>
               <div>
-                <dt className="gp-spec-review-dt">Promise</dt>
+                <dt className="gp-spec-review-dt">Reader Promise</dt>
                 <dd className="gp-spec-review-dd">{specSummary.promise ?? '—'}</dd>
               </div>
             </dl>
@@ -144,9 +144,9 @@ export function SpecReviewStep({
 
           {/* Setting */}
           <div className="gp-spec-review-card">
-            <h3 className="gp-spec-review-card-title">🌍 Setting</h3>
+            <h3 className="gp-spec-review-card-title">🌍 World &amp; Setting</h3>
             <p className="gp-spec-review-setting">
-              {specSummary.setting ?? 'Setting details will be populated once the Blueprint is fully generated.'}
+              {specSummary.setting ?? 'World and setting details will be populated once the Blueprint is fully generated.'}
             </p>
           </div>
 

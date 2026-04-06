@@ -77,7 +77,7 @@ export function formatArtifactType(type: string): string {
 export function formatQAStatus(status: string): string {
   if (status === 'pass') return 'Passed';
   if (status === 'fail') return 'Failed';
-  return unmappedKeyWarning('QA status', status);
+  return unmappedKeyWarning('editorial review status', status);
 }
 
 /**
@@ -322,13 +322,13 @@ export const WORKFLOW_MODE_LABELS: Record<string, string> = {
 
 export const WORKFLOW_MODE_NOTES: Record<string, string> = {
   hybrid:
-    'Hybrid keeps the Blueprint as the governing baseline while allowing later changes through impact review and reconcile.',
+    'Hybrid keeps the Blueprint as the governing baseline while allowing later changes through impact review and review.',
   quick_draft:
-    'Quick Draft uses the strongest lock posture. Downstream work expects a locked Blueprint and upstream changes need explicit reconcile.',
+    'Quick Draft uses the strongest lock posture. Downstream work expects a locked Blueprint and upstream changes need explicit review.',
   heavy_outliner:
     'Heavy Outliner keeps Blueprint governance explicit while expecting a denser planning stack before drafting.',
   discovery:
-    'Discovery keeps Blueprint governance explicit while allowing more structure to emerge through drafting and later reconcile.',
+    'Discovery keeps Blueprint governance explicit while allowing more structure to emerge through drafting and later review.',
   series:
     'Series mode keeps Blueprint governance explicit while carrying stronger continuity and canon obligations across linked documents.',
 };

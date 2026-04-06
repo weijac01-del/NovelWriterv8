@@ -74,7 +74,7 @@ describe('compare page', () => {
     expect(screen.getByText(/1 changed section/)).toBeInTheDocument();
   });
 
-  it('shows Revision Timeline when history is available', async () => {
+  it('shows Version History when history is available', async () => {
     vi.mocked(getArtifactHistory).mockResolvedValue({
       artifact_id: 'artifact-a',
       revisions: [
@@ -92,7 +92,7 @@ describe('compare page', () => {
     expect(screen.getAllByText(/alice/).length).toBeGreaterThan(0);
   });
 
-  it('shows Revision Timeline from artifact.revision_history when historyQuery fails', async () => {
+  it('shows Version History from artifact.revision_history when historyQuery fails', async () => {
     // historyQuery fails so data is undefined; revisionRows should fall back to artifact.revision_history
     vi.mocked(getArtifactHistory).mockRejectedValue(new Error('history unavailable'));
 

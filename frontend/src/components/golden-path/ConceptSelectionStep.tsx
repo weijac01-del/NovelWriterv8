@@ -1,7 +1,6 @@
 import type { GoldenPathConceptCandidate } from '../../types/api';
 
 interface ConceptSelectionStepProps {
-  runId: string;
   concepts: GoldenPathConceptCandidate[];
   autoSelectedConceptId?: string | null;
   selectedConceptId?: string | null;
@@ -10,7 +9,6 @@ interface ConceptSelectionStepProps {
 }
 
 export function ConceptSelectionStep({
-  runId: _runId,
   concepts,
   autoSelectedConceptId,
   selectedConceptId,
@@ -58,7 +56,7 @@ export function ConceptSelectionStep({
 
               <dl className="gp-concept-card-meta">
                 <div>
-                  <dt>Audience</dt>
+                  <dt>Target Audience</dt>
                   <dd>{candidate.concept.target_audience}</dd>
                 </div>
                 <div>

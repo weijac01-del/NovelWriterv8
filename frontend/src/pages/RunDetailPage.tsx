@@ -109,14 +109,14 @@ export function RunDetailPage() {
     return () => window.clearInterval(id);
   }, [checkpointStatus]);
 
-  if (isLoading) return <LoadingSpinner message="Loading run details…" />;
+  if (isLoading) return <LoadingSpinner message="Loading workflow detail…" />;
 
   if (isError || !data) {
     return (
       <EmptyState
         variant="error"
         title="Couldn’t load workflow detail"
-        message="This workflow run is unavailable right now."
+        message="This workflow is unavailable right now."
         detail="Retry to restore timeline, stage metrics, and produced documents."
         action={{ label: 'Retry', onClick: () => refetch() }}
       />
@@ -158,7 +158,7 @@ export function RunDetailPage() {
               ? `${runProjectTitle} — Follow this workflow session from launch through handoff`
               : 'Follow the progress of a single writing session from launch through handoff'}
           </p>
-          <p className="text-xs text-muted text-mono">Workflow ID: {checkpointId}</p>
+          <p className="text-xs text-muted text-mono">Workflow reference: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={runStatus} variant={statusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
@@ -302,7 +302,7 @@ export function RunDetailPage() {
 
       {/* Documents */}
       {data.artifacts.length > 0 && (
-        <Card title="Documents" subtitle="Produced by this workflow run">
+        <Card title="Documents" subtitle="Produced by this workflow">
           <div className="flex flex-col gap-2">
             {data.artifacts.map((artifactId: string) => (
               <Link
