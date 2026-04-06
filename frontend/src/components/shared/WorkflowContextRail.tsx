@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useResolvedProject } from '../../hooks/useResolvedProject';
-import { useModeStore } from '../../store/modeStore';
+import { useModeStore, isModeSupported } from '../../store/modeStore';
 import { formatWorkflowMode } from '../../utils/displayLabels';
 import { buildProjectPath } from '../../utils/projectRoutes';
 import { Badge } from './Badge';
@@ -12,11 +12,14 @@ import { Badge } from './Badge';
  */
 export function WorkflowContextRail() {
   const { currentProjectId, currentProjectTitle } = useResolvedProject();
-  const mode = useModeStore((s) => s.effectiveMode);
+  const mode = useModeStore((s) => s.storedMode);
 
   if (!currentProjectId) return null;
 
-  const modeLabel = formatWorkflowMode(mode ?? 'hybrid');
+  const modeLabel = mode == null
+    ? '[Workflow mode unavailable]'
+    : formatWorkflowMode(mode);
+  const modeVariant = mode != null && isModeSupported(mode) ? 'info' : 'warning';
 
   return (
     <div className="workflow-context-rail" data-testid="workflow-context-rail">
@@ -25,7 +28,7 @@ export function WorkflowContextRail() {
       </div>
       <div className="workflow-context-rail-divider" />
       <div className="workflow-context-rail-item">
-        <Badge label={modeLabel} variant="info" />
+        <Badge label={modeLabel} variant={modeVariant} />
       </div>
       <div className="workflow-context-rail-actions">
         <Link

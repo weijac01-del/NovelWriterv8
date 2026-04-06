@@ -6,9 +6,9 @@
  * project-facing surfaces that benefit from mode-context awareness.
  */
 
-import { useModeStore } from '../../store/modeStore';
+import { useModeStore, isModeSupported } from '../../store/modeStore';
 import { formatWorkflowMode } from '../../utils/displayLabels';
-import type { ModeWarning, ModePolicyRecord, SupportedMode } from '../../types/api';
+import type { ModeWarning, ModePolicyRecord, SupportedMode, WorkflowMode } from '../../types/api';
 
 interface ModeAwareGuidanceProps {
   /** Mode warnings from the API (optional — falls back to policy-derived guidance). */
@@ -58,11 +58,15 @@ export default function ModeAwareGuidance({
   blockers = [],
   draftingReady,
 }: ModeAwareGuidanceProps) {
-  const effectiveMode = useModeStore((s) => s.effectiveMode);
+  const storedMode = useModeStore((s) => s.storedMode);
   const policy = useModeStore((s) => s.policy);
+  const effectiveMode = isModeSupported(storedMode) ? storedMode : null;
 
-  const guidance = getModeGuidance(effectiveMode, policy);
+  const guidance = effectiveMode ? getModeGuidance(effectiveMode, policy) : '';
   const posture = getPostureDescription(policy);
+  const unavailableMessage = storedMode == null
+    ? 'Workflow mode is unavailable until the saved project settings load.'
+    : `${formatWorkflowMode(storedMode as WorkflowMode)} is defined but not operational in the live product.`;
 
   return (
     <div className="space-y-2" data-testid="mode-aware-guidance">
@@ -79,7 +83,14 @@ export default function ModeAwareGuidance({
       })}
 
       {/* Readiness blockers */}
-      {showReadiness && blockers.length > 0 && (
+      {showReadiness && !effectiveMode && (
+        <div className="border rounded-lg p-2.5 bg-red-50 border-red-200">
+          <p className="text-xs font-medium text-red-800">Workflow mode unavailable</p>
+          <p className="text-xs text-red-700">{unavailableMessage}</p>
+        </div>
+      )}
+
+      {showReadiness && effectiveMode && blockers.length > 0 && (
         <div className="border rounded-lg p-2.5 bg-amber-50 border-amber-200">
           <p className="text-xs font-medium text-amber-800 mb-1">
             Drafting Readiness — {formatWorkflowMode(effectiveMode)} Mode
@@ -92,7 +103,7 @@ export default function ModeAwareGuidance({
         </div>
       )}
 
-      {showReadiness && draftingReady === true && blockers.length === 0 && (
+      {showReadiness && effectiveMode && draftingReady === true && blockers.length === 0 && (
         <div className="border rounded-lg p-2.5 bg-green-50 border-green-200">
           <p className="text-xs text-green-800">
             ✅ Drafting readiness satisfied for {formatWorkflowMode(effectiveMode)} mode.
@@ -101,7 +112,14 @@ export default function ModeAwareGuidance({
       )}
 
       {/* General mode guidance */}
-      {showGuidance && guidance && (
+      {showGuidance && !effectiveMode && (
+        <div className="border rounded-lg p-2.5 bg-red-50 border-red-200">
+          <p className="text-xs font-medium text-red-700 mb-1">Workflow mode unavailable</p>
+          <p className="text-xs text-red-700">{unavailableMessage}</p>
+        </div>
+      )}
+
+      {showGuidance && effectiveMode && guidance && (
         <div className="border rounded-lg p-2.5 bg-gray-50 border-gray-200">
           <p className="text-xs font-medium text-gray-700 mb-1">
             {formatWorkflowMode(effectiveMode)} Mode Guidance

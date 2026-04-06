@@ -117,17 +117,7 @@ function normalizeProjectRecord(
       title: projectTitle ?? existingRecord.title,
     };
   }
-  return {
-    project_id: project,
-    title: projectTitle ?? `${project} [loading]`,
-    status: existingRecord?.status ?? 'unknown',
-    workflow_mode: existingRecord?.workflow_mode ?? null,
-    run_id: existingRecord?.run_id ?? null,
-    spec_id: existingRecord?.spec_id ?? null,
-    created_at: existingRecord?.created_at ?? '',
-    updated_at: existingRecord?.updated_at ?? '',
-    is_demo: existingRecord?.is_demo ?? false,
-  };
+  return null;
 }
 
 export const useAppStore = create<AppState>()(
@@ -223,11 +213,15 @@ export const useAppStore = create<AppState>()(
       setCurrentProject: (project, projectTitle) =>
         set((state) => {
           const normalized = normalizeProjectRecord(project, projectTitle, state.currentProjectRecord);
+          const projectId = typeof project === 'string' ? project : normalized?.project_id ?? null;
+          const title = typeof project === 'string'
+            ? projectTitle ?? null
+            : normalized?.title ?? null;
           return {
-            currentProjectId: normalized?.project_id ?? null,
-            currentProjectTitle: normalized?.title ?? null,
+            currentProjectId: projectId,
+            currentProjectTitle: title,
             currentProjectRecord: normalized,
-            lastProjectId: normalized?.project_id ?? state.lastProjectId,
+            lastProjectId: projectId ?? state.lastProjectId,
           };
         }),
       clearCurrentProject: () =>

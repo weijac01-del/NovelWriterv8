@@ -29,15 +29,12 @@ export function useResolvedProject(): ResolvedProjectContext {
     [location.search],
   );
   const storedProjectId = useAppStore((state) => state.currentProjectId);
-  const storedProjectTitle = useAppStore((state) => state.currentProjectTitle);
-  const storedProjectRecord = useAppStore((state) => state.currentProjectRecord);
   const setCurrentProject = useAppStore((state) => state.setCurrentProject);
   const clearCurrentProject = useAppStore((state) => state.clearCurrentProject);
   const setMode = useModeStore((state) => state.setMode);
   const resetMode = useModeStore((state) => state.resetMode);
 
   const requestedProjectId = routeProjectId ?? storedProjectId;
-  const storedRecordMatches = storedProjectRecord?.project_id === requestedProjectId;
 
   const projectQuery = useQuery({
     queryKey: ['project-record', requestedProjectId],
@@ -61,17 +58,16 @@ export function useResolvedProject(): ResolvedProjectContext {
     resetMode();
   }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId]);
 
-  const currentProjectRecord = projectQuery.data
-    ?? (storedRecordMatches ? storedProjectRecord : null);
-  const currentProjectId = currentProjectRecord?.project_id ?? null;
-  const currentProjectTitle = currentProjectRecord?.title
-    ?? (storedRecordMatches ? storedProjectTitle : null);
+  const currentProjectRecord = projectQuery.data ?? null;
+  const currentProjectId = currentProjectRecord?.project_id
+    ?? (projectQuery.isPending ? requestedProjectId : null);
+  const currentProjectTitle = currentProjectRecord?.title ?? null;
 
   let resolution: ProjectResolutionState = 'missing';
   if (requestedProjectId) {
     if (projectQuery.isError) {
       resolution = 'invalid';
-    } else if (currentProjectRecord) {
+    } else if (projectQuery.data) {
       resolution = 'resolved';
     } else {
       resolution = 'resolving';

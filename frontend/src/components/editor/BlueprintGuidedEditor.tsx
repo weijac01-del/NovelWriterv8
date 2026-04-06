@@ -19,183 +19,6 @@ interface BlueprintGuidedEditorProps {
 type StringMap = Record<string, string>;
 type PlainObject = Record<string, unknown>;
 
-const DEFAULT_SECTIONS: EditorProfileWriterSection[] = [
-  {
-    id: 'premise-positioning',
-    label: 'Premise & Positioning',
-    description: 'Shape the project promise, audience, and market position.',
-    field_paths: ['metadata.summary', 'commercial_positioning'],
-  },
-  {
-    id: 'story-structure',
-    label: 'Story Structure',
-    description: 'Define the governing structure, beats, and thematic turn.',
-    field_paths: ['story_architecture'],
-  },
-  {
-    id: 'cast',
-    label: 'Cast',
-    description: 'Track major characters and the relationship pressure they carry.',
-    field_paths: ['characters', 'relationships'],
-  },
-  {
-    id: 'world-continuity',
-    label: 'World & Continuity',
-    description: 'Capture setting, world rules, and continuity commitments.',
-    field_paths: ['setting_plan', 'world_rules', 'continuity_plan'],
-  },
-  {
-    id: 'chapter-outline',
-    label: 'Chapter Outline',
-    description: 'Keep the chapter plan explicit before drafting begins.',
-    field_paths: ['chapter_plan'],
-  },
-  {
-    id: 'story-controls',
-    label: 'Story Controls',
-    description: 'Choose the framework, style direction, and supporting control packs.',
-    field_paths: ['style_controls', 'runtime_controls', 'qa_expectations'],
-  },
-  {
-    id: 'revision-export',
-    label: 'Revision & Export',
-    description: 'Record revision priorities and export expectations.',
-    field_paths: ['revision_posture', 'export_posture'],
-  },
-  {
-    id: 'blueprint-details',
-    label: 'Blueprint Details',
-    description: 'Secondary document context and linked blueprint references.',
-    field_paths: ['metadata', 'lock_status', 'child_document_summaries'],
-    secondary: true,
-  },
-];
-
-const DEFAULT_ADVANCED_ONLY_FIELDS = [
-  'governance',
-  'linked_documents',
-  'dependencies',
-  'mode_metadata',
-  'governing_baseline',
-  'compiled_governing_snapshot',
-  'schema_authority',
-];
-
-const DEFAULT_FIELD_LABELS: Record<string, string> = {
-  'metadata.summary': 'Blueprint Summary',
-  'metadata.status': 'Document Status',
-  'metadata.version': 'Document Version',
-  'metadata.tags': 'Keywords',
-  'commercial_positioning.genre': 'Genre',
-  'commercial_positioning.subgenre': 'Subgenre',
-  'commercial_positioning.audience_segment': 'Audience',
-  'commercial_positioning.promise_statement': 'Reader Promise',
-  'commercial_positioning.trope_bundle.must': 'Must-Have Tropes',
-  'commercial_positioning.trope_bundle.prefer': 'Preferred Tropes',
-  'commercial_positioning.trope_bundle.avoid': 'Avoid Tropes',
-  'commercial_positioning.comps_shape': 'Comparable Shape',
-  'commercial_positioning.series_strategy': 'Series Plan',
-  'story_architecture.beat_model': 'Story Structure Framework',
-  'story_architecture.framework_id': 'Story Framework',
-  'story_architecture.framework_notes': 'Framework Notes',
-  'story_architecture.act_summaries': 'Act Summaries',
-  'story_architecture.midpoint_turn': 'Midpoint Turn',
-  'story_architecture.climax_design': 'Climax Design',
-  'story_architecture.theme_statement': 'Theme Statement',
-  'story_architecture.twist_budget': 'Twist Budget',
-  'chapter_plan.chapter_count': 'Chapter Count',
-  'chapter_plan.target_word_count': 'Target Word Count',
-  'chapter_plan.chapter_targets': 'Chapter Targets',
-  'chapter_plan.pov_plan': 'POV Plan',
-  'chapter_plan.cliffhanger_cadence': 'Cliffhanger Cadence',
-  'style_controls.palette_id': 'Style Direction',
-  'style_controls.tone': 'Tone',
-  'style_controls.diction': 'Diction',
-  'style_controls.rhythm': 'Rhythm',
-  'style_controls.narration_distance': 'Narration Distance',
-  'style_controls.content_intensity': 'Content Intensity',
-  'style_controls.banned_moves': 'Avoid These Moves',
-  'runtime_controls.genre_bundle_id': 'Genre Bundle',
-  'runtime_controls.style_preset_id': 'Style Preset',
-  'runtime_controls.selected_packs.voice_pack_id': 'Voice Pack',
-  'runtime_controls.selected_packs.diction_pack_id': 'Diction Pack',
-  'runtime_controls.selected_packs.scene_lexicon_pack_id': 'Scene Lexicon Pack',
-  'runtime_controls.selected_packs.phrase_pattern_pack_id': 'Phrase Pattern Pack',
-  'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules',
-  'runtime_controls.selected_packs.narrative_graph_id': 'Narrative Graph',
-  'runtime_controls.control_notes': 'Story Control Notes',
-  qa_expectations: 'Readiness Expectations',
-};
-
-const EMPTY_BLUEPRINT: Record<string, unknown> = {
-  commercial_positioning: {
-    genre: '',
-    subgenre: '',
-    audience_segment: '',
-    promise_statement: '',
-    trope_bundle: { must: [], prefer: [], avoid: [] },
-    comps_shape: [],
-    series_strategy: '',
-  },
-  story_architecture: {
-    beat_model: '',
-    framework_id: null,
-    framework_notes: '',
-    act_summaries: [],
-    midpoint_turn: '',
-    climax_design: '',
-    theme_statement: '',
-    twist_budget: 0,
-  },
-  chapter_plan: {
-    chapter_count: 0,
-    target_word_count: 0,
-    chapter_targets: [],
-    pov_plan: '',
-    cliffhanger_cadence: '',
-  },
-  setting_plan: {
-    setting_overview: '',
-    rules: [],
-    locations: [],
-  },
-  continuity_plan: {
-    canonical_facts: [],
-    setup_payoff_pairs: [],
-    unresolved_threads: [],
-  },
-  style_controls: {
-    palette_id: '',
-    tone: 0.5,
-    diction: 0.5,
-    rhythm: 0.5,
-    narration_distance: 0.5,
-    content_intensity: 0.5,
-    banned_moves: [],
-  },
-  runtime_controls: {
-    genre_bundle_id: null,
-    style_preset_id: null,
-    selected_packs: {
-      voice_pack_id: null,
-      diction_pack_id: null,
-      scene_lexicon_pack_id: null,
-      phrase_pattern_pack_id: null,
-      editorial_rule_pack_id: null,
-      narrative_graph_id: null,
-    },
-    control_notes: [],
-  },
-  revision_posture: {
-    priorities: [],
-    non_regression_constraints: [],
-  },
-  export_posture: {
-    working_bundle: { scope: 'project', required_artifacts: [], audit_notes: [] },
-    release_bundle: { scope: 'release', required_artifacts: [], audit_notes: [] },
-  },
-};
-
 const sectionCardStyle = {
   border: '1px solid var(--color-border, #d1d5db)',
   borderRadius: 'var(--radius-lg, 16px)',
@@ -265,10 +88,6 @@ function ensureArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-function ensureObject(value: unknown, fallback: Record<string, unknown>): Record<string, unknown> {
-  return isPlainObject(value) ? value : deepClone(fallback);
-}
-
 function pathId(path: string): string {
   return `blueprint-path-${path.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
 }
@@ -287,7 +106,7 @@ function sectionIssueCount(errors: ValidationError[], section: EditorProfileWrit
 
 function optionLabel(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
   if (!id) return null;
-  return options.find((option) => option.id === id)?.label ?? id;
+  return options.find((option) => option.id === id)?.label ?? `[Missing option label: ${id}]`;
 }
 
 function optionSummary(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
@@ -296,7 +115,7 @@ function optionSummary(options: EditorProfileFieldOption[], id: string | null | 
 }
 
 function titleCaseFallback(value: string): string {
-  return value.replace(/_/g, ' ').replace(/\b\w/g, (match) => match.toUpperCase());
+  return `[Missing label: ${value}]`;
 }
 
 function StringListEditor({
@@ -378,9 +197,9 @@ export function BlueprintGuidedEditor({
   onChange,
   onRequestAdvancedMode,
 }: BlueprintGuidedEditorProps) {
-  const sections = profile?.writer_sections?.length ? profile.writer_sections : DEFAULT_SECTIONS;
-  const labels = { ...DEFAULT_FIELD_LABELS, ...(profile?.field_labels ?? {}) };
-  const advancedOnlyFields = profile?.advanced_only_fields ?? DEFAULT_ADVANCED_ONLY_FIELDS;
+  const sections = profile?.writer_sections ?? [];
+  const labels = profile?.field_labels ?? {};
+  const advancedOnlyFields = profile?.advanced_only_fields ?? [];
   const fieldOptions = profile?.field_options ?? {};
   const [draftValues, setDraftValues] = useState<StringMap>({});
   const [openSections, setOpenSections] = useState<Record<string, boolean>>(
@@ -421,26 +240,99 @@ export function BlueprintGuidedEditor({
   const editorialRuleOptions = fieldOptions['runtime_controls.selected_packs.editorial_rule_pack_id'] ?? [];
   const narrativeGraphOptions = fieldOptions['runtime_controls.selected_packs.narrative_graph_id'] ?? [];
 
-  const metadata = ensureObject(getValue(data, 'metadata'), { summary: '', status: '', version: '', tags: [] });
-  const commercialPositioning = ensureObject(getValue(data, 'commercial_positioning'), EMPTY_BLUEPRINT.commercial_positioning as Record<string, unknown>);
-  const storyArchitecture = ensureObject(getValue(data, 'story_architecture'), EMPTY_BLUEPRINT.story_architecture as Record<string, unknown>);
-  const settingPlan = ensureObject(getValue(data, 'setting_plan'), EMPTY_BLUEPRINT.setting_plan as Record<string, unknown>);
-  const chapterPlan = ensureObject(getValue(data, 'chapter_plan'), EMPTY_BLUEPRINT.chapter_plan as Record<string, unknown>);
-  const styleControls = ensureObject(getValue(data, 'style_controls'), EMPTY_BLUEPRINT.style_controls as Record<string, unknown>);
-  const runtimeControls = ensureObject(getValue(data, 'runtime_controls'), EMPTY_BLUEPRINT.runtime_controls as Record<string, unknown>);
-  const continuityPlan = ensureObject(getValue(data, 'continuity_plan'), EMPTY_BLUEPRINT.continuity_plan as Record<string, unknown>);
-  const revisionPosture = ensureObject(getValue(data, 'revision_posture'), EMPTY_BLUEPRINT.revision_posture as Record<string, unknown>);
-  const exportPosture = ensureObject(getValue(data, 'export_posture'), EMPTY_BLUEPRINT.export_posture as Record<string, unknown>);
-  const workingBundle = ensureObject(exportPosture.working_bundle, { scope: 'project', required_artifacts: [], audit_notes: [] });
-  const releaseBundle = ensureObject(exportPosture.release_bundle, { scope: 'release', required_artifacts: [], audit_notes: [] });
-  const tropeBundle = ensureObject(commercialPositioning.trope_bundle, { must: [], prefer: [], avoid: [] });
-  const characters = ensureArray(getValue(data, 'characters')) as Array<Record<string, unknown>>;
-  const relationships = ensureArray(getValue(data, 'relationships')) as Array<Record<string, unknown>>;
-  const worldRules = ensureArray(getValue(data, 'world_rules')) as Array<Record<string, unknown>>;
-  const qaExpectations = ensureArray(getValue(data, 'qa_expectations')) as string[];
-  const childDocumentSummaries = ensureArray(getValue(data, 'child_document_summaries')) as Array<Record<string, unknown>>;
+  const sourceModeLabel = profile?.source_mode_label ?? '[Source label unavailable]';
+  const requiredSectionIds = [
+    'premise-positioning',
+    'story-structure',
+    'cast',
+    'world-continuity',
+    'chapter-outline',
+    'story-controls',
+    'revision-export',
+    'blueprint-details',
+  ];
+  const requiredObjectPaths = [
+    'metadata',
+    'commercial_positioning',
+    'commercial_positioning.trope_bundle',
+    'story_architecture',
+    'setting_plan',
+    'chapter_plan',
+    'style_controls',
+    'runtime_controls',
+    'runtime_controls.selected_packs',
+    'continuity_plan',
+    'revision_posture',
+    'export_posture',
+    'export_posture.working_bundle',
+    'export_posture.release_bundle',
+  ];
+  const requiredArrayPaths = [
+    'characters',
+    'relationships',
+    'world_rules',
+    'qa_expectations',
+    'child_document_summaries',
+  ];
+  const missingSections = requiredSectionIds.filter(
+    (sectionId) => !sections.some((section) => section.id === sectionId),
+  );
+  const malformedObjectPaths = requiredObjectPaths.filter(
+    (path) => !isPlainObject(getValue(data, path)),
+  );
+  const malformedArrayPaths = requiredArrayPaths.filter(
+    (path) => !Array.isArray(getValue(data, path)),
+  );
+  const contractIssues = [
+    ...(!profile ? ['Blueprint editor profile is missing.'] : []),
+    ...(sections.length === 0 ? ['Blueprint editor sections are missing from the editor contract.'] : []),
+    ...(Object.keys(labels).length === 0 ? ['Blueprint editor field labels are missing from the editor contract.'] : []),
+    ...missingSections.map((sectionId) => `Blueprint editor section is missing: ${sectionId}.`),
+    ...malformedObjectPaths.map((path) => `Blueprint data is missing required object data at ${path}.`),
+    ...malformedArrayPaths.map((path) => `Blueprint data is missing required list data at ${path}.`),
+  ];
+  if (contractIssues.length > 0) {
+    return (
+      <div className="editor-body" style={{ display: 'grid', gap: 16 }}>
+        <div style={sectionCardStyle}>
+          <h3 style={{ marginTop: 0 }}>Blueprint guided editor blocked</h3>
+          <p className="text-xs text-muted">
+            The Blueprint editor contract is incomplete, so this surface will not invent missing sections, labels, or data.
+          </p>
+          <ul className="text-xs text-muted" style={{ paddingLeft: '1rem', marginBottom: 0 }}>
+            {contractIssues.map((issue) => (
+              <li key={issue}>{issue}</li>
+            ))}
+          </ul>
+          {onRequestAdvancedMode ? (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onRequestAdvancedMode} style={{ marginTop: 12 }}>
+              {sourceModeLabel}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
 
-  const sourceModeLabel = profile?.source_mode_label ?? 'Advanced Source';
+  const metadata = getValue(data, 'metadata') as Record<string, unknown>;
+  const commercialPositioning = getValue(data, 'commercial_positioning') as Record<string, unknown>;
+  const storyArchitecture = getValue(data, 'story_architecture') as Record<string, unknown>;
+  const settingPlan = getValue(data, 'setting_plan') as Record<string, unknown>;
+  const chapterPlan = getValue(data, 'chapter_plan') as Record<string, unknown>;
+  const styleControls = getValue(data, 'style_controls') as Record<string, unknown>;
+  const runtimeControls = getValue(data, 'runtime_controls') as Record<string, unknown>;
+  const continuityPlan = getValue(data, 'continuity_plan') as Record<string, unknown>;
+  const revisionPosture = getValue(data, 'revision_posture') as Record<string, unknown>;
+  const workingBundle = getValue(data, 'export_posture.working_bundle') as Record<string, unknown>;
+  const releaseBundle = getValue(data, 'export_posture.release_bundle') as Record<string, unknown>;
+  const tropeBundle = getValue(data, 'commercial_positioning.trope_bundle') as Record<string, unknown>;
+  const characters = getValue(data, 'characters') as Array<Record<string, unknown>>;
+  const relationships = getValue(data, 'relationships') as Array<Record<string, unknown>>;
+  const worldRules = getValue(data, 'world_rules') as Array<Record<string, unknown>>;
+  const qaExpectations = getValue(data, 'qa_expectations') as string[];
+  const childDocumentSummaries = getValue(data, 'child_document_summaries') as Array<Record<string, unknown>>;
+  const getSection = (sectionId: string): EditorProfileWriterSection =>
+    sections.find((section) => section.id === sectionId)!;
 
   const focusIssue = (field: string) => {
     const advancedOnly = advancedOnlyFields.some((path) => field === path || field.startsWith(`${path}.`));
@@ -653,7 +545,7 @@ export function BlueprintGuidedEditor({
         )}
       </div>
 
-      {renderSection(sections.find((section) => section.id === 'premise-positioning') ?? DEFAULT_SECTIONS[0], (
+      {renderSection(getSection('premise-positioning'), (
         <div style={{ display: 'grid', gap: 16 }}>
           {renderTextField('metadata.summary', 'metadata.summary', true)}
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
@@ -672,7 +564,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'story-structure') ?? DEFAULT_SECTIONS[1], (
+      {renderSection(getSection('story-structure'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             {renderTextField('story_architecture.beat_model', 'story_architecture.beat_model')}
@@ -687,7 +579,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'cast') ?? DEFAULT_SECTIONS[2], (
+      {renderSection(getSection('cast'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'grid', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -740,7 +632,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'world-continuity') ?? DEFAULT_SECTIONS[3], (
+      {renderSection(getSection('world-continuity'), (
         <div style={{ display: 'grid', gap: 16 }}>
           {renderTextField('setting_plan.setting_overview', 'setting_plan.setting_overview', true)}
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
@@ -782,7 +674,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'chapter-outline') ?? DEFAULT_SECTIONS[4], (
+      {renderSection(getSection('chapter-outline'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             {renderNumberField('chapter_plan.chapter_count', 'chapter_plan.chapter_count')}
@@ -794,7 +686,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'story-controls') ?? DEFAULT_SECTIONS[5], (
+      {renderSection(getSection('story-controls'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ ...sectionCardStyle, padding: 12, background: 'var(--color-surface-subtle, #f9fafb)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -835,7 +727,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'revision-export') ?? DEFAULT_SECTIONS[6], (
+      {renderSection(getSection('revision-export'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'grid', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -875,7 +767,7 @@ export function BlueprintGuidedEditor({
         </div>
       ))}
 
-      {renderSection(sections.find((section) => section.id === 'blueprint-details') ?? DEFAULT_SECTIONS[7], (
+      {renderSection(getSection('blueprint-details'), (
         <div style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             {renderTextField('metadata.status', 'metadata.status')}

@@ -77,6 +77,7 @@ import {
   formatQueueState,
   formatReviewStatus,
   formatRevisionLane,
+  formatWorkflowMode,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -439,7 +440,7 @@ export function WorkstationPage() {
     ) {
       return selectedControlPathOverride;
     }
-    return runtimeControls[0]?.control_path ?? null;
+    return null;
   }, [runtimeControls, selectedControlPathOverride]);
 
   const runtimeControlDetailQuery = useQuery({
@@ -500,9 +501,7 @@ export function WorkstationPage() {
     if (selectedNodeSpecId) return selectedNodeSpecId;
     if (selectedNode?.artifact_id?.startsWith('SPEC-')) return selectedNode.artifact_id;
     if (explicitArtifactId?.startsWith('SPEC-')) return explicitArtifactId;
-    return runtimeCatalog?.spec_id
-      ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'))?.artifact_id
-      ?? '';
+    return runtimeCatalog?.spec_id ?? '';
   }, [
     explicitArtifactId,
     graphData?.nodes,
@@ -597,13 +596,19 @@ export function WorkstationPage() {
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
   const selectedFrameworkLabel = useMemo(() => {
-    if (!runtimeCatalog?.selected_framework_id) return null;
-    return runtimeCatalog.framework_registry.find(
-      (framework) => framework.id === runtimeCatalog.selected_framework_id,
-    )?.label ?? runtimeCatalog.selected_framework_id;
-  }, [runtimeCatalog?.framework_registry, runtimeCatalog?.selected_framework_id]);
-  const specNode = graphData?.nodes.find((node) => node.artifact_id === selectedSpecId)
-    ?? graphData?.nodes.find((node) => node.artifact_id?.startsWith('SPEC-'));
+    const frameworkId = runtimeCatalog?.selected_framework_id;
+    if (frameworkId) {
+      return runtimeCatalog.framework_registry.find(
+        (framework) => framework.id === frameworkId,
+      )?.label ?? `[Missing framework label: ${frameworkId}]`;
+    }
+    return runtimeControls.find(
+      (control) => control.control_path === 'story_architecture.framework_id',
+    )?.label ?? null;
+  }, [runtimeCatalog?.framework_registry, runtimeCatalog?.selected_framework_id, runtimeControls]);
+  const specNode = selectedSpecId
+    ? graphData?.nodes.find((node) => node.artifact_id === selectedSpecId) ?? null
+    : null;
   const isSpec = artifactType === 'novel_spec' || artifactId.startsWith('SPEC-');
   const isManuscript = editorProfileQuery.data?.canonical_mode === 'manuscript';
   const isStructuredArtifact = editorProfileQuery.data?.canonical_mode === 'structured';
@@ -617,7 +622,9 @@ export function WorkstationPage() {
       || workspaceTabOverride === 'planning'
       || isPredraftArtifactType(artifactType)
     );
-  const specLockStatus = specNode?.lock_status ?? 'unlocked';
+  const specLockStatus = typeof specNode?.lock_status === 'string'
+    ? specNode.lock_status
+    : 'unknown';
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title
@@ -711,10 +718,10 @@ export function WorkstationPage() {
       ? 'Planning Board'
       : activeArtifactTitle;
   const currentWorkspaceMeta = workspaceTab === 'overview'
-    ? `${currentCheckpoint?.label ?? 'Review Gate'} · Governed project status and next actions`
+    ? `${currentCheckpoint?.label ?? '[Checkpoint unavailable]'} · Governed project status and next actions`
     : workspaceTab === 'planning'
-      ? `${planningQuery.data?.planning_source ?? 'Planning Board'} · ${selectedSpecId || 'Ready for document selection'}`
-      : `${currentCheckpoint?.label ?? 'Review Gate'} · ${artifactId || 'Ready for document selection'}`;
+      ? `${planningQuery.data?.planning_source ?? '[Planning source unavailable]'} · ${selectedSpecId || '[Blueprint unavailable]'}`
+      : `${currentCheckpoint?.label ?? '[Checkpoint unavailable]'} · ${artifactId || '[Document unavailable]'}`;
   const [showArtifactSource, setShowArtifactSource] = useState(false);
   useEffect(() => {
     setShowArtifactSource(false);
@@ -1226,7 +1233,7 @@ export function WorkstationPage() {
                     ? checkpoint.validation_state.ready
                       ? `Ready ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
                       : `Blocked ${checkpoint.validation_state.validated_count}/${checkpoint.validation_state.required_count}`
-                    : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'pending')}
+                    : formatReviewStatus(checkpoint.review_status ?? checkpoint.stage_status ?? 'unknown')}
                 </span>
               </button>
             );
@@ -1255,10 +1262,10 @@ export function WorkstationPage() {
       {showSystemDetail && (
         <div className="flex flex-col gap-1 text-xs text-muted">
           <p>Open document: {activeArtifactTitle}</p>
-          <p>Document status: {selectedPacket ? formatQueueState(selectedPacket.queue_state) : artifactQuery.data?.lock?.status === 'locked' ? 'Locked' : 'Editable'}</p>
-          <p>Current review gate: {currentCheckpoint?.label ?? 'Review Gate'}</p>
-          <p>Next review gate: {nextCheckpoint?.label ?? currentCheckpoint?.label ?? 'Review Gate'}</p>
-          <p>Review status: {formatReviewStatus(currentCheckpoint?.review_status ?? 'pending')}</p>
+          <p>Document status: {selectedPacket ? formatQueueState(selectedPacket.queue_state) : formatLockStatus(artifactQuery.data?.lock?.status ?? 'unknown')}</p>
+          <p>Current review gate: {currentCheckpoint?.label ?? '[Checkpoint unavailable]'}</p>
+          <p>Next review gate: {nextCheckpoint?.label ?? currentCheckpoint?.label ?? '[Checkpoint unavailable]'}</p>
+          <p>Review status: {formatReviewStatus(currentCheckpoint?.review_status ?? 'unknown')}</p>
           <p>Exports available: {exportActions.filter((action) => action.available !== false).length}</p>
           {planningValidationState && (
             <p>
@@ -1691,14 +1698,14 @@ export function WorkstationPage() {
               <div>
                 <div className="ws-section-title">Writing Studio</div>
                 <div className="ws-section-subtitle">
-                  {graphData?.project_title ?? 'Project overview'}
+                  {graphData?.project_title ?? '[Project unavailable]'}
                   {currentCheckpoint?.label ? ` · ${currentCheckpoint.label}` : ''}
                 </div>
               </div>
               <div className="flex gap-2 flex-wrap">
                 <Badge
-                  label={specLockStatus === 'locked' ? 'Blueprint locked' : 'Blueprint unlocked'}
-                  variant={specLockStatus === 'locked' ? 'locked' : 'unlocked'}
+                  label={`Blueprint ${formatLockStatus(specLockStatus).toLowerCase()}`}
+                  variant={specLockStatus === 'locked' ? 'locked' : 'warning'}
                 />
                 {releaseState?.ready && <Badge label="Export ready" variant="success" />}
               </div>
@@ -1721,7 +1728,7 @@ export function WorkstationPage() {
               <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
                 <div className="ws-section-title" style={{ marginBottom: 0 }}>Blueprint</div>
                 <Badge
-                  label={specLockStatus === 'locked' ? 'Locked' : 'Unlocked'}
+                  label={formatLockStatus(specLockStatus)}
                   variant={specLockStatus === 'locked' ? 'success' : 'warning'}
                 />
               </div>
@@ -1899,7 +1906,7 @@ export function WorkstationPage() {
             </div>
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
-              <span>Story structure framework: {selectedFrameworkLabel ?? 'Not selected'}</span>
+              <span>Story structure framework: {selectedFrameworkLabel ?? '[Framework unavailable]'}</span>
               <span>Blueprint Version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
               <span>Context: Planning Board inside Writing Studio</span>
             </div>
@@ -1941,7 +1948,7 @@ export function WorkstationPage() {
                 </select>
               </label>
             </div>
-            <Badge label={formatLockStatus(planningQuery.data?.lock_status ?? 'unlocked')} variant={planningQuery.data?.lock_status === 'locked' ? 'locked' : 'unlocked'} />
+            <Badge label={formatLockStatus(planningQuery.data?.lock_status ?? 'unknown')} variant={planningQuery.data?.lock_status === 'locked' ? 'locked' : 'warning'} />
           </div>
           <div className="planning-view-tabs" role="tablist" aria-label="Planning view mode">
             <button className={`planning-view-tab ${planningView === 'binder' ? 'active' : ''}`} onClick={() => setPlanningView('binder')}>Binder</button>
@@ -1980,7 +1987,7 @@ export function WorkstationPage() {
                     <button key={row.id} className="ws-outliner-item" onClick={() => setFilterStatus(row.status)}>
                       <span className="ws-outliner-index">Ch. {row.chapter_number}</span>
                       <span className="ws-outliner-main">
-                        <span className="ws-outliner-title">{row.title || '[Untitled]'}</span>
+                        <span className="ws-outliner-title">{row.title || '[Missing chapter title]'}</span>
                         <span className="ws-outliner-meta">{row.structure_role} · {row.pov} · {row.target_words} words</span>
                       </span>
                       <Badge label={row.status} variant={statusVariant(row.status)} />
@@ -1996,8 +2003,8 @@ export function WorkstationPage() {
                         <span className="ws-corkcard-chapter">Chapter {row.chapter_number}</span>
                         <Badge label={row.status} variant={statusVariant(row.status)} />
                       </div>
-                      <h4>{row.title || '[Untitled]'}</h4>
-                      <p>{row.notes?.trim() || '[No scene notes]'}</p>
+                      <h4>{row.title || '[Missing chapter title]'}</h4>
+                      <p>{row.notes?.trim() || '[Missing planning notes]'}</p>
                       <div className="ws-corkcard-meta">{row.structure_role} · {row.pov} · target {row.target_words} words</div>
                     </article>
                   ))}
@@ -2015,6 +2022,15 @@ export function WorkstationPage() {
         <div className="structured-data">
           <p className="text-muted text-sm">
             The guided editor could not load for this document type. Open it in the full Editor to view or edit directly, or retry to restore the guided workspace.
+          </p>
+        </div>
+      );
+    }
+    if (!parsedPayload) {
+      return (
+        <div className="structured-data">
+          <p className="text-muted text-sm">
+            The guided editor is blocked because the document source is invalid. Fix the source formatting before returning to guided editing.
           </p>
         </div>
       );
@@ -2291,7 +2307,7 @@ export function WorkstationPage() {
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio · {workflowMode === 'quick_draft' ? 'Quick Draft' : workflowMode === 'hybrid' ? 'Hybrid' : 'Governed'} mode
+              Writing Studio · {workflowMode ? formatWorkflowMode(workflowMode) : '[Workflow mode unavailable]'} mode
             </p>
           </div>
         </div>
@@ -2374,7 +2390,7 @@ export function WorkstationPage() {
                 <Badge label="Writing Studio" variant="neutral" />
               ) : (
                 <>
-                  <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unlocked')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'unlocked'} />
+                  <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unknown')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'warning'} />
                   <button
                     className="btn btn-ghost btn-sm"
                     onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}
@@ -2410,14 +2426,14 @@ export function WorkstationPage() {
                       onClick={() => setShowArtifactSource(false)}
                       disabled={!artifactId}
                     >
-                      {editorProfileQuery.data?.guided_label ?? 'Blueprint Editor'}
+                      {editorProfileQuery.data?.guided_label ?? '[Guided editor label unavailable]'}
                     </button>
                     <button
                       className={`btn btn-sm ${showArtifactSource ? 'btn-secondary' : 'btn-ghost'}`}
                       onClick={() => setShowArtifactSource(true)}
                       disabled={!artifactId}
                     >
-                      {editorProfileQuery.data?.source_mode_label ?? 'Advanced Source'}
+                      {editorProfileQuery.data?.source_mode_label ?? '[Source label unavailable]'}
                     </button>
                   </>
                 ) : null}

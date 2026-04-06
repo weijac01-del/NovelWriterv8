@@ -180,11 +180,11 @@ export const WORKFLOW_STATUS_LABELS: Record<string, string> = {
   running: 'In Progress',
   failed: 'Failed',
   pending: 'Pending',
-  unknown: '—',
+  unknown: '[Unknown workflow status: unknown]',
 };
 
 export function formatWorkflowStatus(status: string): string {
-  return WORKFLOW_STATUS_LABELS[status] ?? status;
+  return WORKFLOW_STATUS_LABELS[status] ?? unmappedKeyWarning('workflow status', status);
 }
 
 /** Replace raw "unknown" fallback with writer-facing dash; distinguish null/missing from explicit "unknown". */
@@ -238,7 +238,7 @@ export const REVIEW_STATUS_LABELS: Record<string, string> = {
   approved: 'Approved',
   rejected: 'Rejected',
   pending: 'Awaiting Review',
-  defaulted: 'Using Default',
+  defaulted: 'Defaulted',
 };
 
 export function formatReviewStatus(status: string): string {

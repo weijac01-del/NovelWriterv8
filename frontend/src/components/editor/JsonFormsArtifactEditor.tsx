@@ -54,6 +54,10 @@ const sliderRendererEntry = {
   renderer: StyleSliderRenderer,
 };
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 export function JsonFormsArtifactEditor({
   data,
   schema,
@@ -71,7 +75,11 @@ export function JsonFormsArtifactEditor({
         renderers={[...vanillaRenderers, sliderRendererEntry]}
         readonly={readonly}
         validationMode="ValidateAndShow"
-        onChange={({ data: changed }) => onChange((changed ?? {}) as Record<string, unknown>)}
+        onChange={({ data: changed }) => {
+          if (isPlainObject(changed)) {
+            onChange(changed);
+          }
+        }}
       />
     </div>
   );

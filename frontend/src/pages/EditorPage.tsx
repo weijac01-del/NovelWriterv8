@@ -312,14 +312,14 @@ export function EditorPage() {
     );
   }
 
-  let parsedPayload: Record<string, unknown> = {};
+  let parsedPayload: Record<string, unknown> | null = null;
   try {
     parsedPayload = JSON.parse(editedPayload) as Record<string, unknown>;
   } catch {
     // handled by jsonError state
   }
 
-  const isNovelSpec = isNovelSpecArtifact(parsedPayload);
+  const isNovelSpec = isNovelSpecArtifact(artifact);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
   const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const dependencies = artifact.dependencies ?? [];
@@ -330,22 +330,34 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
-  const guidedLabel = editorProfileQuery.data?.guided_label ?? null;
-  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? '[Source mode unavailable]';
+  const guidedLabel = editorProfileQuery.data?.guided_label ?? '[Guided editor label unavailable]';
+  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? '[Source label unavailable]';
   const styleDirectionOptions = editorProfileQuery.data?.field_options?.['style_controls.palette_id'] ?? [];
   const styleDirectionId = typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string'
-    ? String((parsedPayload.style_controls as Record<string, unknown>).palette_id)
+    ? String((parsedPayload?.style_controls as Record<string, unknown>).palette_id)
     : null;
   const styleDirectionLabel = styleDirectionId
-    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? `[Unknown style: ${styleDirectionId}]`
+    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? `[Missing style label: ${styleDirectionId}]`
     : null;
   const modeGuidance = mode === 'structured'
-    ? `${guidedLabel ?? '[Editor label unavailable]'} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
+    ? `${guidedLabel} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`
     : mode === 'manuscript'
       ? 'Manuscript mode focuses on prose editing while preserving the surrounding document structure.'
       : 'Source view shows the raw document data. Use it for precise changes not available in the guided editor.';
 
   const renderStructuredEditor = () => {
+    if (!parsedPayload) {
+      return (
+        <div className="editor-body">
+          <EmptyState
+            variant="error"
+            title="Guided editor blocked"
+            message="The document source is invalid, so the guided editor cannot safely render."
+            detail="Fix the source formatting in Advanced Source before returning to the guided editor."
+          />
+        </div>
+      );
+    }
     if (editorProfileQuery.data?.guided_surface === 'blueprint') {
       return (
         <BlueprintGuidedEditor
@@ -391,6 +403,15 @@ export function EditorPage() {
 
   const renderManuscriptEditor = () => {
     const profile = editorProfileQuery.data;
+    if (!parsedPayload) {
+      return (
+        <div className="editor-body">
+          <p className="text-muted text-sm">
+            The manuscript editor is blocked because the document source is invalid. Fix the source formatting before reopening manuscript editing.
+          </p>
+        </div>
+      );
+    }
     if (!profile || !profile.manuscript_field) {
       return (
         <div className="editor-body">
@@ -528,7 +549,7 @@ export function EditorPage() {
                 className={`btn btn-sm ${mode === 'structured' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setMode('structured')}
               >
-                {guidedLabel ?? 'Guided Editor'}
+                {guidedLabel}
               </button>
             )}
             {editorProfileQuery.data?.supported_modes?.includes('manuscript') && (

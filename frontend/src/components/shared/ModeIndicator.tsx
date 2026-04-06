@@ -6,9 +6,9 @@
  * trigger when `onRequestTransition` is provided.
  */
 
-import { useModeStore, resolveEffectiveMode, isModeSupported } from '../../store/modeStore';
+import { useModeStore, isModeSupported } from '../../store/modeStore';
 import { formatWorkflowMode, formatWorkflowModeNote } from '../../utils/displayLabels';
-import type { SupportedMode } from '../../types/api';
+import type { SupportedMode, WorkflowMode } from '../../types/api';
 
 interface ModeIndicatorProps {
   /** Override the mode displayed (otherwise reads from modeStore). */
@@ -27,6 +27,42 @@ const MODE_BADGE_STYLES: Record<SupportedMode, string> = {
 };
 
 const DEFERRED_BADGE_STYLE = 'bg-gray-100 text-gray-500 border-gray-300';
+const UNKNOWN_BADGE_STYLE = 'bg-red-50 text-red-800 border-red-200';
+
+function describeMode(rawMode: string | null | undefined): {
+  label: string;
+  badgeStyle: string;
+  description: string;
+  supported: boolean;
+  isDefault: boolean;
+} {
+  if (!rawMode) {
+    return {
+      label: '[Workflow mode unavailable]',
+      badgeStyle: UNKNOWN_BADGE_STYLE,
+      description: 'Project mode is unavailable until the saved project settings load.',
+      supported: false,
+      isDefault: false,
+    };
+  }
+  if (isModeSupported(rawMode)) {
+    const supportedMode = rawMode as SupportedMode;
+    return {
+      label: formatWorkflowMode(supportedMode),
+      badgeStyle: MODE_BADGE_STYLES[supportedMode] ?? MODE_BADGE_STYLES.hybrid,
+      description: formatWorkflowModeNote(supportedMode),
+      supported: true,
+      isDefault: supportedMode === 'hybrid',
+    };
+  }
+  return {
+    label: formatWorkflowMode(rawMode as WorkflowMode),
+    badgeStyle: DEFERRED_BADGE_STYLE,
+    description: `${formatWorkflowMode(rawMode)} is defined but not operational in the live product.`,
+    supported: false,
+    isDefault: false,
+  };
+}
 
 export default function ModeIndicator({
   mode: modeProp,
@@ -34,26 +70,23 @@ export default function ModeIndicator({
   compact = false,
   onRequestTransition,
 }: ModeIndicatorProps) {
-  const storeMode = useModeStore((s) => s.effectiveMode);
+  const storeMode = useModeStore((s) => s.storedMode);
   const policy = useModeStore((s) => s.policy);
+  const hydrated = useModeStore((s) => s.hydrated);
 
   const rawMode = modeProp ?? storeMode;
-  const effective = resolveEffectiveMode(rawMode);
-  const supported = isModeSupported(rawMode);
-  const label = formatWorkflowMode(effective);
-  const badgeStyle = supported
-    ? MODE_BADGE_STYLES[effective] ?? MODE_BADGE_STYLES.hybrid
-    : DEFERRED_BADGE_STYLE;
+  const modeState = describeMode(rawMode);
+  const description = hydrated && policy?.description ? policy.description : modeState.description;
 
   if (compact) {
     return (
       <span
-        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeStyle}`}
-        title={policy?.description ?? formatWorkflowModeNote(effective)}
+        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${modeState.badgeStyle}`}
+        title={description}
         role="status"
-        aria-label={`Workflow mode: ${label}`}
+        aria-label={`Workflow mode: ${modeState.label}`}
       >
-        {label}
+        {modeState.label}
       </span>
     );
   }
@@ -62,16 +95,16 @@ export default function ModeIndicator({
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <span
-          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeStyle}`}
+          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${modeState.badgeStyle}`}
           role="status"
-          aria-label={`Workflow mode: ${label}`}
+          aria-label={`Workflow mode: ${modeState.label}`}
         >
-          {label}
+          {modeState.label}
         </span>
-        {policy?.is_default && (
+        {modeState.isDefault && (
           <span className="text-xs text-gray-500">(default)</span>
         )}
-        {!supported && (
+        {!modeState.supported && rawMode && (
           <span className="text-xs text-gray-400 italic">deferred</span>
         )}
         {onRequestTransition && (
@@ -86,7 +119,7 @@ export default function ModeIndicator({
       </div>
       {showNote && (
         <p className="text-xs text-gray-600 max-w-md">
-          {policy?.description ?? formatWorkflowModeNote(effective)}
+          {description}
         </p>
       )}
     </div>
