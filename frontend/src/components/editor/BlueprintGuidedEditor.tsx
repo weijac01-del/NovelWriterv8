@@ -299,20 +299,20 @@ export function BlueprintGuidedEditor({
   const metadata = getValue(data, 'metadata') as Record<string, unknown>;
   const commercialPositioning = getValue(data, 'commercial_positioning') as Record<string, unknown>;
   const storyArchitecture = getValue(data, 'story_architecture') as Record<string, unknown>;
-  const settingPlan = getValue(data, 'setting_plan') as Record<string, unknown>;
+  const settingPlan = isPlainObject(getValue(data, 'setting_plan')) ? getValue(data, 'setting_plan') as Record<string, unknown> : {};
   const chapterPlan = getValue(data, 'chapter_plan') as Record<string, unknown>;
   const styleControls = getValue(data, 'style_controls') as Record<string, unknown>;
-  const runtimeControls = getValue(data, 'runtime_controls') as Record<string, unknown>;
-  const continuityPlan = getValue(data, 'continuity_plan') as Record<string, unknown>;
-  const revisionPosture = getValue(data, 'revision_posture') as Record<string, unknown>;
-  const workingBundle = getValue(data, 'export_posture.working_bundle') as Record<string, unknown>;
-  const releaseBundle = getValue(data, 'export_posture.release_bundle') as Record<string, unknown>;
-  const tropeBundle = getValue(data, 'commercial_positioning.trope_bundle') as Record<string, unknown>;
-  const characters = getValue(data, 'characters') as Array<Record<string, unknown>>;
-  const relationships = getValue(data, 'relationships') as Array<Record<string, unknown>>;
-  const worldRules = getValue(data, 'world_rules') as Array<Record<string, unknown>>;
-  const qaExpectations = getValue(data, 'qa_expectations') as string[];
-  const childDocumentSummaries = getValue(data, 'child_document_summaries') as Array<Record<string, unknown>>;
+  const runtimeControls = isPlainObject(getValue(data, 'runtime_controls')) ? getValue(data, 'runtime_controls') as Record<string, unknown> : {};
+  const continuityPlan = isPlainObject(getValue(data, 'continuity_plan')) ? getValue(data, 'continuity_plan') as Record<string, unknown> : {};
+  const revisionPosture = isPlainObject(getValue(data, 'revision_posture')) ? getValue(data, 'revision_posture') as Record<string, unknown> : {};
+  const workingBundle = isPlainObject(getValue(data, 'export_posture.working_bundle')) ? getValue(data, 'export_posture.working_bundle') as Record<string, unknown> : {};
+  const releaseBundle = isPlainObject(getValue(data, 'export_posture.release_bundle')) ? getValue(data, 'export_posture.release_bundle') as Record<string, unknown> : {};
+  const tropeBundle = isPlainObject(getValue(data, 'commercial_positioning.trope_bundle')) ? getValue(data, 'commercial_positioning.trope_bundle') as Record<string, unknown> : {};
+  const characters = ensureArray(getValue(data, 'characters')) as Array<Record<string, unknown>>;
+  const relationships = ensureArray(getValue(data, 'relationships')) as Array<Record<string, unknown>>;
+  const worldRules = ensureArray(getValue(data, 'world_rules')) as Array<Record<string, unknown>>;
+  const qaExpectations = ensureArray(getValue(data, 'qa_expectations')) as string[];
+  const childDocumentSummaries = ensureArray(getValue(data, 'child_document_summaries')) as Array<Record<string, unknown>>;
   const getSection = (sectionId: string): EditorProfileWriterSection =>
     sections.find((section) => section.id === sectionId)!;
   const renderUnavailableNote = (message: string) => (
