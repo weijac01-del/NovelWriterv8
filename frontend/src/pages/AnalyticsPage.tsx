@@ -300,7 +300,7 @@ export function AnalyticsPage() {
             {trends.trends.map((trend) => (
               <div key={trend.run_id} className="analytics-trend-item">
                 <div className="analytics-trend-header">
-                  <span className="analytics-trend-run">{trend.run_id}</span>
+                  <span className="analytics-trend-run truncate" title={trend.run_id}>{trend.run_id}</span>
                   <Badge
                     label={formatQAStatus(trend.overall_status)}
                     variant={trend.overall_status === 'pass' ? 'success' : 'error'}
