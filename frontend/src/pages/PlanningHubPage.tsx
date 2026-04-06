@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
@@ -6,6 +7,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import { PlanningWorkspacePage } from './PlanningWorkspacePage';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { PlanningHubBoardRow } from '../components/planning/PlanningHubBoardRow';
@@ -52,7 +54,10 @@ export function PlanningHubPage() {
     );
   }
 
+  const [showAllBoards, setShowAllBoards] = useState(false);
+
   const boards = data?.planning_boards ?? [];
+  const primaryBoard = boards[0] ?? null;
 
   return (
     <div className="planning-hub-page">
@@ -63,48 +68,86 @@ export function PlanningHubPage() {
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">
-            {`${currentProjectTitle ?? currentProjectId} — Focused structural planning with binder, outliner, and corkboard views`}
+            {`${currentProjectTitle ?? currentProjectId} — Structural planning: chapter order, outline shaping, and corkboard views`}
           </p>
         </div>
       </div>
 
-      <section className="card planning-hub-intro">
-        <div className="card-body planning-hub-intro-body">
-          <p className="text-sm text-muted">
-            Planning Board is the dedicated structural-planning surface. Use it for chapter order, outline shaping,
-            and board-level planning, then return to Writing Studio for editing and revision.
-          </p>
-          <div className="planning-hub-stats-grid">
-            <div className="planning-hub-stat-box"><span>{boards.length}</span> Active boards</div>
-            <div className="planning-hub-stat-box">Project: <strong>{currentProjectTitle ?? 'Untitled project'}</strong></div>
-          </div>
-          <ModeAwareGuidance />
-        </div>
-      </section>
-
       {boards.length === 0 ? (
         <div className="card planning-empty-state-card">
           <div className="card-body">
-            <h3>Your planning boards will appear here</h3>
-            <p className="text-sm text-muted">
-              Start a guided workflow to generate your first planning board, then come back to sequence chapters and refine your story structure.
+            <h3>Start planning your novel</h3>
+            <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
+              Planning Board is the dedicated structural-planning surface. Use it for chapter order,
+              outline shaping, and board-level planning.
             </p>
+            <p className="text-sm text-muted">
+              Start a guided workflow to generate your first planning board, then come back to
+              sequence chapters and refine your story structure.
+            </p>
+            <ModeAwareGuidance />
             <div className="flex gap-2" style={{ marginTop: 12 }}>
               <Link className="btn btn-primary" to={buildProjectPath('/new-run', currentProjectId)}>Start a Guided Workflow</Link>
             </div>
           </div>
         </div>
       ) : (
-        <section className="card planning-hub-board-list">
-          <div className="card-header">
-            <h3 className="card-title">Project Boards</h3>
+        <>
+          {/* Primary board — open directly */}
+          <div className="card mb-4">
+            <div className="card-header">
+              <h3 className="card-title">Active Planning Board</h3>
+              {boards.length > 1 && (
+                <span className="text-xs text-muted">{boards.length} boards available</span>
+              )}
+            </div>
+            <div className="card-body">
+              <p className="text-sm text-muted" style={{ marginBottom: 12 }}>
+                Open your planning board to sequence chapters, rearrange story beats, and work in binder, outliner, or corkboard view.
+              </p>
+              <div className="flex gap-2 flex-wrap">
+                <Link
+                  className="btn btn-primary"
+                  to={buildProjectPath(`/runs/${encodeURIComponent(primaryBoard!.run_id)}/planning`, currentProjectId)}
+                >
+                  Open Planning Board
+                </Link>
+                <Link
+                  className="btn btn-secondary"
+                  to={buildProjectPath('/workstation', currentProjectId)}
+                >
+                  Back to Writing Studio
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="card-body planning-hub-board-list-body">
-            {boards.map((board) => (
-              <PlanningHubBoardRow key={board.artifact_id} board={board} setCurrentProject={setCurrentProject} />
-            ))}
-          </div>
-        </section>
+
+          {/* Board list — secondary, collapsible when multiple */}
+          {boards.length > 1 && (
+            <div className="card mb-4">
+              <div
+                className="card-header"
+                style={{ cursor: 'pointer' }}
+                role="button"
+                tabIndex={0}
+                onClick={() => setShowAllBoards((v) => !v)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setShowAllBoards((v) => !v); } }}
+              >
+                <h3 className="card-title">All Boards ({boards.length})</h3>
+                <span style={{ transform: showAllBoards ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.15s' }}>▾</span>
+              </div>
+              {showAllBoards && (
+                <div className="card-body planning-hub-board-list-body">
+                  {boards.map((board) => (
+                    <PlanningHubBoardRow key={board.artifact_id} board={board} setCurrentProject={setCurrentProject} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <ModeAwareGuidance />
+        </>
       )}
     </div>
   );
