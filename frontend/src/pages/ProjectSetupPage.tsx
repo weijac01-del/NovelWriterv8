@@ -38,15 +38,28 @@ export function ProjectSetupPage() {
   const setMode = useModeStore((s) => s.setMode);
 
   const [title, setTitle] = useState('');
+  const [genre, setGenre] = useState('');
+  const [targetChapters, setTargetChapters] = useState('');
+  const [targetWordCount, setTargetWordCount] = useState('');
+  const [structureModel, setStructureModel] = useState('');
+  const [premise, setPremise] = useState('');
   const [workflowMode, setWorkflowMode] = useState<SupportedSetupMode>('hybrid');
 
   const createProjectMutation = useMutation({
-    mutationFn: () =>
-      createProject({
+    mutationFn: () => {
+      const context: Record<string, string> = {};
+      if (genre) context.genre = genre;
+      if (targetChapters.trim()) context.target_chapters = targetChapters.trim();
+      if (targetWordCount.trim()) context.target_word_count = targetWordCount.trim();
+      if (structureModel) context.structure_model = structureModel;
+      const trimmedPremise = premise.trim();
+      if (trimmedPremise) context.premise = trimmedPremise;
+      return createProject({
         title: title.trim(),
         workflow_mode: workflowMode,
-        context: {},
-      }),
+        context,
+      });
+    },
     onSuccess: (project) => {
       setCurrentProject(project, project.title);
       setMode(project.workflow_mode ?? workflowMode);
@@ -92,6 +105,100 @@ export function ProjectSetupPage() {
                 A working title is the only thing you need to get started.
               </p>
             )}
+          </label>
+
+          {/* Genre */}
+          <label>
+            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+              Genre
+            </div>
+            <select
+              className="select"
+              value={genre}
+              onChange={(e) => setGenre(e.target.value)}
+            >
+              <option value="">Select a genre…</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Science Fiction">Science Fiction</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Thriller">Thriller</option>
+              <option value="Romance">Romance</option>
+              <option value="Literary Fiction">Literary Fiction</option>
+              <option value="Historical Fiction">Historical Fiction</option>
+              <option value="Horror">Horror</option>
+              <option value="Young Adult">Young Adult</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          {/* Target chapter count & word count — side by side */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <label>
+              <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+                Target chapter count
+              </div>
+              <input
+                className="input"
+                type="number"
+                min={1}
+                placeholder="e.g., 25"
+                value={targetChapters}
+                onChange={(e) => setTargetChapters(e.target.value)}
+              />
+            </label>
+            <label>
+              <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+                Target word count <span className="text-xs text-muted">(optional)</span>
+              </div>
+              <input
+                className="input"
+                type="number"
+                min={1}
+                placeholder="e.g., 80000"
+                value={targetWordCount}
+                onChange={(e) => setTargetWordCount(e.target.value)}
+              />
+            </label>
+          </div>
+
+          {/* Story structure model */}
+          <label>
+            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+              Story structure model
+            </div>
+            <select
+              className="select"
+              value={structureModel}
+              onChange={(e) => setStructureModel(e.target.value)}
+            >
+              <option value="">Select a framework…</option>
+              <option value="Three-Act Structure">Three-Act Structure</option>
+              <option value="Hero's Journey">Hero&apos;s Journey</option>
+              <option value="Save the Cat">Save the Cat</option>
+              <option value="Freytag's Pyramid">Freytag&apos;s Pyramid</option>
+              <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
+              <option value="Snowflake Method">Snowflake Method</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          {/* Short premise */}
+          <label>
+            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+              Short premise <span className="text-xs text-muted">(optional)</span>
+            </div>
+            <textarea
+              className="input"
+              rows={3}
+              maxLength={500}
+              placeholder="A one-sentence description of your novel's core concept"
+              value={premise}
+              onChange={(e) => setPremise(e.target.value)}
+              style={{ resize: 'vertical' }}
+            />
+            <p className="text-xs text-muted" style={{ marginTop: '0.25rem', textAlign: 'right' }}>
+              {premise.length}/500
+            </p>
           </label>
 
           {/* Mode selection — writer-intent framing */}
