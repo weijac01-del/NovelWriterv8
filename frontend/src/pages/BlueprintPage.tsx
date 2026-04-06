@@ -6,6 +6,7 @@ import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
+import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
@@ -259,6 +260,9 @@ export function BlueprintPage() {
           </p>
         </div>
       </div>
+
+      {/* Mode-aware guidance — shows mode-specific governance expectations */}
+      <ModeAwareGuidance showGuidance showReadiness={!specLocked} draftingReady={handoff?.draft_ready ?? undefined} blockers={handoff?.draft_blockers ?? []} />
 
       {/* Book Design — governing spec with inline design content */}
       <div className="card mb-4" data-testid="blueprint-spec-card">
