@@ -14,6 +14,7 @@ const MODE_OPTIONS: Array<{
   subtitle: string;
   description: string;
   badge?: string;
+  effects: string[];
 }> = [
   {
     key: 'hybrid',
@@ -21,12 +22,24 @@ const MODE_OPTIONS: Array<{
     subtitle: 'Full creative freedom with structured checkpoints.',
     description: 'Edit your Blueprint anytime, revise as you go. Stale documents produce warnings, not hard blockers. Ideal for most writers.',
     badge: 'Recommended',
+    effects: [
+      'Blueprint can be edited after locking (with review)',
+      'Stale documents show warnings, not blockers',
+      'Standard planning rigor and review tolerance',
+      'Relaxed readiness threshold for drafting',
+    ],
   },
   {
     key: 'quick_draft',
     title: 'Fast & Focused',
     subtitle: 'Streamlined path to a complete draft.',
     description: 'Stronger locks, fewer decisions, faster output. Your Blueprint must be locked before drafting begins. Best when you want speed over flexibility.',
+    effects: [
+      'Blueprint must be locked before drafting begins',
+      'Stale documents block progress until resolved',
+      'Stronger lock posture across all documents',
+      'Strict readiness threshold and review tolerance',
+    ],
   },
 ];
 
@@ -221,6 +234,13 @@ export function ProjectSetupPage() {
                   <div className="mode-card-desc">
                     <strong>{option.subtitle}</strong> {option.description}
                   </div>
+                  {workflowMode === option.key && option.effects.length > 0 && (
+                    <ul style={{ margin: '0.5rem 0 0', padding: '0 0 0 1.25rem', listStyleType: 'disc' }}>
+                      {option.effects.map((effect) => (
+                        <li key={effect} className="text-xs text-muted" style={{ marginBottom: '0.125rem' }}>{effect}</li>
+                      ))}
+                    </ul>
+                  )}
                 </button>
               ))}
             </div>

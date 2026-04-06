@@ -12,6 +12,7 @@ import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
+import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -136,6 +137,9 @@ export function ExportPage() {
           </p>
         </div>
       </div>
+
+      {/* Mode-aware guidance — shows mode-specific export expectations */}
+      <ModeAwareGuidance showGuidance={false} showReadiness blockers={handoff?.export_blockers ?? []} />
 
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
