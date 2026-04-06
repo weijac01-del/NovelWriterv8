@@ -33,6 +33,8 @@ describe('artifact detail page', () => {
         revision_id: 'rev-2',
         revision_history: ['rev-1', 'rev-2'],
         lock_status: 'locked',
+        artifact_type: 'novel_spec',
+        text: 'Chapter text for editorial assessment.',
       },
     } as never);
     vi.mocked(getArtifactEditorProfile).mockResolvedValue({

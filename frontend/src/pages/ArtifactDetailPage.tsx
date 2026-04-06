@@ -29,7 +29,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError, EvaluationScorecard, RepairPlan, ArtifactEditorProfile } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
-import { formatArtifactType } from '../utils/displayLabels';
+import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
@@ -104,11 +104,22 @@ export function ArtifactDetailPage() {
   const evaluationMutation = useMutation({
     mutationFn: () => {
       const artifact = artifactQuery.data?.artifact;
-      const text = artifact?.draft_text ?? artifact?.manuscript_html ?? artifact?.text ?? '';
+      const artifactType = typeof artifact?.artifact_type === 'string'
+        ? artifact.artifact_type
+        : typeof artifact?.metadata?.type === 'string'
+          ? artifact.metadata.type
+          : null;
+      const text = artifact?.draft_text ?? artifact?.manuscript_html ?? artifact?.text;
+      if (!artifactType) {
+        throw new Error('Document type is unavailable for editorial assessment.');
+      }
+      if (typeof text !== 'string' || text.length === 0) {
+        throw new Error('Document text is unavailable for editorial assessment.');
+      }
       return runEvaluation({
         artifact_id: artifactId!,
-        artifact_type: typeof artifact?.artifact_type === 'string' ? artifact.artifact_type : 'generic',
-        text: typeof text === 'string' ? text : JSON.stringify(text),
+        artifact_type: artifactType,
+        text,
         artifacts: artifact ? { ...artifact } : {},
       });
     },
@@ -184,7 +195,7 @@ export function ArtifactDetailPage() {
   const artifact = artifactQuery.data.artifact;
   const artifactProjectId = artifactQuery.data.project_id ?? null;
   const artifactProjectTitle = artifactQuery.data.project_title ?? artifactProjectId;
-  const isLocked = artifact.lock_status === 'locked';
+  const isLocked = artifact.lock_status !== 'unlocked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
@@ -193,8 +204,9 @@ export function ArtifactDetailPage() {
     ? ARTIFACT_TABS.map((tab) => tab.id === 'rendered' ? { ...tab, label: 'Blueprint Summary' } : tab)
     : ARTIFACT_TABS;
   const optionLabelFor = (path: string, id: unknown) => {
-    if (typeof id !== 'string' || !id) return '—';
-    return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.label ?? id;
+    if (typeof id !== 'string' || !id) return 'Not set yet';
+    return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.label
+      ?? 'Selection details unavailable';
   };
   const optionSummaryFor = (path: string, id: unknown) => {
     if (typeof id !== 'string' || !id) return null;
@@ -213,16 +225,29 @@ export function ArtifactDetailPage() {
     Object.entries(artifact).filter(([k]) => !['metadata', 'revision_id', 'parent_revision', 'revision_history', 'updated_by', 'updated_at', 'lock_status'].includes(k)),
   );
 
+  const missingValue = (label: string) => `${label.charAt(0).toUpperCase()}${label.slice(1)} details are not available yet.`;
+  const missingList = (label: string) => `No ${label} are recorded yet.`;
+  const formatScalarValue = (value: unknown, label: string) => {
+    if (value == null || value === '') return missingValue(label);
+    return String(value);
+  };
   const renderObjectFields = (obj: Record<string, unknown>) => (
     Object.entries(obj).map(([key, value]) => (
       <MetadataRow
         key={key}
         label={key.replace(/_/g, ' ')}
         value={
-          value == null ? '—'
+          value == null || value === '' ? missingValue(key.replace(/_/g, ' '))
           : typeof value === 'string' ? value
-          : Array.isArray(value) ? value.map(v => typeof v === 'object' ? Object.values(v as Record<string, unknown>).filter(Boolean).join(', ') : String(v)).join('; ')
-          : typeof value === 'object' ? Object.entries(value as Record<string, unknown>).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${String(v ?? '—')}`).join(', ')
+          : Array.isArray(value) ? value.length > 0
+            ? value.map((v) => typeof v === 'object'
+              ? Object.entries(v as Record<string, unknown>)
+                .map(([k, nested]) => `${k.replace(/_/g, ' ')}: ${formatScalarValue(nested, k.replace(/_/g, ' '))}`)
+                .join(', ')
+              : String(v)).join('; ')
+            : missingList(key.replace(/_/g, ' '))
+          : typeof value === 'object' ? Object.entries(value as Record<string, unknown>)
+            .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${formatScalarValue(v, k.replace(/_/g, ' '))}`).join(', ')
           : String(value)
         }
       />
@@ -234,11 +259,11 @@ export function ArtifactDetailPage() {
       <Card title="Document Overview">
         <MetadataRow label="Document ID" value={<span className="text-mono">{artifact.metadata.id}</span>} />
         <MetadataRow label="Document Type" value={<Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />} />
-        <MetadataRow label="Lock Status" value={<Badge label={isLocked ? 'Locked' : 'Unlocked'} variant={isLocked ? 'locked' : 'unlocked'} />} />
-        <MetadataRow label="Version" value={artifact.revision_id ?? '[Not available]'} />
-        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? '[Not available]'} />
-        <MetadataRow label="Edited By" value={artifact.updated_by ?? '[Not available]'} />
-        <MetadataRow label="Last Edited" value={artifact.updated_at ?? '[Not available]'} />
+        <MetadataRow label="Lock Status" value={<Badge label={formatLockStatus(typeof artifact.lock_status === 'string' ? artifact.lock_status : 'unknown')} variant={isLocked ? 'locked' : 'warning'} />} />
+        <MetadataRow label="Version" value={artifact.revision_id ?? missingValue('version')} />
+        <MetadataRow label="Based on Version" value={artifact.parent_revision ?? missingValue('parent version')} />
+        <MetadataRow label="Edited By" value={artifact.updated_by ?? missingValue('editor')} />
+        <MetadataRow label="Last Edited" value={artifact.updated_at ?? missingValue('edit timestamp')} />
       </Card>
 
       {/* Governance & freshness state */}
@@ -272,11 +297,11 @@ export function ArtifactDetailPage() {
         <MetadataRow label="Version" value={artifact.metadata.version} />
         <MetadataRow label="Created" value={artifact.metadata.created} />
         <MetadataRow label="Updated" value={artifact.metadata.updated} />
-        <MetadataRow label="Summary" value={artifact.metadata.summary ?? '[Not available]'} />
-        <MetadataRow label="Linked Documents" value={(() => { const docs = artifact.metadata.depends_on ?? []; return docs.length > 0 ? docs.join(', ') : '[None]'; })()} />
-        <MetadataRow label="Keywords" value={(() => { const tags = artifact.metadata.tags ?? []; return tags.length > 0 ? tags.join(', ') : '[None]'; })()} />
-        <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? '[Not available]'} />
-        <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? '[Not available]'} />
+        <MetadataRow label="Summary" value={artifact.metadata.summary ?? missingValue('summary')} />
+        <MetadataRow label="Linked Documents" value={(() => { const docs = artifact.metadata.depends_on ?? []; return docs.length > 0 ? docs.join(', ') : missingList('linked documents'); })()} />
+        <MetadataRow label="Keywords" value={(() => { const tags = artifact.metadata.tags ?? []; return tags.length > 0 ? tags.join(', ') : missingList('keywords'); })()} />
+        <MetadataRow label="Source" value={artifact.metadata.provenance?.source ?? missingValue('source provenance')} />
+        <MetadataRow label="Rights" value={artifact.metadata.provenance?.rights ?? missingValue('rights provenance')} />
       </Card>
     </div>
   );
@@ -284,14 +309,14 @@ export function ArtifactDetailPage() {
   const renderCharacterList = (characters: unknown) => {
     if (!Array.isArray(characters)) return renderObjectFields((characters as Record<string, unknown>) ?? {});
     return (characters as Array<Record<string, unknown>>).map((char, i) => (
-      <MetadataRow key={i} label={String(char.name ?? `[Unnamed character ${i + 1}]`)} value={String(char.role ?? char.description ?? '[Not available]')} />
+      <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1} name not recorded`)} value={String(char.role ?? char.description ?? missingValue('character'))} />
     ));
   };
 
   const renderChapterList = (chapters: unknown) => {
     if (!Array.isArray(chapters)) return renderObjectFields((chapters as Record<string, unknown>) ?? {});
     return (chapters as Array<Record<string, unknown>>).map((ch, i) => (
-      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '[Untitled]')} — ${String(ch.summary ?? ch.structure_role ?? '[Not available]')}`} />
+      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? 'Chapter title not recorded')} — ${String(ch.summary ?? ch.structure_role ?? missingValue('chapter summary'))}`} />
     ));
   };
 
@@ -306,17 +331,17 @@ export function ArtifactDetailPage() {
       return (
         <div className="flex flex-col gap-4">
           <Card title="Blueprint Summary">
-            <MetadataRow label="Project Promise" value={artifact.metadata.summary ?? '—'} />
-            <MetadataRow label="Genre" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.genre ?? '—')} />
-            <MetadataRow label="Target Audience" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.audience_segment ?? '—')} />
-            <MetadataRow label="Reader Promise" value={String((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.promise_statement ?? '—')} />
+            <MetadataRow label="Project Promise" value={artifact.metadata.summary ?? missingValue('project promise')} />
+            <MetadataRow label="Genre" value={formatScalarValue((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.genre, 'genre')} />
+            <MetadataRow label="Audience" value={formatScalarValue((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.audience_segment, 'audience')} />
+            <MetadataRow label="Reader Promise" value={formatScalarValue((payload['commercial_positioning'] as Record<string, unknown> | undefined)?.promise_statement, 'reader promise')} />
           </Card>
           <Card title="Story Structure">{renderObjectFields((payload['story_architecture'] as Record<string, unknown>) ?? {})}</Card>
           <Card title="Cast">{renderCharacterList(characters)}</Card>
           <Card title="World & Continuity">
-            <MetadataRow label="World & Setting" value={String((payload['setting_plan'] as Record<string, unknown> | undefined)?.setting_overview ?? '—')} />
-            <MetadataRow label="World Rules" value={worldRules.length ? `${worldRules.length} active rule${worldRules.length === 1 ? '' : 's'}` : '—'} />
-            <MetadataRow label="Open Threads" value={Array.isArray((payload['continuity_plan'] as Record<string, unknown> | undefined)?.unresolved_threads) ? String(((payload['continuity_plan'] as Record<string, unknown>).unresolved_threads as unknown[]).length) : '—'} />
+            <MetadataRow label="Setting" value={formatScalarValue((payload['setting_plan'] as Record<string, unknown> | undefined)?.setting_overview, 'setting')} />
+            <MetadataRow label="World Rules" value={worldRules.length ? `${worldRules.length} active rule${worldRules.length === 1 ? '' : 's'}` : missingList('world rules')} />
+            <MetadataRow label="Continuity Threads" value={Array.isArray((payload['continuity_plan'] as Record<string, unknown> | undefined)?.unresolved_threads) ? String(((payload['continuity_plan'] as Record<string, unknown>).unresolved_threads as unknown[]).length) : missingValue('continuity threads')} />
           </Card>
           <Card title="Chapter Outline">{renderChapterList(chapterPlan)}</Card>
           <Card title="Story Controls">

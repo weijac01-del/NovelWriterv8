@@ -68,7 +68,29 @@ const baseArtifact = {
   setting_plan: { setting_overview: '', rules: [], locations: [] },
   chapter_plan: { chapter_count: 1, target_word_count: 10000, chapter_targets: [], pov_plan: '', cliffhanger_cadence: '' },
   style_controls: { palette_id: 'STYLE-001', tone: 0.5, diction: 0.5, rhythm: 0.5, narration_distance: 0.5, content_intensity: 0.3, banned_moves: [] },
+  runtime_controls: {
+    genre_bundle_id: null,
+    style_preset_id: null,
+    selected_packs: {
+      voice_pack_id: null,
+      diction_pack_id: null,
+      scene_lexicon_pack_id: null,
+      phrase_pattern_pack_id: null,
+      editorial_rule_pack_id: null,
+      narrative_graph_id: null,
+    },
+    control_notes: [],
+  },
   continuity_plan: { canonical_facts: [], setup_payoff_pairs: [], unresolved_threads: [] },
+  relationships: [],
+  world_rules: [],
+  qa_expectations: [],
+  child_document_summaries: [],
+  revision_posture: { priorities: [], non_regression_constraints: [] },
+  export_posture: {
+    working_bundle: { scope: 'project', required_artifacts: [], audit_notes: [] },
+    release_bundle: { scope: 'release', required_artifacts: [], audit_notes: [] },
+  },
   lock_status: 'unlocked',
 };
 
@@ -97,6 +119,31 @@ const realStructuredProfile = {
     elements: [{ type: 'Control', scope: '#/properties/metadata/properties/summary', label: 'Summary' }],
   },
   manuscript_field: null,
+  writer_sections: [
+    { id: 'premise-positioning', label: 'Premise & Positioning', field_paths: ['metadata.summary', 'commercial_positioning'] },
+    { id: 'story-structure', label: 'Story Structure', field_paths: ['story_architecture'] },
+    { id: 'cast', label: 'Cast', field_paths: ['characters', 'relationships'] },
+    { id: 'world-continuity', label: 'World & Continuity', field_paths: ['setting_plan', 'world_rules', 'continuity_plan'] },
+    { id: 'chapter-outline', label: 'Chapter Outline', field_paths: ['chapter_plan'] },
+    { id: 'story-controls', label: 'Story Controls', field_paths: ['style_controls', 'runtime_controls', 'qa_expectations'] },
+    { id: 'revision-export', label: 'Revision & Export', field_paths: ['revision_posture', 'export_posture'] },
+    { id: 'blueprint-details', label: 'Blueprint Details', field_paths: ['metadata', 'child_document_summaries'], secondary: true },
+  ],
+  field_labels: {
+    'metadata.summary': 'Blueprint Summary',
+    'style_controls.palette_id': 'Style Direction',
+    'story_architecture.framework_id': 'Story Framework',
+    'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules',
+  },
+  advanced_only_fields: [
+    'governance',
+    'linked_documents',
+    'dependencies',
+    'mode_metadata',
+    'governing_baseline',
+    'compiled_governing_snapshot',
+    'schema_authority',
+  ],
   field_options: {
     'style_controls.palette_id': [{ id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' }],
     'story_architecture.framework_id': [{ id: 'three-act', label: 'Three Act', summary: 'Classic setup, escalation, and resolution.' }],
@@ -504,7 +551,7 @@ describe('B7 — raw/debug separation', () => {
     expect(advancedToggle).toBeInTheDocument();
 
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getAllByRole('button', { name: /source mode unavailable/i })[0];
+    const advancedBtn = screen.getAllByRole('button', { name: /Advanced Source/i })[0];
     await userEvent.click(advancedBtn);
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;

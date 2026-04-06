@@ -80,10 +80,34 @@ const novelSpecArtifact = {
     content_intensity: 0.3,
     banned_moves: ['head hopping'],
   },
+  runtime_controls: {
+    genre_bundle_id: null,
+    style_preset_id: null,
+    selected_packs: {
+      voice_pack_id: null,
+      diction_pack_id: null,
+      scene_lexicon_pack_id: null,
+      phrase_pattern_pack_id: null,
+      editorial_rule_pack_id: null,
+      narrative_graph_id: null,
+    },
+    control_notes: [],
+  },
   continuity_plan: {
     canonical_facts: ['The crown is cursed'],
     setup_payoff_pairs: ['Crown omen -> final betrayal'],
     unresolved_threads: ['Missing envoy'],
+  },
+  relationships: [],
+  qa_expectations: [],
+  child_document_summaries: [],
+  revision_posture: {
+    priorities: [],
+    non_regression_constraints: [],
+  },
+  export_posture: {
+    working_bundle: { scope: 'project', required_artifacts: [], audit_notes: [] },
+    release_bundle: { scope: 'release', required_artifacts: [], audit_notes: [] },
   },
   lock_status: 'unlocked',
 };
@@ -127,6 +151,65 @@ const BLUEPRINT_PROFILE = {
   json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
   ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
   manuscript_field: null,
+  writer_sections: [
+    { id: 'premise-positioning', label: 'Premise & Positioning', field_paths: ['metadata.summary', 'commercial_positioning'] },
+    { id: 'story-structure', label: 'Story Structure', field_paths: ['story_architecture'] },
+    { id: 'cast', label: 'Cast', field_paths: ['characters', 'relationships'] },
+    { id: 'world-continuity', label: 'World & Continuity', field_paths: ['setting_plan', 'world_rules', 'continuity_plan'] },
+    { id: 'chapter-outline', label: 'Chapter Outline', field_paths: ['chapter_plan'] },
+    { id: 'story-controls', label: 'Story Controls', field_paths: ['style_controls', 'runtime_controls', 'qa_expectations'] },
+    { id: 'revision-export', label: 'Revision & Export', field_paths: ['revision_posture', 'export_posture'] },
+    { id: 'blueprint-details', label: 'Blueprint Details', field_paths: ['metadata', 'child_document_summaries'], secondary: true },
+  ],
+  field_labels: {
+    'metadata.summary': 'Blueprint Summary',
+    'commercial_positioning.genre': 'Genre',
+    'commercial_positioning.subgenre': 'Subgenre',
+    'commercial_positioning.audience_segment': 'Audience',
+    'commercial_positioning.series_strategy': 'Series Plan',
+    'commercial_positioning.promise_statement': 'Reader Promise',
+    'commercial_positioning.trope_bundle.must': 'Must-Have Tropes',
+    'commercial_positioning.trope_bundle.prefer': 'Preferred Tropes',
+    'commercial_positioning.trope_bundle.avoid': 'Avoid Tropes',
+    'commercial_positioning.comps_shape': 'Comparable Shape',
+    'story_architecture.beat_model': 'Story Structure Framework',
+    'story_architecture.framework_id': 'Story Framework',
+    'story_architecture.framework_notes': 'Framework Notes',
+    'story_architecture.act_summaries': 'Act Summaries',
+    'story_architecture.midpoint_turn': 'Midpoint Turn',
+    'story_architecture.climax_design': 'Climax Design',
+    'story_architecture.theme_statement': 'Theme Statement',
+    'story_architecture.twist_budget': 'Twist Budget',
+    'chapter_plan.chapter_count': 'Chapter Count',
+    'chapter_plan.target_word_count': 'Target Word Count',
+    'chapter_plan.chapter_targets': 'Chapter Targets',
+    'chapter_plan.pov_plan': 'POV Plan',
+    'chapter_plan.cliffhanger_cadence': 'Cliffhanger Cadence',
+    'style_controls.palette_id': 'Style Direction',
+    'style_controls.tone': 'Tone',
+    'style_controls.diction': 'Diction',
+    'style_controls.rhythm': 'Rhythm',
+    'style_controls.narration_distance': 'Narration Distance',
+    'style_controls.content_intensity': 'Content Intensity',
+    'style_controls.banned_moves': 'Avoid These Moves',
+    'runtime_controls.genre_bundle_id': 'Genre Bundle',
+    'runtime_controls.style_preset_id': 'Style Preset',
+    'runtime_controls.selected_packs.voice_pack_id': 'Voice Pack',
+    'runtime_controls.selected_packs.diction_pack_id': 'Diction Pack',
+    'runtime_controls.selected_packs.scene_lexicon_pack_id': 'Scene Lexicon Pack',
+    'runtime_controls.selected_packs.phrase_pattern_pack_id': 'Phrase Pattern Pack',
+    'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules',
+    'runtime_controls.selected_packs.narrative_graph_id': 'Narrative Graph',
+  },
+  advanced_only_fields: [
+    'governance',
+    'linked_documents',
+    'dependencies',
+    'mode_metadata',
+    'governing_baseline',
+    'compiled_governing_snapshot',
+    'schema_authority',
+  ],
   field_options: {
     'style_controls.palette_id': [
       { id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' },
@@ -369,7 +452,7 @@ describe('editor page — demolition guardrails', () => {
 
     // Clicking ⋯ and then Advanced Source must actually render the raw editor
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /source mode unavailable/i });
+    const advancedBtn = screen.getByRole('button', { name: /Advanced Source/i });
     await userEvent.click(advancedBtn);
 
     // Raw editor is now visible — the contract-invalid path did not lie

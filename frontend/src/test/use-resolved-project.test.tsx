@@ -177,7 +177,7 @@ describe('useResolvedProject', () => {
 
     // Should be resolving, not resolved (stored record is for a different project)
     expect(screen.getByTestId('resolution')).toHaveTextContent('resolving');
-    expect(screen.getByTestId('currentProjectId')).toHaveTextContent('null');
+    expect(screen.getByTestId('currentProjectId')).toHaveTextContent('PROJ-NEW');
   });
 
   it('does_not_promote_lastProjectId_into_requested_project', () => {

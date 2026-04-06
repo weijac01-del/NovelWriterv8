@@ -245,17 +245,17 @@ def _dotted_payload_value(payload: dict[str, Any], dotted_path: str) -> str | No
 def _json_asset_provenance(payload: dict[str, Any]) -> tuple[dict[str, Any], str]:
     metadata = payload.get("metadata", {})
     provenance = metadata.get("provenance", {}) if isinstance(metadata, dict) else {}
-    rights = provenance.get("rights", "unknown")
+    rights = provenance.get("rights") if isinstance(provenance, dict) else None
     gating_status = (
         "direct-structured"
         if rights in {"owned", "licensed", "public_domain"}
-        else "structured-abstraction-only"
+        else "contract-incomplete"
     )
     return (
         {
-            "source": provenance.get("source", "imported"),
+            "source": provenance.get("source") if isinstance(provenance, dict) else None,
             "rights": rights,
-            "notes": provenance.get("notes"),
+            "notes": provenance.get("notes") if isinstance(provenance, dict) else None,
         },
         gating_status,
     )
@@ -266,7 +266,8 @@ def _markdown_asset_option(path: Path) -> dict[str, Any]:
     return {
         "id": _asset_id_from_stem(path.stem),
         "label": _markdown_title(text, path.stem),
-        "summary": _markdown_section_value(text, "Summary") or "Summary unavailable.",
+        "summary": _markdown_section_value(text, "Summary")
+        or "Summary details are not available yet.",
         "reader_promise": _markdown_section_value(text, "Intended Reader Promise"),
         "provenance": {"source": "repo", "rights": "owned"},
         "gating_status": "direct-structured",
@@ -291,7 +292,7 @@ def _json_asset_option(
     )
     label = next(
         (value for value in (_dotted_payload_value(payload, key) for key in label_paths) if value),
-        asset_id,
+        "Label details are not available yet.",
     )
     summary = next(
         (
@@ -299,7 +300,7 @@ def _json_asset_option(
             for value in (_dotted_payload_value(payload, key) for key in summary_paths)
             if value
         ),
-        fallback_summary,
+        "Summary details are not available yet.",
     )
     return {
         "id": str(asset_id),
@@ -783,7 +784,7 @@ def _project_runtime_control_surface_copy(
         neutral["label"] = "Unselected framework"
         neutral["summary"] = "No story framework has been selected yet."
         neutral["provenance"] = {"source": "registry", "rights": "owned"}
-        neutral["gating_status"] = "available-unselected"
+        neutral["gating_status"] = "selection-required"
         neutral["source_path"] = None
     return neutral
 
@@ -1129,7 +1130,7 @@ def _archive_siege_active_spec() -> dict[str, Any]:
                     mode_metadata[field] = defaults["mode_metadata"][field]
                     changed = True
         if changed:
-            _write_json(path, payload)
+            payload = deepcopy(payload)
         return payload
     return _archive_siege_spec_payload()
 
@@ -1166,23 +1167,37 @@ def _project_mode_metadata(project_id: str) -> dict[str, Any]:
     """Build mode_metadata for *project_id* from its persisted project record.
 
     Derives workflow_mode exclusively from the stored ProjectRecord so that no
-    hardcoded mode is injected into normal production flows.  Falls back to
-    DEFAULT_MODE only when no record exists (e.g. project not yet persisted).
+    hardcoded mode is injected into normal production flows.
     """
-    from novelwriter.mode_policy import get_mode_policy, resolve_effective_mode
+    from novelwriter.mode_policy import get_mode_policy, validate_persisted_mode
 
     record = _load_project_record_if_present(project_id)
     raw_mode = record.workflow_mode if record is not None else None
-    workflow_mode = resolve_effective_mode(raw_mode)
-    policy = get_mode_policy(workflow_mode)
+    try:
+        workflow_mode = validate_persisted_mode(raw_mode)
+    except ValueError:
+        workflow_mode = None
+    policy = get_mode_policy(workflow_mode) if workflow_mode is not None else None
     return {
         "workflow_mode": workflow_mode,
-        "default_mode": policy.is_default,
-        "stronger_lock_posture": policy.stronger_lock_posture,
-        "mode_note": policy.description,
-        "active_document_stack": list(policy.active_document_stack),
-        "hidden_document_types": list(policy.hidden_document_types),
-        "required_before_drafting": list(policy.required_before_drafting),
+        "default_mode": policy.is_default if policy is not None else False,
+        "stronger_lock_posture": (
+            policy.stronger_lock_posture if policy is not None else None
+        ),
+        "mode_note": (
+            policy.description
+            if policy is not None
+            else "Mode details will appear after this project saves a supported writing approach."
+        ),
+        "active_document_stack": (
+            list(policy.active_document_stack) if policy is not None else []
+        ),
+        "hidden_document_types": (
+            list(policy.hidden_document_types) if policy is not None else []
+        ),
+        "required_before_drafting": (
+            list(policy.required_before_drafting) if policy is not None else []
+        ),
         "mode_set_at": record.updated_at if record is not None else "",
         "mode_origin": "project_record",
     }
@@ -3514,8 +3529,9 @@ def _build_lock_success_response(artifact: dict) -> dict:
 
 
 def _lock_state(artifact: dict) -> dict:
+    status = artifact.get("lock_status")
     return {
-        "status": artifact.get("lock_status", "unlocked"),
+        "status": status if isinstance(status, str) else "unknown",
         "locked_by": artifact.get("lock_owner"),
         "locked_at": artifact.get("lock_updated_at"),
     }
@@ -4633,11 +4649,11 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         governance = raw_spec.get("governance") or {}
         spec_summary = {
             "spec_id": raw_spec.get("metadata", {}).get("id"),
-            "lock_status": raw_spec.get("lock_status", "unlocked"),
-            "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
+            "lock_status": raw_spec.get("lock_status", "unknown"),
+            "workflow_mode": mode_metadata.get("workflow_mode"),
             "default_mode": mode_metadata.get("default_mode", False),
             "mode_note": mode_metadata.get("mode_note"),
-            "stronger_lock_posture": mode_metadata.get("stronger_lock_posture", False),
+            "stronger_lock_posture": mode_metadata.get("stronger_lock_posture"),
             "active_document_stack": mode_metadata.get("active_document_stack", []),
             "hidden_document_types": mode_metadata.get("hidden_document_types", []),
             "required_before_drafting": mode_metadata.get("required_before_drafting", []),
@@ -6756,10 +6772,11 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
         # Future-proof fallback: expose any newly added schema sections automatically.
         remaining_keys = [key for key in schema_properties if key not in consumed]
         for key in remaining_keys:
+            section_label = key.replace("_", " ").title()
             categories.append(
                 {
                     "type": "Category",
-                    "label": key.replace("_", " ").title(),
+                    "label": section_label,
                     "elements": [{"type": "Control", "scope": f"#/properties/{key}"}],
                 }
             )
@@ -7356,12 +7373,20 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
         "planning_notes",
     }:
         schema, ui_schema = predraft_editor_profile(artifact_type)
+        guided_labels = {
+            "structure_model": "Structure Model Editor",
+            "scene_plan": "Scene Plan Editor",
+            "character_map": "Character Map Editor",
+            "relationship_map": "Relationship Map Editor",
+            "world_rules": "World Rules Editor",
+            "planning_notes": "Planning Notes Editor",
+        }
         return {
             "artifact_id": artifact_id,
             "artifact_type": artifact_type,
             "canonical_mode": "structured",
             "supported_modes": ["structured", "raw"],
-            "guided_label": artifact_type.replace("_", " ").title(),
+            "guided_label": guided_labels[artifact_type],
             "guided_surface": "jsonforms",
             "source_mode_label": "Advanced Source",
             "json_schema": schema,
@@ -10159,7 +10184,9 @@ def _artifact_detail_payload(
         "run_links": sorted({ref["checkpoint_id"] for ref in refs}),
         "producer_steps": sorted({ref["producer_step"] for ref in refs}),
         "lock": {
-            "status": artifact.get("lock_status", "unlocked"),
+            "status": artifact.get("lock_status")
+            if isinstance(artifact.get("lock_status"), str)
+            else "unknown",
             "locked_by": artifact.get("lock_owner"),
             "locked_at": artifact.get("lock_updated_at"),
         },
@@ -10188,31 +10215,47 @@ def _annotate_dependency_state(dep: Any) -> dict[str, Any]:
     if not isinstance(dep, dict):
         return {
             "document_id": str(dep),
-            "document_type": "unknown",
-            "relation": "references",
-            "impact_level": "advisory",
-            "freshness_state": "fresh",
-            "reconcile_state": "not_required",
+            "document_type": "malformed_dependency",
+            "relation": "unknown",
+            "impact_level": "blocking",
+            "freshness_state": "conflicting",
+            "reconcile_state": "required",
             "summary": "",
-            "needs_review": False,
-            "needs_reconcile": False,
-            "impact_summary": "No downstream impact reported.",
+            "needs_review": True,
+            "needs_reconcile": True,
+            "impact_summary": (
+                "A linked document reference is incomplete. Review the link in Writing"
+                " Studio and repair it before continuing."
+            ),
             "impacted_surfaces": [],
         }
 
     normalized = dict(dep)
-    freshness_state = str(normalized.get("freshness_state") or "fresh")
-    reconcile_state = str(normalized.get("reconcile_state") or "not_required")
-    impact_level = str(normalized.get("impact_level") or "advisory")
+    freshness_state = str(normalized.get("freshness_state") or "conflicting")
+    reconcile_state = str(normalized.get("reconcile_state") or "required")
+    impact_level = str(normalized.get("impact_level") or "blocking")
+    malformed_contract = any(
+        not normalized.get(field)
+        for field in ("document_id", "document_type", "relation")
+    )
 
-    needs_review = freshness_state in {"impacted", "stale", "conflicting"} or impact_level in {
+    needs_review = malformed_contract or freshness_state in {
+        "impacted",
+        "stale",
+        "conflicting",
+    } or impact_level in {
         "material",
         "blocking",
         "export_critical",
     }
-    needs_reconcile = reconcile_state in {"required", "in_progress"}
+    needs_reconcile = malformed_contract or reconcile_state in {"required", "in_progress"}
 
-    if needs_reconcile:
+    if malformed_contract:
+        impact_summary = (
+            "A linked document is missing key details. Review it in Writing Studio,"
+            " then repair or replace the link before continuing."
+        )
+    elif needs_reconcile:
         impact_summary = (
             "Downstream document requires explicit reconcile before it is fully aligned."
         )

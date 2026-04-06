@@ -12,7 +12,7 @@ const VARIANT_ICONS: Record<EmptyStateVariant, string> = {
 const VARIANT_DEFAULT_MESSAGES: Record<EmptyStateVariant, string> = {
   empty: 'No content is available for this view. Use the Binder or start a guided workflow to create project documents.',
   error: 'This view could not be loaded. Retry to restore your workspace, or check project settings if the problem persists.',
-  partial: 'Some data could not be loaded. Available content is shown — retry to restore the full view.',
+  partial: 'Some required data could not be loaded. Do not rely on this view until the missing data is restored.',
   stale: 'This data may be outdated. Refresh to ensure you are working from the latest project state.',
 };
 

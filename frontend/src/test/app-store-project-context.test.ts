@@ -82,8 +82,9 @@ describe('appStore project context', () => {
 
     const state = useAppStore.getState();
     expect(state.currentProjectId).toBe('PROJ-C');
-    // New string-based project gets defaults, not Alpha's record
-    expect(state.currentProjectRecord?.project_id).toBe('PROJ-C');
+    expect(state.currentProjectTitle).toBe('Gamma');
+    // New string-based project does not invent a resolved record before fetch
+    expect(state.currentProjectRecord).toBeNull();
   });
 
   it('setCurrentProject_null_behaves_like_clear_for_active_context', () => {
@@ -123,8 +124,8 @@ describe('appStore project context', () => {
     useAppStore.getState().setCurrentProject('PROJ-X', 'Provisional');
 
     const state = useAppStore.getState();
-    expect(state.currentProjectRecord?.project_id).toBe('PROJ-X');
-    expect(state.currentProjectRecord?.is_demo).toBe(false);
-    expect(state.currentProjectRecord?.run_id).toBeNull();
+    expect(state.currentProjectId).toBe('PROJ-X');
+    expect(state.currentProjectTitle).toBe('Provisional');
+    expect(state.currentProjectRecord).toBeNull();
   });
 });
