@@ -863,13 +863,13 @@ export function BlueprintGuidedEditor({
               <h4 style={{ margin: 0 }}>Working bundle</h4>
               {renderTextField('working_bundle.scope', 'export_posture.working_bundle.scope')}
               <StringListEditor path="export_posture.working_bundle.required_artifacts" items={ensureArray(workingBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.required_artifacts', value)} errors={validationErrors} />
-               <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
+              <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
             <div style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Release bundle</h4>
               {renderTextField('release_bundle.scope', 'export_posture.release_bundle.scope')}
               <StringListEditor path="export_posture.release_bundle.required_artifacts" items={ensureArray(releaseBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.required_artifacts', value)} errors={validationErrors} />
-               <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
+              <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
           </div>
         </div>

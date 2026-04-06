@@ -302,13 +302,13 @@ export function EditorPage() {
 
   if (isError || !artifact) {
     return (
-        <EmptyState
-          variant="error"
-          title="Couldn’t load editor document"
-          message="The document editor is temporarily unavailable."
-          detail="Retry to restore the current version, governance checks, and edit actions."
-          action={{ label: 'Retry', onClick: () => refetch() }}
-        />
+      <EmptyState
+        variant="error"
+        title="Couldn’t load editor document"
+        message="The document editor is temporarily unavailable."
+        detail="Retry to restore the current version, governance checks, and edit actions."
+        action={{ label: 'Retry', onClick: () => refetch() }}
+      />
     );
   }
 
