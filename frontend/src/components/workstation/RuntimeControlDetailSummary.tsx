@@ -24,20 +24,17 @@ export function RuntimeControlDetailSummary({ detail }: Props) {
     <div style={{ marginTop: 12, borderTop: '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: 12 }}>
       <p className="text-sm" style={{ fontWeight: 600 }}>{detail.label}</p>
       <p className="text-xs text-muted">{detail.summary}</p>
-      <p className="text-xs text-muted">Current setting: {selectedLabel}</p>
-      {!selectedLabelFromApi && detail.selected_id && (
-        <p className="text-xs text-muted">Selection ID: {detail.selected_id}</p>
-      )}
+      <p className="text-xs text-muted">Current choice: {selectedLabel}</p>
       {detail.provenance && (
         <p className="text-xs text-muted">
           Source: {detail.provenance.source ?? '—'} · Rights: {detail.provenance.rights ?? '—'}
         </p>
       )}
-      {detail.source_path && <p className="text-xs text-muted">Source: {detail.source_path}</p>}
+      {detail.source_path && <p className="text-xs text-muted">Source notes: {detail.source_path}</p>}
       {detail.default_behavior && <p className="text-xs text-muted">Default: {detail.default_behavior}</p>}
       {detail.downstream_effects.length > 0 && (
         <div style={{ marginTop: 6 }}>
-          <p className="text-xs text-muted" style={{ fontWeight: 500 }}>Effects:</p>
+          <p className="text-xs text-muted" style={{ fontWeight: 500 }}>What this affects:</p>
           {detail.downstream_effects.map((effect) => (
             <p key={effect} className="text-xs text-muted" style={{ paddingLeft: 8 }}>• {effect}</p>
           ))}

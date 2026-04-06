@@ -106,7 +106,7 @@ export function GovernanceSummary({
       )}
       {reconcileState && (
         <article className={`governance-card governance-card--${reconcileVariant(reconcileState)}`}>
-          <p className="governance-card-title">Reconcile</p>
+          <p className="governance-card-title">Review</p>
           <p className="governance-card-value">{formatReconcileState(reconcileState)}</p>
         </article>
       )}

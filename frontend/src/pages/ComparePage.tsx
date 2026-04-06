@@ -64,7 +64,7 @@ export function ComparePage() {
         variant="error"
         title="Couldn’t load version comparison"
         message="Compare data is temporarily unavailable."
-        detail="Retry to load revision metadata and side-by-side differences."
+        detail="Retry to load version metadata and side-by-side differences."
         action={{
           label: 'Retry',
           onClick: () => {

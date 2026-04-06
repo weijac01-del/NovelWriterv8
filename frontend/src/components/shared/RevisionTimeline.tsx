@@ -6,7 +6,7 @@ interface RevisionTimelineProps {
 
 export function RevisionTimeline({ revisions, current, onSelect }: RevisionTimelineProps) {
   if (revisions.length === 0) {
-    return <p className="text-muted text-sm">No revision history available.</p>;
+    return <p className="text-muted text-sm">No version history available.</p>;
   }
 
   return (

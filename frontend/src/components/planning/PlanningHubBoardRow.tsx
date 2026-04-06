@@ -15,9 +15,9 @@ export function PlanningHubBoardRow({ board, setCurrentProject }: PlanningHubBoa
       <div className="planning-hub-board-row-main">
         <div className="planning-hub-board-title-wrap">
           <h3>{board.branch_label || 'Planning Board'}</h3>
-          <span className="planning-hub-board-run">Run {board.run_id.slice(0, 8)}</span>
+          <span className="planning-hub-board-run">Workflow {board.run_id.slice(0, 8)}</span>
         </div>
-        <p className="planning-hub-board-summary">{board.summary || 'Structured chapter planning board for this run.'}</p>
+        <p className="planning-hub-board-summary">{board.summary || 'Structured chapter planning board for this workflow.'}</p>
         <div className="planning-hub-board-meta">
           <span>{board.chapter_count} {board.chapter_count === 1 ? 'chapter' : 'chapters'}</span>
           <span>Updated {new Date(board.updated_at).toLocaleDateString()}</span>

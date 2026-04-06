@@ -116,8 +116,8 @@ export function AnalyticsPage() {
         <div className="mb-4">
           <EmptyState
             variant="partial"
-            title="Partial analytics available"
-            message="Some analytics panels may be missing because one data source failed to load."
+            title="Some progress panels are unavailable"
+            message="Some Progress & Quality panels may be missing because one data source failed to load."
             action={{ label: 'Retry Missing Data', onClick: () => { analyticsQuery.refetch(); trendsQuery.refetch(); } }}
           />
         </div>
@@ -237,7 +237,7 @@ export function AnalyticsPage() {
       )}
       {data && (
         <p className="text-xs text-muted" style={{ marginTop: 4, marginBottom: 8 }}>
-          Metrics completeness: {data.metrics_completeness == null ? '—' : `${(data.metrics_completeness * 100).toFixed(1)}%`} (missing values render as — in stage and run views).
+          Some progress data is missing: {data.metrics_completeness == null ? '—' : `${(data.metrics_completeness * 100).toFixed(1)}%`} complete (missing values render as — in stage and workflow views).
         </p>
       )}
 

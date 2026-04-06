@@ -97,7 +97,7 @@ function CompactGovernanceSummary({ summary }: { summary: GovernanceProjectSumma
         <Badge label={`${summary.warning_count} Warning${summary.warning_count !== 1 ? 's' : ''}`} variant="warning" />
       )}
       {summary.unresolved_reconcile_count > 0 && (
-        <Badge label={`${summary.unresolved_reconcile_count} Reconcile Pending`} variant="warning" />
+        <Badge label={`${summary.unresolved_reconcile_count} Review Pending`} variant="warning" />
       )}
       {summary.export_blocked && (
         <Badge label="Export Blocked" variant="error" />
@@ -115,12 +115,12 @@ function CompactGovernanceSummary({ summary }: { summary: GovernanceProjectSumma
 
 function ImpactReportList({ reports }: { reports: GovernanceImpactReport[] }) {
   if (reports.length === 0) {
-    return <p className="text-xs text-muted">No impact reports.</p>;
+    return <p className="text-xs text-muted">No documents affected.</p>;
   }
 
   return (
     <div data-testid="governance-impact-reports">
-      <h4 className="text-sm font-semibold mb-2">Impact Reports</h4>
+      <h4 className="text-sm font-semibold mb-2">Documents Affected</h4>
       {reports.map((report) => (
         <div key={report.report_id} className="card" style={{ marginBottom: 8, padding: 12 }}>
           <div className="flex items-center gap-2 mb-1">
@@ -201,13 +201,13 @@ function ReconcileRecordList({
   );
 
   if (records.length === 0) {
-    return <p className="text-xs text-muted">No reconcile actions required.</p>;
+    return <p className="text-xs text-muted">No review actions required.</p>;
   }
 
   return (
     <div data-testid="governance-reconcile-records">
       <h4 className="text-sm font-semibold mb-2">
-        Reconcile Actions
+        Review Actions
         {unresolvedRecords.length > 0 && (
           <Badge label={`${unresolvedRecords.length} pending`} variant="warning" />
         )}

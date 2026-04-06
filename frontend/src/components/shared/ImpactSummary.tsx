@@ -78,7 +78,7 @@ export function ImpactSummary({
       {reconcileRequired.length > 0 && (
         <div className="mb-2">
           <Badge
-            label={`${reconcileRequired.length} reconcile action${reconcileRequired.length !== 1 ? 's' : ''} pending`}
+            label={`${reconcileRequired.length} review action${reconcileRequired.length !== 1 ? 's' : ''} pending`}
             variant="warning"
           />
         </div>
@@ -117,7 +117,7 @@ export function ImpactSummary({
               )}
               {(dep.needs_reconcile || dep.needs_review || (dep.freshness_state && dep.freshness_state !== 'fresh')) && (
                 <Badge
-                  label={dep.needs_reconcile ? 'Needs Reconcile' : 'Needs Review'}
+                  label="Needs Review"
                   variant={dep.needs_reconcile ? 'warning' : 'info'}
                 />
               )}

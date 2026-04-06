@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type {
   ArtifactEditorProfile,
   EditorProfileFieldOption,
@@ -23,7 +23,7 @@ const DEFAULT_SECTIONS: EditorProfileWriterSection[] = [
   {
     id: 'premise-positioning',
     label: 'Premise & Positioning',
-    description: 'Shape the project promise, audience, and market position.',
+    description: 'Shape the project promise, target audience, and market position.',
     field_paths: ['metadata.summary', 'commercial_positioning'],
   },
   {
@@ -41,7 +41,7 @@ const DEFAULT_SECTIONS: EditorProfileWriterSection[] = [
   {
     id: 'world-continuity',
     label: 'World & Continuity',
-    description: 'Capture setting, world rules, and continuity commitments.',
+    description: 'Capture world and setting details, world rules, and continuity commitments.',
     field_paths: ['setting_plan', 'world_rules', 'continuity_plan'],
   },
   {
@@ -88,15 +88,15 @@ const DEFAULT_FIELD_LABELS: Record<string, string> = {
   'metadata.tags': 'Keywords',
   'commercial_positioning.genre': 'Genre',
   'commercial_positioning.subgenre': 'Subgenre',
-  'commercial_positioning.audience_segment': 'Audience',
+  'commercial_positioning.audience_segment': 'Target Audience',
   'commercial_positioning.promise_statement': 'Reader Promise',
   'commercial_positioning.trope_bundle.must': 'Must-Have Tropes',
   'commercial_positioning.trope_bundle.prefer': 'Preferred Tropes',
   'commercial_positioning.trope_bundle.avoid': 'Avoid Tropes',
-  'commercial_positioning.comps_shape': 'Comparable Shape',
+  'commercial_positioning.comps_shape': 'Comp Titles',
   'commercial_positioning.series_strategy': 'Series Plan',
   'story_architecture.beat_model': 'Story Structure Framework',
-  'story_architecture.framework_id': 'Story Framework',
+  'story_architecture.framework_id': 'Story Structure Framework',
   'story_architecture.framework_notes': 'Framework Notes',
   'story_architecture.act_summaries': 'Act Summaries',
   'story_architecture.midpoint_turn': 'Midpoint Turn',
@@ -383,13 +383,13 @@ export function BlueprintGuidedEditor({
   const advancedOnlyFields = profile?.advanced_only_fields ?? DEFAULT_ADVANCED_ONLY_FIELDS;
   const fieldOptions = profile?.field_options ?? {};
   const [draftValues, setDraftValues] = useState<StringMap>({});
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>(
+  const [openSectionsState, setOpenSections] = useState<Record<string, boolean>>(
     () => Object.fromEntries(sections.map((section) => [section.id, true])),
   );
-
-  useEffect(() => {
-    setOpenSections(Object.fromEntries(sections.map((section) => [section.id, true])));
-  }, [sections]);
+  const openSections = sections.reduce<Record<string, boolean>>((acc, section) => {
+    acc[section.id] = openSectionsState[section.id] ?? true;
+    return acc;
+  }, {});
 
   const update = (path: string, value: unknown) => onChange(setValue(data, path, value));
   const updateListItem = (path: string, index: number, key: string, value: unknown) => {
@@ -704,7 +704,7 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['character_id', 'name', 'role', 'wants', 'needs', 'wound', 'arc'].map((key) => (
                     <div key={`characters.${index}.${key}`} data-blueprint-path={`characters.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'character_id' ? 'Character Reference' : titleCaseFallback(key)}</label>
                       <input className="input" value={String(character[key] ?? '')} onChange={(event) => updateListItem('characters', index, key, event.target.value)} disabled={readonly} />
                     </div>
                   ))}
@@ -727,12 +727,12 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['relationship_id', 'label', 'dynamic', 'public_face', 'hidden_tension'].map((key) => (
                     <div key={`relationships.${index}.${key}`} data-blueprint-path={`relationships.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'relationship_id' ? 'Relationship Reference' : titleCaseFallback(key)}</label>
                       <input className="input" value={String(relationship[key] ?? '')} onChange={(event) => updateListItem('relationships', index, key, event.target.value)} disabled={readonly} />
                     </div>
                   ))}
                 </div>
-                <StringListEditor path={`relationships.${index}.character_ids`} items={ensureArray(relationship.character_ids) as string[]} readonly={readonly} label="Character IDs" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'character_ids', value)} errors={validationErrors} />
+                <StringListEditor path={`relationships.${index}.character_ids`} items={ensureArray(relationship.character_ids) as string[]} readonly={readonly} label="Characters" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'character_ids', value)} errors={validationErrors} />
                 <StringListEditor path={`relationships.${index}.constraints`} items={ensureArray(relationship.constraints) as string[]} readonly={readonly} label="Constraints" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'constraints', value)} errors={validationErrors} />
               </div>
             ))}
@@ -762,7 +762,7 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['rule_id', 'domain', 'rule', 'cost', 'exception', 'enforcement_notes'].map((key) => (
                     <div key={`world_rules.${index}.${key}`} data-blueprint-path={`world_rules.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'rule_id' ? 'Rule Reference' : titleCaseFallback(key)}</label>
                       {key === 'rule' || key === 'cost' || key === 'exception' || key === 'enforcement_notes' ? (
                         <textarea className="textarea" rows={3} value={String(rule[key] ?? '')} onChange={(event) => updateListItem('world_rules', index, key, event.target.value)} disabled={readonly} />
                       ) : (
@@ -863,13 +863,13 @@ export function BlueprintGuidedEditor({
               <h4 style={{ margin: 0 }}>Working bundle</h4>
               {renderTextField('working_bundle.scope', 'export_posture.working_bundle.scope')}
               <StringListEditor path="export_posture.working_bundle.required_artifacts" items={ensureArray(workingBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.required_artifacts', value)} errors={validationErrors} />
-              <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Audit notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
+               <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
             <div style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Release bundle</h4>
               {renderTextField('release_bundle.scope', 'export_posture.release_bundle.scope')}
               <StringListEditor path="export_posture.release_bundle.required_artifacts" items={ensureArray(releaseBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.required_artifacts', value)} errors={validationErrors} />
-              <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Audit notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
+               <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
           </div>
         </div>
@@ -891,7 +891,7 @@ export function BlueprintGuidedEditor({
               <strong>Linked blueprint documents</strong>
               {childDocumentSummaries.length > 0 ? <Badge label={`${childDocumentSummaries.length} linked`} variant="neutral" /> : null}
             </div>
-            {childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked blueprint documents are recorded in this revision.</p> : (
+            {childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked blueprint documents are recorded in this version.</p> : (
               <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
                 {childDocumentSummaries.map((summary, index) => (
                   <div key={`child-summary-${index}`} style={{ borderTop: index === 0 ? 'none' : '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: index === 0 ? 0 : 8 }}>
