@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getArtifacts, listChildDocuments, getChildDocumentLabels } from '../api/client';
+import { getArtifacts } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -11,8 +11,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
-import { CHILD_DOCUMENT_LABELS } from '../types/api';
-import type { ArtifactSummary, ChildDocumentType } from '../types/api';
+import type { ArtifactSummary } from '../types/api';
 
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
@@ -46,18 +45,6 @@ export function BlueprintPage() {
     enabled: hasProject,
   });
 
-  const childDocsQuery = useQuery({
-    queryKey: ['blueprint-child-docs', currentProjectId],
-    queryFn: () => listChildDocuments(currentProjectId!),
-    enabled: hasProject,
-  });
-
-  const labelsQuery = useQuery({
-    queryKey: ['child-doc-labels'],
-    queryFn: () => getChildDocumentLabels(),
-    staleTime: 300_000,
-  });
-
   const specArtifact = useMemo(() => {
     return (artifactsQuery.data?.artifacts ?? []).find((a) => a.type === 'novel_spec') ?? null;
   }, [artifactsQuery.data?.artifacts]);
@@ -67,22 +54,6 @@ export function BlueprintPage() {
       (a) => artifactIsBlueprint(a) && a.type !== 'novel_spec',
     );
   }, [artifactsQuery.data?.artifacts]);
-
-  const childDocuments = useMemo(() => {
-    const docs = childDocsQuery.data?.documents ?? [];
-    return docs.map((doc) => {
-      const meta = doc.metadata as { id?: string; type?: string; version?: string; updated?: string; summary?: string } | undefined;
-      return {
-        id: meta?.id ?? String(doc.document_type ?? ''),
-        type: (meta?.type ?? doc.document_type ?? 'unknown') as string,
-        version: meta?.version ?? '—',
-        updated: meta?.updated ?? null,
-        summary: meta?.summary ?? null,
-      };
-    });
-  }, [childDocsQuery.data?.documents]);
-
-  const docLabels = labelsQuery.data?.labels ?? {};
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -175,34 +146,7 @@ export function BlueprintPage() {
         </div>
       </div>
 
-      {/* Child Documents — governed planning documents */}
-      {childDocuments.length > 0 && (
-        <div className="card mb-4">
-          <div className="card-header">
-            <h3 className="card-title">Planning Documents</h3>
-            <span className="text-xs text-muted">Blueprint-governed structural documents</span>
-          </div>
-          <div className="card-body">
-            <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-              {childDocuments.map((doc) => {
-                const label = docLabels[doc.type] ?? CHILD_DOCUMENT_LABELS[doc.type as ChildDocumentType] ?? formatArtifactType(doc.type);
-                return (
-                  <div key={doc.id} className="card" style={{ padding: 'var(--space-4)' }}>
-                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                      <strong className="text-sm">{label}</strong>
-                      <Badge label={doc.version} variant="neutral" />
-                    </div>
-                    {doc.summary && <p className="text-xs text-muted" style={{ marginBottom: 8 }}>{doc.summary}</p>}
-                    {doc.updated && <p className="text-xs text-muted">Updated: {new Date(doc.updated).toLocaleDateString()}</p>}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Legacy artifact-based planning documents */}
+      {/* Structural planning documents (artifact-based, with real Writing Studio edit support) */}
       {planningDocs.length > 0 && (
         <div className="card mb-4">
           <div className="card-header">
@@ -240,7 +184,7 @@ export function BlueprintPage() {
       )}
 
       {/* Empty state when no planning documents exist yet */}
-      {planningDocs.length === 0 && childDocuments.length === 0 && specArtifact && (
+      {planningDocs.length === 0 && specArtifact && (
         <div className="card mb-4">
           <div className="card-header">
             <h3 className="card-title">Planning Documents</h3>

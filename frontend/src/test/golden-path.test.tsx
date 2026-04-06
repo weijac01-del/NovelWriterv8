@@ -320,10 +320,10 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
-    expect(screen.getByText('🧭 Mode: Quick Draft')).toBeInTheDocument();
+    expect(screen.getByText(/Mode: Quick Draft/)).toBeInTheDocument();
 
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint and continue/i }));
 
     await waitFor(() => {
       expect(mockGetGoldenPathRun).toHaveBeenCalledWith('test-run-002');
@@ -360,7 +360,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
-    const lockButton = screen.getByRole('button', { name: /Lock Blueprint & Continue/i });
+    const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
     expect(lockButton).toBeDisabled();
     expect(screen.getByText(/You must confirm your review above before locking/i)).toBeInTheDocument();
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
@@ -388,9 +388,9 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     expect(screen.queryByText('Your Novel Blueprint is Ready')).not.toBeInTheDocument();
-    expect(screen.getByText(/Blueprint Needs Changes/)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint needs changes/i)).toBeInTheDocument();
     expect(screen.getByText(/Missing chapter outline/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Lock Blueprint & Continue/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Lock Blueprint and continue/i })).toBeDisabled();
   });
 });
 
@@ -446,7 +446,7 @@ describe('Golden Path — Error States', () => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
-    await user.click(screen.getByRole('button', { name: /Lock Blueprint & Continue/i }));
+    await user.click(screen.getByRole('button', { name: /Lock Blueprint and continue/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();
