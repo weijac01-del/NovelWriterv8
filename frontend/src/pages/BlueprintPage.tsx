@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getArtifacts } from '../api/client';
+import { getArtifacts, getArtifactDetail } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -27,6 +27,142 @@ const BLUEPRINT_ARTIFACT_TYPES = new Set([
 function artifactIsBlueprint(a: ArtifactSummary): boolean {
   return BLUEPRINT_ARTIFACT_TYPES.has(a.type);
 }
+
+/* ------------------------------------------------------------------ */
+/*  Design-field extraction helpers                                    */
+/* ------------------------------------------------------------------ */
+
+/** Artifact structural keys that are not design content. */
+const STRUCTURAL_KEYS = new Set([
+  'metadata', 'revision_id', 'parent_revision', 'revision_history',
+  'updated_by', 'updated_at', 'lock_status', 'mode_metadata',
+  'governance', 'dependencies',
+]);
+
+/** Human-readable labels for recognized design fields. */
+const DESIGN_FIELD_LABELS: Record<string, string> = {
+  title: 'Title',
+  genre: 'Genre',
+  subgenre: 'Subgenre',
+  premise: 'Premise',
+  concept: 'Concept',
+  logline: 'Logline',
+  synopsis: 'Synopsis',
+  structure_model: 'Structure Model',
+  structure: 'Structure',
+  framework: 'Framework',
+  chapter_count: 'Target Chapters',
+  target_chapter_count: 'Target Chapters',
+  num_chapters: 'Target Chapters',
+  word_count: 'Target Word Count',
+  word_count_target: 'Target Word Count',
+  target_word_count: 'Target Word Count',
+  themes: 'Themes',
+  theme: 'Theme',
+  setting: 'Setting',
+  protagonist: 'Protagonist',
+  characters: 'Characters',
+  tone: 'Tone',
+  point_of_view: 'Point of View',
+  pov: 'Point of View',
+  audience: 'Audience',
+  target_audience: 'Target Audience',
+  style: 'Style',
+  narrative_style: 'Narrative Style',
+  conflict: 'Central Conflict',
+  central_conflict: 'Central Conflict',
+};
+
+/** Display order for recognized design fields. */
+const FIELD_PRIORITY: string[] = [
+  'title', 'genre', 'subgenre',
+  'structure_model', 'structure', 'framework',
+  'chapter_count', 'target_chapter_count', 'num_chapters',
+  'word_count', 'word_count_target', 'target_word_count',
+  'tone', 'style', 'narrative_style',
+  'point_of_view', 'pov',
+  'audience', 'target_audience',
+  'themes', 'theme',
+  'setting',
+  'protagonist', 'characters',
+  'conflict', 'central_conflict',
+  'premise', 'concept', 'logline', 'synopsis',
+];
+
+interface DesignField {
+  key: string;
+  label: string;
+  value: string;
+  isLong: boolean;
+}
+
+function formatFieldValue(value: unknown): string | null {
+  if (value == null || value === '') return null;
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number') return value.toLocaleString();
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (Array.isArray(value)) {
+    if (value.length === 0) return null;
+    return value.map((v) => (typeof v === 'string' ? v : JSON.stringify(v))).join(', ');
+  }
+  if (typeof value === 'object') return null;
+  return String(value);
+}
+
+/** Extract human-readable design fields from a spec artifact payload. */
+function extractDesignFields(artifact: Record<string, unknown>): DesignField[] {
+  const fields: DesignField[] = [];
+  const seen = new Set<string>();
+
+  const processObj = (obj: Record<string, unknown>) => {
+    for (const key of FIELD_PRIORITY) {
+      if (seen.has(key)) continue;
+      const formatted = formatFieldValue(obj[key]);
+      if (formatted) {
+        seen.add(key);
+        fields.push({
+          key,
+          label:
+            DESIGN_FIELD_LABELS[key] ??
+            key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          value: formatted,
+          isLong: formatted.length > 80,
+        });
+      }
+    }
+
+    for (const [key, val] of Object.entries(obj)) {
+      if (seen.has(key) || STRUCTURAL_KEYS.has(key)) continue;
+      const formatted = formatFieldValue(val);
+      if (formatted) {
+        seen.add(key);
+        fields.push({
+          key,
+          label:
+            DESIGN_FIELD_LABELS[key] ??
+            key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          value: formatted,
+          isLong: formatted.length > 80,
+        });
+      }
+    }
+  };
+
+  processObj(artifact);
+
+  for (const containerKey of ['novel_spec', 'spec', 'blueprint', 'design']) {
+    const nested = artifact[containerKey];
+    if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+      processObj(nested as Record<string, unknown>);
+    }
+  }
+
+  return fields;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page component                                                     */
+/* ------------------------------------------------------------------ */
 
 export function BlueprintPage() {
   const {
@@ -54,6 +190,21 @@ export function BlueprintPage() {
       (a) => artifactIsBlueprint(a) && a.type !== 'novel_spec',
     );
   }, [artifactsQuery.data?.artifacts]);
+
+  const specDetailQuery = useQuery({
+    queryKey: ['blueprint-spec-detail', specArtifact?.artifact_id],
+    queryFn: () => getArtifactDetail(specArtifact!.artifact_id),
+    enabled: !!specArtifact,
+  });
+
+  const designFields = useMemo(() => {
+    const artifact = specDetailQuery.data?.artifact;
+    if (!artifact) return [];
+    return extractDesignFields(artifact as unknown as Record<string, unknown>);
+  }, [specDetailQuery.data?.artifact]);
+
+  const compactFields = useMemo(() => designFields.filter((f) => !f.isLong), [designFields]);
+  const expandedFields = useMemo(() => designFields.filter((f) => f.isLong), [designFields]);
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -93,10 +244,10 @@ export function BlueprintPage() {
         </div>
       </div>
 
-      {/* Blueprint core — the governing spec */}
+      {/* Book Design — governing spec with inline design content */}
       <div className="card mb-4" data-testid="blueprint-spec-card">
         <div className="card-header">
-          <h3 className="card-title">Blueprint</h3>
+          <h3 className="card-title">Book Design</h3>
           <div className="flex gap-2 flex-wrap">
             <Badge label={formatLockStatus(specLocked ? 'locked' : 'unlocked')} variant={specLocked ? 'locked' : 'warning'} />
             {isExportReady && <Badge label="Export Ready" variant="success" />}
@@ -105,6 +256,49 @@ export function BlueprintPage() {
         <div className="card-body">
           {specArtifact ? (
             <>
+              {/* Design content extracted from the spec artifact payload */}
+              {specDetailQuery.isLoading ? (
+                <div style={{ marginBottom: '0.75rem' }}>
+                  <LoadingSpinner message="Loading design details…" />
+                </div>
+              ) : designFields.length > 0 ? (
+                <>
+                  {compactFields.length > 0 && (
+                    <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+                      {compactFields.map((f) => (
+                        <div key={f.key} className="card stat-card">
+                          <div className="stat-card-label">{f.label}</div>
+                          <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{f.value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {expandedFields.length > 0 && (
+                    <div style={{ marginBottom: '0.75rem' }}>
+                      {expandedFields.map((f) => (
+                        <div
+                          key={f.key}
+                          className="card"
+                          style={{ padding: 'var(--space-4)', marginBottom: 'var(--space-3)' }}
+                        >
+                          <div className="stat-card-label" style={{ marginBottom: 'var(--space-2)' }}>{f.label}</div>
+                          <div className="text-sm" style={{ lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{f.value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : !specDetailQuery.isError ? (
+                <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+                  Design details will appear here once the Blueprint is populated.
+                </p>
+              ) : (
+                <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+                  Could not load design details. Use the editor to view and edit the full Blueprint.
+                </p>
+              )}
+
+              {/* Spec metadata */}
               <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
                 <div className="card stat-card">
                   <div className="stat-card-label">Document</div>
@@ -119,18 +313,20 @@ export function BlueprintPage() {
                   <div className="stat-card-value">{specArtifact.revision_count ?? 1}</div>
                 </div>
               </div>
+
+              {/* Actions */}
               <div className="flex gap-2 flex-wrap">
                 <Link
                   to={buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id })}
                   className="btn btn-primary btn-sm"
                 >
-                  Edit in Writing Studio
+                  Open in Guided Editor
                 </Link>
                 <Link
                   to={buildProjectPath(`/artifacts/${encodeURIComponent(specArtifact.artifact_id)}`, currentProjectId)}
                   className="btn btn-secondary btn-sm"
                 >
-                  View Details
+                  View Full Details
                 </Link>
               </div>
             </>
