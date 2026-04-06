@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getProjectPipelineAnalytics, getProjectQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
+import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
@@ -38,6 +40,8 @@ export function AnalyticsPage() {
   } = useResolvedProject();
 
   const { blockers, isExportReady, isWorkflowComplete, hasEditorialIssues, handoff } = useProjectHandoffState(currentProjectId);
+
+  const [showStageDetails, setShowStageDetails] = useState(false);
 
   const analyticsQuery = useQuery({
     queryKey: ['pipeline-analytics', currentProjectId],
@@ -130,23 +134,23 @@ export function AnalyticsPage() {
           {handoff && (
             <div className="card mb-4" data-testid="readiness-signals">
               <div className="card-header">
-                <h3 className="card-title">Readiness Signals</h3>
+                <h3 className="card-title">Project Health</h3>
               </div>
               <div className="card-body">
                 <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
                   <div className="card stat-card">
                     <div className="stat-card-label">Draft Ready</div>
-                    <div className="stat-card-value">{handoff.draft_ready ? '✅' : '❌'}</div>
+                    <div className="stat-card-value"><Badge label={handoff.draft_ready ? 'Ready' : 'Not Ready'} variant={handoff.draft_ready ? 'success' : 'error'} /></div>
                     <div className="stat-card-meta">{handoff.draft_ready ? 'Ready for drafting' : 'Blocked'}</div>
                   </div>
                   <div className="card stat-card">
                     <div className="stat-card-label">Export Ready</div>
-                    <div className="stat-card-value">{isExportReady ? '✅' : '❌'}</div>
+                    <div className="stat-card-value"><Badge label={isExportReady ? 'Ready' : 'Not Ready'} variant={isExportReady ? 'success' : 'error'} /></div>
                     <div className="stat-card-meta">{isExportReady ? 'Ready for export' : 'Not ready'}</div>
                   </div>
                   <div className="card stat-card">
                     <div className="stat-card-label">Workflow</div>
-                    <div className="stat-card-value">{isWorkflowComplete ? '✅' : '🔄'}</div>
+                    <div className="stat-card-value"><Badge label={isWorkflowComplete ? 'Complete' : 'In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} /></div>
                     <div className="stat-card-meta">{isWorkflowComplete ? 'Complete' : 'In progress'}</div>
                   </div>
                 </div>
@@ -173,7 +177,9 @@ export function AnalyticsPage() {
             </div>
           )}
 
-          <GovernancePanel projectId={currentProjectId} />
+          <DetailsDisclosure title="Governance Details">
+            <GovernancePanel projectId={currentProjectId} />
+          </DetailsDisclosure>
         </>
       )}
 
@@ -188,19 +194,19 @@ export function AnalyticsPage() {
         <>
           <div className="analytics-kpi-grid">
             <div className="analytics-kpi-card analytics-kpi-card--emphasis">
-              <div className="stat-card-label">Total Workflows</div>
+              <div className="stat-card-label">Writing Sessions</div>
               <div className="stat-card-value">{data.total_runs}</div>
               <div className="stat-card-meta">
                 {data.successful_runs} completed • {data.failed_runs} failed
               </div>
             </div>
             <div className="analytics-kpi-card analytics-kpi-card--emphasis">
-              <div className="stat-card-label">Completion Rate</div>
+              <div className="stat-card-label">Sessions Completed</div>
               <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
               <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
             </div>
             <div className="analytics-kpi-card analytics-kpi-card--emphasis">
-              <div className="stat-card-label">Editorial Pass Rate</div>
+              <div className="stat-card-label">Editorial Quality</div>
               <div className="stat-card-value">{formatPercent(data.qa_pass_rate)}</div>
               <Badge label={data.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={passRateVariant(data.qa_pass_rate)} />
             </div>
@@ -243,39 +249,44 @@ export function AnalyticsPage() {
 
       {/* Stage Progress Table */}
       {data && data.stage_aggregates && data.stage_aggregates.length > 0 && (
-        <Card title="Stage Progress" subtitle="Completion rate and timing by stage" className="analytics-surface-card">
-          <div className="analytics-table-wrapper">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Stage</th>
-                  <th>Workflows</th>
-                  <th>Pass Rate</th>
-                  <th>Avg Duration</th>
-                  <th>P95 Duration</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.stage_aggregates.map((stage) => (
-                  <tr key={stage.stage}>
-                    <td className="analytics-stage-name">{formatStageLabel(stage.stage)}</td>
-                    <td>{stage.total_runs}</td>
-                    <td>{formatPercent(stage.pass_rate)}</td>
-                    <td>{formatDuration(stage.avg_duration_ms)}</td>
-                    <td>{formatDuration(stage.p95_duration_ms)}</td>
-                    <td>
-                      <Badge
-                        label={stage.pass_rate >= 0.9 ? 'Healthy' : stage.pass_rate >= 0.7 ? 'Warning' : 'Critical'}
-                        variant={passRateVariant(stage.pass_rate)}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
+        <div>
+          <button className="btn btn-ghost btn-sm" style={{ marginBottom: '0.5rem' }} onClick={() => setShowStageDetails(v => !v)}>
+            {showStageDetails ? 'Hide Stage Details' : 'Show Stage Details'}
+          </button>
+          {showStageDetails && (
+            <Card title="Stage Progress" subtitle="Completion rate and timing by stage" className="analytics-surface-card">
+              <div className="analytics-table-wrapper">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>Sessions</th>
+                      <th>Success Rate</th>
+                      <th>Avg Duration</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.stage_aggregates.map((stage) => (
+                      <tr key={stage.stage}>
+                        <td className="analytics-stage-name">{formatStageLabel(stage.stage)}</td>
+                        <td>{stage.total_runs}</td>
+                        <td>{formatPercent(stage.pass_rate)}</td>
+                        <td>{formatDuration(stage.avg_duration_ms)}</td>
+                        <td>
+                          <Badge
+                            label={stage.pass_rate >= 0.9 ? 'Healthy' : stage.pass_rate >= 0.7 ? 'Warning' : 'Critical'}
+                            variant={passRateVariant(stage.pass_rate)}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          )}
+        </div>
       )}
 
       {/* Editorial Trends */}
@@ -289,7 +300,7 @@ export function AnalyticsPage() {
             {trends.trends.map((trend) => (
               <div key={trend.run_id} className="analytics-trend-item">
                 <div className="analytics-trend-header">
-                  <span className="analytics-trend-run">{trend.run_id}</span>
+                  <span className="analytics-trend-run"><span title={trend.run_id}>{trend.run_id.slice(0, 12)}...</span></span>
                   <Badge
                     label={formatQAStatus(trend.overall_status)}
                     variant={trend.overall_status === 'pass' ? 'success' : 'error'}

@@ -16,8 +16,8 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
 
 const SORT_OPTIONS = [
-  { label: 'Document ID (A-Z)', value: 'id-asc' },
-  { label: 'Document ID (Z-A)', value: 'id-desc' },
+  { label: 'Name (A-Z)', value: 'id-asc' },
+  { label: 'Name (Z-A)', value: 'id-desc' },
   { label: 'Document Type', value: 'type' },
   { label: 'Project', value: 'project' },
 ];
@@ -173,7 +173,7 @@ export function ArtifactBrowserPage() {
   const columns = [
     {
       key: 'artifact_id',
-      label: 'Document ID',
+      label: 'Reference',
       render: (row: ArtifactSummary) => <span className="text-mono text-sm truncate" title={row.artifact_id}>{row.artifact_id}</span>,
     },
     {
@@ -188,7 +188,7 @@ export function ArtifactBrowserPage() {
     },
     {
       key: 'checkpoint_id',
-      label: 'Workflow',
+      label: 'Session',
       render: (row: ArtifactSummary) => <span className="text-sm text-mono truncate" title={row.checkpoint_id || undefined}>{row.checkpoint_id || '—'}</span>,
     },
     {

@@ -153,9 +153,9 @@ export function AppLayout() {
   }, [setRailsCollapsed]);
 
   const projectNavGroups: Array<{ label: string; items: typeof PROJECT_NAV_ITEMS }> = [
-    { label: 'Create', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/workstation' || item.to === '/planning') },
-    { label: 'Browse', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/dashboard' || item.to === '/runs' || item.to === '/artifacts') },
-    { label: 'Analyze', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/analytics') },
+    { label: 'Write', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/workstation' || item.to === '/planning') },
+    { label: 'Manage', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/dashboard' || item.to === '/runs' || item.to === '/artifacts') },
+    { label: 'Track', items: PROJECT_NAV_ITEMS.filter((item) => item.to === '/analytics') },
   ];
 
   const ChevronGlobal = globalRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;

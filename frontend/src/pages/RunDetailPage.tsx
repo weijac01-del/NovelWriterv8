@@ -152,11 +152,11 @@ export function RunDetailPage() {
       {/* Header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">Workflow Detail</h1>
+          <h1 className="page-title">Session Detail</h1>
           <p className="page-subtitle">
             {runProjectTitle
-              ? `${runProjectTitle} — Follow this workflow session from launch through handoff`
-              : 'Follow the progress of a single writing session from launch through handoff'}
+              ? `${runProjectTitle} — Follow this session from start to finish`
+              : 'Follow this session from start to finish'}
           </p>
           <p className="text-xs text-muted text-mono">Workflow reference: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
@@ -195,7 +195,7 @@ export function RunDetailPage() {
       </div>
 
       <div className="mb-6">
-        <Card title="Workflow Health Summary" subtitle="Current workflow status">
+        <Card title="Session Progress" subtitle="Current workflow status">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />
@@ -215,7 +215,7 @@ export function RunDetailPage() {
       {/* Timeline */}
       {data.timeline.length > 0 && (
         <div className="mb-6">
-          <Card title="Workflow Timeline" subtitle="Step-by-step progress">
+          <Card title="Session Timeline" subtitle="Step-by-step progress">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
@@ -252,7 +252,7 @@ export function RunDetailPage() {
       {/* Graph visualization */}
       {data.graph.nodes.length > 0 && (
         <div className="mb-6">
-          <Card title="Workflow Map" subtitle="Stage progress overview">
+          <Card title="Stage Overview" subtitle="Stage progress overview">
             <div className="graph-node-list">
               {data.graph.nodes.map((node: GraphNode, i: number) => (
                 <div key={node.id}>
@@ -329,7 +329,7 @@ export function RunDetailPage() {
               <button className="btn btn-secondary" onClick={() => navigate('/new-project')}>Start New Project</button>
             </div>
             <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-              Open in Writing Studio to review, edit, or approve your documents with Blueprint governance.
+              Open in Writing Studio to review, edit, or approve your documents with Blueprint.
             </p>
           </Card>
         </div>
