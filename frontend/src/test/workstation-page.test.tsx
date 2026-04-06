@@ -1601,7 +1601,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getAllByText('Genre Bundle')[0]);
     await waitFor(() => expect(screen.getByText(/Current choice: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
     expect(screen.getByText(/Source: repo · Rights: owned/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Source notes: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Reference path: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Scene Plan'));
