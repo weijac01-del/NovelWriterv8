@@ -1572,6 +1572,9 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
     await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
 
+    // Project Status & Progress disclosure is collapsed by default — expand it first
+    await userEvent.click(screen.getByRole('button', { name: /Project Status & Progress/i }));
+
     // Workflow Details are collapsed by default — expand them
     await userEvent.click(screen.getByRole('button', { name: /Workflow Details/i }));
     expect(screen.getByText(/Open document: Novel Blueprint/i)).toBeInTheDocument();
@@ -1930,6 +1933,10 @@ describe('Archive Siege workstation page', () => {
     vi.mocked(getWorkflowState).mockResolvedValue(workflowWithGhost as never);
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    // Project Status & Progress disclosure is collapsed by default — expand it to reveal checkpoints
+    await waitFor(() => expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: /Project Status & Progress/i }));
 
     await waitFor(() => expect(screen.getByText('Ghost Checkpoint')).toBeInTheDocument());
 
