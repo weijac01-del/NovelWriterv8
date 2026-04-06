@@ -7,7 +7,6 @@ import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
-import { PlanningWorkspacePage } from './PlanningWorkspacePage';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { PlanningHubBoardRow } from '../components/planning/PlanningHubBoardRow';
@@ -23,6 +22,8 @@ export function PlanningHubPage() {
     setCurrentProject,
   } = useResolvedProject();
 
+  const [showAllBoards, setShowAllBoards] = useState(false);
+
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['planning-boards', currentProjectId],
     queryFn: () => getPlanningBoards(currentProjectId),
@@ -30,7 +31,7 @@ export function PlanningHubPage() {
   });
 
   if (resolution === 'resolving' || isLoading) {
-    return <LoadingSpinner message="Loading planning boards…" />;
+    return <LoadingSpinner message={`Loading planning boards\u2026`} />;
   }
 
   if (!hasProject) {
@@ -46,15 +47,13 @@ export function PlanningHubPage() {
     return (
       <EmptyState
         variant="error"
-        title="Couldn’t load planning boards"
+        title={`Couldn\u2019t load planning boards`}
         message="Planning Board is temporarily unavailable for this project."
         detail="Retry to load active planning boards and continue structural planning."
         action={{ label: 'Retry', onClick: () => refetch() }}
       />
     );
   }
-
-  const [showAllBoards, setShowAllBoards] = useState(false);
 
   const boards = data?.planning_boards ?? [];
   const primaryBoard = boards[0] ?? null;
@@ -68,7 +67,7 @@ export function PlanningHubPage() {
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">
-            {`${currentProjectTitle ?? currentProjectId} — Structural planning: chapter order, outline shaping, and corkboard views`}
+            {`${currentProjectTitle ?? currentProjectId} \u2014 Structural planning: chapter order, outline shaping, and corkboard views`}
           </p>
         </div>
       </div>
@@ -134,7 +133,7 @@ export function PlanningHubPage() {
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setShowAllBoards((v) => !v); } }}
               >
                 <h3 className="card-title">All Boards ({boards.length})</h3>
-                <span style={{ transform: showAllBoards ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.15s' }}>▾</span>
+                <span style={{ transform: showAllBoards ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.15s' }}>{'\u25BE'}</span>
               </div>
               {showAllBoards && (
                 <div className="card-body planning-hub-board-list-body">
