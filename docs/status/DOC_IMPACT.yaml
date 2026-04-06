@@ -7,13 +7,16 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Scoped UI-only change: added seed fields (genre, target chapters, word count,
-  structure model, premise) to ProjectSetupPage.tsx. These fields are passed via
-  the existing context: Record<string, string> API field. No new backend
-  endpoints, schema changes, governance behavior changes, or workflow semantics
-  were introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
+  Scoped UI-only changes: (1) added seed fields (genre, target chapters, word
+  count, structure model, premise) to ProjectSetupPage.tsx via the existing
+  context: Record<string, string> API field; (2) transformed BlueprintPage.tsx
+  from a launcher into an inline design workspace by fetching the spec artifact
+  detail and displaying extracted design fields. No new backend endpoints,
+  schema changes, governance behavior changes, or workflow semantics were
+  introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
 related_code_paths:
   - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/BlueprintPage.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
   - "Frontend build passed: `npx vite build`."
