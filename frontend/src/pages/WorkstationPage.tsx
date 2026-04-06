@@ -81,7 +81,6 @@ import {
   formatReviewStatus,
   formatRevisionLane,
   formatRevisionTaskStatus,
-  formatWorkflowMode,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -344,7 +343,6 @@ export function WorkstationPage() {
     hasProject,
     setCurrentProject,
   } = useResolvedProject();
-  const storedProjectMode = useModeStore((state) => state.storedMode);
   const requestedWorkspaceTab = searchParams.get('tab');
   const requestedFocus = searchParams.get('focus');
   const workstationFocus: WorkstationFocus | null = requestedFocus === 'editorial'
@@ -599,7 +597,6 @@ export function WorkstationPage() {
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
-  const visibleWorkflowMode = workflowMode ?? storedProjectMode;
   const selectedFrameworkLabel = useMemo(() => {
     const frameworkId = runtimeCatalog?.selected_framework_id;
     if (frameworkId) {
@@ -727,7 +724,6 @@ export function WorkstationPage() {
   const planningSourceLabel = planningQuery.data?.planning_source ?? 'Planning details pending';
   const selectedBlueprintLabel = selectedSpecId || 'Choose a Blueprint to continue';
   const selectedDocumentLabel = artifactId || 'Choose a document to continue';
-  const workflowModeLabel = visibleWorkflowMode ? formatWorkflowMode(visibleWorkflowMode) : 'Mode details pending';
   const currentWorkspaceMeta = workspaceTab === 'overview'
     ? `${currentCheckpointLabel} · Governed project status and next actions`
     : workspaceTab === 'planning'
@@ -2450,7 +2446,7 @@ export function WorkstationPage() {
                     </button>
                   </>
                 ) : null}
-                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Finalize Blueprint</button>}
+                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Review &amp; Lock Blueprint</button>}
                 {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}
                 {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>Save</button>}
               </div>
@@ -2506,9 +2502,9 @@ export function WorkstationPage() {
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
             {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
               const tabLabel: Record<string, string> = {
-                checkpoint: 'Status',
+                checkpoint: 'Readiness',
                 history: 'History',
-                lineage: 'Versions',
+                lineage: 'Version Tree',
                 diff: 'Compare',
                 export: 'Export',
               };

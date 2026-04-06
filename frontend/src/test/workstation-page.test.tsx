@@ -1653,8 +1653,8 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getByText('Novel Blueprint'));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Check & Lock Blueprint' })).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: 'Check & Lock Blueprint' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Review & Lock Blueprint' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Review & Lock Blueprint' }));
     expect(validateAndLockArtifact).toHaveBeenCalledWith('SPEC-000001');
 
     await userEvent.click(screen.getByRole('button', { name: 'Unlock' }));
@@ -1695,7 +1695,7 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Archive Siege' })).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Chapter Queue'));
+    await userEvent.click(screen.getByRole('button', { name: 'Chapters' }));
 
     await userEvent.click(await screen.findByRole('button', { name: /3\. Silent Catalog/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Generate Draft' })).toBeInTheDocument());
@@ -1782,9 +1782,9 @@ describe('Archive Siege workstation page', () => {
       project: archiveSiegeProject,
     });
 
-    // Wait for the page to render, then open the Chapter Queue disclosure before asserting its content
-    await screen.findByText('Chapter Queue');
-    await user.click(screen.getByText('Chapter Queue'));
+    // Wait for the page to render, then open the Chapters disclosure before asserting its content
+    await screen.findByRole('button', { name: 'Chapters' });
+    await user.click(screen.getByRole('button', { name: 'Chapters' }));
     await waitFor(() =>
       expect(
         screen.getByText(/Your project has no chapters yet/i),
@@ -1794,7 +1794,7 @@ describe('Archive Siege workstation page', () => {
     await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);
 
     await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
-    await waitFor(() => expect(screen.getByText('Chapter Queue')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Chapters' })).toBeInTheDocument());
   });
 
   it('keeps Writing Studio usable when the binder graph request fails', async () => {
@@ -1824,8 +1824,8 @@ describe('Archive Siege workstation page', () => {
     });
 
     expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
-    // Chapter Queue disclosure is collapsed by default — open it before asserting its content
-    await userEvent.click(screen.getByText('Chapter Queue'));
+    // Chapters disclosure is collapsed by default — open it before asserting its content
+    await userEvent.click(screen.getByRole('button', { name: 'Chapters' }));
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
     expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
     expect(getChapterPackets).not.toHaveBeenCalled();

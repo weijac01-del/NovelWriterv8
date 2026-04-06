@@ -19,14 +19,14 @@ const MODE_OPTIONS: Array<{
     key: 'hybrid',
     title: 'Guided & Flexible',
     subtitle: 'Full creative freedom with structured checkpoints.',
-    description: 'Edit your project plan anytime, revise as you go. Stale documents produce warnings, not hard blockers. Ideal for most writers.',
+    description: 'Edit your Blueprint anytime, revise as you go. Stale documents produce warnings, not hard blockers. Ideal for most writers.',
     badge: 'Recommended',
   },
   {
     key: 'quick_draft',
     title: 'Fast & Focused',
     subtitle: 'Streamlined path to a complete draft.',
-    description: 'Stronger locks, fewer decisions, faster output. Your project plan is finalized before drafting begins. Best when you want speed over flexibility.',
+    description: 'Stronger locks, fewer decisions, faster output. Your Blueprint must be locked before drafting begins. Best when you want speed over flexibility.',
   },
 ];
 
@@ -51,7 +51,7 @@ export function ProjectSetupPage() {
       setCurrentProject(project, project.title);
       setMode(project.workflow_mode ?? workflowMode);
       queryClient.invalidateQueries({ queryKey: ['projects'] });
-      addToast('Project created — let's get started.', 'success');
+      addToast('Project created — opening guided Workflow.', 'success');
       // Auto-advance directly to guided workflow
       navigate(buildProjectPath('/new-run', project.project_id));
     },
@@ -126,7 +126,7 @@ export function ProjectSetupPage() {
               disabled={submitDisabled}
               onClick={() => createProjectMutation.mutate()}
             >
-              {createProjectMutation.isPending ? 'Creating…' : 'Create Project & Begin'}
+              {createProjectMutation.isPending ? 'Creating…' : 'Create Project & Start Workflow'}
             </button>
           </div>
         </div>

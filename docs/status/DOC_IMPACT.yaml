@@ -7,34 +7,27 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass adds a supplementary walkthrough document under docs/audits that
-  explains the already-implemented current frontend user flow. It does not
-  change runtime behavior, canonical architecture authority, current-state
-  truth, or the active issue ledger.
+  This pass restores canonical writer-facing terminology on existing frontend
+  surfaces after a UI copy refactor drifted from architecture canon. It does
+  not change runtime behavior, architecture authority, current-state truth, or
+  the active issue ledger; it only realigns visible product language and keeps
+  non-terminology UI cleanup intact.
 related_code_paths:
-  - docs/audits/current-state-user-workflow-walkthrough-2026-04-06.md
+  - docs/architecture/README.md
+  - docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md
   - docs/CURRENT_STATE.md
   - docs/ACTIVE_ISSUES.md
-  - frontend/src/App.tsx
   - frontend/src/components/layout/AppLayout.tsx
   - frontend/src/components/layout/navigationContract.ts
-  - frontend/src/hooks/useResolvedProject.ts
-  - frontend/src/hooks/useProjectHandoffState.ts
-  - frontend/src/pages/ProjectSelectionPage.tsx
   - frontend/src/pages/ProjectSetupPage.tsx
-  - frontend/src/pages/GoldenPathPage.tsx
   - frontend/src/pages/DashboardPage.tsx
   - frontend/src/pages/RunsPage.tsx
   - frontend/src/pages/RunDetailPage.tsx
   - frontend/src/pages/ArtifactBrowserPage.tsx
-  - frontend/src/pages/ArtifactDetailPage.tsx
-  - frontend/src/pages/EditorPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/pages/PlanningWorkspacePage.tsx
   - frontend/src/pages/AnalyticsPage.tsx
-  - frontend/src/pages/SearchPage.tsx
-  - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/utils/displayLabels.ts
 verification_summary:
-  - "Docs-only change; no runtime behavior or architecture modified."
-  - "Walkthrough claims were derived from direct inspection of current frontend routes, stores, hooks, and page wiring."
+  - "User-facing terminology was realigned to canon without changing runtime behavior."
+  - "Targeted frontend validation passed: `npx vitest run src/test/display-labels.test.ts src/test/navigation-contract.test.ts src/test/analytics-truth.test.tsx src/test/artifact-browser.test.tsx src/test/artifact-browser-truth.test.tsx src/test/dashboard-page.test.tsx src/test/runs-page.test.tsx src/test/run-detail-truth.test.tsx src/test/workstation-page.test.tsx`."
+  - "Frontend type-check passed: `cd frontend && npx tsc -b --noEmit`."

@@ -324,15 +324,15 @@ export const WORKFLOW_MODE_LABELS: Record<string, string> = {
 
 export const WORKFLOW_MODE_NOTES: Record<string, string> = {
   hybrid:
-    'Hybrid uses your project plan as the baseline while allowing later changes through review.',
+    'Hybrid keeps the Blueprint as the governing baseline while allowing later changes through review.',
   quick_draft:
-    'Quick Draft uses a stricter structure. Your project plan must be finalized and changes to it require explicit review.',
+    'Quick Draft uses the strongest lock posture. Your Blueprint must be locked and changes to it require explicit review.',
   heavy_outliner:
-    'Heavy Outliner uses your project plan as the baseline while expecting a denser planning stack before drafting.',
+    'Heavy Outliner keeps the Blueprint as the governing baseline while expecting a denser planning stack before drafting.',
   discovery:
-    'Discovery uses your project plan as the baseline while allowing more structure to emerge through drafting and later review.',
+    'Discovery keeps the Blueprint as the governing baseline while allowing more structure to emerge through drafting and later review.',
   series:
-    'Series uses your project plan as the baseline while carrying stronger continuity and canon obligations across linked documents.',
+    'Series keeps the Blueprint as the governing baseline while carrying stronger continuity and canon obligations across linked documents.',
 };
 
 export function formatWorkflowMode(mode: string): string {
@@ -345,8 +345,8 @@ export function formatWorkflowModeNote(
 ): string {
   if (!mode) return defaultMode
     ? 'Hybrid is the recommended default mode for this project.'
-    : 'Workflow mode changes defaults, warnings, and project behavior.';
-  const base = WORKFLOW_MODE_NOTES[mode] ?? `${formatWorkflowMode(mode)} changes defaults, warnings, and project behavior.`;
+    : 'Workflow mode changes defaults, warnings, and governance posture across the project.';
+  const base = WORKFLOW_MODE_NOTES[mode] ?? `${formatWorkflowMode(mode)} changes defaults, warnings, and governance posture across the project.`;
   if (defaultMode && mode === 'hybrid') {
     return `${base} Hybrid is the accepted default mode.`;
   }
