@@ -263,7 +263,7 @@ describe('editor page', () => {
 
     expect(screen.getByText('Unsaved changes')).toBeInTheDocument();
 
-    await userEvent.click(screen.getAllByRole('button', { name: /check for issues/i })[0]);
+    await userEvent.click(screen.getAllByRole('button', { name: /run readiness check/i })[0]);
     await waitFor(() => expect(validateArtifact).toHaveBeenCalled());
   });
 

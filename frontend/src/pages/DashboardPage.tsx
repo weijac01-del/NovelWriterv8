@@ -13,7 +13,7 @@ import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
-import { surfaceIcon, formatProjectState } from '../utils/displayLabels';
+import { surfaceIcon, formatProjectState, formatWorkflowStatus } from '../utils/displayLabels';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -81,7 +81,7 @@ export function DashboardPage() {
     {
       key: 'status',
       label: 'Status',
-      render: (row: RunSummary) => <Badge label={row.status ?? '—'} variant={statusVariant(row.status)} />,
+      render: (row: RunSummary) => <Badge label={row.status ? formatWorkflowStatus(row.status) : '—'} variant={statusVariant(row.status)} />,
     },
     {
       key: 'created_at',

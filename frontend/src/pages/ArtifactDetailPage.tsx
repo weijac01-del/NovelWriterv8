@@ -474,7 +474,7 @@ export function ArtifactDetailPage() {
   const renderLineage = () => {
     if (lineageQuery.isLoading) return <LoadingSpinner size="sm" message="Loading lineage…" />;
     const lineage = lineageQuery.data;
-    if (!lineage) return <p className="text-muted text-sm">No lineage data available.</p>;
+    if (!lineage) return <p className="text-muted text-sm">Version Tree is not available for this document yet. Save new versions to build a version history here.</p>;
 
     return (
       <Card title="Version Tree">

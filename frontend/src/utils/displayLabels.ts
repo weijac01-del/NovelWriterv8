@@ -181,6 +181,7 @@ export const WORKFLOW_STATUS_LABELS: Record<string, string> = {
   running: 'In Progress',
   failed: 'Failed',
   pending: 'Pending',
+  ready: 'Ready',
   unknown: 'Status unavailable',
 };
 
@@ -487,4 +488,50 @@ export const SURFACE_ICONS: Record<string, string> = {
 
 export function surfaceIcon(surface: string): string {
   return SURFACE_ICONS[surface] ?? '→';
+}
+
+// ---------------------------------------------------------------------------
+// Continuity proposal status labels
+// ---------------------------------------------------------------------------
+
+/** Maps continuity proposal status values → writer-facing labels. */
+export const PROPOSAL_STATUS_LABELS: Record<string, string> = {
+  pending: 'Pending Review',
+  committed: 'Committed',
+  rejected: 'Rejected',
+};
+
+export function formatProposalStatus(status: string): string {
+  return PROPOSAL_STATUS_LABELS[status] ?? unmappedKeyWarning('proposal status', status);
+}
+
+// ---------------------------------------------------------------------------
+// Revision task status labels
+// ---------------------------------------------------------------------------
+
+/** Maps revision task status values → writer-facing labels. */
+export const REVISION_TASK_STATUS_LABELS: Record<string, string> = {
+  pending: 'Pending',
+  in_progress: 'In Progress',
+  completed: 'Completed',
+  rejected: 'Rejected',
+};
+
+export function formatRevisionTaskStatus(status: string): string {
+  return REVISION_TASK_STATUS_LABELS[status] ?? unmappedKeyWarning('revision task status', status);
+}
+
+// ---------------------------------------------------------------------------
+// Planning model labels
+// ---------------------------------------------------------------------------
+
+/** Maps planning model internal keys → writer-facing labels. */
+export const PLANNING_MODEL_LABELS: Record<string, string> = {
+  scene_plan: 'Scene Planning',
+  binder: 'Binder Planning',
+  outline: 'Outline Planning',
+};
+
+export function formatPlanningModel(model: string): string {
+  return PLANNING_MODEL_LABELS[model] ?? unmappedKeyWarning('planning model', model);
 }

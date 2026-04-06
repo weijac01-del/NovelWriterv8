@@ -74,9 +74,13 @@ import {
   formatApprovalStatus,
   formatArtifactType,
   formatLockStatus,
+  formatPlanningModel,
+  formatProposalStatus,
+  formatQAStatus,
   formatQueueState,
   formatReviewStatus,
   formatRevisionLane,
+  formatRevisionTaskStatus,
   formatWorkflowMode,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
@@ -1183,7 +1187,7 @@ export function WorkstationPage() {
       {/* Mode indicator — real mode truth from store */}
       <div className="flex items-center gap-2 flex-wrap">
         <ModeIndicator mode={workflowMode} compact onRequestTransition={() => setShowModeDialog(true)} />
-        <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
+        {workflowQuery.data?.status && <Badge label={formatWorkflowStatus(workflowQuery.data.status)} variant="neutral" />}
       </div>
 
       {/* Mode-aware guidance */}
@@ -1264,7 +1268,7 @@ export function WorkstationPage() {
         onClick={() => setShowSystemDetail((prev) => !prev)}
       >
         <span style={{ transform: showSystemDetail ? 'rotate(0)' : 'rotate(-90deg)', transition: 'transform 0.15s', display: 'inline-block' }}>▼</span>
-        System details
+        Workflow Details
       </button>
       {showSystemDetail && (
         <div className="flex flex-col gap-1 text-xs text-muted">
@@ -1574,7 +1578,7 @@ export function WorkstationPage() {
           {selectedPacket.continuity_proposals.map((proposal) => (
             <div key={proposal.proposal_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
-                <Badge label={proposal.status} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'neutral'} />
+                <Badge label={formatProposalStatus(proposal.status)} variant={proposal.status === 'committed' ? 'success' : proposal.status === 'rejected' ? 'error' : 'neutral'} />
                 <span className="text-sm" style={{ fontWeight: 500 }}>{proposal.label}</span>
               </div>
               <p className="ws-console-section-row">{proposal.value}</p>
@@ -1602,7 +1606,7 @@ export function WorkstationPage() {
           {selectedPacket.qa_gate_results.map((gate) => (
             <div key={gate.gate_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
-                <Badge label={gate.status} variant={statusVariant(gate.status)} />
+                <Badge label={formatQAStatus(gate.status)} variant={statusVariant(gate.status)} />
                 <span className="text-sm" style={{ fontWeight: 500 }}>{gate.label}</span>
               </div>
               <p className="ws-console-section-row">{gate.notes}</p>
@@ -1634,7 +1638,7 @@ export function WorkstationPage() {
             <div key={task.task_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">
                 <Badge label={formatRevisionLane(task.lane)} variant="info" />
-                <Badge label={task.status} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'neutral'} />
+                <Badge label={formatRevisionTaskStatus(task.status)} variant={task.status === 'completed' ? 'success' : task.status === 'rejected' ? 'error' : 'neutral'} />
                 <span className="text-sm" style={{ fontWeight: 500 }}>{task.title}</span>
               </div>
               <p className="ws-console-section-row">{task.description}</p>
@@ -1912,7 +1916,9 @@ export function WorkstationPage() {
               />
             </div>
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
-              <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
+              {planningQuery.data?.planning_model && (
+                <span>Planning method: {formatPlanningModel(planningQuery.data.planning_model)}</span>
+              )}
               <span>Story structure framework: {selectedFrameworkLabel ?? 'Choose a framework to continue'}</span>
               <span>Blueprint Version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
               <span>Context: Planning Board inside Writing Studio</span>
@@ -1997,7 +2003,7 @@ export function WorkstationPage() {
                         <span className="ws-outliner-title">{row.title || 'Title still needed'}</span>
                         <span className="ws-outliner-meta">{row.structure_role} · {row.pov} · {row.target_words} words</span>
                       </span>
-                      <Badge label={row.status} variant={statusVariant(row.status)} />
+                      <Badge label={formatQueueState(row.status)} variant={statusVariant(row.status)} />
                     </button>
                   ))}
                 </div>
@@ -2008,7 +2014,7 @@ export function WorkstationPage() {
                     <article key={row.id} className="ws-corkcard">
                       <div className="ws-corkcard-head">
                         <span className="ws-corkcard-chapter">Chapter {row.chapter_number}</span>
-                        <Badge label={row.status} variant={statusVariant(row.status)} />
+                        <Badge label={formatQueueState(row.status)} variant={statusVariant(row.status)} />
                       </div>
                       <h4>{row.title || 'Title still needed'}</h4>
                       <p>{row.notes?.trim() || 'Add planning notes before this scene is ready.'}</p>
@@ -2147,7 +2153,7 @@ export function WorkstationPage() {
             ))}
           </select>
           {diffQuery.isLoading && <LoadingSpinner size="sm" message="Preparing diff…" />}
-          {!diffQuery.isLoading && diffQuery.data?.diff ? <DiffPanel diff={diffQuery.data.diff} /> : (!diffQuery.isLoading && <p className="text-xs text-muted">Choose a revision to compare.</p>)}
+          {!diffQuery.isLoading && diffQuery.data?.diff ? <DiffPanel diff={diffQuery.data.diff} /> : (!diffQuery.isLoading && <p className="text-xs text-muted">Choose a version to compare.</p>)}
         </>
       );
     }
@@ -2319,7 +2325,7 @@ export function WorkstationPage() {
           </div>
         </div>
         <div className="project-context-bar-meta">
-          <Badge label={formatWorkflowStatus(workflowQuery.data?.status ?? 'ready')} variant="neutral" />
+          {workflowQuery.data?.status && <Badge label={formatWorkflowStatus(workflowQuery.data.status)} variant="neutral" />}
           <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Overview</button>
         </div>
       </div>

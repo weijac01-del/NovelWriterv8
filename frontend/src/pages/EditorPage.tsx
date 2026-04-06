@@ -587,7 +587,7 @@ export function EditorPage() {
             disabled={isValidating}
             title="Check that all required fields are complete and consistent"
           >
-            {isValidating ? '…' : '✓'} Check for Issues
+            {isValidating ? '…' : '✓'} Run Readiness Check
           </button>
           {isSpecReviewFlow && !isLocked && (
             <button
@@ -636,7 +636,7 @@ export function EditorPage() {
         </div>
       </div>
       <p className="text-xs text-muted" style={{ margin: '8px 0 12px' }}>
-        Review and refine this document using the guided editor. Run readiness checks to validate before saving or locking.
+        Review and refine this document using the guided editor. Run readiness checks to confirm completeness before saving or locking.
       </p>
       <p className="text-xs text-muted" role="status" style={{ margin: '0 0 12px' }}>
         {modeGuidance}

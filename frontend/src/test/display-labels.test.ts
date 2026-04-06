@@ -6,6 +6,10 @@ import {
   formatLockStatus,
   formatWorkflowMode,
   formatWorkflowModeNote,
+  formatWorkflowStatus,
+  formatProposalStatus,
+  formatRevisionTaskStatus,
+  formatPlanningModel,
   STAGE_LABELS,
   ARTIFACT_TYPE_LABELS,
 } from '../utils/displayLabels';
@@ -87,6 +91,64 @@ describe('displayLabels utilities', () => {
     it('provides governance-aware mode notes', () => {
       expect(formatWorkflowModeNote('hybrid', true)).toContain('Hybrid is the accepted default mode');
       expect(formatWorkflowModeNote('quick_draft')).toContain('strongest lock posture');
+    });
+  });
+
+  describe('formatWorkflowStatus', () => {
+    it('maps known workflow status values to writer-facing labels', () => {
+      expect(formatWorkflowStatus('completed')).toBe('Completed');
+      expect(formatWorkflowStatus('running')).toBe('In Progress');
+      expect(formatWorkflowStatus('failed')).toBe('Failed');
+      expect(formatWorkflowStatus('pending')).toBe('Pending');
+      expect(formatWorkflowStatus('ready')).toBe('Ready');
+      expect(formatWorkflowStatus('unknown')).toBe('Status unavailable');
+    });
+
+    it('returns warning copy for unmapped status values', () => {
+      expect(formatWorkflowStatus('some_new_state')).toBe('Status needs review');
+    });
+  });
+
+  describe('formatProposalStatus', () => {
+    it('maps continuity proposal status values to writer-facing labels', () => {
+      expect(formatProposalStatus('pending')).toBe('Pending Review');
+      expect(formatProposalStatus('committed')).toBe('Committed');
+      expect(formatProposalStatus('rejected')).toBe('Rejected');
+    });
+
+    it('returns warning label for unknown proposal status', () => {
+      expect(formatProposalStatus('unknown_state')).toBe('[Unknown proposal status: unknown_state]');
+    });
+  });
+
+  describe('formatRevisionTaskStatus', () => {
+    it('maps revision task status values to writer-facing labels', () => {
+      expect(formatRevisionTaskStatus('pending')).toBe('Pending');
+      expect(formatRevisionTaskStatus('in_progress')).toBe('In Progress');
+      expect(formatRevisionTaskStatus('completed')).toBe('Completed');
+      expect(formatRevisionTaskStatus('rejected')).toBe('Rejected');
+    });
+
+    it('returns warning label for unknown revision task status', () => {
+      expect(formatRevisionTaskStatus('some_unknown_status')).toBe('[Unknown revision task status: some_unknown_status]');
+    });
+  });
+
+  describe('formatPlanningModel', () => {
+    it('maps planning model internal keys to writer-facing labels', () => {
+      expect(formatPlanningModel('scene_plan')).toBe('Scene Planning');
+      expect(formatPlanningModel('binder')).toBe('Binder Planning');
+      expect(formatPlanningModel('outline')).toBe('Outline Planning');
+    });
+
+    it('never exposes the raw internal key scene_plan to writers', () => {
+      // The internal key 'scene_plan' must not pass through as-is
+      expect(formatPlanningModel('scene_plan')).not.toBe('scene_plan');
+      expect(formatPlanningModel('scene_plan')).not.toContain('_');
+    });
+
+    it('returns warning label for unknown planning model keys', () => {
+      expect(formatPlanningModel('unknown_model')).toBe('[Unknown planning model: unknown_model]');
     });
   });
 });

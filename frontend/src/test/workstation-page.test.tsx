@@ -1572,8 +1572,8 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
     await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
 
-    // System details are collapsed by default — expand them
-    await userEvent.click(screen.getByRole('button', { name: /System details/i }));
+    // Workflow Details are collapsed by default — expand them
+    await userEvent.click(screen.getByRole('button', { name: /Workflow Details/i }));
     expect(screen.getByText(/Open document: Novel Blueprint/i)).toBeInTheDocument();
     expect(screen.getByText(/Next review gate: Planning/i)).toBeInTheDocument();
     expect(screen.getByText(/Pre-draft readiness: Blocked \(4\/5\)/i)).toBeInTheDocument();
