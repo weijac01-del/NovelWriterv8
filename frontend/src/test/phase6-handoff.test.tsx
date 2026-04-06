@@ -221,7 +221,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
       expect(readyMatches.length).toBeGreaterThanOrEqual(1);
       expect(await screen.findByTestId('handoff-surface-export')).toHaveAttribute(
         'href',
-        '/workstation?project_id=PROJ-HANDOFF&focus=export&inspector=export',
+        '/export?project_id=PROJ-HANDOFF&focus=export&inspector=export',
       );
     });
   });

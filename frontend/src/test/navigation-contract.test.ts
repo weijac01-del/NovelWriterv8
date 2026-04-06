@@ -17,21 +17,19 @@ describe('navigation contract', () => {
   it('keeps project rail limited to project actions', () => {
     expect(PROJECT_NAV_ITEMS.map((item) => item.to)).toEqual([
       '/dashboard',
-      '/runs',
-      '/artifacts',
+      '/blueprint',
       '/workstation',
       '/planning',
-      '/analytics',
+      '/export',
     ]);
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
     expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'View project status and next steps.',
-      'Review past workflows.',
-      'Browse project documents.',
-      'Open Writing Studio.',
+      'Project home — status, progress, next steps.',
+      'Novel design — structure, characters, planning docs.',
+      'Write and edit documents.',
       'Plan chapters and story structure.',
-      'Track progress and quality.',
+      'Export readiness and packaging.',
     ]);
   });
 

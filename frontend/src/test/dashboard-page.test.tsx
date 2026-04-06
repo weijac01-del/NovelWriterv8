@@ -106,7 +106,7 @@ describe('dashboard project context behavior', () => {
     );
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument(),
     );
 
     await user.click(screen.getByTestId('dashboard-handoff-primary-planning-board'));
@@ -126,7 +126,7 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(
-      await screen.findByText('Open a project to start using Project Overview.'),
+      await screen.findByText('Open a project to start using Home.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose Project' })).toBeInTheDocument();
     expect(getRuns).not.toHaveBeenCalled();
