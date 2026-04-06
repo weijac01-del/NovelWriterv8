@@ -202,9 +202,18 @@ export function BlueprintPage() {
     );
   }, [artifactsQuery.data?.artifacts]);
 
-  const planningDocMap = useMemo(() => {
-    const map = new Map<string, ArtifactSummary>();
-    planningDocs.forEach(doc => map.set(doc.type, doc));
+  // Group planning docs by type, preserving all artifacts (not just one per type).
+  const planningDocsByType = useMemo(() => {
+    const map = new Map<string, ArtifactSummary[]>();
+    planningDocs.forEach((doc) => {
+      const group = map.get(doc.type) ?? [];
+      group.push(doc);
+      map.set(doc.type, group);
+    });
+    // Sort each group by updated_at descending so the most recent appears first.
+    for (const group of map.values()) {
+      group.sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''));
+    }
     return map;
   }, [planningDocs]);
 
@@ -371,37 +380,42 @@ export function BlueprintPage() {
         <div className="card-body">
           <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
             {PLANNING_DOC_TEMPLATES.map((template) => {
-              const doc = planningDocMap.get(template.type);
-              if (doc) {
-                const isLocked = doc.lock_status === 'locked';
-                return (
-                  <div key={template.type} className="card" style={{ padding: 'var(--space-4)' }}>
-                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                      <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
-                      <Badge
-                        label={isLocked ? 'Locked' : 'Draft'}
-                        variant={isLocked ? 'success' : 'info'}
-                      />
+              const docs = planningDocsByType.get(template.type) ?? [];
+              if (docs.length > 0) {
+                return docs.map((doc) => {
+                  const isLocked = doc.lock_status === 'locked';
+                  return (
+                    <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
+                      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
+                        <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
+                        <Badge
+                          label={isLocked ? 'Locked' : 'Draft'}
+                          variant={isLocked ? 'success' : 'info'}
+                        />
+                      </div>
+                      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                        {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
+                        {docs.length > 1 && (
+                          <> · {doc.artifact_id.slice(0, 8)}</>
+                        )}
+                      </p>
+                      <div className="flex gap-2">
+                        <Link
+                          to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
+                          className="btn btn-ghost btn-sm"
+                        >
+                          Edit in Writing Studio
+                        </Link>
+                        <Link
+                          to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
+                          className="btn btn-ghost btn-sm"
+                        >
+                          View Details
+                        </Link>
+                      </div>
                     </div>
-                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                      {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
-                    </p>
-                    <div className="flex gap-2">
-                      <Link
-                        to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                        className="btn btn-ghost btn-sm"
-                      >
-                        Edit in Writing Studio
-                      </Link>
-                      <Link
-                        to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
-                        className="btn btn-ghost btn-sm"
-                      >
-                        View Details
-                      </Link>
-                    </div>
-                  </div>
-                );
+                  );
+                });
               }
               return (
                 <div
