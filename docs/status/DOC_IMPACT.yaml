@@ -2,27 +2,19 @@
 # docs/CURRENT_STATE.md or docs/ACTIVE_ISSUES.md.
 
 result: no_doc_impact
-current_state_updated: true
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - "Frontend control plane description updated for 5-surface IA"
+current_state_sections: []
 active_issues_changes: []
 justification: >
-  docs/CURRENT_STATE.md was updated earlier in this branch to reflect the new
-  5-surface project navigation (Home, Blueprint, Writing Studio, Planning Board,
-  Export) and the demotion of Workflow History, Documents, and Progress & Quality
-  to child/detail routes. No further doc changes needed.
+  Scoped UI-only change: added seed fields (genre, target chapters, word count,
+  structure model, premise) to ProjectSetupPage.tsx. These fields are passed via
+  the existing context: Record<string, string> API field. No new backend
+  endpoints, schema changes, governance behavior changes, or workflow semantics
+  were introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
 related_code_paths:
-  - docs/CURRENT_STATE.md
-  - frontend/src/components/layout/navigationContract.ts
-  - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/pages/ExportPage.tsx
-  - frontend/src/pages/DashboardPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/store/appStore.ts
-  - frontend/src/App.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
 verification_summary:
+  - "Frontend type-check passed: `npx tsc -b --noEmit`."
+  - "Frontend build passed: `npx vite build`."
   - "Full frontend test suite passes: 351/351 tests green."
-  - "Frontend type-check passed: `cd frontend && npx tsc -b --noEmit`."
-  - "Blueprint page only surfaces artifact-based documents with real Writing Studio edit support."
