@@ -189,7 +189,7 @@ describe('workstation truth', () => {
     expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
 
     // Chapter Queue disclosure is collapsed by default — open it before asserting its content
-    await userEvent.click(screen.getByText('Chapter Queue'));
+    await userEvent.click(screen.getByText('Chapters'));
     expect(
       screen.getByText(/Chapter packets will appear after Blueprint generation\./i),
     ).toBeInTheDocument();
@@ -294,7 +294,7 @@ describe('workstation truth', () => {
     });
 
     // Chapter Queue disclosure is collapsed by default — wait for page, then open it
-    await userEvent.click(await screen.findByText('Chapter Queue'));
+    await userEvent.click(await screen.findByText('Chapters'));
 
     await waitFor(() =>
       expect(
