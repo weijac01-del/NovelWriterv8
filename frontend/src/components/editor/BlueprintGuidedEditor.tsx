@@ -106,7 +106,7 @@ function sectionIssueCount(errors: ValidationError[], section: EditorProfileWrit
 
 function optionLabel(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
   if (!id) return null;
-  return options.find((option) => option.id === id)?.label ?? `[Missing option label: ${id}]`;
+  return options.find((option) => option.id === id)?.label ?? 'Selection details unavailable';
 }
 
 function optionSummary(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
@@ -115,7 +115,7 @@ function optionSummary(options: EditorProfileFieldOption[], id: string | null | 
 }
 
 function titleCaseFallback(value: string): string {
-  return `[Missing label: ${value}]`;
+  return value.replace(/_/g, ' ').replace(/\b\w/g, (match) => match.toUpperCase());
 }
 
 function StringListEditor({
@@ -237,7 +237,7 @@ export function BlueprintGuidedEditor({
   const editorialRuleOptions = fieldOptions['runtime_controls.selected_packs.editorial_rule_pack_id'] ?? [];
   const narrativeGraphOptions = fieldOptions['runtime_controls.selected_packs.narrative_graph_id'] ?? [];
 
-  const sourceModeLabel = profile?.source_mode_label ?? '[Source label unavailable]';
+  const sourceModeLabel = profile?.source_mode_label ?? 'Advanced Source';
   const requiredSectionIds = [
     'premise-positioning',
     'story-structure',
@@ -251,25 +251,9 @@ export function BlueprintGuidedEditor({
   const requiredObjectPaths = [
     'metadata',
     'commercial_positioning',
-    'commercial_positioning.trope_bundle',
     'story_architecture',
-    'setting_plan',
     'chapter_plan',
     'style_controls',
-    'runtime_controls',
-    'runtime_controls.selected_packs',
-    'continuity_plan',
-    'revision_posture',
-    'export_posture',
-    'export_posture.working_bundle',
-    'export_posture.release_bundle',
-  ];
-  const requiredArrayPaths = [
-    'characters',
-    'relationships',
-    'world_rules',
-    'qa_expectations',
-    'child_document_summaries',
   ];
   const missingSections = requiredSectionIds.filter(
     (sectionId) => !sections.some((section) => section.id === sectionId),
@@ -277,28 +261,29 @@ export function BlueprintGuidedEditor({
   const malformedObjectPaths = requiredObjectPaths.filter(
     (path) => !isPlainObject(getValue(data, path)),
   );
-  const malformedArrayPaths = requiredArrayPaths.filter(
-    (path) => !Array.isArray(getValue(data, path)),
-  );
-  const contractIssues = [
-    ...(!profile ? ['Blueprint editor profile is missing.'] : []),
-    ...(sections.length === 0 ? ['Blueprint editor sections are missing from the editor contract.'] : []),
-    ...(Object.keys(labels).length === 0 ? ['Blueprint editor field labels are missing from the editor contract.'] : []),
-    ...missingSections.map((sectionId) => `Blueprint editor section is missing: ${sectionId}.`),
-    ...malformedObjectPaths.map((path) => `Blueprint data is missing required object data at ${path}.`),
-    ...malformedArrayPaths.map((path) => `Blueprint data is missing required list data at ${path}.`),
+  const blockingReasons = [
+    ...(!profile ? ['The Blueprint editor setup is unavailable right now.'] : []),
+    ...(sections.length === 0 || missingSections.length > 0
+      ? ['This Blueprint is missing editor sections needed for guided editing.']
+      : []),
+    ...(Object.keys(labels).length === 0
+      ? ['This Blueprint is missing field labels needed for guided editing.']
+      : []),
+    ...(malformedObjectPaths.length > 0
+      ? ['This Blueprint is missing required planning structure for guided editing.']
+      : []),
   ];
-  if (contractIssues.length > 0) {
+  if (blockingReasons.length > 0) {
     return (
       <div className="editor-body" style={{ display: 'grid', gap: 16 }}>
         <div style={sectionCardStyle}>
-          <h3 style={{ marginTop: 0 }}>Blueprint guided editor blocked</h3>
+          <h3 style={{ marginTop: 0 }}>Blueprint editor unavailable</h3>
           <p className="text-xs text-muted">
-            The Blueprint editor contract is incomplete, so this surface will not invent missing sections, labels, or data.
+            Guided editing is paused until the Blueprint structure and editor setup are complete.
           </p>
           <ul className="text-xs text-muted" style={{ paddingLeft: '1rem', marginBottom: 0 }}>
-            {contractIssues.map((issue) => (
-              <li key={issue}>{issue}</li>
+            {blockingReasons.map((reason) => (
+              <li key={reason}>{reason}</li>
             ))}
           </ul>
           {onRequestAdvancedMode ? (
@@ -330,6 +315,9 @@ export function BlueprintGuidedEditor({
   const childDocumentSummaries = getValue(data, 'child_document_summaries') as Array<Record<string, unknown>>;
   const getSection = (sectionId: string): EditorProfileWriterSection =>
     sections.find((section) => section.id === sectionId)!;
+  const renderUnavailableNote = (message: string) => (
+    <p className="text-xs text-muted" style={{ marginTop: 8 }}>{message}</p>
+  );
 
   const focusIssue = (field: string) => {
     const advancedOnly = advancedOnlyFields.some((path) => field === path || field.startsWith(`${path}.`));
@@ -772,7 +760,7 @@ export function BlueprintGuidedEditor({
             {renderTextField('metadata.version', 'metadata.version')}
             <div data-blueprint-path="lock_status" id={pathId('lock_status')} style={{ display: 'grid', gap: 6 }}>
               <label className="form-label">Lock status</label>
-              <div className="text-sm text-muted">{String(getValue(data, 'lock_status') ?? '[Lock status unavailable]')}</div>
+              <div className="text-sm text-muted">{String(getValue(data, 'lock_status') ?? 'Lock details are not available yet.')}</div>
             </div>
           </div>
           <StringListEditor path="metadata.tags" items={ensureArray(metadata.tags) as string[]} readonly={readonly} label={labels['metadata.tags']} draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('metadata.tags', value)} errors={validationErrors} />
@@ -781,7 +769,9 @@ export function BlueprintGuidedEditor({
               <strong>Linked blueprint documents</strong>
               {childDocumentSummaries.length > 0 ? <Badge label={`${childDocumentSummaries.length} linked`} variant="neutral" /> : null}
             </div>
-            {childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked blueprint documents are recorded in this revision.</p> : (
+            {!Array.isArray(getValue(data, 'child_document_summaries'))
+              ? renderUnavailableNote('Linked document details are not available in this Blueprint version yet.')
+              : childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked blueprint documents are recorded in this revision.</p> : (
               <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
                 {childDocumentSummaries.map((summary, index) => (
                   <div key={`child-summary-${index}`} style={{ borderTop: index === 0 ? 'none' : '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: index === 0 ? 0 : 8 }}>

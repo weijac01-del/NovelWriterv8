@@ -87,7 +87,8 @@ export function formatQAStatus(status: string): string {
 export function formatLockStatus(status: string): string {
   if (status === 'locked') return 'Locked';
   if (status === 'unlocked') return 'Unlocked';
-  return unmappedKeyWarning('lock status', status);
+  if (status === 'unknown') return 'Lock status unavailable';
+  return 'Lock status needs review';
 }
 
 /** Maps raw provider config field keys → writer-facing display labels. */
@@ -180,11 +181,11 @@ export const WORKFLOW_STATUS_LABELS: Record<string, string> = {
   running: 'In Progress',
   failed: 'Failed',
   pending: 'Pending',
-  unknown: '[Unknown workflow status: unknown]',
+  unknown: 'Status unavailable',
 };
 
 export function formatWorkflowStatus(status: string): string {
-  return WORKFLOW_STATUS_LABELS[status] ?? unmappedKeyWarning('workflow status', status);
+  return WORKFLOW_STATUS_LABELS[status] ?? 'Status needs review';
 }
 
 /** Replace raw "unknown" fallback with writer-facing dash; distinguish null/missing from explicit "unknown". */

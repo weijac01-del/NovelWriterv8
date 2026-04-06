@@ -71,8 +71,9 @@ describe('displayLabels utilities', () => {
       expect(formatLockStatus('unlocked')).toBe('Unlocked');
     });
 
-    it('returns warning label for unknown lock states instead of title-casing', () => {
-      expect(formatLockStatus('partially_locked')).toBe('[Unknown lock status: partially_locked]');
+    it('returns writer-facing fallback copy for unknown lock states', () => {
+      expect(formatLockStatus('unknown')).toBe('Lock status unavailable');
+      expect(formatLockStatus('partially_locked')).toBe('Lock status needs review');
     });
   });
 

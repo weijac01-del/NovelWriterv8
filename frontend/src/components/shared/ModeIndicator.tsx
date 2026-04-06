@@ -38,9 +38,9 @@ function describeMode(rawMode: string | null | undefined): {
 } {
   if (!rawMode) {
     return {
-      label: '[Workflow mode unavailable]',
+      label: 'Mode details pending',
       badgeStyle: UNKNOWN_BADGE_STYLE,
-      description: 'Project mode is unavailable until the saved project settings load.',
+      description: 'Mode details will appear here once the project settings finish loading.',
       supported: false,
       isDefault: false,
     };
@@ -58,7 +58,7 @@ function describeMode(rawMode: string | null | undefined): {
   return {
     label: formatWorkflowMode(rawMode as WorkflowMode),
     badgeStyle: DEFERRED_BADGE_STYLE,
-    description: `${formatWorkflowMode(rawMode)} is defined but not operational in the live product.`,
+    description: `${formatWorkflowMode(rawMode)} is planned for NovelWriter, but it is not available in the live product yet.`,
     supported: false,
     isDefault: false,
   };
@@ -105,7 +105,7 @@ export default function ModeIndicator({
           <span className="text-xs text-gray-500">(default)</span>
         )}
         {!modeState.supported && rawMode && (
-          <span className="text-xs text-gray-400 italic">deferred</span>
+          <span className="text-xs text-gray-400 italic">planned</span>
         )}
         {onRequestTransition && (
           <button

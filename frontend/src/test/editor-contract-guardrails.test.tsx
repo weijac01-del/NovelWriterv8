@@ -551,7 +551,7 @@ describe('B7 — raw/debug separation', () => {
     expect(advancedToggle).toBeInTheDocument();
 
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getAllByRole('button', { name: /\[source label unavailable\]/i })[0];
+    const advancedBtn = screen.getAllByRole('button', { name: /Advanced Source/i })[0];
     await userEvent.click(advancedBtn);
 
     const rawEditor = document.querySelector('.editor-raw') as HTMLTextAreaElement | null;

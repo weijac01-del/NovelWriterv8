@@ -17,7 +17,7 @@ export function WorkflowContextRail() {
   if (!currentProjectId) return null;
 
   const modeLabel = mode == null
-    ? '[Workflow mode unavailable]'
+    ? 'Mode details pending'
     : formatWorkflowMode(mode);
   const modeVariant = mode != null && isModeSupported(mode) ? 'info' : 'warning';
 

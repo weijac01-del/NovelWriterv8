@@ -452,7 +452,7 @@ describe('editor page — demolition guardrails', () => {
 
     // Clicking ⋯ and then Advanced Source must actually render the raw editor
     await userEvent.click(advancedToggle);
-    const advancedBtn = screen.getByRole('button', { name: /\[source label unavailable\]/i });
+    const advancedBtn = screen.getByRole('button', { name: /Advanced Source/i });
     await userEvent.click(advancedBtn);
 
     // Raw editor is now visible — the contract-invalid path did not lie

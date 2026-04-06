@@ -340,6 +340,7 @@ export function WorkstationPage() {
     hasProject,
     setCurrentProject,
   } = useResolvedProject();
+  const storedProjectMode = useModeStore((state) => state.storedMode);
   const requestedWorkspaceTab = searchParams.get('tab');
   const requestedFocus = searchParams.get('focus');
   const workstationFocus: WorkstationFocus | null = requestedFocus === 'editorial'
@@ -594,12 +595,13 @@ export function WorkstationPage() {
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode
     ?? artifactQuery.data?.artifact?.mode_metadata?.workflow_mode;
+  const visibleWorkflowMode = workflowMode ?? storedProjectMode;
   const selectedFrameworkLabel = useMemo(() => {
     const frameworkId = runtimeCatalog?.selected_framework_id;
     if (frameworkId) {
       return runtimeCatalog.framework_registry.find(
         (framework) => framework.id === frameworkId,
-      )?.label ?? `[Missing framework label: ${frameworkId}]`;
+      )?.label ?? 'Framework details unavailable';
     }
     return runtimeControls.find(
       (control) => control.control_path === 'story_architecture.framework_id',
@@ -716,11 +718,17 @@ export function WorkstationPage() {
     : workspaceTab === 'planning'
       ? 'Planning Board'
       : activeArtifactTitle;
+  const currentCheckpointLabel = currentCheckpoint?.label ?? 'Checkpoint details pending';
+  const nextCheckpointLabel = nextCheckpoint?.label ?? currentCheckpoint?.label ?? 'Checkpoint details pending';
+  const planningSourceLabel = planningQuery.data?.planning_source ?? 'Planning details pending';
+  const selectedBlueprintLabel = selectedSpecId || 'Choose a Blueprint to continue';
+  const selectedDocumentLabel = artifactId || 'Choose a document to continue';
+  const workflowModeLabel = visibleWorkflowMode ? formatWorkflowMode(visibleWorkflowMode) : 'Mode details pending';
   const currentWorkspaceMeta = workspaceTab === 'overview'
-    ? `${currentCheckpoint?.label ?? '[Checkpoint unavailable]'} · Governed project status and next actions`
+    ? `${currentCheckpointLabel} · Governed project status and next actions`
     : workspaceTab === 'planning'
-      ? `${planningQuery.data?.planning_source ?? '[Planning source unavailable]'} · ${selectedSpecId || '[Blueprint unavailable]'}`
-      : `${currentCheckpoint?.label ?? '[Checkpoint unavailable]'} · ${artifactId || '[Document unavailable]'}`;
+      ? `${planningSourceLabel} · ${selectedBlueprintLabel}`
+      : `${currentCheckpointLabel} · ${selectedDocumentLabel}`;
   const [showArtifactSource, setShowArtifactSource] = useState(false);
   useEffect(() => {
     setShowArtifactSource(false);
@@ -1262,8 +1270,8 @@ export function WorkstationPage() {
         <div className="flex flex-col gap-1 text-xs text-muted">
           <p>Open document: {activeArtifactTitle}</p>
           <p>Document status: {selectedPacket ? formatQueueState(selectedPacket.queue_state) : formatLockStatus(artifactQuery.data?.lock?.status ?? 'unknown')}</p>
-          <p>Current review gate: {currentCheckpoint?.label ?? '[Checkpoint unavailable]'}</p>
-          <p>Next review gate: {nextCheckpoint?.label ?? currentCheckpoint?.label ?? '[Checkpoint unavailable]'}</p>
+          <p>Current review gate: {currentCheckpointLabel}</p>
+          <p>Next review gate: {nextCheckpointLabel}</p>
           <p>Review status: {formatReviewStatus(currentCheckpoint?.review_status ?? 'unknown')}</p>
           <p>Exports available: {exportActions.filter((action) => action.available !== false).length}</p>
           {planningValidationState && (
@@ -1697,7 +1705,7 @@ export function WorkstationPage() {
               <div>
                 <div className="ws-section-title">Writing Studio</div>
                 <div className="ws-section-subtitle">
-                  {graphData?.project_title ?? '[Project unavailable]'}
+                  {graphData?.project_title ?? 'Current project'}
                   {currentCheckpoint?.label ? ` · ${currentCheckpoint.label}` : ''}
                 </div>
               </div>
@@ -1905,7 +1913,7 @@ export function WorkstationPage() {
             </div>
             <div className="flex flex-wrap gap-3 text-xs text-muted" style={{ marginTop: 10 }}>
               <span>Planning method: {planningQuery.data?.planning_model ?? 'scene_plan'}</span>
-              <span>Story structure framework: {selectedFrameworkLabel ?? '[Framework unavailable]'}</span>
+              <span>Story structure framework: {selectedFrameworkLabel ?? 'Choose a framework to continue'}</span>
               <span>Blueprint Version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
               <span>Context: Planning Board inside Writing Studio</span>
             </div>
@@ -1986,7 +1994,7 @@ export function WorkstationPage() {
                     <button key={row.id} className="ws-outliner-item" onClick={() => setFilterStatus(row.status)}>
                       <span className="ws-outliner-index">Ch. {row.chapter_number}</span>
                       <span className="ws-outliner-main">
-                        <span className="ws-outliner-title">{row.title || '[Missing chapter title]'}</span>
+                        <span className="ws-outliner-title">{row.title || 'Title still needed'}</span>
                         <span className="ws-outliner-meta">{row.structure_role} · {row.pov} · {row.target_words} words</span>
                       </span>
                       <Badge label={row.status} variant={statusVariant(row.status)} />
@@ -2002,8 +2010,8 @@ export function WorkstationPage() {
                         <span className="ws-corkcard-chapter">Chapter {row.chapter_number}</span>
                         <Badge label={row.status} variant={statusVariant(row.status)} />
                       </div>
-                      <h4>{row.title || '[Missing chapter title]'}</h4>
-                      <p>{row.notes?.trim() || '[Missing planning notes]'}</p>
+                      <h4>{row.title || 'Title still needed'}</h4>
+                      <p>{row.notes?.trim() || 'Add planning notes before this scene is ready.'}</p>
                       <div className="ws-corkcard-meta">{row.structure_role} · {row.pov} · target {row.target_words} words</div>
                     </article>
                   ))}
@@ -2306,7 +2314,7 @@ export function WorkstationPage() {
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio · {workflowMode ? formatWorkflowMode(workflowMode) : '[Workflow mode unavailable]'} mode
+              Writing Studio · {workflowModeLabel}
             </p>
           </div>
         </div>
@@ -2425,14 +2433,14 @@ export function WorkstationPage() {
                       onClick={() => setShowArtifactSource(false)}
                       disabled={!artifactId}
                     >
-                      {editorProfileQuery.data?.guided_label ?? '[Guided editor label unavailable]'}
+                      {editorProfileQuery.data?.guided_label ?? 'Guided editor'}
                     </button>
                     <button
                       className={`btn btn-sm ${showArtifactSource ? 'btn-secondary' : 'btn-ghost'}`}
                       onClick={() => setShowArtifactSource(true)}
                       disabled={!artifactId}
                     >
-                      {editorProfileQuery.data?.source_mode_label ?? '[Source label unavailable]'}
+                      {editorProfileQuery.data?.source_mode_label ?? 'Advanced Source'}
                     </button>
                   </>
                 ) : null}

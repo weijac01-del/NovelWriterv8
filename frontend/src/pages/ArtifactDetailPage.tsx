@@ -204,9 +204,9 @@ export function ArtifactDetailPage() {
     ? ARTIFACT_TABS.map((tab) => tab.id === 'rendered' ? { ...tab, label: 'Blueprint Summary' } : tab)
     : ARTIFACT_TABS;
   const optionLabelFor = (path: string, id: unknown) => {
-    if (typeof id !== 'string' || !id) return '[Not set]';
+    if (typeof id !== 'string' || !id) return 'Not set yet';
     return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.label
-      ?? `[Missing option label: ${path}:${id}]`;
+      ?? 'Selection details unavailable';
   };
   const optionSummaryFor = (path: string, id: unknown) => {
     if (typeof id !== 'string' || !id) return null;
@@ -225,8 +225,8 @@ export function ArtifactDetailPage() {
     Object.entries(artifact).filter(([k]) => !['metadata', 'revision_id', 'parent_revision', 'revision_history', 'updated_by', 'updated_at', 'lock_status'].includes(k)),
   );
 
-  const missingValue = (label: string) => `[Missing ${label}]`;
-  const missingList = (label: string) => `[No ${label}]`;
+  const missingValue = (label: string) => `${label.charAt(0).toUpperCase()}${label.slice(1)} details are not available yet.`;
+  const missingList = (label: string) => `No ${label} are recorded yet.`;
   const formatScalarValue = (value: unknown, label: string) => {
     if (value == null || value === '') return missingValue(label);
     return String(value);
@@ -309,14 +309,14 @@ export function ArtifactDetailPage() {
   const renderCharacterList = (characters: unknown) => {
     if (!Array.isArray(characters)) return renderObjectFields((characters as Record<string, unknown>) ?? {});
     return (characters as Array<Record<string, unknown>>).map((char, i) => (
-      <MetadataRow key={i} label={String(char.name ?? `[Missing character name ${i + 1}]`)} value={String(char.role ?? char.description ?? missingValue('character description'))} />
+      <MetadataRow key={i} label={String(char.name ?? `Character ${i + 1} name not recorded`)} value={String(char.role ?? char.description ?? missingValue('character'))} />
     ));
   };
 
   const renderChapterList = (chapters: unknown) => {
     if (!Array.isArray(chapters)) return renderObjectFields((chapters as Record<string, unknown>) ?? {});
     return (chapters as Array<Record<string, unknown>>).map((ch, i) => (
-      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? '[Missing chapter title]')} — ${String(ch.summary ?? ch.structure_role ?? missingValue('chapter summary'))}`} />
+      <MetadataRow key={i} label={`Ch ${ch.chapter_number ?? i + 1}`} value={`${String(ch.title ?? 'Chapter title not recorded')} — ${String(ch.summary ?? ch.structure_role ?? missingValue('chapter summary'))}`} />
     ));
   };
 

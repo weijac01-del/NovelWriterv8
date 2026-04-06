@@ -330,14 +330,14 @@ export function EditorPage() {
       type: dep.needs_reconcile || dep.reconcile_state === 'required' ? 'reconcile_required' : 'review_required',
       message: dep.impact_summary ?? 'Downstream document should be reviewed after this save.',
     }));
-  const guidedLabel = editorProfileQuery.data?.guided_label ?? '[Guided editor label unavailable]';
-  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? '[Source label unavailable]';
+  const guidedLabel = editorProfileQuery.data?.guided_label ?? 'Guided editor';
+  const sourceModeLabel = editorProfileQuery.data?.source_mode_label ?? 'Advanced Source';
   const styleDirectionOptions = editorProfileQuery.data?.field_options?.['style_controls.palette_id'] ?? [];
   const styleDirectionId = typeof (parsedPayload?.style_controls as Record<string, unknown> | undefined)?.palette_id === 'string'
     ? String((parsedPayload?.style_controls as Record<string, unknown>).palette_id)
     : null;
   const styleDirectionLabel = styleDirectionId
-    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? `[Missing style label: ${styleDirectionId}]`
+    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? 'Style direction details unavailable'
     : null;
   const modeGuidance = mode === 'structured'
     ? `${guidedLabel} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`

@@ -267,7 +267,7 @@ def _markdown_asset_option(path: Path) -> dict[str, Any]:
         "id": _asset_id_from_stem(path.stem),
         "label": _markdown_title(text, path.stem),
         "summary": _markdown_section_value(text, "Summary")
-        or "[Missing summary metadata]",
+        or "Summary details are not available yet.",
         "reader_promise": _markdown_section_value(text, "Intended Reader Promise"),
         "provenance": {"source": "repo", "rights": "owned"},
         "gating_status": "direct-structured",
@@ -292,7 +292,7 @@ def _json_asset_option(
     )
     label = next(
         (value for value in (_dotted_payload_value(payload, key) for key in label_paths) if value),
-        f"[Missing label metadata: {asset_id}]",
+        "Label details are not available yet.",
     )
     summary = next(
         (
@@ -300,7 +300,7 @@ def _json_asset_option(
             for value in (_dotted_payload_value(payload, key) for key in summary_paths)
             if value
         ),
-        f"[Missing summary metadata: {asset_id}]",
+        "Summary details are not available yet.",
     )
     return {
         "id": str(asset_id),
@@ -1187,7 +1187,7 @@ def _project_mode_metadata(project_id: str) -> dict[str, Any]:
         "mode_note": (
             policy.description
             if policy is not None
-            else "Project mode is unavailable until a supported saved mode is present."
+            else "Mode details will appear after this project saves a supported writing approach."
         ),
         "active_document_stack": (
             list(policy.active_document_stack) if policy is not None else []
@@ -4649,11 +4649,11 @@ def _golden_path_detail_payload(session: GoldenPathSessionState) -> dict:
         governance = raw_spec.get("governance") or {}
         spec_summary = {
             "spec_id": raw_spec.get("metadata", {}).get("id"),
-            "lock_status": raw_spec.get("lock_status", "unlocked"),
-            "workflow_mode": mode_metadata.get("workflow_mode", "hybrid"),
+            "lock_status": raw_spec.get("lock_status", "unknown"),
+            "workflow_mode": mode_metadata.get("workflow_mode"),
             "default_mode": mode_metadata.get("default_mode", False),
             "mode_note": mode_metadata.get("mode_note"),
-            "stronger_lock_posture": mode_metadata.get("stronger_lock_posture", False),
+            "stronger_lock_posture": mode_metadata.get("stronger_lock_posture"),
             "active_document_stack": mode_metadata.get("active_document_stack", []),
             "hidden_document_types": mode_metadata.get("hidden_document_types", []),
             "required_before_drafting": mode_metadata.get("required_before_drafting", []),
@@ -10223,8 +10223,8 @@ def _annotate_dependency_state(dep: Any) -> dict[str, Any]:
             "needs_review": True,
             "needs_reconcile": True,
             "impact_summary": (
-                "Dependency metadata is malformed and must be repaired before this"
-                " document can be trusted."
+                "A linked document reference is incomplete. Review the link in Writing"
+                " Studio and repair it before continuing."
             ),
             "impacted_surfaces": [],
         }
@@ -10251,8 +10251,8 @@ def _annotate_dependency_state(dep: Any) -> dict[str, Any]:
 
     if malformed_contract:
         impact_summary = (
-            "Dependency metadata is incomplete and requires explicit repair before"
-            " review or reconcile decisions can be trusted."
+            "A linked document is missing key details. Review it in Writing Studio,"
+            " then repair or replace the link before continuing."
         )
     elif needs_reconcile:
         impact_summary = (

@@ -65,8 +65,8 @@ export default function ModeAwareGuidance({
   const guidance = effectiveMode ? getModeGuidance(effectiveMode, policy) : '';
   const posture = getPostureDescription(policy);
   const unavailableMessage = storedMode == null
-    ? 'Workflow mode is unavailable until the saved project settings load.'
-    : `${formatWorkflowMode(storedMode as WorkflowMode)} is defined but not operational in the live product.`;
+    ? 'Mode details will appear here once the project settings finish loading.'
+    : `${formatWorkflowMode(storedMode as WorkflowMode)} is planned for NovelWriter, but it is not available in the live product yet.`;
 
   return (
     <div className="space-y-2" data-testid="mode-aware-guidance">
@@ -85,7 +85,7 @@ export default function ModeAwareGuidance({
       {/* Readiness blockers */}
       {showReadiness && !effectiveMode && (
         <div className="border rounded-lg p-2.5 bg-red-50 border-red-200">
-          <p className="text-xs font-medium text-red-800">Workflow mode unavailable</p>
+          <p className="text-xs font-medium text-red-800">Mode details pending</p>
           <p className="text-xs text-red-700">{unavailableMessage}</p>
         </div>
       )}
@@ -114,7 +114,7 @@ export default function ModeAwareGuidance({
       {/* General mode guidance */}
       {showGuidance && !effectiveMode && (
         <div className="border rounded-lg p-2.5 bg-red-50 border-red-200">
-          <p className="text-xs font-medium text-red-700 mb-1">Workflow mode unavailable</p>
+          <p className="text-xs font-medium text-red-700 mb-1">Mode details pending</p>
           <p className="text-xs text-red-700">{unavailableMessage}</p>
         </div>
       )}
