@@ -7,14 +7,26 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Scoped frontend-only change: transformed DashboardPage.tsx into a project
-  command center by adding a Novel Progress card (stage-by-stage progress bar
-  and checklist), a Recent Document Activity table, a dynamic subtitle, and
-  wrapping workflow history in a collapsible DetailsDisclosure. No new backend
-  endpoints, schema changes, governance behavior, or workflow semantics were
-  introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
+  Scoped frontend-only changes across multiple project surfaces:
+  BlueprintPage (read-only design field display, planning document cards),
+  DashboardPage (progress tracker, stage checklist, recent docs),
+  ExportPage (ModeAwareGuidance banner), PlanningHubPage (deterministic
+  primary-board selection, secondary board list), ProjectSetupPage (seed
+  fields: genre, chapter count, word count, structure model, premise),
+  WorkstationPage (document library disclosure, reference packs tab,
+  writing-first layout with collapsed stage rail and actions), and
+  workstation-page.test.tsx (disclosure expansion for stage rail tests).
+  No new backend endpoints, schema changes, governance behavior, or
+  workflow semantics were introduced. CURRENT_STATE and ACTIVE_ISSUES
+  are unaffected.
 related_code_paths:
+  - frontend/src/pages/BlueprintPage.tsx
   - frontend/src/pages/DashboardPage.tsx
+  - frontend/src/pages/ExportPage.tsx
+  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/workstation-page.test.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
-  - "Dashboard tests passed: all 4 tests in dashboard-page.test.tsx."
+  - "All 351 tests passed: `npx vitest run`."

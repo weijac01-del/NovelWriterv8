@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPlanningBoards } from '../api/client';
@@ -30,6 +30,17 @@ export function PlanningHubPage() {
     enabled: hasProject,
   });
 
+  const boards = data?.planning_boards ?? [];
+
+  // Deterministic primary board: most recently updated.
+  // PlanningBoardIndexEntry has `updated_at` (ISO timestamp).
+  const primaryBoard = useMemo(() => {
+    if (boards.length === 0) return null;
+    return boards.reduce((best, b) =>
+      (b.updated_at > best.updated_at) ? b : best,
+    );
+  }, [boards]);
+
   if (resolution === 'resolving' || isLoading) {
     return <LoadingSpinner message={`Loading planning boards\u2026`} />;
   }
@@ -54,9 +65,6 @@ export function PlanningHubPage() {
       />
     );
   }
-
-  const boards = data?.planning_boards ?? [];
-  const primaryBoard = boards[0] ?? null;
 
   return (
     <div className="planning-hub-page">
