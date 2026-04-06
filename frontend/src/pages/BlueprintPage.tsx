@@ -63,6 +63,7 @@ const DESIGN_FIELD_LABELS: Record<string, string> = {
   structure: 'Structure',
   framework: 'Framework',
   chapter_count: 'Target Chapters',
+  target_chapters: 'Target Chapters',
   target_chapter_count: 'Target Chapters',
   num_chapters: 'Target Chapters',
   word_count: 'Target Word Count',
@@ -88,7 +89,7 @@ const DESIGN_FIELD_LABELS: Record<string, string> = {
 const FIELD_PRIORITY: string[] = [
   'title', 'genre', 'subgenre',
   'structure_model', 'structure', 'framework',
-  'chapter_count', 'target_chapter_count', 'num_chapters',
+  'chapter_count', 'target_chapters', 'target_chapter_count', 'num_chapters',
   'word_count', 'word_count_target', 'target_word_count',
   'tone', 'style', 'narrative_style',
   'point_of_view', 'pov',

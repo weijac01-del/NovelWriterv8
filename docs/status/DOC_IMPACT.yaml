@@ -8,7 +8,8 @@ current_state_sections: []
 active_issues_changes: []
 justification: >
   Scoped frontend-only changes across multiple project surfaces:
-  BlueprintPage (read-only design field display, planning document cards),
+  BlueprintPage (read-only design field display, planning document cards,
+  `target_chapters` compatibility for seeded chapter-count display),
   DashboardPage (progress tracker, stage checklist, recent docs),
   ExportPage (ModeAwareGuidance banner), PlanningHubPage (deterministic
   primary-board selection, secondary board list), ProjectSetupPage (seed
@@ -34,4 +35,4 @@ related_code_paths:
   - frontend/src/test/workstation-page.test.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
-  - "All 360 tests passed: `npx vitest run`."
+  - "All 361 tests passed: `npx vitest run`."
