@@ -94,4 +94,16 @@ describe('BlueprintPage planning documents', () => {
     expect(await screen.findByText(/CHAR-001/)).toBeInTheDocument();
     expect(screen.getByText(/CHAR-002/)).toBeInTheDocument();
   });
+
+  it('surfaces target_chapters from project seed context as Target Chapters', async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: { title: 'My Novel', genre: 'Fantasy', target_chapters: 24 },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByText('Target Chapters')).toBeInTheDocument();
+    expect(screen.getByText('24')).toBeInTheDocument();
+  });
 });
