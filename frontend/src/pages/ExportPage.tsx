@@ -256,12 +256,14 @@ export function ExportPage() {
       </div>
 
       {/* Release State Detail */}
-      {releaseState && (
+      {releaseState && (() => {
+        const blockerCount = releaseState.blockers?.length ?? 0;
+        return (
         <div className="card mb-4" data-testid="export-release-state">
           <div className="card-header">
             <h3 className="card-title">Release Details</h3>
             <Badge
-              label={releaseState.ready ? 'Ready' : `${releaseState.blockers?.length ?? 0} blocker${(releaseState.blockers?.length ?? 0) !== 1 ? 's' : ''}`}
+              label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
               variant={releaseState.ready ? 'success' : 'warning'}
             />
           </div>
@@ -317,7 +319,8 @@ export function ExportPage() {
             ) : null}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Governance Details */}
       {currentProjectId && (
