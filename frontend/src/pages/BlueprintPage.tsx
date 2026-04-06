@@ -13,6 +13,16 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import type { ArtifactSummary } from '../types/api';
 
+/** Template definitions for planning documents surfaced on the Blueprint page. */
+const PLANNING_DOC_TEMPLATES = [
+  { type: 'character_summary', label: 'Character Summary', description: 'Key characters, arcs, and relationships' },
+  { type: 'beat_sheet', label: 'Beat Sheet', description: 'Major story beats and turning points' },
+  { type: 'chapter_outline', label: 'Chapter Outline', description: 'Chapter-by-chapter structural plan' },
+  { type: 'world_notes', label: 'World Notes', description: 'World-building and setting details' },
+  { type: 'theme_statement', label: 'Theme Statement', description: 'Core themes and narrative threads' },
+  { type: 'scene_cards', label: 'Scene Cards', description: 'Individual scene breakdowns' },
+] as const;
+
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
   'novel_spec',
@@ -191,6 +201,12 @@ export function BlueprintPage() {
     );
   }, [artifactsQuery.data?.artifacts]);
 
+  const planningDocMap = useMemo(() => {
+    const map = new Map<string, ArtifactSummary>();
+    planningDocs.forEach(doc => map.set(doc.type, doc));
+    return map;
+  }, [planningDocs]);
+
   const specDetailQuery = useQuery({
     queryKey: ['blueprint-spec-detail', specArtifact?.artifact_id],
     queryFn: () => getArtifactDetail(specArtifact!.artifact_id),
@@ -342,56 +358,76 @@ export function BlueprintPage() {
         </div>
       </div>
 
-      {/* Structural planning documents (artifact-based, with real Writing Studio edit support) */}
-      {planningDocs.length > 0 && (
-        <div className="card mb-4">
-          <div className="card-header">
-            <h3 className="card-title">Structural Documents</h3>
-            <span className="text-xs text-muted">Planning documents created during workflows</span>
-          </div>
-          <div className="card-body">
-            <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-              {planningDocs.map((doc) => (
-                <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
+      {/* Planning Documents — template-backed work items */}
+      <div className="card mb-4" data-testid="planning-docs-section">
+        <div className="card-header">
+          <h3 className="card-title">Planning Documents</h3>
+          <span className="text-xs text-muted">Core planning documents for your novel</span>
+        </div>
+        <div className="card-body">
+          <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+            {PLANNING_DOC_TEMPLATES.map((template) => {
+              const doc = planningDocMap.get(template.type);
+              if (doc) {
+                const isLocked = doc.lock_status === 'locked';
+                return (
+                  <div key={template.type} className="card" style={{ padding: 'var(--space-4)' }}>
+                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
+                      <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
+                      <Badge
+                        label={isLocked ? 'Locked' : 'Draft'}
+                        variant={isLocked ? 'success' : 'info'}
+                      />
+                    </div>
+                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                      {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
+                    </p>
+                    <div className="flex gap-2">
+                      <Link
+                        to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
+                        className="btn btn-ghost btn-sm"
+                      >
+                        Edit in Writing Studio
+                      </Link>
+                      <Link
+                        to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
+                        className="btn btn-ghost btn-sm"
+                      >
+                        View Details
+                      </Link>
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <div
+                  key={template.type}
+                  className="card"
+                  style={{
+                    padding: 'var(--space-4)',
+                    border: '1.5px dashed var(--color-border, #d0d0d0)',
+                    opacity: 0.7,
+                  }}
+                >
                   <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                    <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
-                    <Badge label={formatLockStatus(doc.lock_status ?? 'unknown')} variant={doc.lock_status === 'locked' ? 'locked' : 'neutral'} />
+                    <strong className="text-sm">{template.label}</strong>
+                    <Badge label="Not started" variant="neutral" />
                   </div>
-                  <p className="text-xs text-muted" style={{ marginBottom: 8 }}>{doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}</p>
-                  <div className="flex gap-2">
-                    <Link
-                      to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                      className="btn btn-ghost btn-sm"
-                    >
-                      Edit in Writing Studio
-                    </Link>
-                    <Link
-                      to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
-                      className="btn btn-ghost btn-sm"
-                    >
-                      Details
-                    </Link>
-                  </div>
+                  <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                    {template.description}
+                  </p>
+                  <Link
+                    to={buildProjectPath('/new-run', currentProjectId)}
+                    className="btn btn-ghost btn-sm"
+                  >
+                    Initialize via Workflow
+                  </Link>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
-      )}
-
-      {/* Empty state when no planning documents exist yet */}
-      {planningDocs.length === 0 && specArtifact && (
-        <div className="card mb-4">
-          <div className="card-header">
-            <h3 className="card-title">Planning Documents</h3>
-          </div>
-          <div className="card-body">
-            <EmptyState
-              message="No planning documents yet. Planning documents like character summaries, beat sheets, and chapter outlines are created during guided workflows."
-            />
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }

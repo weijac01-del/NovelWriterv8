@@ -11,9 +11,11 @@ justification: >
   count, structure model, premise) to ProjectSetupPage.tsx via the existing
   context: Record<string, string> API field; (2) transformed BlueprintPage.tsx
   from a launcher into an inline design workspace by fetching the spec artifact
-  detail and displaying extracted design fields. No new backend endpoints,
-  schema changes, governance behavior changes, or workflow semantics were
-  introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
+  detail and displaying extracted design fields; (3) surfaced planning documents
+  as template-backed work items on BlueprintPage showing all 6 doc types with
+  status badges and workflow-init links for missing docs. No new backend
+  endpoints, schema changes, governance behavior changes, or workflow semantics
+  were introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
 related_code_paths:
   - frontend/src/pages/ProjectSetupPage.tsx
   - frontend/src/pages/BlueprintPage.tsx
