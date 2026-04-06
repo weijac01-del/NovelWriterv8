@@ -1,0 +1,19 @@
+{
+  "project_id": "PROJ-2E0D54",
+  "project_title": "Runtime Quick Draft",
+  "run_id": null,
+  "flagship_run_id": null,
+  "revision": 1,
+  "binder_order": [],
+  "binder_titles": {
+    "project::PROJ-2E0D54": "PROJ-2E0D54"
+  },
+  "planning": {},
+  "active_checkpoint_id": "spec",
+  "default_artifact_id": null,
+  "checkpoint_reviews": {},
+  "last_selected_artifact_id": null,
+  "last_selected_row_id": null,
+  "chapter_packet_current_ids": {},
+  "last_selected_chapter_packet_id": null
+}
