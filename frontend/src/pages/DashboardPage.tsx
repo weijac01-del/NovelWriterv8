@@ -5,6 +5,7 @@ import { getArtifacts, getGovernanceSummary, getRuns } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
+import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import { GovernanceSummary } from '../components/shared/GovernanceSummary';
@@ -60,8 +61,9 @@ export function DashboardPage() {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
     const locked = artifacts.filter((a) => a.lock_status === 'locked').length;
     const revised = artifacts.filter((a) => (a.revision_count ?? 1) > 1).length;
+    const chapters = artifacts.filter((a) => a.type === 'chapter_draft').length;
     const types = new Set(artifacts.map((a) => a.type).filter(Boolean));
-    return { total: artifacts.length, locked, revised, types: types.size };
+    return { total: artifacts.length, locked, revised, chapters, types: types.size };
   }, [artifactsQuery.data?.artifacts]);
   const governanceSummary = governanceSummaryQuery.data;
   const advisoryCount = (governanceSummary?.warning_count ?? 0) + (governanceSummary?.informational_count ?? 0);
@@ -75,27 +77,17 @@ export function DashboardPage() {
   const runsColumns = [
     {
       key: 'checkpoint_id',
-      label: 'Workflow Reference',
-      render: (row: RunSummary) => <span className="text-mono text-sm truncate" title={row.checkpoint_id}>{row.checkpoint_id}</span>,
+      label: 'Session',
+      render: (row: RunSummary) => (
+        <span className="text-sm" title={row.checkpoint_id}>
+          {row.created_at ? new Date(row.created_at).toLocaleDateString() : row.checkpoint_id}
+        </span>
+      ),
     },
     {
       key: 'status',
       label: 'Status',
       render: (row: RunSummary) => <Badge label={row.status ? formatWorkflowStatus(row.status) : '—'} variant={statusVariant(row.status)} />,
-    },
-    {
-      key: 'created_at',
-      label: 'Created',
-      render: (row: RunSummary) => (
-        <span className="text-sm text-muted">
-          {row.created_at ? new Date(row.created_at).toLocaleDateString() : '—'}
-        </span>
-      ),
-    },
-    {
-      key: 'token_total',
-      label: 'Tokens',
-      render: (row: RunSummary) => <span className="text-sm">{row.token_total?.toLocaleString() ?? '—'}</span>,
     },
     {
       key: '_actions',
@@ -163,74 +155,12 @@ export function DashboardPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Active mode changes lock expectations, governance tolerance, and drafting readiness across this project.
+            Your project at a glance.
           </p>
         </div>
       </div>
 
-      {/* Stage & Status Summary — always visible at top */}
-      {handoff && (
-        <div className="card mb-4" data-testid="project-handoff-banner">
-          <div className="card-header">
-            <h3 className="card-title">Current Stage &amp; Status</h3>
-            <div className="flex gap-2 flex-wrap">
-              <Badge label={formatProjectState(handoff.workflow_status)} variant={handoff.workflow_status === 'completed' ? 'success' : handoff.workflow_status === 'failed' ? 'error' : 'info'} />
-              {handoff.spec_locked && <Badge label="Blueprint Locked" variant="success" />}
-              {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
-              {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: editorial checks passed, readiness gates cleared, and Blueprint is locked." />}
-              {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve editorial issues and pass all readiness gates before exporting." />}
-            </div>
-          </div>
-          <div className="card-body">
-            <div className="flex gap-2 flex-wrap mb-2">
-              <GovernanceSummary
-                workflowMode={handoff.workflow_mode}
-                governingState={handoff.spec_locked ? 'locked' : 'unlocked'}
-                compact
-              />
-            </div>
-
-            {/* Blockers vs Warnings */}
-            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-              <div className="card stat-card">
-                <div className="stat-card-label">Blockers</div>
-                <div className={`stat-card-value ${blockers.length > 0 ? 'text-error' : ''}`}>{blockers.length}</div>
-                <div className="stat-card-meta">Hard stops for draft/export progression</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Advisory Warnings</div>
-                <div className={`stat-card-value ${advisoryCount > 0 ? 'text-warning' : ''}`}>{advisoryCount}</div>
-                <div className="stat-card-meta">Warnings + informational governance signals</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Review</div>
-                <div className={`stat-card-value ${reviewAttentionCount > 0 ? 'text-warning' : ''}`}>{reviewAttentionCount}</div>
-                <div className="stat-card-meta">
-                  {unresolvedReconcileCount} review pending • {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected
-                </div>
-              </div>
-            </div>
-
-            {blockers.length > 0 && (
-              <div className="dashboard-alert dashboard-alert--error mb-2">
-                <strong>Blockers:</strong> {blockers.map((b) => b.message).join('; ')}
-              </div>
-            )}
-            {advisoryCount > 0 && (
-              <div className="dashboard-alert dashboard-alert--warning mb-2">
-                <strong>Advisory:</strong> {firstGovernanceAction ?? firstHandoffAction ?? 'Review governance details in Progress & Quality.'}
-              </div>
-            )}
-            {reviewAttentionCount > 0 && (
-              <div className="dashboard-alert dashboard-alert--warning">
-                Review attention needed: {unresolvedReconcileCount} review item{unresolvedReconcileCount !== 1 ? 's' : ''} and {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected.
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* What Should I Do Next? */}
+      {/* What Should I Do Next? — primary call-to-action, always first */}
       {(primarySurface || surfaces.length > 0) && (
         <div className="card mb-4" data-testid="dashboard-next-steps">
           <div className="card-header">
@@ -276,28 +206,88 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Key Outputs */}
+      {/* Project Status — below the primary action */}
+      {handoff && (
+        <div className="card mb-4" data-testid="project-handoff-banner">
+          <div className="card-header">
+            <h3 className="card-title">Project Status</h3>
+            <div className="flex gap-2 flex-wrap">
+              <Badge label={formatProjectState(handoff.workflow_status)} variant={handoff.workflow_status === 'completed' ? 'success' : handoff.workflow_status === 'failed' ? 'error' : 'info'} />
+              {handoff.spec_locked && <Badge label="Blueprint Locked" variant="success" />}
+              {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
+              {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: editorial checks passed, readiness gates cleared, and Blueprint is locked." />}
+              {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve editorial issues and pass all readiness gates before exporting." />}
+            </div>
+          </div>
+          <div className="card-body">
+            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+              <div className="card stat-card">
+                <div className="stat-card-label">Needs Attention</div>
+                <div className={`stat-card-value ${blockers.length > 0 ? 'text-error' : ''}`}>{blockers.length}</div>
+                <div className="stat-card-meta">Issues that must be resolved before continuing</div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Suggestions</div>
+                <div className={`stat-card-value ${advisoryCount > 0 ? 'text-warning' : ''}`}>{advisoryCount}</div>
+                <div className="stat-card-meta">Optional improvements and notes</div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Pending Reviews</div>
+                <div className={`stat-card-value ${reviewAttentionCount > 0 ? 'text-warning' : ''}`}>{reviewAttentionCount}</div>
+                <div className="stat-card-meta">
+                  {unresolvedReconcileCount} review pending • {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected
+                </div>
+              </div>
+            </div>
+
+            {blockers.length > 0 && (
+              <div className="dashboard-alert dashboard-alert--error mb-2">
+                <strong>Needs attention:</strong> {blockers.map((b) => b.message).join('; ')}
+              </div>
+            )}
+            {advisoryCount > 0 && (
+              <div className="dashboard-alert dashboard-alert--warning mb-2">
+                <strong>Suggestions:</strong> {firstGovernanceAction ?? firstHandoffAction ?? 'Review details in Progress & Quality.'}
+              </div>
+            )}
+            {reviewAttentionCount > 0 && (
+              <div className="dashboard-alert dashboard-alert--warning">
+                Review attention needed: {unresolvedReconcileCount} review item{unresolvedReconcileCount !== 1 ? 's' : ''} and {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected.
+              </div>
+            )}
+
+            <DetailsDisclosure title="Document Details">
+              <GovernanceSummary
+                workflowMode={handoff.workflow_mode}
+                governingState={handoff.spec_locked ? 'locked' : 'unlocked'}
+                compact
+              />
+            </DetailsDisclosure>
+          </div>
+        </div>
+      )}
+
+      {/* Manuscript Progress */}
       <div className="grid-stats">
         <div className="card stat-card">
-          <div className="stat-card-label">Workflows</div>
-          <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
+          <div className="stat-card-label">Chapters Drafted</div>
+          <div className="stat-card-value">{artifactTotals.chapters}</div>
         </div>
         <div className="card stat-card">
           <div className="stat-card-label">Documents</div>
           <div className="stat-card-value">{artifactTotals.total}</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Locked Documents</div>
+          <div className="stat-card-label">Finalized Documents</div>
           <div className="stat-card-value">{artifactTotals.locked}</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Documents with Versions</div>
-          <div className="stat-card-value">{artifactTotals.revised}</div>
-          <div className="stat-card-meta">Across {artifactTotals.types} document types</div>
+          <div className="stat-card-label">Writing Sessions</div>
+          <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
         </div>
       </div>
 
-      <Card title="Recent Workflows" subtitle="Most recent workflows for this project">
+      <Card title="Recent Sessions" subtitle="Your latest writing sessions">
         <DataTable<RunSummary>
           columns={runsColumns}
           data={recentRuns}

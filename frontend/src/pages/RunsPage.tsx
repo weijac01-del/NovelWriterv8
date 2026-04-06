@@ -108,12 +108,9 @@ export function RunsPage() {
   const columns = [
     {
       key: 'workflow',
-      label: 'Workflow',
+      label: 'Session',
       render: (row: RunSummary) => (
-        <div className="runs-history-workflow-cell">
-          <span className="runs-history-workflow-id">{row.checkpoint_id}</span>
-          <span className="runs-history-workflow-time">{formatRelativeTime(row.created_at)}</span>
-        </div>
+        <span className="text-sm" title={row.checkpoint_id}>{row.created_at ? new Date(row.created_at).toLocaleDateString() : row.checkpoint_id}</span>
       ),
     },
     {
@@ -140,13 +137,6 @@ export function RunsPage() {
       label: 'Started',
       render: (row: RunSummary) => (
         <span className="runs-history-date">{formatRunDate(row.created_at)}</span>
-      ),
-    },
-    {
-      key: 'token_total',
-      label: 'Usage',
-      render: (row: RunSummary) => (
-        <span className="runs-history-usage">{row.token_total?.toLocaleString() ? `${row.token_total.toLocaleString()} tokens` : '—'}</span>
       ),
     },
     {
@@ -278,10 +268,10 @@ export function RunsPage() {
       </section>
 
       <section className="runs-history-status-strip" aria-label="Workflow status summary">
-        <span className="runs-history-status-item">Completed: <strong>{statusCounts.completed ?? 0}</strong></span>
-        <span className="runs-history-status-item">Running: <strong>{statusCounts.running ?? 0}</strong></span>
-        <span className="runs-history-status-item">Failed: <strong>{statusCounts.failed ?? 0}</strong></span>
-        <span className="runs-history-status-item">Pending: <strong>{statusCounts.pending ?? 0}</strong></span>
+        <span className="runs-history-status-item">Finished: <strong>{statusCounts.completed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Active: <strong>{statusCounts.running ?? 0}</strong></span>
+        <span className="runs-history-status-item">Needs Attention: <strong>{statusCounts.failed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Queued: <strong>{statusCounts.pending ?? 0}</strong></span>
       </section>
 
       <div className="card runs-history-table-card">

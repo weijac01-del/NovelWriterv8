@@ -324,15 +324,15 @@ export const WORKFLOW_MODE_LABELS: Record<string, string> = {
 
 export const WORKFLOW_MODE_NOTES: Record<string, string> = {
   hybrid:
-    'Hybrid keeps the Blueprint as the governing baseline while allowing later changes through impact review and review.',
+    'Hybrid uses your project plan as the baseline while allowing later changes through review.',
   quick_draft:
-    'Quick Draft uses the strongest lock posture. Downstream work expects a locked Blueprint and upstream changes need explicit review.',
+    'Quick Draft uses a stricter structure. Your project plan must be finalized and changes to it require explicit review.',
   heavy_outliner:
-    'Heavy Outliner keeps Blueprint governance explicit while expecting a denser planning stack before drafting.',
+    'Heavy Outliner uses your project plan as the baseline while expecting a denser planning stack before drafting.',
   discovery:
-    'Discovery keeps Blueprint governance explicit while allowing more structure to emerge through drafting and later review.',
+    'Discovery uses your project plan as the baseline while allowing more structure to emerge through drafting and later review.',
   series:
-    'Series mode keeps Blueprint governance explicit while carrying stronger continuity and canon obligations across linked documents.',
+    'Series uses your project plan as the baseline while carrying stronger continuity and canon obligations across linked documents.',
 };
 
 export function formatWorkflowMode(mode: string): string {
@@ -344,9 +344,9 @@ export function formatWorkflowModeNote(
   defaultMode = false,
 ): string {
   if (!mode) return defaultMode
-    ? 'Hybrid is the accepted default mode for the current governed workflow path.'
-    : 'Workflow mode changes defaults, warnings, and governance posture across the project.';
-  const base = WORKFLOW_MODE_NOTES[mode] ?? `${formatWorkflowMode(mode)} changes defaults, warnings, and governance posture across the project.`;
+    ? 'Hybrid is the recommended default mode for this project.'
+    : 'Workflow mode changes defaults, warnings, and project behavior.';
+  const base = WORKFLOW_MODE_NOTES[mode] ?? `${formatWorkflowMode(mode)} changes defaults, warnings, and project behavior.`;
   if (defaultMode && mode === 'hybrid') {
     return `${base} Hybrid is the accepted default mode.`;
   }
@@ -467,7 +467,7 @@ export function formatSurfaceLabel(surface: string): string {
 /** Surface description for explaining what each surface does. */
 export const SURFACE_DESCRIPTIONS: Record<string, string> = {
   workflow: 'Guided step-by-step project creation',
-  'writing-studio': 'Full project workspace for documents, chapters, and governance',
+  'writing-studio': 'Full project workspace for documents and chapters',
   'planning-board': 'Structural planning for chapters and narrative arc',
   export: 'Package and download your finished project',
   dashboard: 'Project overview and quick actions',

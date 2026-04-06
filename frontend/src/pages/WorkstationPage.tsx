@@ -1193,14 +1193,15 @@ export function WorkstationPage() {
       {/* Mode-aware guidance */}
       <ModeAwareGuidance showGuidance={false} />
 
-      {/* Governance summary if relevant */}
-      <GovernanceSummary
-        freshnessState={artifactGovernance?.freshness_state}
-        reconcileState={artifactGovernance?.reconcile_state}
-        governingState={artifactGovernance?.governing_state}
-        workflowMode={workflowMode}
-        compact
-      />
+      <ConsoleDisclosure title="Document Health">
+        <GovernanceSummary
+          freshnessState={artifactGovernance?.freshness_state}
+          reconcileState={artifactGovernance?.reconcile_state}
+          governingState={artifactGovernance?.governing_state}
+          workflowMode={workflowMode}
+          compact
+        />
+      </ConsoleDisclosure>
 
       {/* Next action call-out */}
       <div className="ws-next-action">
@@ -1391,7 +1392,7 @@ export function WorkstationPage() {
         <div className="card" style={{ padding: 'var(--space-4)' }}>
           <div className="ws-section-header">
             <div>
-              <h3 className="ws-section-title">Chapter Queue</h3>
+              <h3 className="ws-section-title">Chapters</h3>
               <p className="text-xs text-muted">Your project has no chapters yet. Initialize chapter packets from the locked Blueprint to start planning and drafting.</p>
             </div>
           </div>
@@ -1489,7 +1490,7 @@ export function WorkstationPage() {
   );
 
   const renderChapterConsole = () => {
-    if (!selectedPacket) return <EmptyState message="Choose a chapter from the Chapter Queue above to open the writing console — where you draft, review, and approve each chapter." />;
+    if (!selectedPacket) return <EmptyState message="Choose a chapter from the list above to open the writing console — where you draft, review, and approve each chapter." />;
     const pendingProposals = selectedPacket.continuity_proposals.filter((proposal) => proposal.status === 'pending');
     const openLanes = (['developmental', 'continuity', 'line'] as const).filter((lane) =>
       selectedPacket.revision_tasks.some((task) => task.lane === lane && task.status !== 'completed'),
@@ -2285,15 +2286,14 @@ export function WorkstationPage() {
         </div>
         <p className="text-xs text-muted">{currentCheckpoint.review_note ?? 'No explicit review note recorded yet.'}</p>
 
-        {/* Dependency / impact visibility for current document */}
-        {artifactDependencies.length > 0 && (
-          <ImpactSummary dependencies={artifactDependencies} />
-        )}
-
-        {/* Phase 3 — Governance engine panel */}
-        {projectId && (
-          <GovernancePanel projectId={projectId} compact />
-        )}
+        <ConsoleDisclosure title="Advanced Details">
+          {artifactDependencies.length > 0 && (
+            <ImpactSummary dependencies={artifactDependencies} />
+          )}
+          {projectId && (
+            <GovernancePanel projectId={projectId} compact />
+          )}
+        </ConsoleDisclosure>
       </div>
     );
   };
@@ -2320,7 +2320,7 @@ export function WorkstationPage() {
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
             <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio · {workflowModeLabel}
+              Writing Studio
             </p>
           </div>
         </div>
@@ -2450,7 +2450,7 @@ export function WorkstationPage() {
                     </button>
                   </>
                 ) : null}
-                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Check &amp; Lock Blueprint</button>}
+                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Finalize Blueprint</button>}
                 {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}
                 {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>Save</button>}
               </div>
@@ -2466,7 +2466,7 @@ export function WorkstationPage() {
             aria-expanded={chapterQueueOpen}
             onClick={() => setChapterQueueOpen((v) => !v)}
           >
-            <span>Chapter Queue</span>
+            <span>Chapters</span>
             <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: chapterQueueOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
           </button>
           {chapterQueueOpen && (
@@ -2506,9 +2506,9 @@ export function WorkstationPage() {
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
             {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
               const tabLabel: Record<string, string> = {
-                checkpoint: 'Readiness',
+                checkpoint: 'Status',
                 history: 'History',
-                lineage: 'Tree',
+                lineage: 'Versions',
                 diff: 'Compare',
                 export: 'Export',
               };
