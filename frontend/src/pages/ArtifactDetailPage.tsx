@@ -186,7 +186,7 @@ export function ArtifactDetailPage() {
         variant="error"
         title="Couldn’t load document detail"
         message="This document is temporarily unavailable."
-        detail="Retry to restore governance context, revision history, and editor actions."
+        detail="Retry to restore governance context, version history, and editor actions."
         action={{ label: 'Retry', onClick: () => artifactQuery.refetch() }}
       />
     );
@@ -510,7 +510,7 @@ export function ArtifactDetailPage() {
       {diffRevision && diffQuery.isLoading && <LoadingSpinner size="sm" message="Computing diff…" />}
       {diffRevision && diffQuery.data && <DiffPanel diff={diffQuery.data.diff} />}
       {diffRevision && diffQuery.isError && <p className="text-muted">Failed to load diff.</p>}
-      {!diffRevision && <p className="text-muted text-sm">Select a revision above to see the diff.</p>}
+      {!diffRevision && <p className="text-muted text-sm">Select a version above to see the diff.</p>}
     </div>
   );
 
@@ -549,7 +549,7 @@ export function ArtifactDetailPage() {
           <p className="text-xs text-muted">
             {isNovelSpec
               ? 'Blueprint Detail — review the writer-facing summary, readiness, and downstream impact before editing or locking.'
-              : 'Document Detail — review governance state, quality checks, revision history, and downstream impact before editing or export.'}
+              : 'Document Detail — review governance state, quality checks, version history, and downstream documents affected before editing or export.'}
           </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />
@@ -578,7 +578,7 @@ export function ArtifactDetailPage() {
         <Card title="Documents Affected by This Change">
           <ImpactSummary
             dependencies={dependencies}
-            title="Downstream Impact Snapshot"
+            title="Downstream Documents Affected"
             projectId={artifactProjectId}
             showSurfaceLinks
           />

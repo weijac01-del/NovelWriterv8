@@ -278,7 +278,6 @@ export function GoldenPathPage() {
 
         {step === 'concepts' && runId && session && (
           <ConceptSelectionStep
-            runId={runId}
             concepts={session.concept_candidates}
             autoSelectedConceptId={session.auto_selected_concept_id}
             selectedConceptId={session.selected_concept_id}

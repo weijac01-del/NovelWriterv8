@@ -582,7 +582,7 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['character_id', 'name', 'role', 'wants', 'needs', 'wound', 'arc'].map((key) => (
                     <div key={`characters.${index}.${key}`} data-blueprint-path={`characters.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'character_id' ? 'Character Reference' : titleCaseFallback(key)}</label>
                       <input className="input" value={String(character[key] ?? '')} onChange={(event) => updateListItem('characters', index, key, event.target.value)} disabled={readonly} />
                     </div>
                   ))}
@@ -605,12 +605,12 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['relationship_id', 'label', 'dynamic', 'public_face', 'hidden_tension'].map((key) => (
                     <div key={`relationships.${index}.${key}`} data-blueprint-path={`relationships.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'relationship_id' ? 'Relationship Reference' : titleCaseFallback(key)}</label>
                       <input className="input" value={String(relationship[key] ?? '')} onChange={(event) => updateListItem('relationships', index, key, event.target.value)} disabled={readonly} />
                     </div>
                   ))}
                 </div>
-                <StringListEditor path={`relationships.${index}.character_ids`} items={ensureArray(relationship.character_ids) as string[]} readonly={readonly} label="Character IDs" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'character_ids', value)} errors={validationErrors} />
+                <StringListEditor path={`relationships.${index}.character_ids`} items={ensureArray(relationship.character_ids) as string[]} readonly={readonly} label="Characters" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'character_ids', value)} errors={validationErrors} />
                 <StringListEditor path={`relationships.${index}.constraints`} items={ensureArray(relationship.constraints) as string[]} readonly={readonly} label="Constraints" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => updateListItem('relationships', index, 'constraints', value)} errors={validationErrors} />
               </div>
             ))}
@@ -640,7 +640,7 @@ export function BlueprintGuidedEditor({
                 <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                   {['rule_id', 'domain', 'rule', 'cost', 'exception', 'enforcement_notes'].map((key) => (
                     <div key={`world_rules.${index}.${key}`} data-blueprint-path={`world_rules.${index}.${key}`}>
-                      <label className="form-label">{titleCaseFallback(key)}</label>
+                      <label className="form-label">{key === 'rule_id' ? 'Rule Reference' : titleCaseFallback(key)}</label>
                       {key === 'rule' || key === 'cost' || key === 'exception' || key === 'enforcement_notes' ? (
                         <textarea className="textarea" rows={3} value={String(rule[key] ?? '')} onChange={(event) => updateListItem('world_rules', index, key, event.target.value)} disabled={readonly} />
                       ) : (
@@ -741,13 +741,13 @@ export function BlueprintGuidedEditor({
               <h4 style={{ margin: 0 }}>Working bundle</h4>
               {renderTextField('working_bundle.scope', 'export_posture.working_bundle.scope')}
               <StringListEditor path="export_posture.working_bundle.required_artifacts" items={ensureArray(workingBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.required_artifacts', value)} errors={validationErrors} />
-              <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Audit notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
+              <StringListEditor path="export_posture.working_bundle.audit_notes" items={ensureArray(workingBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.working_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
             <div style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12, display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Release bundle</h4>
               {renderTextField('release_bundle.scope', 'export_posture.release_bundle.scope')}
               <StringListEditor path="export_posture.release_bundle.required_artifacts" items={ensureArray(releaseBundle.required_artifacts) as string[]} readonly={readonly} label="Required documents" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.required_artifacts', value)} errors={validationErrors} />
-              <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Audit notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
+              <StringListEditor path="export_posture.release_bundle.audit_notes" items={ensureArray(releaseBundle.audit_notes) as string[]} readonly={readonly} label="Review notes" draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('export_posture.release_bundle.audit_notes', value)} errors={validationErrors} />
             </div>
           </div>
         </div>

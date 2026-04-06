@@ -208,7 +208,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       <div className="gp-progress">
         <div className="gp-progress-header">
           <h2 className="gp-progress-title">Workflow in Progress</h2>
-          <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>
+          <p className="gp-progress-run-id">Workflow reference: <code>{runId}</code></p>
         </div>
         <div className="error-state">
           <div className="error-state-icon">⚠️</div>
@@ -233,7 +233,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
               ? 'The workflow encountered an error. Review what was completed below, then check results for partial outputs.'
               : 'NovelWriter is working through the workflow stages. This page updates automatically.'}
         </p>
-        <p className="gp-progress-run-id">Workflow ID: <code>{runId}</code></p>
+        <p className="gp-progress-run-id">Workflow reference: <code>{runId}</code></p>
         <ModeAwareGuidance />
       </div>
 

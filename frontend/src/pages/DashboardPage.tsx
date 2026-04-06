@@ -75,7 +75,7 @@ export function DashboardPage() {
   const runsColumns = [
     {
       key: 'checkpoint_id',
-      label: 'Workflow ID',
+      label: 'Workflow Reference',
       render: (row: RunSummary) => <span className="text-mono text-sm truncate" title={row.checkpoint_id}>{row.checkpoint_id}</span>,
     },
     {
@@ -203,10 +203,10 @@ export function DashboardPage() {
                 <div className="stat-card-meta">Warnings + informational governance signals</div>
               </div>
               <div className="card stat-card">
-                <div className="stat-card-label">Review / Reconciliation</div>
+                <div className="stat-card-label">Review</div>
                 <div className={`stat-card-value ${reviewAttentionCount > 0 ? 'text-warning' : ''}`}>{reviewAttentionCount}</div>
                 <div className="stat-card-meta">
-                  {unresolvedReconcileCount} reconcile pending • {openImpactReports} impact report{openImpactReports !== 1 ? 's' : ''}
+                  {unresolvedReconcileCount} review pending • {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected
                 </div>
               </div>
             </div>
@@ -223,7 +223,7 @@ export function DashboardPage() {
             )}
             {reviewAttentionCount > 0 && (
               <div className="dashboard-alert dashboard-alert--warning">
-                Review attention needed: {unresolvedReconcileCount} reconciliation item{unresolvedReconcileCount !== 1 ? 's' : ''} and {openImpactReports} open impact report{openImpactReports !== 1 ? 's' : ''}.
+                Review attention needed: {unresolvedReconcileCount} review item{unresolvedReconcileCount !== 1 ? 's' : ''} and {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected.
               </div>
             )}
           </div>

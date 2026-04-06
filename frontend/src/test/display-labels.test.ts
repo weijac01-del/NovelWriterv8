@@ -60,8 +60,8 @@ describe('displayLabels utilities', () => {
     });
 
     it('returns warning label for unknown QA statuses instead of title-casing', () => {
-      expect(formatQAStatus('in_progress')).toBe('[Unknown QA status: in_progress]');
-      expect(formatQAStatus('pending')).toBe('[Unknown QA status: pending]');
+      expect(formatQAStatus('in_progress')).toBe('[Unknown editorial review status: in_progress]');
+      expect(formatQAStatus('pending')).toBe('[Unknown editorial review status: pending]');
     });
   });
 

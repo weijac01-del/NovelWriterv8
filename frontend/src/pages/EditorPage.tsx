@@ -306,7 +306,7 @@ export function EditorPage() {
         variant="error"
         title="Couldn’t load editor document"
         message="The document editor is temporarily unavailable."
-        detail="Retry to restore the current revision, governance checks, and edit actions."
+        detail="Retry to restore the current version, governance checks, and edit actions."
         action={{ label: 'Retry', onClick: () => refetch() }}
       />
     );

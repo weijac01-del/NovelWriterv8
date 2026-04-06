@@ -11,7 +11,7 @@ export function ValidationCallout({ errors, isValid }: ValidationCalloutProps) {
       <div className="validation-callout valid">
         <div className="validation-callout-header">
           <span>✓</span>
-          <span>Document is valid — all checks passed</span>
+          <span>Document is ready — all readiness checks passed</span>
         </div>
       </div>
     );

@@ -47,7 +47,7 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 - The older doc surfaces previously referenced under `docs/guides/`, `docs/product/`, `docs/project-instructions/`, and `docs/mvp/` do not exist in the live repo and are not authoritative.
 - `heavy_outliner`, `discovery`, and `series` remain canon-defined but deferred, not operational modes.
-- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist behind the product as permitted by §8, but all writer-facing surfaces now use canonical terminology (Blueprint, Story Controls, Editorial Review, Version, Advanced Source, Writing Studio, Readiness).
+- Internal technical route and checkpoint names such as `/workstation`, `spec`, `lock`, and `qa` still exist behind the product as permitted by §8, while audited writer-facing surfaces use canonical terminology (Blueprint, Story Controls, Editorial Review, Version, Advanced Source, Writing Studio, Readiness).
 
 ## Current implementation lane
 

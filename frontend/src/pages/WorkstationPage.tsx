@@ -1598,7 +1598,7 @@ export function WorkstationPage() {
               ))}
             </div>
           )}
-          {selectedPacket.qa_gate_results.length === 0 && <p className="ws-console-section-row">Editorial checks will appear here after a QA evaluation pass. Run an editorial check to assess narrative quality.</p>}
+          {selectedPacket.qa_gate_results.length === 0 && <p className="ws-console-section-row">Editorial checks will appear here after an Editorial Assessment. Run Editorial Assessment to assess narrative quality.</p>}
           {selectedPacket.qa_gate_results.map((gate) => (
             <div key={gate.gate_id} className="ws-console-divider-item">
               <div className="flex items-center gap-2">

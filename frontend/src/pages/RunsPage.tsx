@@ -216,7 +216,7 @@ export function RunsPage() {
         variant="error"
         title="Couldn’t load workflow history"
         message="Workflow History is unavailable right now."
-        detail="Retry to restore run status, timing, and handoff links."
+        detail="Retry to restore workflow status, timing, and handoff links."
         action={{ label: 'Retry', onClick: () => refetch() }}
       />
     );
