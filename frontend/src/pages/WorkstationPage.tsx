@@ -1170,6 +1170,8 @@ export function WorkstationPage() {
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
   const [chapterQueueOpen, setChapterQueueOpen] = useState(false);
   const [storyControlsOpen, setStoryControlsOpen] = useState(false);
+  const [stageRailOpen, setStageRailOpen] = useState(false);
+  const [writerActionsOpen, setWriterActionsOpen] = useState(false);
 
   useEffect(() => {
     if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
@@ -2384,7 +2386,21 @@ export function WorkstationPage() {
     <PanelGroup direction="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
       {/* Left column: stage rail + binder */}
       <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
-        {renderStageRail()}
+        <div className="card ws-disclosure-card ws-density-card" style={{ minHeight: 0 }}>
+          <button
+            className="ws-disclosure-trigger"
+            aria-expanded={stageRailOpen}
+            onClick={() => setStageRailOpen((v) => !v)}
+          >
+            <span>Project Status & Progress</span>
+            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: stageRailOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+          </button>
+          {stageRailOpen && (
+            <div className="ws-disclosure-body">
+              {renderStageRail()}
+            </div>
+          )}
+        </div>
         <div className="card ws-binder-card ws-density-card">
           <div className="ws-binder-header">
             <div className="ws-section-title">Binder</div>
@@ -2607,7 +2623,21 @@ export function WorkstationPage() {
           {graphData?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>
 
-        {renderWriterActionBar()}
+        <div className="card ws-disclosure-card ws-density-card">
+          <button
+            className="ws-disclosure-trigger"
+            aria-expanded={writerActionsOpen}
+            onClick={() => setWriterActionsOpen((v) => !v)}
+          >
+            <span>Writer Actions &amp; Governance</span>
+            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: writerActionsOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+          </button>
+          {writerActionsOpen && (
+            <div className="ws-disclosure-body">
+              {renderWriterActionBar()}
+            </div>
+          )}
+        </div>
         <div className="card ws-disclosure-card ws-density-card">
           <button
             className="ws-disclosure-trigger"
