@@ -37,6 +37,7 @@ import {
   updatePlanningRow,
   updateRuntimeControl,
   validateArtifact,
+  getArtifacts,
   validateAndLockArtifact
 } from '../api/client';
 import type {
@@ -336,6 +337,7 @@ export function WorkstationPage() {
   const [searchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
+  const openInspector = useAppStore((s) => s.openInspector);
   const {
     currentProjectId: resolvedProjectId,
     requestedProjectId,
@@ -384,6 +386,11 @@ export function WorkstationPage() {
   const [selectedCheckpointIdOverride, setSelectedCheckpointIdOverride] = useState<string | null>(null);
   const [chapterDraftState, setChapterDraftState] = useState<ChapterDraftState | null>(null);
   const [binderSearch, setBinderSearch] = useState('');
+  const [showDocLibrary, setShowDocLibrary] = useState(false);
+  const [docLibSearch, setDocLibSearch] = useState('');
+  const [docLibTypeFilter, setDocLibTypeFilter] = useState('');
+  const [docLibLockFilter, setDocLibLockFilter] = useState('');
+  const [docLibSort, setDocLibSort] = useState('id-asc');
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
@@ -429,6 +436,29 @@ export function WorkstationPage() {
     queryFn: () => getChapterPackets({ projectId }),
     enabled: hasProject && hasBlueprint,
   });
+
+  const docLibQuery = useQuery({
+    queryKey: ['workstation-doc-library', projectId, docLibSearch, docLibTypeFilter],
+    queryFn: () => getArtifacts({
+      project_id: projectId || undefined,
+      query: docLibSearch || undefined,
+      artifact_type: docLibTypeFilter || undefined,
+    }),
+    enabled: hasProject && showDocLibrary,
+  });
+
+  const docLibArtifacts = useMemo(() => {
+    const artifacts = docLibQuery.data?.artifacts ?? [];
+    let result = artifacts;
+    if (docLibLockFilter === 'locked') result = result.filter(a => a.lock_status === 'locked');
+    if (docLibLockFilter === 'unlocked') result = result.filter(a => a.lock_status !== 'locked');
+    result = [...result].sort((a, b) => {
+      if (docLibSort === 'id-desc') return b.artifact_id.localeCompare(a.artifact_id);
+      if (docLibSort === 'type') return a.type.localeCompare(b.type);
+      return a.artifact_id.localeCompare(b.artifact_id);
+    });
+    return result;
+  }, [docLibQuery.data?.artifacts, docLibLockFilter, docLibSort]);
 
   const runtimeCatalog = graphData?.runtime_control_catalog;
   const runtimeControls = useMemo(
@@ -2412,6 +2442,98 @@ export function WorkstationPage() {
             </Tree>
             )}
           </div>
+        </div>
+        {/* Document Library disclosure */}
+        <div className="card ws-density-card" style={{ marginTop: 'var(--space-2)' }}>
+          <button
+            className="ws-disclosure-trigger"
+            aria-expanded={showDocLibrary}
+            onClick={() => setShowDocLibrary(v => !v)}
+          >
+            <span>Document Library</span>
+            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: showDocLibrary ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+          </button>
+          {showDocLibrary && (
+            <div className="ws-disclosure-body" style={{ padding: 'var(--space-2)' }}>
+              {/* Compact filters */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', marginBottom: '0.5rem' }}>
+                <input
+                  type="text"
+                  className="input"
+                  placeholder="Search documents…"
+                  value={docLibSearch}
+                  onChange={(e) => setDocLibSearch(e.target.value)}
+                  style={{ fontSize: 'var(--text-xs)', padding: '4px 8px' }}
+                />
+                <div style={{ display: 'flex', gap: '0.25rem' }}>
+                  <select className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                    <option value="">All types</option>
+                    {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map(a => a.type).filter(Boolean))).sort().map(t => (
+                      <option key={t} value={t}>{formatArtifactType(t)}</option>
+                    ))}
+                  </select>
+                  <select className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                    <option value="">Lock status</option>
+                    <option value="locked">Locked</option>
+                    <option value="unlocked">Unlocked</option>
+                  </select>
+                  <select className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                    <option value="id-asc">Name A-Z</option>
+                    <option value="id-desc">Name Z-A</option>
+                    <option value="type">Type</option>
+                  </select>
+                </div>
+              </div>
+              {/* Results list */}
+              <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+                {docLibQuery.isLoading && <p className="text-xs text-muted">Loading…</p>}
+                {docLibArtifacts.length === 0 && !docLibQuery.isLoading && (
+                  <p className="text-xs text-muted">No documents match filters.</p>
+                )}
+                {docLibArtifacts.map(artifact => (
+                  <div
+                    key={artifact.artifact_id}
+                    style={{ padding: '4px 6px', borderBottom: '1px solid var(--color-border)', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}
+                    onClick={() => {
+                      const node = graphData?.nodes.find(n => n.artifact_id === artifact.artifact_id);
+                      if (node) {
+                        selectNode(node);
+                      } else {
+                        navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
+                      }
+                    }}
+                  >
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="text-xs truncate" title={artifact.artifact_id} style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
+                      <div className="text-xs text-muted truncate">{artifact.artifact_id}</div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
+                      {artifact.lock_status && (
+                        <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-warning' : 'badge-success'}`} style={{ fontSize: '0.65rem', padding: '1px 4px' }}>
+                          {formatLockStatus(artifact.lock_status)}
+                        </span>
+                      )}
+                      <button
+                        className="btn btn-ghost"
+                        style={{ fontSize: '0.65rem', padding: '1px 4px', lineHeight: 1 }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openInspector('Document Quick Preview', {
+                            artifact_id: artifact.artifact_id,
+                            type: artifact.type,
+                            project_id: artifact.project_id,
+                            lock_status: artifact.lock_status ?? 'unknown',
+                          });
+                        }}
+                      >
+                        Preview
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </Panel>
       <PanelResizeHandle className="ws-panel-resize-handle" />
