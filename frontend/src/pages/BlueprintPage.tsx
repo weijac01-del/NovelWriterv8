@@ -27,7 +27,7 @@ const BLUEPRINT_ARTIFACT_TYPES = new Set([
 ]);
 
 function artifactIsBlueprint(a: ArtifactSummary): boolean {
-  return BLUEPRINT_ARTIFACT_TYPES.has(a.type) || a.type === 'novel_spec';
+  return BLUEPRINT_ARTIFACT_TYPES.has(a.type);
 }
 
 export function BlueprintPage() {
