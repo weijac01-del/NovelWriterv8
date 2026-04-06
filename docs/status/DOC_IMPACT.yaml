@@ -7,13 +7,14 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Scoped UI-only change: added a collapsible Document Library disclosure section
-  to the Writing Studio left panel in WorkstationPage.tsx. Provides search,
-  type/lock-status filtering, sorting, preview, and open-as-reference using the
-  existing getArtifacts API. No new backend endpoints, schema changes, governance
-  behavior changes, or workflow semantics were introduced. CURRENT_STATE and
-  ACTIVE_ISSUES are unaffected.
+  Scoped frontend-only change: transformed DashboardPage.tsx into a project
+  command center by adding a Novel Progress card (stage-by-stage progress bar
+  and checklist), a Recent Document Activity table, a dynamic subtitle, and
+  wrapping workflow history in a collapsible DetailsDisclosure. No new backend
+  endpoints, schema changes, governance behavior, or workflow semantics were
+  introduced. CURRENT_STATE and ACTIVE_ISSUES are unaffected.
 related_code_paths:
-  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/pages/DashboardPage.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
+  - "Dashboard tests passed: all 4 tests in dashboard-page.test.tsx."

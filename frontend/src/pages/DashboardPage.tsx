@@ -14,7 +14,7 @@ import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
-import { surfaceIcon, formatProjectState, formatWorkflowStatus } from '../utils/displayLabels';
+import { surfaceIcon, formatProjectState, formatWorkflowStatus, formatArtifactType } from '../utils/displayLabels';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -80,6 +80,26 @@ export function DashboardPage() {
     const types = new Set(artifacts.map((a) => a.type).filter(Boolean));
     return { total: artifacts.length, locked, revised, chapters, types: types.size };
   }, [artifactsQuery.data?.artifacts]);
+  const progressStages = useMemo(() => [
+    { label: 'Blueprint', done: handoff?.spec_locked ?? false },
+    { label: 'Planning', done: handoff?.planning_ready ?? false },
+    { label: 'Drafting', done: artifactTotals.chapters > 0 },
+    { label: 'Editorial Review', done: handoff?.qa_passed ?? false },
+    { label: 'Revision', done: handoff?.revision_applied ?? false },
+    { label: 'Export Ready', done: isExportReady },
+  ], [handoff, artifactTotals.chapters, isExportReady]);
+  const completedStages = progressStages.filter(s => s.done).length;
+  const progressPercent = Math.round((completedStages / progressStages.length) * 100);
+  const currentStage = progressStages.find(s => !s.done)?.label ?? 'Complete';
+
+  const recentDocuments = useMemo(() => {
+    const artifacts = artifactsQuery.data?.artifacts ?? [];
+    return [...artifacts]
+      .filter(a => a.updated_at)
+      .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
+      .slice(0, 5);
+  }, [artifactsQuery.data?.artifacts]);
+
   const governanceSummary = governanceSummaryQuery.data;
   const advisoryCount = (governanceSummary?.warning_count ?? 0) + (governanceSummary?.informational_count ?? 0);
   const unresolvedReconcileCount = governanceSummary?.unresolved_reconcile_count ?? 0;
@@ -168,7 +188,9 @@ export function DashboardPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Your project at a glance.
+            {currentStage === 'Complete'
+              ? 'All stages complete — your novel is ready for export.'
+              : `Currently in ${currentStage} — ${progressPercent}% of the way there.`}
           </p>
         </div>
       </div>
@@ -215,6 +237,114 @@ export function DashboardPage() {
                 📦 Export
               </Link>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Novel Progress — stage-by-stage progress overview */}
+      <div className="card mb-4" data-testid="novel-progress">
+        <div className="card-header">
+          <h3 className="card-title">Novel Progress</h3>
+          <Badge
+            label={currentStage === 'Complete' ? 'All Stages Complete' : `Stage: ${currentStage}`}
+            variant={currentStage === 'Complete' ? 'success' : 'info'}
+          />
+        </div>
+        <div className="card-body">
+          <div style={{ marginBottom: '1rem' }}>
+            <div className="flex items-center gap-2" style={{ marginBottom: '0.375rem' }}>
+              <span className="text-sm font-medium">{progressPercent}% Complete</span>
+              <span className="text-xs text-muted">({completedStages} of {progressStages.length} stages)</span>
+            </div>
+            <div
+              style={{
+                width: '100%',
+                height: '0.5rem',
+                backgroundColor: 'var(--color-border, #e2e8f0)',
+                borderRadius: '9999px',
+                overflow: 'hidden',
+              }}
+              role="progressbar"
+              aria-valuenow={progressPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Novel progress"
+            >
+              <div
+                style={{
+                  width: `${progressPercent}%`,
+                  height: '100%',
+                  backgroundColor: progressPercent === 100 ? 'var(--color-success, #22c55e)' : 'var(--color-primary, #3b82f6)',
+                  borderRadius: '9999px',
+                  transition: 'width 0.3s ease',
+                }}
+              />
+            </div>
+          </div>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {progressStages.map((stage) => (
+              <li
+                key={stage.label}
+                className="flex items-center gap-2"
+                style={{ padding: '0.25rem 0' }}
+              >
+                <span style={{ fontSize: '1rem', lineHeight: 1 }}>
+                  {stage.done ? '✅' : (stage.label === currentStage ? '👉' : '⬜')}
+                </span>
+                <span className={`text-sm ${stage.done ? '' : stage.label === currentStage ? 'font-medium' : 'text-muted'}`}>
+                  {stage.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {blockers.length > 0 && (
+            <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
+              <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Recent Document Activity */}
+      {recentDocuments.length > 0 && (
+        <div className="card mb-4" data-testid="recent-document-activity">
+          <div className="card-header">
+            <h3 className="card-title">Recent Document Activity</h3>
+            <Link
+              to={buildProjectPath('/workstation', currentProjectId)}
+              className="btn btn-ghost btn-sm"
+            >
+              Open Writing Studio
+            </Link>
+          </div>
+          <div className="card-body">
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Document</th>
+                  <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Status</th>
+                  <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentDocuments.map((doc) => (
+                  <tr key={doc.artifact_id}>
+                    <td className="text-sm" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
+                      {formatArtifactType(doc.type)}
+                    </td>
+                    <td style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
+                      <Badge
+                        label={doc.lock_status === 'locked' ? 'Locked' : 'Unlocked'}
+                        variant={doc.lock_status === 'locked' ? 'success' : 'neutral'}
+                      />
+                    </td>
+                    <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
+                      {doc.updated_at ? new Date(doc.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
@@ -300,48 +430,50 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <Card title="Recent Workflows" subtitle="Your latest workflows">
-        <DataTable<RunSummary>
-          columns={runsColumns}
-          data={recentRuns}
-          emptyMessage="Start a guided workflow to see your project history here."
-        />
-      </Card>
+      <DetailsDisclosure title="Workflow History" defaultOpen>
+        <Card title="Recent Workflows" subtitle="Your latest workflows">
+          <DataTable<RunSummary>
+            columns={runsColumns}
+            data={recentRuns}
+            emptyMessage="Start a guided workflow to see your project history here."
+          />
+        </Card>
 
-      {/* Workflow Status Summary — absorbed from Workflow History */}
-      {allRuns.length > 0 && (
-        <div className="card mb-4" data-testid="workflow-status-summary">
-          <div className="card-header">
-            <h3 className="card-title">Workflow Summary</h3>
-            <Link
-              to={buildProjectPath('/runs', currentProjectId)}
-              className="btn btn-ghost btn-sm"
-            >
-              View All Workflows
-            </Link>
-          </div>
-          <div className="card-body">
-            <div className="grid-stats">
-              <div className="card stat-card">
-                <div className="stat-card-label">Completed</div>
-                <div className="stat-card-value">{runStatusCounts.completed ?? 0}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Running</div>
-                <div className="stat-card-value">{runStatusCounts.running ?? 0}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Failed</div>
-                <div className={`stat-card-value ${(runStatusCounts.failed ?? 0) > 0 ? 'text-error' : ''}`}>{runStatusCounts.failed ?? 0}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Pending</div>
-                <div className="stat-card-value">{runStatusCounts.pending ?? 0}</div>
+        {/* Workflow Status Summary */}
+        {allRuns.length > 0 && (
+          <div className="card mb-4" data-testid="workflow-status-summary">
+            <div className="card-header">
+              <h3 className="card-title">Workflow Summary</h3>
+              <Link
+                to={buildProjectPath('/runs', currentProjectId)}
+                className="btn btn-ghost btn-sm"
+              >
+                View All Workflows
+              </Link>
+            </div>
+            <div className="card-body">
+              <div className="grid-stats">
+                <div className="card stat-card">
+                  <div className="stat-card-label">Completed</div>
+                  <div className="stat-card-value">{runStatusCounts.completed ?? 0}</div>
+                </div>
+                <div className="card stat-card">
+                  <div className="stat-card-label">Running</div>
+                  <div className="stat-card-value">{runStatusCounts.running ?? 0}</div>
+                </div>
+                <div className="card stat-card">
+                  <div className="stat-card-label">Failed</div>
+                  <div className={`stat-card-value ${(runStatusCounts.failed ?? 0) > 0 ? 'text-error' : ''}`}>{runStatusCounts.failed ?? 0}</div>
+                </div>
+                <div className="card stat-card">
+                  <div className="stat-card-label">Pending</div>
+                  <div className="stat-card-value">{runStatusCounts.pending ?? 0}</div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </DetailsDisclosure>
 
       {/* Progress & Quality Summary — absorbed from Analytics */}
       {analyticsData && analyticsData.total_runs > 0 && (
