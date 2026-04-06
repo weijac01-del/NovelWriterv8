@@ -6,7 +6,12 @@ describe('navigation contract', () => {
     expect(GLOBAL_NAV_ITEMS.map((item) => item.to)).toEqual(['/projects', '/new-project', '/search', '/settings']);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.scope === 'global')).toBe(true);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.ariaLabel.includes('global action'))).toBe(true);
-    expect(GLOBAL_NAV_ITEMS.every((item) => item.tooltip.length > 0)).toBe(true);
+    expect(GLOBAL_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
+      'Choose or switch project.',
+      'Create a new project.',
+      'Search across all projects.',
+      'Manage workspace settings.',
+    ]);
   });
 
   it('keeps project rail limited to project actions', () => {
@@ -20,7 +25,14 @@ describe('navigation contract', () => {
     ]);
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
-    expect(PROJECT_NAV_ITEMS.every((item) => item.tooltip.length > 0)).toBe(true);
+    expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
+      'View project status and next steps.',
+      'Review past workflows.',
+      'Browse project documents.',
+      'Open Writing Studio.',
+      'Plan chapters and story structure.',
+      'Track progress and quality.',
+    ]);
   });
 
   it('fails if global-only routes appear in project rail or vice versa', () => {
