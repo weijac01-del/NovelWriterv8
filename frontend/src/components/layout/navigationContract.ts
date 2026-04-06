@@ -60,7 +60,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'workflowHistory',
     label: 'Workflow History',
     scope: 'project',
-    tooltip: 'Review past writing sessions.',
+    tooltip: 'Review past workflows.',
     ariaLabel: 'Workflow History (project action)',
   },
   {
@@ -76,7 +76,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'writingStudio',
     label: 'Writing Studio',
     scope: 'project',
-    tooltip: 'Open the writing workspace.',
+    tooltip: 'Open Writing Studio.',
     ariaLabel: 'Writing Studio (project action)',
   },
   {

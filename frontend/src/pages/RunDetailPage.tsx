@@ -152,11 +152,11 @@ export function RunDetailPage() {
       {/* Header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">Session Detail</h1>
+          <h1 className="page-title">Workflow Detail</h1>
           <p className="page-subtitle">
             {runProjectTitle
-              ? `${runProjectTitle} — Follow this session from start to finish`
-              : 'Follow this session from start to finish'}
+              ? `${runProjectTitle} — Follow this workflow from start to finish`
+              : 'Follow this workflow from start to finish'}
           </p>
           <p className="text-xs text-muted text-mono">Workflow reference: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
@@ -195,7 +195,7 @@ export function RunDetailPage() {
       </div>
 
       <div className="mb-6">
-        <Card title="Session Progress" subtitle="Current workflow status">
+        <Card title="Workflow Health Summary" subtitle="Current workflow status">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />
@@ -215,7 +215,7 @@ export function RunDetailPage() {
       {/* Timeline */}
       {data.timeline.length > 0 && (
         <div className="mb-6">
-          <Card title="Session Timeline" subtitle="Step-by-step progress">
+          <Card title="Workflow Timeline" subtitle="Step-by-step progress">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
@@ -252,7 +252,7 @@ export function RunDetailPage() {
       {/* Graph visualization */}
       {data.graph.nodes.length > 0 && (
         <div className="mb-6">
-          <Card title="Stage Overview" subtitle="Stage progress overview">
+          <Card title="Workflow Map" subtitle="Stage progress overview">
             <div className="graph-node-list">
               {data.graph.nodes.map((node: GraphNode, i: number) => (
                 <div key={node.id}>

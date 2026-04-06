@@ -77,11 +77,9 @@ export function DashboardPage() {
   const runsColumns = [
     {
       key: 'checkpoint_id',
-      label: 'Session',
+      label: 'Workflow',
       render: (row: RunSummary) => (
-        <span className="text-sm" title={row.checkpoint_id}>
-          {row.created_at ? new Date(row.created_at).toLocaleDateString() : row.checkpoint_id}
-        </span>
+        <span className="text-sm text-mono truncate" title={row.checkpoint_id}>{row.checkpoint_id}</span>
       ),
     },
     {
@@ -278,16 +276,16 @@ export function DashboardPage() {
           <div className="stat-card-value">{artifactTotals.total}</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Finalized Documents</div>
+          <div className="stat-card-label">Locked Documents</div>
           <div className="stat-card-value">{artifactTotals.locked}</div>
         </div>
         <div className="card stat-card">
-          <div className="stat-card-label">Writing Sessions</div>
+          <div className="stat-card-label">Workflows</div>
           <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
         </div>
       </div>
 
-      <Card title="Recent Sessions" subtitle="Your latest writing sessions">
+      <Card title="Recent Workflows" subtitle="Your latest workflows">
         <DataTable<RunSummary>
           columns={runsColumns}
           data={recentRuns}

@@ -134,7 +134,7 @@ export function AnalyticsPage() {
           {handoff && (
             <div className="card mb-4" data-testid="readiness-signals">
               <div className="card-header">
-                <h3 className="card-title">Project Health</h3>
+                <h3 className="card-title">Readiness Signals</h3>
               </div>
               <div className="card-body">
                 <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
@@ -194,14 +194,14 @@ export function AnalyticsPage() {
         <>
           <div className="analytics-kpi-grid">
             <div className="analytics-kpi-card analytics-kpi-card--emphasis">
-              <div className="stat-card-label">Writing Sessions</div>
+              <div className="stat-card-label">Total Workflows</div>
               <div className="stat-card-value">{data.total_runs}</div>
               <div className="stat-card-meta">
                 {data.successful_runs} completed • {data.failed_runs} failed
               </div>
             </div>
             <div className="analytics-kpi-card analytics-kpi-card--emphasis">
-              <div className="stat-card-label">Sessions Completed</div>
+              <div className="stat-card-label">Completion Rate</div>
               <div className="stat-card-value">{formatPercent(data.success_rate)}</div>
               <Badge label={data.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={passRateVariant(data.success_rate)} />
             </div>
@@ -260,7 +260,7 @@ export function AnalyticsPage() {
                   <thead>
                     <tr>
                       <th>Stage</th>
-                      <th>Sessions</th>
+                      <th>Workflows</th>
                       <th>Success Rate</th>
                       <th>Avg Duration</th>
                       <th>Status</th>
@@ -300,7 +300,7 @@ export function AnalyticsPage() {
             {trends.trends.map((trend) => (
               <div key={trend.run_id} className="analytics-trend-item">
                 <div className="analytics-trend-header">
-                  <span className="analytics-trend-run"><span title={trend.run_id}>{trend.run_id.slice(0, 12)}...</span></span>
+                  <span className="analytics-trend-run">{trend.run_id}</span>
                   <Badge
                     label={formatQAStatus(trend.overall_status)}
                     variant={trend.overall_status === 'pass' ? 'success' : 'error'}

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { AnalyticsPage } from '../pages/AnalyticsPage';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 
@@ -120,7 +121,7 @@ describe('analytics page truth', () => {
     // Should render the analytics page title (not "No Data Yet")
     expect(await screen.findByText('Total Workflows')).toBeInTheDocument();
     expect(screen.queryByText('No Data Yet')).not.toBeInTheDocument();
-    // Stage performance table should be visible
+    await userEvent.click(screen.getByRole('button', { name: 'Show Stage Details' }));
     expect(screen.getByText('Stage Progress')).toBeInTheDocument();
   });
 });

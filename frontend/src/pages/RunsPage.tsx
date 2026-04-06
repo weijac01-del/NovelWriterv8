@@ -108,9 +108,12 @@ export function RunsPage() {
   const columns = [
     {
       key: 'workflow',
-      label: 'Session',
+      label: 'Workflow',
       render: (row: RunSummary) => (
-        <span className="text-sm" title={row.checkpoint_id}>{row.created_at ? new Date(row.created_at).toLocaleDateString() : row.checkpoint_id}</span>
+        <div className="runs-history-workflow-cell">
+          <span className="runs-history-workflow-id">{row.checkpoint_id}</span>
+          <span className="runs-history-workflow-time">{formatRelativeTime(row.created_at)}</span>
+        </div>
       ),
     },
     {
@@ -222,8 +225,8 @@ export function RunsPage() {
           </div>
           <p className="page-subtitle">
             {currentProjectTitle
-              ? `${currentProjectTitle} — Review past and current writing sessions`
-              : 'Workflow History — Review past and current writing sessions'}
+              ? `${currentProjectTitle} — Review past and current workflows`
+              : 'Workflow History — Review past and current workflows'}
           </p>
         </div>
         <div className="runs-history-meta">
@@ -268,10 +271,10 @@ export function RunsPage() {
       </section>
 
       <section className="runs-history-status-strip" aria-label="Workflow status summary">
-        <span className="runs-history-status-item">Finished: <strong>{statusCounts.completed ?? 0}</strong></span>
-        <span className="runs-history-status-item">Active: <strong>{statusCounts.running ?? 0}</strong></span>
-        <span className="runs-history-status-item">Needs Attention: <strong>{statusCounts.failed ?? 0}</strong></span>
-        <span className="runs-history-status-item">Queued: <strong>{statusCounts.pending ?? 0}</strong></span>
+        <span className="runs-history-status-item">Completed: <strong>{statusCounts.completed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Running: <strong>{statusCounts.running ?? 0}</strong></span>
+        <span className="runs-history-status-item">Failed: <strong>{statusCounts.failed ?? 0}</strong></span>
+        <span className="runs-history-status-item">Pending: <strong>{statusCounts.pending ?? 0}</strong></span>
       </section>
 
       <div className="card runs-history-table-card">
