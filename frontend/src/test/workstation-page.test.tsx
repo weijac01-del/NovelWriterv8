@@ -1955,4 +1955,49 @@ describe('Archive Siege workstation page', () => {
     expect(screen.queryByText('NONEXISTENT-999')).not.toBeInTheDocument();
   });
 
+  it('renders the Reference tab with pack types from runtime controls', async () => {
+    vi.mocked(getWorkstationGraph).mockResolvedValueOnce(graphFixture as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({ project_id: 'TEST-001', packets: [], release_state: graphFixture.release_state } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    // Wait for page to load
+    await waitFor(() => expect(screen.getByText('Reference')).toBeInTheDocument());
+
+    // Click the Reference tab
+    await userEvent.click(screen.getByText('Reference'));
+
+    // Should show the reference packs panel with pack types from the runtime controls
+    await waitFor(() => expect(screen.getByTestId('reference-packs-panel')).toBeInTheDocument());
+
+    // Both pack types from the mock should be visible (Voice Pack and Editorial Rules)
+    expect(screen.getByText('Voice Pack')).toBeInTheDocument();
+    expect(screen.getByText('Editorial Rules')).toBeInTheDocument();
+
+    // Pack count should be shown
+    expect(screen.getByText('2 pack types')).toBeInTheDocument();
+  });
+
+  it('shows empty state on Reference tab when no packs are available', async () => {
+    const graphWithoutPacks = {
+      ...graphFixture,
+      runtime_control_catalog: {
+        ...graphFixture.runtime_control_catalog,
+        controls: runtimeControls.filter(
+          (c) => !c.control_path.startsWith('runtime_controls.selected_packs.'),
+        ),
+      },
+    };
+    vi.mocked(getWorkstationGraph).mockResolvedValueOnce(graphWithoutPacks as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({ project_id: 'TEST-001', packets: [], release_state: graphFixture.release_state } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText('Reference')).toBeInTheDocument());
+    await userEvent.click(screen.getByText('Reference'));
+
+    // Should show the empty-state message
+    await waitFor(() => expect(screen.getByText(/Reference packs become available after Blueprint generation/)).toBeInTheDocument());
+  });
+
 });

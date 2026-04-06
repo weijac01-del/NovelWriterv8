@@ -124,7 +124,7 @@ function PanelResizeHandle(props: ComponentProps<typeof Separator>): ReactElemen
 
 const VALID_WORKSPACE_TABS = ['overview', 'artifact', 'planning'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
-const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export'] as const;
+const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export', 'reference'] as const;
 type InspectorTab = (typeof VALID_INSPECTOR_TABS)[number];
 type WorkstationFocus = 'editorial' | 'revision' | 'export';
 type ArtifactDraftState = {
@@ -2273,6 +2273,77 @@ export function WorkstationPage() {
         </div>
       );
     }
+    if (inspectorTab === 'reference') {
+      const packControls = runtimeControls.filter(
+        (c) => c.control_path.startsWith('runtime_controls.selected_packs.'),
+      );
+      if (packControls.length === 0) {
+        return (
+          <div className="flex flex-col gap-3 text-sm">
+            <p><strong>Reference Packs</strong></p>
+            <p className="text-muted">
+              Reference packs become available after Blueprint generation. Start a guided workflow to generate your Blueprint and unlock editorial packs.
+            </p>
+          </div>
+        );
+      }
+      return (
+        <div className="flex flex-col gap-3" data-testid="reference-packs-panel">
+          <div className="ws-section-header" style={{ paddingBottom: 'var(--space-2)', marginBottom: 0, borderBottom: '1px solid var(--color-border)' }}>
+            <div className="ws-section-subtitle">Reference Packs</div>
+            <span className="text-xs text-muted">{packControls.length} pack types</span>
+          </div>
+          {packControls.map((pack) => {
+            const isSelected = selectedControlPath === pack.control_path;
+            return (
+              <div key={pack.control_path} className="card" style={{ padding: 'var(--space-3)' }}>
+                <button
+                  type="button"
+                  className="ws-control-chip"
+                  style={{ width: '100%', textAlign: 'left' }}
+                  onClick={() => setSelectedControlPathOverride(pack.control_path)}
+                  aria-expanded={isSelected}
+                >
+                  <div style={{ minWidth: 0, overflow: 'hidden' }}>
+                    <div className="ws-control-chip-label truncate">{pack.group}</div>
+                    <div className="ws-control-chip-value truncate text-xs text-muted">
+                      {pack.selected_id ? pack.label : 'No selection'}
+                    </div>
+                  </div>
+                </button>
+                {isSelected && runtimeControlDetailQuery.data && (
+                  <div style={{ marginTop: 8 }}>
+                    {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && (
+                      <div className="flex gap-2 flex-wrap" style={{ marginBottom: 8 }}>
+                        {runtimeControlDetailQuery.data.options.map((option) => {
+                          const isActive = option.id === runtimeControlDetailQuery.data?.selected_id;
+                          return (
+                            <button
+                              key={option.id}
+                              className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                              onClick={() => applyRuntimeControlSelection(pack.control_path, option.id, option.label, option.summary)}
+                              disabled={runtimeControlMutation.isPending || isActive}
+                              title={option.summary}
+                              style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}
+                            >
+                              {option.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <RuntimeControlDetailSummary detail={runtimeControlDetailQuery.data} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {runtimeCatalog?.governance_note && (
+            <p className="text-xs text-muted" style={{ marginTop: 4 }}>{runtimeCatalog.governance_note}</p>
+          )}
+        </div>
+      );
+    }
     if (selectedPacket) {
       return (
         <div className="flex flex-col gap-3 text-sm">
@@ -2682,13 +2753,14 @@ export function WorkstationPage() {
       <Panel defaultSize={20} minSize={15} collapsible className="ws-density-column">
         <div className="card ws-density-card ws-inspector-panel" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
           <div className="ws-tabs" style={{ marginBottom: 12 }}>
-            {(['checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => {
+            {(['checkpoint', 'history', 'lineage', 'diff', 'export', 'reference'] as const).map((tab) => {
               const tabLabel: Record<string, string> = {
                 checkpoint: 'Readiness',
                 history: 'History',
                 lineage: 'Version Tree',
                 diff: 'Compare',
                 export: 'Export',
+                reference: 'Reference',
               };
               return (
                 <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>

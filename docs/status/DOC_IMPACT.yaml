@@ -13,9 +13,11 @@ justification: >
   ExportPage (ModeAwareGuidance banner), PlanningHubPage (deterministic
   primary-board selection, secondary board list), ProjectSetupPage (seed
   fields: genre, chapter count, word count, structure model, premise),
-  WorkstationPage (document library disclosure, reference packs tab,
-  writing-first layout with collapsed stage rail and actions), and
-  workstation-page.test.tsx (disclosure expansion for stage rail tests).
+  WorkstationPage (document library disclosure, Reference inspector tab
+  with 6 pack types sourced from runtime controls, writing-first layout
+  with collapsed stage rail and actions), and workstation-page.test.tsx
+  (disclosure expansion for stage rail tests, Reference tab rendering,
+  Reference tab empty state).
   No new backend endpoints, schema changes, governance behavior, or
   workflow semantics were introduced. CURRENT_STATE and ACTIVE_ISSUES
   are unaffected.
@@ -26,7 +28,10 @@ related_code_paths:
   - frontend/src/pages/PlanningHubPage.tsx
   - frontend/src/pages/ProjectSetupPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/blueprint-planning-docs.test.tsx
+  - frontend/src/test/planning-hub-board-selection.test.tsx
+  - frontend/src/test/project-setup-seed-fields.test.tsx
   - frontend/src/test/workstation-page.test.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
-  - "All 351 tests passed: `npx vitest run`."
+  - "All 360 tests passed: `npx vitest run`."
