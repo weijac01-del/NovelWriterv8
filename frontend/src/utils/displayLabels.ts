@@ -190,8 +190,8 @@ export function formatWorkflowStatus(status: string): string {
 
 /** Replace raw "unknown" fallback with writer-facing dash; distinguish null/missing from explicit "unknown". */
 export function sanitizeFallback(value: string | null | undefined): string {
-  if (value == null) return '[Not available]';
-  if (value === 'unknown') return '[Unknown]';
+  if (value == null) return 'Not available';
+  if (value === 'unknown') return 'Status unknown';
   return value;
 }
 

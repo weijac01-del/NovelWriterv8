@@ -6772,10 +6772,11 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
         # Future-proof fallback: expose any newly added schema sections automatically.
         remaining_keys = [key for key in schema_properties if key not in consumed]
         for key in remaining_keys:
+            section_label = key.replace("_", " ").title()
             categories.append(
                 {
                     "type": "Category",
-                    "label": f"[Unmapped Blueprint section: {key}]",
+                    "label": section_label,
                     "elements": [{"type": "Control", "scope": f"#/properties/{key}"}],
                 }
             )
