@@ -320,7 +320,7 @@ export function BlueprintPage() {
                   to={buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id })}
                   className="btn btn-primary btn-sm"
                 >
-                  Open in Guided Editor
+                  Edit in Writing Studio
                 </Link>
                 <Link
                   to={buildProjectPath(`/artifacts/${encodeURIComponent(specArtifact.artifact_id)}`, currentProjectId)}
