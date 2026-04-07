@@ -2564,18 +2564,18 @@ export function WorkstationPage() {
                   style={{ fontSize: 'var(--text-xs)', padding: '4px 8px' }}
                 />
                 <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-                  <select className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
+                  <select aria-label="Filter by document type" className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="">All types</option>
                     {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map(a => a.type).filter(Boolean))).sort().map(t => (
                       <option key={t} value={t}>{formatArtifactType(t)}</option>
                     ))}
                   </select>
-                  <select className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
+                  <select aria-label="Filter by lock status" className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="">Lock status</option>
                     <option value="locked">Locked</option>
                     <option value="unlocked">Unlocked</option>
                   </select>
-                  <select className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
+                  <select aria-label="Sort documents by" className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="id-asc">Name A-Z</option>
                     <option value="id-desc">Name Z-A</option>
                     <option value="type">Type</option>
@@ -2616,7 +2616,7 @@ export function WorkstationPage() {
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
                       <div className="text-xs text-muted" style={{ display: 'flex', gap: '0.5rem' }}>
-                        {artifact.revision_count != null && <span>v{artifact.revision_count}</span>}
+                        {artifact.revision_count != null && <span>Rev {artifact.revision_count}</span>}
                         {artifact.checkpoint_id && (
                           <span className="truncate" style={{ maxWidth: 80 }} title={artifact.checkpoint_id}>
                             {artifact.checkpoint_id.slice(0, 10)}

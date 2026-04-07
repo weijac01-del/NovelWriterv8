@@ -269,10 +269,15 @@ export function BlueprintPage() {
   const saveMutation = useMutation({
     mutationFn: () => {
       const artifact = specDetailQuery.data?.artifact;
-      if (!artifact || !specArtifact) throw new Error('No Blueprint available to save.');
+      if (!artifact) throw new Error('Blueprint details are not loaded yet.');
+      if (!specArtifact) throw new Error('Blueprint artifact is unavailable.');
       const payload = { ...(artifact as Record<string, unknown>) };
       for (const [key, value] of Object.entries(editDraft)) {
-        const parsed = NUMERIC_DESIGN_FIELDS.has(key) ? Number(value) || value : value;
+        const numericValue = Number(value);
+        const parsed =
+          NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue)
+            ? numericValue
+            : value;
         payload[key] = parsed;
         for (const container of SPEC_PAYLOAD_CONTAINERS) {
           const nested = payload[container];
