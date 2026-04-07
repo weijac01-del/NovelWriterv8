@@ -60,6 +60,11 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   normalized_brief: 'Normalized Brief',
   scene: 'Scene',
   beat_sheet: 'Beat Sheet',
+  character_summary: 'Character Summary',
+  chapter_outline: 'Chapter Outline',
+  world_notes: 'World Notes',
+  theme_statement: 'Theme Statement',
+  scene_cards: 'Scene Cards',
 };
 
 /**
