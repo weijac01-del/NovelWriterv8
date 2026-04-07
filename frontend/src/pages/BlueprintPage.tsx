@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { getArtifacts, getArtifactDetail, saveArtifact } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import { EmptyState } from '../components/shared/EmptyState';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -502,13 +501,37 @@ export function BlueprintPage() {
               </div>
             </>
           ) : (
-            <EmptyState
-              message="No Blueprint has been generated yet. Start a guided workflow to create your novel's governing Blueprint."
-              action={{
-                label: 'Start Guided Workflow',
-                onClick: () => { window.location.href = buildProjectPath('/new-run', currentProjectId); },
-              }}
-            />
+            /* Fresh project: no spec artifact yet. Show project info and two clear paths. */
+            <div data-testid="blueprint-fresh-state">
+              <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+                <div className="card stat-card">
+                  <div className="stat-card-label">Project</div>
+                  <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{currentProjectTitle ?? currentProjectId}</div>
+                </div>
+                <div className="card stat-card">
+                  <div className="stat-card-label">Blueprint Status</div>
+                  <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>Not yet created</div>
+                </div>
+              </div>
+              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+                Your Blueprint is the governing document for your novel — title, genre, structure, characters, and premise.
+                Generate it with AI in a few steps, or write it yourself directly in the Writing Studio.
+              </p>
+              <div className="flex gap-2 flex-wrap">
+                <button
+                  className="btn btn-primary btn-sm"
+                  onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
+                >
+                  Generate Blueprint with AI
+                </button>
+                <button
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate(buildProjectPath('/workstation', currentProjectId))}
+                >
+                  Write Blueprint in Studio
+                </button>
+              </div>
+            </div>
           )}
         </div>
       </div>
@@ -602,17 +625,21 @@ export function BlueprintPage() {
                         >
                           Generate via Workflow
                         </button>
-                        {specArtifact && (
-                          <button
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => {
-                              setInitDocType(null);
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => {
+                            setInitDocType(null);
+                            // Open Writing Studio. If a spec artifact exists, open it as the
+                            // starting context; otherwise open the general workstation view.
+                            if (specArtifact) {
                               navigate(buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id }));
-                            }}
-                          >
-                            Write Manually in Studio
-                          </button>
-                        )}
+                            } else {
+                              navigate(buildProjectPath('/workstation', currentProjectId));
+                            }
+                          }}
+                        >
+                          Write Manually in Studio
+                        </button>
                         <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
                           Cancel
                         </button>

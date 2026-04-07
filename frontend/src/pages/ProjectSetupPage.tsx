@@ -77,17 +77,11 @@ export function ProjectSetupPage() {
       setCurrentProject(project, project.title);
       setMode(project.workflow_mode ?? workflowMode);
       queryClient.invalidateQueries({ queryKey: ['projects'] });
-      addToast('Project created — opening guided Workflow.', 'success');
-      // Auto-advance directly to guided workflow
-      navigate(
-        buildProjectPath('/new-run', project.project_id, {
-          genre: genre || undefined,
-          chapter_count: targetChapters.trim() || undefined,
-          word_count: targetWordCount.trim() || undefined,
-          structure: structureModel || undefined,
-          premise: premise.trim() || undefined,
-        }),
-      );
+      addToast('Project created — opening Blueprint.', 'success');
+      // Navigate to Blueprint so the seeded project data is immediately visible.
+      // Blueprint reads from the project record and allows generating or manually
+      // writing all planning documents from there.
+      navigate(buildProjectPath('/blueprint', project.project_id));
     },
     onError: (error: Error) => {
       addToast(`Failed to create project: ${error.message}`, 'error');
@@ -261,7 +255,7 @@ export function ProjectSetupPage() {
               disabled={submitDisabled}
               onClick={() => createProjectMutation.mutate()}
             >
-              {createProjectMutation.isPending ? 'Creating…' : 'Create Project & Start Workflow'}
+              {createProjectMutation.isPending ? 'Creating…' : 'Create Project'}
             </button>
           </div>
         </div>

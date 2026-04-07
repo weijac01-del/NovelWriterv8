@@ -64,7 +64,7 @@ describe('ProjectSetupPage seed fields', () => {
     expect(screen.getByText(/Stale documents show warnings/)).toBeInTheDocument();
   });
 
-  it('navigates to /new-run with seed params after project creation', async () => {
+  it('navigates to /blueprint after project creation (not /new-run)', async () => {
     vi.mocked(createProject).mockResolvedValue({
       project_id: 'PROJ-001',
       title: 'My Novel',
@@ -85,7 +85,7 @@ describe('ProjectSetupPage seed fields', () => {
     await user.type(screen.getByPlaceholderText('e.g., 80000'), '90000');
     await user.selectOptions(screen.getByRole('combobox', { name: /Story structure model/i }), 'Three-Act Structure');
     await user.type(screen.getByPlaceholderText(/one-sentence description/), 'A mapmaker must outrun an empire.');
-    await user.click(screen.getByRole('button', { name: /Create Project & Start Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Create Project/i }));
 
     expect(createProject).toHaveBeenCalledWith({
       title: 'My Novel',
@@ -98,10 +98,14 @@ describe('ProjectSetupPage seed fields', () => {
         premise: 'A mapmaker must outrun an empire.',
       },
     });
+    // After creation, should navigate to Blueprint (not /new-run)
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith(
-        '/new-run?project_id=PROJ-001&genre=Fantasy&chapter_count=24&word_count=90000&structure=Three-Act+Structure&premise=A+mapmaker+must+outrun+an+empire.',
+        '/blueprint?project_id=PROJ-001',
       );
     });
+    expect(mockNavigate).not.toHaveBeenCalledWith(
+      expect.stringContaining('/new-run'),
+    );
   });
 });

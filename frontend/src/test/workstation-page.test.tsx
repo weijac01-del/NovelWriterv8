@@ -1996,8 +1996,9 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByText('Reference')).toBeInTheDocument());
     await userEvent.click(screen.getByText('Reference'));
 
-    // Should show the empty-state message
-    await waitFor(() => expect(screen.getByText(/Reference packs become available after Blueprint generation/)).toBeInTheDocument());
+    // Should show the source documents section (always present) and style packs note
+    await waitFor(() => expect(screen.getByText(/Source Documents/)).toBeInTheDocument());
+    expect(screen.getByText(/Style packs become available after Blueprint generation/)).toBeInTheDocument();
   });
 
 });

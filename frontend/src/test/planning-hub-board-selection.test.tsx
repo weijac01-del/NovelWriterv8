@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
 
@@ -26,17 +27,39 @@ vi.mock('../api/client', () => ({
         updated_at: '2026-03-15T12:00:00Z',
         summary: 'Most recent board',
       },
+    ],
+  }),
+  getPlanningGrid: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-1',
+    rows: [
       {
-        artifact_id: 'BOARD-MID',
-        run_id: 'RUN-MID',
+        id: 'ROW-1',
+        order: 1,
         spec_id: 'SPEC-1',
-        variant_key: 'alt',
-        branch_label: 'Mid branch',
-        chapter_count: 6,
-        updated_at: '2026-02-10T08:00:00Z',
-        summary: 'Middle board',
+        chapter_number: 1,
+        title: 'The Beginning',
+        structure_role: 'Act 1',
+        pov: 'Maya',
+        target_words: 3000,
+        status: 'planned',
+        notes: 'Opening chapter',
+      },
+      {
+        id: 'ROW-2',
+        order: 2,
+        spec_id: 'SPEC-1',
+        chapter_number: 2,
+        title: 'Rising Action',
+        structure_role: 'Act 2',
+        pov: 'Marcus',
+        target_words: 2800,
+        status: 'planned',
+        notes: 'Conflict begins',
       },
     ],
+    canonical_order: ['ROW-1', 'ROW-2'],
+    reorder_enabled: true,
   }),
 }));
 
@@ -52,17 +75,46 @@ vi.mock('../hooks/useResolvedProject', () => ({
 }));
 
 describe('PlanningHubPage board selection', () => {
-  it('selects the most recently updated board as primary', async () => {
+  it('renders the planning board with chapter rows from the planning grid', async () => {
     renderWithProviders(<PlanningHubPage />);
 
-    // The "Open Planning Board" link should route to the most recent board (RUN-NEW)
-    const openLink = await screen.findByRole('link', { name: /Open Planning Board/ });
-    expect(openLink.getAttribute('href')).toContain('RUN-NEW');
-    expect(openLink.getAttribute('href')).not.toContain('RUN-OLD');
+    // The board should show chapter cards from the planning grid
+    expect(await screen.findByText('Chapter 1')).toBeInTheDocument();
+    expect(await screen.findByText('The Beginning')).toBeInTheDocument();
   });
 
-  it('shows board count when multiple boards exist', async () => {
+  it('shows board history section with workflow planning boards', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
-    expect(await screen.findByText(/3 boards available/)).toBeInTheDocument();
+
+    // Wait for board to render
+    await screen.findByText('Chapter 1');
+
+    // Board history section should exist and can be expanded
+    const historyToggle = await screen.findByText(/Workflow Planning Boards/);
+    expect(historyToggle).toBeInTheDocument();
+    await user.click(historyToggle);
+
+    // After expanding, the run-specific boards should be visible
+    expect(await screen.findByText('Old branch')).toBeInTheDocument();
+    expect(await screen.findByText('New branch')).toBeInTheDocument();
+  });
+
+  it('shows empty state with seed action when no chapters are planned', async () => {
+    // Override getPlanningGrid to return empty
+    const { getPlanningGrid } = await import('../api/client');
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      spec_id: '',
+      rows: [],
+      canonical_order: [],
+      reorder_enabled: true,
+    } as never);
+
+    renderWithProviders(<PlanningHubPage />);
+
+    expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
+    expect(screen.getByText(/No chapters planned yet/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Seed from Blueprint/ })).toBeInTheDocument();
   });
 });

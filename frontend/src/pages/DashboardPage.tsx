@@ -15,6 +15,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
 import { surfaceIcon, formatProjectState, formatWorkflowStatus, formatArtifactType } from '../utils/displayLabels';
+import { useModeStore } from '../store/modeStore';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -38,6 +39,7 @@ export function DashboardPage() {
   } = useResolvedProject();
 
   const { handoff, surfaces, blockers, isExportReady, isWorkflowComplete, hasEditorialIssues } = useProjectHandoffState(currentProjectId);
+  const modePolicy = useModeStore((s) => s.policy);
 
   const runsQuery = useQuery({
     queryKey: ['project-overview-runs', currentProjectId],
@@ -108,6 +110,14 @@ export function DashboardPage() {
   const primarySurface = surfaces[0] ?? null;
   const firstGovernanceAction = governanceSummary?.next_actions ? governanceSummary.next_actions[0] : undefined;
   const firstHandoffAction = handoff?.governance_next_actions ? handoff.governance_next_actions[0] : undefined;
+
+  // Fresh project: no artifacts and no runs yet → show a "Get Started" state
+  const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && allRuns.length === 0;
+
+  // Mode-aware: in quick_draft mode, don't recommend drafting until blueprint is locked
+  const blueprintLockedRequired = modePolicy?.blueprint_approval_required ?? false;
+  const specLocked = handoff?.spec_locked ?? false;
+  const draftingBlocked = blueprintLockedRequired && !specLocked;
 
   const runsColumns = [
     {
@@ -195,13 +205,50 @@ export function DashboardPage() {
         </div>
       </div>
 
+      {/* Fresh project: no documents or workflows yet — show a clear starting point */}
+      {isFreshProject && (
+        <div className="card mb-4" data-testid="dashboard-fresh-project">
+          <div className="card-header">
+            <h3 className="card-title">Get Started</h3>
+            <Badge label="New Project" variant="info" />
+          </div>
+          <div className="card-body">
+            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+              Your project is ready. Head to Blueprint to define your novel's structure, genre, and premise —
+              then plan your chapters and start writing.
+            </p>
+            {draftingBlocked && (
+              <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
+                <strong>Fast &amp; Focused mode:</strong> Lock your Blueprint before drafting begins.
+              </div>
+            )}
+            <div className="flex gap-2 flex-wrap">
+              <Link className="btn btn-primary" to={buildProjectPath('/blueprint', currentProjectId)}>
+                Open Blueprint
+              </Link>
+              <Link className="btn btn-secondary" to={buildProjectPath('/new-run', currentProjectId)}>
+                Generate with AI
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* What Should I Do Next? — primary call-to-action, always first */}
-      {(primarySurface || surfaces.length > 0) && (
+      {!isFreshProject && (primarySurface || surfaces.length > 0) && (
         <div className="card mb-4" data-testid="dashboard-next-steps">
           <div className="card-header">
             <h3 className="card-title">What Should I Do Next?</h3>
           </div>
           <div className="card-body">
+            {draftingBlocked && (
+              <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
+                <strong>Fast &amp; Focused mode:</strong> Blueprint must be locked before drafting can begin.{' '}
+                <Link to={buildProjectPath('/blueprint', currentProjectId)} style={{ textDecoration: 'underline' }}>
+                  Go to Blueprint
+                </Link>
+              </div>
+            )}
             {primarySurface && (
               <div className="dashboard-next-primary mb-3">
                 <Link

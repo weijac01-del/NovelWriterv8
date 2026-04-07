@@ -174,8 +174,28 @@ export function ExportPage() {
             )}
           </div>
 
-          {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && (
-            <p className="text-sm text-muted">All readiness checks passed. Your project is ready for export.</p>
+              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && (
+            <div>
+              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All readiness checks passed. Your project is ready for export.</p>
+              <div className="flex gap-2 flex-wrap">
+                <button
+                  className="btn btn-primary"
+                  disabled={exportMutation.isPending || exportActions.length === 0}
+                  onClick={() => {
+                    const releaseAction = exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project') ?? exportActions[0];
+                    if (releaseAction) {
+                      exportMutation.mutate({
+                        scope: releaseAction.scope,
+                        artifactIdOverride: releaseAction.artifact_id ?? null,
+                        checkpointIdOverride: releaseAction.checkpoint_id ?? (currentCheckpointId || null),
+                      });
+                    }
+                  }}
+                >
+                  {exportMutation.isPending ? 'Exporting…' : 'Export Project'}
+                </button>
+              </div>
+            </div>
           )}
         </div>
       </div>
@@ -191,13 +211,39 @@ export function ExportPage() {
             <p className="text-sm text-muted" style={{ marginBottom: '0.5rem' }}>
               These issues must be resolved before export.
             </p>
-            {exportBlockers.map((blocker) => (
-              <div key={blocker} className="dashboard-alert dashboard-alert--error mb-2">
-                {blocker}
-              </div>
-            ))}
+            {exportBlockers.map((blocker) => {
+              // Route to the correct surface based on blocker content
+              const isSpecBlocker = /blueprint|spec|lock/i.test(blocker);
+              const isChapterBlocker = /chapter|draft|approv/i.test(blocker);
+              const resolveHref = isSpecBlocker
+                ? buildProjectPath('/blueprint', currentProjectId)
+                : isChapterBlocker
+                  ? buildProjectPath('/workstation', currentProjectId)
+                  : null;
+
+              return (
+                <div key={blocker} className="dashboard-alert dashboard-alert--error mb-2" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <span>{blocker}</span>
+                  {resolveHref && (
+                    <Link
+                      to={resolveHref}
+                      className="btn btn-ghost btn-sm"
+                      style={{ flexShrink: 0, fontSize: '0.7rem', padding: '2px 6px' }}
+                    >
+                      {isSpecBlocker ? 'Blueprint →' : 'Studio →'}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+            {/* Fallback quick-navigate buttons */}
+            {!handoff?.spec_locked && (
+              <Link to={buildProjectPath('/blueprint', currentProjectId)} className="btn btn-secondary btn-sm" style={{ marginTop: 8, marginRight: 8 }}>
+                Go to Blueprint
+              </Link>
+            )}
             <Link to={buildProjectPath('/workstation', currentProjectId)} className="btn btn-secondary btn-sm" style={{ marginTop: 8 }}>
-              Open Writing Studio to resolve
+              Open Writing Studio
             </Link>
           </div>
         </div>

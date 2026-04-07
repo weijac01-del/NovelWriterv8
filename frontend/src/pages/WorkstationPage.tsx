@@ -391,6 +391,9 @@ export function WorkstationPage() {
   const [docLibTypeFilter, setDocLibTypeFilter] = useState('');
   const [docLibLockFilter, setDocLibLockFilter] = useState('');
   const [docLibSort, setDocLibSort] = useState('id-asc');
+  // Reference pane: track the user-pinned reference document
+  const [pinnedReferenceArtifactId, setPinnedReferenceArtifactId] = useState<string | null>(null);
+  const [refDocFilter, setRefDocFilter] = useState<'all' | 'chapters' | 'planning' | 'blueprint'>('all');
 
   // Resolve project ID: URL param takes precedence (deep link), then store context
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
@@ -459,6 +462,25 @@ export function WorkstationPage() {
     });
     return result;
   }, [docLibQuery.data?.artifacts, docLibLockFilter, docLibSort]);
+
+  // Fetch pinned reference document content when user pins one
+  const pinnedRefQuery = useQuery({
+    queryKey: ['workstation-pinned-ref', pinnedReferenceArtifactId],
+    queryFn: () => getArtifactDetail(pinnedReferenceArtifactId!),
+    enabled: !!pinnedReferenceArtifactId,
+    staleTime: 30_000,
+  });
+
+  // Reference document list: all project artifacts, filtered by refDocFilter
+  const refDocArtifacts = useMemo(() => {
+    const all = docLibQuery.data?.artifacts ?? graphData?.nodes
+      .filter(n => n.artifact_id)
+      .map(n => ({ artifact_id: n.artifact_id!, type: n.kind ?? '', lock_status: n.lock_status, revision_count: undefined, checkpoint_id: undefined, updated_at: undefined, project_id: undefined })) ?? [];
+    if (refDocFilter === 'chapters') return all.filter(a => a.type === 'chapter_draft' || a.type === 'chapter_packet');
+    if (refDocFilter === 'planning') return all.filter(a => ['beat_sheet', 'character_summary', 'chapter_outline', 'world_notes', 'theme_statement', 'scene_cards'].includes(a.type));
+    if (refDocFilter === 'blueprint') return all.filter(a => a.type === 'novel_spec');
+    return all;
+  }, [docLibQuery.data?.artifacts, graphData?.nodes, refDocFilter]);
 
   const runtimeCatalog = graphData?.runtime_control_catalog;
   const runtimeControls = useMemo(
@@ -2287,69 +2309,148 @@ export function WorkstationPage() {
       const packControls = runtimeControls.filter(
         (c) => c.control_path.startsWith('runtime_controls.selected_packs.'),
       );
-      if (packControls.length === 0) {
-        return (
-          <div className="flex flex-col gap-3 text-sm">
-            <p><strong>Reference Packs</strong></p>
-            <p className="text-muted">
-              Reference packs become available after Blueprint generation. Start a guided workflow to generate your Blueprint and unlock editorial packs.
-            </p>
-          </div>
-        );
-      }
       return (
         <div className="flex flex-col gap-3" data-testid="reference-packs-panel">
+          {/* ---- Source Documents (pinnable project docs) ---- */}
           <div className="ws-section-header" style={{ paddingBottom: 'var(--space-2)', marginBottom: 0, borderBottom: '1px solid var(--color-border)' }}>
-            <div className="ws-section-subtitle">Reference Packs</div>
-            <span className="text-xs text-muted">{packControls.length} pack types</span>
+            <div className="ws-section-subtitle">Source Documents</div>
           </div>
-          {packControls.map((pack) => {
-            const isSelected = selectedControlPath === pack.control_path;
-            return (
-              <div key={pack.control_path} className="card" style={{ padding: 'var(--space-3)' }}>
+          {/* Filter tabs */}
+          <div className="flex gap-1 flex-wrap" style={{ marginBottom: 4 }}>
+            {(['all', 'blueprint', 'planning', 'chapters'] as const).map((f) => (
+              <button
+                key={f}
+                className={`btn btn-sm ${refDocFilter === f ? 'btn-primary' : 'btn-ghost'}`}
+                style={{ fontSize: '0.7rem', padding: '2px 6px' }}
+                onClick={() => {
+                  setRefDocFilter(f);
+                  // Ensure docLibQuery is enabled when user browses reference docs
+                  if (!showDocLibrary) setShowDocLibrary(true);
+                }}
+              >
+                {f === 'all' ? 'All' : f === 'blueprint' ? 'Blueprint' : f === 'planning' ? 'Planning' : 'Chapters'}
+              </button>
+            ))}
+          </div>
+          {/* Pinned document preview */}
+          {pinnedReferenceArtifactId && (
+            <div className="card" style={{ padding: 'var(--space-3)', background: 'var(--color-surface-raised, #f9fafb)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <div className="ws-section-subtitle" style={{ fontSize: '0.75rem' }}>
+                  Pinned: {formatArtifactType(
+                    docLibQuery.data?.artifacts.find(a => a.artifact_id === pinnedReferenceArtifactId)?.type
+                    ?? graphData?.nodes.find(n => n.artifact_id === pinnedReferenceArtifactId)?.kind
+                    ?? '',
+                  )}
+                </div>
                 <button
-                  type="button"
-                  className="ws-control-chip"
-                  style={{ width: '100%', textAlign: 'left' }}
-                  onClick={() => setSelectedControlPathOverride(pack.control_path)}
-                  aria-expanded={isSelected}
+                  className="btn btn-ghost btn-sm"
+                  style={{ fontSize: '0.65rem', padding: '1px 4px' }}
+                  onClick={() => setPinnedReferenceArtifactId(null)}
                 >
-                  <div style={{ minWidth: 0, overflow: 'hidden' }}>
-                    <div className="ws-control-chip-label truncate">{pack.group}</div>
-                    <div className="ws-control-chip-value truncate text-xs text-muted">
-                      {pack.selected_id ? pack.label : 'No selection'}
-                    </div>
-                  </div>
+                  Unpin
                 </button>
-                {isSelected && runtimeControlDetailQuery.data && (
-                  <div style={{ marginTop: 8 }}>
-                    {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && (
-                      <div className="flex gap-2 flex-wrap" style={{ marginBottom: 8 }}>
-                        {runtimeControlDetailQuery.data.options.map((option) => {
-                          const isActive = option.id === runtimeControlDetailQuery.data?.selected_id;
-                          return (
-                            <button
-                              key={option.id}
-                              className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                              onClick={() => applyRuntimeControlSelection(pack.control_path, option.id, option.label, option.summary)}
-                              disabled={runtimeControlMutation.isPending || isActive}
-                              title={option.summary}
-                              style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}
-                            >
-                              {option.label}
-                            </button>
-                          );
-                        })}
+              </div>
+              {pinnedRefQuery.isLoading && <p className="text-xs text-muted">Loading…</p>}
+              {pinnedRefQuery.data?.artifact && (
+                <div style={{ maxHeight: 200, overflowY: 'auto', fontSize: '0.75rem', lineHeight: 1.5, whiteSpace: 'pre-wrap', color: 'var(--color-text-secondary)' }}>
+                  {typeof pinnedRefQuery.data.artifact === 'object'
+                    ? JSON.stringify(pinnedRefQuery.data.artifact, null, 2).slice(0, 1200)
+                    : String(pinnedRefQuery.data.artifact).slice(0, 1200)}
+                </div>
+              )}
+            </div>
+          )}
+          {/* Document list */}
+          <div style={{ maxHeight: 240, overflowY: 'auto' }}>
+            {refDocArtifacts.length === 0 && (
+              <p className="text-xs text-muted">No documents found. Open Writing Studio documents to see them here.</p>
+            )}
+            {refDocArtifacts.slice(0, 20).map((artifact) => {
+              const isPinned = pinnedReferenceArtifactId === artifact.artifact_id;
+              return (
+                <div
+                  key={artifact.artifact_id}
+                  style={{ padding: '4px 0', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}
+                >
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="text-xs truncate" style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
+                    <div className="text-xs text-muted truncate" style={{ maxWidth: 140 }}>{artifact.artifact_id?.slice(0, 12)}</div>
+                  </div>
+                  <button
+                    className={`btn btn-sm ${isPinned ? 'btn-primary' : 'btn-ghost'}`}
+                    style={{ fontSize: '0.65rem', padding: '1px 5px', flexShrink: 0 }}
+                    onClick={() => setPinnedReferenceArtifactId(isPinned ? null : artifact.artifact_id)}
+                    title={isPinned ? 'Unpin reference' : 'Pin as reference while writing'}
+                  >
+                    {isPinned ? 'Pinned' : 'Pin'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ---- Style / Diction Packs ---- */}
+          {packControls.length > 0 && (
+            <>
+              <div className="ws-section-header" style={{ paddingBottom: 'var(--space-2)', marginBottom: 0, borderBottom: '1px solid var(--color-border)', marginTop: 8 }}>
+                <div className="ws-section-subtitle">Style Packs</div>
+                <span className="text-xs text-muted">{packControls.length} pack types</span>
+              </div>
+              {packControls.map((pack) => {
+                const isSelected = selectedControlPath === pack.control_path;
+                return (
+                  <div key={pack.control_path} className="card" style={{ padding: 'var(--space-3)' }}>
+                    <button
+                      type="button"
+                      className="ws-control-chip"
+                      style={{ width: '100%', textAlign: 'left' }}
+                      onClick={() => setSelectedControlPathOverride(pack.control_path)}
+                      aria-expanded={isSelected}
+                    >
+                      <div style={{ minWidth: 0, overflow: 'hidden' }}>
+                        <div className="ws-control-chip-label truncate">{pack.group}</div>
+                        <div className="ws-control-chip-value truncate text-xs text-muted">
+                          {pack.selected_id ? pack.label : 'No selection'}
+                        </div>
+                      </div>
+                    </button>
+                    {isSelected && runtimeControlDetailQuery.data && (
+                      <div style={{ marginTop: 8 }}>
+                        {runtimeControlDetailQuery.data.options && runtimeControlDetailQuery.data.options.length > 0 && (
+                          <div className="flex gap-2 flex-wrap" style={{ marginBottom: 8 }}>
+                            {runtimeControlDetailQuery.data.options.map((option) => {
+                              const isActive = option.id === runtimeControlDetailQuery.data?.selected_id;
+                              return (
+                                <button
+                                  key={option.id}
+                                  className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                                  onClick={() => applyRuntimeControlSelection(pack.control_path, option.id, option.label, option.summary)}
+                                  disabled={runtimeControlMutation.isPending || isActive}
+                                  title={option.summary}
+                                  style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}
+                                >
+                                  {option.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                        <RuntimeControlDetailSummary detail={runtimeControlDetailQuery.data} />
                       </div>
                     )}
-                    <RuntimeControlDetailSummary detail={runtimeControlDetailQuery.data} />
                   </div>
-                )}
-              </div>
-            );
-          })}
-          {runtimeCatalog?.governance_note && (
-            <p className="text-xs text-muted" style={{ marginTop: 4 }}>{runtimeCatalog.governance_note}</p>
+                );
+              })}
+              {runtimeCatalog?.governance_note && (
+                <p className="text-xs text-muted" style={{ marginTop: 4 }}>{runtimeCatalog.governance_note}</p>
+              )}
+            </>
+          )}
+          {packControls.length === 0 && (
+            <p className="text-xs text-muted">
+              Style packs become available after Blueprint generation.
+            </p>
           )}
         </div>
       );
