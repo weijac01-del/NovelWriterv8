@@ -7,32 +7,20 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Scoped frontend-only changes across multiple project surfaces:
-  BlueprintPage (read-only design field display, planning document cards,
-  `target_chapters` compatibility for seeded chapter-count display),
-  DashboardPage (progress tracker, stage checklist, recent docs),
-  ExportPage (ModeAwareGuidance banner), PlanningHubPage (deterministic
-  primary-board selection, secondary board list), ProjectSetupPage (seed
-  fields: genre, chapter count, word count, structure model, premise),
-  WorkstationPage (document library disclosure, Reference inspector tab
-  with 6 pack types sourced from runtime controls, writing-first layout
-  with collapsed stage rail and actions), and workstation-page.test.tsx
-  (disclosure expansion for stage rail tests, Reference tab rendering,
-  Reference tab empty state).
-  No new backend endpoints, schema changes, governance behavior, or
-  workflow semantics were introduced. CURRENT_STATE and ACTIVE_ISSUES
-  are unaffected.
+  Frontend-only expansion across Project Setup, Workflow, Blueprint, and
+  Writing Studio surfaces. Seed fields now flow into Golden Path launch
+  defaults, Blueprint supports inline design editing and planning-document
+  init panels, and the Writing Studio document library now shows richer
+  metadata and actions. No backend endpoints, schema changes, or governance
+  semantics changed, so CURRENT_STATE and ACTIVE_ISSUES remain accurate.
 related_code_paths:
+  - frontend/src/components/golden-path/LaunchStep.tsx
   - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/pages/DashboardPage.tsx
-  - frontend/src/pages/ExportPage.tsx
-  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/pages/GoldenPathPage.tsx
   - frontend/src/pages/ProjectSetupPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/test/blueprint-planning-docs.test.tsx
-  - frontend/src/test/planning-hub-board-selection.test.tsx
   - frontend/src/test/project-setup-seed-fields.test.tsx
-  - frontend/src/test/workstation-page.test.tsx
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
-  - "All 361 tests passed: `npx vitest run`."
+  - "Targeted tests passed for seed flow, Blueprint page, and workstation surfaces."

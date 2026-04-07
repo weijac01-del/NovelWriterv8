@@ -5,7 +5,7 @@ import { AgGridReact } from '@ag-grid-community/react';
 import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';
 import type { ColDef, RowDragEndEvent } from '@ag-grid-community/core';
 import { Group, Panel, Separator } from 'react-resizable-panels';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   approveChapterPacket,
   bootstrapChapterPackets,
@@ -2542,6 +2542,17 @@ export function WorkstationPage() {
           </button>
           {showDocLibrary && (
             <div className="ws-disclosure-body" style={{ padding: 'var(--space-2)' }}>
+              <div className="flex items-center justify-between" style={{ marginBottom: '0.375rem' }}>
+                <span className="text-xs text-muted">
+                  {docLibArtifacts.length} document{docLibArtifacts.length !== 1 ? 's' : ''}
+                  {docLibQuery.data?.artifacts && docLibArtifacts.length !== docLibQuery.data.artifacts.length
+                    ? ` / ${docLibQuery.data.artifacts.length} total`
+                    : ''}
+                </span>
+                <Link to={buildProjectPath('/artifacts', projectId)} className="text-xs" style={{ opacity: 0.7 }}>
+                  Full Library →
+                </Link>
+              </div>
               {/* Compact filters */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', marginBottom: '0.5rem' }}>
                 <input
@@ -2552,19 +2563,19 @@ export function WorkstationPage() {
                   onChange={(e) => setDocLibSearch(e.target.value)}
                   style={{ fontSize: 'var(--text-xs)', padding: '4px 8px' }}
                 />
-                <div style={{ display: 'flex', gap: '0.25rem' }}>
-                  <select className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
+                  <select className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="">All types</option>
                     {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map(a => a.type).filter(Boolean))).sort().map(t => (
                       <option key={t} value={t}>{formatArtifactType(t)}</option>
                     ))}
                   </select>
-                  <select className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                  <select className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="">Lock status</option>
                     <option value="locked">Locked</option>
                     <option value="unlocked">Unlocked</option>
                   </select>
-                  <select className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px' }}>
+                  <select className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
                     <option value="id-asc">Name A-Z</option>
                     <option value="id-desc">Name Z-A</option>
                     <option value="type">Type</option>
@@ -2572,7 +2583,7 @@ export function WorkstationPage() {
                 </div>
               </div>
               {/* Results list */}
-              <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+              <div style={{ maxHeight: 360, overflowY: 'auto' }}>
                 {docLibQuery.isLoading && <p className="text-xs text-muted">Loading…</p>}
                 {docLibArtifacts.length === 0 && !docLibQuery.isLoading && (
                   <p className="text-xs text-muted">No documents match filters.</p>
@@ -2580,7 +2591,7 @@ export function WorkstationPage() {
                 {docLibArtifacts.map(artifact => (
                   <div
                     key={artifact.artifact_id}
-                    style={{ padding: '4px 6px', borderBottom: '1px solid var(--color-border)', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}
+                    style={{ padding: '6px', borderBottom: '1px solid var(--color-border)', cursor: 'pointer' }}
                     onClick={() => {
                       const node = graphData?.nodes.find(n => n.artifact_id === artifact.artifact_id);
                       if (node) {
@@ -2590,31 +2601,60 @@ export function WorkstationPage() {
                       }
                     }}
                   >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="text-xs truncate" title={artifact.artifact_id} style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
-                      <div className="text-xs text-muted truncate">{artifact.artifact_id}</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div className="text-xs truncate" title={artifact.artifact_id} style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
+                        <div className="text-xs text-muted truncate">{artifact.artifact_id}</div>
+                      </div>
+                      <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
+                        {artifact.lock_status && (
+                          <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-warning' : 'badge-success'}`} style={{ fontSize: '0.6rem', padding: '1px 3px' }}>
+                            {formatLockStatus(artifact.lock_status)}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
-                      {artifact.lock_status && (
-                        <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-warning' : 'badge-success'}`} style={{ fontSize: '0.65rem', padding: '1px 4px' }}>
-                          {formatLockStatus(artifact.lock_status)}
-                        </span>
-                      )}
-                      <button
-                        className="btn btn-ghost"
-                        style={{ fontSize: '0.65rem', padding: '1px 4px', lineHeight: 1 }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openInspector('Document Quick Preview', {
-                            artifact_id: artifact.artifact_id,
-                            type: artifact.type,
-                            project_id: artifact.project_id,
-                            lock_status: artifact.lock_status ?? 'unknown',
-                          });
-                        }}
-                      >
-                        Preview
-                      </button>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
+                      <div className="text-xs text-muted" style={{ display: 'flex', gap: '0.5rem' }}>
+                        {artifact.revision_count != null && <span>v{artifact.revision_count}</span>}
+                        {artifact.checkpoint_id && (
+                          <span className="truncate" style={{ maxWidth: 80 }} title={artifact.checkpoint_id}>
+                            {artifact.checkpoint_id.slice(0, 10)}
+                          </span>
+                        )}
+                      </div>
+                      <div style={{ display: 'flex', gap: 2 }}>
+                        <button
+                          className="btn btn-ghost"
+                          style={{ fontSize: '0.6rem', padding: '1px 3px', lineHeight: 1 }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openInspector('Document Quick Preview', {
+                              artifact_id: artifact.artifact_id,
+                              type: artifact.type,
+                              project_id: artifact.project_id,
+                              lock_status: artifact.lock_status ?? 'unknown',
+                            });
+                          }}
+                        >
+                          Preview
+                        </button>
+                        <button
+                          className="btn btn-ghost"
+                          style={{ fontSize: '0.6rem', padding: '1px 3px', lineHeight: 1 }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const node = graphData?.nodes.find(n => n.artifact_id === artifact.artifact_id);
+                            if (node) {
+                              selectNode(node);
+                            } else {
+                              navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
+                            }
+                          }}
+                        >
+                          Edit
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
 
@@ -46,6 +47,10 @@ vi.mock('../api/client', () => ({
     ],
   }),
   getArtifactDetail: vi.fn().mockResolvedValue({
+    artifact: { title: 'My Novel', genre: 'Fantasy' },
+  }),
+  saveArtifact: vi.fn().mockResolvedValue({
+    artifact_id: 'SPEC-001',
     artifact: { title: 'My Novel', genre: 'Fantasy' },
   }),
 }));
@@ -105,5 +110,32 @@ describe('BlueprintPage planning documents', () => {
 
     expect(await screen.findByText('Target Chapters')).toBeInTheDocument();
     expect(screen.getByText('24')).toBeInTheDocument();
+  });
+
+  it('shows Edit Design button when the Blueprint is editable', async () => {
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByText('Fantasy')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-edit-inline-btn')).toBeInTheDocument();
+  });
+
+  it('shows Create Document for missing planning doc types', async () => {
+    renderWithProviders(<BlueprintPage />);
+
+    await screen.findByTestId('planning-docs-section');
+    expect(screen.getAllByRole('button', { name: 'Create Document' }).length).toBeGreaterThan(0);
+    expect(screen.queryByText('Initialize via Workflow')).not.toBeInTheDocument();
+  });
+
+  it('expands init choices for a missing planning document', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await screen.findByTestId('planning-docs-section');
+    await user.click(screen.getAllByRole('button', { name: 'Create Document' })[0]);
+
+    expect(screen.getByRole('button', { name: 'Generate via Workflow' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Write Manually in Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
   });
 });

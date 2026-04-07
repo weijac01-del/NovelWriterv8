@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import { getArtifacts, getArtifactDetail } from '../api/client';
+import { useCallback, useMemo, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link, useNavigate } from 'react-router-dom';
+import { getArtifacts, getArtifactDetail, saveArtifact } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -10,6 +10,7 @@ import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
+import { useAppStore } from '../store/appStore';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import type { ArtifactSummary } from '../types/api';
@@ -172,11 +173,26 @@ function extractDesignFields(artifact: Record<string, unknown>): DesignField[] {
   return fields;
 }
 
+const NUMERIC_DESIGN_FIELDS = new Set([
+  'chapter_count',
+  'target_chapters',
+  'target_chapter_count',
+  'num_chapters',
+  'word_count',
+  'word_count_target',
+  'target_word_count',
+]);
+
+const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
+
 /* ------------------------------------------------------------------ */
 /*  Page component                                                     */
 /* ------------------------------------------------------------------ */
 
 export function BlueprintPage() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const addToast = useAppStore((s) => s.addToast);
   const {
     currentProjectId,
     currentProjectTitle,
@@ -232,6 +248,61 @@ export function BlueprintPage() {
 
   const compactFields = useMemo(() => designFields.filter((f) => !f.isLong), [designFields]);
   const expandedFields = useMemo(() => designFields.filter((f) => f.isLong), [designFields]);
+  const [editing, setEditing] = useState(false);
+  const [editDraft, setEditDraft] = useState<Record<string, string>>({});
+  const [initDocType, setInitDocType] = useState<string | null>(null);
+
+  const startEditing = useCallback(() => {
+    const draft: Record<string, string> = {};
+    designFields.forEach((field) => {
+      draft[field.key] = field.value;
+    });
+    setEditDraft(draft);
+    setEditing(true);
+  }, [designFields]);
+
+  const cancelEditing = useCallback(() => {
+    setEditing(false);
+    setEditDraft({});
+  }, []);
+
+  const saveMutation = useMutation({
+    mutationFn: () => {
+      const artifact = specDetailQuery.data?.artifact;
+      if (!artifact || !specArtifact) throw new Error('No Blueprint available to save.');
+      const payload = { ...(artifact as Record<string, unknown>) };
+      for (const [key, value] of Object.entries(editDraft)) {
+        const parsed = NUMERIC_DESIGN_FIELDS.has(key) ? Number(value) || value : value;
+        payload[key] = parsed;
+        for (const container of SPEC_PAYLOAD_CONTAINERS) {
+          const nested = payload[container];
+          if (
+            nested
+            && typeof nested === 'object'
+            && !Array.isArray(nested)
+            && key in (nested as Record<string, unknown>)
+          ) {
+            (nested as Record<string, unknown>)[key] = parsed;
+          }
+        }
+      }
+      return saveArtifact(specArtifact.artifact_id, {
+        payload,
+        editor: 'blueprint-inline',
+        create_revision: false,
+      });
+    },
+    onSuccess: () => {
+      setEditing(false);
+      setEditDraft({});
+      queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
+      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
+      addToast('Blueprint design saved.', 'success');
+    },
+    onError: (error: Error) => {
+      addToast(`Failed to save Blueprint: ${error.message}`, 'error');
+    },
+  });
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -291,6 +362,56 @@ export function BlueprintPage() {
                 <div style={{ marginBottom: '0.75rem' }}>
                   <LoadingSpinner message="Loading design details…" />
                 </div>
+              ) : editing ? (
+                <div style={{ marginBottom: '0.75rem' }} data-testid="blueprint-edit-form">
+                  <div
+                    style={{
+                      display: 'grid',
+                      gap: '0.75rem',
+                      gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+                    }}
+                  >
+                    {designFields.map((field) => (
+                      <label key={field.key}>
+                        <div className="text-xs" style={{ marginBottom: '0.25rem', fontWeight: 600 }}>
+                          {field.label}
+                        </div>
+                        {field.isLong ? (
+                          <textarea
+                            className="input"
+                            rows={3}
+                            value={editDraft[field.key] ?? ''}
+                            onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                            style={{ resize: 'vertical', fontSize: '0.85rem' }}
+                          />
+                        ) : (
+                          <input
+                            className="input"
+                            value={editDraft[field.key] ?? ''}
+                            onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                            style={{ fontSize: '0.85rem' }}
+                          />
+                        )}
+                      </label>
+                    ))}
+                  </div>
+                  <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.75rem' }}>
+                    <button
+                      className="btn btn-primary btn-sm"
+                      disabled={saveMutation.isPending}
+                      onClick={() => saveMutation.mutate()}
+                    >
+                      {saveMutation.isPending ? 'Saving…' : 'Save Changes'}
+                    </button>
+                    <button
+                      className="btn btn-secondary btn-sm"
+                      disabled={saveMutation.isPending}
+                      onClick={cancelEditing}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
               ) : designFields.length > 0 ? (
                 <>
                   {compactFields.length > 0 && (
@@ -346,15 +467,24 @@ export function BlueprintPage() {
 
               {/* Actions */}
               <div className="flex gap-2 flex-wrap">
+                {!editing && !specLocked && designFields.length > 0 && (
+                  <button
+                    className="btn btn-primary btn-sm"
+                    onClick={startEditing}
+                    data-testid="blueprint-edit-inline-btn"
+                  >
+                    Edit Design
+                  </button>
+                )}
                 <Link
                   to={buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id })}
-                  className="btn btn-primary btn-sm"
+                  className={editing ? 'btn btn-ghost btn-sm' : 'btn btn-secondary btn-sm'}
                 >
-                  Edit in Writing Studio
+                  Open in Writing Studio
                 </Link>
                 <Link
                   to={buildProjectPath(`/artifacts/${encodeURIComponent(specArtifact.artifact_id)}`, currentProjectId)}
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-ghost btn-sm"
                 >
                   View Full Details
                 </Link>
@@ -435,12 +565,49 @@ export function BlueprintPage() {
                   <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
                     {template.description}
                   </p>
-                  <Link
-                    to={buildProjectPath('/new-run', currentProjectId)}
-                    className="btn btn-ghost btn-sm"
-                  >
-                    Initialize via Workflow
-                  </Link>
+                  {initDocType === template.type ? (
+                    <div
+                      style={{
+                        background: 'var(--color-surface-raised, #f9fafb)',
+                        borderRadius: 'var(--radius-md, 8px)',
+                        padding: '0.75rem',
+                        marginTop: '0.25rem',
+                      }}
+                    >
+                      <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
+                        Choose how to create your <strong>{template.label}</strong>:
+                      </p>
+                      <div className="flex gap-2 flex-wrap">
+                        <button
+                          className="btn btn-primary btn-sm"
+                          onClick={() => {
+                            setInitDocType(null);
+                            navigate(buildProjectPath('/new-run', currentProjectId));
+                          }}
+                        >
+                          Generate via Workflow
+                        </button>
+                        {specArtifact && (
+                          <button
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => {
+                              setInitDocType(null);
+                              navigate(buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id }));
+                            }}
+                          >
+                            Write Manually in Studio
+                          </button>
+                        )}
+                        <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(template.type)}>
+                      Create Document
+                    </button>
+                  )}
                 </div>
               );
             })}

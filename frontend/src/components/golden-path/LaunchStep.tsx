@@ -4,6 +4,10 @@ interface LaunchStepProps {
   onLaunch: (input: LaunchInput) => void;
   isSubmitting: boolean;
   initialTitle?: string;
+  initialGenre?: string;
+  initialThemes?: string;
+  initialSeed?: string;
+  initialChapterCount?: number;
 }
 
 export interface LaunchInput {
@@ -27,12 +31,20 @@ const GENRE_OPTIONS = [
   'Other',
 ];
 
-export function LaunchStep({ onLaunch, isSubmitting, initialTitle = '' }: LaunchStepProps) {
+export function LaunchStep({
+  onLaunch,
+  isSubmitting,
+  initialTitle = '',
+  initialGenre = '',
+  initialThemes = '',
+  initialSeed = '',
+  initialChapterCount = 12,
+}: LaunchStepProps) {
   const [projectName, setProjectName] = useState(initialTitle);
-  const [genre, setGenre] = useState('');
-  const [themes, setThemes] = useState('');
-  const [seed, setSeed] = useState('');
-  const [chapterCount, setChapterCount] = useState(12);
+  const [genre, setGenre] = useState(initialGenre);
+  const [themes, setThemes] = useState(initialThemes);
+  const [seed, setSeed] = useState(initialSeed);
+  const [chapterCount, setChapterCount] = useState(initialChapterCount);
   const [useAiDrafting, setUseAiDrafting] = useState(true);
 
   const canLaunch = projectName.trim().length > 0;

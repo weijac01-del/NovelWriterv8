@@ -117,6 +117,15 @@ export function GoldenPathPage() {
     return baseStep;
   }, [baseStep, progressQuery.data?.status]);
 
+  const initialGenre = searchParams.get('genre') ?? '';
+  const initialThemes = searchParams.get('structure') ?? '';
+  const initialSeed = searchParams.get('premise') ?? '';
+  const initialChapterCount = useMemo(() => {
+    const raw = searchParams.get('chapter_count');
+    const parsed = raw ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 12;
+  }, [searchParams]);
+
   // Create run mutation
   const createRunMutation = useMutation({
     mutationFn: (input: LaunchInput) =>
@@ -273,6 +282,10 @@ export function GoldenPathPage() {
             onLaunch={handleLaunch}
             isSubmitting={createRunMutation.isPending}
             initialTitle={currentProjectTitle ?? ''}
+            initialGenre={initialGenre}
+            initialThemes={initialThemes}
+            initialSeed={initialSeed}
+            initialChapterCount={initialChapterCount}
           />
         )}
 
