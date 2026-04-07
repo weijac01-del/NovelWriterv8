@@ -34,6 +34,9 @@ const queryClient = new QueryClient({
  * Redirects to `to` while preserving supported context query params
  * (`project_id`) from the incoming URL. Old-surface-only filter params are
  * intentionally dropped since they have no meaning on the destination surface.
+ *
+ * `to` is always a hardcoded internal route string (e.g. "/dashboard") — it is
+ * never derived from user input, so there is no open-redirect risk here.
  */
 export function ContextPreservingRedirect({ to }: { to: string }) {
   const [searchParams] = useSearchParams();
