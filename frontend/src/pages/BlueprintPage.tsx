@@ -607,8 +607,10 @@ export function BlueprintPage() {
                       }}
                     >
                       <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
-                        Generate your <strong>{template.label}</strong> via the guided workflow.
-                        Once created, you can edit it inline here or open it in Writing Studio.
+                        Start the guided workflow to generate planning documents from your Blueprint.
+                        The workflow produces documents based on your project — documents may include
+                        a {template.label.toLowerCase()} depending on your Blueprint's content.
+                        Once created, you can edit any document inline here or in Writing Studio.
                       </p>
                       <div className="flex gap-2 flex-wrap">
                         <button
@@ -618,7 +620,7 @@ export function BlueprintPage() {
                             navigate(buildProjectPath('/new-run', currentProjectId));
                           }}
                         >
-                          Generate via Workflow
+                          Start Guided Workflow
                         </button>
                         <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
                           Cancel

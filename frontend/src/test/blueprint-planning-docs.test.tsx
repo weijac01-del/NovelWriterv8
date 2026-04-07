@@ -134,7 +134,7 @@ describe('BlueprintPage planning documents', () => {
     await screen.findByTestId('planning-docs-section');
     await user.click(screen.getAllByRole('button', { name: 'Create Document' })[0]);
 
-    expect(screen.getByRole('button', { name: 'Generate via Workflow' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start Guided Workflow' })).toBeInTheDocument();
     // "Write Manually in Studio" was removed — no client-side API to create planning artifacts
     expect(screen.queryByRole('button', { name: 'Write Manually in Studio' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();

@@ -89,7 +89,7 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(screen.getByTestId('planning-docs-section')).toBeInTheDocument();
   });
 
-  it('Create Document flow offers Generate via Workflow (not Write Manually)', async () => {
+  it('Create Document flow offers Start Guided Workflow (not Write Manually or a specific-doc promise)', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
@@ -101,9 +101,12 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(createBtn).toBeInTheDocument();
     await user.click(createBtn);
 
-    // Should show "Generate via Workflow" — the only real path
-    expect(await screen.findByRole('button', { name: /Generate via Workflow/i })).toBeInTheDocument();
+    // Should show "Start Guided Workflow" — the only real path
+    // (navigates to /new-run without promising a specific doc type outcome)
+    expect(await screen.findByRole('button', { name: /Start Guided Workflow/i })).toBeInTheDocument();
     // "Write Manually in Studio" must NOT appear — no artifact creation API exists client-side
     expect(screen.queryByRole('button', { name: /Write Manually in Studio/i })).not.toBeInTheDocument();
+    // "Generate via Workflow" (old label) must NOT appear — was removed to avoid specific-doc-type promise
+    expect(screen.queryByRole('button', { name: /Generate via Workflow/i })).not.toBeInTheDocument();
   });
 });
