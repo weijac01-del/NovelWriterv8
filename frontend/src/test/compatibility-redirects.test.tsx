@@ -46,18 +46,13 @@ function renderRedirectRoutes(initialEntry: string) {
 // ---------------------------------------------------------------------------
 
 describe('/runs compatibility redirect', () => {
-  it('redirects /runs to /dashboard', () => {
-    renderRedirectRoutes('/runs');
-    expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
-  });
-
   it('preserves project_id when redirecting /runs?project_id=PROJ-001 → /dashboard?project_id=PROJ-001', () => {
     renderRedirectRoutes('/runs?project_id=PROJ-001');
     expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
     expect(screen.getByTestId('search').textContent).toBe('?project_id=PROJ-001');
   });
 
-  it('drops old-surface-only filter params that have no meaning on the destination', () => {
+  it('only carries project_id — old-surface params like filter and sort are excluded from the destination', () => {
     renderRedirectRoutes('/runs?project_id=PROJ-001&filter=active&sort=created_at');
     expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
     // Only project_id should survive — old filter params are irrelevant on /dashboard
@@ -66,8 +61,9 @@ describe('/runs compatibility redirect', () => {
     expect(screen.getByTestId('search').textContent).not.toContain('sort');
   });
 
-  it('redirects bare /runs (no params) cleanly without appending a query string', () => {
+  it('redirects bare /runs (no params) cleanly to /dashboard without appending a query string', () => {
     renderRedirectRoutes('/runs');
+    expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
     expect(screen.getByTestId('search').textContent).toBe('');
   });
 });
@@ -77,19 +73,15 @@ describe('/runs compatibility redirect', () => {
 // ---------------------------------------------------------------------------
 
 describe('/analytics compatibility redirect', () => {
-  it('redirects /analytics to /dashboard', () => {
-    renderRedirectRoutes('/analytics');
-    expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
-  });
-
   it('preserves project_id when redirecting /analytics?project_id=PROJ-001 → /dashboard?project_id=PROJ-001', () => {
     renderRedirectRoutes('/analytics?project_id=PROJ-001');
     expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
     expect(screen.getByTestId('search').textContent).toBe('?project_id=PROJ-001');
   });
 
-  it('redirects bare /analytics (no params) cleanly without appending a query string', () => {
+  it('redirects bare /analytics (no params) cleanly to /dashboard without appending a query string', () => {
     renderRedirectRoutes('/analytics');
+    expect(screen.getByTestId('pathname').textContent).toBe('/dashboard');
     expect(screen.getByTestId('search').textContent).toBe('');
   });
 });
@@ -99,19 +91,15 @@ describe('/analytics compatibility redirect', () => {
 // ---------------------------------------------------------------------------
 
 describe('/artifacts compatibility redirect', () => {
-  it('redirects /artifacts to /workstation', () => {
-    renderRedirectRoutes('/artifacts');
-    expect(screen.getByTestId('pathname').textContent).toBe('/workstation');
-  });
-
   it('preserves project_id when redirecting /artifacts?project_id=PROJ-001 → /workstation?project_id=PROJ-001', () => {
     renderRedirectRoutes('/artifacts?project_id=PROJ-001');
     expect(screen.getByTestId('pathname').textContent).toBe('/workstation');
     expect(screen.getByTestId('search').textContent).toBe('?project_id=PROJ-001');
   });
 
-  it('redirects bare /artifacts (no params) cleanly without appending a query string', () => {
+  it('redirects bare /artifacts (no params) cleanly to /workstation without appending a query string', () => {
     renderRedirectRoutes('/artifacts');
+    expect(screen.getByTestId('pathname').textContent).toBe('/workstation');
     expect(screen.getByTestId('search').textContent).toBe('');
   });
 });
