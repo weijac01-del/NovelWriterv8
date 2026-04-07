@@ -430,7 +430,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <DetailsDisclosure title="Workflow History" defaultOpen>
+      <DetailsDisclosure title="Workflow History">
         <Card title="Recent Workflows" subtitle="Your latest workflows">
           <DataTable<RunSummary>
             columns={runsColumns}

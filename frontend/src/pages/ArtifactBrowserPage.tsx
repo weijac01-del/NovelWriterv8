@@ -206,7 +206,7 @@ export function ArtifactBrowserPage() {
       render: (row: ArtifactSummary) => {
         const lockStatus = row.lock_status ?? detailMap.get(row.artifact_id)?.lockStatus;
         if (!lockStatus || lockStatus === 'unknown') return <span className="badge badge-neutral">—</span>;
-        return <span className={`badge ${lockStatus === 'locked' ? 'badge-warning' : 'badge-success'}`}>{formatLockStatus(lockStatus)}</span>;
+        return <span className={`badge ${lockStatus === 'locked' ? 'badge-success' : 'badge-neutral'}`}>{formatLockStatus(lockStatus)}</span>;
       },
     },
     {
