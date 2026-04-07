@@ -1,6 +1,6 @@
 import { useMemo, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getRuns } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
@@ -217,6 +217,30 @@ export function RunsPage() {
 
   return (
     <div className="runs-history-page">
+      {/* Secondary-view notice: Workflow History is summarized on Home */}
+      <div
+        className="card"
+        style={{
+          marginBottom: 'var(--space-4)',
+          padding: 'var(--space-3) var(--space-4)',
+          background: 'var(--color-surface-raised, #f9fafb)',
+          borderLeft: '3px solid var(--color-primary, #3b82f6)',
+        }}
+        data-testid="runs-page-secondary-notice"
+      >
+        <p className="text-sm" style={{ margin: 0 }}>
+          <strong>Workflow history is summarized on Home.</strong>{' '}
+          This page is a detail view for workflows —{' '}
+          <Link
+            to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
+            className="text-sm"
+            style={{ textDecoration: 'underline' }}
+          >
+            Go to Home
+          </Link>{' '}
+          for your project command center.
+        </p>
+      </div>
       <div className="page-header runs-history-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">

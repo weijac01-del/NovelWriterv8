@@ -486,17 +486,11 @@ export function DashboardPage() {
           />
         </Card>
 
-        {/* Workflow Status Summary */}
+        {/* Workflow Status Summary — inline, no link to old /runs surface */}
         {allRuns.length > 0 && (
           <div className="card mb-4" data-testid="workflow-status-summary">
             <div className="card-header">
               <h3 className="card-title">Workflow Summary</h3>
-              <Link
-                to={buildProjectPath('/runs', currentProjectId)}
-                className="btn btn-ghost btn-sm"
-              >
-                View All Workflows
-              </Link>
             </div>
             <div className="card-body">
               <div className="grid-stats">
@@ -522,17 +516,11 @@ export function DashboardPage() {
         )}
       </DetailsDisclosure>
 
-      {/* Progress & Quality Summary — absorbed from Analytics */}
+      {/* Progress & Quality Summary — fully absorbed, no link to old /analytics surface */}
       {analyticsData && analyticsData.total_runs > 0 && (
         <div className="card mb-4" data-testid="progress-quality-summary">
           <div className="card-header">
             <h3 className="card-title">Progress &amp; Quality</h3>
-            <Link
-              to={buildProjectPath('/analytics', currentProjectId)}
-              className="btn btn-ghost btn-sm"
-            >
-              View Details
-            </Link>
           </div>
           <div className="card-body">
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>

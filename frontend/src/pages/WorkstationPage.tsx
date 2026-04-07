@@ -5,7 +5,7 @@ import { AgGridReact } from '@ag-grid-community/react';
 import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';
 import type { ColDef, RowDragEndEvent } from '@ag-grid-community/core';
 import { Group, Panel, Separator } from 'react-resizable-panels';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   approveChapterPacket,
   bootstrapChapterPackets,
@@ -362,7 +362,9 @@ export function WorkstationPage() {
     ? requestedInspectorTab as InspectorTab
     : workstationFocus === 'export'
       ? 'export'
-      : 'checkpoint';
+      : workstationFocus === 'editorial' || workstationFocus === 'revision'
+        ? 'checkpoint'
+        : 'reference';
   const shouldPreferOverviewLanding = !requestedWorkspaceTab
     && !requestedFocus
     && !requestedInspectorTab
@@ -2328,7 +2330,7 @@ export function WorkstationPage() {
                   if (!showDocLibrary) setShowDocLibrary(true);
                 }}
               >
-                {f === 'all' ? 'All' : f === 'blueprint' ? 'Blueprint' : f === 'planning' ? 'Planning' : 'Chapters'}
+                {f === 'all' ? 'All' : f === 'blueprint' ? 'Blueprint' : f === 'planning' ? 'Planning' : 'Drafts'}
               </button>
             ))}
           </div>
@@ -2456,9 +2458,6 @@ export function WorkstationPage() {
                   </div>
                 );
               })}
-              {runtimeCatalog?.governance_note && (
-                <p className="text-xs text-muted" style={{ marginTop: 4 }}>{runtimeCatalog.governance_note}</p>
-              )}
             </>
           )}
           {packControls.length === 0 && (
@@ -2674,9 +2673,6 @@ export function WorkstationPage() {
                     ? ` / ${docLibQuery.data.artifacts.length} total`
                     : ''}
                 </span>
-                <Link to={buildProjectPath('/artifacts', projectId)} className="text-xs" style={{ opacity: 0.7 }}>
-                  Full Library →
-                </Link>
               </div>
               {/* Compact filters */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', marginBottom: '0.5rem' }}>

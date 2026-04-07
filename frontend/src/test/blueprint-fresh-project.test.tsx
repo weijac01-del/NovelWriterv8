@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
@@ -9,6 +9,12 @@ vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
   getArtifactDetail: vi.fn().mockResolvedValue({ artifact: {} }),
   saveArtifact: vi.fn().mockResolvedValue({ artifact_id: 'NEW-SPEC', artifact: {} }),
+  listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
+  saveChildDocument: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    document_type: 'character_document',
+    document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '1', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [] },
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -89,24 +95,24 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(screen.getByTestId('planning-docs-section')).toBeInTheDocument();
   });
 
-  it('Create Document flow offers Start Guided Workflow (not Write Manually or a specific-doc promise)', async () => {
+  it('Create Document calls saveChildDocument API directly — no workflow sub-menu', async () => {
+    const { saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
     // Wait for planning docs section
     await screen.findByTestId('planning-docs-section');
 
-    // Find a "Create Document" button (any not-started planning doc)
+    // Find a "Create Document" button (any not-started planning doc with API mapping)
     const createBtn = screen.getAllByRole('button', { name: /Create Document/i })[0];
     expect(createBtn).toBeInTheDocument();
     await user.click(createBtn);
 
-    // Should show "Start Guided Workflow" — the only real path
-    // (navigates to /new-run without promising a specific doc type outcome)
-    expect(await screen.findByRole('button', { name: /Start Guided Workflow/i })).toBeInTheDocument();
-    // "Write Manually in Studio" must NOT appear — no artifact creation API exists client-side
+    // Must call the API directly — NOT show a sub-menu with "Start Guided Workflow"
+    await waitFor(() => {
+      expect(vi.mocked(saveChildDocument)).toHaveBeenCalledTimes(1);
+    });
+    expect(screen.queryByRole('button', { name: /Start Guided Workflow/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Write Manually in Studio/i })).not.toBeInTheDocument();
-    // "Generate via Workflow" (old label) must NOT appear — was removed to avoid specific-doc-type promise
-    expect(screen.queryByRole('button', { name: /Generate via Workflow/i })).not.toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { getProjectPipelineAnalytics, getProjectQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
@@ -105,6 +106,30 @@ export function AnalyticsPage() {
 
   return (
     <div className="analytics-page">
+      {/* Secondary-view notice: Progress & Quality is summarized on Home */}
+      <div
+        className="card"
+        style={{
+          marginBottom: 'var(--space-4)',
+          padding: 'var(--space-3) var(--space-4)',
+          background: 'var(--color-surface-raised, #f9fafb)',
+          borderLeft: '3px solid var(--color-primary, #3b82f6)',
+        }}
+        data-testid="analytics-page-secondary-notice"
+      >
+        <p className="text-sm" style={{ margin: 0 }}>
+          <strong>Progress &amp; Quality is now summarized on Home.</strong>{' '}
+          This page provides the full analytics detail view —{' '}
+          <Link
+            to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
+            className="text-sm"
+            style={{ textDecoration: 'underline' }}
+          >
+            Go to Home
+          </Link>{' '}
+          for your project command center.
+        </p>
+      </div>
       <div className="page-header">
         <div className="flex items-center gap-2 flex-wrap">
           <h1 className="page-title">Progress &amp; Quality</h1>
