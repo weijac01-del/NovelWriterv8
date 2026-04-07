@@ -1,14 +1,29 @@
-import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { ProjectSetupPage } from '../pages/ProjectSetupPage';
+import { createProject } from '../api/client';
 
 vi.mock('../api/client', () => ({
   createProject: vi.fn(),
 }));
 
+const mockNavigate = vi.fn();
+
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  };
+});
+
 describe('ProjectSetupPage seed fields', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it('renders all seed input fields', () => {
     renderWithProviders(<ProjectSetupPage />);
 
@@ -47,5 +62,46 @@ describe('ProjectSetupPage seed fields', () => {
     // Hybrid is selected by default, so its effects should be visible
     expect(screen.getByText(/Blueprint can be edited after locking/)).toBeInTheDocument();
     expect(screen.getByText(/Stale documents show warnings/)).toBeInTheDocument();
+  });
+
+  it('navigates to /new-run with seed params after project creation', async () => {
+    vi.mocked(createProject).mockResolvedValue({
+      project_id: 'PROJ-001',
+      title: 'My Novel',
+      status: 'draft',
+      workflow_mode: 'hybrid',
+      created_at: '2026-01-01T00:00:00Z',
+      updated_at: '2026-01-01T00:00:00Z',
+    } as never);
+
+    const user = userEvent.setup();
+    renderWithProviders(<ProjectSetupPage />);
+
+    await user.type(screen.getByPlaceholderText(/The Last Cartographer/), 'My Novel');
+    await user.selectOptions(screen.getByRole('combobox', { name: /Genre/i }), 'Fantasy');
+    await user.clear(screen.getByPlaceholderText('e.g., 25'));
+    await user.type(screen.getByPlaceholderText('e.g., 25'), '24');
+    await user.clear(screen.getByPlaceholderText('e.g., 80000'));
+    await user.type(screen.getByPlaceholderText('e.g., 80000'), '90000');
+    await user.selectOptions(screen.getByRole('combobox', { name: /Story structure model/i }), 'Three-Act Structure');
+    await user.type(screen.getByPlaceholderText(/one-sentence description/), 'A mapmaker must outrun an empire.');
+    await user.click(screen.getByRole('button', { name: /Create Project & Start Workflow/i }));
+
+    expect(createProject).toHaveBeenCalledWith({
+      title: 'My Novel',
+      workflow_mode: 'hybrid',
+      context: {
+        genre: 'Fantasy',
+        target_chapters: '24',
+        target_word_count: '90000',
+        structure_model: 'Three-Act Structure',
+        premise: 'A mapmaker must outrun an empire.',
+      },
+    });
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith(
+        '/new-run?project_id=PROJ-001&genre=Fantasy&chapter_count=24&word_count=90000&structure=Three-Act+Structure&premise=A+mapmaker+must+outrun+an+empire.',
+      );
+    });
   });
 });

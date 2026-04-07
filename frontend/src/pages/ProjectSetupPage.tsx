@@ -79,7 +79,15 @@ export function ProjectSetupPage() {
       queryClient.invalidateQueries({ queryKey: ['projects'] });
       addToast('Project created — opening guided Workflow.', 'success');
       // Auto-advance directly to guided workflow
-      navigate(buildProjectPath('/new-run', project.project_id));
+      navigate(
+        buildProjectPath('/new-run', project.project_id, {
+          genre: genre || undefined,
+          chapter_count: targetChapters.trim() || undefined,
+          word_count: targetWordCount.trim() || undefined,
+          structure: structureModel || undefined,
+          premise: premise.trim() || undefined,
+        }),
+      );
     },
     onError: (error: Error) => {
       addToast(`Failed to create project: ${error.message}`, 'error');
