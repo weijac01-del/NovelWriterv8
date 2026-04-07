@@ -37,6 +37,8 @@ describe('golden path helper utilities', () => {
       seed: 'History is being rewritten in real time',
       chapterCount: 6,
       useAiDrafting: true,
+      structureModel: '',
+      wordCount: null,
     });
 
     expect(seedIdea).toBe(
@@ -52,9 +54,28 @@ describe('golden path helper utilities', () => {
       seed: '',
       chapterCount: 6,
       useAiDrafting: true,
+      structureModel: '',
+      wordCount: null,
     });
 
     expect(seedIdea).toBe('Archive Siege');
+  });
+
+  it('includes structure model in seed idea when provided', () => {
+    const seedIdea = buildSeedIdea({
+      projectName: 'Archive Siege',
+      genre: 'Thriller',
+      themes: '',
+      seed: 'History is being rewritten',
+      chapterCount: 12,
+      useAiDrafting: true,
+      structureModel: "Hero's Journey",
+      wordCount: 80000,
+    });
+
+    expect(seedIdea).toBe(
+      "History is being rewritten. Structure: Hero's Journey. Thriller. Archive Siege",
+    );
   });
 
   it('maps a golden path session to run detail status and artifacts', () => {

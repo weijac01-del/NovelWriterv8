@@ -5,6 +5,7 @@ export function buildSeedIdea(input: LaunchInput): string {
   const seedParts = [
     input.seed.trim(),
     input.themes.trim(),
+    input.structureModel ? `Structure: ${input.structureModel}` : '',
     input.genre.trim(),
     input.projectName.trim(),
   ].filter(Boolean);
