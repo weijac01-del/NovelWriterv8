@@ -63,12 +63,13 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(matches.length).toBeGreaterThan(0);
   });
 
-  it('provides both Generate and Write paths', async () => {
+  it('provides only the Generate path (no Write Manually shortcut)', async () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
 
     expect(screen.getByRole('button', { name: /Generate Blueprint with AI/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Write Blueprint in Studio/i })).toBeInTheDocument();
+    // "Write Blueprint in Studio" button must NOT be present — it was removed as an unfulfilled promise
+    expect(screen.queryByRole('button', { name: /Write Blueprint in Studio/i })).not.toBeInTheDocument();
   });
 
   it('clicking Generate navigates to /new-run', async () => {
@@ -80,15 +81,6 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/new-run'));
   });
 
-  it('clicking Write navigates to /workstation', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-fresh-state');
-
-    await user.click(screen.getByRole('button', { name: /Write Blueprint in Studio/i }));
-    expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/workstation'));
-  });
-
   it('still shows planning documents section for fresh project', async () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
@@ -97,7 +89,7 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(screen.getByTestId('planning-docs-section')).toBeInTheDocument();
   });
 
-  it('Write Manually button works even without spec artifact', async () => {
+  it('Create Document flow offers Generate via Workflow (not Write Manually)', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
@@ -109,7 +101,9 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(createBtn).toBeInTheDocument();
     await user.click(createBtn);
 
-    // Should show the choice dialog with both options
-    expect(await screen.findByRole('button', { name: /Write Manually in Studio/i })).toBeInTheDocument();
+    // Should show "Generate via Workflow" — the only real path
+    expect(await screen.findByRole('button', { name: /Generate via Workflow/i })).toBeInTheDocument();
+    // "Write Manually in Studio" must NOT appear — no artifact creation API exists client-side
+    expect(screen.queryByRole('button', { name: /Write Manually in Studio/i })).not.toBeInTheDocument();
   });
 });

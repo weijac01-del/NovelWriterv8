@@ -515,22 +515,16 @@ export function BlueprintPage() {
               </div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
                 Your Blueprint is the governing document for your novel — title, genre, structure, characters, and premise.
-                Generate it with AI in a few steps, or write it yourself directly in the Writing Studio.
+                Use the guided AI workflow to generate it. Once created, you can edit every field inline here
+                or open the full document in Writing Studio.
               </p>
-              <div className="flex gap-2 flex-wrap">
-                <button
-                  className="btn btn-primary btn-sm"
-                  onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
-                >
-                  Generate Blueprint with AI
-                </button>
-                <button
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => navigate(buildProjectPath('/workstation', currentProjectId))}
-                >
-                  Write Blueprint in Studio
-                </button>
-              </div>
+              <button
+                className="btn btn-primary btn-sm"
+                data-testid="blueprint-generate-btn"
+                onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
+              >
+                Generate Blueprint with AI
+              </button>
             </div>
           )}
         </div>
@@ -613,7 +607,8 @@ export function BlueprintPage() {
                       }}
                     >
                       <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
-                        Choose how to create your <strong>{template.label}</strong>:
+                        Generate your <strong>{template.label}</strong> via the guided workflow.
+                        Once created, you can edit it inline here or open it in Writing Studio.
                       </p>
                       <div className="flex gap-2 flex-wrap">
                         <button
@@ -624,21 +619,6 @@ export function BlueprintPage() {
                           }}
                         >
                           Generate via Workflow
-                        </button>
-                        <button
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => {
-                            setInitDocType(null);
-                            // Open Writing Studio. If a spec artifact exists, open it as the
-                            // starting context; otherwise open the general workstation view.
-                            if (specArtifact) {
-                              navigate(buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id }));
-                            } else {
-                              navigate(buildProjectPath('/workstation', currentProjectId));
-                            }
-                          }}
-                        >
-                          Write Manually in Studio
                         </button>
                         <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
                           Cancel
