@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
@@ -52,6 +52,12 @@ vi.mock('../api/client', () => ({
   saveArtifact: vi.fn().mockResolvedValue({
     artifact_id: 'SPEC-001',
     artifact: { title: 'My Novel', genre: 'Fantasy' },
+  }),
+  listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
+  saveChildDocument: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    document_type: 'character_document',
+    document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '1', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [] },
   }),
 }));
 
@@ -123,20 +129,43 @@ describe('BlueprintPage planning documents', () => {
     renderWithProviders(<BlueprintPage />);
 
     await screen.findByTestId('planning-docs-section');
-    expect(screen.getAllByRole('button', { name: 'Create Document' }).length).toBeGreaterThan(0);
-    expect(screen.queryByText('Initialize via Workflow')).not.toBeInTheDocument();
+    // "Create Document" buttons appear for all missing template types
+    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
+    expect(createBtns.length).toBeGreaterThan(0);
   });
 
-  it('expands init choices for a missing planning document', async () => {
+  it('directly calls saveChildDocument API when Create Document is clicked — no workflow navigation', async () => {
+    const { saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
     await screen.findByTestId('planning-docs-section');
-    await user.click(screen.getAllByRole('button', { name: 'Create Document' })[0]);
 
-    expect(screen.getByRole('button', { name: 'Start Guided Workflow' })).toBeInTheDocument();
-    // "Write Manually in Studio" was removed — no client-side API to create planning artifacts
-    expect(screen.queryByRole('button', { name: 'Write Manually in Studio' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
+    // Click the first "Create Document" button
+    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
+    await user.click(createBtns[0]);
+
+    // Must call the API directly — NOT navigate to /new-run or show workflow UI
+    await waitFor(() => {
+      expect(vi.mocked(saveChildDocument)).toHaveBeenCalledTimes(1);
+    });
+
+    // The guided workflow fallback text must NOT appear
+    expect(screen.queryByRole('button', { name: 'Start Guided Workflow' })).not.toBeInTheDocument();
+  });
+
+  it('does NOT show a workflow-expansion sub-menu when Create Document is clicked', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await screen.findByTestId('planning-docs-section');
+
+    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
+    await user.click(createBtns[0]);
+
+    // The old "Start Guided Workflow" expansion must not be present for any template
+    // that has a direct child-doc API mapping
+    expect(screen.queryByRole('button', { name: 'Start Guided Workflow' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
   });
 });

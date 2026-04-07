@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { getArtifacts, getArtifactDetail, saveArtifact } from '../api/client';
+import { getArtifacts, getArtifactDetail, listChildDocuments, saveArtifact, saveChildDocument } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
@@ -13,7 +13,7 @@ import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
-import type { ArtifactSummary } from '../types/api';
+import type { ArtifactSummary, ChildDocumentType } from '../types/api';
 
 /** Template definitions for planning documents surfaced on the Blueprint page. */
 const PLANNING_DOC_TEMPLATES = [
@@ -24,6 +24,29 @@ const PLANNING_DOC_TEMPLATES = [
   { type: 'theme_statement', label: 'Theme Statement', description: 'Core themes and narrative threads' },
   { type: 'scene_cards', label: 'Scene Cards', description: 'Individual scene breakdowns' },
 ] as const;
+
+/**
+ * Maps legacy artifact-type planning doc keys to the canonical child document API type.
+ * Templates with a mapping can be created directly from Blueprint via saveChildDocument.
+ * Templates without a mapping fall back to the guided workflow path.
+ */
+const TEMPLATE_TO_CHILD_DOC_TYPE: Partial<Record<string, ChildDocumentType>> = {
+  character_summary: 'character_document',
+  beat_sheet: 'story_structure',
+  chapter_outline: 'chapter_outline_document',
+  world_notes: 'world_setting',
+  theme_statement: 'market_positioning',
+  scene_cards: 'story_structure',
+};
+
+/** Starter payloads for each child document type — minimal viable body for initialization. */
+const CHILD_DOC_STARTER_PAYLOADS: Partial<Record<ChildDocumentType, Record<string, unknown>>> = {
+  character_document: { characters: [] },
+  story_structure: { beats: [] },
+  chapter_outline_document: { chapters: [] },
+  world_setting: { locations: [], rules: [] },
+  market_positioning: { themes: [] },
+};
 
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
@@ -256,6 +279,43 @@ export function BlueprintPage() {
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState<Record<string, string>>({});
   const [initDocType, setInitDocType] = useState<string | null>(null);
+
+  // Child documents query — Blueprint-owned planning docs created directly
+  const childDocsQuery = useQuery({
+    queryKey: ['blueprint-child-docs', currentProjectId],
+    queryFn: () => listChildDocuments(currentProjectId!),
+    enabled: hasProject,
+  });
+
+  // Map child document type → metadata.id (document ID) for action paths
+  const childDocByType = useMemo(() => {
+    const docs = childDocsQuery.data?.documents ?? [];
+    const map = new Map<string, Record<string, unknown>>();
+    docs.forEach((doc) => {
+      const meta = doc['metadata'] as Record<string, unknown> | undefined;
+      const docType = meta?.['type'] as string | undefined;
+      if (docType) map.set(docType, doc);
+    });
+    return map;
+  }, [childDocsQuery.data?.documents]);
+
+  // Create a planning doc directly via the child document API
+  const createChildDocMutation = useMutation({
+    mutationFn: ({ childDocType }: { childDocType: ChildDocumentType }) => {
+      if (!currentProjectId) throw new Error('No project selected.');
+      const starter = CHILD_DOC_STARTER_PAYLOADS[childDocType] ?? {};
+      return saveChildDocument(currentProjectId, childDocType, starter);
+    },
+    onSuccess: (_result, { childDocType }) => {
+      setInitDocType(null);
+      queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
+      addToast(`${childDocType.replace(/_/g, ' ')} created and ready to edit.`, 'success');
+    },
+    onError: (error: Error) => {
+      addToast(`Failed to create planning document: ${error.message}`, 'error');
+    },
+  });
 
   const startEditing = useCallback(() => {
     const draft: Record<string, string> = {};
@@ -580,6 +640,47 @@ export function BlueprintPage() {
                   );
                 });
               }
+              // Check for child document presence — child doc API owns these
+              const childDocType = TEMPLATE_TO_CHILD_DOC_TYPE[template.type];
+              const childDoc = childDocType ? childDocByType.get(childDocType) : undefined;
+              const childMeta = childDoc?.['metadata'] as Record<string, unknown> | undefined;
+              const childDocId = childMeta?.['id'] as string | undefined;
+              const childDocStatus = childMeta?.['status'] as string | undefined;
+              const isCreating = createChildDocMutation.isPending
+                && createChildDocMutation.variables?.childDocType === childDocType;
+
+              if (childDoc && childDocId) {
+                // Child document exists — show with action paths
+                return (
+                  <div key={`child-${template.type}`} className="card" style={{ padding: 'var(--space-4)' }}>
+                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
+                      <strong className="text-sm">{template.label}</strong>
+                      <Badge
+                        label={childDocStatus ? childDocStatus.charAt(0).toUpperCase() + childDocStatus.slice(1) : 'Created'}
+                        variant="info"
+                      />
+                    </div>
+                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                      Blueprint-owned planning document
+                    </p>
+                    <div className="flex gap-2">
+                      <Link
+                        to={buildProjectPath('/workstation', currentProjectId, { artifact_id: childDocId })}
+                        className="btn btn-ghost btn-sm"
+                      >
+                        Edit in Writing Studio
+                      </Link>
+                      <Link
+                        to={buildProjectPath(`/artifacts/${encodeURIComponent(childDocId)}`, currentProjectId)}
+                        className="btn btn-ghost btn-sm"
+                      >
+                        View Details
+                      </Link>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <div
                   key={template.type}
@@ -589,6 +690,7 @@ export function BlueprintPage() {
                     border: '1.5px dashed var(--color-border, #d0d0d0)',
                     opacity: 0.7,
                   }}
+                  data-testid={`blueprint-planning-notstarted-${template.type}`}
                 >
                   <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
                     <strong className="text-sm">{template.label}</strong>
@@ -597,40 +699,51 @@ export function BlueprintPage() {
                   <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
                     {template.description}
                   </p>
-                  {initDocType === template.type ? (
-                    <div
-                      style={{
-                        background: 'var(--color-surface-raised, #f9fafb)',
-                        borderRadius: 'var(--radius-md, 8px)',
-                        padding: '0.75rem',
-                        marginTop: '0.25rem',
-                      }}
+                  {childDocType ? (
+                    /* Direct creation path via child document API */
+                    <button
+                      className="btn btn-primary btn-sm"
+                      disabled={isCreating}
+                      data-testid={`blueprint-create-${template.type}`}
+                      onClick={() => createChildDocMutation.mutate({ childDocType })}
                     >
-                      <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
-                        Start the guided workflow to generate planning documents from your Blueprint.
-                        The workflow produces documents based on your project — documents may include
-                        a {template.label.toLowerCase()} depending on your Blueprint's content.
-                        Once created, you can edit any document inline here or in Writing Studio.
-                      </p>
-                      <div className="flex gap-2 flex-wrap">
-                        <button
-                          className="btn btn-primary btn-sm"
-                          onClick={() => {
-                            setInitDocType(null);
-                            navigate(buildProjectPath('/new-run', currentProjectId));
-                          }}
-                        >
-                          Start Guided Workflow
-                        </button>
-                        <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(template.type)}>
-                      Create Document
+                      {isCreating ? 'Creating…' : 'Create Document'}
                     </button>
+                  ) : (
+                    /* Fallback: guided workflow for types without a direct mapping */
+                    initDocType === template.type ? (
+                      <div
+                        style={{
+                          background: 'var(--color-surface-raised, #f9fafb)',
+                          borderRadius: 'var(--radius-md, 8px)',
+                          padding: '0.75rem',
+                          marginTop: '0.25rem',
+                        }}
+                      >
+                        <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
+                          This document type is created by the guided workflow. Start a workflow run from your
+                          Blueprint to generate it. Once created, you can edit it inline here or in Writing Studio.
+                        </p>
+                        <div className="flex gap-2 flex-wrap">
+                          <button
+                            className="btn btn-primary btn-sm"
+                            onClick={() => {
+                              setInitDocType(null);
+                              navigate(buildProjectPath('/new-run', currentProjectId));
+                            }}
+                          >
+                            Start Guided Workflow
+                          </button>
+                          <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(template.type)}>
+                        Create via Workflow
+                      </button>
+                    )
                   )}
                 </div>
               );

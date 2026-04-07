@@ -286,6 +286,26 @@ export function ArtifactBrowserPage() {
 
   return (
     <div className="workspace-density workspace-library-page">
+      {/* Secondary-view notice: Document Library is absorbed into Writing Studio */}
+      <div
+        className="card"
+        style={{
+          marginBottom: 'var(--space-4)',
+          padding: 'var(--space-3) var(--space-4)',
+          background: 'var(--color-surface-raised, #f9fafb)',
+          borderLeft: '3px solid var(--color-primary, #3b82f6)',
+        }}
+        data-testid="artifact-browser-secondary-notice"
+      >
+        <p className="text-sm" style={{ margin: 0 }}>
+          <strong>Document Library is now integrated in Writing Studio.</strong>{' '}
+          All document search, filter, preview, and editing tasks belong in{' '}
+          <a href={currentProjectId ? `/workstation?project_id=${encodeURIComponent(currentProjectId)}` : '/workstation'} className="text-sm" style={{ textDecoration: 'underline' }}>
+            Writing Studio
+          </a>
+          . This page is a compatibility view for direct links only.
+        </p>
+      </div>
       <div className="page-header workspace-library-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
