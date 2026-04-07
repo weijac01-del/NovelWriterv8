@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppLayout } from './components/layout/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
@@ -29,6 +29,18 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+/**
+ * Redirects to `to` while preserving supported context query params
+ * (`project_id`) from the incoming URL. Old-surface-only filter params are
+ * intentionally dropped since they have no meaning on the destination surface.
+ */
+export function ContextPreservingRedirect({ to }: { to: string }) {
+  const [searchParams] = useSearchParams();
+  const projectId = searchParams.get('project_id');
+  const dest = projectId ? `${to}?project_id=${encodeURIComponent(projectId)}` : to;
+  return <Navigate to={dest} replace />;
+}
 
 /**
  * On cold start, if the user has a stored project and last surface, redirect
@@ -62,17 +74,17 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/blueprint" element={<BlueprintPage />} />
             <Route path="/export" element={<ExportPage />} />
-            {/* /runs, /artifacts, /analytics demoted — redirect to primary surfaces */}
-            <Route path="/runs" element={<Navigate to="/dashboard" replace />} />
+            {/* /runs, /artifacts, /analytics demoted — redirect to primary surfaces, preserving project context */}
+            <Route path="/runs" element={<ContextPreservingRedirect to="/dashboard" />} />
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
-            <Route path="/artifacts" element={<Navigate to="/workstation" replace />} />
+            <Route path="/artifacts" element={<ContextPreservingRedirect to="/workstation" />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/workstation" element={<WorkstationPage />} />
             <Route path="/planning" element={<PlanningHubPage />} />
             <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
-            <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/analytics" element={<ContextPreservingRedirect to="/dashboard" />} />
             <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
