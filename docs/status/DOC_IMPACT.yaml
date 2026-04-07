@@ -8,19 +8,25 @@ current_state_sections: []
 active_issues_changes: []
 justification: >
   Frontend-only expansion across Project Setup, Workflow, Blueprint, and
-  Writing Studio surfaces. Seed fields now flow into Golden Path launch
-  defaults, Blueprint supports inline design editing and planning-document
-  init panels, and the Writing Studio document library now shows richer
-  metadata and actions. No backend endpoints, schema changes, or governance
-  semantics changed, so CURRENT_STATE and ACTIVE_ISSUES remain accurate.
+  Writing Studio surfaces. Seed fields now flow correctly end-to-end:
+  genre, chapter_count, word_count, structure, and premise all pass from
+  ProjectSetupPage through URL params into GoldenPathPage and pre-fill the
+  LaunchStep form (including new word-count and structure-model fields).
+  Structure model is no longer misrouted into the Themes field.
+  Blueprint supports inline design editing and planning-document init panels.
+  Writing Studio document library shows richer metadata and actions.
+  No backend endpoints, schema changes, or governance semantics changed,
+  so CURRENT_STATE and ACTIVE_ISSUES remain accurate.
 related_code_paths:
   - frontend/src/components/golden-path/LaunchStep.tsx
   - frontend/src/pages/BlueprintPage.tsx
   - frontend/src/pages/GoldenPathPage.tsx
   - frontend/src/pages/ProjectSetupPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/utils/goldenPath.ts
   - frontend/src/test/blueprint-planning-docs.test.tsx
   - frontend/src/test/project-setup-seed-fields.test.tsx
+  - frontend/src/test/golden-path-utils.test.ts
 verification_summary:
   - "Frontend type-check passed: `npx tsc -b --noEmit`."
-  - "Targeted tests passed for seed flow, Blueprint page, and workstation surfaces."
+  - "All 366 tests passed: `npx vitest run`."

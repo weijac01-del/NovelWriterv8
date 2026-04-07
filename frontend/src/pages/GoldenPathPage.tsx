@@ -118,12 +118,17 @@ export function GoldenPathPage() {
   }, [baseStep, progressQuery.data?.status]);
 
   const initialGenre = searchParams.get('genre') ?? '';
-  const initialThemes = searchParams.get('structure') ?? '';
+  const initialStructureModel = searchParams.get('structure') ?? '';
   const initialSeed = searchParams.get('premise') ?? '';
   const initialChapterCount = useMemo(() => {
     const raw = searchParams.get('chapter_count');
     const parsed = raw ? Number(raw) : NaN;
     return Number.isFinite(parsed) && parsed > 0 ? parsed : 12;
+  }, [searchParams]);
+  const initialWordCount = useMemo(() => {
+    const raw = searchParams.get('word_count');
+    const parsed = raw ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
   }, [searchParams]);
 
   // Create run mutation
@@ -134,7 +139,7 @@ export function GoldenPathPage() {
         title: input.projectName,
         genre: input.genre || 'Literary Fiction',
         chapter_count: input.chapterCount,
-        target_word_count: Math.max(input.chapterCount * 5000, 30000),
+        target_word_count: input.wordCount ?? Math.max(input.chapterCount * 5000, 30000),
         use_ai_drafting: input.useAiDrafting,
       }),
     onSuccess: (data) => {
@@ -283,9 +288,10 @@ export function GoldenPathPage() {
             isSubmitting={createRunMutation.isPending}
             initialTitle={currentProjectTitle ?? ''}
             initialGenre={initialGenre}
-            initialThemes={initialThemes}
+            initialStructureModel={initialStructureModel}
             initialSeed={initialSeed}
             initialChapterCount={initialChapterCount}
+            initialWordCount={initialWordCount}
           />
         )}
 

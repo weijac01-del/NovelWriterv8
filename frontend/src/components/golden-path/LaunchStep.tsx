@@ -8,6 +8,8 @@ interface LaunchStepProps {
   initialThemes?: string;
   initialSeed?: string;
   initialChapterCount?: number;
+  initialStructureModel?: string;
+  initialWordCount?: number | null;
 }
 
 export interface LaunchInput {
@@ -17,6 +19,8 @@ export interface LaunchInput {
   seed: string;
   chapterCount: number;
   useAiDrafting: boolean;
+  structureModel: string;
+  wordCount: number | null;
 }
 
 const GENRE_OPTIONS = [
@@ -39,6 +43,8 @@ export function LaunchStep({
   initialThemes = '',
   initialSeed = '',
   initialChapterCount = 12,
+  initialStructureModel = '',
+  initialWordCount = null,
 }: LaunchStepProps) {
   const [projectName, setProjectName] = useState(initialTitle);
   const [genre, setGenre] = useState(initialGenre);
@@ -46,6 +52,8 @@ export function LaunchStep({
   const [seed, setSeed] = useState(initialSeed);
   const [chapterCount, setChapterCount] = useState(initialChapterCount);
   const [useAiDrafting, setUseAiDrafting] = useState(true);
+  const [structureModel, setStructureModel] = useState(initialStructureModel);
+  const [wordCount, setWordCount] = useState<number | null>(initialWordCount);
 
   const canLaunch = projectName.trim().length > 0;
 
@@ -59,6 +67,8 @@ export function LaunchStep({
       seed: seed.trim(),
       chapterCount,
       useAiDrafting,
+      structureModel,
+      wordCount,
     });
   };
 
@@ -165,6 +175,54 @@ export function LaunchStep({
             disabled={isSubmitting}
           />
           <span className="gp-field-hint">Controls the scope of the generated chapter outline and draft.</span>
+        </div>
+
+        {/* Target word count — optional */}
+        <div className="gp-field">
+          <label className="gp-field-label" htmlFor="gp-word-count">
+            Target Word Count <span className="gp-field-optional">optional</span>
+          </label>
+          <input
+            id="gp-word-count"
+            name="gp-word-count"
+            type="number"
+            min={5000}
+            step={1000}
+            className="gp-field-input"
+            placeholder="e.g. 80000"
+            value={wordCount ?? ''}
+            onChange={(e) => {
+              const val = e.target.value;
+              setWordCount(val ? Number(val) : null);
+            }}
+            disabled={isSubmitting}
+          />
+          <span className="gp-field-hint">Overall manuscript target in words. Defaults to chapter count × 5,000 if left blank.</span>
+        </div>
+
+        {/* Structure model — optional */}
+        <div className="gp-field">
+          <label className="gp-field-label" htmlFor="gp-structure-model">
+            Story Structure Model <span className="gp-field-optional">optional</span>
+          </label>
+          <select
+            id="gp-structure-model"
+            name="gp-structure-model"
+            className="gp-field-input"
+            value={structureModel}
+            onChange={(e) => setStructureModel(e.target.value)}
+            disabled={isSubmitting}
+          >
+            <option value="">— No preference —</option>
+            <option value="Three-Act Structure">Three-Act Structure</option>
+            <option value="Hero's Journey">Hero's Journey</option>
+            <option value="Save the Cat">Save the Cat</option>
+            <option value="Freytag's Pyramid">Freytag's Pyramid</option>
+            <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
+            <option value="Snowflake Method">Snowflake Method</option>
+            <option value="Other">Other</option>
+          </select>
+          <span className="gp-field-hint">Shapes the chapter outline structure. The system will choose if left blank.</span>
         </div>
 
         <div className="gp-field">
