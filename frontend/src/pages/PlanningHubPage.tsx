@@ -18,6 +18,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
+  getArtifacts,
   getPlanningBoards,
   getPlanningGrid,
   reorderPlanningRows,
@@ -285,6 +286,15 @@ export function PlanningHubPage() {
     enabled: hasProject,
   });
 
+  // Check whether a Blueprint spec artifact exists — required before seeding the board.
+  const specCheckQuery = useQuery({
+    queryKey: ['planning-spec-check', currentProjectId],
+    queryFn: () => getArtifacts(currentProjectId ? { project_id: currentProjectId } : undefined),
+    enabled: hasProject,
+    staleTime: 30_000,
+  });
+  const specExists = (specCheckQuery.data?.artifacts ?? []).some((a) => a.type === 'novel_spec');
+
   const rows: PlanningRow[] = gridQuery.data?.rows ?? [];
   const rowOrder = gridQuery.data?.canonical_order ?? rows.map((r) => r.id);
   const orderedRows = rowOrder
@@ -417,22 +427,46 @@ export function PlanningHubPage() {
         <div className="card planning-empty-state-card" data-testid="planning-grid-empty">
           <div className="card-body">
             <h3>No chapters planned yet</h3>
-            <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
-              Your Planning Board shows here once chapters are seeded from the Blueprint.
-              Seed the board to start ordering and shaping your story structure.
-            </p>
-            <div className="flex gap-2" style={{ marginTop: 12 }}>
-              <button
-                className="btn btn-primary btn-sm"
-                disabled={bootstrapMutation.isPending || !currentProjectId}
-                onClick={() => bootstrapMutation.mutate()}
-              >
-                {bootstrapMutation.isPending ? 'Seeding…' : 'Seed from Blueprint'}
-              </button>
-              <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
-                Start a Guided Workflow
-              </Link>
-            </div>
+            {specExists ? (
+              <>
+                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
+                  Your Blueprint is ready. Seed the Planning Board to import chapter structure
+                  from the Blueprint and start ordering and shaping your story arc.
+                </p>
+                <div className="flex gap-2" style={{ marginTop: 12 }}>
+                  <button
+                    className="btn btn-primary btn-sm"
+                    data-testid="seed-from-blueprint-btn"
+                    disabled={bootstrapMutation.isPending || !currentProjectId}
+                    onClick={() => bootstrapMutation.mutate()}
+                  >
+                    {bootstrapMutation.isPending ? 'Seeding…' : 'Seed from Blueprint'}
+                  </button>
+                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
+                    Start a Guided Workflow
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
+                  The Planning Board is seeded from your Blueprint. Create a Blueprint first,
+                  then return here to import chapter structure.
+                </p>
+                <div className="flex gap-2" style={{ marginTop: 12 }}>
+                  <Link
+                    className="btn btn-primary btn-sm"
+                    data-testid="go-to-blueprint-btn"
+                    to={buildProjectPath('/blueprint', currentProjectId)}
+                  >
+                    Go to Blueprint
+                  </Link>
+                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
+                    Start a Guided Workflow
+                  </Link>
+                </div>
+              </>
+            )}
           </div>
         </div>
       ) : (

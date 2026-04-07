@@ -61,6 +61,12 @@ vi.mock('../api/client', () => ({
     canonical_order: ['ROW-1', 'ROW-2'],
     reorder_enabled: true,
   }),
+  // Spec exists for the main tests — enables "Seed from Blueprint"
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [
+      { artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 },
+    ],
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -100,12 +106,11 @@ describe('PlanningHubPage board selection', () => {
     expect(await screen.findByText('New branch')).toBeInTheDocument();
   });
 
-  it('shows empty state with seed action when no chapters are planned', async () => {
-    // Override getPlanningGrid to return empty
+  it('shows "Seed from Blueprint" when empty and spec exists', async () => {
     const { getPlanningGrid } = await import('../api/client');
     vi.mocked(getPlanningGrid).mockResolvedValueOnce({
       project_id: 'PROJ-001',
-      spec_id: '',
+      spec_id: 'SPEC-1',
       rows: [],
       canonical_order: [],
       reorder_enabled: true,
@@ -115,6 +120,26 @@ describe('PlanningHubPage board selection', () => {
 
     expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
     expect(screen.getByText(/No chapters planned yet/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Seed from Blueprint/ })).toBeInTheDocument();
+    // Spec exists → "Seed from Blueprint" button is enabled
+    expect(await screen.findByTestId('seed-from-blueprint-btn')).toBeInTheDocument();
+  });
+
+  it('shows "Go to Blueprint" when empty and no spec exists', async () => {
+    const { getPlanningGrid, getArtifacts } = await import('../api/client');
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      spec_id: '',
+      rows: [],
+      canonical_order: [],
+      reorder_enabled: true,
+    } as never);
+    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] });
+
+    renderWithProviders(<PlanningHubPage />);
+
+    expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
+    // No spec → "Go to Blueprint" is shown instead of "Seed from Blueprint"
+    expect(await screen.findByTestId('go-to-blueprint-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
   });
 });

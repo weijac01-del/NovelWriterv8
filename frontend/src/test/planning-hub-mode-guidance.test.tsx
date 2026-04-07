@@ -13,6 +13,7 @@ vi.mock('../api/client', () => ({
     canonical_order: [],
     reorder_enabled: true,
   }),
+  getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
