@@ -11,6 +11,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import type { ArtifactSummary } from '../types/api';
@@ -202,6 +203,11 @@ export function BlueprintPage() {
   } = useResolvedProject();
 
   const { handoff, isExportReady } = useProjectHandoffState(currentProjectId);
+  const modePolicy = useModeStore((s) => s.policy);
+  const hiddenDocTypes = useMemo(
+    () => new Set(modePolicy?.hidden_document_types ?? []),
+    [modePolicy?.hidden_document_types],
+  );
 
   const artifactsQuery = useQuery({
     queryKey: ['blueprint-artifacts', currentProjectId],
@@ -515,7 +521,11 @@ export function BlueprintPage() {
         </div>
         <div className="card-body">
           <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-            {PLANNING_DOC_TEMPLATES.map((template) => {
+            {PLANNING_DOC_TEMPLATES.filter((template) =>
+              // Always show templates for which existing docs are present.
+              // Only suppress "Not started" creation cards for types hidden by the mode policy.
+              planningDocsByType.has(template.type) || !hiddenDocTypes.has(template.type),
+            ).map((template) => {
               const docs = planningDocsByType.get(template.type) ?? [];
               if (docs.length > 0) {
                 return docs.map((doc) => {
