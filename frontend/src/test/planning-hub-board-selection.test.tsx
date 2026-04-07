@@ -67,6 +67,7 @@ vi.mock('../api/client', () => ({
       { artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 },
     ],
   }),
+  bootstrapChapterPackets: vi.fn().mockResolvedValue({ seeded: true }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -122,6 +123,28 @@ describe('PlanningHubPage board selection', () => {
     expect(screen.getByText(/No chapters planned yet/)).toBeInTheDocument();
     // Spec exists → "Seed from Blueprint" button is enabled
     expect(await screen.findByTestId('seed-from-blueprint-btn')).toBeInTheDocument();
+  });
+
+  it('clicking "Seed from Blueprint" calls bootstrapChapterPackets with the project id', async () => {
+    const user = userEvent.setup();
+    const { getPlanningGrid, bootstrapChapterPackets } = await import('../api/client');
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      spec_id: 'SPEC-1',
+      rows: [],
+      canonical_order: [],
+      reorder_enabled: true,
+    } as never);
+
+    renderWithProviders(<PlanningHubPage />);
+
+    const btn = await screen.findByTestId('seed-from-blueprint-btn');
+    expect(btn).not.toBeDisabled();
+
+    await user.click(btn);
+
+    // The mutation must have fired with the current project id
+    expect(bootstrapChapterPackets).toHaveBeenCalledWith('PROJ-001');
   });
 
   it('shows "Go to Blueprint" when empty and no spec exists', async () => {

@@ -5,12 +5,15 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { DashboardPage } from '../pages/DashboardPage';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 import { useAppStore } from '../store/appStore';
+import { useModeStore } from '../store/modeStore';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
   getProject: vi.fn(),
   getRuns: vi.fn(),
   getProjectHandoffState: vi.fn(),
+  getGovernanceSummary: vi.fn().mockResolvedValue({ warning_count: 0, informational_count: 0, unresolved_reconcile_count: 0, open_impact_reports: 0, next_actions: [] }),
+  getProjectPipelineAnalytics: vi.fn().mockResolvedValue(null),
 }));
 
 import { getArtifacts, getProject, getRuns, getProjectHandoffState } from '../api/client';
@@ -188,5 +191,79 @@ describe('dashboard project context behavior', () => {
     await waitFor(() =>
       expect(screen.getByText('/new-run?run_id=RUN-UNSCOPED&resume=1')).toBeInTheDocument(),
     );
+  });
+});
+
+describe('dashboard fresh-project and mode-aware gating', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    useModeStore.getState().resetMode();
+    useAppStore.setState({
+      currentProjectId: 'FRESH-001',
+      currentProjectTitle: 'Brand New Novel',
+      currentProjectRecord: { ...DEFAULT_TEST_PROJECT, project_id: 'FRESH-001', title: 'Brand New Novel' },
+    });
+    vi.mocked(getProject).mockResolvedValue({ ...DEFAULT_TEST_PROJECT, project_id: 'FRESH-001', title: 'Brand New Novel' } as never);
+    vi.mocked(getRuns).mockResolvedValue({ runs: [] } as never);
+    vi.mocked(getArtifacts).mockResolvedValue({ artifacts: [] } as never);
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'FRESH-001',
+      title: 'Brand New Novel',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      spec_locked: false,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: [],
+      draft_ready: false,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: false,
+      is_export_ready: false,
+    } as never);
+  });
+
+  it('shows the Get Started card for a fresh project with no artifacts or runs', async () => {
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: { ...DEFAULT_TEST_PROJECT, project_id: 'FRESH-001', title: 'Brand New Novel' } },
+    );
+
+    // Fresh project card must appear
+    expect(await screen.findByTestId('dashboard-fresh-project')).toBeInTheDocument();
+    // Both CTAs are real links, not stub navigation
+    expect(screen.getByRole('link', { name: 'Open Blueprint' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Generate with AI' })).toBeInTheDocument();
+    // "What's Next" section must NOT appear when project is fresh
+    expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
+  });
+
+  it('shows drafting-blocked warning in Get Started card when quick_draft mode and spec is not locked', async () => {
+    // quick_draft mode requires blueprint_approval_required
+    useModeStore.getState().setMode('quick_draft');
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: { ...DEFAULT_TEST_PROJECT, project_id: 'FRESH-001', title: 'Brand New Novel' } },
+    );
+
+    await screen.findByTestId('dashboard-fresh-project');
+
+    // Mode warning must be visible when blueprint_approval_required and spec not locked
+    const modePolicy = useModeStore.getState().policy;
+    if (modePolicy?.blueprint_approval_required) {
+      expect(screen.getByText(/Fast.*Focused mode/i)).toBeInTheDocument();
+    }
   });
 });

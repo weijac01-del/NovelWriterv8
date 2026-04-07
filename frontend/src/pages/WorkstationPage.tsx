@@ -2352,19 +2352,33 @@ export function WorkstationPage() {
                 </button>
               </div>
               {pinnedRefQuery.isLoading && <p className="text-xs text-muted">Loading…</p>}
-              {pinnedRefQuery.data?.artifact && (
-                <div style={{ maxHeight: 200, overflowY: 'auto', fontSize: '0.75rem', lineHeight: 1.5, whiteSpace: 'pre-wrap', color: 'var(--color-text-secondary)' }}>
-                  {typeof pinnedRefQuery.data.artifact === 'object'
-                    ? JSON.stringify(pinnedRefQuery.data.artifact, null, 2).slice(0, 1200)
-                    : String(pinnedRefQuery.data.artifact).slice(0, 1200)}
-                </div>
-              )}
+              {pinnedRefQuery.data?.artifact && (() => {
+                const a = pinnedRefQuery.data.artifact as Record<string, unknown>;
+                // Try to show readable text content. Prose artifacts have a `content` or `text` field.
+                // Structured artifacts (spec, planning docs) expose design fields directly.
+                const prose = (typeof a['content'] === 'string' && a['content'])
+                  || (typeof a['text'] === 'string' && a['text']);
+                const DESIGN_PREVIEW_KEYS = ['title', 'genre', 'premise', 'logline', 'synopsis', 'structure_model', 'chapter_count', 'themes', 'protagonist', 'setting', 'tone'];
+                const structuredLines = DESIGN_PREVIEW_KEYS
+                  .filter(k => a[k] != null && a[k] !== '')
+                  .map(k => `${k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}: ${Array.isArray(a[k]) ? (a[k] as string[]).join(', ') : String(a[k])}`);
+                const preview = prose
+                  ? prose.slice(0, 1200)
+                  : structuredLines.length > 0
+                    ? structuredLines.join('\n')
+                    : 'No readable content available.';
+                return (
+                  <div style={{ maxHeight: 200, overflowY: 'auto', fontSize: '0.75rem', lineHeight: 1.5, whiteSpace: 'pre-wrap', color: 'var(--color-text-secondary)' }}>
+                    {preview}
+                  </div>
+                );
+              })()}
             </div>
           )}
           {/* Document list */}
           <div style={{ maxHeight: 240, overflowY: 'auto' }}>
             {refDocArtifacts.length === 0 && (
-              <p className="text-xs text-muted">No documents found. Open Writing Studio documents to see them here.</p>
+              <p className="text-xs text-muted">No project documents found. Generate your Blueprint to create your first documents.</p>
             )}
             {refDocArtifacts.slice(0, 20).map((artifact) => {
               const isPinned = pinnedReferenceArtifactId === artifact.artifact_id;

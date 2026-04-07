@@ -174,13 +174,13 @@ export function ExportPage() {
             )}
           </div>
 
-              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && (
+              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && exportActions.length > 0 && (
             <div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All readiness checks passed. Your project is ready for export.</p>
               <div className="flex gap-2 flex-wrap">
                 <button
                   className="btn btn-primary"
-                  disabled={exportMutation.isPending || exportActions.length === 0}
+                  disabled={exportMutation.isPending}
                   onClick={() => {
                     const releaseAction = exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project') ?? exportActions[0];
                     if (releaseAction) {
@@ -196,6 +196,9 @@ export function ExportPage() {
                 </button>
               </div>
             </div>
+          )}
+              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && graphQuery.isLoading && (
+            <p className="text-sm text-muted">Loading export actions…</p>
           )}
         </div>
       </div>
