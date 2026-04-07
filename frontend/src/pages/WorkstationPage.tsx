@@ -2618,7 +2618,7 @@ export function WorkstationPage() {
                       </div>
                       <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
                         {artifact.lock_status && (
-                          <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-warning' : 'badge-success'}`} style={{ fontSize: '0.6rem', padding: '1px 3px' }}>
+                          <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-success' : 'badge-neutral'}`} style={{ fontSize: '0.6rem', padding: '1px 3px' }}>
                             {formatLockStatus(artifact.lock_status)}
                           </span>
                         )}
