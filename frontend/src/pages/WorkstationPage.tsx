@@ -1165,6 +1165,9 @@ export function WorkstationPage() {
     { field: 'notes', headerName: 'Notes', editable: true },
   ];
 
+  const modePolicy = useModeStore((s) => s.policy);
+  const lockBeforeDraftRequired = modePolicy?.lock_before_draft_required ?? false;
+
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
@@ -1435,18 +1438,25 @@ export function WorkstationPage() {
     }
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
     if (chapterPacketsQuery.data.packets.length === 0) {
+      const blueprintLocked = specLockStatus === 'locked';
+      const blockedByLock = lockBeforeDraftRequired && !blueprintLocked;
       return (
         <div className="card" style={{ padding: 'var(--space-4)' }}>
           <div className="ws-section-header">
             <div>
               <h3 className="ws-section-title">Chapters</h3>
-              <p className="text-xs text-muted">Your project has no chapters yet. Initialize chapter packets from the locked Blueprint to start planning and drafting.</p>
+              <p className="text-xs text-muted">
+                {blockedByLock
+                  ? 'Blueprint must be locked before chapters can be initialized in this mode. Lock the Blueprint first.'
+                  : 'Your project has no chapters yet. Initialize chapter packets from the locked Blueprint to start planning and drafting.'}
+              </p>
             </div>
           </div>
           <button
             className="btn btn-secondary btn-sm"
             onClick={() => chapterBootstrapMutation.mutate()}
-            disabled={chapterBootstrapMutation.isPending}
+            disabled={chapterBootstrapMutation.isPending || blockedByLock}
+            title={blockedByLock ? 'Lock the Blueprint before initializing chapters' : undefined}
           >
             {chapterBootstrapMutation.isPending ? 'Initializing…' : 'Initialize chapter packets'}
           </button>
