@@ -87,6 +87,10 @@ describe('project routing truth', () => {
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
     );
 
+    // Workflow History is closed by default; open it to reveal the run list
+    await waitFor(() => expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: /Workflow History/i }));
+
     await waitFor(() => expect(screen.getByText('RUN-UNSCOPED')).toBeInTheDocument());
     await user.click(screen.getByRole('button', { name: 'Open Workflow' }));
 

@@ -52,8 +52,9 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
     return pathname === '/export' || pathname.startsWith('/export/');
   }
   if (to === '/dashboard') {
-    /* Home is also active for legacy /runs and /artifacts child views */
+    /* Home is also active for guided workflow, legacy /runs, /artifacts, and /analytics child views */
     return pathname === '/dashboard'
+      || pathname === '/new-run'
       || ((pathname === '/runs' || pathname.startsWith('/runs/'))
         && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname))
       || pathname === '/artifacts' || pathname.startsWith('/artifacts/')
@@ -70,6 +71,7 @@ function formatInspectorValue(value: unknown): string {
 }
 
 function currentSurfaceLabel(pathname: string, search: string): string | null {
+  if (pathname === '/new-run') return 'Guided Workflow';
   for (const item of PROJECT_NAV_ITEMS) {
     if (navItemIsActive(item.to, pathname, search)) return item.label;
   }
