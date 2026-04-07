@@ -650,33 +650,26 @@ export function BlueprintPage() {
                 && createChildDocMutation.variables?.childDocType === childDocType;
 
               if (childDoc && childDocId) {
-                // Child document exists — show with action paths
+                // Child document exists — child docs live in the child-document API,
+                // not the artifact system. Do NOT route childDocId through artifact
+                // or workstation routes — those systems do not recognise child-doc IDs.
                 return (
-                  <div key={`child-${template.type}`} className="card" style={{ padding: 'var(--space-4)' }}>
+                  <div
+                    key={`child-${template.type}`}
+                    className="card"
+                    data-testid={`blueprint-child-doc-card-${template.type}`}
+                    style={{ padding: 'var(--space-4)' }}
+                  >
                     <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
                       <strong className="text-sm">{template.label}</strong>
                       <Badge
-                        label={childDocStatus ? childDocStatus.charAt(0).toUpperCase() + childDocStatus.slice(1) : 'Created'}
+                        label={childDocStatus ? childDocStatus.charAt(0).toUpperCase() + childDocStatus.slice(1) : 'Initialized'}
                         variant="info"
                       />
                     </div>
-                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                      Blueprint-owned planning document
+                    <p className="text-xs text-muted">
+                      Blueprint-owned planning document · ID: {childDocId}
                     </p>
-                    <div className="flex gap-2">
-                      <Link
-                        to={buildProjectPath('/workstation', currentProjectId, { artifact_id: childDocId })}
-                        className="btn btn-ghost btn-sm"
-                      >
-                        Edit in Writing Studio
-                      </Link>
-                      <Link
-                        to={buildProjectPath(`/artifacts/${encodeURIComponent(childDocId)}`, currentProjectId)}
-                        className="btn btn-ghost btn-sm"
-                      >
-                        View Details
-                      </Link>
-                    </div>
                   </div>
                 );
               }

@@ -4,15 +4,12 @@ import { AppLayout } from './components/layout/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
 import { BlueprintPage } from './pages/BlueprintPage';
 import { ExportPage } from './pages/ExportPage';
-import { RunsPage } from './pages/RunsPage';
 import { RunDetailPage } from './pages/RunDetailPage';
-import { ArtifactBrowserPage } from './pages/ArtifactBrowserPage';
 import { ArtifactDetailPage } from './pages/ArtifactDetailPage';
 import { EditorPage } from './pages/EditorPage';
 import { ComparePage } from './pages/ComparePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { GoldenPathPage } from './pages/GoldenPathPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
 import { WorkstationPage } from './pages/WorkstationPage';
 import { PlanningWorkspacePage } from './pages/PlanningWorkspacePage';
 import { PlanningHubPage } from './pages/PlanningHubPage';
@@ -65,16 +62,17 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/blueprint" element={<BlueprintPage />} />
             <Route path="/export" element={<ExportPage />} />
-            <Route path="/runs" element={<RunsPage />} />
+            {/* /runs, /artifacts, /analytics demoted — redirect to primary surfaces */}
+            <Route path="/runs" element={<Navigate to="/dashboard" replace />} />
             <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
-            <Route path="/artifacts" element={<ArtifactBrowserPage />} />
+            <Route path="/artifacts" element={<Navigate to="/workstation" replace />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/workstation" element={<WorkstationPage />} />
             <Route path="/planning" element={<PlanningHubPage />} />
             <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
             <Route path="/editor/:artifactId" element={<EditorPage />} />
             <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
-            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
             <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
