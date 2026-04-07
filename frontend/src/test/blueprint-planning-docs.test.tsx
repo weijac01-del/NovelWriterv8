@@ -168,4 +168,100 @@ describe('BlueprintPage planning documents', () => {
     expect(screen.queryByRole('button', { name: 'Start Guided Workflow' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
   });
+
+  it('shows Open/Edit button when child doc is returned by list API', async () => {
+    // Use chapter_outline_document — the chapter_outline template has no legacy artifact
+    // in this test's mock, so the child-doc card is rendered (not the artifact card).
+    const { listChildDocuments } = await import('../api/client');
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({
+      documents: [{
+        metadata: {
+          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
+          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
+          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
+        },
+        chapter_count: 24,
+        target_word_count: 90000,
+        chapter_targets: [],
+        pov_plan: 'Third-person limited',
+        cliffhanger_cadence: '',
+      }],
+      total: 1,
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+
+    // chapter_outline template owns chapter_outline_document child docs
+    const editBtn = await screen.findByTestId('blueprint-edit-child-doc-chapter_outline');
+    expect(editBtn).toBeInTheDocument();
+    expect(editBtn).toHaveTextContent('Open / Edit');
+    expect(screen.getByTestId('blueprint-child-doc-card-chapter_outline')).toBeInTheDocument();
+  });
+
+  it('user can open, change a field, and save a child doc via saveChildDocument', async () => {
+    // Use chapter_outline_document — no legacy artifact exists for chapter_outline in the mock.
+    const { listChildDocuments, saveChildDocument } = await import('../api/client');
+    const user = userEvent.setup();
+
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({
+      documents: [{
+        metadata: {
+          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
+          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
+          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
+        },
+        chapter_count: 24,
+        target_word_count: 90000,
+        chapter_targets: [],
+        pov_plan: 'Third-person limited',
+        cliffhanger_cadence: '',
+      }],
+      total: 1,
+    } as never);
+
+    vi.mocked(saveChildDocument).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      document_type: 'chapter_outline_document',
+      document: { metadata: { id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, chapter_count: 30, target_word_count: 90000, chapter_targets: [], pov_plan: 'Third-person limited', cliffhanger_cadence: '' },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+
+    // Open the editor
+    await user.click(await screen.findByTestId('blueprint-edit-child-doc-chapter_outline'));
+
+    // Chapter count input should be pre-populated
+    const chapterCountInput = screen.getByLabelText('Chapter count');
+    expect(chapterCountInput).toBeInTheDocument();
+    expect((chapterCountInput as HTMLInputElement).value).toBe('24');
+
+    // POV plan input should also be pre-populated
+    expect((screen.getByLabelText('POV plan') as HTMLInputElement).value).toBe('Third-person limited');
+
+    // Edit the chapter count
+    await user.clear(chapterCountInput);
+    await user.type(chapterCountInput, '30');
+
+    // Save
+    await user.click(screen.getByTestId('blueprint-save-child-doc-chapter_outline'));
+
+    // saveChildDocument must be called with the project, doc type, and updated chapter_count
+    await waitFor(() => {
+      expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
+        'PROJ-001',
+        'chapter_outline_document',
+        expect.objectContaining({ chapter_count: 30, pov_plan: 'Third-person limited' }),
+      );
+    });
+  });
+
+  it('scene_cards has no canonical child-doc type: shows workflow path, not Create Document', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('planning-docs-section');
+
+    // scene_cards must NOT have a "Create Document" button (it has no canonical child-doc type)
+    expect(screen.queryByTestId('blueprint-create-scene_cards')).not.toBeInTheDocument();
+    // It must show the workflow path instead
+    expect(screen.getByRole('button', { name: 'Create via Workflow' })).toBeInTheDocument();
+  });
 });
