@@ -65,7 +65,7 @@ export function DashboardPage() {
   });
 
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
-  const allRuns = runsQuery.data?.runs ?? [];
+  const allRuns = useMemo(() => runsQuery.data?.runs ?? [], [runsQuery.data?.runs]);
   const runStatusCounts = useMemo(() => {
     return allRuns.reduce<Record<string, number>>((acc, run) => {
       const key = run.status ?? 'unknown';

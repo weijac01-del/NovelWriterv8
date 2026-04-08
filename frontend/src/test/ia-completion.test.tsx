@@ -16,19 +16,22 @@ import { DashboardPage } from '../pages/DashboardPage';
 // Shared API mocks
 // ---------------------------------------------------------------------------
 
-const ARTIFACT_LIST = {
+const { ARTIFACT_LIST, RUNS_LIST, ANALYTICS_DATA } = vi.hoisted(() => ({
+ARTIFACT_LIST: {
   artifacts: [
     {
       artifact_id: 'ART-001',
       type: 'novel_spec',
+      producer_step: 'spec',
+      checkpoint_id: 'spec',
       lock_status: 'unlocked',
       revision_count: 1,
       updated_at: '2026-01-01T00:00:00Z',
     },
   ],
-};
+},
 
-const RUNS_LIST = {
+RUNS_LIST: {
   runs: [
     {
       checkpoint_id: 'RUN-001',
@@ -38,9 +41,9 @@ const RUNS_LIST = {
       created_at: '2026-01-01T00:00:00Z',
     },
   ],
-};
+},
 
-const ANALYTICS_DATA = {
+ANALYTICS_DATA: {
   total_runs: 3,
   successful_runs: 2,
   failed_runs: 1,
@@ -54,23 +57,15 @@ const ANALYTICS_DATA = {
   genre_distribution: {},
   metrics_completeness: 1,
   last_updated: '2026-01-01T00:00:00Z',
-};
+},
+}));
 
 vi.mock('../api/client', () => ({
-  getArtifacts: vi.fn().mockResolvedValue({
-    artifacts: [{ artifact_id: 'ART-001', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1, updated_at: '2026-01-01T00:00:00Z' }],
-  }),
+  getArtifacts: vi.fn().mockResolvedValue(ARTIFACT_LIST),
   getArtifactDetail: vi.fn().mockResolvedValue({ artifact: {} }),
-  getRuns: vi.fn().mockResolvedValue({
-    runs: [{ checkpoint_id: 'RUN-001', project_id: 'PROJ-001', project_title: 'Test Novel', status: 'completed', created_at: '2026-01-01T00:00:00Z' }],
-  }),
+  getRuns: vi.fn().mockResolvedValue(RUNS_LIST),
   getGovernanceSummary: vi.fn().mockResolvedValue({}),
-  getProjectPipelineAnalytics: vi.fn().mockResolvedValue({
-    total_runs: 3, successful_runs: 2, failed_runs: 1, success_rate: 0.67, qa_pass_rate: 0.8,
-    avg_word_count: 60000, avg_chapter_count: 12, revision_rate: 0.3,
-    most_common_failure_stage: null, stage_aggregates: [], genre_distribution: {},
-    metrics_completeness: 1, last_updated: '2026-01-01T00:00:00Z',
-  }),
+  getProjectPipelineAnalytics: vi.fn().mockResolvedValue(ANALYTICS_DATA),
   getProjectQATrends: vi.fn().mockResolvedValue({ trends: [], overall_pass_rate: 0.8, revision_rate: 0.3 }),
   listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
 }));
@@ -191,8 +186,8 @@ describe('DashboardPage — no outbound links to old surfaces', () => {
     const { getArtifacts } = vi.mocked(await import('../api/client'));
     getArtifacts.mockResolvedValue({
       artifacts: [
-        { artifact_id: 'ART-001', type: 'novel_spec', lock_status: 'unlocked', revision_count: 2, updated_at: '2026-01-10T00:00:00Z' },
-        { artifact_id: 'ART-002', type: 'chapter_draft', lock_status: 'unlocked', revision_count: 1, updated_at: '2026-01-09T00:00:00Z' },
+        { artifact_id: 'ART-001', type: 'novel_spec', producer_step: 'spec', checkpoint_id: 'spec', lock_status: 'unlocked', revision_count: 2, updated_at: '2026-01-10T00:00:00Z' },
+        { artifact_id: 'ART-002', type: 'chapter_draft', producer_step: 'draft', checkpoint_id: 'draft', lock_status: 'unlocked', revision_count: 1, updated_at: '2026-01-09T00:00:00Z' },
       ],
     });
   });
