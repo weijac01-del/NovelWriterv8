@@ -7,18 +7,22 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Frontend-only Writing Studio hierarchy pass. The page now lands in a
-  writing-first posture by preferring binder + active document + reference,
-  demotes support systems into collapsed disclosures below or beside the main
-  workspace, and cleans up the embedded Document Library and inspector
-  hierarchy. No backend endpoints, schema contracts, routes, or governance
-  semantics changed, so CURRENT_STATE and ACTIVE_ISSUES remain accurate.
+  Frontend-only follow-up to the Writing Studio hierarchy pass. This update
+  makes the focus-entry exceptions real, keeps binder selection visually
+  synchronized with the active workspace target, and adds regression coverage
+  for those behaviors. It also fixes test-fixture and lint issues needed to
+  return the frontend branch to green. No backend endpoints, schema contracts,
+  routes, or governance semantics changed, so CURRENT_STATE and ACTIVE_ISSUES
+  remain accurate.
 related_code_paths:
+  - frontend/src/pages/DashboardPage.tsx
+  - frontend/src/pages/ExportPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/styles/workspace-density.css
+  - frontend/src/test/ia-completion.test.tsx
   - frontend/src/test/workstation-page.test.tsx
   - frontend/src/test/workstation-truth.test.tsx
   - frontend/src/test/workstation-editor-contract.test.tsx
 verification_summary:
   - "Targeted workstation tests passed: `cd frontend && npx vitest run src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx src/test/workstation-editor-contract.test.tsx`."
-  - "Frontend type-check still fails in pre-existing `src/test/ia-completion.test.tsx` fixture typing and unused-variable errors: `cd frontend && npx tsc -b --noEmit`."
+  - "IA completion regression and frontend type-check passed: `cd frontend && npx vitest run src/test/ia-completion.test.tsx && npx tsc -b --noEmit`."
+  - "Full frontend validation passed: `cd frontend && npm test && npx tsc -b --noEmit && npx vite build && npm run lint`."

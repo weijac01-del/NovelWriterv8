@@ -631,6 +631,17 @@ export function WorkstationPage() {
     if (!packetId) return null;
     return chapterPacketsQuery.data?.packets.find((packet) => packet.packet_id === packetId) ?? null;
   }, [chapterPacketsQuery.data?.packets, selectedNode?.metadata, selectedPacketKey]);
+  const activeBinderSelectionId = useMemo(() => {
+    if (!graphData) return undefined;
+    if (selectedPacket) {
+      return graphData.nodes.find((candidate) => String(candidate.metadata?.packet_id ?? '') === selectedPacket.packet_id)?.id;
+    }
+    if (selectedNode?.id) return selectedNode.id;
+    if (explicitRowId) {
+      return graphData.nodes.find((candidate) => candidate.planning_row_id === explicitRowId)?.id;
+    }
+    return defaultLandingNode?.id;
+  }, [defaultLandingNode?.id, explicitRowId, graphData, selectedNode?.id, selectedPacket]);
 
   const selectedSpecId = useMemo(() => {
     if (selectedSpecIdOverride) return selectedSpecIdOverride;
@@ -1315,6 +1326,19 @@ export function WorkstationPage() {
       setLastRefreshedAt(Date.now());
     }
   }, [graphQuery.data, chapterPacketsQuery.data, workflowQuery.data]);
+
+  useEffect(() => {
+    if (workstationFocus === 'editorial' || workstationFocus === 'revision') {
+      setChapterQueueOpen(true);
+      setWriterActionsOpen(true);
+      return;
+    }
+    if (workstationFocus === 'export') {
+      setStageRailOpen(true);
+      setWriterActionsOpen(true);
+      setChapterQueueOpen(true);
+    }
+  }, [workstationFocus]);
 
   const modeTransitionMutation = useMutation({
     mutationFn: (targetMode: 'hybrid' | 'quick_draft') => {
@@ -2725,6 +2749,7 @@ export function WorkstationPage() {
               data={filteredTreeData}
               idAccessor="id"
               childrenAccessor="children"
+              selection={activeBinderSelectionId}
               width={260}
               height={480}
               indent={16}

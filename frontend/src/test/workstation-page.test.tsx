@@ -42,11 +42,13 @@ vi.mock('../api/client', () => ({
 vi.mock('react-arborist', () => ({
   Tree: ({
     data,
+    selection,
     onSelect,
     onRename,
     onMove,
   }: {
     data?: Array<{ id: string; title: string; children?: Array<{ id: string; title: string; children?: unknown[] }> }>;
+    selection?: string;
     onSelect: (nodes: Array<{ data: { id: string; title: string } }>) => void;
     onRename: (node: { id: string; name: string }) => void;
     onMove: (payload: { dragIds: string[]; parentId: string; index: number }) => void;
@@ -59,7 +61,7 @@ vi.mock('react-arborist', () => ({
     return (
       <div>
         {flattened.map((node) => (
-          <button key={node.id} onClick={() => onSelect([{ data: node }])}>
+          <button key={node.id} data-selected={selection === node.id ? 'true' : 'false'} onClick={() => onSelect([{ data: node }])}>
             {node.title}
           </button>
         ))}
@@ -1558,6 +1560,10 @@ const emptyProjectGraphFixture: WorkstationGraphResponse = {
   ],
 };
 
+function expectBinderSelection(label: string) {
+  expect(screen.getByRole('button', { name: label })).toHaveAttribute('data-selected', 'true');
+}
+
 describe('Archive Siege workstation page', () => {
   it('lands in a writing-first posture, keeps support systems collapsed, and still exposes the pre-draft control matrix', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
@@ -1566,6 +1572,7 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByTestId('ws-doc-title')).toHaveTextContent('Novel Blueprint'));
     expect(screen.getByRole('button', { name: 'Document' })).toHaveClass('active');
     expect(screen.getByRole('button', { name: 'Reference' })).toHaveClass('active');
+    expectBinderSelection('Novel Blueprint');
     expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByRole('button', { name: 'Document Library' })).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'false');
@@ -1685,8 +1692,21 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument());
     expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'true');
     await waitFor(() => expect(screen.getByText('Revision Plan')).toBeInTheDocument());
+    expectBinderSelection('Chapter 2: Public Record');
     expect(screen.getByText(/Restore the public hearing escalation/i)).toBeInTheDocument();
+  });
+
+  it('honors revision handoff focus and opens revision support surfaces automatically', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=revision', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText(/Workflow handoff opened 2\. Public Record/i)).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'true');
+    expectBinderSelection('Chapter 2: Public Record');
+    await waitFor(() => expect(screen.getByText('Revision Plan')).toBeInTheDocument());
   });
 
   it('honors export handoff focus and opens release readiness immediately', async () => {
@@ -1700,6 +1720,9 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByTestId('workstation-handoff-focus')).toBeInTheDocument());
     expect(screen.getByText(/opened release readiness/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Export' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('Export readiness')).toBeInTheDocument();
   });
 
@@ -1836,8 +1859,7 @@ describe('Archive Siege workstation page', () => {
     });
 
     expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
-    // Chapters disclosure is collapsed by default — open it before asserting its content
-    await userEvent.click(screen.getByRole('button', { name: 'Chapters' }));
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(/Chapter packets will appear after Blueprint generation\./i)).toBeInTheDocument();
     expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
     expect(getChapterPackets).not.toHaveBeenCalled();
@@ -1852,6 +1874,30 @@ describe('Archive Siege workstation page', () => {
     await waitFor(() => expect(screen.getByText('Open a document to begin')).toBeInTheDocument());
     expect(screen.queryByText(/Open document: Novel Blueprint/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Details' })).toBeDisabled();
+  });
+
+  it('syncs binder selection for explicit artifact route entry', async () => {
+    renderWithRoute(
+      <WorkstationPage />,
+      '/workstation',
+      '/workstation?artifact_id=CHARMAP-000001',
+      { project: archiveSiegeProject },
+    );
+
+    await waitFor(() => expect(screen.getByText('json-forms-editor')).toBeInTheDocument());
+    expectBinderSelection('Character Map');
+  });
+
+  it('syncs binder selection for explicit planning-row route entry', async () => {
+    renderWithRoute(
+      <WorkstationPage />,
+      '/workstation',
+      '/workstation?tab=planning&artifact_id=SCENES-000001&row_id=PLAN-SPEC-000001-002',
+      { project: archiveSiegeProject },
+    );
+
+    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    expectBinderSelection('Public Record');
   });
 
   it('shows an unselected framework state without implying Save the Cat is selected', async () => {

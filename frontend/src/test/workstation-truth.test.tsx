@@ -188,8 +188,7 @@ describe('workstation truth', () => {
 
     expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
 
-    // Chapter Queue disclosure is collapsed by default — open it before asserting its content
-    await userEvent.click(screen.getByText('Chapters'));
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
     expect(
       screen.getByText(/Chapter packets will appear after Blueprint generation\./i),
     ).toBeInTheDocument();
