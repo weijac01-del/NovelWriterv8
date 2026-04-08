@@ -122,6 +122,55 @@ function PanelResizeHandle(props: ComponentProps<typeof Separator>): ReactElemen
   return <Separator {...props} />;
 }
 
+function WorkstationDisclosureCard({
+  title,
+  summary,
+  detail,
+  badge,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string;
+  summary?: string | null;
+  detail?: string | null;
+  badge?: ReactNode;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="card ws-disclosure-card ws-density-card">
+      <button
+        type="button"
+        className="ws-disclosure-trigger"
+        aria-label={title}
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        <span className="ws-disclosure-copy">
+          <span className="ws-disclosure-title">{title}</span>
+          {summary || detail ? (
+            <span className="ws-disclosure-summary">
+              {summary ? <span>{summary}</span> : null}
+              {detail ? <span>{detail}</span> : null}
+            </span>
+          ) : null}
+        </span>
+        <span className="ws-disclosure-meta">
+          {badge}
+          <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
+        </span>
+      </button>
+      {open && (
+        <div className="ws-disclosure-body">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const VALID_WORKSPACE_TABS = ['overview', 'artifact', 'planning'] as const;
 type WorkspaceTab = (typeof VALID_WORKSPACE_TABS)[number];
 const VALID_INSPECTOR_TABS = ['checkpoint', 'history', 'lineage', 'diff', 'export', 'reference'] as const;
@@ -365,11 +414,6 @@ export function WorkstationPage() {
       : workstationFocus === 'editorial' || workstationFocus === 'revision'
         ? 'checkpoint'
         : 'reference';
-  const shouldPreferOverviewLanding = !requestedWorkspaceTab
-    && !requestedFocus
-    && !requestedInspectorTab
-    && !searchParams.get('artifact_id')
-    && !searchParams.get('row_id');
 
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedSpecIdOverride, setSelectedSpecIdOverride] = useState<string | null>(null);
@@ -378,9 +422,7 @@ export function WorkstationPage() {
   const [filterStatus, setFilterStatus] = useState('');
   const [planningView, setPlanningView] = useState<'binder' | 'outliner' | 'corkboard'>('binder');
   const [artifactDraft, setArtifactDraft] = useState<ArtifactDraftState | null>(null);
-  const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(
-    initialWorkspaceTab ?? (shouldPreferOverviewLanding ? 'overview' : null),
-  );
+  const [workspaceTabOverride, setWorkspaceTabOverride] = useState<WorkspaceTab | null>(initialWorkspaceTab ?? null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>(initialInspectorTab);
   const [diffRevision, setDiffRevision] = useState('');
   const [latestExport, setLatestExport] = useState<{ label: string; download_url: string } | null>(null);
@@ -401,8 +443,8 @@ export function WorkstationPage() {
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
 
   useEffect(() => {
-    setWorkspaceTabOverride(initialWorkspaceTab ?? (shouldPreferOverviewLanding ? 'overview' : null));
-  }, [initialWorkspaceTab, shouldPreferOverviewLanding]);
+    setWorkspaceTabOverride(initialWorkspaceTab ?? null);
+  }, [initialWorkspaceTab]);
 
   useEffect(() => {
     setInspectorTab(initialInspectorTab);
@@ -491,6 +533,11 @@ export function WorkstationPage() {
   );
   const explicitArtifactId = searchParams.get('artifact_id');
   const explicitRowId = searchParams.get('row_id');
+  const shouldAutoSelectDefaultDocument = !requestedWorkspaceTab
+    && !requestedFocus
+    && !requestedInspectorTab
+    && !explicitArtifactId
+    && !explicitRowId;
   const selectedControlPath = useMemo<string | null>(() => {
     if (
       selectedControlPathOverride
@@ -545,14 +592,20 @@ export function WorkstationPage() {
       candidate.artifact_id === explicitArtifactId,
     ) ?? null;
   }, [explicitArtifactId, explicitRowId, graphData]);
+  const defaultLandingNode = useMemo(() => {
+    if (!graphData || !shouldAutoSelectDefaultDocument) return null;
+    const landingArtifactId = graphData.default_artifact_id ?? runtimeCatalog?.spec_id ?? null;
+    if (!landingArtifactId) return null;
+    return graphData.nodes.find((candidate) => candidate.artifact_id === landingArtifactId) ?? null;
+  }, [graphData, runtimeCatalog?.spec_id, shouldAutoSelectDefaultDocument]);
 
   const selectedNode = useMemo(() => {
     if (!graphData) return null;
     if (selectedNodeId) {
       return graphData.nodes.find((candidate) => candidate.id === selectedNodeId) ?? routeSelectedNode;
     }
-    return routeSelectedNode;
-  }, [graphData, routeSelectedNode, selectedNodeId]);
+    return routeSelectedNode ?? defaultLandingNode;
+  }, [defaultLandingNode, graphData, routeSelectedNode, selectedNodeId]);
 
   const focusedPacketKey = useMemo(() => {
     if (!workstationFocus || manualPacketKey || selectedNode?.metadata?.packet_id != null) return null;
@@ -802,6 +855,52 @@ export function WorkstationPage() {
     : workspaceTab === 'planning'
       ? `${planningSourceLabel} · ${selectedBlueprintLabel}`
       : `${currentCheckpointLabel} · ${selectedDocumentLabel}`;
+  const binderArtifactCount = graphData?.nodes.filter((node) => node.artifact_id).length ?? 0;
+  const libraryDocumentCount = docLibQuery.data?.artifacts.length ?? binderArtifactCount;
+  const stageRailSummary = releaseState?.ready
+    ? `${currentCheckpointLabel} · export ready`
+    : `${currentCheckpointLabel} · ${nextCheckpointLabel}`;
+  const stageRailDetail = workflowQuery.data?.next_required_action ?? 'Workflow status, next action, and checkpoint progress';
+  const docLibrarySummary = `${libraryDocumentCount} document${libraryDocumentCount === 1 ? '' : 's'}`;
+  const docLibraryDetail = 'Search, preview, and open documents without leaving Writing Studio';
+  const writerActionsSummary = selectedPacket
+    ? `Chapter ${selectedPacket.chapter_number} selected`
+    : 'Draft, review, approve, and export';
+  const writerActionsDetail = selectedPacket
+    ? `${formatQueueState(selectedPacket.queue_state)} · ${formatApprovalStatus(selectedPacket.approval_status)}`
+    : 'Actions stay ready when you open the right chapter or document';
+  const chapterSummary = chapterPackets.length > 0
+    ? `${chapterPackets.length} chapter${chapterPackets.length === 1 ? '' : 's'}`
+    : hasBlueprint
+      ? 'No chapter packets yet'
+      : 'Available after Blueprint generation';
+  const chapterDetail = selectedPacket
+    ? `${selectedPacket.chapter_number}. ${selectedPacket.title}`
+    : actionablePacket
+      ? `Next: ${formatFocusPacketLabel(actionablePacket)}`
+      : 'Queue, chapter console, and approvals';
+  const storyControlsSummary = runtimeControls.length > 0
+    ? `${selectedFrameworkLabel ?? 'No framework selected'} · ${runtimeControls.length} surfaced control${runtimeControls.length === 1 ? '' : 's'}`
+    : 'Available after Blueprint generation';
+  const storyControlsDetail = runtimeControls.length > 0
+    ? 'Blueprint-level structure, genre, style, and pack controls'
+    : null;
+  const inspectorLabels: Record<InspectorTab, string> = {
+    reference: 'Reference',
+    checkpoint: 'Readiness',
+    history: 'History',
+    lineage: 'Version Tree',
+    diff: 'Compare',
+    export: 'Export',
+  };
+  const inspectorDescriptions: Record<InspectorTab, string> = {
+    reference: 'Keep source documents, packs, and writing context beside the active document.',
+    checkpoint: 'Review gate posture, readiness blockers, and required documents.',
+    history: 'Review saved versions for the current document.',
+    lineage: 'Trace version lineage and derived drafts.',
+    diff: 'Compare the current document against another version.',
+    export: 'Prepare governed export packages without leaving Writing Studio.',
+  };
   const [showArtifactSource, setShowArtifactSource] = useState(false);
   useEffect(() => {
     setShowArtifactSource(false);
@@ -1195,10 +1294,10 @@ export function WorkstationPage() {
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
-  const [chapterQueueOpen, setChapterQueueOpen] = useState(false);
+  const [chapterQueueOpen, setChapterQueueOpen] = useState(() => workstationFocus === 'editorial' || workstationFocus === 'revision');
   const [storyControlsOpen, setStoryControlsOpen] = useState(false);
-  const [stageRailOpen, setStageRailOpen] = useState(false);
-  const [writerActionsOpen, setWriterActionsOpen] = useState(false);
+  const [stageRailOpen, setStageRailOpen] = useState(() => workstationFocus === 'export');
+  const [writerActionsOpen, setWriterActionsOpen] = useState(() => workstationFocus === 'editorial' || workstationFocus === 'revision' || workstationFocus === 'export');
 
   useEffect(() => {
     if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
@@ -2579,26 +2678,17 @@ export function WorkstationPage() {
       )}
 
     <PanelGroup direction="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
-      {/* Left column: stage rail + binder */}
+      {/* Left column: binder first, support second */}
       <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
-        <div className="card ws-disclosure-card ws-density-card" style={{ minHeight: 0 }}>
-          <button
-            className="ws-disclosure-trigger"
-            aria-expanded={stageRailOpen}
-            onClick={() => setStageRailOpen((v) => !v)}
-          >
-            <span>Project Status & Progress</span>
-            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: stageRailOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
-          </button>
-          {stageRailOpen && (
-            <div className="ws-disclosure-body">
-              {renderStageRail()}
-            </div>
-          )}
-        </div>
         <div className="card ws-binder-card ws-density-card">
           <div className="ws-binder-header">
-            <div className="ws-section-title">Binder</div>
+            <div>
+              <div className="ws-section-title">Binder</div>
+              <div className="ws-section-subtitle">
+                {binderArtifactCount} document{binderArtifactCount === 1 ? '' : 's'}
+                {selectedNode ? ` · ${activeArtifactTitle}` : ''}
+              </div>
+            </div>
           </div>
           <div style={{ padding: '4px 8px 0' }}>
             <input
@@ -2654,135 +2744,154 @@ export function WorkstationPage() {
             )}
           </div>
         </div>
-        {/* Document Library disclosure */}
-        <div className="card ws-density-card" style={{ marginTop: 'var(--space-2)' }}>
-          <button
-            className="ws-disclosure-trigger"
-            aria-expanded={showDocLibrary}
-            onClick={() => setShowDocLibrary(v => !v)}
-          >
-            <span>Document Library</span>
-            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: showDocLibrary ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
-          </button>
-          {showDocLibrary && (
-            <div className="ws-disclosure-body" style={{ padding: 'var(--space-2)' }}>
-              <div className="flex items-center justify-between" style={{ marginBottom: '0.375rem' }}>
-                <span className="text-xs text-muted">
-                  {docLibArtifacts.length} document{docLibArtifacts.length !== 1 ? 's' : ''}
-                  {docLibQuery.data?.artifacts && docLibArtifacts.length !== docLibQuery.data.artifacts.length
-                    ? ` / ${docLibQuery.data.artifacts.length} total`
-                    : ''}
-                </span>
-              </div>
-              {/* Compact filters */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', marginBottom: '0.5rem' }}>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Search documents…"
-                  value={docLibSearch}
-                  onChange={(e) => setDocLibSearch(e.target.value)}
-                  style={{ fontSize: 'var(--text-xs)', padding: '4px 8px' }}
-                />
-                <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-                  <select aria-label="Filter by document type" className="select" value={docLibTypeFilter} onChange={e => setDocLibTypeFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
-                    <option value="">All types</option>
-                    {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map(a => a.type).filter(Boolean))).sort().map(t => (
-                      <option key={t} value={t}>{formatArtifactType(t)}</option>
-                    ))}
-                  </select>
-                  <select aria-label="Filter by lock status" className="select" value={docLibLockFilter} onChange={e => setDocLibLockFilter(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
-                    <option value="">Lock status</option>
-                    <option value="locked">Locked</option>
-                    <option value="unlocked">Unlocked</option>
-                  </select>
-                  <select aria-label="Sort documents by" className="select" value={docLibSort} onChange={e => setDocLibSort(e.target.value)} style={{ fontSize: 'var(--text-xs)', flex: 1, padding: '2px 4px', minWidth: '60px' }}>
-                    <option value="id-asc">Name A-Z</option>
-                    <option value="id-desc">Name Z-A</option>
-                    <option value="type">Type</option>
-                  </select>
-                </div>
-              </div>
-              {/* Results list */}
-              <div style={{ maxHeight: 360, overflowY: 'auto' }}>
-                {docLibQuery.isLoading && <p className="text-xs text-muted">Loading…</p>}
-                {docLibArtifacts.length === 0 && !docLibQuery.isLoading && (
-                  <p className="text-xs text-muted">No documents match filters.</p>
-                )}
-                {docLibArtifacts.map(artifact => (
-                  <div
-                    key={artifact.artifact_id}
-                    style={{ padding: '6px', borderBottom: '1px solid var(--color-border)', cursor: 'pointer' }}
-                    onClick={() => {
-                      const node = graphData?.nodes.find(n => n.artifact_id === artifact.artifact_id);
-                      if (node) {
-                        selectNode(node);
-                      } else {
-                        navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
-                      }
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div className="text-xs truncate" title={artifact.artifact_id} style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
-                        <div className="text-xs text-muted truncate">{artifact.artifact_id}</div>
-                      </div>
-                      <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
-                        {artifact.lock_status && (
-                          <span className={`badge ${artifact.lock_status === 'locked' ? 'badge-success' : 'badge-neutral'}`} style={{ fontSize: '0.6rem', padding: '1px 3px' }}>
-                            {formatLockStatus(artifact.lock_status)}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
-                      <div className="text-xs text-muted" style={{ display: 'flex', gap: '0.5rem' }}>
-                        {artifact.revision_count != null && <span>Rev {artifact.revision_count}</span>}
-                        {artifact.checkpoint_id && (
-                          <span className="truncate" style={{ maxWidth: 80 }} title={artifact.checkpoint_id}>
-                            {artifact.checkpoint_id.slice(0, 10)}
-                          </span>
-                        )}
-                      </div>
-                      <div style={{ display: 'flex', gap: 2 }}>
-                        <button
-                          className="btn btn-ghost"
-                          style={{ fontSize: '0.6rem', padding: '1px 3px', lineHeight: 1 }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            openInspector('Document Quick Preview', {
-                              artifact_id: artifact.artifact_id,
-                              type: artifact.type,
-                              project_id: artifact.project_id,
-                              lock_status: artifact.lock_status ?? 'unknown',
-                            });
-                          }}
-                        >
-                          Preview
-                        </button>
-                        <button
-                          className="btn btn-ghost"
-                          style={{ fontSize: '0.6rem', padding: '1px 3px', lineHeight: 1 }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            const node = graphData?.nodes.find(n => n.artifact_id === artifact.artifact_id);
-                            if (node) {
-                              selectNode(node);
-                            } else {
-                              navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
-                            }
-                          }}
-                        >
-                          Edit
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+        <WorkstationDisclosureCard
+          title="Document Library"
+          summary={docLibrarySummary}
+          detail={docLibraryDetail}
+          open={showDocLibrary}
+          onToggle={() => setShowDocLibrary((value) => !value)}
+        >
+          <div className="workspace-library-shell">
+            <div className="workspace-library-header">
+              <div className="workspace-library-count text-xs text-muted">
+                {docLibArtifacts.length} visible
+                {docLibQuery.data?.artifacts && docLibArtifacts.length !== docLibQuery.data.artifacts.length
+                  ? ` · ${docLibQuery.data.artifacts.length} total`
+                  : ''}
               </div>
             </div>
-          )}
-        </div>
+            <div className="workspace-library-filter-row">
+              <input
+                type="text"
+                className="input"
+                placeholder="Search documents…"
+                value={docLibSearch}
+                onChange={(event) => setDocLibSearch(event.target.value)}
+                style={{ fontSize: 'var(--text-xs)', padding: '4px 8px' }}
+              />
+              <div className="workspace-library-filters">
+                <select
+                  aria-label="Filter by document type"
+                  className="select"
+                  value={docLibTypeFilter}
+                  onChange={(event) => setDocLibTypeFilter(event.target.value)}
+                  style={{ fontSize: 'var(--text-xs)' }}
+                >
+                  <option value="">All types</option>
+                  {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map((artifact) => artifact.type).filter(Boolean))).sort().map((type) => (
+                    <option key={type} value={type}>{formatArtifactType(type)}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Filter by lock status"
+                  className="select"
+                  value={docLibLockFilter}
+                  onChange={(event) => setDocLibLockFilter(event.target.value)}
+                  style={{ fontSize: 'var(--text-xs)' }}
+                >
+                  <option value="">Lock status</option>
+                  <option value="locked">Locked</option>
+                  <option value="unlocked">Unlocked</option>
+                </select>
+                <select
+                  aria-label="Sort documents by"
+                  className="select"
+                  value={docLibSort}
+                  onChange={(event) => setDocLibSort(event.target.value)}
+                  style={{ fontSize: 'var(--text-xs)' }}
+                >
+                  <option value="id-asc">Name A-Z</option>
+                  <option value="id-desc">Name Z-A</option>
+                  <option value="type">Type</option>
+                </select>
+              </div>
+            </div>
+            <div className="workspace-library-list">
+              {docLibQuery.isLoading ? <p className="text-xs text-muted">Loading…</p> : null}
+              {docLibArtifacts.length === 0 && !docLibQuery.isLoading ? (
+                <p className="text-xs text-muted">No documents match these filters.</p>
+              ) : null}
+              {docLibArtifacts.map((artifact) => (
+                <article
+                  key={artifact.artifact_id}
+                  className="workspace-library-item"
+                  onClick={() => {
+                    const node = graphData?.nodes.find((candidate) => candidate.artifact_id === artifact.artifact_id);
+                    if (node) {
+                      selectNode(node);
+                    } else {
+                      navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
+                    }
+                  }}
+                >
+                  <div className="workspace-library-item-head">
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="workspace-library-item-title" title={artifact.artifact_id}>
+                        {formatArtifactType(artifact.type)}
+                      </div>
+                      <div className="workspace-library-item-id">{artifact.artifact_id}</div>
+                    </div>
+                    {artifact.lock_status ? (
+                      <Badge
+                        label={formatLockStatus(artifact.lock_status)}
+                        variant={artifact.lock_status === 'locked' ? 'locked' : 'neutral'}
+                      />
+                    ) : null}
+                  </div>
+                  <div className="workspace-library-item-meta">
+                    {artifact.revision_count != null ? <span>Version {artifact.revision_count}</span> : null}
+                    {artifact.checkpoint_id ? <span>{artifact.checkpoint_id}</span> : null}
+                  </div>
+                  <div className="workspace-library-item-actions">
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        openInspector('Document Quick Preview', {
+                          artifact_id: artifact.artifact_id,
+                          type: artifact.type,
+                          project_id: artifact.project_id,
+                          lock_status: artifact.lock_status ?? 'unknown',
+                        });
+                      }}
+                    >
+                      Preview
+                    </button>
+                    <button
+                      className="btn btn-secondary btn-sm"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        const node = graphData?.nodes.find((candidate) => candidate.artifact_id === artifact.artifact_id);
+                        if (node) {
+                          selectNode(node);
+                        } else {
+                          navigate(buildProjectPath('/workstation', projectId, { artifact_id: artifact.artifact_id }));
+                        }
+                      }}
+                    >
+                      Edit
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </WorkstationDisclosureCard>
+        <WorkstationDisclosureCard
+          title="Project Status & Progress"
+          summary={stageRailSummary}
+          detail={stageRailDetail}
+          open={stageRailOpen}
+          onToggle={() => setStageRailOpen((value) => !value)}
+          badge={releaseState ? (
+            <Badge
+              label={releaseState.ready ? 'Export ready' : `${releaseState.approved_count}/${releaseState.total_count}`}
+              variant={releaseState.ready ? 'success' : 'neutral'}
+            />
+          ) : null}
+        >
+          {renderStageRail()}
+        </WorkstationDisclosureCard>
       </Panel>
       <PanelResizeHandle className="ws-panel-resize-handle" />
 
@@ -2790,16 +2899,20 @@ export function WorkstationPage() {
       <Panel defaultSize={60} minSize={48} className="ws-center-column ws-density-column">
         <div className="card ws-density-card ws-center-top-card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
-            <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="ws-doc-header-main">
+              <div className="ws-doc-kicker">
+                {workspaceTab === 'overview'
+                  ? 'Studio overview'
+                  : workspaceTab === 'planning'
+                    ? 'Planning Board'
+                    : selectedPacket
+                      ? 'Chapter console'
+                      : 'Active document'}
+              </div>
               <div className="ws-doc-title">{currentWorkspaceTitle}</div>
               <div className="ws-doc-meta">{currentWorkspaceMeta}</div>
-            </div>
-            <div className="flex items-center gap-2" style={{ flexShrink: 0 }}>
-              {workspaceTab === 'overview' ? (
-                <Badge label="Writing Studio" variant="neutral" />
-              ) : (
-                <>
-                  <Badge label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unknown')} variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'warning'} />
+              {workspaceTab !== 'overview' && (
+                <div className="ws-doc-link-row">
                   <button
                     className="btn btn-ghost btn-sm"
                     onClick={() => navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId))}
@@ -2807,8 +2920,27 @@ export function WorkstationPage() {
                   >
                     Details
                   </button>
-                  {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket && <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>Full Editor</button>}
+                  {selectedNode?.editor_route?.startsWith('/editor/') && !selectedPacket ? (
+                    <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath(selectedNode.editor_route!, projectId))}>
+                      Full Editor
+                    </button>
+                  ) : null}
+                </div>
+              )}
+            </div>
+            <div className="ws-doc-status">
+              {workspaceTab === 'overview' ? (
+                <Badge label={currentCheckpointLabel} variant="neutral" />
+              ) : selectedPacket ? (
+                <>
+                  <Badge label={formatQueueState(selectedPacket.queue_state)} variant={statusVariant(selectedPacket.queue_state)} />
+                  <Badge label={formatApprovalStatus(selectedPacket.approval_status)} variant={selectedPacket.approval_status === 'approved' ? 'success' : 'neutral'} />
                 </>
+              ) : (
+                <Badge
+                  label={formatLockStatus(artifactQuery.data?.lock?.status ?? 'unknown')}
+                  variant={artifactQuery.data?.lock?.status === 'locked' ? 'locked' : 'warning'}
+                />
               )}
             </div>
           </div>
@@ -2819,17 +2951,9 @@ export function WorkstationPage() {
               <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
             </div>
             {workspaceTab !== 'overview' && (
-              <div className="flex items-center gap-2">
-                <label className="ws-revision-toggle">
-                  <input
-                    type="checkbox"
-                    checked={createRevision}
-                    onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
-                  />
-                  Save as new version
-                </label>
+              <div className="ws-toolbar-actions">
                 {editorProfileQuery.data?.guided_surface === 'blueprint' && !selectedPacket ? (
-                  <>
+                  <div className="ws-toolbar-group">
                     <button
                       className={`btn btn-sm ${showArtifactSource ? 'btn-ghost' : 'btn-secondary'}`}
                       onClick={() => setShowArtifactSource(false)}
@@ -2844,68 +2968,80 @@ export function WorkstationPage() {
                     >
                       {editorProfileQuery.data?.source_mode_label ?? 'Advanced Source'}
                     </button>
-                  </>
+                  </div>
                 ) : null}
-                {isSpec && <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>Review & Lock Blueprint</button>}
-                {artifactQuery.data?.lock?.status === 'locked' && <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>Unlock</button>}
-                {!selectedPacket && <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>Save</button>}
+                <label className="ws-revision-toggle">
+                  <input
+                    type="checkbox"
+                    checked={createRevision}
+                    onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
+                  />
+                  Save as new version
+                </label>
+                <div className="ws-toolbar-group">
+                  {isSpec ? (
+                    <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>
+                      Review & Lock Blueprint
+                    </button>
+                  ) : null}
+                  {artifactQuery.data?.lock?.status === 'locked' ? (
+                    <button className="btn btn-ghost btn-sm" onClick={() => unlockMutation.mutate()} disabled={unlockMutation.isPending || !artifactId}>
+                      Unlock
+                    </button>
+                  ) : null}
+                  {!selectedPacket ? (
+                    <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>
+                      Save
+                    </button>
+                  ) : null}
+                </div>
               </div>
             )}
           </div>
           {graphData?.ambiguities?.map((note) => <p key={note} className="text-xs text-muted" style={{ padding: '4px 20px 8px' }}>{note}</p>)}
         </div>
 
-        <div className="card ws-disclosure-card ws-density-card">
-          <button
-            className="ws-disclosure-trigger"
-            aria-expanded={writerActionsOpen}
-            onClick={() => setWriterActionsOpen((v) => !v)}
-          >
-            <span>Writer Actions &amp; Governance</span>
-            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: writerActionsOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
-          </button>
-          {writerActionsOpen && (
-            <div className="ws-disclosure-body">
-              {renderWriterActionBar()}
-            </div>
-          )}
-        </div>
-        <div className="card ws-disclosure-card ws-density-card">
-          <button
-            className="ws-disclosure-trigger"
-            aria-expanded={chapterQueueOpen}
-            onClick={() => setChapterQueueOpen((v) => !v)}
-          >
-            <span>Chapters</span>
-            <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: chapterQueueOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
-          </button>
-          {chapterQueueOpen && (
-            <div className="ws-disclosure-body">
-              {renderChapterQueue()}
-            </div>
-          )}
-        </div>
-        {showRuntimeControls && (
-          <div className="card ws-disclosure-card ws-density-card">
-            <button
-              className="ws-disclosure-trigger"
-              aria-expanded={storyControlsOpen}
-              onClick={() => setStoryControlsOpen((v) => !v)}
-            >
-              <span>Story Controls</span>
-              <span className="ws-disclosure-chevron" aria-hidden="true" style={{ transform: storyControlsOpen ? 'rotate(180deg)' : 'rotate(0)' }}>▾</span>
-            </button>
-            {storyControlsOpen && (
-              <div className="ws-disclosure-body">
-                {renderRuntimeControls(runtimeControls)}
-              </div>
-            )}
-          </div>
-        )}
         <div className="card ws-main-workspace ws-density-card">
           {validationErrors.length > 0 && editorProfileQuery.data?.guided_surface !== 'blueprint' && <div style={{ marginBottom: 12 }}><ValidationCallout errors={validationErrors} isValid={false} /></div>}
           {jsonError && <p className="text-xs text-danger" style={{ marginBottom: 8 }}>{jsonError}</p>}
           {renderArtifactWorkspace()}
+        </div>
+        <div className="ws-support-grid">
+          <WorkstationDisclosureCard
+            title="Chapters"
+            summary={chapterSummary}
+            detail={chapterDetail}
+            open={chapterQueueOpen}
+            onToggle={() => setChapterQueueOpen((value) => !value)}
+            badge={chapterPackets.length > 0 ? (
+              <Badge
+                label={releaseState?.ready ? 'Ready to export' : `${releaseState?.approved_count ?? 0}/${releaseState?.total_count ?? chapterPackets.length}`}
+                variant={releaseState?.ready ? 'success' : 'neutral'}
+              />
+            ) : null}
+          >
+            {renderChapterQueue()}
+          </WorkstationDisclosureCard>
+          <WorkstationDisclosureCard
+            title="Writer Actions & Governance"
+            summary={writerActionsSummary}
+            detail={writerActionsDetail}
+            open={writerActionsOpen}
+            onToggle={() => setWriterActionsOpen((value) => !value)}
+          >
+            {renderWriterActionBar()}
+          </WorkstationDisclosureCard>
+          {showRuntimeControls ? (
+            <WorkstationDisclosureCard
+              title="Story Controls"
+              summary={storyControlsSummary}
+              detail={storyControlsDetail}
+              open={storyControlsOpen}
+              onToggle={() => setStoryControlsOpen((value) => !value)}
+            >
+              {renderRuntimeControls(runtimeControls)}
+            </WorkstationDisclosureCard>
+          ) : null}
         </div>
       </Panel>
       <PanelResizeHandle className="ws-panel-resize-handle" />
@@ -2913,20 +3049,26 @@ export function WorkstationPage() {
       {/* Right column: inspector */}
       <Panel defaultSize={20} minSize={15} collapsible className="ws-density-column">
         <div className="card ws-density-card ws-inspector-panel" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
-          <div className="ws-tabs" style={{ marginBottom: 12 }}>
-            {(['checkpoint', 'history', 'lineage', 'diff', 'export', 'reference'] as const).map((tab) => {
-              const tabLabel: Record<string, string> = {
-                checkpoint: 'Readiness',
-                history: 'History',
-                lineage: 'Version Tree',
-                diff: 'Compare',
-                export: 'Export',
-                reference: 'Reference',
-              };
-              return (
-                <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>{tabLabel[tab]}</button>
-              );
-            })}
+          <div className="ws-inspector-header">
+            <div>
+              <div className="ws-section-title">{inspectorLabels[inspectorTab]}</div>
+              <div className="ws-section-subtitle">{inspectorDescriptions[inspectorTab]}</div>
+            </div>
+            {inspectorTab === 'reference' ? <Badge label="Default writing support" variant="info" /> : null}
+          </div>
+          <div className="ws-tabs ws-inspector-primary-tabs">
+            {(['reference', 'checkpoint'] as const).map((tab) => (
+              <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>
+                {inspectorLabels[tab]}
+              </button>
+            ))}
+          </div>
+          <div className="ws-tabs ws-inspector-secondary-tabs">
+            {(['history', 'lineage', 'diff', 'export'] as const).map((tab) => (
+              <button key={tab} className={`ws-tab ws-tab-secondary ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>
+                {inspectorLabels[tab]}
+              </button>
+            ))}
           </div>
           {renderInspector()}
         </div>
