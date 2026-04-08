@@ -130,6 +130,8 @@ interface BookDesignFieldDef {
   readonly inputType: 'text' | 'textarea' | 'number';
   /** Semantic group label — must match a DESIGN_GROUPS entry. */
   readonly group: string;
+  /** Legacy storage keys accepted for hydration and preserved on save when present. */
+  readonly aliases?: readonly string[];
 }
 
 /**
@@ -143,7 +145,7 @@ const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
   { key: 'title',            label: 'Title',             inputType: 'text',     group: 'Identity' },
   { key: 'genre',            label: 'Genre',             inputType: 'text',     group: 'Identity' },
   { key: 'subgenre',         label: 'Subgenre',          inputType: 'text',     group: 'Identity' },
-  { key: 'audience',         label: 'Audience',          inputType: 'text',     group: 'Identity' },
+  { key: 'audience',         label: 'Audience',          inputType: 'text',     group: 'Identity',      aliases: ['target_audience'] },
   // Concept
   { key: 'premise',          label: 'Premise',           inputType: 'textarea', group: 'Concept' },
   { key: 'logline',          label: 'Logline',           inputType: 'textarea', group: 'Concept' },
@@ -151,17 +153,17 @@ const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
   { key: 'synopsis',         label: 'Synopsis',          inputType: 'textarea', group: 'Concept' },
   // Structure
   { key: 'structure_model',  label: 'Structure Model',   inputType: 'text',     group: 'Structure' },
-  { key: 'target_word_count',label: 'Target Word Count', inputType: 'number',   group: 'Structure' },
-  { key: 'target_chapters',  label: 'Target Chapters',   inputType: 'number',   group: 'Structure' },
+  { key: 'target_word_count',label: 'Target Word Count', inputType: 'number',   group: 'Structure',     aliases: ['word_count', 'word_count_target'] },
+  { key: 'target_chapters',  label: 'Target Chapters',   inputType: 'number',   group: 'Structure',     aliases: ['chapter_count', 'target_chapter_count', 'num_chapters'] },
   // Style & Voice
   { key: 'tone',             label: 'Tone',              inputType: 'text',     group: 'Style & Voice' },
-  { key: 'point_of_view',    label: 'Point of View',     inputType: 'text',     group: 'Style & Voice' },
+  { key: 'point_of_view',    label: 'Point of View',     inputType: 'text',     group: 'Style & Voice', aliases: ['pov'] },
   { key: 'narrative_style',  label: 'Narrative Style',   inputType: 'text',     group: 'Style & Voice' },
   // Core Elements
   { key: 'protagonist',      label: 'Protagonist',       inputType: 'text',     group: 'Core Elements' },
   { key: 'setting',          label: 'Setting',           inputType: 'text',     group: 'Core Elements' },
-  { key: 'central_conflict', label: 'Central Conflict',  inputType: 'textarea', group: 'Core Elements' },
-  { key: 'themes',           label: 'Themes',            inputType: 'text',     group: 'Core Elements' },
+  { key: 'central_conflict', label: 'Central Conflict',  inputType: 'textarea', group: 'Core Elements', aliases: ['conflict'] },
+  { key: 'themes',           label: 'Themes',            inputType: 'text',     group: 'Core Elements', aliases: ['theme'] },
 ] as const;
 
 /** Canonical group ordering — controls the display order for both view and edit modes. */
@@ -185,6 +187,15 @@ interface DesignGroup {
   fields: DesignField[];
 }
 
+interface ArtifactFieldLocation {
+  containerKey: (typeof SPEC_PAYLOAD_CONTAINERS)[number] | null;
+  key: string;
+}
+
+interface ArtifactFieldMatch extends ArtifactFieldLocation {
+  value: string;
+}
+
 function formatFieldValue(value: unknown): string | null {
   if (value == null || value === '') return null;
   if (typeof value === 'string') return value;
@@ -199,6 +210,77 @@ function formatFieldValue(value: unknown): string | null {
 }
 
 const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
+const BOOK_DESIGN_FIELD_MAP = new Map(BOOK_DESIGN_FIELDS.map((field) => [field.key, field] as const));
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function getFieldLocations(fieldDef: BookDesignFieldDef): ArtifactFieldLocation[] {
+  const aliases = fieldDef.aliases ?? [];
+  return [
+    { containerKey: null, key: fieldDef.key },
+    ...SPEC_PAYLOAD_CONTAINERS.map((containerKey) => ({ containerKey, key: fieldDef.key })),
+    ...aliases.map((key) => ({ containerKey: null, key })),
+    ...SPEC_PAYLOAD_CONTAINERS.flatMap((containerKey) => aliases.map((key) => ({ containerKey, key }))),
+  ];
+}
+
+function getLocationRecord(
+  artifact: Record<string, unknown>,
+  location: ArtifactFieldLocation,
+): Record<string, unknown> | null {
+  if (!location.containerKey) return artifact;
+  const nested = artifact[location.containerKey];
+  return isRecord(nested) ? nested : null;
+}
+
+function findFieldMatch(
+  artifact: Record<string, unknown>,
+  fieldDef: BookDesignFieldDef,
+): ArtifactFieldMatch | null {
+  for (const location of getFieldLocations(fieldDef)) {
+    const record = getLocationRecord(artifact, location);
+    if (!record) continue;
+    const value = formatFieldValue(record[location.key]);
+    if (!value) continue;
+    return { ...location, value };
+  }
+  return null;
+}
+
+function cloneArtifactForSave(artifact: Record<string, unknown>): Record<string, unknown> {
+  const payload = { ...artifact };
+  for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
+    if (isRecord(payload[containerKey])) {
+      payload[containerKey] = { ...(payload[containerKey] as Record<string, unknown>) };
+    }
+  }
+  return payload;
+}
+
+function setFieldAtLocation(
+  artifact: Record<string, unknown>,
+  location: ArtifactFieldLocation,
+  value: unknown,
+) {
+  const record = getLocationRecord(artifact, location);
+  if (!record) return;
+  record[location.key] = value;
+}
+
+function deleteFieldAtLocation(
+  artifact: Record<string, unknown>,
+  location: ArtifactFieldLocation,
+) {
+  const record = getLocationRecord(artifact, location);
+  if (!record) return;
+  delete record[location.key];
+}
+
+function locationsMatch(a: ArtifactFieldLocation, b: ArtifactFieldLocation): boolean {
+  return a.containerKey === b.containerKey && a.key === b.key;
+}
 
 /**
  * Reads a single field value from a spec artifact payload.
@@ -206,16 +288,20 @@ const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as
  * Returns an empty string if the field is absent or empty everywhere.
  */
 function getFieldFromArtifact(artifact: Record<string, unknown>, key: string): string {
-  const top = formatFieldValue(artifact[key]);
-  if (top) return top;
-  for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
-    const nested = artifact[containerKey];
-    if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
-      const nestedVal = formatFieldValue((nested as Record<string, unknown>)[key]);
-      if (nestedVal) return nestedVal;
+  const fieldDef = BOOK_DESIGN_FIELD_MAP.get(key);
+  if (!fieldDef) {
+    const top = formatFieldValue(artifact[key]);
+    if (top) return top;
+    for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
+      const nested = artifact[containerKey];
+      if (isRecord(nested)) {
+        const nestedVal = formatFieldValue(nested[key]);
+        if (nestedVal) return nestedVal;
+      }
     }
+    return '';
   }
-  return '';
+  return findFieldMatch(artifact, fieldDef)?.value ?? '';
 }
 
 /**
@@ -240,16 +326,11 @@ const BOOK_DESIGN_EDIT_GROUPS: ReadonlyArray<{
     .filter((g): g is { label: string; fields: BookDesignFieldDef[] } => g != null);
 })();
 
-const NUMERIC_DESIGN_FIELDS = new Set([
-  'target_word_count',
-  'target_chapters',
-  // Legacy aliases kept so that pre-existing artifact payloads are handled correctly.
-  'chapter_count',
-  'target_chapter_count',
-  'num_chapters',
-  'word_count',
-  'word_count_target',
-]);
+const NUMERIC_DESIGN_FIELDS = new Set(
+  BOOK_DESIGN_FIELDS
+    .filter((field) => field.inputType === 'number')
+    .map((field) => field.key),
+);
 
 
 /* ------------------------------------------------------------------ */
@@ -365,6 +446,7 @@ export function BlueprintPage() {
   const [editDraft, setEditDraft] = useState<Record<string, string>>({});
   /** Keys that were present (non-empty) in the artifact when editing started. */
   const [originalArtifactKeys, setOriginalArtifactKeys] = useState<Set<string>>(new Set());
+  const [originalFieldLocations, setOriginalFieldLocations] = useState<Record<string, ArtifactFieldLocation | null>>({});
   const [initDocType, setInitDocType] = useState<string | null>(null);
   // Child-doc inline editor state
   const [childEditingDocType, setChildEditingDocType] = useState<ChildDocumentType | null>(null);
@@ -428,13 +510,17 @@ export function BlueprintPage() {
     const artifact = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
     const draft: Record<string, string> = {};
     const presentKeys = new Set<string>();
+    const fieldLocations: Record<string, ArtifactFieldLocation | null> = {};
     for (const fieldDef of BOOK_DESIGN_FIELDS) {
-      const value = artifact ? getFieldFromArtifact(artifact, fieldDef.key) : '';
+      const match = artifact ? findFieldMatch(artifact, fieldDef) : null;
+      const value = match?.value ?? '';
       draft[fieldDef.key] = value;
+      fieldLocations[fieldDef.key] = match ? { containerKey: match.containerKey, key: match.key } : null;
       if (value !== '') presentKeys.add(fieldDef.key);
     }
     setEditDraft(draft);
     setOriginalArtifactKeys(presentKeys);
+    setOriginalFieldLocations(fieldLocations);
     setEditing(true);
   }, [specDetailQuery.data?.artifact]);
 
@@ -442,6 +528,7 @@ export function BlueprintPage() {
     setEditing(false);
     setEditDraft({});
     setOriginalArtifactKeys(new Set());
+    setOriginalFieldLocations({});
   }, []);
 
   const saveMutation = useMutation({
@@ -449,8 +536,10 @@ export function BlueprintPage() {
       const artifact = specDetailQuery.data?.artifact;
       if (!artifact) throw new Error('Blueprint details are not loaded yet.');
       if (!specArtifact) throw new Error('Blueprint artifact is unavailable.');
-      const payload = { ...(artifact as Record<string, unknown>) };
+      const payload = cloneArtifactForSave(artifact as Record<string, unknown>);
       for (const [key, value] of Object.entries(editDraft)) {
+        const fieldDef = BOOK_DESIGN_FIELD_MAP.get(key);
+        if (!fieldDef) continue;
         const trimmed = typeof value === 'string' ? value.trim() : value;
         // Skip empty fields that were not already present in the artifact.
         // This avoids polluting a sparse spec with empty-string placeholders for
@@ -461,17 +550,11 @@ export function BlueprintPage() {
           NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue) && trimmed !== ''
             ? numericValue
             : value;
-        payload[key] = parsed;
-        for (const container of SPEC_PAYLOAD_CONTAINERS) {
-          const nested = payload[container];
-          if (
-            nested
-            && typeof nested === 'object'
-            && !Array.isArray(nested)
-            && key in (nested as Record<string, unknown>)
-          ) {
-            (nested as Record<string, unknown>)[key] = parsed;
-          }
+        const targetLocation = originalFieldLocations[key] ?? { containerKey: null, key };
+        setFieldAtLocation(payload, targetLocation, parsed);
+        for (const location of getFieldLocations(fieldDef)) {
+          if (locationsMatch(location, targetLocation)) continue;
+          deleteFieldAtLocation(payload, location);
         }
       }
       return saveArtifact(specArtifact.artifact_id, {
@@ -484,6 +567,7 @@ export function BlueprintPage() {
       setEditing(false);
       setEditDraft({});
       setOriginalArtifactKeys(new Set());
+      setOriginalFieldLocations({});
       queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
       addToast('Blueprint design saved.', 'success');
