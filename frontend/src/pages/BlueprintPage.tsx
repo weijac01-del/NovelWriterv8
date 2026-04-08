@@ -211,19 +211,25 @@ function formatFieldValue(value: unknown): string | null {
 
 const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
 const BOOK_DESIGN_FIELD_MAP = new Map(BOOK_DESIGN_FIELDS.map((field) => [field.key, field] as const));
+const BOOK_DESIGN_FIELD_LOCATIONS = new Map(
+  BOOK_DESIGN_FIELDS.map((field) => {
+    const aliases = field.aliases ?? [];
+    const locations: ArtifactFieldLocation[] = [
+      { containerKey: null, key: field.key },
+      ...SPEC_PAYLOAD_CONTAINERS.map((containerKey) => ({ containerKey, key: field.key })),
+      ...aliases.map((key) => ({ containerKey: null, key })),
+      ...SPEC_PAYLOAD_CONTAINERS.flatMap((containerKey) => aliases.map((key) => ({ containerKey, key }))),
+    ];
+    return [field.key, locations] as const;
+  }),
+);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
 function getFieldLocations(fieldDef: BookDesignFieldDef): ArtifactFieldLocation[] {
-  const aliases = fieldDef.aliases ?? [];
-  return [
-    { containerKey: null, key: fieldDef.key },
-    ...SPEC_PAYLOAD_CONTAINERS.map((containerKey) => ({ containerKey, key: fieldDef.key })),
-    ...aliases.map((key) => ({ containerKey: null, key })),
-    ...SPEC_PAYLOAD_CONTAINERS.flatMap((containerKey) => aliases.map((key) => ({ containerKey, key }))),
-  ];
+  return BOOK_DESIGN_FIELD_LOCATIONS.get(fieldDef.key) ?? [{ containerKey: null, key: fieldDef.key }];
 }
 
 function getLocationRecord(
@@ -326,6 +332,7 @@ const BOOK_DESIGN_EDIT_GROUPS: ReadonlyArray<{
     .filter((g): g is { label: string; fields: BookDesignFieldDef[] } => g != null);
 })();
 
+// Numeric save coercion follows the canonical editor model; aliases reuse their canonical field's input type.
 const NUMERIC_DESIGN_FIELDS = new Set(
   BOOK_DESIGN_FIELDS
     .filter((field) => field.inputType === 'number')
