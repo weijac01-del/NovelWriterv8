@@ -7,18 +7,16 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Frontend-only follow-up within the Blueprint phase. Replaces the extraction-driven
-  Book Design model with a canonical BOOK_DESIGN_FIELDS registry so that all canonical
-  fields (Subgenre, Logline, Tone, Central Conflict, etc.) are always rendered and
-  editable in Book Design edit mode regardless of whether they are present in the
-  current spec artifact payload. No backend endpoints, schema contracts, governance
-  semantics, routes, or canonical product-state claims changed.
+  Frontend-only Blueprint compatibility fix. Keeps the canonical Book Design registry
+  but makes hydration and save behavior alias-aware for legacy spec payload keys such
+  as target_audience, pov, chapter_count, word_count, theme, and conflict. No backend
+  endpoints, schema contracts, governance semantics, routes, or canonical product-state
+  claims changed.
   CURRENT_STATE and ACTIVE_ISSUES remain accurate.
 related_code_paths:
   - frontend/src/pages/BlueprintPage.tsx
   - frontend/src/test/blueprint-depth.test.tsx
 verification_summary:
-  - "All blueprint tests passed (33 tests in blueprint-depth.test.tsx including 7 new sparse-spec regression tests)."
-  - "All existing blueprint tests passed: blueprint-planning-docs.test.tsx (10), blueprint-fresh-project.test.tsx (6)."
-  - "Full frontend suite: 434 tests across 50 test files, all passed."
-  - "TypeScript type check: 0 errors."
+  - "Frontend install completed with npm ci."
+  - "Targeted Blueprint tests passed: blueprint-depth.test.tsx (37), blueprint-planning-docs.test.tsx (10), blueprint-fresh-project.test.tsx (6)."
+  - "TypeScript type check passed: cd frontend && npx tsc -b --noEmit."
