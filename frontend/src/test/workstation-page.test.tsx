@@ -1563,7 +1563,7 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
-    await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.getByTestId('ws-doc-title')).toHaveTextContent('Novel Blueprint'));
     expect(screen.getByRole('button', { name: 'Document' })).toHaveClass('active');
     expect(screen.getByRole('button', { name: 'Reference' })).toHaveClass('active');
     expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toHaveAttribute('aria-expanded', 'false');
