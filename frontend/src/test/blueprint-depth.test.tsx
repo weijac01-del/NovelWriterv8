@@ -8,7 +8,7 @@
  * - scene_cards remains honest (workflow-only)
  * - No regressions to existing create/open/save flows
  */
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
@@ -826,6 +826,120 @@ describe('ChapterOutlineEditor — full fields', () => {
         expect.objectContaining({
           chapter_targets: expect.arrayContaining(['Ch1: Begin', 'Ch2: Middle']),
           cliffhanger_cadence: 'Every 4 chapters',
+        }),
+      );
+    });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Sparse spec regression — BOOK_DESIGN_FIELDS registry
+// ---------------------------------------------------------------------------
+
+describe('Book Design — sparse spec regression', () => {
+  /**
+   * Re-mock getArtifactDetail with a minimal payload (only `title`) before each test.
+   * This proves that fields absent from the artifact still render in edit mode
+   * and can be authored and saved, because the edit form is built from the
+   * canonical BOOK_DESIGN_FIELDS registry rather than from extracted artifact fields.
+   */
+  beforeEach(async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: { title: 'My Novel' },
+    } as never);
+  });
+
+  it('shows Edit Design button even when spec payload is sparse', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-spec-card');
+    // Button must appear regardless of how many design fields are populated
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    expect(editBtn).toBeInTheDocument();
+  });
+
+  it('edit mode renders Subgenre field from registry even though absent in spec', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    await user.click(editBtn);
+    // Subgenre is a registry field not present in the sparse mock artifact
+    expect(screen.getByLabelText('Subgenre')).toBeInTheDocument();
+  });
+
+  it('edit mode renders Logline, Tone, and Central Conflict even though absent in spec', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    await user.click(editBtn);
+    expect(screen.getByLabelText('Logline')).toBeInTheDocument();
+    expect(screen.getByLabelText('Tone')).toBeInTheDocument();
+    expect(screen.getByLabelText('Central Conflict')).toBeInTheDocument();
+  });
+
+  it('edit mode renders all five canonical groups from registry', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    await user.click(editBtn);
+    const form = screen.getByTestId('blueprint-edit-form');
+    // All canonical groups must appear in the edit form even for a sparse spec
+    expect(form.querySelector('[data-testid="book-design-group-identity"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-concept"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-structure"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-style---voice"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-core-elements"]')).toBeInTheDocument();
+  });
+
+  it('absent field can be edited and is saved into outgoing spec payload', async () => {
+    const { saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+
+    renderWithProviders(<BlueprintPage />);
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    await user.click(editBtn);
+
+    // Subgenre was absent from the artifact but appears as an empty input
+    const subgenreInput = screen.getByLabelText('Subgenre');
+    await user.clear(subgenreInput);
+    await user.type(subgenreInput, 'Epic Fantasy');
+
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    await waitFor(() => {
+      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
+        'SPEC-001',
+        expect.objectContaining({
+          payload: expect.objectContaining({ subgenre: 'Epic Fantasy' }),
+        }),
+      );
+    });
+  });
+
+  it('multiple absent fields can be filled and are all saved', async () => {
+    const { saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+
+    renderWithProviders(<BlueprintPage />);
+    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
+    await user.click(editBtn);
+
+    await user.clear(screen.getByLabelText('Subgenre'));
+    await user.type(screen.getByLabelText('Subgenre'), 'Epic Fantasy');
+
+    await user.clear(screen.getByLabelText('Tone'));
+    await user.type(screen.getByLabelText('Tone'), 'Dark and gritty');
+
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    await waitFor(() => {
+      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
+        'SPEC-001',
+        expect.objectContaining({
+          payload: expect.objectContaining({
+            subgenre: 'Epic Fantasy',
+            tone: 'Dark and gritty',
+          }),
         }),
       );
     });
