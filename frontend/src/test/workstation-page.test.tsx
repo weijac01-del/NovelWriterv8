@@ -1971,10 +1971,10 @@ describe('Archive Siege workstation page', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     // Wait for page to load
-    await waitFor(() => expect(screen.getByText('Reference')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Reference' })).toBeInTheDocument());
 
     // Click the Reference tab
-    await userEvent.click(screen.getByText('Reference'));
+    await userEvent.click(screen.getByRole('button', { name: 'Reference' }));
 
     // Should show the reference packs panel with pack types from the runtime controls
     await waitFor(() => expect(screen.getByTestId('reference-packs-panel')).toBeInTheDocument());
@@ -2002,8 +2002,8 @@ describe('Archive Siege workstation page', () => {
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
-    await waitFor(() => expect(screen.getByText('Reference')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Reference'));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Reference' })).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Reference' }));
 
     // Should show the source documents section (always present) and style packs note
     await waitFor(() => expect(screen.getByText(/Source Documents/)).toBeInTheDocument());
