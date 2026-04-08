@@ -946,6 +946,115 @@ describe('Book Design — sparse spec regression', () => {
   });
 });
 
+describe('Book Design — alias compatibility', () => {
+  it('hydrates alias-backed top-level spec fields into canonical Book Design inputs', async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    const user = userEvent.setup();
+
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        title: 'Alias Novel',
+        target_audience: 'Adult suspense readers',
+        pov: 'Third person limited',
+        chapter_count: '18',
+        word_count: '85000',
+        theme: 'Trust under pressure',
+        conflict: 'A whistleblower must expose the state archive conspiracy.',
+      },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
+
+    expect(screen.getByLabelText('Audience')).toHaveValue('Adult suspense readers');
+    expect(screen.getByLabelText('Point of View')).toHaveValue('Third person limited');
+    expect(screen.getByLabelText('Target Chapters')).toHaveValue(18);
+    expect(screen.getByLabelText('Target Word Count')).toHaveValue(85000);
+    expect(screen.getByLabelText('Themes')).toHaveValue('Trust under pressure');
+    expect(screen.getByLabelText('Central Conflict')).toHaveValue('A whistleblower must expose the state archive conspiracy.');
+  });
+
+  it('hydrates alias-backed nested spec fields into canonical Book Design inputs', async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    const user = userEvent.setup();
+
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        title: 'Nested Alias Novel',
+        blueprint: {
+          target_audience: 'Epic fantasy readers',
+          pov: 'First person',
+          num_chapters: '22',
+          word_count_target: '110000',
+          theme: 'Mercy versus justice',
+          conflict: 'A fallen heir must reclaim the throne without becoming a tyrant.',
+        },
+      },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
+
+    expect(screen.getByLabelText('Audience')).toHaveValue('Epic fantasy readers');
+    expect(screen.getByLabelText('Point of View')).toHaveValue('First person');
+    expect(screen.getByLabelText('Target Chapters')).toHaveValue(22);
+    expect(screen.getByLabelText('Target Word Count')).toHaveValue(110000);
+    expect(screen.getByLabelText('Themes')).toHaveValue('Mercy versus justice');
+    expect(screen.getByLabelText('Central Conflict')).toHaveValue('A fallen heir must reclaim the throne without becoming a tyrant.');
+  });
+
+  it('updates an alias-backed field in place instead of creating a canonical duplicate', async () => {
+    const { getArtifactDetail, saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        title: 'Alias Novel',
+        target_audience: 'Adult suspense readers',
+      },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
+
+    const audienceInput = screen.getByLabelText('Audience');
+    await user.clear(audienceInput);
+    await user.type(audienceInput, 'Young adult thriller readers');
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    await waitFor(() => expect(vi.mocked(saveArtifact)).toHaveBeenCalled());
+
+    const savePayload = vi.mocked(saveArtifact).mock.calls.at(-1)?.[1].payload as Record<string, unknown>;
+    expect(savePayload.target_audience).toBe('Young adult thriller readers');
+    expect(savePayload).not.toHaveProperty('audience');
+  });
+
+  it('saves newly authored fields under canonical keys when no prior representation exists', async () => {
+    const { getArtifactDetail, saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        title: 'Canonical Novel',
+      },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
+
+    const themesInput = screen.getByLabelText('Themes');
+    await user.clear(themesInput);
+    await user.type(themesInput, 'Chosen family');
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    await waitFor(() => expect(vi.mocked(saveArtifact)).toHaveBeenCalled());
+
+    const savePayload = vi.mocked(saveArtifact).mock.calls.at(-1)?.[1].payload as Record<string, unknown>;
+    expect(savePayload.themes).toBe('Chosen family');
+    expect(savePayload).not.toHaveProperty('theme');
+  });
+});
+
 // ---------------------------------------------------------------------------
 // scene_cards honesty regression
 // ---------------------------------------------------------------------------
