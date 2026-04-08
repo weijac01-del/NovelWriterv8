@@ -1559,12 +1559,21 @@ const emptyProjectGraphFixture: WorkstationGraphResponse = {
 };
 
 describe('Archive Siege workstation page', () => {
-  it('renders the flagship shell, exposes the pre-draft control matrix, and keeps release export visibly gated', async () => {
+  it('lands in a writing-first posture, keeps support systems collapsed, and still exposes the pre-draft control matrix', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
-    expect(screen.getByTestId('writing-studio-overview')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Overview' })).toHaveClass('active');
+    await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
+    expect(screen.getByRole('button', { name: 'Document' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'Reference' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Document Library' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Story Controls' })).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Overview' }));
+    await waitFor(() => expect(screen.getByTestId('writing-studio-overview')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Planning Board' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open release readiness' })).toBeInTheDocument();
