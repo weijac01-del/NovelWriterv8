@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-import type React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { getArtifacts, getArtifactDetail, listChildDocuments, saveArtifact, saveChildDocument } from '../api/client';
@@ -16,6 +15,13 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import type { ArtifactSummary, ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_DESCRIPTIONS, CHILD_DOCUMENT_LABELS } from '../types/api';
+import { MarketPositioningEditor } from '../components/blueprint/MarketPositioningEditor';
+import { StoryStructureEditor } from '../components/blueprint/StoryStructureEditor';
+import { CharacterDocumentEditor } from '../components/blueprint/CharacterDocumentEditor';
+import { WorldSettingEditor } from '../components/blueprint/WorldSettingEditor';
+import { ChapterOutlineEditor } from '../components/blueprint/ChapterOutlineEditor';
+import { RevisionPlanEditor } from '../components/blueprint/RevisionPlanEditor';
+import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
 
 interface PlanningDocTemplate {
   /** Legacy artifact type key — used for artifact lookup and mode-policy filtering. */
@@ -170,11 +176,25 @@ const FIELD_PRIORITY: string[] = [
   'premise', 'concept', 'logline', 'synopsis',
 ];
 
+/** Semantic groups for Book Design display and editing. */
+const DESIGN_GROUPS: ReadonlyArray<{ label: string; keys: readonly string[] }> = [
+  { label: 'Identity',      keys: ['title', 'genre', 'subgenre', 'audience', 'target_audience'] },
+  { label: 'Concept',       keys: ['premise', 'concept', 'logline', 'synopsis'] },
+  { label: 'Structure',     keys: ['structure_model', 'structure', 'framework', 'chapter_count', 'target_chapters', 'target_chapter_count', 'num_chapters', 'word_count', 'word_count_target', 'target_word_count'] },
+  { label: 'Style & Voice', keys: ['tone', 'style', 'narrative_style', 'point_of_view', 'pov'] },
+  { label: 'Core Elements', keys: ['themes', 'theme', 'setting', 'protagonist', 'characters', 'conflict', 'central_conflict'] },
+] as const;
+
 interface DesignField {
   key: string;
   label: string;
   value: string;
   isLong: boolean;
+}
+
+interface DesignGroup {
+  label: string;
+  fields: DesignField[];
 }
 
 function formatFieldValue(value: unknown): string | null {
@@ -241,6 +261,31 @@ function extractDesignFields(artifact: Record<string, unknown>): DesignField[] {
   return fields;
 }
 
+/** Group extracted design fields into semantic sections for display/editing. */
+function groupDesignFields(fields: DesignField[]): DesignGroup[] {
+  const byKey = new Map(fields.map((f) => [f.key, f]));
+  const assigned = new Set<string>();
+  const groups: DesignGroup[] = [];
+
+  for (const g of DESIGN_GROUPS) {
+    const unique = (g.keys as readonly string[]).flatMap((k) => {
+      if (byKey.has(k) && !assigned.has(k)) {
+        assigned.add(k);
+        return [byKey.get(k)!];
+      }
+      return [];
+    });
+    if (unique.length === 0) continue;
+    groups.push({ label: g.label, fields: unique });
+  }
+
+  // Remaining ungrouped fields go into an "Other" section
+  const ungrouped = fields.filter((f) => !assigned.has(f.key));
+  if (ungrouped.length > 0) groups.push({ label: 'Other', fields: ungrouped });
+
+  return groups;
+}
+
 const NUMERIC_DESIGN_FIELDS = new Set([
   'chapter_count',
   'target_chapters',
@@ -264,109 +309,19 @@ interface ChildDocEditorFieldsProps {
 }
 
 function ChildDocEditorFields({ docType, draft, onChange }: ChildDocEditorFieldsProps) {
-  const str = (k: string) => (draft[k] as string) ?? '';
-  const num = (k: string) => (draft[k] as number) ?? 0;
-  const fieldStyle: React.CSSProperties = {
-    display: 'block', width: '100%', padding: '3px 6px',
-    border: '1px solid var(--color-border, #d0d0d0)',
-    borderRadius: 4, fontSize: '0.75rem',
-  };
-
   switch (docType) {
-    case 'character_document':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Characters (JSON array)
-            <textarea
-              aria-label="Characters (JSON)"
-              style={{ ...fieldStyle, minHeight: 80, fontFamily: 'monospace' }}
-              value={JSON.stringify(draft.characters ?? [], null, 2)}
-              onChange={(e) => {
-                try { onChange('characters', JSON.parse(e.target.value)); } catch { /* live-typing */ }
-              }}
-            />
-          </label>
-        </div>
-      );
-    case 'story_structure':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Beat model
-            <input aria-label="Beat model" style={fieldStyle} value={str('beat_model')} onChange={(e) => onChange('beat_model', e.target.value)} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Theme statement
-            <textarea aria-label="Theme statement" style={{ ...fieldStyle, minHeight: 56 }} value={str('theme_statement')} onChange={(e) => onChange('theme_statement', e.target.value)} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Midpoint turn
-            <input aria-label="Midpoint turn" style={fieldStyle} value={str('midpoint_turn')} onChange={(e) => onChange('midpoint_turn', e.target.value)} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Climax design
-            <input aria-label="Climax design" style={fieldStyle} value={str('climax_design')} onChange={(e) => onChange('climax_design', e.target.value)} />
-          </label>
-        </div>
-      );
-    case 'chapter_outline_document':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Chapter count
-            <input type="number" aria-label="Chapter count" style={fieldStyle} value={num('chapter_count')} onChange={(e) => onChange('chapter_count', Number(e.target.value))} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Target word count
-            <input type="number" aria-label="Target word count" style={fieldStyle} value={num('target_word_count')} onChange={(e) => onChange('target_word_count', Number(e.target.value))} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            POV plan
-            <input aria-label="POV plan" style={fieldStyle} value={str('pov_plan')} onChange={(e) => onChange('pov_plan', e.target.value)} />
-          </label>
-        </div>
-      );
-    case 'world_setting':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Setting overview
-            <textarea aria-label="Setting overview" style={{ ...fieldStyle, minHeight: 72 }} value={str('setting_overview')} onChange={(e) => onChange('setting_overview', e.target.value)} />
-          </label>
-        </div>
-      );
     case 'market_positioning':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Genre
-            <input aria-label="Genre" style={fieldStyle} value={str('genre')} onChange={(e) => onChange('genre', e.target.value)} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Audience segment
-            <input aria-label="Audience segment" style={fieldStyle} value={str('audience_segment')} onChange={(e) => onChange('audience_segment', e.target.value)} />
-          </label>
-          <label className="text-xs" style={{ display: 'block' }}>
-            Promise statement
-            <textarea aria-label="Promise statement" style={{ ...fieldStyle, minHeight: 56 }} value={str('promise_statement')} onChange={(e) => onChange('promise_statement', e.target.value)} />
-          </label>
-        </div>
-      );
+      return <MarketPositioningEditor draft={draft} onChange={onChange} />;
+    case 'story_structure':
+      return <StoryStructureEditor draft={draft} onChange={onChange} />;
+    case 'character_document':
+      return <CharacterDocumentEditor draft={draft} onChange={onChange} />;
+    case 'world_setting':
+      return <WorldSettingEditor draft={draft} onChange={onChange} />;
+    case 'chapter_outline_document':
+      return <ChapterOutlineEditor draft={draft} onChange={onChange} />;
     case 'revision_plan':
-      return (
-        <div className="flex flex-col gap-2">
-          <label className="text-xs" style={{ display: 'block' }}>
-            Non-regression constraints (one per line)
-            <textarea
-              aria-label="Non-regression constraints"
-              style={{ ...fieldStyle, minHeight: 64 }}
-              value={((draft.non_regression_constraints as string[]) ?? []).join('\n')}
-              onChange={(e) => onChange('non_regression_constraints', e.target.value.split('\n').filter(Boolean))}
-            />
-          </label>
-        </div>
-      );
+      return <RevisionPlanEditor draft={draft} onChange={onChange} />;
     default:
       return <p className="text-xs text-muted">No editable fields for this document type.</p>;
   }
@@ -438,8 +393,7 @@ export function BlueprintPage() {
     return extractDesignFields(artifact as unknown as Record<string, unknown>);
   }, [specDetailQuery.data?.artifact]);
 
-  const compactFields = useMemo(() => designFields.filter((f) => !f.isLong), [designFields]);
-  const expandedFields = useMemo(() => designFields.filter((f) => f.isLong), [designFields]);
+  const designGroups = useMemo(() => groupDesignFields(designFields), [designFields]);
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState<Record<string, string>>({});
   const [initDocType, setInitDocType] = useState<string | null>(null);
@@ -618,37 +572,54 @@ export function BlueprintPage() {
                 </div>
               ) : editing ? (
                 <div style={{ marginBottom: '0.75rem' }} data-testid="blueprint-edit-form">
-                  <div
-                    style={{
-                      display: 'grid',
-                      gap: '0.75rem',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                    }}
-                  >
-                    {designFields.map((field) => (
-                      <label key={field.key}>
-                        <div className="text-xs" style={{ marginBottom: '0.25rem', fontWeight: 600 }}>
-                          {field.label}
-                        </div>
-                        {field.isLong ? (
-                          <textarea
-                            className="input"
-                            rows={3}
-                            value={editDraft[field.key] ?? ''}
-                            onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
-                            style={{ resize: 'vertical', fontSize: '0.85rem' }}
-                          />
-                        ) : (
-                          <input
-                            className="input"
-                            value={editDraft[field.key] ?? ''}
-                            onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
-                            style={{ fontSize: '0.85rem' }}
-                          />
-                        )}
-                      </label>
-                    ))}
-                  </div>
+                  {designGroups.map((group) => (
+                    <div
+                      key={group.label}
+                      data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                      style={{ marginBottom: '1rem' }}
+                    >
+                      <div
+                        className="text-xs"
+                        style={{
+                          fontWeight: 700, marginBottom: '0.5rem',
+                          textTransform: 'uppercase', letterSpacing: '0.06em',
+                          color: 'var(--color-text-muted)',
+                        }}
+                      >
+                        {group.label}
+                      </div>
+                      <div
+                        style={{
+                          display: 'grid', gap: '0.75rem',
+                          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+                        }}
+                      >
+                        {group.fields.map((field) => (
+                          <label key={field.key}>
+                            <div className="text-xs" style={{ marginBottom: '0.25rem', fontWeight: 600 }}>
+                              {field.label}
+                            </div>
+                            {field.isLong ? (
+                              <textarea
+                                className="input"
+                                rows={3}
+                                value={editDraft[field.key] ?? ''}
+                                onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                                style={{ resize: 'vertical', fontSize: '0.85rem' }}
+                              />
+                            ) : (
+                              <input
+                                className="input"
+                                value={editDraft[field.key] ?? ''}
+                                onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                                style={{ fontSize: '0.85rem' }}
+                              />
+                            )}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                   <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.75rem' }}>
                     <button
                       className="btn btn-primary btn-sm"
@@ -667,32 +638,46 @@ export function BlueprintPage() {
                   </div>
                 </div>
               ) : designFields.length > 0 ? (
-                <>
-                  {compactFields.length > 0 && (
-                    <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-                      {compactFields.map((f) => (
-                        <div key={f.key} className="card stat-card">
-                          <div className="stat-card-label">{f.label}</div>
-                          <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{f.value}</div>
+                <div style={{ marginBottom: '0.75rem' }}>
+                  {designGroups.map((group) => (
+                    <div
+                      key={group.label}
+                      data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                      style={{ marginBottom: '1rem' }}
+                    >
+                      <div
+                        className="text-xs"
+                        style={{
+                          fontWeight: 700, marginBottom: '0.5rem',
+                          textTransform: 'uppercase', letterSpacing: '0.06em',
+                          color: 'var(--color-text-muted)',
+                        }}
+                      >
+                        {group.label}
+                      </div>
+                      {group.fields.filter((f) => !f.isLong).length > 0 && (
+                        <div className="grid-stats" style={{ marginBottom: 'var(--space-2)' }}>
+                          {group.fields.filter((f) => !f.isLong).map((f) => (
+                            <div key={f.key} className="card stat-card">
+                              <div className="stat-card-label">{f.label}</div>
+                              <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{f.value}</div>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  )}
-                  {expandedFields.length > 0 && (
-                    <div style={{ marginBottom: '0.75rem' }}>
-                      {expandedFields.map((f) => (
+                      )}
+                      {group.fields.filter((f) => f.isLong).map((f) => (
                         <div
                           key={f.key}
                           className="card"
-                          style={{ padding: 'var(--space-4)', marginBottom: 'var(--space-3)' }}
+                          style={{ padding: 'var(--space-4)', marginBottom: 'var(--space-2)' }}
                         >
                           <div className="stat-card-label" style={{ marginBottom: 'var(--space-2)' }}>{f.label}</div>
                           <div className="text-sm" style={{ lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{f.value}</div>
                         </div>
                       ))}
                     </div>
-                  )}
-                </>
+                  ))}
+                </div>
               ) : !specDetailQuery.isError ? (
                 <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
                   Design details will appear here once the Blueprint is populated.
@@ -857,9 +842,7 @@ export function BlueprintPage() {
                     </div>
                     {!isEditingThisDoc && (
                       <>
-                        <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                          Blueprint-owned · managed via child-document API
-                        </p>
+                        <ChildDocSummary docType={template.childDocType!} doc={childDoc} />
                         <button
                           className="btn btn-primary btn-sm"
                           data-testid={`blueprint-edit-child-doc-${template.type}`}
