@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
@@ -76,7 +77,7 @@ export function ExportPage() {
   const releaseState = packetsQuery.data?.release_state ?? graphData?.release_state;
   const currentCheckpointId = graphData?.checkpoint_states?.[0]?.checkpoint_id ?? '';
 
-  const exportBlockers = (() => {
+  const exportBlockers = useMemo(() => {
     const items: string[] = [];
     if (blockers.length > 0) {
       items.push(...blockers.filter((b) => b.type === 'export').map((b) => b.message));
@@ -88,9 +89,9 @@ export function ExportPage() {
       items.push(...handoff.export_blockers);
     }
     return [...new Set(items)];
-  })();
+  }, [blockers, releaseState, handoff]);
 
-  const warnings = (() => {
+  const warnings = useMemo(() => {
     const items: string[] = [];
     if (hasEditorialIssues) {
       items.push('There are unresolved editorial findings that should be reviewed before export.');
@@ -99,7 +100,7 @@ export function ExportPage() {
       items.push(...governanceReadinessQuery.data.blocking_reasons);
     }
     return items;
-  })();
+  }, [hasEditorialIssues, governanceReadinessQuery.data]);
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
