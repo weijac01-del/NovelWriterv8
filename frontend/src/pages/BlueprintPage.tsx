@@ -115,74 +115,62 @@ function artifactIsBlueprint(a: ArtifactSummary): boolean {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Design-field extraction helpers                                    */
+/*  Book Design field registry                                         */
 /* ------------------------------------------------------------------ */
 
-/** Artifact structural keys that are not design content. */
-const STRUCTURAL_KEYS = new Set([
-  'metadata', 'revision_id', 'parent_revision', 'revision_history',
-  'updated_by', 'updated_at', 'lock_status', 'mode_metadata',
-  'governance', 'dependencies',
-]);
+/**
+ * One entry in the canonical Book Design field registry.
+ * Edit mode is built entirely from this registry, so all fields are shown
+ * regardless of whether they are present in the current spec payload.
+ */
+interface BookDesignFieldDef {
+  readonly key: string;
+  readonly label: string;
+  /** Controls which input widget is rendered in edit mode. */
+  readonly inputType: 'text' | 'textarea' | 'number';
+  /** Semantic group label — must match a DESIGN_GROUPS entry. */
+  readonly group: string;
+}
 
-/** Human-readable labels for recognized design fields. */
-const DESIGN_FIELD_LABELS: Record<string, string> = {
-  title: 'Title',
-  genre: 'Genre',
-  subgenre: 'Subgenre',
-  premise: 'Premise',
-  concept: 'Concept',
-  logline: 'Logline',
-  synopsis: 'Synopsis',
-  structure_model: 'Structure Model',
-  structure: 'Structure',
-  framework: 'Framework',
-  chapter_count: 'Target Chapters',
-  target_chapters: 'Target Chapters',
-  target_chapter_count: 'Target Chapters',
-  num_chapters: 'Target Chapters',
-  word_count: 'Target Word Count',
-  word_count_target: 'Target Word Count',
-  target_word_count: 'Target Word Count',
-  themes: 'Themes',
-  theme: 'Theme',
-  setting: 'Setting',
-  protagonist: 'Protagonist',
-  characters: 'Characters',
-  tone: 'Tone',
-  point_of_view: 'Point of View',
-  pov: 'Point of View',
-  audience: 'Audience',
-  target_audience: 'Target Audience',
-  style: 'Style',
-  narrative_style: 'Narrative Style',
-  conflict: 'Central Conflict',
-  central_conflict: 'Central Conflict',
-};
+/**
+ * Canonical Book Design field registry.
+ * This is the authoritative list of fields that must appear in edit mode.
+ * Fields absent from the spec artifact are shown as blank inputs so they
+ * can be authored and saved without requiring a prior workflow run.
+ */
+const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
+  // Identity
+  { key: 'title',            label: 'Title',             inputType: 'text',     group: 'Identity' },
+  { key: 'genre',            label: 'Genre',             inputType: 'text',     group: 'Identity' },
+  { key: 'subgenre',         label: 'Subgenre',          inputType: 'text',     group: 'Identity' },
+  { key: 'audience',         label: 'Audience',          inputType: 'text',     group: 'Identity' },
+  // Concept
+  { key: 'premise',          label: 'Premise',           inputType: 'textarea', group: 'Concept' },
+  { key: 'logline',          label: 'Logline',           inputType: 'textarea', group: 'Concept' },
+  { key: 'concept',          label: 'Concept',           inputType: 'textarea', group: 'Concept' },
+  { key: 'synopsis',         label: 'Synopsis',          inputType: 'textarea', group: 'Concept' },
+  // Structure
+  { key: 'structure_model',  label: 'Structure Model',   inputType: 'text',     group: 'Structure' },
+  { key: 'target_word_count',label: 'Target Word Count', inputType: 'number',   group: 'Structure' },
+  { key: 'target_chapters',  label: 'Target Chapters',   inputType: 'number',   group: 'Structure' },
+  // Style & Voice
+  { key: 'tone',             label: 'Tone',              inputType: 'text',     group: 'Style & Voice' },
+  { key: 'point_of_view',    label: 'Point of View',     inputType: 'text',     group: 'Style & Voice' },
+  { key: 'narrative_style',  label: 'Narrative Style',   inputType: 'text',     group: 'Style & Voice' },
+  // Core Elements
+  { key: 'protagonist',      label: 'Protagonist',       inputType: 'text',     group: 'Core Elements' },
+  { key: 'setting',          label: 'Setting',           inputType: 'text',     group: 'Core Elements' },
+  { key: 'central_conflict', label: 'Central Conflict',  inputType: 'textarea', group: 'Core Elements' },
+  { key: 'themes',           label: 'Themes',            inputType: 'text',     group: 'Core Elements' },
+] as const;
 
-/** Display order for recognized design fields. */
-const FIELD_PRIORITY: string[] = [
-  'title', 'genre', 'subgenre',
-  'structure_model', 'structure', 'framework',
-  'chapter_count', 'target_chapters', 'target_chapter_count', 'num_chapters',
-  'word_count', 'word_count_target', 'target_word_count',
-  'tone', 'style', 'narrative_style',
-  'point_of_view', 'pov',
-  'audience', 'target_audience',
-  'themes', 'theme',
-  'setting',
-  'protagonist', 'characters',
-  'conflict', 'central_conflict',
-  'premise', 'concept', 'logline', 'synopsis',
-];
-
-/** Semantic groups for Book Design display and editing. */
-const DESIGN_GROUPS: ReadonlyArray<{ label: string; keys: readonly string[] }> = [
-  { label: 'Identity',      keys: ['title', 'genre', 'subgenre', 'audience', 'target_audience'] },
-  { label: 'Concept',       keys: ['premise', 'concept', 'logline', 'synopsis'] },
-  { label: 'Structure',     keys: ['structure_model', 'structure', 'framework', 'chapter_count', 'target_chapters', 'target_chapter_count', 'num_chapters', 'word_count', 'word_count_target', 'target_word_count'] },
-  { label: 'Style & Voice', keys: ['tone', 'style', 'narrative_style', 'point_of_view', 'pov'] },
-  { label: 'Core Elements', keys: ['themes', 'theme', 'setting', 'protagonist', 'characters', 'conflict', 'central_conflict'] },
+/** Canonical group ordering — controls the display order for both view and edit modes. */
+const DESIGN_GROUPS: ReadonlyArray<{ label: string }> = [
+  { label: 'Identity' },
+  { label: 'Concept' },
+  { label: 'Structure' },
+  { label: 'Style & Voice' },
+  { label: 'Core Elements' },
 ] as const;
 
 interface DesignField {
@@ -210,93 +198,59 @@ function formatFieldValue(value: unknown): string | null {
   return String(value);
 }
 
-/** Extract human-readable design fields from a spec artifact payload. */
-function extractDesignFields(artifact: Record<string, unknown>): DesignField[] {
-  const fields: DesignField[] = [];
-  const seen = new Set<string>();
+const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
 
-  const processObj = (obj: Record<string, unknown>) => {
-    for (const key of FIELD_PRIORITY) {
-      if (seen.has(key)) continue;
-      const formatted = formatFieldValue(obj[key]);
-      if (formatted) {
-        seen.add(key);
-        fields.push({
-          key,
-          label:
-            DESIGN_FIELD_LABELS[key] ??
-            key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-          value: formatted,
-          isLong: formatted.length > 80,
-        });
-      }
-    }
-
-    for (const [key, val] of Object.entries(obj)) {
-      if (seen.has(key) || STRUCTURAL_KEYS.has(key)) continue;
-      const formatted = formatFieldValue(val);
-      if (formatted) {
-        seen.add(key);
-        fields.push({
-          key,
-          label:
-            DESIGN_FIELD_LABELS[key] ??
-            key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-          value: formatted,
-          isLong: formatted.length > 80,
-        });
-      }
-    }
-  };
-
-  processObj(artifact);
-
-  for (const containerKey of ['novel_spec', 'spec', 'blueprint', 'design']) {
+/**
+ * Reads a single field value from a spec artifact payload.
+ * Checks the top level first, then each nested spec container.
+ * Returns an empty string if the field is absent or empty everywhere.
+ */
+function getFieldFromArtifact(artifact: Record<string, unknown>, key: string): string {
+  const top = formatFieldValue(artifact[key]);
+  if (top) return top;
+  for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
     const nested = artifact[containerKey];
     if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
-      processObj(nested as Record<string, unknown>);
+      const nestedVal = formatFieldValue((nested as Record<string, unknown>)[key]);
+      if (nestedVal) return nestedVal;
     }
   }
-
-  return fields;
+  return '';
 }
 
-/** Group extracted design fields into semantic sections for display/editing. */
-function groupDesignFields(fields: DesignField[]): DesignGroup[] {
-  const byKey = new Map(fields.map((f) => [f.key, f]));
-  const assigned = new Set<string>();
-  const groups: DesignGroup[] = [];
-
-  for (const g of DESIGN_GROUPS) {
-    const unique = (g.keys as readonly string[]).flatMap((k) => {
-      if (byKey.has(k) && !assigned.has(k)) {
-        assigned.add(k);
-        return [byKey.get(k)!];
-      }
-      return [];
-    });
-    if (unique.length === 0) continue;
-    groups.push({ label: g.label, fields: unique });
+/**
+ * Static edit groups derived from the canonical field registry.
+ * These are computed once at module load and used for every edit-mode render,
+ * so all canonical fields are shown regardless of which fields exist in the artifact.
+ */
+const BOOK_DESIGN_EDIT_GROUPS: ReadonlyArray<{
+  readonly label: string;
+  readonly fields: readonly BookDesignFieldDef[];
+}> = (() => {
+  const groupMap = new Map<string, BookDesignFieldDef[]>();
+  for (const fieldDef of BOOK_DESIGN_FIELDS) {
+    if (!groupMap.has(fieldDef.group)) groupMap.set(fieldDef.group, []);
+    groupMap.get(fieldDef.group)!.push(fieldDef);
   }
-
-  // Remaining ungrouped fields go into an "Other" section
-  const ungrouped = fields.filter((f) => !assigned.has(f.key));
-  if (ungrouped.length > 0) groups.push({ label: 'Other', fields: ungrouped });
-
-  return groups;
-}
+  return DESIGN_GROUPS
+    .map((g) => {
+      const fields = groupMap.get(g.label);
+      return fields && fields.length > 0 ? { label: g.label, fields } : null;
+    })
+    .filter((g): g is { label: string; fields: BookDesignFieldDef[] } => g != null);
+})();
 
 const NUMERIC_DESIGN_FIELDS = new Set([
-  'chapter_count',
+  'target_word_count',
   'target_chapters',
+  // Legacy aliases kept so that pre-existing artifact payloads are handled correctly.
+  'chapter_count',
   'target_chapter_count',
   'num_chapters',
   'word_count',
   'word_count_target',
-  'target_word_count',
 ]);
 
-const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
 
 /* ------------------------------------------------------------------ */
 /*  Child-doc inline editor                                            */
@@ -387,15 +341,30 @@ export function BlueprintPage() {
     enabled: !!specArtifact,
   });
 
-  const designFields = useMemo(() => {
-    const artifact = specDetailQuery.data?.artifact;
+  /**
+   * View-mode groups: registry fields filtered to those with values in the current artifact.
+   * Empty fields are omitted so the view is not cluttered with blank placeholders.
+   */
+  const viewGroups = useMemo<DesignGroup[]>(() => {
+    const artifact = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
     if (!artifact) return [];
-    return extractDesignFields(artifact as unknown as Record<string, unknown>);
+    const result: DesignGroup[] = [];
+    for (const { label, fields } of BOOK_DESIGN_EDIT_GROUPS) {
+      const groupFields: DesignField[] = [];
+      for (const fieldDef of fields) {
+        const value = getFieldFromArtifact(artifact, fieldDef.key);
+        if (!value) continue;
+        groupFields.push({ key: fieldDef.key, label: fieldDef.label, value, isLong: value.length > 80 });
+      }
+      if (groupFields.length > 0) result.push({ label, fields: groupFields });
+    }
+    return result;
   }, [specDetailQuery.data?.artifact]);
 
-  const designGroups = useMemo(() => groupDesignFields(designFields), [designFields]);
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState<Record<string, string>>({});
+  /** Keys that were present (non-empty) in the artifact when editing started. */
+  const [originalArtifactKeys, setOriginalArtifactKeys] = useState<Set<string>>(new Set());
   const [initDocType, setInitDocType] = useState<string | null>(null);
   // Child-doc inline editor state
   const [childEditingDocType, setChildEditingDocType] = useState<ChildDocumentType | null>(null);
@@ -456,17 +425,23 @@ export function BlueprintPage() {
   });
 
   const startEditing = useCallback(() => {
+    const artifact = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
     const draft: Record<string, string> = {};
-    designFields.forEach((field) => {
-      draft[field.key] = field.value;
-    });
+    const presentKeys = new Set<string>();
+    for (const fieldDef of BOOK_DESIGN_FIELDS) {
+      const value = artifact ? getFieldFromArtifact(artifact, fieldDef.key) : '';
+      draft[fieldDef.key] = value;
+      if (value !== '') presentKeys.add(fieldDef.key);
+    }
     setEditDraft(draft);
+    setOriginalArtifactKeys(presentKeys);
     setEditing(true);
-  }, [designFields]);
+  }, [specDetailQuery.data?.artifact]);
 
   const cancelEditing = useCallback(() => {
     setEditing(false);
     setEditDraft({});
+    setOriginalArtifactKeys(new Set());
   }, []);
 
   const saveMutation = useMutation({
@@ -476,9 +451,14 @@ export function BlueprintPage() {
       if (!specArtifact) throw new Error('Blueprint artifact is unavailable.');
       const payload = { ...(artifact as Record<string, unknown>) };
       for (const [key, value] of Object.entries(editDraft)) {
+        const trimmed = typeof value === 'string' ? value.trim() : value;
+        // Skip empty fields that were not already present in the artifact.
+        // This avoids polluting a sparse spec with empty-string placeholders for
+        // registry fields the user never touched.
+        if (!trimmed && !originalArtifactKeys.has(key)) continue;
         const numericValue = Number(value);
         const parsed =
-          NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue)
+          NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue) && trimmed !== ''
             ? numericValue
             : value;
         payload[key] = parsed;
@@ -503,6 +483,7 @@ export function BlueprintPage() {
     onSuccess: () => {
       setEditing(false);
       setEditDraft({});
+      setOriginalArtifactKeys(new Set());
       queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
       addToast('Blueprint design saved.', 'success');
@@ -565,14 +546,14 @@ export function BlueprintPage() {
         <div className="card-body">
           {specArtifact ? (
             <>
-              {/* Design content extracted from the spec artifact payload */}
+              {/* Design content — registry-driven for edit mode, filtered for view mode */}
               {specDetailQuery.isLoading ? (
                 <div style={{ marginBottom: '0.75rem' }}>
                   <LoadingSpinner message="Loading design details…" />
                 </div>
               ) : editing ? (
                 <div style={{ marginBottom: '0.75rem' }} data-testid="blueprint-edit-form">
-                  {designGroups.map((group) => (
+                  {BOOK_DESIGN_EDIT_GROUPS.map((group) => (
                     <div
                       key={group.label}
                       data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
@@ -594,24 +575,25 @@ export function BlueprintPage() {
                           gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
                         }}
                       >
-                        {group.fields.map((field) => (
-                          <label key={field.key}>
+                        {group.fields.map((fieldDef) => (
+                          <label key={fieldDef.key}>
                             <div className="text-xs" style={{ marginBottom: '0.25rem', fontWeight: 600 }}>
-                              {field.label}
+                              {fieldDef.label}
                             </div>
-                            {field.isLong ? (
+                            {fieldDef.inputType === 'textarea' ? (
                               <textarea
                                 className="input"
                                 rows={3}
-                                value={editDraft[field.key] ?? ''}
-                                onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                                value={editDraft[fieldDef.key] ?? ''}
+                                onChange={(e) => setEditDraft((current) => ({ ...current, [fieldDef.key]: e.target.value }))}
                                 style={{ resize: 'vertical', fontSize: '0.85rem' }}
                               />
                             ) : (
                               <input
                                 className="input"
-                                value={editDraft[field.key] ?? ''}
-                                onChange={(e) => setEditDraft((current) => ({ ...current, [field.key]: e.target.value }))}
+                                type={fieldDef.inputType === 'number' ? 'number' : 'text'}
+                                value={editDraft[fieldDef.key] ?? ''}
+                                onChange={(e) => setEditDraft((current) => ({ ...current, [fieldDef.key]: e.target.value }))}
                                 style={{ fontSize: '0.85rem' }}
                               />
                             )}
@@ -637,9 +619,9 @@ export function BlueprintPage() {
                     </button>
                   </div>
                 </div>
-              ) : designFields.length > 0 ? (
+              ) : viewGroups.length > 0 ? (
                 <div style={{ marginBottom: '0.75rem' }}>
-                  {designGroups.map((group) => (
+                  {viewGroups.map((group) => (
                     <div
                       key={group.label}
                       data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
@@ -706,7 +688,7 @@ export function BlueprintPage() {
 
               {/* Actions */}
               <div className="flex gap-2 flex-wrap">
-                {!editing && !specLocked && designFields.length > 0 && (
+                {!editing && !specLocked && (
                   <button
                     className="btn btn-primary btn-sm"
                     onClick={startEditing}
