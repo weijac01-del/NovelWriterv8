@@ -264,6 +264,13 @@ function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPac
   return null;
 }
 
+function workspaceKickerLabel(workspaceTab: WorkspaceTab, selectedPacket: ChapterPacket | null): string {
+  if (workspaceTab === 'overview') return 'Studio overview';
+  if (workspaceTab === 'planning') return 'Planning Board';
+  if (selectedPacket) return 'Chapter console';
+  return 'Active document';
+}
+
 function buildTree(nodes: WorkstationBinderNode[], rootId: string): BinderNodeData[] {
   const map = new Map<string, BinderNodeData>();
   nodes.forEach((node) => map.set(node.id, { ...node, children: [] }));
@@ -506,6 +513,10 @@ export function WorkstationPage() {
     });
     return result;
   }, [docLibQuery.data?.artifacts, docLibLockFilter, docLibSort]);
+  const docLibTypeOptions = useMemo(
+    () => Array.from(new Set((docLibQuery.data?.artifacts ?? []).map((artifact) => artifact.type).filter(Boolean))).sort(),
+    [docLibQuery.data?.artifacts],
+  );
 
   // Fetch pinned reference document content when user pins one
   const pinnedRefQuery = useQuery({
@@ -533,7 +544,7 @@ export function WorkstationPage() {
   );
   const explicitArtifactId = searchParams.get('artifact_id');
   const explicitRowId = searchParams.get('row_id');
-  const shouldAutoSelectDefaultDocument = !requestedWorkspaceTab
+  const shouldPreferWritingFirstLanding = !requestedWorkspaceTab
     && !requestedFocus
     && !requestedInspectorTab
     && !explicitArtifactId
@@ -593,11 +604,11 @@ export function WorkstationPage() {
     ) ?? null;
   }, [explicitArtifactId, explicitRowId, graphData]);
   const defaultLandingNode = useMemo(() => {
-    if (!graphData || !shouldAutoSelectDefaultDocument) return null;
+    if (!graphData || !shouldPreferWritingFirstLanding) return null;
     const landingArtifactId = graphData.default_artifact_id ?? runtimeCatalog?.spec_id ?? null;
     if (!landingArtifactId) return null;
     return graphData.nodes.find((candidate) => candidate.artifact_id === landingArtifactId) ?? null;
-  }, [graphData, runtimeCatalog?.spec_id, shouldAutoSelectDefaultDocument]);
+  }, [graphData, runtimeCatalog?.spec_id, shouldPreferWritingFirstLanding]);
 
   const selectedNode = useMemo(() => {
     if (!graphData) return null;
@@ -744,7 +755,7 @@ export function WorkstationPage() {
     && runtimeControls.length > 0
     && (
       workspaceTabOverride === 'overview'
-      || (!workspaceTabOverride && shouldAutoSelectDefaultDocument)
+      || (!workspaceTabOverride && shouldPreferWritingFirstLanding)
       || isSpec
       || selectedCheckpointId === 'planning'
       || workspaceTabOverride === 'planning'
@@ -2682,7 +2693,7 @@ export function WorkstationPage() {
       <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
         <div className="card ws-binder-card ws-density-card">
           <div className="ws-binder-header">
-            <div>
+            <div className="ws-binder-header-content">
               <div className="ws-section-title">Binder</div>
               <div className="ws-section-subtitle">
                 {binderArtifactCount} document{binderArtifactCount === 1 ? '' : 's'}
@@ -2777,8 +2788,8 @@ export function WorkstationPage() {
                   onChange={(event) => setDocLibTypeFilter(event.target.value)}
                   style={{ fontSize: 'var(--text-xs)' }}
                 >
-                  <option value="">All types</option>
-                  {Array.from(new Set((docLibQuery.data?.artifacts ?? []).map((artifact) => artifact.type).filter(Boolean))).sort().map((type) => (
+                    <option value="">All types</option>
+                  {docLibTypeOptions.map((type) => (
                     <option key={type} value={type}>{formatArtifactType(type)}</option>
                   ))}
                 </select>
@@ -2900,16 +2911,8 @@ export function WorkstationPage() {
         <div className="card ws-density-card ws-center-top-card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div className="ws-doc-header-main">
-              <div className="ws-doc-kicker">
-                {workspaceTab === 'overview'
-                  ? 'Studio overview'
-                  : workspaceTab === 'planning'
-                    ? 'Planning Board'
-                    : selectedPacket
-                      ? 'Chapter console'
-                      : 'Active document'}
-              </div>
-              <div className="ws-doc-title">{currentWorkspaceTitle}</div>
+              <div className="ws-doc-kicker">{workspaceKickerLabel(workspaceTab, selectedPacket)}</div>
+              <div className="ws-doc-title" data-testid="ws-doc-title">{currentWorkspaceTitle}</div>
               <div className="ws-doc-meta">{currentWorkspaceMeta}</div>
               {workspaceTab !== 'overview' && (
                 <div className="ws-doc-link-row">

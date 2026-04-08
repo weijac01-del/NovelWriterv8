@@ -99,6 +99,10 @@
   flex: 1;
 }
 
+.ws-binder-header-content {
+  min-width: 0;
+}
+
 .ws-doc-kicker {
   font-size: 0.68rem;
   font-weight: 600;
