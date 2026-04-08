@@ -744,7 +744,7 @@ export function WorkstationPage() {
     && runtimeControls.length > 0
     && (
       workspaceTabOverride === 'overview'
-      || (!workspaceTabOverride && shouldPreferOverviewLanding)
+      || (!workspaceTabOverride && shouldAutoSelectDefaultDocument)
       || isSpec
       || selectedCheckpointId === 'planning'
       || workspaceTabOverride === 'planning'
@@ -1294,10 +1294,10 @@ export function WorkstationPage() {
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
-  const [chapterQueueOpen, setChapterQueueOpen] = useState(() => workstationFocus === 'editorial' || workstationFocus === 'revision');
+  const [chapterQueueOpen, setChapterQueueOpen] = useState(false);
   const [storyControlsOpen, setStoryControlsOpen] = useState(false);
-  const [stageRailOpen, setStageRailOpen] = useState(() => workstationFocus === 'export');
-  const [writerActionsOpen, setWriterActionsOpen] = useState(() => workstationFocus === 'editorial' || workstationFocus === 'revision' || workstationFocus === 'export');
+  const [stageRailOpen, setStageRailOpen] = useState(false);
+  const [writerActionsOpen, setWriterActionsOpen] = useState(false);
 
   useEffect(() => {
     if (graphQuery.data || chapterPacketsQuery.data || workflowQuery.data) {
