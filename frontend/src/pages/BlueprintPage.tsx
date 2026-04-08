@@ -229,7 +229,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function getFieldLocations(fieldDef: BookDesignFieldDef): ArtifactFieldLocation[] {
-  return BOOK_DESIGN_FIELD_LOCATIONS.get(fieldDef.key) ?? [{ containerKey: null, key: fieldDef.key }];
+  return BOOK_DESIGN_FIELD_LOCATIONS.get(fieldDef.key)!;
 }
 
 function getLocationRecord(
@@ -559,7 +559,8 @@ export function BlueprintPage() {
             : value;
         const targetLocation = originalFieldLocations[key] ?? { containerKey: null, key };
         setFieldAtLocation(payload, targetLocation, parsed);
-        for (const location of getFieldLocations(fieldDef)) {
+        const fieldLocations = getFieldLocations(fieldDef);
+        for (const location of fieldLocations) {
           if (locationsMatch(location, targetLocation)) continue;
           deleteFieldAtLocation(payload, location);
         }
