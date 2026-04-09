@@ -11,8 +11,8 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 ## Last verified
 
-- Commit: `953d694`
-- Verified on: `2026-04-03`
+- Commit: `b48b2c5`
+- Verified on: `2026-04-09`
 - Basis: direct repo inspection of `src/`, `frontend/`, `tests/`, `scripts/`, `.github/`, and contributor-facing docs.
 
 ## What is true now
