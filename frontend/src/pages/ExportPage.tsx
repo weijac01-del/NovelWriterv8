@@ -82,6 +82,14 @@ export function ExportPage() {
   // Use the graph's explicit active checkpoint, never array position
   const activeCheckpointId = graphData?.active_checkpoint_id ?? null;
 
+  // Compute the primary export action explicitly in one place.
+  // Only 'release' and 'project' scopes qualify as primary CTA actions.
+  // If neither exists, primaryExportAction is null and no primary CTA is rendered.
+  const primaryExportAction = useMemo(
+    () => exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project') ?? null,
+    [exportActions],
+  );
+
   // --- Deterministic blocker model ---
   const governanceData = governanceReadinessQuery.data;
   const { blockers: structuredBlockers } = useMemo(() => {
@@ -183,7 +191,7 @@ export function ExportPage() {
             )}
           </div>
 
-          {effectiveExportReady && structuredBlockers.length === 0 && exportActions.length > 0 && (
+          {effectiveExportReady && structuredBlockers.length === 0 && primaryExportAction !== null && (
             <div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All readiness checks passed. Your project is ready for export.</p>
               <div className="flex gap-2 flex-wrap">
@@ -192,18 +200,15 @@ export function ExportPage() {
                   data-testid="export-primary-action"
                   disabled={exportMutation.isPending}
                   onClick={() => {
-                    const releaseAction = exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project');
-                    if (releaseAction) {
-                      const checkpointId = resolveExportCheckpointId(
-                        releaseAction.checkpoint_id,
-                        activeCheckpointId,
-                      );
-                      exportMutation.mutate({
-                        scope: releaseAction.scope,
-                        artifactIdOverride: releaseAction.artifact_id ?? null,
-                        checkpointIdOverride: checkpointId,
-                      });
-                    }
+                    const checkpointId = resolveExportCheckpointId(
+                      primaryExportAction.checkpoint_id,
+                      activeCheckpointId,
+                    );
+                    exportMutation.mutate({
+                      scope: primaryExportAction.scope,
+                      artifactIdOverride: primaryExportAction.artifact_id ?? null,
+                      checkpointIdOverride: checkpointId,
+                    });
                   }}
                 >
                   {exportMutation.isPending ? 'Exporting…' : 'Export Project'}
