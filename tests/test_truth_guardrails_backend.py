@@ -356,9 +356,13 @@ def test_export_readiness_get_does_not_create_directories(
     resp = cd_client.get("/api/child-documents/NO-SUCH-PROJECT/export-readiness")
     assert resp.status_code == 200
 
+    # GUARDRAIL: export-readiness read left the child-document storage root absent
+    assert not (tmp_path / "child_document_state").exists()
     # GUARDRAIL: export-readiness read did not create the child-document project dir
     assert not (tmp_path / "child_document_state" / "NO-SUCH-PROJECT").exists()
 
+    # GUARDRAIL: export-readiness read left the governance storage root absent
+    assert not (tmp_path / "governance_state").exists()
     # GUARDRAIL: export-readiness read did not create the governance project dir
     assert not (tmp_path / "governance_state" / "NO-SUCH-PROJECT").exists()
 
