@@ -1,10 +1,19 @@
 /**
- * Deterministic Export blocker classification model.
+ * Export blocker classification model.
  *
  * Each raw blocker string from the backend is classified into a structured
  * `ExportBlockerEntry` with a deterministic category, owning surface, route,
- * and user-facing description. No routing decision is ever based on regex
- * matching of human-readable text alone.
+ * and user-facing description.
+ *
+ * Classification strategy:
+ * - Source metadata is the primary discriminator where it is a reliable signal.
+ *   Governance blockers are always classified by source alone.
+ *   Release-state blockers use source as the primary gate.
+ * - Content-based heuristics serve as secondary signals for cases where source
+ *   alone is insufficient (e.g. provenance, continuity, editorial keywords that
+ *   can appear in either handoff or release_state).
+ * - When the same message text appears in multiple sources, the most authoritative
+ *   source wins using explicit precedence: governance > release_state > handoff.
  */
 
 import { buildProjectPath } from './projectRoutes';
@@ -232,13 +241,25 @@ export function classifyBlocker(
  * Build the full structured blocker list from all export-related sources.
  *
  * Sources:
- * 1. `handoffBlockers` — from ProjectHandoffState.blockers (type='export') + export_blockers
- * 2. `releaseBlockers` — from ReleaseState.blockers
- * 3. `governanceBlockingReasons` — from GovernanceReadiness.blocking_reasons
+ * 1. `handoffBlockers` — from ProjectHandoffState.blockers (type='export')
+ * 2. `handoffExportBlockers` — from ProjectHandoffState.export_blockers
+ * 3. `releaseBlockers` — from ReleaseState.blockers
+ * 4. `governanceBlockingReasons` — from GovernanceReadiness.blocking_reasons
  *
- * Deduplicates by message text.
+ * When the same message text appears in multiple sources, the most authoritative
+ * source wins using explicit precedence:
+ *   governance (3) > release_state (2) > handoff (1)
+ *
  * Governance blocking_reasons are always classified as hard blockers (not warnings).
  */
+
+/** Source authority levels: higher number = more authoritative. */
+const SOURCE_AUTHORITY: Record<BlockerSource['source'], number> = {
+  governance: 3,
+  release_state: 2,
+  handoff: 1,
+};
+
 export function buildExportBlockerList(
   params: {
     handoffBlockers?: Array<{ type: string; message: string }>;
@@ -248,36 +269,44 @@ export function buildExportBlockerList(
     projectId: string | null;
   },
 ): { blockers: ExportBlockerEntry[]; warnings: ExportBlockerEntry[] } {
-  const seen = new Set<string>();
-  const allEntries: ExportBlockerEntry[] = [];
+  type RawBlocker = {
+    message: string;
+    source: BlockerSource['source'];
+    isHardBlocker: boolean;
+  };
 
-  // 1. Handoff typed blockers (export type)
+  // Collect all (source, message) pairs from every source before any dedup.
+  const rawBlockers: RawBlocker[] = [];
+
   for (const b of params.handoffBlockers ?? []) {
     if (b.type !== 'export') continue;
-    if (seen.has(b.message)) continue;
-    seen.add(b.message);
-    allEntries.push(classifyBlocker(b.message, 'handoff', params.projectId, true));
+    rawBlockers.push({ message: b.message, source: 'handoff', isHardBlocker: true });
   }
-
-  // 2. Handoff export_blockers (raw strings)
   for (const msg of params.handoffExportBlockers ?? []) {
-    if (seen.has(msg)) continue;
-    seen.add(msg);
-    allEntries.push(classifyBlocker(msg, 'handoff', params.projectId, true));
+    rawBlockers.push({ message: msg, source: 'handoff', isHardBlocker: true });
   }
-
-  // 3. Release state blockers
   for (const msg of params.releaseBlockers ?? []) {
-    if (seen.has(msg)) continue;
-    seen.add(msg);
-    allEntries.push(classifyBlocker(msg, 'release_state', params.projectId, true));
+    rawBlockers.push({ message: msg, source: 'release_state', isHardBlocker: true });
+  }
+  // Governance reasons are always hard blockers.
+  for (const msg of params.governanceBlockingReasons ?? []) {
+    rawBlockers.push({ message: msg, source: 'governance', isHardBlocker: true });
   }
 
-  // 4. Governance blocking reasons — these are ALWAYS hard blockers, never warnings
-  for (const msg of params.governanceBlockingReasons ?? []) {
-    if (seen.has(msg)) continue;
-    seen.add(msg);
-    allEntries.push(classifyBlocker(msg, 'governance', params.projectId, true));
+  // Deduplicate by message text, keeping the highest-authority source.
+  // This ensures governance always wins over release_state which wins over handoff.
+  const byMessage = new Map<string, RawBlocker>();
+  for (const raw of rawBlockers) {
+    const existing = byMessage.get(raw.message);
+    if (!existing || SOURCE_AUTHORITY[raw.source] > SOURCE_AUTHORITY[existing.source]) {
+      byMessage.set(raw.message, raw);
+    }
+  }
+
+  // Classify the winner for each unique message.
+  const allEntries: ExportBlockerEntry[] = [];
+  for (const { message, source, isHardBlocker } of byMessage.values()) {
+    allEntries.push(classifyBlocker(message, source, params.projectId, isHardBlocker));
   }
 
   const blockers = allEntries.filter((e) => e.isHardBlocker);

@@ -387,6 +387,91 @@ describe('Export Blocker Classification Model (unit)', () => {
       expect(result.blockers).toHaveLength(0);
       expect(result.warnings).toHaveLength(0);
     });
+
+    // --- Source-precedence dedup tests ---
+
+    it('same message in handoff and release_state resolves to release_state classification', () => {
+      // 'release_state' has higher authority than 'handoff'.
+      // With message '2 chapters not approved':
+      //   handoff → 'chapter_approval' (draft/chapter rule)
+      //   release_state → 'chapter_approval' (source=release_state + chapter keyword)
+      // Both land at chapter_approval here, but the source-precedence model must
+      // resolve to the release_state entry.
+      const msg = '2 chapters not approved';
+      const result = buildExportBlockerList({
+        handoffBlockers: [{ type: 'export', message: msg }],
+        handoffExportBlockers: [],
+        releaseBlockers: [msg],
+        governanceBlockingReasons: [],
+        projectId: PROJECT_ID,
+      });
+      expect(result.blockers).toHaveLength(1);
+      // Verify exactly one entry, classified from the release_state source (higher authority)
+      expect(result.blockers[0].message).toBe(msg);
+      expect(result.blockers[0].category).toBe('chapter_approval');
+    });
+
+    it('same message in handoff and governance resolves to governance classification', () => {
+      // 'governance' has highest authority (3 > 1).
+      // The message 'Spec not locked' from handoff → blueprint (spec/lock keyword).
+      // The same message from governance → governance category regardless of text.
+      // Governance must win.
+      const msg = 'Spec not locked';
+      const handoffResult = classifyBlocker(msg, 'handoff', PROJECT_ID);
+      const govResult = classifyBlocker(msg, 'governance', PROJECT_ID);
+      expect(handoffResult.category).toBe('blueprint');
+      expect(govResult.category).toBe('governance');
+
+      const combined = buildExportBlockerList({
+        handoffBlockers: [{ type: 'export', message: msg }],
+        handoffExportBlockers: [],
+        releaseBlockers: [],
+        governanceBlockingReasons: [msg],
+        projectId: PROJECT_ID,
+      });
+      expect(combined.blockers).toHaveLength(1);
+      // Governance source wins → governance category, routes to Blueprint
+      expect(combined.blockers[0].category).toBe('governance');
+      expect(combined.blockers[0].owningSurface).toBe('blueprint');
+    });
+
+    it('same message in release_state and governance resolves to governance classification', () => {
+      const msg = 'Chapter 1 not cleared';
+      const releaseResult = classifyBlocker(msg, 'release_state', PROJECT_ID);
+      const govResult = classifyBlocker(msg, 'governance', PROJECT_ID);
+      // These may classify differently from each source
+      expect(releaseResult.isHardBlocker).toBe(true);
+      expect(govResult.category).toBe('governance');
+
+      const combined = buildExportBlockerList({
+        handoffBlockers: [],
+        handoffExportBlockers: [],
+        releaseBlockers: [msg],
+        governanceBlockingReasons: [msg],
+        projectId: PROJECT_ID,
+      });
+      expect(combined.blockers).toHaveLength(1);
+      // governance authority (3) beats release_state (2)
+      expect(combined.blockers[0].category).toBe('governance');
+    });
+
+    it('duplicate raw messages never silently preserve the weaker classification', () => {
+      // Ensure first-source-wins is NOT the algorithm.
+      // Invert the order: handoff first, then governance.
+      // If first-source-wins, we'd get 'blueprint'. With authority precedence, we get 'governance'.
+      const msg = 'Blueprint spec out of date';
+      const result = buildExportBlockerList({
+        handoffBlockers: [{ type: 'export', message: msg }], // handoff first, authority=1
+        handoffExportBlockers: [],
+        releaseBlockers: [],
+        governanceBlockingReasons: [msg], // governance last, authority=3
+        projectId: PROJECT_ID,
+      });
+      expect(result.blockers).toHaveLength(1);
+      // Even though handoff came first, governance wins because it has higher authority
+      expect(result.blockers[0].category).toBe('governance');
+      expect(result.blockers[0].owningSurface).toBe('blueprint');
+    });
   });
 
   describe('resolveExportCheckpointId', () => {
@@ -792,6 +877,132 @@ describe('ExportPage integration', () => {
       });
       // Disabled because neither action nor graph provides a checkpoint
       expect(screen.getByText('Export Release')).toBeDisabled();
+    });
+  });
+
+  describe('Primary export CTA — never dead', () => {
+    it('does NOT render a primary CTA when only artifact and checkpoint actions exist', async () => {
+      // This is the dead-button regression: export_actions exist but none is release or project.
+      // The primary CTA must not render at all.
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(
+        defaultGraph({
+          active_checkpoint_id: 'ACTIVE-CP-001',
+          export_actions: [
+            {
+              scope: 'artifact',
+              label: 'Export Artifact',
+              description: 'Artifact export',
+              checkpoint_id: null,
+              artifact_id: 'ART-001',
+              available: true,
+            },
+            {
+              scope: 'checkpoint',
+              label: 'Export Checkpoint',
+              description: 'Checkpoint export',
+              checkpoint_id: 'CP-001',
+              artifact_id: null,
+              available: true,
+            },
+          ],
+        }) as never,
+      );
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: { ready: true, approved_count: 3, total_count: 3, blockers: [] },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      // Wait for export actions to load
+      await waitFor(() => {
+        expect(screen.getByText('Export Artifact')).toBeInTheDocument();
+      });
+      // Primary CTA must NOT be present — there is no release or project action
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      // The non-primary action buttons are still present
+      expect(screen.getByText('Export Artifact')).toBeInTheDocument();
+      expect(screen.getByText('Export Checkpoint')).toBeInTheDocument();
+    });
+
+    it('renders primary CTA when a release action exists', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(
+        defaultGraph({
+          active_checkpoint_id: 'ACTIVE-CP-001',
+          export_actions: [
+            {
+              scope: 'release',
+              label: 'Export Release',
+              description: 'Full release export',
+              checkpoint_id: null,
+              artifact_id: null,
+              available: true,
+            },
+          ],
+        }) as never,
+      );
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: { ready: true, approved_count: 3, total_count: 3, blockers: [] },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('export-primary-action')).toBeInTheDocument();
+      });
+      expect(screen.getByTestId('export-primary-action')).not.toBeDisabled();
+    });
+
+    it('renders primary CTA when a project action exists (no release action)', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(
+        defaultGraph({
+          active_checkpoint_id: 'ACTIVE-CP-001',
+          export_actions: [
+            // No release action — only project
+            {
+              scope: 'project',
+              label: 'Export Project',
+              description: 'Project scope export',
+              checkpoint_id: null,
+              artifact_id: null,
+              available: true,
+            },
+          ],
+        }) as never,
+      );
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: { ready: true, approved_count: 3, total_count: 3, blockers: [] },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('export-primary-action')).toBeInTheDocument();
+      });
+      expect(screen.getByTestId('export-primary-action')).not.toBeDisabled();
     });
   });
 });
