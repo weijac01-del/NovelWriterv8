@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics } from '../api/client';
+import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics, getChapterPackets } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
@@ -64,6 +64,13 @@ export function DashboardPage() {
     enabled: hasProject,
   });
 
+  // Governed chapter-packet state — provides release-aware drafting truth
+  const packetsQuery = useQuery({
+    queryKey: ['dashboard-chapter-packets', currentProjectId],
+    queryFn: () => getChapterPackets(currentProjectId ? { projectId: currentProjectId } : undefined),
+    enabled: hasProject,
+  });
+
   const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
   const allRuns = useMemo(() => runsQuery.data?.runs ?? [], [runsQuery.data?.runs]);
   const runStatusCounts = useMemo(() => {
@@ -78,18 +85,43 @@ export function DashboardPage() {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
     const locked = artifacts.filter((a) => a.lock_status === 'locked').length;
     const revised = artifacts.filter((a) => (a.revision_count ?? 1) > 1).length;
-    const chapters = artifacts.filter((a) => a.type === 'chapter_draft').length;
     const types = new Set(artifacts.map((a) => a.type).filter(Boolean));
-    return { total: artifacts.length, locked, revised, chapters, types: types.size };
+    return { total: artifacts.length, locked, revised, types: types.size };
   }, [artifactsQuery.data?.artifacts]);
+
+  // Governed drafting progress: use chapter packets for accurate drafting/chapter state
+  const chapterProgress = useMemo(() => {
+    const packets = packetsQuery.data?.packets ?? [];
+    const releaseState = packetsQuery.data?.release_state;
+    const totalPackets = packets.length;
+    // A chapter is considered "drafted" when it has advanced beyond planned/ready_to_draft
+    const draftedPackets = packets.filter(
+      (p) => !['planned', 'ready_to_draft'].includes(p.queue_state),
+    ).length;
+    const approvedPackets = releaseState?.approved_count ?? packets.filter(
+      (p) => p.queue_state === 'approved',
+    ).length;
+    const hasDrafting = totalPackets > 0 ? draftedPackets > 0 : (
+      // Fall back to artifact count only when no packets exist at all
+      (artifactsQuery.data?.artifacts ?? []).filter((a) => a.type === 'chapter_draft').length > 0
+    );
+    return {
+      totalPackets,
+      draftedPackets,
+      approvedPackets,
+      hasDrafting,
+      releaseReady: releaseState?.ready ?? false,
+    };
+  }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
+
   const progressStages = useMemo(() => [
     { label: 'Blueprint', done: handoff?.spec_locked ?? false },
     { label: 'Planning', done: handoff?.planning_ready ?? false },
-    { label: 'Drafting', done: artifactTotals.chapters > 0 },
+    { label: 'Drafting', done: chapterProgress.hasDrafting },
     { label: 'Editorial Review', done: handoff?.qa_passed ?? false },
     { label: 'Revision', done: handoff?.revision_applied ?? false },
     { label: 'Export Ready', done: isExportReady },
-  ], [handoff, artifactTotals.chapters, isExportReady]);
+  ], [handoff, chapterProgress.hasDrafting, isExportReady]);
   const completedStages = progressStages.filter(s => s.done).length;
   const progressPercent = Math.round((completedStages / progressStages.length) * 100);
   const currentStage = progressStages.find(s => !s.done)?.label ?? 'Complete';
@@ -461,7 +493,17 @@ export function DashboardPage() {
       <div className="grid-stats">
         <div className="card stat-card">
           <div className="stat-card-label">Chapters Drafted</div>
-          <div className="stat-card-value">{artifactTotals.chapters}</div>
+          <div className="stat-card-value" data-testid="chapters-drafted-count">
+            {chapterProgress.totalPackets > 0
+              ? `${chapterProgress.draftedPackets}/${chapterProgress.totalPackets}`
+              : '0'}
+          </div>
+        </div>
+        <div className="card stat-card">
+          <div className="stat-card-label">Chapters Approved</div>
+          <div className="stat-card-value" data-testid="chapters-approved-count">
+            {chapterProgress.approvedPackets}
+          </div>
         </div>
         <div className="card stat-card">
           <div className="stat-card-label">Documents</div>
