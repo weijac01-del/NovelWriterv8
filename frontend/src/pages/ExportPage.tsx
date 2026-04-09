@@ -18,12 +18,16 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
-import { buildProjectPath } from '../utils/projectRoutes';
 import {
   formatArtifactType,
   formatLockStatus,
   formatQueueState,
 } from '../utils/displayLabels';
+import {
+  buildExportBlockerList,
+  resolveExportCheckpointId,
+} from '../utils/exportBlockerModel';
+import type { ExportBlockerEntry } from '../utils/exportBlockerModel';
 
 export function ExportPage() {
   const {
@@ -75,32 +79,37 @@ export function ExportPage() {
   const graphData = graphQuery.data;
   const exportActions = graphData?.export_actions ?? [];
   const releaseState = packetsQuery.data?.release_state ?? graphData?.release_state;
-  const currentCheckpointId = graphData?.checkpoint_states?.[0]?.checkpoint_id ?? '';
+  // Use the graph's explicit active checkpoint, never array position
+  const activeCheckpointId = graphData?.active_checkpoint_id ?? null;
 
-  const exportBlockers = useMemo(() => {
-    const items: string[] = [];
-    if (blockers.length > 0) {
-      items.push(...blockers.filter((b) => b.type === 'export').map((b) => b.message));
-    }
-    if (releaseState?.blockers?.length) {
-      items.push(...releaseState.blockers);
-    }
-    if (handoff?.export_blockers?.length) {
-      items.push(...handoff.export_blockers);
-    }
-    return [...new Set(items)];
-  }, [blockers, releaseState, handoff]);
+  // --- Deterministic blocker model ---
+  const governanceData = governanceReadinessQuery.data;
+  const { blockers: structuredBlockers } = useMemo(() => {
+    // Governance blocking_reasons are ALWAYS hard blockers when governance is not ready
+    const governanceBlockingReasons =
+      governanceData && !governanceData.ready ? governanceData.blocking_reasons : [];
+    return buildExportBlockerList({
+      handoffBlockers: blockers,
+      handoffExportBlockers: handoff?.export_blockers,
+      releaseBlockers: releaseState?.blockers,
+      governanceBlockingReasons,
+      projectId: currentProjectId ?? null,
+    });
+  }, [blockers, releaseState, handoff, governanceData, currentProjectId]);
 
-  const warnings = useMemo(() => {
+  // Advisory warnings (non-blocking) — editorial issues only
+  const advisoryWarnings = useMemo(() => {
     const items: string[] = [];
     if (hasEditorialIssues) {
       items.push('There are unresolved editorial findings that should be reviewed before export.');
     }
-    if (governanceReadinessQuery.data && !governanceReadinessQuery.data.ready) {
-      items.push(...governanceReadinessQuery.data.blocking_reasons);
-    }
     return items;
-  }, [hasEditorialIssues, governanceReadinessQuery.data]);
+  }, [hasEditorialIssues]);
+
+  // True blocked = has hard blockers OR governance not ready
+  const hasTrueBlockers = structuredBlockers.length > 0;
+  // Override isExportReady: if there are hard blockers, export is NOT ready
+  const effectiveExportReady = isExportReady && !hasTrueBlockers;
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -127,8 +136,8 @@ export function ExportPage() {
             <h1 className="page-title">Export</h1>
             <ModeIndicator compact />
             <Badge
-              label={isExportReady ? 'Ready' : 'Not Ready'}
-              variant={isExportReady ? 'success' : 'error'}
+              label={effectiveExportReady ? 'Ready' : 'Not Ready'}
+              variant={effectiveExportReady ? 'success' : 'error'}
             />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
@@ -151,7 +160,7 @@ export function ExportPage() {
             <div className="card stat-card">
               <div className="stat-card-label">Export Ready</div>
               <div className="stat-card-value">
-                <Badge label={isExportReady ? 'Ready' : 'Not Ready'} variant={isExportReady ? 'success' : 'error'} />
+                <Badge label={effectiveExportReady ? 'Ready' : 'Not Ready'} variant={effectiveExportReady ? 'success' : 'error'} />
               </div>
             </div>
             <div className="card stat-card">
@@ -174,20 +183,25 @@ export function ExportPage() {
             )}
           </div>
 
-              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && exportActions.length > 0 && (
+          {effectiveExportReady && structuredBlockers.length === 0 && exportActions.length > 0 && (
             <div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All readiness checks passed. Your project is ready for export.</p>
               <div className="flex gap-2 flex-wrap">
                 <button
                   className="btn btn-primary"
+                  data-testid="export-primary-action"
                   disabled={exportMutation.isPending}
                   onClick={() => {
-                    const releaseAction = exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project') ?? exportActions[0];
+                    const releaseAction = exportActions.find(a => a.scope === 'release') ?? exportActions.find(a => a.scope === 'project');
                     if (releaseAction) {
+                      const checkpointId = resolveExportCheckpointId(
+                        releaseAction.checkpoint_id,
+                        activeCheckpointId,
+                      );
                       exportMutation.mutate({
                         scope: releaseAction.scope,
                         artifactIdOverride: releaseAction.artifact_id ?? null,
-                        checkpointIdOverride: releaseAction.checkpoint_id ?? (currentCheckpointId || null),
+                        checkpointIdOverride: checkpointId,
                       });
                     }
                   }}
@@ -197,69 +211,60 @@ export function ExportPage() {
               </div>
             </div>
           )}
-              {isExportReady && exportBlockers.length === 0 && warnings.length === 0 && graphQuery.isLoading && (
+          {effectiveExportReady && structuredBlockers.length === 0 && graphQuery.isLoading && (
             <p className="text-sm text-muted">Loading export actions…</p>
           )}
         </div>
       </div>
 
-      {/* Blockers */}
-      {exportBlockers.length > 0 && (
+      {/* Hard Blockers — must be resolved before export */}
+      {structuredBlockers.length > 0 && (
         <div className="card mb-4" data-testid="export-blockers">
           <div className="card-header">
             <h3 className="card-title">Blockers</h3>
-            <Badge label={`${exportBlockers.length}`} variant="error" />
+            <Badge label={`${structuredBlockers.length}`} variant="error" />
           </div>
           <div className="card-body">
             <p className="text-sm text-muted" style={{ marginBottom: '0.5rem' }}>
               These issues must be resolved before export.
             </p>
-            {exportBlockers.map((blocker) => {
-              // Route to the correct surface based on blocker content
-              const isSpecBlocker = /blueprint|spec|lock/i.test(blocker);
-              const isChapterBlocker = /chapter|draft|approv/i.test(blocker);
-              const resolveHref = isSpecBlocker
-                ? buildProjectPath('/blueprint', currentProjectId)
-                : isChapterBlocker
-                  ? buildProjectPath('/workstation', currentProjectId)
-                  : null;
-
-              return (
-                <div key={blocker} className="dashboard-alert dashboard-alert--error mb-2" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                  <span>{blocker}</span>
-                  {resolveHref && (
-                    <Link
-                      to={resolveHref}
-                      className="btn btn-ghost btn-sm"
-                      style={{ flexShrink: 0, fontSize: '0.7rem', padding: '2px 6px' }}
-                    >
-                      {isSpecBlocker ? 'Blueprint →' : 'Studio →'}
-                    </Link>
-                  )}
+            {structuredBlockers.map((blocker: ExportBlockerEntry) => (
+              <div
+                key={blocker.message}
+                className="dashboard-alert dashboard-alert--error mb-2"
+                data-testid="export-blocker-item"
+                data-blocker-category={blocker.category}
+                data-blocker-surface={blocker.owningSurface}
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}
+              >
+                <div>
+                  <span>{blocker.message}</span>
+                  <span className="text-xs text-muted" style={{ display: 'block', marginTop: 2 }}>
+                    {blocker.actionHint}
+                  </span>
                 </div>
-              );
-            })}
-            {/* Fallback quick-navigate buttons */}
-            {!handoff?.spec_locked && (
-              <Link to={buildProjectPath('/blueprint', currentProjectId)} className="btn btn-secondary btn-sm" style={{ marginTop: 8, marginRight: 8 }}>
-                Go to Blueprint
-              </Link>
-            )}
-            <Link to={buildProjectPath('/workstation', currentProjectId)} className="btn btn-secondary btn-sm" style={{ marginTop: 8 }}>
-              Open Writing Studio
-            </Link>
+                <Link
+                  to={blocker.resolveRoute}
+                  className="btn btn-ghost btn-sm"
+                  data-testid={`blocker-resolve-${blocker.category}`}
+                  style={{ flexShrink: 0, fontSize: '0.7rem', padding: '2px 6px' }}
+                >
+                  {blocker.surfaceLabel} →
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Warnings */}
-      {warnings.length > 0 && (
+      {/* Advisory Warnings — non-blocking */}
+      {advisoryWarnings.length > 0 && (
         <div className="card mb-4" data-testid="export-warnings">
           <div className="card-header">
             <h3 className="card-title">Warnings</h3>
           </div>
           <div className="card-body">
-            {warnings.map((warning) => (
+            {advisoryWarnings.map((warning) => (
               <div key={warning} className="dashboard-alert dashboard-alert--warning mb-2">
                 {warning}
               </div>
@@ -276,29 +281,36 @@ export function ExportPage() {
         <div className="card-body">
           {exportActions.length > 0 ? (
             <div className="flex flex-col gap-2">
-              {exportActions.map((action) => (
+              {exportActions.map((action) => {
+                const resolvedCheckpoint = resolveExportCheckpointId(
+                  action.checkpoint_id,
+                  activeCheckpointId,
+                );
+                return (
                 <button
                   key={action.scope}
                   className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
                   onClick={() => exportMutation.mutate({
                     scope: action.scope,
                     artifactIdOverride: action.artifact_id ?? null,
-                    checkpointIdOverride: action.checkpoint_id ?? (currentCheckpointId || null),
+                    checkpointIdOverride: resolvedCheckpoint,
                   })}
                   disabled={
                     exportMutation.isPending
+                    || hasTrueBlockers
                     || action.available === false
                     || (action.scope === 'artifact' && !action.artifact_id)
                     || (
                       (action.scope === 'checkpoint' || action.scope === 'release')
-                      && !(action.checkpoint_id ?? currentCheckpointId)
+                      && !resolvedCheckpoint
                     )
                   }
                   title={action.blocked_reason ?? action.description}
                 >
                   {action.label}
                 </button>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <EmptyState
