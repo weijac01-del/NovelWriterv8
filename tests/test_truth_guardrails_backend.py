@@ -259,11 +259,7 @@ def test_child_documents_list_get_does_not_create_child_store(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ):
     """GET /api/child-documents/{project_id} returns empty list and does not
-    create the child_documents.json store file.
-
-    NOTE: _project_state_dir currently mkdir's on every call (known gap).
-    This test guards the data-level invariant: no child_documents.json
-    materialised by a list-read.
+    create the child_documents.json store file or the project state directory.
     """
     from fastapi import FastAPI
 
@@ -287,16 +283,17 @@ def test_child_documents_list_get_does_not_create_child_store(
     store_file = tmp_path / "child_document_state" / "NO-SUCH-PROJECT" / "child_documents.json"
     assert not store_file.exists()
 
+    # GUARDRAIL: list-read did not create the project state directory either
+    project_dir = tmp_path / "child_document_state" / "NO-SUCH-PROJECT"
+    assert not project_dir.exists()
+
 
 def test_child_document_get_missing_returns_404_without_creating_store(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ):
     """GET /api/child-documents/{project_id}/{doc_type} for a missing
-    document returns 404 and does not create the child_documents.json store.
-
-    NOTE: _project_state_dir currently mkdir's on every call (known gap).
-    This test guards the data-level invariant: no store materialised by
-    a single-document read.
+    document returns 404 and does not create the child_documents.json store
+    or the project state directory.
     """
     from fastapi import FastAPI
 
@@ -316,6 +313,54 @@ def test_child_document_get_missing_returns_404_without_creating_store(
     # GUARDRAIL: Reading did not create the store file
     store_file = tmp_path / "child_document_state" / "NO-SUCH-PROJECT" / "child_documents.json"
     assert not store_file.exists()
+
+    # GUARDRAIL: Reading did not create the project state directory either
+    project_dir = tmp_path / "child_document_state" / "NO-SUCH-PROJECT"
+    assert not project_dir.exists()
+
+
+def test_export_readiness_get_does_not_create_directories(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+):
+    """GET /api/child-documents/{project_id}/export-readiness is side-effect-free.
+
+    The export-readiness endpoint additionally calls the governance engine
+    via _get_or_create_engine.  Neither the child-document state directory
+    nor the governance data directory should be created for a project that
+    does not exist on disk.
+    """
+    from fastapi import FastAPI
+
+    from novelwriter.child_documents_api import child_documents_router
+
+    monkeypatch.setattr(
+        "novelwriter.child_documents_api._STATE_ROOT",
+        tmp_path / "child_document_state",
+    )
+    monkeypatch.setenv(
+        "NOVELWRITER_GOVERNANCE_DATA_DIR",
+        str(tmp_path / "governance_state"),
+    )
+    # Clear cached governance engine state so this test gets a fresh lookup
+    # that honours the monkeypatched env var.
+    import novelwriter.governance.api as _gov_api
+
+    _gov_api._engines.pop("NO-SUCH-PROJECT", None)
+    _gov_api._graphs.pop("NO-SUCH-PROJECT", None)
+    _gov_api._adapters.pop("NO-SUCH-PROJECT", None)
+
+    app = FastAPI()
+    app.include_router(child_documents_router)
+    cd_client = TestClient(app)
+
+    resp = cd_client.get("/api/child-documents/NO-SUCH-PROJECT/export-readiness")
+    assert resp.status_code == 200
+
+    # GUARDRAIL: export-readiness read did not create the child-document project dir
+    assert not (tmp_path / "child_document_state" / "NO-SUCH-PROJECT").exists()
+
+    # GUARDRAIL: export-readiness read did not create the governance project dir
+    assert not (tmp_path / "governance_state" / "NO-SUCH-PROJECT").exists()
 
 
 # ---------------------------------------------------------------------------
