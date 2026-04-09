@@ -42,6 +42,7 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 - Governance/runtime controls: centralized mode policy, governance propagation, evaluation, repair, source-intelligence, and truth-guardrail code paths are present and covered by targeted tests.
 - Operational modes: `hybrid` is the default supported mode and `quick_draft` is the supported constrained mode.
 - Validation surface: backend pytest coverage, frontend Vitest coverage, TypeScript build, lint commands, and CI jobs are present in repo.
+- Export release-flow: Export blocker routing is deterministic via `exportBlockerModel.ts` — each blocker is classified by source metadata (handoff, release_state, governance) into a typed category with an owning surface, resolve route, and action hint. No routing relies on regex matching of human-readable text. Governance blocking reasons are always hard blockers (never warnings). Export action checkpoint resolution uses `active_checkpoint_id` from the workstation graph, never array-position fallback. Dashboard progress stages and chapter counts derive from governed chapter packets (queue state, release state) rather than raw `chapter_draft` artifact counting, with a fallback to artifacts only when no packets exist.
 
 ## Not yet real now
 
