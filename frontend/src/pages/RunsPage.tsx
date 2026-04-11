@@ -11,17 +11,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
-import { formatWorkflowStatus } from '../utils/displayLabels';
-
-function statusVariant(status?: string) {
-  switch (status) {
-    case 'completed': return 'success' as const;
-    case 'running': return 'info' as const;
-    case 'failed': return 'error' as const;
-    case 'pending': return 'warning' as const;
-    default: return 'neutral' as const;
-  }
-}
+import { formatWorkflowStatus, workflowStatusVariant } from '../utils/displayLabels';
 
 function formatRunDate(iso?: string) {
   if (!iso) return '—';
@@ -120,7 +110,7 @@ export function RunsPage() {
       key: 'status',
       label: 'Status',
       render: (row: RunSummary) => (
-        <Badge label={formatWorkflowStatus(row.status ?? 'unknown')} variant={statusVariant(row.status)} />
+        <Badge label={formatWorkflowStatus(row.status ?? 'unknown')} variant={workflowStatusVariant(row.status)} />
       ),
     },
     {

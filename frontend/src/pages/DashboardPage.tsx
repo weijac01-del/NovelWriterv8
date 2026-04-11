@@ -17,21 +17,11 @@ import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandof
 import {
   surfaceIcon,
   formatProjectState,
-  formatSpecLockLabel,
   formatWorkflowStatus,
   formatArtifactType,
   workflowStatusVariant,
 } from '../utils/displayLabels';
 
-function statusVariant(status?: string) {
-  switch (status) {
-    case 'completed': return 'success' as const;
-    case 'running': return 'info' as const;
-    case 'failed': return 'error' as const;
-    case 'pending': return 'warning' as const;
-    default: return 'neutral' as const;
-  }
-}
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -132,7 +122,7 @@ export function DashboardPage() {
   const progressStages = useMemo(
     () =>
       handoff?.progress?.stages ?? [
-        { key: 'blueprint', label: 'Blueprint', done: handoff?.spec_locked ?? false },
+        { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
         { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
         { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
         { key: 'editorial_review', label: 'Editorial Review', done: handoff?.qa_passed ?? false },
@@ -165,9 +155,7 @@ export function DashboardPage() {
   // Fresh project: no artifacts and no runs yet → show a "Get Started" state
   const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && allRuns.length === 0;
 
-  const specLocked = isSpecLocked;
   const draftingBlocked = !draftAllowed;
-  const draftBlockedReason = handoff?.actions?.draft?.reasons?.[0] ?? handoff?.draft_blockers?.[0] ?? null;
 
   const runsColumns = [
     {
@@ -180,7 +168,7 @@ export function DashboardPage() {
     {
       key: 'status',
       label: 'Status',
-      render: (row: RunSummary) => <Badge label={row.status ? formatWorkflowStatus(row.status) : '—'} variant={statusVariant(row.status)} />,
+      render: (row: RunSummary) => <Badge label={row.status ? formatWorkflowStatus(row.status) : '—'} variant={workflowStatusVariant(row.status)} />,
     },
     {
       key: '_actions',
@@ -452,8 +440,8 @@ export function DashboardPage() {
           <div className="card-header">
             <h3 className="card-title">Project Status</h3>
             <div className="flex gap-2 flex-wrap">
-              <Badge label={formatProjectState(handoff.workflow_status)} variant={handoff.workflow_status === 'completed' ? 'success' : handoff.workflow_status === 'failed' ? 'error' : 'info'} />
-              {handoff.spec_locked && <Badge label="Blueprint Locked" variant="success" />}
+              <Badge label={formatProjectState(workflowStatus)} variant={workflowStatusVariant(workflowStatus)} />
+              {isSpecLocked && <Badge label="Blueprint Locked" variant="success" />}
               {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
               {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: editorial checks passed, readiness gates cleared, and Blueprint is locked." />}
               {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve editorial issues and pass all readiness gates before exporting." />}
@@ -504,7 +492,7 @@ export function DashboardPage() {
             <DetailsDisclosure title="Document Details">
               <GovernanceSummary
                 workflowMode={handoff.workflow_mode}
-                governingState={handoff.spec_locked ? 'locked' : 'unlocked'}
+                governingState={isSpecLocked ? 'locked' : 'unlocked'}
                 compact
               />
             </DetailsDisclosure>

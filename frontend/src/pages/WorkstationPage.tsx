@@ -71,6 +71,7 @@ import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEdi
 import { EditorialPostureSummary } from '../components/workstation/EditorialPostureSummary';
 import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
 import { useResolvedProject } from '../hooks/useResolvedProject';
+import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import {
   formatApprovalStatus,
   formatArtifactType,
@@ -82,6 +83,7 @@ import {
   formatReviewStatus,
   formatRevisionLane,
   formatRevisionTaskStatus,
+  formatSpecLockLabel,
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
@@ -450,6 +452,13 @@ export function WorkstationPage() {
   // Resolve project ID: URL param takes precedence (deep link), then store context
   const projectId = hasProject ? (resolvedProjectId ?? '') : '';
 
+  // Canonical project state — single source of truth for lifecycle, action gates, and persistence.
+  const {
+    handoff: handoffState,
+    isSpecLocked,
+    draftAllowed,
+  } = useProjectHandoffState(projectId || null);
+
   useEffect(() => {
     setWorkspaceTabOverride(initialWorkspaceTab ?? null);
   }, [initialWorkspaceTab]);
@@ -773,9 +782,11 @@ export function WorkstationPage() {
       || workspaceTabOverride === 'planning'
       || isPredraftArtifactType(artifactType)
     );
-  const specLockStatus = typeof specNode?.lock_status === 'string'
-    ? specNode.lock_status
-    : 'unknown';
+  // Canonical source: backend handoff state (consistent with Blueprint, Dashboard, PlanningBoard).
+  // Falls back to workstation graph while handoff is loading.
+  const specLockStatus = handoffState !== null
+    ? (isSpecLocked ? 'locked' : 'unlocked')
+    : (typeof specNode?.lock_status === 'string' ? specNode.lock_status : 'unknown');
   const releaseState = chapterPacketsQuery.data?.release_state ?? graphData?.release_state;
   const chapterPackets = useMemo(() => chapterPacketsQuery.data?.packets ?? [], [chapterPacketsQuery.data?.packets]);
   const activeArtifactTitle = selectedPacket?.title
@@ -1311,9 +1322,6 @@ export function WorkstationPage() {
     { field: 'notes', headerName: 'Notes', editable: true },
   ];
 
-  const modePolicy = useModeStore((s) => s.policy);
-  const lockBeforeDraftRequired = modePolicy?.lock_before_draft_required ?? false;
-
   const [showSystemDetail, setShowSystemDetail] = useState(false);
   const [showModeDialog, setShowModeDialog] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number>(() => Date.now());
@@ -1603,8 +1611,8 @@ export function WorkstationPage() {
     }
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
     if (chapterPacketsQuery.data.packets.length === 0) {
-      const blueprintLocked = specLockStatus === 'locked';
-      const blockedByLock = lockBeforeDraftRequired && !blueprintLocked;
+      // Canonical gate: backend governs whether drafting is allowed (includes blueprint lock requirements).
+      const blockedByLock = !draftAllowed;
       return (
         <div className="card" style={{ padding: 'var(--space-4)' }}>
           <div className="ws-section-header">
@@ -1938,7 +1946,7 @@ export function WorkstationPage() {
               </div>
               <div className="flex gap-2 flex-wrap">
                 <Badge
-                  label={`Blueprint ${formatLockStatus(specLockStatus).toLowerCase()}`}
+                  label={`Blueprint ${formatSpecLockLabel(specLockStatus === 'locked').toLowerCase()}`}
                   variant={specLockStatus === 'locked' ? 'locked' : 'warning'}
                 />
                 {releaseState?.ready && <Badge label="Export ready" variant="success" />}
@@ -1962,7 +1970,7 @@ export function WorkstationPage() {
               <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
                 <div className="ws-section-title" style={{ marginBottom: 0 }}>Blueprint</div>
                 <Badge
-                  label={formatLockStatus(specLockStatus)}
+                  label={formatSpecLockLabel(specLockStatus === 'locked')}
                   variant={specLockStatus === 'locked' ? 'success' : 'warning'}
                 />
               </div>

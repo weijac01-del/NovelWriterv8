@@ -19,8 +19,8 @@ import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import {
   formatArtifactType,
-  formatLockStatus,
   formatQueueState,
+  formatSpecLockLabel,
 } from '../utils/displayLabels';
 import {
   buildExportBlockerList,
@@ -42,10 +42,10 @@ export function ExportPage() {
   const {
     handoff,
     blockers,
-    isExportReady,
     isWorkflowComplete,
     hasEditorialIssues,
-    actions,
+    isSpecLocked,
+    exportAllowed,
   } = useProjectHandoffState(currentProjectId);
 
   const graphQuery = useQuery({
@@ -112,7 +112,7 @@ export function ExportPage() {
 
   // True blocked = has hard blockers OR governance not ready
   const hasTrueBlockers = structuredBlockers.length > 0;
-  const exportAllowed = actions.export?.allowed ?? isExportReady;
+  // exportAllowed comes from canonical hook (actions.export?.allowed ?? handoff?.is_export_ready)
   const effectiveExportReady = exportAllowed && !hasTrueBlockers;
 
   if (resolution === 'resolving') {
@@ -170,7 +170,7 @@ export function ExportPage() {
             <div className="card stat-card">
               <div className="stat-card-label">Blueprint</div>
               <div className="stat-card-value">
-                <Badge label={formatLockStatus(handoff?.spec_locked ? 'locked' : 'unlocked')} variant={handoff?.spec_locked ? 'success' : 'warning'} />
+                <Badge label={formatSpecLockLabel(isSpecLocked)} variant={isSpecLocked ? 'success' : 'warning'} />
               </div>
             </div>
             <div className="card stat-card">

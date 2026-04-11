@@ -8,18 +8,9 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import type { GraphNode, Issue } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
-import { formatSeverity } from '../utils/displayLabels';
+import { formatSeverity, formatWorkflowStatus, workflowStatusVariant } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
 
-function statusVariant(status?: string) {
-  switch (status) {
-    case 'completed': case 'success': return 'success' as const;
-    case 'running': return 'info' as const;
-    case 'failed': case 'error': return 'error' as const;
-    case 'pending': case 'waiting': return 'warning' as const;
-    default: return 'neutral' as const;
-  }
-}
 
 function formatDuration(value: unknown): string {
   if (value == null) return '—';
@@ -160,7 +151,7 @@ export function RunDetailPage() {
           </p>
           <p className="text-xs text-muted text-mono">Workflow reference: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
-            <Badge label={runStatus} variant={statusVariant(runStatus)} />
+            <Badge label={formatWorkflowStatus(runStatus)} variant={workflowStatusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
               <span className="text-sm text-muted">
                 {new Date(checkpoint['created_at'] as string).toLocaleString()}
@@ -257,7 +248,7 @@ export function RunDetailPage() {
               {data.graph.nodes.map((node: GraphNode, i: number) => (
                 <div key={node.id}>
                   <div className="graph-node">
-                    <Badge label={node.status} variant={statusVariant(node.status)} />
+                    <Badge label={formatWorkflowStatus(node.status)} variant={workflowStatusVariant(node.status)} />
                     <div className="graph-node-info">
                       <div className="graph-node-label">{node.label}</div>
                       <div className="graph-node-meta">
