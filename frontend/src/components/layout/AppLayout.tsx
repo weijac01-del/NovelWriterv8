@@ -52,12 +52,7 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
     return pathname === '/export' || pathname.startsWith('/export/');
   }
   if (to === '/dashboard') {
-    /* Home is also active for guided workflow, legacy /runs, /artifacts, and /analytics child views */
     return pathname === '/dashboard'
-      || pathname === '/new-run'
-      || ((pathname === '/runs' || pathname.startsWith('/runs/'))
-        && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname))
-      || pathname === '/artifacts' || pathname.startsWith('/artifacts/')
       || pathname === '/analytics' || pathname.startsWith('/analytics/');
   }
   return pathname === to || pathname.startsWith(`${to}/`);
@@ -72,6 +67,8 @@ function formatInspectorValue(value: unknown): string {
 
 function currentSurfaceLabel(pathname: string, search: string): string | null {
   if (pathname === '/new-run') return 'Guided Workflow';
+  if (pathname === '/runs' || pathname.startsWith('/runs/')) return 'Workflow History';
+  if (pathname === '/artifacts' || pathname.startsWith('/artifacts/')) return 'Documents';
   for (const item of PROJECT_NAV_ITEMS) {
     if (navItemIsActive(item.to, pathname, search)) return item.label;
   }
@@ -180,7 +177,7 @@ export function AppLayout() {
       <motion.aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`} data-testid="global-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
         <div className="sidebar-header">
           <div className="sidebar-brand">
-            <span className="sidebar-logo-icon" aria-hidden="true">NW</span>
+            <span className={`sidebar-logo-icon ${globalRailCollapsed ? 'sidebar-logo-icon--compact' : ''}`} aria-hidden="true">NW</span>
             {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
           </div>
           <button
@@ -272,7 +269,6 @@ export function AppLayout() {
 
       <div className="main-wrapper">
         <header className="topbar">
-          <div className="topbar-surface">{surfaceLabel && <span className="topbar-surface-label" data-testid="topbar-surface-label">{surfaceLabel}</span>}</div>
           <TopbarCommandTrigger onClick={openCommandPalette} />
           <div className="topbar-actions">
             {hasProject && <TopbarProjectBadge label={currentProjectTitle ?? activeProjectId ?? 'Active project'} />}

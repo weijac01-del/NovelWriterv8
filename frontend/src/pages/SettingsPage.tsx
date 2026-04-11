@@ -56,17 +56,26 @@ export function SettingsPage() {
 
       {/* Theme selection */}
       <Card title="Appearance" subtitle="Choose your preferred color theme.">
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {THEME_OPTIONS.map((option) => (
-            <button
-              key={option.key}
-              className="theme-toggle"
-              onClick={() => setTheme(option.key)}
-              style={theme === option.key ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)', fontWeight: 600 } : undefined}
-            >
-              <span>{option.icon}</span>
-              <span>{option.label}</span>
-            </button>
+            <div key={option.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
+              <button
+                className="theme-toggle"
+                onClick={() => setTheme(option.key)}
+                style={theme === option.key ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)', fontWeight: 600 } : undefined}
+              >
+                <span>{option.icon}</span>
+                <span>{option.label}</span>
+              </button>
+              {option.key === 'system' && (
+                <span className="text-xs text-muted" style={{ textAlign: 'center' }}>
+                  Matches your OS
+                  {' (Currently: '}
+                  {typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light'}
+                  {')'}
+                </span>
+              )}
+            </div>
           ))}
         </div>
       </Card>

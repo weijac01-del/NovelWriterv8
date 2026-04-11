@@ -474,8 +474,9 @@ export function WorkstationPage() {
   useEffect(() => {
     if (graphQuery.isError) {
       console.error('[WorkstationPage] binder graph query failed:', graphQuery.error);
+      addToast('Writing Studio couldn\u2019t load the document graph. Try refreshing.', 'error');
     }
-  }, [graphQuery.isError, graphQuery.error]);
+  }, [graphQuery.isError, graphQuery.error, addToast]);
 
   const workflowQuery = useQuery({
     queryKey: ['workflow-state', projectId, graphData?.run_id ?? graphData?.flagship_run_id],

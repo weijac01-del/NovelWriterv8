@@ -480,6 +480,7 @@ export function BlueprintPage() {
 
   // Create a planning doc directly via the child document API
   const createChildDocMutation = useMutation({
+    retry: false,
     mutationFn: ({ childDocType }: { childDocType: ChildDocumentType }) => {
       if (!currentProjectId) throw new Error('No project selected.');
       const starter = CHILD_DOC_STARTER_PAYLOADS[childDocType] ?? {};
@@ -492,12 +493,14 @@ export function BlueprintPage() {
       addToast(`${childDocType.replace(/_/g, ' ')} created and ready to edit.`, 'success');
     },
     onError: (error: Error) => {
-      addToast(`Failed to create planning document: ${error.message}`, 'error');
+      const label = (error as { childDocType?: string })?.childDocType ?? 'planning document';
+      addToast(`Failed to create ${label.replace(/_/g, ' ')}: ${error.message}`, 'error');
     },
   });
 
   /** Save edits made to an already-initialized child document. */
   const saveChildDocEditMutation = useMutation({
+    retry: false,
     mutationFn: ({ docType, body }: { docType: ChildDocumentType; body: Record<string, unknown> }) => {
       if (!currentProjectId) throw new Error('No project selected.');
       return saveChildDocument(currentProjectId, docType, body);
@@ -508,8 +511,8 @@ export function BlueprintPage() {
       queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
       addToast(`${CHILD_DOCUMENT_LABELS[docType]} saved.`, 'success');
     },
-    onError: (error: Error) => {
-      addToast(`Failed to save: ${error.message}`, 'error');
+    onError: (error: Error, { docType }) => {
+      addToast(`Failed to save ${CHILD_DOCUMENT_LABELS[docType]}: ${error.message}`, 'error');
     },
   });
 
@@ -618,8 +621,18 @@ export function BlueprintPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Your novel's conceptual design — structure, characters, and planning documents.
+            Your Novel Blueprint defines the governing design — structure, characters, world, and story controls — that guides all downstream writing.
           </p>
+          {/* Workflow flow indicator (C-6) */}
+          <div className="flex items-center gap-1 text-xs text-muted" style={{ marginTop: '0.5rem' }}>
+            <strong style={{ color: 'var(--color-primary)' }}>Blueprint</strong>
+            <span aria-hidden="true">→</span>
+            <Link to={buildProjectPath('/planning', currentProjectId)} style={{ textDecoration: 'none', color: 'inherit' }}>Planning Board</Link>
+            <span aria-hidden="true">→</span>
+            <Link to={buildProjectPath('/workstation', currentProjectId)} style={{ textDecoration: 'none', color: 'inherit' }}>Writing Studio</Link>
+            <span aria-hidden="true">→</span>
+            <Link to={buildProjectPath('/export', currentProjectId)} style={{ textDecoration: 'none', color: 'inherit' }}>Export</Link>
+          </div>
         </div>
       </div>
 

@@ -50,17 +50,17 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/dashboard',
     icon: 'home',
-    label: 'Home',
+    label: 'Project Overview',
     scope: 'project',
-    tooltip: 'Project home — status, progress, next steps.',
-    ariaLabel: 'Home (project action)',
+    tooltip: 'Project overview — status, progress, next steps.',
+    ariaLabel: 'Project Overview (project action)',
   },
   {
     to: '/blueprint',
     icon: 'blueprint',
     label: 'Blueprint',
     scope: 'project',
-    tooltip: 'Novel design — structure, characters, planning docs.',
+    tooltip: 'Define your novel\'s governing design — structure, characters, world.',
     ariaLabel: 'Blueprint (project action)',
   },
   {
@@ -68,7 +68,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'writingStudio',
     label: 'Writing Studio',
     scope: 'project',
-    tooltip: 'Write and edit documents.',
+    tooltip: 'Write, edit, and review documents in your governed workspace.',
     ariaLabel: 'Writing Studio (project action)',
   },
   {
@@ -76,7 +76,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'planningBoard',
     label: 'Planning Board',
     scope: 'project',
-    tooltip: 'Plan chapters and story structure.',
+    tooltip: 'Plan chapters and scenes based on your locked Blueprint.',
     ariaLabel: 'Planning Board (project action)',
   },
   {
@@ -84,7 +84,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'export',
     label: 'Export',
     scope: 'project',
-    tooltip: 'Export readiness and packaging.',
+    tooltip: 'Check readiness and export your completed manuscript.',
     ariaLabel: 'Export (project action)',
   },
 ] as const;

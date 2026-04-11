@@ -12,6 +12,8 @@ Provides endpoints for:
 from __future__ import annotations
 
 import json
+import uuid
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +32,35 @@ from novelwriter.models import (
     SCHEMA_MODEL_REGISTRY,
     NovelSpec,
 )
+
+# Prefix map for generating stable IDs per child document type
+_CHILD_DOC_ID_PREFIXES: dict[str, str] = {
+    "market_positioning": "MKT",
+    "story_structure": "STRUC",
+    "character_document": "CHARDOC",
+    "world_setting": "WORLD",
+    "chapter_outline_document": "CHOUT",
+    "revision_plan": "REVPL",
+    "revision_pass_brief": "REVPB",
+}
+
+
+def _generate_default_metadata(document_type: str) -> dict[str, Any]:
+    """Generate a default BaseMetadata dict for a child document."""
+    prefix = _CHILD_DOC_ID_PREFIXES.get(document_type, "DOC")
+    today = date.today().isoformat()
+    return {
+        "id": f"{prefix}-{uuid.uuid4().hex[:6].upper()}",
+        "type": document_type,
+        "status": "draft",
+        "version": "v1.0",
+        "created": today,
+        "updated": today,
+        "depends_on": [],
+        "tags": [document_type.replace("_", "-")],
+        "provenance": {"source": "user", "rights": "owned"},
+        "summary": f"Auto-created {document_type.replace('_', ' ')}.",
+    }
 
 # ---------------------------------------------------------------------------
 # Durable local storage (project-state aligned file persistence)
@@ -450,7 +481,14 @@ async def save_child_document(
     document_type: str,
     body: dict[str, Any],
 ) -> ChildDocumentResponse:
-    """Create or update a child document."""
+    """Create or update a child document.
+
+    Accepts partial payloads — ``metadata`` and ``parent_blueprint_id`` are
+    auto-populated when missing so that frontend callers can send only
+    content fields.  If the document already exists in the store, incoming
+    content fields are merged onto the existing document preserving its
+    metadata and parent_blueprint_id.
+    """
     if document_type not in CHILD_DOCUMENT_TYPES:
         raise HTTPException(
             status_code=400,
@@ -459,11 +497,29 @@ async def save_child_document(
     model = SCHEMA_MODEL_REGISTRY.get(document_type)
     if model is None:
         raise HTTPException(status_code=500, detail=f"No model for {document_type}")
+
+    store = _get_child_store(project_id)
+    existing = store.get(document_type)
+
+    # Merge with existing document when present — this preserves metadata and
+    # parent_blueprint_id from the stored version while applying content edits.
+    if existing and isinstance(existing, dict):
+        merged: dict[str, Any] = {**existing, **body}
+    else:
+        merged = dict(body)
+
+    # Auto-populate metadata when the caller did not supply it.
+    if "metadata" not in merged or merged["metadata"] is None:
+        merged["metadata"] = _generate_default_metadata(document_type)
+
+    # Auto-populate parent_blueprint_id with a placeholder when missing.
+    if "parent_blueprint_id" not in merged or merged["parent_blueprint_id"] is None:
+        merged["parent_blueprint_id"] = f"SPEC-{project_id.replace('-', '')[:6].upper()}"
+
     try:
-        validated = model.model_validate(body)
+        validated = model.model_validate(merged)
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    store = _get_child_store(project_id)
     store[document_type] = validated.model_dump(mode="json")
     _save_child_store(project_id, store)
     return ChildDocumentResponse(

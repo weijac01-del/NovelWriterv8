@@ -55,10 +55,11 @@ export function SearchPage() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
+      <div className="card" style={{ marginBottom: '1rem', maxWidth: '960px' }}>
         <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
           <input
             className="input"
+            style={{ width: '100%' }}
             placeholder="Search all project data…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -80,7 +81,7 @@ export function SearchPage() {
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />
       ) : (
-        <div className="card">
+        <div className="card" style={{ maxWidth: '960px' }}>
           <div className="card-header">
             <h3 className="card-title">Results ({results.length})</h3>
           </div>

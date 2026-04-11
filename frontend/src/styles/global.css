@@ -140,8 +140,8 @@
 
   /* Layout */
   --sidebar-width: 184px;
-  --sidebar-collapsed-width: 52px;
-  --topbar-height: 56px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 40px;
   --inspector-width: 340px;
 }
 
@@ -363,7 +363,6 @@ img, svg {
   flex-direction: column;
   flex-shrink: 0;
   transition: width var(--transition-base);
-  overflow: hidden;
   z-index: 20;
 }
 
@@ -381,9 +380,20 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-3);
   height: var(--topbar-height);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Collapsed state: stack NW mark and toggle vertically */
+.global-rail.collapsed .sidebar-header {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  gap: var(--space-1);
+  height: auto;
+  min-height: var(--topbar-height);
 }
 
 .sidebar-brand {
@@ -426,6 +436,16 @@ img, svg {
   flex-shrink: 0;
   color: #ffffff;
   font-weight: var(--font-bold);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compact brand mark for collapsed rail (MN-2) */
+.sidebar-logo-icon--compact {
+  font-size: var(--text-lg);
 }
 
 .sidebar-nav {
@@ -435,6 +455,7 @@ img, svg {
   flex-direction: column;
   gap: var(--space-1);
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sidebar-link {
@@ -451,6 +472,7 @@ img, svg {
   text-decoration: none;
   transition: all var(--transition-fast);
   white-space: nowrap;
+  min-height: 36px;
 }
 
 .sidebar-link:hover {
@@ -463,7 +485,9 @@ img, svg {
   background: rgba(59, 130, 246, 0.24);
   color: #ffffff;
   border-left: 3px solid var(--color-blue-400);
-  padding-left: calc(var(--space-3) + 3px);
+  padding-left: calc(var(--space-3) - 3px);
+  padding-right: var(--space-3);
+  border-radius: var(--radius-sm);
 }
 
 .sidebar-link.active .sidebar-link-icon {
@@ -473,7 +497,7 @@ img, svg {
 .sidebar-link-icon {
   font-size: var(--text-lg);
   flex-shrink: 0;
-  width: 24px;
+  width: 20px;
   text-align: center;
 }
 
@@ -487,8 +511,9 @@ img, svg {
 .global-rail.collapsed .sidebar-link,
 .project-rail.collapsed .sidebar-link {
   justify-content: center;
-  padding: var(--space-2);
+  padding: var(--space-2) 0;
   border-left-color: transparent;
+  width: 100%;
 }
 
 .global-rail.collapsed .sidebar-link.active,
@@ -496,6 +521,7 @@ img, svg {
   background: rgba(59, 130, 246, 0.30);
   border-left-color: var(--color-blue-400);
   padding-left: calc(var(--space-2) - 3px);
+  padding-right: var(--space-2);
 }
 
 .global-rail.collapsed .sidebar-link-label,
@@ -550,11 +576,11 @@ img, svg {
   overflow: hidden;
 }
 
-/* Topbar */
+/* Topbar — minimal contextual strip */
 .topbar {
   height: var(--topbar-height);
   background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: none;
   display: flex;
   align-items: center;
   gap: var(--space-4);

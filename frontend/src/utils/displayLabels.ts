@@ -446,7 +446,7 @@ export function formatImpactReportStatus(status: string): string {
 
 /** Maps workflow status to writer-facing project state. */
 export const PROJECT_STATE_LABELS: Record<string, string> = {
-  not_started: 'Not Started',
+  not_started: 'Getting Started',
   running: 'In Progress',
   completed: 'Complete',
   failed: 'Needs Attention',

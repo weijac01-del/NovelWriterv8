@@ -430,8 +430,8 @@ export function PlanningHubPage() {
             {specExists ? (
               <>
                 <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
-                  Your Blueprint is ready. Seed the Planning Board to import chapter structure
-                  from the Blueprint and start ordering and shaping your story arc.
+                  Your Blueprint is ready. Initialize chapter packets to populate the Planning Board
+                  and start ordering your story arc.
                 </p>
                 <div className="flex gap-2" style={{ marginTop: 12 }}>
                   <button
@@ -450,8 +450,8 @@ export function PlanningHubPage() {
             ) : (
               <>
                 <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
-                  The Planning Board is seeded from your Blueprint. Create a Blueprint first,
-                  then return here to import chapter structure.
+                  Lock your Blueprint in Workflow to enable chapter planning. The Planning Board
+                  is populated from your Blueprint's chapter structure.
                 </p>
                 <div className="flex gap-2" style={{ marginTop: 12 }}>
                   <Link

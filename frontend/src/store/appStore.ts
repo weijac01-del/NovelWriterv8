@@ -216,6 +216,8 @@ export const useAppStore = create<AppState>()(
         set((state) => {
           const normalized = normalizeProjectRecord(project, projectTitle, state.currentProjectRecord);
           const projectId = typeof project === 'string' ? project : normalized?.project_id ?? null;
+          // Validate non-empty project ID before persisting (C-3)
+          if (!projectId) return state;
           const title = typeof project === 'string'
             ? projectTitle ?? null
             : normalized?.title ?? null;

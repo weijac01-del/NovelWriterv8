@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getProject } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
@@ -24,6 +24,7 @@ interface ResolvedProjectContext {
 
 export function useResolvedProject(): ResolvedProjectContext {
   const location = useLocation();
+  const navigate = useNavigate();
   const routeProjectId = useMemo(
     () => getProjectIdFromSearch(location.search),
     [location.search],
@@ -31,6 +32,7 @@ export function useResolvedProject(): ResolvedProjectContext {
   const storedProjectId = useAppStore((state) => state.currentProjectId);
   const setCurrentProject = useAppStore((state) => state.setCurrentProject);
   const clearCurrentProject = useAppStore((state) => state.clearCurrentProject);
+  const addToast = useAppStore((state) => state.addToast);
   const setMode = useModeStore((state) => state.setMode);
   const resetMode = useModeStore((state) => state.resetMode);
 
@@ -56,7 +58,10 @@ export function useResolvedProject(): ResolvedProjectContext {
     if (!requestedProjectId || !projectQuery.isError) return;
     clearCurrentProject();
     resetMode();
-  }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId]);
+    // Navigate to project selection with informational toast (C-3)
+    addToast('The previously selected project could not be found.', 'info');
+    navigate('/projects', { replace: true });
+  }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId, addToast, navigate]);
 
   const currentProjectRecord = projectQuery.data ?? null;
   const currentProjectId = currentProjectRecord?.project_id

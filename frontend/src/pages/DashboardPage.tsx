@@ -38,7 +38,7 @@ export function DashboardPage() {
     setCurrentProject,
   } = useResolvedProject();
 
-  const { handoff, surfaces, blockers, isExportReady, isWorkflowComplete, hasEditorialIssues } = useProjectHandoffState(currentProjectId);
+  const { handoff, surfaces, blockers, isExportReady, isWorkflowComplete, hasEditorialIssues, isLoading: handoffLoading } = useProjectHandoffState(currentProjectId);
   const modePolicy = useModeStore((s) => s.policy);
 
   const runsQuery = useQuery({
@@ -225,14 +225,16 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Home</h1>
+            <h1 className="page-title">Project Overview</h1>
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            {currentStage === 'Complete'
-              ? 'All stages complete — your novel is ready for export.'
-              : `Currently in ${currentStage} — ${progressPercent}% of the way there.`}
+            {handoffLoading
+              ? 'Checking progress…'
+              : currentStage === 'Complete'
+                ? 'All stages complete — your novel is ready for export.'
+                : `Currently in ${currentStage} — ${progressPercent}% of the way there.`}
           </p>
         </div>
       </div>
