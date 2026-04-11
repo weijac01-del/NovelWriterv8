@@ -75,6 +75,15 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
   });
 
   const handoff = query.data ?? null;
+  const actions = handoff?.actions ?? {};
+  const persistence = handoff?.persistence ?? {};
+  const isSpecLocked = handoff?.spec_locked ?? false;
+  const workflowStatus = handoff?.workflow_status ?? 'unknown';
+  const exportAllowed = actions.export?.allowed ?? handoff?.is_export_ready ?? false;
+  const draftAllowed = actions.draft?.allowed ?? handoff?.draft_ready ?? false;
+  const blueprintPersistence = persistence.blueprint;
+  const planningPersistence = persistence.planning;
+  const exportPersistence = persistence.export;
 
   return {
     handoff,
@@ -89,13 +98,25 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
     /** Canonical progress summary derived by the backend. */
     progress: handoff?.progress ?? null,
     /** Canonical action gates derived by the backend. */
-    actions: handoff?.actions ?? {},
+    actions,
     /** Canonical persistence posture for editable surfaces. */
-    persistence: handoff?.persistence ?? {},
+    persistence,
+    /** Canonical Blueprint lock state. */
+    isSpecLocked,
+    /** Canonical workflow status. */
+    workflowStatus,
     /** Whether the project is ready for export. */
     isExportReady: handoff?.is_export_ready ?? false,
+    /** Whether export is currently permitted by canonical action gates. */
+    exportAllowed,
+    /** Whether drafting is currently permitted by canonical action gates. */
+    draftAllowed,
     /** Whether the workflow has completed. */
     isWorkflowComplete: handoff?.is_workflow_complete ?? false,
+    /** Surface-specific persistence postures. */
+    blueprintPersistence,
+    planningPersistence,
+    exportPersistence,
     /** Active blockers preventing progress. */
     blockers: handoff?.blockers ?? [],
     /** Governance-derived next actions. */

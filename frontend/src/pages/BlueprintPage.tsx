@@ -14,7 +14,13 @@ import { useModeStore } from '../store/modeStore';
 import { buildChildDocumentPayload, toChildDocumentEditorDraft } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
-import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
+import {
+  formatArtifactType,
+  formatChildDocumentStatus,
+  formatLockStatus,
+  formatPersistenceMode,
+  formatSpecLockLabel,
+} from '../utils/displayLabels';
 import type { ArtifactSummary, ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_DESCRIPTIONS, CHILD_DOCUMENT_LABELS } from '../types/api';
 import { MarketPositioningEditor } from '../components/blueprint/MarketPositioningEditor';
@@ -388,7 +394,13 @@ export function BlueprintPage() {
     hasProject,
   } = useResolvedProject();
 
-  const { handoff, isExportReady, actions } = useProjectHandoffState(currentProjectId);
+  const {
+    handoff,
+    isExportReady,
+    actions,
+    isSpecLocked,
+    blueprintPersistence,
+  } = useProjectHandoffState(currentProjectId);
   const modePolicy = useModeStore((s) => s.policy);
   const hiddenDocTypes = useMemo(
     () => new Set(modePolicy?.hidden_document_types ?? []),
@@ -500,7 +512,7 @@ export function BlueprintPage() {
       setInitDocType(null);
       queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
-      addToast(`${childDocType.replace(/_/g, ' ')} created and ready to edit.`, 'success');
+      addToast(`${CHILD_DOCUMENT_LABELS[childDocType]} created and ready to edit.`, 'success');
     },
     onError: (error: Error) => {
       addToast(describeApiError(error, `Failed to create planning document: ${error.message}`), 'error');
@@ -621,7 +633,11 @@ export function BlueprintPage() {
     return <LoadingSpinner message="Loading Blueprint…" />;
   }
 
-  const specLocked = handoff?.spec_locked ?? false;
+  const specLocked = isSpecLocked;
+  const blueprintPersistenceState = formatPersistenceMode(blueprintPersistence);
+  const editBlueprintBlockedReason = actions.edit_blueprint?.allowed === false
+    ? actions.edit_blueprint.reasons[0] ?? blueprintPersistenceState.description
+    : null;
 
   return (
     <div>
@@ -631,13 +647,21 @@ export function BlueprintPage() {
             <h1 className="page-title">Blueprint</h1>
             <ModeIndicator compact />
             <Badge
-              label={specLocked ? 'Locked' : 'Unlocked'}
+              label={formatSpecLockLabel(specLocked)}
               variant={specLocked ? 'success' : 'warning'}
+            />
+            <Badge
+              label={blueprintPersistenceState.label}
+              variant={blueprintPersistenceState.variant}
+              title={blueprintPersistenceState.description}
             />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             Your novel's conceptual design — structure, characters, and planning documents.
+          </p>
+          <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
+            {blueprintPersistenceState.description}
           </p>
         </div>
       </div>
@@ -647,13 +671,13 @@ export function BlueprintPage() {
 
       {/* Book Design — governing spec with inline design content */}
       <div className="card mb-4" data-testid="blueprint-spec-card">
-        <div className="card-header">
-          <h3 className="card-title">Book Design</h3>
-          <div className="flex gap-2 flex-wrap">
-            <Badge label={formatLockStatus(specLocked ? 'locked' : 'unlocked')} variant={specLocked ? 'locked' : 'warning'} />
-            {isExportReady && <Badge label="Export Ready" variant="success" />}
+          <div className="card-header">
+            <h3 className="card-title">Book Design</h3>
+            <div className="flex gap-2 flex-wrap">
+              <Badge label={formatSpecLockLabel(specLocked)} variant={specLocked ? 'locked' : 'warning'} />
+              {isExportReady && <Badge label="Export Ready" variant="success" />}
+            </div>
           </div>
-        </div>
         <div className="card-body">
           {specArtifact ? (
             <>
@@ -821,6 +845,11 @@ export function BlueprintPage() {
                   View Full Details
                 </Link>
               </div>
+              {!editing && editBlueprintBlockedReason && (
+                <p className="text-xs text-muted" style={{ marginTop: '0.75rem' }}>
+                  {editBlueprintBlockedReason}
+                </p>
+              )}
             </>
           ) : (
             /* Fresh project: no spec artifact yet. Show project info and two clear paths. */
@@ -929,7 +958,7 @@ export function BlueprintPage() {
                     <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
                       <strong className="text-sm">{template.label}</strong>
                       <Badge
-                        label={childDocStatus ? childDocStatus.charAt(0).toUpperCase() + childDocStatus.slice(1) : 'Initialized'}
+                        label={formatChildDocumentStatus(childDocStatus)}
                         variant="info"
                       />
                     </div>

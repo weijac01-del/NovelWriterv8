@@ -6,8 +6,8 @@ import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { formatSearchResultKind } from '../utils/displayLabels';
 
-const KIND_LABELS: Record<string, string> = { run: 'Workflow', artifact: 'Document' };
 const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
   all: 'Global search across all projects, workflows, and documents.',
   run: 'Global search limited to workflow runs.',
@@ -102,12 +102,12 @@ export function SearchPage() {
                 detail="Search checks workflow records and document metadata across all projects."
               />
             ) : (
-              <div className="space-y-3">
-                {Object.entries(grouped).map(([kind, items]) => (
-                  <div key={kind}>
-                    <h4 className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>{KIND_LABELS[kind] ?? kind}</h4>
-                    <div className="space-y-2">
-                      {items.map((result) => {
+                <div className="space-y-3">
+                  {Object.entries(grouped).map(([kind, items]) => (
+                    <div key={kind}>
+                      <h4 className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>{formatSearchResultKind(kind)}</h4>
+                      <div className="space-y-2">
+                        {items.map((result) => {
                         const summary = result.summary as Record<string, unknown>;
                         const projectId = typeof summary.project_id === 'string' ? summary.project_id : null;
                         const projectTitle = typeof summary.project_title === 'string' ? summary.project_title : projectId;
@@ -125,11 +125,11 @@ export function SearchPage() {
                               <strong>
                                 {typeof summary.title === 'string' && summary.title
                                   ? summary.title
-                                  : `${KIND_LABELS[result.kind] ?? 'Result'} result`}
+                                  : `${formatSearchResultKind(result.kind)} result`}
                               </strong>
                               <div className="text-sm text-muted">
                                 {projectTitle ? `${projectTitle} · ` : ''}
-                                {KIND_LABELS[result.kind] ?? result.kind}
+                                {formatSearchResultKind(result.kind)}
                               </div>
                             </div>
                             <div className="flex items-center gap-2">

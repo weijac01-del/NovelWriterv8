@@ -27,9 +27,11 @@ import {
 } from '../api/client';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import { Badge } from '../components/shared/Badge';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { classifyApiError, describeApiError } from '../utils/apiErrors';
@@ -38,6 +40,7 @@ import { getPlanningPanelId, getPlanningTabId } from '../components/planning/pla
 import { reorderChapterIds } from '../utils/planning';
 import { useAppStore } from '../store/appStore';
 import type { PlanningRow } from '../types/api';
+import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
 import '../styles/planning-board.css';
 
 /* ------------------------------------------------------------------ */
@@ -48,9 +51,17 @@ interface SortableRowCardProps {
   row: PlanningRow;
   selected: boolean;
   onSelect: () => void;
+  reorderEnabled: boolean;
+  reorderDisabledReason?: string | null;
 }
 
-function SortableRowCard({ row, selected, onSelect }: SortableRowCardProps) {
+function SortableRowCard({
+  row,
+  selected,
+  onSelect,
+  reorderEnabled,
+  reorderDisabledReason,
+}: SortableRowCardProps) {
   const {
     attributes,
     listeners,
@@ -82,9 +93,11 @@ function SortableRowCard({ row, selected, onSelect }: SortableRowCardProps) {
           ref={setActivatorNodeRef}
           type="button"
           className="cork-card-drag-handle"
-          aria-label={`Reorder chapter ${row.chapter_number}`}
-          {...attributes}
-          {...listeners}
+          aria-label={reorderEnabled ? `Reorder chapter ${row.chapter_number}` : `Reordering unavailable for chapter ${row.chapter_number}`}
+          disabled={!reorderEnabled}
+          title={!reorderEnabled ? reorderDisabledReason ?? 'Reordering is unavailable until the Blueprint is locked.' : undefined}
+          {...(reorderEnabled ? attributes : {})}
+          {...(reorderEnabled ? listeners : {})}
         >
           ⋮⋮
         </button>
@@ -142,14 +155,25 @@ interface OutlinerRowProps {
   onSelect: () => void;
   onSave: (updates: Partial<PlanningRow>) => void;
   saving: boolean;
+  editable: boolean;
+  disabledReason?: string | null;
 }
 
-function OutlinerRow({ row, selected, onSelect, onSave, saving }: OutlinerRowProps) {
+function OutlinerRow({
+  row,
+  selected,
+  onSelect,
+  onSave,
+  saving,
+  editable,
+  disabledReason,
+}: OutlinerRowProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<PlanningRow>>({});
 
   const startEdit = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!editable) return;
     setDraft({ title: row.title, pov: row.pov, structure_role: row.structure_role, target_words: row.target_words, notes: row.notes });
     setEditing(true);
   };
@@ -233,6 +257,8 @@ function OutlinerRow({ row, selected, onSelect, onSave, saving }: OutlinerRowPro
             <button
               className="btn btn-ghost btn-sm"
               onClick={startEdit}
+              disabled={!editable}
+              title={!editable ? disabledReason ?? 'Editing is unavailable until the Blueprint is locked.' : undefined}
               style={{ marginLeft: 8, flexShrink: 0 }}
             >
               Edit chapter
@@ -246,6 +272,11 @@ function OutlinerRow({ row, selected, onSelect, onSave, saving }: OutlinerRowPro
             {(row.pov || row.structure_role) && row.target_words ? ' · ' : ''}
             {row.target_words ? `${row.target_words.toLocaleString()} words` : null}
           </p>
+          {!editable && (
+            <p className="text-xs text-muted" style={{ marginTop: 6 }}>
+              {disabledReason ?? 'Lock the Blueprint to edit planning rows.'}
+            </p>
+          )}
         </>
       )}
     </article>
@@ -266,6 +297,7 @@ export function PlanningHubPage() {
   } = useResolvedProject();
   const addToast = useAppStore((s) => s.addToast);
   const queryClient = useQueryClient();
+  const { handoff, isSpecLocked, planningPersistence } = useProjectHandoffState(currentProjectId);
 
   const [view, setView] = useState<PlanningView>('corkboard');
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
@@ -302,6 +334,15 @@ export function PlanningHubPage() {
     .map((id) => rows.find((r) => r.id === id))
     .filter(Boolean) as PlanningRow[];
   const boards = boardsQuery.data?.planning_boards ?? [];
+  const planningPersistenceState = formatPersistenceMode(planningPersistence);
+  const planningEditable = planningPersistence === 'explicit_save';
+  const planningBlockedReason = handoff?.actions?.lock_blueprint?.reasons?.[0]
+    ?? handoff?.draft_blockers?.[0]
+    ?? 'Lock the Blueprint before editing the Planning Board.';
+  const reorderEnabled = planningEditable && (gridQuery.data?.reorder_enabled ?? true);
+  const reorderDisabledReason = !planningEditable
+    ? planningBlockedReason
+    : gridQuery.data?.reorder_disabled_reason ?? null;
 
   // DnD sensors
   const sensors = useSensors(
@@ -349,6 +390,7 @@ export function PlanningHubPage() {
   });
 
   const handleDragEnd = (event: DragEndEvent) => {
+    if (!reorderEnabled) return;
     const activeId = String(event.active.id);
     const overId = event.over?.id ? String(event.over.id) : null;
     const nextOrder = reorderChapterIds(rowOrder, activeId, overId);
@@ -403,11 +445,23 @@ export function PlanningHubPage() {
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Planning Board</h1>
             <ModeIndicator compact />
+            <Badge
+              label={`Blueprint ${formatSpecLockLabel(isSpecLocked).toLowerCase()}`}
+              variant={isSpecLocked ? 'success' : 'warning'}
+            />
+            <Badge
+              label={planningPersistenceState.label}
+              variant={planningPersistenceState.variant}
+              title={planningPersistenceState.description}
+            />
           </div>
           <p className="page-subtitle">
             {currentProjectTitle ?? currentProjectId}
             {' — '}
             Sequence chapters, shape structure, and plan your story arc.
+          </p>
+          <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
+            {planningPersistenceState.description}
           </p>
         </div>
         <div className="page-actions">
@@ -427,13 +481,18 @@ export function PlanningHubPage() {
       </div>
 
       <ModeAwareGuidance showGuidance={false} />
+      {!planningEditable && (
+        <div className="dashboard-alert dashboard-alert--warning mb-4" data-testid="planning-read-only-alert">
+          <strong>Planning Board is read-only.</strong> {planningBlockedReason}
+        </div>
+      )}
 
       {/* Empty state */}
       {orderedRows.length === 0 ? (
         <div className="card planning-empty-state-card" data-testid="planning-grid-empty">
           <div className="card-body">
             <h3>No chapters planned yet</h3>
-            {specExists ? (
+            {specExists && planningEditable ? (
               <>
                 <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
                   Your Blueprint is ready. Seed the Planning Board to import chapter structure
@@ -448,6 +507,25 @@ export function PlanningHubPage() {
                   >
                     {bootstrapMutation.isPending ? 'Seeding…' : 'Seed from Blueprint'}
                   </button>
+                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
+                    Start a Guided Workflow
+                  </Link>
+                </div>
+              </>
+            ) : specExists ? (
+              <>
+                <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
+                  Your Blueprint exists, but the Planning Board stays read-only until the Blueprint is locked.
+                  Lock the governing Blueprint first, then return here to seed and edit chapters.
+                </p>
+                <div className="flex gap-2" style={{ marginTop: 12 }}>
+                  <Link
+                    className="btn btn-primary btn-sm"
+                    data-testid="go-lock-blueprint-btn"
+                    to={buildProjectPath('/blueprint', currentProjectId)}
+                  >
+                    Review Blueprint
+                  </Link>
                   <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
                     Start a Guided Workflow
                   </Link>
@@ -530,6 +608,8 @@ export function PlanningHubPage() {
                     onSelect={() => setSelectedRowId(row.id)}
                     onSave={(updates) => handleRowSave(row.id, updates)}
                     saving={savingRowId === row.id && updateMutation.isPending}
+                    editable={planningEditable}
+                    disabledReason={planningBlockedReason}
                   />
                 ))}
               </div>
@@ -557,6 +637,8 @@ export function PlanningHubPage() {
                       row={row}
                       selected={selectedRowId === row.id}
                       onSelect={() => setSelectedRowId(row.id)}
+                      reorderEnabled={reorderEnabled}
+                      reorderDisabledReason={reorderDisabledReason}
                     />
                   ))}
                 </section>

@@ -94,6 +94,10 @@ export function formatLockStatus(status: string): string {
   return 'Lock status needs review';
 }
 
+export function formatSpecLockLabel(locked: boolean): string {
+  return formatLockStatus(locked ? 'locked' : 'unlocked');
+}
+
 /** Maps raw provider config field keys → writer-facing display labels. */
 export const PROVIDER_FIELD_LABELS: Record<string, string> = {
   provider_type: 'Engine Type',
@@ -111,6 +115,77 @@ export const PROVIDER_FIELD_LABELS: Record<string, string> = {
  */
 export function formatProviderFieldLabel(key: string): string {
   return PROVIDER_FIELD_LABELS[key] ?? 'Connection setting';
+}
+
+const FIELD_LABELS: Record<string, string> = {
+  id: 'ID',
+  type: 'Type',
+  status: 'Status',
+  title: 'Title',
+  genre: 'Genre',
+  premise: 'Premise',
+  logline: 'Logline',
+  synopsis: 'Synopsis',
+  summary: 'Summary',
+  setting: 'Setting',
+  tone: 'Tone',
+  protagonist: 'Protagonist',
+  themes: 'Themes',
+  structure_model: 'Story Structure Framework',
+  chapter_count: 'Chapter Count',
+  chapter_targets: 'Chapter Targets',
+  target_words: 'Target Words',
+  target_word_count: 'Target Word Count',
+  chapter_number: 'Chapter Number',
+  structure_role: 'Structure Role',
+  character_id: 'Character Reference',
+  relationship_id: 'Relationship Reference',
+  rule_id: 'Rule Reference',
+  workflow_mode: 'Workflow Mode',
+  workflow_status: 'Workflow Status',
+  workflow_phase: 'Workflow Stage',
+  workflow_substatus: 'Workflow Note',
+  parent_blueprint_id: 'Blueprint Document',
+  document_id: 'Document ID',
+  document_type: 'Document Type',
+  provider_id: 'Connection ID',
+  provider_type: 'Engine Type',
+  model_name: 'Model',
+  api_endpoint: 'Connection URL',
+  display_name: 'Display Name',
+  selected_label: 'Selected Option',
+  selected_id: 'Selected Option ID',
+  source_path: 'Reference Path',
+  default_behavior: 'Default Behavior',
+  created: 'Created',
+  updated: 'Updated',
+  created_at: 'Created',
+  updated_at: 'Updated',
+  updated_by: 'Edited By',
+  version: 'Version',
+  revision_id: 'Version',
+  parent_revision: 'Based on Version',
+  lock_status: 'Lock Status',
+  freshness_state: 'Update Status',
+  reconcile_state: 'Review Status',
+  governing_state: 'Governance Status',
+  depends_on: 'Linked Documents',
+  tags: 'Tags',
+  provenance: 'Source & Rights',
+};
+
+function titleCaseToken(key: string): string {
+  return key
+    .replace(/\./g, ' ')
+    .replace(/\[(\d+)\]/g, ' $1')
+    .split('_')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+export function formatFieldLabel(key: string): string {
+  return FIELD_LABELS[key] ?? titleCaseToken(key);
 }
 
 /** Maps export file names/patterns → human-friendly display names and descriptions. */
@@ -183,12 +258,39 @@ export const WORKFLOW_STATUS_LABELS: Record<string, string> = {
   running: 'In Progress',
   failed: 'Failed',
   pending: 'Pending',
+  waiting: 'Waiting',
+  queued: 'Queued',
   ready: 'Ready',
+  success: 'Completed',
+  error: 'Failed',
+  paused: 'Paused',
   unknown: 'Status unavailable',
 };
 
 export function formatWorkflowStatus(status: string): string {
   return WORKFLOW_STATUS_LABELS[status] ?? 'Status needs review';
+}
+
+export function workflowStatusVariant(
+  status: string | null | undefined,
+): 'success' | 'warning' | 'error' | 'info' | 'neutral' {
+  switch (status) {
+    case 'completed':
+    case 'success':
+    case 'ready':
+      return 'success';
+    case 'running':
+      return 'info';
+    case 'pending':
+    case 'waiting':
+    case 'queued':
+      return 'warning';
+    case 'failed':
+    case 'error':
+      return 'error';
+    default:
+      return 'neutral';
+  }
 }
 
 /** Replace raw "unknown" fallback with writer-facing dash; distinguish null/missing from explicit "unknown". */
@@ -313,6 +415,25 @@ export const GOVERNING_STATE_LABELS: Record<string, string> = {
 
 export function formatGoverningState(state: string): string {
   return GOVERNING_STATE_LABELS[state] ?? 'Governance status unavailable';
+}
+
+const CHILD_DOCUMENT_STATUS_LABELS: Record<string, string> = {
+  initialized: 'Ready to Edit',
+  active: 'Active',
+  draft: 'Draft',
+  reviewed: 'Reviewed',
+  approved: 'Approved',
+  governing: 'Governing',
+  locked: 'Locked',
+  unlocked: 'Unlocked',
+};
+
+export function formatChildDocumentStatus(status: string | null | undefined): string {
+  if (!status) return 'Ready to Edit';
+  return CHILD_DOCUMENT_STATUS_LABELS[status]
+    ?? GOVERNING_STATE_LABELS[status]
+    ?? WORKFLOW_STATUS_LABELS[status]
+    ?? 'Document status unavailable';
 }
 
 /** Maps workflow mode keys → writer-facing labels. */
@@ -453,6 +574,15 @@ export function formatProjectState(status: string): string {
   return PROJECT_STATE_LABELS[status] ?? 'Project status unavailable';
 }
 
+export const SEARCH_RESULT_KIND_LABELS: Record<string, string> = {
+  run: 'Workflow',
+  artifact: 'Document',
+};
+
+export function formatSearchResultKind(kind: string): string {
+  return SEARCH_RESULT_KIND_LABELS[kind] ?? 'Search result';
+}
+
 /** Maps surface identifiers to writer-facing surface names. */
 export const SURFACE_LABELS: Record<string, string> = {
   workflow: 'Guided Workflow',
@@ -479,6 +609,37 @@ export const SURFACE_DESCRIPTIONS: Record<string, string> = {
 
 export function formatSurfaceDescription(surface: string): string {
   return SURFACE_DESCRIPTIONS[surface] ?? '';
+}
+
+export function formatPersistenceMode(
+  mode: 'explicit_save' | 'read_only' | 'blocked' | null | undefined,
+): { label: string; description: string; variant: 'success' | 'warning' | 'error' | 'neutral' } {
+  switch (mode) {
+    case 'explicit_save':
+      return {
+        label: 'Save required',
+        description: 'Changes stay local until you choose Save.',
+        variant: 'success',
+      };
+    case 'read_only':
+      return {
+        label: 'Read-only',
+        description: 'This surface shows the current system state but does not allow edits.',
+        variant: 'warning',
+      };
+    case 'blocked':
+      return {
+        label: 'Blocked',
+        description: 'This surface cannot save changes until its governing prerequisites are met.',
+        variant: 'error',
+      };
+    default:
+      return {
+        label: 'Status unavailable',
+        description: 'Persistence details are not available yet.',
+        variant: 'neutral',
+      };
+  }
 }
 
 /** Icons for handoff surfaces. */
