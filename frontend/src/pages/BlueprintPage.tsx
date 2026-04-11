@@ -11,7 +11,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
-import { toChildDocumentEditorDraft } from '../utils/childDocuments';
+import { buildChildDocumentPayload, toChildDocumentEditorDraft } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
@@ -100,129 +100,6 @@ const CHILD_DOC_STARTER_PAYLOADS: Record<ChildDocumentType, Record<string, unkno
   market_positioning: { genre: '', subgenre: '', audience_segment: '', promise_statement: '', trope_bundle: { must: [], prefer: [], avoid: [] }, comps_shape: [], series_strategy: '' },
   revision_plan: { priorities: [], non_regression_constraints: [] },
 };
-
-const STABLE_ID_PATTERN = /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
-
-function stableOrGeneratedId(
-  value: unknown,
-  prefix: 'CHAR' | 'REL' | 'RULE',
-  used: Set<string>,
-  fallbackOrdinal: number,
-): string {
-  const raw = typeof value === 'string' ? value.trim() : '';
-  if (raw && STABLE_ID_PATTERN.test(raw) && !used.has(raw)) {
-    used.add(raw);
-    return raw;
-  }
-  let seq = Math.max(1, fallbackOrdinal + 1);
-  let candidate = `${prefix}-${String(seq).padStart(6, '0')}`;
-  while (used.has(candidate)) {
-    seq += 1;
-    candidate = `${prefix}-${String(seq).padStart(6, '0')}`;
-  }
-  used.add(candidate);
-  return candidate;
-}
-
-function buildChildDocPayload(
-  docType: ChildDocumentType,
-  draft: Record<string, unknown>,
-  parentBlueprintId: string,
-): Record<string, unknown> {
-  const rawMetadata = typeof draft.metadata === 'object' && draft.metadata
-    ? draft.metadata as Record<string, unknown>
-    : {};
-  const rawGovernance = typeof draft.governance === 'object' && draft.governance
-    ? draft.governance as Record<string, unknown>
-    : {};
-  const rawDependencies = Array.isArray(draft.dependencies) ? draft.dependencies as Array<Record<string, unknown>> : [];
-  const domainFields = { ...draft };
-  delete domainFields.metadata;
-  delete domainFields.governance;
-  delete domainFields.dependencies;
-  delete domainFields.parent_blueprint_id;
-  const payload: Record<string, unknown> = {
-    metadata: {
-      ...rawMetadata,
-      type: docType,
-      status: typeof rawMetadata.status === 'string' ? rawMetadata.status : 'draft',
-      version: typeof rawMetadata.version === 'string' ? rawMetadata.version : 'v0.1',
-      depends_on: [parentBlueprintId],
-      tags: [docType.replace(/_/g, '-')],
-      provenance: {
-        ...(typeof rawMetadata.provenance === 'object' && rawMetadata.provenance
-          ? rawMetadata.provenance as Record<string, unknown>
-          : {}),
-        source: typeof (rawMetadata.provenance as Record<string, unknown> | undefined)?.source === 'string'
-          ? (rawMetadata.provenance as Record<string, unknown>).source
-          : 'user',
-        rights: typeof (rawMetadata.provenance as Record<string, unknown> | undefined)?.rights === 'string'
-          ? (rawMetadata.provenance as Record<string, unknown>).rights
-          : 'owned',
-      },
-    },
-    parent_blueprint_id: parentBlueprintId,
-    governance: {
-      ...rawGovernance,
-      lifecycle_state: typeof rawGovernance.lifecycle_state === 'string' ? rawGovernance.lifecycle_state : 'draft',
-      review_state: typeof rawGovernance.review_state === 'string' ? rawGovernance.review_state : 'unreviewed',
-      governing_state: typeof rawGovernance.governing_state === 'string' ? rawGovernance.governing_state : 'non_governing',
-      freshness_state: typeof rawGovernance.freshness_state === 'string' ? rawGovernance.freshness_state : 'stale',
-      readiness_state: typeof rawGovernance.readiness_state === 'string' ? rawGovernance.readiness_state : 'not_checked',
-      reconcile_state: typeof rawGovernance.reconcile_state === 'string' ? rawGovernance.reconcile_state : 'required',
-      export_state: typeof rawGovernance.export_state === 'string' ? rawGovernance.export_state : 'not_ready',
-    },
-    dependencies: rawDependencies.length > 0 ? rawDependencies : [
-      {
-        document_id: parentBlueprintId,
-        document_type: 'novel_spec',
-        relation: 'derives_from',
-        impact_level: 'advisory',
-        freshness_state: 'stale',
-        reconcile_state: 'required',
-        summary: 'Derived from the governing Blueprint.',
-      },
-    ],
-    ...CHILD_DOC_STARTER_PAYLOADS[docType],
-    ...domainFields,
-  };
-  if (docType === 'character_document') {
-    const chars = Array.isArray(payload.characters) ? payload.characters as Array<Record<string, unknown>> : [];
-    const rels = Array.isArray(payload.relationships) ? payload.relationships as Array<Record<string, unknown>> : [];
-    const usedCharIds = new Set<string>();
-    const idMap = new Map<string, string>();
-    const normalizedChars = chars.map((character, index) => {
-      const nextId = stableOrGeneratedId(character.character_id, 'CHAR', usedCharIds, index);
-      if (typeof character.character_id === 'string' && character.character_id.trim()) {
-        idMap.set(character.character_id, nextId);
-      }
-      return { ...character, character_id: nextId };
-    });
-    const usedRelIds = new Set<string>();
-    const normalizedRels = rels.map((relationship, index) => {
-      const relId = stableOrGeneratedId(relationship.relationship_id, 'REL', usedRelIds, index);
-      const ids = Array.isArray(relationship.character_ids) ? relationship.character_ids : [];
-      return {
-        ...relationship,
-        relationship_id: relId,
-        character_ids: ids
-          .map((id) => (typeof id === 'string' ? (idMap.get(id) ?? id) : null))
-          .filter((id): id is string => typeof id === 'string' && id.length > 0),
-      };
-    });
-    payload.characters = normalizedChars;
-    payload.relationships = normalizedRels;
-  }
-  if (docType === 'world_setting') {
-    const rules = Array.isArray(payload.world_rules) ? payload.world_rules as Array<Record<string, unknown>> : [];
-    const usedRuleIds = new Set<string>();
-    payload.world_rules = rules.map((rule, index) => ({
-      ...rule,
-      rule_id: stableOrGeneratedId(rule.rule_id, 'RULE', usedRuleIds, index),
-    }));
-  }
-  return payload;
-}
 
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
@@ -610,7 +487,12 @@ export function BlueprintPage() {
       if (!currentProjectId) throw new Error('No project selected.');
       if (!specArtifact?.artifact_id) throw new Error('Create a Blueprint before creating planning documents.');
       const starter = CHILD_DOC_STARTER_PAYLOADS[childDocType] ?? {};
-      const body = buildChildDocPayload(childDocType, starter, specArtifact.artifact_id);
+      const body = buildChildDocumentPayload({
+        docType: childDocType,
+        draft: starter,
+        parentBlueprintId: specArtifact.artifact_id,
+        projectRecord: currentProjectRecord,
+      });
       return saveChildDocument(currentProjectId, childDocType, body);
     },
     retry: false,
@@ -630,7 +512,13 @@ export function BlueprintPage() {
     mutationFn: ({ docType, body }: { docType: ChildDocumentType; body: Record<string, unknown> }) => {
       if (!currentProjectId) throw new Error('No project selected.');
       if (!specArtifact?.artifact_id) throw new Error('Blueprint linkage is required before saving planning documents.');
-      return saveChildDocument(currentProjectId, docType, buildChildDocPayload(docType, body, specArtifact.artifact_id));
+      return saveChildDocument(currentProjectId, docType, buildChildDocumentPayload({
+        docType,
+        draft: body,
+        parentBlueprintId: specArtifact.artifact_id,
+        projectRecord: currentProjectRecord,
+        existingDocument: childDocByType.get(docType) ?? null,
+      }));
     },
     retry: false,
     onSuccess: (_, { docType }) => {

@@ -36,19 +36,27 @@ describe('blueprint child payload truth', () => {
     await user.click(await screen.findByTestId('blueprint-create-character_summary'));
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
     const payload = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
+
+    expect(payload.metadata).toEqual(expect.objectContaining({
+      id: expect.stringMatching(/^CHARDOC-/),
+      created: expect.any(String),
+      updated: expect.any(String),
+      summary: expect.any(String),
+      type: 'character_document',
+    }));
     expect(payload.parent_blueprint_id).toBe('SPEC-001');
     expect(payload.governance).toEqual(expect.objectContaining({
-      lifecycle_state: 'draft',
+      lifecycle_state: 'active',
       review_state: 'unreviewed',
-      governing_state: 'non_governing',
+      governing_state: 'governing',
       readiness_state: 'not_checked',
-      export_state: 'not_ready',
+      export_state: 'ready_with_warnings',
     }));
     expect(payload.dependencies).toEqual(expect.arrayContaining([
       expect.objectContaining({
-        impact_level: 'advisory',
-        freshness_state: 'stale',
-        reconcile_state: 'required',
+        impact_level: 'material',
+        freshness_state: 'fresh',
+        reconcile_state: 'not_required',
       }),
     ]));
   });
@@ -112,7 +120,7 @@ describe('blueprint child payload truth', () => {
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
     const firstBody = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
     const normalizedRuleId = (firstBody.world_rules as Array<Record<string, string>>)[0].rule_id;
-    expect(normalizedRuleId).toMatch(/^RULE-/);
+    expect(normalizedRuleId).toMatch(/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/);
 
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{

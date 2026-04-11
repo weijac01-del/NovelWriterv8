@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { useAppStore } from '../store/appStore';
+import { getProjects } from '../api/client';
 
 vi.mock('../api/client', () => ({
   getProjects: vi.fn().mockResolvedValue({ projects: [] }),
@@ -15,6 +16,8 @@ describe('app routes', () => {
       currentProjectId: null,
       currentProjectTitle: null,
       currentProjectRecord: null,
+      lastProjectId: null,
+      lastSurface: 'dashboard',
     });
   });
   it('redirects root route to project selection', async () => {
@@ -38,6 +41,38 @@ describe('app routes', () => {
     expect(window.location.search).toContain('project_gate=1');
     expect(decodeURIComponent(window.location.search)).toContain('return_to=/runs?filter=active');
     expect(screen.getByText('Open an existing project or create a new one to get started.')).toBeInTheDocument();
+  });
+
+
+
+  it('drops stale persisted reentry project ids before navigation', async () => {
+    vi.mocked(getProjects).mockResolvedValueOnce({
+      projects: [{
+        project_id: 'PROJ-LIVE',
+        title: 'Live',
+        status: 'active',
+        workflow_mode: 'hybrid',
+        run_id: null,
+        spec_id: null,
+        setup_context: {},
+        is_demo: false,
+        created_at: '2026-01-01T00:00:00Z',
+        updated_at: '2026-01-01T00:00:00Z',
+      }],
+    } as never);
+    useAppStore.setState({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      currentProjectRecord: null,
+      lastProjectId: 'PROJ-STALE',
+      lastSurface: 'writing-studio',
+    });
+
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    await waitFor(() => expect(window.location.pathname).toBe('/projects'));
+    expect(useAppStore.getState().lastProjectId).toBeNull();
   });
 
   it('preserves workstation return destination through project-gate redirect', async () => {

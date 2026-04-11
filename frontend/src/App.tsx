@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { AppLayout } from './components/layout/AppLayout';
 import { DashboardPage } from './pages/DashboardPage';
 import { BlueprintPage } from './pages/BlueprintPage';
@@ -17,6 +18,7 @@ import { ProjectSelectionPage } from './pages/ProjectSelectionPage';
 import { SearchPage } from './pages/SearchPage';
 import { ProjectSetupPage } from './pages/ProjectSetupPage';
 import { useAppStore, reentryPathForSurface } from './store/appStore';
+import { getProjects } from './api/client';
 import { buildProjectPath } from './utils/projectRoutes';
 import { Toaster } from 'sonner';
 import './styles/shell-polish.css';
@@ -53,14 +55,39 @@ function ReentryRedirect() {
   const lastProjectId = useAppStore((s) => s.lastProjectId);
   const currentProjectId = useAppStore((s) => s.currentProjectId);
   const lastSurface = useAppStore((s) => s.lastSurface);
+  const clearCurrentProject = useAppStore((s) => s.clearCurrentProject);
+  const setLastProjectId = useAppStore((s) => s.setLastProjectId);
   const projectId = currentProjectId ?? lastProjectId;
 
-  if (projectId && lastSurface) {
-    const path = reentryPathForSurface(lastSurface);
-    return <Navigate to={buildProjectPath(path, projectId)} replace />;
+  const projectsQuery = useQuery({
+    queryKey: ['projects', 'reentry'],
+    queryFn: getProjects,
+    staleTime: 30_000,
+  });
+
+  const projects = projectsQuery.data?.projects ?? [];
+  const projectExists = !!projectId && projects.some((project) => project.project_id === projectId);
+
+  useEffect(() => {
+    if (!projectId || projectsQuery.isPending || projectExists) return;
+    clearCurrentProject();
+    setLastProjectId(null);
+  }, [clearCurrentProject, projectExists, projectId, projectsQuery.isPending, setLastProjectId]);
+
+  if (!projectId || !lastSurface) {
+    return <Navigate to="/projects" replace />;
   }
 
-  return <Navigate to="/projects" replace />;
+  if (projectsQuery.isPending) {
+    return null;
+  }
+
+  if (!projectExists) {
+    return <Navigate to="/projects" replace />;
+  }
+
+  const path = reentryPathForSurface(lastSurface);
+  return <Navigate to={buildProjectPath(path, projectId)} replace />;
 }
 
 export default function App() {

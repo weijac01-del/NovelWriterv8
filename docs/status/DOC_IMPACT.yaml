@@ -7,32 +7,22 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Final hardening pass tightened typed API error semantics and stale-project handling
-  without changing canon docs. Backend HTTP errors now include explicit error_code,
-  endpoint, and method metadata, and workstation project-scoped routes now verify
-  canonical project existence before returning state. Frontend classification now
-  prefers explicit backend errorCode and only falls back to endpoint-aware rules.
-  CURRENT_STATE and ACTIVE_ISSUES remain accurate.
+  Runtime fixes were code-only: Blueprint child-document saves now use the
+  canonical payload builder, stale root reentry IDs are validated against live
+  project records before redirect, and backend project lookup now recovers
+  legacy project records from durable workstation/artifact evidence so
+  workstation endpoints do not 404 for existing projects missing only
+  project-record files. Canon docs remain accurate.
 related_code_paths:
+  - frontend/src/pages/BlueprintPage.tsx
+  - frontend/src/App.tsx
+  - frontend/src/test/blueprint-child-payload-truth.test.tsx
+  - frontend/src/test/app-redirect.test.tsx
   - src/novelwriter/web/app.py
-  - frontend/src/api/client.ts
-  - frontend/src/utils/apiErrors.ts
-  - frontend/src/test/api-errors-classification.test.ts
-  - frontend/src/test/planning-hub-availability.test.tsx
-  - tests/test_truth_guardrails_backend.py
-  - tests/test_web_app.py
+  - tests/test_child_documents.py
 verification_summary:
-  - "Targeted backend tests passed: pytest tests/test_truth_guardrails_backend.py -q -k \"workstation_surface_missing_project_returns_typed_missing_project_error\"."
-  - "Targeted backend tests passed: pytest tests/test_web_app.py -q -k \"handoff_state or project_handoff_uses_project_evidence_without_active_session or artifact_evidence\"."
-  - "Targeted frontend tests passed: npm test --prefix frontend -- api-errors-classification.test.ts."
-  - "Targeted frontend tests passed: npm test --prefix frontend -- planning-hub-availability.test.tsx."
-  - "Targeted frontend tests passed: npm test --prefix frontend -- use-resolved-project.test.tsx."
-  - "Targeted frontend tests passed: npm test --prefix frontend -- blueprint-child-payload-truth.test.ts."
-  - "TypeScript type check passed: cd frontend && npx tsc -b --noEmit."
-  Added an audit artifact documenting repository truth-model risks and
-  verification priorities without changing implementation behavior or
-  authoritative status claims in CURRENT_STATE / ACTIVE_ISSUES.
-related_code_paths:
-  - docs/audits/repository-truth-audit-2026-04-11.md
-verification_summary:
-  - "Repository audit performed via targeted source inspection commands (rg/sed/nl) without code execution changes."
+  - "Frontend targeted tests passed: npm test --prefix frontend -- blueprint-child-payload-truth.test.tsx child-documents.test.ts app-redirect.test.tsx planning-hub-availability.test.tsx"
+  - "Frontend typecheck passed: (cd frontend && npx tsc -b --noEmit)"
+  - "Backend targeted tests passed: pytest tests/test_web_app.py -q -k \"archive_siege_workstation_graph_read_is_read_only_until_explicit_bootstrap or workstation_planning_edit_and_reorder_rules\""
+  - "Backend targeted tests passed: pytest tests/test_truth_guardrails_backend.py -q -k \"workstation_surface_missing_project_returns_typed_missing_project_error or chapter_packets_route_truthfully_surfaces_unbootstrapped_state\""
+  - "Backend targeted tests passed: pytest tests/test_child_documents.py -q -k \"save_child_document_rejects_incomplete_envelope or save_and_retrieve_child_document\""

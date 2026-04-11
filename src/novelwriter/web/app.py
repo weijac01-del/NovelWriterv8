@@ -3958,6 +3958,39 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
         return None
 
 
+
+
+def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord | None:
+    """Best-effort recovery for legacy projects that predate project-record files."""
+    state_path = _workstation_state_path(project_id)
+    has_state = state_path.exists()
+    has_scoped_artifacts = any(ARTIFACT_DIR.glob(f"{project_id}--*.json"))
+    has_project_refs = False
+    if not has_scoped_artifacts:
+        refs_by_artifact = _get_artifact_refs()
+        has_project_refs = any(
+            any(ref.get("project_id") == project_id for ref in refs)
+            for refs in refs_by_artifact.values()
+        )
+    if not (has_state or has_scoped_artifacts or has_project_refs):
+        return None
+
+    state = _load_workstation_state(project_id)
+    title = str(state.get("project_title") or project_id).strip() or project_id
+    spec_id = _project_spec_id_if_available(project_id)
+    now = datetime.now(tz=UTC).isoformat()
+    return ProjectRecord(
+        project_id=project_id,
+        title=title,
+        status="draft",
+        workflow_mode=None,
+        run_id=None,
+        spec_id=spec_id,
+        setup_context={},
+        is_demo=project_id == ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+        created_at=now,
+        updated_at=now,
+    )
 def _load_project_record(project_id: str) -> ProjectRecord:
     existing = _load_project_record_if_present(project_id)
     if existing is not None:
@@ -3968,6 +4001,10 @@ def _load_project_record(project_id: str) -> ProjectRecord:
         if record is not None:
             _save_project_record(record)
             return record
+    recovered = _recover_project_record_from_local_state(project_id)
+    if recovered is not None:
+        _save_project_record(recovered)
+        return recovered
     raise HTTPException(status_code=404, detail="Project not found")
 
 

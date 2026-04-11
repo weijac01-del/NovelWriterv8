@@ -326,6 +326,37 @@ class TestChildDocumentAPI:
         resp = client.get("/api/child-documents/PROJ-EMPTY/revision_pass_brief")
         assert resp.status_code == 400
 
+
+    def test_save_child_document_rejects_incomplete_envelope(self, client):
+        # Mirrors the stale frontend payload shape that omitted required metadata
+        # fields (id/created/updated/summary) and triggered live 422 failures.
+        resp = client.put(
+            "/api/child-documents/PROJ-001/story_structure",
+            json={
+                "metadata": {"type": "story_structure", "status": "draft", "version": "v0.1"},
+                "parent_blueprint_id": "SPEC-001",
+                "governance": {
+                    "lifecycle_state": "draft",
+                    "review_state": "unreviewed",
+                    "governing_state": "non_governing",
+                    "freshness_state": "stale",
+                    "readiness_state": "not_checked",
+                    "reconcile_state": "required",
+                    "export_state": "not_ready",
+                },
+                "dependencies": [],
+                "beat_model": "",
+                "framework_id": None,
+                "framework_notes": None,
+                "act_summaries": [],
+                "midpoint_turn": "",
+                "climax_design": "",
+                "theme_statement": "",
+                "twist_budget": 0,
+            },
+        )
+        assert resp.status_code == 422
+
     def test_save_and_retrieve_child_document(self, client):
         example = json.loads((EXAMPLES_DIR / "market_positioning.json").read_text())
         resp = client.put(
