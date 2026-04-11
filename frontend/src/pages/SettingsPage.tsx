@@ -80,7 +80,7 @@ export function SettingsPage() {
         <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
           <p className="text-sm text-muted">{providers.length} engine{providers.length === 1 ? '' : 's'} configured</p>
           <button className="btn btn-ghost btn-sm" onClick={() => setShowTechnical((v) => !v)}>
-            {showTechnical ? 'Hide technical details' : 'Show technical details'}
+            {showTechnical ? 'Hide advanced details' : 'Show advanced details'}
           </button>
         </div>
 
@@ -95,7 +95,7 @@ export function SettingsPage() {
                     <strong>{provider.display_name}</strong>
                     <Badge label={status.label} variant={status.variant} />
                   </div>
-                  <p className="text-xs text-muted">Provider ID: {provider.provider_id}</p>
+                  <p className="text-xs text-muted">Internal connection identifiers are hidden in writer-facing settings.</p>
                   {showTechnical && technical.length > 0 && (
                     <div className="provider-details-grid" style={{ marginTop: '0.625rem' }}>
                       {technical.map(([key, value]) => (

@@ -25,9 +25,9 @@ describe('displayLabels utilities', () => {
       expect(formatStageLabel('revision')).toBe('Revision Plan');
     });
 
-    it('returns warning label for unknown stage keys instead of title-casing', () => {
-      expect(formatStageLabel('some_unknown_stage')).toBe('[Unknown stage: some_unknown_stage]');
-      expect(formatStageLabel('my_custom_step')).toBe('[Unknown stage: my_custom_step]');
+    it('returns safe fallback copy for unknown stage keys', () => {
+      expect(formatStageLabel('some_unknown_stage')).toBe('Workflow stage unavailable');
+      expect(formatStageLabel('my_custom_step')).toBe('Workflow stage unavailable');
     });
 
     it('covers every key in STAGE_LABELS map', () => {
@@ -46,8 +46,8 @@ describe('displayLabels utilities', () => {
       expect(formatArtifactType('revision')).toBe('Revision Plan');
     });
 
-    it('returns warning label for unknown artifact types instead of title-casing', () => {
-      expect(formatArtifactType('my_custom_artifact')).toBe('[Unknown type: my_custom_artifact]');
+    it('returns safe fallback copy for unknown artifact types', () => {
+      expect(formatArtifactType('my_custom_artifact')).toBe('Document');
     });
 
     it('covers every key in ARTIFACT_TYPE_LABELS map', () => {
@@ -63,9 +63,9 @@ describe('displayLabels utilities', () => {
       expect(formatQAStatus('fail')).toBe('Failed');
     });
 
-    it('returns warning label for unknown QA statuses instead of title-casing', () => {
-      expect(formatQAStatus('in_progress')).toBe('[Unknown editorial review status: in_progress]');
-      expect(formatQAStatus('pending')).toBe('[Unknown editorial review status: pending]');
+    it('returns safe fallback copy for unknown QA statuses', () => {
+      expect(formatQAStatus('in_progress')).toBe('Review status unavailable');
+      expect(formatQAStatus('pending')).toBe('Review status unavailable');
     });
   });
 
@@ -116,8 +116,8 @@ describe('displayLabels utilities', () => {
       expect(formatProposalStatus('rejected')).toBe('Rejected');
     });
 
-    it('returns warning label for unknown proposal status', () => {
-      expect(formatProposalStatus('unknown_state')).toBe('[Unknown proposal status: unknown_state]');
+    it('returns safe fallback copy for unknown proposal status', () => {
+      expect(formatProposalStatus('unknown_state')).toBe('Proposal status unavailable');
     });
   });
 
@@ -129,8 +129,8 @@ describe('displayLabels utilities', () => {
       expect(formatRevisionTaskStatus('rejected')).toBe('Rejected');
     });
 
-    it('returns warning label for unknown revision task status', () => {
-      expect(formatRevisionTaskStatus('some_unknown_status')).toBe('[Unknown revision task status: some_unknown_status]');
+    it('returns safe fallback copy for unknown revision task status', () => {
+      expect(formatRevisionTaskStatus('some_unknown_status')).toBe('Task status unavailable');
     });
   });
 
@@ -147,8 +147,8 @@ describe('displayLabels utilities', () => {
       expect(formatPlanningModel('scene_plan')).not.toContain('_');
     });
 
-    it('returns warning label for unknown planning model keys', () => {
-      expect(formatPlanningModel('unknown_model')).toBe('[Unknown planning model: unknown_model]');
+    it('returns safe fallback copy for unknown planning model keys', () => {
+      expect(formatPlanningModel('unknown_model')).toBe('Planning');
     });
   });
 });

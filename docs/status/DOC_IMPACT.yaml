@@ -4,20 +4,22 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a UI/UX polish update focused on frontend layout density, active-state
-  signaling, affordance, and writer-facing copy. It does not change product truth,
-  governance behavior, operational modes, or open issue status tracked in CURRENT_STATE
-  and ACTIVE_ISSUES.
+  This pass is a writer-facing surface-integrity and semantic-clarity update in frontend UI
+  components and display-label mapping logic. It does not alter backend governance behavior,
+  operational mode policy, lifecycle architecture, or open issue status tracked by
+  CURRENT_STATE and ACTIVE_ISSUES.
 related_code_paths:
-  - frontend/src/components/layout/TopbarCommandTrigger.tsx
-  - frontend/src/pages/ProjectSelectionPage.tsx
-  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/utils/displayLabels.ts
   - frontend/src/pages/SearchPage.tsx
   - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/pages/ArtifactBrowserPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/components/planning/SortablePlanningCard.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/styles/planning-board.css
+  - frontend/src/components/planning/PlanningBinderRow.tsx
+  - frontend/src/test/display-labels.test.ts
+  - frontend/src/test/governance-labels.test.ts
+  - docs/audits/SURFACE_INTEGRITY_AND_SEMANTIC_CORRECTNESS_PASS_2026-04-11.md
 verification_summary:
   - "cd frontend && npm run lint"
+  - "cd frontend && npx vitest run src/test/display-labels.test.ts src/test/governance-labels.test.ts"
   - "cd frontend && npx tsc -b --noEmit"

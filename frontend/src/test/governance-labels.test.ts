@@ -23,8 +23,8 @@ describe('Phase 3 governance display labels', () => {
       expect(formatConsequenceType('informational')).toBe('Info');
     });
 
-    it('returns warning label for unknown types instead of title-casing', () => {
-      expect(formatConsequenceType('something_new')).toBe('[Unknown consequence type: something_new]');
+    it('returns safe fallback copy for unknown types', () => {
+      expect(formatConsequenceType('something_new')).toBe('Consequence unavailable');
     });
 
     it('covers every key in CONSEQUENCE_TYPE_LABELS', () => {

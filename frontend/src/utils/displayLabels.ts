@@ -6,15 +6,13 @@
  * purely presentation-layer helpers.
  *
  * FAIL-CLOSED POLICY: When a key is not found in the known label map,
- * formatter functions return a bracketed warning label (e.g. "[Unknown stage: xyz]")
- * instead of silently title-casing the raw key.  This makes unmapped
- * backend values visually obvious so they can be triaged rather than
- * rendered as plausible-looking product text.
+ * formatter functions return safe writer-facing fallback copy instead of
+ * exposing raw internal keys, IDs, or schema terms.
  */
 
 /** Formats an unmapped key into a visible warning label. */
-function unmappedKeyWarning(category: string, key: string): string {
-  return `[Unknown ${category}: ${key}]`;
+function unmappedKeyWarning(category: string): string {
+  return `${category} unavailable`;
 }
 
 /** Maps backend pipeline stage keys → human-readable labels. */
@@ -39,7 +37,7 @@ export const STAGE_LABELS: Record<string, string> = {
  * Returns a warning label for unmapped keys instead of silent title-casing.
  */
 export function formatStageLabel(key: string): string {
-  return STAGE_LABELS[key] ?? unmappedKeyWarning('stage', key);
+  return STAGE_LABELS[key] ?? unmappedKeyWarning('Workflow stage');
 }
 
 /** Maps backend artifact type strings → human-readable display names. */
@@ -72,7 +70,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
  * Returns a warning label for unmapped keys instead of silent title-casing.
  */
 export function formatArtifactType(type: string): string {
-  return ARTIFACT_TYPE_LABELS[type] ?? unmappedKeyWarning('type', type);
+  return ARTIFACT_TYPE_LABELS[type] ?? 'Document';
 }
 
 /**
@@ -82,7 +80,7 @@ export function formatArtifactType(type: string): string {
 export function formatQAStatus(status: string): string {
   if (status === 'pass') return 'Passed';
   if (status === 'fail') return 'Failed';
-  return unmappedKeyWarning('editorial review status', status);
+  return 'Review status unavailable';
 }
 
 /**
@@ -112,7 +110,7 @@ export const PROVIDER_FIELD_LABELS: Record<string, string> = {
  * Returns a warning label for unmapped keys.
  */
 export function formatProviderFieldLabel(key: string): string {
-  return PROVIDER_FIELD_LABELS[key] ?? unmappedKeyWarning('provider field', key);
+  return PROVIDER_FIELD_LABELS[key] ?? 'Connection setting';
 }
 
 /** Maps export file names/patterns → human-friendly display names and descriptions. */
@@ -173,9 +171,8 @@ export function formatExportFile(fileName: string): { label: string; description
     if (lower.includes(key)) return value;
   }
   // Fall back to cleaned-up file name with warning marker
-  const base = fileName.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
   return {
-    label: `[Unknown export file: ${base}]`,
+    label: 'Additional export file',
     description: 'Unrecognized project file — verify this file belongs to the current workflow.',
   };
 }
@@ -214,7 +211,7 @@ export const QUEUE_STATE_LABELS: Record<string, string> = {
 };
 
 export function formatQueueState(state: string): string {
-  return QUEUE_STATE_LABELS[state] ?? unmappedKeyWarning('queue state', state);
+  return QUEUE_STATE_LABELS[state] ?? 'Queue status unavailable';
 }
 
 /** Maps chapter approval status → writer-facing labels. */
@@ -226,7 +223,7 @@ export const APPROVAL_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatApprovalStatus(status: string): string {
-  return APPROVAL_STATUS_LABELS[status] ?? unmappedKeyWarning('approval status', status);
+  return APPROVAL_STATUS_LABELS[status] ?? 'Review status unavailable';
 }
 
 /** Maps revision lane keys → writer-facing labels. */
@@ -237,7 +234,7 @@ export const REVISION_LANE_LABELS: Record<string, string> = {
 };
 
 export function formatRevisionLane(lane: string): string {
-  return REVISION_LANE_LABELS[lane] ?? unmappedKeyWarning('revision lane', lane);
+  return REVISION_LANE_LABELS[lane] ?? 'Revision lane unavailable';
 }
 
 /** Maps review gate status → writer-facing labels. */
@@ -249,7 +246,7 @@ export const REVIEW_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatReviewStatus(status: string): string {
-  return REVIEW_STATUS_LABELS[status] ?? unmappedKeyWarning('review status', status);
+  return REVIEW_STATUS_LABELS[status] ?? 'Review status unavailable';
 }
 
 /** Maps editorial asset family keys → writer-facing display labels. */
@@ -263,7 +260,7 @@ export const EDITORIAL_ASSET_LABELS: Record<string, string> = {
 };
 
 export function formatEditorialAsset(key: string): string {
-  return EDITORIAL_ASSET_LABELS[key] ?? unmappedKeyWarning('editorial asset', key);
+  return EDITORIAL_ASSET_LABELS[key] ?? 'Editorial support file';
 }
 
 /** Maps severity keys → writer-facing labels. */
@@ -276,7 +273,7 @@ export const SEVERITY_LABELS: Record<string, string> = {
 };
 
 export function formatSeverity(severity: string): string {
-  return SEVERITY_LABELS[severity] ?? unmappedKeyWarning('severity', severity);
+  return SEVERITY_LABELS[severity] ?? 'Severity unavailable';
 }
 
 /** Maps freshness state values → writer-facing labels for dependency/impact visibility. */
@@ -288,7 +285,7 @@ export const FRESHNESS_STATE_LABELS: Record<string, string> = {
 };
 
 export function formatFreshnessState(state: string): string {
-  return FRESHNESS_STATE_LABELS[state] ?? unmappedKeyWarning('freshness', state);
+  return FRESHNESS_STATE_LABELS[state] ?? 'Update status unavailable';
 }
 
 /** Maps reconcile state values → writer-facing labels. */
@@ -300,7 +297,7 @@ export const RECONCILE_STATE_LABELS: Record<string, string> = {
 };
 
 export function formatReconcileState(state: string): string {
-  return RECONCILE_STATE_LABELS[state] ?? unmappedKeyWarning('reconcile state', state);
+  return RECONCILE_STATE_LABELS[state] ?? 'Review status unavailable';
 }
 
 /** Maps governing state values → writer-facing labels. */
@@ -315,7 +312,7 @@ export const GOVERNING_STATE_LABELS: Record<string, string> = {
 };
 
 export function formatGoverningState(state: string): string {
-  return GOVERNING_STATE_LABELS[state] ?? unmappedKeyWarning('governing state', state);
+  return GOVERNING_STATE_LABELS[state] ?? 'Governance status unavailable';
 }
 
 /** Maps workflow mode keys → writer-facing labels. */
@@ -341,7 +338,7 @@ export const WORKFLOW_MODE_NOTES: Record<string, string> = {
 };
 
 export function formatWorkflowMode(mode: string): string {
-  return WORKFLOW_MODE_LABELS[mode] ?? unmappedKeyWarning('workflow mode', mode);
+  return WORKFLOW_MODE_LABELS[mode] ?? 'Workflow mode unavailable';
 }
 
 export function formatWorkflowModeNote(
@@ -371,7 +368,7 @@ export const DEPENDENCY_RELATION_LABELS: Record<string, string> = {
 };
 
 export function formatDependencyRelation(relation: string): string {
-  return DEPENDENCY_RELATION_LABELS[relation] ?? unmappedKeyWarning('relation', relation);
+  return DEPENDENCY_RELATION_LABELS[relation] ?? 'Linked';
 }
 
 /** Maps impact level values → writer-facing labels. */
@@ -383,7 +380,7 @@ export const IMPACT_LEVEL_LABELS: Record<string, string> = {
 };
 
 export function formatImpactLevel(level: string): string {
-  return IMPACT_LEVEL_LABELS[level] ?? unmappedKeyWarning('impact level', level);
+  return IMPACT_LEVEL_LABELS[level] ?? 'Impact level unavailable';
 }
 
 // ---------------------------------------------------------------------------
@@ -399,7 +396,7 @@ export const CONSEQUENCE_TYPE_LABELS: Record<string, string> = {
 };
 
 export function formatConsequenceType(type: string): string {
-  return CONSEQUENCE_TYPE_LABELS[type] ?? unmappedKeyWarning('consequence type', type);
+  return CONSEQUENCE_TYPE_LABELS[type] ?? 'Consequence unavailable';
 }
 
 /** Maps impact classification values → writer-facing labels. */
@@ -411,7 +408,7 @@ export const IMPACT_CLASSIFICATION_LABELS: Record<string, string> = {
 };
 
 export function formatImpactClassification(classification: string): string {
-  return IMPACT_CLASSIFICATION_LABELS[classification] ?? unmappedKeyWarning('impact classification', classification);
+  return IMPACT_CLASSIFICATION_LABELS[classification] ?? 'Impact classification unavailable';
 }
 
 /** Maps reconcile record statuses → writer-facing labels. */
@@ -426,7 +423,7 @@ export const RECONCILE_RECORD_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatReconcileRecordStatus(status: string): string {
-  return RECONCILE_RECORD_STATUS_LABELS[status] ?? unmappedKeyWarning('reconcile status', status);
+  return RECONCILE_RECORD_STATUS_LABELS[status] ?? 'Review status unavailable';
 }
 
 /** Maps impact report statuses → writer-facing labels. */
@@ -437,7 +434,7 @@ export const IMPACT_REPORT_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatImpactReportStatus(status: string): string {
-  return IMPACT_REPORT_STATUS_LABELS[status] ?? unmappedKeyWarning('report status', status);
+  return IMPACT_REPORT_STATUS_LABELS[status] ?? 'Report status unavailable';
 }
 
 // ---------------------------------------------------------------------------
@@ -453,7 +450,7 @@ export const PROJECT_STATE_LABELS: Record<string, string> = {
 };
 
 export function formatProjectState(status: string): string {
-  return PROJECT_STATE_LABELS[status] ?? unmappedKeyWarning('project state', status);
+  return PROJECT_STATE_LABELS[status] ?? 'Project status unavailable';
 }
 
 /** Maps surface identifiers to writer-facing surface names. */
@@ -467,7 +464,7 @@ export const SURFACE_LABELS: Record<string, string> = {
 };
 
 export function formatSurfaceLabel(surface: string): string {
-  return SURFACE_LABELS[surface] ?? unmappedKeyWarning('surface', surface);
+  return SURFACE_LABELS[surface] ?? 'Workspace';
 }
 
 /** Surface description for explaining what each surface does. */
@@ -510,7 +507,7 @@ export const PROPOSAL_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatProposalStatus(status: string): string {
-  return PROPOSAL_STATUS_LABELS[status] ?? unmappedKeyWarning('proposal status', status);
+  return PROPOSAL_STATUS_LABELS[status] ?? 'Proposal status unavailable';
 }
 
 // ---------------------------------------------------------------------------
@@ -526,7 +523,7 @@ export const REVISION_TASK_STATUS_LABELS: Record<string, string> = {
 };
 
 export function formatRevisionTaskStatus(status: string): string {
-  return REVISION_TASK_STATUS_LABELS[status] ?? unmappedKeyWarning('revision task status', status);
+  return REVISION_TASK_STATUS_LABELS[status] ?? 'Task status unavailable';
 }
 
 // ---------------------------------------------------------------------------
@@ -541,5 +538,5 @@ export const PLANNING_MODEL_LABELS: Record<string, string> = {
 };
 
 export function formatPlanningModel(model: string): string {
-  return PLANNING_MODEL_LABELS[model] ?? unmappedKeyWarning('planning model', model);
+  return PLANNING_MODEL_LABELS[model] ?? 'Planning';
 }

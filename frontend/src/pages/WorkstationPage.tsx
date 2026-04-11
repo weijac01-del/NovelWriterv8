@@ -2743,7 +2743,11 @@ export function WorkstationPage() {
             </div>
           </div>
           <div style={{ padding: '4px 8px 0' }}>
+            <label className="text-xs text-muted" htmlFor="binder-search-input" style={{ display: 'block', marginBottom: 4 }}>
+              Binder search (current project outline)
+            </label>
             <input
+              id="binder-search-input"
               type="text"
               className="input"
               placeholder="Search documents…"
@@ -2814,7 +2818,11 @@ export function WorkstationPage() {
               </div>
             </div>
             <div className="workspace-library-filter-row">
+              <label className="text-xs text-muted" htmlFor="doc-library-search-input" style={{ marginRight: 8 }}>
+                Library search (project documents)
+              </label>
               <input
+                id="doc-library-search-input"
                 type="text"
                 className="input"
                 placeholder="Search documents…"
@@ -2879,10 +2887,9 @@ export function WorkstationPage() {
                 >
                   <div className="workspace-library-item-head">
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="workspace-library-item-title" title={artifact.artifact_id}>
+                      <div className="workspace-library-item-title">
                         {formatArtifactType(artifact.type)}
                       </div>
-                      <div className="workspace-library-item-id">{artifact.artifact_id}</div>
                     </div>
                     {artifact.lock_status ? (
                       <Badge
@@ -2893,7 +2900,6 @@ export function WorkstationPage() {
                   </div>
                   <div className="workspace-library-item-meta">
                     {artifact.revision_count != null ? <span>Version {artifact.revision_count}</span> : null}
-                    {artifact.checkpoint_id ? <span>{artifact.checkpoint_id}</span> : null}
                   </div>
                   <div className="workspace-library-item-actions">
                     <button

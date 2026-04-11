@@ -23,7 +23,7 @@ export function PlanningBinderRow({ chapter, selected, onSelect, disabled }: Pla
         <span>Arc: {chapter.emotional_arc}</span>
         <span>{chapter.word_count_target.toLocaleString()} words</span>
       </div>
-      <span className="planning-binder-row-chevron" aria-hidden>›</span>
+      <span className="planning-binder-row-chevron" aria-hidden>→</span>
     </button>
   );
 }

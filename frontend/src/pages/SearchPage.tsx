@@ -8,6 +8,11 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 const KIND_LABELS: Record<string, string> = { run: 'Workflow', artifact: 'Document' };
+const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
+  all: 'Global search across all projects, workflows, and documents.',
+  run: 'Global search limited to workflow runs.',
+  artifact: 'Global search limited to documents.',
+};
 
 export function SearchPage() {
   const navigate = useNavigate();
@@ -59,9 +64,10 @@ export function SearchPage() {
         <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
           <input
             className="input search-main-input"
-            placeholder="Search by project, chapter, workflow, or document…"
+            placeholder="Global search: project name, chapter title, workflow, or document…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            aria-label="Global workspace search"
           />
           {query.trim().length > 0 && query.trim().length < 2 && (
             <p className="text-xs text-muted">Type one more character to start searching.</p>
@@ -71,13 +77,14 @@ export function SearchPage() {
             <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('run')}>Workflows</button>
             <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('artifact')}>Documents</button>
           </div>
+          <p className="text-xs text-muted">{SCOPE_DESCRIPTIONS[scope]}</p>
         </div>
       </div>
 
       {query.trim().length < 2 ? (
         <EmptyState
           title="Search your writing workspace"
-          message="Start with a project name, chapter title, workflow ID, or document type."
+          message="Start with a project name, chapter title, workflow name, or document type."
           detail="Use filters above to focus results on workflows or documents."
         />
       ) : searchQuery.isLoading ? (
@@ -118,12 +125,11 @@ export function SearchPage() {
                               <strong>
                                 {typeof summary.title === 'string' && summary.title
                                   ? summary.title
-                                  : result.id}
+                                  : `${KIND_LABELS[result.kind] ?? 'Result'} result`}
                               </strong>
                               <div className="text-sm text-muted">
                                 {projectTitle ? `${projectTitle} · ` : ''}
                                 {KIND_LABELS[result.kind] ?? result.kind}
-                                {result.id !== summary.title ? ` · ${result.id}` : ''}
                               </div>
                             </div>
                             <div className="flex items-center gap-2">

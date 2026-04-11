@@ -16,10 +16,9 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
 
 const SORT_OPTIONS = [
-  { label: 'Name (A-Z)', value: 'id-asc' },
-  { label: 'Name (Z-A)', value: 'id-desc' },
+  { label: 'Document Type (A-Z)', value: 'id-asc' },
+  { label: 'Document Type (Z-A)', value: 'id-desc' },
   { label: 'Document Type', value: 'type' },
-  { label: 'Project', value: 'project' },
 ];
 
 export function ArtifactBrowserPage() {
@@ -35,8 +34,6 @@ export function ArtifactBrowserPage() {
   });
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
-  const [projectFilter, setProjectFilter] = useState(() => searchParams.get('project') ?? '');
-  const [runFilter, setRunFilter] = useState(() => searchParams.get('run') ?? '');
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
   const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
@@ -86,31 +83,12 @@ export function ArtifactBrowserPage() {
     const next = new URLSearchParams();
     if (search) next.set('q', search);
     if (typeFilter) next.set('type', typeFilter);
-    if (projectFilter) next.set('project', projectFilter);
-    if (runFilter) next.set('run', runFilter);
     if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
     if (lockFilter) next.set('lock', lockFilter);
     if (revisionFilter) next.set('revision', revisionFilter);
     if (scope === 'global') next.set('scope', 'global');
     setSearchParams(next, { replace: true });
-  }, [search, typeFilter, projectFilter, runFilter, sortBy, lockFilter, revisionFilter, scope, setSearchParams]);
-
-  const projectOptions = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          artifacts
-            .map((a) => a.project_id)
-            .filter((value): value is string => typeof value === 'string' && value.length > 0),
-        ),
-      ).map((v) => ({ label: v, value: v })),
-    [artifacts],
-  );
-
-  const runOptions = useMemo(
-    () => Array.from(new Set(artifacts.map((a) => a.checkpoint_id).filter(Boolean))).map((v) => ({ label: v, value: v })),
-    [artifacts],
-  );
+  }, [search, typeFilter, sortBy, lockFilter, revisionFilter, scope, setSearchParams]);
 
   const typeOptions = useMemo(
     () =>
@@ -122,9 +100,6 @@ export function ArtifactBrowserPage() {
 
   const filteredArtifacts = useMemo(() => {
     const result = artifacts.filter((artifact) => {
-      if (projectFilter && artifact.project_id !== projectFilter) return false;
-      if (runFilter && artifact.checkpoint_id !== runFilter) return false;
-
       const details = detailMap.get(artifact.artifact_id);
       const lockStatus = artifact.lock_status ?? details?.lockStatus;
       if (lockFilter === 'locked' && lockStatus !== 'locked') return false;
@@ -136,19 +111,16 @@ export function ArtifactBrowserPage() {
     });
 
     result.sort((a, b) => {
-      if (sortBy === 'id-desc') return b.artifact_id.localeCompare(a.artifact_id);
+      if (sortBy === 'id-desc') return formatArtifactType(b.type).localeCompare(formatArtifactType(a.type));
       if (sortBy === 'type') return a.type.localeCompare(b.type);
-      if (sortBy === 'project') return (a.project_id ?? '').localeCompare(b.project_id ?? '');
-      return a.artifact_id.localeCompare(b.artifact_id);
+      return formatArtifactType(a.type).localeCompare(formatArtifactType(b.type));
     });
 
     return result;
-  }, [artifacts, projectFilter, runFilter, detailMap, lockFilter, revisionFilter, sortBy]);
+  }, [artifacts, detailMap, lockFilter, revisionFilter, sortBy]);
 
   const handleFilterChange = useCallback((label: string, value: string) => {
     if (label === 'Document Type') setTypeFilter(value);
-    if (label === 'Project') setProjectFilter(value);
-    if (label === 'Workflow') setRunFilter(value);
     if (label === 'Lock Status') setLockFilter(value);
     if (label === 'Version') setRevisionFilter(value);
   }, []);
@@ -156,8 +128,6 @@ export function ArtifactBrowserPage() {
   const handleClear = useCallback(() => {
     setSearch('');
     setTypeFilter('');
-    setProjectFilter('');
-    setRunFilter('');
     setLockFilter('');
     setRevisionFilter('');
     setSortBy('id-asc');
@@ -172,24 +142,18 @@ export function ArtifactBrowserPage() {
 
   const columns = [
     {
-      key: 'artifact_id',
-      label: 'Document ID',
-      render: (row: ArtifactSummary) => <span className="text-mono text-sm truncate" title={row.artifact_id}>{row.artifact_id}</span>,
-    },
-    {
       key: 'type',
+      label: 'Document',
+      render: (row: ArtifactSummary) => (
+        <span className="badge badge-neutral">
+          {formatArtifactType(row.type)}
+        </span>
+      ),
+    },
+    {
+      key: 'summary',
       label: 'Document Type',
-      render: (row: ArtifactSummary) => <span className="badge badge-neutral">{formatArtifactType(row.type)}</span>,
-    },
-    {
-      key: 'project_id',
-      label: 'Project',
-      render: (row: ArtifactSummary) => <span className="text-sm">{row.project_id || '—'}</span>,
-    },
-    {
-      key: 'checkpoint_id',
-      label: 'Workflow',
-      render: (row: ArtifactSummary) => <span className="text-sm text-mono truncate" title={row.checkpoint_id || undefined}>{row.checkpoint_id || '—'}</span>,
+      render: () => <span className="text-sm">Ready to open in Writing Studio</span>,
     },
     {
       key: 'revision',
@@ -353,8 +317,6 @@ export function ArtifactBrowserPage() {
               value: typeFilter,
               options: typeOptions,
             },
-            { label: 'Project', value: projectFilter, options: projectOptions },
-            { label: 'Workflow', value: runFilter, options: runOptions },
             {
               label: 'Lock Status',
               value: lockFilter,

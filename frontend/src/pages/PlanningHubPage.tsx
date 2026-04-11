@@ -127,7 +127,7 @@ function BinderRow({ row, selected, onSelect }: BinderRowProps) {
         {row.pov && <span>POV: {row.pov}</span>}
         {row.target_words ? <span>{row.target_words.toLocaleString()} words</span> : null}
       </div>
-      <span className="planning-binder-row-chevron" aria-hidden>›</span>
+      <span className="planning-binder-row-chevron" aria-hidden>→</span>
     </button>
   );
 }
