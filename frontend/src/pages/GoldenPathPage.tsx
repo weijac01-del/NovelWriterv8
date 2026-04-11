@@ -48,7 +48,7 @@ export function GoldenPathPage() {
   const addToast = useAppStore((s) => s.addToast);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const setMode = useModeStore((s) => s.setMode);
-  const { currentProjectTitle } = useResolvedProject();
+  const { currentProjectTitle, currentProjectRecord } = useResolvedProject();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const routeProjectId = getProjectIdFromSearch(`?${searchParams.toString()}`);
@@ -117,19 +117,32 @@ export function GoldenPathPage() {
     return baseStep;
   }, [baseStep, progressQuery.data?.status]);
 
-  const initialGenre = searchParams.get('genre') ?? '';
-  const initialStructureModel = searchParams.get('structure') ?? '';
-  const initialSeed = searchParams.get('premise') ?? '';
+  const setupGenre = currentProjectRecord?.setup_context?.genre ?? '';
+  const setupStructureModel = currentProjectRecord?.setup_context?.structure_model ?? '';
+  const setupPremise = currentProjectRecord?.setup_context?.premise ?? '';
+  const setupTargetChapters = currentProjectRecord?.setup_context?.target_chapters ?? '';
+  const setupTargetWordCount = currentProjectRecord?.setup_context?.target_word_count ?? '';
+  const initialGenre = searchParams.get('genre') ?? setupGenre;
+  const initialStructureModel = searchParams.get('structure') ?? setupStructureModel;
+  const initialSeed = searchParams.get('premise') ?? setupPremise;
   const initialChapterCount = useMemo(() => {
     const raw = searchParams.get('chapter_count');
+    if (!raw && setupTargetChapters) {
+      const parsedProjectValue = Number(setupTargetChapters);
+      return Number.isFinite(parsedProjectValue) && parsedProjectValue > 0 ? parsedProjectValue : 12;
+    }
     const parsed = raw ? Number(raw) : NaN;
     return Number.isFinite(parsed) && parsed > 0 ? parsed : 12;
-  }, [searchParams]);
+  }, [searchParams, setupTargetChapters]);
   const initialWordCount = useMemo(() => {
     const raw = searchParams.get('word_count');
+    if (!raw && setupTargetWordCount) {
+      const parsedProjectValue = Number(setupTargetWordCount);
+      return Number.isFinite(parsedProjectValue) && parsedProjectValue > 0 ? parsedProjectValue : null;
+    }
     const parsed = raw ? Number(raw) : NaN;
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-  }, [searchParams]);
+  }, [searchParams, setupTargetWordCount]);
 
   // Create run mutation
   const createRunMutation = useMutation({
@@ -286,7 +299,7 @@ export function GoldenPathPage() {
           <LaunchStep
             onLaunch={handleLaunch}
             isSubmitting={createRunMutation.isPending}
-            initialTitle={currentProjectTitle ?? ''}
+            initialTitle={currentProjectTitle ?? currentProjectRecord?.title ?? ''}
             initialGenre={initialGenre}
             initialStructureModel={initialStructureModel}
             initialSeed={initialSeed}

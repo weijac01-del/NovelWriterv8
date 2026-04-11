@@ -25,7 +25,7 @@ describe('navigation contract', () => {
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
     expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'Project home — status, progress, next steps.',
+      'Project overview — status, progress, next steps.',
       'Novel design — structure, characters, planning docs.',
       'Write and edit documents.',
       'Plan chapters and story structure.',

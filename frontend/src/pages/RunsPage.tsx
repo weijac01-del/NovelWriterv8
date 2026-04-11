@@ -217,7 +217,7 @@ export function RunsPage() {
 
   return (
     <div className="runs-history-page">
-      {/* Secondary-view notice: Workflow History is summarized on Home */}
+      {/* Secondary-view notice: Workflow History is summarized on Project Overview */}
       <div
         className="card"
         style={{
@@ -229,14 +229,14 @@ export function RunsPage() {
         data-testid="runs-page-secondary-notice"
       >
         <p className="text-sm" style={{ margin: 0 }}>
-          <strong>Workflow history is summarized on Home.</strong>{' '}
+          <strong>Workflow history is summarized on Project Overview.</strong>{' '}
           This page is a detail view for workflows —{' '}
           <Link
             to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
             className="text-sm"
             style={{ textDecoration: 'underline' }}
           >
-            Go to Home
+            Go to Project Overview
           </Link>{' '}
           for your project command center.
         </p>

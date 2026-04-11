@@ -6,7 +6,7 @@ import { useModeStore } from '../store/modeStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
 import ModeIndicator from '../components/shared/ModeIndicator';
-import { buildProjectPath } from '../utils/projectRoutes';
+import { buildProjectPath, rewriteProjectScopedPath } from '../utils/projectRoutes';
 import { invalidateProjectScopedQueries } from '../utils/queryInvalidation';
 
 function statusVariant(status?: string) {
@@ -70,11 +70,11 @@ export function ProjectSelectionPage() {
     if (currentProjectId && currentProjectId !== projectId) {
       invalidateProjectScopedQueries(queryClient);
     }
-    setCurrentProject(projectId, projectTitle ?? projectId);
+    setCurrentProject(selectedRecord ?? projectId, projectTitle ?? projectId);
     useModeStore.getState().setMode(selectedRecord?.workflow_mode ?? null);
     const params = new URLSearchParams(location.search);
     const returnTo = params.get('return_to');
-    navigate(returnTo ?? buildProjectPath('/dashboard', projectId));
+    navigate(returnTo ? rewriteProjectScopedPath(returnTo, projectId) : buildProjectPath('/dashboard', projectId));
   };
 
   if (projectsQuery.isLoading && runsQuery.isLoading) {

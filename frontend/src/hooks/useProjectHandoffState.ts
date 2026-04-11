@@ -46,6 +46,8 @@ export function surfaceToPath(
       return buildProjectPath('/workstation', projectId, params);
     case 'planning-board':
       return buildProjectPath('/workstation', projectId, { tab: 'planning', ...params });
+    case 'blueprint':
+      return buildProjectPath('/blueprint', projectId, params);
     case 'export':
       return buildProjectPath('/export', projectId, params);
     case 'workflow':

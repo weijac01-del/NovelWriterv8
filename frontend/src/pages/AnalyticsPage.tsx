@@ -106,7 +106,7 @@ export function AnalyticsPage() {
 
   return (
     <div className="analytics-page">
-      {/* Secondary-view notice: Progress & Quality is summarized on Home */}
+      {/* Secondary-view notice: Progress & Quality is summarized on Project Overview */}
       <div
         className="card"
         style={{
@@ -118,14 +118,14 @@ export function AnalyticsPage() {
         data-testid="analytics-page-secondary-notice"
       >
         <p className="text-sm" style={{ margin: 0 }}>
-          <strong>Progress &amp; Quality is now summarized on Home.</strong>{' '}
+          <strong>Progress &amp; Quality is now summarized on Project Overview.</strong>{' '}
           This page provides the full analytics detail view —{' '}
           <Link
             to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
             className="text-sm"
             style={{ textDecoration: 'underline' }}
           >
-            Go to Home
+            Go to Project Overview
           </Link>{' '}
           for your project command center.
         </p>

@@ -92,6 +92,7 @@ class ProjectRecord(BaseModel):
     ) = None
     run_id: str | None = None
     spec_id: StableId | None = None
+    setup_context: dict[str, str] = Field(default_factory=dict)
     is_demo: bool = False
     created_at: str
     updated_at: str
@@ -1106,12 +1107,8 @@ class RevisionPassBriefDocument(BaseModel):
                     "pass_number": 1,
                     "scope": "manuscript",
                     "target_document_ids": ["CH-001", "CH-002"],
-                    "objectives": [
-                        "Clarify how evidence escalates public stakes."
-                    ],
-                    "guardrails": [
-                        "Do not collapse the institutional process into exposition."
-                    ],
+                    "objectives": ["Clarify how evidence escalates public stakes."],
+                    "guardrails": ["Do not collapse the institutional process into exposition."],
                     "governance": {
                         "lifecycle_state": "active",
                         "review_state": "approved",
@@ -1129,9 +1126,7 @@ class RevisionPassBriefDocument(BaseModel):
                             "impact_level": "material",
                             "freshness_state": "fresh",
                             "reconcile_state": "not_required",
-                            "summary": (
-                                "Derived from the governing revision plan."
-                            ),
+                            "summary": ("Derived from the governing revision plan."),
                         }
                     ],
                 }

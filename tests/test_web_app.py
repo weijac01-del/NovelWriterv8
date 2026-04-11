@@ -100,6 +100,85 @@ def test_dashboard_and_runs_endpoints(tmp_path: Path):
     assert projects.status_code == 200
 
 
+def test_create_project_persists_setup_context(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    response = client.post(
+        "/api/projects",
+        json={
+            "title": "Signal Fire",
+            "workflow_mode": "hybrid",
+            "context": {
+                "genre": "Fantasy",
+                "premise": "A hidden city wakes.",
+                "target_chapters": "24",
+            },
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["setup_context"] == {
+        "genre": "Fantasy",
+        "premise": "A hidden city wakes.",
+        "target_chapters": "24",
+    }
+
+    saved = web_app_module._load_project_record(payload["project_id"])
+    assert saved.setup_context == payload["setup_context"]
+
+
+def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: Path):
+    client = _build_client(tmp_path)
+    create_response = client.post(
+        "/api/projects",
+        json={"title": "Signal Fire", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert create_response.status_code == 200
+    project_id = create_response.json()["project_id"]
+
+    record = web_app_module._load_project_record(project_id)
+    record.spec_id = "SPEC-TEST-001"
+    web_app_module._save_project_record(record)
+
+    spec_payload = {
+        "metadata": {
+            "id": "SPEC-TEST-001",
+            "type": "novel_spec",
+            "status": "active",
+            "version": "v1.0",
+            "created": "2026-04-11",
+            "updated": "2026-04-11",
+            "depends_on": [],
+            "tags": ["blueprint"],
+            "provenance": {"source": "generated", "rights": "owned"},
+            "summary": "Blueprint for Signal Fire.",
+        },
+        "lock_status": "locked",
+        "revision_id": "SPEC-TEST-001",
+        "revision_history": ["SPEC-TEST-001"],
+    }
+    web_app_module._write_json(web_app_module._artifact_path("SPEC-TEST-001"), spec_payload)
+    planning_artifact_id = web_app_module._planning_artifact_id("SPEC-TEST-001")
+    web_app_module._write_json(
+        web_app_module._artifact_path(planning_artifact_id),
+        {
+            "metadata": {"id": planning_artifact_id, "type": "interim_planning_board"},
+            "spec_id": "SPEC-TEST-001",
+            "rows": [{"id": "ROW-001", "chapter_number": 1, "title": "Opening"}],
+            "canonical_order": ["ROW-001"],
+        },
+    )
+
+    response = client.get(f"/api/projects/{project_id}/handoff-state")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["workflow_status"] == "running"
+    assert payload["spec_locked"] is True
+    assert payload["recommended_surfaces"][0]["surface"] != "workflow"
+
+
 def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
     client = _build_client(tmp_path)
 

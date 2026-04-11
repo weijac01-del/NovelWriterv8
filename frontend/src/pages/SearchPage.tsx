@@ -55,7 +55,7 @@ export function SearchPage() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
+      <div className="card page-card--wide" style={{ marginBottom: '1rem' }}>
         <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
           <input
             className="input"
@@ -80,7 +80,7 @@ export function SearchPage() {
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />
       ) : (
-        <div className="card">
+        <div className="card page-card--wide">
           <div className="card-header">
             <h3 className="card-title">Results ({results.length})</h3>
           </div>

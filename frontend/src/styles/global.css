@@ -140,7 +140,7 @@
 
   /* Layout */
   --sidebar-width: 184px;
-  --sidebar-collapsed-width: 52px;
+  --sidebar-collapsed-width: 68px;
   --topbar-height: 56px;
   --inspector-width: 340px;
 }
@@ -393,6 +393,19 @@ img, svg {
   min-width: 0;
 }
 
+.sidebar-header--compact {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  height: auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+.sidebar-brand--compact {
+  width: 100%;
+  justify-content: center;
+}
+
 .sidebar-header-toggle {
   width: 28px;
   height: 28px;
@@ -428,6 +441,12 @@ img, svg {
   font-weight: var(--font-bold);
 }
 
+.sidebar-logo-icon--compact {
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
 .sidebar-nav {
   flex: 1;
   padding: var(--space-2);
@@ -441,7 +460,8 @@ img, svg {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
   padding-left: var(--space-2);
   border-radius: var(--radius-md);
   border-left: 3px solid transparent;
@@ -471,10 +491,13 @@ img, svg {
 }
 
 .sidebar-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: var(--text-lg);
   flex-shrink: 0;
-  width: 24px;
-  text-align: center;
+  width: 20px;
+  min-width: 20px;
 }
 
 /* Hide label text in collapsed state, center the icon */
@@ -486,7 +509,10 @@ img, svg {
 
 .global-rail.collapsed .sidebar-link,
 .project-rail.collapsed .sidebar-link {
+  width: 52px;
+  min-height: 44px;
   justify-content: center;
+  margin-inline: auto;
   padding: var(--space-2);
   border-left-color: transparent;
 }
@@ -563,6 +589,10 @@ img, svg {
   z-index: 10;
 }
 
+.topbar--minimal {
+  justify-content: center;
+}
+
 /* Left: surface label */
 .topbar-surface {
   flex: 0 0 auto;
@@ -582,7 +612,7 @@ img, svg {
 /* Center: command palette trigger */
 .topbar-cmd-trigger {
   flex: 1;
-  max-width: 400px;
+  max-width: 560px;
   min-width: 160px;
   height: 36px;
   display: flex;
@@ -692,6 +722,10 @@ img, svg {
   overflow-y: auto;
   padding: var(--space-4) var(--space-5);
   min-width: 0;
+}
+
+.page-card--wide {
+  width: 100%;
 }
 
 /* Inspector panel */
