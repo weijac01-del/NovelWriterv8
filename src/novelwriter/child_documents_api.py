@@ -514,7 +514,8 @@ async def save_child_document(
 
     # Auto-populate parent_blueprint_id with a placeholder when missing.
     if "parent_blueprint_id" not in merged or merged["parent_blueprint_id"] is None:
-        merged["parent_blueprint_id"] = f"SPEC-{project_id.replace('-', '')[:6].upper()}"
+        safe_id = (project_id or "UNKNOWN").replace("-", "")[:6].upper() or "000000"
+        merged["parent_blueprint_id"] = f"SPEC-{safe_id}"
 
     try:
         validated = model.model_validate(merged)

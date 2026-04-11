@@ -474,7 +474,7 @@ export function WorkstationPage() {
   useEffect(() => {
     if (graphQuery.isError) {
       console.error('[WorkstationPage] binder graph query failed:', graphQuery.error);
-      addToast('Writing Studio couldn\u2019t load the document graph. Try refreshing.', 'error');
+      addToast('Writing Studio couldn\'t load the document graph. Try refreshing.', 'error');
     }
   }, [graphQuery.isError, graphQuery.error, addToast]);
 

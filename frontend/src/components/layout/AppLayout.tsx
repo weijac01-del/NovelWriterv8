@@ -52,6 +52,7 @@ function navItemIsActive(to: string, pathname: string, search: string): boolean 
     return pathname === '/export' || pathname.startsWith('/export/');
   }
   if (to === '/dashboard') {
+    // /analytics is a sub-view of project progress, conceptually part of project overview
     return pathname === '/dashboard'
       || pathname === '/analytics' || pathname.startsWith('/analytics/');
   }
