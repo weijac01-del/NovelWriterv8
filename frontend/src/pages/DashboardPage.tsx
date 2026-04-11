@@ -442,6 +442,11 @@ export function DashboardPage() {
             </div>
           </div>
           <div className="card-body">
+            {handoff.workflow_substatus && (
+              <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+                {handoff.workflow_substatus}
+              </p>
+            )}
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
               <div className="card stat-card">
                 <div className="stat-card-label">Needs Attention</div>

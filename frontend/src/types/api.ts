@@ -1173,6 +1173,8 @@ export interface ProjectHandoffState {
   run_id: string | null;
   spec_id: string | null;
   workflow_status: 'not_started' | 'running' | 'completed' | 'failed';
+  workflow_phase?: string;
+  workflow_substatus?: string;
   spec_locked: boolean;
   qa_passed: boolean | null;
   revision_applied: boolean;

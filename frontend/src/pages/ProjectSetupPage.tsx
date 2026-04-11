@@ -101,7 +101,7 @@ export function ProjectSetupPage() {
         </div>
       </div>
 
-      <div className="card page-card--wide">
+      <div className="card" style={{ width: '100%' }}>
         <div className="card-body" style={{ display: 'grid', gap: '1.25rem' }}>
           {/* Title — only required field */}
           <label>

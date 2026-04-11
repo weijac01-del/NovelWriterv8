@@ -85,6 +85,7 @@ import {
   formatWorkflowStatus,
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { classifyApiError, describeApiError } from '../utils/apiErrors';
 import '../styles/workspace-density.css';
 
 /** Inline disclosure widget used inside the chapter console — replaces <details> */
@@ -1044,7 +1045,7 @@ export function WorkstationPage() {
       queryClient.invalidateQueries({ queryKey: ['planning-grid', projectId] });
       queryClient.invalidateQueries({ queryKey: ['workstation-graph', projectId] });
     },
-    onError: (error) => addToast(`Planning update failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
+    onError: (error) => addToast(describeApiError(error, `Planning update failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`), 'error'),
   });
 
   const planningReorderMutation = useMutation({
@@ -1099,7 +1100,7 @@ export function WorkstationPage() {
         createRevision: false,
       }));
     },
-    onError: (error) => addToast(`Save failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`, 'error'),
+    onError: (error) => addToast(describeApiError(error, `Save failed: ${error instanceof Error ? error.message : 'an unexpected error occurred — retry or check your connection'}`), 'error'),
   });
 
   const lockSpecMutation = useMutation({
@@ -1588,10 +1589,16 @@ export function WorkstationPage() {
       );
     }
     if (chapterPacketsQuery.isError) {
+      const unavailable = classifyApiError(chapterPacketsQuery.error) === 'feature_unavailable';
       return (
-        <p className="text-sm text-danger">
-          Couldn&apos;t load the chapter queue.
-        </p>
+        <div className="card" style={{ padding: 'var(--space-4)' }}>
+          <p className="text-sm text-danger">
+            {unavailable ? 'Chapter queue is unavailable for this project.' : 'Couldn&apos;t load the chapter queue.'}
+          </p>
+          <p className="text-xs text-muted">
+            {unavailable ? 'Feature unavailable (endpoint not present), not an empty queue.' : 'Retry to restore chapter packet data.'}
+          </p>
+        </div>
       );
     }
     if (!chapterPacketsQuery.data) return <LoadingSpinner size="sm" message="Loading chapters…" />;
@@ -2184,7 +2191,17 @@ export function WorkstationPage() {
             <button className={`planning-view-tab ${planningView === 'outliner' ? 'active' : ''}`} onClick={() => setPlanningView('outliner')}>Outliner</button>
             <button className={`planning-view-tab ${planningView === 'corkboard' ? 'active' : ''}`} onClick={() => setPlanningView('corkboard')}>Corkboard</button>
           </div>
-          {planningQuery.isLoading ? (
+          {planningQuery.isError ? (
+            <EmptyState
+              variant="error"
+              title={classifyApiError(planningQuery.error) === 'feature_unavailable' ? 'Planning grid unavailable' : 'Couldn’t load planning grid'}
+              message={classifyApiError(planningQuery.error) === 'feature_unavailable'
+                ? 'This project does not expose the planning-grid endpoint yet.'
+                : 'Planning data could not be loaded.'}
+              detail="This is distinct from an empty plan. Retry when the endpoint is available."
+              action={{ label: 'Retry', onClick: () => planningQuery.refetch() }}
+            />
+          ) : planningQuery.isLoading ? (
             <LoadingSpinner size="sm" message="Loading scene plan…" />
           ) : (
             <>

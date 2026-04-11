@@ -10665,25 +10665,107 @@ def create_app() -> FastAPI:
             "spec_id": spec_id,
         }
 
-        # Project state derived from durable project evidence, not session alone.
+        # Workflow completion state from durable project evidence + session state.
         workflow_status = "not_started"
-        qa_passed = session_result.get("qa_passed")
-        revision_applied = (
-            bool(session_result.get("revision_applied", False)) or revision_payload is not None
-        )
+        workflow_phase = "no_work_started"
+        workflow_substatus = "No Blueprint or planning evidence yet."
+        spec_locked = False
+        qa_passed = None
+        revision_applied = False
+        planning_ready = False
         has_editorial_issues = False
-        if isinstance(session_result.get("error"), dict):
-            has_editorial_issues = len(session_result["error"].get("issues", [])) > 0
-        if qa_passed is False:
-            has_editorial_issues = True
-        if any(
-            str(packet.get("queue_state") or "") in {"qa_blocked", "revision_required"}
-            or bool(packet.get("blocking_reasons"))
-            for packet in chapter_packets
-        ):
-            has_editorial_issues = True
+        has_planning_artifacts = False
+        has_drafting_activity = False
+        has_revision_or_export_activity = False
+        has_blueprint = False
+        has_locked_blueprint = False
+        has_active_run = False
+        has_failed_run = False
+
+        if session is not None:
+            has_active_run = (session.status or "").strip().lower() == "running"
+            has_failed_run = (session.status or "").strip().lower() == "failed"
+            workflow_status = session.status or "not_started"
+            result_data = session.result if isinstance(session.result, dict) else {}
+            spec_locked = bool(result_data.get("spec_locked", False))
+            qa_passed = result_data.get("qa_passed")
+            revision_applied = bool(result_data.get("revision_applied", False))
+            planning_summary = _golden_path_planning_summary(result_data)
+            planning_ready = (
+                planning_summary is not None and planning_summary.get("chapter_count", 0) > 0
+            )
+            error_info = result_data.get("error")
+            if isinstance(error_info, dict):
+                has_editorial_issues = len(error_info.get("issues", [])) > 0
+            elif qa_passed is False:
+                has_editorial_issues = True
+
+        try:
+            project_artifacts = _read_artifacts()
+            scoped_artifacts = [
+                a for a in project_artifacts if isinstance(a, dict) and a.get("project_id") == project_id
+            ]
+            has_planning_artifacts = any(
+                (a.get("type") in {"beat_sheet", "character_summary", "chapter_outline", "world_notes", "theme_statement", "scene_cards"})
+                for a in scoped_artifacts
+            )
+            has_blueprint = any((a.get("type") == "novel_spec") for a in scoped_artifacts)
+            has_locked_blueprint = any(
+                (a.get("type") == "novel_spec" and a.get("lock_status") == "locked")
+                for a in scoped_artifacts
+            ) or spec_locked
+            has_drafting_activity = any(
+                (a.get("type") in {"chapter_draft", "manuscript", "chapter_packet"})
+                for a in scoped_artifacts
+            )
+            has_revision_or_export_activity = any(
+                (a.get("type") in {"revision", "revision_plan", "export_package"})
+                for a in scoped_artifacts
+            )
+        except Exception:
+            logger.debug("Unable to inspect artifact evidence for project %s", project_id)
+
+        # Keep public enum shape but derive it semantically from evidence.
+        if has_active_run:
+            workflow_status = "running"
+            workflow_phase = "guided_workflow_active"
+            workflow_substatus = "A guided workflow run is currently active."
+        elif has_failed_run:
+            workflow_status = "failed"
+            workflow_phase = "workflow_failed"
+            workflow_substatus = "The latest guided workflow run failed."
+        elif has_revision_or_export_activity or revision_applied or qa_passed is True:
+            workflow_status = "completed"
+            workflow_phase = "drafting_revision_export_activity"
+            workflow_substatus = "Drafting/revision/export activity is present."
+        elif has_drafting_activity:
+            workflow_status = "running"
+            workflow_phase = "planning_complete_drafting_not_complete"
+            workflow_substatus = "Drafting has started, but revision/export completion is not yet evidenced."
+        elif planning_ready or has_planning_artifacts:
+            workflow_status = "running"
+            workflow_phase = "planning_exists_drafting_not_started"
+            workflow_substatus = "Planning evidence exists, but drafting has not started."
+        elif has_blueprint and not has_locked_blueprint:
+            workflow_status = "running"
+            workflow_phase = "blueprint_exists_not_locked"
+            workflow_substatus = "Blueprint exists but is not locked yet."
+        elif has_locked_blueprint and not (planning_ready or has_planning_artifacts):
+            workflow_status = "running"
+            workflow_phase = "blueprint_locked_planning_not_seeded"
+            workflow_substatus = "Blueprint is locked, but planning has not been seeded."
+        elif record.spec_id and not has_blueprint:
+            workflow_status = "running"
+            workflow_phase = "setup_exists_blueprint_not_created"
+            workflow_substatus = "Project setup exists, but a Blueprint has not been created yet."
+        else:
+            workflow_status = "not_started"
+            workflow_phase = "no_work_started"
+            workflow_substatus = "No durable Blueprint, planning, or drafting evidence found yet."
 
         result["workflow_status"] = workflow_status
+        result["workflow_phase"] = workflow_phase
+        result["workflow_substatus"] = workflow_substatus
         result["spec_locked"] = spec_locked
         result["qa_passed"] = qa_passed
         result["revision_applied"] = revision_applied

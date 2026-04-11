@@ -97,6 +97,7 @@ export function AppLayout() {
   const { handoff } = useProjectHandoffState(hasProject ? activeProjectId : null);
 
   const shownToastIds = useRef(new Set<string>());
+  const missingProjectNoticeRef = useRef<string | null>(null);
   useEffect(() => {
     for (const t of toasts) {
       if (shownToastIds.current.has(t.id)) continue;
@@ -124,6 +125,13 @@ export function AppLayout() {
     params.set(RETURN_TO_PARAM, currentDestination);
     navigate(`/projects?${params.toString()}`, { replace: true });
   }, [location.pathname, location.search, navigate, projectPathBlocked, resolution]);
+
+  useEffect(() => {
+    if (resolution === 'invalid' && requestedProjectId && missingProjectNoticeRef.current !== requestedProjectId) {
+      missingProjectNoticeRef.current = requestedProjectId;
+      toast.warning(`Project ${requestedProjectId} could not be found. Select a project to continue.`);
+    }
+  }, [requestedProjectId, resolution]);
 
   const gateParams = new URLSearchParams(location.search);
   const showProjectGateNotice = location.pathname === '/projects' && gateParams.get(PROJECT_GATE_PARAM) === '1' && !hasProject;
@@ -233,6 +241,11 @@ export function AppLayout() {
               {handoff.has_editorial_issues && <StatusWarning size={14} aria-label="Editorial issues" />}
               {handoff.is_export_ready && <StatusOk size={14} aria-label="Export ready" />}
             </div>
+          )}
+          {!projectRailCollapsed && handoff?.workflow_substatus && (
+            <p className="text-xs text-muted" style={{ marginTop: 2 }}>
+              {handoff.workflow_substatus}
+            </p>
           )}
         </div>
           <nav className="sidebar-nav" aria-label="Project navigation">

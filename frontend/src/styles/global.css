@@ -515,6 +515,7 @@ img, svg {
   margin-inline: auto;
   padding: var(--space-2);
   border-left-color: transparent;
+  min-height: 36px;
 }
 
 .global-rail.collapsed .sidebar-link.active,
@@ -522,6 +523,7 @@ img, svg {
   background: rgba(59, 130, 246, 0.30);
   border-left-color: var(--color-blue-400);
   padding-left: calc(var(--space-2) - 3px);
+  padding-right: calc(var(--space-2) - 3px);
 }
 
 .global-rail.collapsed .sidebar-link-label,
@@ -612,7 +614,7 @@ img, svg {
 /* Center: command palette trigger */
 .topbar-cmd-trigger {
   flex: 1;
-  max-width: 560px;
+  max-width: none;
   min-width: 160px;
   height: 36px;
   display: flex;
@@ -673,7 +675,7 @@ img, svg {
   align-items: center;
   gap: var(--space-2);
   flex-shrink: 0;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 /* Project indicator in topbar */

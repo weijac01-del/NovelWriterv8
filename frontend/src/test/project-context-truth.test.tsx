@@ -16,6 +16,7 @@ import { useAppStore } from '../store/appStore';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 
 vi.mock('../api/client', () => ({
+  ApiError: class ApiError extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } },
   getProject: vi.fn(),
   getProjects: vi.fn().mockResolvedValue({ projects: [] }),
   getRuns: vi.fn().mockResolvedValue({ runs: [] }),
@@ -23,7 +24,7 @@ vi.mock('../api/client', () => ({
   getProjectHandoffState: vi.fn(),
 }));
 
-import { getProject, getProjects, getRuns } from '../api/client';
+import { ApiError, getProject, getProjects, getRuns } from '../api/client';
 import App from '../App';
 
 describe('project context truth', () => {
@@ -54,7 +55,7 @@ describe('project context truth', () => {
   });
 
   it('invalid_project_route_shows_invalid_gate_not_selected_state', async () => {
-    vi.mocked(getProject).mockRejectedValue(new Error('missing project') as never);
+    vi.mocked(getProject).mockRejectedValue(new ApiError(404, 'missing project') as never);
 
     const { DashboardPage } = await import('../pages/DashboardPage');
     renderWithProviders(
@@ -92,7 +93,7 @@ describe('project context truth', () => {
   });
 
   it('stale_store_project_does_not_satisfy_invalid_route_project', async () => {
-    vi.mocked(getProject).mockRejectedValue(new Error('not found') as never);
+    vi.mocked(getProject).mockRejectedValue(new ApiError(404, 'not found') as never);
 
     const { DashboardPage } = await import('../pages/DashboardPage');
     renderWithProviders(

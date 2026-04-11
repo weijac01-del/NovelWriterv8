@@ -32,6 +32,7 @@ import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { classifyApiError, describeApiError } from '../utils/apiErrors';
 import { PlanningBoardTabs, type PlanningView } from '../components/planning/PlanningBoardTabs';
 import { getPlanningPanelId, getPlanningTabId } from '../components/planning/planningTabA11y';
 import { reorderChapterIds } from '../utils/planning';
@@ -296,6 +297,7 @@ export function PlanningHubPage() {
   const specExists = (specCheckQuery.data?.artifacts ?? []).some((a) => a.type === 'novel_spec');
 
   const rows: PlanningRow[] = gridQuery.data?.rows ?? [];
+  const planningUnavailable = classifyApiError(gridQuery.error) === 'feature_unavailable';
   const rowOrder = gridQuery.data?.canonical_order ?? rows.map((r) => r.id);
   const orderedRows = rowOrder
     .map((id) => rows.find((r) => r.id === id))
@@ -316,7 +318,7 @@ export function PlanningHubPage() {
       addToast('Planning board seeded from Blueprint.', 'success');
     },
     onError: (error: Error) => {
-      addToast(`Failed to seed planning board: ${error.message}`, 'error');
+      addToast(describeApiError(error, `Failed to seed planning board: ${error.message}`), 'error');
     },
   });
 
@@ -328,7 +330,7 @@ export function PlanningHubPage() {
       queryClient.invalidateQueries({ queryKey: ['planning-grid', currentProjectId] });
     },
     onError: (error: Error) => {
-      addToast(`Reorder failed: ${error.message}`, 'error');
+      addToast(describeApiError(error, `Reorder failed: ${error.message}`), 'error');
     },
   });
 
@@ -343,7 +345,7 @@ export function PlanningHubPage() {
     },
     onError: (error: Error) => {
       setSavingRowId(null);
-      addToast(`Failed to save chapter: ${error.message}`, 'error');
+      addToast(describeApiError(error, `Failed to save chapter: ${error.message}`), 'error');
     },
   });
 
@@ -376,12 +378,17 @@ export function PlanningHubPage() {
   }
 
   if (gridQuery.isError) {
+    const kind = classifyApiError(gridQuery.error);
     return (
       <EmptyState
         variant="error"
-        title="Couldn't load Planning Board"
-        message="Planning Board is temporarily unavailable for this project."
-        detail="Retry to restore chapter order, structure views, and planning actions."
+        title={planningUnavailable ? 'Planning Board unavailable' : "Couldn't load Planning Board"}
+        message={planningUnavailable
+          ? 'This project does not expose the Planning Board endpoint yet.'
+          : 'Planning Board could not be loaded for this project.'}
+        detail={kind === 'fetch_failed'
+          ? 'Retry to restore chapter order, structure views, and planning actions.'
+          : 'This is not an empty board; this feature is currently unavailable.'}
         action={{ label: 'Retry', onClick: () => gridQuery.refetch() }}
       />
     );

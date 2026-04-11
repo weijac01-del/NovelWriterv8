@@ -2,12 +2,13 @@ import { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 import { getProject } from '../api/client';
+import { classifyApiError } from '../utils/apiErrors';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
 import type { ProjectRecord } from '../types/api';
 
-export type ProjectResolutionState = 'missing' | 'resolving' | 'resolved' | 'invalid';
+export type ProjectResolutionState = 'missing' | 'resolving' | 'resolved' | 'invalid' | 'error';
 
 interface ResolvedProjectContext {
   currentProjectId: string | null;
@@ -52,11 +53,13 @@ export function useResolvedProject(): ResolvedProjectContext {
     }
   }, [projectQuery.data, setCurrentProject, setMode]);
 
+  const isMissingProject = classifyApiError(projectQuery.error) === 'missing_project';
+
   useEffect(() => {
-    if (!requestedProjectId || !projectQuery.isError) return;
+    if (!requestedProjectId || !projectQuery.isError || !isMissingProject) return;
     clearCurrentProject();
     resetMode();
-  }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId]);
+  }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId, isMissingProject]);
 
   const currentProjectRecord = projectQuery.data ?? null;
   const currentProjectId = currentProjectRecord?.project_id
@@ -65,8 +68,10 @@ export function useResolvedProject(): ResolvedProjectContext {
 
   let resolution: ProjectResolutionState = 'missing';
   if (requestedProjectId) {
-    if (projectQuery.isError) {
+    if (projectQuery.isError && isMissingProject) {
       resolution = 'invalid';
+    } else if (projectQuery.isError) {
+      resolution = 'error';
     } else if (projectQuery.data) {
       resolution = 'resolved';
     } else {

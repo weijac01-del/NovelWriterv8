@@ -16,10 +16,12 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import type { ProjectRecord } from '../types/api';
 
 vi.mock('../api/client', () => ({
+  ApiError: class ApiError extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } },
   getProject: vi.fn(),
 }));
 
 import { getProject } from '../api/client';
+import { ApiError } from '../api/client';
 
 const FULL_RECORD: ProjectRecord = {
   project_id: 'PROJ-RESOLVED',
@@ -140,7 +142,7 @@ describe('useResolvedProject', () => {
   });
 
   it('returns_invalid_and_clears_store_on_query_error', async () => {
-    vi.mocked(getProject).mockRejectedValue(new Error('not found') as never);
+    vi.mocked(getProject).mockRejectedValue(new ApiError(404, 'not found') as never);
 
     renderHook('/?project_id=PROJ-BAD', {
       seedStore: {
@@ -158,6 +160,19 @@ describe('useResolvedProject', () => {
     await waitFor(() =>
       expect(useAppStore.getState().currentProjectId).toBeNull(),
     );
+  });
+
+  it('returns_error_without_clearing_store_on_non_404_error', async () => {
+    vi.mocked(getProject).mockRejectedValue(new ApiError(500, 'server unavailable') as never);
+    renderHook('/?project_id=PROJ-OLD', {
+      seedStore: {
+        currentProjectId: 'PROJ-OLD',
+        currentProjectTitle: 'Old',
+        currentProjectRecord: { ...FULL_RECORD, project_id: 'PROJ-OLD', title: 'Old' },
+      },
+    });
+    await waitFor(() => expect(screen.getByTestId('resolution')).toHaveTextContent('error'));
+    expect(useAppStore.getState().currentProjectId).toBe('PROJ-OLD');
   });
 
   it('does_not_reuse_stale_stored_record_for_different_requested_project', () => {

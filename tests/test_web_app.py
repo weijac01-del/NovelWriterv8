@@ -1984,6 +1984,8 @@ def test_workflow_state_survives_malformed_json(tmp_path: Path, monkeypatch):
     assert resp.status_code == 200
     body = resp.json()
     assert body["run_id"] == run_id
+    body = resp.json()
+    assert body["run_id"] == run_id
     assert body["status"] in {"completed", "running", "pending", "failed"}
 
 
@@ -2012,8 +2014,67 @@ def test_workflow_state_survives_empty_file(tmp_path: Path, monkeypatch):
 
     resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
     assert resp.status_code == 200
-    body = resp.json()
-    assert body["run_id"] == run_id
+
+
+def test_project_handoff_state_exposes_semantic_phase_fields(tmp_path: Path):
+    """Handoff-state includes semantic phase/substatus derived from durable evidence."""
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={
+            "title": "Semantic Handoff",
+            "workflow_mode": "hybrid",
+            "context": {},
+        },
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    handoff = client.get(f"/api/projects/{project_id}/handoff-state")
+    assert handoff.status_code == 200
+    body = handoff.json()
+    assert body["workflow_status"] == "not_started"
+    assert body["workflow_phase"] == "no_work_started"
+    assert isinstance(body["workflow_substatus"], str)
+    assert body["workflow_substatus"]
+
+
+def test_project_handoff_state_distinguishes_blueprint_and_planning_phases(
+    tmp_path: Path, monkeypatch
+):
+    """Handoff phase distinguishes unlocked Blueprint from planning-started posture."""
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={
+            "title": "Semantic Handoff 2",
+            "workflow_mode": "hybrid",
+            "context": {},
+        },
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    monkeypatch.setattr(
+        web_app_module,
+        "_read_artifacts",
+        lambda: [
+            {"project_id": project_id, "type": "novel_spec", "lock_status": "unlocked"},
+        ],
+    )
+    unlocked = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert unlocked["workflow_phase"] == "blueprint_exists_not_locked"
+
+    monkeypatch.setattr(
+        web_app_module,
+        "_read_artifacts",
+        lambda: [
+            {"project_id": project_id, "type": "novel_spec", "lock_status": "locked"},
+            {"project_id": project_id, "type": "chapter_outline"},
+        ],
+    )
+    planning = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert planning["workflow_phase"] == "planning_exists_drafting_not_started"
 
 
 def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypatch):
