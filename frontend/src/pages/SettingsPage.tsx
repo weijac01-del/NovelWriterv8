@@ -25,6 +25,7 @@ export function SettingsPage() {
   const [showTechnical, setShowTechnical] = useState(false);
   const theme = useAppStore((s) => s.theme);
   const setTheme = useAppStore((s) => s.setTheme);
+  const addToast = useAppStore((s) => s.addToast);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['providers'],
     queryFn: getProviders,
@@ -50,7 +51,7 @@ export function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Configure your writing engines and workspace preferences.</p>
+          <p className="page-subtitle">Adjust workspace appearance and writing engine connections.</p>
         </div>
       </div>
 
@@ -61,7 +62,10 @@ export function SettingsPage() {
             <button
               key={option.key}
               className="theme-toggle"
-              onClick={() => setTheme(option.key)}
+              onClick={() => {
+                setTheme(option.key);
+                addToast(`Appearance saved: ${option.label} theme.`, 'success');
+              }}
               style={theme === option.key ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)', fontWeight: 600 } : undefined}
             >
               <span>{option.icon}</span>
@@ -72,7 +76,7 @@ export function SettingsPage() {
       </Card>
 
       <div style={{ marginTop: 'var(--space-4)' }}>
-      <Card title="Writing engines" subtitle="Provider status used by Workflow and Writing Studio.">
+      <Card title="Writing engines" subtitle="Connect and monitor engines used by Workflow and Writing Studio.">
         <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
           <p className="text-sm text-muted">{providers.length} engine{providers.length === 1 ? '' : 's'} configured</p>
           <button className="btn btn-ghost btn-sm" onClick={() => setShowTechnical((v) => !v)}>

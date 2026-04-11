@@ -90,6 +90,11 @@ export function ProjectSelectionPage() {
           <h1 className="page-title">Projects</h1>
           <p className="page-subtitle">Select a project to open its governed writing workspace.</p>
         </div>
+        <div className="page-actions">
+          <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
+            Create New Project
+          </button>
+        </div>
       </div>
 
       {/* ── Welcome Back Banner (returning users with a previous project) ── */}
@@ -185,8 +190,13 @@ export function ProjectSelectionPage() {
                     )}
                     {isCurrent && <Badge label="Current" variant="success" />}
                   </div>
+                  <div className="project-card-quick-actions" aria-hidden="true">
+                    <span className="project-card-quick-chip">Rename</span>
+                    <span className="project-card-quick-chip">Duplicate</span>
+                    <span className="project-card-quick-chip">Delete</span>
+                  </div>
                   <div className="project-card-action">
-                    {isCurrent ? 'Open Project Overview →' : 'Open project →'}
+                    {isCurrent ? 'Open Project Overview' : 'Open Project'}
                   </div>
                 </button>
               );

@@ -44,7 +44,6 @@ export function SortablePlanningCard({ chapter, selected, onSelect }: SortablePl
           {chapter.key_events.slice(0, 3).map((event) => <li key={event}>{event}</li>)}
         </ul>
       </button>
-      <div className="cork-card-hint">Use handle to drag. Click card to focus.</div>
     </article>
   );
 }

@@ -98,6 +98,9 @@ export function ProjectSetupPage() {
           <p className="page-subtitle">
             Give your novel a working title and choose how you want to work. You can always change details later.
           </p>
+          <p className="text-sm text-muted" style={{ marginTop: '0.35rem' }}>
+            Required: <strong>Working title</strong>. All other fields are optional setup helpers.
+          </p>
         </div>
       </div>
 
@@ -156,6 +159,7 @@ export function ProjectSetupPage() {
                 className="input"
                 type="number"
                 min={1}
+                inputMode="numeric"
                 placeholder="e.g., 25"
                 value={targetChapters}
                 onChange={(e) => setTargetChapters(e.target.value)}
@@ -169,6 +173,7 @@ export function ProjectSetupPage() {
                 className="input"
                 type="number"
                 min={1}
+                inputMode="numeric"
                 placeholder="e.g., 80000"
                 value={targetWordCount}
                 onChange={(e) => setTargetWordCount(e.target.value)}
@@ -181,6 +186,9 @@ export function ProjectSetupPage() {
             <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
               Story structure model
             </div>
+            <p className="text-xs text-muted" style={{ marginBottom: '0.4rem' }}>
+              Choose a framework to shape chapter pacing and Blueprint guidance.
+            </p>
             <select
               className="select"
               value={structureModel}

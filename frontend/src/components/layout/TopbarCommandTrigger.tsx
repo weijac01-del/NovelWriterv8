@@ -31,7 +31,7 @@ export function TopbarCommandTrigger({ onClick }: TopbarCommandTriggerProps) {
       data-testid="cmd-palette-trigger"
     >
       <CommandIcon size={16} aria-hidden="true" />
-      <span className="topbar-cmd-placeholder">Go to surface, search…</span>
+      <span className="topbar-cmd-placeholder">Jump to pages or search projects…</span>
       <kbd className="topbar-cmd-hint">{shortcutHint}</kbd>
     </motion.button>
   );

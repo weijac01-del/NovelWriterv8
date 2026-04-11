@@ -98,7 +98,6 @@ function SortableRowCard({ row, selected, onSelect }: SortableRowCardProps) {
         </div>
         {row.status && <div className="cork-meta" style={{ marginTop: 2 }}>Status: {row.status}</div>}
       </button>
-      <div className="cork-card-hint">Use handle to drag. Click card to focus.</div>
     </article>
   );
 }
@@ -236,7 +235,7 @@ function OutlinerRow({ row, selected, onSelect, onSave, saving }: OutlinerRowPro
               onClick={startEdit}
               style={{ marginLeft: 8, flexShrink: 0 }}
             >
-              Edit
+              Edit chapter
             </button>
           </div>
           {row.notes && <p className="text-sm" style={{ marginTop: 4 }}>{row.notes}</p>}

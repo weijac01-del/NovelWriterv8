@@ -51,18 +51,21 @@ export function SearchPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Search</h1>
-          <p className="page-subtitle">Search across your projects, workflows, and documents to pick up where you left off.</p>
+          <p className="page-subtitle">Find chapters, workflows, and project documents fast.</p>
         </div>
       </div>
 
-      <div className="card page-card--wide" style={{ marginBottom: '1rem' }}>
+      <div className="card page-card--wide search-toolbar-card" style={{ marginBottom: '1rem' }}>
         <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
           <input
-            className="input"
-            placeholder="Search all project data…"
+            className="input search-main-input"
+            placeholder="Search by project, chapter, workflow, or document…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+          {query.trim().length > 0 && query.trim().length < 2 && (
+            <p className="text-xs text-muted">Type one more character to start searching.</p>
+          )}
           <div className="flex gap-2 flex-wrap">
             <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('all')}>All</button>
             <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setScope('run')}>Workflows</button>
@@ -74,8 +77,8 @@ export function SearchPage() {
       {query.trim().length < 2 ? (
         <EmptyState
           title="Search your writing workspace"
-          message="Use at least 2 characters to search projects, workflow history, and governed documents."
-          detail="Tip: search by project title, workflow ID, or document type to narrow results quickly."
+          message="Start with a project name, chapter title, workflow ID, or document type."
+          detail="Use filters above to focus results on workflows or documents."
         />
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />

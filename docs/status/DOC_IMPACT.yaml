@@ -4,23 +4,20 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass resolves truth-model blockers by making legacy run execution explicitly
-  disclose deterministic mock mode, fail-closing project handoff readiness when
-  governance services are unavailable, and tightening workflow-status semantics so
-  in-progress blueprint/planning evidence no longer reports as not_started.
+  This pass is a UI/UX polish update focused on frontend layout density, active-state
+  signaling, affordance, and writer-facing copy. It does not change product truth,
+  governance behavior, operational modes, or open issue status tracked in CURRENT_STATE
+  and ACTIVE_ISSUES.
 related_code_paths:
-  - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/App.tsx
-  - frontend/src/test/blueprint-child-payload-truth.test.tsx
-  - frontend/src/test/app-redirect.test.tsx
-  - src/novelwriter/web/app.py
-  - tests/test_web_app.py
-  - frontend/src/api/client.ts
-  - frontend/src/utils/apiErrors.ts
-  - frontend/src/test/api-errors-classification.test.ts
-  - frontend/src/test/api-client-error.test.ts
+  - frontend/src/components/layout/TopbarCommandTrigger.tsx
+  - frontend/src/pages/ProjectSelectionPage.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/SearchPage.tsx
+  - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/components/planning/SortablePlanningCard.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/styles/planning-board.css
 verification_summary:
-  - "pytest tests/test_web_app.py -q -k \"create_run_and_artifacts_endpoint or handoff_state\""
-  - "npm test --prefix frontend -- api-errors-classification.test.ts"
-  - "npm test --prefix frontend -- api-client-error.test.ts"
+  - "cd frontend && npm run lint"
   - "cd frontend && npx tsc -b --noEmit"
