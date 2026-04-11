@@ -71,8 +71,8 @@ function defaultDraft(docType: ChildDocumentType, projectRecord?: ProjectRecord 
       return { setting_overview: '', locations: [], world_rules: [], rules: [] };
     case 'chapter_outline_document':
       return {
-        chapter_count: Number(setupValue(projectRecord, 'target_chapters') || 0),
-        target_word_count: Number(setupValue(projectRecord, 'target_word_count') || 0),
+        chapter_count: asNumber(Number(setupValue(projectRecord, 'target_chapters'))),
+        target_word_count: asNumber(Number(setupValue(projectRecord, 'target_word_count'))),
         chapter_targets: [],
         pov_plan: '',
         cliffhanger_cadence: '',

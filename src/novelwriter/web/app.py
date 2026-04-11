@@ -10648,7 +10648,7 @@ def create_app() -> FastAPI:
             from novelwriter.child_documents_api import _get_child_store
 
             child_docs = _get_child_store(project_id)
-        except Exception:  # noqa: BLE001
+        except (ImportError, HTTPException, OSError):
             child_docs = {}
         child_doc_count = len(child_docs)
         revision_payload = _load_if_available(_project_revision_artifact_id(project_id))

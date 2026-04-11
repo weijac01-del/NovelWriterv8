@@ -176,7 +176,7 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
     payload = response.json()
     assert payload["workflow_status"] == "running"
     assert payload["spec_locked"] is True
-    assert payload["recommended_surfaces"][0]["surface"] != "workflow"
+    assert payload["recommended_surfaces"][0]["surface"] == "planning-board"
 
 
 def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
