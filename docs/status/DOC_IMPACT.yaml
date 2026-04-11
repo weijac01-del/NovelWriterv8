@@ -7,29 +7,23 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  Refines existing PR #20 truth-model behavior without changing canonical architecture:
-  child-document payloads are now shaped with explicit Blueprint linkage and conservative
-  governance defaults, nested child-entity IDs preserve continuity across saves, handoff
-  state now includes semantic phase/substatus fields derived from durable evidence, and
-  workstation/planning surfaces distinguish endpoint-unavailable from empty/fetch-failed
-  states. Invalid project handling now separates 404 missing-project from transient errors.
+  Completes remaining truth-model repairs without changing canonical architecture:
+  handoff-state now uses canonical artifact read/list paths (no undefined artifact reader),
+  surfaces explicit artifact-evidence failures instead of silently swallowing them, and
+  constrains workflow_status=running to active workflow execution. Frontend API error
+  classification now uses endpoint/payload signals (not message-only heuristics) for
+  feature-unavailable vs missing-project handling.
   CURRENT_STATE and ACTIVE_ISSUES remain accurate.
 related_code_paths:
   - src/novelwriter/web/app.py
   - tests/test_web_app.py
+  - frontend/src/api/client.ts
   - frontend/src/utils/apiErrors.ts
-  - frontend/src/hooks/useResolvedProject.ts
-  - frontend/src/components/layout/AppLayout.tsx
   - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/DashboardPage.tsx
-  - frontend/src/pages/ProjectSetupPage.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/test/blueprint-child-payload-truth.test.tsx
+  - frontend/src/test/api-errors-classification.test.ts
   - frontend/src/test/planning-hub-availability.test.tsx
   - frontend/src/test/use-resolved-project.test.tsx
 verification_summary:
-  - "Targeted frontend tests passed: blueprint-child-payload-truth.test.tsx, planning-hub-availability.test.tsx, project-context-truth.test.tsx, use-resolved-project.test.tsx."
+  - "Targeted backend tests passed: pytest tests/test_web_app.py -q -k \"handoff_state or project_handoff_uses_project_evidence_without_active_session\"."
+  - "Targeted frontend tests passed: api-errors-classification.test.ts, planning-hub-availability.test.tsx, use-resolved-project.test.tsx."
   - "TypeScript type check passed: cd frontend && npx tsc -b --noEmit."
-  - "Backend pytest collection for tests/test_web_app.py was environment-limited by missing httpx dependency."

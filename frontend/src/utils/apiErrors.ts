@@ -7,13 +7,33 @@ export type ApiErrorKind =
   | 'unknown';
 
 export function classifyApiError(error: unknown): ApiErrorKind {
-  const status = typeof error === 'object' && error && 'status' in error
-    ? Number((error as { status?: unknown }).status)
+  const errorLike = (typeof error === 'object' && error)
+    ? (error as {
+      status?: unknown;
+      endpoint?: unknown;
+      message?: unknown;
+      payload?: unknown;
+    })
     : null;
+  const status = errorLike && 'status' in errorLike
+    ? Number(errorLike.status)
+    : null;
+  const endpoint = typeof errorLike?.endpoint === 'string' ? errorLike.endpoint.toLowerCase() : '';
   const message = error instanceof Error ? error.message.toLowerCase() : '';
+  const payloadDetail = errorLike?.payload && typeof errorLike.payload === 'object'
+    ? JSON.stringify(errorLike.payload).toLowerCase()
+    : '';
   if (status == null || Number.isNaN(status)) return 'unknown';
   if (status === 404) {
-    if (message.includes('planning-grid') || message.includes('chapter-packets') || message.includes('workstation')) {
+    if (
+      endpoint.includes('/planning-grid')
+      || endpoint.includes('/chapter-packets')
+      || endpoint.includes('/workstation')
+      || message.includes('planning-grid')
+      || message.includes('chapter-packets')
+      || payloadDetail.includes('planning-grid')
+      || payloadDetail.includes('chapter-packets')
+    ) {
       return 'feature_unavailable';
     }
     return 'missing_project';

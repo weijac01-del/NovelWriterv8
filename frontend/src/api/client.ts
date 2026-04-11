@@ -63,15 +63,21 @@ import type { ChildDocumentType } from '../types/api';
 export class ApiError extends Error {
   status: number;
   payload?: unknown;
+  endpoint?: string;
+  method?: string;
   constructor(
     status: number,
     message: string,
     payload?: unknown,
+    endpoint?: string,
+    method?: string,
   ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.payload = payload;
+    this.endpoint = endpoint;
+    this.method = method;
   }
 }
 
@@ -134,9 +140,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
       const message = Array.isArray(governancePayload.blockers)
         ? formatGovernanceError(governancePayload)
         : JSON.stringify(detail);
-      throw new ApiError(resp.status, message, detail);
+      throw new ApiError(resp.status, message, detail, path, options.method ?? 'GET');
     }
-    throw new ApiError(resp.status, String(detail || 'Request failed'), detail);
+    throw new ApiError(resp.status, String(detail || 'Request failed'), detail, path, options.method ?? 'GET');
   }
   return (data ?? {}) as T;
 }

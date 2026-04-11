@@ -174,7 +174,8 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["workflow_status"] == "running"
+    assert payload["workflow_status"] == "not_started"
+    assert payload["workflow_phase"] == "planning_exists_drafting_not_started"
     assert payload["spec_locked"] is True
     assert payload["recommended_surfaces"][0]["surface"] == "planning-board"
 
@@ -2057,8 +2058,8 @@ def test_project_handoff_state_distinguishes_blueprint_and_planning_phases(
 
     monkeypatch.setattr(
         web_app_module,
-        "_read_artifacts",
-        lambda: [
+        "_project_artifact_evidence",
+        lambda _project_id: [
             {"project_id": project_id, "type": "novel_spec", "lock_status": "unlocked"},
         ],
     )
@@ -2067,14 +2068,38 @@ def test_project_handoff_state_distinguishes_blueprint_and_planning_phases(
 
     monkeypatch.setattr(
         web_app_module,
-        "_read_artifacts",
-        lambda: [
+        "_project_artifact_evidence",
+        lambda _project_id: [
             {"project_id": project_id, "type": "novel_spec", "lock_status": "locked"},
             {"project_id": project_id, "type": "chapter_outline"},
         ],
     )
     planning = client.get(f"/api/projects/{project_id}/handoff-state").json()
     assert planning["workflow_phase"] == "planning_exists_drafting_not_started"
+
+
+def test_project_handoff_state_surfaces_artifact_evidence_failure(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Evidence Failure", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    monkeypatch.setattr(
+        web_app_module,
+        "_project_artifact_evidence",
+        lambda _project_id: (_ for _ in ()).throw(json.JSONDecodeError("bad", "{}", 0)),
+    )
+    handoff = client.get(f"/api/projects/{project_id}/handoff-state")
+    assert handoff.status_code == 200
+    body = handoff.json()
+    assert body["workflow_status"] == "not_started"
+    assert body["workflow_phase"] == "artifact_evidence_unavailable"
+    assert any(
+        blocker.get("type") == "artifact-evidence" for blocker in body.get("blockers", [])
+    )
 
 
 def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypatch):
