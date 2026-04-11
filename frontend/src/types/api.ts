@@ -1180,6 +1180,29 @@ export interface ProjectHandoffState {
   revision_applied: boolean;
   planning_ready: boolean;
   has_editorial_issues: boolean;
+  project_lifecycle?: string;
+  release_ready?: boolean;
+  release_blockers?: string[];
+  release_state?: ReleaseState;
+  approved_chapter_count?: number;
+  total_chapter_count?: number;
+  progress?: {
+    completed: number;
+    total: number;
+    percent: number;
+    current_stage: string;
+    stages: Array<{ key: string; label: string; done: boolean }>;
+    chapters?: { approved: number; total: number };
+  };
+  actions?: Record<
+    string,
+    {
+      allowed: boolean;
+      reasons: string[];
+      surface: string;
+    }
+  >;
+  persistence?: Record<string, 'explicit_save' | 'read_only' | 'blocked'>;
   export_ready: boolean;
   export_blockers: string[];
   draft_ready: boolean;

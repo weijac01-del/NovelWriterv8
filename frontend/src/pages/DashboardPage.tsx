@@ -114,17 +114,21 @@ export function DashboardPage() {
     };
   }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
 
-  const progressStages = useMemo(() => [
-    { label: 'Blueprint', done: handoff?.spec_locked ?? false },
-    { label: 'Planning', done: handoff?.planning_ready ?? false },
-    { label: 'Drafting', done: chapterProgress.hasDrafting },
-    { label: 'Editorial Review', done: handoff?.qa_passed ?? false },
-    { label: 'Revision', done: handoff?.revision_applied ?? false },
-    { label: 'Export Ready', done: isExportReady },
-  ], [handoff, chapterProgress.hasDrafting, isExportReady]);
-  const completedStages = progressStages.filter(s => s.done).length;
-  const progressPercent = Math.round((completedStages / progressStages.length) * 100);
-  const currentStage = progressStages.find(s => !s.done)?.label ?? 'Complete';
+  const progressStages = useMemo(
+    () =>
+      handoff?.progress?.stages ?? [
+        { key: 'blueprint', label: 'Blueprint', done: handoff?.spec_locked ?? false },
+        { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
+        { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
+        { key: 'editorial_review', label: 'Editorial Review', done: handoff?.qa_passed ?? false },
+        { key: 'revision', label: 'Revision', done: handoff?.revision_applied ?? false },
+        { key: 'export', label: 'Export Ready', done: isExportReady },
+      ],
+    [handoff, chapterProgress.hasDrafting, isExportReady],
+  );
+  const completedStages = handoff?.progress?.completed ?? progressStages.filter(s => s.done).length;
+  const progressPercent = handoff?.progress?.percent ?? Math.round((completedStages / progressStages.length) * 100);
+  const currentStage = handoff?.progress?.current_stage ?? progressStages.find(s => !s.done)?.label ?? 'Complete';
 
   const recentDocuments = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { getExportCenter, getGovernanceExportReadiness } from '../../api/client';
+import { getExportCenter } from '../../api/client';
 import type { GoldenPathPlanningSummary, GoldenPathSpecSummary, RunDetail, ExportFile } from '../../types/api';
 import { formatExportFile, formatWorkflowMode, formatWorkflowModeNote, surfaceIcon } from '../../utils/displayLabels';
 import { PlanningView } from './PlanningView';
@@ -66,6 +66,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     isExportReady,
     hasEditorialIssues,
     governanceActions,
+    actions,
   } = useProjectHandoffState(projectId);
 
   const specLocked = Boolean(runDetail.checkpoint['spec_locked']);
@@ -81,21 +82,12 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     : overallStatus === 'completed' ? 'passed'
     : 'pending';
 
-  // Governance-aware export readiness (supplements workflow-level check)
-  const govExportQuery = useQuery({
-    queryKey: ['governance-export-readiness', projectId],
-    queryFn: () => getGovernanceExportReadiness(projectId!),
-    enabled: !!projectId && !isFailed,
-    staleTime: 15_000,
-  });
   const handoffExportBlockers = handoff?.export_blockers
     ?? blockers.filter((blocker) => blocker.type === 'export').map((blocker) => blocker.message);
-  const govExportReady = govExportQuery.data?.ready ?? isExportReady;
-  const govExportBlockers = govExportQuery.data?.blocking_reasons ?? handoffExportBlockers;
+  const govExportBlockers = handoffExportBlockers;
   const exportReady = qaStatus === 'passed'
     && !hasEditorialIssues
-    && isExportReady
-    && (govExportQuery.data ? govExportReady : true);
+    && (actions.export?.allowed ?? isExportReady);
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(

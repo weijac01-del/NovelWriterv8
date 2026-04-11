@@ -84,6 +84,14 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
     primarySurface: handoff?.recommended_surfaces?.[0] ?? null,
     /** All recommended surfaces sorted by priority. */
     surfaces: handoff?.recommended_surfaces ?? [],
+    /** Canonical lifecycle state derived by the backend. */
+    projectLifecycle: handoff?.project_lifecycle ?? null,
+    /** Canonical progress summary derived by the backend. */
+    progress: handoff?.progress ?? null,
+    /** Canonical action gates derived by the backend. */
+    actions: handoff?.actions ?? {},
+    /** Canonical persistence posture for editable surfaces. */
+    persistence: handoff?.persistence ?? {},
     /** Whether the project is ready for export. */
     isExportReady: handoff?.is_export_ready ?? false,
     /** Whether the workflow has completed. */

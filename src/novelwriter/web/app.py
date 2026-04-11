@@ -3818,9 +3818,7 @@ def _project_artifact_evidence(project_id: str) -> list[dict[str, Any]]:
         artifact_type = (
             metadata.get("type")
             if isinstance(metadata, dict)
-            else artifact.get("artifact_type")
-            if isinstance(artifact, dict)
-            else None
+            else artifact.get("artifact_type") if isinstance(artifact, dict) else None
         )
         scoped.append(
             {
@@ -3958,8 +3956,6 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
         return None
 
 
-
-
 def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord | None:
     """Best-effort recovery for legacy projects that predate project-record files."""
     state_path = _workstation_state_path(project_id)
@@ -3991,6 +3987,8 @@ def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord |
         created_at=now,
         updated_at=now,
     )
+
+
 def _load_project_record(project_id: str) -> ProjectRecord:
     existing = _load_project_record_if_present(project_id)
     if existing is not None:
@@ -10671,6 +10669,144 @@ def create_app() -> FastAPI:
         record = _archive_siege_demo_provider().seed_project(_save_project_record)
         return record.model_dump(mode="json")
 
+    def _dedupe_messages(messages: list[str]) -> list[str]:
+        seen: set[str] = set()
+        ordered: list[str] = []
+        for message in messages:
+            normalized = str(message or "").strip()
+            if not normalized or normalized in seen:
+                continue
+            seen.add(normalized)
+            ordered.append(normalized)
+        return ordered
+
+    def _project_progress_payload(
+        *,
+        spec_locked: bool,
+        planning_ready: bool,
+        drafting_started: bool,
+        qa_passed: bool | None,
+        has_editorial_issues: bool,
+        revision_applied: bool,
+        export_ready: bool,
+        approved_chapter_count: int,
+        total_chapter_count: int,
+    ) -> dict[str, Any]:
+        editorial_complete = qa_passed is True and not has_editorial_issues
+        revision_complete = revision_applied or (editorial_complete and not has_editorial_issues)
+        stages = [
+            {"key": "blueprint", "label": "Blueprint", "done": spec_locked},
+            {"key": "planning", "label": "Planning", "done": planning_ready},
+            {"key": "drafting", "label": "Drafting", "done": drafting_started},
+            {"key": "editorial_review", "label": "Editorial Review", "done": editorial_complete},
+            {"key": "revision", "label": "Revision", "done": revision_complete},
+            {"key": "export", "label": "Export Ready", "done": export_ready},
+        ]
+        completed = sum(1 for stage in stages if stage["done"])
+        total = len(stages)
+        current_stage = next((stage["label"] for stage in stages if not stage["done"]), "Complete")
+        percent = round((completed / total) * 100) if total else 0
+        return {
+            "completed": completed,
+            "total": total,
+            "percent": percent,
+            "current_stage": current_stage,
+            "stages": stages,
+            "chapters": {
+                "approved": approved_chapter_count,
+                "total": total_chapter_count,
+            },
+        }
+
+    def _project_lifecycle_payload(
+        *,
+        artifact_evidence_error: str | None,
+        has_active_run: bool,
+        has_failed_run: bool,
+        has_project_activity: bool,
+        has_blueprint: bool,
+        spec_locked: bool,
+        planning_ready: bool,
+        drafting_started: bool,
+        qa_passed: bool | None,
+        has_editorial_issues: bool,
+        revision_applied: bool,
+        export_ready: bool,
+        export_manifest_present: bool,
+    ) -> tuple[str, str, str]:
+        if artifact_evidence_error:
+            return (
+                "unknown",
+                "artifact_evidence_unavailable",
+                "Artifact evidence could not be read; project posture cannot be inferred safely.",
+            )
+        if has_active_run:
+            return (
+                "workflow_active",
+                "guided_workflow_active",
+                "A guided workflow run is currently active.",
+            )
+        if has_failed_run:
+            return ("failed", "workflow_failed", "The latest guided workflow run failed.")
+        if export_manifest_present:
+            return ("exported", "exported", "An export package has already been generated.")
+        if export_ready and has_project_activity:
+            return (
+                "export_ready",
+                "export_ready",
+                "All blockers are cleared and export is available.",
+            )
+        if revision_applied:
+            return (
+                "revision",
+                "revision_applied_export_pending",
+                "Revision work is applied, but export readiness is still pending.",
+            )
+        if has_editorial_issues or qa_passed is False:
+            return (
+                "editorial_review",
+                "editorial_review_required",
+                "Editorial review issues must be addressed before release.",
+            )
+        if drafting_started:
+            return (
+                "drafting",
+                "planning_complete_drafting_not_complete",
+                "Drafting has started, but revision/export completion is not yet evidenced.",
+            )
+        if planning_ready:
+            return (
+                "planning",
+                "planning_exists_drafting_not_started",
+                "Planning evidence exists, but drafting has not started.",
+            )
+        if has_blueprint and not spec_locked:
+            return (
+                "blueprint_in_progress",
+                "blueprint_exists_not_locked",
+                "Blueprint exists but is not locked yet.",
+            )
+        if has_blueprint:
+            return (
+                "blueprint_locked",
+                "blueprint_locked_planning_not_seeded",
+                "Blueprint is locked, but planning has not been seeded.",
+            )
+        if has_project_activity:
+            return (
+                "setup",
+                "setup_exists_blueprint_not_created",
+                "Project setup exists, but a Blueprint has not been created yet.",
+            )
+        return ("not_started", "no_work_started", "No durable project work exists yet.")
+
+    def _action_gate(allowed: bool, reasons: list[str], surface: str) -> dict[str, Any]:
+        return {
+            "allowed": allowed,
+            "reasons": _dedupe_messages(reasons),
+            "surface": surface,
+        }
+
     @app.get("/api/projects/{project_id}/handoff-state")
     def project_handoff_state(project_id: str) -> dict:
         """Compute comprehensive project handoff state for cross-surface navigation.
@@ -10717,6 +10853,10 @@ def create_app() -> FastAPI:
             except HTTPException:
                 planning_rows = []
         chapter_packets = _list_chapter_packets(project_id)
+        try:
+            release_state = _chapter_packet_release_state_from_packets(chapter_packets, project_id)
+        except HTTPException:
+            release_state = _empty_project_release_state("Project Blueprint is not available yet.")
         planning_ready = len(planning_rows) > 0 or len(chapter_packets) > 0
         drafting_started = any(
             str(packet.get("queue_state") or "planned") not in {"planned", "ready_to_draft"}
@@ -10749,26 +10889,20 @@ def create_app() -> FastAPI:
         workflow_substatus = "No Blueprint or planning evidence yet."
         qa_passed = None
         revision_applied = False
-        planning_ready = False
         has_editorial_issues = False
-        has_planning_artifacts = False
-        has_drafting_activity = False
-        has_revision_or_export_activity = False
         has_blueprint = False
-        has_locked_blueprint = False
         has_active_run = False
         has_failed_run = False
 
         if session is not None:
             has_active_run = (session.status or "").strip().lower() == "running"
             has_failed_run = (session.status or "").strip().lower() == "failed"
-            workflow_status = session.status or "not_started"
             result_data = session.result if isinstance(session.result, dict) else {}
-            spec_locked = bool(result_data.get("spec_locked", False))
+            spec_locked = spec_locked or bool(result_data.get("spec_locked", False))
             qa_passed = result_data.get("qa_passed")
             revision_applied = bool(result_data.get("revision_applied", False))
             planning_summary = _golden_path_planning_summary(result_data)
-            planning_ready = (
+            planning_ready = planning_ready or (
                 planning_summary is not None and planning_summary.get("chapter_count", 0) > 0
             )
             error_info = result_data.get("error")
@@ -10790,92 +10924,36 @@ def create_app() -> FastAPI:
             )
 
         has_planning_artifacts = any(
-            (
-                a.get("type")
-                in {
-                    "beat_sheet",
-                    "character_summary",
-                    "chapter_outline",
-                    "world_notes",
-                    "theme_statement",
-                    "scene_cards",
-                    "interim_planning_board",
-                }
-            )
+            a.get("type")
+            in {
+                "beat_sheet",
+                "character_summary",
+                "chapter_outline",
+                "world_notes",
+                "theme_statement",
+                "scene_cards",
+                "interim_planning_board",
+            }
             for a in scoped_artifacts
         )
         has_blueprint = any((a.get("type") == "novel_spec") for a in scoped_artifacts)
-        has_locked_blueprint = any(
-            (a.get("type") == "novel_spec" and a.get("lock_status") == "locked")
-            for a in scoped_artifacts
-        ) or spec_locked
-        has_drafting_activity = any(
-            (a.get("type") in {"chapter_draft", "scene_draft", "manuscript", "chapter_packet"})
+        spec_locked = spec_locked or any(
+            a.get("type") == "novel_spec" and a.get("lock_status") == "locked"
             for a in scoped_artifacts
         )
-        has_revision_or_export_activity = any(
-            (a.get("type") in {"revision", "revision_plan", "export_package", "export_manifest"})
-            for a in scoped_artifacts
-        )
-
-        # Keep public enum shape but derive it semantically from evidence.
-        if artifact_evidence_error:
-            workflow_status = "not_started"
-            workflow_phase = "artifact_evidence_unavailable"
-            workflow_substatus = (
-                "Artifact evidence could not be read; workflow posture cannot be inferred safely."
+        planning_ready = planning_ready or has_planning_artifacts
+        if has_blueprint and release_state.get("blockers") == [
+            "Project Blueprint is not available yet."
+        ]:
+            release_state = _empty_project_release_state(
+                "Chapter packets have not been bootstrapped yet."
             )
-        elif has_active_run:
-            workflow_status = "running"
-            workflow_phase = "guided_workflow_active"
-            workflow_substatus = "A guided workflow run is currently active."
-        elif has_failed_run:
-            workflow_status = "failed"
-            workflow_phase = "workflow_failed"
-            workflow_substatus = "The latest guided workflow run failed."
-        elif has_revision_or_export_activity or revision_applied or qa_passed is True:
-            workflow_status = "completed"
-            workflow_phase = "drafting_revision_export_activity"
-            workflow_substatus = "Drafting/revision/export activity is present."
-        elif has_drafting_activity:
-            workflow_status = "running"
-            workflow_phase = "planning_complete_drafting_not_complete"
-            workflow_substatus = "Drafting has started, but revision/export completion is not yet evidenced."
-        elif planning_ready or has_planning_artifacts:
-            workflow_status = "running"
-            workflow_phase = "planning_exists_drafting_not_started"
-            workflow_substatus = "Planning evidence exists, but drafting has not started."
-        elif has_blueprint and not has_locked_blueprint:
-            workflow_status = "running"
-            workflow_phase = "blueprint_exists_not_locked"
-            workflow_substatus = "Blueprint exists but is not locked yet."
-        elif has_locked_blueprint and not (planning_ready or has_planning_artifacts):
-            workflow_status = "running"
-            workflow_phase = "blueprint_locked_planning_not_seeded"
-            workflow_substatus = "Blueprint is locked, but planning has not been seeded."
-        elif record.spec_id and not has_blueprint:
-            workflow_status = "not_started"
-            workflow_phase = "setup_exists_blueprint_not_created"
-            workflow_substatus = "Project setup exists, but a Blueprint has not been created yet."
-        else:
-            workflow_status = "not_started"
-            workflow_phase = "no_work_started"
-            workflow_substatus = "No durable Blueprint, planning, or drafting evidence found yet."
-
-        result["workflow_status"] = workflow_status
-        result["workflow_phase"] = workflow_phase
-        result["workflow_substatus"] = workflow_substatus
-        result["spec_locked"] = spec_locked
-        result["qa_passed"] = qa_passed
-        result["revision_applied"] = revision_applied
-        result["planning_ready"] = planning_ready
-        result["has_editorial_issues"] = has_editorial_issues
 
         # Governance readiness (best-effort)
-        export_ready = True
-        export_blockers: list = []
-        draft_ready = True
-        draft_blockers: list = []
+        governance_export_ready = True
+        governance_export_blockers: list[str] = []
+        governance_draft_blocked = False
+        governance_lock_blocked = False
         governance_next_actions: list = []
 
         governance_state = "available"
@@ -10884,15 +10962,14 @@ def create_app() -> FastAPI:
 
             engine = _get_or_create_engine(project_id)
             export_ok, export_reasons = engine.check_export_readiness(project_id)
-            export_ready = export_ok
-            export_blockers = export_reasons
+            governance_export_ready = export_ok
+            governance_export_blockers = export_reasons
             summary = engine.compute_governance_summary(project_id)
             governance_next_actions = summary.next_actions
-            if summary.draft_blocked:
-                draft_ready = False
-                draft_blockers.append("Governance blocks drafting — resolve blocking impacts first")
+            governance_draft_blocked = bool(summary.draft_blocked)
+            governance_lock_blocked = bool(summary.lock_blocked)
             if summary.export_blocked:
-                export_ready = False
+                governance_export_ready = False
         except Exception as exc:
             governance_state = "unavailable"
             logger.debug(
@@ -10900,33 +10977,15 @@ def create_app() -> FastAPI:
                 project_id,
                 exc,
             )
-            draft_ready = False
-            export_ready = False
+            governance_export_ready = False
+            governance_draft_blocked = True
+            governance_lock_blocked = True
             governance_next_actions.append(
                 "Governance status is unavailable. Resolve governance service errors before trusting draft/export readiness."
             )
-            draft_blockers.append(
-                "Governance status unavailable — drafting readiness cannot be confirmed."
-            )
-            export_blockers.append(
-                "Governance status unavailable — export readiness cannot be confirmed."
-            )
-
-        result["export_ready"] = export_ready
-        result["export_blockers"] = export_blockers
-        result["draft_ready"] = draft_ready
-        result["draft_blockers"] = draft_blockers
-        result["governance_next_actions"] = governance_next_actions
-        result["governance_state"] = governance_state
-
-        if export_blockers:
-            has_editorial_issues = has_editorial_issues or any(
-                "editorial" in str(reason).lower() or "revision" in str(reason).lower()
-                for reason in export_blockers
-            )
-
         has_project_activity = any(
             [
+                has_blueprint,
                 spec_payload is not None,
                 child_doc_count > 0,
                 planning_ready,
@@ -10936,21 +10995,161 @@ def create_app() -> FastAPI:
                 export_manifest is not None,
             ]
         )
-        session_status = session.status if session is not None else None
-        if session_status == "running":
-            workflow_status = "running"
-        elif session_status == "failed":
-            workflow_status = "failed"
-        elif (
-            export_ready
+
+        draft_blockers: list[str] = []
+        if not has_blueprint:
+            draft_blockers.append("Blueprint has not been created yet.")
+        if not spec_locked:
+            draft_blockers.append("Blueprint must be locked before drafting.")
+        if not planning_ready:
+            draft_blockers.append("Planning must be created before drafting.")
+        if governance_state != "available":
+            draft_blockers.append(
+                "Governance status unavailable — drafting readiness cannot be confirmed."
+            )
+        elif governance_draft_blocked:
+            draft_blockers.append("Governance blocks drafting — resolve blocking impacts first.")
+        draft_blockers = _dedupe_messages(draft_blockers)
+        draft_ready = len(draft_blockers) == 0
+
+        export_blockers: list[str] = []
+        export_blockers.extend(governance_export_blockers)
+        export_blockers.extend(release_state.get("blockers", []))
+        if has_editorial_issues and not revision_applied:
+            export_blockers.append("Editorial issues must be resolved before export.")
+        if governance_state != "available":
+            export_blockers.append(
+                "Governance status unavailable — export readiness cannot be confirmed."
+            )
+        export_blockers = _dedupe_messages(export_blockers)
+        export_ready = (
+            has_project_activity
+            and governance_state == "available"
+            and governance_export_ready
+            and bool(release_state.get("ready", False))
             and not has_editorial_issues
-            and (drafting_started or revision_payload is not None or export_manifest is not None)
-        ):
+            and not export_blockers
+        )
+
+        project_lifecycle, workflow_phase, workflow_substatus = _project_lifecycle_payload(
+            artifact_evidence_error=artifact_evidence_error,
+            has_active_run=has_active_run,
+            has_failed_run=has_failed_run,
+            has_project_activity=has_project_activity,
+            has_blueprint=has_blueprint,
+            spec_locked=spec_locked,
+            planning_ready=planning_ready,
+            drafting_started=drafting_started,
+            qa_passed=qa_passed,
+            has_editorial_issues=has_editorial_issues,
+            revision_applied=revision_applied,
+            export_ready=export_ready,
+            export_manifest_present=export_manifest is not None,
+        )
+
+        if has_active_run:
+            workflow_status = "running"
+        elif has_failed_run:
+            workflow_status = "failed"
+        elif export_ready:
             workflow_status = "completed"
-        elif session_status == "completed" and workflow_status not in {"completed", "failed"}:
+        elif has_project_activity:
+            workflow_status = "running"
+        else:
             workflow_status = "not_started"
+
+        progress = _project_progress_payload(
+            spec_locked=spec_locked,
+            planning_ready=planning_ready,
+            drafting_started=drafting_started,
+            qa_passed=qa_passed,
+            has_editorial_issues=has_editorial_issues,
+            revision_applied=revision_applied,
+            export_ready=export_ready,
+            approved_chapter_count=int(release_state.get("approved_count", 0) or 0),
+            total_chapter_count=int(release_state.get("total_count", 0) or 0),
+        )
+
+        actions = {
+            "create_planning": _action_gate(
+                has_blueprint and spec_locked,
+                (
+                    []
+                    if has_blueprint and spec_locked
+                    else [
+                        "Blueprint must exist and be locked before planning can be created.",
+                    ]
+                ),
+                "planning-board",
+            ),
+            "edit_blueprint": _action_gate(
+                has_blueprint and not spec_locked,
+                (
+                    []
+                    if has_blueprint and not spec_locked
+                    else [
+                        "Blueprint is locked and can only be changed through unlock or a new version."
+                    ]
+                ),
+                "blueprint",
+            ),
+            "lock_blueprint": _action_gate(
+                has_blueprint and not spec_locked and not governance_lock_blocked,
+                (
+                    []
+                    if has_blueprint and not spec_locked and not governance_lock_blocked
+                    else (
+                        ["Blueprint must exist before it can be locked."]
+                        if not has_blueprint
+                        else ["Governance blockers must be resolved before locking the Blueprint."]
+                    )
+                ),
+                "blueprint",
+            ),
+            "unlock_blueprint": _action_gate(
+                has_blueprint and spec_locked,
+                [] if has_blueprint and spec_locked else ["Blueprint is not locked."],
+                "blueprint",
+            ),
+            "draft": _action_gate(draft_ready, draft_blockers, "writing-studio"),
+            "export": _action_gate(export_ready, export_blockers, "export"),
+        }
+
+        persistence = {
+            "blueprint": (
+                "blocked"
+                if not has_blueprint
+                else ("read_only" if spec_locked else "explicit_save")
+            ),
+            "planning": "explicit_save" if has_blueprint and spec_locked else "blocked",
+            "export": "read_only",
+        }
+
         result["workflow_status"] = workflow_status
+        result["workflow_phase"] = workflow_phase
+        result["workflow_substatus"] = workflow_substatus
+        result["project_lifecycle"] = project_lifecycle
+        result["spec_locked"] = spec_locked
+        result["qa_passed"] = qa_passed
+        result["revision_applied"] = revision_applied
+        result["planning_ready"] = planning_ready
         result["has_editorial_issues"] = has_editorial_issues
+        result["release_ready"] = bool(release_state.get("ready", False))
+        result["release_blockers"] = list(release_state.get("blockers", []))
+        result["release_state"] = release_state
+        result["approved_chapter_count"] = int(release_state.get("approved_count", 0) or 0)
+        result["total_chapter_count"] = int(release_state.get("total_count", 0) or 0)
+        result["progress"] = progress
+        result["actions"] = actions
+        result["persistence"] = persistence
+        result["export_ready"] = export_ready
+        result["export_blockers"] = export_blockers
+        result["draft_ready"] = draft_ready
+        result["draft_blockers"] = draft_blockers
+        result["governance_next_actions"] = governance_next_actions
+        result["governance_state"] = governance_state
+
+        session_status = session.status if session is not None else None
 
         # Compute recommended next surfaces
         recommended_surfaces: list = []
@@ -11121,12 +11320,8 @@ def create_app() -> FastAPI:
 
         result["recommended_surfaces"] = recommended_surfaces
         result["blockers"] = blockers
-        result["is_workflow_complete"] = (
-            workflow_status == "completed" or session_status == "completed"
-        )
-        result["is_export_ready"] = (
-            export_ready and not has_editorial_issues and has_project_activity
-        )
+        result["is_workflow_complete"] = workflow_status == "completed"
+        result["is_export_ready"] = export_ready
 
         return result
 

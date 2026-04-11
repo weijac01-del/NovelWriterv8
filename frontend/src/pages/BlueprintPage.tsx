@@ -388,7 +388,7 @@ export function BlueprintPage() {
     hasProject,
   } = useResolvedProject();
 
-  const { handoff, isExportReady } = useProjectHandoffState(currentProjectId);
+  const { handoff, isExportReady, actions } = useProjectHandoffState(currentProjectId);
   const modePolicy = useModeStore((s) => s.policy);
   const hiddenDocTypes = useMemo(
     () => new Set(modePolicy?.hidden_document_types ?? []),
@@ -799,7 +799,7 @@ export function BlueprintPage() {
 
               {/* Actions */}
               <div className="flex gap-2 flex-wrap">
-                {!editing && !specLocked && (
+                {!editing && (actions.edit_blueprint?.allowed ?? !specLocked) && (
                   <button
                     className="btn btn-primary btn-sm"
                     onClick={startEditing}

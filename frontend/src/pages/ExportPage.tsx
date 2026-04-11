@@ -5,7 +5,6 @@ import {
   exportWorkstationPackage,
   getGovernanceExportReadiness,
   getWorkstationGraph,
-  getChapterPackets,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
@@ -46,6 +45,7 @@ export function ExportPage() {
     isExportReady,
     isWorkflowComplete,
     hasEditorialIssues,
+    actions,
   } = useProjectHandoffState(currentProjectId);
 
   const graphQuery = useQuery({
@@ -54,16 +54,10 @@ export function ExportPage() {
     enabled: hasProject,
   });
 
-  const packetsQuery = useQuery({
-    queryKey: ['export-chapter-packets', currentProjectId],
-    queryFn: () => getChapterPackets(currentProjectId ? { projectId: currentProjectId } : undefined),
-    enabled: hasProject,
-  });
-
   const governanceReadinessQuery = useQuery({
     queryKey: ['export-governance-readiness', currentProjectId],
     queryFn: () => getGovernanceExportReadiness(currentProjectId!),
-    enabled: hasProject,
+    enabled: hasProject && !handoff?.release_state,
   });
 
   const exportMutation = useMutation({
@@ -77,8 +71,8 @@ export function ExportPage() {
   });
 
   const graphData = graphQuery.data;
-  const exportActions = graphData?.export_actions ?? [];
-  const releaseState = packetsQuery.data?.release_state ?? graphData?.release_state;
+  const exportActions = useMemo(() => graphData?.export_actions ?? [], [graphData]);
+  const releaseState = handoff?.release_state ?? graphData?.release_state ?? null;
   // Use the graph's explicit active checkpoint, never array position
   const activeCheckpointId = graphData?.active_checkpoint_id ?? null;
 
@@ -91,11 +85,13 @@ export function ExportPage() {
   );
 
   // --- Deterministic blocker model ---
-  const governanceData = governanceReadinessQuery.data;
   const { blockers: structuredBlockers } = useMemo(() => {
-    // Governance blocking_reasons are ALWAYS hard blockers when governance is not ready
     const governanceBlockingReasons =
-      governanceData && !governanceData.ready ? governanceData.blocking_reasons : [];
+      handoff?.release_state || (handoff?.export_blockers?.length ?? 0) > 0
+        ? []
+        : governanceReadinessQuery.data && !governanceReadinessQuery.data.ready
+          ? governanceReadinessQuery.data.blocking_reasons
+          : [];
     return buildExportBlockerList({
       handoffBlockers: blockers,
       handoffExportBlockers: handoff?.export_blockers,
@@ -103,7 +99,7 @@ export function ExportPage() {
       governanceBlockingReasons,
       projectId: currentProjectId ?? null,
     });
-  }, [blockers, releaseState, handoff, governanceData, currentProjectId]);
+  }, [blockers, handoff, releaseState, governanceReadinessQuery.data, currentProjectId]);
 
   // Advisory warnings (non-blocking) — editorial issues only
   const advisoryWarnings = useMemo(() => {
@@ -116,8 +112,8 @@ export function ExportPage() {
 
   // True blocked = has hard blockers OR governance not ready
   const hasTrueBlockers = structuredBlockers.length > 0;
-  // Override isExportReady: if there are hard blockers, export is NOT ready
-  const effectiveExportReady = isExportReady && !hasTrueBlockers;
+  const exportAllowed = actions.export?.allowed ?? isExportReady;
+  const effectiveExportReady = exportAllowed && !hasTrueBlockers;
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -132,7 +128,7 @@ export function ExportPage() {
     );
   }
 
-  if (graphQuery.isLoading && packetsQuery.isLoading) {
+  if (graphQuery.isLoading && !handoff) {
     return <LoadingSpinner message="Loading export readiness…" />;
   }
 
@@ -183,12 +179,10 @@ export function ExportPage() {
                 <Badge label={isWorkflowComplete ? 'Complete' : 'In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
               </div>
             </div>
-            {releaseState && (
-              <div className="card stat-card">
-                <div className="stat-card-label">Chapters Approved</div>
-                <div className="stat-card-value">{releaseState.approved_count}/{releaseState.total_count}</div>
-              </div>
-            )}
+            <div className="card stat-card">
+              <div className="stat-card-label">Chapters Approved</div>
+              <div className="stat-card-value">{releaseState?.approved_count ?? 0}/{releaseState?.total_count ?? 0}</div>
+            </div>
           </div>
 
           {effectiveExportReady && structuredBlockers.length === 0 && primaryExportAction !== null && (

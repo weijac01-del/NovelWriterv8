@@ -174,7 +174,7 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["workflow_status"] == "not_started"
+    assert payload["workflow_status"] == "running"
     assert payload["workflow_phase"] == "planning_exists_drafting_not_started"
     assert payload["spec_locked"] is True
     assert payload["recommended_surfaces"][0]["surface"] == "planning-board"
@@ -2129,6 +2129,60 @@ def test_project_handoff_state_fail_closes_when_governance_unavailable(tmp_path:
     assert body["draft_ready"] is False
     assert body["export_ready"] is False
     assert any("unavailable" in reason.lower() for reason in body["export_blockers"])
+
+
+def test_project_handoff_state_requires_locked_blueprint_before_drafting(
+    tmp_path: Path, monkeypatch
+):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Draft Guard", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    monkeypatch.setattr(
+        web_app_module,
+        "_project_artifact_evidence",
+        lambda _project_id: [
+            {"project_id": project_id, "type": "novel_spec", "lock_status": "unlocked"},
+        ],
+    )
+    body = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert body["draft_ready"] is False
+    assert "Blueprint must be locked before drafting." in body["draft_blockers"]
+    assert body["actions"]["draft"]["allowed"] is False
+    assert body["actions"]["edit_blueprint"]["allowed"] is True
+    assert body["persistence"]["blueprint"] == "explicit_save"
+
+
+def test_project_handoff_state_merges_release_blockers_into_export_truth(
+    tmp_path: Path, monkeypatch
+):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Export Guard", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    monkeypatch.setattr(
+        web_app_module,
+        "_project_artifact_evidence",
+        lambda _project_id: [
+            {"project_id": project_id, "type": "novel_spec", "lock_status": "locked"},
+        ],
+    )
+    body = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert body["export_ready"] is False
+    assert body["is_export_ready"] is False
+    assert body["release_ready"] is False
+    assert "Chapter packets have not been bootstrapped yet." in body["release_blockers"]
+    assert "Chapter packets have not been bootstrapped yet." in body["export_blockers"]
+    assert body["actions"]["export"]["allowed"] is False
+    assert body["progress"]["chapters"] == {"approved": 0, "total": 0}
 
 
 def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypatch):
