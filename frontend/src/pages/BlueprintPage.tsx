@@ -11,7 +11,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
-import { buildChildDocumentPayload, toChildDocumentEditorDraft } from '../utils/childDocuments';
+import { toChildDocumentEditorDraft } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';

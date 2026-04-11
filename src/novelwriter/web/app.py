@@ -3792,6 +3792,44 @@ def _effective_artifact_project_id(
     return None
 
 
+def _project_artifact_evidence(project_id: str) -> list[dict[str, Any]]:
+    """Return project-scoped artifact rows using the canonical read/list paths."""
+    record = _load_project_record(project_id)
+    direct_ids: set[str] = set()
+    if record.spec_id:
+        direct_ids.add(record.spec_id)
+        direct_ids.add(_planning_artifact_id(record.spec_id))
+    direct_ids.update(_project_runtime_artifact_ids(project_id))
+    for path in ARTIFACT_DIR.glob(f"{project_id}--*.json"):
+        direct_ids.add(path.stem)
+
+    refs_by_artifact = _get_artifact_refs()
+    scoped: list[dict[str, Any]] = []
+    for artifact_id in sorted(_all_artifact_ids()):
+        refs = refs_by_artifact.get(artifact_id, [])
+        has_project_ref = any(ref.get("project_id") == project_id for ref in refs)
+        if not has_project_ref and artifact_id not in direct_ids:
+            continue
+        artifact = _load_artifact_for_read(artifact_id)
+        metadata = artifact.get("metadata", {}) if isinstance(artifact, dict) else {}
+        artifact_type = (
+            metadata.get("type")
+            if isinstance(metadata, dict)
+            else artifact.get("artifact_type")
+            if isinstance(artifact, dict)
+            else None
+        )
+        scoped.append(
+            {
+                "artifact_id": artifact_id,
+                "project_id": project_id,
+                "type": artifact_type,
+                "lock_status": artifact.get("lock_status") if isinstance(artifact, dict) else None,
+            }
+        )
+    return scoped
+
+
 def _golden_path_session_path(run_id: str) -> Path:
     return CHECKPOINT_DIR / f"golden-path-session-{run_id}.json"
 
@@ -10669,7 +10707,6 @@ def create_app() -> FastAPI:
         workflow_status = "not_started"
         workflow_phase = "no_work_started"
         workflow_substatus = "No Blueprint or planning evidence yet."
-        spec_locked = False
         qa_passed = None
         revision_applied = False
         planning_ready = False
@@ -10700,33 +10737,55 @@ def create_app() -> FastAPI:
             elif qa_passed is False:
                 has_editorial_issues = True
 
+        artifact_evidence_error: str | None = None
+        scoped_artifacts: list[dict[str, Any]] = []
         try:
-            project_artifacts = _read_artifacts()
-            scoped_artifacts = [
-                a for a in project_artifacts if isinstance(a, dict) and a.get("project_id") == project_id
-            ]
-            has_planning_artifacts = any(
-                (a.get("type") in {"beat_sheet", "character_summary", "chapter_outline", "world_notes", "theme_statement", "scene_cards"})
-                for a in scoped_artifacts
+            scoped_artifacts = _project_artifact_evidence(project_id)
+        except (HTTPException, OSError, ValueError, json.JSONDecodeError) as exc:
+            artifact_evidence_error = str(exc)
+            logger.warning(
+                "Unable to inspect canonical artifact evidence for project %s: %s",
+                project_id,
+                exc,
             )
-            has_blueprint = any((a.get("type") == "novel_spec") for a in scoped_artifacts)
-            has_locked_blueprint = any(
-                (a.get("type") == "novel_spec" and a.get("lock_status") == "locked")
-                for a in scoped_artifacts
-            ) or spec_locked
-            has_drafting_activity = any(
-                (a.get("type") in {"chapter_draft", "manuscript", "chapter_packet"})
-                for a in scoped_artifacts
+
+        has_planning_artifacts = any(
+            (
+                a.get("type")
+                in {
+                    "beat_sheet",
+                    "character_summary",
+                    "chapter_outline",
+                    "world_notes",
+                    "theme_statement",
+                    "scene_cards",
+                    "interim_planning_board",
+                }
             )
-            has_revision_or_export_activity = any(
-                (a.get("type") in {"revision", "revision_plan", "export_package"})
-                for a in scoped_artifacts
-            )
-        except Exception:
-            logger.debug("Unable to inspect artifact evidence for project %s", project_id)
+            for a in scoped_artifacts
+        )
+        has_blueprint = any((a.get("type") == "novel_spec") for a in scoped_artifacts)
+        has_locked_blueprint = any(
+            (a.get("type") == "novel_spec" and a.get("lock_status") == "locked")
+            for a in scoped_artifacts
+        ) or spec_locked
+        has_drafting_activity = any(
+            (a.get("type") in {"chapter_draft", "scene_draft", "manuscript", "chapter_packet"})
+            for a in scoped_artifacts
+        )
+        has_revision_or_export_activity = any(
+            (a.get("type") in {"revision", "revision_plan", "export_package", "export_manifest"})
+            for a in scoped_artifacts
+        )
 
         # Keep public enum shape but derive it semantically from evidence.
-        if has_active_run:
+        if artifact_evidence_error:
+            workflow_status = "not_started"
+            workflow_phase = "artifact_evidence_unavailable"
+            workflow_substatus = (
+                "Artifact evidence could not be read; workflow posture cannot be inferred safely."
+            )
+        elif has_active_run:
             workflow_status = "running"
             workflow_phase = "guided_workflow_active"
             workflow_substatus = "A guided workflow run is currently active."
@@ -10739,23 +10798,23 @@ def create_app() -> FastAPI:
             workflow_phase = "drafting_revision_export_activity"
             workflow_substatus = "Drafting/revision/export activity is present."
         elif has_drafting_activity:
-            workflow_status = "running"
+            workflow_status = "not_started"
             workflow_phase = "planning_complete_drafting_not_complete"
             workflow_substatus = "Drafting has started, but revision/export completion is not yet evidenced."
         elif planning_ready or has_planning_artifacts:
-            workflow_status = "running"
+            workflow_status = "not_started"
             workflow_phase = "planning_exists_drafting_not_started"
             workflow_substatus = "Planning evidence exists, but drafting has not started."
         elif has_blueprint and not has_locked_blueprint:
-            workflow_status = "running"
+            workflow_status = "not_started"
             workflow_phase = "blueprint_exists_not_locked"
             workflow_substatus = "Blueprint exists but is not locked yet."
         elif has_locked_blueprint and not (planning_ready or has_planning_artifacts):
-            workflow_status = "running"
+            workflow_status = "not_started"
             workflow_phase = "blueprint_locked_planning_not_seeded"
             workflow_substatus = "Blueprint is locked, but planning has not been seeded."
         elif record.spec_id and not has_blueprint:
-            workflow_status = "running"
+            workflow_status = "not_started"
             workflow_phase = "setup_exists_blueprint_not_created"
             workflow_substatus = "Project setup exists, but a Blueprint has not been created yet."
         else:
@@ -10832,14 +10891,21 @@ def create_app() -> FastAPI:
             and (drafting_started or revision_payload is not None or export_manifest is not None)
         ):
             workflow_status = "completed"
-        elif has_project_activity or session_status == "completed":
-            workflow_status = "running"
+        elif session_status == "completed" and workflow_status not in {"completed", "failed"}:
+            workflow_status = "not_started"
         result["workflow_status"] = workflow_status
         result["has_editorial_issues"] = has_editorial_issues
 
         # Compute recommended next surfaces
         recommended_surfaces: list = []
         blockers: list = []
+        if artifact_evidence_error:
+            blockers.append(
+                {
+                    "type": "artifact-evidence",
+                    "message": "Artifact evidence is unreadable; fix invalid artifact payloads before trusting handoff posture.",
+                }
+            )
 
         if session_status == "running":
             recommended_surfaces.append(
