@@ -210,7 +210,7 @@ export function DashboardPage() {
   if (!hasProject) {
     return (
       <ProjectContextGate
-        surfaceLabel="Home"
+        surfaceLabel="Project Overview"
         invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
       />
     );

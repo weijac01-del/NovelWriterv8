@@ -65,19 +65,6 @@ function formatInspectorValue(value: unknown): string {
   return String(value);
 }
 
-function currentSurfaceLabel(pathname: string, search: string): string | null {
-  if (pathname === '/new-run') return 'Guided Workflow';
-  if (pathname === '/runs' || pathname.startsWith('/runs/')) return 'Workflow History';
-  if (pathname === '/artifacts' || pathname.startsWith('/artifacts/')) return 'Documents';
-  for (const item of PROJECT_NAV_ITEMS) {
-    if (navItemIsActive(item.to, pathname, search)) return item.label;
-  }
-  for (const item of GLOBAL_NAV_ITEMS) {
-    if (navItemIsActive(item.to, pathname, search)) return item.label;
-  }
-  return null;
-}
-
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -117,7 +104,6 @@ export function AppLayout() {
     }
   }, [toasts, removeToast]);
 
-  const surfaceLabel = currentSurfaceLabel(location.pathname, location.search);
   const prevPathRef = useRef(location.pathname);
   useEffect(() => {
     const wasDeep = isDeepWorkspacePath(prevPathRef.current);

@@ -25,11 +25,11 @@ describe('navigation contract', () => {
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
     expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'Project home — status, progress, next steps.',
-      'Novel design — structure, characters, planning docs.',
-      'Write and edit documents.',
-      'Plan chapters and story structure.',
-      'Export readiness and packaging.',
+      'Project overview — status, progress, next steps.',
+      'Define your novel\'s governing design — structure, characters, world.',
+      'Write, edit, and review documents in your governed workspace.',
+      'Plan chapters and scenes based on your locked Blueprint.',
+      'Check readiness and export your completed manuscript.',
     ]);
   });
 

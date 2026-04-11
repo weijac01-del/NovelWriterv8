@@ -109,7 +109,7 @@ describe('dashboard project context behavior', () => {
     );
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument(),
     );
 
     await user.click(screen.getByTestId('dashboard-handoff-primary-planning-board'));
@@ -129,7 +129,7 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(
-      await screen.findByText('Open a project to start using Home.'),
+      await screen.findByText('Open a project to start using Project Overview.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose Project' })).toBeInTheDocument();
     expect(getRuns).not.toHaveBeenCalled();
@@ -142,17 +142,16 @@ describe('dashboard project context behavior', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/projects" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard?project_id=PROJ-MISSING'],
       { project: null },
     );
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
+    // C-3: stale/invalid project now redirects to /projects with a toast
     expect(
-      await screen.findByText('This project could not be found.'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('The project "PROJ-MISSING" is no longer available or the link is incorrect. Choose an existing project to continue your work.'),
+      await screen.findByText(/\/projects/),
     ).toBeInTheDocument();
   });
 

@@ -14,9 +14,10 @@ vi.mock('../api/client', () => ({
   getWorkflowState: vi.fn(),
   getProjectHandoffState: vi.fn(),
   getGovernanceExportReadiness: vi.fn(),
+  getProject: vi.fn(),
 }));
 
-import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter, getWorkflowState, getProjectHandoffState, getGovernanceExportReadiness } from '../api/client';
+import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath, getExportCenter, getWorkflowState, getProjectHandoffState, getGovernanceExportReadiness, getProject } from '../api/client';
 
 const mockCreateRun = vi.mocked(createGoldenPathRun);
 const mockGetGoldenPathRun = vi.mocked(getGoldenPathRun);
@@ -460,6 +461,18 @@ describe('Golden Path — Error States', () => {
       run_id: 'RUN-MISMATCH',
       project_id: 'PROJ-OTHER',
       project_title: 'Other Project',
+    } as never);
+
+    vi.mocked(getProject).mockResolvedValue({
+      project_id: 'PROJ-001',
+      title: 'Main Project',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      run_id: null,
+      spec_id: null,
+      created_at: '2026-01-01T00:00:00Z',
+      updated_at: '2026-01-01T00:00:00Z',
+      is_demo: false,
     } as never);
 
     renderWithProviders(

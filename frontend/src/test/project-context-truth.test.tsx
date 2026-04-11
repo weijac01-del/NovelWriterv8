@@ -60,14 +60,16 @@ describe('project context truth', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/projects" element={<div>Projects Selection</div>} />
       </Routes>,
       ['/dashboard?project_id=PROJ-MISSING'],
       { project: null },
     );
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
+    // C-3: stale/invalid project redirects to /projects with a toast
     expect(
-      await screen.findByText('This project could not be found.'),
+      await screen.findByText('Projects Selection'),
     ).toBeInTheDocument();
   });
 
@@ -98,6 +100,7 @@ describe('project context truth', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/projects" element={<div>Projects Selection</div>} />
       </Routes>,
       ['/dashboard?project_id=PROJ-INVALID'],
       { project: null },
@@ -110,8 +113,9 @@ describe('project context truth', () => {
     });
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-INVALID'));
+    // C-3: stale/invalid project redirects to /projects
     expect(
-      await screen.findByText('This project could not be found.'),
+      await screen.findByText('Projects Selection'),
     ).toBeInTheDocument();
   });
 

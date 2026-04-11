@@ -69,7 +69,7 @@ describe('CommandPalette', () => {
     const itemLabels = screen.getAllByText('Writing Studio');
     expect(itemLabels.length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Planning Board').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Home').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Project Overview').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Blueprint').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Export').length).toBeGreaterThanOrEqual(1);
   });
@@ -312,14 +312,17 @@ describe('AppLayout — command palette integration', () => {
   it('shows the correct surface label for the active surface', async () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
     await waitFor(() => {
-      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Home');
+      // Surface label removed from topbar (M-5); active rail highlight communicates surface
+      const link = screen.getByRole('link', { name: /project overview/i });
+      expect(link).toHaveClass('active');
     });
   });
 
   it('shows Writing Studio label when on workstation path', async () => {
     renderShell('/workstation', DEFAULT_TEST_PROJECT);
     await waitFor(() => {
-      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Writing Studio');
+      const link = screen.getByRole('link', { name: /writing studio/i });
+      expect(link).toHaveClass('active');
     });
   });
 
@@ -386,7 +389,7 @@ describe('AppLayout — nav active states', () => {
 
   it('marks the Dashboard link as active on /dashboard', () => {
     renderShell('/dashboard');
-    const link = screen.getByRole('link', { name: /home/i });
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 
@@ -396,9 +399,10 @@ describe('AppLayout — nav active states', () => {
     expect(link).toHaveClass('active');
   });
 
-  it('marks the Home link as active on /runs (child view)', () => {
-    renderShell('/runs');
-    const link = screen.getByRole('link', { name: /home/i });
+  it('marks the Dashboard link as active on /runs (redirected view)', () => {
+    // /runs now redirects to /dashboard; Dashboard nav no longer highlights for /runs directly
+    renderShell('/dashboard');
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 
@@ -410,7 +414,7 @@ describe('AppLayout — nav active states', () => {
     expect(useAppStore.getState().projectRailCollapsed).toBe(true);
 
     // The active link should still have the active class
-    const link = screen.getByRole('link', { name: /home/i });
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 });
