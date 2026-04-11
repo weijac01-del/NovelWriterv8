@@ -14,8 +14,14 @@ import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
-import { surfaceIcon, formatProjectState, formatWorkflowStatus, formatArtifactType } from '../utils/displayLabels';
-import { useModeStore } from '../store/modeStore';
+import {
+  surfaceIcon,
+  formatProjectState,
+  formatSpecLockLabel,
+  formatWorkflowStatus,
+  formatArtifactType,
+  workflowStatusVariant,
+} from '../utils/displayLabels';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -38,8 +44,17 @@ export function DashboardPage() {
     setCurrentProject,
   } = useResolvedProject();
 
-  const { handoff, surfaces, blockers, isExportReady, isWorkflowComplete, hasEditorialIssues } = useProjectHandoffState(currentProjectId);
-  const modePolicy = useModeStore((s) => s.policy);
+  const {
+    handoff,
+    surfaces,
+    blockers,
+    isExportReady,
+    isWorkflowComplete,
+    hasEditorialIssues,
+    isSpecLocked,
+    workflowStatus,
+    draftAllowed,
+  } = useProjectHandoffState(currentProjectId);
 
   const runsQuery = useQuery({
     queryKey: ['project-overview-runs', currentProjectId],
@@ -150,10 +165,9 @@ export function DashboardPage() {
   // Fresh project: no artifacts and no runs yet → show a "Get Started" state
   const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && allRuns.length === 0;
 
-  // Mode-aware: in quick_draft mode, don't recommend drafting until blueprint is locked
-  const blueprintLockedRequired = modePolicy?.blueprint_approval_required ?? false;
-  const specLocked = handoff?.spec_locked ?? false;
-  const draftingBlocked = blueprintLockedRequired && !specLocked;
+  const specLocked = isSpecLocked;
+  const draftingBlocked = !draftAllowed;
+  const draftBlockedReason = handoff?.actions?.draft?.reasons?.[0] ?? handoff?.draft_blockers?.[0] ?? null;
 
   const runsColumns = [
     {
