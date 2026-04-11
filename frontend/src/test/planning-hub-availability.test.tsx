@@ -4,7 +4,17 @@ import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
 
 vi.mock('../api/client', () => ({
-  ApiError: class ApiError extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } },
+  ApiError: class ApiError extends Error {
+    status: number;
+    endpoint?: string;
+    errorCode?: string;
+    constructor(status: number, message: string, _payload?: unknown, endpoint?: string, _method?: string, errorCode?: string) {
+      super(message);
+      this.status = status;
+      this.endpoint = endpoint;
+      this.errorCode = errorCode;
+    }
+  },
   getPlanningGrid: vi.fn(),
   getPlanningBoards: vi.fn().mockResolvedValue({ planning_boards: [] }),
   getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
@@ -26,7 +36,9 @@ vi.mock('../hooks/useResolvedProject', () => ({
 describe('PlanningHub availability states', () => {
   it('shows unavailable state for planning-grid 404 responses', async () => {
     const { getPlanningGrid, ApiError } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockRejectedValueOnce(new ApiError(404, 'planning-grid not found') as never);
+    vi.mocked(getPlanningGrid).mockRejectedValueOnce(
+      new ApiError(404, 'planning-grid not found', {}, '/api/workstation/planning-grid', 'GET', 'feature_unavailable') as never,
+    );
     renderWithProviders(<PlanningHubPage />);
     expect(await screen.findByText('Planning Board unavailable')).toBeInTheDocument();
     expect(screen.getByText(/not expose the Planning Board endpoint yet/i)).toBeInTheDocument();

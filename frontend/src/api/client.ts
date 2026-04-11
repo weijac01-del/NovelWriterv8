@@ -65,12 +65,14 @@ export class ApiError extends Error {
   payload?: unknown;
   endpoint?: string;
   method?: string;
+  errorCode?: string;
   constructor(
     status: number,
     message: string,
     payload?: unknown,
     endpoint?: string,
     method?: string,
+    errorCode?: string,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -78,6 +80,7 @@ export class ApiError extends Error {
     this.payload = payload;
     this.endpoint = endpoint;
     this.method = method;
+    this.errorCode = errorCode;
   }
 }
 
@@ -135,14 +138,17 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   if (!resp.ok) {
     const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
+    const errorCode = typeof data?.error_code === 'string' ? data.error_code : undefined;
+    const endpoint = typeof data?.endpoint === 'string' ? data.endpoint : path;
+    const method = typeof data?.method === 'string' ? data.method : (options.method ?? 'GET');
     if (detail && typeof detail === 'object') {
       const governancePayload = detail as GovernanceErrorPayload;
       const message = Array.isArray(governancePayload.blockers)
         ? formatGovernanceError(governancePayload)
         : JSON.stringify(detail);
-      throw new ApiError(resp.status, message, detail, path, options.method ?? 'GET');
+      throw new ApiError(resp.status, message, detail, endpoint, method, errorCode);
     }
-    throw new ApiError(resp.status, String(detail || 'Request failed'), detail, path, options.method ?? 'GET');
+    throw new ApiError(resp.status, String(detail || 'Request failed'), detail, endpoint, method, errorCode);
   }
   return (data ?? {}) as T;
 }

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -3775,6 +3775,9 @@ def _enforce_governance_gate(
 def _require_project_id(project_id: str | None) -> str:
     resolved = (project_id or "").strip()
     if resolved:
+        # Project-scoped surfaces must never fabricate default state for
+        # unknown IDs; verify canonical project identity first.
+        _load_project_record(resolved)
         return resolved
     raise HTTPException(
         status_code=400,
@@ -13677,10 +13680,39 @@ def create_app() -> FastAPI:
             return (frontend_dist / "index.html").read_text(encoding="utf-8")
         return (WEB_STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
+    def _http_error_code(exc: HTTPException, path: str) -> str:
+        detail = exc.detail
+        if isinstance(detail, dict):
+            explicit = detail.get("code")
+            if isinstance(explicit, str) and explicit.strip():
+                return explicit.strip()
+        detail_text = str(detail).lower()
+        if exc.status_code == 404 and "project not found" in detail_text:
+            return "missing_project"
+        if exc.status_code in {400, 422}:
+            return "invalid_payload"
+        if (
+            exc.status_code == 404
+            and path.startswith("/api/workstation/")
+            and "not available" in detail_text
+        ):
+            return "feature_unavailable"
+        if exc.status_code >= 500:
+            return "fetch_failed"
+        return "request_failed"
+
     @app.exception_handler(HTTPException)
-    async def http_error_handler(_, exc: HTTPException):
+    async def http_error_handler(request: Request, exc: HTTPException):
+        error_code = _http_error_code(exc, request.url.path)
         return JSONResponse(
-            status_code=exc.status_code, content={"error": exc.detail, "detail": exc.detail}
+            status_code=exc.status_code,
+            content={
+                "error": exc.detail,
+                "detail": exc.detail,
+                "error_code": error_code,
+                "endpoint": request.url.path,
+                "method": request.method,
+            },
         )
 
     return app

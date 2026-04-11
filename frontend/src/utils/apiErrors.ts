@@ -13,27 +13,21 @@ export function classifyApiError(error: unknown): ApiErrorKind {
       endpoint?: unknown;
       message?: unknown;
       payload?: unknown;
+      errorCode?: unknown;
     })
     : null;
   const status = errorLike && 'status' in errorLike
     ? Number(errorLike.status)
     : null;
   const endpoint = typeof errorLike?.endpoint === 'string' ? errorLike.endpoint.toLowerCase() : '';
-  const message = error instanceof Error ? error.message.toLowerCase() : '';
-  const payloadDetail = errorLike?.payload && typeof errorLike.payload === 'object'
-    ? JSON.stringify(errorLike.payload).toLowerCase()
-    : '';
+  const errorCode = typeof errorLike?.errorCode === 'string' ? errorLike.errorCode : '';
+  if (errorCode === 'missing_project') return 'missing_project';
+  if (errorCode === 'invalid_payload') return 'invalid_payload';
+  if (errorCode === 'feature_unavailable') return 'feature_unavailable';
+  if (errorCode === 'fetch_failed') return 'fetch_failed';
   if (status == null || Number.isNaN(status)) return 'unknown';
   if (status === 404) {
-    if (
-      endpoint.includes('/planning-grid')
-      || endpoint.includes('/chapter-packets')
-      || endpoint.includes('/workstation')
-      || message.includes('planning-grid')
-      || message.includes('chapter-packets')
-      || payloadDetail.includes('planning-grid')
-      || payloadDetail.includes('chapter-packets')
-    ) {
+    if (endpoint.includes('/workstation/')) {
       return 'feature_unavailable';
     }
     return 'missing_project';

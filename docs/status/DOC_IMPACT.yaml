@@ -7,6 +7,28 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
+  Final hardening pass tightened typed API error semantics and stale-project handling
+  without changing canon docs. Backend HTTP errors now include explicit error_code,
+  endpoint, and method metadata, and workstation project-scoped routes now verify
+  canonical project existence before returning state. Frontend classification now
+  prefers explicit backend errorCode and only falls back to endpoint-aware rules.
+  CURRENT_STATE and ACTIVE_ISSUES remain accurate.
+related_code_paths:
+  - src/novelwriter/web/app.py
+  - frontend/src/api/client.ts
+  - frontend/src/utils/apiErrors.ts
+  - frontend/src/test/api-errors-classification.test.ts
+  - frontend/src/test/planning-hub-availability.test.tsx
+  - tests/test_truth_guardrails_backend.py
+  - tests/test_web_app.py
+verification_summary:
+  - "Targeted backend tests passed: pytest tests/test_truth_guardrails_backend.py -q -k \"workstation_surface_missing_project_returns_typed_missing_project_error\"."
+  - "Targeted backend tests passed: pytest tests/test_web_app.py -q -k \"handoff_state or project_handoff_uses_project_evidence_without_active_session or artifact_evidence\"."
+  - "Targeted frontend tests passed: npm test --prefix frontend -- api-errors-classification.test.ts."
+  - "Targeted frontend tests passed: npm test --prefix frontend -- planning-hub-availability.test.tsx."
+  - "Targeted frontend tests passed: npm test --prefix frontend -- use-resolved-project.test.tsx."
+  - "Targeted frontend tests passed: npm test --prefix frontend -- blueprint-child-payload-truth.test.ts."
+  - "TypeScript type check passed: cd frontend && npx tsc -b --noEmit."
   Added an audit artifact documenting repository truth-model risks and
   verification priorities without changing implementation behavior or
   authoritative status claims in CURRENT_STATE / ACTIVE_ISSUES.

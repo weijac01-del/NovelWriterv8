@@ -80,6 +80,17 @@ def test_project_load_missing_returns_404_without_creating_state(tmp_path: Path)
     assert not state_file.exists()
 
 
+def test_workstation_surface_missing_project_returns_typed_missing_project_error(tmp_path: Path):
+    """Project-scoped workstation reads must fail as missing_project for unknown IDs."""
+    client = _build_client(tmp_path)
+    resp = client.get("/api/workstation/planning-grid", params={"project_id": "PROJ-404"})
+    assert resp.status_code == 404
+    body = resp.json()
+    assert body["error_code"] == "missing_project"
+    assert body["endpoint"] == "/api/workstation/planning-grid"
+    assert body["method"] == "GET"
+
+
 # ---------------------------------------------------------------------------
 # Read/Write Purity — Artifact GETs
 # ---------------------------------------------------------------------------
