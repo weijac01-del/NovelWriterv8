@@ -138,7 +138,16 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   if (!resp.ok) {
     const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
-    const errorCode = typeof data?.error_code === 'string' ? data.error_code : undefined;
+    const structuredDetail = detail && typeof detail === 'object'
+      ? detail as Record<string, unknown>
+      : null;
+    const errorCode = typeof data?.error_code === 'string'
+      ? data.error_code
+      : (
+        typeof structuredDetail?.error_code === 'string'
+          ? structuredDetail.error_code
+          : (typeof structuredDetail?.code === 'string' ? structuredDetail.code : undefined)
+      );
     const endpoint = typeof data?.endpoint === 'string' ? data.endpoint : path;
     const method = typeof data?.method === 'string' ? data.method : (options.method ?? 'GET');
     if (detail && typeof detail === 'object') {

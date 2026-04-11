@@ -10838,19 +10838,19 @@ def create_app() -> FastAPI:
             workflow_phase = "drafting_revision_export_activity"
             workflow_substatus = "Drafting/revision/export activity is present."
         elif has_drafting_activity:
-            workflow_status = "not_started"
+            workflow_status = "running"
             workflow_phase = "planning_complete_drafting_not_complete"
             workflow_substatus = "Drafting has started, but revision/export completion is not yet evidenced."
         elif planning_ready or has_planning_artifacts:
-            workflow_status = "not_started"
+            workflow_status = "running"
             workflow_phase = "planning_exists_drafting_not_started"
             workflow_substatus = "Planning evidence exists, but drafting has not started."
         elif has_blueprint and not has_locked_blueprint:
-            workflow_status = "not_started"
+            workflow_status = "running"
             workflow_phase = "blueprint_exists_not_locked"
             workflow_substatus = "Blueprint exists but is not locked yet."
         elif has_locked_blueprint and not (planning_ready or has_planning_artifacts):
-            workflow_status = "not_started"
+            workflow_status = "running"
             workflow_phase = "blueprint_locked_planning_not_seeded"
             workflow_substatus = "Blueprint is locked, but planning has not been seeded."
         elif record.spec_id and not has_blueprint:
@@ -10878,6 +10878,7 @@ def create_app() -> FastAPI:
         draft_blockers: list = []
         governance_next_actions: list = []
 
+        governance_state = "available"
         try:
             from novelwriter.governance.api import _get_or_create_engine
 
@@ -10892,9 +10893,23 @@ def create_app() -> FastAPI:
                 draft_blockers.append("Governance blocks drafting — resolve blocking impacts first")
             if summary.export_blocked:
                 export_ready = False
-        except Exception:
+        except Exception as exc:
+            governance_state = "unavailable"
             logger.debug(
-                "Governance engine unavailable for project %s in handoff state", project_id
+                "Governance engine unavailable for project %s in handoff state: %s",
+                project_id,
+                exc,
+            )
+            draft_ready = False
+            export_ready = False
+            governance_next_actions.append(
+                "Governance status is unavailable. Resolve governance service errors before trusting draft/export readiness."
+            )
+            draft_blockers.append(
+                "Governance status unavailable — drafting readiness cannot be confirmed."
+            )
+            export_blockers.append(
+                "Governance status unavailable — export readiness cannot be confirmed."
             )
 
         result["export_ready"] = export_ready
@@ -10902,6 +10917,7 @@ def create_app() -> FastAPI:
         result["draft_ready"] = draft_ready
         result["draft_blockers"] = draft_blockers
         result["governance_next_actions"] = governance_next_actions
+        result["governance_state"] = governance_state
 
         if export_blockers:
             has_editorial_issues = has_editorial_issues or any(
@@ -11417,6 +11433,7 @@ def create_app() -> FastAPI:
     def create_run(request: RunRequest) -> dict:
         graph = _load_graph(request.pipeline)
         run_id = _new_id("RUN")
+        execution_mode = "mock_deterministic"
         EVENT_BUS.publish(
             run_id,
             {
@@ -11424,6 +11441,7 @@ def create_app() -> FastAPI:
                 "run_id": run_id,
                 "pipeline": request.pipeline,
                 "project_id": request.project_id,
+                "execution_mode": execution_mode,
                 "timestamp": datetime.now(tz=UTC).isoformat(),
             },
         )
@@ -11434,16 +11452,32 @@ def create_app() -> FastAPI:
                 {
                     "type": "run_started",
                     "run_id": run_id,
+                    "execution_mode": execution_mode,
                     "timestamp": datetime.now(tz=UTC).isoformat(),
                 },
             )
-            engine = _make_engine()
-            trace = engine.execute(
-                graph=graph,
-                project_id=request.project_id,
-                initial_context={},
-                resume_from=request.resume_from,
-            )
+            try:
+                engine = _make_engine()
+                trace = engine.execute(
+                    graph=graph,
+                    project_id=request.project_id,
+                    initial_context={},
+                    resume_from=request.resume_from,
+                )
+            except Exception as exc:
+                EVENT_BUS.publish(
+                    run_id,
+                    {
+                        "type": "run_completed",
+                        "run_id": run_id,
+                        "success": False,
+                        "failure_step": "engine_unavailable",
+                        "error": str(exc),
+                        "execution_mode": execution_mode,
+                        "timestamp": datetime.now(tz=UTC).isoformat(),
+                    },
+                )
+                return
             for step in trace.steps:
                 EVENT_BUS.publish(
                     run_id,
@@ -11454,6 +11488,7 @@ def create_app() -> FastAPI:
                         "status": step.status.value,
                         "tokens": step.token_count,
                         "cost": step.cost_estimate,
+                        "execution_mode": execution_mode,
                         "timestamp": datetime.now(tz=UTC).isoformat(),
                     },
                 )
@@ -11464,12 +11499,20 @@ def create_app() -> FastAPI:
                     "run_id": run_id,
                     "success": trace.success,
                     "failure_step": trace.failure_step,
+                    "execution_mode": execution_mode,
                     "timestamp": datetime.now(tz=UTC).isoformat(),
                 },
             )
 
         RUN_EXECUTOR.submit(_execute)
-        return {"run_id": run_id, "status": "queued"}
+        return {
+            "run_id": run_id,
+            "status": "queued",
+            "execution_mode": execution_mode,
+            "execution_notice": (
+                "This run uses the deterministic mock execution provider in this environment."
+            ),
+        }
 
     @app.get("/api/runs/{run_id}/events")
     def run_events_stream(run_id: str) -> StreamingResponse:

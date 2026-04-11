@@ -214,6 +214,8 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     )
     assert created.status_code == 200
     assert created.json()["status"] == "queued"
+    assert created.json()["execution_mode"] == "mock_deterministic"
+    assert "deterministic mock execution provider" in created.json()["execution_notice"]
     run_id = created.json()["run_id"]
     assert run_id.startswith("RUN-")
 
@@ -2064,6 +2066,7 @@ def test_project_handoff_state_distinguishes_blueprint_and_planning_phases(
         ],
     )
     unlocked = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert unlocked["workflow_status"] == "running"
     assert unlocked["workflow_phase"] == "blueprint_exists_not_locked"
 
     monkeypatch.setattr(
@@ -2075,6 +2078,7 @@ def test_project_handoff_state_distinguishes_blueprint_and_planning_phases(
         ],
     )
     planning = client.get(f"/api/projects/{project_id}/handoff-state").json()
+    assert planning["workflow_status"] == "running"
     assert planning["workflow_phase"] == "planning_exists_drafting_not_started"
 
 
@@ -2100,6 +2104,31 @@ def test_project_handoff_state_surfaces_artifact_evidence_failure(tmp_path: Path
     assert any(
         blocker.get("type") == "artifact-evidence" for blocker in body.get("blockers", [])
     )
+
+
+def test_project_handoff_state_fail_closes_when_governance_unavailable(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Governance Down", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    import novelwriter.governance.api as governance_api
+
+    monkeypatch.setattr(
+        governance_api,
+        "_get_or_create_engine",
+        lambda _project_id: (_ for _ in ()).throw(RuntimeError("governance offline")),
+    )
+    response = client.get(f"/api/projects/{project_id}/handoff-state")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["governance_state"] == "unavailable"
+    assert body["draft_ready"] is False
+    assert body["export_ready"] is False
+    assert any("unavailable" in reason.lower() for reason in body["export_blockers"])
 
 
 def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypatch):

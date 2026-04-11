@@ -16,11 +16,20 @@ export function classifyApiError(error: unknown): ApiErrorKind {
       errorCode?: unknown;
     })
     : null;
+  const payloadLike = (typeof errorLike?.payload === 'object' && errorLike.payload)
+    ? errorLike.payload as Record<string, unknown>
+    : null;
   const status = errorLike && 'status' in errorLike
     ? Number(errorLike.status)
     : null;
   const endpoint = typeof errorLike?.endpoint === 'string' ? errorLike.endpoint.toLowerCase() : '';
-  const errorCode = typeof errorLike?.errorCode === 'string' ? errorLike.errorCode : '';
+  const errorCode = typeof errorLike?.errorCode === 'string'
+    ? errorLike.errorCode
+    : (
+      typeof payloadLike?.error_code === 'string'
+        ? payloadLike.error_code
+        : (typeof payloadLike?.code === 'string' ? payloadLike.code : '')
+    );
   if (errorCode === 'missing_project') return 'missing_project';
   if (errorCode === 'invalid_payload') return 'invalid_payload';
   if (errorCode === 'feature_unavailable') return 'feature_unavailable';

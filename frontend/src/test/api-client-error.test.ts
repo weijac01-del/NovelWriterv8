@@ -66,4 +66,30 @@ describe('api client governance error handling', () => {
       expect((error as ApiError).payload).toEqual(payload);
     }
   });
+
+  it('promotes nested detail.code into ApiError.errorCode', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 422,
+        statusText: 'Unprocessable Entity',
+        text: async () =>
+          JSON.stringify({
+            detail: {
+              code: 'invalid_payload',
+              reason: 'Missing required field',
+            },
+          }),
+      }),
+    );
+
+    try {
+      await draftChapterPacket('DOC-1', 'PROJ-1');
+      throw new Error('Expected ApiError');
+    } catch (error) {
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as ApiError).errorCode).toBe('invalid_payload');
+    }
+  });
 });

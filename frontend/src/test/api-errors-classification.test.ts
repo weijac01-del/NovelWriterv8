@@ -25,4 +25,13 @@ describe('api error classification', () => {
     const err = new ApiError(404, 'Not Found', { detail: 'Not found' }, '/api/workstation/planning-grid');
     expect(classifyApiError(err)).toBe('feature_unavailable');
   });
+
+  it('accepts structured error code from payload when errorCode field is absent', () => {
+    const err = {
+      status: 422,
+      endpoint: '/api/child-documents/PROJ-1/story_structure',
+      payload: { code: 'invalid_payload' },
+    };
+    expect(classifyApiError(err)).toBe('invalid_payload');
+  });
 });
