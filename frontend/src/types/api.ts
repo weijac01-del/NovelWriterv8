@@ -36,6 +36,7 @@ export interface ProjectRecord {
   workflow_mode?: 'hybrid' | 'quick_draft' | 'heavy_outliner' | 'discovery' | 'series' | null;
   run_id?: string | null;
   spec_id?: string | null;
+  setup_context?: Record<string, string>;
   created_at: string;
   updated_at: string;
   is_demo?: boolean;
@@ -1150,7 +1151,7 @@ export interface GovernanceReadiness {
 
 /** A recommended surface for the user to navigate to next. */
 export interface RecommendedSurface {
-  surface: 'workflow' | 'writing-studio' | 'planning-board' | 'export' | 'dashboard';
+  surface: 'workflow' | 'writing-studio' | 'planning-board' | 'blueprint' | 'export' | 'dashboard';
   label: string;
   reason: string;
   priority: number;

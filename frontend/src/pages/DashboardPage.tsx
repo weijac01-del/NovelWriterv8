@@ -210,7 +210,7 @@ export function DashboardPage() {
   if (!hasProject) {
     return (
       <ProjectContextGate
-        surfaceLabel="Home"
+        surfaceLabel="Project Overview"
         invalidProjectId={resolution === 'invalid' ? requestedProjectId : null}
       />
     );
@@ -225,7 +225,7 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Home</h1>
+            <h1 className="page-title">Project Overview</h1>
             <ModeIndicator compact />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>

@@ -30,7 +30,8 @@ interface WorldRule {
   enforcement_notes: string;
 }
 
-const newRuleId = () => `rule_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+const stableToken = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const newRuleId = () => `WRLD-${stableToken()}`;
 
 const linesToArray = (text: string): string[] => text.split('\n').filter(Boolean);
 const arrayToLines = (arr: unknown): string =>

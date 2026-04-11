@@ -69,7 +69,7 @@ describe('CommandPalette', () => {
     const itemLabels = screen.getAllByText('Writing Studio');
     expect(itemLabels.length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Planning Board').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Home').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Project Overview').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Blueprint').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Export').length).toBeGreaterThanOrEqual(1);
   });
@@ -262,11 +262,9 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.queryByTestId('command-palette')).not.toBeInTheDocument();
   });
 
-  it('shows the current project identity in the topbar when a project is active', () => {
+  it('does not duplicate current project identity in the minimal topbar when a project is active', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
-    const badge = screen.getByTestId('topbar-project-badge');
-    expect(badge).toBeInTheDocument();
-    expect(badge).toHaveTextContent(DEFAULT_TEST_PROJECT.title);
+    expect(screen.queryByTestId('topbar-project-badge')).not.toBeInTheDocument();
   });
 
   it('does not show the project badge when no project is active', () => {
@@ -298,28 +296,17 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.queryByText('Projects Route')).not.toBeInTheDocument();
   });
 
-  it('topbar project badge is informational and does not switch projects', async () => {
-    const user = userEvent.setup();
-    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
-
-    await user.click(screen.getByTestId('topbar-project-badge'));
-
-    expect(screen.getByText('Dashboard Route')).toBeInTheDocument();
-    expect(useAppStore.getState().currentProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
-    expect(screen.queryByText('Projects Route')).not.toBeInTheDocument();
-  });
-
-  it('shows the correct surface label for the active surface', async () => {
+  it('renders the minimal topbar command trigger on dashboard', async () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
     await waitFor(() => {
-      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Home');
+      expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
     });
   });
 
-  it('shows Writing Studio label when on workstation path', async () => {
+  it('keeps the command trigger available on workstation paths', async () => {
     renderShell('/workstation', DEFAULT_TEST_PROJECT);
     await waitFor(() => {
-      expect(screen.getByTestId('topbar-surface-label')).toHaveTextContent('Writing Studio');
+      expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
     });
   });
 
@@ -337,12 +324,11 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.getByTestId(`cmd-item-project-/dashboard`)).toBeInTheDocument();
   });
 
-  it('topbar project badge remains non-interactive in semantics and styling hooks', () => {
+  it('minimal topbar keeps only the command trigger semantics and styling hooks', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
-    const badge = screen.getByTestId('topbar-project-badge');
-    expect(badge.tagName).toBe('DIV');
-    expect(badge).not.toHaveClass('shell-polish-focus');
-    expect(badge).toHaveAttribute('title', 'Current project');
+    const trigger = screen.getByTestId('cmd-palette-trigger');
+    expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger).toHaveClass('shell-polish-focus');
   });
 
   it('project rail current-project display remains informational in semantics and styling hooks', () => {
@@ -386,7 +372,7 @@ describe('AppLayout — nav active states', () => {
 
   it('marks the Dashboard link as active on /dashboard', () => {
     renderShell('/dashboard');
-    const link = screen.getByRole('link', { name: /home/i });
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 
@@ -396,9 +382,9 @@ describe('AppLayout — nav active states', () => {
     expect(link).toHaveClass('active');
   });
 
-  it('marks the Home link as active on /runs (child view)', () => {
+  it('marks the Project Overview link as active on /runs (child view)', () => {
     renderShell('/runs');
-    const link = screen.getByRole('link', { name: /home/i });
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 
@@ -410,7 +396,7 @@ describe('AppLayout — nav active states', () => {
     expect(useAppStore.getState().projectRailCollapsed).toBe(true);
 
     // The active link should still have the active class
-    const link = screen.getByRole('link', { name: /home/i });
+    const link = screen.getByRole('link', { name: /project overview/i });
     expect(link).toHaveClass('active');
   });
 });

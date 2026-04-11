@@ -41,8 +41,9 @@ interface Relationship {
   constraints: string[];
 }
 
-const newCharId = () => `char_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-const newRelId  = () => `rel_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+const stableToken = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const newCharId = () => `CHAR-${stableToken()}`;
+const newRelId  = () => `REL-${stableToken()}`;
 
 const linesToArray = (text: string): string[] => text.split('\n').filter(Boolean);
 const arrayToLines = (arr: unknown): string =>

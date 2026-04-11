@@ -50,10 +50,10 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/dashboard',
     icon: 'home',
-    label: 'Home',
+    label: 'Project Overview',
     scope: 'project',
-    tooltip: 'Project home — status, progress, next steps.',
-    ariaLabel: 'Home (project action)',
+    tooltip: 'Project overview — status, progress, next steps.',
+    ariaLabel: 'Project Overview (project action)',
   },
   {
     to: '/blueprint',

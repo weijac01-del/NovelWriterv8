@@ -2,7 +2,7 @@
  * ia-completion.test.tsx
  *
  * Proves the completed IA: old parallel worldview is subordinated, Writing Studio is
- * writing-first, Blueprint owns planning-doc creation, and Home is the command center.
+ * writing-first, Blueprint owns planning-doc creation, and Project Overview is the command center.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { screen } from '@testing-library/react';
@@ -139,12 +139,12 @@ describe('ArtifactBrowserPage — secondary view demotion', () => {
 });
 
 describe('RunsPage — secondary view demotion', () => {
-  it('shows a secondary-view notice pointing back to Home', async () => {
+  it('shows a secondary-view notice pointing back to Project Overview', async () => {
     renderWithProviders(<RunsPage />);
 
     const notice = await screen.findByTestId('runs-page-secondary-notice');
     expect(notice).toBeInTheDocument();
-    expect(notice.textContent).toMatch(/Workflow history is summarized on Home/i);
+    expect(notice.textContent).toMatch(/Workflow history is summarized on Project Overview/i);
   });
 
   it('notice contains a link to /dashboard', async () => {
@@ -158,12 +158,12 @@ describe('RunsPage — secondary view demotion', () => {
 });
 
 describe('AnalyticsPage — secondary view demotion', () => {
-  it('shows a secondary-view notice pointing back to Home', async () => {
+  it('shows a secondary-view notice pointing back to Project Overview', async () => {
     renderWithProviders(<AnalyticsPage />);
 
     const notice = await screen.findByTestId('analytics-page-secondary-notice');
     expect(notice).toBeInTheDocument();
-    expect(notice.textContent).toMatch(/Progress & Quality is now summarized on Home/i);
+    expect(notice.textContent).toMatch(/Progress & Quality is now summarized on Project Overview/i);
   });
 
   it('notice contains a link to /dashboard', async () => {
@@ -177,7 +177,7 @@ describe('AnalyticsPage — secondary view demotion', () => {
 });
 
 // ---------------------------------------------------------------------------
-// E. Home — must not link back out to old surfaces
+// E. Project Overview — must not link back out to old surfaces
 // ---------------------------------------------------------------------------
 
 describe('DashboardPage — no outbound links to old surfaces', () => {

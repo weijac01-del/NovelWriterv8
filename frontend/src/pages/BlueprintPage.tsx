@@ -11,6 +11,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
+import { buildChildDocumentPayload, toChildDocumentEditorDraft } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import type { ArtifactSummary, ChildDocumentType } from '../types/api';
@@ -88,16 +89,6 @@ const PLANNING_DOC_TEMPLATES: readonly PlanningDocTemplate[] = [
     childDocType: null,
   },
 ] as const;
-
-/** Minimal valid starter payload for each child document type (matches the Phase 5 schema). */
-const CHILD_DOC_STARTER_PAYLOADS: Record<ChildDocumentType, Record<string, unknown>> = {
-  character_document: { characters: [], relationships: [] },
-  story_structure: { beat_model: '', act_summaries: [], midpoint_turn: '', climax_design: '', theme_statement: '', twist_budget: 0, framework_id: null, framework_notes: null },
-  chapter_outline_document: { chapter_count: 0, target_word_count: 0, chapter_targets: [], pov_plan: '', cliffhanger_cadence: '' },
-  world_setting: { setting_overview: '', locations: [], world_rules: [], rules: [] },
-  market_positioning: { genre: '', subgenre: '', audience_segment: '', promise_statement: '', trope_bundle: { must: [], prefer: [], avoid: [] }, comps_shape: [], series_strategy: '' },
-  revision_plan: { priorities: [], non_regression_constraints: [] },
-};
 
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
@@ -380,6 +371,7 @@ export function BlueprintPage() {
   const {
     currentProjectId,
     currentProjectTitle,
+    currentProjectRecord,
     requestedProjectId,
     resolution,
     hasProject,
@@ -482,8 +474,17 @@ export function BlueprintPage() {
   const createChildDocMutation = useMutation({
     mutationFn: ({ childDocType }: { childDocType: ChildDocumentType }) => {
       if (!currentProjectId) throw new Error('No project selected.');
-      const starter = CHILD_DOC_STARTER_PAYLOADS[childDocType] ?? {};
-      return saveChildDocument(currentProjectId, childDocType, starter);
+      if (!specArtifact?.artifact_id) throw new Error('Create a Blueprint before creating planning documents.');
+      return saveChildDocument(
+        currentProjectId,
+        childDocType,
+        buildChildDocumentPayload({
+          docType: childDocType,
+          draft: toChildDocumentEditorDraft(childDocType, null, currentProjectRecord),
+          parentBlueprintId: specArtifact.artifact_id,
+          projectRecord: currentProjectRecord,
+        }),
+      );
     },
     onSuccess: (_result, { childDocType }) => {
       setInitDocType(null);
@@ -500,7 +501,19 @@ export function BlueprintPage() {
   const saveChildDocEditMutation = useMutation({
     mutationFn: ({ docType, body }: { docType: ChildDocumentType; body: Record<string, unknown> }) => {
       if (!currentProjectId) throw new Error('No project selected.');
-      return saveChildDocument(currentProjectId, docType, body);
+      if (!specArtifact?.artifact_id) throw new Error('Blueprint is required before saving planning documents.');
+      const existingDoc = childDocByType.get(docType);
+      return saveChildDocument(
+        currentProjectId,
+        docType,
+        buildChildDocumentPayload({
+          docType,
+          draft: body,
+          parentBlueprintId: specArtifact.artifact_id,
+          projectRecord: currentProjectRecord,
+          existingDocument: existingDoc,
+        }),
+      );
     },
     onSuccess: (_, { docType }) => {
       setChildEditingDocType(null);
@@ -922,7 +935,9 @@ export function BlueprintPage() {
                           data-testid={`blueprint-edit-child-doc-${template.type}`}
                           onClick={() => {
                             setChildEditingDocType(template.childDocType!);
-                            setChildEditDraft({ ...childDoc });
+                            setChildEditDraft(
+                              toChildDocumentEditorDraft(template.childDocType!, childDoc, currentProjectRecord),
+                            );
                           }}
                         >
                           Open / Edit
@@ -986,7 +1001,11 @@ export function BlueprintPage() {
                   <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
                     {template.description}
                   </p>
-                  {childDocType ? (
+                  {childDocType && !specArtifact ? (
+                    <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
+                      Generate Blueprint first
+                    </Link>
+                  ) : childDocType ? (
                     /* Direct creation path via child document API */
                     <button
                       className="btn btn-primary btn-sm"

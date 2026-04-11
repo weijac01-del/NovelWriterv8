@@ -12,7 +12,6 @@ import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 import { CommandPalette } from '../command/CommandPalette';
 import { NAVIGATION_ICONS } from '../../lib/icons/navigationIcons';
 import { TopbarCommandTrigger } from './TopbarCommandTrigger';
-import { TopbarProjectBadge } from './TopbarProjectBadge';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -70,17 +69,6 @@ function formatInspectorValue(value: unknown): string {
   return String(value);
 }
 
-function currentSurfaceLabel(pathname: string, search: string): string | null {
-  if (pathname === '/new-run') return 'Guided Workflow';
-  for (const item of PROJECT_NAV_ITEMS) {
-    if (navItemIsActive(item.to, pathname, search)) return item.label;
-  }
-  for (const item of GLOBAL_NAV_ITEMS) {
-    if (navItemIsActive(item.to, pathname, search)) return item.label;
-  }
-  return null;
-}
-
 export function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -120,7 +108,6 @@ export function AppLayout() {
     }
   }, [toasts, removeToast]);
 
-  const surfaceLabel = currentSurfaceLabel(location.pathname, location.search);
   const prevPathRef = useRef(location.pathname);
   useEffect(() => {
     const wasDeep = isDeepWorkspacePath(prevPathRef.current);
@@ -178,9 +165,9 @@ export function AppLayout() {
   return (
     <div className="app-layout">
       <motion.aside className={`global-rail ${globalRailCollapsed ? 'collapsed' : ''}`} data-testid="global-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
-        <div className="sidebar-header">
-          <div className="sidebar-brand">
-            <span className="sidebar-logo-icon" aria-hidden="true">NW</span>
+        <div className={`sidebar-header ${globalRailCollapsed ? 'sidebar-header--compact' : ''}`}>
+          <div className={`sidebar-brand ${globalRailCollapsed ? 'sidebar-brand--compact' : ''}`}>
+            <span className={`sidebar-logo-icon ${globalRailCollapsed ? 'sidebar-logo-icon--compact' : ''}`} aria-hidden="true">NW</span>
             {!globalRailCollapsed && <span className="sidebar-logo">NovelWriter</span>}
           </div>
           <button
@@ -271,12 +258,8 @@ export function AppLayout() {
         )}
 
       <div className="main-wrapper">
-        <header className="topbar">
-          <div className="topbar-surface">{surfaceLabel && <span className="topbar-surface-label" data-testid="topbar-surface-label">{surfaceLabel}</span>}</div>
+        <header className="topbar topbar--minimal">
           <TopbarCommandTrigger onClick={openCommandPalette} />
-          <div className="topbar-actions">
-            {hasProject && <TopbarProjectBadge label={currentProjectTitle ?? activeProjectId ?? 'Active project'} />}
-          </div>
         </header>
 
         <div className="content-area">

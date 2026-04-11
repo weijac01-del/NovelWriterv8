@@ -461,8 +461,9 @@ export const SURFACE_LABELS: Record<string, string> = {
   workflow: 'Guided Workflow',
   'writing-studio': 'Writing Studio',
   'planning-board': 'Planning Board',
+  blueprint: 'Blueprint',
   export: 'Export & Readiness',
-  dashboard: 'Project Dashboard',
+  dashboard: 'Project Overview',
 };
 
 export function formatSurfaceLabel(surface: string): string {
@@ -474,6 +475,7 @@ export const SURFACE_DESCRIPTIONS: Record<string, string> = {
   workflow: 'Guided step-by-step project creation',
   'writing-studio': 'Full project workspace for documents and chapters',
   'planning-board': 'Structural planning for chapters and narrative arc',
+  blueprint: 'Governing design surface for project structure and planning documents',
   export: 'Package and download your finished project',
   dashboard: 'Project overview and quick actions',
 };
@@ -487,6 +489,7 @@ export const SURFACE_ICONS: Record<string, string> = {
   workflow: '🔄',
   'writing-studio': '🖊️',
   'planning-board': '📋',
+  blueprint: '📐',
   export: '📦',
   dashboard: '📊',
 };

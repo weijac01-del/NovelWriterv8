@@ -41,6 +41,21 @@ export function buildProjectPath(
   return query ? `${pathname}?${query}` : pathname;
 }
 
+export function rewriteProjectScopedPath(path: string, projectId: string): string {
+  if (!path.startsWith('/')) {
+    return buildProjectPath('/dashboard', projectId);
+  }
+  try {
+    const url = new URL(path, 'https://novelwriter.local');
+    if (!isProjectFacingPath(url.pathname)) {
+      return `${url.pathname}${url.search}${url.hash}`;
+    }
+    return buildProjectPath(`${url.pathname}${url.search}`, projectId) + url.hash;
+  } catch {
+    return buildProjectPath('/dashboard', projectId);
+  }
+}
+
 export function isProjectFacingPath(pathname: string): boolean {
   return PROJECT_SURFACE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),

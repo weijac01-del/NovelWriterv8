@@ -1046,7 +1046,7 @@ describe('Dashboard governed progress', () => {
 
     // Wait for dashboard to load
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument();
     });
 
     // Drafting should be done because packets have at least one non-planned chapter
@@ -1077,7 +1077,7 @@ describe('Dashboard governed progress', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument();
     });
 
     // Should show packet-based count: 2 drafted out of 3 total (ch1 = approved, ch2 = drafting, ch3 = planned)
@@ -1105,7 +1105,7 @@ describe('Dashboard governed progress', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument();
     });
 
     // Release state has approved_count=1
