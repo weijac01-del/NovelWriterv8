@@ -134,7 +134,7 @@ export function AppLayout() {
   useEffect(() => {
     const surface = surfaceFromLocation(location.pathname);
     if (surface) setLastSurface(surface);
-  }, [location.pathname, location.search, setLastSurface]);
+  }, [location.pathname, setLastSurface]);
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

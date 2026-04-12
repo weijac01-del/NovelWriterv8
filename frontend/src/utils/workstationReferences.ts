@@ -28,6 +28,10 @@ const STANDALONE_PLANNING_REFERENCE_TYPES = new Set([
 const BLUEPRINT_REFERENCE_TYPES = new Set(['novel_spec']);
 const CHAPTER_REFERENCE_TYPES = new Set(['chapter_draft', 'chapter_packet']);
 
+function hasLegacyPlanningEquivalent(type: string): boolean {
+  return Object.prototype.hasOwnProperty.call(PLANNING_LEGACY_REFERENCE_EQUIVALENTS, type);
+}
+
 function normalizeFallbackArtifactType(node: WorkstationBinderNode): string {
   const metadataType = typeof node.metadata?.type === 'string' ? node.metadata.type : '';
   if (metadataType) return metadataType;
@@ -39,7 +43,7 @@ function normalizeFallbackArtifactType(node: WorkstationBinderNode): string {
 
 export function isPlanningReferenceType(type: string): boolean {
   return PLANNING_CHILD_REFERENCE_TYPES.has(type)
-    || type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS
+    || hasLegacyPlanningEquivalent(type)
     || STANDALONE_PLANNING_REFERENCE_TYPES.has(type);
 }
 
@@ -53,7 +57,7 @@ export function isChapterReferenceType(type: string): boolean {
 
 function planningReferenceConceptKey(type: string): string | null {
   if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return type;
-  if (type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS) {
+  if (hasLegacyPlanningEquivalent(type)) {
     return PLANNING_LEGACY_REFERENCE_EQUIVALENTS[type];
   }
   if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return type;
@@ -63,7 +67,7 @@ function planningReferenceConceptKey(type: string): string | null {
 function planningReferencePreference(type: string): number {
   if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return 3;
   if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return 2;
-  if (type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS) return 1;
+  if (hasLegacyPlanningEquivalent(type)) return 1;
   return 0;
 }
 

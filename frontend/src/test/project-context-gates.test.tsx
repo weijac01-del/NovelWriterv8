@@ -82,9 +82,10 @@ describe('project context gates', () => {
     ['Planning Board', <PlanningHubPage />],
     ['Writing Studio', <WorkstationPage />],
     ['Project Overview', <DashboardPage />],
-  ])('shows the invalid-project gate for %s deep links', async (_surface, page) => {
+  ])('shows the invalid-project gate for %s deep links', async (surface, page) => {
     renderWithProviders(page, ['/test?project_id=PROJ-MISSING'], { project: null });
 
+    expect(surface).toBeTruthy();
     expect(await screen.findByText('This project could not be found.')).toBeInTheDocument();
     expect(
       screen.getByText(
