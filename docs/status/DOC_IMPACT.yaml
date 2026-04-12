@@ -5,16 +5,27 @@ current_state_sections:
   - "Blueprint authority model"
   - "Planning Board authority model"
   - "Stale project ID resurrection prevention"
+  - "Blueprint child-document saves"
 active_issues_changes: []
 justification: >
-  This pass implements the final completion work for the Blueprint/Planning authority issue.
-  Changes include: (1) tightened project resolution — clearCurrentProject now accepts
+  This pass completes the Blueprint/Planning authority, project resolution, child-document
+  contract, and route alignment issue.  Verified outcomes: (1) clearCurrentProject accepts
   preserveLastProjectId:false so invalid/deleted project IDs are never re-persisted into
-  lastProjectId for reentry routing; (2) Blueprint page copy updated to explicitly state its
-  canonical governing authority and the "Planning Documents" section renamed "Foundation
-  Documents" to eliminate ambiguity with the Planning Board surface; (3) PlanningHubPage
-  subtitle updated to state its downstream relationship to Blueprint explicitly; (4) new
-  targeted tests for the store and hook covering these invariants.
+  lastProjectId for reentry routing; (2) Blueprint page copy states canonical governing
+  authority, and "Planning Documents" renamed "Foundation Documents" to eliminate ambiguity
+  with the downstream Planning Board surface; (3) PlanningHubPage subtitle states its
+  downstream relationship to Blueprint explicitly; (4) child-document 422 risk verified
+  eliminated — buildChildDocumentPayload generates complete envelopes with all required
+  metadata fields (id, type, status, version, created, updated, provenance, summary,
+  depends_on, tags) plus governance and dependency linkage; all 6 canonical child-document
+  types (market_positioning, story_structure, character_document, world_setting,
+  chapter_outline_document, revision_plan) match between frontend ChildDocumentType union
+  and backend CHILD_DOCUMENT_TYPES tuple; backend Pydantic validation tested for both
+  rejection (422) and acceptance (200); (5) workstation 404 risk verified eliminated — all
+  13 chapter-packets callers and 3 planning-grid callers in the API client map to existing
+  backend route handlers with matching HTTP methods and path patterns; (6) all
+  useProjectHandoffState test mocks updated to include actions, isSpecLocked, and
+  blueprintPersistence fields required by BlueprintPage.
 related_code_paths:
   - frontend/src/store/appStore.ts
   - frontend/src/hooks/useResolvedProject.ts
@@ -22,8 +33,16 @@ related_code_paths:
   - frontend/src/pages/PlanningHubPage.tsx
   - frontend/src/test/app-store-project-context.test.ts
   - frontend/src/test/use-resolved-project.test.tsx
+  - frontend/src/test/blueprint-child-payload-truth.test.tsx
+  - frontend/src/test/blueprint-planning-docs.test.tsx
+  - frontend/src/test/blueprint-fresh-project.test.tsx
+  - frontend/src/test/blueprint-depth.test.tsx
+  - frontend/src/test/planning-hub-board-selection.test.tsx
   - docs/CURRENT_STATE.md
 verification_summary:
   - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npx vitest run src/test/app-store-project-context.test.ts src/test/use-resolved-project.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/planning-hub-availability.test.tsx"
+  - "cd frontend && npx vitest run (all 56 test files)"
   - "cd frontend && npm run lint"
+  - "python -m pytest tests/test_child_documents.py -v (69 passed)"
+  - "Manual verification: all frontend API callers for chapter-packets and planning-grid map to backend route handlers"
+  - "Manual verification: buildChildDocumentPayload output shape matches all 6 backend Pydantic models"

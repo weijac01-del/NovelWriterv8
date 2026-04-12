@@ -25,7 +25,13 @@ vi.mock('../hooks/useResolvedProject', () => ({
 }));
 
 vi.mock('../hooks/useProjectHandoffState', () => ({
-  useProjectHandoffState: () => ({ handoff: { spec_locked: false }, isExportReady: false }),
+  useProjectHandoffState: () => ({
+    handoff: { spec_locked: false, draft_ready: false, draft_blockers: [] },
+    isExportReady: false,
+    actions: {},
+    isSpecLocked: false,
+    blueprintPersistence: undefined,
+  }),
 }));
 
 describe('blueprint child payload truth', () => {
