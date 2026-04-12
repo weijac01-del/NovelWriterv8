@@ -15,3 +15,30 @@ related_code_paths:
 verification_summary:
   - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx"
   - "cd frontend && npx eslint src/pages/DashboardPage.tsx src/pages/ExportPage.tsx src/test/export-release-flow.test.tsx"
+  This change is a scoped Settings-only UX and styling pass (appearance segmented control,
+  writing engine card density/hierarchy, advanced-details readability, and toast polish) with
+  no change to product architecture, operational mode truth, or open-issue status.
+related_code_paths:
+  - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/styles/shell-polish.css
+  - frontend/src/test/settings-page.test.tsx
+verification_summary:
+  - "cd frontend && npx vitest run src/test/settings-page.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx eslint src/pages/SettingsPage.tsx src/test/settings-page.test.tsx"
+  This pass is a scoped frontend UX polish limited to Projects, New Project, and Search
+  surfaces plus direct UI tests. It does not change runtime architecture, operational modes,
+  governance authority, or open issue status recorded in CURRENT_STATE / ACTIVE_ISSUES.
+related_code_paths:
+  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/pages/ProjectSelectionPage.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/SearchPage.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/test/app-layout-toast-motion.test.tsx
+  - frontend/src/test/project-selection-page.test.tsx
+  - frontend/src/test/project-setup-seed-fields.test.tsx
+  - frontend/src/test/search-page.test.tsx
+verification_summary:
+  - "cd frontend && npx vitest run src/test/project-selection-page.test.tsx src/test/project-setup-seed-fields.test.tsx src/test/search-page.test.tsx src/test/app-layout-toast-motion.test.tsx"
+  - "cd frontend && npx tsc -b --noEmit"
