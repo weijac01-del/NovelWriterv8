@@ -101,6 +101,7 @@ function shellRoutes(): ReactNode {
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<div>Dashboard</div>} />
+        <Route path="/search" element={<input id="search-page-input" aria-label="Global workspace search" />} />
         <Route path="/workstation" element={<div>Writing Studio</div>} />
         <Route path="/runs" element={<div>Workflow History</div>} />
         <Route path="/projects" element={<div>Projects</div>} />
@@ -215,5 +216,17 @@ describe('reduced-motion behavior for shell and command palette', () => {
     expect(overlay).toHaveAttribute('data-motion-animate', JSON.stringify({ opacity: 1 }));
     expect(palette).toHaveAttribute('data-motion-initial', 'false');
     expect(palette).toHaveAttribute('data-motion-animate', JSON.stringify({ opacity: 1 }));
+  });
+
+  it('hides the topbar command trigger on the dedicated search page', () => {
+    renderWithProviders(shellRoutes(), ['/search'], { project: DEFAULT_TEST_PROJECT });
+    expect(screen.queryByTestId('cmd-palette-trigger')).not.toBeInTheDocument();
+  });
+
+  it('focuses the dedicated search input for Ctrl/Cmd+K on search page', () => {
+    renderWithProviders(shellRoutes(), ['/search'], { project: DEFAULT_TEST_PROJECT });
+    const searchInput = screen.getByLabelText('Global workspace search');
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    expect(document.activeElement).toBe(searchInput);
   });
 });
