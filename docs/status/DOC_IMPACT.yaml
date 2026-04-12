@@ -4,66 +4,19 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a Writing Studio-only UX polish update (layout density, inspector tab
-  hierarchy, save/governance action grouping, selection-state styling, and Story Controls
-  wording) and does not change product scope, system behavior claims, or open issue
-  status tracked by CURRENT_STATE and ACTIVE_ISSUES.
+  This pass fixes API-contract and request-guard behavior (child-document save envelope
+  compatibility, editor-profile request guards for unsupported artifact types, and
+  project-id guards for workstation fetch helpers) without changing product-surface
+  inventory, architecture canon, or open issue ledger entries.
 related_code_paths:
+  - src/novelwriter/child_documents_api.py
+  - tests/test_child_documents.py
+  - frontend/src/api/client.ts
+  - frontend/src/utils/editorProfiles.ts
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/test/workstation-page.test.tsx
+  - frontend/src/pages/ArtifactDetailPage.tsx
+  - frontend/src/test/api-client-route-authority.test.ts
+  - frontend/src/test/editor-profiles.test.ts
 verification_summary:
-  - "cd frontend && npx vitest run src/test/workstation-page.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
-  This change is a localized Planning Board UX polish pass (Binder/Outliner/Corkboard
-  visual hierarchy, metadata readability, save-state affordances, chapter jump actions,
-  and local interaction density controls). It does not alter product architecture,
-  backend contracts, or implementation-truth claims tracked in CURRENT_STATE/ACTIVE_ISSUES.
-related_code_paths:
-  - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/pages/PlanningWorkspacePage.tsx
-  - frontend/src/components/planning/PlanningBoardTabs.tsx
-  - frontend/src/components/planning/PlanningBinderRow.tsx
-  - frontend/src/components/planning/SortablePlanningCard.tsx
-  - frontend/src/styles/planning-board.css
-  - frontend/src/test/planning-hub-board-selection.test.tsx
-  - frontend/src/test/planning-workspace.test.tsx
-verification_summary:
-  - "npm test --prefix frontend -- planning-workspace.test.tsx planning-hub-board-selection.test.tsx"
-  This change is a scoped UI/UX polish pass for Project Overview and Export plus
-  directly related frontend test updates. It does not change the implemented
-  product-surface inventory, governance model truth, or the open issue ledger
-  tracked in CURRENT_STATE/ACTIVE_ISSUES.
-related_code_paths:
-  - frontend/src/pages/DashboardPage.tsx
-  - frontend/src/pages/ExportPage.tsx
-  - frontend/src/test/export-release-flow.test.tsx
-verification_summary:
-  - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx"
-  - "cd frontend && npx eslint src/pages/DashboardPage.tsx src/pages/ExportPage.tsx src/test/export-release-flow.test.tsx"
-  This change is a scoped Settings-only UX and styling pass (appearance segmented control,
-  writing engine card density/hierarchy, advanced-details readability, and toast polish) with
-  no change to product architecture, operational mode truth, or open-issue status.
-related_code_paths:
-  - frontend/src/pages/SettingsPage.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/styles/shell-polish.css
-  - frontend/src/test/settings-page.test.tsx
-verification_summary:
-  - "cd frontend && npx vitest run src/test/settings-page.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx eslint src/pages/SettingsPage.tsx src/test/settings-page.test.tsx"
-  This pass is a scoped frontend UX polish limited to Projects, New Project, and Search
-  surfaces plus direct UI tests. It does not change runtime architecture, operational modes,
-  governance authority, or open issue status recorded in CURRENT_STATE / ACTIVE_ISSUES.
-related_code_paths:
-  - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/pages/ProjectSelectionPage.tsx
-  - frontend/src/pages/ProjectSetupPage.tsx
-  - frontend/src/pages/SearchPage.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/test/app-layout-toast-motion.test.tsx
-  - frontend/src/test/project-selection-page.test.tsx
-  - frontend/src/test/project-setup-seed-fields.test.tsx
-  - frontend/src/test/search-page.test.tsx
-verification_summary:
-  - "cd frontend && npx vitest run src/test/project-selection-page.test.tsx src/test/project-setup-seed-fields.test.tsx src/test/search-page.test.tsx src/test/app-layout-toast-motion.test.tsx"
-  - "cd frontend && npx tsc -b --noEmit"
+  - "pytest -q tests/test_child_documents.py -k 'save_accepts_envelope_wrapped_document_payload or save_and_retrieve_all_canonical_child_document_examples'"
+  - "cd frontend && npm test -- --run src/test/api-client-route-authority.test.ts src/test/editor-profiles.test.ts"

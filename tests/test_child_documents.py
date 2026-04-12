@@ -370,6 +370,15 @@ class TestChildDocumentAPI:
         assert resp2.status_code == 200
         assert resp2.json()["document"]["genre"] == example["genre"]
 
+    def test_save_accepts_envelope_wrapped_document_payload(self, client):
+        example = json.loads((EXAMPLES_DIR / "story_structure.json").read_text())
+        resp = client.put(
+            "/api/child-documents/PROJ-ENVELOPE/story_structure",
+            json={"document": example},
+        )
+        assert resp.status_code == 200
+        assert resp.json()["document"]["metadata"]["id"] == example["metadata"]["id"]
+
     @pytest.mark.parametrize("doc_type", list(CHILD_DOCUMENT_TYPES))
     def test_save_and_retrieve_all_canonical_child_document_examples(self, client, doc_type):
         example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())

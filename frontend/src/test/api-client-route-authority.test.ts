@@ -9,6 +9,7 @@
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
+  ApiError,
   getChapterPackets,
   getChildDocument,
   getChildDocumentExportReadiness,
@@ -160,6 +161,19 @@ describe('workstation planning route authority', () => {
     expect(fetchCalls[0].method).toBe('GET');
   });
 
+  it('rejects_missing_project_id_for_chapter_packets', async () => {
+    expect(() => getChapterPackets()).toThrowError(ApiError);
+    try {
+      getChapterPackets();
+    } catch (error) {
+      expect(error).toMatchObject<ApiError>({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/chapter-packets',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
   it('uses_the_current_planning_grid_route', async () => {
     await getPlanningGrid({
       projectId: 'ROUTE-P10',
@@ -172,5 +186,18 @@ describe('workstation planning route authority', () => {
       '/api/workstation/planning-grid?project_id=ROUTE-P10&spec_id=SPEC-10&sort_by=chapter_number&filter_status=planned',
     );
     expect(fetchCalls[0].method).toBe('GET');
+  });
+
+  it('rejects_missing_project_id_for_planning_grid', async () => {
+    expect(() => getPlanningGrid()).toThrowError(ApiError);
+    try {
+      getPlanningGrid();
+    } catch (error) {
+      expect(error).toMatchObject<ApiError>({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/planning-grid',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
   });
 });

@@ -30,6 +30,7 @@ import { ConfirmDialog } from '../components/shared/ConfirmDialog';
 import type { ValidationError, EvaluationScorecard, RepairPlan, ArtifactEditorProfile } from '../types/api';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
+import { supportsEditorProfileRequest } from '../utils/editorProfiles';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
@@ -81,10 +82,12 @@ export function ArtifactDetailPage() {
     queryFn: () => getArtifactDiff(artifactId!, diffRevision),
     enabled: !!artifactId && !!diffRevision && activeTab === 'diff',
   });
+  const artifactType = artifactQuery.data?.artifact?.metadata?.type;
+  const shouldRequestEditorProfile = supportsEditorProfileRequest(artifactId, artifactType);
   const editorProfileQuery = useQuery<ArtifactEditorProfile>({
     queryKey: ['artifact-detail-editor-profile', artifactId],
     queryFn: () => getArtifactEditorProfile(artifactId!),
-    enabled: !!artifactId,
+    enabled: !!artifactId && shouldRequestEditorProfile,
   });
 
   const validateMutation = useMutation({

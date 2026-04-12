@@ -122,6 +122,18 @@ function withProjectQuery(path: string, projectId?: string | null): string {
   return `${path}${separator}project_id=${encodeURIComponent(projectId)}`;
 }
 
+function requireProjectId(projectId: string | null | undefined, endpoint: string): string {
+  if (typeof projectId === 'string' && projectId.trim().length > 0) return projectId;
+  throw new ApiError(
+    400,
+    'Missing project_id for project-scoped endpoint.',
+    { detail: 'project_id is required', error_code: 'missing_project', endpoint },
+    endpoint,
+    'GET',
+    'missing_project',
+  );
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const resp = await fetch(path, {
     headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
@@ -318,7 +330,9 @@ export const unlockArtifact = (id: string) =>
 
 // Workstation
 export const getWorkstationGraph = (projectId: string) =>
-  request<WorkstationGraphResponse>(`/api/workstation/project-graph?project_id=${encodeURIComponent(projectId)}`);
+  request<WorkstationGraphResponse>(
+    `/api/workstation/project-graph?project_id=${encodeURIComponent(requireProjectId(projectId, '/api/workstation/project-graph'))}`,
+  );
 
 export const renameBinderNode = (nodeId: string, title: string, projectId : string) =>
   request<{ ok: boolean; node_id: string; title: string }>(
@@ -408,8 +422,9 @@ export const bootstrapChapterPackets = (projectId : string) =>
   );
 
 export const getChapterPackets = (params?: { projectId?: string; packetId?: string }) => {
+  const projectId = requireProjectId(params?.projectId, '/api/workstation/chapter-packets');
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? '');
+  query.set('project_id', projectId);
   if (params?.packetId) query.set('packet_id', params.packetId);
   return request<ChapterPacketListResponse>(`/api/workstation/chapter-packets?${query.toString()}`);
 };
@@ -506,8 +521,9 @@ export const approveChapterPacket = (
   );
 
 export const getPlanningGrid = (params?: { projectId?: string; specId?: string; sortBy?: string; filterStatus?: string }) => {
+  const projectId = requireProjectId(params?.projectId, '/api/workstation/planning-grid');
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? '');
+  query.set('project_id', projectId);
   if (params?.specId) query.set('spec_id', params.specId);
   if (params?.sortBy) query.set('sort_by', params.sortBy);
   if (params?.filterStatus) query.set('filter_status', params.filterStatus);

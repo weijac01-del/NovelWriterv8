@@ -89,6 +89,7 @@ import {
 } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { classifyApiError, describeApiError } from '../utils/apiErrors';
+import { supportsEditorProfileRequest } from '../utils/editorProfiles';
 import '../styles/workspace-density.css';
 
 /** Inline disclosure widget used inside the chapter console — replaces <details> */
@@ -702,11 +703,13 @@ export function WorkstationPage() {
     queryFn: () => getArtifactDetail(artifactId),
     enabled: hasProject && !!artifactId,
   });
+  const artifactType = artifactQuery.data?.artifact?.metadata?.type;
+  const shouldRequestEditorProfile = supportsEditorProfileRequest(artifactId, artifactType);
 
   const editorProfileQuery = useQuery({
     queryKey: ['artifact-editor-profile', artifactId],
     queryFn: () => getArtifactEditorProfile(artifactId),
-    enabled: hasProject && !!artifactId,
+    enabled: hasProject && !!artifactId && shouldRequestEditorProfile,
   });
 
   const historyQuery = useQuery({
@@ -746,7 +749,6 @@ export function WorkstationPage() {
     : -1;
   const exportActions = graphData?.export_actions ?? [];
   const artifactPayload = artifactQuery.data?.artifact as Record<string, unknown> | undefined;
-  const artifactType = artifactQuery.data?.artifact?.metadata?.type;
   const artifactGovernance = selectedPacket?.governance ?? artifactQuery.data?.artifact?.governance;
   const artifactDependencies = selectedPacket?.dependencies ?? artifactQuery.data?.artifact?.dependencies ?? [];
   const workflowMode = selectedPacket?.mode_metadata?.workflow_mode

@@ -456,11 +456,20 @@ async def save_child_document(
             status_code=400,
             detail=f"Unknown child document type: {document_type}",
         )
+    payload: dict[str, Any]
+    # Contract compatibility: accept either a direct document payload or an
+    # envelope body shaped as {"document": {...}} from older/stale callers.
+    document_payload = body.get("document")
+    if isinstance(document_payload, dict):
+        payload = document_payload
+    else:
+        payload = body
+
     model = SCHEMA_MODEL_REGISTRY.get(document_type)
     if model is None:
         raise HTTPException(status_code=500, detail=f"No model for {document_type}")
     try:
-        validated = model.model_validate(body)
+        validated = model.model_validate(payload)
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     store = _get_child_store(project_id)
