@@ -1582,7 +1582,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Overview' }));
     await waitFor(() => expect(screen.getByTestId('writing-studio-overview')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Open Planning Board' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Scene Planner' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open release readiness' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
@@ -1624,7 +1624,7 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByText('Scene Plan'));
-    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
     expect(screen.getByText(/Required planning documents:/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Missing Story Control: runtime_controls.selected_packs.editorial_rule_pack_id/i).length).toBeGreaterThan(0);
@@ -1663,7 +1663,7 @@ describe('Archive Siege workstation page', () => {
     expect(reorderBinderNodes).toHaveBeenCalled();
 
     await userEvent.click(screen.getByText('Scene Plan'));
-    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
     await userEvent.click(screen.getByText('edit-cell'));
     expect(updatePlanningRow).toHaveBeenCalledWith(
       'PLAN-SPEC-000001-001',
@@ -1671,7 +1671,7 @@ describe('Archive Siege workstation page', () => {
       { projectId: 'TEST-001', specId: 'SPEC-000001' },
     );
 
-    await userEvent.click(screen.getByText('Novel Blueprint'));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Novel Blueprint' })[0]);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Review & Lock Blueprint' })).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: 'Review & Lock Blueprint' }));
     expect(validateAndLockArtifact).toHaveBeenCalledWith('SPEC-000001');
@@ -1683,8 +1683,8 @@ describe('Archive Siege workstation page', () => {
   it('honors the planning tab route parameter to open the embedded scene planner within Writing Studio', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning', { project: archiveSiegeProject });
 
-    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
-    expect(screen.getAllByRole('button', { name: 'Planning Board' }).at(-1)).toHaveClass('active');
+    await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
+    expect(screen.getAllByRole('button', { name: 'Scene Planner' }).at(-1)).toHaveClass('active');
   });
 
   it('honors editorial handoff focus and opens the matching chapter context', async () => {
@@ -1822,7 +1822,7 @@ describe('Archive Siege workstation page', () => {
     await user.click(screen.getByRole('button', { name: 'Chapters' }));
     await waitFor(() =>
       expect(
-        screen.getByText(/Your project has no chapters yet/i),
+        screen.getByText(/No chapter packets yet/i),
       ).toBeInTheDocument(),
     );
 
@@ -1896,7 +1896,7 @@ describe('Archive Siege workstation page', () => {
       { project: archiveSiegeProject },
     );
 
-    await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
     expectBinderSelection('Public Record');
   });
 

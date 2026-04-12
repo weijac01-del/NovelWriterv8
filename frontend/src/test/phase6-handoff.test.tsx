@@ -154,6 +154,23 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
     });
   });
 
+  describe('Scenario 3b: stale writing-studio planning tab params are stripped', () => {
+    it('routes writing-studio recommendations without tab=planning leakage', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState({
+        recommended_surfaces: [
+          { surface: 'writing-studio', label: 'Continue drafting', reason: 'Resume writing', priority: 1, params: { tab: 'planning' } },
+        ],
+      }));
+
+      renderWithProviders(
+        <ResultsStep runId="RUN-STUDIO-CLEAN" runDetail={defaultRunDetail() as never} />,
+      );
+
+      const studioLink = await screen.findByTestId('handoff-surface-writing-studio');
+      expect(studioLink).toHaveAttribute('href', '/workstation?project_id=PROJ-HANDOFF');
+    });
+  });
+
   describe('Scenario 4: Revision-required posture', () => {
     it('shows revision plan indication in handoff state', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState({

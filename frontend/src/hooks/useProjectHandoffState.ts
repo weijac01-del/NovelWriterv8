@@ -18,6 +18,10 @@ function normalizeSurfaceParams(surface: RecommendedSurface): Record<string, str
     };
   }
   if (surface.surface === 'writing-studio') {
+    if (params.tab === 'planning') {
+      delete params.tab;
+      return params;
+    }
     if (params.tab === 'editorial') {
       delete params.tab;
       return { ...params, focus: 'editorial' };
