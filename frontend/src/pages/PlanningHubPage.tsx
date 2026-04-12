@@ -483,7 +483,7 @@ export function PlanningHubPage() {
       <ModeAwareGuidance showGuidance={false} />
       {!planningEditable && (
         <div className="dashboard-alert dashboard-alert--warning mb-4" data-testid="planning-read-only-alert">
-          <strong>Planning Board is read-only.</strong> The Planning Board derives from your Blueprint. Lock the Blueprint first to enable chapter editing.
+          <strong>Planning Board is read-only.</strong> The Planning Board is downstream from your Blueprint.{' '}{planningBlockedReason}
         </div>
       )}
 
