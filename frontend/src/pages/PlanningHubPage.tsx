@@ -467,7 +467,7 @@ export function PlanningHubPage() {
         <div className="page-actions">
           <Link
             className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/workstation', currentProjectId, { tab: 'planning' })}
+            to={buildProjectPath('/workstation', currentProjectId)}
           >
             Writing Studio
           </Link>

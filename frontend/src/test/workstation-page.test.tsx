@@ -1680,7 +1680,7 @@ describe('Archive Siege workstation page', () => {
     expect(unlockArtifact).toHaveBeenCalledWith('SPEC-000001');
   });
 
-  it('honors the planning tab route parameter for Writing Studio reentry', async () => {
+  it('honors the planning tab route parameter to open the embedded scene planner within Writing Studio', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?tab=planning', { project: archiveSiegeProject });
 
     await waitFor(() => expect(screen.getByText('Scene Planner')).toBeInTheDocument());

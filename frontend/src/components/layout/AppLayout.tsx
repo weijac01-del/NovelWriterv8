@@ -22,9 +22,7 @@ function isDeepWorkspacePath(pathname: string): boolean {
 }
 
 function surfaceFromLocation(pathname: string, search: string): PrimarySurface | null {
-  const params = new URLSearchParams(search);
-  const workstationPlanning = pathname.startsWith('/workstation') && params.get('tab') === 'planning';
-  if (workstationPlanning || pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
+  if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
   if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
@@ -35,14 +33,11 @@ function surfaceFromLocation(pathname: string, search: string): PrimarySurface |
 
 function navItemIsActive(to: string, pathname: string, search: string): boolean {
   if (to === '/planning') {
-    const params = new URLSearchParams(search);
     return pathname === '/planning'
-      || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)
-      || (pathname.startsWith('/workstation') && params.get('tab') === 'planning');
+      || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
   }
   if (to === '/workstation') {
-    const params = new URLSearchParams(search);
-    return (pathname.startsWith('/workstation') && params.get('tab') !== 'planning') || pathname.startsWith('/editor');
+    return pathname.startsWith('/workstation') || pathname.startsWith('/editor');
   }
   if (to === '/blueprint') {
     return pathname === '/blueprint' || pathname.startsWith('/blueprint/');

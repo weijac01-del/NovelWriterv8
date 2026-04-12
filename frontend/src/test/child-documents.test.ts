@@ -107,4 +107,72 @@ describe('child document payload adapters', () => {
       expect(payload).toHaveProperty(field);
     });
   });
+
+  it('toChildDocumentEditorDraft strips envelope fields from a stored document', () => {
+    // When an existing child document is opened for editing, the stored doc includes envelope
+    // fields (metadata, parent_blueprint_id, governance, dependencies). These must NOT leak
+    // into the editor draft — the draft should contain only type-specific content fields.
+    const storedDoc = {
+      metadata: {
+        id: 'MKTPOS-ABCD',
+        type: 'market_positioning',
+        status: 'active',
+        version: 'v1.0',
+        created: '2026-04-01T00:00:00Z',
+        updated: '2026-04-01T00:00:00Z',
+        depends_on: ['SPEC-001'],
+        tags: [],
+        provenance: { source: 'generated', rights: 'owned' },
+        summary: '',
+      },
+      parent_blueprint_id: 'SPEC-001',
+      governance: { lifecycle_state: 'active' },
+      dependencies: [{ document_id: 'SPEC-001', document_type: 'novel_spec', relation: 'derives_from' }],
+      // Content fields:
+      genre: 'Thriller',
+      subgenre: 'Legal',
+      audience_segment: 'Adults',
+      promise_statement: 'A lawyer fights the system.',
+      trope_bundle: { must: ['courtroom drama'], prefer: [], avoid: [] },
+      comps_shape: [],
+      series_strategy: '',
+    };
+
+    const draft = toChildDocumentEditorDraft('market_positioning', storedDoc, PROJECT);
+
+    // Content fields should be present
+    expect(draft.genre).toBe('Thriller');
+    expect(draft.promise_statement).toBe('A lawyer fights the system.');
+    // Envelope fields must NOT be in the draft
+    expect(draft).not.toHaveProperty('metadata');
+    expect(draft).not.toHaveProperty('parent_blueprint_id');
+    expect(draft).not.toHaveProperty('governance');
+    expect(draft).not.toHaveProperty('dependencies');
+  });
+
+  it('createChildDoc path: buildChildDocumentPayload with empty draft hydrates project context', () => {
+    // This replicates the createChildDocMutation path: draft: {} (no starter payload).
+    // buildChildDocumentPayload must fill project-context fields from the project record.
+    const payloadMarket = buildChildDocumentPayload({
+      docType: 'market_positioning',
+      draft: {},
+      parentBlueprintId: 'SPEC-001',
+      projectRecord: PROJECT,
+    });
+    // Genre from project setup_context.genre, not empty string
+    expect((payloadMarket as { genre: string }).genre).toBe('Fantasy');
+    // promise_statement from project setup_context.premise
+    expect((payloadMarket as { promise_statement: string }).promise_statement).toBe('A hidden city wakes.');
+
+    const payloadChapter = buildChildDocumentPayload({
+      docType: 'chapter_outline_document',
+      draft: {},
+      parentBlueprintId: 'SPEC-001',
+      projectRecord: PROJECT,
+    });
+    // chapter_count from project setup_context.target_chapters
+    expect((payloadChapter as { chapter_count: number }).chapter_count).toBe(24);
+    // target_word_count from project setup_context.target_word_count
+    expect((payloadChapter as { target_word_count: number }).target_word_count).toBe(80000);
+  });
 });

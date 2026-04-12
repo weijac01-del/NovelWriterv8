@@ -52,7 +52,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     extra: Record<string, string | number | boolean | null | undefined> = {},
   ) => buildProjectPath(path, projectId, extra);
   const workstationLink = projectPath('/workstation');
-  const planningLink = projectPath('/workstation', { tab: 'planning' });
+  const planningLink = projectPath('/planning');
   const editorialLink = projectPath('/workstation', { focus: 'editorial' });
   const revisionLink = projectPath('/workstation', { focus: 'revision' });
   const exportLink = projectPath('/workstation', { focus: 'export', inspector: 'export' });

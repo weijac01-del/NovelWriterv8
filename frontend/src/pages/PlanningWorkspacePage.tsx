@@ -118,7 +118,7 @@ export function PlanningWorkspacePage() {
           <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
           <Link
             className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/workstation', data.project_id, { tab: 'planning' })}
+            to={buildProjectPath('/workstation', data.project_id)}
           >
             Writing Studio
           </Link>

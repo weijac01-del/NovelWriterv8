@@ -104,10 +104,11 @@ describe('results step', () => {
       '/api/export-center/download?path=06_EXPORTS%2Fproj-777%2Fnovel.epub',
     );
     expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
-    expect(screen.getByRole('link', { name: /Open Planning Board in Writing Studio/i })).toHaveAttribute(
-      'href',
-      '/workstation?project_id=PROJ-777&tab=planning',
-    );
+    const planningBoardLinks = screen.getAllByRole('link', { name: /Open Planning Board/i });
+    // All "Open Planning Board" links must route to the canonical /planning surface
+    planningBoardLinks.forEach((link) => {
+      expect(link).toHaveAttribute('href', '/planning?project_id=PROJ-777');
+    });
   });
 
   it('recognizes MANU-* artifacts as draft output', async () => {

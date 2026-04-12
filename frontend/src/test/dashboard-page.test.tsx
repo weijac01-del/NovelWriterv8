@@ -58,7 +58,7 @@ describe('dashboard project context behavior', () => {
           label: 'Planning Board',
           reason: 'Review chapter structure before continuing.',
           priority: 1,
-          params: { tab: 'planning' },
+          params: {},
         },
       ],
       blockers: [],

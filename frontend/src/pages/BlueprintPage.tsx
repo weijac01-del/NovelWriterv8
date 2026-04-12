@@ -97,16 +97,6 @@ const PLANNING_DOC_TEMPLATES: readonly PlanningDocTemplate[] = [
   },
 ] as const;
 
-/** Minimal valid starter payload for each child document type (matches the Phase 5 schema). */
-const CHILD_DOC_STARTER_PAYLOADS: Record<ChildDocumentType, Record<string, unknown>> = {
-  character_document: { characters: [], relationships: [] },
-  story_structure: { beat_model: '', act_summaries: [], midpoint_turn: '', climax_design: '', theme_statement: '', twist_budget: 0, framework_id: null, framework_notes: null },
-  chapter_outline_document: { chapter_count: 0, target_word_count: 0, chapter_targets: [], pov_plan: '', cliffhanger_cadence: '' },
-  world_setting: { setting_overview: '', locations: [], world_rules: [], rules: [] },
-  market_positioning: { genre: '', subgenre: '', audience_segment: '', promise_statement: '', trope_bundle: { must: [], prefer: [], avoid: [] }, comps_shape: [], series_strategy: '' },
-  revision_plan: { priorities: [], non_regression_constraints: [] },
-};
-
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
   'novel_spec',
@@ -481,13 +471,15 @@ export function BlueprintPage() {
     enabled: hasProject,
   });
 
-  // Map child document type → metadata.id (document ID) for action paths
+  // Map child document type → metadata.id (document ID) for action paths.
+  // Prefer the envelope-level document_type injected by the list endpoint (authoritative);
+  // fall back to metadata.type for any legacy document that predates the envelope field.
   const childDocByType = useMemo(() => {
     const docs = childDocsQuery.data?.documents ?? [];
     const map = new Map<string, Record<string, unknown>>();
     docs.forEach((doc) => {
-      const meta = doc['metadata'] as Record<string, unknown> | undefined;
-      const docType = meta?.['type'] as string | undefined;
+      const docType = (doc['document_type'] as string | undefined)
+        ?? ((doc['metadata'] as Record<string, unknown> | undefined)?.['type'] as string | undefined);
       if (docType) map.set(docType, doc);
     });
     return map;
@@ -498,10 +490,9 @@ export function BlueprintPage() {
     mutationFn: ({ childDocType }: { childDocType: ChildDocumentType }) => {
       if (!currentProjectId) throw new Error('No project selected.');
       if (!specArtifact?.artifact_id) throw new Error('Create a Blueprint before creating planning documents.');
-      const starter = CHILD_DOC_STARTER_PAYLOADS[childDocType] ?? {};
       const body = buildChildDocumentPayload({
         docType: childDocType,
-        draft: starter,
+        draft: {},
         parentBlueprintId: specArtifact.artifact_id,
         projectRecord: currentProjectRecord,
       });
@@ -890,48 +881,16 @@ export function BlueprintPage() {
         <div className="card-body">
           <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
             {PLANNING_DOC_TEMPLATES.filter((template) =>
-              // Always show templates for which existing docs are present.
+              // Always show templates for which existing docs are present (legacy artifact or child doc).
               // Only suppress "Not started" creation cards for types hidden by the mode policy.
-              planningDocsByType.has(template.type) || !hiddenDocTypes.has(template.type),
+              planningDocsByType.has(template.type)
+              || (template.childDocType !== null && childDocByType.has(template.childDocType))
+              || !hiddenDocTypes.has(template.type),
             ).map((template) => {
-              const docs = planningDocsByType.get(template.type) ?? [];
-              if (docs.length > 0) {
-                return docs.map((doc) => {
-                  const isLocked = doc.lock_status === 'locked';
-                  return (
-                    <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
-                      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                        <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
-                        <Badge
-                          label={isLocked ? 'Locked' : 'Draft'}
-                          variant={isLocked ? 'success' : 'info'}
-                        />
-                      </div>
-                      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                        {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
-                        {docs.length > 1 && (
-                          <> · {doc.artifact_id.slice(0, 8)}</>
-                        )}
-                      </p>
-                      <div className="flex gap-2">
-                        <Link
-                          to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                          className="btn btn-ghost btn-sm"
-                        >
-                          Edit in Writing Studio
-                        </Link>
-                        <Link
-                          to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
-                          className="btn btn-ghost btn-sm"
-                        >
-                          View Details
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                });
-              }
-              // Check for child document presence — child doc API owns these
+              // Check for child document presence first — child doc API is authoritative for
+              // templates that have a childDocType. Child docs take priority over legacy artifacts
+              // so that projects with both a legacy artifact and a modern child doc surface the
+              // child-doc inline editor rather than silently hiding it behind the artifact card.
               const childDocType = template.childDocType;
               const childDoc = childDocType ? childDocByType.get(childDocType) : undefined;
               const childMeta = childDoc?.['metadata'] as Record<string, unknown> | undefined;
@@ -1016,6 +975,47 @@ export function BlueprintPage() {
                     )}
                   </div>
                 );
+              }
+
+              // No child document — check for a legacy artifact of the same template type.
+              // This handles: (a) templates with childDocType: null (scene_cards), and (b) templates
+              // where a child doc hasn't been created yet but a legacy workflow artifact exists.
+              const legacyDocs = planningDocsByType.get(template.type) ?? [];
+              if (legacyDocs.length > 0) {
+                return legacyDocs.map((doc) => {
+                  const isLocked = doc.lock_status === 'locked';
+                  return (
+                    <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
+                      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
+                        <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
+                        <Badge
+                          label={isLocked ? 'Locked' : 'Draft'}
+                          variant={isLocked ? 'success' : 'info'}
+                        />
+                      </div>
+                      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                        {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
+                        {legacyDocs.length > 1 && (
+                          <> · {doc.artifact_id.slice(0, 8)}</>
+                        )}
+                      </p>
+                      <div className="flex gap-2">
+                        <Link
+                          to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
+                          className="btn btn-ghost btn-sm"
+                        >
+                          Edit in Writing Studio
+                        </Link>
+                        <Link
+                          to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
+                          className="btn btn-ghost btn-sm"
+                        >
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                });
               }
 
               return (

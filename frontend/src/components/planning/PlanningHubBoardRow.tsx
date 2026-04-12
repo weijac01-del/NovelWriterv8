@@ -32,7 +32,7 @@ export function PlanningHubBoardRow({ board, setCurrentProject }: PlanningHubBoa
             className="btn btn-ghost"
             onClick={() => {
               setCurrentProject(board.project_id!);
-              navigate(buildProjectPath('/workstation', board.project_id, { tab: 'planning' }));
+              navigate(buildProjectPath('/workstation', board.project_id));
             }}
           >
             Writing Studio

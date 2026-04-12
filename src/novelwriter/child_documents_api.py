@@ -417,9 +417,9 @@ async def list_child_documents(
                 status_code=400,
                 detail=f"Unknown child document type: {document_type}",
             )
-        docs = [v for k, v in store.items() if k == document_type]
+        docs = [{"document_type": k, **v} for k, v in store.items() if k == document_type]
     else:
-        docs = list(store.values())
+        docs = [{"document_type": k, **v} for k, v in store.items()]
     return ChildDocumentListResponse(project_id=project_id, documents=docs, total=len(docs))
 
 

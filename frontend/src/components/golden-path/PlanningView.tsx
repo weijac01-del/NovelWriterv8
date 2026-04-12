@@ -9,11 +9,7 @@ interface PlanningViewProps {
 }
 
 export function PlanningView({ planningSummary, projectId, compact = false }: PlanningViewProps) {
-  const planningLink = buildProjectPath(
-    projectId ? '/workstation' : '/planning',
-    projectId,
-    projectId ? { tab: 'planning' } : {},
-  );
+  const planningLink = buildProjectPath('/planning', projectId);
 
   const chapters = compact ? planningSummary.chapters.slice(0, 4) : planningSummary.chapters;
 
@@ -60,7 +56,7 @@ export function PlanningView({ planningSummary, projectId, compact = false }: Pl
 
       <div className="mt-4">
         <Link className="btn btn-secondary" to={planningLink}>
-          Open Planning Board in Writing Studio
+          Open Planning Board
         </Link>
       </div>
     </div>

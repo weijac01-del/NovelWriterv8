@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
+import { PlanningHubBoardRow } from '../components/planning/PlanningHubBoardRow';
 
 vi.mock('../api/client', () => ({
   getPlanningBoards: vi.fn().mockResolvedValue({
@@ -172,5 +173,43 @@ describe('PlanningHubPage board selection', () => {
     // No spec → "Go to Blueprint" is shown instead of "Seed from Blueprint"
     expect(await screen.findByTestId('go-to-blueprint-btn')).toBeInTheDocument();
     expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
+  });
+
+  it('PlanningHubBoardRow "Writing Studio" button routes to /workstation (no tab=planning)', async () => {
+    const setCurrentProject = vi.fn();
+    const board = {
+      artifact_id: 'BOARD-TEST',
+      run_id: 'RUN-TEST-001',
+      project_id: 'PROJ-001',
+      spec_id: 'SPEC-1',
+      variant_key: 'main',
+      branch_label: 'Test branch',
+      chapter_count: 3,
+      updated_at: '2026-03-01T00:00:00Z',
+      summary: 'Test board',
+    };
+    renderWithProviders(<PlanningHubBoardRow board={board} setCurrentProject={setCurrentProject} />);
+
+    // "Open Planning Board" link must go to the planning run path, not to /workstation
+    const openLink = screen.getByRole('link', { name: 'Open Planning Board' });
+    expect(openLink.getAttribute('href')).toContain('/runs/RUN-TEST-001/planning');
+    expect(openLink.getAttribute('href')).not.toContain('/workstation');
+    expect(openLink.getAttribute('href')).not.toContain('tab=planning');
+
+    // "Writing Studio" button must navigate to /workstation without tab=planning.
+    // We can't assert href directly (it's a button with useNavigate), but we can
+    // verify the button exists and is labeled correctly.
+    const writingStudioBtn = screen.getByRole('button', { name: 'Writing Studio' });
+    expect(writingStudioBtn).toBeInTheDocument();
+  });
+
+  it('PlanningHubPage "Writing Studio" header link routes to /workstation (no tab=planning)', async () => {
+    renderWithProviders(<PlanningHubPage />);
+    await screen.findByText('Chapter 1');
+
+    const writingStudioLink = screen.getByRole('link', { name: 'Writing Studio' });
+    const href = writingStudioLink.getAttribute('href') ?? '';
+    expect(href).toContain('/workstation');
+    expect(href).not.toContain('tab=planning');
   });
 });
