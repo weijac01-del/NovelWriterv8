@@ -1,32 +1,21 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - "Planning Board authority model"
+current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass corrects a remaining behavior/doc-truth gap in the Blueprint/Planning
-  authority cluster. Repo truth showed the dedicated Planning Board surface already
-  existed at `/planning`, but project handoff and dashboard next-step routing still
-  sent `planning-board` recommendations into the Writing Studio planning tab
-  (`/workstation?tab=planning`), preserving overlapping surface semantics. The fix
-  makes canonical planning-board recommendations resolve to `/planning`, drops stale
-  legacy `tab=planning` params on those links, strengthens child-document contract
-  coverage across all six canonical child-document types, and updates CURRENT_STATE
-  so documentation matches the verified behavior exactly.
+  This pass fixes implementation defects in frontend project-context and Writing Studio
+  reference-document behavior, plus targeted test coverage upgrades for canonical
+  child-document create flows. No contributor-truth claims in CURRENT_STATE or
+  ACTIVE_ISSUES changed.
 related_code_paths:
-  - frontend/src/hooks/useProjectHandoffState.ts
-  - frontend/src/test/dashboard-page.test.tsx
-  - frontend/src/test/phase6-handoff.test.tsx
-  - frontend/src/test/child-documents.test.ts
-  - tests/test_child_documents.py
-  - docs/CURRENT_STATE.md
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/utils/workstationReferences.ts
+  - frontend/src/utils/apiErrors.ts
+  - frontend/src/test/workstation-references.test.ts
+  - frontend/src/test/api-errors-classification.test.ts
+  - frontend/src/test/blueprint-planning-docs.test.tsx
 verification_summary:
-  - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx -t \"routes the Planning Board quick action into the Planning Board hub\" --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx vitest run src/test/phase6-handoff.test.tsx -t \"shows planning board in recommended surfaces\" --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx vitest run src/test/child-documents.test.ts --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npx eslint src/hooks/useProjectHandoffState.ts src/test/dashboard-page.test.tsx src/test/phase6-handoff.test.tsx src/test/child-documents.test.ts"
-  - "python -m pytest tests/test_child_documents.py -q"
-  - "python -m ruff check tests/test_child_documents.py"
-  - "Baseline note: full repo frontend lint and backend lint currently fail on unrelated pre-existing issues; full repo backend pytest also shows unrelated pre-existing failures outside tests/test_child_documents.py"
+  - "cd frontend && npx vitest run src/test/api-errors-classification.test.ts src/test/workstation-references.test.ts src/test/blueprint-planning-docs.test.tsx src/test/dashboard-page.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx eslint src/pages/WorkstationPage.tsx src/utils/workstationReferences.ts src/utils/apiErrors.ts src/test/workstation-references.test.ts src/test/api-errors-classification.test.ts src/test/blueprint-planning-docs.test.tsx src/test/dashboard-page.test.tsx"
+  - "Note: full frontend TypeScript build currently reports pre-existing TS6133 unused-parameter errors in frontend/src/components/layout/AppLayout.tsx unrelated to this patch."

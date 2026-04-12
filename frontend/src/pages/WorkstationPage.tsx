@@ -72,6 +72,7 @@ import { EditorialPostureSummary } from '../components/workstation/EditorialPost
 import { RuntimeControlDetailSummary } from '../components/workstation/RuntimeControlDetailSummary';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
+import { buildReferenceArtifacts } from '../utils/workstationReferences';
 import {
   formatApprovalStatus,
   formatArtifactType,
@@ -538,11 +539,9 @@ export function WorkstationPage() {
 
   // Reference document list: all project artifacts, filtered by refDocFilter
   const refDocArtifacts = useMemo(() => {
-    const all = docLibQuery.data?.artifacts ?? graphData?.nodes
-      .filter(n => n.artifact_id)
-      .map(n => ({ artifact_id: n.artifact_id!, type: n.kind ?? '', lock_status: n.lock_status, revision_count: undefined, checkpoint_id: undefined, updated_at: undefined, project_id: undefined })) ?? [];
+    const all = buildReferenceArtifacts(docLibQuery.data?.artifacts, graphData?.nodes);
     if (refDocFilter === 'chapters') return all.filter(a => a.type === 'chapter_draft' || a.type === 'chapter_packet');
-    if (refDocFilter === 'planning') return all.filter(a => ['beat_sheet', 'character_summary', 'chapter_outline', 'world_notes', 'theme_statement', 'scene_cards'].includes(a.type));
+    if (refDocFilter === 'planning') return all.filter(a => ['beat_sheet', 'character_summary', 'chapter_outline', 'world_notes', 'theme_statement', 'scene_cards', 'scene_plan'].includes(a.type));
     if (refDocFilter === 'blueprint') return all.filter(a => a.type === 'novel_spec');
     return all;
   }, [docLibQuery.data?.artifacts, graphData?.nodes, refDocFilter]);

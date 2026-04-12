@@ -34,4 +34,10 @@ describe('api error classification', () => {
     };
     expect(classifyApiError(err)).toBe('invalid_payload');
   });
+
+
+  it('treats unstructured missing-project errors as missing_project for invalid-context gates', () => {
+    const err = new Error('missing project');
+    expect(classifyApiError(err)).toBe('missing_project');
+  });
 });

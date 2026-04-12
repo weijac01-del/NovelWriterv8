@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
+import { useModeStore } from '../store/modeStore';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
@@ -256,6 +257,52 @@ describe('BlueprintPage planning documents', () => {
         expect.objectContaining({ chapter_count: 30, pov_plan: 'Third-person limited' }),
       );
     });
+  });
+
+
+
+  it('supports direct UI create path for all six canonical child-document types', async () => {
+    const { saveChildDocument, getArtifacts } = await import('../api/client');
+    const user = userEvent.setup();
+    useModeStore.getState().setMode('hybrid');
+
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-001',
+          type: 'novel_spec',
+          producer_step: 'spec',
+          checkpoint_id: 'CP-1',
+          lock_status: 'unlocked',
+          revision_count: 1,
+          updated_at: '2026-01-10T00:00:00Z',
+        },
+      ],
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+
+    await screen.findByTestId('planning-docs-section');
+
+    const createButtons = screen.getAllByRole('button', { name: 'Create Document' });
+    expect(createButtons.length).toBeGreaterThanOrEqual(6);
+
+    const callsBefore = vi.mocked(saveChildDocument).mock.calls.length;
+    for (const button of createButtons.slice(0, 6)) {
+      await user.click(button);
+    }
+
+    await waitFor(() => expect(vi.mocked(saveChildDocument).mock.calls.length).toBeGreaterThanOrEqual(callsBefore + 6));
+
+    const createdTypes = vi.mocked(saveChildDocument).mock.calls.slice(callsBefore).map((call) => call[1]);
+    expect(createdTypes).toEqual([
+      'character_document',
+      'story_structure',
+      'chapter_outline_document',
+      'world_setting',
+      'market_positioning',
+      'revision_plan',
+    ]);
   });
 
   it('scene_cards has no canonical child-doc type: shows workflow path, not Create Document', async () => {

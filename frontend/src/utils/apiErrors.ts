@@ -6,6 +6,16 @@ export type ApiErrorKind =
   | 'fetch_failed'
   | 'unknown';
 
+
+function looksLikeMissingProjectMessage(message: unknown): boolean {
+  if (typeof message !== 'string') return false;
+  const normalized = message.toLowerCase();
+  return normalized.includes('missing project')
+    || normalized.includes('project not found')
+    || normalized.includes('could not be found')
+    || normalized.includes('no longer available');
+}
+
 export function classifyApiError(error: unknown): ApiErrorKind {
   const errorLike = (typeof error === 'object' && error)
     ? (error as {
@@ -23,6 +33,7 @@ export function classifyApiError(error: unknown): ApiErrorKind {
     ? Number(errorLike.status)
     : null;
   const endpoint = typeof errorLike?.endpoint === 'string' ? errorLike.endpoint.toLowerCase() : '';
+  const message = typeof errorLike?.message === 'string' ? errorLike.message : '';
   const errorCode = typeof errorLike?.errorCode === 'string'
     ? errorLike.errorCode
     : (
@@ -34,6 +45,9 @@ export function classifyApiError(error: unknown): ApiErrorKind {
   if (errorCode === 'invalid_payload') return 'invalid_payload';
   if (errorCode === 'feature_unavailable') return 'feature_unavailable';
   if (errorCode === 'fetch_failed') return 'fetch_failed';
+  if ((status == null || Number.isNaN(status)) && looksLikeMissingProjectMessage(message)) {
+    return 'missing_project';
+  }
   if (status == null || Number.isNaN(status)) return 'unknown';
   if (status === 404) {
     if (endpoint.includes('/workstation/')) {
