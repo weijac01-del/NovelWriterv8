@@ -115,6 +115,9 @@ export function PlanningWorkspacePage() {
           </div>
         </div>
         <div className="page-actions">
+          <Link className="btn btn-primary btn-sm" to={buildProjectPath('/workstation', data.project_id)}>
+            Add Chapter
+          </Link>
           <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
           <Link
             className="btn btn-secondary btn-sm"
@@ -126,6 +129,10 @@ export function PlanningWorkspacePage() {
       </div>
 
       <div className="planning-toolbar">
+        <div className="planning-toolbar-headline">
+          <strong>Board view</strong>
+          <span className="text-xs text-muted">Switch between Binder, Outliner, and Corkboard</span>
+        </div>
         <PlanningBoardTabs view={view} onChange={setView} />
       </div>
 
@@ -148,6 +155,7 @@ export function PlanningWorkspacePage() {
                 selected={selectedId === chapter.chapter_id}
                 onSelect={() => setSelected(chapter.chapter_id)}
                 disabled={reorderMutation.isPending}
+                projectId={data.project_id}
               />
             ))}
           </div>
@@ -179,7 +187,12 @@ export function PlanningWorkspacePage() {
               >
                 <h4>Chapter {chapter.chapter_number}: {chapter.title}</h4>
                 <p>{chapter.summary}</p>
-                <p className="text-sm text-muted">POV {chapter.pov_character} · {chapter.word_count_target.toLocaleString()} words</p>
+                <p className="text-sm text-muted">POV: {chapter.pov_character} · Beat: {chapter.emotional_arc} · {chapter.word_count_target.toLocaleString()} words</p>
+                <div className="outline-item-actions">
+                  <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', data.project_id)}>
+                    Open chapter work
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
@@ -205,6 +218,7 @@ export function PlanningWorkspacePage() {
                   chapter={chapter}
                   selected={selectedId === chapter.chapter_id}
                   onSelect={() => setSelected(chapter.chapter_id)}
+                  projectId={data.project_id}
                 />
               ))}
             </section>

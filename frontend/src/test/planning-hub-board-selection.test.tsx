@@ -97,6 +97,8 @@ describe('PlanningHubPage board selection', () => {
     // The board should show chapter cards from the planning grid
     expect(await screen.findByText('Chapter 1')).toBeInTheDocument();
     expect(await screen.findByText('The Beginning')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dense summaries' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Add Chapter' })).toBeInTheDocument();
   });
 
   it('shows board history section with workflow planning boards', async () => {
@@ -211,5 +213,18 @@ describe('PlanningHubPage board selection', () => {
     const href = writingStudioLink.getAttribute('href') ?? '';
     expect(href).toContain('/workstation');
     expect(href).not.toContain('tab=planning');
+  });
+
+  it('shows save-required semantics and explicit save/discard controls while editing', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+    await screen.findByText('Chapter 1');
+    await user.click(screen.getByRole('tab', { name: /outliner:/i }));
+    await user.click(screen.getAllByRole('button', { name: 'Edit chapter' })[0]);
+
+    expect(await screen.findByTestId('save-required-ROW-1')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save chapter' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Discard' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Undo draft' })).toBeInTheDocument();
   });
 });

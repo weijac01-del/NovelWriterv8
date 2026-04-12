@@ -8,10 +8,10 @@ interface PlanningBoardTabsProps {
   onChange: (view: PlanningView) => void;
 }
 
-const VIEW_META: Array<{ key: PlanningView; label: string; description: string }> = [
-  { key: 'binder', label: 'Binder', description: 'Chapter list and quick metadata scan' },
-  { key: 'outliner', label: 'Outliner', description: 'Story-flow detail and chapter summaries' },
-  { key: 'corkboard', label: 'Corkboard', description: 'Drag and reorder chapter cards' },
+const VIEW_META: Array<{ key: PlanningView; label: string; description: string; icon: string }> = [
+  { key: 'binder', label: 'Binder', description: 'Chapter list and quick metadata scan', icon: '📚' },
+  { key: 'outliner', label: 'Outliner', description: 'Story-flow detail and chapter summaries', icon: '🧭' },
+  { key: 'corkboard', label: 'Corkboard', description: 'Drag and reorder chapter cards', icon: '🗂️' },
 ];
 
 export function PlanningBoardTabs({ view, onChange }: PlanningBoardTabsProps) {
@@ -73,8 +73,10 @@ export function PlanningBoardTabs({ view, onChange }: PlanningBoardTabsProps) {
           tabIndex={view === candidate.key ? 0 : -1}
           aria-label={`${candidate.label}: ${candidate.description}`}
         >
+          <span className="planning-view-tab-icon" aria-hidden>{candidate.icon}</span>
           <span className="planning-view-tab-label">{candidate.label}</span>
           <span className="planning-view-tab-description">{candidate.description}</span>
+          {view === candidate.key ? <span className="planning-view-tab-active-pill">Current view</span> : null}
         </button>
       ))}
     </div>
