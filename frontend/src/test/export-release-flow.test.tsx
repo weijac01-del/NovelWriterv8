@@ -1053,8 +1053,8 @@ describe('Dashboard governed progress', () => {
     await waitFor(() => {
       const draftingStage = screen.getByText('Drafting');
       const stageParent = draftingStage.closest('li');
-      // The ✅ emoji indicates completion
-      expect(stageParent?.textContent).toContain('✅');
+      // Completed stage now shows a "Done" status badge.
+      expect(stageParent?.textContent).toContain('Done');
     });
   });
 
