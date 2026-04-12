@@ -22,7 +22,11 @@ related_code_paths:
   - tests/test_child_documents.py
   - docs/CURRENT_STATE.md
 verification_summary:
-  - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx src/test/phase6-handoff.test.tsx src/test/child-documents.test.ts --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx -t \"routes the Planning Board quick action into the Planning Board hub\" --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/phase6-handoff.test.tsx -t \"shows planning board in recommended surfaces\" --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/child-documents.test.ts --config vitest.config.mts --configLoader runner --pool threads"
   - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx eslint src/hooks/useProjectHandoffState.ts src/test/dashboard-page.test.tsx src/test/phase6-handoff.test.tsx src/test/child-documents.test.ts"
   - "python -m pytest tests/test_child_documents.py -q"
+  - "python -m ruff check tests/test_child_documents.py"
   - "Baseline note: full repo frontend lint and backend lint currently fail on unrelated pre-existing issues; full repo backend pytest also shows unrelated pre-existing failures outside tests/test_child_documents.py"
