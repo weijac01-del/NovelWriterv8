@@ -49,6 +49,7 @@ describe('Planning workspace', () => {
 
     await user.click(screen.getByRole('tab', { name: /outliner:/i }));
     expect(screen.getByText(/Chapter 1: First/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Open chapter work' }).length).toBeGreaterThan(0);
   });
 
   it('calls reorder endpoint when selecting from binder', async () => {
@@ -56,9 +57,15 @@ describe('Planning workspace', () => {
     renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
     await screen.findByText('Planning Board');
     await user.click(screen.getByRole('tab', { name: /binder:/i }));
-    await user.click(screen.getByRole('button', { name: /^Chapter 2/i }));
+    await user.click(screen.getByRole('button', { name: /Chapter 2/i }));
 
     expect(mockReorderPlanningBoard).toHaveBeenCalledWith('GPRUN-1', ['CH-001', 'CH-002', 'CH-003'], 'CH-002', 'PLAN-1');
+  });
+
+  it('shows add chapter affordance in header actions', async () => {
+    renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
+    await screen.findByText('Planning Board');
+    expect(screen.getByRole('link', { name: 'Add Chapter' })).toBeInTheDocument();
   });
 
   it('reorderChapterIds models drag-reorder semantics', () => {
