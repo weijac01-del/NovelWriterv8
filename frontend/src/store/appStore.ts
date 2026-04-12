@@ -90,8 +90,15 @@ interface AppState {
   currentProjectRecord: ProjectRecord | null;
   /** Set the active project context. Pass a record for full hydration or an ID/title pair for provisional context. */
   setCurrentProject: (project: ProjectRecord | string | null, projectTitle?: string | null) => void;
-  /** Clear the active project context without depending on convenience history fields. */
-  clearCurrentProject: () => void;
+  /**
+   * Clear the active project context.
+   *
+   * By default, the current project ID is promoted into `lastProjectId` so that
+   * the reentry redirect can attempt to resume it.  Pass `{ preserveLastProjectId: false }`
+   * when the project is known to be invalid or deleted — in that case the stale ID
+   * must not be preserved for reentry.
+   */
+  clearCurrentProject: (opts?: { preserveLastProjectId?: boolean }) => void;
 }
 
 let toastCounter = 0;
@@ -226,13 +233,21 @@ export const useAppStore = create<AppState>()(
             lastProjectId: projectId ?? state.lastProjectId,
           };
         }),
-      clearCurrentProject: () =>
-        set((state) => ({
-          currentProjectId: null,
-          currentProjectTitle: null,
-          currentProjectRecord: null,
-          lastProjectId: state.currentProjectId ?? state.lastProjectId,
-        })),
+      clearCurrentProject: (opts) =>
+        set((state) => {
+          const preserve = opts?.preserveLastProjectId ?? true;
+          return {
+            currentProjectId: null,
+            currentProjectTitle: null,
+            currentProjectRecord: null,
+            // Only promote the current ID to lastProjectId when the project is
+            // not known to be invalid/deleted.  Stale deleted IDs must not be
+            // re-persisted as candidates for reentry routing.
+            lastProjectId: preserve
+              ? (state.currentProjectId ?? state.lastProjectId)
+              : null,
+          };
+        }),
     }),
     {
       name: 'nw-app-ui-state',

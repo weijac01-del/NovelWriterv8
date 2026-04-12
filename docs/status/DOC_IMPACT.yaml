@@ -1,25 +1,29 @@
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - "Blueprint authority model"
+  - "Planning Board authority model"
+  - "Stale project ID resurrection prevention"
 active_issues_changes: []
 justification: >
-  This pass is a writer-facing surface-integrity and semantic-clarity update in frontend UI
-  components and display-label mapping logic. It does not alter backend governance behavior,
-  operational mode policy, lifecycle architecture, or open issue status tracked by
-  CURRENT_STATE and ACTIVE_ISSUES.
+  This pass implements the final completion work for the Blueprint/Planning authority issue.
+  Changes include: (1) tightened project resolution — clearCurrentProject now accepts
+  preserveLastProjectId:false so invalid/deleted project IDs are never re-persisted into
+  lastProjectId for reentry routing; (2) Blueprint page copy updated to explicitly state its
+  canonical governing authority and the "Planning Documents" section renamed "Foundation
+  Documents" to eliminate ambiguity with the Planning Board surface; (3) PlanningHubPage
+  subtitle updated to state its downstream relationship to Blueprint explicitly; (4) new
+  targeted tests for the store and hook covering these invariants.
 related_code_paths:
-  - frontend/src/utils/displayLabels.ts
-  - frontend/src/pages/SearchPage.tsx
-  - frontend/src/pages/SettingsPage.tsx
-  - frontend/src/pages/ArtifactBrowserPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/store/appStore.ts
+  - frontend/src/hooks/useResolvedProject.ts
+  - frontend/src/pages/BlueprintPage.tsx
   - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/components/planning/PlanningBinderRow.tsx
-  - frontend/src/test/display-labels.test.ts
-  - frontend/src/test/governance-labels.test.ts
-  - docs/audits/SURFACE_INTEGRITY_AND_SEMANTIC_CORRECTNESS_PASS_2026-04-11.md
+  - frontend/src/test/app-store-project-context.test.ts
+  - frontend/src/test/use-resolved-project.test.tsx
+  - docs/CURRENT_STATE.md
 verification_summary:
-  - "cd frontend && npm run lint"
-  - "cd frontend && npx vitest run src/test/display-labels.test.ts src/test/governance-labels.test.ts"
   - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx vitest run src/test/app-store-project-context.test.ts src/test/use-resolved-project.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/planning-hub-availability.test.tsx"
+  - "cd frontend && npm run lint"

@@ -458,7 +458,7 @@ export function PlanningHubPage() {
           <p className="page-subtitle">
             {currentProjectTitle ?? currentProjectId}
             {' — '}
-            Sequence chapters, shape structure, and plan your story arc.
+            Sequence and shape your chapter structure — derived from your Blueprint's chapter outline.
           </p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             {planningPersistenceState.description}
@@ -483,7 +483,7 @@ export function PlanningHubPage() {
       <ModeAwareGuidance showGuidance={false} />
       {!planningEditable && (
         <div className="dashboard-alert dashboard-alert--warning mb-4" data-testid="planning-read-only-alert">
-          <strong>Planning Board is read-only.</strong> {planningBlockedReason}
+          <strong>Planning Board is read-only.</strong> The Planning Board derives from your Blueprint. Lock the Blueprint first to enable chapter editing.
         </div>
       )}
 

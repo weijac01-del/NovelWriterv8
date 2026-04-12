@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
@@ -40,6 +40,9 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
   useProjectHandoffState: () => ({
     handoff: null,
     isExportReady: false,
+    actions: {},
+    isSpecLocked: false,
+    blueprintPersistence: undefined,
   }),
 }));
 
@@ -95,24 +98,19 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(screen.getByTestId('planning-docs-section')).toBeInTheDocument();
   });
 
-  it('Create Document calls saveChildDocument API directly — no workflow sub-menu', async () => {
-    const { saveChildDocument } = await import('../api/client');
-    const user = userEvent.setup();
+  it('shows "Generate Blueprint first" instead of Create Document when no spec exists', async () => {
     renderWithProviders(<BlueprintPage />);
 
     // Wait for planning docs section
     await screen.findByTestId('planning-docs-section');
 
-    // Find a "Create Document" button (any not-started planning doc with API mapping)
-    const createBtn = screen.getAllByRole('button', { name: /Create Document/i })[0];
-    expect(createBtn).toBeInTheDocument();
-    await user.click(createBtn);
+    // Without a Blueprint (spec artifact), Foundation Documents must show
+    // "Generate Blueprint first" — not "Create Document" — because child docs
+    // require a parent Blueprint to be linked to.
+    const generateFirstLinks = screen.getAllByRole('link', { name: /Generate Blueprint first/i });
+    expect(generateFirstLinks.length).toBeGreaterThan(0);
 
-    // Must call the API directly — NOT show a sub-menu with "Start Guided Workflow"
-    await waitFor(() => {
-      expect(vi.mocked(saveChildDocument)).toHaveBeenCalledTimes(1);
-    });
-    expect(screen.queryByRole('button', { name: /Start Guided Workflow/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Write Manually in Studio/i })).not.toBeInTheDocument();
+    // "Create Document" button must NOT be present without a Blueprint
+    expect(screen.queryByRole('button', { name: /Create Document/i })).not.toBeInTheDocument();
   });
 });

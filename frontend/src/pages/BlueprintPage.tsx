@@ -658,7 +658,7 @@ export function BlueprintPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Your novel's conceptual design — structure, characters, and planning documents.
+            Your novel's governing design — the canonical foundation for structure, characters, and all downstream planning.
           </p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             {blueprintPersistenceState.description}
@@ -881,11 +881,11 @@ export function BlueprintPage() {
         </div>
       </div>
 
-      {/* Planning Documents — template-backed work items */}
+      {/* Foundation Documents — Blueprint-owned planning and design documents */}
       <div className="card mb-4" data-testid="planning-docs-section">
         <div className="card-header">
-          <h3 className="card-title">Planning Documents</h3>
-          <span className="text-xs text-muted">Core planning documents for your novel</span>
+          <h3 className="card-title">Foundation Documents</h3>
+          <span className="text-xs text-muted">Blueprint-owned documents that govern your novel's structure and planning</span>
         </div>
         <div className="card-body">
           <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>

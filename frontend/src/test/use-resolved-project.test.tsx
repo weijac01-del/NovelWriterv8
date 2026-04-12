@@ -160,6 +160,10 @@ describe('useResolvedProject', () => {
     await waitFor(() =>
       expect(useAppStore.getState().currentProjectId).toBeNull(),
     );
+    // Invalid project ID must not be preserved in lastProjectId (stale-ID resurrection prevention)
+    await waitFor(() =>
+      expect(useAppStore.getState().lastProjectId).toBeNull(),
+    );
   });
 
   it('returns_error_without_clearing_store_on_non_404_error', async () => {

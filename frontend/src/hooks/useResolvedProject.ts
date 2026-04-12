@@ -57,7 +57,10 @@ export function useResolvedProject(): ResolvedProjectContext {
 
   useEffect(() => {
     if (!requestedProjectId || !projectQuery.isError || !isMissingProject) return;
-    clearCurrentProject();
+    // The requested project is confirmed missing / deleted — do not preserve its
+    // ID in lastProjectId, as that would allow reentry routing to attempt to
+    // resume a project that no longer exists.
+    clearCurrentProject({ preserveLastProjectId: false });
     resetMode();
   }, [clearCurrentProject, resetMode, projectQuery.isError, requestedProjectId, isMissingProject]);
 

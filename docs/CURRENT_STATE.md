@@ -11,8 +11,8 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 
 ## Last verified
 
-- Commit: `b48b2c5`
-- Verified on: `2026-04-09`
+- Commit: `copilot/final-completion-pass`
+- Verified on: `2026-04-12`
 - Basis: direct repo inspection of `src/`, `frontend/`, `tests/`, `scripts/`, `.github/`, and contributor-facing docs.
 
 ## What is true now
@@ -38,6 +38,9 @@ Use it for what is live now. Do not use it for architecture canon, roadmap ideas
 - Project context authority: project switching now rewrites project-scoped `return_to` links to the newly selected project instead of replaying stale project IDs, and `ProjectRecord.setup_context` persists setup seeds (genre, premise, structure model, chapter/word targets) as canonical project metadata for downstream workflow hydration.
 - Project state authority: `/api/projects/{project_id}/handoff-state` now derives writer-facing progress from durable project evidence (Blueprint presence/lock, planning artifacts, chapter packets, revision/export artifacts) instead of trusting guided-workflow session status alone.
 - Blueprint child-document saves: direct planning-document creation/saves now serialize complete child-document envelopes with metadata, governance, dependency linkage, and normalized stable IDs, and direct child-document creation is gated on an existing Blueprint.
+- Blueprint authority model: Blueprint (`/blueprint`) is the canonical governing design surface containing the `novel_spec` (Book Design) and six first-class child planning documents (Characters, Story Structure, Chapter Outline, World Setting, Market Positioning, Revision Plan). Blueprint is explicitly upstream of all downstream planning and drafting surfaces. The Blueprint section previously labeled "Planning Documents" is now labeled "Foundation Documents" to clearly distinguish it from the Planning Board's chapter-level structural sequencing surface.
+- Planning Board authority model: the Planning Board (`/planning`) is a downstream structural planning surface that consumes chapter structure seeded from the Blueprint. It is explicitly read-only until the Blueprint is locked. Its page copy now directly states the Blueprint dependency relationship.
+- Stale project ID resurrection prevention: `clearCurrentProject` now accepts a `{ preserveLastProjectId: false }` option. When a project is confirmed missing or deleted (404 from `getProject`), `useResolvedProject` calls `clearCurrentProject({ preserveLastProjectId: false })` so the invalid ID is never re-persisted into `lastProjectId` for reentry routing. The default behavior (preserving lastProjectId) is unchanged for all normal project-switching flows.
 - Fail-closed document/detail/runtime metadata: Document Detail, Writing Studio, and backend artifact/runtime-control responses now surface missing lock/provenance/option/dependency metadata with writer-facing blocked/repair guidance instead of benign unlocked/default/review-complete fallbacks or raw debug copy.
 - Fail-closed governance badges: unknown freshness/reconcile/severity states now render with `warning` styling instead of neutral gray, making unrecognized governance states visually urgent rather than benign.
 - Provisional project context: string-only project selection now preserves `currentProjectId` / `currentProjectTitle` for routing while leaving `currentProjectRecord` null until a real project record is fetched.
