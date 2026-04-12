@@ -359,6 +359,7 @@ describe('AppLayout — nav active states', () => {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<div>Dashboard</div>} />
           <Route path="/workstation" element={<div>Workstation</div>} />
+          <Route path="/planning" element={<div>Planning</div>} />
           <Route path="/runs" element={<div>Workflow History</div>} />
           <Route path="/analytics" element={<div>Analytics</div>} />
           <Route path="/projects" element={<div>Projects</div>} />
@@ -380,6 +381,22 @@ describe('AppLayout — nav active states', () => {
     renderShell('/workstation');
     const link = screen.getByRole('link', { name: /writing studio/i });
     expect(link).toHaveClass('active');
+  });
+
+  it('marks the Planning Board link as active on /planning', () => {
+    renderShell('/planning');
+    const planningLink = screen.getByRole('link', { name: /planning board/i });
+    const workstationLink = screen.getByRole('link', { name: /writing studio/i });
+    expect(planningLink).toHaveClass('active');
+    expect(workstationLink).not.toHaveClass('active');
+  });
+
+  it('keeps /workstation?tab=planning on Writing Studio instead of Planning Board', () => {
+    renderShell('/workstation?tab=planning');
+    const planningLink = screen.getByRole('link', { name: /planning board/i });
+    const workstationLink = screen.getByRole('link', { name: /writing studio/i });
+    expect(workstationLink).toHaveClass('active');
+    expect(planningLink).not.toHaveClass('active');
   });
 
   it('marks the Project Overview link as active on /runs (child view)', () => {

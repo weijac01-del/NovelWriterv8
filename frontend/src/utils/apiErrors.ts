@@ -32,14 +32,23 @@ export function classifyApiError(error: unknown): ApiErrorKind {
   const status = errorLike && 'status' in errorLike
     ? Number(errorLike.status)
     : null;
+  const structuredDetail = (typeof payloadLike?.detail === 'object' && payloadLike.detail)
+    ? payloadLike.detail as Record<string, unknown>
+    : null;
   const endpoint = typeof errorLike?.endpoint === 'string' ? errorLike.endpoint.toLowerCase() : '';
-  const message = typeof errorLike?.message === 'string' ? errorLike.message : '';
+  const message = typeof errorLike?.message === 'string'
+    ? errorLike.message
+    : (typeof structuredDetail?.message === 'string' ? structuredDetail.message : '');
   const errorCode = typeof errorLike?.errorCode === 'string'
     ? errorLike.errorCode
     : (
       typeof payloadLike?.error_code === 'string'
         ? payloadLike.error_code
-        : (typeof payloadLike?.code === 'string' ? payloadLike.code : '')
+        : (
+          typeof structuredDetail?.code === 'string'
+            ? structuredDetail.code
+            : (typeof payloadLike?.code === 'string' ? payloadLike.code : '')
+        )
     );
   if (errorCode === 'missing_project') return 'missing_project';
   if (errorCode === 'invalid_payload') return 'invalid_payload';

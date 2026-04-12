@@ -876,7 +876,10 @@ export function BlueprintPage() {
       <div className="card mb-4" data-testid="planning-docs-section">
         <div className="card-header">
           <h3 className="card-title">Foundation Documents</h3>
-          <span className="text-xs text-muted">Blueprint-owned documents that govern your novel's structure and planning</span>
+          <span className="text-xs text-muted">
+            Blueprint-owned documents govern upstream design here first. If a canonical child document exists,
+            any matching legacy artifact stays secondary.
+          </span>
         </div>
         <div className="card-body">
           <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
@@ -887,10 +890,11 @@ export function BlueprintPage() {
               || (template.childDocType !== null && childDocByType.has(template.childDocType))
               || !hiddenDocTypes.has(template.type),
             ).map((template) => {
+              const legacyDocs = planningDocsByType.get(template.type) ?? [];
               // Check for child document presence first — child doc API is authoritative for
-              // templates that have a childDocType. Child docs take priority over legacy artifacts
-              // so that projects with both a legacy artifact and a modern child doc surface the
-              // child-doc inline editor rather than silently hiding it behind the artifact card.
+              // templates that have a childDocType. When both a canonical child document and a
+              // legacy artifact exist for the same conceptual slot, the child document owns the
+              // primary card and legacy access stays secondary inside that card.
               const childDocType = template.childDocType;
               const childDoc = childDocType ? childDocByType.get(childDocType) : undefined;
               const childMeta = childDoc?.['metadata'] as Record<string, unknown> | undefined;
@@ -936,6 +940,20 @@ export function BlueprintPage() {
                         >
                           Open / Edit
                         </button>
+                        {legacyDocs.length > 0 && (
+                          <div className="flex gap-2 flex-wrap" style={{ marginTop: 8 }}>
+                            {legacyDocs.map((doc, index) => (
+                              <Link
+                                key={doc.artifact_id}
+                                to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
+                                className="btn btn-ghost btn-sm"
+                                data-testid={`blueprint-view-legacy-${template.type}-${index}`}
+                              >
+                                {legacyDocs.length === 1 ? 'View legacy artifact' : `View legacy artifact ${index + 1}`}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </>
                     )}
                     {isEditingThisDoc && (
@@ -980,7 +998,6 @@ export function BlueprintPage() {
               // No child document — check for a legacy artifact of the same template type.
               // This handles: (a) templates with childDocType: null (scene_cards), and (b) templates
               // where a child doc hasn't been created yet but a legacy workflow artifact exists.
-              const legacyDocs = planningDocsByType.get(template.type) ?? [];
               if (legacyDocs.length > 0) {
                 return legacyDocs.map((doc) => {
                   const isLocked = doc.lock_status === 'locked';

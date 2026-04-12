@@ -21,7 +21,7 @@ function isDeepWorkspacePath(pathname: string): boolean {
   return DEEP_WORKSPACE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
-function surfaceFromLocation(pathname: string, search: string): PrimarySurface | null {
+function surfaceFromLocation(pathname: string): PrimarySurface | null {
   if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
   if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
@@ -31,7 +31,7 @@ function surfaceFromLocation(pathname: string, search: string): PrimarySurface |
   return null;
 }
 
-function navItemIsActive(to: string, pathname: string, search: string): boolean {
+function navItemIsActive(to: string, pathname: string): boolean {
   if (to === '/planning') {
     return pathname === '/planning'
       || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
@@ -132,7 +132,7 @@ export function AppLayout() {
   const showProjectGateNotice = location.pathname === '/projects' && gateParams.get(PROJECT_GATE_PARAM) === '1' && !hasProject;
 
   useEffect(() => {
-    const surface = surfaceFromLocation(location.pathname, location.search);
+    const surface = surfaceFromLocation(location.pathname);
     if (surface) setLastSurface(surface);
   }, [location.pathname, location.search, setLastSurface]);
 
@@ -193,10 +193,10 @@ export function AppLayout() {
                   event.preventDefault();
                   handleProjectSelection();
                 } : undefined}
-                className={() => `sidebar-link shell-polish-focus ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
+                className={() => `sidebar-link shell-polish-focus ${navItemIsActive(item.to, location.pathname) ? 'active' : ''}`}
                 title={item.tooltip}
                 aria-label={item.ariaLabel}
-                aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
+                aria-current={navItemIsActive(item.to, location.pathname) ? 'page' : undefined}
               >
                 <span className="sidebar-link-icon" aria-hidden="true"><Icon size={16} /></span>
                 {!globalRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}
@@ -250,10 +250,10 @@ export function AppLayout() {
                 <NavLink
                   key={`project-${item.to}`}
                   to={buildProjectPath(item.to, activeProjectId)}
-                  className={() => `sidebar-link shell-polish-focus sidebar-link--project ${navItemIsActive(item.to, location.pathname, location.search) ? 'active' : ''}`}
+                  className={() => `sidebar-link shell-polish-focus sidebar-link--project ${navItemIsActive(item.to, location.pathname) ? 'active' : ''}`}
                   title={item.tooltip}
                   aria-label={item.ariaLabel}
-                  aria-current={navItemIsActive(item.to, location.pathname, location.search) ? 'page' : undefined}
+                  aria-current={navItemIsActive(item.to, location.pathname) ? 'page' : undefined}
                 >
                   <span className="sidebar-link-icon" aria-hidden="true"><Icon size={16} /></span>
                   {!projectRailCollapsed && <span className="sidebar-link-label">{item.label}</span>}

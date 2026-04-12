@@ -4,15 +4,26 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass resolves last-mile routing and surface-semantics defects in project handoff
-  and embedded Writing Studio planning behavior, plus targeted coverage for stale
-  writing-studio planning-tab leakage. No contributor-truth claims in CURRENT_STATE or
-  ACTIVE_ISSUES changed.
+  This pass tightens existing planning-surface semantics, child-document coexistence
+  rules, missing-project error normalization, and regression coverage without changing
+  the high-level implementation truth already recorded in CURRENT_STATE or the open-issue
+  ledger in ACTIVE_ISSUES. The status docs already describe Planning Board as distinct
+  from embedded Scene Planner, Blueprint child documents as canonical, and invalid-project
+  gates as explicit.
 related_code_paths:
-  - frontend/src/hooks/useProjectHandoffState.ts
+  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/pages/BlueprintPage.tsx
   - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/test/phase6-handoff.test.tsx
-  - frontend/src/test/workstation-page.test.tsx
+  - frontend/src/utils/workstationReferences.ts
+  - frontend/src/utils/apiErrors.ts
+  - frontend/src/test/blueprint-planning-docs.test.tsx
+  - frontend/src/test/command-palette.test.tsx
+  - frontend/src/test/project-context-gates.test.tsx
+  - tests/test_child_documents.py
+  - tests/test_web_app.py
 verification_summary:
-  - "cd frontend && npx vitest run src/test/workstation-page.test.tsx -t \"honors the planning tab route parameter\" --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx vitest run src/test/phase6-handoff.test.tsx -t \"stale writing-studio planning tab params are stripped\" --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/workstation-references.test.ts src/test/api-client-route-authority.test.ts src/test/api-errors-classification.test.ts src/test/child-documents.test.ts src/test/command-palette.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/project-context-gates.test.tsx src/test/blueprint-planning-docs.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/project-context-gates.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx eslint src/components/layout/AppLayout.tsx src/pages/WorkstationPage.tsx src/pages/BlueprintPage.tsx src/pages/PlanningHubPage.tsx src/pages/PlanningWorkspacePage.tsx src/components/planning/PlanningHubBoardRow.tsx src/utils/workstationReferences.ts src/utils/apiErrors.ts src/test/workstation-references.test.ts src/test/api-client-route-authority.test.ts src/test/api-errors-classification.test.ts src/test/child-documents.test.ts src/test/command-palette.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/project-context-gates.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/workstation-page.test.tsx"
+  - "pytest tests/test_child_documents.py::TestChildDocumentAPI::test_updates_preserve_real_content_fields tests/test_web_app.py::test_workstation_route_cluster_matches_frontend_contracts -q"

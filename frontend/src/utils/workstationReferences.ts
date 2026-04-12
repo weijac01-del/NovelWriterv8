@@ -1,5 +1,33 @@
 import type { ArtifactSummary, WorkstationBinderNode } from '../types/api';
 
+const PLANNING_CHILD_REFERENCE_TYPES = new Set([
+  'market_positioning',
+  'story_structure',
+  'character_document',
+  'world_setting',
+  'chapter_outline_document',
+  'revision_plan',
+]);
+
+const PLANNING_LEGACY_REFERENCE_EQUIVALENTS: Record<string, string> = {
+  beat_sheet: 'story_structure',
+  character_summary: 'character_document',
+  chapter_outline: 'chapter_outline_document',
+  world_notes: 'world_setting',
+  theme_statement: 'market_positioning',
+  revision: 'revision_plan',
+};
+
+const STANDALONE_PLANNING_REFERENCE_TYPES = new Set([
+  'scene_cards',
+  'scene_plan',
+  'planning_board',
+  'interim_planning_board',
+]);
+
+const BLUEPRINT_REFERENCE_TYPES = new Set(['novel_spec']);
+const CHAPTER_REFERENCE_TYPES = new Set(['chapter_draft', 'chapter_packet']);
+
 function normalizeFallbackArtifactType(node: WorkstationBinderNode): string {
   const metadataType = typeof node.metadata?.type === 'string' ? node.metadata.type : '';
   if (metadataType) return metadataType;
@@ -7,6 +35,60 @@ function normalizeFallbackArtifactType(node: WorkstationBinderNode): string {
   if (node.kind === 'chapter') return 'chapter_draft';
   if (node.kind === 'scene') return 'scene_plan';
   return node.kind ?? '';
+}
+
+export function isPlanningReferenceType(type: string): boolean {
+  return PLANNING_CHILD_REFERENCE_TYPES.has(type)
+    || type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS
+    || STANDALONE_PLANNING_REFERENCE_TYPES.has(type);
+}
+
+export function isBlueprintReferenceType(type: string): boolean {
+  return BLUEPRINT_REFERENCE_TYPES.has(type);
+}
+
+export function isChapterReferenceType(type: string): boolean {
+  return CHAPTER_REFERENCE_TYPES.has(type);
+}
+
+function planningReferenceConceptKey(type: string): string | null {
+  if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return type;
+  if (type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS) {
+    return PLANNING_LEGACY_REFERENCE_EQUIVALENTS[type];
+  }
+  if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return type;
+  return null;
+}
+
+function planningReferencePreference(type: string): number {
+  if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return 3;
+  if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return 2;
+  if (type in PLANNING_LEGACY_REFERENCE_EQUIVALENTS) return 1;
+  return 0;
+}
+
+export function dedupePlanningReferenceArtifacts(artifacts: ArtifactSummary[]): ArtifactSummary[] {
+  const preferredByConcept = new Map<string, ArtifactSummary>();
+  artifacts.forEach((artifact) => {
+    const conceptKey = planningReferenceConceptKey(artifact.type);
+    if (!conceptKey) return;
+    const existing = preferredByConcept.get(conceptKey);
+    if (!existing) {
+      preferredByConcept.set(conceptKey, artifact);
+      return;
+    }
+    const nextScore = planningReferencePreference(artifact.type);
+    const existingScore = planningReferencePreference(existing.type);
+    if (nextScore > existingScore) {
+      preferredByConcept.set(conceptKey, artifact);
+    }
+  });
+
+  return artifacts.filter((artifact) => {
+    const conceptKey = planningReferenceConceptKey(artifact.type);
+    if (!conceptKey) return false;
+    return preferredByConcept.get(conceptKey)?.artifact_id === artifact.artifact_id;
+  });
 }
 
 /**
@@ -38,4 +120,18 @@ export function buildReferenceArtifacts(
     });
   });
   return [...byArtifactId.values()];
+}
+
+export function filterReferenceArtifacts(
+  artifacts: ArtifactSummary[],
+  filter: 'all' | 'chapters' | 'planning' | 'blueprint',
+): ArtifactSummary[] {
+  if (filter === 'chapters') return artifacts.filter((artifact) => isChapterReferenceType(artifact.type));
+  if (filter === 'planning') {
+    return dedupePlanningReferenceArtifacts(
+      artifacts.filter((artifact) => isPlanningReferenceType(artifact.type)),
+    );
+  }
+  if (filter === 'blueprint') return artifacts.filter((artifact) => isBlueprintReferenceType(artifact.type));
+  return artifacts;
 }

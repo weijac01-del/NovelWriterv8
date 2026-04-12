@@ -386,6 +386,47 @@ class TestChildDocumentAPI:
         assert get_resp.json()["document"]["metadata"]["type"] == doc_type
         assert get_resp.json()["document"]["metadata"]["id"] == example["metadata"]["id"]
 
+    @pytest.mark.parametrize(
+        ("doc_type", "field_path", "updated_value"),
+        [
+            (
+                "market_positioning",
+                ("promise_statement",),
+                "A hidden city wakes to resist occupation.",
+            ),
+            ("story_structure", ("theme_statement",), "Truth costs safety."),
+            ("character_document", ("characters", 0, "name"), "Mara"),
+            ("world_setting", ("setting_overview",), "A floating city above a drowned coast."),
+            ("chapter_outline_document", ("pov_plan",), "Dual POV escalation"),
+            (
+                "revision_plan",
+                ("non_regression_constraints",),
+                ["Preserve the archive heist reveal."],
+            ),
+        ],
+    )
+    def test_updates_preserve_real_content_fields(
+        self, client, doc_type, field_path, updated_value
+    ):
+        example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+
+        target = example
+        for key in field_path[:-1]:
+            target = target[key]
+        target[field_path[-1]] = updated_value
+
+        save_resp = client.put(f"/api/child-documents/PROJ-UPDATES/{doc_type}", json=example)
+        assert save_resp.status_code == 200
+
+        get_resp = client.get(f"/api/child-documents/PROJ-UPDATES/{doc_type}")
+        assert get_resp.status_code == 200
+
+        stored = get_resp.json()["document"]
+        actual = stored
+        for key in field_path:
+            actual = actual[key]
+        assert actual == updated_value
+
     def test_migrate_endpoint(self, client):
         spec_example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
         resp = client.post(
