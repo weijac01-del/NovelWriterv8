@@ -137,6 +137,16 @@ describe('BlueprintPage planning documents', () => {
     // "Create Document" buttons appear for all missing template types
     const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
     expect(createBtns.length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Not started is expected/i).length).toBeGreaterThan(0);
+  });
+
+  it('keeps Blueprint governance and Foundation Document actions non-contradictory', async () => {
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByText(/Blueprint governs the novel design/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Create Blueprint-linked working documents\. Blueprint remains authoritative/i),
+    ).toBeInTheDocument();
   });
 
   it('directly calls saveChildDocument API when Create Document is clicked — no workflow navigation', async () => {

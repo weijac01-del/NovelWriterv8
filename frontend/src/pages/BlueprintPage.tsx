@@ -97,6 +97,16 @@ const PLANNING_DOC_TEMPLATES: readonly PlanningDocTemplate[] = [
   },
 ] as const;
 
+const FOUNDATION_DOC_ICONS: Record<string, string> = {
+  character_summary: '👥',
+  beat_sheet: '🧭',
+  chapter_outline: '🗂️',
+  world_notes: '🌍',
+  theme_statement: '🎯',
+  revision_plan: '🛠️',
+  scene_cards: '🧩',
+};
+
 /** Planning / structural document types that live under the Blueprint umbrella. */
 const BLUEPRINT_ARTIFACT_TYPES = new Set([
   'novel_spec',
@@ -631,9 +641,9 @@ export function BlueprintPage() {
     : null;
 
   return (
-    <div>
+    <div className="blueprint-page">
       <div className="page-header">
-        <div>
+        <div className="blueprint-header-stack">
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Blueprint</h1>
             <ModeIndicator compact />
@@ -641,17 +651,12 @@ export function BlueprintPage() {
               label={formatSpecLockLabel(specLocked)}
               variant={specLocked ? 'success' : 'warning'}
             />
-            <Badge
-              label={blueprintPersistenceState.label}
-              variant={blueprintPersistenceState.variant}
-              title={blueprintPersistenceState.description}
-            />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
-          <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Your novel's governing design — the canonical foundation for structure, characters, and all downstream planning.
+          <p className="blueprint-hero-copy">
+            Blueprint governs the novel design. Foundation Documents are downstream working docs created from this governing baseline.
           </p>
-          <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
+          <p className="text-xs text-muted">
             {blueprintPersistenceState.description}
           </p>
         </div>
@@ -665,7 +670,7 @@ export function BlueprintPage() {
           <div className="card-header">
             <h3 className="card-title">Book Design</h3>
             <div className="flex gap-2 flex-wrap">
-              <Badge label={formatSpecLockLabel(specLocked)} variant={specLocked ? 'locked' : 'warning'} />
+              <Badge label={blueprintPersistenceState.label} variant={blueprintPersistenceState.variant} />
               {isExportReady && <Badge label="Export Ready" variant="success" />}
             </div>
           </div>
@@ -797,18 +802,18 @@ export function BlueprintPage() {
               )}
 
               {/* Spec metadata */}
-              <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-                <div className="card stat-card">
+              <div className="blueprint-meta-grid" style={{ marginBottom: '0.75rem' }}>
+                <div className="blueprint-meta-item">
                   <div className="stat-card-label">Document</div>
-                  <div className="stat-card-value" style={{ fontSize: '0.85rem' }}>{formatArtifactType(specArtifact.type)}</div>
+                  <div className="blueprint-meta-value">{formatArtifactType(specArtifact.type)}</div>
                 </div>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Lock Status</div>
-                  <div className="stat-card-value" style={{ fontSize: '0.85rem' }}>{formatLockStatus(specArtifact.lock_status ?? 'unknown')}</div>
+                <div className="blueprint-meta-item">
+                  <div className="stat-card-label">Status</div>
+                  <div className="blueprint-meta-value">{formatLockStatus(specArtifact.lock_status ?? 'unknown')}</div>
                 </div>
-                <div className="card stat-card">
+                <div className="blueprint-meta-item">
                   <div className="stat-card-label">Versions</div>
-                  <div className="stat-card-value">{specArtifact.revision_count ?? 1}</div>
+                  <div className="blueprint-meta-value">{specArtifact.revision_count ?? 1}</div>
                 </div>
               </div>
 
@@ -856,9 +861,7 @@ export function BlueprintPage() {
                 </div>
               </div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-                Your Blueprint is the governing document for your novel — title, genre, structure, characters, and premise.
-                Use the guided AI workflow to generate it. Once created, you can edit every field inline here
-                or open the full document in Writing Studio.
+                Blueprint is the governing design document for your novel. Generate it first, then create Foundation Documents from that governed baseline.
               </p>
               <button
                 className="btn btn-primary btn-sm"
@@ -877,12 +880,11 @@ export function BlueprintPage() {
         <div className="card-header">
           <h3 className="card-title">Foundation Documents</h3>
           <span className="text-xs text-muted">
-            Blueprint-owned documents govern upstream design here first. If a canonical child document exists,
-            any matching legacy artifact stays secondary.
+            Create Blueprint-linked working documents. Blueprint remains authoritative; these documents capture downstream detail and execution plans.
           </span>
         </div>
         <div className="card-body">
-          <div style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+          <div className="blueprint-foundation-grid">
             {PLANNING_DOC_TEMPLATES.filter((template) =>
               // Always show templates for which existing docs are present (legacy artifact or child doc).
               // Only suppress "Not started" creation cards for types hidden by the mode policy.
@@ -919,7 +921,10 @@ export function BlueprintPage() {
                     style={{ padding: 'var(--space-4)' }}
                   >
                     <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                      <strong className="text-sm">{template.label}</strong>
+                      <strong className="text-sm">
+                        <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
+                        {template.label}
+                      </strong>
                       <Badge
                         label={formatChildDocumentStatus(childDocStatus)}
                         variant="info"
@@ -928,8 +933,11 @@ export function BlueprintPage() {
                     {!isEditingThisDoc && (
                       <>
                         <ChildDocSummary docType={template.childDocType!} doc={childDoc} />
+                        <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                          Blueprint governs this document. Open it to refine the governed details.
+                        </p>
                         <button
-                          className="btn btn-primary btn-sm"
+                          className="btn btn-secondary btn-sm"
                           data-testid={`blueprint-edit-child-doc-${template.type}`}
                           onClick={() => {
                             setChildEditingDocType(template.childDocType!);
@@ -1004,7 +1012,10 @@ export function BlueprintPage() {
                   return (
                     <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
                       <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                        <strong className="text-sm">{formatArtifactType(doc.type)}</strong>
+                        <strong className="text-sm">
+                          <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
+                          {formatArtifactType(doc.type)}
+                        </strong>
                         <Badge
                           label={isLocked ? 'Locked' : 'Draft'}
                           variant={isLocked ? 'success' : 'info'}
@@ -1047,11 +1058,17 @@ export function BlueprintPage() {
                   data-testid={`blueprint-planning-notstarted-${template.type}`}
                 >
                   <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                    <strong className="text-sm">{template.label}</strong>
+                    <strong className="text-sm">
+                      <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
+                      {template.label}
+                    </strong>
                     <Badge label="Not started" variant="neutral" />
                   </div>
                   <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
                     {template.description}
+                  </p>
+                  <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                    Not started is expected. Create this when you are ready to expand Blueprint guidance into focused working detail.
                   </p>
                   {childDocType && !specArtifact ? (
                     <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
@@ -1060,7 +1077,7 @@ export function BlueprintPage() {
                   ) : childDocType ? (
                     /* Direct creation path via child document API */
                     <button
-                      className="btn btn-primary btn-sm"
+                      className="btn btn-secondary btn-sm"
                       disabled={isCreating}
                       data-testid={`blueprint-create-${template.type}`}
                       onClick={() => createChildDocMutation.mutate({ childDocType })}

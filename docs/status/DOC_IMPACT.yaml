@@ -4,19 +4,12 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass fixes API-contract and request-guard behavior (child-document save envelope
-  compatibility, editor-profile request guards for unsupported artifact types, and
-  project-id guards for workstation fetch helpers) without changing product-surface
-  inventory, architecture canon, or open issue ledger entries.
+  This pass is a Blueprint-local UI/UX refinement for header density, Book Design metadata
+  compactness, and Foundation Documents card clarity/action hierarchy. It does not change
+  architecture canon, open issue ledger content, or contributor truth claims.
 related_code_paths:
-  - src/novelwriter/child_documents_api.py
-  - tests/test_child_documents.py
-  - frontend/src/api/client.ts
-  - frontend/src/utils/editorProfiles.ts
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/pages/ArtifactDetailPage.tsx
-  - frontend/src/test/api-client-route-authority.test.ts
-  - frontend/src/test/editor-profiles.test.ts
+  - frontend/src/pages/BlueprintPage.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/test/blueprint-planning-docs.test.tsx
 verification_summary:
-  - "pytest -q tests/test_child_documents.py -k 'save_accepts_envelope_wrapped_document_payload or save_and_retrieve_all_canonical_child_document_examples'"
-  - "cd frontend && npm test -- --run src/test/api-client-route-authority.test.ts src/test/editor-profiles.test.ts"
+  - "cd frontend && npm test -- --run src/test/blueprint-planning-docs.test.tsx"
