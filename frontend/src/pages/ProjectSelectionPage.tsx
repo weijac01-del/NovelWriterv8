@@ -84,16 +84,14 @@ export function ProjectSelectionPage() {
   const hasProjects = projects.length > 0;
 
   return (
-    <div>
-      <div className="page-header">
+    <div className="projects-page">
+      <div className="page-header projects-page-header">
         <div>
           <h1 className="page-title">Projects</h1>
-          <p className="page-subtitle">Select a project to open its governed writing workspace.</p>
-        </div>
-        <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate('/new-project')}>
-            Create New Project
-          </button>
+          <p className="page-subtitle projects-page-subtitle">Select a project to open its governed writing workspace.</p>
+          <p className="text-xs text-muted projects-page-helper">
+            Need a new one? Use <strong>New Project</strong> in the global rail.
+          </p>
         </div>
       </div>
 
@@ -141,7 +139,7 @@ export function ProjectSelectionPage() {
                   className="btn btn-primary btn-sm"
                   onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}
                 >
-                  Open Project Overview
+                  Open Project
                 </button>
               </div>
             </div>
@@ -172,10 +170,9 @@ export function ProjectSelectionPage() {
               const activity = lastActivityMap.get(project.project_id);
               const isCurrent = project.project_id === currentProjectId;
               return (
-                <button
+                <article
                   key={project.project_id}
                   className="project-card"
-                  onClick={() => handleSelectProject(project.project_id, project.title)}
                   style={isCurrent ? { borderColor: 'var(--color-primary)' } : undefined}
                 >
                   <div className="project-card-title">{project.title}</div>
@@ -190,15 +187,21 @@ export function ProjectSelectionPage() {
                     )}
                     {isCurrent && <Badge label="Current" variant="success" />}
                   </div>
-                  <div className="project-card-quick-actions" aria-hidden="true">
-                    <span className="project-card-quick-chip">Rename</span>
-                    <span className="project-card-quick-chip">Duplicate</span>
-                    <span className="project-card-quick-chip">Delete</span>
+                  <div className="project-card-quick-actions">
+                    <button type="button" className="project-card-quick-chip">Rename</button>
+                    <button type="button" className="project-card-quick-chip">Duplicate</button>
+                    <span className="project-card-quick-divider" aria-hidden="true" />
+                    <button type="button" className="project-card-quick-chip project-card-quick-chip--danger">Delete…</button>
                   </div>
-                  <div className="project-card-action">
-                    {isCurrent ? 'Open Project Overview' : 'Open Project'}
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm project-card-open-button"
+                    onClick={() => handleSelectProject(project.project_id, project.title)}
+                    aria-label={`Open project ${project.title}`}
+                  >
+                    Open Project
+                  </button>
+                </article>
               );
             })}
 

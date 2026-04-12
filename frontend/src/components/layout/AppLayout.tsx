@@ -139,9 +139,17 @@ export function AppLayout() {
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
+      if (location.pathname === '/search') {
+        const searchInput = document.getElementById('search-page-input');
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.focus();
+          searchInput.select();
+          return;
+        }
+      }
       openCommandPalette();
     }
-  }, [openCommandPalette]);
+  }, [location.pathname, openCommandPalette]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -267,7 +275,7 @@ export function AppLayout() {
 
       <div className="main-wrapper">
         <header className="topbar topbar--minimal">
-          <TopbarCommandTrigger onClick={openCommandPalette} />
+          {location.pathname !== '/search' && <TopbarCommandTrigger onClick={openCommandPalette} />}
         </header>
 
         <div className="content-area">

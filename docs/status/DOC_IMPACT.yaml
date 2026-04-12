@@ -4,29 +4,19 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass tightens existing planning-surface semantics, child-document coexistence
-  rules, missing-project error normalization, and regression coverage without changing
-  the high-level implementation truth already recorded in CURRENT_STATE or the open-issue
-  ledger in ACTIVE_ISSUES. The status docs already describe Planning Board as distinct
-  from embedded Scene Planner, Blueprint child documents as canonical, and invalid-project
-  gates as explicit.
+  This pass is a scoped frontend UX polish limited to Projects, New Project, and Search
+  surfaces plus direct UI tests. It does not change runtime architecture, operational modes,
+  governance authority, or open issue status recorded in CURRENT_STATE / ACTIVE_ISSUES.
 related_code_paths:
   - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/utils/workstationReferences.ts
-  - frontend/src/utils/apiErrors.ts
-  - frontend/src/test/blueprint-planning-docs.test.tsx
-  - frontend/src/test/command-palette.test.tsx
-  - frontend/src/test/project-context-gates.test.tsx
-  - tests/test_child_documents.py
-  - tests/test_web_app.py
+  - frontend/src/pages/ProjectSelectionPage.tsx
+  - frontend/src/pages/ProjectSetupPage.tsx
+  - frontend/src/pages/SearchPage.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/test/app-layout-toast-motion.test.tsx
+  - frontend/src/test/project-selection-page.test.tsx
+  - frontend/src/test/project-setup-seed-fields.test.tsx
+  - frontend/src/test/search-page.test.tsx
 verification_summary:
-  - "cd frontend && npx vitest run src/test/workstation-references.test.ts src/test/api-client-route-authority.test.ts src/test/api-errors-classification.test.ts src/test/child-documents.test.ts src/test/command-palette.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/project-context-gates.test.tsx src/test/blueprint-planning-docs.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
-  - "cd frontend && npx vitest run src/test/command-palette.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/project-context-gates.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx vitest run src/test/project-selection-page.test.tsx src/test/project-setup-seed-fields.test.tsx src/test/search-page.test.tsx src/test/app-layout-toast-motion.test.tsx"
   - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npx eslint src/components/layout/AppLayout.tsx src/pages/WorkstationPage.tsx src/pages/BlueprintPage.tsx src/pages/PlanningHubPage.tsx src/pages/PlanningWorkspacePage.tsx src/components/planning/PlanningHubBoardRow.tsx src/utils/workstationReferences.ts src/utils/apiErrors.ts src/test/workstation-references.test.ts src/test/api-client-route-authority.test.ts src/test/api-errors-classification.test.ts src/test/child-documents.test.ts src/test/command-palette.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/project-context-gates.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/workstation-page.test.tsx"
-  - "pytest tests/test_child_documents.py::TestChildDocumentAPI::test_updates_preserve_real_content_fields tests/test_web_app.py::test_workstation_route_cluster_matches_frontend_contracts -q"
-  - "python3 -m pytest tests/test_web_app.py::test_project_handoff_uses_project_evidence_without_active_session tests/test_web_app.py::test_project_handoff_state_distinguishes_blueprint_and_planning_phases -q"
-  - "python3 -m ruff check src/novelwriter/web/app.py"
-  - "python3 -m pytest tests/test_web_app.py -q"
