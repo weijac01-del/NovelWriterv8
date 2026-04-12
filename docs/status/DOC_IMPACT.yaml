@@ -4,6 +4,17 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
+  This change is a scoped Settings-only UX and styling pass (appearance segmented control,
+  writing engine card density/hierarchy, advanced-details readability, and toast polish) with
+  no change to product architecture, operational mode truth, or open-issue status.
+related_code_paths:
+  - frontend/src/pages/SettingsPage.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/styles/shell-polish.css
+  - frontend/src/test/settings-page.test.tsx
+verification_summary:
+  - "cd frontend && npx vitest run src/test/settings-page.test.tsx --config vitest.config.mts --configLoader runner --pool threads"
+  - "cd frontend && npx eslint src/pages/SettingsPage.tsx src/test/settings-page.test.tsx"
   This pass is a scoped frontend UX polish limited to Projects, New Project, and Search
   surfaces plus direct UI tests. It does not change runtime architecture, operational modes,
   governance authority, or open issue status recorded in CURRENT_STATE / ACTIVE_ISSUES.

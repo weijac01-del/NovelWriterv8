@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Laptop, Moon, Sun, ChevronDown, ChevronUp } from 'lucide-react';
+import { toast } from 'sonner';
 import { getProviders } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
@@ -11,21 +13,37 @@ import type { ProviderConfig } from '../types/api';
 
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
   const enabled = Boolean(provider.enabled ?? provider.active ?? true);
-  if (enabled) return { label: 'Available', variant: 'success' };
-  return { label: 'Needs attention', variant: 'warning' };
+  if (enabled) return { label: 'Ready', variant: 'success' };
+  return { label: 'Unavailable', variant: 'warning' };
 }
 
-const THEME_OPTIONS: Array<{ key: 'light' | 'dark' | 'system'; label: string; icon: string }> = [
-  { key: 'light', label: 'Light', icon: '☀️' },
-  { key: 'dark', label: 'Dark', icon: '🌙' },
-  { key: 'system', label: 'System', icon: '💻' },
+function formatProviderValue(key: string, value: unknown): string {
+  if (value == null || value === '') return 'Not set';
+  if (typeof value === 'boolean') return value ? 'Enabled' : 'Disabled';
+  if (typeof value === 'number') return String(value);
+  if (typeof value === 'object') return 'Configured';
+
+  const normalized = String(value).trim();
+  if (!normalized) return 'Not set';
+  if (/^(true|false)$/i.test(normalized)) return normalized.toLowerCase() === 'true' ? 'Enabled' : 'Disabled';
+
+  if (key.toLowerCase().includes('endpoint')) return `Connected to ${normalized}`;
+  if (key.toLowerCase().includes('model')) return normalized;
+  if (key.toLowerCase().includes('key')) return 'Saved';
+
+  return normalized;
+}
+
+const THEME_OPTIONS: Array<{ key: 'light' | 'dark' | 'system'; label: string; Icon: typeof Sun; description: string }> = [
+  { key: 'light', label: 'Light', Icon: Sun, description: 'Bright canvas for daytime writing.' },
+  { key: 'dark', label: 'Dark', Icon: Moon, description: 'Low-glare view for long sessions.' },
+  { key: 'system', label: 'System', Icon: Laptop, description: 'Matches your device appearance.' },
 ];
 
 export function SettingsPage() {
   const [showTechnical, setShowTechnical] = useState(false);
   const theme = useAppStore((s) => s.theme);
   const setTheme = useAppStore((s) => s.setTheme);
-  const addToast = useAppStore((s) => s.addToast);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['providers'],
     queryFn: getProviders,
@@ -45,9 +63,10 @@ export function SettingsPage() {
   }
 
   const providers = data?.providers ?? [];
+  const availableProviders = providers.filter((provider) => providerStatus(provider).variant === 'success').length;
 
   return (
-    <div>
+    <div className="settings-page">
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
@@ -55,71 +74,82 @@ export function SettingsPage() {
         </div>
       </div>
 
-      {/* Theme selection */}
       <Card title="Appearance" subtitle="Choose your preferred color theme.">
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          {THEME_OPTIONS.map((option) => (
-            <button
-              key={option.key}
-              className="theme-toggle"
-              onClick={() => {
-                setTheme(option.key);
-                addToast(`Appearance saved: ${option.label} theme.`, 'success');
-              }}
-              style={theme === option.key ? { borderColor: 'var(--color-primary)', color: 'var(--color-primary)', fontWeight: 600 } : undefined}
-            >
-              <span>{option.icon}</span>
-              <span>{option.label}</span>
-            </button>
-          ))}
+        <div className="appearance-segmented-control" role="tablist" aria-label="Theme appearance">
+          {THEME_OPTIONS.map((option) => {
+            const active = theme === option.key;
+            return (
+              <button
+                key={option.key}
+                className={`theme-toggle-segment ${active ? 'active' : ''}`}
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setTheme(option.key);
+                  toast.success(`Appearance saved: ${option.label} theme.`, { id: 'settings-theme-saved' });
+                }}
+              >
+                <span className="theme-toggle-icon" aria-hidden="true"><option.Icon size={16} /></span>
+                <span className="theme-toggle-content">
+                  <span className="theme-toggle-label">{option.label}</span>
+                  <span className="theme-toggle-description">{option.description}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </Card>
 
       <div style={{ marginTop: 'var(--space-4)' }}>
-      <Card title="Writing engines" subtitle="Connect and monitor engines used by Workflow and Writing Studio.">
-        <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
-          <p className="text-sm text-muted">{providers.length} engine{providers.length === 1 ? '' : 's'} configured</p>
-          <button className="btn btn-ghost btn-sm" onClick={() => setShowTechnical((v) => !v)}>
-            {showTechnical ? 'Hide advanced details' : 'Show advanced details'}
-          </button>
-        </div>
+        <Card title="Writing engines" subtitle="Connect and monitor engines used by Workflow and Writing Studio.">
+          <div className="settings-engine-header">
+            <p className="settings-engine-summary">
+              <strong>{providers.length}</strong> configured · <strong>{availableProviders}</strong> ready
+            </p>
+            <button
+              className={`btn btn-ghost btn-sm settings-advanced-toggle ${showTechnical ? 'is-open' : ''}`}
+              onClick={() => setShowTechnical((v) => !v)}
+              aria-expanded={showTechnical}
+            >
+              {showTechnical ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              <span>{showTechnical ? 'Hide advanced details' : 'Show advanced details'}</span>
+            </button>
+          </div>
 
-        <div className="flex flex-col gap-3">
-          {providers.map((provider) => {
-            const status = providerStatus(provider);
-            const technical = Object.entries(provider).filter(([k]) => !['provider_id', 'display_name', 'enabled', 'active'].includes(k));
-            return (
-              <div key={provider.provider_id} className="card" style={{ borderStyle: 'solid' }}>
-                <div className="card-body">
-                  <div className="flex items-center justify-between gap-2 flex-wrap" style={{ marginBottom: '0.375rem' }}>
+          <div className="settings-engine-list">
+            {providers.map((provider) => {
+              const status = providerStatus(provider);
+              const technical = Object.entries(provider).filter(([k]) => !['provider_id', 'display_name', 'enabled', 'active'].includes(k));
+              return (
+                <section key={provider.provider_id} className="settings-engine-card" aria-label={`${provider.display_name} settings`}>
+                  <div className="settings-engine-card-header">
                     <strong>{provider.display_name}</strong>
                     <Badge label={status.label} variant={status.variant} />
                   </div>
-                  <p className="text-xs text-muted">Internal connection identifiers are hidden in writer-facing settings.</p>
+                  <p className="settings-engine-hint">Writer-facing status only. Internal identifiers stay hidden.</p>
                   {showTechnical && technical.length > 0 && (
-                    <div className="provider-details-grid" style={{ marginTop: '0.625rem' }}>
+                    <div className="provider-details-grid settings-provider-details-grid">
                       {technical.map(([key, value]) => (
-                        <div key={key} className="provider-detail-row">
+                        <div key={key} className="provider-detail-row settings-provider-detail-row">
                           <span className="provider-detail-label">{formatProviderFieldLabel(key)}</span>
-                          <span className="provider-detail-value">{typeof value === 'object' ? 'Configured' : String(value ?? '—')}</span>
+                          <span className="provider-detail-value">{formatProviderValue(key, value)}</span>
                         </div>
                       ))}
                     </div>
                   )}
-                </div>
-              </div>
-            );
-          })}
+                </section>
+              );
+            })}
 
-          {providers.length === 0 && (
-            <EmptyState
-              title="No writing engines available"
-              message="Connect at least one writing engine to run guided workflows and Writing Studio actions."
-              detail="Once a provider is configured, its status and availability will appear here."
-            />
-          )}
-        </div>
-      </Card>
+            {providers.length === 0 && (
+              <EmptyState
+                title="No writing engines available"
+                message="Connect at least one writing engine to run guided workflows and Writing Studio actions."
+                detail="Once a provider is configured, its status and availability will appear here."
+              />
+            )}
+          </div>
+        </Card>
       </div>
     </div>
   );
