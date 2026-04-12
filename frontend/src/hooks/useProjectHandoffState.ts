@@ -5,6 +5,10 @@ import { buildProjectPath } from '../utils/projectRoutes';
 
 function normalizeSurfaceParams(surface: RecommendedSurface): Record<string, string | number | boolean> {
   const params = { ...(surface.params ?? {}) };
+  if (surface.surface === 'planning-board') {
+    delete params.tab;
+    return params;
+  }
   if (surface.surface === 'export') {
     delete params.tab;
     return {
@@ -45,7 +49,7 @@ export function surfaceToPath(
     case 'writing-studio':
       return buildProjectPath('/workstation', projectId, params);
     case 'planning-board':
-      return buildProjectPath('/workstation', projectId, { tab: 'planning', ...params });
+      return buildProjectPath('/planning', projectId, params);
     case 'blueprint':
       return buildProjectPath('/blueprint', projectId, params);
     case 'export':

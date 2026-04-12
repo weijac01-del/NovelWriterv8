@@ -102,7 +102,7 @@ describe('dashboard project context behavior', () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/workstation" element={<LocationEcho />} />
+        <Route path="/planning" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard'],
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
@@ -115,7 +115,7 @@ describe('dashboard project context behavior', () => {
     await user.click(screen.getByTestId('dashboard-handoff-primary-planning-board'));
 
     await waitFor(() =>
-      expect(screen.getByText('/workstation?project_id=TEST-001&tab=planning')).toBeInTheDocument(),
+      expect(screen.getByText('/planning?project_id=TEST-001')).toBeInTheDocument(),
     );
   });
 

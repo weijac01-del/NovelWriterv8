@@ -111,7 +111,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
 
       expect(await screen.findByTestId('recommended-surfaces')).toBeInTheDocument();
       const planningLink = await screen.findByTestId('handoff-surface-planning-board');
-      expect(planningLink).toHaveAttribute('href', '/workstation?project_id=PROJ-HANDOFF&tab=planning');
+      expect(planningLink).toHaveAttribute('href', '/planning?project_id=PROJ-HANDOFF');
     });
   });
 

@@ -370,6 +370,22 @@ class TestChildDocumentAPI:
         assert resp2.status_code == 200
         assert resp2.json()["document"]["genre"] == example["genre"]
 
+    @pytest.mark.parametrize("doc_type", list(CHILD_DOCUMENT_TYPES))
+    def test_save_and_retrieve_all_canonical_child_document_examples(self, client, doc_type):
+        example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+
+        save_resp = client.put(
+            f"/api/child-documents/PROJ-API/{doc_type}",
+            json=example,
+        )
+        assert save_resp.status_code == 200
+        assert save_resp.json()["document_type"] == doc_type
+
+        get_resp = client.get(f"/api/child-documents/PROJ-API/{doc_type}")
+        assert get_resp.status_code == 200
+        assert get_resp.json()["document"]["metadata"]["type"] == doc_type
+        assert get_resp.json()["document"]["metadata"]["id"] == example["metadata"]["id"]
+
     def test_migrate_endpoint(self, client):
         spec_example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
         resp = client.post(
