@@ -175,4 +175,89 @@ describe('child document payload adapters', () => {
     // target_word_count from project setup_context.target_word_count
     expect((payloadChapter as { target_word_count: number }).target_word_count).toBe(80000);
   });
+
+  it.each<ChildDocumentType>([
+    'market_positioning',
+    'story_structure',
+    'character_document',
+    'world_setting',
+    'chapter_outline_document',
+    'revision_plan',
+  ])('create path stays safe for %s when draft is empty', (docType) => {
+    const payload = buildChildDocumentPayload({
+      docType,
+      draft: {},
+      parentBlueprintId: 'SPEC-001',
+      projectRecord: PROJECT,
+    });
+
+    expect(payload).toMatchObject({
+      metadata: expect.objectContaining({ type: docType, depends_on: ['SPEC-001'] }),
+      parent_blueprint_id: 'SPEC-001',
+      governance: expect.any(Object),
+      dependencies: expect.any(Array),
+    });
+  });
+
+  it('rehydrates edit drafts without leaking envelope fields back into the save payload', () => {
+    const storedDoc = {
+      metadata: {
+        id: 'STRUC-001',
+        type: 'story_structure',
+        status: 'active',
+        version: 'v3.0',
+        created: '2026-04-01T00:00:00Z',
+        updated: '2026-04-03T00:00:00Z',
+        depends_on: ['SPEC-001'],
+        tags: ['story-structure'],
+        provenance: { source: 'generated', rights: 'owned' },
+        summary: 'Existing structure',
+      },
+      parent_blueprint_id: 'SPEC-001',
+      governance: { lifecycle_state: 'active', review_state: 'reviewed' },
+      dependencies: [{ document_id: 'SPEC-001', document_type: 'novel_spec', relation: 'derives_from' }],
+      beat_model: 'Three-Act Structure',
+      framework_id: null,
+      framework_notes: null,
+      act_summaries: ['Act I'],
+      midpoint_turn: 'The city wakes.',
+      climax_design: 'Tower collapse',
+      theme_statement: 'Truth costs comfort.',
+      twist_budget: 2,
+    };
+
+    const draft = toChildDocumentEditorDraft('story_structure', storedDoc, PROJECT);
+    expect(draft).toEqual({
+      beat_model: 'Three-Act Structure',
+      framework_id: null,
+      framework_notes: null,
+      act_summaries: ['Act I'],
+      midpoint_turn: 'The city wakes.',
+      climax_design: 'Tower collapse',
+      theme_statement: 'Truth costs comfort.',
+      twist_budget: 2,
+    });
+
+    const payload = buildChildDocumentPayload({
+      docType: 'story_structure',
+      draft,
+      parentBlueprintId: 'SPEC-001',
+      projectRecord: PROJECT,
+      existingDocument: storedDoc,
+    });
+
+    expect(payload).not.toHaveProperty('status');
+    expect(payload).not.toHaveProperty('version');
+    expect(payload.metadata).toMatchObject({
+      id: 'STRUC-001',
+      type: 'story_structure',
+      version: 'v3.0',
+    });
+    expect(payload).toMatchObject({
+      beat_model: 'Three-Act Structure',
+      midpoint_turn: 'The city wakes.',
+      theme_statement: 'Truth costs comfort.',
+      twist_budget: 2,
+    });
+  });
 });

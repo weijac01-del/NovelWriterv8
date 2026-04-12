@@ -175,7 +175,7 @@ describe('PlanningHubPage board selection', () => {
     expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
   });
 
-  it('PlanningHubBoardRow "Writing Studio" button routes to /workstation (no tab=planning)', async () => {
+  it('PlanningHubBoardRow "Open Writing Studio" button routes to /workstation (no tab=planning)', async () => {
     const setCurrentProject = vi.fn();
     const board = {
       artifact_id: 'BOARD-TEST',
@@ -196,18 +196,18 @@ describe('PlanningHubPage board selection', () => {
     expect(openLink.getAttribute('href')).not.toContain('/workstation');
     expect(openLink.getAttribute('href')).not.toContain('tab=planning');
 
-    // "Writing Studio" button must navigate to /workstation without tab=planning.
+    // "Open Writing Studio" button must navigate to /workstation without tab=planning.
     // We can't assert href directly (it's a button with useNavigate), but we can
     // verify the button exists and is labeled correctly.
-    const writingStudioBtn = screen.getByRole('button', { name: 'Writing Studio' });
+    const writingStudioBtn = screen.getByRole('button', { name: 'Open Writing Studio' });
     expect(writingStudioBtn).toBeInTheDocument();
   });
 
-  it('PlanningHubPage "Writing Studio" header link routes to /workstation (no tab=planning)', async () => {
+  it('PlanningHubPage "Open Writing Studio" header link routes to /workstation (no tab=planning)', async () => {
     renderWithProviders(<PlanningHubPage />);
     await screen.findByText('Chapter 1');
 
-    const writingStudioLink = screen.getByRole('link', { name: 'Writing Studio' });
+    const writingStudioLink = screen.getByRole('link', { name: 'Open Writing Studio' });
     const href = writingStudioLink.getAttribute('href') ?? '';
     expect(href).toContain('/workstation');
     expect(href).not.toContain('tab=planning');

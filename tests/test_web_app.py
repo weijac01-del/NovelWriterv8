@@ -551,6 +551,42 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
     )
 
 
+def test_workstation_route_cluster_matches_frontend_contracts(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    created = client.post(
+        "/api/projects",
+        json={"title": "Route Contract Project", "workflow_mode": "hybrid"},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+    ws_params = {"project_id": project_id}
+
+    graph = client.get("/api/workstation/project-graph", params=ws_params)
+    assert graph.status_code == 200
+    graph_body = graph.json()
+    assert {
+        "project_id",
+        "project_title",
+        "nodes",
+        "root_id",
+        "chapter_packets",
+        "runtime_control_catalog",
+        "release_state",
+    }.issubset(graph_body.keys())
+
+    packets = client.get("/api/workstation/chapter-packets", params=ws_params)
+    assert packets.status_code == 404
+    packets_body = packets.json()
+    assert packets_body["error_code"] == "feature_unavailable"
+    assert packets_body["detail"] == "Project spec is not available yet."
+
+    planning = client.get("/api/workstation/planning-grid", params=ws_params)
+    assert planning.status_code == 404
+    assert planning.json()["error_code"] == "feature_unavailable"
+    assert planning.json()["detail"] == "Project spec is not available yet."
+
+
 def test_non_demo_project_packets_keep_framework_unselected_in_governing_trace(
     tmp_path: Path,
 ):

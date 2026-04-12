@@ -469,7 +469,7 @@ export function PlanningHubPage() {
             className="btn btn-secondary btn-sm"
             to={buildProjectPath('/workstation', currentProjectId)}
           >
-            Writing Studio
+            Open Writing Studio
           </Link>
           <Link
             className="btn btn-secondary btn-sm"

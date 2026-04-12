@@ -9,9 +9,12 @@
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
+  getChapterPackets,
   getChildDocument,
   getChildDocumentExportReadiness,
   getFieldOwnership,
+  getPlanningGrid,
+  getWorkstationGraph,
   listChildDocuments,
   migrateBlueprint,
   registerChildGovernance,
@@ -139,5 +142,35 @@ describe('getChildDocumentExportReadiness', () => {
     expect(fetchCalls[0].url).toContain(
       '/api/child-documents/ROUTE-P7/export-readiness',
     );
+  });
+});
+
+describe('workstation planning route authority', () => {
+  it('uses_the_current_workstation_graph_route', async () => {
+    await getWorkstationGraph('ROUTE-P8');
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/project-graph?project_id=ROUTE-P8');
+    expect(fetchCalls[0].method).toBe('GET');
+  });
+
+  it('uses_the_current_chapter_packets_route', async () => {
+    await getChapterPackets({ projectId: 'ROUTE-P9', packetId: 'PKT-1' });
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/chapter-packets?project_id=ROUTE-P9&packet_id=PKT-1');
+    expect(fetchCalls[0].method).toBe('GET');
+  });
+
+  it('uses_the_current_planning_grid_route', async () => {
+    await getPlanningGrid({
+      projectId: 'ROUTE-P10',
+      specId: 'SPEC-10',
+      sortBy: 'chapter_number',
+      filterStatus: 'planned',
+    });
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe(
+      '/api/workstation/planning-grid?project_id=ROUTE-P10&spec_id=SPEC-10&sort_by=chapter_number&filter_status=planned',
+    );
+    expect(fetchCalls[0].method).toBe('GET');
   });
 });

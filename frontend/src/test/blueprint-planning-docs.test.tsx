@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
 import { useModeStore } from '../store/modeStore';
+import type { ChildDocumentType } from '../types/api';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
@@ -303,6 +304,192 @@ describe('BlueprintPage planning documents', () => {
       'market_positioning',
       'revision_plan',
     ]);
+  });
+
+  it('keeps a canonical child document primary and demotes matching legacy artifacts to secondary links', async () => {
+    const { getArtifacts, listChildDocuments } = await import('../api/client');
+
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-001',
+          type: 'novel_spec',
+          producer_step: 'spec',
+          checkpoint_id: 'CP-1',
+          lock_status: 'unlocked',
+          revision_count: 1,
+          updated_at: '2026-01-10T00:00:00Z',
+        },
+        {
+          artifact_id: 'CHAR-LEGACY-001',
+          type: 'character_summary',
+          producer_step: 'planning',
+          checkpoint_id: 'CP-2',
+          lock_status: 'locked',
+          revision_count: 2,
+          updated_at: '2026-01-09T00:00:00Z',
+        },
+      ],
+    } as never);
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({
+      documents: [{
+        document_type: 'character_document',
+        metadata: {
+          id: 'CHARDOC-001',
+          type: 'character_document',
+          status: 'active',
+          version: 'v1.0',
+          created: '2026-01-10T00:00:00Z',
+          updated: '2026-01-10T00:00:00Z',
+          depends_on: ['SPEC-001'],
+          tags: ['character-document'],
+          provenance: { source: 'generated', rights: 'owned' },
+          summary: 'Primary character document.',
+        },
+        characters: [{ character_id: 'CHAR-1', name: 'Mara', role: 'Lead', wants: '', needs: '', wound: '', arc: '' }],
+        relationships: [],
+      }],
+      total: 1,
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByTestId('blueprint-child-doc-card-character_summary')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-view-legacy-character_summary-0')).toHaveAttribute(
+      'href',
+      expect.stringContaining('artifact_id=CHAR-LEGACY-001'),
+    );
+    expect(
+      screen
+        .queryAllByRole('link', { name: 'Edit in Writing Studio' })
+        .some((link) => (link.getAttribute('href') ?? '').includes('CHAR-LEGACY-001')),
+    ).toBe(false);
+  });
+
+  it.each<{
+    templateType: string;
+    docType: ChildDocumentType;
+    changeField: (user: ReturnType<typeof userEvent.setup>) => Promise<void>;
+    reopenAssertion: () => void;
+  }>([
+    {
+      templateType: 'character_summary',
+      docType: 'character_document',
+      changeField: async (user) => {
+        await user.click(screen.getByTestId('character-editor-add-character'));
+        await user.type(screen.getByLabelText('Character name'), 'Mara');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('Character name')).toHaveValue('Mara');
+      },
+    },
+    {
+      templateType: 'beat_sheet',
+      docType: 'story_structure',
+      changeField: async (user) => {
+        await user.clear(screen.getByLabelText('Theme statement'));
+        await user.type(screen.getByLabelText('Theme statement'), 'Truth demands sacrifice.');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('Theme statement')).toHaveValue('Truth demands sacrifice.');
+      },
+    },
+    {
+      templateType: 'chapter_outline',
+      docType: 'chapter_outline_document',
+      changeField: async (user) => {
+        await user.clear(screen.getByLabelText('POV plan'));
+        await user.type(screen.getByLabelText('POV plan'), 'Dual POV');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('POV plan')).toHaveValue('Dual POV');
+      },
+    },
+    {
+      templateType: 'world_notes',
+      docType: 'world_setting',
+      changeField: async (user) => {
+        await user.clear(screen.getByLabelText('Setting overview'));
+        await user.type(screen.getByLabelText('Setting overview'), 'A floating city above a drowned coast.');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('Setting overview')).toHaveValue('A floating city above a drowned coast.');
+      },
+    },
+    {
+      templateType: 'theme_statement',
+      docType: 'market_positioning',
+      changeField: async (user) => {
+        await user.clear(screen.getByLabelText('Audience segment'));
+        await user.type(screen.getByLabelText('Audience segment'), 'Adult crossover fantasy readers');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('Audience segment')).toHaveValue('Adult crossover fantasy readers');
+      },
+    },
+    {
+      templateType: 'revision_plan',
+      docType: 'revision_plan',
+      changeField: async (user) => {
+        await user.click(screen.getByTestId('revision-plan-add-priority'));
+        await user.type(screen.getByLabelText('Priority 1 label'), 'Clarify midpoint reveal');
+      },
+      reopenAssertion: () => {
+        expect(screen.getByLabelText('Priority 1 label')).toHaveValue('Clarify midpoint reveal');
+      },
+    },
+  ])('supports create → edit → save → reopen for $docType', async ({ templateType, docType, changeField, reopenAssertion }) => {
+    const { getArtifacts, listChildDocuments, saveChildDocument } = await import('../api/client');
+    const user = userEvent.setup();
+    const childDocs = new Map<ChildDocumentType, Record<string, unknown>>();
+
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-001',
+          type: 'novel_spec',
+          producer_step: 'spec',
+          checkpoint_id: 'CP-1',
+          lock_status: 'unlocked',
+          revision_count: 1,
+          updated_at: '2026-01-10T00:00:00Z',
+        },
+      ],
+    } as never);
+    vi.mocked(listChildDocuments).mockImplementation(async () => ({
+      documents: [...childDocs.entries()].map(([type, document]) => ({ ...document, document_type: type })),
+      total: childDocs.size,
+    }) as never);
+    vi.mocked(saveChildDocument).mockImplementation(async (_projectId, type, body) => {
+      childDocs.set(type, JSON.parse(JSON.stringify(body)) as Record<string, unknown>);
+      return {
+        project_id: 'PROJ-001',
+        document_type: type,
+        document: childDocs.get(type),
+      } as never;
+    });
+
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId(`blueprint-create-${templateType}`));
+    await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
+      'PROJ-001',
+      docType,
+      expect.objectContaining({ metadata: expect.objectContaining({ type: docType }) }),
+    ));
+
+    await user.click(await screen.findByTestId(`blueprint-edit-child-doc-${templateType}`));
+    await changeField(user);
+    await user.click(screen.getByTestId(`blueprint-save-child-doc-${templateType}`));
+
+    await waitFor(() => {
+      const saved = childDocs.get(docType);
+      expect(saved).toBeTruthy();
+    });
+    await waitFor(() => expect(screen.getByTestId(`blueprint-edit-child-doc-${templateType}`)).toBeInTheDocument());
+
+    await user.click(screen.getByTestId(`blueprint-edit-child-doc-${templateType}`));
+    reopenAssertion();
   });
 
   it('scene_cards has no canonical child-doc type: shows workflow path, not Create Document', async () => {

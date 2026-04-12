@@ -4003,7 +4003,14 @@ def _load_project_record(project_id: str) -> ProjectRecord:
     if recovered is not None:
         _save_project_record(recovered)
         return recovered
-    raise HTTPException(status_code=404, detail="Project not found")
+    raise HTTPException(
+        status_code=404,
+        detail={
+            "code": "missing_project",
+            "message": "Project not found",
+            "project_id": project_id,
+        },
+    )
 
 
 def _list_project_records() -> list[ProjectRecord]:
@@ -13961,7 +13968,13 @@ def create_app() -> FastAPI:
             explicit = detail.get("code")
             if isinstance(explicit, str) and explicit.strip():
                 return explicit.strip()
-        detail_text = str(detail).lower()
+            message = detail.get("message")
+            if exc.status_code == 404 and isinstance(message, str):
+                detail_text = message.lower()
+            else:
+                detail_text = str(detail).lower()
+        else:
+            detail_text = str(detail).lower()
         if exc.status_code == 404 and "project not found" in detail_text:
             return "missing_project"
         if exc.status_code in {400, 422}:

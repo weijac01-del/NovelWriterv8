@@ -35,7 +35,7 @@ export function PlanningHubBoardRow({ board, setCurrentProject }: PlanningHubBoa
               navigate(buildProjectPath('/workstation', board.project_id));
             }}
           >
-            Writing Studio
+            Open Writing Studio
           </button>
         )}
       </div>

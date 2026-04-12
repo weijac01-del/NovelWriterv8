@@ -120,7 +120,7 @@ export function PlanningWorkspacePage() {
             className="btn btn-secondary btn-sm"
             to={buildProjectPath('/workstation', data.project_id)}
           >
-            Writing Studio
+            Open Writing Studio
           </Link>
         </div>
       </div>

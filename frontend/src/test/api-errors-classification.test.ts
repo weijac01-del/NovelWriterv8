@@ -35,6 +35,17 @@ describe('api error classification', () => {
     expect(classifyApiError(err)).toBe('invalid_payload');
   });
 
+  it('accepts structured nested detail codes for missing-project responses', () => {
+    const err = new ApiError(
+      404,
+      'Project not found',
+      { detail: { code: 'missing_project', message: 'Project not found', project_id: 'PROJ-404' } },
+      '/api/projects/PROJ-404',
+      'GET',
+    );
+    expect(classifyApiError(err)).toBe('missing_project');
+  });
+
 
   it('treats unstructured missing-project errors as missing_project for invalid-context gates', () => {
     const err = new Error('missing project');

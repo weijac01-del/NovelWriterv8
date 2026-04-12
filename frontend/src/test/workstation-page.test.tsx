@@ -1582,7 +1582,7 @@ describe('Archive Siege workstation page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Overview' }));
     await waitFor(() => expect(screen.getByTestId('writing-studio-overview')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Open Scene Planner' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Scene Planner in Writing Studio' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open release readiness' })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
@@ -1625,6 +1625,7 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByText('Scene Plan'));
     await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
+    expect(screen.getByText(/Use Planning Board for dedicated chapter sequencing/i)).toBeInTheDocument();
     expect(screen.getByText(/Required planning documents:/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WORLD-000001 failed validation/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Missing Story Control: runtime_controls.selected_packs.editorial_rule_pack_id/i).length).toBeGreaterThan(0);
