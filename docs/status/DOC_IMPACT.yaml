@@ -4,12 +4,15 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a Blueprint-local UI/UX refinement for header density, Book Design metadata
-  compactness, and Foundation Documents card clarity/action hierarchy. It does not change
-  architecture canon, open issue ledger content, or contributor truth claims.
+  This reconciliation pass only aligns merged UI behavior: Writing Studio now owns active-nav
+  state for artifact/compare compatibility routes, and Document Library rows consistently show
+  canonical artifact IDs alongside document type badges. No architecture canon or issue-ledger
+  truth changed.
 related_code_paths:
-  - frontend/src/pages/BlueprintPage.tsx
-  - frontend/src/styles/global.css
-  - frontend/src/test/blueprint-planning-docs.test.tsx
+  - frontend/src/components/layout/AppLayout.tsx
+  - frontend/src/pages/ArtifactBrowserPage.tsx
+  - frontend/src/test/artifact-browser.test.tsx
+  - frontend/src/test/project-routing-truth.test.tsx
+  - frontend/src/test/artifact-browser-truth.test.tsx
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/blueprint-planning-docs.test.tsx"
+  - "cd frontend && npm test -- --run src/test/project-routing-truth.test.tsx src/test/artifact-browser-truth.test.tsx src/test/artifact-browser.test.tsx src/test/app-routes.test.tsx src/test/navigation-contract.test.ts"

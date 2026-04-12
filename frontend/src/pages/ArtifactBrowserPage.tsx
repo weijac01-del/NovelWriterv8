@@ -16,8 +16,8 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import '../styles/workspace-density.css';
 
 const SORT_OPTIONS = [
-  { label: 'Document Type (A-Z)', value: 'id-asc' },
-  { label: 'Document Type (Z-A)', value: 'id-desc' },
+  { label: 'Document Type (A-Z)', value: 'type-asc' },
+  { label: 'Document Type (Z-A)', value: 'type-desc' },
   { label: 'Document Type', value: 'type' },
 ];
 
@@ -34,7 +34,7 @@ export function ArtifactBrowserPage() {
   });
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [typeFilter, setTypeFilter] = useState(() => searchParams.get('type') ?? '');
-  const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'id-asc');
+  const [sortBy, setSortBy] = useState(() => searchParams.get('sort') ?? 'type-asc');
   const [lockFilter, setLockFilter] = useState(() => searchParams.get('lock') ?? '');
   const [revisionFilter, setRevisionFilter] = useState(() => searchParams.get('revision') ?? '');
 
@@ -83,7 +83,7 @@ export function ArtifactBrowserPage() {
     const next = new URLSearchParams();
     if (search) next.set('q', search);
     if (typeFilter) next.set('type', typeFilter);
-    if (sortBy && sortBy !== 'id-asc') next.set('sort', sortBy);
+    if (sortBy && sortBy !== 'type-asc') next.set('sort', sortBy);
     if (lockFilter) next.set('lock', lockFilter);
     if (revisionFilter) next.set('revision', revisionFilter);
     if (scope === 'global') next.set('scope', 'global');
@@ -111,7 +111,7 @@ export function ArtifactBrowserPage() {
     });
 
     result.sort((a, b) => {
-      if (sortBy === 'id-desc') return formatArtifactType(b.type).localeCompare(formatArtifactType(a.type));
+      if (sortBy === 'type-desc') return formatArtifactType(b.type).localeCompare(formatArtifactType(a.type));
       if (sortBy === 'type') return a.type.localeCompare(b.type);
       return formatArtifactType(a.type).localeCompare(formatArtifactType(b.type));
     });
@@ -130,7 +130,7 @@ export function ArtifactBrowserPage() {
     setTypeFilter('');
     setLockFilter('');
     setRevisionFilter('');
-    setSortBy('id-asc');
+    setSortBy('type-asc');
   }, []);
 
   const openArtifactRoute = useCallback((path: string, row: ArtifactSummary) => {
@@ -145,9 +145,10 @@ export function ArtifactBrowserPage() {
       key: 'type',
       label: 'Document',
       render: (row: ArtifactSummary) => (
-        <span className="badge badge-neutral">
-          {formatArtifactType(row.type)}
-        </span>
+        <div style={{ display: 'grid', gap: 2 }}>
+          <span className="badge badge-neutral">{formatArtifactType(row.type)}</span>
+          <span className="text-xs text-muted text-mono">{row.artifact_id}</span>
+        </div>
       ),
     },
     {

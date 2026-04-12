@@ -15,7 +15,7 @@ import { TopbarCommandTrigger } from './TopbarCommandTrigger';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
-const DEEP_WORKSPACE_PREFIXES = ['/workstation', '/editor', '/planning'];
+const DEEP_WORKSPACE_PREFIXES = ['/workstation', '/editor', '/planning', '/artifacts', '/compare'];
 
 function isDeepWorkspacePath(pathname: string): boolean {
   return DEEP_WORKSPACE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
@@ -23,7 +23,10 @@ function isDeepWorkspacePath(pathname: string): boolean {
 
 function surfaceFromLocation(pathname: string): PrimarySurface | null {
   if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
-  if (pathname.startsWith('/workstation') || pathname.startsWith('/editor')) return 'writing-studio';
+  if (pathname.startsWith('/workstation')
+    || pathname.startsWith('/editor')
+    || pathname.startsWith('/artifacts')
+    || pathname.startsWith('/compare')) return 'writing-studio';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
   if (pathname === '/blueprint' || pathname.startsWith('/blueprint/')) return 'blueprint';
@@ -37,7 +40,10 @@ function navItemIsActive(to: string, pathname: string): boolean {
       || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
   }
   if (to === '/workstation') {
-    return pathname.startsWith('/workstation') || pathname.startsWith('/editor');
+    return pathname.startsWith('/workstation')
+      || pathname.startsWith('/editor')
+      || pathname.startsWith('/artifacts')
+      || pathname.startsWith('/compare');
   }
   if (to === '/blueprint') {
     return pathname === '/blueprint' || pathname.startsWith('/blueprint/');
@@ -46,12 +52,11 @@ function navItemIsActive(to: string, pathname: string): boolean {
     return pathname === '/export' || pathname.startsWith('/export/');
   }
   if (to === '/dashboard') {
-    /* Home is also active for guided workflow, legacy /runs, /artifacts, and /analytics child views */
+    /* Home is also active for guided workflow, legacy /runs, and /analytics child views */
     return pathname === '/dashboard'
       || pathname === '/new-run'
       || ((pathname === '/runs' || pathname.startsWith('/runs/'))
         && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname))
-      || pathname === '/artifacts' || pathname.startsWith('/artifacts/')
       || pathname === '/analytics' || pathname.startsWith('/analytics/');
   }
   return pathname === to || pathname.startsWith(`${to}/`);

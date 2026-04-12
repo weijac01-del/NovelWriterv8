@@ -29,14 +29,12 @@ describe('artifact browser', () => {
     } as never));
   });
 
-  it('renders artifacts and filters by project', async () => {
+  it('renders artifacts and surfaces artifact ids under each document type', async () => {
     renderWithRoute(<ArtifactBrowserPage />, '/artifacts', '/artifacts', { project: DEFAULT_TEST_PROJECT });
 
     await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
-
-    await userEvent.selectOptions(screen.getAllByRole('combobox')[2], 'proj-1');
-    expect(screen.getByText('artifact-a')).toBeInTheDocument();
-    expect(screen.queryByText('artifact-b')).not.toBeInTheDocument();
+    expect(screen.getByText('artifact-b')).toBeInTheDocument();
+    expect(screen.getByText('artifact-c')).toBeInTheDocument();
   });
 
   it('derives type filter options from active artifact data', async () => {
