@@ -11249,6 +11249,25 @@ def create_app() -> FastAPI:
                     "params": {},
                 }
             )
+        elif planning_ready and not drafting_started:
+            recommended_surfaces.append(
+                {
+                    "surface": "planning-board",
+                    "label": "Review Planning Board",
+                    "reason": "Planning is ready and chapter drafting has not started yet",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
+            recommended_surfaces.append(
+                {
+                    "surface": "writing-studio",
+                    "label": "Open Writing Studio",
+                    "reason": "Use Writing Studio for the embedded Scene Planner and downstream document control",
+                    "priority": 2,
+                    "params": {},
+                }
+            )
         elif workflow_status == "completed":
             if has_editorial_issues and not revision_applied:
                 recommended_surfaces.append(
