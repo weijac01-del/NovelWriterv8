@@ -270,7 +270,7 @@ function focusSummary(focus: WorkstationFocus | null, selectedPacket: ChapterPac
 
 function workspaceKickerLabel(workspaceTab: WorkspaceTab, selectedPacket: ChapterPacket | null): string {
   if (workspaceTab === 'overview') return 'Studio overview';
-  if (workspaceTab === 'planning') return 'Planning Board';
+  if (workspaceTab === 'planning') return EMBEDDED_PLANNING_LABEL;
   if (selectedPacket) return 'Chapter console';
   return 'Active document';
 }
@@ -541,7 +541,21 @@ export function WorkstationPage() {
   const refDocArtifacts = useMemo(() => {
     const all = buildReferenceArtifacts(docLibQuery.data?.artifacts, graphData?.nodes);
     if (refDocFilter === 'chapters') return all.filter(a => a.type === 'chapter_draft' || a.type === 'chapter_packet');
-    if (refDocFilter === 'planning') return all.filter(a => ['beat_sheet', 'character_summary', 'chapter_outline', 'world_notes', 'theme_statement', 'scene_cards', 'scene_plan'].includes(a.type));
+    if (refDocFilter === 'planning') return all.filter(a => [
+      'beat_sheet',
+      'character_summary',
+      'chapter_outline',
+      'world_notes',
+      'theme_statement',
+      'scene_cards',
+      'scene_plan',
+      'market_positioning',
+      'story_structure',
+      'character_document',
+      'world_setting',
+      'chapter_outline_document',
+      'revision_plan',
+    ].includes(a.type));
     if (refDocFilter === 'blueprint') return all.filter(a => a.type === 'novel_spec');
     return all;
   }, [docLibQuery.data?.artifacts, graphData?.nodes, refDocFilter]);
@@ -876,7 +890,7 @@ export function WorkstationPage() {
   const currentWorkspaceTitle = workspaceTab === 'overview'
     ? 'Writing Studio overview'
     : workspaceTab === 'planning'
-      ? 'Planning Board'
+      ? EMBEDDED_PLANNING_LABEL
       : activeArtifactTitle;
   const currentCheckpointLabel = currentCheckpoint?.label ?? 'Checkpoint details pending';
   const nextCheckpointLabel = nextCheckpoint?.label ?? currentCheckpoint?.label ?? 'Checkpoint details pending';
@@ -1988,10 +2002,10 @@ export function WorkstationPage() {
               </button>
             </div>
 
-            {/* Planning Board */}
+            {/* Scene Planner */}
             <div className="card" style={{ padding: 'var(--space-4)', ...accentBorder(planningStatus) }}>
               <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
-                <div className="ws-section-title" style={{ marginBottom: 0 }}>Planning Board</div>
+                <div className="ws-section-title" style={{ marginBottom: 0 }}>{EMBEDDED_PLANNING_LABEL}</div>
                 {planningValidationState && (
                   <Badge
                     label={planningValidationState.ready ? 'Ready' : 'Blocked'}
@@ -2012,7 +2026,7 @@ export function WorkstationPage() {
                   setWorkspaceTabOverride('planning');
                 }}
               >
-                Open Planning Board
+                Open Scene Planner
               </button>
             </div>
 
@@ -2151,7 +2165,7 @@ export function WorkstationPage() {
               )}
               <span>Story structure framework: {selectedFrameworkLabel ?? 'Choose a framework to continue'}</span>
               <span>Blueprint Version: {planningQuery.data?.governed_by_spec_revision_id ?? '—'}</span>
-              <span>Context: Planning Board inside Writing Studio</span>
+              <span>Context: Scene Planner inside Writing Studio</span>
             </div>
             {planningValidationState?.required_artifact_ids?.length ? (
               <p className="text-xs text-muted" style={{ marginTop: 10 }}>
@@ -3006,7 +3020,7 @@ export function WorkstationPage() {
             <div className="ws-tabs">
               <button className={`ws-tab ${workspaceTab === 'overview' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('overview')}>Overview</button>
               <button className={`ws-tab ${workspaceTab === 'artifact' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('artifact')}>Document</button>
-              <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>Planning Board</button>
+              <button className={`ws-tab ${workspaceTab === 'planning' ? 'active' : ''}`} onClick={() => setWorkspaceTabOverride('planning')}>{EMBEDDED_PLANNING_LABEL}</button>
             </div>
             {workspaceTab !== 'overview' && (
               <div className="ws-toolbar-actions">
@@ -3143,3 +3157,4 @@ export function WorkstationPage() {
     </div>
   );
 }
+const EMBEDDED_PLANNING_LABEL = 'Scene Planner';
