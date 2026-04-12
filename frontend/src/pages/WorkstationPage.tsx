@@ -892,7 +892,7 @@ export function WorkstationPage() {
     : `${currentCheckpointLabel} · ${nextCheckpointLabel}`;
   const stageRailDetail = workflowQuery.data?.next_required_action ?? 'Workflow status, next action, and checkpoint progress';
   const docLibrarySummary = `${libraryDocumentCount} document${libraryDocumentCount === 1 ? '' : 's'}`;
-  const docLibraryDetail = 'Search, preview, and open documents without leaving Writing Studio';
+  const docLibraryDetail = 'Secondary index for quick previews and filters while Binder remains the primary navigator';
   const writerActionsSummary = selectedPacket
     ? `Chapter ${selectedPacket.chapter_number} selected`
     : 'Draft, review, approve, and export';
@@ -1548,7 +1548,7 @@ export function WorkstationPage() {
               <div className="ws-control-chip-label truncate">{control.group}</div>
               <div className="ws-control-chip-value truncate">
                 {control.selected_id
-                  ? `${control.label}: ${control.selected_id}`
+                  ? `Current choice selected for ${control.label}`
                   : control.control_path === 'story_architecture.framework_id'
                     ? 'No framework selected'
                     : control.label}
@@ -2538,7 +2538,7 @@ export function WorkstationPage() {
             </div>
           )}
           {/* Document list */}
-          <div style={{ maxHeight: 240, overflowY: 'auto' }}>
+          <div className="ws-reference-doc-list">
             {refDocArtifacts.length === 0 && (
               <p className="text-xs text-muted">No project documents found. Generate your Blueprint to create your first documents.</p>
             )}
@@ -2547,7 +2547,7 @@ export function WorkstationPage() {
               return (
                 <div
                   key={artifact.artifact_id}
-                  style={{ padding: '4px 0', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}
+                  className={`ws-reference-doc-item ${isPinned ? 'selected' : ''}`}
                 >
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div className="text-xs truncate" style={{ fontWeight: 500 }}>{formatArtifactType(artifact.type)}</div>
@@ -2721,9 +2721,6 @@ export function WorkstationPage() {
           <span aria-hidden="true">📝</span>
           <div>
             <h1 style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 0 }}>{graphData?.project_title ?? 'Writing Studio'}</h1>
-            <p className="text-xs text-muted" style={{ margin: 0 }}>
-              Writing Studio
-            </p>
           </div>
         </div>
         <div className="project-context-bar-meta">
@@ -2740,7 +2737,7 @@ export function WorkstationPage() {
 
     <PanelGroup direction="horizontal" className="ws-layout-panels ws-layout-grid workspace-density">
       {/* Left column: binder first, support second */}
-      <Panel defaultSize={20} minSize={18} collapsible className="ws-left-column ws-density-column">
+      <Panel defaultSize={17} minSize={14} collapsible className="ws-left-column ws-density-column">
         <div className="card ws-binder-card ws-density-card">
           <div className="ws-binder-header">
             <div className="ws-binder-header-content">
@@ -2884,7 +2881,7 @@ export function WorkstationPage() {
               {docLibArtifacts.map((artifact) => (
                 <article
                   key={artifact.artifact_id}
-                  className="workspace-library-item"
+                  className={`workspace-library-item ${artifact.artifact_id === artifactId ? 'selected' : ''}`}
                   onClick={() => {
                     const node = graphData?.nodes.find((candidate) => candidate.artifact_id === artifact.artifact_id);
                     if (node) {
@@ -2964,7 +2961,7 @@ export function WorkstationPage() {
       <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Center column: document header + tabs + workspace */}
-      <Panel defaultSize={60} minSize={48} className="ws-center-column ws-density-column">
+      <Panel defaultSize={66} minSize={56} className="ws-center-column ws-density-column">
         <div className="card ws-density-card ws-center-top-card" style={{ overflow: 'visible' }}>
           <div className="ws-doc-header">
             <div className="ws-doc-header-main">
@@ -3036,9 +3033,10 @@ export function WorkstationPage() {
                     checked={createRevision}
                     onChange={(e) => updateArtifactDraft((current) => ({ ...current, createRevision: e.target.checked }))}
                   />
-                  Save as new version
+                  Save as new version draft
                 </label>
                 <div className="ws-toolbar-group">
+                  <span className="ws-toolbar-group-label">Governance</span>
                   {isSpec ? (
                     <button className="btn btn-secondary btn-sm" onClick={() => lockSpecMutation.mutate()} disabled={lockSpecMutation.isPending || !artifactId}>
                       Review & Lock Blueprint
@@ -3049,12 +3047,15 @@ export function WorkstationPage() {
                       Unlock
                     </button>
                   ) : null}
-                  {!selectedPacket ? (
+                </div>
+                {!selectedPacket ? (
+                  <div className="ws-toolbar-group ws-toolbar-group-save">
+                    <span className="ws-toolbar-group-label">Save</span>
                     <button className="btn btn-primary btn-sm" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !artifactId}>
                       Save
                     </button>
-                  ) : null}
-                </div>
+                  </div>
+                ) : null}
               </div>
             )}
           </div>
@@ -3107,7 +3108,7 @@ export function WorkstationPage() {
       <PanelResizeHandle className="ws-panel-resize-handle" />
 
       {/* Right column: inspector */}
-      <Panel defaultSize={20} minSize={15} collapsible className="ws-density-column">
+      <Panel defaultSize={17} minSize={14} collapsible className="ws-density-column">
         <div className="card ws-density-card ws-inspector-panel" style={{ minHeight: 0, padding: 'var(--space-4)' }}>
           <div className="ws-inspector-header">
             <div>
@@ -3117,15 +3118,8 @@ export function WorkstationPage() {
             {inspectorTab === 'reference' ? <Badge label="Default writing support" variant="info" /> : null}
           </div>
           <div className="ws-tabs ws-inspector-primary-tabs">
-            {(['reference', 'checkpoint'] as const).map((tab) => (
+            {(['reference', 'checkpoint', 'history', 'lineage', 'diff', 'export'] as const).map((tab) => (
               <button key={tab} className={`ws-tab ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>
-                {inspectorLabels[tab]}
-              </button>
-            ))}
-          </div>
-          <div className="ws-tabs ws-inspector-secondary-tabs">
-            {(['history', 'lineage', 'diff', 'export'] as const).map((tab) => (
-              <button key={tab} className={`ws-tab ws-tab-secondary ${inspectorTab === tab ? 'active' : ''}`} onClick={() => setInspectorTab(tab)}>
                 {inspectorLabels[tab]}
               </button>
             ))}

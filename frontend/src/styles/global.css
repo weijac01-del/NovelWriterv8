@@ -3896,7 +3896,7 @@ img, svg {
 
 .ws-layout-grid {
   display: grid;
-  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(220px, 270px);
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr) minmax(210px, 250px);
   gap: 14px;
   min-height: calc(100vh - 170px);
 }
@@ -4142,6 +4142,24 @@ img, svg {
   flex-wrap: wrap;
 }
 
+.ws-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ws-toolbar-group-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ws-toolbar-group-save {
+  border-left: 1px solid var(--color-border);
+  padding-left: 8px;
+}
+
 .ws-revision-toggle {
   display: inline-flex;
   align-items: center;
@@ -4154,7 +4172,8 @@ img, svg {
 .ws-main-workspace {
   flex: 1;
   min-height: 200px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: visible;
   padding: var(--space-5);
   background: var(--color-bg);
 }
@@ -4184,7 +4203,7 @@ img, svg {
 .ws-binder-tree {
   flex: 1;
   min-height: 260px;
-  overflow: hidden;
+  overflow: auto;
 }
 
 /* --- Disclosure accordion card (center column) --- */
@@ -4316,6 +4335,46 @@ img, svg {
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-2);
+}
+
+.workspace-library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.workspace-library-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.workspace-library-item.selected {
+  border-color: var(--color-blue-300);
+  background: var(--color-primary-light);
+}
+
+.ws-reference-doc-list {
+  max-height: 280px;
+  overflow: auto;
+}
+
+.ws-reference-doc-item {
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.ws-reference-doc-item.selected {
+  background: var(--color-primary-light);
 }
 
 /* --- Planning Board View Tabs --- */

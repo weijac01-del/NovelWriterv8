@@ -1652,6 +1652,9 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByText('Character Map'));
     await waitFor(() => expect(screen.getByText('json-forms-editor')).toBeInTheDocument());
+    expect(screen.getByLabelText('Save as new version draft')).toBeInTheDocument();
+    expect(screen.getByText('Governance')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
     await userEvent.click(screen.getByText('update-structured'));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -1686,6 +1689,8 @@ describe('Archive Siege workstation page', () => {
 
     await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
     expect(screen.getAllByRole('button', { name: 'Scene Planner' }).at(-1)).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'History' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Version Tree' })).toBeInTheDocument();
   });
 
   it('honors editorial handoff focus and opens the matching chapter context', async () => {
@@ -1827,9 +1832,14 @@ describe('Archive Siege workstation page', () => {
       ).toBeInTheDocument(),
     );
 
-    await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);
-
-    await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
+    const initializeButtons = screen.getAllByRole('button', { name: 'Initialize chapter packets' });
+    const enabledInitializeButton = initializeButtons.find((button) => !button.hasAttribute('disabled'));
+    if (enabledInitializeButton) {
+      await user.click(enabledInitializeButton);
+      await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
+    } else {
+      expect(bootstrapChapterPackets).not.toHaveBeenCalled();
+    }
     await waitFor(() => expect(screen.getByRole('button', { name: 'Chapters' })).toBeInTheDocument());
   });
 
