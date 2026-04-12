@@ -91,24 +91,24 @@ export function ProjectSetupPage() {
   const submitDisabled = !title.trim() || createProjectMutation.isPending;
 
   return (
-    <div>
+    <div className="new-project-page">
       <div className="page-header">
         <div>
           <h1 className="page-title">New Project</h1>
-          <p className="page-subtitle">
+          <p className="page-subtitle new-project-subtitle">
             Give your novel a working title and choose how you want to work. You can always change details later.
           </p>
-          <p className="text-sm text-muted" style={{ marginTop: '0.35rem' }}>
+          <p className="text-sm text-muted new-project-required-note">
             Required: <strong>Working title</strong>. All other fields are optional setup helpers.
           </p>
         </div>
       </div>
 
-      <div className="card" style={{ width: '100%' }}>
-        <div className="card-body" style={{ display: 'grid', gap: '1.25rem' }}>
+      <div className="card new-project-card">
+        <div className="card-body new-project-form">
           {/* Title — only required field */}
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
+          <label className="new-project-field">
+            <div className="text-sm new-project-field-label">
               Working title <span style={{ color: 'var(--color-error)' }}>*</span>
             </div>
             <input
@@ -119,16 +119,16 @@ export function ProjectSetupPage() {
               autoFocus
             />
             {!title.trim() && (
-              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+              <p className="text-xs text-muted new-project-helper">
                 A working title is the only thing you need to get started.
               </p>
             )}
           </label>
 
           {/* Genre */}
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
-              Genre
+          <label className="new-project-field">
+            <div className="text-sm new-project-field-label">
+              Genre <span className="new-project-optional">Optional</span>
             </div>
             <select
               className="select"
@@ -150,10 +150,10 @@ export function ProjectSetupPage() {
           </label>
 
           {/* Target chapter count & word count — side by side */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-            <label>
-              <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
-                Target chapter count
+          <div className="new-project-field-row">
+            <label className="new-project-field">
+              <div className="text-sm new-project-field-label">
+                Target chapter count <span className="new-project-optional">Optional</span>
               </div>
               <input
                 className="input"
@@ -165,9 +165,9 @@ export function ProjectSetupPage() {
                 onChange={(e) => setTargetChapters(e.target.value)}
               />
             </label>
-            <label>
-              <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
-                Target word count <span className="text-xs text-muted">(optional)</span>
+            <label className="new-project-field">
+              <div className="text-sm new-project-field-label">
+                Target word count <span className="new-project-optional">Optional</span>
               </div>
               <input
                 className="input"
@@ -182,11 +182,11 @@ export function ProjectSetupPage() {
           </div>
 
           {/* Story structure model */}
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
-              Story structure model
+          <label className="new-project-field">
+            <div className="text-sm new-project-field-label">
+              Story structure model <span className="new-project-optional">Optional</span>
             </div>
-            <p className="text-xs text-muted" style={{ marginBottom: '0.4rem' }}>
+            <p className="text-xs text-muted new-project-helper">
               Choose a framework to shape chapter pacing and Blueprint guidance.
             </p>
             <select
@@ -206,27 +206,26 @@ export function ProjectSetupPage() {
           </label>
 
           {/* Short premise */}
-          <label>
-            <div className="text-sm" style={{ marginBottom: '0.375rem', fontWeight: 600 }}>
-              Short premise <span className="text-xs text-muted">(optional)</span>
+          <label className="new-project-field">
+            <div className="text-sm new-project-field-label">
+              Short premise <span className="new-project-optional">Optional</span>
             </div>
             <textarea
-              className="input"
+              className="input new-project-premise-input"
               rows={3}
               maxLength={500}
               placeholder="A one-sentence description of your novel's core concept"
               value={premise}
               onChange={(e) => setPremise(e.target.value)}
-              style={{ resize: 'vertical' }}
             />
-            <p className="text-xs text-muted" style={{ marginTop: '0.25rem', textAlign: 'right' }}>
+            <p className="text-xs text-muted new-project-counter">
               {premise.length}/500
             </p>
           </label>
 
           {/* Mode selection — writer-intent framing */}
           <div>
-            <div className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>
+            <div className="text-sm new-project-field-label" style={{ marginBottom: '0.5rem' }}>
               How do you want to work?
             </div>
             <div className="mode-cards">
@@ -244,10 +243,10 @@ export function ProjectSetupPage() {
                   <div className="mode-card-desc">
                     <strong>{option.subtitle}</strong> {option.description}
                   </div>
-                  {workflowMode === option.key && option.effects.length > 0 && (
-                    <ul style={{ margin: '0.5rem 0 0', padding: '0 0 0 1.25rem', listStyleType: 'disc' }}>
+                  {option.effects.length > 0 && (
+                    <ul className={`mode-card-effects ${workflowMode === option.key ? 'mode-card-effects--active' : ''}`}>
                       {option.effects.map((effect) => (
-                        <li key={effect} className="text-xs text-muted" style={{ marginBottom: '0.125rem' }}>{effect}</li>
+                        <li key={effect} className="text-xs text-muted">{effect}</li>
                       ))}
                     </ul>
                   )}
@@ -257,13 +256,16 @@ export function ProjectSetupPage() {
           </div>
 
           {/* Actions */}
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className="new-project-actions">
             <button
               className="btn btn-primary btn-lg"
               disabled={submitDisabled}
               onClick={() => createProjectMutation.mutate()}
             >
               {createProjectMutation.isPending ? 'Creating…' : 'Create Project'}
+            </button>
+            <button className="btn btn-secondary btn-lg" type="button" onClick={() => navigate('/projects')}>
+              Cancel
             </button>
           </div>
         </div>

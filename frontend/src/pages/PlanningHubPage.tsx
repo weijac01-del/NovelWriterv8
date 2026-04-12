@@ -53,6 +53,8 @@ interface SortableRowCardProps {
   onSelect: () => void;
   reorderEnabled: boolean;
   reorderDisabledReason?: string | null;
+  projectId: string;
+  dense: boolean;
 }
 
 function SortableRowCard({
@@ -61,6 +63,8 @@ function SortableRowCard({
   onSelect,
   reorderEnabled,
   reorderDisabledReason,
+  projectId,
+  dense,
 }: SortableRowCardProps) {
   const {
     attributes,
@@ -103,14 +107,17 @@ function SortableRowCard({
         </button>
       </header>
       <button className="cork-card-select" onClick={onSelect}>
-        {row.notes && <p>{row.notes}</p>}
+        {!dense && row.notes && <p>{row.notes}</p>}
         <div className="cork-meta">
           {row.pov && <>POV: {row.pov} · </>}
-          {row.structure_role && <>{row.structure_role} · </>}
+          {row.structure_role && <>Beat: {row.structure_role} · </>}
           {row.target_words ? `${row.target_words.toLocaleString()} words` : null}
         </div>
         {row.status && <div className="cork-meta" style={{ marginTop: 2 }}>Status: {row.status}</div>}
       </button>
+      <div className="cork-card-actions">
+        <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>Open chapter work</Link>
+      </div>
     </article>
   );
 }
@@ -123,25 +130,34 @@ interface BinderRowProps {
   row: PlanningRow;
   selected: boolean;
   onSelect: () => void;
+  projectId: string;
 }
 
-function BinderRow({ row, selected, onSelect }: BinderRowProps) {
+function BinderRow({ row, selected, onSelect, projectId }: BinderRowProps) {
   return (
-    <button
-      className={`planning-binder-row ${selected ? 'active' : ''}`}
-      onClick={onSelect}
-      aria-pressed={selected}
-    >
-      <div className="planning-binder-row-primary">
-        <strong>Chapter {row.chapter_number}</strong>
-        <h4>{row.title || <em style={{ opacity: 0.5 }}>Untitled</em>}</h4>
+    <div className={`planning-binder-row ${selected ? 'active' : ''}`}>
+      <button
+        className="planning-binder-row-main"
+        onClick={onSelect}
+        aria-pressed={selected}
+      >
+        <div className="planning-binder-row-primary">
+          <strong>Chapter {row.chapter_number}</strong>
+          <h4>{row.title || <em style={{ opacity: 0.5 }}>Untitled</em>}</h4>
+        </div>
+        <div className="planning-binder-row-meta">
+          {row.pov && <span>POV: {row.pov}</span>}
+          {row.structure_role && <span>Beat: {row.structure_role}</span>}
+          {row.target_words ? <span>{row.target_words.toLocaleString()} words</span> : null}
+        </div>
+      </button>
+      <div className="planning-binder-row-actions">
+        <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
+          Open chapter work
+        </Link>
+        <span className="planning-binder-row-chevron" aria-hidden>→</span>
       </div>
-      <div className="planning-binder-row-meta">
-        {row.pov && <span>POV: {row.pov}</span>}
-        {row.target_words ? <span>{row.target_words.toLocaleString()} words</span> : null}
-      </div>
-      <span className="planning-binder-row-chevron" aria-hidden>→</span>
-    </button>
+    </div>
   );
 }
 
@@ -157,6 +173,7 @@ interface OutlinerRowProps {
   saving: boolean;
   editable: boolean;
   disabledReason?: string | null;
+  projectId: string;
 }
 
 function OutlinerRow({
@@ -167,9 +184,11 @@ function OutlinerRow({
   saving,
   editable,
   disabledReason,
+  projectId,
 }: OutlinerRowProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<PlanningRow>>({});
+  const draftDirty = Object.keys(draft).some((key) => draft[key as keyof PlanningRow] !== row[key as keyof PlanningRow]);
 
   const startEdit = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -194,6 +213,9 @@ function OutlinerRow({
     >
       {editing ? (
         <div onClick={(e) => e.stopPropagation()} style={{ display: 'grid', gap: '0.5rem' }}>
+          <div className="outline-save-banner" data-testid={`save-required-${row.id}`}>
+            <strong>Save required.</strong> Changes are local until you save this chapter.
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
             <label>
               <div className="text-xs" style={{ fontWeight: 600, marginBottom: 2 }}>Title</div>
@@ -244,10 +266,11 @@ function OutlinerRow({
             />
           </label>
           <div className="flex gap-2" style={{ marginTop: 2 }}>
-            <button className="btn btn-primary btn-sm" disabled={saving} onClick={save}>
-              {saving ? 'Saving…' : 'Save'}
+            <button className="btn btn-primary btn-sm" disabled={saving || !draftDirty} onClick={save}>
+              {saving ? 'Saving…' : 'Save chapter'}
             </button>
-            <button className="btn btn-ghost btn-sm" onClick={() => setEditing(false)}>Cancel</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => setDraft({ title: row.title, pov: row.pov, structure_role: row.structure_role, target_words: row.target_words, notes: row.notes })} disabled={!draftDirty}>Undo draft</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => { setEditing(false); setDraft({}); }}>Discard</button>
           </div>
         </div>
       ) : (
@@ -268,10 +291,15 @@ function OutlinerRow({
           <p className="text-sm text-muted" style={{ marginTop: 4 }}>
             {row.pov && <>POV: {row.pov}</>}
             {row.pov && row.structure_role && ' · '}
-            {row.structure_role}
+            {row.structure_role ? <>Beat: {row.structure_role}</> : null}
             {(row.pov || row.structure_role) && row.target_words ? ' · ' : ''}
             {row.target_words ? `${row.target_words.toLocaleString()} words` : null}
           </p>
+          <div className="outline-item-actions">
+            <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
+              Open chapter work
+            </Link>
+          </div>
           {!editable && (
             <p className="text-xs text-muted" style={{ marginTop: 6 }}>
               {disabledReason ?? 'Lock the Blueprint to edit planning rows.'}
@@ -303,6 +331,8 @@ export function PlanningHubPage() {
   const [selectedRowId, setSelectedRowId] = useState<string | null>(null);
   const [showBoardHistory, setShowBoardHistory] = useState(false);
   const [savingRowId, setSavingRowId] = useState<string | null>(null);
+  const [denseView, setDenseView] = useState(false);
+  const [collapsedRows, setCollapsedRows] = useState<Record<string, boolean>>({});
 
   // Fetch planning grid (project-scoped, always available)
   const gridQuery = useQuery({
@@ -335,6 +365,7 @@ export function PlanningHubPage() {
     .filter(Boolean) as PlanningRow[];
   const boards = boardsQuery.data?.planning_boards ?? [];
   const planningPersistenceState = formatPersistenceMode(planningPersistence);
+  const planningPersistenceVariant = planningPersistence === 'explicit_save' ? 'warning' : planningPersistenceState.variant;
   const planningEditable = planningPersistence === 'explicit_save';
   const planningBlockedReason = handoff?.actions?.lock_blueprint?.reasons?.[0]
     ?? handoff?.draft_blockers?.[0]
@@ -403,6 +434,10 @@ export function PlanningHubPage() {
     updateMutation.mutate({ rowId, updates });
   };
 
+  const toggleRowCollapsed = (rowId: string) => {
+    setCollapsedRows((current) => ({ ...current, [rowId]: !current[rowId] }));
+  };
+
   /* -------- Loading / error / no-project states -------- */
 
   if (resolution === 'resolving' || gridQuery.isLoading) {
@@ -451,7 +486,7 @@ export function PlanningHubPage() {
             />
             <Badge
               label={planningPersistenceState.label}
-              variant={planningPersistenceState.variant}
+              variant={planningPersistenceVariant}
               title={planningPersistenceState.description}
             />
           </div>
@@ -557,7 +592,24 @@ export function PlanningHubPage() {
         <>
           {/* Tab switcher */}
           <div className="planning-toolbar">
+            <div className="planning-toolbar-headline">
+              <strong>Board view</strong>
+              <span className="text-xs text-muted">Switch layout, control density, and jump into chapter work.</span>
+            </div>
             <PlanningBoardTabs view={view} onChange={setView} />
+            <div className="planning-toolbar-actions">
+              <button className="btn btn-ghost btn-sm" onClick={() => setDenseView((value) => !value)}>
+                {denseView ? 'Comfort spacing' : 'Dense summaries'}
+              </button>
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={() => setCollapsedRows(orderedRows.reduce<Record<string, boolean>>((acc, row) => ({ ...acc, [row.id]: true }), {}))}
+              >
+                Collapse all
+              </button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setCollapsedRows({})}>Expand all</button>
+              <Link className="btn btn-primary btn-sm" to={buildProjectPath('/workstation', currentProjectId)}>Add Chapter</Link>
+            </div>
           </div>
 
           {/* Binder view */}
@@ -575,12 +627,21 @@ export function PlanningHubPage() {
               </div>
               <div className="card-body planning-binder-body">
                 {orderedRows.map((row) => (
-                  <BinderRow
-                    key={row.id}
-                    row={row}
-                    selected={selectedRowId === row.id}
-                    onSelect={() => setSelectedRowId(row.id)}
-                  />
+                  <div key={row.id} className="planning-row-stack">
+                    <div className="planning-row-stack-header">
+                      <button className="btn btn-ghost btn-sm" onClick={() => toggleRowCollapsed(row.id)}>
+                        {collapsedRows[row.id] ? 'Expand' : 'Collapse'}
+                      </button>
+                    </div>
+                    {!collapsedRows[row.id] && (
+                      <BinderRow
+                        row={row}
+                        selected={selectedRowId === row.id}
+                        onSelect={() => setSelectedRowId(row.id)}
+                        projectId={currentProjectId!}
+                      />
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
@@ -601,16 +662,25 @@ export function PlanningHubPage() {
               </div>
               <div className="card-body planning-outline-body">
                 {orderedRows.map((row) => (
-                  <OutlinerRow
-                    key={row.id}
-                    row={row}
-                    selected={selectedRowId === row.id}
-                    onSelect={() => setSelectedRowId(row.id)}
-                    onSave={(updates) => handleRowSave(row.id, updates)}
-                    saving={savingRowId === row.id && updateMutation.isPending}
-                    editable={planningEditable}
-                    disabledReason={planningBlockedReason}
-                  />
+                  <div key={row.id} className="planning-row-stack">
+                    <div className="planning-row-stack-header">
+                      <button className="btn btn-ghost btn-sm" onClick={() => toggleRowCollapsed(row.id)}>
+                        {collapsedRows[row.id] ? 'Expand' : 'Collapse'}
+                      </button>
+                    </div>
+                    {!collapsedRows[row.id] && (
+                      <OutlinerRow
+                        row={row}
+                        selected={selectedRowId === row.id}
+                        onSelect={() => setSelectedRowId(row.id)}
+                        onSave={(updates) => handleRowSave(row.id, updates)}
+                        saving={savingRowId === row.id && updateMutation.isPending}
+                        editable={planningEditable}
+                        disabledReason={planningBlockedReason}
+                        projectId={currentProjectId!}
+                      />
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
@@ -632,14 +702,24 @@ export function PlanningHubPage() {
                   aria-labelledby={getPlanningTabId('corkboard')}
                 >
                   {orderedRows.map((row) => (
-                    <SortableRowCard
-                      key={row.id}
-                      row={row}
-                      selected={selectedRowId === row.id}
-                      onSelect={() => setSelectedRowId(row.id)}
-                      reorderEnabled={reorderEnabled}
-                      reorderDisabledReason={reorderDisabledReason}
-                    />
+                    <div key={row.id} className="planning-row-stack">
+                      <div className="planning-row-stack-header">
+                        <button className="btn btn-ghost btn-sm" onClick={() => toggleRowCollapsed(row.id)}>
+                          {collapsedRows[row.id] ? 'Expand' : 'Collapse'}
+                        </button>
+                      </div>
+                      {!collapsedRows[row.id] && (
+                        <SortableRowCard
+                          row={row}
+                          selected={selectedRowId === row.id}
+                          onSelect={() => setSelectedRowId(row.id)}
+                          reorderEnabled={reorderEnabled}
+                          reorderDisabledReason={reorderDisabledReason}
+                          projectId={currentProjectId!}
+                          dense={denseView}
+                        />
+                      )}
+                    </div>
                   ))}
                 </section>
               </SortableContext>

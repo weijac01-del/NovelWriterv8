@@ -22,6 +22,19 @@ import {
   workflowStatusVariant,
 } from '../utils/displayLabels';
 
+function getRecentDocumentLabel(type: string | null | undefined, artifactId: string): string {
+  const writerLabel = formatArtifactType(type);
+  const suffix = artifactId.split('-').slice(-1)[0] ?? artifactId;
+  if (!type || type === 'unknown') return `Document ${suffix}`;
+  if (type === 'novel_spec') return 'Blueprint';
+  return `${writerLabel} · ${suffix}`;
+}
+
+function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | 'neutral' {
+  if (done) return 'success';
+  if (isCurrent) return 'info';
+  return 'neutral';
+}
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -129,18 +142,20 @@ export function DashboardPage() {
         { key: 'revision', label: 'Revision', done: handoff?.revision_applied ?? false },
         { key: 'export', label: 'Export Ready', done: isExportReady },
       ],
-    [handoff, chapterProgress.hasDrafting, isExportReady],
+    [handoff, chapterProgress.hasDrafting, isExportReady, isSpecLocked],
   );
-  const completedStages = handoff?.progress?.completed ?? progressStages.filter(s => s.done).length;
+  const completedStages = handoff?.progress?.completed ?? progressStages.filter((s) => s.done).length;
   const progressPercent = handoff?.progress?.percent ?? Math.round((completedStages / progressStages.length) * 100);
-  const currentStage = handoff?.progress?.current_stage ?? progressStages.find(s => !s.done)?.label ?? 'Complete';
+  const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
+  const currentStage = derivedCurrentStage;
 
   const recentDocuments = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
+    const lowValueTypes = new Set(['export_package', 'execution_log', 'run_summary', 'brief']);
     return [...artifacts]
-      .filter(a => a.updated_at)
+      .filter((a) => a.updated_at && !lowValueTypes.has(a.type ?? ''))
       .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
-      .slice(0, 5);
+      .slice(0, 6);
   }, [artifactsQuery.data?.artifacts]);
 
   const governanceSummary = governanceSummaryQuery.data;
@@ -291,10 +306,10 @@ export function DashboardPage() {
               <div className="dashboard-next-primary mb-3">
                 <Link
                   to={surfaceToPath(primarySurface, currentProjectId ?? null)}
-                  className="btn btn-primary"
+                  className="btn btn-secondary"
                   data-testid={`dashboard-handoff-primary-${primarySurface.surface}`}
                 >
-                  {surfaceIcon(primarySurface.surface)} {primarySurface.label}
+                  {surfaceIcon(primarySurface.surface)} {primarySurface.label} · Recommended
                 </Link>
                 {primarySurface.reason && (
                   <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>{primarySurface.reason}</p>
@@ -319,7 +334,7 @@ export function DashboardPage() {
                 className="btn btn-secondary btn-sm"
                 data-testid="dashboard-export"
               >
-                📦 Export
+                Export
               </Link>
             </div>
           </div>
@@ -338,7 +353,8 @@ export function DashboardPage() {
         <div className="card-body">
           <div style={{ marginBottom: '1rem' }}>
             <div className="flex items-center gap-2" style={{ marginBottom: '0.375rem' }}>
-              <span className="text-sm font-medium">{progressPercent}% Complete</span>
+              <span className="text-sm text-muted">Progress</span>
+              <span className="font-semibold" style={{ fontSize: '1.3rem' }}>{progressPercent}%</span>
               <span className="text-xs text-muted">({completedStages} of {progressStages.length} stages)</span>
             </div>
             <div
@@ -367,20 +383,24 @@ export function DashboardPage() {
             </div>
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {progressStages.map((stage) => (
-              <li
-                key={stage.label}
-                className="flex items-center gap-2"
-                style={{ padding: '0.25rem 0' }}
-              >
-                <span style={{ fontSize: '1rem', lineHeight: 1 }}>
-                  {stage.done ? '✅' : (stage.label === currentStage ? '👉' : '⬜')}
-                </span>
-                <span className={`text-sm ${stage.done ? '' : stage.label === currentStage ? 'font-medium' : 'text-muted'}`}>
-                  {stage.label}
-                </span>
-              </li>
-            ))}
+            {progressStages.map((stage) => {
+              const isCurrent = stage.label === currentStage;
+              return (
+                <li
+                  key={stage.label}
+                  className="flex items-center justify-between"
+                  style={{ padding: '0.35rem 0', borderTop: '1px solid var(--color-border-subtle, #eef2f7)' }}
+                >
+                  <span className={`text-sm ${stage.done || isCurrent ? 'font-medium' : 'text-muted'}`}>
+                    {stage.label}
+                  </span>
+                  <Badge
+                    label={stage.done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}
+                    variant={stageVariant(stage.done, isCurrent)}
+                  />
+                </li>
+              );
+            })}
           </ul>
           {blockers.length > 0 && (
             <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
@@ -390,11 +410,11 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Recent Document Activity */}
+      {/* Recent Writing Activity */}
       {recentDocuments.length > 0 && (
         <div className="card mb-4" data-testid="recent-document-activity">
           <div className="card-header">
-            <h3 className="card-title">Recent Document Activity</h3>
+            <h3 className="card-title">Recent Writing Activity</h3>
             <Link
               to={buildProjectPath('/workstation', currentProjectId)}
               className="btn btn-ghost btn-sm"
@@ -407,6 +427,7 @@ export function DashboardPage() {
               <thead>
                 <tr>
                   <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Document</th>
+                  <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Type</th>
                   <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Status</th>
                   <th className="text-sm text-muted" style={{ textAlign: 'left', padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>Updated</th>
                 </tr>
@@ -415,6 +436,10 @@ export function DashboardPage() {
                 {recentDocuments.map((doc) => (
                   <tr key={doc.artifact_id}>
                     <td className="text-sm" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
+                      <div className="font-medium">{getRecentDocumentLabel(doc.type, doc.artifact_id)}</div>
+                      <div className="text-xs text-muted">ID: {doc.artifact_id}</div>
+                    </td>
+                    <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                       {formatArtifactType(doc.type)}
                     </td>
                     <td style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
@@ -452,6 +477,14 @@ export function DashboardPage() {
               <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
                 {handoff.workflow_substatus}
               </p>
+            )}
+            {!isFreshProject && !isSpecLocked && (
+              <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
+                <strong>Blueprint is still editable.</strong> Lock Blueprint to unlock full drafting and export readiness checks.{' '}
+                <Link to={buildProjectPath('/blueprint', currentProjectId)} style={{ textDecoration: 'underline' }}>
+                  Open Blueprint
+                </Link>
+              </div>
             )}
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
               <div className="card stat-card">
@@ -530,6 +563,9 @@ export function DashboardPage() {
         </div>
       </div>
 
+      <p className="text-xs text-muted" style={{ marginTop: '0.75rem', marginBottom: '0.25rem' }}>
+        Need details? Expand <strong>Workflow History</strong> for run-by-run context and progress breakdowns.
+      </p>
       <DetailsDisclosure title="Workflow History">
         <Card title="Recent Workflows" subtitle="Your latest workflows">
           <DataTable<RunSummary>

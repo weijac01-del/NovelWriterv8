@@ -1,0 +1,59 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { SearchPage } from '../pages/SearchPage';
+import { renderWithRoute } from './utils';
+
+vi.mock('../api/client', () => ({
+  globalSearch: vi.fn(),
+}));
+
+import { globalSearch } from '../api/client';
+
+describe('SearchPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(globalSearch).mockResolvedValue({ results: [] } as never);
+  });
+
+  it('renders dedicated search controls with compact empty guidance', async () => {
+    renderWithRoute(<SearchPage />, '/search', '/search');
+
+    expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Search scope' })).toBeInTheDocument();
+    expect(screen.getByText(/Start typing to search by project name/i)).toBeInTheDocument();
+
+    const input = screen.getByLabelText('Global workspace search');
+    await waitFor(() => {
+      expect(document.activeElement).toBe(input);
+    });
+  });
+
+  it('runs search and shows grouped results actions', async () => {
+    vi.mocked(globalSearch).mockResolvedValue({
+      results: [
+        {
+          id: 'RUN-1',
+          kind: 'run',
+          summary: {
+            project_id: 'TEST-001',
+            project_title: 'Test Project',
+            title: 'Workflow Run',
+          },
+        },
+      ],
+    } as never);
+
+    const user = userEvent.setup();
+    renderWithRoute(<SearchPage />, '/search', '/search');
+
+    await user.type(screen.getByLabelText('Global workspace search'), 'workflow');
+
+    await waitFor(() => {
+      expect(globalSearch).toHaveBeenCalledWith('workflow');
+    });
+
+    expect(await screen.findByText('Results (1)')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Workflow' })).toBeInTheDocument();
+  });
+});

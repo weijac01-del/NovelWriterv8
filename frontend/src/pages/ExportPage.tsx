@@ -17,6 +17,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
+import { buildProjectPath } from '../utils/projectRoutes';
 import {
   formatArtifactType,
   formatQueueState,
@@ -27,6 +28,25 @@ import {
   resolveExportCheckpointId,
 } from '../utils/exportBlockerModel';
 import type { ExportBlockerEntry } from '../utils/exportBlockerModel';
+
+function blockerGroupTitle(category: ExportBlockerEntry['category']) {
+  switch (category) {
+    case 'blueprint':
+      return 'Blueprint setup';
+    case 'chapter_approval':
+      return 'Chapter approvals';
+    case 'editorial':
+      return 'Editorial review';
+    case 'provenance':
+      return 'Source records';
+    case 'revision':
+      return 'Revisions';
+    case 'governance':
+      return 'Governance checks';
+    default:
+      return 'Other blockers';
+  }
+}
 
 export function ExportPage() {
   const {
@@ -114,6 +134,14 @@ export function ExportPage() {
   const hasTrueBlockers = structuredBlockers.length > 0;
   // exportAllowed comes from canonical hook (actions.export?.allowed ?? handoff?.is_export_ready)
   const effectiveExportReady = exportAllowed && !hasTrueBlockers;
+  const blockersByCategory = useMemo(() => {
+    const grouped = new Map<string, ExportBlockerEntry[]>();
+    for (const blocker of structuredBlockers) {
+      const key = blocker.category;
+      grouped.set(key, [...(grouped.get(key) ?? []), blocker]);
+    }
+    return [...grouped.entries()];
+  }, [structuredBlockers]);
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -146,7 +174,7 @@ export function ExportPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Review readiness, resolve blockers, and export your project.
+            Follow this flow: confirm readiness, clear blockers, then deliver your export package.
           </p>
         </div>
       </div>
@@ -157,7 +185,7 @@ export function ExportPage() {
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
         <div className="card-header">
-          <h3 className="card-title">Readiness Summary</h3>
+          <h3 className="card-title">1) Readiness Summary</h3>
         </div>
         <div className="card-body">
           <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
@@ -168,13 +196,13 @@ export function ExportPage() {
               </div>
             </div>
             <div className="card stat-card">
-              <div className="stat-card-label">Blueprint</div>
+              <div className="stat-card-label">Blueprint Lock</div>
               <div className="stat-card-value">
                 <Badge label={formatSpecLockLabel(isSpecLocked)} variant={isSpecLocked ? 'success' : 'warning'} />
               </div>
             </div>
             <div className="card stat-card">
-              <div className="stat-card-label">Workflow</div>
+              <div className="stat-card-label">Workflow Status</div>
               <div className="stat-card-value">
                 <Badge label={isWorkflowComplete ? 'Complete' : 'In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
               </div>
@@ -184,10 +212,21 @@ export function ExportPage() {
               <div className="stat-card-value">{releaseState?.approved_count ?? 0}/{releaseState?.total_count ?? 0}</div>
             </div>
           </div>
+          <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
+            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/dashboard', currentProjectId)}>
+              Project Overview
+            </Link>
+            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/blueprint', currentProjectId)}>
+              Blueprint
+            </Link>
+            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/workstation', currentProjectId)}>
+              Writing Studio
+            </Link>
+          </div>
 
           {effectiveExportReady && structuredBlockers.length === 0 && primaryExportAction !== null && (
             <div>
-              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All readiness checks passed. Your project is ready for export.</p>
+              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All required checks passed. You can export now.</p>
               <div className="flex gap-2 flex-wrap">
                 <button
                   className="btn btn-primary"
@@ -216,42 +255,51 @@ export function ExportPage() {
         </div>
       </div>
 
-      {/* Hard Blockers — must be resolved before export */}
+      {/* Hard Blockers — grouped for quicker action */}
       {structuredBlockers.length > 0 && (
         <div className="card mb-4" data-testid="export-blockers">
           <div className="card-header">
-            <h3 className="card-title">Blockers</h3>
+            <h3 className="card-title">2) Resolve Blockers</h3>
             <Badge label={`${structuredBlockers.length}`} variant="error" />
           </div>
           <div className="card-body">
             <p className="text-sm text-muted" style={{ marginBottom: '0.5rem' }}>
-              These issues must be resolved before export.
+              Resolve these grouped issues before exporting.
             </p>
-            {structuredBlockers.map((blocker: ExportBlockerEntry) => (
-              <div
-                key={blocker.message}
-                className="dashboard-alert dashboard-alert--error mb-2"
-                data-testid="export-blocker-item"
-                data-blocker-category={blocker.category}
-                data-blocker-surface={blocker.owningSurface}
-                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}
-              >
-                <div>
-                  <span>{blocker.message}</span>
-                  <span className="text-xs text-muted" style={{ display: 'block', marginTop: 2 }}>
-                    {blocker.actionHint}
-                  </span>
-                </div>
-                <Link
-                  to={blocker.resolveRoute}
-                  className="btn btn-ghost btn-sm"
-                  data-testid={`blocker-resolve-${blocker.category}`}
-                  style={{ flexShrink: 0, fontSize: '0.7rem', padding: '2px 6px' }}
+            {blockersByCategory.map(([category, group]) => {
+              const leadBlocker = group[0];
+              if (!leadBlocker) return null;
+              return (
+                <div
+                  key={category}
+                  className="dashboard-alert dashboard-alert--error mb-2"
+                  data-testid="export-blocker-item"
+                  data-blocker-category={category}
+                  data-blocker-surface={leadBlocker.owningSurface}
                 >
-                  {blocker.surfaceLabel} →
-                </Link>
-              </div>
-            ))}
+                  <div className="flex items-center justify-between gap-2" style={{ marginBottom: '0.35rem' }}>
+                    <strong>{blockerGroupTitle(leadBlocker.category)}</strong>
+                    <Badge label={`${group.length}`} variant="error" />
+                  </div>
+                  <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+                    {leadBlocker.actionHint}
+                  </p>
+                  <ul className="text-sm" style={{ margin: '0 0 0.5rem 1rem' }}>
+                    {group.slice(0, 3).map((item) => (
+                      <li key={item.message}>{item.message}</li>
+                    ))}
+                    {group.length > 3 && <li>{group.length - 3} more item(s)…</li>}
+                  </ul>
+                  <Link
+                    to={leadBlocker.resolveRoute}
+                    className="btn btn-ghost btn-sm"
+                    data-testid={`blocker-resolve-${leadBlocker.category}`}
+                  >
+                    Open {leadBlocker.surfaceLabel}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -275,9 +323,14 @@ export function ExportPage() {
       {/* Export Actions */}
       <div className="card mb-4" data-testid="export-actions">
         <div className="card-header">
-          <h3 className="card-title">Export Actions</h3>
+          <h3 className="card-title">3) Export</h3>
         </div>
         <div className="card-body">
+          {hasTrueBlockers && (
+            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+              Export actions are listed here for transparency and will unlock after blockers are resolved.
+            </p>
+          )}
           {exportActions.length > 0 ? (
             <div className="flex flex-col gap-2">
               {exportActions.map((action) => {
@@ -312,8 +365,8 @@ export function ExportPage() {
               })}
             </div>
           ) : (
-            <EmptyState
-              message="No export actions are available yet. Complete a guided workflow to enable export options."
+              <EmptyState
+              message="No export actions are available yet. Complete more workflow steps to enable export options."
             />
           )}
         </div>
