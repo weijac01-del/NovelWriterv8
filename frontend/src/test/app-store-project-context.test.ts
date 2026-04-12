@@ -109,6 +109,19 @@ describe('appStore project context', () => {
     expect(state.currentProjectTitle).toBeNull();
   });
 
+  it('clearCurrentProject_with_preserveLastProjectId_false_does_not_retain_stale_id', () => {
+    useAppStore.getState().setCurrentProject(FULL_RECORD);
+    // Simulate what happens when a project is detected as invalid/deleted
+    useAppStore.getState().clearCurrentProject({ preserveLastProjectId: false });
+
+    const state = useAppStore.getState();
+    expect(state.currentProjectId).toBeNull();
+    expect(state.currentProjectTitle).toBeNull();
+    expect(state.currentProjectRecord).toBeNull();
+    // The deleted project ID must NOT be preserved in lastProjectId
+    expect(state.lastProjectId).toBeNull();
+  });
+
   it('rehydrated_lastProjectId_alone_does_not_make_project_commands_available', () => {
     // Simulate rehydration from localStorage
     useAppStore.setState({ lastProjectId: 'PROJ-STALE' });

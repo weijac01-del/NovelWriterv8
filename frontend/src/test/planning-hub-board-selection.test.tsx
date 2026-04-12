@@ -81,6 +81,14 @@ vi.mock('../hooks/useResolvedProject', () => ({
   }),
 }));
 
+vi.mock('../hooks/useProjectHandoffState', () => ({
+  useProjectHandoffState: () => ({
+    handoff: { spec_locked: true, draft_ready: false, draft_blockers: [], actions: {} },
+    isSpecLocked: true,
+    planningPersistence: 'explicit_save',
+  }),
+}));
+
 describe('PlanningHubPage board selection', () => {
   it('renders the planning board with chapter rows from the planning grid', async () => {
     renderWithProviders(<PlanningHubPage />);

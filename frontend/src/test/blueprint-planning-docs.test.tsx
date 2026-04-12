@@ -76,6 +76,9 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
   useProjectHandoffState: () => ({
     handoff: { spec_locked: false, draft_ready: false, draft_blockers: [] },
     isExportReady: false,
+    actions: {},
+    isSpecLocked: false,
+    blueprintPersistence: undefined,
   }),
 }));
 
