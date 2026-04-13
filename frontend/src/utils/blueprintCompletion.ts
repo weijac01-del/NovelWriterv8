@@ -11,12 +11,12 @@ function hasText(value: unknown): boolean {
 }
 
 function hasPositiveNumber(value: unknown): boolean {
-  if (typeof value === 'number') return Number.isFinite(value) && value > 0;
-  if (typeof value === 'string') {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) && parsed > 0;
-  }
-  return false;
+  const numericValue = typeof value === 'number'
+    ? value
+    : typeof value === 'string'
+      ? Number(value)
+      : NaN;
+  return Number.isFinite(numericValue) && numericValue > 0;
 }
 
 function hasListItems(value: unknown, minCount = 1): boolean {
@@ -227,4 +227,3 @@ export function getBlueprintSectionState(
   if (hasAnySectionContent(specValues, childDoc)) return 'in_progress';
   return 'not_started';
 }
-
