@@ -7,6 +7,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
@@ -2321,7 +2322,7 @@ def test_governance_import_failure_blocks_operations(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("export", "TEST-PROJ")
-        raise AssertionError("Expected governance import failure to block operation")
+        pytest.fail("Expected governance import failure to block operation")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 503
         assert isinstance(exc.detail, dict)
@@ -2356,7 +2357,7 @@ def test_governance_blocker_payload_shape_is_actionable(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("draft", "TEST-PROJ", document_id="DOC-1")
-        raise AssertionError("Expected governance blockers to raise HTTPException")
+        pytest.fail("Expected governance blockers to raise HTTPException")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 409
         detail = exc.detail
