@@ -102,7 +102,7 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
     hasEditorialIssues: false,
   }),
   surfaceToPath: vi.fn((s: { surface: string }, projectId: string | null) => {
-    const map: Record<string, string> = { dashboard: '/dashboard', blueprint: '/blueprint', 'writing-studio': '/workstation', 'planning-board': '/planning', export: '/export' };
+    const map: Record<string, string> = { dashboard: '/dashboard', blueprint: '/blueprint', 'writing-studio': '/workstation', 'planning-studio': '/planning', export: '/export' };
     const base = map[s.surface] ?? '/dashboard';
     return projectId ? `${base}?project_id=${projectId}` : base;
   }),

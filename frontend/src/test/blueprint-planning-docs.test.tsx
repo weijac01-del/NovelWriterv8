@@ -45,9 +45,9 @@ describe('Blueprint surface contract', () => {
     expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
     expect(screen.getByText('Cast')).toBeInTheDocument();
-    expect(screen.getByText('World & Continuity Baseline')).toBeInTheDocument();
+    expect(screen.getByText('World & Continuity')).toBeInTheDocument();
     expect(screen.getByText('Chapter Spine')).toBeInTheDocument();
-    expect(screen.getByText('Style / Editorial Intent')).toBeInTheDocument();
+    expect(screen.getByText('Style & Editorial Intent')).toBeInTheDocument();
     expect(screen.getByText('Revision Guardrails')).toBeInTheDocument();
     expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
   });

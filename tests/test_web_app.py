@@ -178,7 +178,7 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
     assert payload["workflow_status"] == "running"
     assert payload["workflow_phase"] == "planning_exists_drafting_not_started"
     assert payload["spec_locked"] is True
-    assert payload["recommended_surfaces"][0]["surface"] == "planning-board"
+    assert payload["recommended_surfaces"][0]["surface"] == "planning-studio"
 
 
 def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
@@ -1627,6 +1627,30 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
     assert updated_row["status"] == "drafting"
     assert updated_row["target_words"] == 1200
+    assert refreshed.json()["sequence_notes"] == ""
+    assert refreshed.json()["planning_notes"] == ""
+
+    sequence_notes_update = client.patch(
+        "/api/workstation/planning-documents/sequence_notes",
+        params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        json={"notes": "Shift the reveal later to protect pacing."},
+    )
+    assert sequence_notes_update.status_code == 200
+
+    planning_notes_update = client.patch(
+        "/api/workstation/planning-documents/planning_notes",
+        params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        json={"notes": "Draft chapter packets only after Blueprint dependencies are clear."},
+    )
+    assert planning_notes_update.status_code == 200
+
+    notes_refreshed = client.get("/api/workstation/planning-grid", params=_ws_params)
+    assert notes_refreshed.status_code == 200
+    assert notes_refreshed.json()["sequence_notes"] == "Shift the reveal later to protect pacing."
+    assert (
+        notes_refreshed.json()["planning_notes"]
+        == "Draft chapter packets only after Blueprint dependencies are clear."
+    )
 
     blocked = client.post(
         "/api/workstation/planning-grid/reorder",

@@ -3,7 +3,7 @@ import {
   buildBlueprintSectionReferences,
   buildPlanningDocumentReferences,
 } from '../utils/workstationReferences';
-import type { ChapterPacket, PlanningRow } from '../types/api';
+import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
 
 const planningRows: PlanningRow[] = [
   {
@@ -73,11 +73,28 @@ describe('workstationReferences', () => {
   });
 
   it('builds planning references from scene cards and chapter packets', () => {
-    const refs = buildPlanningDocumentReferences({ rows: planningRows, packets: chapterPackets });
+    const refs = buildPlanningDocumentReferences({
+      planning: {
+        project_id: 'PROJ-001',
+        spec_id: 'SPEC-1',
+        rows: planningRows,
+        canonical_order: ['ROW-1'],
+        reorder_enabled: true,
+        sequence_notes: 'Check reveal order.',
+        planning_notes: 'Keep chapter prep lean.',
+      } as PlanningGridResponse,
+      packets: chapterPackets,
+    });
 
-    expect(refs.map((ref) => ref.id)).toEqual(['planning-row:ROW-1', 'chapter-packet:CHPK-1']);
-    expect(refs[0].subtitle).toContain('Scene Card');
-    expect(refs[1].preview).toContain('Packet planning notes');
+    expect(refs.map((ref) => ref.id)).toEqual([
+      'chapter-packet:CHPK-1',
+      'scene-card:ROW-1',
+      'sequence-notes',
+      'planning-notes',
+    ]);
+    expect(refs[1].subtitle).toContain('Scene Card');
+    expect(refs[0].preview).toContain('Packet planning notes');
+    expect(refs[2].label).toBe('Sequence Notes');
     expect(refs.every((ref) => ref.readOnly)).toBe(true);
   });
 });
