@@ -1,262 +1,90 @@
 # Document Dependency and Propagation Model
 
-**Project:** NovelWriter
-**Status:** Active canonical reference
-**Date:** 2026-03-31
+**Project:** NovelWriter  
+**Status:** Active canonical reference  
+**Date:** 2026-04-13  
 **Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy
 
-## 1. Purpose
+## 1) Purpose
 
-This document defines how documents relate to each other and what happens when governing documents change.
+Defines canonical dependency and propagation behavior across Blueprint, Planning Studio, and Writing Studio without ownership drift.
 
-It exists because the accepted direction requires:
-- strong linking between documents,
-- explicit downstream awareness,
-- and controlled follow-through behavior,
+## 2) Core dependency law
 
-without creating:
-- silent project-wide auto-rewrite,
-- graph ambiguity,
-- or unmanageable state chaos.
+1. Blueprint governs planning and prose intent upstream.
+2. Planning governs chapter execution posture downstream of Blueprint.
+3. Chapter prose derives from planning + Blueprint constraints.
+4. Dependencies are explicit and traceable.
+5. Propagation is visible and stateful; never silent large-scale rewrite.
 
-## 2. Core Principles
+## 3) Canonical edge types
 
-1. **Everything important may link; not everything should auto-propagate.**
-2. **Propagation is advisory and traceable by default.**
-3. **Harder propagation rules may apply in Quick Draft.**
-4. **Dependency types must be explicit.**
-5. **Impact must be classified.**
-6. **Impact reports must be first-class.**
-7. **Reconcile must be visible, recordable, and stateful.**
-8. **No silent major rewrite.**
-9. **Do not leave dependency semantics as loose metadata blobs.**
+- **governs**
+- **derives_from**
+- **references**
+- **informs**
+- **depends_on**
+- **snapshots**
+- **supersedes**
+- **conflicts_with**
 
-## 3. Canonical Dependency Types
+## 4) Core ownership-aware chains
 
-### Governs
-The upstream document is the formal baseline for downstream work.
+### Blueprint -> Planning chain
+Blueprint Sections govern Planning Documents.
 
-### Derives From
-The downstream document was generated or materially built from the upstream document.
+### Planning -> Prose chain
+Planning Documents govern/inform chapter draft intent.
 
-### References
-The downstream document cites or uses the upstream document as a source of context, but is not formally governed by it.
+### Blueprint -> Prose reference chain
+Writing Studio may reference Blueprint in read-only form while drafting.
 
-### Informs
-The upstream document influences downstream work, but does not strictly govern it.
+## 5) Impact classes
 
-### Depends On
-The downstream document cannot be interpreted or reviewed properly without the upstream document.
+When upstream governing content changes, impact is classified as:
+- none
+- advisory
+- material
+- blocking
+- export-critical
 
-### Snapshots
-The downstream document captures a point-in-time snapshot of upstream content.
+Typical freshness outcomes:
+- advisory -> impacted
+- material -> stale
+- contradiction -> conflicting
+- export-critical contradiction -> conflicting + blocked export state
 
-### Supersedes
-A document version replaces another version for current use.
+## 6) Propagation rules by mode
 
-### Conflicts With
-The document materially contradicts another document or governing rule.
+### Default (Hybrid)
+- detect and classify impact
+- mark affected documents
+- show recommended reconcile actions
+- require explicit accept/defer/reject posture
 
-## 4. Dependency Direction
+### Quick Draft
+- stronger lock and stronger stale/conflict surfacing
+- stricter unblock/reconcile expectations
+- still no silent untraceable major rewrites
 
-The system should be able to answer:
-- What governs this document?
-- What does this document derive from?
-- Which documents depend on this one?
-- Which documents are likely impacted if this changes?
-- Which documents conflict with this one?
+## 7) Surface behavior expectations
 
-## 5. Impact Classification
+- Workflow: simplified impact summaries and next required actions.
+- Planning Studio: planning-impact context relevant to planning edits.
+- Writing Studio: reference + impact visibility for prose drafting; upstream edits remain in owning surfaces.
 
-When an upstream document changes, the system must classify downstream impact as:
-- **none**
-- **advisory**
-- **material**
-- **blocking**
-- **export-critical**
+## 8) Reconcile record requirements
 
-### Typical mapping
-- references/informs changes often -> advisory
-- governs changes often -> material or blocking
-- conflicts_with -> blocking or export-critical
-- snapshot drift may become stale but not always blocking
+Any reconcile action should retain traceable records of:
+- source version,
+- affected version,
+- impact class,
+- action taken,
+- resulting freshness/governance state.
 
-## 6. Freshness Outcomes
+## 9) Anti-confusion enforcement
 
-Impact classification should feed freshness state changes.
-
-### Advisory
-Downstream document becomes:
-- **impacted**
-
-### Material
-Downstream document becomes:
-- **stale**
-
-### Contradiction
-Downstream document becomes:
-- **conflicting**
-
-### Export-critical contradiction
-Downstream document becomes:
-- **conflicting**
-- and export state may become **blocked**
-
-## 7. Impact Report
-
-Impact analysis is a first-class output.
-
-An **impact report** should conceptually identify:
-- source document
-- affected documents
-- dependency type
-- severity
-- resulting freshness states
-- suggested reconcile actions
-
-This report should be visible in Workflow in simplified form and in Writing Studio in full form.
-
-## 8. Default Propagation Behavior
-
-In the default product:
-1. detect impact
-2. generate dependency summary and impact report
-3. mark affected documents
-4. propose suggested updates or reconcile actions
-5. let the writer accept, defer, or reject proposed follow-through
-
-The default behavior is **not**:
-- rewrite every dependent document automatically
-- silently replace approved prose
-- erase version history
-
-## 9. Quick Draft Propagation Behavior
-
-Quick Draft uses stronger propagation expectations.
-
-In Quick Draft:
-- governing lock is stronger
-- downstream generation relies more directly on locked inputs
-- upstream changes should trigger stronger warnings
-- stale/conflicting states should be surfaced more aggressively
-- reconcile may be closer to required than optional
-
-Even here:
-- major changes should still be visible
-- reconcile should still be traceable
-- silent broad rewrite should still be avoided
-
-## 10. Reconcile Model
-
-A reconcile action is a structured response to dependency impact.
-
-Reconcile may:
-- regenerate a derived document
-- update a snapshot
-- create a revision task
-- require manual review
-- clear stale/conflicting flags after confirmation
-
-### Reconciliation record
-Reconcile should produce a record of:
-- source document version
-- affected document version
-- type of impact
-- whether the action was auto-safe, review-required, or manual-only
-- action taken
-- who approved or rejected
-- resulting state
-
-## 11. Chapter-Brief-Centered Dependency Example
-
-The chapter brief is the main downstream governed production unit.
-
-A canonical dependency example is:
-- premise / market positioning / structure / character / world / continuity references govern or inform chapter briefs,
-- chapter briefs derive chapter drafts,
-- chapter drafts derive reverse outlines,
-- revision pass briefs and continuity updates reconnect back into the graph,
-- export and final package assembly depend on the governed downstream record.
-
-## 12. Example Dependency Chains
-
-### Default project planning chain
-Premise -> governs -> Beat Sheet
-Beat Sheet -> governs -> Chapter Outline
-Chapter Outline -> informs -> Chapter Brief
-Character Document -> governs -> Character References in Chapter Brief
-World Notes -> governs -> Continuity Ledger checks
-Chapter Brief -> derives into -> Chapter Draft
-Chapter Draft -> derives into -> Reverse Outline
-Editorial Assessment -> informs -> Revision Plan
-Revision Plan -> governs -> Revision Pass Brief(s)
-
-### Quick Draft chain
-Locked Governing Premise/Blueprint -> governs -> constrained planning payload
-Constrained planning payload -> governs -> chapter generation
-Upstream change -> marks downstream stale/blocking faster than default mode
-
-## 13. Visibility Rules
-
-### Workflow should show
-- key governing links
-- current impacted/stale/conflicting documents
-- next required reconcile action
-- minimal readable dependency summaries
-- impact reports in simplified form
-
-### Writing Studio should show
-- full graph
-- edge types
-- version relationships
-- impact chains
-- reconcile history
-- conflict queues
-- full impact reports
-
-## 14. Data / Type Expectations
-
-The eventual schema/type layer should support:
-- edge type
-- source document id/version
-- target document id/version
-- impact level
-- freshness state
-- reconcile requirement
-- reconcile status
-- human-readable explanation
-
-Dependency relationships should not remain only as:
-- ad hoc arrays,
-- freeform metadata blobs,
-- or human-memory-only assumptions,
-if safe propagation and stale/conflicting handling are expected.
-
-## 15. Explicitly Rejected
-
-This model rejects:
-- one untyped generic “linked_to” relation for everything
-- silent full-project synchronization
-- dependency handling only through human memory
-- burying all impact inside one generic warning banner
-- pretending all link types behave the same way
-
-## 16. Open Questions
-
-1. Which link types should be first-class in the first implementation phase?
-2. Which document relationships should be required versus optional?
-3. Which impact classes should block export or release?
-4. Which reconcile actions can be AI-assisted automatically?
-5. Which edge types need UI surfacing in Workflow versus only in Writing Studio?
-
-## 17. Bottom Line
-
-NovelWriter will use:
-- **typed document dependencies**
-- **classified impact**
-- **impact reports**
-- **freshness states**
-- **visible reconcile behavior**
-- **recorded reconciliation outcomes**
-
-This preserves strong document linking without collapsing into silent auto-rewrite.
+Dependency and propagation behavior must never be documented as permission to:
+- edit Blueprint from Writing Studio,
+- edit Planning Documents from Writing Studio,
+- treat compatibility detail/browser pages as ownership surfaces.

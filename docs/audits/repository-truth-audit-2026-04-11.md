@@ -1,5 +1,8 @@
 # Repository Truth Audit — 2026-04-11
 
+> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
+
+
 ## Bottom-line judgment
 
 **Partially coherent but contains material truth-model risks.**

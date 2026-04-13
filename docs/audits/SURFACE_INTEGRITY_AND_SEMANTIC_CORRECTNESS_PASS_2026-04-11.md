@@ -1,5 +1,8 @@
 # Surface Integrity & Semantic Correctness Pass — 2026-04-11
 
+> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
+
+
 ## 1) Surface Integrity Report
 
 ### B. Internal type leakage

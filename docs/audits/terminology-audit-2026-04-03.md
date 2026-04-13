@@ -1,3 +1,5 @@
+> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
+
 1. Policy summary
 - Writer-facing product language must use canonical terms from `08_CANONICAL_TERMINOLOGY_POLICY.md`: **Workflow** (not run/pipeline), **Document** (not artifact), **Blueprint** (not spec), **Writing Studio** (not workstation), **Readiness / Readiness Check** (not validation), **Advanced Source / Source** (not raw JSON), **Version / Version Tree** (not revision/lineage labels), **Story Controls** (not runtime controls), and **Planning Board** (not planning hub/workspace).
 - Section-level preferred writer-facing labels are binding in visible fields: **Story Structure / Story Structure Framework / Beat Sheet / Chapter Outline**, **Market Positioning / Target Audience / Reader Promise / Comp Titles / Series Plan**, and **World & Setting / Continuity Notes / Story Facts / Setups & Payoffs / Open Threads**.
