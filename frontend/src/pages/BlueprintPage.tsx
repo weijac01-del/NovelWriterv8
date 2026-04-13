@@ -11,7 +11,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
-import { buildChildDocumentPayload, toChildDocumentEditorDraft } from '../utils/childDocuments';
+import { buildChildDocumentPayload } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import {
@@ -23,12 +23,6 @@ import {
 } from '../utils/displayLabels';
 import type { ArtifactSummary, ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_DESCRIPTIONS, CHILD_DOCUMENT_LABELS } from '../types/api';
-import { MarketPositioningEditor } from '../components/blueprint/MarketPositioningEditor';
-import { StoryStructureEditor } from '../components/blueprint/StoryStructureEditor';
-import { CharacterDocumentEditor } from '../components/blueprint/CharacterDocumentEditor';
-import { WorldSettingEditor } from '../components/blueprint/WorldSettingEditor';
-import { ChapterOutlineEditor } from '../components/blueprint/ChapterOutlineEditor';
-import { RevisionPlanEditor } from '../components/blueprint/RevisionPlanEditor';
 import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
 
 interface PlanningDocTemplate {
@@ -349,35 +343,6 @@ const NUMERIC_DESIGN_FIELDS = new Set(
 
 
 /* ------------------------------------------------------------------ */
-/*  Child-doc inline editor                                            */
-/* ------------------------------------------------------------------ */
-
-interface ChildDocEditorFieldsProps {
-  docType: ChildDocumentType;
-  draft: Record<string, unknown>;
-  onChange: (field: string, value: unknown) => void;
-}
-
-function ChildDocEditorFields({ docType, draft, onChange }: ChildDocEditorFieldsProps) {
-  switch (docType) {
-    case 'market_positioning':
-      return <MarketPositioningEditor draft={draft} onChange={onChange} />;
-    case 'story_structure':
-      return <StoryStructureEditor draft={draft} onChange={onChange} />;
-    case 'character_document':
-      return <CharacterDocumentEditor draft={draft} onChange={onChange} />;
-    case 'world_setting':
-      return <WorldSettingEditor draft={draft} onChange={onChange} />;
-    case 'chapter_outline_document':
-      return <ChapterOutlineEditor draft={draft} onChange={onChange} />;
-    case 'revision_plan':
-      return <RevisionPlanEditor draft={draft} onChange={onChange} />;
-    default:
-      return <p className="text-xs text-muted">No editable fields for this document type.</p>;
-  }
-}
-
-/* ------------------------------------------------------------------ */
 /*  Page component                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -469,10 +434,6 @@ export function BlueprintPage() {
   /** Keys that were present (non-empty) in the artifact when editing started. */
   const [originalArtifactKeys, setOriginalArtifactKeys] = useState<Set<string>>(new Set());
   const [originalFieldLocations, setOriginalFieldLocations] = useState<Record<string, ArtifactFieldLocation | null>>({});
-  const [initDocType, setInitDocType] = useState<string | null>(null);
-  // Child-doc inline editor state
-  const [childEditingDocType, setChildEditingDocType] = useState<ChildDocumentType | null>(null);
-  const [childEditDraft, setChildEditDraft] = useState<Record<string, unknown>>({});
 
   // Child documents query — Blueprint-owned planning docs created directly
   const childDocsQuery = useQuery({
@@ -510,38 +471,12 @@ export function BlueprintPage() {
     },
     retry: false,
     onSuccess: (_result, { childDocType }) => {
-      setInitDocType(null);
       queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
-      addToast(`${CHILD_DOCUMENT_LABELS[childDocType]} created and ready to edit.`, 'success');
+      addToast(`${CHILD_DOCUMENT_LABELS[childDocType]} created. Continue in Guided Workflow.`, 'success');
     },
     onError: (error: Error) => {
       addToast(describeApiError(error, `Failed to create planning document: ${error.message}`), 'error');
-    },
-  });
-
-  /** Save edits made to an already-initialized child document. */
-  const saveChildDocEditMutation = useMutation({
-    mutationFn: ({ docType, body }: { docType: ChildDocumentType; body: Record<string, unknown> }) => {
-      if (!currentProjectId) throw new Error('No project selected.');
-      if (!specArtifact?.artifact_id) throw new Error('Blueprint linkage is required before saving planning documents.');
-      return saveChildDocument(currentProjectId, docType, buildChildDocumentPayload({
-        docType,
-        draft: body,
-        parentBlueprintId: specArtifact.artifact_id,
-        projectRecord: currentProjectRecord,
-        existingDocument: childDocByType.get(docType) ?? null,
-      }));
-    },
-    retry: false,
-    onSuccess: (_, { docType }) => {
-      setChildEditingDocType(null);
-      setChildEditDraft({});
-      queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
-      addToast(`${CHILD_DOCUMENT_LABELS[docType]} saved.`, 'success');
-    },
-    onError: (error: Error) => {
-      addToast(describeApiError(error, `Failed to save: ${error.message}`), 'error');
     },
   });
 
@@ -828,18 +763,6 @@ export function BlueprintPage() {
                     Edit Design
                   </button>
                 )}
-                <Link
-                  to={buildProjectPath('/workstation', currentProjectId, { artifact_id: specArtifact.artifact_id })}
-                  className={editing ? 'btn btn-ghost btn-sm' : 'btn btn-secondary btn-sm'}
-                >
-                  Open in Writing Studio
-                </Link>
-                <Link
-                  to={buildProjectPath(`/artifacts/${encodeURIComponent(specArtifact.artifact_id)}`, currentProjectId)}
-                  className="btn btn-ghost btn-sm"
-                >
-                  View Full Details
-                </Link>
               </div>
               {!editing && editBlueprintBlockedReason && (
                 <p className="text-xs text-muted" style={{ marginTop: '0.75rem' }}>
@@ -909,10 +832,6 @@ export function BlueprintPage() {
                 // Child document exists in the child-document API.
                 // Do NOT route childDocId through artifact or workstation routes —
                 // those systems do not recognise Phase 5 child-doc IDs.
-                const isEditingThisDoc = childEditingDocType === template.childDocType;
-                const isSaving =
-                  saveChildDocEditMutation.isPending
-                  && saveChildDocEditMutation.variables?.docType === template.childDocType;
                 return (
                   <div
                     key={`child-${template.type}`}
@@ -930,73 +849,29 @@ export function BlueprintPage() {
                         variant="info"
                       />
                     </div>
-                    {!isEditingThisDoc && (
-                      <>
-                        <ChildDocSummary docType={template.childDocType!} doc={childDoc} />
-                        <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                          Blueprint governs this document. Open it to refine the governed details.
-                        </p>
-                        <button
-                          className="btn btn-secondary btn-sm"
-                          data-testid={`blueprint-edit-child-doc-${template.type}`}
-                          onClick={() => {
-                            setChildEditingDocType(template.childDocType!);
-                            setChildEditDraft(
-                              toChildDocumentEditorDraft(template.childDocType!, childDoc, currentProjectRecord),
-                            );
-                          }}
-                        >
-                          Open / Edit
-                        </button>
-                        {legacyDocs.length > 0 && (
-                          <div className="flex gap-2 flex-wrap" style={{ marginTop: 8 }}>
-                            {legacyDocs.map((doc, index) => (
-                              <Link
-                                key={doc.artifact_id}
-                                to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                                className="btn btn-ghost btn-sm"
-                                data-testid={`blueprint-view-legacy-${template.type}-${index}`}
-                              >
-                                {legacyDocs.length === 1 ? 'View legacy artifact' : `View legacy artifact ${index + 1}`}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </>
-                    )}
-                    {isEditingThisDoc && (
-                      <div style={{ marginTop: 8 }}>
-                        <ChildDocEditorFields
-                          docType={template.childDocType!}
-                          draft={childEditDraft}
-                          onChange={(field, value) =>
-                            setChildEditDraft((prev) => ({ ...prev, [field]: value }))
-                          }
-                        />
-                        <div className="flex gap-2" style={{ marginTop: 8 }}>
-                          <button
-                            className="btn btn-primary btn-sm"
-                            disabled={isSaving}
-                            data-testid={`blueprint-save-child-doc-${template.type}`}
-                            onClick={() =>
-                              saveChildDocEditMutation.mutate({
-                                docType: template.childDocType!,
-                                body: childEditDraft,
-                              })
-                            }
-                          >
-                            {isSaving ? 'Saving…' : 'Save'}
-                          </button>
-                          <button
+                    <ChildDocSummary docType={template.childDocType!} doc={childDoc} />
+                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                      Blueprint governs this document. Continue in Guided Workflow to create or edit full details.
+                    </p>
+                    <button
+                      className="btn btn-secondary btn-sm"
+                      data-testid={`blueprint-edit-child-doc-${template.type}`}
+                      onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
+                    >
+                      Continue in Guided Workflow
+                    </button>
+                    {legacyDocs.length > 0 && (
+                      <div className="flex gap-2 flex-wrap" style={{ marginTop: 8 }}>
+                        {legacyDocs.map((doc, index) => (
+                          <Link
+                            key={doc.artifact_id}
+                            to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
                             className="btn btn-ghost btn-sm"
-                            onClick={() => {
-                              setChildEditingDocType(null);
-                              setChildEditDraft({});
-                            }}
+                            data-testid={`blueprint-view-legacy-${template.type}-${index}`}
                           >
-                            Cancel
-                          </button>
-                        </div>
+                            {legacyDocs.length === 1 ? 'View legacy artifact' : `View legacy artifact ${index + 1}`}
+                          </Link>
+                        ))}
                       </div>
                     )}
                   </div>
@@ -1080,45 +955,20 @@ export function BlueprintPage() {
                       className="btn btn-secondary btn-sm"
                       disabled={isCreating}
                       data-testid={`blueprint-create-${template.type}`}
-                      onClick={() => createChildDocMutation.mutate({ childDocType })}
+                      onClick={() => {
+                        createChildDocMutation.mutate({ childDocType });
+                        navigate(buildProjectPath('/new-run', currentProjectId));
+                      }}
                     >
                       {isCreating ? 'Creating…' : 'Create Document'}
                     </button>
                   ) : (
-                    /* Fallback: guided workflow for types without a direct mapping */
-                    initDocType === template.type ? (
-                      <div
-                        style={{
-                          background: 'var(--color-surface-raised, #f9fafb)',
-                          borderRadius: 'var(--radius-md, 8px)',
-                          padding: '0.75rem',
-                          marginTop: '0.25rem',
-                        }}
-                      >
-                        <p className="text-xs" style={{ marginBottom: '0.5rem', lineHeight: 1.5 }}>
-                          This document type is created by the guided workflow. Start a workflow run from your
-                          Blueprint to generate it. Once created, you can edit it inline here or in Writing Studio.
-                        </p>
-                        <div className="flex gap-2 flex-wrap">
-                          <button
-                            className="btn btn-primary btn-sm"
-                            onClick={() => {
-                              setInitDocType(null);
-                              navigate(buildProjectPath('/new-run', currentProjectId));
-                            }}
-                          >
-                            Start Guided Workflow
-                          </button>
-                          <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(null)}>
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <button className="btn btn-ghost btn-sm" onClick={() => setInitDocType(template.type)}>
-                        Create via Workflow
-                      </button>
-                    )
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
+                    >
+                      Continue in Guided Workflow
+                    </button>
                   )}
                 </div>
               );

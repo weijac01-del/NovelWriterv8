@@ -4,6 +4,16 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
+  This pass is limited to Blueprint-page UX cleanup: removing Blueprint wrapper-style actions,
+  removing inline Foundation Document edit/create boxes, and routing Foundation Document create/edit
+  interactions to the guided workflow surface. It does not change architecture canon, backend contracts,
+  or open issue ledger truth.
+related_code_paths:
+  - frontend/src/pages/BlueprintPage.tsx
+  - frontend/src/test/blueprint-planning-docs.test.tsx
+verification_summary:
+  - "npm test --prefix frontend -- blueprint-planning-docs.test.tsx"
+  - "(cd frontend && npx tsc -b --noEmit)"
   This pass only adjusts frontend shell/navigation chrome and removes redundant cross-surface
   page-local navigation actions. It does not alter backend contracts, governance models, or
   implementation/status truth tracked by CURRENT_STATE or ACTIVE_ISSUES.

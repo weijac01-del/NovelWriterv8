@@ -209,13 +209,12 @@ describe('BlueprintPage planning documents', () => {
     // chapter_outline template owns chapter_outline_document child docs
     const editBtn = await screen.findByTestId('blueprint-edit-child-doc-chapter_outline');
     expect(editBtn).toBeInTheDocument();
-    expect(editBtn).toHaveTextContent('Open / Edit');
+    expect(editBtn).toHaveTextContent('Continue in Guided Workflow');
     expect(screen.getByTestId('blueprint-child-doc-card-chapter_outline')).toBeInTheDocument();
   });
 
-  it('user can open, change a field, and save a child doc via saveChildDocument', async () => {
-    // Use chapter_outline_document — no legacy artifact exists for chapter_outline in the mock.
-    const { listChildDocuments, saveChildDocument } = await import('../api/client');
+  it('routes child-doc edit actions to guided workflow instead of inline card editors', async () => {
+    const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
 
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
@@ -234,40 +233,9 @@ describe('BlueprintPage planning documents', () => {
       total: 1,
     } as never);
 
-    vi.mocked(saveChildDocument).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      document_type: 'chapter_outline_document',
-      document: { metadata: { id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, chapter_count: 30, target_word_count: 90000, chapter_targets: [], pov_plan: 'Third-person limited', cliffhanger_cadence: '' },
-    } as never);
-
     renderWithProviders(<BlueprintPage />);
-
-    // Open the editor
     await user.click(await screen.findByTestId('blueprint-edit-child-doc-chapter_outline'));
-
-    // Chapter count input should be pre-populated
-    const chapterCountInput = screen.getByLabelText('Chapter count');
-    expect(chapterCountInput).toBeInTheDocument();
-    expect((chapterCountInput as HTMLInputElement).value).toBe('24');
-
-    // POV plan input should also be pre-populated
-    expect((screen.getByLabelText('POV plan') as HTMLInputElement).value).toBe('Third-person limited');
-
-    // Edit the chapter count
-    await user.clear(chapterCountInput);
-    await user.type(chapterCountInput, '30');
-
-    // Save
-    await user.click(screen.getByTestId('blueprint-save-child-doc-chapter_outline'));
-
-    // saveChildDocument must be called with the project, doc type, and updated chapter_count
-    await waitFor(() => {
-      expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
-        'PROJ-001',
-        'chapter_outline_document',
-        expect.objectContaining({ chapter_count: 30, pov_plan: 'Third-person limited' }),
-      );
-    });
+    expect(screen.queryByLabelText('Chapter count')).not.toBeInTheDocument();
   });
 
 
@@ -379,76 +347,14 @@ describe('BlueprintPage planning documents', () => {
   it.each<{
     templateType: string;
     docType: ChildDocumentType;
-    changeField: (user: ReturnType<typeof userEvent.setup>) => Promise<void>;
-    reopenAssertion: () => void;
   }>([
-    {
-      templateType: 'character_summary',
-      docType: 'character_document',
-      changeField: async (user) => {
-        await user.click(screen.getByTestId('character-editor-add-character'));
-        await user.type(screen.getByLabelText('Character name'), 'Mara');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('Character name')).toHaveValue('Mara');
-      },
-    },
-    {
-      templateType: 'beat_sheet',
-      docType: 'story_structure',
-      changeField: async (user) => {
-        await user.clear(screen.getByLabelText('Theme statement'));
-        await user.type(screen.getByLabelText('Theme statement'), 'Truth demands sacrifice.');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('Theme statement')).toHaveValue('Truth demands sacrifice.');
-      },
-    },
-    {
-      templateType: 'chapter_outline',
-      docType: 'chapter_outline_document',
-      changeField: async (user) => {
-        await user.clear(screen.getByLabelText('POV plan'));
-        await user.type(screen.getByLabelText('POV plan'), 'Dual POV');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('POV plan')).toHaveValue('Dual POV');
-      },
-    },
-    {
-      templateType: 'world_notes',
-      docType: 'world_setting',
-      changeField: async (user) => {
-        await user.clear(screen.getByLabelText('Setting overview'));
-        await user.type(screen.getByLabelText('Setting overview'), 'A floating city above a drowned coast.');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('Setting overview')).toHaveValue('A floating city above a drowned coast.');
-      },
-    },
-    {
-      templateType: 'theme_statement',
-      docType: 'market_positioning',
-      changeField: async (user) => {
-        await user.clear(screen.getByLabelText('Audience segment'));
-        await user.type(screen.getByLabelText('Audience segment'), 'Adult crossover fantasy readers');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('Audience segment')).toHaveValue('Adult crossover fantasy readers');
-      },
-    },
-    {
-      templateType: 'revision_plan',
-      docType: 'revision_plan',
-      changeField: async (user) => {
-        await user.click(screen.getByTestId('revision-plan-add-priority'));
-        await user.type(screen.getByLabelText('Priority 1 label'), 'Clarify midpoint reveal');
-      },
-      reopenAssertion: () => {
-        expect(screen.getByLabelText('Priority 1 label')).toHaveValue('Clarify midpoint reveal');
-      },
-    },
-  ])('supports create → edit → save → reopen for $docType', async ({ templateType, docType, changeField, reopenAssertion }) => {
+    { templateType: 'character_summary', docType: 'character_document' },
+    { templateType: 'beat_sheet', docType: 'story_structure' },
+    { templateType: 'chapter_outline', docType: 'chapter_outline_document' },
+    { templateType: 'world_notes', docType: 'world_setting' },
+    { templateType: 'theme_statement', docType: 'market_positioning' },
+    { templateType: 'revision_plan', docType: 'revision_plan' },
+  ])('supports create then routes edits to guided workflow for $docType', async ({ templateType, docType }) => {
     const { getArtifacts, listChildDocuments, saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     const childDocs = new Map<ChildDocumentType, Record<string, unknown>>();
@@ -488,18 +394,8 @@ describe('BlueprintPage planning documents', () => {
       expect.objectContaining({ metadata: expect.objectContaining({ type: docType }) }),
     ));
 
-    await user.click(await screen.findByTestId(`blueprint-edit-child-doc-${templateType}`));
-    await changeField(user);
-    await user.click(screen.getByTestId(`blueprint-save-child-doc-${templateType}`));
-
-    await waitFor(() => {
-      const saved = childDocs.get(docType);
-      expect(saved).toBeTruthy();
-    });
-    await waitFor(() => expect(screen.getByTestId(`blueprint-edit-child-doc-${templateType}`)).toBeInTheDocument());
-
     await user.click(screen.getByTestId(`blueprint-edit-child-doc-${templateType}`));
-    reopenAssertion();
+    expect(screen.queryByTestId(`blueprint-save-child-doc-${templateType}`)).not.toBeInTheDocument();
   });
 
   it('scene_cards has no canonical child-doc type: shows workflow path, not Create Document', async () => {
@@ -509,6 +405,6 @@ describe('BlueprintPage planning documents', () => {
     // scene_cards must NOT have a "Create Document" button (it has no canonical child-doc type)
     expect(screen.queryByTestId('blueprint-create-scene_cards')).not.toBeInTheDocument();
     // It must show the workflow path instead
-    expect(screen.getByRole('button', { name: 'Create via Workflow' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Continue in Guided Workflow' }).length).toBeGreaterThan(0);
   });
 });
