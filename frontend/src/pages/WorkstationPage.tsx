@@ -26,6 +26,11 @@ import {
 } from '../utils/workstationReferences';
 import type { ChapterPacket } from '../types/api';
 
+type QueryFailure = {
+  label: string;
+  retry: () => void | Promise<unknown>;
+};
+
 function ChapterEditorPanel({
   packet,
   onClose,
@@ -113,6 +118,18 @@ export function WorkstationPage() {
     enabled: !!specArtifact,
   });
 
+  const queryFailures = [
+    packetsQuery.isError ? { label: 'chapter packets', retry: () => packetsQuery.refetch() } : null,
+    planningQuery.isError ? { label: 'planning materials', retry: () => planningQuery.refetch() } : null,
+    childDocsQuery.isError ? { label: 'Blueprint references', retry: () => childDocsQuery.refetch() } : null,
+    artifactsQuery.isError ? { label: 'Blueprint status', retry: () => artifactsQuery.refetch() } : null,
+    specArtifact && specDetailQuery.isError ? { label: 'Blueprint details', retry: () => specDetailQuery.refetch() } : null,
+  ].filter(Boolean) as QueryFailure[];
+
+  const retryFailedQueries = () => {
+    queryFailures.forEach((failure) => failure.retry());
+  };
+
   const packets = useMemo(() => packetsQuery.data?.packets ?? [], [packetsQuery.data?.packets]);
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
@@ -166,7 +183,14 @@ export function WorkstationPage() {
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
 
-  if (resolution === 'resolving' || packetsQuery.isLoading || planningQuery.isLoading || childDocsQuery.isLoading) {
+  if (
+    resolution === 'resolving'
+    || packetsQuery.isLoading
+    || planningQuery.isLoading
+    || childDocsQuery.isLoading
+    || artifactsQuery.isLoading
+    || (!!specArtifact && specDetailQuery.isLoading)
+  ) {
     return <LoadingSpinner message="Loading Writing Studio…" />;
   }
 
@@ -179,7 +203,32 @@ export function WorkstationPage() {
     );
   }
 
-  const specLocked = Boolean(specArtifact?.lock_status === 'locked');
+  if (queryFailures.length > 0) {
+    const failedLabels = queryFailures.map((failure) => failure.label).join(', ');
+    return (
+      <EmptyState
+        variant="error"
+        title="Couldn’t load Writing Studio"
+        message="Writing Studio needs chapter, planning, and Blueprint context before chapter prose can open."
+        detail={`Retry to restore: ${failedLabels}. Writing Studio stays blocked until that context is restored.`}
+        action={{ label: 'Retry', onClick: retryFailedQueries }}
+      />
+    );
+  }
+
+  if (!specArtifact) {
+    return (
+      <EmptyState
+        variant="error"
+        title="Blueprint is required before Writing Studio can open"
+        message="Writing Studio writes chapter prose downstream of Blueprint and Planning Studio."
+        detail="Retry to restore the project Blueprint before opening chapter prose."
+        action={{ label: 'Retry', onClick: () => artifactsQuery.refetch() }}
+      />
+    );
+  }
+
+  const specLocked = specArtifact.lock_status === 'locked';
 
   return (
     <div data-testid="writing-studio-page">

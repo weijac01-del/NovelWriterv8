@@ -126,4 +126,89 @@ describe('Writing Studio', () => {
     expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();
   });
+
+  it('shows an explicit error state when chapter packets fail to load and recovers on retry', async () => {
+    const { getChapterPackets } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(getChapterPackets).mockRejectedValueOnce(new Error('Chapter packets unavailable'));
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Couldn’t load Writing Studio')).toBeInTheDocument();
+    expect(screen.getByText(/Retry to restore: chapter packets\./i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+    await waitFor(() => expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument());
+  });
+
+  it('shows an explicit error state when planning materials fail to load and recovers on retry', async () => {
+    const { getPlanningGrid } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(getPlanningGrid).mockRejectedValueOnce(new Error('Planning unavailable'));
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Couldn’t load Writing Studio')).toBeInTheDocument();
+    expect(screen.getByText(/Retry to restore: planning materials\./i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+    await waitFor(() => expect(screen.getByText('Planning Documents')).toBeInTheDocument());
+  });
+
+  it('shows an explicit error state when Blueprint references fail to load and recovers on retry', async () => {
+    const { listChildDocuments } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(listChildDocuments).mockRejectedValueOnce(new Error('Child docs unavailable'));
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Couldn’t load Writing Studio')).toBeInTheDocument();
+    expect(screen.getByText(/Retry to restore: Blueprint references\./i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+  });
+
+  it('shows an explicit error state when Blueprint status fails to load and recovers on retry', async () => {
+    const { getArtifacts } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(getArtifacts).mockRejectedValueOnce(new Error('Blueprint status unavailable'));
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Couldn’t load Writing Studio')).toBeInTheDocument();
+    expect(screen.getByText(/Retry to restore: Blueprint status\./i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+  });
+
+  it('shows an explicit error state when Blueprint details fail to load and recovers on retry', async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockRejectedValueOnce(new Error('Blueprint details unavailable'));
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Couldn’t load Writing Studio')).toBeInTheDocument();
+    expect(screen.getByText(/Retry to restore: Blueprint details\./i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+  });
+
+  it('blocks Writing Studio if the project Blueprint is missing instead of opening in a degraded state', async () => {
+    const { getArtifacts } = await import('../api/client');
+    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('Blueprint is required before Writing Studio can open')).toBeInTheDocument();
+    expect(screen.queryByTestId('writing-studio-chapter-list')).not.toBeInTheDocument();
+  });
 });
