@@ -14,7 +14,7 @@ export function PlanningHubBoardRow({ board }: PlanningHubBoardRowProps) {
           <h3>{board.branch_label || 'Planning Studio'}</h3>
           <span className="planning-hub-board-run">Workflow {board.run_id.slice(0, 8)}</span>
         </div>
-        <p className="planning-hub-board-summary">{board.summary || 'Structured chapter planning board for this workflow.'}</p>
+        <p className="planning-hub-board-summary">{board.summary || 'Structured chapter planning materials for this workflow.'}</p>
         <div className="planning-hub-board-meta">
           <span>{board.chapter_count} {board.chapter_count === 1 ? 'chapter' : 'chapters'}</span>
           <span>Updated {new Date(board.updated_at).toLocaleDateString()}</span>

@@ -13,6 +13,7 @@ import { useAppStore } from '../store/appStore';
 import type { ArtifactSummary } from '../types/api';
 import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { classifyWriterDocumentType, WRITER_SURFACE_LABELS } from '../config/surfaceModel';
 import '../styles/workspace-density.css';
 
 const SORT_OPTIONS = [
@@ -20,6 +21,25 @@ const SORT_OPTIONS = [
   { label: 'Document Type (Z-A)', value: 'type-desc' },
   { label: 'Document Type', value: 'type' },
 ];
+
+function getOwnedSurfacePath(type: string, projectId: string | null | undefined): string | null {
+  if (!projectId) return null;
+  if (!projectId) return null;
+  const documentClass = classifyWriterDocumentType(type);
+  if (documentClass === 'blueprint_section') return buildProjectPath('/blueprint', projectId);
+  if (documentClass === 'planning_document') return buildProjectPath('/planning', projectId);
+  if (documentClass === 'chapter_text') return buildProjectPath('/workstation', projectId);
+  return null;
+}
+
+function getOwnedSurfaceLabel(type: string, projectId?: string | null): string | null {
+  if (!projectId) return null;
+  const documentClass = classifyWriterDocumentType(type);
+  if (documentClass === 'blueprint_section') return WRITER_SURFACE_LABELS.blueprint;
+  if (documentClass === 'planning_document') return WRITER_SURFACE_LABELS.planning_studio;
+  if (documentClass === 'chapter_text') return WRITER_SURFACE_LABELS.writing_studio;
+  return null;
+}
 
 export function ArtifactBrowserPage() {
   const navigate = useNavigate();
@@ -140,6 +160,16 @@ export function ArtifactBrowserPage() {
     navigate(buildProjectPath(path, row.project_id ?? null));
   }, [navigate, setCurrentProject]);
 
+  const openOwningSurface = useCallback((row: ArtifactSummary) => {
+    const ownedSurfacePath = getOwnedSurfacePath(row.type, row.project_id);
+    if (ownedSurfacePath) {
+      if (row.project_id) setCurrentProject(row.project_id);
+      navigate(ownedSurfacePath);
+      return;
+    }
+    openArtifactRoute(`/editor/${encodeURIComponent(row.artifact_id)}`, row);
+  }, [navigate, openArtifactRoute, setCurrentProject]);
+
   const columns = [
     {
       key: 'type',
@@ -153,8 +183,15 @@ export function ArtifactBrowserPage() {
     },
     {
       key: 'summary',
-      label: 'Document Type',
-      render: () => <span className="text-sm">Ready to open in Writing Studio</span>,
+      label: 'Owning Surface',
+      render: (row: ArtifactSummary) => {
+        const ownedSurfaceLabel = getOwnedSurfaceLabel(row.type, row.project_id);
+        return (
+          <span className="text-sm">
+            {ownedSurfaceLabel ? `Open in ${ownedSurfaceLabel}` : 'Open in Document Editor'}
+          </span>
+        );
+      },
     },
     {
       key: 'revision',
@@ -200,10 +237,10 @@ export function ArtifactBrowserPage() {
             className="btn btn-ghost btn-sm"
             onClick={(e) => {
               e.stopPropagation();
-              openArtifactRoute(`/editor/${encodeURIComponent(row.artifact_id)}`, row);
+              openOwningSurface(row);
             }}
           >
-            ✏️ Edit
+            ✏️ {getOwnedSurfaceLabel(row.type, row.project_id) ? `Open ${getOwnedSurfaceLabel(row.type, row.project_id)}` : 'Edit'}
           </button>
         </div>
       ),
@@ -218,7 +255,7 @@ export function ArtifactBrowserPage() {
         <div className="page-header">
           <div>
             <h1 className="page-title">Document Library</h1>
-            <p className="page-subtitle">Browse and manage all project documents — Blueprints, chapters, planning boards, and more.</p>
+            <p className="page-subtitle">Browse project documents and route each one to its owning surface — Blueprint, Planning Studio, Writing Studio, or document detail.</p>
           </div>
           <div className="flex gap-2">
             <button className="btn btn-secondary" onClick={() => setScope('global')}>
@@ -251,7 +288,7 @@ export function ArtifactBrowserPage() {
 
   return (
     <div className="workspace-density workspace-library-page">
-      {/* Secondary-view notice: Document Library is absorbed into Writing Studio */}
+      {/* Secondary-view notice: Document Library now routes users back to owning surfaces */}
       <div
         className="card"
         style={{
@@ -263,12 +300,12 @@ export function ArtifactBrowserPage() {
         data-testid="artifact-browser-secondary-notice"
       >
         <p className="text-sm" style={{ margin: 0 }}>
-          <strong>Document Library is now integrated in Writing Studio.</strong>{' '}
-          All document search, filter, preview, and editing tasks belong in{' '}
-          <a href={currentProjectId ? `/workstation?project_id=${encodeURIComponent(currentProjectId)}` : '/workstation'} className="text-sm" style={{ textDecoration: 'underline' }}>
-            Writing Studio
-          </a>
-          . This page is a compatibility view for direct links only.
+          <strong>Document Library is now a compatibility view.</strong>{' '}
+          Use{' '}
+          <a href={buildProjectPath('/blueprint', currentProjectId)} className="text-sm" style={{ textDecoration: 'underline' }}>Blueprint</a>,{' '}
+          <a href={buildProjectPath('/planning', currentProjectId)} className="text-sm" style={{ textDecoration: 'underline' }}>Planning Studio</a>, or{' '}
+          <a href={buildProjectPath('/workstation', currentProjectId)} className="text-sm" style={{ textDecoration: 'underline' }}>Writing Studio</a>{' '}
+          based on the material you are opening. This page remains available for direct links, search, and preview only.
         </p>
       </div>
       <div className="page-header workspace-library-header">

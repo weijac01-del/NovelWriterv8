@@ -105,7 +105,9 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Workflow History/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Planning Studio/i })).not.toBeInTheDocument();
   });
 
   it('shows an explicit no-project state instead of loading project data implicitly', async () => {

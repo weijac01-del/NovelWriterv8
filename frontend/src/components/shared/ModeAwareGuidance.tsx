@@ -2,7 +2,7 @@
  * ModeAwareGuidance — shows mode-specific warnings, readiness info,
  * and action guidance based on the current project's workflow mode.
  *
- * Used in Workflow, Writing Studio, Planning Board, and other
+ * Used in Workflow, Writing Studio, Planning Studio, and other
  * project-facing surfaces that benefit from mode-context awareness.
  */
 

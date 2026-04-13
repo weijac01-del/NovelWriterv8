@@ -99,10 +99,8 @@ vi.mock('../hooks/useResolvedProject', () => ({
   }),
 }));
 
-let tiptapCallCount = 0;
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
   TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (v: string) => void }) => {
-    tiptapCallCount++;
     return (
       <div>
         <div data-testid="manuscript-editor-surface">{content}</div>
@@ -115,7 +113,6 @@ vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
 describe('Writing Studio editor contract', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    tiptapCallCount = 0;
   });
 
   it('chapter list shows only chapter packets — no Blueprint artifact entries', async () => {

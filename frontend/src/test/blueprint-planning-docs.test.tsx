@@ -87,4 +87,34 @@ describe('Blueprint surface contract', () => {
     expect(screen.getByLabelText('Tone')).toBeInTheDocument();
     expect(screen.queryByLabelText('Title')).not.toBeInTheDocument();
   });
+
+  it('opens Create Section in a true full-screen modal and closes cleanly', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-create-section-revision_guardrails'));
+
+    const overlay = screen.getByTestId('blueprint-section-modal-overlay');
+    const modal = screen.getByTestId('blueprint-section-modal');
+    expect(modal).toBeInTheDocument();
+    expect(overlay).toHaveStyle({ inset: '0px', background: 'rgba(0,0,0,0.65)' });
+    expect(modal).toHaveStyle({ width: '100%', height: '100%', borderRadius: '0' });
+    expect(document.body.style.overflow).toBe('hidden');
+
+    await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
+    expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('supports Escape to close the Blueprint Section modal without leaving Blueprint', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-sections')).toBeInTheDocument();
+  });
 });

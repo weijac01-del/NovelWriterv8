@@ -88,9 +88,14 @@ vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: vi.fn().mockReturnValue({
     currentProjectId: 'PROJ-001',
     currentProjectTitle: 'Archive Siege',
+    currentProjectRecord: null,
     requestedProjectId: 'PROJ-001',
+    routeProjectId: 'PROJ-001',
     resolution: 'resolved',
+    isResolving: false,
     hasProject: true,
+    setCurrentProject: vi.fn(),
+    clearCurrentProject: vi.fn(),
   }),
 }));
 
@@ -112,9 +117,14 @@ describe('Writing Studio boundary enforcement', () => {
     vi.mocked(useResolvedProject).mockReturnValueOnce({
       currentProjectId: null,
       currentProjectTitle: null,
+      currentProjectRecord: null,
       requestedProjectId: null,
-      resolution: 'idle',
+      routeProjectId: null,
+      resolution: 'missing',
+      isResolving: false,
       hasProject: false,
+      setCurrentProject: vi.fn(),
+      clearCurrentProject: vi.fn(),
     });
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(screen.getByText('Open a project to start using Writing Studio.')).toBeInTheDocument();

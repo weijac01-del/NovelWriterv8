@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ArtifactBrowserPage } from '../pages/ArtifactBrowserPage';
-import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn(),
@@ -10,6 +11,12 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifacts, getArtifactDetail } from '../api/client';
+
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
 
 const mockedArtifacts = [
   { artifact_id: 'artifact-a', type: 'novel_spec', producer_step: 'spec', checkpoint_id: 'run-1', project_id: 'proj-1' },
@@ -54,5 +61,37 @@ describe('artifact browser', () => {
         project_id: 'TEST-001',
       });
     });
+  });
+
+  it('routes Blueprint-owned artifacts back to Blueprint instead of generic Writing Studio/edit flows', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts" element={<ArtifactBrowserPage />} />
+        <Route path="/blueprint" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByText('artifact-a')).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: '✏️ Open Blueprint' }));
+    expect(screen.getByTestId('location-echo')).toHaveTextContent('/blueprint?project_id=proj-1');
+  });
+
+  it('routes planning artifacts back to Planning Studio instead of editing them in Writing Studio', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts" element={<ArtifactBrowserPage />} />
+        <Route path="/planning" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByText('artifact-b')).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
+    expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?project_id=proj-2');
   });
 });

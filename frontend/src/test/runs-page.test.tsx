@@ -106,7 +106,7 @@ describe('runs page', () => {
     renderWithProviders(
       <Routes>
         <Route path="/runs" element={<RunsPage />} />
-        <Route path="/projects" element={<LocationEcho />} />
+        <Route path="/new-run" element={<LocationEcho />} />
       </Routes>,
       ['/runs'],
       { project: DEFAULT_TEST_PROJECT },
@@ -116,8 +116,8 @@ describe('runs page', () => {
       expect(screen.getByText('run-unscoped')).toBeInTheDocument();
     });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Writing Studio' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open Workflow' }));
 
-    expect(screen.getByText('/projects')).toBeInTheDocument();
+    expect(screen.getByText('/new-run?run_id=run-unscoped&resume=1')).toBeInTheDocument();
   });
 });

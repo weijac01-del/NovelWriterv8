@@ -373,9 +373,7 @@ describe('editor page', () => {
     await userEvent.type(summaryInput, ' updated');
     await waitFor(() => expect(screen.getByText(/Documents Affected by This Change/i)).toBeInTheDocument());
 
-    expect(screen.getByRole('link', { name: 'Workflow History' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Writing Studio' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Progress & Quality' })).toBeInTheDocument();
+    expect(screen.getByText(/Use the global rail or project rail to review impacted surfaces\./i)).toBeInTheDocument();
     expect(screen.getAllByText(/must be reconciled/i).length).toBeGreaterThan(0);
   });
 

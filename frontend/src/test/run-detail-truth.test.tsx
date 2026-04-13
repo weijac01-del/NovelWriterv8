@@ -32,9 +32,9 @@ describe('run detail page truth', () => {
 
     // Status badge should show 'completed', not 'unknown'
     await waitFor(() => {
-      expect(screen.getByText('completed')).toBeInTheDocument();
+      expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
-    expect(screen.queryByText('unknown')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Unknown/i)).not.toBeInTheDocument();
   });
 
   it('shows meaningful duration in timeline entries', async () => {
@@ -78,7 +78,7 @@ describe('run detail page truth', () => {
       expect(screen.getByText('concept_evaluation')).toBeInTheDocument();
     });
     // Should show status but not an empty " — " string
-    expect(screen.getByText('completed')).toBeInTheDocument();
+    expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
   });
 
   // WS-4A — What's Next? card in RunDetailPage
@@ -114,7 +114,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-005');
 
     await waitFor(() => {
-      expect(screen.getByText('running')).toBeInTheDocument();
+      expect(screen.getAllByText(/In Progress|Running/i).length).toBeGreaterThan(0);
     });
     expect(screen.queryByText("What's Next?")).not.toBeInTheDocument();
   });
@@ -150,7 +150,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-007');
 
     await waitFor(() => {
-      expect(screen.getByText('completed')).toBeInTheDocument();
+      expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
@@ -173,7 +173,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-008');
 
     await waitFor(() => {
-      expect(screen.getByText('completed')).toBeInTheDocument();
+      expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
     expect(screen.queryByText(/Data may be stale/)).not.toBeInTheDocument();
   });
@@ -245,7 +245,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-NOPROJ');
 
     await waitFor(() => {
-      expect(screen.getByText('completed')).toBeInTheDocument();
+      expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
 
     // The breadcrumb link to "Workflow History" must not include a project_id

@@ -14,7 +14,7 @@
  *   workflow. The user stays in the Blueprint product context.
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import type { ChildDocumentType } from '../../types/api';
 import type { BlueprintSectionDef } from '../../config/blueprintSections';
 import type { ChildDocEditorProps } from './MarketPositioningEditor';
@@ -246,6 +246,7 @@ export function BlueprintSectionModal({
 
   // --- Child-doc state ---
   const [childDocDraft, setChildDocDraft] = useState<Record<string, unknown>>({});
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   // Hydrate draft when modal opens
   useEffect(() => {
@@ -259,9 +260,27 @@ export function BlueprintSectionModal({
     if (!isSpecFields || isComposite) {
       setChildDocDraft(buildChildDocDraft(childDoc));
     }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
     // Re-hydrate only when the section changes or the modal re-opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, section.key]);
+  }, [isOpen, section.key, onClose]);
 
   // --- Save handlers ---
   const handleSaveSpec = useCallback(() => {
@@ -312,7 +331,8 @@ export function BlueprintSectionModal({
         data-testid="blueprint-section-modal"
         role="dialog"
         aria-modal="true"
-        aria-label={`${section.label} — Blueprint Section`}
+        aria-labelledby={`blueprint-section-modal-title-${section.key}`}
+        aria-describedby={`blueprint-section-modal-description-${section.key}`}
       >
         {/* ── Header ── */}
         <div style={modalHeaderStyle}>
@@ -329,11 +349,11 @@ export function BlueprintSectionModal({
             >
               Blueprint Section
             </div>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h2 id={`blueprint-section-modal-title-${section.key}`} style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <span aria-hidden="true">{section.icon}</span>
               {section.label}
             </h2>
-            <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+            <p id={`blueprint-section-modal-description-${section.key}`} style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
               {section.description}
             </p>
           </div>

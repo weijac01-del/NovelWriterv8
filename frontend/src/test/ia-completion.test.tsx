@@ -113,21 +113,22 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
 // ---------------------------------------------------------------------------
 
 describe('ArtifactBrowserPage — secondary view demotion', () => {
-  it('shows a secondary-view notice that Document Library is integrated in Writing Studio', async () => {
+  it('shows a secondary-view notice that Document Library is now a compatibility view', async () => {
     renderWithProviders(<ArtifactBrowserPage />);
 
     const notice = await screen.findByTestId('artifact-browser-secondary-notice');
     expect(notice).toBeInTheDocument();
-    expect(notice.textContent).toMatch(/Document Library is now integrated in Writing Studio/i);
+    expect(notice.textContent).toMatch(/Document Library is now a compatibility view/i);
   });
 
-  it('links to Writing Studio from the secondary notice', async () => {
+  it('links to the owning surfaces from the secondary notice', async () => {
     renderWithProviders(<ArtifactBrowserPage />);
 
     const notice = await screen.findByTestId('artifact-browser-secondary-notice');
-    const link = notice.querySelector('a');
-    expect(link).not.toBeNull();
-    expect(link?.getAttribute('href')).toMatch(/workstation/i);
+    const links = Array.from(notice.querySelectorAll('a')).map((link) => link.getAttribute('href') ?? '');
+    expect(links.some((href) => /blueprint/i.test(href))).toBe(true);
+    expect(links.some((href) => /planning/i.test(href))).toBe(true);
+    expect(links.some((href) => /workstation/i.test(href))).toBe(true);
   });
 
   it('still renders the document list for backward compat / deep links', async () => {

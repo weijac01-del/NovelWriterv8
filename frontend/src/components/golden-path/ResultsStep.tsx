@@ -536,7 +536,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               <div className="gp-result-export-zip">
                 <h4 className="gp-result-export-zip-title">Complete Project Archive</h4>
                 <p className="gp-result-export-zip-copy">
-                  Includes the final manuscript, novel blueprint, planning board, and editorial assessments in a single organized folder.
+                  Includes the final manuscript, Blueprint, Planning Studio materials, and editorial assessments in a single organized folder.
                 </p>
                 <a
                   href={`/api/export-center/zip?run_id=${encodeURIComponent(runId)}`}
