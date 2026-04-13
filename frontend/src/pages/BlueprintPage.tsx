@@ -49,6 +49,8 @@ import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blu
 /* ------------------------------------------------------------------ */
 
 type SectionState = 'not_started' | 'in_progress' | 'complete';
+const COMPLETE_SPEC_FIELD_GAP = 1;
+const PREMISE_POSITIONING_COMPLETE_FIELDS = 7;
 
 function hasValue(value: unknown): boolean {
   if (typeof value === 'string') return value.trim().length > 0;
@@ -75,13 +77,8 @@ function getSpecFieldsSectionState(
     .map((fieldDef) => getFieldFromArtifact(specDetail, fieldDef.key));
   const completedCount = countCompletedFields(values);
   if (completedCount === 0) return 'not_started';
-  if (completedCount >= Math.max(1, values.length - 1)) return 'complete';
-  for (const group of BOOK_DESIGN_EDIT_GROUPS.filter((item) => !groups || groups.includes(item.label))) {
-    for (const fieldDef of group.fields) {
-      if (getFieldFromArtifact(specDetail, fieldDef.key)) return 'in_progress';
-    }
-  }
-  return 'not_started';
+  if (completedCount >= Math.max(1, values.length - COMPLETE_SPEC_FIELD_GAP)) return 'complete';
+  return 'in_progress';
 }
 
 function getChildSectionState(sectionKey: string, childDoc: Record<string, unknown> | undefined): SectionState {
@@ -159,7 +156,7 @@ function getCompositeSectionState(
       childDoc?.promise_statement,
       childDoc?.comps_shape,
     ]);
-    if (completed >= 7) return 'complete';
+    if (completed >= PREMISE_POSITIONING_COMPLETE_FIELDS) return 'complete';
   }
   if (specState === 'not_started' && !childDoc) return 'not_started';
   return specState === 'complete' && childDoc ? 'complete' : 'in_progress';

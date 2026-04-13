@@ -1,6 +1,9 @@
 import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
 
 export type PlanningDocumentCompletionState = 'not_started' | 'in_progress' | 'complete';
+const COMPLETE_NOTES_LENGTH = 80;
+const COMPLETE_SCENE_CARD_FIELDS = 4;
+const COMPLETE_SCENE_CARD_NOTES_LENGTH = 40;
 
 export type PlanningDocumentItem =
   | {
@@ -43,7 +46,7 @@ export type PlanningDocumentItem =
 function completionFromText(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (trimmed.length < 80) return 'in_progress';
+  if (trimmed.length < COMPLETE_NOTES_LENGTH) return 'in_progress';
   return 'complete';
 }
 
@@ -56,7 +59,10 @@ function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionSt
     row.notes,
   ].filter((value) => String(value ?? '').trim().length > 0).length;
   if (populatedFieldCount === 0) return 'not_started';
-  if (populatedFieldCount >= 4 && row.notes.trim().length >= 40) return 'complete';
+  if (
+    populatedFieldCount >= COMPLETE_SCENE_CARD_FIELDS
+    && row.notes.trim().length >= COMPLETE_SCENE_CARD_NOTES_LENGTH
+  ) return 'complete';
   return 'in_progress';
 }
 
@@ -64,7 +70,10 @@ function completionFromChapterPacket(packet: ChapterPacket): PlanningDocumentCom
   const planningNotes = String(packet.planning_snapshot?.planning_notes ?? '').trim();
   const summary = String(packet.planning_snapshot?.summary ?? '').trim();
   if (!packet.title.trim() && !planningNotes && !summary) return 'not_started';
-  if (packet.title.trim() && (planningNotes.length >= 80 || summary.length >= 80)) return 'complete';
+  if (
+    packet.title.trim()
+    && (planningNotes.length >= COMPLETE_NOTES_LENGTH || summary.length >= COMPLETE_NOTES_LENGTH)
+  ) return 'complete';
   return 'in_progress';
 }
 
@@ -122,4 +131,3 @@ export function buildPlanningDocumentItems(
     },
   ];
 }
-
