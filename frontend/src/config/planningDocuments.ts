@@ -112,6 +112,14 @@ export function buildPlanningDocumentItems(
   packets: ChapterPacket[],
 ): PlanningDocumentItem[] {
   const rows = planning?.rows ?? [];
+  const sequenceNotes = typeof planning?.sequence_notes === 'string' ? planning.sequence_notes : '';
+  const planningNotes = typeof planning?.planning_notes === 'string' ? planning.planning_notes : '';
+  const hasStandaloneNotes = sequenceNotes.trim().length > 0 || planningNotes.trim().length > 0;
+
+  if (!rows.length && !packets.length && !hasStandaloneNotes) {
+    return [];
+  }
+
   const sceneCards: PlanningDocumentItem[] = rows.map((row) => ({
     id: `scene-card:${row.id}`,
     kind: 'scene_card',
@@ -134,9 +142,6 @@ export function buildPlanningDocumentItems(
     completionState: completionFromChapterPacket(packet),
     packet,
   }));
-
-  const sequenceNotes = String(planning?.sequence_notes ?? '');
-  const planningNotes = String(planning?.planning_notes ?? '');
 
   return [
     ...chapterPackets,

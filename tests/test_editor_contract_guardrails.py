@@ -18,12 +18,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
 from novelwriter.web import app as web_app_module
 from novelwriter.web.archive_siege_seed import (
-    ARCHIVE_SIEGE_DEMO_PROJECT_ID,
     ARCHIVE_SIEGE_MANUSCRIPT_IDS,
     ARCHIVE_SIEGE_SPEC_ID,
 )
@@ -108,12 +106,25 @@ class TestEditorProfileEndpointStrictness:
             "Novel spec profile must declare writer-facing Blueprint sections"
         )
         section_ids = {section["id"] for section in profile["writer_sections"]}
-        assert {"premise-positioning", "story-structure", "cast", "world-continuity", "chapter-outline", "story-controls"} <= section_ids
+        assert {
+            "premise-positioning",
+            "story-structure",
+            "cast",
+            "world-continuity",
+            "chapter-outline",
+            "story-controls",
+        } <= section_ids
         field_labels = profile.get("field_labels", {})
         assert field_labels.get("style_controls.palette_id") == "Style Direction"
-        assert field_labels.get("runtime_controls.selected_packs.editorial_rule_pack_id") == "Editorial Rules"
+        assert (
+            field_labels.get("runtime_controls.selected_packs.editorial_rule_pack_id")
+            == "Editorial Rules"
+        )
         field_options = profile.get("field_options", {})
-        assert any(option["label"] for option in field_options.get("style_controls.palette_id", [])), (
+        assert any(
+            option["label"]
+            for option in field_options.get("style_controls.palette_id", [])
+        ), (
             "Novel spec profile must provide writer-facing style direction options"
         )
 
@@ -223,7 +234,11 @@ class TestEditorProfileEndpointStrictness:
         )
         detail = resp.json().get("detail", {})
         detail_str = str(detail)
-        assert "unsupported_custom_type_xyz" in detail_str or "not supported" in detail_str.lower() or "Editing is not supported" in detail_str, (
+        assert (
+            "unsupported_custom_type_xyz" in detail_str
+            or "not supported" in detail_str.lower()
+            or "Editing is not supported" in detail_str
+        ), (
             "422 response must name the unsupported type in the error detail"
         )
 
@@ -334,7 +349,8 @@ class TestManuscriptSaveStrictness:
             json={"payload": payload, "editor": "test", "create_revision": False},
         )
         assert resp.status_code == 400, (
-            f"Non-canonical manuscript.html shape must be rejected with 400, not {resp.status_code}. "
+            "Non-canonical manuscript.html shape must be rejected "
+            f"with 400, not {resp.status_code}. "
             "Save-time coercion of non-canonical shapes is the wrong contract."
         )
         detail = str(resp.json().get("detail", {}))
@@ -550,7 +566,12 @@ class TestProfileDetailConsistency:
         assert len(props) > 0, "json_schema properties must not be empty"
 
         # Novel spec specific: must declare key structural sections
-        expected_keys = {"metadata", "story_architecture", "commercial_positioning", "style_controls"}
+        expected_keys = {
+            "metadata",
+            "story_architecture",
+            "commercial_positioning",
+            "style_controls",
+        }
         missing_keys = expected_keys - set(props.keys())
         assert not missing_keys, (
             f"Novel spec json_schema is missing expected top-level keys: {missing_keys}. "
@@ -572,6 +593,8 @@ class TestProfileDetailConsistency:
         profile_type = profile_resp.json()["artifact_type"]
 
         assert detail_type == profile_type, (
-            f"Detail artifact_type='{detail_type}' must match profile.artifact_type='{profile_type}'. "
+            "Detail "
+            f"artifact_type='{detail_type}' must match "
+            f"profile.artifact_type='{profile_type}'. "
             "Profile and detail must agree on the artifact type — no silent mismatch."
         )

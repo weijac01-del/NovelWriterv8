@@ -35,7 +35,12 @@ from novelwriter.models import (
 # Durable local storage (project-state aligned file persistence)
 # ---------------------------------------------------------------------------
 
-_STATE_ROOT = Path(__file__).resolve().parents[2] / "pipeline" / "06_EXPORTS" / "child_document_state"
+_STATE_ROOT = (
+    Path(__file__).resolve().parents[2]
+    / "pipeline"
+    / "06_EXPORTS"
+    / "child_document_state"
+)
 _STATE_ROOT.mkdir(parents=True, exist_ok=True)
 
 

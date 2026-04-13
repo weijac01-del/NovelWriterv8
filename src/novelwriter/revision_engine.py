@@ -298,7 +298,9 @@ class DevelopmentalReviser:
             field_name="setting_plan",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else character_document
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
@@ -390,7 +392,9 @@ class DevelopmentalReviser:
             field_name="characters",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else character_document
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
@@ -470,7 +474,9 @@ class DevelopmentalReviser:
             field_name="setting_plan",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else character_document
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         protagonist = characters[0] if characters else None
         pov_name = protagonist.name if protagonist else "the protagonist"
@@ -580,7 +586,9 @@ class ContinuityReviser:
             field_name="characters",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else character_document
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         spec_chars = {c.name for c in characters}
         draft_text_all = " ".join(ch.draft_text for ch in draft.chapters)
@@ -737,7 +745,9 @@ class LineReviser:
             field_name="characters",
         )
         characters = (
-            character_document.characters if hasattr(character_document, "characters") else character_document
+            character_document.characters
+            if hasattr(character_document, "characters")
+            else character_document
         )
         pov_plan = chapter_outline.pov_plan.lower()
         if "single" not in pov_plan or not characters:
