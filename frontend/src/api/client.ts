@@ -560,6 +560,23 @@ export const updatePlanningRow = (
   });
 };
 
+export const updatePlanningDocumentNotes = (
+  documentKind: 'sequence_notes' | 'planning_notes',
+  payload: { notes?: string | null },
+  params?: { projectId?: string; specId?: string },
+) => {
+  const query = new URLSearchParams();
+  query.set('project_id', params?.projectId ?? '');
+  if (params?.specId) query.set('spec_id', params.specId);
+  return request<{ ok: boolean; document_kind: string; notes: string; revision_id?: string }>(
+    `/api/workstation/planning-documents/${encodeURIComponent(documentKind)}?${query.toString()}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ notes: payload.notes ?? null }),
+    },
+  );
+};
+
 export const reorderPlanningRows = (
   orderedIds: string[],
   options?: { projectId?: string; specId?: string; sortedMode?: boolean; filteredMode?: boolean },

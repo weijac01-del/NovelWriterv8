@@ -21,7 +21,7 @@ function isDeepWorkspacePath(pathname: string): boolean {
 }
 
 function surfaceFromLocation(pathname: string): PrimarySurface | null {
-  if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-board';
+  if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-studio';
   if (pathname.startsWith('/workstation')
     || pathname.startsWith('/editor')
     || pathname.startsWith('/artifacts')

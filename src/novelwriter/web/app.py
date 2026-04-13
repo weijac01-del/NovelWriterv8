@@ -3489,6 +3489,12 @@ class ChapterPacketPlanningUpdateRequest(BaseModel):
     planning_notes: str | None = None
 
 
+class PlanningDocumentNotesUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    notes: str | None = None
+
+
 class ChapterPacketContinuityDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -10242,8 +10248,8 @@ def _seed_planning_artifact(spec_id: str) -> dict:
     spec = _seed_artifact_if_missing(spec_id)
     rows = _coerce_planning_rows(spec_id, spec)
     stamp = datetime.now(tz=UTC).isoformat()
-    payload = {
-        "metadata": {
+        payload = {
+            "metadata": {
             "id": planning_id,
             "type": "interim_planning_board",
             "status": "active",
@@ -10266,6 +10272,8 @@ def _seed_planning_artifact(spec_id: str) -> dict:
         "lock_status": "unlocked",
         "lock_owner": None,
         "lock_updated_at": stamp,
+        "sequence_notes": "",
+        "planning_notes": "",
     }
     _write_json(path, payload)
     return payload
@@ -11121,7 +11129,7 @@ def create_app() -> FastAPI:
                         "Blueprint must exist and be locked before planning can be created.",
                     ]
                 ),
-                "planning-board",
+                "planning-studio",
             ),
             "edit_blueprint": _action_gate(
                 has_blueprint and not spec_locked,
@@ -11226,8 +11234,8 @@ def create_app() -> FastAPI:
             if planning_ready:
                 recommended_surfaces.append(
                     {
-                        "surface": "planning-board",
-                        "label": "Review Planning Board",
+                        "surface": "planning-studio",
+                        "label": "Review Planning Studio",
                         "reason": "Planning was completed before the failure",
                         "priority": 2,
                         "params": {},
@@ -11276,8 +11284,8 @@ def create_app() -> FastAPI:
         elif not planning_ready:
             recommended_surfaces.append(
                 {
-                    "surface": "planning-board",
-                    "label": "Open Planning Board",
+                    "surface": "planning-studio",
+                    "label": "Open Planning Studio",
                     "reason": "Blueprint is ready, but planning still needs to be seeded or completed",
                     "priority": 1,
                     "params": {},
@@ -11286,8 +11294,8 @@ def create_app() -> FastAPI:
         elif planning_ready and not drafting_started:
             recommended_surfaces.append(
                 {
-                    "surface": "planning-board",
-                    "label": "Review Planning Board",
+                    "surface": "planning-studio",
+                    "label": "Review Planning Studio",
                     "reason": "Planning is ready and chapter drafting has not started yet",
                     "priority": 1,
                     "params": {},
@@ -11297,7 +11305,7 @@ def create_app() -> FastAPI:
                 {
                     "surface": "writing-studio",
                     "label": "Open Writing Studio",
-                    "reason": "Use Writing Studio for the embedded Scene Planner and downstream document control",
+                    "reason": "Open chapter prose in Writing Studio with Blueprint and Planning reference beside it",
                     "priority": 2,
                     "params": {},
                 }
@@ -11338,8 +11346,8 @@ def create_app() -> FastAPI:
             if planning_ready and not has_editorial_issues:
                 recommended_surfaces.append(
                     {
-                        "surface": "planning-board",
-                        "label": "Review Planning Board",
+                        "surface": "planning-studio",
+                        "label": "Review Planning Studio",
                         "reason": "Planning is complete and ready for review",
                         "priority": 3,
                         "params": {},
@@ -11359,7 +11367,7 @@ def create_app() -> FastAPI:
                 {
                     "surface": "writing-studio",
                     "label": "Open Writing Studio",
-                    "reason": "Continue working in the full project workspace",
+                    "reason": "Continue working on chapter prose and read-only reference context",
                     "priority": 4 if recommended_surfaces else 1,
                     "params": {},
                 }
@@ -11369,7 +11377,7 @@ def create_app() -> FastAPI:
                 {
                     "surface": "writing-studio",
                     "label": "Open Writing Studio",
-                    "reason": "Continue working in the full project workspace",
+                    "reason": "Continue working on chapter prose and read-only reference context",
                     "priority": 1,
                     "params": {},
                 }
@@ -13069,6 +13077,8 @@ def create_app() -> FastAPI:
             "framework_id": planning_artifact.get("framework_id"),
             "governed_by_spec_revision_id": planning_artifact.get("governed_by_spec_revision_id"),
             "validation_state": _predraft_validation_state(project_id),
+            "sequence_notes": planning_artifact.get("sequence_notes") or "",
+            "planning_notes": planning_artifact.get("planning_notes") or "",
             "ambiguities": [
                 "Planning rows are governed by the locked Blueprint revision and visible runtime controls.",
                 "Planning approval stays blocked until the required pre-draft artifacts validate cleanly.",
@@ -13112,6 +13122,38 @@ def create_app() -> FastAPI:
             )
         _refresh_chapter_factory_derivatives(project_id)
         return {"ok": True, "row": row, "revision_id": planning_artifact.get("revision_id")}
+
+    @app.patch("/api/workstation/planning-documents/{document_kind}")
+    def workstation_update_planning_document_notes(
+        document_kind: str,
+        request: PlanningDocumentNotesUpdateRequest,
+        project_id: str | None = None,
+        spec_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        if document_kind not in {"sequence_notes", "planning_notes"}:
+            raise HTTPException(status_code=404, detail="Planning document not found.")
+        resolved_spec_id = spec_id or _project_spec_id(project_id)
+        planning_artifact = _seed_planning_artifact(resolved_spec_id)
+        if planning_artifact.get("lock_status") == "locked":
+            raise HTTPException(
+                status_code=409,
+                detail="Planning artifact is locked. Create a revision or unlock before editing.",
+            )
+        planning_artifact[document_kind] = (request.notes or "").strip()
+        planning_artifact["updated_at"] = datetime.now(tz=UTC).isoformat()
+        planning_artifact["updated_by"] = "planning-studio"
+        planning_artifact.setdefault("metadata", {})["updated"] = (
+            datetime.now(tz=UTC).date().isoformat()
+        )
+        _write_json(_artifact_path(_planning_artifact_id(resolved_spec_id)), planning_artifact)
+        _refresh_chapter_factory_derivatives(project_id)
+        return {
+            "ok": True,
+            "document_kind": document_kind,
+            "notes": planning_artifact.get(document_kind, ""),
+            "revision_id": planning_artifact.get("revision_id"),
+        }
 
     @app.post("/api/workstation/planning-grid/reorder")
     def workstation_reorder_planning(

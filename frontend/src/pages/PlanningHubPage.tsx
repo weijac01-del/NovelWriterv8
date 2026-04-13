@@ -6,6 +6,7 @@ import {
   getChapterPackets,
   getPlanningGrid,
   updateChapterPacketPlanning,
+  updatePlanningDocumentNotes,
   updatePlanningRow,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
@@ -13,6 +14,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
+import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
@@ -35,47 +37,10 @@ const itemButtonStyle: React.CSSProperties = {
   background: 'var(--color-surface, #fff)',
 };
 
-type PlanningDocumentItem =
-  | {
-      id: string;
-      kind: 'scene_card';
-      title: string;
-      subtitle: string;
-      description: string;
-      row: PlanningRow;
-    }
-  | {
-      id: string;
-      kind: 'chapter_packet';
-      title: string;
-      subtitle: string;
-      description: string;
-      packet: ChapterPacket;
-    };
-
-function buildPlanningDocumentItems(rows: PlanningRow[], packets: ChapterPacket[]): PlanningDocumentItem[] {
-  const rowItems: PlanningDocumentItem[] = rows.map((row) => ({
-    id: `scene-card:${row.id}`,
-    kind: 'scene_card',
-    title: row.title || `Chapter ${row.chapter_number}`,
-    subtitle: `Scene Card · Chapter ${row.chapter_number}`,
-    description: row.notes || 'Chapter-level planning document.',
-    row,
-  }));
-
-  const packetItems: PlanningDocumentItem[] = packets.map((packet) => ({
-    id: `chapter-packet:${packet.packet_id}`,
-    kind: 'chapter_packet',
-    title: packet.title || `Chapter ${packet.chapter_number}`,
-    subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
-    description:
-      String(packet.planning_snapshot?.planning_notes ?? '')
-      || String(packet.planning_snapshot?.summary ?? '')
-      || 'Execution-planning packet for this chapter.',
-    packet,
-  }));
-
-  return [...rowItems, ...packetItems];
+function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
+  if (state === 'complete') return { label: 'Complete', variant: 'success' };
+  if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
+  return { label: 'Not started', variant: 'neutral' };
 }
 
 function SceneCardEditorPanel({
@@ -98,10 +63,10 @@ function SceneCardEditorPanel({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
-        Scene cards, chapter planning notes, and execution structure are edited only in Planning Studio.
+        Scene Cards stay in Planning Studio so sequence, transition, and scene intent remain separate from chapter prose.
       </p>
       <label>
-        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Title</div>
+        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Scene Label</div>
         <input className="input" value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
       </label>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.75rem' }}>
@@ -110,7 +75,7 @@ function SceneCardEditorPanel({
           <input className="input" value={draft.pov} onChange={(event) => setDraft((current) => ({ ...current, pov: event.target.value }))} />
         </label>
         <label>
-          <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Structure Role</div>
+          <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Structural Role</div>
           <input className="input" value={draft.structure_role} onChange={(event) => setDraft((current) => ({ ...current, structure_role: event.target.value }))} />
         </label>
         <label>
@@ -119,7 +84,7 @@ function SceneCardEditorPanel({
         </label>
       </div>
       <label>
-        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Planning Notes</div>
+        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Scene Purpose & Watchpoints</div>
         <textarea className="input" rows={8} value={draft.notes} onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))} />
       </label>
       <div>
@@ -148,19 +113,52 @@ function ChapterPacketEditorPanel({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
-        Chapter packets stay editable in Planning Studio and read-only in Writing Studio.
+        Chapter Packets are the operational drafting brief for a chapter. Writing Studio may reference them, but edits stay here.
       </p>
       <label>
-        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Packet Title</div>
+        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Chapter Packet Title</div>
         <input className="input" value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
       </label>
       <label>
-        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Planning Notes</div>
+        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>Chapter-Specific Drafting Prep</div>
         <textarea className="input" rows={10} value={draft.planning_notes} onChange={(event) => setDraft((current) => ({ ...current, planning_notes: event.target.value }))} />
       </label>
       <div>
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
-          {isSaving ? 'Saving…' : 'Save Planning Material'}
+          {isSaving ? 'Saving…' : 'Save Chapter Packet'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function NotesEditorPanel({
+  item,
+  label,
+  helper,
+  saveLabel,
+  onSave,
+  isSaving,
+}: {
+  item: Extract<PlanningDocumentItem, { kind: 'sequence_notes' | 'planning_notes' }>;
+  label: string;
+  helper: string;
+  saveLabel: string;
+  onSave: (draft: string) => void;
+  isSaving: boolean;
+}) {
+  const [draft, setDraft] = useState(item.notes ?? '');
+
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted">{helper}</p>
+      <label>
+        <div className="text-xs" style={{ fontWeight: 600, marginBottom: 4 }}>{label}</div>
+        <textarea className="input" rows={14} value={draft} onChange={(event) => setDraft(event.target.value)} />
+      </label>
+      <div>
+        <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
+          {isSaving ? 'Saving…' : saveLabel}
         </button>
       </div>
     </div>
@@ -199,8 +197,8 @@ export function PlanningHubPage() {
 
   const specExists = (artifactsQuery.data?.artifacts ?? []).some((artifact) => artifact.type === 'novel_spec');
   const planningDocuments = useMemo(
-    () => buildPlanningDocumentItems(planningQuery.data?.rows ?? [], packetsQuery.data?.packets ?? []),
-    [planningQuery.data?.rows, packetsQuery.data?.packets],
+    () => buildPlanningDocumentItems(planningQuery.data, packetsQuery.data?.packets ?? []),
+    [planningQuery.data, packetsQuery.data?.packets],
   );
 
   const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
@@ -213,7 +211,7 @@ export function PlanningHubPage() {
     mutationFn: () => bootstrapChapterPackets(currentProjectId ?? ''),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-packets', currentProjectId] });
-      addToast('Chapter packets initialized in Planning Studio.', 'success');
+      addToast('Planning Documents initialized in Planning Studio.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -232,7 +230,7 @@ export function PlanningHubPage() {
     ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-grid', currentProjectId] });
-      addToast('Planning document saved.', 'success');
+      addToast('Scene Card saved.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -248,7 +246,20 @@ export function PlanningHubPage() {
     ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-packets', currentProjectId] });
-      addToast('Chapter packet saved in Planning Studio.', 'success');
+      addToast('Chapter Packet saved in Planning Studio.', 'success');
+    },
+    onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
+  });
+
+  const notesMutation = useMutation({
+    mutationFn: ({ kind, notes }: { kind: 'sequence_notes' | 'planning_notes'; notes: string }) => updatePlanningDocumentNotes(
+      kind,
+      { notes },
+      { projectId: currentProjectId ?? '' },
+    ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-grid', currentProjectId] });
+      addToast(variables.kind === 'sequence_notes' ? 'Sequence Notes saved.' : 'Planning Notes saved.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -291,7 +302,7 @@ export function PlanningHubPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Planning Studio operationalizes the book. Edit planning documents here; Writing Studio keeps them read-only.
+            Planning Studio operationalizes the book through a list of Planning Documents and an editor for the selected Planning Document.
           </p>
         </div>
       </div>
@@ -301,7 +312,7 @@ export function PlanningHubPage() {
           <div className="card-body">
             <h3>Blueprint needed first</h3>
             <p className="text-sm text-muted">
-              Planning Studio is downstream from Blueprint. Generate or complete Blueprint before editing planning documents.
+              Planning Studio is downstream from Blueprint. Generate or complete Blueprint before editing Planning Documents.
             </p>
           </div>
         </div>
@@ -310,7 +321,7 @@ export function PlanningHubPage() {
           <div className="card-body">
             <h3>No planning documents yet</h3>
             <p className="text-sm text-muted" style={{ marginBottom: 12 }}>
-              Initialize chapter packets and planning materials from Blueprint to begin operational planning.
+              Initialize Chapter Packets and other Planning Documents from Blueprint to begin operational planning.
             </p>
             <button
               className="btn btn-primary btn-sm"
@@ -330,7 +341,7 @@ export function PlanningHubPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'minmax(280px, 340px) minmax(0, 1fr)',
+            gridTemplateColumns: 'minmax(300px, 360px) minmax(0, 1fr)',
             gap: '1rem',
             alignItems: 'start',
           }}
@@ -343,6 +354,7 @@ export function PlanningHubPage() {
             <div className="card-body" style={listStyle}>
               {planningDocuments.map((item) => {
                 const selected = activeDocumentId === item.id;
+                const badge = completionBadge(item.completionState);
                 return (
                   <button
                     key={item.id}
@@ -355,7 +367,10 @@ export function PlanningHubPage() {
                       background: selected ? 'var(--color-surface-raised, #f6f5ff)' : 'var(--color-surface, #fff)',
                     }}
                   >
-                    <div className="text-xs text-muted" style={{ marginBottom: 4 }}>{item.subtitle}</div>
+                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
+                      <div className="text-xs text-muted">{item.subtitle}</div>
+                      <Badge label={badge.label} variant={badge.variant} />
+                    </div>
                     <div style={{ fontWeight: 600, marginBottom: 4 }}>{item.title}</div>
                     <div className="text-sm text-muted">{item.description}</div>
                   </button>
@@ -377,12 +392,32 @@ export function PlanningHubPage() {
                   isSaving={sceneMutation.isPending}
                   onSave={(draft) => sceneMutation.mutate({ row: selectedDocument.row, draft })}
                 />
-              ) : (
+              ) : selectedDocument.kind === 'chapter_packet' ? (
                 <ChapterPacketEditorPanel
                   key={selectedDocument.id}
                   item={selectedDocument}
                   isSaving={packetMutation.isPending}
                   onSave={(draft) => packetMutation.mutate({ packet: selectedDocument.packet, draft })}
+                />
+              ) : selectedDocument.kind === 'sequence_notes' ? (
+                <NotesEditorPanel
+                  key={selectedDocument.id}
+                  item={selectedDocument}
+                  label="Sequence Logic, Pacing, and Reveal Notes"
+                  helper="Sequence Notes capture order issues, pacing risks, transition logic, and structural consequences of moving reveals."
+                  saveLabel="Save Sequence Notes"
+                  isSaving={notesMutation.isPending}
+                  onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
+                />
+              ) : (
+                <NotesEditorPanel
+                  key={selectedDocument.id}
+                  item={selectedDocument}
+                  label="Operational Planning Notes"
+                  helper="Planning Notes capture bounded drafting prep that belongs in Planning Studio rather than Blueprint or chapter prose."
+                  saveLabel="Save Planning Notes"
+                  isSaving={notesMutation.isPending}
+                  onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}
                 />
               )}
             </div>

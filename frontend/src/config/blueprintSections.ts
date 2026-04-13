@@ -66,11 +66,11 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     key: 'premise_positioning',
     label: 'Premise & Positioning',
     description:
-      'Premise, audience promise, genre positioning, and the core creative hook for the book.',
+      'Title, premise, logline, hook, audience, positioning, comp framing, and thematic promise.',
     icon: '📖',
     persistence: {
       type: 'composite',
-      specGroups: ['Identity', 'Concept'],
+      specGroups: ['Premise & Positioning'],
       childDocType: 'market_positioning',
       legacyArtifactType: 'theme_statement',
     },
@@ -79,7 +79,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     key: 'story_structure',
     label: 'Story Structure',
     description:
-      'Beat model, act framework, turning points, midpoint, climax design, theme, and twists.',
+      'Structural framework, turning points, stakes progression, and resolution posture.',
     icon: '🧭',
     persistence: {
       type: 'child_document',
@@ -91,7 +91,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     key: 'cast',
     label: 'Cast',
     description:
-      'Character profiles, roles, wants, needs, wounds, arcs, and relationships.',
+      'Protagonist, opposition, supporting cast, role, conflict, arc, and relationship dynamics.',
     icon: '👥',
     persistence: {
       type: 'child_document',
@@ -101,8 +101,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
   },
   {
     key: 'world_setting',
-    label: 'World & Continuity Baseline',
-    description: 'Setting overview, key locations, continuity rules, and governing world logic.',
+    label: 'World & Continuity',
+    description: 'Setting baseline, world rules, timeline anchors, continuity facts, and contradiction risks.',
     icon: '🌍',
     persistence: {
       type: 'child_document',
@@ -114,7 +114,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     key: 'chapter_spine',
     label: 'Chapter Spine',
     description:
-      'Chapter count, chapter targets, POV plan, and the governing spine of the book.',
+      'Intended chapter sequence, chapter purpose, narrative progression, and major chapter movement.',
     icon: '🗂️',
     persistence: {
       type: 'child_document',
@@ -124,17 +124,17 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
   },
   {
     key: 'style_editorial_intent',
-    label: 'Style / Editorial Intent',
+    label: 'Style & Editorial Intent',
     description:
-      'Tone, point of view, narrative posture, themes, and other top-level editorial intent.',
+      'Tone, voice, POV posture, pacing feel, reader experience, and stylistic non-negotiables.',
     icon: '🎨',
-    persistence: { type: 'spec_fields', groups: ['Style & Voice', 'Core Elements'] },
+    persistence: { type: 'spec_fields', groups: ['Style & Editorial Intent'] },
   },
   {
     key: 'revision_guardrails',
     label: 'Revision Guardrails',
     description:
-      'Revision priorities, goals, guardrails, and non-regression constraints.',
+      'What must be preserved, likely weak points, revision risks, and top revision priorities.',
     icon: '🛠️',
     persistence: {
       type: 'child_document',

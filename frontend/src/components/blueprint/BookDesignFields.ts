@@ -40,37 +40,25 @@ export interface ArtifactFieldMatch extends ArtifactFieldLocation {
  * Blueprint Section editor.
  */
 export const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
-  // Identity
-  { key: 'title',             label: 'Title',             inputType: 'text',     group: 'Identity' },
-  { key: 'genre',             label: 'Genre',             inputType: 'text',     group: 'Identity' },
-  { key: 'subgenre',          label: 'Subgenre',          inputType: 'text',     group: 'Identity' },
-  { key: 'audience',          label: 'Audience',          inputType: 'text',     group: 'Identity',      aliases: ['target_audience'] },
-  // Concept
-  { key: 'premise',           label: 'Premise',           inputType: 'textarea', group: 'Concept' },
-  { key: 'logline',           label: 'Logline',           inputType: 'textarea', group: 'Concept' },
-  { key: 'concept',           label: 'Concept',           inputType: 'textarea', group: 'Concept' },
-  { key: 'synopsis',          label: 'Synopsis',          inputType: 'textarea', group: 'Concept' },
-  // Structure
-  { key: 'structure_model',   label: 'Structure Model',   inputType: 'text',     group: 'Structure' },
-  { key: 'target_word_count', label: 'Target Word Count', inputType: 'number',   group: 'Structure',     aliases: ['word_count', 'word_count_target'] },
-  { key: 'target_chapters',   label: 'Target Chapters',   inputType: 'number',   group: 'Structure',     aliases: ['chapter_count', 'target_chapter_count', 'num_chapters'] },
-  // Style & Voice
-  { key: 'tone',              label: 'Tone',              inputType: 'text',     group: 'Style & Voice' },
-  { key: 'point_of_view',     label: 'Point of View',     inputType: 'text',     group: 'Style & Voice', aliases: ['pov'] },
-  { key: 'narrative_style',   label: 'Narrative Style',   inputType: 'text',     group: 'Style & Voice' },
-  // Core Elements
-  { key: 'protagonist',       label: 'Protagonist',       inputType: 'text',     group: 'Core Elements' },
-  { key: 'setting',           label: 'Setting',           inputType: 'text',     group: 'Core Elements' },
-  { key: 'central_conflict',  label: 'Central Conflict',  inputType: 'textarea', group: 'Core Elements', aliases: ['conflict'] },
-  { key: 'themes',            label: 'Themes',            inputType: 'text',     group: 'Core Elements', aliases: ['theme'] },
+  { key: 'title',                   label: 'Title',                   inputType: 'text',     group: 'Premise & Positioning' },
+  { key: 'genre',                   label: 'Genre',                   inputType: 'text',     group: 'Premise & Positioning' },
+  { key: 'subgenre',                label: 'Subgenre',                inputType: 'text',     group: 'Premise & Positioning' },
+  { key: 'audience',                label: 'Audience',                inputType: 'text',     group: 'Premise & Positioning', aliases: ['target_audience'] },
+  { key: 'premise',                 label: 'Premise',                 inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'logline',                 label: 'Logline',                 inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'hook',                    label: 'Hook',                    inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'thematic_promise',        label: 'Thematic Promise',        inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'tone',                    label: 'Tone',                    inputType: 'text',     group: 'Style & Editorial Intent' },
+  { key: 'voice',                   label: 'Voice',                   inputType: 'text',     group: 'Style & Editorial Intent', aliases: ['narrative_style'] },
+  { key: 'point_of_view',           label: 'POV Posture',             inputType: 'text',     group: 'Style & Editorial Intent', aliases: ['pov'] },
+  { key: 'pacing_feel',             label: 'Pacing Feel',             inputType: 'text',     group: 'Style & Editorial Intent' },
+  { key: 'reader_experience_goal',  label: 'Reader Experience Goal',  inputType: 'textarea', group: 'Style & Editorial Intent' },
+  { key: 'stylistic_non_negotiables', label: 'Stylistic Non-Negotiables', inputType: 'textarea', group: 'Style & Editorial Intent' },
 ] as const;
 
 const DESIGN_GROUPS: ReadonlyArray<{ label: string }> = [
-  { label: 'Identity' },
-  { label: 'Concept' },
-  { label: 'Structure' },
-  { label: 'Style & Voice' },
-  { label: 'Core Elements' },
+  { label: 'Premise & Positioning' },
+  { label: 'Style & Editorial Intent' },
 ] as const;
 
 export const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;

@@ -12,7 +12,7 @@ export interface Toast {
  * Canonical primary surfaces the user may navigate between.
  * Matches architecture canon: Home, Blueprint, Writing Studio, Planning Studio, Export.
  */
-export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-board' | 'dashboard' | 'blueprint' | 'export';
+export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-studio' | 'dashboard' | 'blueprint' | 'export';
 
 /**
  * Maps a persisted primary surface to the corresponding route path for session reentry.
@@ -20,7 +20,7 @@ export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-board' | 
 export function reentryPathForSurface(surface: PrimarySurface): string {
   switch (surface) {
     case 'writing-studio': return '/workstation';
-    case 'planning-board': return '/planning';
+    case 'planning-studio': return '/planning';
     case 'workflow': return '/runs';
     case 'blueprint': return '/blueprint';
     case 'export': return '/export';
