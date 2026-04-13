@@ -1,5 +1,8 @@
 # Current-State User Workflow Walkthrough
 
+> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
+
+
 _Date: 2026-04-06_  
 _Basis: direct inspection of `frontend/src/`, related hooks/stores, and current route/API wiring_
 
