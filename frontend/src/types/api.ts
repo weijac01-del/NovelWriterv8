@@ -550,7 +550,7 @@ export interface ModePolicyRecord {
   stale_handling: 'advisory' | 'warning' | 'blocking';
   missing_doc_severity: 'info' | 'warning' | 'blocking';
   guided_progression: boolean;
-  reentry_surface_preference: 'workflow' | 'writing_studio' | 'planning_board';
+  reentry_surface_preference: 'workflow' | 'writing_studio' | 'planning_studio' | 'planning_board';
 }
 
 export interface ModePolicyListResponse {
@@ -892,6 +892,8 @@ export interface PlanningGridResponse {
   lock_status?: string;
   revision_id?: string;
   validation_state?: WorkstationCheckpointState['validation_state'];
+  sequence_notes?: string;
+  planning_notes?: string;
   ambiguities?: string[];
 }
 
@@ -1151,7 +1153,7 @@ export interface GovernanceReadiness {
 
 /** A recommended surface for the user to navigate to next. */
 export interface RecommendedSurface {
-  surface: 'workflow' | 'writing-studio' | 'planning-board' | 'blueprint' | 'export' | 'dashboard';
+  surface: 'workflow' | 'writing-studio' | 'planning-studio' | 'planning-board' | 'blueprint' | 'export' | 'dashboard';
   label: string;
   reason: string;
   priority: number;

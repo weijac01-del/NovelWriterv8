@@ -153,9 +153,9 @@ export function WorkstationPage() {
   }), [childDocsByType, specDetailQuery.data?.artifact]);
 
   const planningReferences = useMemo(() => buildPlanningDocumentReferences({
-    rows: planningQuery.data?.rows ?? [],
+    planning: planningQuery.data,
     packets,
-  }), [packets, planningQuery.data?.rows]);
+  }), [packets, planningQuery.data]);
 
   const referenceItems = useMemo(
     () => [...blueprintReferences, ...planningReferences],

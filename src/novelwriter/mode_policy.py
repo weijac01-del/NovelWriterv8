@@ -126,7 +126,7 @@ class ModePolicy:
 
     # Progression
     guided_progression: bool = True
-    reentry_surface_preference: Literal["workflow", "writing_studio", "planning_board"] = "workflow"
+    reentry_surface_preference: Literal["workflow", "writing_studio", "planning_studio", "planning_board"] = "workflow"
 
 
 # ---------------------------------------------------------------------------

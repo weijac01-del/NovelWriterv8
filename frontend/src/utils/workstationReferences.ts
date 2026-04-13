@@ -1,6 +1,7 @@
 import { BLUEPRINT_SECTIONS } from '../config/blueprintSections';
+import { buildPlanningDocumentItems } from '../config/planningDocuments';
 import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
-import type { ChapterPacket, PlanningRow } from '../types/api';
+import type { ChapterPacket, PlanningGridResponse } from '../types/api';
 
 export interface WritingStudioReferenceItem {
   id: string;
@@ -83,33 +84,46 @@ export function buildBlueprintSectionReferences(options: {
 }
 
 export function buildPlanningDocumentReferences(options: {
-  rows: PlanningRow[];
+  planning?: PlanningGridResponse;
   packets: ChapterPacket[];
 }): WritingStudioReferenceItem[] {
-  const rowRefs: WritingStudioReferenceItem[] = options.rows.map((row) => ({
-    id: `planning-row:${row.id}`,
-    collection: 'planning',
-    label: row.title || `Chapter ${row.chapter_number}`,
-    subtitle: `Scene Card · Chapter ${row.chapter_number}`,
-    preview: [
-      row.pov ? `POV: ${row.pov}` : '',
-      row.structure_role ? `Structure Role: ${row.structure_role}` : '',
-      row.notes ? `Planning Notes: ${row.notes}` : '',
-    ].filter(Boolean).join('\n'),
-    readOnly: true,
-  }));
+  return buildPlanningDocumentItems(options.planning, options.packets).map((document) => {
+    if (document.kind === 'scene_card') {
+      return {
+        id: document.id,
+        collection: 'planning',
+        label: document.title,
+        subtitle: document.subtitle,
+        preview: [
+          document.row.pov ? `POV: ${document.row.pov}` : '',
+          document.row.structure_role ? `Structural Role: ${document.row.structure_role}` : '',
+          document.row.notes ? `Scene Purpose & Watchpoints: ${document.row.notes}` : '',
+        ].filter(Boolean).join('\n'),
+        readOnly: true,
+      } satisfies WritingStudioReferenceItem;
+    }
 
-  const packetRefs: WritingStudioReferenceItem[] = options.packets.map((packet) => ({
-    id: `chapter-packet:${packet.packet_id}`,
-    collection: 'planning',
-    label: packet.title || `Chapter ${packet.chapter_number}`,
-    subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
-    preview: [
-      sanitizeValue(packet.planning_snapshot?.summary),
-      sanitizeValue(packet.planning_snapshot?.planning_notes),
-    ].filter(Boolean).join('\n\n') || 'Chapter packet reference available in read-only mode.',
-    readOnly: true,
-  }));
+    if (document.kind === 'chapter_packet') {
+      return {
+        id: document.id,
+        collection: 'planning',
+        label: document.title,
+        subtitle: document.subtitle,
+        preview: [
+          sanitizeValue(document.packet.planning_snapshot?.summary),
+          sanitizeValue(document.packet.planning_snapshot?.planning_notes),
+        ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
+        readOnly: true,
+      } satisfies WritingStudioReferenceItem;
+    }
 
-  return [...rowRefs, ...packetRefs];
+    return {
+      id: document.id,
+      collection: 'planning',
+      label: document.title,
+      subtitle: 'Planning Document',
+      preview: document.notes.trim() || `${document.title} will appear here once Planning Studio captures it.`,
+      readOnly: true,
+    } satisfies WritingStudioReferenceItem;
+  });
 }

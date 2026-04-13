@@ -587,6 +587,7 @@ export function formatSearchResultKind(kind: string): string {
 export const SURFACE_LABELS: Record<string, string> = {
   workflow: 'Guided Workflow',
   'writing-studio': 'Writing Studio',
+  'planning-studio': 'Planning Studio',
   'planning-board': 'Planning Studio',
   blueprint: 'Blueprint',
   export: 'Export & Readiness',
@@ -601,6 +602,7 @@ export function formatSurfaceLabel(surface: string): string {
 export const SURFACE_DESCRIPTIONS: Record<string, string> = {
   workflow: 'Guided step-by-step project creation',
   'writing-studio': 'Chapter prose editing with Blueprint and Planning references beside it',
+  'planning-studio': 'Planning documents and chapter packets for operational chapter planning',
   'planning-board': 'Planning documents and chapter packets for operational chapter planning',
   blueprint: 'Governing design surface for Blueprint Sections and upstream book definition',
   export: 'Package and download your finished project',
@@ -646,6 +648,7 @@ export function formatPersistenceMode(
 export const SURFACE_ICONS: Record<string, string> = {
   workflow: '🔄',
   'writing-studio': '🖊️',
+  'planning-studio': '📋',
   'planning-board': '📋',
   blueprint: '📐',
   export: '📦',

@@ -5,7 +5,7 @@ import { buildProjectPath } from '../utils/projectRoutes';
 
 function normalizeSurfaceParams(surface: RecommendedSurface): Record<string, string | number | boolean> {
   const params = { ...(surface.params ?? {}) };
-  if (surface.surface === 'planning-board') {
+  if (surface.surface === 'planning-board' || surface.surface === 'planning-studio') {
     delete params.tab;
     return params;
   }
@@ -52,6 +52,7 @@ export function surfaceToPath(
   switch (surface.surface) {
     case 'writing-studio':
       return buildProjectPath('/workstation', projectId, params);
+    case 'planning-studio':
     case 'planning-board':
       return buildProjectPath('/planning', projectId, params);
     case 'blueprint':
