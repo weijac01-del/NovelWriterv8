@@ -147,6 +147,7 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByLabelText('Packet Title')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
 
   it('returns to chapter list on close without saving', async () => {
@@ -158,22 +159,26 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
 
-  it('shows Blueprint Sections and Planning Documents as read-only — all labeled "Read only"', async () => {
+  it('shows Blueprint Sections and Planning Documents as reference-only with explicit owning-surface cues', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
     expect(screen.getByText('Planning Documents')).toBeInTheDocument();
-    expect(screen.getAllByText('Read only').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Edit in Blueprint').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Edit in Planning Studio').length).toBeGreaterThan(0);
   });
 
-  it('clicking a planning reference shows read-only preview — no edit or save controls', async () => {
+  it('clicking a planning reference shows reference-only preview and does not mutate chapter state', async () => {
+    const { updateChapterPacket } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     const planningRef = await screen.findByTestId('reference-item-planning-row:ROW-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
+    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('Reference only — edit this material in Planning Studio.');
     // Must not offer any mutation action
     expect(screen.queryByRole('button', { name: /^Save/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Edit/i })).not.toBeInTheDocument();
+    expect(vi.mocked(updateChapterPacket)).not.toHaveBeenCalled();
   });
 
   it('does not render any save/edit control for Blueprint or planning references', async () => {
@@ -183,6 +188,7 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByRole('button', { name: /Edit Blueprint/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
 
   it('hides all forbidden surfaces and terminology in normal writer flow', async () => {
@@ -210,6 +216,7 @@ describe('Writing Studio boundary enforcement', () => {
     await waitFor(() => expect(screen.getByText('No chapters ready yet')).toBeInTheDocument());
     expect(screen.getByText(/Planning Studio/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
 
   it('reference pane can be toggled off so the chapter editor takes full width', async () => {

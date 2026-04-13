@@ -124,7 +124,7 @@ function SceneCardEditorPanel({
       </label>
       <div>
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
-          {isSaving ? 'Saving…' : 'Save Planning Document'}
+          {isSaving ? 'Saving…' : 'Save Scene Card'}
         </button>
       </div>
     </div>
@@ -160,7 +160,7 @@ function ChapterPacketEditorPanel({
       </label>
       <div>
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
-          {isSaving ? 'Saving…' : 'Save Chapter Packet'}
+          {isSaving ? 'Saving…' : 'Save Planning Material'}
         </button>
       </div>
     </div>

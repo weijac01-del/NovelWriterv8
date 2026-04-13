@@ -184,6 +184,7 @@ describe('Writing Studio editor contract', () => {
     expect(screen.queryByLabelText('Planning Notes')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('POV')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
 
   it('chapter packet reference in right pane shows read-only — not the Planning Studio edit form', async () => {
@@ -195,5 +196,6 @@ describe('Writing Studio editor contract', () => {
     // Planning Studio's packet editor fields must NOT appear here
     expect(screen.queryByLabelText('Packet Title')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
 });

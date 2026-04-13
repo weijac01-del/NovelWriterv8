@@ -175,4 +175,36 @@ describe('artifact detail page', () => {
     );
     expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
+
+  it('routes project-owned chapter packets back to Planning Studio instead of the generic editor', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      project_title: 'Archive Siege',
+      artifact: {
+        metadata: { id: 'artifact-a', type: 'chapter_packet', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        revision_id: 'rev-2',
+        revision_history: ['rev-1', 'rev-2'],
+        lock_status: 'unlocked',
+        artifact_type: 'chapter_packet',
+      },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
+        <Route path="/planning" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts/artifact-a'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+
+    await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?project_id=PROJ-001'),
+    );
+  });
 });

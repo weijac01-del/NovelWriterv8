@@ -60,7 +60,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'blueprint',
     label: 'Blueprint',
     scope: 'project',
-    tooltip: 'Novel design — structure, characters, planning docs.',
+    tooltip: 'Define the governing Blueprint Sections for the book.',
     ariaLabel: 'Blueprint (project action)',
   },
   {
@@ -68,7 +68,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'writingStudio',
     label: 'Writing Studio',
     scope: 'project',
-    tooltip: 'Write and edit documents.',
+    tooltip: 'Write chapter prose with Blueprint and Planning references beside it.',
     ariaLabel: 'Writing Studio (project action)',
   },
   {
@@ -76,7 +76,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'planningBoard',
     label: 'Planning Studio',
     scope: 'project',
-    tooltip: 'Edit planning documents and chapter packets.',
+    tooltip: 'Operationalize chapter structure, scene cards, and chapter packets.',
     ariaLabel: 'Planning Studio (project action)',
   },
   {

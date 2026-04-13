@@ -600,8 +600,8 @@ export function formatSurfaceLabel(surface: string): string {
 /** Surface description for explaining what each surface does. */
 export const SURFACE_DESCRIPTIONS: Record<string, string> = {
   workflow: 'Guided step-by-step project creation',
-  'writing-studio': 'Full project workspace for documents and chapters',
-  'planning-board': 'Planning documents, chapter packets, and structural execution materials',
+  'writing-studio': 'Chapter prose editing with Blueprint and Planning references beside it',
+  'planning-board': 'Planning documents and chapter packets for operational chapter planning',
   blueprint: 'Governing design surface for Blueprint Sections and upstream book definition',
   export: 'Package and download your finished project',
   dashboard: 'Project overview and quick actions',

@@ -766,15 +766,15 @@ export function BlueprintGuidedEditor({
           <StringListEditor path="metadata.tags" items={ensureArray(metadata.tags) as string[]} readonly={readonly} label={labels['metadata.tags']} draftValues={draftValues} setDraftValues={setDraftValues} onUpdate={(value) => update('metadata.tags', value)} errors={validationErrors} />
           <div style={{ border: '1px solid var(--color-border, #d1d5db)', borderRadius: 12, padding: 12 }} data-blueprint-path="child_document_summaries" id={pathId('child_document_summaries')}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <strong>Linked blueprint documents</strong>
+              <strong>Linked Blueprint materials</strong>
               {childDocumentSummaries.length > 0 ? <Badge label={`${childDocumentSummaries.length} linked`} variant="neutral" /> : null}
             </div>
             {!Array.isArray(getValue(data, 'child_document_summaries'))
-              ? renderUnavailableNote('Linked document details are not available in this Blueprint version yet.')
-              : childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked blueprint documents are recorded in this revision.</p> : (
-              <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
-                {childDocumentSummaries.map((summary, index) => (
-                  <div key={`child-summary-${index}`} style={{ borderTop: index === 0 ? 'none' : '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: index === 0 ? 0 : 8 }}>
+              ? renderUnavailableNote('Linked Blueprint material details are not available in this version yet.')
+              : childDocumentSummaries.length === 0 ? <p className="text-xs text-muted" style={{ marginTop: 8 }}>No linked Blueprint materials are recorded in this version.</p> : (
+                <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
+                  {childDocumentSummaries.map((summary, index) => (
+                    <div key={`child-summary-${index}`} style={{ borderTop: index === 0 ? 'none' : '1px solid var(--color-border-subtle, #e5e7eb)', paddingTop: index === 0 ? 0 : 8 }}>
                     <div style={{ fontWeight: 600 }}>{String(summary.document_type ?? 'Document')}</div>
                     <div className="text-xs text-muted">{String(summary.summary ?? summary.document_id ?? 'No summary available.')}</div>
                   </div>
@@ -786,7 +786,7 @@ export function BlueprintGuidedEditor({
             <div style={{ border: '1px dashed var(--color-border, #d1d5db)', borderRadius: 12, padding: 12 }}>
               <strong>Advanced source only</strong>
               <p className="text-xs text-muted" style={{ margin: '6px 0 10px' }}>
-                Governance wrappers and technical reconciliation metadata stay out of the primary Blueprint editor.
+                Technical source-only fields stay out of the primary Blueprint editor.
               </p>
               <button type="button" className="btn btn-ghost btn-sm" onClick={onRequestAdvancedMode}>Open {sourceModeLabel}</button>
             </div>

@@ -115,12 +115,13 @@ describe('Writing Studio', () => {
     expect(screen.queryByTestId('writing-studio-reference-pane')).not.toBeInTheDocument();
   });
 
-  it('shows Blueprint Sections and Planning Documents as read-only references', async () => {
+  it('shows Blueprint Sections and Planning Documents as reference-only with owning-surface cues', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
     expect(screen.getByText('Planning Documents')).toBeInTheDocument();
-    expect(screen.getAllByText('Read only').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Edit in Blueprint').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Edit in Planning Studio').length).toBeGreaterThan(0);
     expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();

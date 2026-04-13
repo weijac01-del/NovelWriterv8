@@ -33,6 +33,7 @@ import { formatArtifactType, formatLockStatus } from '../utils/displayLabels';
 import { supportsEditorProfileRequest } from '../utils/editorProfiles';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { classifyWriterDocumentType } from '../config/surfaceModel';
 import '../styles/workspace-density.css';
 
 const ARTIFACT_TABS = [
@@ -44,6 +45,27 @@ const ARTIFACT_TABS = [
   { id: 'diff', label: 'Compare Versions' },
   { id: 'raw', label: 'Source' },
 ];
+
+function getOwningSurfaceAction(options: {
+  artifactId: string;
+  artifactType: string;
+  projectId: string | null;
+  isNovelSpec: boolean;
+}): { label: string; path: string } {
+  const { artifactId, artifactType, projectId, isNovelSpec } = options;
+  if (!projectId) {
+    return {
+      label: isNovelSpec ? '✏️ Open Blueprint Editor' : '✏️ Edit',
+      path: `/editor/${encodeURIComponent(artifactId)}`,
+    };
+  }
+
+  const documentClass = classifyWriterDocumentType(artifactType);
+  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: '/blueprint' };
+  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: '/planning' };
+  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: '/workstation' };
+  return { label: '✏️ Edit', path: `/editor/${encodeURIComponent(artifactId)}` };
+}
 
 export function ArtifactDetailPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
@@ -200,6 +222,12 @@ export function ArtifactDetailPage() {
   const artifactProjectTitle = artifactQuery.data.project_title ?? artifactProjectId;
   const isLocked = artifact.lock_status !== 'unlocked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
+  const primaryAction = getOwningSurfaceAction({
+    artifactId: artifactId!,
+    artifactType: artifact.metadata.type,
+    projectId: artifactProjectId,
+    isNovelSpec,
+  });
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
@@ -562,7 +590,9 @@ export function ArtifactDetailPage() {
         </div>
 
         <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(`/editor/${encodeURIComponent(artifactId!)}`, artifactProjectId))}>{isNovelSpec ? '✏️ Open Blueprint Editor' : '✏️ Edit'}</button>
+          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(primaryAction.path, artifactProjectId))}>
+            {primaryAction.label}
+          </button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"

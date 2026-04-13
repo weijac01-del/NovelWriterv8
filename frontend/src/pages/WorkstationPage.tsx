@@ -264,7 +264,7 @@ export function WorkstationPage() {
                 <div className="card" style={{ minHeight: '70vh' }} data-testid="writing-studio-reference-pane">
                   <div className="card-header">
                     <h3 className="card-title">Read-Only Reference</h3>
-                    <span className="text-xs text-muted">Blueprint and Planning stay read-only here</span>
+                    <span className="text-xs text-muted">Blueprint and Planning stay reference-only here</span>
                   </div>
                   <div className="card-body" style={{ display: 'grid', gridTemplateRows: 'auto auto minmax(0, 1fr)', gap: '1rem', minHeight: 0 }}>
                     <div>
@@ -280,7 +280,7 @@ export function WorkstationPage() {
                             style={{ justifyContent: 'space-between' }}
                           >
                             <span>{reference.label}</span>
-                            <span className="text-xs text-muted">Read only</span>
+                            <span className="text-xs text-muted">Edit in Blueprint</span>
                           </button>
                         ))}
                       </div>
@@ -299,7 +299,7 @@ export function WorkstationPage() {
                             style={{ justifyContent: 'space-between' }}
                           >
                             <span>{reference.label}</span>
-                            <span className="text-xs text-muted">Read only</span>
+                            <span className="text-xs text-muted">Edit in Planning Studio</span>
                           </button>
                         ))}
                       </div>
@@ -310,10 +310,15 @@ export function WorkstationPage() {
                         <>
                           <div className="text-xs text-muted">{selectedReference.subtitle}</div>
                           <div style={{ fontWeight: 600, margin: '0.35rem 0 0.75rem' }}>{selectedReference.label}</div>
+                          <div className="text-xs text-muted" data-testid="writing-studio-reference-ownership" style={{ marginBottom: '0.75rem' }}>
+                            {selectedReference.collection === 'blueprint'
+                              ? 'Reference only — edit this material in Blueprint.'
+                              : 'Reference only — edit this material in Planning Studio.'}
+                          </div>
                           <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.9rem', lineHeight: 1.6 }}>{selectedReference.preview}</div>
                         </>
                       ) : (
-                        <div className="text-sm text-muted">Choose a Blueprint Section or Planning Document to review beside the active chapter.</div>
+                        <div className="text-sm text-muted">Choose a Blueprint Section or Planning Document to review beside the active chapter. Editing stays in the owning surface.</div>
                       )}
                     </div>
                   </div>

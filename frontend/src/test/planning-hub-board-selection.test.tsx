@@ -102,7 +102,7 @@ describe('Planning Studio', () => {
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
     await user.type(screen.getByLabelText('Planning Notes'), ' updated');
-    await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
+    await user.click(screen.getByRole('button', { name: 'Save Planning Material' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
