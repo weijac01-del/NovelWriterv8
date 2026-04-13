@@ -4,14 +4,21 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a scoped Writing Studio frontend cleanup follow-up that restores
-  reference-pane artifact coverage by merging API artifact catalog results with
-  binder graph artifacts, tightens style-pack browsing to read-only behavior,
-  and strengthens test proof for non-mutation while browsing references.
-  It does not change backend contracts, architecture canon, or open-issue truth.
+  This audit pass fixes ordinary implementation defects without changing product
+  behavior claims, architecture canon, or open-issue truth. The changes restore
+  the intended unseeded demo-project guardrails on project detail reads, keep
+  Archive Siege workstation packet reads available before explicit seeding, and
+  restore the Planning Studio empty-state behavior when no planning documents or
+  standalone notes exist.
 related_code_paths:
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/test/workstation-page.test.tsx
+  - src/novelwriter/web/app.py
+  - frontend/src/config/planningDocuments.ts
+  - tests/test_truth_guardrails_backend.py
+  - tests/test_round1_mode_and_seed_regressions.py
+  - frontend/src/test/planning-hub-availability.test.tsx
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/workstation-page.test.tsx -t 'lands in a writing-first posture|reference-document coverage'"
-  - "cd frontend && npx tsc -b --noEmit (fails on pre-existing api-client-route-authority test type issues)"
+  - "export PATH=\"$HOME/.local/bin:$PATH\" && export PYTHONPATH=. && pytest tests/ -q"
+  - "cd frontend && npm test"
+  - "cd frontend && npx tsc -b --noEmit && npx vite build && npm run lint"
+  - "export PATH=\"$HOME/.local/bin:$PATH\" && ruff check src tests"
+  - "export PATH=\"$HOME/.local/bin:$PATH\" && black --check src tests (still fails on pre-existing formatting drift outside this pass)"
