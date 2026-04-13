@@ -114,18 +114,6 @@ export function PlanningWorkspacePage() {
             <ModeAwareGuidance showGuidance={false} />
           </div>
         </div>
-        <div className="page-actions">
-          <Link className="btn btn-primary btn-sm" to={buildProjectPath('/workstation', data.project_id)}>
-            Add Chapter
-          </Link>
-          <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/planning', data.project_id)}>All Boards</Link>
-          <Link
-            className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/workstation', data.project_id)}
-          >
-            Open Writing Studio
-          </Link>
-        </div>
       </div>
 
       <div className="planning-toolbar">

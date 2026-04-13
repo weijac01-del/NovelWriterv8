@@ -98,7 +98,7 @@ describe('PlanningHubPage board selection', () => {
     expect(await screen.findByText('Chapter 1')).toBeInTheDocument();
     expect(await screen.findByText('The Beginning')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Dense summaries' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Add Chapter' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Add Chapter' })).not.toBeInTheDocument();
   });
 
   it('shows board history section with workflow planning boards', async () => {
@@ -158,7 +158,7 @@ describe('PlanningHubPage board selection', () => {
     expect(bootstrapChapterPackets).toHaveBeenCalledWith('PROJ-001');
   });
 
-  it('shows "Go to Blueprint" when empty and no spec exists', async () => {
+  it('does not render cross-surface blueprint shortcut when empty and no spec exists', async () => {
     const { getPlanningGrid, getArtifacts } = await import('../api/client');
     vi.mocked(getPlanningGrid).mockResolvedValueOnce({
       project_id: 'PROJ-001',
@@ -172,8 +172,8 @@ describe('PlanningHubPage board selection', () => {
     renderWithProviders(<PlanningHubPage />);
 
     expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
-    // No spec → "Go to Blueprint" is shown instead of "Seed from Blueprint"
-    expect(await screen.findByTestId('go-to-blueprint-btn')).toBeInTheDocument();
+    // No spec → no cross-surface shortcut button; only local seed action is absent.
+    expect(screen.queryByTestId('go-to-blueprint-btn')).not.toBeInTheDocument();
     expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
   });
 
@@ -205,14 +205,12 @@ describe('PlanningHubPage board selection', () => {
     expect(writingStudioBtn).toBeInTheDocument();
   });
 
-  it('PlanningHubPage "Open Writing Studio" header link routes to /workstation (no tab=planning)', async () => {
+  it('PlanningHubPage header does not render cross-surface links', async () => {
     renderWithProviders(<PlanningHubPage />);
     await screen.findByText('Chapter 1');
 
-    const writingStudioLink = screen.getByRole('link', { name: 'Open Writing Studio' });
-    const href = writingStudioLink.getAttribute('href') ?? '';
-    expect(href).toContain('/workstation');
-    expect(href).not.toContain('tab=planning');
+    expect(screen.queryByRole('link', { name: 'Open Writing Studio' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Blueprint' })).not.toBeInTheDocument();
   });
 
   it('shows save-required semantics and explicit save/discard controls while editing', async () => {

@@ -1,29 +1,22 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
 import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics, getChapterPackets } from '../api/client';
-import { Card } from '../components/shared/Card';
-import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
 import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
 import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
-import type { RunSummary } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
-import { buildProjectPath } from '../utils/projectRoutes';
-import { useProjectHandoffState, surfaceToPath } from '../hooks/useProjectHandoffState';
+import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import {
-  surfaceIcon,
   formatProjectState,
-  formatWorkflowStatus,
   formatArtifactType,
   workflowStatusVariant,
 } from '../utils/displayLabels';
 
 function getRecentDocumentLabel(type: string | null | undefined, artifactId: string): string {
-  const writerLabel = formatArtifactType(type);
+  const writerLabel = formatArtifactType(type ?? 'unknown');
   const suffix = artifactId.split('-').slice(-1)[0] ?? artifactId;
   if (!type || type === 'unknown') return `Document ${suffix}`;
   if (type === 'novel_spec') return 'Blueprint';
@@ -37,19 +30,10 @@ function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | '
 }
 
 export function DashboardPage() {
-  const navigate = useNavigate();
-  const {
-    currentProjectId,
-    currentProjectTitle,
-    requestedProjectId,
-    resolution,
-    hasProject,
-    setCurrentProject,
-  } = useResolvedProject();
+  const { currentProjectId, currentProjectTitle, requestedProjectId, resolution, hasProject } = useResolvedProject();
 
   const {
     handoff,
-    surfaces,
     blockers,
     isExportReady,
     isWorkflowComplete,
@@ -89,15 +73,6 @@ export function DashboardPage() {
     enabled: hasProject,
   });
 
-  const recentRuns = runsQuery.data?.runs?.slice(0, 10) ?? [];
-  const allRuns = useMemo(() => runsQuery.data?.runs ?? [], [runsQuery.data?.runs]);
-  const runStatusCounts = useMemo(() => {
-    return allRuns.reduce<Record<string, number>>((acc, run) => {
-      const key = run.status ?? 'unknown';
-      acc[key] = (acc[key] ?? 0) + 1;
-      return acc;
-    }, {});
-  }, [allRuns]);
   const analyticsData = analyticsQuery.data;
   const artifactTotals = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
@@ -163,66 +138,13 @@ export function DashboardPage() {
   const unresolvedReconcileCount = governanceSummary?.unresolved_reconcile_count ?? 0;
   const openImpactReports = governanceSummary?.open_impact_reports ?? 0;
   const reviewAttentionCount = unresolvedReconcileCount + openImpactReports;
-  const primarySurface = surfaces[0] ?? null;
   const firstGovernanceAction = governanceSummary?.next_actions ? governanceSummary.next_actions[0] : undefined;
   const firstHandoffAction = handoff?.governance_next_actions ? handoff.governance_next_actions[0] : undefined;
 
   // Fresh project: no artifacts and no runs yet → show a "Get Started" state
-  const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && allRuns.length === 0;
+  const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && (runsQuery.data?.runs.length ?? 0) === 0;
 
   const draftingBlocked = !draftAllowed;
-
-  const runsColumns = [
-    {
-      key: 'checkpoint_id',
-      label: 'Workflow',
-      render: (row: RunSummary) => (
-        <span className="text-sm text-mono truncate" title={row.checkpoint_id}>{row.checkpoint_id}</span>
-      ),
-    },
-    {
-      key: 'status',
-      label: 'Status',
-      render: (row: RunSummary) => <Badge label={row.status ? formatWorkflowStatus(row.status) : '—'} variant={workflowStatusVariant(row.status)} />,
-    },
-    {
-      key: '_actions',
-      label: 'Open',
-      render: (row: RunSummary) => (
-        <div className="flex gap-2">
-          {(() => {
-            const targetProjectId = row.project_id ?? null;
-            return (
-              <>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              if (row.project_id) setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-              navigate(targetProjectId ? buildProjectPath('/workstation', targetProjectId) : '/projects');
-            }}
-          >
-            Writing Studio
-          </button>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(buildProjectPath('/new-run', targetProjectId, {
-                run_id: row.checkpoint_id,
-                resume: 1,
-              }));
-            }}
-          >
-            Open Workflow
-          </button>
-              </>
-            );
-          })()}
-        </div>
-      ),
-    },
-  ];
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -275,68 +197,6 @@ export function DashboardPage() {
                 <strong>Fast &amp; Focused mode:</strong> Lock your Blueprint before drafting begins.
               </div>
             )}
-            <div className="flex gap-2 flex-wrap">
-              <Link className="btn btn-primary" to={buildProjectPath('/blueprint', currentProjectId)}>
-                Open Blueprint
-              </Link>
-              <Link className="btn btn-secondary" to={buildProjectPath('/new-run', currentProjectId)}>
-                Generate with AI
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* What Should I Do Next? — primary call-to-action, always first */}
-      {!isFreshProject && (primarySurface || surfaces.length > 0) && (
-        <div className="card mb-4" data-testid="dashboard-next-steps">
-          <div className="card-header">
-            <h3 className="card-title">What Should I Do Next?</h3>
-          </div>
-          <div className="card-body">
-            {draftingBlocked && (
-              <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
-                <strong>Fast &amp; Focused mode:</strong> Blueprint must be locked before drafting can begin.{' '}
-                <Link to={buildProjectPath('/blueprint', currentProjectId)} style={{ textDecoration: 'underline' }}>
-                  Go to Blueprint
-                </Link>
-              </div>
-            )}
-            {primarySurface && (
-              <div className="dashboard-next-primary mb-3">
-                <Link
-                  to={surfaceToPath(primarySurface, currentProjectId ?? null)}
-                  className="btn btn-secondary"
-                  data-testid={`dashboard-handoff-primary-${primarySurface.surface}`}
-                >
-                  {surfaceIcon(primarySurface.surface)} {primarySurface.label} · Recommended
-                </Link>
-                {primarySurface.reason && (
-                  <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>{primarySurface.reason}</p>
-                )}
-              </div>
-            )}
-            <div className="flex gap-2 flex-wrap">
-              {surfaces.slice(primarySurface ? 1 : 0, 3).map((s, i) => (
-                <div key={`${s.surface}-${i}`} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                  <Link
-                    to={surfaceToPath(s, currentProjectId ?? null)}
-                    className="btn btn-secondary btn-sm"
-                    data-testid={`dashboard-handoff-${s.surface}`}
-                  >
-                    {surfaceIcon(s.surface)} {s.label}
-                  </Link>
-                  {s.reason && <span className="text-xs text-muted">{s.reason}</span>}
-                </div>
-              ))}
-              <Link
-                to={buildProjectPath('/export', currentProjectId)}
-                className="btn btn-secondary btn-sm"
-                data-testid="dashboard-export"
-              >
-                Export
-              </Link>
-            </div>
           </div>
         </div>
       )}
@@ -415,12 +275,6 @@ export function DashboardPage() {
         <div className="card mb-4" data-testid="recent-document-activity">
           <div className="card-header">
             <h3 className="card-title">Recent Writing Activity</h3>
-            <Link
-              to={buildProjectPath('/workstation', currentProjectId)}
-              className="btn btn-ghost btn-sm"
-            >
-              Open Writing Studio
-            </Link>
           </div>
           <div className="card-body">
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -480,10 +334,7 @@ export function DashboardPage() {
             )}
             {!isFreshProject && !isSpecLocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
-                <strong>Blueprint is still editable.</strong> Lock Blueprint to unlock full drafting and export readiness checks.{' '}
-                <Link to={buildProjectPath('/blueprint', currentProjectId)} style={{ textDecoration: 'underline' }}>
-                  Open Blueprint
-                </Link>
+                <strong>Blueprint is still editable.</strong> Lock Blueprint to unlock full drafting and export readiness checks.
               </div>
             )}
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
@@ -562,48 +413,6 @@ export function DashboardPage() {
           <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
         </div>
       </div>
-
-      <p className="text-xs text-muted" style={{ marginTop: '0.75rem', marginBottom: '0.25rem' }}>
-        Need details? Expand <strong>Workflow History</strong> for run-by-run context and progress breakdowns.
-      </p>
-      <DetailsDisclosure title="Workflow History">
-        <Card title="Recent Workflows" subtitle="Your latest workflows">
-          <DataTable<RunSummary>
-            columns={runsColumns}
-            data={recentRuns}
-            emptyMessage="Start a guided workflow to see your project history here."
-          />
-        </Card>
-
-        {/* Workflow Status Summary — inline, no link to old /runs surface */}
-        {allRuns.length > 0 && (
-          <div className="card mb-4" data-testid="workflow-status-summary">
-            <div className="card-header">
-              <h3 className="card-title">Workflow Summary</h3>
-            </div>
-            <div className="card-body">
-              <div className="grid-stats">
-                <div className="card stat-card">
-                  <div className="stat-card-label">Completed</div>
-                  <div className="stat-card-value">{runStatusCounts.completed ?? 0}</div>
-                </div>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Running</div>
-                  <div className="stat-card-value">{runStatusCounts.running ?? 0}</div>
-                </div>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Failed</div>
-                  <div className={`stat-card-value ${(runStatusCounts.failed ?? 0) > 0 ? 'text-error' : ''}`}>{runStatusCounts.failed ?? 0}</div>
-                </div>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Pending</div>
-                  <div className="stat-card-value">{runStatusCounts.pending ?? 0}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </DetailsDisclosure>
 
       {/* Progress & Quality Summary — fully absorbed, no link to old /analytics surface */}
       {analyticsData && analyticsData.total_runs > 0 && (

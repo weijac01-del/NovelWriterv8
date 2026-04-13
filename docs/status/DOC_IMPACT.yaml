@@ -4,15 +4,19 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This reconciliation pass only aligns merged UI behavior: Writing Studio now owns active-nav
-  state for artifact/compare compatibility routes, and Document Library rows consistently show
-  canonical artifact IDs alongside document type badges. No architecture canon or issue-ledger
-  truth changed.
+  This cleanup pass is limited to shell and page-level navigation chrome removal (top search
+  bar removal, rail header spacing/overlap fix, scrollbar alignment, and removal of redundant
+  cross-surface buttons/sections). It does not change architecture canon, backend contracts,
+  or open issue ledger truth.
 related_code_paths:
   - frontend/src/components/layout/AppLayout.tsx
-  - frontend/src/pages/ArtifactBrowserPage.tsx
-  - frontend/src/test/artifact-browser.test.tsx
-  - frontend/src/test/project-routing-truth.test.tsx
-  - frontend/src/test/artifact-browser-truth.test.tsx
+  - frontend/src/styles/global.css
+  - frontend/src/pages/DashboardPage.tsx
+  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/pages/PlanningWorkspacePage.tsx
+  - frontend/src/pages/ExportPage.tsx
+  - frontend/src/test/dashboard-page.test.tsx
+  - frontend/src/test/planning-hub-board-selection.test.tsx
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/project-routing-truth.test.tsx src/test/artifact-browser-truth.test.tsx src/test/artifact-browser.test.tsx src/test/app-routes.test.tsx src/test/navigation-contract.test.ts"
+  - "cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/planning-hub-board-selection.test.tsx"
+  - "cd frontend && npx tsc -b --noEmit"

@@ -17,7 +17,6 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
-import { buildProjectPath } from '../utils/projectRoutes';
 import {
   formatArtifactType,
   formatQueueState,
@@ -212,18 +211,6 @@ export function ExportPage() {
               <div className="stat-card-value">{releaseState?.approved_count ?? 0}/{releaseState?.total_count ?? 0}</div>
             </div>
           </div>
-          <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
-            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/dashboard', currentProjectId)}>
-              Project Overview
-            </Link>
-            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/blueprint', currentProjectId)}>
-              Blueprint
-            </Link>
-            <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/workstation', currentProjectId)}>
-              Writing Studio
-            </Link>
-          </div>
-
           {effectiveExportReady && structuredBlockers.length === 0 && primaryExportAction !== null && (
             <div>
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>All required checks passed. You can export now.</p>

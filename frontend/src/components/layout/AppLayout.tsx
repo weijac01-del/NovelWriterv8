@@ -11,7 +11,6 @@ import { formatProjectState } from '../../utils/displayLabels';
 import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 import { CommandPalette } from '../command/CommandPalette';
 import { NAVIGATION_ICONS } from '../../lib/icons/navigationIcons';
-import { TopbarCommandTrigger } from './TopbarCommandTrigger';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -279,10 +278,6 @@ export function AppLayout() {
         )}
 
       <div className="main-wrapper">
-        <header className="topbar topbar--minimal">
-          {location.pathname !== '/search' && <TopbarCommandTrigger onClick={openCommandPalette} />}
-        </header>
-
         <div className="content-area">
           <main className="main-content">
             {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Open an existing project or create a new one to get started.</div></div>}

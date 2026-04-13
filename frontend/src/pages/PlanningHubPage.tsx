@@ -499,20 +499,6 @@ export function PlanningHubPage() {
             {planningPersistenceState.description}
           </p>
         </div>
-        <div className="page-actions">
-          <Link
-            className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/workstation', currentProjectId)}
-          >
-            Open Writing Studio
-          </Link>
-          <Link
-            className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/blueprint', currentProjectId)}
-          >
-            Blueprint
-          </Link>
-        </div>
       </div>
 
       <ModeAwareGuidance showGuidance={false} />
@@ -542,9 +528,6 @@ export function PlanningHubPage() {
                   >
                     {bootstrapMutation.isPending ? 'Seeding…' : 'Seed from Blueprint'}
                   </button>
-                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
-                    Start a Guided Workflow
-                  </Link>
                 </div>
               </>
             ) : specExists ? (
@@ -553,18 +536,6 @@ export function PlanningHubPage() {
                   Your Blueprint exists, but the Planning Board stays read-only until the Blueprint is locked.
                   Lock the governing Blueprint first, then return here to seed and edit chapters.
                 </p>
-                <div className="flex gap-2" style={{ marginTop: 12 }}>
-                  <Link
-                    className="btn btn-primary btn-sm"
-                    data-testid="go-lock-blueprint-btn"
-                    to={buildProjectPath('/blueprint', currentProjectId)}
-                  >
-                    Review Blueprint
-                  </Link>
-                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
-                    Start a Guided Workflow
-                  </Link>
-                </div>
               </>
             ) : (
               <>
@@ -572,18 +543,6 @@ export function PlanningHubPage() {
                   The Planning Board is seeded from your Blueprint. Create a Blueprint first,
                   then return here to import chapter structure.
                 </p>
-                <div className="flex gap-2" style={{ marginTop: 12 }}>
-                  <Link
-                    className="btn btn-primary btn-sm"
-                    data-testid="go-to-blueprint-btn"
-                    to={buildProjectPath('/blueprint', currentProjectId)}
-                  >
-                    Go to Blueprint
-                  </Link>
-                  <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
-                    Start a Guided Workflow
-                  </Link>
-                </div>
               </>
             )}
           </div>
@@ -608,7 +567,6 @@ export function PlanningHubPage() {
                 Collapse all
               </button>
               <button className="btn btn-ghost btn-sm" onClick={() => setCollapsedRows({})}>Expand all</button>
-              <Link className="btn btn-primary btn-sm" to={buildProjectPath('/workstation', currentProjectId)}>Add Chapter</Link>
             </div>
           </div>
 

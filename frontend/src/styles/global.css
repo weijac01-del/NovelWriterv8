@@ -394,16 +394,18 @@ img, svg {
 }
 
 .sidebar-header--compact {
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: var(--space-2);
-  height: auto;
-  padding: var(--space-3) var(--space-2);
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--space-1);
+  height: var(--topbar-height);
+  padding: var(--space-2);
 }
 
 .sidebar-brand--compact {
-  width: 100%;
-  justify-content: center;
+  width: auto;
+  justify-content: flex-start;
+  flex: 1;
+  min-width: 0;
 }
 
 .sidebar-header-toggle {
@@ -5027,31 +5029,11 @@ img, svg {
   flex-wrap: wrap;
 }
 
-/* Content area max-width on very wide screens */
-@media (min-width: 1600px) {
-  .main-content {
-    max-width: 1440px;
-  }
-}
-
 /* Workstation layout: 2-column fallback at mid-width */
 @media (max-width: 1200px) {
   .ws-layout-grid {
     grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(200px, 250px);
     gap: 10px;
-  }
-}
-
-/* Topbar: prevent overflow at medium widths */
-@media (max-width: 860px) {
-  .topbar-cmd-trigger {
-    min-width: 120px;
-  }
-  .topbar-project-indicator {
-    max-width: 120px;
-  }
-  .topbar-surface-label {
-    max-width: 120px;
   }
 }
 
@@ -5793,10 +5775,6 @@ a:focus-visible {
 }
 [data-theme="dark"] .project-rail-header {
   border-bottom-color: rgba(255, 255, 255, 0.06);
-}
-[data-theme="dark"] .topbar {
-  background: var(--color-bg);
-  border-bottom-color: var(--color-border);
 }
 [data-theme="dark"] .editor-raw {
   background: #0f172a;

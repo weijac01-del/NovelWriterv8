@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { DashboardPage } from '../pages/DashboardPage';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 import { useAppStore } from '../store/appStore';
@@ -17,11 +16,6 @@ vi.mock('../api/client', () => ({
 }));
 
 import { getArtifacts, getProject, getRuns, getProjectHandoffState } from '../api/client';
-
-function LocationEcho() {
-  const location = useLocation();
-  return <div>{location.pathname}{location.search}</div>;
-}
 
 describe('dashboard project context behavior', () => {
   beforeEach(() => {
@@ -97,12 +91,10 @@ describe('dashboard project context behavior', () => {
     } as never);
   });
 
-  it('routes the Planning Board quick action into the Planning Board hub', async () => {
-    const user = userEvent.setup();
+  it('does not render cross-surface quick navigation cards', async () => {
     renderWithProviders(
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/planning" element={<LocationEcho />} />
       </Routes>,
       ['/dashboard'],
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
@@ -112,11 +104,8 @@ describe('dashboard project context behavior', () => {
       expect(screen.getByRole('heading', { name: 'Project Overview' })).toBeInTheDocument(),
     );
 
-    await user.click(screen.getByTestId('dashboard-handoff-primary-planning-board'));
-
-    await waitFor(() =>
-      expect(screen.getByText('/planning?project_id=TEST-001')).toBeInTheDocument(),
-    );
+    expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Workflow History/i })).not.toBeInTheDocument();
   });
 
   it('shows an explicit no-project state instead of loading project data implicitly', async () => {
@@ -156,42 +145,6 @@ describe('dashboard project context behavior', () => {
     ).toBeInTheDocument();
   });
 
-  it('keeps recent runs without a real project id on project-agnostic workflow routes', async () => {
-    const user = userEvent.setup();
-    vi.mocked(getRuns).mockResolvedValue({
-      runs: [
-        {
-          checkpoint_id: 'RUN-UNSCOPED',
-          status: 'completed',
-          project_id: null,
-          project_title: null,
-          created_at: '2026-01-01T00:00:00Z',
-          token_total: 321,
-        },
-      ],
-    } as never);
-
-    renderWithProviders(
-      <Routes>
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/new-run" element={<LocationEcho />} />
-      </Routes>,
-      ['/dashboard'],
-      { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
-    );
-
-    // Workflow History is closed by default; open it to reveal the run list
-    await waitFor(() => expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: /Workflow History/i }));
-
-    await waitFor(() => expect(screen.getByText('RUN-UNSCOPED')).toBeInTheDocument());
-
-    await user.click(screen.getByRole('button', { name: 'Open Workflow' }));
-
-    await waitFor(() =>
-      expect(screen.getByText('/new-run?run_id=RUN-UNSCOPED&resume=1')).toBeInTheDocument(),
-    );
-  });
 });
 
 describe('dashboard fresh-project and mode-aware gating', () => {
@@ -239,9 +192,9 @@ describe('dashboard fresh-project and mode-aware gating', () => {
 
     // Fresh project card must appear
     expect(await screen.findByTestId('dashboard-fresh-project')).toBeInTheDocument();
-    // Both CTAs are real links, not stub navigation
-    expect(screen.getByRole('link', { name: 'Open Blueprint' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Generate with AI' })).toBeInTheDocument();
+    // Cross-surface CTA links were removed from Project Overview in shell cleanup.
+    expect(screen.queryByRole('link', { name: 'Open Blueprint' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Generate with AI' })).not.toBeInTheDocument();
     // "What's Next" section must NOT appear when project is fresh
     expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
   });
