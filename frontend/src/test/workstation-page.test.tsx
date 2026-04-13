@@ -17,6 +17,7 @@ vi.mock('../api/client', () => ({
   getArtifactEditorProfile: vi.fn(),
   getArtifactHistory: vi.fn(),
   getArtifactLineage: vi.fn(),
+  getArtifacts: vi.fn(),
   getChapterPackets: vi.fn(),
   getPlanningGrid: vi.fn(),
   getRuntimeControlDetail: vi.fn(),
@@ -137,6 +138,7 @@ import {
   getArtifactEditorProfile,
   getArtifactHistory,
   getArtifactLineage,
+  getArtifacts,
   getChapterPackets,
   getPlanningGrid,
   getRuntimeControlDetail,
@@ -1301,6 +1303,18 @@ beforeEach(() => {
   useAppStore.setState({ currentProjectId: 'TEST-001', currentProjectTitle: 'Archive Siege' });
   vi.mocked(getWorkstationGraph).mockResolvedValue(graphFixture as never);
   vi.mocked(getWorkflowState).mockResolvedValue(workflowFixture as never);
+  vi.mocked(getArtifacts).mockResolvedValue({
+    artifacts: [
+      {
+        artifact_id: 'REFONLY-000001',
+        type: 'chapter_draft',
+        lock_status: 'unlocked',
+        revision_count: 1,
+        checkpoint_id: 'drafting',
+        project_id: 'TEST-001',
+      },
+    ],
+  } as never);
   vi.mocked(getPlanningGrid).mockResolvedValue(planningFixture as never);
   vi.mocked(getChapterPackets).mockResolvedValue(chapterPacketsFixture as never);
   vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => artifactFixture(artifactId) as never);
@@ -1609,11 +1623,16 @@ describe('Archive Siege workstation page', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Reference' }));
+    const mutationCallsBeforeReferenceBrowse = vi.mocked(createSpecChangeRequest).mock.calls.length;
     expect(screen.getByText('Style Packs')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Planning' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Drafts' }));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Pin' })[0]);
+    await userEvent.click(screen.getByRole('button', { name: 'Unpin' }));
     expect(screen.queryByText(/^Reference path:/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/\[object Object]/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Political Pressure Thriller' })).not.toBeInTheDocument();
-    expect(createSpecChangeRequest).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(createSpecChangeRequest).mock.calls.length).toBe(mutationCallsBeforeReferenceBrowse);
 
     await userEvent.click(screen.getByText('Scene Plan'));
     await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
@@ -1636,6 +1655,42 @@ describe('Archive Siege workstation page', () => {
     }, 'TEST-001');
     expect(await screen.findByText('Archive Siege checkpoint export')).toBeInTheDocument();
   }, 15000);
+
+  it('keeps reference-document coverage by using API artifacts when binder nodes are sparse', async () => {
+    vi.mocked(getWorkstationGraph).mockResolvedValueOnce({
+      ...emptyProjectGraphFixture,
+      project_id: 'TEST-001',
+      project_title: 'Archive Siege',
+      root_id: 'project::TEST-001',
+      nodes: [
+        {
+          ...emptyProjectGraphFixture.nodes[0],
+          id: 'project::TEST-001',
+          title: 'Archive Siege',
+        },
+      ],
+    } as never);
+    vi.mocked(getArtifacts).mockResolvedValueOnce({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-REF-ONLY',
+          type: 'novel_spec',
+          lock_status: 'unlocked',
+          revision_count: 1,
+          checkpoint_id: 'spec',
+          project_id: 'TEST-001',
+        },
+      ],
+    } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });
+
+    await waitFor(() => expect(screen.getByText('Archive Siege')).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Reference' }));
+    expect(screen.getByText('Novel Blueprint')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pin' })).toBeInTheDocument();
+    expect(getArtifacts).toHaveBeenCalledWith({ project_id: 'TEST-001' });
+  });
 
   it('opens pre-draft artifacts inside the workstation and supports structured save plus scene-plan editing', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: archiveSiegeProject });

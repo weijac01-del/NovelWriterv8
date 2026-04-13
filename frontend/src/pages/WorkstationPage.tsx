@@ -37,6 +37,7 @@ import {
   updatePlanningRow,
   updateRuntimeControl,
   validateArtifact,
+  getArtifacts,
   validateAndLockArtifact
 } from '../api/client';
 import type {
@@ -388,6 +389,21 @@ function summarizeObligation(obligation: GoverningObligation): string {
   return `${obligation.label}: ${obligation.summary}`;
 }
 
+function formatRuntimeControlGroupLabel(controlPath: string, fallbackGroup: string): string {
+  const explicitLabels: Record<string, string> = {
+    'runtime_controls.selected_packs.voice_pack_id': 'Voice Pack',
+    'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules Pack',
+    'runtime_controls.selected_packs.scene_lexicon_pack_id': 'Scene Lexicon Pack',
+    'runtime_controls.selected_packs.phrase_pattern_pack_id': 'Phrase Pattern Pack',
+    'runtime_controls.selected_packs.diction_pack_id': 'Diction Pack',
+    'runtime_controls.selected_packs.narrative_graph_id': 'Narrative Style Guide',
+  };
+  if (explicitLabels[controlPath]) return explicitLabels[controlPath];
+  if (fallbackGroup.trim().length > 0) return fallbackGroup;
+  const fallbackKey = controlPath.split('.').pop() ?? controlPath;
+  return fallbackKey.replace(/_id$/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function WorkstationPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -491,6 +507,13 @@ export function WorkstationPage() {
     enabled: hasProject && hasBlueprint,
   });
 
+  const referenceArtifactsQuery = useQuery({
+    queryKey: ['workstation-reference-artifacts', projectId],
+    queryFn: () => getArtifacts({ project_id: projectId || undefined }),
+    enabled: hasProject,
+    staleTime: 30_000,
+  });
+
   // Fetch pinned reference document content when user pins one
   const pinnedRefQuery = useQuery({
     queryKey: ['workstation-pinned-ref', pinnedReferenceArtifactId],
@@ -500,10 +523,18 @@ export function WorkstationPage() {
   });
 
   // Reference document list: all project artifacts, filtered by refDocFilter
+  const referenceArtifacts = useMemo(() => {
+    const apiArtifacts = buildReferenceArtifacts(referenceArtifactsQuery.data?.artifacts, undefined);
+    const graphArtifacts = buildReferenceArtifacts(undefined, graphData?.nodes);
+    const byArtifactId = new Map<string, (typeof graphArtifacts)[number]>();
+    graphArtifacts.forEach((artifact) => byArtifactId.set(artifact.artifact_id, artifact));
+    apiArtifacts.forEach((artifact) => byArtifactId.set(artifact.artifact_id, artifact));
+    return [...byArtifactId.values()];
+  }, [graphData?.nodes, referenceArtifactsQuery.data?.artifacts]);
+
   const refDocArtifacts = useMemo(() => {
-    const all = buildReferenceArtifacts(undefined, graphData?.nodes);
-    return filterReferenceArtifacts(all, refDocFilter);
-  }, [graphData?.nodes, refDocFilter]);
+    return filterReferenceArtifacts(referenceArtifacts, refDocFilter);
+  }, [refDocFilter, referenceArtifacts]);
 
   const runtimeCatalog = graphData?.runtime_control_catalog;
   const runtimeControls = useMemo(
@@ -2124,6 +2155,8 @@ export function WorkstationPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                 <div className="ws-section-subtitle" style={{ fontSize: '0.75rem' }}>
                   Pinned: {formatArtifactType((() => {
+                    const pinnedArtifact = referenceArtifacts.find((artifact) => artifact.artifact_id === pinnedReferenceArtifactId);
+                    if (typeof pinnedArtifact?.type === 'string') return pinnedArtifact.type;
                     const pinnedNode = graphData?.nodes.find((node) => node.artifact_id === pinnedReferenceArtifactId);
                     if (typeof pinnedNode?.metadata?.type === 'string') return pinnedNode.metadata.type;
                     return pinnedNode?.kind ?? '';
@@ -2199,7 +2232,7 @@ export function WorkstationPage() {
               {packControls.map((pack) => (
                 <div key={pack.control_path} className="card" style={{ padding: 'var(--space-3)' }}>
                   <div style={{ minWidth: 0, overflow: 'hidden' }}>
-                    <div className="ws-control-chip-label truncate">{pack.group.replaceAll('_', ' ')}</div>
+                    <div className="ws-control-chip-label truncate">{formatRuntimeControlGroupLabel(pack.control_path, pack.group)}</div>
                     <div className="ws-control-chip-value truncate text-xs text-muted">
                       {pack.selected_id ? pack.label : 'No style pack selected'}
                     </div>

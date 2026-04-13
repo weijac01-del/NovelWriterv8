@@ -4,13 +4,14 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a scoped Writing Studio frontend cleanup that removes redundant
-  dashboard/navigation panels, hides Advanced Source from the writer-facing
-  workstation flow, and simplifies the reference/style-pack pane UI behavior.
+  This pass is a scoped Writing Studio frontend cleanup follow-up that restores
+  reference-pane artifact coverage by merging API artifact catalog results with
+  binder graph artifacts, tightens style-pack browsing to read-only behavior,
+  and strengthens test proof for non-mutation while browsing references.
   It does not change backend contracts, architecture canon, or open-issue truth.
 related_code_paths:
   - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/test/workstation-page.test.tsx
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/workstation-page.test.tsx -t 'lands in a writing-first posture'"
+  - "cd frontend && npm test -- --run src/test/workstation-page.test.tsx -t 'lands in a writing-first posture|reference-document coverage'"
   - "cd frontend && npx tsc -b --noEmit (fails on pre-existing api-client-route-authority test type issues)"
