@@ -4,14 +4,24 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This pass is a scoped Writing Studio frontend cleanup follow-up that restores
-  reference-pane artifact coverage by merging API artifact catalog results with
-  binder graph artifacts, tightens style-pack browsing to read-only behavior,
-  and strengthens test proof for non-mutation while browsing references.
-  It does not change backend contracts, architecture canon, or open-issue truth.
+  Audit bug-fix pass (routine coding bugs). Changes are surgical correctness
+  fixes: (1) demo project recovery leakage in _recover_project_record_from_local_state
+  — synthetic in-memory refs no longer produce false 200 for unseeded demo project;
+  (2) _ensure_archive_siege_seeded no longer writes chapter-packet artifacts at seed
+  time, aligning the seed/bootstrap contract; (3) demo-project workstation tests
+  updated to require explicit POST /api/demo/seed; (4) stale workstation-state file
+  existence assertions removed from two guardrail tests (seed legitimately creates
+  that file now); (5) F401/B011 lint fixes in tests; (6) 7 missing artifact type
+  labels added to displayLabels.ts for real types produced by backend and demo bundle.
+  No architecture changes, no behavior changes beyond the bug fix, no open-issue
+  truth changes, no documentation claims altered.
 related_code_paths:
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/test/workstation-page.test.tsx
+  - src/novelwriter/web/app.py
+  - tests/test_web_app.py
+  - tests/test_truth_guardrails_backend.py
+  - tests/test_round1_mode_and_seed_regressions.py
+  - tests/test_editor_contract_guardrails.py
+  - frontend/src/utils/displayLabels.ts
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/workstation-page.test.tsx -t 'lands in a writing-first posture|reference-document coverage'"
-  - "cd frontend && npx tsc -b --noEmit (fails on pre-existing api-client-route-authority test type issues)"
+  - "pytest tests/ -q → 1004 passed, 3 skipped, 0 failed"
+  - "ruff check src tests → 20 pre-existing E501 only; F401 and B011 cleared"
