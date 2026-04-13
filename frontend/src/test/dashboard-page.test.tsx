@@ -21,7 +21,7 @@ describe('dashboard project context behavior', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     useAppStore.setState({
-      lastSurface: 'planning-board',
+      lastSurface: 'planning-studio',
       lastProjectId: 'TEST-001',
       currentProjectId: 'TEST-001',
       currentProjectTitle: 'Test Project',
@@ -48,7 +48,7 @@ describe('dashboard project context behavior', () => {
       governance_next_actions: [],
       recommended_surfaces: [
         {
-          surface: 'planning-board',
+          surface: 'planning-studio',
           label: 'Planning Studio',
           reason: 'Review chapter structure before continuing.',
           priority: 1,

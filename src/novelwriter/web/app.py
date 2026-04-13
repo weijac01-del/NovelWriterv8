@@ -1229,7 +1229,7 @@ def _archive_siege_spec_linked_documents() -> list[dict[str, Any]]:
             "document_type": "scene_plan",
             "role": "chapter planning child",
             "governing_relationship": "governing_child",
-            "summary": "Planning Board rows derived from the approved Blueprint.",
+            "summary": "Planning Studio scene planning derived from the approved Blueprint.",
         },
         {
             "document_id": "GSNAP-SPEC-000001",
@@ -1420,7 +1420,7 @@ def _chapter_packet_dependencies(
             "impact_level": "material",
             "freshness_state": "fresh",
             "reconcile_state": "not_required",
-            "summary": "The chapter brief derives from the approved Planning Board row.",
+            "summary": "The chapter brief derives from the approved Planning Studio scene card.",
         },
         {
             "document_id": str(
@@ -5623,7 +5623,7 @@ def _archive_siege_project_state(project_id: str) -> dict[str, Any]:
             f"artifact::{ARCHIVE_SIEGE_RELATIONSHIP_MAP_ID}": "Relationship Map",
             f"artifact::{ARCHIVE_SIEGE_WORLD_RULES_ID}": "World Rules",
             f"artifact::{ARCHIVE_SIEGE_PLANNING_NOTES_ID}": "Planning Notes",
-            f"artifact::{ARCHIVE_SIEGE_PLANNING_BOARD_ID}": "Planning Board",
+            f"artifact::{ARCHIVE_SIEGE_PLANNING_BOARD_ID}": "Planning Studio",
             "artifact::MANU-000001": "Chapter 1 Manuscript",
             "artifact::MANU-000002": "Chapter 2 Manuscript",
             "artifact::EDBRIEF-000001": "Editorial Brief",
@@ -5721,7 +5721,7 @@ def _guided_project_state(session: GoldenPathSessionState) -> dict[str, Any]:
     if spec_id:
         binder_titles[f"artifact::{spec_id}"] = "Guided Blueprint"
     if planning_id:
-        binder_titles[f"artifact::{planning_id}"] = "Planning Board"
+        binder_titles[f"artifact::{planning_id}"] = "Planning Studio"
     return {
         "project_id": project_id,
         "project_title": project_title,
@@ -10248,8 +10248,8 @@ def _seed_planning_artifact(spec_id: str) -> dict:
     spec = _seed_artifact_if_missing(spec_id)
     rows = _coerce_planning_rows(spec_id, spec)
     stamp = datetime.now(tz=UTC).isoformat()
-        payload = {
-            "metadata": {
+    payload = {
+        "metadata": {
             "id": planning_id,
             "type": "interim_planning_board",
             "status": "active",
@@ -10259,7 +10259,7 @@ def _seed_planning_artifact(spec_id: str) -> dict:
             "depends_on": [spec_id],
             "tags": ["planning", "workstation"],
             "provenance": {"source": "generated", "rights": "owned"},
-            "summary": f"Planning board for {spec_id}",
+            "summary": f"Planning Studio documents for {spec_id}",
         },
         "spec_id": spec_id,
         "rows": rows,

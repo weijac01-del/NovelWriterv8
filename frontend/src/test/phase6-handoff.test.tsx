@@ -38,8 +38,8 @@ function defaultHandoffState(overrides: Record<string, unknown> = {}) {
     governance_next_actions: [],
     recommended_surfaces: [
       { surface: 'export', label: 'Export Project', reason: 'Project is ready for export', priority: 2, params: {} },
-      { surface: 'planning-board', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 3, params: {} },
-      { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue in workspace', priority: 4, params: {} },
+      { surface: 'planning-studio', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 3, params: {} },
+      { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue working on chapter prose and read-only reference context', priority: 4, params: {} },
     ],
     blockers: [],
     is_workflow_complete: true,
@@ -100,8 +100,8 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
     it('shows planning studio in recommended surfaces', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState({
         recommended_surfaces: [
-          { surface: 'planning-board', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 1, params: {} },
-          { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue in workspace', priority: 2, params: {} },
+          { surface: 'planning-studio', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 1, params: {} },
+          { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue working on chapter prose and read-only reference context', priority: 2, params: {} },
         ],
       }));
 
@@ -110,7 +110,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
       );
 
       expect(await screen.findByTestId('recommended-surfaces')).toBeInTheDocument();
-      const planningLink = await screen.findByTestId('handoff-surface-planning-board');
+      const planningLink = await screen.findByTestId('handoff-surface-planning-studio');
       expect(planningLink).toHaveAttribute('href', '/planning?project_id=PROJ-HANDOFF');
     });
   });

@@ -91,8 +91,8 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
-    expect(screen.getByLabelText('Packet Title')).toBeInTheDocument();
-    expect(screen.getByLabelText('Planning Notes')).toHaveValue('Packet notes');
+    expect(screen.getByLabelText('Chapter Packet Title')).toBeInTheDocument();
+    expect(screen.getByLabelText('Chapter-Specific Drafting Prep')).toHaveValue('Packet notes');
   });
 
   it('saves chapter packets inside Planning Studio instead of routing them into Writing Studio', async () => {
@@ -101,8 +101,8 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
-    await user.type(screen.getByLabelText('Planning Notes'), ' updated');
-    await user.click(screen.getByRole('button', { name: 'Save Planning Material' }));
+    await user.type(screen.getByLabelText('Chapter-Specific Drafting Prep'), ' updated');
+    await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();

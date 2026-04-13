@@ -171,7 +171,7 @@ describe('Writing Studio boundary enforcement', () => {
     const { updateChapterPacket } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    const planningRef = await screen.findByTestId('reference-item-planning-row:ROW-1');
+    const planningRef = await screen.findByTestId('reference-item-scene-card:ROW-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
     expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('Reference only — edit this material in Planning Studio.');

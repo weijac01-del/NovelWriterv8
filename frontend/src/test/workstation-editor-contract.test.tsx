@@ -177,7 +177,7 @@ describe('Writing Studio editor contract', () => {
   it('Planning references in the right pane show read-only preview — no planning edit form', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    const planningRef = await screen.findByTestId('reference-item-planning-row:ROW-1');
+    const planningRef = await screen.findByTestId('reference-item-scene-card:ROW-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
     // Planning edit fields must NOT appear
