@@ -177,8 +177,7 @@ describe('PlanningHubPage board selection', () => {
     expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
   });
 
-  it('PlanningHubBoardRow "Open Writing Studio" button routes to /workstation (no tab=planning)', async () => {
-    const setCurrentProject = vi.fn();
+  it('PlanningHubBoardRow keeps only planning-board entry navigation', async () => {
     const board = {
       artifact_id: 'BOARD-TEST',
       run_id: 'RUN-TEST-001',
@@ -190,7 +189,7 @@ describe('PlanningHubPage board selection', () => {
       updated_at: '2026-03-01T00:00:00Z',
       summary: 'Test board',
     };
-    renderWithProviders(<PlanningHubBoardRow board={board} setCurrentProject={setCurrentProject} />);
+    renderWithProviders(<PlanningHubBoardRow board={board} />);
 
     // "Open Planning Board" link must go to the planning run path, not to /workstation
     const openLink = screen.getByRole('link', { name: 'Open Planning Board' });
@@ -198,11 +197,7 @@ describe('PlanningHubPage board selection', () => {
     expect(openLink.getAttribute('href')).not.toContain('/workstation');
     expect(openLink.getAttribute('href')).not.toContain('tab=planning');
 
-    // "Open Writing Studio" button must navigate to /workstation without tab=planning.
-    // We can't assert href directly (it's a button with useNavigate), but we can
-    // verify the button exists and is labeled correctly.
-    const writingStudioBtn = screen.getByRole('button', { name: 'Open Writing Studio' });
-    expect(writingStudioBtn).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open Writing Studio' })).not.toBeInTheDocument();
   });
 
   it('PlanningHubPage header does not render cross-surface links', async () => {

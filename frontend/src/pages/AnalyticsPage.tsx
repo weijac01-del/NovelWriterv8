@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 import { getProjectPipelineAnalytics, getProjectQATrends } from '../api/client';
 import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
@@ -119,15 +118,7 @@ export function AnalyticsPage() {
       >
         <p className="text-sm" style={{ margin: 0 }}>
           <strong>Progress &amp; Quality is now summarized on Project Overview.</strong>{' '}
-          This page provides the full analytics detail view —{' '}
-          <Link
-            to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
-            className="text-sm"
-            style={{ textDecoration: 'underline' }}
-          >
-            Go to Project Overview
-          </Link>{' '}
-          for your project command center.
+          This page provides the full analytics detail view.
         </p>
       </div>
       <div className="page-header">

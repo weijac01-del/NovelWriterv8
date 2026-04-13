@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DndContext, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { getPlanningBoard, reorderPlanningBoard } from '../api/client';
 import { reorderChapterIds } from '../utils/planning';
 import { useAppStore } from '../store/appStore';
-import { buildProjectPath } from '../utils/projectRoutes';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -143,7 +142,6 @@ export function PlanningWorkspacePage() {
                 selected={selectedId === chapter.chapter_id}
                 onSelect={() => setSelected(chapter.chapter_id)}
                 disabled={reorderMutation.isPending}
-                projectId={data.project_id}
               />
             ))}
           </div>
@@ -176,11 +174,6 @@ export function PlanningWorkspacePage() {
                 <h4>Chapter {chapter.chapter_number}: {chapter.title}</h4>
                 <p>{chapter.summary}</p>
                 <p className="text-sm text-muted">POV: {chapter.pov_character} · Beat: {chapter.emotional_arc} · {chapter.word_count_target.toLocaleString()} words</p>
-                <div className="outline-item-actions">
-                  <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', data.project_id)}>
-                    Open chapter work
-                  </Link>
-                </div>
               </article>
             ))}
           </div>
@@ -206,7 +199,6 @@ export function PlanningWorkspacePage() {
                   chapter={chapter}
                   selected={selectedId === chapter.chapter_id}
                   onSelect={() => setSelected(chapter.chapter_id)}
-                  projectId={data.project_id}
                 />
               ))}
             </section>

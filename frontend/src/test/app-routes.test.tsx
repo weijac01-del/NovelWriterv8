@@ -31,8 +31,7 @@ describe('route shell', () => {
 
     expect(screen.getByText('NovelWriter')).toBeInTheDocument();
     expect(screen.getByText('Documents Route')).toBeInTheDocument();
-    // Command palette trigger replaced the old search input
-    expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
+    expect(screen.queryByTestId('cmd-palette-trigger')).not.toBeInTheDocument();
   });
 
   it('persists user-triggered collapse preference across reload', () => {

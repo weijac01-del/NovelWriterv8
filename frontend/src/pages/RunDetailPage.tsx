@@ -315,13 +315,9 @@ export function RunDetailPage() {
           <Card title="What's Next?">
             <div className="flex gap-3 flex-wrap">
               <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/new-run', runProjectId, { run_id: checkpointId!, resume: 1 }))}>Resume Workflow</button>
-              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/workstation', runProjectId))}>Open in Writing Studio</button>
               <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse Documents</button>
               <button className="btn btn-secondary" onClick={() => navigate('/new-project')}>Start New Project</button>
             </div>
-            <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-              Open in Writing Studio to review, edit, or approve your documents with Blueprint.
-            </p>
           </Card>
         </div>
       )}

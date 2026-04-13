@@ -1,16 +1,13 @@
 import type { PlanningBoardChapter } from '../../types/api';
-import { Link } from 'react-router-dom';
-import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface PlanningBinderRowProps {
   chapter: PlanningBoardChapter;
   selected: boolean;
   onSelect: () => void;
   disabled?: boolean;
-  projectId?: string;
 }
 
-export function PlanningBinderRow({ chapter, selected, onSelect, disabled, projectId }: PlanningBinderRowProps) {
+export function PlanningBinderRow({ chapter, selected, onSelect, disabled }: PlanningBinderRowProps) {
   return (
     <div className={`planning-binder-row ${selected ? 'active' : ''}`}>
       <button
@@ -30,11 +27,6 @@ export function PlanningBinderRow({ chapter, selected, onSelect, disabled, proje
         </div>
       </button>
       <div className="planning-binder-row-actions">
-        {projectId ? (
-          <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
-            Open chapter work
-          </Link>
-        ) : null}
         <span className="planning-binder-row-chevron" aria-hidden>→</span>
       </div>
     </div>

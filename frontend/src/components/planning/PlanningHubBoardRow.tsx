@@ -1,15 +1,12 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import type { PlanningBoardIndexEntry } from '../../types/api';
 import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface PlanningHubBoardRowProps {
   board: PlanningBoardIndexEntry;
-  setCurrentProject: (projectId: string) => void;
 }
 
-export function PlanningHubBoardRow({ board, setCurrentProject }: PlanningHubBoardRowProps) {
-  const navigate = useNavigate();
-
+export function PlanningHubBoardRow({ board }: PlanningHubBoardRowProps) {
   return (
     <article className="planning-hub-board-row">
       <div className="planning-hub-board-row-main">
@@ -27,17 +24,6 @@ export function PlanningHubBoardRow({ board, setCurrentProject }: PlanningHubBoa
         <Link className="btn btn-secondary" to={buildProjectPath(`/runs/${encodeURIComponent(board.run_id)}/planning`, board.project_id)}>
           Open Planning Board
         </Link>
-        {board.project_id && (
-          <button
-            className="btn btn-ghost"
-            onClick={() => {
-              setCurrentProject(board.project_id!);
-              navigate(buildProjectPath('/workstation', board.project_id));
-            }}
-          >
-            Open Writing Studio
-          </button>
-        )}
       </div>
     </article>
   );

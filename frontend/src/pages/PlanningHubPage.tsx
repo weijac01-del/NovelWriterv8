@@ -53,7 +53,6 @@ interface SortableRowCardProps {
   onSelect: () => void;
   reorderEnabled: boolean;
   reorderDisabledReason?: string | null;
-  projectId: string;
   dense: boolean;
 }
 
@@ -63,7 +62,6 @@ function SortableRowCard({
   onSelect,
   reorderEnabled,
   reorderDisabledReason,
-  projectId,
   dense,
 }: SortableRowCardProps) {
   const {
@@ -115,9 +113,6 @@ function SortableRowCard({
         </div>
         {row.status && <div className="cork-meta" style={{ marginTop: 2 }}>Status: {row.status}</div>}
       </button>
-      <div className="cork-card-actions">
-        <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>Open chapter work</Link>
-      </div>
     </article>
   );
 }
@@ -130,10 +125,9 @@ interface BinderRowProps {
   row: PlanningRow;
   selected: boolean;
   onSelect: () => void;
-  projectId: string;
 }
 
-function BinderRow({ row, selected, onSelect, projectId }: BinderRowProps) {
+function BinderRow({ row, selected, onSelect }: BinderRowProps) {
   return (
     <div className={`planning-binder-row ${selected ? 'active' : ''}`}>
       <button
@@ -152,9 +146,6 @@ function BinderRow({ row, selected, onSelect, projectId }: BinderRowProps) {
         </div>
       </button>
       <div className="planning-binder-row-actions">
-        <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
-          Open chapter work
-        </Link>
         <span className="planning-binder-row-chevron" aria-hidden>→</span>
       </div>
     </div>
@@ -173,7 +164,6 @@ interface OutlinerRowProps {
   saving: boolean;
   editable: boolean;
   disabledReason?: string | null;
-  projectId: string;
 }
 
 function OutlinerRow({
@@ -184,7 +174,6 @@ function OutlinerRow({
   saving,
   editable,
   disabledReason,
-  projectId,
 }: OutlinerRowProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<PlanningRow>>({});
@@ -295,11 +284,6 @@ function OutlinerRow({
             {(row.pov || row.structure_role) && row.target_words ? ' · ' : ''}
             {row.target_words ? `${row.target_words.toLocaleString()} words` : null}
           </p>
-          <div className="outline-item-actions">
-            <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
-              Open chapter work
-            </Link>
-          </div>
           {!editable && (
             <p className="text-xs text-muted" style={{ marginTop: 6 }}>
               {disabledReason ?? 'Lock the Blueprint to edit planning rows.'}
@@ -596,7 +580,6 @@ export function PlanningHubPage() {
                         row={row}
                         selected={selectedRowId === row.id}
                         onSelect={() => setSelectedRowId(row.id)}
-                        projectId={currentProjectId!}
                       />
                     )}
                   </div>
@@ -635,7 +618,6 @@ export function PlanningHubPage() {
                         saving={savingRowId === row.id && updateMutation.isPending}
                         editable={planningEditable}
                         disabledReason={planningBlockedReason}
-                        projectId={currentProjectId!}
                       />
                     )}
                   </div>
@@ -673,7 +655,6 @@ export function PlanningHubPage() {
                           onSelect={() => setSelectedRowId(row.id)}
                           reorderEnabled={reorderEnabled}
                           reorderDisabledReason={reorderDisabledReason}
-                          projectId={currentProjectId!}
                           dense={denseView}
                         />
                       )}

@@ -647,7 +647,6 @@ export function EditorPage() {
           <ImpactSummary
             dependencies={dependencies}
             title="Downstream documents affected by this edit"
-            projectId={artifactProjectId}
             showSurfaceLinks
           />
           {downstreamImpactErrors.length > 0 && (

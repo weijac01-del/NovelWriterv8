@@ -13,7 +13,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Routes, Route } from 'react-router-dom';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppLayout } from '../components/layout/AppLayout';
 import { CommandPalette } from '../components/command/CommandPalette';
@@ -245,13 +245,6 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.getByTestId('command-palette')).toBeInTheDocument();
   });
 
-  it('opens the command palette via the topbar trigger button', () => {
-    renderShell();
-    expect(screen.queryByTestId('command-palette')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('cmd-palette-trigger'));
-    expect(screen.getByTestId('command-palette')).toBeInTheDocument();
-  });
-
   it('closes the command palette when Escape is pressed inside it', () => {
     renderShell();
     fireEvent.keyDown(window, { key: 'k', metaKey: true });
@@ -262,7 +255,7 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.queryByTestId('command-palette')).not.toBeInTheDocument();
   });
 
-  it('does not duplicate current project identity in the minimal topbar when a project is active', () => {
+  it('does not render legacy topbar project identity when a project is active', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
     expect(screen.queryByTestId('topbar-project-badge')).not.toBeInTheDocument();
   });
@@ -296,20 +289,6 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.queryByText('Projects Route')).not.toBeInTheDocument();
   });
 
-  it('renders the minimal topbar command trigger on dashboard', async () => {
-    renderShell('/dashboard', DEFAULT_TEST_PROJECT);
-    await waitFor(() => {
-      expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
-    });
-  });
-
-  it('keeps the command trigger available on workstation paths', async () => {
-    renderShell('/workstation', DEFAULT_TEST_PROJECT);
-    await waitFor(() => {
-      expect(screen.getByTestId('cmd-palette-trigger')).toBeInTheDocument();
-    });
-  });
-
   it('command palette contains project-aware navigation when project is set', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
     fireEvent.keyDown(window, { key: 'k', metaKey: true });
@@ -324,11 +303,9 @@ describe('AppLayout — command palette integration', () => {
     expect(screen.getByTestId(`cmd-item-project-/dashboard`)).toBeInTheDocument();
   });
 
-  it('minimal topbar keeps only the command trigger semantics and styling hooks', () => {
+  it('does not render the removed topbar command trigger', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
-    const trigger = screen.getByTestId('cmd-palette-trigger');
-    expect(trigger.tagName).toBe('BUTTON');
-    expect(trigger).toHaveClass('shell-polish-focus');
+    expect(screen.queryByTestId('cmd-palette-trigger')).not.toBeInTheDocument();
   });
 
   it('project rail current-project display remains informational in semantics and styling hooks', () => {

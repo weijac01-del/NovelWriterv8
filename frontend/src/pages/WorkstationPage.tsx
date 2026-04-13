@@ -2727,7 +2727,6 @@ export function WorkstationPage() {
         </div>
         <div className="project-context-bar-meta">
           {workflowQuery.data?.status && <Badge label={formatWorkflowStatus(workflowQuery.data.status)} variant="neutral" />}
-          <button className="btn btn-ghost btn-sm" onClick={() => navigate(buildProjectPath('/dashboard', projectId))}>← Overview</button>
         </div>
       </div>
 

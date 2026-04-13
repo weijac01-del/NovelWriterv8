@@ -4,19 +4,27 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: >
-  This cleanup pass is limited to shell and page-level navigation chrome removal (top search
-  bar removal, rail header spacing/overlap fix, scrollbar alignment, and removal of redundant
-  cross-surface buttons/sections). It does not change architecture canon, backend contracts,
-  or open issue ledger truth.
+  This pass only adjusts frontend shell/navigation chrome and removes redundant cross-surface
+  page-local navigation actions. It does not alter backend contracts, governance models, or
+  implementation/status truth tracked by CURRENT_STATE or ACTIVE_ISSUES.
 related_code_paths:
-  - frontend/src/components/layout/AppLayout.tsx
   - frontend/src/styles/global.css
-  - frontend/src/pages/DashboardPage.tsx
+  - frontend/src/styles/shell-polish.css
+  - frontend/src/components/shared/ImpactSummary.tsx
+  - frontend/src/components/planning/PlanningHubBoardRow.tsx
+  - frontend/src/components/planning/PlanningBinderRow.tsx
+  - frontend/src/components/planning/SortablePlanningCard.tsx
   - frontend/src/pages/PlanningHubPage.tsx
   - frontend/src/pages/PlanningWorkspacePage.tsx
-  - frontend/src/pages/ExportPage.tsx
-  - frontend/src/test/dashboard-page.test.tsx
+  - frontend/src/pages/AnalyticsPage.tsx
+  - frontend/src/pages/RunsPage.tsx
+  - frontend/src/pages/RunDetailPage.tsx
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/test/command-palette.test.tsx
+  - frontend/src/test/app-layout-toast-motion.test.tsx
+  - frontend/src/test/app-routes.test.tsx
   - frontend/src/test/planning-hub-board-selection.test.tsx
+  - frontend/src/test/planning-workspace.test.tsx
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/planning-hub-board-selection.test.tsx"
+  - "cd frontend && npm test -- --run src/test/command-palette.test.tsx src/test/app-layout-toast-motion.test.tsx src/test/app-routes.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/planning-workspace.test.tsx"
   - "cd frontend && npx tsc -b --noEmit"

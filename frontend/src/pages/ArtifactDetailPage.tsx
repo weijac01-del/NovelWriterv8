@@ -283,7 +283,7 @@ export function ArtifactDetailPage() {
 
       {/* Dependency / impact visibility */}
       {dependencies.length > 0 && (
-        <ImpactSummary dependencies={dependencies} projectId={artifactProjectId} showSurfaceLinks />
+        <ImpactSummary dependencies={dependencies} showSurfaceLinks />
       )}
 
       {/* Phase 3 — Governance engine panel */}
@@ -582,7 +582,6 @@ export function ArtifactDetailPage() {
           <ImpactSummary
             dependencies={dependencies}
             title="Downstream Documents Affected"
-            projectId={artifactProjectId}
             showSurfaceLinks
           />
           {downstreamReviewErrors.length > 0 && (

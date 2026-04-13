@@ -1,17 +1,14 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Link } from 'react-router-dom';
 import type { PlanningBoardChapter } from '../../types/api';
-import { buildProjectPath } from '../../utils/projectRoutes';
 
 interface SortablePlanningCardProps {
   chapter: PlanningBoardChapter;
   selected: boolean;
   onSelect: () => void;
-  projectId?: string;
 }
 
-export function SortablePlanningCard({ chapter, selected, onSelect, projectId }: SortablePlanningCardProps) {
+export function SortablePlanningCard({ chapter, selected, onSelect }: SortablePlanningCardProps) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: chapter.chapter_id,
   });
@@ -47,13 +44,6 @@ export function SortablePlanningCard({ chapter, selected, onSelect, projectId }:
           {chapter.key_events.slice(0, 3).map((event) => <li key={event}>{event}</li>)}
         </ul>
       </button>
-      {projectId ? (
-        <div className="cork-card-actions">
-          <Link className="btn btn-ghost btn-sm" to={buildProjectPath('/workstation', projectId)}>
-            Open chapter work
-          </Link>
-        </div>
-      ) : null}
     </article>
   );
 }

@@ -49,7 +49,7 @@ describe('Planning workspace', () => {
 
     await user.click(screen.getByRole('tab', { name: /outliner:/i }));
     expect(screen.getByText(/Chapter 1: First/)).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Open chapter work' }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link', { name: 'Open chapter work' })).not.toBeInTheDocument();
   });
 
   it('calls reorder endpoint when selecting from binder', async () => {
@@ -62,10 +62,10 @@ describe('Planning workspace', () => {
     expect(mockReorderPlanningBoard).toHaveBeenCalledWith('GPRUN-1', ['CH-001', 'CH-002', 'CH-003'], 'CH-002', 'PLAN-1');
   });
 
-  it('shows add chapter affordance in header actions', async () => {
+  it('does not render cross-surface add chapter navigation in header actions', async () => {
     renderWithRoute(<PlanningWorkspacePage />, '/runs/:runId/planning', '/runs/GPRUN-1/planning');
     await screen.findByText('Planning Board');
-    expect(screen.getByRole('link', { name: 'Add Chapter' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Add Chapter' })).not.toBeInTheDocument();
   });
 
   it('reorderChapterIds models drag-reorder semantics', () => {

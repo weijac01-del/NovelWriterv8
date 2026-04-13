@@ -31,26 +31,6 @@
   height: 80%;
 }
 
-.topbar {
-  backdrop-filter: blur(10px);
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.topbar-project-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-color, #d8d8e0);
-  padding: 0.35rem 0.65rem;
-  background: var(--panel-bg, #fff);
-}
-
 .shell-cmdk-overlay {
   position: fixed;
   inset: 0;
@@ -83,7 +63,7 @@
 [data-sonner-toaster] {
   --normal-bg: var(--panel-bg, #fff);
   --normal-border: var(--border-color, #d8d8e0);
-  top: calc(var(--topbar-height, 56px) + 0.75rem) !important;
+  top: 0.75rem !important;
   right: 0.75rem !important;
   z-index: 120;
 }

@@ -186,19 +186,15 @@ describe('reduced-motion behavior for shell and command palette', () => {
     });
   });
 
-  it('disables shell motion transitions and topbar trigger motion when prefers-reduced-motion is on', () => {
+  it('disables shell motion transitions when prefers-reduced-motion is on', () => {
     reducedMotionState.matches = true;
 
     renderWithProviders(shellRoutes(), ['/dashboard'], { project: DEFAULT_TEST_PROJECT });
 
     const globalRail = screen.getByTestId('global-rail');
     const projectRail = screen.getByTestId('project-rail');
-    const trigger = screen.getByTestId('cmd-palette-trigger');
-
     expect(globalRail).toHaveAttribute('data-motion-transition', JSON.stringify({ duration: 0 }));
     expect(projectRail).toHaveAttribute('data-motion-transition', JSON.stringify({ duration: 0 }));
-    expect(trigger).toHaveAttribute('data-motion-while-hover', 'null');
-    expect(trigger).toHaveAttribute('data-motion-while-tap', 'null');
   });
 
   it('minimizes command palette enter animations under prefers-reduced-motion', async () => {
@@ -206,7 +202,7 @@ describe('reduced-motion behavior for shell and command palette', () => {
 
     renderWithProviders(shellRoutes(), ['/dashboard'], { project: DEFAULT_TEST_PROJECT });
 
-    fireEvent.click(screen.getByTestId('cmd-palette-trigger'));
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
 
     const palette = await screen.findByTestId('command-palette');
     const overlay = palette.parentElement;
@@ -218,7 +214,7 @@ describe('reduced-motion behavior for shell and command palette', () => {
     expect(palette).toHaveAttribute('data-motion-animate', JSON.stringify({ opacity: 1 }));
   });
 
-  it('hides the topbar command trigger on the dedicated search page', () => {
+  it('does not render the removed topbar command trigger on the dedicated search page', () => {
     renderWithProviders(shellRoutes(), ['/search'], { project: DEFAULT_TEST_PROJECT });
     expect(screen.queryByTestId('cmd-palette-trigger')).not.toBeInTheDocument();
   });

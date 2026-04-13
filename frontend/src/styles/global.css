@@ -349,8 +349,8 @@ img, svg {
 /* ----- App Layout ----- */
 .app-layout {
   display: flex;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow: visible;
 }
 
 .sidebar,
@@ -394,18 +394,24 @@ img, svg {
 }
 
 .sidebar-header--compact {
-  flex-direction: row;
-  justify-content: space-between;
-  gap: var(--space-1);
-  height: var(--topbar-height);
-  padding: var(--space-2);
+  justify-content: center;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-1);
+  position: relative;
 }
 
 .sidebar-brand--compact {
-  width: auto;
-  justify-content: flex-start;
-  flex: 1;
+  width: 100%;
+  justify-content: center;
+  flex: 0 1 auto;
   min-width: 0;
+}
+
+.global-rail.collapsed .sidebar-header-toggle {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .sidebar-header-toggle {
@@ -577,7 +583,7 @@ img, svg {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* Topbar */
@@ -718,12 +724,12 @@ img, svg {
 .content-area {
   flex: 1;
   display: flex;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .main-content {
   flex: 1;
-  overflow-y: auto;
+  overflow: visible;
   padding: var(--space-4) var(--space-5);
   min-width: 0;
 }

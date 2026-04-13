@@ -1,6 +1,6 @@
 import { useMemo, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { getRuns } from '../api/client';
 import { DataTable } from '../components/shared/DataTable';
 import { Badge } from '../components/shared/Badge';
@@ -148,22 +148,6 @@ export function RunsPage() {
                     if (row.project_id) {
                       setCurrentProject(row.project_id, row.project_title ?? row.project_id);
                     }
-                    navigate(
-                      targetProjectId
-                        ? buildProjectPath('/workstation', targetProjectId)
-                        : '/projects',
-                    );
-                  }}
-                >
-                  Writing Studio
-                </button>
-                <button
-                  className="btn btn-ghost btn-sm"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (row.project_id) {
-                      setCurrentProject(row.project_id, row.project_title ?? row.project_id);
-                    }
                     navigate(buildProjectPath('/new-run', targetProjectId, {
                       run_id: row.checkpoint_id,
                       resume: 1,
@@ -220,15 +204,7 @@ export function RunsPage() {
       >
         <p className="text-sm" style={{ margin: 0 }}>
           <strong>Workflow history is summarized on Project Overview.</strong>{' '}
-          This page is a detail view for workflows —{' '}
-          <Link
-            to={currentProjectId ? `/dashboard?project_id=${encodeURIComponent(currentProjectId)}` : '/dashboard'}
-            className="text-sm"
-            style={{ textDecoration: 'underline' }}
-          >
-            Go to Project Overview
-          </Link>{' '}
-          for your project command center.
+          This page is a detail view for workflows.
         </p>
       </div>
       <div className="page-header runs-history-header">
