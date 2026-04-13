@@ -63,6 +63,13 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   world_notes: 'World Notes',
   theme_statement: 'Theme Statement',
   scene_cards: 'Scene Cards',
+  manuscript: 'Manuscript',
+  character_map: 'Character Map',
+  relationship_map: 'Relationship Map',
+  structure_model: 'Structure Model',
+  scene_plan: 'Scene Plan',
+  planning_board: 'Planning Board',
+  interim_planning_board: 'Planning Board',
 };
 
 /**

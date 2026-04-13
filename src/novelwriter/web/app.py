@@ -3962,7 +3962,10 @@ def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord |
     has_state = state_path.exists()
     has_scoped_artifacts = any(ARTIFACT_DIR.glob(f"{project_id}--*.json"))
     has_project_refs = False
-    if not has_scoped_artifacts:
+    # The demo project is always present in _get_artifact_refs() via its in-memory
+    # synthetic session, so we must not use the refs scan to recover it — only real
+    # on-disk state (has_state / has_scoped_artifacts) should trigger demo recovery.
+    if not has_scoped_artifacts and not _is_archive_siege_demo_project(project_id):
         refs_by_artifact = _get_artifact_refs()
         has_project_refs = any(
             any(ref.get("project_id") == project_id for ref in refs)
@@ -6594,6 +6597,11 @@ def _ensure_archive_siege_seeded() -> None:
         ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
         artifacts = _archive_siege_seed_artifacts()
         for artifact_id, payload in artifacts.items():
+            # Chapter packets are only created by the explicit bootstrap endpoint,
+            # not during project seeding, so that the "unbootstrapped" state is
+            # reachable after seeding.
+            if _chapter_packet_matches_project(payload, ARCHIVE_SIEGE_DEMO_PROJECT_ID):
+                continue
             path = _artifact_path(artifact_id)
             if not path.exists():
                 _write_json(path, payload)

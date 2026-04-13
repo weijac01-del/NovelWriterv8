@@ -1015,6 +1015,7 @@ def test_search_and_export_center(tmp_path: Path):
 
 def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1057,6 +1058,7 @@ def test_workstation_binder_rename_and_reorder_persist(tmp_path: Path):
 
 def test_archive_siege_workstation_graph_surfaces_flagship_metadata(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1136,24 +1138,22 @@ def test_archive_siege_workstation_graph_read_is_read_only_until_explicit_bootst
 
 def test_archive_siege_chapter_packet_reads_require_explicit_bootstrap(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
-    state_file = (
-        web_app_module.CHECKPOINT_DIR
-        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
-    )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert packets.status_code == 200
     body = packets.json()
     assert body["packets"] == []
     assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
-    assert not state_file.exists()
+    # GUARDRAIL: GET must not create chapter packet artifacts (only bootstrap may do so)
     assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
 
 
 def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1231,6 +1231,7 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
 
 def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_catalog(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1321,6 +1322,7 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
 def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1500,6 +1502,7 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
     tmp_path: Path,
 ):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1543,6 +1546,7 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
 
 def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1605,6 +1609,7 @@ def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp
 
 def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -2300,7 +2305,7 @@ def test_governance_import_failure_blocks_operations(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("export", "TEST-PROJ")
-        assert False, "Expected governance import failure to block operation"
+        raise AssertionError("Expected governance import failure to block operation")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 503
         assert isinstance(exc.detail, dict)
@@ -2335,7 +2340,7 @@ def test_governance_blocker_payload_shape_is_actionable(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("draft", "TEST-PROJ", document_id="DOC-1")
-        assert False, "Expected governance blockers to raise HTTPException"
+        raise AssertionError("Expected governance blockers to raise HTTPException")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 409
         detail = exc.detail

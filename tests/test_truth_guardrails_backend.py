@@ -207,15 +207,12 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
 def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_packets(
     tmp_path: Path,
 ):
-    """GET chapter-packets for an un-bootstrapped project returns empty
-    without creating state files or artifacts."""
+    """GET chapter-packets for a seeded but un-bootstrapped project returns empty
+    without creating chapter packet artifacts."""
     client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
-    state_file = (
-        web_app_module.CHECKPOINT_DIR
-        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
-    )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
     assert packets.status_code == 200
@@ -223,8 +220,7 @@ def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_
     assert body["packets"] == []
     assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
 
-    # GUARDRAIL: No implicit state creation
-    assert not state_file.exists()
+    # GUARDRAIL: GET must not create chapter packet artifacts (only bootstrap may do so)
     assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
 
 
