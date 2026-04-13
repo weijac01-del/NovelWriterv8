@@ -24,7 +24,7 @@ export const STAGE_LABELS: Record<string, string> = {
   spec_generation: 'Novel Blueprint',
   spec_validation: 'Blueprint Readiness Check',
   spec_lock: 'Blueprint Lock',
-  planning: 'Planning Board',
+  planning: 'Planning Studio',
   drafting: 'Manuscript Draft',
   continuity_update: 'Continuity Check',
   qa_evaluation: 'Editorial Assessment',
@@ -51,7 +51,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   qa_evaluation: 'Editorial Assessment',
   revision: 'Revision Plan',
   export: 'Export Package',
-  planning: 'Planning Board',
+  planning: 'Planning Document',
   editorial_style: 'Style Guide',
   editorial_narrative: 'Narrative Guide',
   input_normalization: 'Project Intake',
@@ -207,8 +207,8 @@ export const EXPORT_FILE_DESCRIPTIONS: Record<string, { label: string; descripti
     description: 'An index of all project files and their relationships.',
   },
   planning: {
-    label: 'Planning Board',
-    description: 'Chapter outlines, beat sheets, and narrative arc planning.',
+    label: 'Planning Documents',
+    description: 'Planning documents, chapter packets, and narrative execution materials.',
   },
   qa: {
     label: 'Editorial Review',
@@ -587,7 +587,7 @@ export function formatSearchResultKind(kind: string): string {
 export const SURFACE_LABELS: Record<string, string> = {
   workflow: 'Guided Workflow',
   'writing-studio': 'Writing Studio',
-  'planning-board': 'Planning Board',
+  'planning-board': 'Planning Studio',
   blueprint: 'Blueprint',
   export: 'Export & Readiness',
   dashboard: 'Project Overview',
@@ -601,8 +601,8 @@ export function formatSurfaceLabel(surface: string): string {
 export const SURFACE_DESCRIPTIONS: Record<string, string> = {
   workflow: 'Guided step-by-step project creation',
   'writing-studio': 'Full project workspace for documents and chapters',
-  'planning-board': 'Structural planning for chapters and narrative arc',
-  blueprint: 'Governing design surface for project structure and planning documents',
+  'planning-board': 'Planning documents, chapter packets, and structural execution materials',
+  blueprint: 'Governing design surface for Blueprint Sections and upstream book definition',
   export: 'Package and download your finished project',
   dashboard: 'Project overview and quick actions',
 };
@@ -693,7 +693,7 @@ export function formatRevisionTaskStatus(status: string): string {
 
 /** Maps planning model internal keys → writer-facing labels. */
 export const PLANNING_MODEL_LABELS: Record<string, string> = {
-  scene_plan: 'Scene Planning',
+  scene_plan: 'Scene Cards',
   binder: 'Binder Planning',
   outline: 'Outline Planning',
 };

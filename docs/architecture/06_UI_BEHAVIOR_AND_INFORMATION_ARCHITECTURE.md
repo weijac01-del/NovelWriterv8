@@ -21,7 +21,7 @@ The navigation refactor is now implemented and this document describes that curr
 5. **Keep context visible in focused work.**
 6. **Reduce clutter, not truth.**
 7. **Use writer-facing terminology consistently.**
-8. **Clarify Planning Board hierarchy.**
+8. **Clarify Planning Studio hierarchy.**
 9. **Reentry should respect project state and last-used surface.**
 10. **Naming must be normalized.**
 11. **Fix semantics before adding more surfaces or more steps.**
@@ -41,7 +41,7 @@ NovelWriter now uses a **project-first, two-level navigation model**:
    - Workflow History
    - Documents
    - Writing Studio
-   - Planning Board
+   - Planning Studio
    - Progress & Quality
 
 The app root enters via Project Selection, not Project Overview.
@@ -57,33 +57,30 @@ Use Workflow for:
 - writer-friendly summaries of blockers, warnings, and next actions
 
 ### Writing Studio
-The full-control environment.
+The chapter-writing environment.
 
 Use Writing Studio for:
-- full document graph access
-- review/change-control
-- full binder/document browsing
-- version history / version tree / compare
-- chapter brief management
-- Story Controls
-- export readiness
-- export package control
+- chapter list navigation
+- chapter prose editing
+- chapter draft revision
+- optional read-only Blueprint reference
+- optional read-only Planning Document reference
 
-### Planning Board
-A specialized structural-editing environment subordinate to the overall product model.
+### Planning Studio
+A specialized planning-document environment subordinate to the overall product model.
 
-Planning Board is:
-- a dedicated focused environment for structural planning
+Planning Studio is:
+- a dedicated focused environment for editable Planning Documents
 - accessible from both Workflow and Writing Studio
-- not the primary top-level ontology of the whole app
-- not the only place planning exists
+- downstream from Blueprint and upstream from Writing Studio
+- the only writer-facing place where planning materials are edited
 
 ## 4. Canonical Naming
 
 Recommended canonical user-facing names:
 - **Workflow** — guided surface
-- **Writing Studio** — full-control surface
-- **Planning Board** — dedicated structural-planning surface
+- **Writing Studio** — chapter-writing surface
+- **Planning Studio** — dedicated planning-document surface
 - **Documents** — umbrella noun for stored records
 - **Project Overview** — overview/dashboard surface
 - **Workflow History** — guided-history surface
@@ -122,7 +119,7 @@ Each focused workflow view should eventually include a persistent compact contex
 - selected concept where relevant
 - governing baseline / compiled snapshot status where relevant
 - stale / conflicting count
-- quick links to Planning Board and Writing Studio
+- quick links to Planning Studio and Writing Studio
 - warnings / blockers
 
 This is a required shared workflow pattern, not an optional nice-to-have.
@@ -140,40 +137,25 @@ Do not expand the guided workflow into more steps unless surface meaning, routin
 ## 6. Writing Studio Behavior
 
 ### What Writing Studio is for
-Writing Studio is the full project governance environment.
+Writing Studio is the chapter-prose execution environment.
 
 It should expose:
-- binder/tree/library access
-- document states
-- version history
-- version tree
-- compare
-- review-gate state
-- Story Controls
-- Planning Board access
-- chapter briefs
-- continuity and Editorial Review structures
-- revision actions
-- export readiness
-- change requests and reconcile actions
+- a chapter list
+- an active chapter editor
+- an optional read-only reference pane
+- Blueprint Section reference access
+- Planning Document reference access
 
 ### What Writing Studio should communicate
 Writing Studio should make clear:
-- which documents are governing
-- which documents are stale or conflicting
-- what changed
-- what downstream impact exists
-- what can be reconciled
-- what is ready for export
+- which chapter is being edited
+- which Blueprint Sections and Planning Documents are available as read-only reference
+- that upstream Blueprint and Planning materials are not editable there
 
-### Writing Studio repositioning, not reinvention
-Do not rebuild Writing Studio from scratch.
+### Writing Studio repositioning
+Writing Studio must be simplified around the act of writing chapter prose.
 
-Instead:
-- preserve its current strengths,
-- clarify its role and naming,
-- separate writer guidance from deeper system detail more cleanly,
-- and make it the canonical place for deep governance, dependency, revision, and export work.
+Do not let Writing Studio continue functioning as the normal editable home of Blueprint or Planning work.
 
 ## 7. Quick Draft UX Behavior
 

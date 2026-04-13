@@ -14,7 +14,7 @@ This document defines the canonical relationship among:
 - **Writing Studio**
 - **Quick Draft**
 
-It defines the lasting relationship among the product’s guided surface, full-control surface, and constrained auxiliary mode.
+It defines the lasting relationship among the product’s guided surface, writer execution surface, and constrained auxiliary mode.
 
 This file is a controlling source-of-truth document for architecture, schema, UI, and terminology work.
 
@@ -22,7 +22,7 @@ This file is a controlling source-of-truth document for architecture, schema, UI
 
 NovelWriter will be defined as a **governed, document-first writing system** with:
 - **Workflow** as the guided focus surface
-- **Writing Studio** as the full document-graph and full-control surface
+- **Writing Studio** as the chapter-prose execution surface
 - **Quick Draft** as a constrained auxiliary mode with stronger hard-lock behavior
 
 The system does **not** abandon governing baselines, continuity, Editorial Review, revision, or downstream control.
@@ -32,7 +32,7 @@ The system **does** abandon the idea that one universal stage-gated, lock-first 
 ### Core decision statements
 
 1. **Workflow is a guided focus system, not the ontology of the book.**
-2. **Writing Studio is the canonical full-control environment for project documents and their relationships.**
+2. **Writing Studio is the canonical chapter-writing environment, not the place where Blueprint or Planning materials are edited.**
 3. **Documents, not stages, carry state.**
 4. **Default NovelWriter does not use universal hard stage-locking.**
 5. **Hard lock remains valid as document-level governing behavior and is strongest in Quick Draft.**
@@ -46,7 +46,7 @@ This decision exists because NovelWriter needed one stable product-model stateme
 ## 4. Final Operating Model
 
 - **Workflow** is the guided focus surface.
-- **Writing Studio** is the canonical full-control environment for project documents and their relationships.
+- **Writing Studio** is the canonical chapter-writing environment.
 - **Quick Draft** is the constrained auxiliary mode with stronger hard-lock behavior.
 - **Documents carry state.** Stages shape focus and order; documents remain the durable governed units.
 - **Hybrid** is the default operating mode.
@@ -72,14 +72,21 @@ Workflow is **not**:
 - a claim that the real writing process is universally linear
 
 ### Writing Studio
-The full document-governed project environment. It exposes the project graph, document states, version history, version tree, comparisons, review gates, Planning Board structures, Story Controls, chapter briefs, revision surfaces, export readiness, and export behavior.
+The governed chapter-writing environment.
+
+Writing Studio edits only chapter prose and chapter drafts. Blueprint Sections and Planning Documents may appear there only as read-only reference.
 
 Writing Studio is:
-- full-control
-- graph-aware
-- state-aware
-- override-capable
-- review/governance-heavy
+- chapter-focused
+- prose-editing
+- reference-aware
+- reduced-clutter
+- downstream of Blueprint and Planning Studio
+
+Writing Studio is **not**:
+- the place to edit Blueprint Sections
+- the place to edit Planning Documents
+- a generic binder-first document administration shell in normal writer-facing flow
 
 ### Quick Draft
 A constrained auxiliary operating mode optimized for speed, downstream consistency, and strong control over generation. Quick Draft deliberately keeps stronger hard-lock behavior and reduced branching freedom.
@@ -98,17 +105,19 @@ Any durable record the system stores and tracks over time. This includes bluepri
 ### Novel Blueprint
 The writer-facing governing design document for the book as a whole. The technical object `novel_spec` remains in the system, but the visible product language should consistently use **Novel Blueprint** or **Blueprint**.
 
-### Planning Board
-The dedicated planning surface for binder, outliner, and corkboard views over the project’s planning documents.
+### Planning Studio
+The dedicated planning surface for editable Planning Documents downstream from Blueprint and upstream from prose.
 
 ## 6. Product Surface Model
 
-NovelWriter has **two primary surfaces**:
+NovelWriter has **four primary surfaces in the writer-facing model**:
 1. **Workflow**
-2. **Writing Studio**
+2. **Blueprint**
+3. **Planning Studio**
+4. **Writing Studio**
 
 And **one constrained auxiliary mode**:
-3. **Quick Draft**
+5. **Quick Draft**
 
 Quick Draft is not a third equal surface. It is a **mode** that changes the behavior of the guided/governed experience.
 
@@ -117,13 +126,25 @@ Quick Draft is not a third equal surface. It is a **mode** that changes the beha
 - Best for writers who want structure and reduced clutter
 - Best for moving through the likely next document set
 - May call out blockers, stale documents, and required follow-ups
-- May route into Planning Board and Writing Studio where necessary
+- May route into Blueprint, Planning Studio, and Writing Studio where necessary
+
+### Blueprint
+- Defines the book
+- Owns Blueprint Sections
+- Is the upstream governing design surface
+- Keeps Blueprint editing inside Blueprint
+
+### Planning Studio
+- Operationalizes the book
+- Owns editable Planning Documents
+- Consumes Blueprint authority
+- Feeds Writing Studio
 
 ### Writing Studio
-- Best for full project control
-- Best for writers working across many documents
-- Best for review, comparison, change-control, dependency inspection, and chapter-level governance
-- Must remain fully capable even when workflow views exist
+- Best for writing chapter prose
+- Best for moving between chapter list and active chapter editor
+- Best for consulting Blueprint Sections and Planning Documents as read-only reference while drafting
+- Must not become the editable home of upstream Blueprint or Planning work
 
 ### Quick Draft
 - May begin from Workflow
@@ -190,14 +211,16 @@ The bridge pattern is:
 
 ### Interim-state interpretation
 - This bridge is the **current compatibility model** for engines that still expect locked downstream control surfaces.
-- It does **not** demote upstream documents; Blueprint governance and upstream document editing still remain authoritative in Writing Studio.
+- It does **not** demote upstream documents; Blueprint governance remains authoritative upstream of Planning Studio and Writing Studio.
 - The compiled snapshot is an implementation bridge for planning, drafting, and export engines during migration, not the long-term product truth for all governed authoring behavior.
 - Reconcile, refresh, and reopen behavior exist because the upstream document graph remains real even while downstream engines still consume compiled state.
 
 ### Mode relationship
 - **Hybrid** may approve a governing baseline, then compile a locked downstream snapshot for current engines.
 - **Quick Draft** may hard-lock more directly and with fewer upstream degrees of freedom.
-- **Writing Studio** remains the place where governing upstream documents can be reopened, edited, versioned, superseded, and reconciled.
+- **Blueprint** remains the place where governing Blueprint Sections are edited.
+- **Planning Studio** remains the place where Planning Documents are edited.
+- **Writing Studio** remains the place where chapter prose is edited.
 
 This is a **transitional architectural bridge**, not a claim that the final product must always operate through one monolithic downstream snapshot model forever.
 
@@ -322,9 +345,15 @@ This decision memo is accepted when it answers all of the following unambiguousl
 
 NovelWriter remains governed and document-first.
 
-But from this point forward, the product will be described as:
-- a **guided workflow system**,
-- a **full document-governed Writing Studio**,
-- and a **mode-aware writing platform**,
+The controlling writer-facing boundary law is:
 
-not as one universal lock-first stage pipeline.
+- **Blueprint defines the book.**
+- **Planning Studio operationalizes the book.**
+- **Writing Studio writes the book.**
+
+And the execution law is:
+
+- **Writing Studio edits only chapter prose.**
+- **Blueprint Sections and Planning Documents may appear in Writing Studio only as read-only reference.**
+
+NovelWriter is therefore not one universal lock-first stage pipeline, and it is also not one generic document-editing shell where every surface edits every document.

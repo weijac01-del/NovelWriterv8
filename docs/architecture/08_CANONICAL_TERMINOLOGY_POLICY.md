@@ -59,7 +59,7 @@ Visible language in NovelWriter must consistently favor these umbrella terms:
 - **Workflow**
 - **Document**
 - **Blueprint**
-- **Planning Board**
+- **Planning Studio**
 - **Manuscript**
 - **Editorial Review**
 - **Revision Plan**
@@ -127,10 +127,11 @@ Do not use:
 - Editorial Workstation
 - Studio Console
 
-### 4.7 Planning Board
-When describing the writer-facing planning surface, only use: **Planning Board**
+### 4.7 Planning Studio
+When describing the writer-facing planning surface, only use: **Planning Studio**
 
 Do not use:
+- Planning Board
 - Planning Workspace
 - Planning Hub
 - Planning Surface
@@ -344,12 +345,12 @@ Do not use:
 
 In visible product copy.
 
-### 5.10 Planning Board rule
-Use **Planning Board** for the writer-facing planning surface.
+### 5.10 Planning Studio rule
+Use **Planning Studio** for the writer-facing planning surface.
 
 Use:
-- Open Planning Board
-- Planning Board
+- Open Planning Studio
+- Planning Studio
 - Chapter Planning & Drafting
 - Chapter Outline
 
@@ -474,6 +475,19 @@ Approved labels include:
 - Lock the blueprint to begin drafting
 - Ready to Draft
 - Awaiting Approval
+
+### 7.3a Surface boundary rule
+Use visible language that reinforces the writer-facing surface law:
+
+- **Blueprint defines the book**
+- **Planning Studio operationalizes the book**
+- **Writing Studio writes the book**
+
+Do not use visible language that implies:
+
+- Blueprint Sections are ordinary Writing Studio documents
+- Planning Documents are edited in Writing Studio
+- the real Blueprint or planning work lives in admin/source/detail screens elsewhere
 
 ### 7.4 Document detail
 Approved labels include:

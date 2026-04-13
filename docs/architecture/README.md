@@ -89,7 +89,7 @@ For user-facing naming, the governing anchors are:
 - **Document**
 - **Blueprint / Novel Blueprint**
 - **Writing Studio**
-- **Planning Board**
+- **Planning Studio**
 - **Editorial Review / Editorial Assessment**
 - **Revision Plan**
 - **Version**

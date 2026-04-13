@@ -74,7 +74,7 @@ Use the following terms as the default system-wide stack.
 | Problem to solve | Canonical term | Meaning |
 |---|---|---|
 | Backend / processing / orchestration layer | **Engine Layer** | The internal processing layer that runs generation, evaluation, orchestration, storage, propagation, export, and support logic. |
-| Frontend / UI / interaction layer | **Surface Layer** | The presentation layer that exposes Workflow, Writing Studio, Planning Board, document views, review surfaces, and other visible product surfaces. |
+| Frontend / UI / interaction layer | **Surface Layer** | The presentation layer that exposes Workflow, Blueprint, Planning Studio, Writing Studio, document views, review surfaces, and other visible product surfaces. |
 | Authoritative abstract structure | **Definition** | The authoritative structural description of a thing: what fields exist, what they mean, and what shape they take. |
 | Fillable starter form derived from a definition | **Template** | A writer-usable or operator-usable starting form built from a definition. |
 | Populated durable stored item | **Document** | A populated durable record in the system, whether created by a writer, the system, or an assisted workflow. |
@@ -189,7 +189,7 @@ That means internal names may remain internal, but the visible product should st
 
 - Workflow
 - Writing Studio
-- Planning Board
+- Planning Studio
 - Blueprint
 - Document
 - Version

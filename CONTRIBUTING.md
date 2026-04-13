@@ -35,7 +35,7 @@ If you need historical context, treat dated audits and old planning docs as hist
 - **Blueprint governance before drafting:** do not bypass readiness or governing-baseline behavior.
 - **Editorial Review gates are blocking:** failures do not become optional warnings.
 - **Revision is structured:** changes should create traceable new versions or revision records.
-- **Visible language follows canon:** use Blueprint, Document, Writing Studio, Planning Board, Editorial Review, and Progress & Quality in contributor-facing copy.
+- **Visible language follows canon:** use Blueprint, Blueprint Sections, Planning Studio, Planning Documents, Writing Studio, Editorial Review, and Progress & Quality in contributor-facing copy.
 - **Vision vs. current reality:** do not collapse canon, current implementation truth, MVP compatibility, historical context, and future ambition.
 
 ## Adding corpora or packets

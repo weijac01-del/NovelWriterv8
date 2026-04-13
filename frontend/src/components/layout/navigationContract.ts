@@ -74,10 +74,10 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/planning',
     icon: 'planningBoard',
-    label: 'Planning Board',
+    label: 'Planning Studio',
     scope: 'project',
-    tooltip: 'Plan chapters and story structure.',
-    ariaLabel: 'Planning Board (project action)',
+    tooltip: 'Edit planning documents and chapter packets.',
+    ariaLabel: 'Planning Studio (project action)',
   },
   {
     to: '/export',
