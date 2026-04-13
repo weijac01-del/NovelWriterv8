@@ -95,6 +95,8 @@ describe('workstationReferences', () => {
     expect(refs[1].subtitle).toContain('Scene Card');
     expect(refs[0].preview).toContain('Packet planning notes');
     expect(refs[2].label).toBe('Sequence Notes');
+    expect(refs[2].subtitle).toContain('Planning Studio');
+    expect(refs[3].subtitle).toContain('Planning Studio');
     expect(refs.every((ref) => ref.readOnly)).toBe(true);
   });
 });

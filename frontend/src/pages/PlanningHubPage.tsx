@@ -404,7 +404,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Sequence Logic, Pacing, and Reveal Notes"
-                  helper="Sequence Notes capture order issues, pacing risks, transition logic, and structural consequences of moving reveals."
+                  helper="Sequence Notes capture sequencing logic, reveal-order reasoning, pacing concerns, and transition decisions. Keep them purposeful and chapter-planning specific rather than as a generic scratch pad."
                   saveLabel="Save Sequence Notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
@@ -414,7 +414,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Operational Planning Notes"
-                  helper="Planning Notes capture bounded drafting prep that belongs in Planning Studio rather than Blueprint or chapter prose."
+                  helper="Planning Notes capture bounded drafting prep that belongs in Planning Studio rather than Blueprint or chapter prose. Use them for operational planning truth, not for admin logs or a catch-all junk drawer."
                   saveLabel="Save Planning Notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}

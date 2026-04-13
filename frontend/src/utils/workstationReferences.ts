@@ -121,7 +121,7 @@ export function buildPlanningDocumentReferences(options: {
       id: document.id,
       collection: 'planning',
       label: document.title,
-      subtitle: 'Planning Document',
+      subtitle: document.subtitle,
       preview: document.notes.trim() || `${document.title} will appear here once Planning Studio captures it.`,
       readOnly: true,
     } satisfies WritingStudioReferenceItem;

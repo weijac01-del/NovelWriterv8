@@ -1,9 +1,38 @@
 import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
 
 export type PlanningDocumentCompletionState = 'not_started' | 'in_progress' | 'complete';
-const COMPLETE_NOTES_LENGTH = 80;
-const COMPLETE_SCENE_CARD_FIELDS = 4;
-const COMPLETE_SCENE_CARD_NOTES_LENGTH = 40;
+
+function hasText(value: unknown): boolean {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function hasPositiveNumber(value: unknown): boolean {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+function countMeaningfulLines(value: string): number {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .length;
+}
+
+function wordCount(value: string): number {
+  return value.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function hasActionablePlanningText(value: string): boolean {
+  return wordCount(value) >= 8 && countMeaningfulLines(value) >= 1;
+}
+
+function hasSequencingSignal(value: string): boolean {
+  return /(sequence|order|reveal|transition|pace|pacing|escalat|move|reshuffle|timing)/i.test(value);
+}
+
+function hasOperationalPlanningSignal(value: string): boolean {
+  return /(chapter|packet|scene|draft|brief|prep|continuity|outline|blocker|dependency|evidence)/i.test(value);
+}
 
 export type PlanningDocumentItem =
   | {
@@ -28,7 +57,7 @@ export type PlanningDocumentItem =
       id: 'sequence-notes';
       kind: 'sequence_notes';
       title: 'Sequence Notes';
-      subtitle: 'Planning Document';
+      subtitle: string;
       description: string;
       completionState: PlanningDocumentCompletionState;
       notes: string;
@@ -37,43 +66,44 @@ export type PlanningDocumentItem =
       id: 'planning-notes';
       kind: 'planning_notes';
       title: 'Planning Notes';
-      subtitle: 'Planning Document';
+      subtitle: string;
       description: string;
       completionState: PlanningDocumentCompletionState;
       notes: string;
     };
 
-function completionFromText(value: string): PlanningDocumentCompletionState {
-  const trimmed = value.trim();
-  if (!trimmed) return 'not_started';
-  if (trimmed.length < COMPLETE_NOTES_LENGTH) return 'in_progress';
-  return 'complete';
-}
-
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
-  const populatedFieldCount = [
-    row.title,
-    row.pov,
-    row.structure_role,
-    String(row.target_words || ''),
-    row.notes,
-  ].filter((value) => String(value ?? '').trim().length > 0).length;
-  if (populatedFieldCount === 0) return 'not_started';
-  if (
-    populatedFieldCount >= COMPLETE_SCENE_CARD_FIELDS
-    && row.notes.trim().length >= COMPLETE_SCENE_CARD_NOTES_LENGTH
-  ) return 'complete';
+  const hasCoreSceneShape = hasText(row.title)
+    && hasText(row.pov)
+    && hasText(row.structure_role)
+    && hasPositiveNumber(row.target_words);
+  if (!hasCoreSceneShape && !hasText(row.notes)) return 'not_started';
+  if (hasCoreSceneShape && hasActionablePlanningText(row.notes)) return 'complete';
   return 'in_progress';
 }
 
 function completionFromChapterPacket(packet: ChapterPacket): PlanningDocumentCompletionState {
   const planningNotes = String(packet.planning_snapshot?.planning_notes ?? '').trim();
   const summary = String(packet.planning_snapshot?.summary ?? '').trim();
-  if (!packet.title.trim() && !planningNotes && !summary) return 'not_started';
-  if (
-    packet.title.trim()
-    && (planningNotes.length >= COMPLETE_NOTES_LENGTH || summary.length >= COMPLETE_NOTES_LENGTH)
-  ) return 'complete';
+  const canDraftFromPacket = hasText(packet.title)
+    && hasActionablePlanningText(planningNotes)
+    && (hasActionablePlanningText(summary) || packet.queue_state !== 'planned');
+  if (!hasText(packet.title) && !planningNotes && !summary) return 'not_started';
+  if (canDraftFromPacket) return 'complete';
+  return 'in_progress';
+}
+
+function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
+  const trimmed = value.trim();
+  if (!trimmed) return 'not_started';
+  if (hasActionablePlanningText(trimmed) && hasSequencingSignal(trimmed)) return 'complete';
+  return 'in_progress';
+}
+
+function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
+  const trimmed = value.trim();
+  if (!trimmed) return 'not_started';
+  if (hasActionablePlanningText(trimmed) && hasOperationalPlanningSignal(trimmed)) return 'complete';
   return 'in_progress';
 }
 
@@ -115,18 +145,18 @@ export function buildPlanningDocumentItems(
       id: 'sequence-notes',
       kind: 'sequence_notes',
       title: 'Sequence Notes',
-      subtitle: 'Planning Document',
+      subtitle: 'Planning Document · Planning Studio',
       description: sequenceNotes.trim() || 'Track ordering, pacing, transitions, and reveal-order logic.',
-      completionState: completionFromText(sequenceNotes),
+      completionState: completionFromSequenceNotes(sequenceNotes),
       notes: sequenceNotes,
     },
     {
       id: 'planning-notes',
       kind: 'planning_notes',
       title: 'Planning Notes',
-      subtitle: 'Planning Document',
+      subtitle: 'Planning Document · Planning Studio',
       description: planningNotes.trim() || 'Capture bounded drafting prep that belongs in Planning Studio, not Blueprint or prose.',
-      completionState: completionFromText(planningNotes),
+      completionState: completionFromPlanningNotes(planningNotes),
       notes: planningNotes,
     },
   ];

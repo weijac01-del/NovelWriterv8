@@ -82,7 +82,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
       'Structural framework, turning points, stakes progression, and resolution posture.',
     icon: '🧭',
     persistence: {
-      type: 'child_document',
+      type: 'composite',
+      specGroups: ['Story Structure'],
       childDocType: 'story_structure',
       legacyArtifactType: 'beat_sheet',
     },
@@ -94,7 +95,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
       'Protagonist, opposition, supporting cast, role, conflict, arc, and relationship dynamics.',
     icon: '👥',
     persistence: {
-      type: 'child_document',
+      type: 'composite',
+      specGroups: ['Cast'],
       childDocType: 'character_document',
       legacyArtifactType: 'character_summary',
     },
@@ -105,7 +107,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     description: 'Setting baseline, world rules, timeline anchors, continuity facts, and contradiction risks.',
     icon: '🌍',
     persistence: {
-      type: 'child_document',
+      type: 'composite',
+      specGroups: ['World & Continuity'],
       childDocType: 'world_setting',
       legacyArtifactType: 'world_notes',
     },
@@ -117,7 +120,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
       'Intended chapter sequence, chapter purpose, narrative progression, and major chapter movement.',
     icon: '🗂️',
     persistence: {
-      type: 'child_document',
+      type: 'composite',
+      specGroups: ['Chapter Spine'],
       childDocType: 'chapter_outline_document',
       legacyArtifactType: 'chapter_outline',
     },

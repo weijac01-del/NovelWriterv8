@@ -11,6 +11,8 @@ vi.mock('../api/client', () => ({
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-1',
+    sequence_notes: 'Move the breach reveal later so the chapter handoff lands harder.',
+    planning_notes: 'Draft the packet only after continuity evidence is locked.',
     rows: [{
       id: 'ROW-1',
       order: 1,
@@ -58,6 +60,7 @@ vi.mock('../api/client', () => ({
   }),
   updatePlanningRow: vi.fn().mockResolvedValue({ ok: true }),
   updateChapterPacketPlanning: vi.fn().mockResolvedValue({ ok: true }),
+  updatePlanningDocumentNotes: vi.fn().mockResolvedValue({ ok: true }),
   bootstrapChapterPackets: vi.fn().mockResolvedValue({ ok: true }),
 }));
 
@@ -83,6 +86,8 @@ describe('Planning Studio', () => {
     expect(screen.getByTestId('planning-document-list')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-scene-card:ROW-1')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-sequence-notes')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-planning-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
   });
 
@@ -107,5 +112,30 @@ describe('Planning Studio', () => {
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Writing Studio/i })).not.toBeInTheDocument();
+  });
+
+  it('keeps Sequence Notes editable in Planning Studio as a bounded planning document', async () => {
+    const { updatePlanningDocumentNotes } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByTestId('planning-document-item-sequence-notes'));
+    expect(screen.getByLabelText('Sequence Logic, Pacing, and Reveal Notes')).toHaveValue(
+      'Move the breach reveal later so the chapter handoff lands harder.',
+    );
+
+    await user.type(
+      screen.getByLabelText('Sequence Logic, Pacing, and Reveal Notes'),
+      ' Keep the transition between Chapters 3 and 4 explicit.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Save Sequence Notes' }));
+
+    await waitFor(() => expect(vi.mocked(updatePlanningDocumentNotes)).toHaveBeenCalledWith(
+      'sequence_notes',
+      expect.objectContaining({
+        notes: expect.stringContaining('Keep the transition between Chapters 3 and 4 explicit.'),
+      }),
+      expect.anything(),
+    ));
   });
 });
