@@ -56,7 +56,7 @@ export function PlanningView({ planningSummary, projectId, compact = false }: Pl
 
       <div className="mt-4">
         <Link className="btn btn-secondary" to={planningLink}>
-          Open Planning Board
+          Open Planning Studio
         </Link>
       </div>
     </div>

@@ -43,25 +43,33 @@ import { RevisionPlanEditor } from './RevisionPlanEditor';
 // Styles
 // ---------------------------------------------------------------------------
 
+/**
+ * Full-screen overlay: covers the entire viewport to suppress the underlying
+ * page and give the section editor a dedicated, visually dominant workspace.
+ * We keep 0 padding so the dialog fills the screen edge-to-edge.
+ */
 const overlayStyle: React.CSSProperties = {
   position: 'fixed',
   inset: 0,
   zIndex: 1000,
-  background: 'rgba(0,0,0,0.55)',
+  background: 'rgba(0,0,0,0.65)',
   display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '24px',
+  alignItems: 'stretch',
+  justifyContent: 'stretch',
 };
 
+/**
+ * The dialog fills the full viewport — this is intentional.
+ * Blueprint Section editing is a dedicated governed workspace, not a popup.
+ */
 const dialogStyle: React.CSSProperties = {
   position: 'relative',
-  width: 'calc(100% - 48px)',
-  height: 'calc(100vh - 48px)',
-  maxWidth: '1600px',
+  width: '100%',
+  height: '100%',
+  maxWidth: 'none',
   background: 'var(--color-surface, #fff)',
-  borderRadius: 'var(--radius-lg, 12px)',
-  boxShadow: '0 32px 80px rgba(0,0,0,0.28)',
+  borderRadius: 0,
+  boxShadow: 'none',
   display: 'flex',
   flexDirection: 'column',
   overflow: 'hidden',

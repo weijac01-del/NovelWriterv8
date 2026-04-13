@@ -68,7 +68,7 @@ describe('CommandPalette', () => {
     // All canonical project surfaces should appear in the palette item labels
     const itemLabels = screen.getAllByText('Writing Studio');
     expect(itemLabels.length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Planning Board').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Planning Studio').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Project Overview').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Blueprint').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Export').length).toBeGreaterThanOrEqual(1);
@@ -360,17 +360,17 @@ describe('AppLayout — nav active states', () => {
     expect(link).toHaveClass('active');
   });
 
-  it('marks the Planning Board link as active on /planning', () => {
+  it('marks the Planning Studio link as active on /planning', () => {
     renderShell('/planning');
-    const planningLink = screen.getByRole('link', { name: /planning board/i });
+    const planningLink = screen.getByRole('link', { name: /planning studio/i });
     const workstationLink = screen.getByRole('link', { name: /writing studio/i });
     expect(planningLink).toHaveClass('active');
     expect(workstationLink).not.toHaveClass('active');
   });
 
-  it('keeps /workstation?tab=planning on Writing Studio instead of Planning Board', () => {
+  it('keeps /workstation?tab=planning on Writing Studio instead of Planning Studio', () => {
     renderShell('/workstation?tab=planning');
-    const planningLink = screen.getByRole('link', { name: /planning board/i });
+    const planningLink = screen.getByRole('link', { name: /planning studio/i });
     const workstationLink = screen.getByRole('link', { name: /writing studio/i });
     expect(workstationLink).toHaveClass('active');
     expect(planningLink).not.toHaveClass('active');

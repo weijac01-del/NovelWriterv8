@@ -104,9 +104,9 @@ describe('results step', () => {
       '/api/export-center/download?path=06_EXPORTS%2Fproj-777%2Fnovel.epub',
     );
     expect(downloadBtn).toHaveAttribute('download', 'novel.epub');
-    const planningBoardLinks = screen.getAllByRole('link', { name: /Open Planning Board/i });
-    // All "Open Planning Board" links must route to the canonical /planning surface
-    planningBoardLinks.forEach((link) => {
+    const planningLinks = screen.getAllByRole('link', { name: /Open Planning Studio/i });
+    // All "Open Planning Studio" links must route to the canonical /planning surface
+    planningLinks.forEach((link) => {
       expect(link).toHaveAttribute('href', '/planning?project_id=PROJ-777');
     });
   });

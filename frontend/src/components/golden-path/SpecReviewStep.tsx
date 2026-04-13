@@ -76,7 +76,7 @@ export function SpecReviewStep({
           <h3>What happens when you lock the blueprint?</h3>
           <ol>
             <li><strong>Blueprint Lock</strong> — The blueprint becomes the governing baseline for downstream work</li>
-            <li><strong>Planning Board</strong> — Chapter outlines and beat sheets are derived from the locked Blueprint</li>
+            <li><strong>Planning Studio</strong> — Chapter outlines and beat sheets are derived from the locked Blueprint</li>
             <li><strong>Manuscript Draft</strong> — Full chapter drafts are generated</li>
             <li><strong>Continuity Check</strong> — Facts, timeline, and threads are verified</li>
             <li><strong>Editorial Assessment</strong> — Editorial Review checks run against the draft</li>

@@ -11,7 +11,7 @@ export function PlanningHubBoardRow({ board }: PlanningHubBoardRowProps) {
     <article className="planning-hub-board-row">
       <div className="planning-hub-board-row-main">
         <div className="planning-hub-board-title-wrap">
-          <h3>{board.branch_label || 'Planning Board'}</h3>
+          <h3>{board.branch_label || 'Planning Studio'}</h3>
           <span className="planning-hub-board-run">Workflow {board.run_id.slice(0, 8)}</span>
         </div>
         <p className="planning-hub-board-summary">{board.summary || 'Structured chapter planning board for this workflow.'}</p>
@@ -22,7 +22,7 @@ export function PlanningHubBoardRow({ board }: PlanningHubBoardRowProps) {
       </div>
       <div className="planning-hub-actions">
         <Link className="btn btn-secondary" to={buildProjectPath(`/runs/${encodeURIComponent(board.run_id)}/planning`, board.project_id)}>
-          Open Planning Board
+          Open Planning Studio
         </Link>
       </div>
     </article>

@@ -49,7 +49,7 @@ describe('dashboard project context behavior', () => {
       recommended_surfaces: [
         {
           surface: 'planning-board',
-          label: 'Planning Board',
+          label: 'Planning Studio',
           reason: 'Review chapter structure before continuing.',
           priority: 1,
           params: {},

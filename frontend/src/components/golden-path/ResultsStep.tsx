@@ -176,7 +176,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               Continue in Writing Studio
             </Link>
             <Link to={planningLink} className="btn btn-secondary">
-              Open Planning Board
+              Open Planning Studio
             </Link>
             {exportReady && (
               <Link to={exportLink} className="btn btn-secondary">
@@ -312,11 +312,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           )}
         </div>
 
-        {/* Planning Board */}
+        {/* Planning Studio */}
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">🗺️</span>
-            <h3 className="gp-result-card-title">Planning Board</h3>
+            <h3 className="gp-result-card-title">Planning Studio</h3>
           </div>
           <p className="gp-result-card-description">
             Chapter outlines, beat sheets, and narrative arc plans.
@@ -700,7 +700,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 </Link>
               )}
               <Link to={planningLink} className="gp-results-next-option">
-                <span>📋</span> <span>Open Planning Board</span>
+                <span>📋</span> <span>Open Planning Studio</span>
               </Link>
             </>
           )}

@@ -10,7 +10,7 @@ export interface Toast {
 
 /**
  * Canonical primary surfaces the user may navigate between.
- * Matches architecture canon: Home, Blueprint, Writing Studio, Planning Board, Export.
+ * Matches architecture canon: Home, Blueprint, Writing Studio, Planning Studio, Export.
  */
 export type PrimarySurface = 'workflow' | 'writing-studio' | 'planning-board' | 'dashboard' | 'blueprint' | 'export';
 

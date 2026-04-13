@@ -38,7 +38,7 @@ function defaultHandoffState(overrides: Record<string, unknown> = {}) {
     governance_next_actions: [],
     recommended_surfaces: [
       { surface: 'export', label: 'Export Project', reason: 'Project is ready for export', priority: 2, params: {} },
-      { surface: 'planning-board', label: 'Review Planning Board', reason: 'Planning is complete', priority: 3, params: {} },
+      { surface: 'planning-board', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 3, params: {} },
       { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue in workspace', priority: 4, params: {} },
     ],
     blockers: [],
@@ -97,10 +97,10 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
   });
 
   describe('Scenario 2: Workflow completion into planning review', () => {
-    it('shows planning board in recommended surfaces', async () => {
+    it('shows planning studio in recommended surfaces', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoffState({
         recommended_surfaces: [
-          { surface: 'planning-board', label: 'Review Planning Board', reason: 'Planning is complete', priority: 1, params: {} },
+          { surface: 'planning-board', label: 'Review Planning Studio', reason: 'Planning is complete', priority: 1, params: {} },
           { surface: 'writing-studio', label: 'Open Writing Studio', reason: 'Continue in workspace', priority: 2, params: {} },
         ],
       }));
@@ -292,8 +292,8 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
 
       // Fallback options should be present
       expect(await screen.findByText(/Continue in Writing Studio/)).toBeInTheDocument();
-      // Multiple Planning Board elements exist (card + fallback link) — just verify at least one
-      const planningLinks = screen.getAllByText(/Open Planning Board/);
+      // Multiple Planning Studio elements exist (card + fallback link) — just verify at least one
+      const planningLinks = screen.getAllByText(/Open Planning Studio/);
       expect(planningLinks.length).toBeGreaterThanOrEqual(1);
     });
   });

@@ -8,7 +8,7 @@ import { Badge } from './Badge';
 /**
  * Mandatory shared context rail for Workflow-focused views.
  * Renders the current project title, active mode, and quick links to
- * Writing Studio and Planning Board when project context is resolved.
+ * Writing Studio and Planning Studio when project context is resolved.
  */
 export function WorkflowContextRail() {
   const { currentProjectId, currentProjectTitle } = useResolvedProject();
@@ -41,7 +41,7 @@ export function WorkflowContextRail() {
           to={buildProjectPath('/planning', currentProjectId)}
           className="btn btn-ghost btn-sm"
         >
-          Planning Board
+          Planning Studio
         </Link>
       </div>
     </div>

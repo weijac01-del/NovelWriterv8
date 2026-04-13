@@ -79,7 +79,7 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
 describe('project context gates', () => {
   it.each([
     ['Blueprint', <BlueprintPage />],
-    ['Planning Board', <PlanningHubPage />],
+    ['Planning Studio', <PlanningHubPage />],
     ['Writing Studio', <WorkstationPage />],
     ['Project Overview', <DashboardPage />],
   ])('shows the invalid-project gate for %s deep links', async (surface, page) => {

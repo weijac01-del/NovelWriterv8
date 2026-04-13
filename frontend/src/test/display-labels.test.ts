@@ -21,7 +21,7 @@ describe('displayLabels utilities', () => {
       expect(formatStageLabel('spec_generation')).toBe('Novel Blueprint');
       expect(formatStageLabel('qa_evaluation')).toBe('Editorial Assessment');
       expect(formatStageLabel('continuity_update')).toBe('Continuity Check');
-      expect(formatStageLabel('planning')).toBe('Planning Board');
+      expect(formatStageLabel('planning')).toBe('Planning Studio');
       expect(formatStageLabel('revision')).toBe('Revision Plan');
     });
 

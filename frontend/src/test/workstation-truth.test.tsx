@@ -1,352 +1,189 @@
 /**
- * workstation-truth.test.tsx — Anti-fake-state guardrails for workstation UI.
+ * workstation-truth.test.tsx — Boundary guardrails for the Writing Studio two-panel model.
  *
- * Invariant owned: workstation UI never invents Blueprint, framework, packet,
- * or selection truth.
- *
- * Must NOT test: full governed chapter factory happy-path, editor save flows,
- * or rich page choreography.
- *
- * Extracted from: workstation-page.test.tsx, runtime-control-detail-summary.test.tsx.
+ * Surface law under test:
+ *  – Writing Studio edits chapter prose only.
+ *  – Blueprint Sections appear as read-only reference, never editable here.
+ *  – Planning Documents (grid rows, chapter packets planning data) appear as
+ *    read-only reference, never editable from Writing Studio.
+ *  – No Advanced Source / governance / raw JSON surfaces in normal writer flow.
+ *  – No binder tree, tab panels, or generic artifact-editor navigation.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
-import { DEFAULT_TEST_PROJECT, renderWithRoute } from './utils';
-import type { WorkstationGraphResponse } from '../types/api';
+import { renderWithRoute } from './utils';
+
+// ---------------------------------------------------------------------------
+// Mocks
+// ---------------------------------------------------------------------------
 
 vi.mock('../api/client', () => ({
-  bootstrapChapterPackets: vi.fn(),
-  approveChapterPacket: vi.fn(),
-  createSpecChangeRequest: vi.fn(),
-  draftChapterPacket: vi.fn(),
-  exportWorkstationPackage: vi.fn(),
-  getArtifactDetail: vi.fn(),
-  getArtifactDiff: vi.fn(),
-  getArtifactEditorProfile: vi.fn(),
-  getArtifactHistory: vi.fn(),
-  getArtifactLineage: vi.fn(),
-  getChapterPackets: vi.fn(),
-  getPlanningGrid: vi.fn(),
-  getRuntimeControlDetail: vi.fn(),
-  getWorkstationGraph: vi.fn(),
-  getWorkflowState: vi.fn(),
-  regenerateChapterPacket: vi.fn(),
-  renameBinderNode: vi.fn(),
-  reorderBinderNodes: vi.fn(),
-  reorderPlanningRows: vi.fn(),
-  rerunChapterPacketQa: vi.fn(),
-  reviewChapterPacketContinuity: vi.fn(),
-  reviseChapterPacket: vi.fn(),
-  saveArtifact: vi.fn(),
-  unlockArtifact: vi.fn(),
-  updateChapterPacket: vi.fn(),
-  updateCheckpointDecision: vi.fn(),
-  updatePlanningRow: vi.fn(),
-  updateRuntimeControl: vi.fn(),
-  validateArtifact: vi.fn(),
-  validateAndLockArtifact: vi.fn(),
-}));
-
-vi.mock('react-arborist', () => ({
-  Tree: ({ data, onSelect }: { data: Array<{ id: string; name: string; children?: unknown[] }>; onSelect?: (nodes: Array<{ data: { id: string } }>) => void }) => (
-    <div data-testid="binder-tree">
-      {(data ?? []).map((n: { id: string; name: string }) => (
-        <button key={n.id} onClick={() => onSelect?.([{ data: { id: n.id } }])}>{n.name}</button>
-      ))}
-    </div>
-  ),
-}));
-
-vi.mock('@ag-grid-community/react', () => ({
-  AgGridReact: () => <div data-testid="planning-grid" />,
-}));
-
-vi.mock('@monaco-editor/react', () => ({
-  default: () => <div data-testid="monaco-editor" />,
-}));
-
-vi.mock('../components/editor/JsonFormsArtifactEditor', () => ({
-  JsonFormsArtifactEditor: () => <div data-testid="json-forms-editor" />,
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
+  }),
+  getArtifactDetail: vi.fn().mockResolvedValue({
+    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
+  }),
+  getChapterPackets: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    packets: [
+      {
+        artifact_id: 'CHPK-1',
+        packet_id: 'CHPK-1',
+        chapter_id: 'CH-1',
+        chapter_number: 1,
+        title: 'Opening Move',
+        queue_state: 'planned',
+        approval_status: 'pending',
+        spec_id: 'SPEC-001',
+        spec_revision_id: 'SPEC-001',
+        planning_row_id: 'ROW-1',
+        planning_snapshot: { summary: 'Scene packet summary', planning_notes: 'Packet notes' },
+        trace_metadata: {},
+        manuscript_html: '<p>Chapter one prose.</p>',
+        manuscript_revision_ids: [],
+        continuity_proposals: [],
+        qa_gate_results: [],
+        revision_tasks: [],
+        revision_lane_summary: [],
+        blocking_reasons: [],
+        regeneration_budget: 1,
+        regeneration_used: 0,
+        state_history: [],
+        checkpoint_id: 'draft',
+        release_ready: false,
+        release_blockers: [],
+      },
+    ],
+    release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+  }),
+  getPlanningGrid: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    rows: [{
+      id: 'ROW-1',
+      order: 1,
+      spec_id: 'SPEC-001',
+      chapter_number: 1,
+      title: 'Opening Move',
+      structure_role: 'Act I',
+      pov: 'Maya',
+      target_words: 2500,
+      status: 'planned',
+      notes: 'Introduce the breach.',
+    }],
+  }),
+  listChildDocuments: vi.fn().mockResolvedValue({
+    documents: [{ document_type: 'story_structure', act_summaries: ['Act I'], midpoint_turn: 'Reveal' }],
+    total: 1,
+  }),
+  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
 }));
 
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
-  TiptapManuscriptEditor: () => <div data-testid="tiptap-editor" />,
+  TiptapManuscriptEditor: ({ content }: { content: string }) => (
+    <div data-testid="tiptap-editor">{content}</div>
+  ),
 }));
-
-import {
-  bootstrapChapterPackets,
-  getChapterPackets,
-  getRuntimeControlDetail,
-  getWorkstationGraph,
-} from '../api/client';
-
-// ---------------------------------------------------------------------------
-// Fixtures
-// ---------------------------------------------------------------------------
-
-const archiveSiegeProject = {
-  ...DEFAULT_TEST_PROJECT,
-  project_id: 'TEST-001',
-  title: 'Archive Siege',
-  run_id: 'GPRUN-ARCHIVE-001',
-  spec_id: 'SPEC-000001',
-  is_demo: true,
-};
-
-const emptyProjectGraphFixture: WorkstationGraphResponse = {
-  project_id: 'TEST-EMPTY',
-  project_title: 'Fresh Project',
-  run_id: null,
-  flagship_run_id: null,
-  root_id: 'project::TEST-EMPTY',
-  nodes: [
-    {
-      id: 'project::TEST-EMPTY',
-      parent_id: null,
-      title: 'Fresh Project',
-      kind: 'folder',
-      status: 'active',
-      lock_status: 'unlocked',
-      artifact_id: null,
-      editor_route: null,
-    },
-  ],
-  canonical_order: [],
-  revision: 0,
-  default_artifact_id: undefined,
-  active_checkpoint_id: 'spec',
-  checkpoint_states: [],
-  surfaced_runtime_controls: [],
-  runtime_control_catalog: {
-    project_id: 'TEST-EMPTY',
-    spec_id: null,
-    framework_registry: [],
-    selected_framework_id: null,
-    controls: [],
-    governance_note: 'Fresh Project does not have a surfaced Blueprint yet, so runtime controls will appear after spec generation.',
-    downstream_effects: {},
-  },
-  chapter_packets: [],
-  release_state: {
-    ready: false,
-    approved_count: 0,
-    total_count: 0,
-    blockers: ['Project Blueprint is not available yet.'],
-    provenance_complete: false,
-    provenance_blockers: ['Project Blueprint is not available yet.'],
-    chapter_clearance: [],
-    governing_spec_revision_id: null,
-    predraft_revision_ids: {},
-    runtime_control_audit: [],
-  },
-  export_actions: [],
-  ambiguities: [
-    'Fresh Project has not generated a governing Blueprint yet.',
-    'Project-scoped workstation artifacts will appear after spec generation.',
-  ],
-};
 
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
 
-describe('workstation truth', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
+describe('Writing Studio boundary enforcement', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('shows the project context gate when no project is open', () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: null });
+    expect(screen.getByText('Open a project to start using Writing Studio.')).toBeInTheDocument();
   });
 
-  it('no_project_shows_project_context_gate', () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', {
-      project: null,
-    });
-
-    expect(
-      screen.getByText('Open a project to start using Writing Studio.'),
-    ).toBeInTheDocument();
+  it('starts in the chapter list state with no chapter editor open', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    expect(await screen.findByTestId('writing-studio-chapter-list')).toBeInTheDocument();
+    expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
 
-  it('no_blueprint_project_shows_truthful_no_blueprint_state', async () => {
-    vi.mocked(getWorkstationGraph).mockResolvedValue(emptyProjectGraphFixture as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=editorial', {
-      project: {
-        ...DEFAULT_TEST_PROJECT,
-        project_id: 'TEST-EMPTY',
-        title: 'Fresh Project',
-        is_demo: false,
-      },
-    });
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i),
-      ).toBeInTheDocument();
-    });
-
-    expect(screen.getByText('Open a document to begin')).toBeInTheDocument();
-
-    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'true');
-    expect(
-      screen.getByText(/Chapter packets will appear after Blueprint generation\./i),
-    ).toBeInTheDocument();
-  });
-
-  it('no_blueprint_project_skips_runtime_control_follow_on_queries', async () => {
-    vi.mocked(getWorkstationGraph).mockResolvedValue(emptyProjectGraphFixture as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?focus=editorial', {
-      project: {
-        ...DEFAULT_TEST_PROJECT,
-        project_id: 'TEST-EMPTY',
-        title: 'Fresh Project',
-        is_demo: false,
-      },
-    });
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i),
-      ).toBeInTheDocument();
-    });
-
-    // GUARDRAIL: No follow-on queries for data that can't exist yet
-    expect(getChapterPackets).not.toHaveBeenCalled();
-    expect(getRuntimeControlDetail).not.toHaveBeenCalled();
-  });
-
-  it('empty_packet_queue_requires_explicit_initialization', async () => {
+  it('shows chapter prose editor when a chapter is selected', async () => {
     const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument();
+    expect(screen.getByTestId('tiptap-editor')).toBeInTheDocument();
+    expect(screen.queryByTestId('writing-studio-chapter-list')).not.toBeInTheDocument();
+  });
 
-    // Provide a graph fixture that has a spec (so chapter packets tab is reachable)
-    const graphWithSpec: WorkstationGraphResponse = {
-      project_id: 'TEST-001',
-      project_title: 'Archive Siege',
-      run_id: 'GPRUN-ARCHIVE-001',
-      flagship_run_id: 'GPRUN-ARCHIVE-001',
-      root_id: 'project::TEST-001',
-      nodes: [
-        {
-          id: 'project::TEST-001',
-          parent_id: null,
-          title: 'Archive Siege',
-          kind: 'folder',
-          status: 'active',
-          lock_status: 'unlocked',
-          artifact_id: null,
-          editor_route: null,
-        },
-      ],
-      canonical_order: [],
-      revision: 1,
-      default_artifact_id: 'SPEC-000001',
-      active_checkpoint_id: 'spec',
-      checkpoint_states: [],
-      surfaced_runtime_controls: [],
-      runtime_control_catalog: {
-        project_id: 'TEST-001',
-        spec_id: 'SPEC-000001',
-        framework_registry: [],
-        selected_framework_id: null,
-        controls: [],
-        governance_note: '',
-        downstream_effects: {},
-      },
-      chapter_packets: [],
-      release_state: {
-        ready: false,
-        approved_count: 0,
-        total_count: 0,
-        blockers: ['Chapter packets have not been bootstrapped yet.'],
-        provenance_complete: false,
-        provenance_blockers: ['Chapter packets have not been bootstrapped yet.'],
-        chapter_clearance: [],
-        governing_spec_revision_id: null,
-        predraft_revision_ids: {},
-        runtime_control_audit: [],
-      },
-      export_actions: [],
-      ambiguities: [],
-    };
-    vi.mocked(getWorkstationGraph).mockResolvedValue(graphWithSpec as never);
+  it('returns to chapter list on close without saving', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByRole('button', { name: 'Exit Without Saving' }));
+    expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
+  });
 
-    // Chapter packets returns empty with blocker
-    vi.mocked(getChapterPackets).mockResolvedValue({
-      project_id: 'TEST-001',
+  it('does not expose planning notes as an editable field in Writing Studio', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await screen.findByTestId('writing-studio-chapter-list');
+    // Planning notes from the chapter packet are reference data, not an editable field
+    expect(screen.queryByLabelText('Planning Notes')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
+  });
+
+  it('shows Blueprint Sections and Planning Documents as read-only references (not editable)', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
+    expect(screen.getByText('Planning Documents')).toBeInTheDocument();
+    // All reference items are labeled "Read only"
+    expect(screen.getAllByText('Read only').length).toBeGreaterThan(0);
+  });
+
+  it('does not render a save/edit action for any reference item', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await screen.findByTestId('writing-studio-reference-pane');
+    // No mutation-capable buttons for reference data
+    expect(screen.queryByRole('button', { name: /Save Section/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Edit Blueprint/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning/i })).not.toBeInTheDocument();
+  });
+
+  it('hides forbidden Writing Studio surfaces from normal writer flow', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await screen.findByTestId('writing-studio-chapter-list');
+    expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Raw JSON/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/document_type/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/artifact_id/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Planning Board/i)).not.toBeInTheDocument();
+  });
+
+  it('shows empty state when no chapters exist yet and directs to Planning Studio', async () => {
+    const { getChapterPackets } = await import('../api/client');
+    vi.mocked(getChapterPackets).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
       packets: [],
-      selected_packet_id: null,
-      release_state: {
-        total_count: 0,
-        blockers: ['Chapter packets have not been bootstrapped yet.'],
-        provenance_blockers: ['Chapter packets have not been bootstrapped yet.'],
-        chapter_clearance: [],
-      },
+      release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
     } as never);
 
-    // Bootstrap returns empty to prevent follow-on render errors
-    vi.mocked(bootstrapChapterPackets).mockResolvedValue({} as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', {
-      project: archiveSiegeProject,
-    });
-
-    // Chapter Queue disclosure is collapsed by default — wait for page, then open it
-    await userEvent.click(await screen.findByText('Chapters'));
-
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await waitFor(() =>
-      expect(
-        screen.getByText(/Your project has no chapters yet/i),
-      ).toBeInTheDocument(),
+      expect(screen.getByText('No chapters ready yet')).toBeInTheDocument(),
     );
-
-    await user.click(screen.getAllByRole('button', { name: 'Initialize chapter packets' })[0]);
-
-    await waitFor(() => expect(bootstrapChapterPackets).toHaveBeenCalledWith('TEST-001'));
+    expect(screen.getByText(/Planning Studio/i)).toBeInTheDocument();
   });
 
-  it('empty_runtime_control_catalog_does_not_fabricate_framework_selection', async () => {
-    vi.mocked(getWorkstationGraph).mockResolvedValue(emptyProjectGraphFixture as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', {
-      project: {
-        ...DEFAULT_TEST_PROJECT,
-        project_id: 'TEST-EMPTY',
-        title: 'Fresh Project',
-        is_demo: false,
-      },
-    });
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i),
-      ).toBeInTheDocument();
-    });
-
-    // No runtime control detail should be fetched for empty catalog
-    expect(getRuntimeControlDetail).not.toHaveBeenCalled();
-  });
-
-  it('release_readiness_stays_gated_until_backend_is_ready', async () => {
-    vi.mocked(getWorkstationGraph).mockResolvedValue(emptyProjectGraphFixture as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', {
-      project: {
-        ...DEFAULT_TEST_PROJECT,
-        project_id: 'TEST-EMPTY',
-        title: 'Fresh Project',
-        is_demo: false,
-      },
-    });
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Fresh Project has not generated a governing Blueprint yet\./i),
-      ).toBeInTheDocument();
-    });
-
-    // Handoff/export focus should not appear for projects without Blueprint
-    expect(screen.queryByTestId('workstation-handoff-focus')).not.toBeInTheDocument();
+  it('reference pane can be toggled off so the chapter editor takes full width', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    expect(await screen.findByTestId('writing-studio-reference-pane')).toBeInTheDocument();
+    await user.click(screen.getByTestId('writing-studio-reference-toggle'));
+    expect(screen.queryByTestId('writing-studio-reference-pane')).not.toBeInTheDocument();
   });
 });
+

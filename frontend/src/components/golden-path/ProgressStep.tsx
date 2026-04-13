@@ -25,7 +25,7 @@ const PIPELINE_STAGES = [
   { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building a detailed blueprint for your novel' },
   { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking the blueprint for completeness and consistency' },
   { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking the blueprint as the governing baseline for downstream work' },
-  { key: 'planning', label: 'Planning Board', description: 'Planning the structure and arc of each chapter' },
+  { key: 'planning', label: 'Planning Studio', description: 'Planning the structure and arc of each chapter' },
   { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
   { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
   { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Running editorial quality checks on the draft' },
@@ -288,7 +288,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
           <div className="card-header">
             <h3 className="card-title">Planning Output Ready</h3>
             <p className="card-subtitle">
-              Planning is complete, and drafting can begin from the approved Planning Board.{' '}
+              Planning is complete, and drafting can begin from the approved Planning Studio.{' '}
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {planningSummary.total_planned_words != null ? planningSummary.total_planned_words.toLocaleString() : '—'} words targeted
             </p>
