@@ -26,11 +26,11 @@ function hasActionablePlanningText(value: string): boolean {
   return wordCount(value) >= 8 && countMeaningfulLines(value) >= 1;
 }
 
-function hasSequencingSignal(value: string): boolean {
+function containsSequencingKeywords(value: string): boolean {
   return /(sequence|order|reveal|transition|pace|pacing|escalat|move|reshuffle|timing)/i.test(value);
 }
 
-function hasOperationalPlanningSignal(value: string): boolean {
+function containsOperationalPlanningKeywords(value: string): boolean {
   return /(chapter|packet|scene|draft|brief|prep|continuity|outline|blocker|dependency|evidence)/i.test(value);
 }
 
@@ -96,14 +96,14 @@ function completionFromChapterPacket(packet: ChapterPacket): PlanningDocumentCom
 function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasActionablePlanningText(trimmed) && hasSequencingSignal(trimmed)) return 'complete';
+  if (hasActionablePlanningText(trimmed) && containsSequencingKeywords(trimmed)) return 'complete';
   return 'in_progress';
 }
 
 function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasActionablePlanningText(trimmed) && hasOperationalPlanningSignal(trimmed)) return 'complete';
+  if (hasActionablePlanningText(trimmed) && containsOperationalPlanningKeywords(trimmed)) return 'complete';
   return 'in_progress';
 }
 
