@@ -396,7 +396,7 @@ export function BlueprintSectionModal({
                     marginBottom: '0.75rem',
                   }}
                 >
-                  Planning posture
+                  Section-owned document details
                 </div>
                 <ChildDocEditorDispatch
                   childDocType={section.persistence.childDocType}

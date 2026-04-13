@@ -1,9 +1,9 @@
 /**
  * Canonical Book Design field registry and helpers.
  *
- * These fields back the "Book Design" Blueprint section — they are
- * stored on the core spec artifact (novel_spec) and edited through the
- * full-screen Blueprint section modal.
+ * These fields back the structured Blueprint spec-field layer across the
+ * canonical Blueprint Sections. They are stored on the core spec artifact
+ * (novel_spec) and edited through the full-screen Blueprint section modal.
  *
  * Extracted from BlueprintPage.tsx so both the modal and the page summary
  * view can import from a shared, stable registry.
@@ -35,29 +35,122 @@ export interface ArtifactFieldMatch extends ArtifactFieldLocation {
 // ---------------------------------------------------------------------------
 
 /**
- * Canonical Book Design field registry.
- * This is the authoritative list of fields shown in the Book Design
- * Blueprint Section editor.
+ * Canonical Blueprint spec-field registry.
+ * This is the authoritative list of spec-backed structured fields shown
+ * in the Blueprint section editors.
  */
 export const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
-  { key: 'title',                   label: 'Title',                   inputType: 'text',     group: 'Premise & Positioning' },
-  { key: 'genre',                   label: 'Genre',                   inputType: 'text',     group: 'Premise & Positioning' },
-  { key: 'subgenre',                label: 'Subgenre',                inputType: 'text',     group: 'Premise & Positioning' },
-  { key: 'audience',                label: 'Audience',                inputType: 'text',     group: 'Premise & Positioning', aliases: ['target_audience'] },
-  { key: 'premise',                 label: 'Premise',                 inputType: 'textarea', group: 'Premise & Positioning' },
-  { key: 'logline',                 label: 'Logline',                 inputType: 'textarea', group: 'Premise & Positioning' },
-  { key: 'hook',                    label: 'Hook',                    inputType: 'textarea', group: 'Premise & Positioning' },
-  { key: 'thematic_promise',        label: 'Thematic Promise',        inputType: 'textarea', group: 'Premise & Positioning' },
-  { key: 'tone',                    label: 'Tone',                    inputType: 'text',     group: 'Style & Editorial Intent' },
-  { key: 'voice',                   label: 'Voice',                   inputType: 'text',     group: 'Style & Editorial Intent', aliases: ['narrative_style'] },
-  { key: 'point_of_view',           label: 'POV Posture',             inputType: 'text',     group: 'Style & Editorial Intent', aliases: ['pov'] },
-  { key: 'pacing_feel',             label: 'Pacing Feel',             inputType: 'text',     group: 'Style & Editorial Intent' },
-  { key: 'reader_experience_goal',  label: 'Reader Experience Goal',  inputType: 'textarea', group: 'Style & Editorial Intent' },
-  { key: 'stylistic_non_negotiables', label: 'Stylistic Non-Negotiables', inputType: 'textarea', group: 'Style & Editorial Intent' },
+  { key: 'title', label: 'Title', inputType: 'text', group: 'Premise & Positioning' },
+  { key: 'genre', label: 'Genre', inputType: 'text', group: 'Premise & Positioning' },
+  { key: 'subgenre', label: 'Subgenre', inputType: 'text', group: 'Premise & Positioning' },
+  {
+    key: 'audience',
+    label: 'Audience',
+    inputType: 'text',
+    group: 'Premise & Positioning',
+    aliases: ['target_audience'],
+  },
+  { key: 'premise', label: 'Premise', inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'logline', label: 'Logline', inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'hook', label: 'Hook', inputType: 'textarea', group: 'Premise & Positioning' },
+  {
+    key: 'thematic_promise',
+    label: 'Thematic Promise',
+    inputType: 'textarea',
+    group: 'Premise & Positioning',
+  },
+  { key: 'concept', label: 'Concept', inputType: 'textarea', group: 'Premise & Positioning' },
+  { key: 'synopsis', label: 'Synopsis', inputType: 'textarea', group: 'Premise & Positioning' },
+  {
+    key: 'structure_model',
+    label: 'Structure Model / Framework',
+    inputType: 'text',
+    group: 'Story Structure',
+    aliases: ['framework'],
+  },
+  {
+    key: 'central_conflict',
+    label: 'Central Conflict',
+    inputType: 'textarea',
+    group: 'Story Structure',
+    aliases: ['conflict'],
+  },
+  {
+    key: 'themes',
+    label: 'Themes',
+    inputType: 'text',
+    group: 'Story Structure',
+    aliases: ['theme'],
+  },
+  {
+    key: 'protagonist',
+    label: 'Protagonist',
+    inputType: 'text',
+    group: 'Cast',
+    aliases: ['main_character'],
+  },
+  {
+    key: 'setting',
+    label: 'Setting',
+    inputType: 'text',
+    group: 'World & Continuity',
+    aliases: ['primary_setting'],
+  },
+  {
+    key: 'target_word_count',
+    label: 'Target Word Count',
+    inputType: 'number',
+    group: 'Chapter Spine',
+    aliases: ['word_count', 'word_count_target'],
+  },
+  {
+    key: 'target_chapters',
+    label: 'Target Chapter Count',
+    inputType: 'number',
+    group: 'Chapter Spine',
+    aliases: ['chapter_count', 'target_chapter_count', 'num_chapters'],
+  },
+  { key: 'tone', label: 'Tone', inputType: 'text', group: 'Style & Editorial Intent' },
+  {
+    key: 'point_of_view',
+    label: 'POV Posture',
+    inputType: 'text',
+    group: 'Style & Editorial Intent',
+    aliases: ['pov'],
+  },
+  {
+    key: 'narrative_style',
+    label: 'Narrative / Voice Posture',
+    inputType: 'text',
+    group: 'Style & Editorial Intent',
+    aliases: ['voice'],
+  },
+  {
+    key: 'pacing_feel',
+    label: 'Pacing Feel',
+    inputType: 'text',
+    group: 'Style & Editorial Intent',
+  },
+  {
+    key: 'reader_experience_goal',
+    label: 'Reader Experience Goal',
+    inputType: 'textarea',
+    group: 'Style & Editorial Intent',
+  },
+  {
+    key: 'stylistic_non_negotiables',
+    label: 'Stylistic Non-Negotiables',
+    inputType: 'textarea',
+    group: 'Style & Editorial Intent',
+  },
 ] as const;
 
 const DESIGN_GROUPS: ReadonlyArray<{ label: string }> = [
   { label: 'Premise & Positioning' },
+  { label: 'Story Structure' },
+  { label: 'Cast' },
+  { label: 'World & Continuity' },
+  { label: 'Chapter Spine' },
   { label: 'Style & Editorial Intent' },
 ] as const;
 

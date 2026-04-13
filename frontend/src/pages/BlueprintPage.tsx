@@ -34,6 +34,7 @@ import { buildChildDocumentPayload } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
+import { getBlueprintSectionState, type BlueprintSectionState } from '../utils/blueprintCompletion';
 import type { ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_LABELS } from '../types/api';
 import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
@@ -48,121 +49,9 @@ import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blu
 /*  Section state helpers                                               */
 /* ------------------------------------------------------------------ */
 
-type SectionState = 'not_started' | 'in_progress' | 'complete';
-const COMPLETE_SPEC_FIELD_GAP = 1;
-const PREMISE_POSITIONING_COMPLETE_FIELDS = 7;
-
-function hasValue(value: unknown): boolean {
-  if (typeof value === 'string') return value.trim().length > 0;
-  if (typeof value === 'number') return Number.isFinite(value) && value > 0;
-  if (Array.isArray(value)) return value.some((item) => hasValue(item));
-  if (value && typeof value === 'object') return Object.values(value as Record<string, unknown>).some((item) => hasValue(item));
-  return false;
-}
-
-function countCompletedFields(values: unknown[]): number {
-  return values.filter((value) => hasValue(value)).length;
-}
-
-function getSpecFieldsSectionState(
-  specArtifact: { artifact_id: string } | null,
-  specDetail: Record<string, unknown> | undefined,
-  groups?: readonly string[],
-): SectionState {
-  if (!specArtifact) return 'not_started';
-  if (!specDetail) return 'not_started';
-  const values = BOOK_DESIGN_EDIT_GROUPS
-    .filter((item) => !groups || groups.includes(item.label))
-    .flatMap((group) => group.fields)
-    .map((fieldDef) => getFieldFromArtifact(specDetail, fieldDef.key));
-  const completedCount = countCompletedFields(values);
-  if (completedCount === 0) return 'not_started';
-  if (completedCount >= Math.max(1, values.length - COMPLETE_SPEC_FIELD_GAP)) return 'complete';
-  return 'in_progress';
-}
-
-function getChildSectionState(sectionKey: string, childDoc: Record<string, unknown> | undefined): SectionState {
-  if (!childDoc) return 'not_started';
-
-  switch (sectionKey) {
-    case 'story_structure': {
-      const completed = countCompletedFields([
-        childDoc.beat_model,
-        childDoc.act_summaries,
-        childDoc.midpoint_turn,
-        childDoc.climax_design,
-        childDoc.theme_statement,
-      ]);
-      return completed >= 4 ? 'complete' : completed > 0 ? 'in_progress' : 'not_started';
-    }
-    case 'cast': {
-      const characters = Array.isArray(childDoc.characters) ? childDoc.characters : [];
-      const completeCharacters = characters.filter((character) => countCompletedFields([
-        (character as Record<string, unknown>).name,
-        (character as Record<string, unknown>).role,
-        (character as Record<string, unknown>).wants,
-        (character as Record<string, unknown>).arc,
-      ]) >= 3);
-      if (completeCharacters.length >= 2) return 'complete';
-      return characters.length > 0 ? 'in_progress' : 'not_started';
-    }
-    case 'world_setting': {
-      const completed = countCompletedFields([
-        childDoc.setting_overview,
-        childDoc.locations,
-        childDoc.rules,
-        childDoc.world_rules,
-      ]);
-      return completed >= 3 ? 'complete' : completed > 0 ? 'in_progress' : 'not_started';
-    }
-    case 'chapter_spine': {
-      const completed = countCompletedFields([
-        childDoc.chapter_count,
-        childDoc.chapter_targets,
-        childDoc.pov_plan,
-        childDoc.cliffhanger_cadence,
-      ]);
-      return completed >= 3 ? 'complete' : completed > 0 ? 'in_progress' : 'not_started';
-    }
-    case 'revision_guardrails': {
-      const completed = countCompletedFields([
-        childDoc.priorities,
-        childDoc.non_regression_constraints,
-      ]);
-      return completed >= 2 ? 'complete' : completed > 0 ? 'in_progress' : 'not_started';
-    }
-    default:
-      return hasValue(childDoc) ? 'in_progress' : 'not_started';
-  }
-}
-
-function getCompositeSectionState(
-  sectionKey: string,
-  specArtifact: { artifact_id: string } | null,
-  specDetail: Record<string, unknown> | undefined,
-  childDoc: Record<string, unknown> | undefined,
-  groups?: readonly string[],
-): SectionState {
-  const specState = getSpecFieldsSectionState(specArtifact, specDetail, groups);
-  if (sectionKey === 'premise_positioning') {
-    const completed = countCompletedFields([
-      specDetail ? getFieldFromArtifact(specDetail, 'title') : '',
-      specDetail ? getFieldFromArtifact(specDetail, 'premise') : '',
-      specDetail ? getFieldFromArtifact(specDetail, 'logline') : '',
-      specDetail ? getFieldFromArtifact(specDetail, 'hook') : '',
-      specDetail ? getFieldFromArtifact(specDetail, 'thematic_promise') : '',
-      childDoc?.genre,
-      childDoc?.audience_segment,
-      childDoc?.promise_statement,
-      childDoc?.comps_shape,
-    ]);
-    if (completed >= PREMISE_POSITIONING_COMPLETE_FIELDS) return 'complete';
-  }
-  if (specState === 'not_started' && !childDoc) return 'not_started';
-  return specState === 'complete' && childDoc ? 'complete' : 'in_progress';
-}
-
-function getSectionBadgeProps(state: SectionState): { label: string; variant: 'neutral' | 'info' | 'success' } {
+function getSectionBadgeProps(
+  state: BlueprintSectionState,
+): { label: string; variant: 'neutral' | 'info' | 'success' } {
   if (state === 'complete') return { label: 'Complete', variant: 'success' };
   if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
   return { label: 'Not started', variant: 'neutral' };
@@ -562,11 +451,7 @@ function SectionCard({
       ? section.persistence.specGroups
       : undefined;
 
-  const state: SectionState = isSpecFields
-    ? getSpecFieldsSectionState(specArtifact, specDetail, specGroups)
-    : isComposite
-      ? getCompositeSectionState(section.key, specArtifact, specDetail, childDoc, specGroups)
-      : getChildSectionState(section.key, childDoc);
+  const state = getBlueprintSectionState(section, specArtifact, specDetail, childDoc);
 
   const badge = getSectionBadgeProps(state);
 

@@ -88,14 +88,37 @@ describe('Blueprint surface contract', () => {
     expect(screen.queryByLabelText('Title')).not.toBeInTheDocument();
   });
 
+  it('preserves richer structured Blueprint fields across the section model', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-create-section-story_structure'));
+    expect(screen.getByLabelText('Structure Model / Framework')).toBeInTheDocument();
+    expect(screen.getByLabelText('Central Conflict')).toBeInTheDocument();
+    expect(screen.getByLabelText('Themes')).toBeInTheDocument();
+    await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
+
+    await user.click(await screen.findByTestId('blueprint-create-section-chapter_spine'));
+    expect(screen.getByLabelText('Target Word Count')).toBeInTheDocument();
+    expect(screen.getByLabelText('Target Chapter Count')).toBeInTheDocument();
+    await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
+
+    await user.click(await screen.findByTestId('blueprint-create-section-cast'));
+    expect(screen.getByLabelText('Protagonist')).toBeInTheDocument();
+    await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
+
+    await user.click(await screen.findByTestId('blueprint-create-section-world_setting'));
+    expect(screen.getByLabelText('Setting')).toBeInTheDocument();
+  });
+
   it('opens Create Section in a true full-screen modal and closes cleanly', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId('blueprint-create-section-revision_guardrails'));
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
 
-    const overlay = screen.getByTestId('blueprint-section-modal-overlay');
-    const modal = screen.getByTestId('blueprint-section-modal');
+    const overlay = await screen.findByTestId('blueprint-section-modal-overlay');
+    const modal = await screen.findByTestId('blueprint-section-modal');
     expect(modal).toBeInTheDocument();
     expect(overlay).toHaveStyle({ inset: '0px', background: 'rgba(0,0,0,0.65)' });
     expect(modal).toHaveStyle({ width: '100%', height: '100%', borderRadius: '0' });
