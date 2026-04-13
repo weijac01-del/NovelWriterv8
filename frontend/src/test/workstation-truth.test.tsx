@@ -84,6 +84,16 @@ vi.mock('../api/client', () => ({
   updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
 }));
 
+vi.mock('../hooks/useResolvedProject', () => ({
+  useResolvedProject: vi.fn().mockReturnValue({
+    currentProjectId: 'PROJ-001',
+    currentProjectTitle: 'Archive Siege',
+    requestedProjectId: 'PROJ-001',
+    resolution: 'resolved',
+    hasProject: true,
+  }),
+}));
+
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
   TiptapManuscriptEditor: ({ content }: { content: string }) => (
     <div data-testid="tiptap-editor">{content}</div>
@@ -97,8 +107,16 @@ vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
 describe('Writing Studio boundary enforcement', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('shows the project context gate when no project is open', () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: null });
+  it('shows the project context gate when no project is open', async () => {
+    const { useResolvedProject } = await import('../hooks/useResolvedProject');
+    vi.mocked(useResolvedProject).mockReturnValueOnce({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      requestedProjectId: null,
+      resolution: 'idle',
+      hasProject: false,
+    });
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(screen.getByText('Open a project to start using Writing Studio.')).toBeInTheDocument();
   });
 
@@ -108,13 +126,17 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
 
-  it('shows chapter prose editor when a chapter is selected', async () => {
+  it('shows chapter prose editor when a chapter is selected — not planning fields', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument();
     expect(screen.getByTestId('tiptap-editor')).toBeInTheDocument();
-    expect(screen.queryByTestId('writing-studio-chapter-list')).not.toBeInTheDocument();
+    // Planning fields must NOT appear in Writing Studio
+    expect(screen.queryByLabelText('Planning Notes')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Packet Title')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
   });
 
   it('returns to chapter list on close without saving', async () => {
@@ -123,34 +145,37 @@ describe('Writing Studio boundary enforcement', () => {
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByRole('button', { name: 'Exit Without Saving' }));
     expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
+    expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
 
-  it('does not expose planning notes as an editable field in Writing Studio', async () => {
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await screen.findByTestId('writing-studio-chapter-list');
-    // Planning notes from the chapter packet are reference data, not an editable field
-    expect(screen.queryByLabelText('Planning Notes')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
-  });
-
-  it('shows Blueprint Sections and Planning Documents as read-only references (not editable)', async () => {
+  it('shows Blueprint Sections and Planning Documents as read-only — all labeled "Read only"', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
     expect(screen.getByText('Planning Documents')).toBeInTheDocument();
-    // All reference items are labeled "Read only"
     expect(screen.getAllByText('Read only').length).toBeGreaterThan(0);
   });
 
-  it('does not render a save/edit action for any reference item', async () => {
+  it('clicking a planning reference shows read-only preview — no edit or save controls', async () => {
+    const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await screen.findByTestId('writing-studio-reference-pane');
-    // No mutation-capable buttons for reference data
-    expect(screen.queryByRole('button', { name: /Save Section/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Edit Blueprint/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Save Planning/i })).not.toBeInTheDocument();
+    const planningRef = await screen.findByTestId('reference-item-planning-row:ROW-1');
+    await user.click(planningRef);
+    expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
+    // Must not offer any mutation action
+    expect(screen.queryByRole('button', { name: /^Save/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Edit/i })).not.toBeInTheDocument();
   });
 
-  it('hides forbidden Writing Studio surfaces from normal writer flow', async () => {
+  it('does not render any save/edit control for Blueprint or planning references', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await screen.findByTestId('writing-studio-reference-pane');
+    expect(screen.queryByRole('button', { name: /Save Section/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Edit Blueprint/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
+  });
+
+  it('hides all forbidden surfaces and terminology in normal writer flow', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await screen.findByTestId('writing-studio-chapter-list');
     expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
@@ -161,21 +186,20 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByText(/artifact_id/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Planning Board/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Open in Writing Studio/i)).not.toBeInTheDocument();
   });
 
-  it('shows empty state when no chapters exist yet and directs to Planning Studio', async () => {
+  it('shows empty state when no chapters exist and directs to Planning Studio — not inline planning edit', async () => {
     const { getChapterPackets } = await import('../api/client');
     vi.mocked(getChapterPackets).mockResolvedValueOnce({
       project_id: 'PROJ-001',
       packets: [],
       release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
     } as never);
-
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await waitFor(() =>
-      expect(screen.getByText('No chapters ready yet')).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText('No chapters ready yet')).toBeInTheDocument());
     expect(screen.getByText(/Planning Studio/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
   });
 
   it('reference pane can be toggled off so the chapter editor takes full width', async () => {
@@ -186,4 +210,3 @@ describe('Writing Studio boundary enforcement', () => {
     expect(screen.queryByTestId('writing-studio-reference-pane')).not.toBeInTheDocument();
   });
 });
-

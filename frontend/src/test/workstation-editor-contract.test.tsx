@@ -1,16 +1,15 @@
 /**
- * workstation-editor-contract.test.tsx
+ * workstation-editor-contract.test.tsx — Cross-surface boundary contract for Writing Studio.
  *
- * B8 — Cross-surface editor contract parity tests for WorkstationPage.
+ * Invariant: Writing Studio edits chapter prose only.
  *
- * The same contract rules that apply to EditorPage must apply to
- * WorkstationPage's inline editor panel.  Specifically:
- *
- *   - Family decision must come from the profile, not artifact type
- *   - manuscript_html must not be hardcoded; the profile's manuscript_field is authoritative
- *   - Non-string manuscript content must block the editor, not render a blank surface
- *   - Profile errors must prevent guided editing, not fall through silently
- *   - Structured editing must require a real schema contract (json_schema + ui_schema)
+ * These tests prove that the Writing Studio surface enforces the product law:
+ *  – Only chapter packets appear in the chapter list (not Blueprint or planning docs)
+ *  – Clicking a chapter opens only the prose editor (TiptapManuscriptEditor)
+ *  – No JSON forms editor, Monaco editor, or binder tree exists in Writing Studio
+ *  – Blueprint Section content is NOT actionable from Writing Studio
+ *  – chapter packet planning fields are NOT editable from Writing Studio
+ *  – The reference pane is read-only for all item types (Blueprint and Planning)
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -18,568 +17,186 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
-import { useAppStore } from '../store/appStore';
 
 vi.mock('../api/client', () => ({
-  bootstrapChapterPackets: vi.fn(),
-  approveChapterPacket: vi.fn(),
-  createSpecChangeRequest: vi.fn(),
-  draftChapterPacket: vi.fn(),
-  exportWorkstationPackage: vi.fn(),
-  getArtifactDetail: vi.fn(),
-  getArtifactDiff: vi.fn(),
-  getArtifactEditorProfile: vi.fn(),
-  getArtifactHistory: vi.fn(),
-  getArtifactLineage: vi.fn(),
-  getChapterPackets: vi.fn(),
-  getPlanningGrid: vi.fn(),
-  getRuntimeControlDetail: vi.fn(),
-  getWorkstationGraph: vi.fn(),
-  getWorkflowState: vi.fn(),
-  regenerateChapterPacket: vi.fn(),
-  renameBinderNode: vi.fn(),
-  reorderBinderNodes: vi.fn(),
-  reorderPlanningRows: vi.fn(),
-  rerunChapterPacketQa: vi.fn(),
-  reviewChapterPacketContinuity: vi.fn(),
-  reviseChapterPacket: vi.fn(),
-  saveArtifact: vi.fn(),
-  setProjectMode: vi.fn(),
-  unlockArtifact: vi.fn(),
-  updateChapterPacket: vi.fn(),
-  updateCheckpointDecision: vi.fn(),
-  updatePlanningRow: vi.fn(),
-  updateRuntimeControl: vi.fn(),
-  validateArtifact: vi.fn(),
-  validateAndLockArtifact: vi.fn(),
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [
+      { artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 },
+    ],
+  }),
+  getArtifactDetail: vi.fn().mockResolvedValue({
+    artifact: {
+      title: 'Contract Test',
+      genre: 'Thriller',
+      premise: 'Test premise.',
+      tone: 'Dark',
+    },
+  }),
+  getChapterPackets: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    packets: [
+      {
+        artifact_id: 'CHPK-1',
+        packet_id: 'CHPK-1',
+        chapter_id: 'CH-1',
+        chapter_number: 1,
+        title: 'Opening Move',
+        queue_state: 'planned',
+        approval_status: 'pending',
+        spec_id: 'SPEC-001',
+        spec_revision_id: 'SPEC-001',
+        planning_row_id: 'ROW-1',
+        planning_snapshot: { planning_notes: 'Packet notes only for planning.', summary: 'Packet summary.' },
+        trace_metadata: {},
+        manuscript_html: '<p>Chapter prose here.</p>',
+        manuscript_revision_ids: [],
+        continuity_proposals: [],
+        qa_gate_results: [],
+        revision_tasks: [],
+        revision_lane_summary: [],
+        blocking_reasons: [],
+        regeneration_budget: 1,
+        regeneration_used: 0,
+        state_history: [],
+        checkpoint_id: 'draft',
+        release_ready: false,
+        release_blockers: [],
+      },
+    ],
+    release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+  }),
+  getPlanningGrid: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    rows: [{
+      id: 'ROW-1',
+      order: 1,
+      spec_id: 'SPEC-001',
+      chapter_number: 1,
+      title: 'Opening Move',
+      structure_role: 'Act I',
+      pov: 'Maya',
+      target_words: 2500,
+      status: 'planned',
+      notes: 'Scene planning notes.',
+    }],
+  }),
+  listChildDocuments: vi.fn().mockResolvedValue({
+    documents: [{ document_type: 'story_structure', act_summaries: ['Act I'] }],
+    total: 1,
+  }),
+  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
 }));
 
-vi.mock('react-arborist', () => ({
-  Tree: ({
-    data,
-    onSelect,
-  }: {
-    data?: Array<{ id: string; title: string; children?: Array<{ id: string; title: string; children?: unknown[] }> }>;
-    onSelect: (nodes: Array<{ data: { id: string; title: string } }>) => void;
-  }) => {
-    type TreeNode = { id: string; title: string; children?: TreeNode[] };
-    const flatten = (nodes: TreeNode[]): TreeNode[] =>
-      nodes.flatMap((node) => [node, ...(node.children ? flatten(node.children) : [])]);
-    const flattened = flatten((data ?? []) as TreeNode[]);
+vi.mock('../hooks/useResolvedProject', () => ({
+  useResolvedProject: vi.fn().mockReturnValue({
+    currentProjectId: 'PROJ-001',
+    currentProjectTitle: 'Contract Test',
+    requestedProjectId: 'PROJ-001',
+    resolution: 'resolved',
+    hasProject: true,
+  }),
+}));
+
+let tiptapCallCount = 0;
+vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
+  TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (v: string) => void }) => {
+    tiptapCallCount++;
     return (
       <div>
-        {flattened.map((node) => (
-          <button key={node.id} onClick={() => onSelect([{ data: node }])}>
-            {node.title}
-          </button>
-        ))}
+        <div data-testid="manuscript-editor-surface">{content}</div>
+        <button onClick={() => onChange('<p>Edited prose.</p>')}>update-manuscript</button>
       </div>
     );
   },
 }));
 
-vi.mock('@ag-grid-community/react', () => ({
-  AgGridReact: () => <div />,
-}));
-
-vi.mock('@monaco-editor/react', () => ({
-  default: ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
-    <textarea aria-label="monaco" value={value} onChange={(e) => onChange(e.target.value)} />
-  ),
-}));
-
-vi.mock('../components/editor/JsonFormsArtifactEditor', () => ({
-  JsonFormsArtifactEditor: ({ data, onChange }: { data: Record<string, unknown>; onChange: (data: Record<string, unknown>) => void }) => (
-    <div>
-      <div>json-forms-editor</div>
-      <button onClick={() => onChange({ ...data, _test: 'changed' })}>update-structured</button>
-    </div>
-  ),
-}));
-
-vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
-  TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (content: string) => void }) => (
-    <div>
-      <div data-testid="manuscript-editor-surface">{content}</div>
-      <button onClick={() => onChange('<p>Edited manuscript</p>')}>update-manuscript</button>
-    </div>
-  ),
-}));
-
-import {
-  getArtifactDetail,
-  getArtifactEditorProfile,
-  getWorkstationGraph,
-  getWorkflowState,
-  getChapterPackets,
-  getPlanningGrid,
-  validateArtifact,
-  saveArtifact,
-  validateAndLockArtifact,
-  getArtifactHistory,
-  getArtifactLineage,
-  getArtifactDiff,
-  getRuntimeControlDetail,
-} from '../api/client';
-
-// ── Minimal fixtures ──────────────────────────────────────────────────────────
-
-const PROJECT_ID = 'CONTRACT-TEST-001';
-
-const minimalGraph = {
-  project_id: PROJECT_ID,
-  project_title: 'Contract Test Project',
-  run_id: 'RUN-001',
-  flagship_run_id: 'RUN-001',
-  root_id: `project::${PROJECT_ID}`,
-  nodes: [
-    {
-      id: `project::${PROJECT_ID}`,
-      parent_id: null,
-      title: 'Contract Test Project',
-      kind: 'folder',
-      status: 'active',
-      lock_status: 'unlocked',
-      artifact_id: null,
-      editor_route: null,
-    },
-    {
-      id: 'artifact::SPEC-TEST-001',
-      parent_id: `project::${PROJECT_ID}`,
-      title: 'Novel Blueprint',
-      kind: 'spec',
-      status: 'ready',
-      lock_status: 'unlocked',
-      artifact_id: 'SPEC-TEST-001',
-      editor_route: '/editor/SPEC-TEST-001',
-      metadata: { type: 'novel_spec' },
-    },
-    {
-      id: 'artifact::MANU-TEST-001',
-      parent_id: `project::${PROJECT_ID}`,
-      title: 'Manuscript',
-      kind: 'document',
-      status: 'ready',
-      lock_status: 'unlocked',
-      artifact_id: 'MANU-TEST-001',
-      editor_route: '/editor/MANU-TEST-001',
-      metadata: { type: 'manuscript' },
-    },
-    {
-      id: 'artifact::STRUCT-TEST-001',
-      parent_id: `project::${PROJECT_ID}`,
-      title: 'Structure Model',
-      kind: 'document',
-      status: 'ready',
-      lock_status: 'unlocked',
-      artifact_id: 'STRUCT-TEST-001',
-      editor_route: '/editor/STRUCT-TEST-001',
-      metadata: { type: 'structure_model' },
-    },
-  ],
-  canonical_order: [],
-  revision: 0,
-  default_artifact_id: undefined,
-  active_checkpoint_id: 'spec',
-  checkpoint_states: [],
-  surfaced_runtime_controls: [],
-  runtime_control_catalog: {
-    project_id: PROJECT_ID,
-    spec_id: null,
-    framework_registry: [],
-    selected_framework_id: null,
-    controls: [],
-    governance_note: '',
-    downstream_effects: {},
-  },
-  chapter_packets: [],
-  release_state: {
-    ready: false,
-    approved_count: 0,
-    total_count: 0,
-    blockers: [],
-    provenance_complete: false,
-    provenance_blockers: [],
-    chapter_clearance: [],
-    governing_spec_revision_id: null,
-    predraft_revision_ids: {},
-    runtime_control_audit: [],
-  },
-  export_actions: [],
-  ambiguities: [],
-};
-
-const specArtifact = {
-  metadata: { id: 'SPEC-TEST-001', type: 'novel_spec', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-01', summary: 'Test spec' },
-  lock_status: 'unlocked',
-};
-
-const manuscriptArtifact = {
-  metadata: { id: 'MANU-TEST-001', type: 'manuscript', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-01', summary: '' },
-  manuscript_html: '<p>Chapter prose.</p>',
-  lock_status: 'unlocked',
-};
-
-const structureArtifact = {
-  metadata: { id: 'STRUCT-TEST-001', type: 'structure_model', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-01', summary: '' },
-  lock_status: 'unlocked',
-};
-
-const realStructuredProfile = {
-  artifact_id: 'SPEC-TEST-001',
-  artifact_type: 'novel_spec',
-  canonical_mode: 'structured' as const,
-  supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Blueprint Editor',
-  json_schema: {
-    type: 'object',
-    properties: {
-      metadata: { type: 'object', properties: { summary: { type: 'string' } } },
-    },
-  },
-  ui_schema: { type: 'VerticalLayout', elements: [] },
-  manuscript_field: null,
-};
-
-const manuscriptProfile = {
-  artifact_id: 'MANU-TEST-001',
-  artifact_type: 'manuscript',
-  canonical_mode: 'manuscript' as const,
-  supported_modes: ['manuscript', 'raw'] as ['manuscript', 'raw'],
-  guided_label: 'Manuscript Editor',
-  json_schema: null,
-  ui_schema: null,
-  manuscript_field: 'manuscript_html',
-};
-
-const testProject = {
-  project_id: PROJECT_ID,
-  title: 'Contract Test Project',
-  status: 'active',
-  workflow_mode: 'hybrid' as const,
-  run_id: 'RUN-001',
-  spec_id: 'SPEC-TEST-001',
-  created_at: '2026-01-01T00:00:00Z',
-  updated_at: '2026-01-01T00:00:00Z',
-  is_demo: false,
-};
-
-function buildDetailResponse(artifact: typeof specArtifact | typeof manuscriptArtifact | typeof structureArtifact) {
-  return { artifact, project_id: PROJECT_ID, project_title: 'Contract Test Project' };
-}
-
-// ── Test setup ────────────────────────────────────────────────────────────────
-
-function setupMinimalMocks() {
-  vi.mocked(getWorkstationGraph).mockResolvedValue(minimalGraph as never);
-  vi.mocked(getWorkflowState).mockResolvedValue({
-    run_id: 'RUN-001',
-    status: 'completed',
-    checkpoints: [],
-    stages: [],
-    concept_candidates: [],
-  } as never);
-  vi.mocked(getChapterPackets).mockResolvedValue({ project_id: PROJECT_ID, spec_id: 'SPEC-TEST-001', packets: [], release_state: null } as never);
-  vi.mocked(getPlanningGrid).mockResolvedValue({ rows: [], planning_validation_state: null } as never);
-  vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
-  vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: specArtifact, lock: { status: 'locked' } } as never);
-  vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'SPEC-TEST-001', artifact: specArtifact } as never);
-  vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'SPEC-TEST-001', current_revision: 'SPEC-TEST-001', revisions: [] } as never);
-  vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'SPEC-TEST-001', parent_revision: null, children: [], revision_history: [] } as never);
-  vi.mocked(getArtifactDiff).mockResolvedValue({ artifact_id: 'SPEC-TEST-001', diff: '', changed_fields: [] } as never);
-  vi.mocked(getRuntimeControlDetail).mockResolvedValue({} as never);
-}
-
-// ── B8: Cross-surface parity — structured editing ─────────────────────────────
-
-describe('B8 — WorkstationPage structured editor contract', () => {
+describe('Writing Studio editor contract', () => {
   beforeEach(() => {
-    vi.resetAllMocks();
-    useAppStore.setState({ currentProjectId: PROJECT_ID, currentProjectTitle: 'Contract Test Project' });
-    setupMinimalMocks();
+    vi.clearAllMocks();
+    tiptapCallCount = 0;
   });
 
-  it('renders the JsonForms structured editor when profile has real schema + ui_schema', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(specArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(realStructuredProfile as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Blueprint'));
-    await waitFor(() => expect(screen.getByText('json-forms-editor')).toBeInTheDocument());
-
-    // Guided editing renders only when schema contract is present
-    expect(screen.queryByText(/Editing is not currently available/)).not.toBeInTheDocument();
+  it('chapter list shows only chapter packets — no Blueprint artifact entries', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await screen.findByTestId('writing-studio-chapter-list');
+    // Chapter 1 entry must appear
+    expect(screen.getByTestId('writing-studio-open-CHPK-1')).toBeInTheDocument();
+    // Blueprint artifact types must NOT appear as actionable items in the chapter list
+    expect(screen.queryByText(/Novel Blueprint/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/story_structure/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/novel_spec/i)).not.toBeInTheDocument();
   });
 
-  it('does not render the structured editor when profile has null json_schema', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(specArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      ...realStructuredProfile,
-      json_schema: null,
-      ui_schema: null,
-    } as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Blueprint'));
-
-    await waitFor(() => {
-      // Without a real schema, JsonForms editor must NOT render
-      expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-      // A schema-unavailable notice must appear
-      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
-    });
+  it('opening a chapter renders the TiptapManuscriptEditor for prose — not JSON forms or Monaco', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    // Prose editor must be present
+    expect(screen.getByTestId('manuscript-editor-surface')).toBeInTheDocument();
+    // JSON forms or Monaco must NOT appear
+    expect(screen.queryByTestId('json-forms-editor')).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: /monaco/i })).not.toBeInTheDocument();
   });
 
-  it('does not render the structured editor when only json_schema is present but ui_schema is absent', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(specArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      ...realStructuredProfile,
-      ui_schema: null,
-    } as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Novel Blueprint')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Novel Blueprint'));
-
-    await waitFor(() => {
-      expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
-    });
-  });
-});
-
-// ── B8: Cross-surface parity — manuscript editing ─────────────────────────────
-
-describe('B8 — WorkstationPage manuscript editor contract', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-    useAppStore.setState({ currentProjectId: PROJECT_ID, currentProjectTitle: 'Contract Test Project' });
-    setupMinimalMocks();
-    vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'MANU-TEST-001', current_revision: 'MANU-TEST-001', revisions: [] } as never);
-    vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'MANU-TEST-001', parent_revision: null, children: [], revision_history: [] } as never);
-    vi.mocked(getArtifactDiff).mockResolvedValue({ artifact_id: 'MANU-TEST-001', diff: '', changed_fields: [] } as never);
-    vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'MANU-TEST-001', artifact: manuscriptArtifact } as never);
-    vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: manuscriptArtifact, lock: { status: 'locked' } } as never);
+  it('prose editor shows manuscript_html — not planning_notes', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    // Manuscript content is passed to the prose editor
+    expect(screen.getByTestId('manuscript-editor-surface').textContent).toContain('Chapter prose here.');
+    // Planning notes from planning_snapshot must NOT be rendered in the editor
+    expect(screen.queryByText('Packet notes only for planning.')).not.toBeInTheDocument();
   });
 
-  it('renders the TiptapManuscriptEditor when manuscript artifact has valid string manuscript_html', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(manuscriptArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(manuscriptProfile as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      const manuscriptSurface = screen.queryByTestId('manuscript-editor-surface');
-      expect(manuscriptSurface).not.toBeNull();
-    });
-
-    expect(screen.queryByText(/Manuscript content could not be displayed/i)).not.toBeInTheDocument();
+  it('saves updateChapterPacket with manuscriptHtml — not planning fields', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByText('update-manuscript'));
+    await user.click(screen.getByRole('button', { name: 'Save Chapter Text' }));
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+    const [, payload] = vi.mocked(updateChapterPacket).mock.calls[0];
+    expect(payload).toHaveProperty('manuscriptHtml');
+    expect(payload).not.toHaveProperty('planningNotes');
+    expect(payload).not.toHaveProperty('title');
   });
 
-  it('shows manuscript cannot render when manuscript_html is missing from payload', async () => {
-    const artifactMissingHtml = { ...manuscriptArtifact, manuscript_html: undefined };
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(artifactMissingHtml as never) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(manuscriptProfile as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
-        ?? screen.queryByText(/manuscript_html.*missing/i);
-      expect(errorMsg).not.toBeNull();
-    });
-
-    expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
+  it('Blueprint references in the right pane show read-only preview — no edit action', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    const blueprintRef = await screen.findByTestId('reference-item-blueprint:premise_positioning');
+    await user.click(blueprintRef);
+    // Preview panel updates
+    expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
+    // Blueprint section modal must NOT be triggered from Writing Studio
+    expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
+    // No save action
+    expect(screen.queryByRole('button', { name: /Save/i })).not.toBeInTheDocument();
   });
 
-  it('shows manuscript cannot render when manuscript_html is an object, not a string', async () => {
-    const artifactWithObjectHtml = { ...manuscriptArtifact, manuscript_html: { nested: '<p>wrong shape</p>' } };
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(artifactWithObjectHtml as never) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(manuscriptProfile as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
-        ?? screen.queryByText(/not a string/i);
-      expect(errorMsg).not.toBeNull();
-    });
-
-    expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
+  it('Planning references in the right pane show read-only preview — no planning edit form', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    const planningRef = await screen.findByTestId('reference-item-planning-row:ROW-1');
+    await user.click(planningRef);
+    expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
+    // Planning edit fields must NOT appear
+    expect(screen.queryByLabelText('Planning Notes')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('POV')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Planning Document/i })).not.toBeInTheDocument();
   });
 
-  it('shows manuscript cannot render when manuscript_html is an array', async () => {
-    const artifactWithArrayHtml = { ...manuscriptArtifact, manuscript_html: ['<p>part one</p>', '<p>part two</p>'] };
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(artifactWithArrayHtml as never) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(manuscriptProfile as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      const errorMsg = screen.queryByText(/Manuscript content could not be displayed/i)
-        ?? screen.queryByText(/not a string/i);
-      expect(errorMsg).not.toBeNull();
-    });
-
-    expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
-  });
-});
-
-// ── B8: Profile-driven family selection ───────────────────────────────────────
-
-describe('B8 — WorkstationPage must use profile canonical_mode, not artifact type', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-    useAppStore.setState({ currentProjectId: PROJECT_ID, currentProjectTitle: 'Contract Test Project' });
-    setupMinimalMocks();
-    vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'MANU-TEST-001', current_revision: 'MANU-TEST-001', revisions: [] } as never);
-    vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'MANU-TEST-001', parent_revision: null, children: [], revision_history: [] } as never);
-    vi.mocked(getArtifactDiff).mockResolvedValue({ artifact_id: 'MANU-TEST-001', diff: '', changed_fields: [] } as never);
-    vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'MANU-TEST-001', artifact: manuscriptArtifact } as never);
-    vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: manuscriptArtifact, lock: { status: 'locked' } } as never);
-  });
-
-  it('does not render manuscript editor for a manuscript artifact when profile errors — must not infer family from artifact type', async () => {
-    // BUG: current WorkstationPage sets isManuscript = artifactType === 'manuscript'
-    // without checking the profile. When the profile errors, it still falls through
-    // to the manuscript editor path for type='manuscript' artifacts.
-    // After demolition, the family decision must come from the profile, not type.
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(manuscriptArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockRejectedValue(new Error('422 Unsupported'));
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      // After demolition: profile error → editing must be blocked entirely, not fall through
-      // to the manuscript editor path driven by artifact type inference.
-      // Pre-demolition: the code renders the manuscript editor or "not available" depending
-      // on whether isManuscript is true and parsedPayload exists.
-      // The correct post-demolition behavior: show a contract-unavailable error state.
-      const editingNotAvailable = screen.queryByText(/guided editor could not load|does not have a guided editor/i);
-      const manuscriptCannotRender = screen.queryByText(/Manuscript content could not be displayed/i);
-      const contractInvalid = screen.queryByText(/Guided editor unavailable/i)
-        ?? screen.queryByText(/guided editor could not load/i);
-
-      // At least one of these error states must be shown — no silent manuscript rendering
-      const hasBlockingNotice = editingNotAvailable || manuscriptCannotRender || contractInvalid;
-      expect(hasBlockingNotice).not.toBeNull();
-    });
-
-    // The manuscript editor must NOT silently render
-    expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
-  });
-
-  it('does not render manuscript editor when profile canonical_mode is structured (family mismatch for manuscript artifact type)', async () => {
-    // BUG: current WorkstationPage uses isManuscript = artifactType === 'manuscript'
-    // and isStructuredArtifact = profile.canonical_mode === 'structured'.
-    // If both are true (manuscript artifact + structured profile), the structured check
-    // fails (no schema) and then isManuscript renders the manuscript editor — ignoring
-    // the explicit profile instruction that the artifact is structured, not manuscript.
-    // After demolition: profile canonical_mode=structured with no schema → block entirely,
-    // do NOT fall through to manuscript editor path.
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(manuscriptArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      artifact_id: 'MANU-TEST-001',
-      artifact_type: 'manuscript',
-      canonical_mode: 'structured' as const,
-      supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-      guided_label: 'Structured Editor',
-      json_schema: null,  // No schema — structured contract is incomplete
-      ui_schema: null,
-      manuscript_field: null,
-    } as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Manuscript')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Manuscript'));
-
-    await waitFor(() => {
-      // After demolition: profile says structured (no schema) → must block entirely,
-      // NOT fall through to the manuscript editor just because artifact type is 'manuscript'.
-      expect(screen.queryByTestId('manuscript-editor-surface')).not.toBeInTheDocument();
-
-      // Must show a schema/contract unavailable notice
-      const editingNotAvailable = screen.queryByText(/guided editor could not load|does not have a guided editor/i);
-      const schemaNotice = screen.queryByText(/schema/i);
-      const contractError = screen.queryByText(/Guided editor unavailable/i);
-      const hasBlockingNotice = editingNotAvailable || schemaNotice || contractError;
-      expect(hasBlockingNotice).not.toBeNull();
-    });
-  });
-});
-
-// ── B8: Profile loading state parity ─────────────────────────────────────────
-
-describe('B8 — WorkstationPage profile loading state handling', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-    useAppStore.setState({ currentProjectId: PROJECT_ID, currentProjectTitle: 'Contract Test Project' });
-    setupMinimalMocks();
-    vi.mocked(getArtifactHistory).mockResolvedValue({ artifact_id: 'STRUCT-TEST-001', current_revision: 'STRUCT-TEST-001', revisions: [] } as never);
-    vi.mocked(getArtifactLineage).mockResolvedValue({ artifact_id: 'STRUCT-TEST-001', parent_revision: null, children: [], revision_history: [] } as never);
-    vi.mocked(getArtifactDiff).mockResolvedValue({ artifact_id: 'STRUCT-TEST-001', diff: '', changed_fields: [] } as never);
-    vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'STRUCT-TEST-001', artifact: structureArtifact } as never);
-    vi.mocked(validateAndLockArtifact).mockResolvedValue({ ok: true, errors: [], artifact: structureArtifact, lock: { status: 'locked' } } as never);
-  });
-
-  it('shows editing not available for a structured artifact when profile has null json_schema', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(structureArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      artifact_id: 'STRUCT-TEST-001',
-      artifact_type: 'structure_model',
-      canonical_mode: 'structured' as const,
-      supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-      guided_label: 'Structure Editor',
-      json_schema: null,
-      ui_schema: null,
-      manuscript_field: null,
-    } as never);
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Structure Model')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Structure Model'));
-
-    await waitFor(() => {
-      // Without a schema contract, structured editing must be unavailable
-      expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-      expect(screen.getByText(/guided editor could not load|does not have a guided editor/i)).toBeInTheDocument();
-    });
-  });
-
-  it('shows editing not available for a structured artifact when profile errors', async () => {
-    vi.mocked(getArtifactDetail).mockResolvedValue(buildDetailResponse(structureArtifact) as never);
-    vi.mocked(getArtifactEditorProfile).mockRejectedValue(new Error('422 Unsupported'));
-
-    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation', { project: testProject });
-
-    await waitFor(() => expect(screen.getByText('Structure Model')).toBeInTheDocument());
-    await userEvent.click(screen.getByText('Structure Model'));
-
-    await waitFor(() => {
-      // Profile error for a non-manuscript artifact → must not render the JsonForms editor
-      expect(screen.queryByText('json-forms-editor')).not.toBeInTheDocument();
-    });
+  it('chapter packet reference in right pane shows read-only — not the Planning Studio edit form', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    const packetRef = await screen.findByTestId('reference-item-chapter-packet:CHPK-1');
+    await user.click(packetRef);
+    expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
+    // Planning Studio's packet editor fields must NOT appear here
+    expect(screen.queryByLabelText('Packet Title')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
   });
 });

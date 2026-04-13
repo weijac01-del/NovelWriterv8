@@ -204,7 +204,8 @@ export function RunsPage() {
       >
         <p className="text-sm" style={{ margin: 0 }}>
           <strong>Workflow history is summarized on Project Overview.</strong>{' '}
-          This page is a detail view for workflows.
+          This page is a detail view for workflows.{' '}
+          <a href={buildProjectPath('/dashboard', currentProjectId)}>Return to Project Overview</a>
         </p>
       </div>
       <div className="page-header runs-history-header">

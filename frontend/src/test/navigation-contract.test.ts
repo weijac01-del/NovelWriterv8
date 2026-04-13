@@ -28,7 +28,7 @@ describe('navigation contract', () => {
       'Project overview — status, progress, next steps.',
       'Novel design — structure, characters, planning docs.',
       'Write and edit documents.',
-      'Plan chapters and story structure.',
+      'Edit planning documents and chapter packets.',
       'Export readiness and packaging.',
     ]);
   });

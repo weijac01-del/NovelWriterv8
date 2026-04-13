@@ -135,7 +135,9 @@ describe('project routing truth', () => {
     expect(screen.getByText('/new-run?run_id=run-unscoped&resume=1')).toBeInTheDocument();
   });
 
-  it('runs_list_projectless_writing_studio_goes_to_picker', async () => {
+  it('runs_list_projectless_open_workflow_never_appends_project_id_for_null_project', async () => {
+    // Projectless runs must route without a project_id so that the new-run flow
+    // stays project-agnostic. Writing Studio is not involved here.
     const { RunsPage } = await import('../pages/RunsPage');
 
     vi.mocked(getRuns).mockResolvedValue({
@@ -155,16 +157,19 @@ describe('project routing truth', () => {
     renderWithProviders(
       <Routes>
         <Route path="/runs" element={<RunsPage />} />
-        <Route path="/projects" element={<LocationEcho />} />
+        <Route path="/new-run" element={<LocationEcho />} />
       </Routes>,
       ['/runs'],
       { project: DEFAULT_TEST_PROJECT },
     );
 
     await waitFor(() => expect(screen.getByText('run-unscoped')).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: 'Writing Studio' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open Workflow' }));
 
-    expect(screen.getByText('/projects')).toBeInTheDocument();
+    // Must route to /new-run without a project_id — the run is project-agnostic
+    const echo = screen.getByTestId('location-echo');
+    expect(echo.textContent).toContain('run_id=run-unscoped');
+    expect(echo.textContent).not.toContain('project_id');
   });
 
   // ---------------------------------------------------------------------------

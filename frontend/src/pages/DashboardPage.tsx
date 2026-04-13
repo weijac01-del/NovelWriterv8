@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics, getChapterPackets } from '../api/client';
 import { Badge } from '../components/shared/Badge';
@@ -9,6 +10,7 @@ import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
+import { buildProjectPath } from '../utils/projectRoutes';
 import {
   formatProjectState,
   formatArtifactType,
@@ -30,6 +32,7 @@ function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | '
 }
 
 export function DashboardPage() {
+  const navigate = useNavigate();
   const { currentProjectId, currentProjectTitle, requestedProjectId, resolution, hasProject } = useResolvedProject();
 
   const {
@@ -413,6 +416,34 @@ export function DashboardPage() {
           <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
         </div>
       </div>
+
+      {/* Workflow History — collapsible run list for routing and resume */}
+      {(runsQuery.data?.runs.length ?? 0) > 0 && (
+        <div className="card mb-4">
+          <div className="card-body">
+            <DetailsDisclosure title="Workflow History">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
+                {runsQuery.data?.runs.map((run) => (
+                  <div key={run.checkpoint_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border, #d0d0d0)' }}>
+                    <span className="text-sm">{run.checkpoint_id}</span>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => {
+                        const targetProjectId = run.project_id ?? null;
+                        const params = new URLSearchParams({ run_id: run.checkpoint_id, resume: '1' });
+                        navigate(`${buildProjectPath('/new-run', targetProjectId)}?${params}`);
+                      }}
+                    >
+                      Open Workflow
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </DetailsDisclosure>
+          </div>
+        </div>
+      )}
 
       {/* Progress & Quality Summary — fully absorbed, no link to old /analytics surface */}
       {analyticsData && analyticsData.total_runs > 0 && (

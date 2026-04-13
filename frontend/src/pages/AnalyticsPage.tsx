@@ -10,6 +10,7 @@ import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { formatStageLabel, formatQAStatus } from '../utils/displayLabels';
 import { useResolvedProject } from '../hooks/useResolvedProject';
+import { buildProjectPath } from '../utils/projectRoutes';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 
@@ -118,7 +119,8 @@ export function AnalyticsPage() {
       >
         <p className="text-sm" style={{ margin: 0 }}>
           <strong>Progress &amp; Quality is now summarized on Project Overview.</strong>{' '}
-          This page provides the full analytics detail view.
+          This page provides the full analytics detail view.{' '}
+          <a href={buildProjectPath('/dashboard', currentProjectId)}>Return to Project Overview</a>
         </p>
       </div>
       <div className="page-header">

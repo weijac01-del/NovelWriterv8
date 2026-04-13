@@ -136,7 +136,7 @@ describe('displayLabels utilities', () => {
 
   describe('formatPlanningModel', () => {
     it('maps planning model internal keys to writer-facing labels', () => {
-      expect(formatPlanningModel('scene_plan')).toBe('Scene Planning');
+      expect(formatPlanningModel('scene_plan')).toBe('Scene Cards');
       expect(formatPlanningModel('binder')).toBe('Binder Planning');
       expect(formatPlanningModel('outline')).toBe('Outline Planning');
     });
