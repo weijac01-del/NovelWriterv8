@@ -69,7 +69,7 @@ export const ARTIFACT_TYPE_LABELS: Record<string, string> = {
   structure_model: 'Structure Model',
   scene_plan: 'Scene Plan',
   planning_board: 'Planning Board',
-  interim_planning_board: 'Planning Board',
+  interim_planning_board: 'Interim Planning Board',
 };
 
 /**
