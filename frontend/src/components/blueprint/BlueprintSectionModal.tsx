@@ -18,7 +18,7 @@ import { useState, useCallback, useEffect } from 'react';
 import type { ChildDocumentType } from '../../types/api';
 import type { BlueprintSectionDef } from '../../config/blueprintSections';
 import type { ChildDocEditorProps } from './MarketPositioningEditor';
-import type { BookDesignFieldDef } from './BookDesignFields';
+import type { ArtifactFieldLocation, BookDesignFieldDef } from './BookDesignFields';
 
 import {
   BOOK_DESIGN_EDIT_GROUPS,
@@ -111,11 +111,11 @@ const inputStyle: React.CSSProperties = {
 function buildSpecDraft(specDetail: Record<string, unknown> | undefined): {
   draft: Record<string, string>;
   originalKeys: Set<string>;
-  originalLocations: Record<string, { containerKey: string | null; key: string } | null>;
+  originalLocations: Record<string, ArtifactFieldLocation | null>;
 } {
   const draft: Record<string, string> = {};
   const originalKeys = new Set<string>();
-  const originalLocations: Record<string, { containerKey: string | null; key: string } | null> = {};
+  const originalLocations: Record<string, ArtifactFieldLocation | null> = {};
 
   for (const group of BOOK_DESIGN_EDIT_GROUPS) {
     for (const fieldDef of group.fields) {
@@ -135,7 +135,7 @@ function computeSpecPayload(
   specDetail: Record<string, unknown>,
   draft: Record<string, string>,
   originalKeys: Set<string>,
-  originalLocations: Record<string, { containerKey: string | null; key: string } | null>,
+  originalLocations: Record<string, ArtifactFieldLocation | null>,
 ): Record<string, unknown> {
   const payload = cloneArtifactForSave(specDetail);
 
@@ -200,6 +200,11 @@ export interface BlueprintSectionModalProps {
   childDoc: Record<string, unknown> | undefined;
   /** Called with the ready-to-save child-doc domain payload (no envelope). */
   onSaveChildDoc: (draft: Record<string, unknown>) => void;
+  /** Called for composite sections that save spec fields and a child document together. */
+  onSaveComposite?: (payload: {
+    specPayload: Record<string, unknown>;
+    childDocDraft: Record<string, unknown>;
+  }) => void;
 
   onClose: () => void;
 }
@@ -216,15 +221,22 @@ export function BlueprintSectionModal({
   onSaveSpecFields,
   childDoc,
   onSaveChildDoc,
+  onSaveComposite,
   onClose,
 }: BlueprintSectionModalProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
+  const isComposite = section.persistence.type === 'composite';
+  const sectionGroups = section.persistence.type === 'spec_fields'
+    ? section.persistence.groups
+    : section.persistence.type === 'composite'
+      ? section.persistence.specGroups
+      : undefined;
 
   // --- Spec-fields state ---
   const [specDraft, setSpecDraft] = useState<Record<string, string>>({});
   const [originalKeys, setOriginalKeys] = useState<Set<string>>(new Set());
   const [originalLocations, setOriginalLocations] = useState<
-    Record<string, { containerKey: string | null; key: string } | null>
+    Record<string, ArtifactFieldLocation | null>
   >({});
 
   // --- Child-doc state ---
@@ -233,12 +245,13 @@ export function BlueprintSectionModal({
   // Hydrate draft when modal opens
   useEffect(() => {
     if (!isOpen) return;
-    if (isSpecFields) {
+    if (isSpecFields || isComposite) {
       const { draft, originalKeys: ok, originalLocations: ol } = buildSpecDraft(specDetail);
       setSpecDraft(draft);
       setOriginalKeys(ok);
       setOriginalLocations(ol);
-    } else {
+    }
+    if (!isSpecFields || isComposite) {
       setChildDocDraft(buildChildDocDraft(childDoc));
     }
     // Re-hydrate only when the section changes or the modal re-opens
@@ -260,9 +273,26 @@ export function BlueprintSectionModal({
     onSaveChildDoc(childDocDraft);
   }, [childDocDraft, onSaveChildDoc]);
 
+  const handleSaveComposite = useCallback(() => {
+    if (!specDetail || !onSaveComposite) return;
+    const specPayload = computeSpecPayload(specDetail, specDraft, originalKeys, originalLocations);
+    onSaveComposite({ specPayload, childDocDraft });
+  }, [
+    childDocDraft,
+    onSaveComposite,
+    originalKeys,
+    originalLocations,
+    specDetail,
+    specDraft,
+  ]);
+
   if (!isOpen) return null;
 
-  const handleSave = isSpecFields ? handleSaveSpec : handleSaveChildDoc;
+  const handleSave = isSpecFields
+    ? handleSaveSpec
+    : isComposite
+      ? handleSaveComposite
+      : handleSaveChildDoc;
 
   return (
     <div
@@ -319,8 +349,37 @@ export function BlueprintSectionModal({
             <SpecFieldsEditor
               specDraft={specDraft}
               setSpecDraft={setSpecDraft}
+              groups={sectionGroups}
               inputStyle={inputStyle}
             />
+          ) : isComposite ? (
+            <div className="flex flex-col gap-6">
+              <SpecFieldsEditor
+                specDraft={specDraft}
+                setSpecDraft={setSpecDraft}
+                groups={sectionGroups}
+                inputStyle={inputStyle}
+              />
+              <div>
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: '0.65rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: 'var(--color-text-muted)',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  Planning posture
+                </div>
+                <ChildDocEditorDispatch
+                  childDocType={section.persistence.childDocType}
+                  draft={childDocDraft}
+                  onChange={handleChildDocChange}
+                />
+              </div>
+            </div>
           ) : (
             <ChildDocEditorDispatch
               childDocType={
@@ -366,13 +425,22 @@ export function BlueprintSectionModal({
 interface SpecFieldsEditorProps {
   specDraft: Record<string, string>;
   setSpecDraft: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+  groups?: readonly string[];
   inputStyle: React.CSSProperties;
 }
 
-function SpecFieldsEditor({ specDraft, setSpecDraft, inputStyle: is }: SpecFieldsEditorProps) {
+function SpecFieldsEditor({
+  specDraft,
+  setSpecDraft,
+  groups,
+  inputStyle: is,
+}: SpecFieldsEditorProps) {
+  const visibleGroups = BOOK_DESIGN_EDIT_GROUPS.filter(
+    (group) => !groups || groups.includes(group.label),
+  );
   return (
     <div data-testid="blueprint-edit-form">
-      {BOOK_DESIGN_EDIT_GROUPS.map((group) => (
+      {visibleGroups.map((group) => (
         <div
           key={group.label}
           data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}

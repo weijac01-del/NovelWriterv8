@@ -21,7 +21,7 @@ export interface BookDesignFieldDef {
   readonly aliases?: readonly string[];
 }
 
-interface ArtifactFieldLocation {
+export interface ArtifactFieldLocation {
   containerKey: (typeof SPEC_PAYLOAD_CONTAINERS)[number] | null;
   key: string;
 }

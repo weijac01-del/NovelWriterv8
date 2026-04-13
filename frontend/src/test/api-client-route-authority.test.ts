@@ -166,7 +166,7 @@ describe('workstation planning route authority', () => {
     try {
       getChapterPackets();
     } catch (error) {
-      expect(error).toMatchObject<ApiError>({
+      expect(error).toMatchObject({
         errorCode: 'missing_project',
         endpoint: '/api/workstation/chapter-packets',
       });
@@ -193,7 +193,7 @@ describe('workstation planning route authority', () => {
     try {
       getPlanningGrid();
     } catch (error) {
-      expect(error).toMatchObject<ApiError>({
+      expect(error).toMatchObject({
         errorCode: 'missing_project',
         endpoint: '/api/workstation/planning-grid',
       });

@@ -3482,6 +3482,13 @@ class ChapterPacketUpdateRequest(BaseModel):
     note: str | None = None
 
 
+class ChapterPacketPlanningUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    planning_notes: str | None = None
+
+
 class ChapterPacketContinuityDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -9500,6 +9507,33 @@ def _update_packet_manuscript(
     return updated
 
 
+def _update_packet_planning(
+    packet_ref: str,
+    *,
+    title: str,
+    planning_notes: str | None,
+    note: str | None,
+    project_id: str,
+) -> dict[str, Any]:
+    packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
+    packet["title"] = title.strip() or packet.get("title") or "Untitled Chapter"
+    snapshot = packet.setdefault("planning_snapshot", {})
+    if isinstance(snapshot, dict):
+        snapshot["planning_notes"] = planning_notes or ""
+    _append_state_history(
+        packet,
+        packet.get("queue_state", "planned"),
+        note or "Planning packet updated in Planning Studio.",
+    )
+    updated = _persist_packet_revision(
+        packet,
+        project_id=project_id,
+        updated_by="planning-studio",
+        note=note or "Planning packet updated in Planning Studio.",
+    )
+    return updated
+
+
 def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
@@ -12687,6 +12721,28 @@ def create_app() -> FastAPI:
             note=request.note,
             project_id=project_id,
             updated_by="chapter-factory-manual-edit",
+        )
+        release_state = _chapter_packet_release_state(project_id)
+        return {
+            "ok": True,
+            "packet": _chapter_packet_api_payload(updated, project_id, release_state),
+            "release_state": release_state,
+        }
+
+    @app.patch("/api/workstation/chapter-packets/{packet_ref}/planning")
+    def workstation_update_chapter_packet_planning(
+        packet_ref: str,
+        request: ChapterPacketPlanningUpdateRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        updated = _update_packet_planning(
+            packet_ref,
+            title=request.title,
+            planning_notes=request.planning_notes,
+            note="Planning document updated in Planning Studio.",
+            project_id=project_id,
         )
         release_state = _chapter_packet_release_state(project_id)
         return {

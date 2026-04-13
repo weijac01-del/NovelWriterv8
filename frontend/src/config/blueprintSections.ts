@@ -22,9 +22,16 @@ import type { ChildDocumentType } from '../types/api';
  * 'child_document' → backed by one of the canonical Phase 5 child-document types
  */
 export type BlueprintSectionPersistence =
-  | { type: 'spec_fields' }
+  | { type: 'spec_fields'; groups?: readonly string[] }
   | {
       type: 'child_document';
+      childDocType: ChildDocumentType;
+      /** Legacy artifact type key used for mode-policy filtering. */
+      legacyArtifactType: string;
+    }
+  | {
+      type: 'composite';
+      specGroups: readonly string[];
       childDocType: ChildDocumentType;
       /** Legacy artifact type key used for mode-policy filtering. */
       legacyArtifactType: string;
@@ -56,12 +63,17 @@ export interface BlueprintSectionDef {
  */
 export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
   {
-    key: 'book_design',
-    label: 'Book Design',
+    key: 'premise_positioning',
+    label: 'Premise & Positioning',
     description:
-      'Title, genre, premise, logline, concept, structure, style, voice, and core creative elements.',
+      'Premise, audience promise, genre positioning, and the core creative hook for the book.',
     icon: '📖',
-    persistence: { type: 'spec_fields' },
+    persistence: {
+      type: 'composite',
+      specGroups: ['Identity', 'Concept'],
+      childDocType: 'market_positioning',
+      legacyArtifactType: 'theme_statement',
+    },
   },
   {
     key: 'story_structure',
@@ -89,8 +101,8 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
   },
   {
     key: 'world_setting',
-    label: 'World & Setting',
-    description: 'Setting overview, key locations, and governing world rules.',
+    label: 'World & Continuity Baseline',
+    description: 'Setting overview, key locations, continuity rules, and governing world logic.',
     icon: '🌍',
     persistence: {
       type: 'child_document',
@@ -99,10 +111,10 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     },
   },
   {
-    key: 'chapter_outline',
-    label: 'Chapter Outline',
+    key: 'chapter_spine',
+    label: 'Chapter Spine',
     description:
-      'Chapter count, word targets, POV plan, per-chapter targets, and cliffhanger cadence.',
+      'Chapter count, chapter targets, POV plan, and the governing spine of the book.',
     icon: '🗂️',
     persistence: {
       type: 'child_document',
@@ -111,20 +123,16 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     },
   },
   {
-    key: 'market_positioning',
-    label: 'Market Positioning',
+    key: 'style_editorial_intent',
+    label: 'Style / Editorial Intent',
     description:
-      'Genre, audience segment, trope bundle, comp titles, and series strategy.',
-    icon: '🎯',
-    persistence: {
-      type: 'child_document',
-      childDocType: 'market_positioning',
-      legacyArtifactType: 'theme_statement',
-    },
+      'Tone, point of view, narrative posture, themes, and other top-level editorial intent.',
+    icon: '🎨',
+    persistence: { type: 'spec_fields', groups: ['Style & Voice', 'Core Elements'] },
   },
   {
-    key: 'revision_plan',
-    label: 'Revision Plan',
+    key: 'revision_guardrails',
+    label: 'Revision Guardrails',
     description:
       'Revision priorities, goals, guardrails, and non-regression constraints.',
     icon: '🛠️',
@@ -147,10 +155,15 @@ export function getBlueprintSection(key: string): BlueprintSectionDef | undefine
 
 /** Return all sections that are backed by a child document. */
 export function getChildDocSections(): Array<
-  BlueprintSectionDef & { persistence: Extract<BlueprintSectionPersistence, { type: 'child_document' }> }
+  BlueprintSectionDef & {
+    persistence: Extract<BlueprintSectionPersistence, { type: 'child_document' | 'composite' }>;
+  }
 > {
   return BLUEPRINT_SECTIONS.filter(
-    (s): s is BlueprintSectionDef & { persistence: Extract<BlueprintSectionPersistence, { type: 'child_document' }> } =>
-      s.persistence.type === 'child_document',
+    (
+      s,
+    ): s is BlueprintSectionDef & {
+      persistence: Extract<BlueprintSectionPersistence, { type: 'child_document' | 'composite' }>;
+    } => s.persistence.type === 'child_document' || s.persistence.type === 'composite',
   );
 }

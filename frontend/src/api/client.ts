@@ -450,6 +450,22 @@ export const updateChapterPacket = (
     },
   );
 
+export const updateChapterPacketPlanning = (
+  packetRef: string,
+  payload: { title: string; planningNotes?: string | null },
+  projectId : string,
+) =>
+  request<ChapterPacketActionResponse>(
+    `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/planning?project_id=${encodeURIComponent(projectId)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({
+        title: payload.title,
+        planning_notes: payload.planningNotes ?? null,
+      }),
+    },
+  );
+
 export const draftChapterPacket = (packetRef: string, projectId : string) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/draft?project_id=${encodeURIComponent(projectId)}`,

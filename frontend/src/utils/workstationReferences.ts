@@ -1,141 +1,115 @@
-import type { ArtifactSummary, WorkstationBinderNode } from '../types/api';
+import { BLUEPRINT_SECTIONS } from '../config/blueprintSections';
+import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
+import type { ChapterPacket, PlanningRow } from '../types/api';
 
-const PLANNING_CHILD_REFERENCE_TYPES = new Set([
-  'market_positioning',
-  'story_structure',
-  'character_document',
-  'world_setting',
-  'chapter_outline_document',
-  'revision_plan',
-]);
-
-const PLANNING_LEGACY_REFERENCE_EQUIVALENTS: Record<string, string> = {
-  beat_sheet: 'story_structure',
-  character_summary: 'character_document',
-  chapter_outline: 'chapter_outline_document',
-  world_notes: 'world_setting',
-  theme_statement: 'market_positioning',
-  revision: 'revision_plan',
-};
-
-const STANDALONE_PLANNING_REFERENCE_TYPES = new Set([
-  'scene_cards',
-  'scene_plan',
-  'planning_board',
-  'interim_planning_board',
-]);
-
-const BLUEPRINT_REFERENCE_TYPES = new Set(['novel_spec']);
-const CHAPTER_REFERENCE_TYPES = new Set(['chapter_draft', 'chapter_packet']);
-
-function hasLegacyPlanningEquivalent(type: string): boolean {
-  return Object.prototype.hasOwnProperty.call(PLANNING_LEGACY_REFERENCE_EQUIVALENTS, type);
+export interface WritingStudioReferenceItem {
+  id: string;
+  collection: 'blueprint' | 'planning';
+  label: string;
+  subtitle: string;
+  preview: string;
+  readOnly: true;
 }
 
-function normalizeFallbackArtifactType(node: WorkstationBinderNode): string {
-  const metadataType = typeof node.metadata?.type === 'string' ? node.metadata.type : '';
-  if (metadataType) return metadataType;
-  if (node.kind === 'spec') return 'novel_spec';
-  if (node.kind === 'chapter') return 'chapter_draft';
-  if (node.kind === 'scene') return 'scene_plan';
-  return node.kind ?? '';
-}
-
-export function isPlanningReferenceType(type: string): boolean {
-  return PLANNING_CHILD_REFERENCE_TYPES.has(type)
-    || hasLegacyPlanningEquivalent(type)
-    || STANDALONE_PLANNING_REFERENCE_TYPES.has(type);
-}
-
-export function isBlueprintReferenceType(type: string): boolean {
-  return BLUEPRINT_REFERENCE_TYPES.has(type);
-}
-
-export function isChapterReferenceType(type: string): boolean {
-  return CHAPTER_REFERENCE_TYPES.has(type);
-}
-
-function planningReferenceConceptKey(type: string): string | null {
-  if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return type;
-  if (hasLegacyPlanningEquivalent(type)) {
-    return PLANNING_LEGACY_REFERENCE_EQUIVALENTS[type];
+function sanitizeValue(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => sanitizeValue(item))
+      .filter(Boolean)
+      .join(', ');
   }
-  if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return type;
-  return null;
+  return '';
 }
 
-function planningReferencePreference(type: string): number {
-  if (PLANNING_CHILD_REFERENCE_TYPES.has(type)) return 3;
-  if (STANDALONE_PLANNING_REFERENCE_TYPES.has(type)) return 2;
-  if (hasLegacyPlanningEquivalent(type)) return 1;
-  return 0;
+function sectionPreview(
+  specDetail: Record<string, unknown> | undefined,
+  groups?: readonly string[],
+): string {
+  if (!specDetail) return 'Section content will appear here once Blueprint is filled in.';
+  const lines = BOOK_DESIGN_EDIT_GROUPS
+    .filter((group) => !groups || groups.includes(group.label))
+    .flatMap((group) => group.fields)
+    .map((field) => ({ label: field.label, value: getFieldFromArtifact(specDetail, field.key) }))
+    .filter((field) => field.value)
+    .slice(0, 5)
+    .map((field) => `${field.label}: ${field.value}`);
+  return lines.join('\n') || 'Section content will appear here once Blueprint is filled in.';
 }
 
-export function dedupePlanningReferenceArtifacts(artifacts: ArtifactSummary[]): ArtifactSummary[] {
-  const preferredByConcept = new Map<string, ArtifactSummary>();
-  artifacts.forEach((artifact) => {
-    const conceptKey = planningReferenceConceptKey(artifact.type);
-    if (!conceptKey) return;
-    const existing = preferredByConcept.get(conceptKey);
-    if (!existing) {
-      preferredByConcept.set(conceptKey, artifact);
-      return;
-    }
-    const nextScore = planningReferencePreference(artifact.type);
-    const existingScore = planningReferencePreference(existing.type);
-    if (nextScore > existingScore) {
-      preferredByConcept.set(conceptKey, artifact);
-    }
+function childPreview(childDoc: Record<string, unknown> | undefined): string {
+  if (!childDoc) return 'Section content will appear here once Blueprint is filled in.';
+  const lines = Object.entries(childDoc)
+    .filter(([key]) => !['metadata', 'governance', 'dependencies', 'parent_blueprint_id', 'document_type'].includes(key))
+    .map(([key, value]) => {
+      const sanitized = sanitizeValue(value);
+      if (!sanitized) return null;
+      return `${key.replace(/_/g, ' ').replace(/\b\w/g, (match) => match.toUpperCase())}: ${sanitized}`;
+    })
+    .filter((value): value is string => Boolean(value))
+    .slice(0, 5);
+  return lines.join('\n') || 'Section content will appear here once Blueprint is filled in.';
+}
+
+export function buildBlueprintSectionReferences(options: {
+  specDetail?: Record<string, unknown>;
+  childDocsByType: Map<string, Record<string, unknown>>;
+}): WritingStudioReferenceItem[] {
+  return BLUEPRINT_SECTIONS.map((section) => {
+    const childDoc = (
+      section.persistence.type === 'child_document' || section.persistence.type === 'composite'
+    )
+      ? options.childDocsByType.get(section.persistence.childDocType)
+      : undefined;
+    const preview = section.persistence.type === 'child_document'
+      ? childPreview(childDoc)
+      : section.persistence.type === 'composite'
+        ? [
+            sectionPreview(options.specDetail, section.persistence.specGroups),
+            childPreview(childDoc),
+          ].filter(Boolean).join('\n\n')
+        : sectionPreview(options.specDetail, section.persistence.groups);
+    return {
+      id: `blueprint:${section.key}`,
+      collection: 'blueprint',
+      label: section.label,
+      subtitle: 'Blueprint Section',
+      preview,
+      readOnly: true,
+    };
   });
-
-  return artifacts.filter((artifact) => {
-    const conceptKey = planningReferenceConceptKey(artifact.type);
-    if (!conceptKey) return false;
-    return preferredByConcept.get(conceptKey)?.artifact_id === artifact.artifact_id;
-  });
 }
 
-/**
- * Builds reference-document candidates for Writing Studio side panes.
- *
- * - Prefers API artifacts when available (authoritative types)
- * - Falls back to binder nodes when API artifacts are not loaded
- * - De-duplicates by artifact ID to prevent duplicate-row UI and duplicate React keys
- */
-export function buildReferenceArtifacts(
-  docLibArtifacts: ArtifactSummary[] | undefined,
-  graphNodes: WorkstationBinderNode[] | undefined,
-): ArtifactSummary[] {
-  if (docLibArtifacts && docLibArtifacts.length > 0) return docLibArtifacts;
-  const fallbackNodes = (graphNodes ?? []).filter((node) => typeof node.artifact_id === 'string' && node.artifact_id.length > 0);
-  const byArtifactId = new Map<string, ArtifactSummary>();
-  fallbackNodes.forEach((node) => {
-    const artifactId = node.artifact_id as string;
-    if (byArtifactId.has(artifactId)) return;
-    byArtifactId.set(artifactId, {
-      artifact_id: artifactId,
-      type: normalizeFallbackArtifactType(node),
-      lock_status: node.lock_status,
-      revision_count: undefined,
-      checkpoint_id: '',
-      updated_at: undefined,
-      project_id: undefined,
-      producer_step: 'workstation-binder',
-    });
-  });
-  return [...byArtifactId.values()];
-}
+export function buildPlanningDocumentReferences(options: {
+  rows: PlanningRow[];
+  packets: ChapterPacket[];
+}): WritingStudioReferenceItem[] {
+  const rowRefs: WritingStudioReferenceItem[] = options.rows.map((row) => ({
+    id: `planning-row:${row.id}`,
+    collection: 'planning',
+    label: row.title || `Chapter ${row.chapter_number}`,
+    subtitle: `Scene Card · Chapter ${row.chapter_number}`,
+    preview: [
+      row.pov ? `POV: ${row.pov}` : '',
+      row.structure_role ? `Structure Role: ${row.structure_role}` : '',
+      row.notes ? `Planning Notes: ${row.notes}` : '',
+    ].filter(Boolean).join('\n'),
+    readOnly: true,
+  }));
 
-export function filterReferenceArtifacts(
-  artifacts: ArtifactSummary[],
-  filter: 'all' | 'chapters' | 'planning' | 'blueprint',
-): ArtifactSummary[] {
-  if (filter === 'chapters') return artifacts.filter((artifact) => isChapterReferenceType(artifact.type));
-  if (filter === 'planning') {
-    return dedupePlanningReferenceArtifacts(
-      artifacts.filter((artifact) => isPlanningReferenceType(artifact.type)),
-    );
-  }
-  if (filter === 'blueprint') return artifacts.filter((artifact) => isBlueprintReferenceType(artifact.type));
-  return artifacts;
+  const packetRefs: WritingStudioReferenceItem[] = options.packets.map((packet) => ({
+    id: `chapter-packet:${packet.packet_id}`,
+    collection: 'planning',
+    label: packet.title || `Chapter ${packet.chapter_number}`,
+    subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
+    preview: [
+      sanitizeValue(packet.planning_snapshot?.summary),
+      sanitizeValue(packet.planning_snapshot?.planning_notes),
+    ].filter(Boolean).join('\n\n') || 'Chapter packet reference available in read-only mode.',
+    readOnly: true,
+  }));
+
+  return [...rowRefs, ...packetRefs];
 }

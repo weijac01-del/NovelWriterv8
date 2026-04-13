@@ -42,10 +42,7 @@ import {
   BLUEPRINT_SECTIONS,
   type BlueprintSectionDef,
 } from '../config/blueprintSections';
-import {
-  BOOK_DESIGN_EDIT_GROUPS,
-  getFieldFromArtifact,
-} from '../components/blueprint/BookDesignFields';
+import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
 
 /* ------------------------------------------------------------------ */
 /*  Section state helpers                                               */
@@ -56,11 +53,12 @@ type SectionState = 'not_started' | 'in_progress';
 function getSpecFieldsSectionState(
   specArtifact: { artifact_id: string } | null,
   specDetail: Record<string, unknown> | undefined,
+  groups?: readonly string[],
 ): SectionState {
   if (!specArtifact) return 'not_started';
   if (!specDetail) return 'not_started';
   // "In progress" if any canonical field has a non-empty value
-  for (const group of BOOK_DESIGN_EDIT_GROUPS) {
+  for (const group of BOOK_DESIGN_EDIT_GROUPS.filter((item) => !groups || groups.includes(item.label))) {
     for (const fieldDef of group.fields) {
       if (getFieldFromArtifact(specDetail, fieldDef.key)) return 'in_progress';
     }
@@ -79,48 +77,43 @@ function getSectionBadgeProps(state: SectionState): { label: string; variant: 'n
 
 interface SpecFieldsSummaryProps {
   specDetail: Record<string, unknown> | undefined;
+  groups?: readonly string[];
 }
 
-function SpecFieldsSummary({ specDetail }: SpecFieldsSummaryProps) {
+function SpecFieldsSummary({ specDetail, groups }: SpecFieldsSummaryProps) {
   if (!specDetail) return null;
-  const title = getFieldFromArtifact(specDetail, 'title');
-  const genre = getFieldFromArtifact(specDetail, 'genre');
-  const subgenre = getFieldFromArtifact(specDetail, 'subgenre');
-  const logline = getFieldFromArtifact(specDetail, 'logline');
-  const premise = getFieldFromArtifact(specDetail, 'premise');
-  // Fourth line: pick the first available compact design detail
-  const audience = getFieldFromArtifact(specDetail, 'audience');
-  const pov = getFieldFromArtifact(specDetail, 'point_of_view');
-  const structure = getFieldFromArtifact(specDetail, 'structure_model');
-  const designDetail = audience
-    ? `Audience: ${audience}`
-    : pov
-    ? `POV: ${pov}`
-    : structure
-    ? `Structure: ${structure}`
-    : null;
+  const visibleFields = BOOK_DESIGN_EDIT_GROUPS
+    .filter((group) => !groups || groups.includes(group.label))
+    .flatMap((group) => group.fields)
+    .map((field) => ({ label: field.label, value: getFieldFromArtifact(specDetail, field.key) }))
+    .filter((field) => field.value);
 
-  if (!title && !genre && !logline && !premise) return null;
+  if (visibleFields.length === 0) return null;
 
-  // Prefer logline for the excerpt line; fall back to premise
-  const excerpt = logline || premise;
+  const featured = visibleFields.slice(0, 4);
 
   return (
     <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: 8 }}>
-      {title && <div style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: 2 }}>{title}</div>}
-      {(genre || subgenre) && (
-        <div>{[genre, subgenre].filter(Boolean).join(' · ')}</div>
-      )}
-      {excerpt && (
-        <div style={{ marginTop: 4, fontStyle: 'italic' }}>
-          {excerpt.length > 140 ? excerpt.slice(0, 140) + '…' : excerpt}
+      {featured.map((field, index) => (
+        <div
+          key={`${field.label}-${index}`}
+          style={index === 0 ? { fontWeight: 600, color: 'var(--color-text)', marginBottom: 2 } : { marginTop: 3, opacity: 0.85 }}
+        >
+          {index === 0 ? field.value : `${field.label}: ${field.value}`}
         </div>
-      )}
-      {designDetail && (
-        <div style={{ marginTop: 3, opacity: 0.8 }}>{designDetail}</div>
-      )}
+      ))}
     </div>
   );
+}
+
+function getChildDocForSection(
+  section: BlueprintSectionDef,
+  childDocByType: Map<string, Record<string, unknown>>,
+): Record<string, unknown> | undefined {
+  if (section.persistence.type === 'child_document' || section.persistence.type === 'composite') {
+    return childDocByType.get(section.persistence.childDocType);
+  }
+  return undefined;
 }
 
 /* ------------------------------------------------------------------ */
@@ -278,6 +271,28 @@ export function BlueprintPage() {
     [openSectionDef, saveChildDocMutation],
   );
 
+  const handleSaveComposite = useCallback(
+    ({
+      specPayload,
+      childDocDraft,
+    }: {
+      specPayload: Record<string, unknown>;
+      childDocDraft: Record<string, unknown>;
+    }) => {
+      if (!openSectionDef || openSectionDef.persistence.type !== 'composite') return;
+      const { childDocType } = openSectionDef.persistence;
+      saveSpecMutation.mutate(specPayload, {
+        onSuccess: () => {
+          saveChildDocMutation.mutate({
+            childDocType,
+            draft: childDocDraft,
+          });
+        },
+      });
+    },
+    [openSectionDef, saveChildDocMutation, saveSpecMutation],
+  );
+
   /* ── Loading / auth gates ── */
 
   if (resolution === 'resolving') {
@@ -382,11 +397,11 @@ export function BlueprintPage() {
             {BLUEPRINT_SECTIONS.filter((section) => {
               // Always show sections with existing data.
               // For child-doc sections, suppress "not started" cards for hidden types.
-              if (section.persistence.type === 'spec_fields') return true;
-              const { childDocType, legacyArtifactType } = section.persistence;
-              return (
-                childDocByType.has(childDocType) ||
-                !hiddenDocTypes.has(legacyArtifactType)
+               if (section.persistence.type === 'spec_fields') return true;
+               const { childDocType, legacyArtifactType } = section.persistence;
+               return (
+                 childDocByType.has(childDocType) ||
+                 !hiddenDocTypes.has(legacyArtifactType)
               );
             }).map((section) => (
               <SectionCard
@@ -394,14 +409,10 @@ export function BlueprintPage() {
                 section={section}
                 specArtifact={specArtifact}
                 specDetail={specDetail}
-                childDoc={
-                  section.persistence.type === 'child_document'
-                    ? childDocByType.get(section.persistence.childDocType)
-                    : undefined
-                }
-                currentProjectId={currentProjectId}
-                onOpen={openSection}
-              />
+                 childDoc={getChildDocForSection(section, childDocByType)}
+                 currentProjectId={currentProjectId}
+                 onOpen={openSection}
+               />
             ))}
           </div>
         </div>
@@ -413,16 +424,13 @@ export function BlueprintPage() {
           section={openSectionDef}
           isOpen={openSectionKey !== null}
           isSaving={isSaving}
-          specDetail={specDetail}
-          onSaveSpecFields={handleSaveSpecFields}
-          childDoc={
-            openSectionDef.persistence.type === 'child_document'
-              ? childDocByType.get(openSectionDef.persistence.childDocType)
-              : undefined
-          }
-          onSaveChildDoc={handleSaveChildDoc}
-          onClose={closeSection}
-        />
+           specDetail={specDetail}
+           onSaveSpecFields={handleSaveSpecFields}
+           childDoc={getChildDocForSection(openSectionDef, childDocByType)}
+           onSaveChildDoc={handleSaveChildDoc}
+           onSaveComposite={handleSaveComposite}
+           onClose={closeSection}
+         />
       )}
     </div>
   );
@@ -450,12 +458,25 @@ function SectionCard({
   onOpen,
 }: SectionCardProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
+  const isComposite = section.persistence.type === 'composite';
+  const specGroups = section.persistence.type === 'spec_fields'
+    ? section.persistence.groups
+    : section.persistence.type === 'composite'
+      ? section.persistence.specGroups
+      : undefined;
 
   const state: SectionState = isSpecFields
-    ? getSpecFieldsSectionState(specArtifact, specDetail)
-    : childDoc
-    ? 'in_progress'
-    : 'not_started';
+    ? getSpecFieldsSectionState(specArtifact, specDetail, specGroups)
+    : isComposite
+      ? (
+          getSpecFieldsSectionState(specArtifact, specDetail, specGroups) === 'in_progress'
+          || childDoc
+        )
+        ? 'in_progress'
+        : 'not_started'
+      : childDoc
+        ? 'in_progress'
+        : 'not_started';
 
   const badge = getSectionBadgeProps(state);
 
@@ -489,7 +510,17 @@ function SectionCard({
 
       {/* Summary — shown when data exists */}
       {isSpecFields ? (
-        <SpecFieldsSummary specDetail={state === 'in_progress' ? specDetail : undefined} />
+        <SpecFieldsSummary specDetail={state === 'in_progress' ? specDetail : undefined} groups={specGroups} />
+      ) : isComposite ? (
+        <>
+          <SpecFieldsSummary specDetail={specDetail} groups={specGroups} />
+          {childDoc ? (
+            <ChildDocSummary
+              docType={section.persistence.childDocType}
+              doc={childDoc}
+            />
+          ) : null}
+        </>
       ) : childDoc ? (
         <ChildDocSummary
           docType={(section.persistence as Extract<typeof section.persistence, { type: 'child_document' }>).childDocType}
