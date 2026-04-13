@@ -170,15 +170,12 @@ function computeSpecPayload(
 
 function buildChildDocDraft(childDoc: Record<string, unknown> | undefined): Record<string, unknown> {
   if (!childDoc) return {};
-  // Strip envelope metadata — expose only domain payload fields to the editor
-  const {
-    metadata: _m,
-    governance: _g,
-    dependencies: _d,
-    parent_blueprint_id: _p,
-    document_type: _dt,
-    ...payload
-  } = childDoc as Record<string, unknown>;
+  const payload = { ...(childDoc as Record<string, unknown>) };
+  delete payload.metadata;
+  delete payload.governance;
+  delete payload.dependencies;
+  delete payload.parent_blueprint_id;
+  delete payload.document_type;
   return { ...payload };
 }
 

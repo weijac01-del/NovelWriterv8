@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import {
@@ -9,7 +9,6 @@ import {
   listChildDocuments,
   updateChapterPacket,
 } from '../api/client';
-import { BLUEPRINT_SECTIONS } from '../config/blueprintSections';
 import { REFERENCE_COLLECTION_LABELS } from '../config/surfaceModel';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { Badge } from '../components/shared/Badge';
@@ -25,6 +24,48 @@ import {
   buildBlueprintSectionReferences,
   buildPlanningDocumentReferences,
 } from '../utils/workstationReferences';
+import type { ChapterPacket } from '../types/api';
+
+function ChapterEditorPanel({
+  packet,
+  onClose,
+  onSave,
+  isSaving,
+}: {
+  packet: ChapterPacket;
+  onClose: () => void;
+  onSave: (content: string) => void;
+  isSaving: boolean;
+}) {
+  const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-testid="writing-studio-chapter-editor">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <div className="text-xs text-muted">Chapter {packet.chapter_number}</div>
+          <div style={{ fontWeight: 600 }}>{packet.title}</div>
+        </div>
+        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
+          Back to chapter list
+        </button>
+      </div>
+      <TiptapManuscriptEditor
+        content={editorContent}
+        onChange={setEditorContent}
+        disabled={isSaving}
+      />
+      <div className="flex items-center gap-2">
+        <button className="btn btn-primary" type="button" onClick={() => onSave(editorContent)} disabled={isSaving}>
+          {isSaving ? 'Saving…' : 'Save Chapter Text'}
+        </button>
+        <button className="btn btn-secondary" type="button" onClick={onClose}>
+          Exit Without Saving
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function WorkstationPage() {
   const queryClient = useQueryClient();
@@ -72,20 +113,10 @@ export function WorkstationPage() {
     enabled: !!specArtifact,
   });
 
-  const packets = packetsQuery.data?.packets ?? [];
+  const packets = useMemo(() => packetsQuery.data?.packets ?? [], [packetsQuery.data?.packets]);
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
-  const [editorContent, setEditorContent] = useState('');
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!selectedPacketId) {
-      setEditorContent('');
-      return;
-    }
-    const packet = packets.find((candidate) => candidate.packet_id === selectedPacketId);
-    setEditorContent(packet?.manuscript_html ?? '');
-  }, [packets, selectedPacketId]);
 
   const selectedPacket = packets.find((packet) => packet.packet_id === selectedPacketId) ?? null;
 
@@ -113,25 +144,17 @@ export function WorkstationPage() {
     () => [...blueprintReferences, ...planningReferences],
     [blueprintReferences, planningReferences],
   );
-
-  useEffect(() => {
-    if (!referenceItems.length) {
-      setSelectedReferenceId(null);
-      return;
-    }
-    setSelectedReferenceId((current) => (
-      current && referenceItems.some((item) => item.id === current) ? current : referenceItems[0].id
-    ));
-  }, [referenceItems]);
-
-  const selectedReference = referenceItems.find((item) => item.id === selectedReferenceId) ?? null;
+  const activeReferenceId = selectedReferenceId && referenceItems.some((item) => item.id === selectedReferenceId)
+    ? selectedReferenceId
+    : referenceItems[0]?.id ?? null;
+  const selectedReference = referenceItems.find((item) => item.id === activeReferenceId) ?? null;
 
   const saveMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: (content: string) => {
       if (!selectedPacket || !currentProjectId) throw new Error('Select a chapter first.');
       return updateChapterPacket(
         selectedPacket.packet_id,
-        { manuscriptHtml: editorContent, note: 'Chapter prose updated in Writing Studio.' },
+        { manuscriptHtml: content, note: 'Chapter prose updated in Writing Studio.' },
         currentProjectId,
       );
     },
@@ -222,30 +245,13 @@ export function WorkstationPage() {
                     ))}
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-testid="writing-studio-chapter-editor">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-xs text-muted">Chapter {selectedPacket.chapter_number}</div>
-                        <div style={{ fontWeight: 600 }}>{selectedPacket.title}</div>
-                      </div>
-                      <button className="btn btn-ghost btn-sm" type="button" onClick={() => setSelectedPacketId(null)} data-testid="writing-studio-close-editor">
-                        Back to chapter list
-                      </button>
-                    </div>
-                    <TiptapManuscriptEditor
-                      content={editorContent}
-                      onChange={setEditorContent}
-                      disabled={saveMutation.isPending}
-                    />
-                    <div className="flex items-center gap-2">
-                      <button className="btn btn-primary" type="button" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
-                        {saveMutation.isPending ? 'Saving…' : 'Save Chapter Text'}
-                      </button>
-                      <button className="btn btn-secondary" type="button" onClick={() => setSelectedPacketId(null)}>
-                        Exit Without Saving
-                      </button>
-                    </div>
-                  </div>
+                  <ChapterEditorPanel
+                    key={selectedPacket.packet_id}
+                    packet={selectedPacket}
+                    isSaving={saveMutation.isPending}
+                    onClose={() => setSelectedPacketId(null)}
+                    onSave={(content) => saveMutation.mutate(content)}
+                  />
                 )}
               </div>
             </div>
@@ -317,10 +323,6 @@ export function WorkstationPage() {
           ) : null}
         </Group>
       )}
-
-      <div className="sr-only" aria-hidden="true">
-        {BLUEPRINT_SECTIONS.map((section) => section.label).join(', ')}
-      </div>
     </div>
   );
 }

@@ -1,19 +1,15 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
-import { useModeStore } from '../store/modeStore';
 
 vi.mock('../api/client', () => ({
-  getPlanningBoards: vi.fn().mockResolvedValue({ planning_boards: [] }),
-  getPlanningGrid: vi.fn().mockResolvedValue({
-    project_id: 'PROJ-001',
-    spec_id: '',
-    rows: [],
-    canonical_order: [],
-    reorder_enabled: true,
-  }),
   getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
+  getPlanningGrid: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', spec_id: '', rows: [] }),
+  getChapterPackets: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', spec_id: '', packets: [], release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] } }),
+  bootstrapChapterPackets: vi.fn(),
+  updatePlanningRow: vi.fn(),
+  updateChapterPacketPlanning: vi.fn(),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -23,23 +19,16 @@ vi.mock('../hooks/useResolvedProject', () => ({
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,
-    setCurrentProject: vi.fn(),
   }),
 }));
 
-describe('PlanningHubPage mode guidance', () => {
-  beforeEach(() => {
-    useModeStore.getState().resetMode();
-    useModeStore.getState().setMode('quick_draft');
-  });
+vi.mock('../hooks/useProjectHandoffState', () => ({
+  useProjectHandoffState: () => ({ isSpecLocked: false }),
+}));
 
-  it('renders mode indicator for planning board surface', async () => {
+describe('Planning Studio mode guidance', () => {
+  it('renders the Planning Studio surface label', async () => {
     renderWithProviders(<PlanningHubPage />);
-    // The page header should render with ModeIndicator
-    expect(await screen.findByText('Planning Board')).toBeInTheDocument();
-    // The page renders with mode context (mode indicator uses compact display)
-    // Mode guidance is shown via ModeAwareGuidance with showGuidance=false
-    // Just verify the page renders successfully for quick_draft mode
-    expect(screen.getByText(/Archive Siege/)).toBeInTheDocument();
+    expect(await screen.findByText('Planning Studio')).toBeInTheDocument();
   });
 });

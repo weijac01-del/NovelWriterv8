@@ -405,8 +405,6 @@ def test_demo_and_normal_project_records_remain_distinct(tmp_path: Path, monkeyp
     assert project_rows[created_project_id]["title"] == "Glass Index"
 
 
-
-
 def test_demo_seed_route_still_wires_runtime_controls(tmp_path: Path):
     client = _build_client(tmp_path)
 
@@ -546,8 +544,7 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
     assert seeded_detail_body["label"] == "Unselected framework"
     assert "Archive Siege" not in seeded_detail_body["default_behavior"]
     assert all(
-        "Archive Siege" not in str(effect)
-        for effect in seeded_detail_body["downstream_effects"]
+        "Archive Siege" not in str(effect) for effect in seeded_detail_body["downstream_effects"]
     )
 
 
@@ -682,6 +679,7 @@ def test_create_app_routes_avoid_scattered_demo_constant_branching():
 
     source = inspect.getsource(web_app_module.create_app)
     assert "ARCHIVE_SIEGE_DEMO_PROJECT_ID" not in source
+
 
 def test_planning_board_reorder_persists_canonical_order(tmp_path: Path, monkeypatch):
     client = _build_client(tmp_path)
@@ -853,7 +851,9 @@ def test_lock_and_continue_blocks_when_governance_lock_readiness_fails(tmp_path:
     concept_id = created["concept_candidates"][0]["concept"]["metadata"]["id"]
     client.post(f"/api/golden-path/runs/{run_id}/greenlight", json={"concept_id": concept_id})
 
-    def _blocked_lock_gate(check_type: str, project_id: str, document_id: str | None = None) -> None:
+    def _blocked_lock_gate(
+        check_type: str, project_id: str, document_id: str | None = None
+    ) -> None:
         raise web_app_module.HTTPException(
             status_code=409,
             detail=f"Governance blocks {check_type}: synthetic lock block for {document_id}",
@@ -1113,8 +1113,7 @@ def test_archive_siege_workstation_graph_read_is_read_only_until_explicit_bootst
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
     state_file = (
-        web_app_module.CHECKPOINT_DIR
-        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
+        web_app_module.CHECKPOINT_DIR / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
     )
     state = web_app_module._default_workstation_state(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     state["revision"] = 7
@@ -1139,8 +1138,7 @@ def test_archive_siege_chapter_packet_reads_require_explicit_bootstrap(tmp_path:
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
     state_file = (
-        web_app_module.CHECKPOINT_DIR
-        / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
+        web_app_module.CHECKPOINT_DIR / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
     )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
@@ -1340,8 +1338,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
     )
     assert not chapter_two["revision_tasks"]
     assert any(
-        "drafting has not started" in reason.lower()
-        for reason in chapter_two["blocking_reasons"]
+        "drafting has not started" in reason.lower() for reason in chapter_two["blocking_reasons"]
     )
 
     blocked = client.post(
@@ -1481,9 +1478,7 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
         params=_ws_params,
         json={
             "lane": "developmental",
-            "task_ids": [
-                task["task_id"] for task in chapter_two_for_revision["revision_tasks"]
-            ],
+            "task_ids": [task["task_id"] for task in chapter_two_for_revision["revision_tasks"]],
         },
     )
     assert revision.status_code == 200
@@ -1656,6 +1651,34 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
 
     planning_artifact_path = web_app_module.ARTIFACT_DIR / "SCENES-000001.json"
     assert planning_artifact_path.exists()
+
+    bootstrap = client.post(
+        "/api/workstation/chapter-packets/bootstrap",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+    )
+    assert bootstrap.status_code == 200
+    packets = client.get(
+        "/api/workstation/chapter-packets",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+    )
+    assert packets.status_code == 200
+    packet_id = packets.json()["packets"][0]["packet_id"]
+
+    packet_update = client.patch(
+        f"/api/workstation/chapter-packets/{packet_id}/planning",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        json={"title": "Planning Studio Chapter", "planning_notes": "Packet planning note"},
+    )
+    assert packet_update.status_code == 200
+    refreshed_packets = client.get(
+        "/api/workstation/chapter-packets",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+    )
+    updated_packet = next(
+        packet for packet in refreshed_packets.json()["packets"] if packet["packet_id"] == packet_id
+    )
+    assert updated_packet["title"] == "Planning Studio Chapter"
+    assert updated_packet["planning_snapshot"]["planning_notes"] == "Packet planning note"
 
 
 def test_artifact_lock_conflict_and_revision_safe_save(tmp_path: Path):
@@ -1986,9 +2009,9 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
         "/api/artifacts/MANU-000001",
         json={"payload": rewrite_payload, "editor": "tester", "create_revision": False},
     )
-    assert rejected.status_code == 400, (
-        "Non-canonical manuscript_html shape must be rejected, not coerced"
-    )
+    assert (
+        rejected.status_code == 400
+    ), "Non-canonical manuscript_html shape must be rejected, not coerced"
     detail = rejected.json().get("detail", {})
     assert "manuscript_html" in str(detail)
 
@@ -2137,9 +2160,7 @@ def test_project_handoff_state_surfaces_artifact_evidence_failure(tmp_path: Path
     body = handoff.json()
     assert body["workflow_status"] == "not_started"
     assert body["workflow_phase"] == "artifact_evidence_unavailable"
-    assert any(
-        blocker.get("type") == "artifact-evidence" for blocker in body.get("blockers", [])
-    )
+    assert any(blocker.get("type") == "artifact-evidence" for blocker in body.get("blockers", []))
 
 
 def test_project_handoff_state_fail_closes_when_governance_unavailable(tmp_path: Path, monkeypatch):
@@ -2300,7 +2321,7 @@ def test_governance_import_failure_blocks_operations(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("export", "TEST-PROJ")
-        assert False, "Expected governance import failure to block operation"
+        raise AssertionError("Expected governance import failure to block operation")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 503
         assert isinstance(exc.detail, dict)
@@ -2335,7 +2356,7 @@ def test_governance_blocker_payload_shape_is_actionable(monkeypatch):
 
     try:
         web_app_module._enforce_governance_gate("draft", "TEST-PROJ", document_id="DOC-1")
-        assert False, "Expected governance blockers to raise HTTPException"
+        raise AssertionError("Expected governance blockers to raise HTTPException")
     except web_app_module.HTTPException as exc:
         assert exc.status_code == 409
         detail = exc.detail

@@ -4,23 +4,12 @@ import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
 
 vi.mock('../api/client', () => ({
-  ApiError: class ApiError extends Error {
-    status: number;
-    endpoint?: string;
-    errorCode?: string;
-    constructor(status: number, message: string, _payload?: unknown, endpoint?: string, _method?: string, errorCode?: string) {
-      super(message);
-      this.status = status;
-      this.endpoint = endpoint;
-      this.errorCode = errorCode;
-    }
-  },
+  getArtifacts: vi.fn().mockResolvedValue({ artifacts: [{ artifact_id: 'SPEC-1', type: 'novel_spec' }] }),
   getPlanningGrid: vi.fn(),
-  getPlanningBoards: vi.fn().mockResolvedValue({ planning_boards: [] }),
-  getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
+  getChapterPackets: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', spec_id: 'SPEC-1', packets: [], release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] } }),
   bootstrapChapterPackets: vi.fn(),
-  reorderPlanningRows: vi.fn(),
   updatePlanningRow: vi.fn(),
+  updateChapterPacketPlanning: vi.fn(),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -33,34 +22,22 @@ vi.mock('../hooks/useResolvedProject', () => ({
   }),
 }));
 
-describe('PlanningHub availability states', () => {
-  it('shows unavailable state for planning-grid 404 responses', async () => {
-    const { getPlanningGrid, ApiError } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockRejectedValueOnce(
-      new ApiError(404, 'planning-grid not found', {}, '/api/workstation/planning-grid', 'GET', 'feature_unavailable') as never,
-    );
-    renderWithProviders(<PlanningHubPage />);
-    expect(await screen.findByText('Planning Board unavailable')).toBeInTheDocument();
-    expect(screen.getByText(/not expose the Planning Board endpoint yet/i)).toBeInTheDocument();
-  });
+vi.mock('../hooks/useProjectHandoffState', () => ({
+  useProjectHandoffState: () => ({ isSpecLocked: true }),
+}));
 
-  it('shows generic fetch failure state for non-404 errors', async () => {
-    const { getPlanningGrid, ApiError } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockRejectedValueOnce(new ApiError(500, 'backend down') as never);
-    renderWithProviders(<PlanningHubPage />);
-    expect(await screen.findByText("Couldn't load Planning Board")).toBeInTheDocument();
-  });
-
-  it('shows empty seed state when endpoint works but rows are empty', async () => {
+describe('Planning Studio availability states', () => {
+  it('shows unavailable state for planning load failures', async () => {
     const { getPlanningGrid } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
-      rows: [],
-      canonical_order: [],
-      lock_status: 'unlocked',
-      reorder_enabled: true,
-      planning_source: 'planning-board',
-    } as never);
+    vi.mocked(getPlanningGrid).mockRejectedValueOnce(new Error('backend down'));
     renderWithProviders(<PlanningHubPage />);
-    expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
+    expect(await screen.findByText('Planning Studio unavailable')).toBeInTheDocument();
+  });
+
+  it('shows initialization state when documents are empty', async () => {
+    const { getPlanningGrid } = await import('../api/client');
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({ project_id: 'PROJ-001', spec_id: 'SPEC-1', rows: [] } as never);
+    renderWithProviders(<PlanningHubPage />);
+    expect(await screen.findByTestId('planning-studio-empty')).toBeInTheDocument();
   });
 });

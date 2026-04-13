@@ -92,8 +92,12 @@ export function toChildDocumentEditorDraft(
   // Strip envelope fields so the editor draft contains only type-specific content fields.
   // Envelope fields (metadata, parent_blueprint_id, governance, dependencies) are managed
   // by buildChildDocumentPayload and must not bleed into the edit draft.
-  const { metadata: _m, parent_blueprint_id: _p, governance: _g, dependencies: _d, ...contentFields } = document;
-  return { ...base, ...contentFields };
+    const contentFields = { ...document };
+    delete contentFields.metadata;
+    delete contentFields.parent_blueprint_id;
+    delete contentFields.governance;
+    delete contentFields.dependencies;
+    return { ...base, ...contentFields };
 }
 
 function normalizeStableId(value: unknown, prefix: string): string {

@@ -1,223 +1,111 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
-import { PlanningHubBoardRow } from '../components/planning/PlanningHubBoardRow';
 
 vi.mock('../api/client', () => ({
-  getPlanningBoards: vi.fn().mockResolvedValue({
-    planning_boards: [
-      {
-        artifact_id: 'BOARD-OLD',
-        run_id: 'RUN-OLD',
-        spec_id: 'SPEC-1',
-        variant_key: 'main',
-        branch_label: 'Old branch',
-        chapter_count: 5,
-        updated_at: '2026-01-01T00:00:00Z',
-        summary: 'Old board',
-      },
-      {
-        artifact_id: 'BOARD-NEW',
-        run_id: 'RUN-NEW',
-        spec_id: 'SPEC-1',
-        variant_key: 'main',
-        branch_label: 'New branch',
-        chapter_count: 8,
-        updated_at: '2026-03-15T12:00:00Z',
-        summary: 'Most recent board',
-      },
-    ],
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [{ artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
   }),
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-1',
-    rows: [
-      {
-        id: 'ROW-1',
-        order: 1,
-        spec_id: 'SPEC-1',
-        chapter_number: 1,
-        title: 'The Beginning',
-        structure_role: 'Act 1',
-        pov: 'Maya',
-        target_words: 3000,
-        status: 'planned',
-        notes: 'Opening chapter',
-      },
-      {
-        id: 'ROW-2',
-        order: 2,
-        spec_id: 'SPEC-1',
-        chapter_number: 2,
-        title: 'Rising Action',
-        structure_role: 'Act 2',
-        pov: 'Marcus',
-        target_words: 2800,
-        status: 'planned',
-        notes: 'Conflict begins',
-      },
-    ],
-    canonical_order: ['ROW-1', 'ROW-2'],
-    reorder_enabled: true,
+    rows: [{
+      id: 'ROW-1',
+      order: 1,
+      spec_id: 'SPEC-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      structure_role: 'Act I',
+      pov: 'Maya',
+      target_words: 2500,
+      status: 'planned',
+      notes: 'Introduce the breach.',
+    }],
   }),
-  // Spec exists for the main tests — enables "Seed from Blueprint"
-  getArtifacts: vi.fn().mockResolvedValue({
-    artifacts: [
-      { artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 },
-    ],
+  getChapterPackets: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-1',
+    packets: [{
+      artifact_id: 'CHPK-1',
+      packet_id: 'CHPK-1',
+      chapter_id: 'CH-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      queue_state: 'planned',
+      approval_status: 'pending',
+      spec_id: 'SPEC-1',
+      spec_revision_id: 'SPEC-1',
+      planning_row_id: 'ROW-1',
+      planning_snapshot: { planning_notes: 'Packet notes' },
+      trace_metadata: {},
+      manuscript_html: '<p>Draft</p>',
+      manuscript_revision_ids: [],
+      continuity_proposals: [],
+      qa_gate_results: [],
+      revision_tasks: [],
+      revision_lane_summary: [],
+      blocking_reasons: [],
+      regeneration_budget: 1,
+      regeneration_used: 0,
+      state_history: [],
+      checkpoint_id: 'draft',
+      release_ready: false,
+      release_blockers: [],
+    }],
+    release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
   }),
-  bootstrapChapterPackets: vi.fn().mockResolvedValue({ seeded: true }),
+  updatePlanningRow: vi.fn().mockResolvedValue({ ok: true }),
+  updateChapterPacketPlanning: vi.fn().mockResolvedValue({ ok: true }),
+  bootstrapChapterPackets: vi.fn().mockResolvedValue({ ok: true }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: () => ({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Test Novel',
+    currentProjectTitle: 'Archive Siege',
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,
-    setCurrentProject: vi.fn(),
   }),
 }));
 
 vi.mock('../hooks/useProjectHandoffState', () => ({
-  useProjectHandoffState: () => ({
-    handoff: { spec_locked: true, draft_ready: false, draft_blockers: [], actions: {} },
-    isSpecLocked: true,
-    planningPersistence: 'explicit_save',
-  }),
+  useProjectHandoffState: () => ({ isSpecLocked: true }),
 }));
 
-describe('PlanningHubPage board selection', () => {
-  it('renders the planning board with chapter rows from the planning grid', async () => {
+describe('Planning Studio', () => {
+  it('renders a planning-document list and selected editor', async () => {
     renderWithProviders(<PlanningHubPage />);
 
-    // The board should show chapter cards from the planning grid
-    expect(await screen.findByText('Chapter 1')).toBeInTheDocument();
-    expect(await screen.findByText('The Beginning')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Dense summaries' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Add Chapter' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Planning Studio')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-list')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-scene-card:ROW-1')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
   });
 
-  it('shows board history section with workflow planning boards', async () => {
+  it('lets the writer switch from a scene card to a chapter packet editor', async () => {
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
 
-    // Wait for board to render
-    await screen.findByText('Chapter 1');
-
-    // Board history section should exist and can be expanded
-    const historyToggle = await screen.findByText(/Workflow Planning Boards/);
-    expect(historyToggle).toBeInTheDocument();
-    await user.click(historyToggle);
-
-    // After expanding, the run-specific boards should be visible
-    expect(await screen.findByText('Old branch')).toBeInTheDocument();
-    expect(await screen.findByText('New branch')).toBeInTheDocument();
+    await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
+    expect(screen.getByLabelText('Packet Title')).toBeInTheDocument();
+    expect(screen.getByLabelText('Planning Notes')).toHaveValue('Packet notes');
   });
 
-  it('shows "Seed from Blueprint" when empty and spec exists', async () => {
-    const { getPlanningGrid } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      spec_id: 'SPEC-1',
-      rows: [],
-      canonical_order: [],
-      reorder_enabled: true,
-    } as never);
-
-    renderWithProviders(<PlanningHubPage />);
-
-    expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
-    expect(screen.getByText(/No chapters planned yet/)).toBeInTheDocument();
-    // Spec exists → "Seed from Blueprint" button is enabled
-    expect(await screen.findByTestId('seed-from-blueprint-btn')).toBeInTheDocument();
-  });
-
-  it('clicking "Seed from Blueprint" calls bootstrapChapterPackets with the project id', async () => {
-    const user = userEvent.setup();
-    const { getPlanningGrid, bootstrapChapterPackets } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      spec_id: 'SPEC-1',
-      rows: [],
-      canonical_order: [],
-      reorder_enabled: true,
-    } as never);
-
-    renderWithProviders(<PlanningHubPage />);
-
-    const btn = await screen.findByTestId('seed-from-blueprint-btn');
-    expect(btn).not.toBeDisabled();
-
-    await user.click(btn);
-
-    // The mutation must have fired with the current project id
-    expect(bootstrapChapterPackets).toHaveBeenCalledWith('PROJ-001');
-  });
-
-  it('does not render cross-surface blueprint shortcut when empty and no spec exists', async () => {
-    const { getPlanningGrid, getArtifacts } = await import('../api/client');
-    vi.mocked(getPlanningGrid).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      spec_id: '',
-      rows: [],
-      canonical_order: [],
-      reorder_enabled: true,
-    } as never);
-    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] });
-
-    renderWithProviders(<PlanningHubPage />);
-
-    expect(await screen.findByTestId('planning-grid-empty')).toBeInTheDocument();
-    // No spec → no cross-surface shortcut button; only local seed action is absent.
-    expect(screen.queryByTestId('go-to-blueprint-btn')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('seed-from-blueprint-btn')).not.toBeInTheDocument();
-  });
-
-  it('PlanningHubBoardRow keeps only planning-board entry navigation', async () => {
-    const board = {
-      artifact_id: 'BOARD-TEST',
-      run_id: 'RUN-TEST-001',
-      project_id: 'PROJ-001',
-      spec_id: 'SPEC-1',
-      variant_key: 'main',
-      branch_label: 'Test branch',
-      chapter_count: 3,
-      updated_at: '2026-03-01T00:00:00Z',
-      summary: 'Test board',
-    };
-    renderWithProviders(<PlanningHubBoardRow board={board} />);
-
-    // "Open Planning Board" link must go to the planning run path, not to /workstation
-    const openLink = screen.getByRole('link', { name: 'Open Planning Board' });
-    expect(openLink.getAttribute('href')).toContain('/runs/RUN-TEST-001/planning');
-    expect(openLink.getAttribute('href')).not.toContain('/workstation');
-    expect(openLink.getAttribute('href')).not.toContain('tab=planning');
-
-    expect(screen.queryByRole('button', { name: 'Open Writing Studio' })).not.toBeInTheDocument();
-  });
-
-  it('PlanningHubPage header does not render cross-surface links', async () => {
-    renderWithProviders(<PlanningHubPage />);
-    await screen.findByText('Chapter 1');
-
-    expect(screen.queryByRole('link', { name: 'Open Writing Studio' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Blueprint' })).not.toBeInTheDocument();
-  });
-
-  it('shows save-required semantics and explicit save/discard controls while editing', async () => {
+  it('saves chapter packets inside Planning Studio instead of routing them into Writing Studio', async () => {
+    const { updateChapterPacketPlanning } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
-    await screen.findByText('Chapter 1');
-    await user.click(screen.getByRole('tab', { name: /outliner:/i }));
-    await user.click(screen.getAllByRole('button', { name: 'Edit chapter' })[0]);
 
-    expect(await screen.findByTestId('save-required-ROW-1')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Save chapter' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Discard' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Undo draft' })).toBeInTheDocument();
+    await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
+    await user.type(screen.getByLabelText('Planning Notes'), ' updated');
+    await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
+
+    await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
+    expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Writing Studio/i })).not.toBeInTheDocument();
   });
 });
