@@ -94,6 +94,7 @@ That guided Blueprint surface is expected to cover, in writer terms:
 - revision / export posture
 
 Readiness issues for Blueprint work should route back to the concrete guided field or section whenever those controls are writer-editable. Advanced Source remains available for secondary technical inspection, not as the practical primary editing path.
+Detailed section-boundary, section-semantic, landing-page, editor, and completion rules for this Blueprint model are defined in `10_BLUEPRINT_REFINEMENT_SPEC.md`.
 
 ### Compatibility Rule for `novel_spec_v1`
 - older specs must remain readable during migration,
