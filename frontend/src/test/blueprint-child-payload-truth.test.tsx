@@ -1,3 +1,10 @@
+/**
+ * blueprint-child-payload-truth.test.tsx
+ *
+ * Proves that child documents created / saved through the Blueprint Section
+ * modal carry correct governance metadata and stable IDs.
+ */
+
 import { describe, it, expect, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -11,7 +18,11 @@ vi.mock('../api/client', () => ({
   getArtifactDetail: vi.fn().mockResolvedValue({ artifact: { title: 'A Novel' } }),
   saveArtifact: vi.fn().mockResolvedValue({ artifact_id: 'SPEC-001', artifact: {} }),
   listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
-  saveChildDocument: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', document_type: 'character_document', document: {} }),
+  saveChildDocument: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    document_type: 'character_document',
+    document: {},
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -39,7 +50,11 @@ describe('blueprint child payload truth', () => {
     const { saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-create-character_summary'));
+
+    // Open the Cast section modal and save (creates a character_document)
+    await user.click(await screen.findByTestId('blueprint-create-section-cast'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
+
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
     const payload = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
 
@@ -71,36 +86,49 @@ describe('blueprint child payload truth', () => {
     const { listChildDocuments, saveChildDocument } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{
-        metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: 'v0.1', created: '', updated: '' },
+        metadata: {
+          id: 'CD-001', type: 'character_document', status: 'draft', version: 'v0.1',
+          created: '', updated: '',
+        },
         characters: [{ character_id: 'char_tmp_1', name: 'Alice', role: '', wants: '', needs: '', wound: '', arc: '' }],
         relationships: [{ relationship_id: 'rel_tmp_1', character_ids: ['char_tmp_1'], label: 'Bond', dynamic: '', public_face: '', hidden_tension: '', constraints: [] }],
       }],
       total: 1,
     } as never);
+
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-character_summary'));
-    await user.click(screen.getByTestId('blueprint-save-child-doc-character_summary'));
+
+    // Open Cast section (which has an existing child doc → "Edit Section")
+    await user.click(await screen.findByTestId('blueprint-open-section-cast'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
+
     const firstBody = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
     const firstCharacterId = (firstBody.characters as Array<Record<string, string>>)[0].character_id;
     const firstRelationshipId = (firstBody.relationships as Array<Record<string, string>>)[0].relationship_id;
     expect(firstCharacterId).toMatch(/^CHAR-/);
     expect(firstRelationshipId).toMatch(/^REL-/);
 
+    // Second save cycle — IDs must remain stable
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{
-        metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: 'v0.2', created: '', updated: '' },
+        metadata: {
+          id: 'CD-001', type: 'character_document', status: 'draft', version: 'v0.2',
+          created: '', updated: '',
+        },
         characters: [{ character_id: firstCharacterId, name: 'Alice', role: '', wants: '', needs: '', wound: '', arc: '' }],
         relationships: [{ relationship_id: firstRelationshipId, character_ids: [firstCharacterId], label: 'Bond', dynamic: '', public_face: '', hidden_tension: '', constraints: [] }],
       }],
       total: 1,
     } as never);
     vi.mocked(saveChildDocument).mockClear();
+
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-character_summary'));
-    await user.click(screen.getByTestId('blueprint-save-child-doc-character_summary'));
+    await user.click(await screen.findByTestId('blueprint-open-section-cast'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
+
     const secondBody = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
     expect((secondBody.characters as Array<Record<string, string>>)[0].character_id).toBe(firstCharacterId);
     expect((secondBody.relationships as Array<Record<string, string>>)[0].relationship_id).toBe(firstRelationshipId);
@@ -111,7 +139,10 @@ describe('blueprint child payload truth', () => {
     const { listChildDocuments, saveChildDocument } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{
-        metadata: { id: 'CD-010', type: 'world_setting', status: 'draft', version: 'v0.1', created: '', updated: '' },
+        metadata: {
+          id: 'CD-010', type: 'world_setting', status: 'draft', version: 'v0.1',
+          created: '', updated: '',
+        },
         setting_overview: '',
         locations: [],
         rules: [],
@@ -119,18 +150,25 @@ describe('blueprint child payload truth', () => {
       }],
       total: 1,
     } as never);
+
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-world_notes'));
-    await user.click(screen.getByTestId('blueprint-save-child-doc-world_notes'));
+
+    await user.click(await screen.findByTestId('blueprint-open-section-world_setting'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-world_setting'));
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
+
     const firstBody = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
     const normalizedRuleId = (firstBody.world_rules as Array<Record<string, string>>)[0].rule_id;
     expect(normalizedRuleId).toMatch(/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/);
 
+    // Second save cycle
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{
-        metadata: { id: 'CD-010', type: 'world_setting', status: 'draft', version: 'v0.2', created: '', updated: '' },
+        metadata: {
+          id: 'CD-010', type: 'world_setting', status: 'draft', version: 'v0.2',
+          created: '', updated: '',
+        },
         setting_overview: '',
         locations: [],
         rules: [],
@@ -139,10 +177,12 @@ describe('blueprint child payload truth', () => {
       total: 1,
     } as never);
     vi.mocked(saveChildDocument).mockClear();
+
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-world_notes'));
-    await user.click(screen.getByTestId('blueprint-save-child-doc-world_notes'));
+    await user.click(await screen.findByTestId('blueprint-open-section-world_setting'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-world_setting'));
     await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
+
     const secondBody = vi.mocked(saveChildDocument).mock.lastCall?.[2] as Record<string, unknown>;
     expect((secondBody.world_rules as Array<Record<string, string>>)[0].rule_id).toBe(normalizedRuleId);
   });

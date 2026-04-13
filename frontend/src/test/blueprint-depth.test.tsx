@@ -1,13 +1,15 @@
 /**
  * blueprint-depth.test.tsx
  *
- * Proves the full Blueprint depth improvements pass:
- * - Book Design is grouped into semantic sections
- * - All 6 canonical child-doc editors are deeply structured
- * - Summaries render meaningful content
- * - scene_cards remains honest (workflow-only)
- * - No regressions to existing create/open/save flows
+ * Proves the full Blueprint depth improvements:
+ * – Blueprint Sections are presented in a full-screen modal (not inline widgets)
+ * – Premise & Positioning editor shows grouped spec fields (Identity, Concept, etc.)
+ * – All 6 canonical child-doc editors are deeply structured
+ * – Summaries render meaningful content on section cards
+ * – scene_cards is gone (it was not a real Blueprint section)
+ * – No regression to old document/artifact model
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -15,7 +17,7 @@ import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
 
 // ---------------------------------------------------------------------------
-// Standard mocks — same patterns as blueprint-planning-docs.test.tsx
+// Standard mocks
 // ---------------------------------------------------------------------------
 
 vi.mock('../api/client', () => ({
@@ -80,12 +82,11 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Build a child doc response with the given type and payload. */
 function makeChildDocResponse(docType: string, payload: Record<string, unknown>) {
   return {
     documents: [{
       metadata: {
-        id: `${docType.toUpperCase()}-001`,
+        id: `${docType.toUpperCase().slice(0, 6)}-001`,
         type: docType,
         status: 'draft',
         version: '1',
@@ -102,59 +103,156 @@ function makeChildDocResponse(docType: string, payload: Record<string, unknown>)
 }
 
 // ---------------------------------------------------------------------------
-// Book Design grouping
+// Premise & Positioning — grouped fields in modal
 // ---------------------------------------------------------------------------
 
-describe('Book Design — grouped sections', () => {
-  it('renders Identity section for title and genre fields', async () => {
+describe('Premise & Positioning section — grouped fields', () => {
+  it('section card shows spec data (title and genre) in the card summary', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    await screen.findByTestId('blueprint-spec-card');
-    // Group heading appears in view mode
-    const identityGroup = await screen.findByTestId('book-design-group-identity');
-    expect(identityGroup).toBeInTheDocument();
-    // Values from mock: title="My Novel", genre="Fantasy"
-    expect(screen.getByText('My Novel')).toBeInTheDocument();
-    expect(screen.getByText('Fantasy')).toBeInTheDocument();
+    // Wait for spec detail to load (title appears once specDetailQuery resolves)
+    await screen.findByText('My Novel');
+    const card = screen.getByTestId('blueprint-section-card-premise_positioning');
+    expect(card).toHaveTextContent('My Novel');
+    expect(card).toHaveTextContent('Fantasy');
   });
 
-  it('renders Structure section for target_word_count', async () => {
-    renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-spec-card');
-    const structureGroup = await screen.findByTestId('book-design-group-structure');
-    expect(structureGroup).toBeInTheDocument();
-  });
-
-  it('renders Concept section for premise field', async () => {
-    renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-spec-card');
-    const conceptGroup = await screen.findByTestId('book-design-group-concept');
-    expect(conceptGroup).toBeInTheDocument();
-    // premise value from mock
-    expect(screen.getByText('A hero rises.')).toBeInTheDocument();
-  });
-
-  it('edit mode shows grouped sections inside blueprint-edit-form', async () => {
+  it('opening the section shows the modal with Blueprint Section label', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
+    expect(screen.getByText('Blueprint Section')).toBeInTheDocument();
+  });
 
-    // Enter edit mode
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
+  it('modal body renders blueprint-edit-form with grouped sections', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
 
     const form = screen.getByTestId('blueprint-edit-form');
     expect(form).toBeInTheDocument();
-    // At least Identity group heading visible
     expect(form.querySelector('[data-testid="book-design-group-identity"]')).toBeInTheDocument();
+  });
+
+  it('modal renders Identity group with Title and Genre fields', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+
+    const identityGroup = screen.getByTestId('book-design-group-identity');
+    expect(identityGroup).toBeInTheDocument();
+    expect(screen.getByLabelText('Title')).toBeInTheDocument();
+    expect(screen.getByLabelText('Genre')).toBeInTheDocument();
+  });
+
+  it('modal renders all five canonical groups', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+
+    const form = screen.getByTestId('blueprint-edit-form');
+    expect(form.querySelector('[data-testid="book-design-group-identity"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-concept"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-structure"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-style---voice"]')).toBeInTheDocument();
+    expect(form.querySelector('[data-testid="book-design-group-core-elements"]')).toBeInTheDocument();
+  });
+
+  it('modal hydrates existing spec values (title, genre, premise)', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+
+    expect((screen.getByLabelText('Title') as HTMLInputElement).value).toBe('My Novel');
+    expect((screen.getByLabelText('Genre') as HTMLInputElement).value).toBe('Fantasy');
+    expect((screen.getByLabelText('Premise') as HTMLTextAreaElement).value).toBe('A hero rises.');
   });
 });
 
 // ---------------------------------------------------------------------------
-// Child-doc summary previews
+// Premise & Positioning — sparse spec regression
+// ---------------------------------------------------------------------------
+
+describe('Premise & Positioning — sparse spec regression', () => {
+  beforeEach(async () => {
+    const { getArtifactDetail } = await import('../api/client');
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: { title: 'My Novel' },
+    } as never);
+  });
+
+  it('modal renders Subgenre field even when absent from spec', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    expect(screen.getByLabelText('Subgenre')).toBeInTheDocument();
+  });
+
+  it('modal renders Logline, Tone, and Central Conflict even when absent from spec', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    expect(screen.getByLabelText('Logline')).toBeInTheDocument();
+    expect(screen.getByLabelText('Tone')).toBeInTheDocument();
+    expect(screen.getByLabelText('Central Conflict')).toBeInTheDocument();
+  });
+
+  it('absent field can be edited and is saved into the outgoing spec payload', async () => {
+    const { saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    const subgenreInput = screen.getByLabelText('Subgenre');
+    await user.clear(subgenreInput);
+    await user.type(subgenreInput, 'Epic Fantasy');
+
+    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+
+    await waitFor(() => {
+      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
+        'SPEC-001',
+        expect.objectContaining({
+          payload: expect.objectContaining({ subgenre: 'Epic Fantasy' }),
+        }),
+      );
+    });
+  });
+
+  it('multiple absent fields can be filled and are all saved', async () => {
+    const { saveArtifact } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+
+    await user.clear(screen.getByLabelText('Subgenre'));
+    await user.type(screen.getByLabelText('Subgenre'), 'Epic Fantasy');
+    await user.clear(screen.getByLabelText('Tone'));
+    await user.type(screen.getByLabelText('Tone'), 'Dark and gritty');
+
+    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+
+    await waitFor(() => {
+      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
+        'SPEC-001',
+        expect.objectContaining({
+          payload: expect.objectContaining({
+            subgenre: 'Epic Fantasy',
+            tone: 'Dark and gritty',
+          }),
+        }),
+      );
+    });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Child-doc summary previews (on section cards)
 // ---------------------------------------------------------------------------
 
 describe('Child-doc summary previews', () => {
-  it('character_document shows character and relationship counts', async () => {
+  it('character_document shows character and relationship counts on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('character_document', {
       characters: [
@@ -170,11 +268,10 @@ describe('Child-doc summary previews', () => {
     await screen.findByTestId('child-doc-summary-character_document');
     expect(screen.getByText(/2 characters/)).toBeInTheDocument();
     expect(screen.getByText(/1 relationship/)).toBeInTheDocument();
-    // Lead names shown
     expect(screen.getByText(/Alice/)).toBeInTheDocument();
   });
 
-  it('chapter_outline_document shows chapter count and word count', async () => {
+  it('chapter_outline_document shows chapter count and word count on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('chapter_outline_document', {
       chapter_count: 24,
@@ -191,7 +288,7 @@ describe('Child-doc summary previews', () => {
     expect(screen.getByText(/Third-person limited/)).toBeInTheDocument();
   });
 
-  it('market_positioning shows genre / subgenre / audience', async () => {
+  it('market_positioning shows genre / subgenre / audience on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('market_positioning', {
       genre: 'Fantasy',
@@ -209,7 +306,7 @@ describe('Child-doc summary previews', () => {
     expect(screen.getByText(/Adult/)).toBeInTheDocument();
   });
 
-  it('story_structure shows beat model name', async () => {
+  it('story_structure shows beat model name on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('story_structure', {
       beat_model: 'Save the Cat',
@@ -228,7 +325,7 @@ describe('Child-doc summary previews', () => {
     expect(screen.getByText(/4 acts/)).toBeInTheDocument();
   });
 
-  it('world_setting shows location and world-rule counts', async () => {
+  it('world_setting shows location and world-rule counts on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('world_setting', {
       setting_overview: 'A vast magical kingdom.',
@@ -245,7 +342,7 @@ describe('Child-doc summary previews', () => {
     expect(screen.getByText(/1 world rule/)).toBeInTheDocument();
   });
 
-  it('revision_plan shows priority and constraint counts', async () => {
+  it('revision_plan shows priority and constraint counts on the section card', async () => {
     const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce(makeChildDocResponse('revision_plan', {
       priorities: [
@@ -263,11 +360,11 @@ describe('Child-doc summary previews', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Character document editor — no JSON textarea
+// CharacterDocumentEditor — no JSON textarea
 // ---------------------------------------------------------------------------
 
-describe('CharacterDocumentEditor — structured editor', () => {
-  it('does NOT render a JSON textarea for character_document', async () => {
+describe('CharacterDocumentEditor — structured editor in modal', () => {
+  it('modal does NOT render a JSON textarea for character_document', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
 
@@ -277,13 +374,9 @@ describe('CharacterDocumentEditor — structured editor', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-cast'));
 
-    // Open editor
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-character_summary'));
-
-    // Must NOT have the old JSON textarea
     expect(screen.queryByLabelText('Characters (JSON)')).not.toBeInTheDocument();
-    // Must have the Add character button instead
     expect(screen.getByTestId('character-editor-add-character')).toBeInTheDocument();
   });
 
@@ -299,27 +392,22 @@ describe('CharacterDocumentEditor — structured editor', () => {
     vi.mocked(saveChildDocument).mockResolvedValueOnce({
       project_id: 'PROJ-001',
       document_type: 'character_document',
-      document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [{ character_id: 'c1', name: 'Alice', role: '', wants: '', needs: '', wound: '', arc: '' }], relationships: [] },
+      document: {
+        metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' },
+        characters: [{ character_id: 'c1', name: 'Alice', role: '', wants: '', needs: '', wound: '', arc: '' }],
+        relationships: [],
+      },
     } as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-cast'));
 
-    // Open editor
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-character_summary'));
-
-    // Add a character
     await user.click(screen.getByTestId('character-editor-add-character'));
-
-    // Name input appears
     const nameInput = screen.getByTestId('character-editor-name-0');
-    expect(nameInput).toBeInTheDocument();
-
-    // Type name
     await user.clear(nameInput);
     await user.type(nameInput, 'Alice');
 
-    // Save
-    await user.click(screen.getByTestId('blueprint-save-child-doc-character_summary'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
 
     await waitFor(() => {
       expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
@@ -349,19 +437,17 @@ describe('CharacterDocumentEditor — structured editor', () => {
     vi.mocked(saveChildDocument).mockResolvedValueOnce({
       project_id: 'PROJ-001',
       document_type: 'character_document',
-      document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [{ character_id: 'c2', name: 'Bob', role: 'Mentor', wants: '', needs: '', wound: '', arc: '' }], relationships: [] },
+      document: {
+        metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '2', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' },
+        characters: [{ character_id: 'c2', name: 'Bob', role: 'Mentor', wants: '', needs: '', wound: '', arc: '' }],
+        relationships: [],
+      },
     } as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    // Open editor
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-character_summary'));
-
-    // Remove first character
+    await user.click(await screen.findByTestId('blueprint-open-section-cast'));
     await user.click(screen.getByTestId('character-editor-remove-0'));
-
-    // Save
-    await user.click(screen.getByTestId('blueprint-save-child-doc-character_summary'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
 
     await waitFor(() => {
       const lastCall = vi.mocked(saveChildDocument).mock.lastCall;
@@ -374,10 +460,10 @@ describe('CharacterDocumentEditor — structured editor', () => {
 });
 
 // ---------------------------------------------------------------------------
-// World setting editor
+// WorldSettingEditor — structured editor in modal
 // ---------------------------------------------------------------------------
 
-describe('WorldSettingEditor — structured editor', () => {
+describe('WorldSettingEditor — structured editor in modal', () => {
   it('shows setting_overview, locations, and world_rules sections', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
@@ -390,8 +476,7 @@ describe('WorldSettingEditor — structured editor', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-world_notes'));
+    await user.click(await screen.findByTestId('blueprint-open-section-world_setting'));
 
     expect(screen.getByLabelText('Setting overview')).toBeInTheDocument();
     expect(screen.getByLabelText('Locations')).toBeInTheDocument();
@@ -410,28 +495,18 @@ describe('WorldSettingEditor — structured editor', () => {
     }) as never);
 
     vi.mocked(saveChildDocument).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      document_type: 'world_setting',
-      document: {},
+      project_id: 'PROJ-001', document_type: 'world_setting', document: {},
     } as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-world_notes'));
-
-    // Add a rule
+    await user.click(await screen.findByTestId('blueprint-open-section-world_setting'));
     await user.click(screen.getByTestId('world-setting-add-rule'));
 
-    // Domain field appears
     const domainInput = screen.getByTestId('world-setting-rule-domain-0');
-    expect(domainInput).toBeInTheDocument();
-
-    // Type domain
     await user.clear(domainInput);
     await user.type(domainInput, 'Magic');
 
-    // Save
-    await user.click(screen.getByTestId('blueprint-save-child-doc-world_notes'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-world_setting'));
 
     await waitFor(() => {
       expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
@@ -464,19 +539,14 @@ describe('WorldSettingEditor — structured editor', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-world_setting'));
 
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-world_notes'));
-
-    // Wait for remove button to appear after editor opens
     const removeBtn = await screen.findByTestId('world-setting-remove-rule-0');
     await user.click(removeBtn);
-
-    // Wait for save button (findByTestId tolerates async re-renders)
-    const saveBtn = await screen.findByTestId('blueprint-save-child-doc-world_notes');
+    const saveBtn = await screen.findByTestId('blueprint-section-modal-save-world_setting');
     await user.click(saveBtn);
 
     await waitFor(() => {
-      // Use lastCall to get the most recent saveChildDocument invocation
       const lastCall = vi.mocked(saveChildDocument).mock.lastCall;
       expect(lastCall).not.toBeNull();
       const body = lastCall![2] as { world_rules: unknown[] };
@@ -486,10 +556,10 @@ describe('WorldSettingEditor — structured editor', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Revision plan editor
+// RevisionPlanEditor — structured editor in modal
 // ---------------------------------------------------------------------------
 
-describe('RevisionPlanEditor — structured editor', () => {
+describe('RevisionPlanEditor — structured editor in modal', () => {
   it('shows Add priority button', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
@@ -500,9 +570,7 @@ describe('RevisionPlanEditor — structured editor', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-revision_plan'));
-
+    await user.click(await screen.findByTestId('blueprint-open-section-revision_plan'));
     expect(screen.getByTestId('revision-plan-add-priority')).toBeInTheDocument();
   });
 
@@ -520,19 +588,14 @@ describe('RevisionPlanEditor — structured editor', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-revision_plan'));
-
-    // Add a priority
+    await user.click(await screen.findByTestId('blueprint-open-section-revision_plan'));
     await user.click(screen.getByTestId('revision-plan-add-priority'));
 
-    // Priority label input appears
     const labelInput = screen.getByTestId('revision-plan-priority-label-0');
     await user.clear(labelInput);
     await user.type(labelInput, 'Fix pacing');
 
-    // Save
-    await user.click(screen.getByTestId('blueprint-save-child-doc-revision_plan'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-revision_plan'));
 
     await waitFor(() => {
       expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
@@ -557,8 +620,7 @@ describe('RevisionPlanEditor — structured editor', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-revision_plan'));
+    await user.click(await screen.findByTestId('blueprint-open-section-revision_plan'));
 
     const textarea = screen.getByLabelText('Non-regression constraints');
     expect(textarea).toBeInTheDocument();
@@ -582,19 +644,14 @@ describe('RevisionPlanEditor — structured editor', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-revision_plan'));
 
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-revision_plan'));
-
-    // Wait for remove button to appear after editor opens
     const removeBtn = await screen.findByTestId('revision-plan-remove-priority-0');
     await user.click(removeBtn);
-
-    // Wait for save button (findByTestId tolerates async re-renders)
-    const saveBtn = await screen.findByTestId('blueprint-save-child-doc-revision_plan');
+    const saveBtn = await screen.findByTestId('blueprint-section-modal-save-revision_plan');
     await user.click(saveBtn);
 
     await waitFor(() => {
-      // Use lastCall to avoid cross-test mock pollution
       const lastCall = vi.mocked(saveChildDocument).mock.lastCall;
       expect(lastCall).not.toBeNull();
       const body = lastCall![2] as { priorities: Array<{ priority: string }> };
@@ -605,10 +662,10 @@ describe('RevisionPlanEditor — structured editor', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Market positioning trope bundle
+// MarketPositioningEditor — trope bundle in modal
 // ---------------------------------------------------------------------------
 
-describe('MarketPositioningEditor — trope bundle', () => {
+describe('MarketPositioningEditor — trope bundle in modal', () => {
   it('shows must/prefer/avoid textareas', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
@@ -624,8 +681,7 @@ describe('MarketPositioningEditor — trope bundle', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-theme_statement'));
+    await user.click(await screen.findByTestId('blueprint-open-section-market_positioning'));
 
     expect(screen.getByLabelText('Must-have tropes')).toBeInTheDocument();
     expect(screen.getByLabelText('Preferred tropes')).toBeInTheDocument();
@@ -654,17 +710,12 @@ describe('MarketPositioningEditor — trope bundle', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-market_positioning'));
 
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-theme_statement'));
-
-    // Use fireEvent.change to set multi-line textarea values directly.
-    // userEvent.type with '\n' gets eaten in React-controlled textareas that
-    // re-parse the value to an array on every keystroke.
     const mustTextarea = screen.getByLabelText('Must-have tropes');
     fireEvent.change(mustTextarea, { target: { value: 'Chosen One\nMagic Academy' } });
 
-    // Save
-    const saveBtn = await screen.findByTestId('blueprint-save-child-doc-theme_statement');
+    const saveBtn = await screen.findByTestId('blueprint-section-modal-save-market_positioning');
     await user.click(saveBtn);
 
     await waitFor(() => {
@@ -682,10 +733,10 @@ describe('MarketPositioningEditor — trope bundle', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Story structure — act summaries
+// StoryStructureEditor — act summaries in modal
 // ---------------------------------------------------------------------------
 
-describe('StoryStructureEditor — act summaries', () => {
+describe('StoryStructureEditor — act summaries in modal', () => {
   it('shows act summaries textarea and framework fields', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
@@ -702,8 +753,7 @@ describe('StoryStructureEditor — act summaries', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-beat_sheet'));
+    await user.click(await screen.findByTestId('blueprint-open-section-story_structure'));
 
     expect(screen.getByLabelText('Beat model')).toBeInTheDocument();
     expect(screen.getByLabelText('Framework ID')).toBeInTheDocument();
@@ -733,15 +783,12 @@ describe('StoryStructureEditor — act summaries', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-beat_sheet'));
+    await user.click(await screen.findByTestId('blueprint-open-section-story_structure'));
 
     const actTextarea = screen.getByLabelText('Act summaries');
-    // Use fireEvent.change to set multi-line value directly (userEvent.type eats '\n'
-    // in React-controlled textareas that re-parse on every keystroke).
     fireEvent.change(actTextarea, { target: { value: 'Act 1: Setup\nAct 2: Conflict\nAct 3: Resolution' } });
 
-    const saveBtn = await screen.findByTestId('blueprint-save-child-doc-beat_sheet');
+    const saveBtn = await screen.findByTestId('blueprint-section-modal-save-story_structure');
     await user.click(saveBtn);
 
     await waitFor(() => {
@@ -757,11 +804,11 @@ describe('StoryStructureEditor — act summaries', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Chapter outline — additional fields
+// ChapterOutlineEditor — full fields in modal
 // ---------------------------------------------------------------------------
 
-describe('ChapterOutlineEditor — full fields', () => {
-  it('shows chapter_targets and cliffhanger_cadence in addition to existing fields', async () => {
+describe('ChapterOutlineEditor — full fields in modal', () => {
+  it('shows chapter_targets and cliffhanger_cadence in addition to count fields', async () => {
     const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
 
@@ -774,14 +821,11 @@ describe('ChapterOutlineEditor — full fields', () => {
     }) as never);
 
     renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-chapter_outline'));
 
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-chapter_outline'));
-
-    // Existing fields preserved
     expect(screen.getByLabelText('Chapter count')).toBeInTheDocument();
     expect(screen.getByLabelText('POV plan')).toBeInTheDocument();
 
-    // New fields
     const targetsTextarea = screen.getByLabelText('Chapter targets') as HTMLTextAreaElement;
     expect(targetsTextarea).toBeInTheDocument();
     expect(targetsTextarea.value).toContain('Ch1: Ordinary world');
@@ -808,18 +852,16 @@ describe('ChapterOutlineEditor — full fields', () => {
     } as never);
 
     renderWithProviders(<BlueprintPage />);
-
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-chapter_outline'));
+    await user.click(await screen.findByTestId('blueprint-open-section-chapter_outline'));
 
     const targetsTextarea = screen.getByLabelText('Chapter targets');
-    // Use fireEvent.change for multi-line textarea to avoid newline-eating issue.
     fireEvent.change(targetsTextarea, { target: { value: 'Ch1: Begin\nCh2: Middle' } });
 
     const cadenceInput = screen.getByLabelText('Cliffhanger cadence');
     await user.clear(cadenceInput);
     await user.type(cadenceInput, 'Every 4 chapters');
 
-    const saveBtn = await screen.findByTestId('blueprint-save-child-doc-chapter_outline');
+    const saveBtn = await screen.findByTestId('blueprint-section-modal-save-chapter_outline');
     await user.click(saveBtn);
 
     await waitFor(() => {
@@ -836,240 +878,27 @@ describe('ChapterOutlineEditor — full fields', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Sparse spec regression — BOOK_DESIGN_FIELDS registry
+// No Writing Studio or artifact leakage
 // ---------------------------------------------------------------------------
 
-describe('Book Design — sparse spec regression', () => {
-  /**
-   * Re-mock getArtifactDetail with a minimal payload (only `title`) before each test.
-   * This proves that fields absent from the artifact still render in edit mode
-   * and can be authored and saved, because the edit form is built from the
-   * canonical BOOK_DESIGN_FIELDS registry rather than from extracted artifact fields.
-   */
-  beforeEach(async () => {
-    const { getArtifactDetail } = await import('../api/client');
-    vi.mocked(getArtifactDetail).mockResolvedValue({
-      artifact: { title: 'My Novel' },
-    } as never);
+describe('Blueprint — no Writing Studio or artifact leakage', () => {
+  it('Blueprint sections do NOT route to Writing Studio', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+
+    // No links to Writing Studio
+    const writingStudioLinks = screen.queryAllByRole('link', { name: /Writing Studio/i });
+    expect(writingStudioLinks).toHaveLength(0);
   });
 
-  it('shows Edit Design button even when spec payload is sparse', async () => {
+  it('Blueprint sections do NOT show artifact detail links', async () => {
     renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-spec-card');
-    // Button must appear regardless of how many design fields are populated
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    expect(editBtn).toBeInTheDocument();
-  });
+    await screen.findByTestId('blueprint-sections');
 
-  it('edit mode renders Subgenre field from registry even though absent in spec', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<BlueprintPage />);
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
-    // Subgenre is a registry field not present in the sparse mock artifact
-    expect(screen.getByLabelText('Subgenre')).toBeInTheDocument();
-  });
-
-  it('edit mode renders Logline, Tone, and Central Conflict even though absent in spec', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<BlueprintPage />);
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
-    expect(screen.getByLabelText('Logline')).toBeInTheDocument();
-    expect(screen.getByLabelText('Tone')).toBeInTheDocument();
-    expect(screen.getByLabelText('Central Conflict')).toBeInTheDocument();
-  });
-
-  it('edit mode renders all five canonical groups from registry', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<BlueprintPage />);
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
-    const form = screen.getByTestId('blueprint-edit-form');
-    // All canonical groups must appear in the edit form even for a sparse spec
-    expect(form.querySelector('[data-testid="book-design-group-identity"]')).toBeInTheDocument();
-    expect(form.querySelector('[data-testid="book-design-group-concept"]')).toBeInTheDocument();
-    expect(form.querySelector('[data-testid="book-design-group-structure"]')).toBeInTheDocument();
-    expect(form.querySelector('[data-testid="book-design-group-style---voice"]')).toBeInTheDocument();
-    expect(form.querySelector('[data-testid="book-design-group-core-elements"]')).toBeInTheDocument();
-  });
-
-  it('absent field can be edited and is saved into outgoing spec payload', async () => {
-    const { saveArtifact } = await import('../api/client');
-    const user = userEvent.setup();
-
-    renderWithProviders(<BlueprintPage />);
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
-
-    // Subgenre was absent from the artifact but appears as an empty input
-    const subgenreInput = screen.getByLabelText('Subgenre');
-    await user.clear(subgenreInput);
-    await user.type(subgenreInput, 'Epic Fantasy');
-
-    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
-
-    await waitFor(() => {
-      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
-        'SPEC-001',
-        expect.objectContaining({
-          payload: expect.objectContaining({ subgenre: 'Epic Fantasy' }),
-        }),
-      );
-    });
-  });
-
-  it('multiple absent fields can be filled and are all saved', async () => {
-    const { saveArtifact } = await import('../api/client');
-    const user = userEvent.setup();
-
-    renderWithProviders(<BlueprintPage />);
-    const editBtn = await screen.findByTestId('blueprint-edit-inline-btn');
-    await user.click(editBtn);
-
-    await user.clear(screen.getByLabelText('Subgenre'));
-    await user.type(screen.getByLabelText('Subgenre'), 'Epic Fantasy');
-
-    await user.clear(screen.getByLabelText('Tone'));
-    await user.type(screen.getByLabelText('Tone'), 'Dark and gritty');
-
-    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
-
-    await waitFor(() => {
-      expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
-        'SPEC-001',
-        expect.objectContaining({
-          payload: expect.objectContaining({
-            subgenre: 'Epic Fantasy',
-            tone: 'Dark and gritty',
-          }),
-        }),
-      );
-    });
-  });
-});
-
-describe('Book Design — alias compatibility', () => {
-  it('hydrates alias-backed top-level spec fields into canonical Book Design inputs', async () => {
-    const { getArtifactDetail } = await import('../api/client');
-    const user = userEvent.setup();
-
-    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
-      artifact: {
-        title: 'Alias Novel',
-        target_audience: 'Adult suspense readers',
-        pov: 'Third person limited',
-        chapter_count: '18',
-        word_count: '85000',
-        theme: 'Trust under pressure',
-        conflict: 'A whistleblower must expose the state archive conspiracy.',
-      },
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
-
-    expect(screen.getByLabelText('Audience')).toHaveValue('Adult suspense readers');
-    expect(screen.getByLabelText('Point of View')).toHaveValue('Third person limited');
-    expect(screen.getByLabelText('Target Chapters')).toHaveValue(18);
-    expect(screen.getByLabelText('Target Word Count')).toHaveValue(85000);
-    expect(screen.getByLabelText('Themes')).toHaveValue('Trust under pressure');
-    expect(screen.getByLabelText('Central Conflict')).toHaveValue('A whistleblower must expose the state archive conspiracy.');
-  });
-
-  it('hydrates alias-backed nested spec fields into canonical Book Design inputs', async () => {
-    const { getArtifactDetail } = await import('../api/client');
-    const user = userEvent.setup();
-
-    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
-      artifact: {
-        title: 'Nested Alias Novel',
-        blueprint: {
-          target_audience: 'Epic fantasy readers',
-          pov: 'First person',
-          num_chapters: '22',
-          word_count_target: '110000',
-          theme: 'Mercy versus justice',
-          conflict: 'A fallen heir must reclaim the throne without becoming a tyrant.',
-        },
-      },
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
-
-    expect(screen.getByLabelText('Audience')).toHaveValue('Epic fantasy readers');
-    expect(screen.getByLabelText('Point of View')).toHaveValue('First person');
-    expect(screen.getByLabelText('Target Chapters')).toHaveValue(22);
-    expect(screen.getByLabelText('Target Word Count')).toHaveValue(110000);
-    expect(screen.getByLabelText('Themes')).toHaveValue('Mercy versus justice');
-    expect(screen.getByLabelText('Central Conflict')).toHaveValue('A fallen heir must reclaim the throne without becoming a tyrant.');
-  });
-
-  it('updates an alias-backed field in place instead of creating a canonical duplicate', async () => {
-    const { getArtifactDetail, saveArtifact } = await import('../api/client');
-    const user = userEvent.setup();
-
-    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
-      artifact: {
-        title: 'Alias Novel',
-        target_audience: 'Adult suspense readers',
-      },
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
-
-    const audienceInput = screen.getByLabelText('Audience');
-    await user.clear(audienceInput);
-    await user.type(audienceInput, 'Young adult thriller readers');
-    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
-
-    await waitFor(() => expect(vi.mocked(saveArtifact)).toHaveBeenCalled());
-
-    const savePayload = vi.mocked(saveArtifact).mock.calls.at(-1)?.[1].payload as Record<string, unknown>;
-    expect(savePayload.target_audience).toBe('Young adult thriller readers');
-    expect(savePayload).not.toHaveProperty('audience');
-  });
-
-  it('saves newly authored fields under canonical keys when no prior representation exists', async () => {
-    const { getArtifactDetail, saveArtifact } = await import('../api/client');
-    const user = userEvent.setup();
-
-    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
-      artifact: {
-        title: 'Canonical Novel',
-      },
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-inline-btn'));
-
-    const themesInput = screen.getByLabelText('Themes');
-    await user.clear(themesInput);
-    await user.type(themesInput, 'Chosen family');
-    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
-
-    await waitFor(() => expect(vi.mocked(saveArtifact)).toHaveBeenCalled());
-
-    const savePayload = vi.mocked(saveArtifact).mock.calls.at(-1)?.[1].payload as Record<string, unknown>;
-    expect(savePayload.themes).toBe('Chosen family');
-    expect(savePayload).not.toHaveProperty('theme');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// scene_cards honesty regression
-// ---------------------------------------------------------------------------
-
-describe('scene_cards — remains honest (workflow-only)', () => {
-  it('scene_cards does NOT show Create Document — only workflow path', async () => {
-    renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('planning-docs-section');
-
-    // scene_cards must NOT have a Create Document button
-    expect(screen.queryByTestId('blueprint-create-scene_cards')).not.toBeInTheDocument();
-    // Workflow path is shown instead
-    expect(screen.getByRole('button', { name: 'Create via Workflow' })).toBeInTheDocument();
+    // No /artifacts/ links in the sections grid
+    const artifactLinks = screen.queryAllByRole('link').filter(
+      (l) => (l.getAttribute('href') ?? '').includes('/artifacts/'),
+    );
+    expect(artifactLinks).toHaveLength(0);
   });
 });

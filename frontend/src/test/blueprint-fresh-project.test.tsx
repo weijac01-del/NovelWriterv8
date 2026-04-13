@@ -13,7 +13,14 @@ vi.mock('../api/client', () => ({
   saveChildDocument: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     document_type: 'character_document',
-    document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '1', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [] },
+    document: {
+      metadata: {
+        id: 'CD-001', type: 'character_document', status: 'draft', version: '1',
+        created: '', updated: '', depends_on: [], tags: [],
+        provenance: { source: '', rights: '' }, summary: '',
+      },
+      characters: [],
+    },
   }),
 }));
 
@@ -56,10 +63,8 @@ vi.mock('react-router-dom', async () => {
 });
 
 describe('BlueprintPage fresh project (no spec artifact)', () => {
-  it('shows the fresh project state instead of empty-state EmptyState', async () => {
+  it('shows the fresh project state card', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    // Should show the fresh-project section
     const freshState = await screen.findByTestId('blueprint-fresh-state');
     expect(freshState).toBeInTheDocument();
   });
@@ -67,7 +72,6 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
   it('shows project name in the fresh project state', async () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
-    // There may be multiple elements showing the project title (e.g., heading + stat card)
     const matches = screen.getAllByText('My Fresh Novel');
     expect(matches.length).toBeGreaterThan(0);
   });
@@ -77,7 +81,6 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     await screen.findByTestId('blueprint-fresh-state');
 
     expect(screen.getByRole('button', { name: /Generate Blueprint with AI/i })).toBeInTheDocument();
-    // "Write Blueprint in Studio" button must NOT be present — it was removed as an unfulfilled promise
     expect(screen.queryByRole('button', { name: /Write Blueprint in Studio/i })).not.toBeInTheDocument();
   });
 
@@ -90,27 +93,30 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/new-run'));
   });
 
-  it('still shows planning documents section for fresh project', async () => {
+  it('still shows Blueprint Sections grid for fresh project', async () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
-
-    // Planning docs section should always be shown
-    expect(screen.getByTestId('planning-docs-section')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-sections')).toBeInTheDocument();
   });
 
-  it('shows "Generate Blueprint first" instead of Create Document when no spec exists', async () => {
+  it('shows "Generate Blueprint first" for child-doc sections when no spec exists', async () => {
     renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
 
-    // Wait for planning docs section
-    await screen.findByTestId('planning-docs-section');
-
-    // Without a Blueprint (spec artifact), Foundation Documents must show
-    // "Generate Blueprint first" — not "Create Document" — because child docs
-    // require a parent Blueprint to be linked to.
+    // Without a Blueprint (spec artifact), child-doc sections must show
+    // "Generate Blueprint first" — not "Create Section"
     const generateFirstLinks = screen.getAllByRole('link', { name: /Generate Blueprint first/i });
     expect(generateFirstLinks.length).toBeGreaterThan(0);
 
-    // "Create Document" button must NOT be present without a Blueprint
-    expect(screen.queryByRole('button', { name: /Create Document/i })).not.toBeInTheDocument();
+    // "Create Section" buttons must NOT appear without a Blueprint
+    expect(screen.queryByRole('button', { name: /Create Section/i })).not.toBeInTheDocument();
+  });
+
+  it('uses "Blueprint Sections" language (not "Foundation Documents")', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+
+    expect(screen.getByText('Blueprint Sections')).toBeInTheDocument();
+    expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
   });
 });

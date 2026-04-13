@@ -1,10 +1,27 @@
-import { describe, expect, it, vi } from 'vitest';
+/**
+ * blueprint-planning-docs.test.tsx
+ *
+ * Proves the Blueprint Sections UX contract:
+ *
+ * 1. "Blueprint Sections" is the user-facing concept — not "Foundation Documents".
+ * 2. Section cards show truthful state (Not started / In progress).
+ * 3. Clicking Create Section / Edit Section opens the full-screen modal.
+ * 4. Saving from the modal calls the appropriate API (saveArtifact or saveChildDocument).
+ * 5. No "Edit in Writing Studio", "View Details", "Continue in Guided Workflow",
+ *    or "Create Document" language appears in Blueprint.
+ * 6. Blueprint does not route users to Writing Studio for section editing.
+ */
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
 import { useModeStore } from '../store/modeStore';
-import type { ChildDocumentType } from '../types/api';
+
+// ---------------------------------------------------------------------------
+// Standard mocks
+// ---------------------------------------------------------------------------
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
@@ -17,34 +34,6 @@ vi.mock('../api/client', () => ({
         lock_status: 'unlocked',
         revision_count: 2,
         updated_at: '2026-01-10T00:00:00Z',
-      },
-      // Two character_summary artifacts — both must be displayed
-      {
-        artifact_id: 'CHAR-001',
-        type: 'character_summary',
-        producer_step: 'planning',
-        checkpoint_id: 'CP-2',
-        lock_status: 'unlocked',
-        revision_count: 1,
-        updated_at: '2026-01-08T00:00:00Z',
-      },
-      {
-        artifact_id: 'CHAR-002',
-        type: 'character_summary',
-        producer_step: 'planning',
-        checkpoint_id: 'CP-3',
-        lock_status: 'locked',
-        revision_count: 3,
-        updated_at: '2026-01-12T00:00:00Z',
-      },
-      {
-        artifact_id: 'BEAT-001',
-        type: 'beat_sheet',
-        producer_step: 'planning',
-        checkpoint_id: 'CP-4',
-        lock_status: 'unlocked',
-        revision_count: 1,
-        updated_at: '2026-01-05T00:00:00Z',
       },
     ],
   }),
@@ -59,7 +48,14 @@ vi.mock('../api/client', () => ({
   saveChildDocument: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     document_type: 'character_document',
-    document: { metadata: { id: 'CD-001', type: 'character_document', status: 'draft', version: '1', created: '', updated: '', depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '' }, characters: [] },
+    document: {
+      metadata: {
+        id: 'CD-001', type: 'character_document', status: 'draft', version: '1',
+        created: '', updated: '', depends_on: [], tags: [],
+        provenance: { source: '', rights: '' }, summary: '',
+      },
+      characters: [],
+    },
   }),
 }));
 
@@ -84,327 +80,323 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
   }),
 }));
 
-describe('BlueprintPage planning documents', () => {
-  it('displays all same-type artifacts without collapsing duplicates', async () => {
+// ---------------------------------------------------------------------------
+// Terminology tests
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections — terminology', () => {
+  it('uses "Blueprint Sections" as the user-facing section group label', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    // Wait for planning docs section
-    const section = await screen.findByTestId('planning-docs-section');
-    expect(section).toBeInTheDocument();
-
-    // Both character_summary artifacts should have links with their artifact IDs
-    const editLinks = await screen.findAllByRole('link', { name: /Edit in Writing Studio/ });
-    const hrefs = editLinks.map((l) => l.getAttribute('href'));
-
-    // Should include both CHAR-001 and CHAR-002
-    expect(hrefs.some((h) => h?.includes('CHAR-001'))).toBe(true);
-    expect(hrefs.some((h) => h?.includes('CHAR-002'))).toBe(true);
-    // Also should include BEAT-001
-    expect(hrefs.some((h) => h?.includes('BEAT-001'))).toBe(true);
+    expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
   });
 
-  it('shows short artifact ID when multiple docs of same type exist', async () => {
+  it('does NOT use "Foundation Documents" anywhere in the Blueprint UI', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    // When multiple character_summary docs exist, we show abbreviated ID for disambiguation
-    expect(await screen.findByText(/CHAR-001/)).toBeInTheDocument();
-    expect(screen.getByText(/CHAR-002/)).toBeInTheDocument();
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
   });
 
-  it('surfaces target_chapters from project seed context as Target Chapters', async () => {
-    const { getArtifactDetail } = await import('../api/client');
-    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
-      artifact: { title: 'My Novel', genre: 'Fantasy', target_chapters: 24 },
-    } as never);
-
+  it('does NOT show "Create Document" anywhere in the Blueprint UI', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    expect(await screen.findByText('Target Chapters')).toBeInTheDocument();
-    expect(screen.getByText('24')).toBeInTheDocument();
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByRole('button', { name: /Create Document/i })).not.toBeInTheDocument();
   });
 
-  it('shows Edit Design button when the Blueprint is editable', async () => {
+  it('does NOT show "Edit in Writing Studio" anywhere in the Blueprint UI', async () => {
     renderWithProviders(<BlueprintPage />);
-
-    expect(await screen.findByText('Fantasy')).toBeInTheDocument();
-    expect(screen.getByTestId('blueprint-edit-inline-btn')).toBeInTheDocument();
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByRole('link', { name: /Edit in Writing Studio/i })).not.toBeInTheDocument();
   });
 
-  it('shows Create Document for missing planning doc types', async () => {
+  it('does NOT show "View Details" anywhere in the Blueprint UI', async () => {
     renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByRole('link', { name: /View Details/i })).not.toBeInTheDocument();
+  });
 
-    await screen.findByTestId('planning-docs-section');
-    // "Create Document" buttons appear for all missing template types
-    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
+  it('does NOT show "Continue in Guided Workflow" as a Blueprint section action', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    // This phrase must not appear as a primary section action
+    const btns = screen.queryAllByRole('button', { name: /Continue in Guided Workflow/i });
+    expect(btns).toHaveLength(0);
+  });
+
+  it('does NOT show "View legacy artifact" in the Blueprint sections UI', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByText(/View legacy artifact/i)).not.toBeInTheDocument();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Blueprint Sections grid
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections grid', () => {
+  it('renders the blueprint-sections container', async () => {
+    renderWithProviders(<BlueprintPage />);
+    expect(await screen.findByTestId('blueprint-sections')).toBeInTheDocument();
+  });
+
+  it('renders all seven canonical Blueprint sections', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+
+    expect(screen.getByTestId('blueprint-section-card-premise_positioning')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-story_structure')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-cast')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-world_setting')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-chapter_outline')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-market_positioning')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-revision_plan')).toBeInTheDocument();
+  });
+
+  it('does NOT render scene_cards as a Blueprint section (it has no child-doc type)', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByTestId('blueprint-section-card-scene_cards')).not.toBeInTheDocument();
+  });
+
+  it('shows "Not started" badge for sections with no data', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    // At minimum, all child-doc sections with no child doc should say "Not started"
+    const notStartedBadges = screen.getAllByText('Not started');
+    expect(notStartedBadges.length).toBeGreaterThan(0);
+  });
+
+  it('shows "In progress" badge for Premise & Positioning when spec has data', async () => {
+    // Default mock returns title + genre — so Premise & Positioning = In progress
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    expect(await screen.findByText('In progress')).toBeInTheDocument();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Section actions — Create Section and Edit Section
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections — action labels', () => {
+  it('shows "Create Section" for sections with no data', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    const createBtns = screen.getAllByRole('button', { name: 'Create Section' });
     expect(createBtns.length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Not started is expected/i).length).toBeGreaterThan(0);
   });
 
-  it('keeps Blueprint governance and Foundation Document actions non-contradictory', async () => {
+  it('shows "Edit Section" for Premise & Positioning (which already has spec data)', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    // Premise & Positioning has data (mock returns title+genre) → "Edit Section"
+    expect(await screen.findByTestId('blueprint-open-section-premise_positioning')).toBeInTheDocument();
+  });
+
+  it('Premise & Positioning section shows spec field data (title and genre)', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-section-card-premise_positioning');
+    expect(await screen.findByText('My Novel')).toBeInTheDocument();
+    expect(screen.getByText('Fantasy')).toBeInTheDocument();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Modal opens on section action
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections — modal opens on action', () => {
+  it('clicking "Edit Section" on Premise & Positioning opens the full-screen modal', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    expect(await screen.findByText(/Blueprint governs the novel design/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/Create Blueprint-linked working documents\. Blueprint remains authoritative/i),
-    ).toBeInTheDocument();
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    const modal = screen.getByTestId('blueprint-section-modal');
+    expect(modal).toBeInTheDocument();
+    // Modal labels itself as a Blueprint Section
+    expect(screen.getByText('Blueprint Section')).toBeInTheDocument();
+    // Modal aria-label identifies the section
+    expect(modal).toHaveAttribute('aria-label', expect.stringContaining('Premise & Positioning'));
   });
 
-  it('directly calls saveChildDocument API when Create Document is clicked — no workflow navigation', async () => {
+  it('clicking "Create Section" on a child-doc section opens the full-screen modal', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-create-section-cast'));
+    const modal = screen.getByTestId('blueprint-section-modal');
+    expect(modal).toBeInTheDocument();
+    // Modal header identifies the section
+    expect(modal).toHaveAttribute('aria-label', expect.stringContaining('Cast'));
+  });
+
+  it('modal is NOT visible before any section action is clicked', async () => {
+    renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
+    expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
+  });
+
+  it('clicking Cancel in the modal closes it', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<BlueprintPage />);
+
+    await user.click(await screen.findByTestId('blueprint-create-section-cast'));
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
+
+    await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
+    expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Modal saves through the correct API
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections — modal saves', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+
+  it('saving a child-doc section calls saveChildDocument (not navigate)', async () => {
     const { saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await screen.findByTestId('planning-docs-section');
+    await user.click(await screen.findByTestId('blueprint-create-section-cast'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-cast'));
 
-    // Click the first "Create Document" button
-    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
-    await user.click(createBtns[0]);
-
-    // Must call the API directly — NOT navigate to /new-run or show workflow UI
     await waitFor(() => {
       expect(vi.mocked(saveChildDocument)).toHaveBeenCalledTimes(1);
     });
-
-    // The guided workflow fallback text must NOT appear
-    expect(screen.queryByRole('button', { name: 'Start Guided Workflow' })).not.toBeInTheDocument();
+    // No workflow navigation
+    expect(screen.queryByRole('button', { name: /Start Guided Workflow/i })).not.toBeInTheDocument();
   });
 
-  it('does NOT show a workflow-expansion sub-menu when Create Document is clicked', async () => {
+  it('saving the spec-fields section calls saveArtifact (not saveChildDocument)', async () => {
+    const { saveArtifact, saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await screen.findByTestId('planning-docs-section');
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
 
-    const createBtns = screen.getAllByRole('button', { name: 'Create Document' });
-    await user.click(createBtns[0]);
-
-    // The old "Start Guided Workflow" expansion must not be present for any template
-    // that has a direct child-doc API mapping
-    expect(screen.queryByRole('button', { name: 'Start Guided Workflow' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(vi.mocked(saveArtifact)).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(saveChildDocument)).not.toHaveBeenCalled();
   });
 
-  it('shows Open/Edit button when child doc is returned by list API', async () => {
-    // Use chapter_outline_document — the chapter_outline template has no legacy artifact
-    // in this test's mock, so the child-doc card is rendered (not the artifact card).
-    const { listChildDocuments } = await import('../api/client');
-    vi.mocked(listChildDocuments).mockResolvedValueOnce({
-      documents: [{
-        metadata: {
-          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
-          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
-          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
-        },
-        chapter_count: 24,
-        target_word_count: 90000,
-        chapter_targets: [],
-        pov_plan: 'Third-person limited',
-        cliffhanger_cadence: '',
-      }],
-      total: 1,
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-
-    // chapter_outline template owns chapter_outline_document child docs
-    const editBtn = await screen.findByTestId('blueprint-edit-child-doc-chapter_outline');
-    expect(editBtn).toBeInTheDocument();
-    expect(editBtn).toHaveTextContent('Continue in Guided Workflow');
-    expect(screen.getByTestId('blueprint-child-doc-card-chapter_outline')).toBeInTheDocument();
-  });
-
-  it('routes child-doc edit actions to guided workflow instead of inline card editors', async () => {
-    const { listChildDocuments } = await import('../api/client');
-    const user = userEvent.setup();
-
-    vi.mocked(listChildDocuments).mockResolvedValueOnce({
-      documents: [{
-        metadata: {
-          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
-          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
-          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
-        },
-        chapter_count: 24,
-        target_word_count: 90000,
-        chapter_targets: [],
-        pov_plan: 'Third-person limited',
-        cliffhanger_cadence: '',
-      }],
-      total: 1,
-    } as never);
-
-    renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-edit-child-doc-chapter_outline'));
-    expect(screen.queryByLabelText('Chapter count')).not.toBeInTheDocument();
-  });
-
-
-
-  it('supports direct UI create path for all six canonical child-document types', async () => {
-    const { saveChildDocument, getArtifacts } = await import('../api/client');
+  it('supports create via modal for all six canonical child-doc sections', async () => {
+    const { saveChildDocument } = await import('../api/client');
     const user = userEvent.setup();
     useModeStore.getState().setMode('hybrid');
 
-    vi.mocked(getArtifacts).mockResolvedValue({
-      artifacts: [
-        {
-          artifact_id: 'SPEC-001',
-          type: 'novel_spec',
-          producer_step: 'spec',
-          checkpoint_id: 'CP-1',
-          lock_status: 'unlocked',
-          revision_count: 1,
-          updated_at: '2026-01-10T00:00:00Z',
-        },
-      ],
-    } as never);
-
     renderWithProviders(<BlueprintPage />);
+    await screen.findByTestId('blueprint-sections');
 
-    await screen.findByTestId('planning-docs-section');
-
-    const createButtons = screen.getAllByRole('button', { name: 'Create Document' });
-    expect(createButtons.length).toBeGreaterThanOrEqual(6);
-
-    const callsBefore = vi.mocked(saveChildDocument).mock.calls.length;
-    for (const button of createButtons.slice(0, 6)) {
-      await user.click(button);
-    }
-
-    await waitFor(() => expect(vi.mocked(saveChildDocument).mock.calls.length).toBeGreaterThanOrEqual(callsBefore + 6));
-
-    const createdTypes = vi.mocked(saveChildDocument).mock.calls.slice(callsBefore).map((call) => call[1]);
-    expect(createdTypes).toEqual([
-      'character_document',
+    const sectionKeys = [
+      'cast',
       'story_structure',
-      'chapter_outline_document',
+      'chapter_outline',
       'world_setting',
       'market_positioning',
       'revision_plan',
-    ]);
+    ];
+
+    let savedCount = 0;
+    for (const key of sectionKeys) {
+      await user.click(await screen.findByTestId(`blueprint-create-section-${key}`));
+      await user.click(screen.getByTestId(`blueprint-section-modal-save-${key}`));
+      savedCount++;
+      await waitFor(() =>
+        expect(vi.mocked(saveChildDocument).mock.calls.length).toBeGreaterThanOrEqual(savedCount),
+      );
+    }
+
+    const createdTypes = vi.mocked(saveChildDocument).mock.calls.map((call) => call[1]);
+    expect(createdTypes).toContain('character_document');
+    expect(createdTypes).toContain('story_structure');
+    expect(createdTypes).toContain('chapter_outline_document');
+    expect(createdTypes).toContain('world_setting');
+    expect(createdTypes).toContain('market_positioning');
+    expect(createdTypes).toContain('revision_plan');
   });
+});
 
-  it('keeps a canonical child document primary and demotes matching legacy artifacts to secondary links', async () => {
-    const { getArtifacts, listChildDocuments } = await import('../api/client');
+// ---------------------------------------------------------------------------
+// Section state when child doc exists
+// ---------------------------------------------------------------------------
 
-    vi.mocked(getArtifacts).mockResolvedValue({
-      artifacts: [
-        {
-          artifact_id: 'SPEC-001',
-          type: 'novel_spec',
-          producer_step: 'spec',
-          checkpoint_id: 'CP-1',
-          lock_status: 'unlocked',
-          revision_count: 1,
-          updated_at: '2026-01-10T00:00:00Z',
-        },
-        {
-          artifact_id: 'CHAR-LEGACY-001',
-          type: 'character_summary',
-          producer_step: 'planning',
-          checkpoint_id: 'CP-2',
-          lock_status: 'locked',
-          revision_count: 2,
-          updated_at: '2026-01-09T00:00:00Z',
-        },
-      ],
-    } as never);
+describe('Blueprint Sections — In progress state when child doc exists', () => {
+  it('shows "Edit Section" (not "Create Section") when chapter_outline child doc exists', async () => {
+    const { listChildDocuments } = await import('../api/client');
     vi.mocked(listChildDocuments).mockResolvedValueOnce({
       documents: [{
-        document_type: 'character_document',
         metadata: {
-          id: 'CHARDOC-001',
-          type: 'character_document',
-          status: 'active',
-          version: 'v1.0',
-          created: '2026-01-10T00:00:00Z',
-          updated: '2026-01-10T00:00:00Z',
-          depends_on: ['SPEC-001'],
-          tags: ['character-document'],
-          provenance: { source: 'generated', rights: 'owned' },
-          summary: 'Primary character document.',
+          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
+          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
+          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
         },
-        characters: [{ character_id: 'CHAR-1', name: 'Mara', role: 'Lead', wants: '', needs: '', wound: '', arc: '' }],
-        relationships: [],
+        chapter_count: 24,
+        target_word_count: 90000,
+        chapter_targets: [],
+        pov_plan: 'Third-person limited',
+        cliffhanger_cadence: '',
       }],
       total: 1,
     } as never);
 
     renderWithProviders(<BlueprintPage />);
 
-    expect(await screen.findByTestId('blueprint-child-doc-card-character_summary')).toBeInTheDocument();
-    expect(screen.getByTestId('blueprint-view-legacy-character_summary-0')).toHaveAttribute(
-      'href',
-      expect.stringContaining('artifact_id=CHAR-LEGACY-001'),
-    );
-    expect(
-      screen
-        .queryAllByRole('link', { name: 'Edit in Writing Studio' })
-        .some((link) => (link.getAttribute('href') ?? '').includes('CHAR-LEGACY-001')),
-    ).toBe(false);
+    // Should show "Edit Section" (not "Create Section") when child doc exists
+    const editBtn = await screen.findByTestId('blueprint-open-section-chapter_outline');
+    expect(editBtn).toHaveTextContent('Edit Section');
+    expect(screen.queryByTestId('blueprint-create-section-chapter_outline')).not.toBeInTheDocument();
   });
 
-  it.each<{
-    templateType: string;
-    docType: ChildDocumentType;
-  }>([
-    { templateType: 'character_summary', docType: 'character_document' },
-    { templateType: 'beat_sheet', docType: 'story_structure' },
-    { templateType: 'chapter_outline', docType: 'chapter_outline_document' },
-    { templateType: 'world_notes', docType: 'world_setting' },
-    { templateType: 'theme_statement', docType: 'market_positioning' },
-    { templateType: 'revision_plan', docType: 'revision_plan' },
-  ])('supports create then routes edits to guided workflow for $docType', async ({ templateType, docType }) => {
-    const { getArtifacts, listChildDocuments, saveChildDocument } = await import('../api/client');
+  it('clicking "Edit Section" on existing child doc section opens modal with editor', async () => {
+    const { listChildDocuments } = await import('../api/client');
     const user = userEvent.setup();
-    const childDocs = new Map<ChildDocumentType, Record<string, unknown>>();
 
-    vi.mocked(getArtifacts).mockResolvedValue({
-      artifacts: [
-        {
-          artifact_id: 'SPEC-001',
-          type: 'novel_spec',
-          producer_step: 'spec',
-          checkpoint_id: 'CP-1',
-          lock_status: 'unlocked',
-          revision_count: 1,
-          updated_at: '2026-01-10T00:00:00Z',
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({
+      documents: [{
+        metadata: {
+          id: 'CO-001', type: 'chapter_outline_document', status: 'draft', version: '1',
+          created: '2026-01-01T00:00:00Z', updated: '2026-01-01T00:00:00Z',
+          depends_on: [], tags: [], provenance: { source: '', rights: '' }, summary: '',
         },
-      ],
+        chapter_count: 24,
+        target_word_count: 90000,
+        chapter_targets: [],
+        pov_plan: 'Third-person limited',
+        cliffhanger_cadence: '',
+      }],
+      total: 1,
     } as never);
-    vi.mocked(listChildDocuments).mockImplementation(async () => ({
-      documents: [...childDocs.entries()].map(([type, document]) => ({ ...document, document_type: type })),
-      total: childDocs.size,
-    }) as never);
-    vi.mocked(saveChildDocument).mockImplementation(async (_projectId, type, body) => {
-      childDocs.set(type, JSON.parse(JSON.stringify(body)) as Record<string, unknown>);
-      return {
-        project_id: 'PROJ-001',
-        document_type: type,
-        document: childDocs.get(type),
-      } as never;
-    });
 
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId(`blueprint-create-${templateType}`));
-    await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalledWith(
-      'PROJ-001',
-      docType,
-      expect.objectContaining({ metadata: expect.objectContaining({ type: docType }) }),
-    ));
+    await user.click(await screen.findByTestId('blueprint-open-section-chapter_outline'));
 
-    await user.click(screen.getByTestId(`blueprint-edit-child-doc-${templateType}`));
-    expect(screen.queryByTestId(`blueprint-save-child-doc-${templateType}`)).not.toBeInTheDocument();
+    // Modal is open
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
+    // Editor shows the chapter count field (NOT an inline card expansion)
+    expect(screen.getByLabelText('Chapter count')).toBeInTheDocument();
   });
+});
 
-  it('scene_cards has no canonical child-doc type: shows workflow path, not Create Document', async () => {
+// ---------------------------------------------------------------------------
+// "Generate Blueprint first" when no spec artifact
+// ---------------------------------------------------------------------------
+
+describe('Blueprint Sections — Generate Blueprint first gate', () => {
+  it('shows "Generate Blueprint first" link for child-doc sections when no spec artifact exists', async () => {
+    const { getArtifacts } = await import('../api/client');
+    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] } as never);
+
     renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('planning-docs-section');
+    await screen.findByTestId('blueprint-sections');
 
-    // scene_cards must NOT have a "Create Document" button (it has no canonical child-doc type)
-    expect(screen.queryByTestId('blueprint-create-scene_cards')).not.toBeInTheDocument();
-    // It must show the workflow path instead
-    expect(screen.getAllByRole('button', { name: 'Continue in Guided Workflow' }).length).toBeGreaterThan(0);
+    const links = screen.getAllByRole('link', { name: /Generate Blueprint first/i });
+    expect(links.length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: /Create Section/i })).not.toBeInTheDocument();
   });
 });

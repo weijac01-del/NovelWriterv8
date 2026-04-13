@@ -1,0 +1,463 @@
+/**
+ * BlueprintSectionModal
+ *
+ * Full-screen modal editor for a single Blueprint section.
+ *
+ * Product contract:
+ * – Occupies essentially the full screen so the user feels they are editing
+ *   a dedicated governed section of their Blueprint — not a tiny widget or
+ *   a Writing Studio document.
+ * – Clearly identifies the section by name and labels it "Blueprint Section".
+ * – Has a clean Save / Cancel pattern.
+ * – Supports scrolling inside the modal body.
+ * – Does NOT route to Writing Studio, artifact detail pages, or guided
+ *   workflow. The user stays in the Blueprint product context.
+ */
+
+import { useState, useCallback, useEffect } from 'react';
+import type { ChildDocumentType } from '../../types/api';
+import type { BlueprintSectionDef } from '../../config/blueprintSections';
+import type { ChildDocEditorProps } from './MarketPositioningEditor';
+import type { BookDesignFieldDef } from './BookDesignFields';
+
+import {
+  BOOK_DESIGN_EDIT_GROUPS,
+  BOOK_DESIGN_FIELD_MAP,
+  NUMERIC_DESIGN_FIELDS,
+  findFieldMatch,
+  getFieldLocations,
+  cloneArtifactForSave,
+  setFieldAtLocation,
+  deleteFieldAtLocation,
+  locationsMatch,
+} from './BookDesignFields';
+
+import { CharacterDocumentEditor } from './CharacterDocumentEditor';
+import { StoryStructureEditor } from './StoryStructureEditor';
+import { ChapterOutlineEditor } from './ChapterOutlineEditor';
+import { WorldSettingEditor } from './WorldSettingEditor';
+import { MarketPositioningEditor } from './MarketPositioningEditor';
+import { RevisionPlanEditor } from './RevisionPlanEditor';
+
+// ---------------------------------------------------------------------------
+// Styles
+// ---------------------------------------------------------------------------
+
+const overlayStyle: React.CSSProperties = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: 1000,
+  background: 'rgba(0,0,0,0.45)',
+  display: 'flex',
+  alignItems: 'flex-start',
+  justifyContent: 'center',
+  overflowY: 'auto',
+  padding: '2rem 1rem',
+};
+
+const dialogStyle: React.CSSProperties = {
+  position: 'relative',
+  width: '100%',
+  maxWidth: 900,
+  minHeight: '70vh',
+  background: 'var(--color-surface, #fff)',
+  borderRadius: 'var(--radius-lg, 12px)',
+  boxShadow: '0 24px 64px rgba(0,0,0,0.22)',
+  display: 'flex',
+  flexDirection: 'column',
+};
+
+const modalHeaderStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'flex-start',
+  justifyContent: 'space-between',
+  padding: '1.25rem 1.5rem 1rem',
+  borderBottom: '1px solid var(--color-border, #e5e7eb)',
+  gap: '1rem',
+  flexShrink: 0,
+};
+
+const modalBodyStyle: React.CSSProperties = {
+  flex: 1,
+  overflowY: 'auto',
+  padding: '1.5rem',
+};
+
+const modalFooterStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.75rem',
+  padding: '1rem 1.5rem',
+  borderTop: '1px solid var(--color-border, #e5e7eb)',
+  flexShrink: 0,
+};
+
+const inputStyle: React.CSSProperties = {
+  display: 'block',
+  width: '100%',
+  padding: '6px 10px',
+  border: '1px solid var(--color-border, #d0d0d0)',
+  borderRadius: 6,
+  fontSize: '0.85rem',
+  lineHeight: 1.5,
+  background: 'var(--color-input-bg, #fafafa)',
+};
+
+// ---------------------------------------------------------------------------
+// Helpers — spec field draft
+// ---------------------------------------------------------------------------
+
+function buildSpecDraft(specDetail: Record<string, unknown> | undefined): {
+  draft: Record<string, string>;
+  originalKeys: Set<string>;
+  originalLocations: Record<string, { containerKey: string | null; key: string } | null>;
+} {
+  const draft: Record<string, string> = {};
+  const originalKeys = new Set<string>();
+  const originalLocations: Record<string, { containerKey: string | null; key: string } | null> = {};
+
+  for (const group of BOOK_DESIGN_EDIT_GROUPS) {
+    for (const fieldDef of group.fields) {
+      const match = specDetail ? findFieldMatch(specDetail, fieldDef) : null;
+      const value = match?.value ?? '';
+      draft[fieldDef.key] = value;
+      originalLocations[fieldDef.key] = match ? { containerKey: match.containerKey, key: match.key } : null;
+      if (value !== '') originalKeys.add(fieldDef.key);
+    }
+  }
+
+  return { draft, originalKeys, originalLocations };
+}
+
+/** Compute the merged artifact payload ready for saveArtifact(). */
+function computeSpecPayload(
+  specDetail: Record<string, unknown>,
+  draft: Record<string, string>,
+  originalKeys: Set<string>,
+  originalLocations: Record<string, { containerKey: string | null; key: string } | null>,
+): Record<string, unknown> {
+  const payload = cloneArtifactForSave(specDetail);
+
+  for (const [key, value] of Object.entries(draft)) {
+    const fieldDef = BOOK_DESIGN_FIELD_MAP.get(key);
+    if (!fieldDef) continue;
+    const trimmed = typeof value === 'string' ? value.trim() : value;
+    if (!trimmed && !originalKeys.has(key)) continue;
+
+    const numericValue = Number(value);
+    const parsed =
+      NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue) && trimmed !== ''
+        ? numericValue
+        : value;
+
+    const targetLocation = originalLocations[key] ?? { containerKey: null, key };
+    setFieldAtLocation(payload, targetLocation, parsed);
+
+    const fieldLocs = getFieldLocations(fieldDef);
+    for (const location of fieldLocs) {
+      if (locationsMatch(location, targetLocation)) continue;
+      deleteFieldAtLocation(payload, location);
+    }
+  }
+
+  return payload;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers — child-doc draft
+// ---------------------------------------------------------------------------
+
+function buildChildDocDraft(childDoc: Record<string, unknown> | undefined): Record<string, unknown> {
+  if (!childDoc) return {};
+  // Strip envelope metadata — expose only domain payload fields to the editor
+  const {
+    metadata: _m,
+    governance: _g,
+    dependencies: _d,
+    parent_blueprint_id: _p,
+    document_type: _dt,
+    ...payload
+  } = childDoc as Record<string, unknown>;
+  return { ...payload };
+}
+
+// ---------------------------------------------------------------------------
+// Props
+// ---------------------------------------------------------------------------
+
+export interface BlueprintSectionModalProps {
+  section: BlueprintSectionDef;
+  isOpen: boolean;
+  isSaving: boolean;
+
+  /** Spec artifact payload — used only for spec_fields sections. */
+  specDetail: Record<string, unknown> | undefined;
+  /** Called with the ready-to-save merged artifact payload. */
+  onSaveSpecFields: (mergedPayload: Record<string, unknown>) => void;
+
+  /** Child document data — used only for child_document sections. */
+  childDoc: Record<string, unknown> | undefined;
+  /** Called with the ready-to-save child-doc domain payload (no envelope). */
+  onSaveChildDoc: (draft: Record<string, unknown>) => void;
+
+  onClose: () => void;
+}
+
+// ---------------------------------------------------------------------------
+// Main component
+// ---------------------------------------------------------------------------
+
+export function BlueprintSectionModal({
+  section,
+  isOpen,
+  isSaving,
+  specDetail,
+  onSaveSpecFields,
+  childDoc,
+  onSaveChildDoc,
+  onClose,
+}: BlueprintSectionModalProps) {
+  const isSpecFields = section.persistence.type === 'spec_fields';
+
+  // --- Spec-fields state ---
+  const [specDraft, setSpecDraft] = useState<Record<string, string>>({});
+  const [originalKeys, setOriginalKeys] = useState<Set<string>>(new Set());
+  const [originalLocations, setOriginalLocations] = useState<
+    Record<string, { containerKey: string | null; key: string } | null>
+  >({});
+
+  // --- Child-doc state ---
+  const [childDocDraft, setChildDocDraft] = useState<Record<string, unknown>>({});
+
+  // Hydrate draft when modal opens
+  useEffect(() => {
+    if (!isOpen) return;
+    if (isSpecFields) {
+      const { draft, originalKeys: ok, originalLocations: ol } = buildSpecDraft(specDetail);
+      setSpecDraft(draft);
+      setOriginalKeys(ok);
+      setOriginalLocations(ol);
+    } else {
+      setChildDocDraft(buildChildDocDraft(childDoc));
+    }
+    // Re-hydrate only when the section changes or the modal re-opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, section.key]);
+
+  // --- Save handlers ---
+  const handleSaveSpec = useCallback(() => {
+    if (!specDetail) return;
+    const payload = computeSpecPayload(specDetail, specDraft, originalKeys, originalLocations);
+    onSaveSpecFields(payload);
+  }, [specDetail, specDraft, originalKeys, originalLocations, onSaveSpecFields]);
+
+  const handleChildDocChange = useCallback((field: string, value: unknown) => {
+    setChildDocDraft((prev) => ({ ...prev, [field]: value }));
+  }, []);
+
+  const handleSaveChildDoc = useCallback(() => {
+    onSaveChildDoc(childDocDraft);
+  }, [childDocDraft, onSaveChildDoc]);
+
+  if (!isOpen) return null;
+
+  const handleSave = isSpecFields ? handleSaveSpec : handleSaveChildDoc;
+
+  return (
+    <div
+      style={overlayStyle}
+      data-testid="blueprint-section-modal-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        style={dialogStyle}
+        data-testid="blueprint-section-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${section.label} — Blueprint Section`}
+      >
+        {/* ── Header ── */}
+        <div style={modalHeaderStyle}>
+          <div>
+            <div
+              style={{
+                fontSize: '0.65rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: 'var(--color-text-muted)',
+                marginBottom: 6,
+              }}
+            >
+              Blueprint Section
+            </div>
+            <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span aria-hidden="true">{section.icon}</span>
+              {section.label}
+            </h2>
+            <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+              {section.description}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            style={{ flexShrink: 0, marginTop: 2 }}
+            onClick={onClose}
+            aria-label="Close section editor"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* ── Body ── */}
+        <div style={modalBodyStyle}>
+          {isSpecFields ? (
+            <SpecFieldsEditor
+              specDraft={specDraft}
+              setSpecDraft={setSpecDraft}
+              inputStyle={inputStyle}
+            />
+          ) : (
+            <ChildDocEditorDispatch
+              childDocType={
+                (section.persistence as Extract<typeof section.persistence, { type: 'child_document' }>)
+                  .childDocType
+              }
+              draft={childDocDraft}
+              onChange={handleChildDocChange}
+            />
+          )}
+        </div>
+
+        {/* ── Footer ── */}
+        <div style={modalFooterStyle}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={isSaving}
+            data-testid={`blueprint-section-modal-save-${section.key}`}
+            onClick={handleSave}
+          >
+            {isSaving ? 'Saving…' : 'Save Section'}
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={isSaving}
+            data-testid="blueprint-section-modal-cancel"
+            onClick={onClose}
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Spec-fields editor (Premise & Positioning)
+// ---------------------------------------------------------------------------
+
+interface SpecFieldsEditorProps {
+  specDraft: Record<string, string>;
+  setSpecDraft: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+  inputStyle: React.CSSProperties;
+}
+
+function SpecFieldsEditor({ specDraft, setSpecDraft, inputStyle: is }: SpecFieldsEditorProps) {
+  return (
+    <div data-testid="blueprint-edit-form">
+      {BOOK_DESIGN_EDIT_GROUPS.map((group) => (
+        <div
+          key={group.label}
+          data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+          style={{ marginBottom: '1.75rem' }}
+        >
+          <div
+            style={{
+              fontWeight: 700,
+              fontSize: '0.65rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: 'var(--color-text-muted)',
+              marginBottom: '0.75rem',
+            }}
+          >
+            {group.label}
+          </div>
+          <div
+            style={{
+              display: 'grid',
+              gap: '0.85rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+            }}
+          >
+            {group.fields.map((fieldDef: BookDesignFieldDef) => (
+              <label key={fieldDef.key} style={{ display: 'block' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.3rem' }}>
+                  {fieldDef.label}
+                </div>
+                {fieldDef.inputType === 'textarea' ? (
+                  <textarea
+                    aria-label={fieldDef.label}
+                    rows={3}
+                    style={{ ...is, resize: 'vertical' }}
+                    value={specDraft[fieldDef.key] ?? ''}
+                    onChange={(e) =>
+                      setSpecDraft((prev) => ({ ...prev, [fieldDef.key]: e.target.value }))
+                    }
+                  />
+                ) : (
+                  <input
+                    aria-label={fieldDef.label}
+                    type={fieldDef.inputType === 'number' ? 'number' : 'text'}
+                    style={is}
+                    value={specDraft[fieldDef.key] ?? ''}
+                    onChange={(e) =>
+                      setSpecDraft((prev) => ({ ...prev, [fieldDef.key]: e.target.value }))
+                    }
+                  />
+                )}
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Child-doc editor dispatcher
+// ---------------------------------------------------------------------------
+
+interface ChildDocEditorDispatchProps {
+  childDocType: ChildDocumentType;
+  draft: Record<string, unknown>;
+  onChange: ChildDocEditorProps['onChange'];
+}
+
+function ChildDocEditorDispatch({ childDocType, draft, onChange }: ChildDocEditorDispatchProps) {
+  switch (childDocType) {
+    case 'character_document':
+      return <CharacterDocumentEditor draft={draft} onChange={onChange} />;
+    case 'story_structure':
+      return <StoryStructureEditor draft={draft} onChange={onChange} />;
+    case 'chapter_outline_document':
+      return <ChapterOutlineEditor draft={draft} onChange={onChange} />;
+    case 'world_setting':
+      return <WorldSettingEditor draft={draft} onChange={onChange} />;
+    case 'market_positioning':
+      return <MarketPositioningEditor draft={draft} onChange={onChange} />;
+    case 'revision_plan':
+      return <RevisionPlanEditor draft={draft} onChange={onChange} />;
+    default:
+      return (
+        <p className="text-sm text-muted">No editor available for this section type.</p>
+      );
+  }
+}

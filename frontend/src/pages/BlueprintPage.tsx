@@ -1,7 +1,26 @@
+/**
+ * BlueprintPage
+ *
+ * Blueprint is the project's governing design surface — not a Writing Studio
+ * document and not a normal binder document.
+ *
+ * This page renders the Blueprint Sections grid.  Each section is a
+ * Blueprint-owned editable module backed either by the core spec artifact
+ * (Premise & Positioning) or by a canonical child document.  All editing
+ * happens in a full-screen Blueprint Section modal — never in Writing Studio
+ * and never through an artifact detail route.
+ */
+
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { getArtifacts, getArtifactDetail, listChildDocuments, saveArtifact, saveChildDocument } from '../api/client';
+import {
+  getArtifacts,
+  getArtifactDetail,
+  listChildDocuments,
+  saveArtifact,
+  saveChildDocument,
+} from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
@@ -14,333 +33,77 @@ import { useModeStore } from '../store/modeStore';
 import { buildChildDocumentPayload } from '../utils/childDocuments';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
-import {
-  formatArtifactType,
-  formatChildDocumentStatus,
-  formatLockStatus,
-  formatPersistenceMode,
-  formatSpecLockLabel,
-} from '../utils/displayLabels';
-import type { ArtifactSummary, ChildDocumentType } from '../types/api';
-import { CHILD_DOCUMENT_DESCRIPTIONS, CHILD_DOCUMENT_LABELS } from '../types/api';
+import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
+import type { ChildDocumentType } from '../types/api';
+import { CHILD_DOCUMENT_LABELS } from '../types/api';
 import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
+import { BlueprintSectionModal } from '../components/blueprint/BlueprintSectionModal';
+import {
+  BLUEPRINT_SECTIONS,
+  type BlueprintSectionDef,
+} from '../config/blueprintSections';
+import {
+  BOOK_DESIGN_EDIT_GROUPS,
+  getFieldFromArtifact,
+} from '../components/blueprint/BookDesignFields';
 
-interface PlanningDocTemplate {
-  /** Legacy artifact type key — used for artifact lookup and mode-policy filtering. */
-  readonly type: string;
-  readonly label: string;
-  readonly description: string;
-  /**
-   * Canonical child-document type this template maps to.
-   * null → no direct child-doc creation; falls back to the guided-workflow path.
-   */
-  readonly childDocType: ChildDocumentType | null;
+/* ------------------------------------------------------------------ */
+/*  Section state helpers                                               */
+/* ------------------------------------------------------------------ */
+
+type SectionState = 'not_started' | 'in_progress';
+
+function getSpecFieldsSectionState(
+  specArtifact: { artifact_id: string } | null,
+  specDetail: Record<string, unknown> | undefined,
+): SectionState {
+  if (!specArtifact) return 'not_started';
+  if (!specDetail) return 'not_started';
+  // "In progress" if any canonical field has a non-empty value
+  for (const group of BOOK_DESIGN_EDIT_GROUPS) {
+    for (const fieldDef of group.fields) {
+      if (getFieldFromArtifact(specDetail, fieldDef.key)) return 'in_progress';
+    }
+  }
+  return 'not_started';
 }
 
-/**
- * Planning document templates surfaced on the Blueprint page.
- *
- * Each entry with childDocType !== null maps directly to one of the six canonical
- * Phase 5 child-document types.  scene_cards has no canonical child-doc type in
- * the current repo contract and is therefore workflow-generated only.
- */
-const PLANNING_DOC_TEMPLATES: readonly PlanningDocTemplate[] = [
-  {
-    type: 'character_summary',
-    label: CHILD_DOCUMENT_LABELS.character_document,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.character_document,
-    childDocType: 'character_document',
-  },
-  {
-    type: 'beat_sheet',
-    label: CHILD_DOCUMENT_LABELS.story_structure,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.story_structure,
-    childDocType: 'story_structure',
-  },
-  {
-    type: 'chapter_outline',
-    label: CHILD_DOCUMENT_LABELS.chapter_outline_document,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.chapter_outline_document,
-    childDocType: 'chapter_outline_document',
-  },
-  {
-    type: 'world_notes',
-    label: CHILD_DOCUMENT_LABELS.world_setting,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.world_setting,
-    childDocType: 'world_setting',
-  },
-  {
-    type: 'theme_statement',
-    label: CHILD_DOCUMENT_LABELS.market_positioning,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.market_positioning,
-    childDocType: 'market_positioning',
-  },
-  {
-    type: 'revision_plan',
-    label: CHILD_DOCUMENT_LABELS.revision_plan,
-    description: CHILD_DOCUMENT_DESCRIPTIONS.revision_plan,
-    childDocType: 'revision_plan',
-  },
-  {
-    // scene_cards has no canonical child-document type in the current Phase 5 contract.
-    // It remains workflow-generated only until a dedicated child-doc type is introduced.
-    type: 'scene_cards',
-    label: 'Scene Cards',
-    description: 'Detailed scene breakdowns — generated by the guided workflow.',
-    childDocType: null,
-  },
-] as const;
-
-const FOUNDATION_DOC_ICONS: Record<string, string> = {
-  character_summary: '👥',
-  beat_sheet: '🧭',
-  chapter_outline: '🗂️',
-  world_notes: '🌍',
-  theme_statement: '🎯',
-  revision_plan: '🛠️',
-  scene_cards: '🧩',
-};
-
-/** Planning / structural document types that live under the Blueprint umbrella. */
-const BLUEPRINT_ARTIFACT_TYPES = new Set([
-  'novel_spec',
-  'beat_sheet',
-  'character_summary',
-  'chapter_outline',
-  'world_notes',
-  'theme_statement',
-  'scene_cards',
-]);
-
-function artifactIsBlueprint(a: ArtifactSummary): boolean {
-  return BLUEPRINT_ARTIFACT_TYPES.has(a.type);
+function getSectionBadgeProps(state: SectionState): { label: string; variant: 'neutral' | 'info' } {
+  if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
+  return { label: 'Not started', variant: 'neutral' };
 }
 
 /* ------------------------------------------------------------------ */
-/*  Book Design field registry                                         */
+/*  Section card — compact summary for view mode                       */
 /* ------------------------------------------------------------------ */
 
-/**
- * One entry in the canonical Book Design field registry.
- * Edit mode is built entirely from this registry, so all fields are shown
- * regardless of whether they are present in the current spec payload.
- */
-interface BookDesignFieldDef {
-  readonly key: string;
-  readonly label: string;
-  /** Controls which input widget is rendered in edit mode. */
-  readonly inputType: 'text' | 'textarea' | 'number';
-  /** Semantic group label — must match a DESIGN_GROUPS entry. */
-  readonly group: string;
-  /** Legacy storage keys accepted for hydration and preserved on save when present. */
-  readonly aliases?: readonly string[];
+interface SpecFieldsSummaryProps {
+  specDetail: Record<string, unknown> | undefined;
 }
 
-/**
- * Canonical Book Design field registry.
- * This is the authoritative list of fields that must appear in edit mode.
- * Fields absent from the spec artifact are shown as blank inputs so they
- * can be authored and saved without requiring a prior workflow run.
- */
-const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
-  // Identity
-  { key: 'title',            label: 'Title',             inputType: 'text',     group: 'Identity' },
-  { key: 'genre',            label: 'Genre',             inputType: 'text',     group: 'Identity' },
-  { key: 'subgenre',         label: 'Subgenre',          inputType: 'text',     group: 'Identity' },
-  { key: 'audience',         label: 'Audience',          inputType: 'text',     group: 'Identity',      aliases: ['target_audience'] },
-  // Concept
-  { key: 'premise',          label: 'Premise',           inputType: 'textarea', group: 'Concept' },
-  { key: 'logline',          label: 'Logline',           inputType: 'textarea', group: 'Concept' },
-  { key: 'concept',          label: 'Concept',           inputType: 'textarea', group: 'Concept' },
-  { key: 'synopsis',         label: 'Synopsis',          inputType: 'textarea', group: 'Concept' },
-  // Structure
-  { key: 'structure_model',  label: 'Structure Model',   inputType: 'text',     group: 'Structure' },
-  { key: 'target_word_count',label: 'Target Word Count', inputType: 'number',   group: 'Structure',     aliases: ['word_count', 'word_count_target'] },
-  { key: 'target_chapters',  label: 'Target Chapters',   inputType: 'number',   group: 'Structure',     aliases: ['chapter_count', 'target_chapter_count', 'num_chapters'] },
-  // Style & Voice
-  { key: 'tone',             label: 'Tone',              inputType: 'text',     group: 'Style & Voice' },
-  { key: 'point_of_view',    label: 'Point of View',     inputType: 'text',     group: 'Style & Voice', aliases: ['pov'] },
-  { key: 'narrative_style',  label: 'Narrative Style',   inputType: 'text',     group: 'Style & Voice' },
-  // Core Elements
-  { key: 'protagonist',      label: 'Protagonist',       inputType: 'text',     group: 'Core Elements' },
-  { key: 'setting',          label: 'Setting',           inputType: 'text',     group: 'Core Elements' },
-  { key: 'central_conflict', label: 'Central Conflict',  inputType: 'textarea', group: 'Core Elements', aliases: ['conflict'] },
-  { key: 'themes',           label: 'Themes',            inputType: 'text',     group: 'Core Elements', aliases: ['theme'] },
-] as const;
+function SpecFieldsSummary({ specDetail }: SpecFieldsSummaryProps) {
+  if (!specDetail) return null;
+  const title = getFieldFromArtifact(specDetail, 'title');
+  const genre = getFieldFromArtifact(specDetail, 'genre');
+  const subgenre = getFieldFromArtifact(specDetail, 'subgenre');
+  const premise = getFieldFromArtifact(specDetail, 'premise');
 
-/** Canonical group ordering — controls the display order for both view and edit modes. */
-const DESIGN_GROUPS: ReadonlyArray<{ label: string }> = [
-  { label: 'Identity' },
-  { label: 'Concept' },
-  { label: 'Structure' },
-  { label: 'Style & Voice' },
-  { label: 'Core Elements' },
-] as const;
+  if (!title && !genre && !premise) return null;
 
-interface DesignField {
-  key: string;
-  label: string;
-  value: string;
-  isLong: boolean;
+  return (
+    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: 8 }}>
+      {title && <div style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: 2 }}>{title}</div>}
+      {(genre || subgenre) && (
+        <div>{[genre, subgenre].filter(Boolean).join(' · ')}</div>
+      )}
+      {premise && (
+        <div style={{ marginTop: 4 }}>
+          {premise.length > 120 ? premise.slice(0, 120) + '…' : premise}
+        </div>
+      )}
+    </div>
+  );
 }
-
-interface DesignGroup {
-  label: string;
-  fields: DesignField[];
-}
-
-interface ArtifactFieldLocation {
-  containerKey: (typeof SPEC_PAYLOAD_CONTAINERS)[number] | null;
-  key: string;
-}
-
-interface ArtifactFieldMatch extends ArtifactFieldLocation {
-  value: string;
-}
-
-function formatFieldValue(value: unknown): string | null {
-  if (value == null || value === '') return null;
-  if (typeof value === 'string') return value;
-  if (typeof value === 'number') return value.toLocaleString();
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
-  if (Array.isArray(value)) {
-    if (value.length === 0) return null;
-    return value.map((v) => (typeof v === 'string' ? v : JSON.stringify(v))).join(', ');
-  }
-  if (typeof value === 'object') return null;
-  return String(value);
-}
-
-const SPEC_PAYLOAD_CONTAINERS = ['novel_spec', 'spec', 'blueprint', 'design'] as const;
-const BOOK_DESIGN_FIELD_MAP = new Map(BOOK_DESIGN_FIELDS.map((field) => [field.key, field] as const));
-const BOOK_DESIGN_FIELD_LOCATIONS = new Map(
-  BOOK_DESIGN_FIELDS.map((field) => {
-    const aliases = field.aliases ?? [];
-    const locations: ArtifactFieldLocation[] = [
-      { containerKey: null, key: field.key },
-      ...SPEC_PAYLOAD_CONTAINERS.map((containerKey) => ({ containerKey, key: field.key })),
-      ...aliases.map((key) => ({ containerKey: null, key })),
-      ...SPEC_PAYLOAD_CONTAINERS.flatMap((containerKey) => aliases.map((key) => ({ containerKey, key }))),
-    ];
-    return [field.key, locations] as const;
-  }),
-);
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value);
-}
-
-function getFieldLocations(fieldDef: BookDesignFieldDef): ArtifactFieldLocation[] {
-  return BOOK_DESIGN_FIELD_LOCATIONS.get(fieldDef.key)!;
-}
-
-function getLocationRecord(
-  artifact: Record<string, unknown>,
-  location: ArtifactFieldLocation,
-): Record<string, unknown> | null {
-  if (!location.containerKey) return artifact;
-  const nested = artifact[location.containerKey];
-  return isRecord(nested) ? nested : null;
-}
-
-function findFieldMatch(
-  artifact: Record<string, unknown>,
-  fieldDef: BookDesignFieldDef,
-): ArtifactFieldMatch | null {
-  for (const location of getFieldLocations(fieldDef)) {
-    const record = getLocationRecord(artifact, location);
-    if (!record) continue;
-    const value = formatFieldValue(record[location.key]);
-    if (!value) continue;
-    return { ...location, value };
-  }
-  return null;
-}
-
-function cloneArtifactForSave(artifact: Record<string, unknown>): Record<string, unknown> {
-  const payload = { ...artifact };
-  for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
-    if (isRecord(payload[containerKey])) {
-      payload[containerKey] = { ...(payload[containerKey] as Record<string, unknown>) };
-    }
-  }
-  return payload;
-}
-
-function setFieldAtLocation(
-  artifact: Record<string, unknown>,
-  location: ArtifactFieldLocation,
-  value: unknown,
-) {
-  const record = getLocationRecord(artifact, location);
-  if (!record) return;
-  record[location.key] = value;
-}
-
-function deleteFieldAtLocation(
-  artifact: Record<string, unknown>,
-  location: ArtifactFieldLocation,
-) {
-  const record = getLocationRecord(artifact, location);
-  if (!record) return;
-  delete record[location.key];
-}
-
-function locationsMatch(a: ArtifactFieldLocation, b: ArtifactFieldLocation): boolean {
-  return a.containerKey === b.containerKey && a.key === b.key;
-}
-
-/**
- * Reads a single field value from a spec artifact payload.
- * Checks the top level first, then each nested spec container.
- * Returns an empty string if the field is absent or empty everywhere.
- */
-function getFieldFromArtifact(artifact: Record<string, unknown>, key: string): string {
-  const fieldDef = BOOK_DESIGN_FIELD_MAP.get(key);
-  if (!fieldDef) {
-    const top = formatFieldValue(artifact[key]);
-    if (top) return top;
-    for (const containerKey of SPEC_PAYLOAD_CONTAINERS) {
-      const nested = artifact[containerKey];
-      if (isRecord(nested)) {
-        const nestedVal = formatFieldValue(nested[key]);
-        if (nestedVal) return nestedVal;
-      }
-    }
-    return '';
-  }
-  return findFieldMatch(artifact, fieldDef)?.value ?? '';
-}
-
-/**
- * Static edit groups derived from the canonical field registry.
- * These are computed once at module load and used for every edit-mode render,
- * so all canonical fields are shown regardless of which fields exist in the artifact.
- */
-const BOOK_DESIGN_EDIT_GROUPS: ReadonlyArray<{
-  readonly label: string;
-  readonly fields: readonly BookDesignFieldDef[];
-}> = (() => {
-  const groupMap = new Map<string, BookDesignFieldDef[]>();
-  for (const fieldDef of BOOK_DESIGN_FIELDS) {
-    if (!groupMap.has(fieldDef.group)) groupMap.set(fieldDef.group, []);
-    groupMap.get(fieldDef.group)!.push(fieldDef);
-  }
-  return DESIGN_GROUPS
-    .map((g) => {
-      const fields = groupMap.get(g.label);
-      return fields && fields.length > 0 ? { label: g.label, fields } : null;
-    })
-    .filter((g): g is { label: string; fields: BookDesignFieldDef[] } => g != null);
-})();
-
-// Numeric save coercion follows the canonical editor model; aliases reuse their canonical field's input type.
-const NUMERIC_DESIGN_FIELDS = new Set(
-  BOOK_DESIGN_FIELDS
-    .filter((field) => field.inputType === 'number')
-    .map((field) => field.key),
-);
-
 
 /* ------------------------------------------------------------------ */
 /*  Page component                                                     */
@@ -362,15 +125,17 @@ export function BlueprintPage() {
   const {
     handoff,
     isExportReady,
-    actions,
     isSpecLocked,
     blueprintPersistence,
   } = useProjectHandoffState(currentProjectId);
+
   const modePolicy = useModeStore((s) => s.policy);
   const hiddenDocTypes = useMemo(
     () => new Set(modePolicy?.hidden_document_types ?? []),
     [modePolicy?.hidden_document_types],
   );
+
+  /* ── Data queries ── */
 
   const artifactsQuery = useQuery({
     queryKey: ['blueprint-artifacts', currentProjectId],
@@ -378,30 +143,10 @@ export function BlueprintPage() {
     enabled: hasProject,
   });
 
-  const specArtifact = useMemo(() => {
-    return (artifactsQuery.data?.artifacts ?? []).find((a) => a.type === 'novel_spec') ?? null;
-  }, [artifactsQuery.data?.artifacts]);
-
-  const planningDocs = useMemo(() => {
-    return (artifactsQuery.data?.artifacts ?? []).filter(
-      (a) => artifactIsBlueprint(a) && a.type !== 'novel_spec',
-    );
-  }, [artifactsQuery.data?.artifacts]);
-
-  // Group planning docs by type, preserving all artifacts (not just one per type).
-  const planningDocsByType = useMemo(() => {
-    const map = new Map<string, ArtifactSummary[]>();
-    planningDocs.forEach((doc) => {
-      const group = map.get(doc.type) ?? [];
-      group.push(doc);
-      map.set(doc.type, group);
-    });
-    // Sort each group by updated_at descending so the most recent appears first.
-    for (const group of map.values()) {
-      group.sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''));
-    }
-    return map;
-  }, [planningDocs]);
+  const specArtifact = useMemo(
+    () => (artifactsQuery.data?.artifacts ?? []).find((a) => a.type === 'novel_spec') ?? null,
+    [artifactsQuery.data?.artifacts],
+  );
 
   const specDetailQuery = useQuery({
     queryKey: ['blueprint-spec-detail', specArtifact?.artifact_id],
@@ -409,148 +154,113 @@ export function BlueprintPage() {
     enabled: !!specArtifact,
   });
 
-  /**
-   * View-mode groups: registry fields filtered to those with values in the current artifact.
-   * Empty fields are omitted so the view is not cluttered with blank placeholders.
-   */
-  const viewGroups = useMemo<DesignGroup[]>(() => {
-    const artifact = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
-    if (!artifact) return [];
-    const result: DesignGroup[] = [];
-    for (const { label, fields } of BOOK_DESIGN_EDIT_GROUPS) {
-      const groupFields: DesignField[] = [];
-      for (const fieldDef of fields) {
-        const value = getFieldFromArtifact(artifact, fieldDef.key);
-        if (!value) continue;
-        groupFields.push({ key: fieldDef.key, label: fieldDef.label, value, isLong: value.length > 80 });
-      }
-      if (groupFields.length > 0) result.push({ label, fields: groupFields });
-    }
-    return result;
-  }, [specDetailQuery.data?.artifact]);
+  const specDetail = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
 
-  const [editing, setEditing] = useState(false);
-  const [editDraft, setEditDraft] = useState<Record<string, string>>({});
-  /** Keys that were present (non-empty) in the artifact when editing started. */
-  const [originalArtifactKeys, setOriginalArtifactKeys] = useState<Set<string>>(new Set());
-  const [originalFieldLocations, setOriginalFieldLocations] = useState<Record<string, ArtifactFieldLocation | null>>({});
-
-  // Child documents query — Blueprint-owned planning docs created directly
   const childDocsQuery = useQuery({
     queryKey: ['blueprint-child-docs', currentProjectId],
     queryFn: () => listChildDocuments(currentProjectId!),
     enabled: hasProject,
   });
 
-  // Map child document type → metadata.id (document ID) for action paths.
-  // Prefer the envelope-level document_type injected by the list endpoint (authoritative);
-  // fall back to metadata.type for any legacy document that predates the envelope field.
+  // Map child document type → full document record
   const childDocByType = useMemo(() => {
     const docs = childDocsQuery.data?.documents ?? [];
     const map = new Map<string, Record<string, unknown>>();
     docs.forEach((doc) => {
-      const docType = (doc['document_type'] as string | undefined)
-        ?? ((doc['metadata'] as Record<string, unknown> | undefined)?.['type'] as string | undefined);
+      const docType =
+        (doc['document_type'] as string | undefined) ??
+        ((doc['metadata'] as Record<string, unknown> | undefined)?.['type'] as string | undefined);
       if (docType) map.set(docType, doc);
     });
     return map;
   }, [childDocsQuery.data?.documents]);
 
-  // Create a planning doc directly via the child document API
-  const createChildDocMutation = useMutation({
-    mutationFn: ({ childDocType }: { childDocType: ChildDocumentType }) => {
+  /* ── Modal open/close state ── */
+
+  const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
+
+  const openSection = useCallback((key: string) => setOpenSectionKey(key), []);
+  const closeSection = useCallback(() => setOpenSectionKey(null), []);
+
+  const openSectionDef = useMemo(
+    () => BLUEPRINT_SECTIONS.find((s) => s.key === openSectionKey) ?? null,
+    [openSectionKey],
+  );
+
+  /* ── Save mutations ── */
+
+  const saveSpecMutation = useMutation({
+    mutationFn: (mergedPayload: Record<string, unknown>) => {
+      if (!specArtifact) throw new Error('No Blueprint artifact to save.');
+      return saveArtifact(specArtifact.artifact_id, {
+        payload: mergedPayload,
+        editor: 'blueprint-section',
+        create_revision: false,
+      });
+    },
+    onSuccess: () => {
+      closeSection();
+      queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
+      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
+      addToast('Premise & Positioning saved.', 'success');
+    },
+    onError: (error: Error) => {
+      addToast(describeApiError(error, `Failed to save: ${error.message}`), 'error');
+    },
+  });
+
+  const saveChildDocMutation = useMutation({
+    mutationFn: ({
+      childDocType,
+      draft,
+    }: {
+      childDocType: ChildDocumentType;
+      draft: Record<string, unknown>;
+    }) => {
       if (!currentProjectId) throw new Error('No project selected.');
-      if (!specArtifact?.artifact_id) throw new Error('Create a Blueprint before creating planning documents.');
+      if (!specArtifact?.artifact_id) throw new Error('Create a Blueprint first.');
       const body = buildChildDocumentPayload({
         docType: childDocType,
-        draft: {},
+        draft,
         parentBlueprintId: specArtifact.artifact_id,
         projectRecord: currentProjectRecord,
       });
       return saveChildDocument(currentProjectId, childDocType, body);
     },
-    retry: false,
     onSuccess: (_result, { childDocType }) => {
+      closeSection();
       queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
-      addToast(`${CHILD_DOCUMENT_LABELS[childDocType]} created. Continue in Guided Workflow.`, 'success');
+      addToast(`${CHILD_DOCUMENT_LABELS[childDocType] ?? 'Section'} saved.`, 'success');
     },
     onError: (error: Error) => {
-      addToast(describeApiError(error, `Failed to create planning document: ${error.message}`), 'error');
+      addToast(describeApiError(error, `Failed to save section: ${error.message}`), 'error');
     },
   });
 
-  const startEditing = useCallback(() => {
-    const artifact = specDetailQuery.data?.artifact as Record<string, unknown> | undefined;
-    const draft: Record<string, string> = {};
-    const presentKeys = new Set<string>();
-    const fieldLocations: Record<string, ArtifactFieldLocation | null> = {};
-    for (const fieldDef of BOOK_DESIGN_FIELDS) {
-      const match = artifact ? findFieldMatch(artifact, fieldDef) : null;
-      const value = match?.value ?? '';
-      draft[fieldDef.key] = value;
-      fieldLocations[fieldDef.key] = match ? { containerKey: match.containerKey, key: match.key } : null;
-      if (value !== '') presentKeys.add(fieldDef.key);
-    }
-    setEditDraft(draft);
-    setOriginalArtifactKeys(presentKeys);
-    setOriginalFieldLocations(fieldLocations);
-    setEditing(true);
-  }, [specDetailQuery.data?.artifact]);
+  const isSaving = saveSpecMutation.isPending || saveChildDocMutation.isPending;
 
-  const cancelEditing = useCallback(() => {
-    setEditing(false);
-    setEditDraft({});
-    setOriginalArtifactKeys(new Set());
-    setOriginalFieldLocations({});
-  }, []);
+  /* ── Save callbacks for modal ── */
 
-  const saveMutation = useMutation({
-    mutationFn: () => {
-      const artifact = specDetailQuery.data?.artifact;
-      if (!artifact) throw new Error('Blueprint details are not loaded yet.');
-      if (!specArtifact) throw new Error('Blueprint artifact is unavailable.');
-      const payload = cloneArtifactForSave(artifact as Record<string, unknown>);
-      for (const [key, value] of Object.entries(editDraft)) {
-        const fieldDef = BOOK_DESIGN_FIELD_MAP.get(key);
-        if (!fieldDef) continue;
-        const trimmed = typeof value === 'string' ? value.trim() : value;
-        // Skip empty fields that were not already present in the artifact.
-        // This avoids polluting a sparse spec with empty-string placeholders for
-        // registry fields the user never touched.
-        if (!trimmed && !originalArtifactKeys.has(key)) continue;
-        const numericValue = Number(value);
-        const parsed =
-          NUMERIC_DESIGN_FIELDS.has(key) && Number.isFinite(numericValue) && trimmed !== ''
-            ? numericValue
-            : value;
-        const targetLocation = originalFieldLocations[key] ?? { containerKey: null, key };
-        setFieldAtLocation(payload, targetLocation, parsed);
-        const fieldLocations = getFieldLocations(fieldDef);
-        for (const location of fieldLocations) {
-          if (locationsMatch(location, targetLocation)) continue;
-          deleteFieldAtLocation(payload, location);
-        }
-      }
-      return saveArtifact(specArtifact.artifact_id, {
-        payload,
-        editor: 'blueprint-inline',
-        create_revision: false,
+  const handleSaveSpecFields = useCallback(
+    (mergedPayload: Record<string, unknown>) => {
+      saveSpecMutation.mutate(mergedPayload);
+    },
+    [saveSpecMutation],
+  );
+
+  const handleSaveChildDoc = useCallback(
+    (draft: Record<string, unknown>) => {
+      if (!openSectionDef || openSectionDef.persistence.type !== 'child_document') return;
+      saveChildDocMutation.mutate({
+        childDocType: openSectionDef.persistence.childDocType,
+        draft,
       });
     },
-    onSuccess: () => {
-      setEditing(false);
-      setEditDraft({});
-      setOriginalArtifactKeys(new Set());
-      setOriginalFieldLocations({});
-      queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
-      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
-      addToast('Blueprint design saved.', 'success');
-    },
-    onError: (error: Error) => {
-      addToast(`Failed to save Blueprint: ${error.message}`, 'error');
-    },
-  });
+    [openSectionDef, saveChildDocMutation],
+  );
+
+  /* ── Loading / auth gates ── */
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -571,12 +281,12 @@ export function BlueprintPage() {
 
   const specLocked = isSpecLocked;
   const blueprintPersistenceState = formatPersistenceMode(blueprintPersistence);
-  const editBlueprintBlockedReason = actions.edit_blueprint?.allowed === false
-    ? actions.edit_blueprint.reasons[0] ?? blueprintPersistenceState.description
-    : null;
+
+  /* ── Render ── */
 
   return (
     <div className="blueprint-page">
+      {/* ── Page header ── */}
       <div className="page-header">
         <div className="blueprint-header-stack">
           <div className="flex items-center gap-2 flex-wrap">
@@ -589,393 +299,220 @@ export function BlueprintPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="blueprint-hero-copy">
-            Blueprint governs the novel design. Foundation Documents are downstream working docs created from this governing baseline.
+            Blueprint is your novel&apos;s governing design surface. Blueprint Sections are the
+            structured modules that make up your complete novel design.
           </p>
-          <p className="text-xs text-muted">
-            {blueprintPersistenceState.description}
-          </p>
+          <p className="text-xs text-muted">{blueprintPersistenceState.description}</p>
         </div>
       </div>
 
-      {/* Mode-aware guidance — shows mode-specific governance expectations */}
-      <ModeAwareGuidance showGuidance showReadiness={!specLocked} draftingReady={handoff?.draft_ready ?? undefined} blockers={handoff?.draft_blockers ?? []} />
+      {/* ── Mode-aware guidance ── */}
+      <ModeAwareGuidance
+        showGuidance
+        showReadiness={!specLocked}
+        draftingReady={handoff?.draft_ready ?? undefined}
+        blockers={handoff?.draft_blockers ?? []}
+      />
 
-      {/* Book Design — governing spec with inline design content */}
-      <div className="card mb-4" data-testid="blueprint-spec-card">
-          <div className="card-header">
-            <h3 className="card-title">Book Design</h3>
-            <div className="flex gap-2 flex-wrap">
-              <Badge label={blueprintPersistenceState.label} variant={blueprintPersistenceState.variant} />
-              {isExportReady && <Badge label="Export Ready" variant="success" />}
+      {/* ── Fresh project state ── */}
+      {!specArtifact && (
+        <div className="card mb-4" data-testid="blueprint-fresh-state">
+          <div className="card-body">
+            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
+              <div className="card stat-card">
+                <div className="stat-card-label">Project</div>
+                <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>
+                  {currentProjectTitle ?? currentProjectId}
+                </div>
+              </div>
+              <div className="card stat-card">
+                <div className="stat-card-label">Blueprint Status</div>
+                <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>Not yet created</div>
+              </div>
             </div>
+            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+              Blueprint is the governing design document for your novel. Generate it with AI to
+              populate your Blueprint Sections from your project context.
+            </p>
+            <button
+              className="btn btn-primary btn-sm"
+              data-testid="blueprint-generate-btn"
+              onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
+            >
+              Generate Blueprint with AI
+            </button>
           </div>
-        <div className="card-body">
-          {specArtifact ? (
-            <>
-              {/* Design content — registry-driven for edit mode, filtered for view mode */}
-              {specDetailQuery.isLoading ? (
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <LoadingSpinner message="Loading design details…" />
-                </div>
-              ) : editing ? (
-                <div style={{ marginBottom: '0.75rem' }} data-testid="blueprint-edit-form">
-                  {BOOK_DESIGN_EDIT_GROUPS.map((group) => (
-                    <div
-                      key={group.label}
-                      data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-                      style={{ marginBottom: '1rem' }}
-                    >
-                      <div
-                        className="text-xs"
-                        style={{
-                          fontWeight: 700, marginBottom: '0.5rem',
-                          textTransform: 'uppercase', letterSpacing: '0.06em',
-                          color: 'var(--color-text-muted)',
-                        }}
-                      >
-                        {group.label}
-                      </div>
-                      <div
-                        style={{
-                          display: 'grid', gap: '0.75rem',
-                          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                        }}
-                      >
-                        {group.fields.map((fieldDef) => (
-                          <label key={fieldDef.key}>
-                            <div className="text-xs" style={{ marginBottom: '0.25rem', fontWeight: 600 }}>
-                              {fieldDef.label}
-                            </div>
-                            {fieldDef.inputType === 'textarea' ? (
-                              <textarea
-                                className="input"
-                                rows={3}
-                                value={editDraft[fieldDef.key] ?? ''}
-                                onChange={(e) => setEditDraft((current) => ({ ...current, [fieldDef.key]: e.target.value }))}
-                                style={{ resize: 'vertical', fontSize: '0.85rem' }}
-                              />
-                            ) : (
-                              <input
-                                className="input"
-                                type={fieldDef.inputType === 'number' ? 'number' : 'text'}
-                                value={editDraft[fieldDef.key] ?? ''}
-                                onChange={(e) => setEditDraft((current) => ({ ...current, [fieldDef.key]: e.target.value }))}
-                                style={{ fontSize: '0.85rem' }}
-                              />
-                            )}
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                  <div className="flex gap-2 flex-wrap" style={{ marginTop: '0.75rem' }}>
-                    <button
-                      className="btn btn-primary btn-sm"
-                      disabled={saveMutation.isPending}
-                      onClick={() => saveMutation.mutate()}
-                    >
-                      {saveMutation.isPending ? 'Saving…' : 'Save Changes'}
-                    </button>
-                    <button
-                      className="btn btn-secondary btn-sm"
-                      disabled={saveMutation.isPending}
-                      onClick={cancelEditing}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              ) : viewGroups.length > 0 ? (
-                <div style={{ marginBottom: '0.75rem' }}>
-                  {viewGroups.map((group) => (
-                    <div
-                      key={group.label}
-                      data-testid={`book-design-group-${group.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-                      style={{ marginBottom: '1rem' }}
-                    >
-                      <div
-                        className="text-xs"
-                        style={{
-                          fontWeight: 700, marginBottom: '0.5rem',
-                          textTransform: 'uppercase', letterSpacing: '0.06em',
-                          color: 'var(--color-text-muted)',
-                        }}
-                      >
-                        {group.label}
-                      </div>
-                      {group.fields.filter((f) => !f.isLong).length > 0 && (
-                        <div className="grid-stats" style={{ marginBottom: 'var(--space-2)' }}>
-                          {group.fields.filter((f) => !f.isLong).map((f) => (
-                            <div key={f.key} className="card stat-card">
-                              <div className="stat-card-label">{f.label}</div>
-                              <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{f.value}</div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {group.fields.filter((f) => f.isLong).map((f) => (
-                        <div
-                          key={f.key}
-                          className="card"
-                          style={{ padding: 'var(--space-4)', marginBottom: 'var(--space-2)' }}
-                        >
-                          <div className="stat-card-label" style={{ marginBottom: 'var(--space-2)' }}>{f.label}</div>
-                          <div className="text-sm" style={{ lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{f.value}</div>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              ) : !specDetailQuery.isError ? (
-                <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-                  Design details will appear here once the Blueprint is populated.
-                </p>
-              ) : (
-                <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-                  Could not load design details. Use the editor to view and edit the full Blueprint.
-                </p>
-              )}
-
-              {/* Spec metadata */}
-              <div className="blueprint-meta-grid" style={{ marginBottom: '0.75rem' }}>
-                <div className="blueprint-meta-item">
-                  <div className="stat-card-label">Document</div>
-                  <div className="blueprint-meta-value">{formatArtifactType(specArtifact.type)}</div>
-                </div>
-                <div className="blueprint-meta-item">
-                  <div className="stat-card-label">Status</div>
-                  <div className="blueprint-meta-value">{formatLockStatus(specArtifact.lock_status ?? 'unknown')}</div>
-                </div>
-                <div className="blueprint-meta-item">
-                  <div className="stat-card-label">Versions</div>
-                  <div className="blueprint-meta-value">{specArtifact.revision_count ?? 1}</div>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex gap-2 flex-wrap">
-                {!editing && (actions.edit_blueprint?.allowed ?? !specLocked) && (
-                  <button
-                    className="btn btn-primary btn-sm"
-                    onClick={startEditing}
-                    data-testid="blueprint-edit-inline-btn"
-                  >
-                    Edit Design
-                  </button>
-                )}
-              </div>
-              {!editing && editBlueprintBlockedReason && (
-                <p className="text-xs text-muted" style={{ marginTop: '0.75rem' }}>
-                  {editBlueprintBlockedReason}
-                </p>
-              )}
-            </>
-          ) : (
-            /* Fresh project: no spec artifact yet. Show project info and two clear paths. */
-            <div data-testid="blueprint-fresh-state">
-              <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Project</div>
-                  <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>{currentProjectTitle ?? currentProjectId}</div>
-                </div>
-                <div className="card stat-card">
-                  <div className="stat-card-label">Blueprint Status</div>
-                  <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>Not yet created</div>
-                </div>
-              </div>
-              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-                Blueprint is the governing design document for your novel. Generate it first, then create Foundation Documents from that governed baseline.
-              </p>
-              <button
-                className="btn btn-primary btn-sm"
-                data-testid="blueprint-generate-btn"
-                onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
-              >
-                Generate Blueprint with AI
-              </button>
-            </div>
-          )}
         </div>
-      </div>
+      )}
 
-      {/* Foundation Documents — Blueprint-owned planning and design documents */}
-      <div className="card mb-4" data-testid="planning-docs-section">
+      {/* ── Blueprint Sections grid ── */}
+      <div className="card mb-4" data-testid="blueprint-sections">
         <div className="card-header">
-          <h3 className="card-title">Foundation Documents</h3>
+          <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
-            Create Blueprint-linked working documents. Blueprint remains authoritative; these documents capture downstream detail and execution plans.
+            Each section is a governed design module that belongs to the Blueprint. Edit sections
+            here — they are not Writing Studio documents.
           </span>
         </div>
+        {isExportReady && (
+          <div style={{ padding: '0 1rem 0.5rem' }}>
+            <Badge label="Export Ready" variant="success" />
+          </div>
+        )}
         <div className="card-body">
           <div className="blueprint-foundation-grid">
-            {PLANNING_DOC_TEMPLATES.filter((template) =>
-              // Always show templates for which existing docs are present (legacy artifact or child doc).
-              // Only suppress "Not started" creation cards for types hidden by the mode policy.
-              planningDocsByType.has(template.type)
-              || (template.childDocType !== null && childDocByType.has(template.childDocType))
-              || !hiddenDocTypes.has(template.type),
-            ).map((template) => {
-              const legacyDocs = planningDocsByType.get(template.type) ?? [];
-              // Check for child document presence first — child doc API is authoritative for
-              // templates that have a childDocType. When both a canonical child document and a
-              // legacy artifact exist for the same conceptual slot, the child document owns the
-              // primary card and legacy access stays secondary inside that card.
-              const childDocType = template.childDocType;
-              const childDoc = childDocType ? childDocByType.get(childDocType) : undefined;
-              const childMeta = childDoc?.['metadata'] as Record<string, unknown> | undefined;
-              const childDocId = childMeta?.['id'] as string | undefined;
-              const childDocStatus = childMeta?.['status'] as string | undefined;
-              const isCreating = createChildDocMutation.isPending
-                && createChildDocMutation.variables?.childDocType === childDocType;
-
-              if (childDoc && childDocId) {
-                // Child document exists in the child-document API.
-                // Do NOT route childDocId through artifact or workstation routes —
-                // those systems do not recognise Phase 5 child-doc IDs.
-                return (
-                  <div
-                    key={`child-${template.type}`}
-                    className="card"
-                    data-testid={`blueprint-child-doc-card-${template.type}`}
-                    style={{ padding: 'var(--space-4)' }}
-                  >
-                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                      <strong className="text-sm">
-                        <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
-                        {template.label}
-                      </strong>
-                      <Badge
-                        label={formatChildDocumentStatus(childDocStatus)}
-                        variant="info"
-                      />
-                    </div>
-                    <ChildDocSummary docType={template.childDocType!} doc={childDoc} />
-                    <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                      Blueprint governs this document. Continue in Guided Workflow to create or edit full details.
-                    </p>
-                    <button
-                      className="btn btn-secondary btn-sm"
-                      data-testid={`blueprint-edit-child-doc-${template.type}`}
-                      onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
-                    >
-                      Continue in Guided Workflow
-                    </button>
-                    {legacyDocs.length > 0 && (
-                      <div className="flex gap-2 flex-wrap" style={{ marginTop: 8 }}>
-                        {legacyDocs.map((doc, index) => (
-                          <Link
-                            key={doc.artifact_id}
-                            to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                            className="btn btn-ghost btn-sm"
-                            data-testid={`blueprint-view-legacy-${template.type}-${index}`}
-                          >
-                            {legacyDocs.length === 1 ? 'View legacy artifact' : `View legacy artifact ${index + 1}`}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              // No child document — check for a legacy artifact of the same template type.
-              // This handles: (a) templates with childDocType: null (scene_cards), and (b) templates
-              // where a child doc hasn't been created yet but a legacy workflow artifact exists.
-              if (legacyDocs.length > 0) {
-                return legacyDocs.map((doc) => {
-                  const isLocked = doc.lock_status === 'locked';
-                  return (
-                    <div key={doc.artifact_id} className="card" style={{ padding: 'var(--space-4)' }}>
-                      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                        <strong className="text-sm">
-                          <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
-                          {formatArtifactType(doc.type)}
-                        </strong>
-                        <Badge
-                          label={isLocked ? 'Locked' : 'Draft'}
-                          variant={isLocked ? 'success' : 'info'}
-                        />
-                      </div>
-                      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                        {doc.revision_count ?? 1} version{(doc.revision_count ?? 1) !== 1 ? 's' : ''}
-                        {legacyDocs.length > 1 && (
-                          <> · {doc.artifact_id.slice(0, 8)}</>
-                        )}
-                      </p>
-                      <div className="flex gap-2">
-                        <Link
-                          to={buildProjectPath('/workstation', currentProjectId, { artifact_id: doc.artifact_id })}
-                          className="btn btn-ghost btn-sm"
-                        >
-                          Edit in Writing Studio
-                        </Link>
-                        <Link
-                          to={buildProjectPath(`/artifacts/${encodeURIComponent(doc.artifact_id)}`, currentProjectId)}
-                          className="btn btn-ghost btn-sm"
-                        >
-                          View Details
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                });
-              }
-
+            {BLUEPRINT_SECTIONS.filter((section) => {
+              // Always show sections with existing data.
+              // For child-doc sections, suppress "not started" cards for hidden types.
+              if (section.persistence.type === 'spec_fields') return true;
+              const { childDocType, legacyArtifactType } = section.persistence;
               return (
-                <div
-                  key={template.type}
-                  className="card"
-                  style={{
-                    padding: 'var(--space-4)',
-                    border: '1.5px dashed var(--color-border, #d0d0d0)',
-                    opacity: 0.7,
-                  }}
-                  data-testid={`blueprint-planning-notstarted-${template.type}`}
-                >
-                  <div className="flex items-center justify-between gap-2" style={{ marginBottom: 4 }}>
-                    <strong className="text-sm">
-                      <span aria-hidden="true" style={{ marginRight: 6 }}>{FOUNDATION_DOC_ICONS[template.type] ?? '📄'}</span>
-                      {template.label}
-                    </strong>
-                    <Badge label="Not started" variant="neutral" />
-                  </div>
-                  <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                    {template.description}
-                  </p>
-                  <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-                    Not started is expected. Create this when you are ready to expand Blueprint guidance into focused working detail.
-                  </p>
-                  {childDocType && !specArtifact ? (
-                    <Link className="btn btn-secondary btn-sm" to={buildProjectPath('/new-run', currentProjectId)}>
-                      Generate Blueprint first
-                    </Link>
-                  ) : childDocType ? (
-                    /* Direct creation path via child document API */
-                    <button
-                      className="btn btn-secondary btn-sm"
-                      disabled={isCreating}
-                      data-testid={`blueprint-create-${template.type}`}
-                      onClick={() => {
-                        createChildDocMutation.mutate({ childDocType });
-                        navigate(buildProjectPath('/new-run', currentProjectId));
-                      }}
-                    >
-                      {isCreating ? 'Creating…' : 'Create Document'}
-                    </button>
-                  ) : (
-                    <button
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
-                    >
-                      Continue in Guided Workflow
-                    </button>
-                  )}
-                </div>
+                childDocByType.has(childDocType) ||
+                !hiddenDocTypes.has(legacyArtifactType)
               );
-            })}
+            }).map((section) => (
+              <SectionCard
+                key={section.key}
+                section={section}
+                specArtifact={specArtifact}
+                specDetail={specDetail}
+                childDoc={
+                  section.persistence.type === 'child_document'
+                    ? childDocByType.get(section.persistence.childDocType)
+                    : undefined
+                }
+                currentProjectId={currentProjectId}
+                onOpen={openSection}
+              />
+            ))}
           </div>
         </div>
       </div>
+
+      {/* ── Full-screen section modal ── */}
+      {openSectionDef && (
+        <BlueprintSectionModal
+          section={openSectionDef}
+          isOpen={openSectionKey !== null}
+          isSaving={isSaving}
+          specDetail={specDetail}
+          onSaveSpecFields={handleSaveSpecFields}
+          childDoc={
+            openSectionDef.persistence.type === 'child_document'
+              ? childDocByType.get(openSectionDef.persistence.childDocType)
+              : undefined
+          }
+          onSaveChildDoc={handleSaveChildDoc}
+          onClose={closeSection}
+        />
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  SectionCard                                                        */
+/* ------------------------------------------------------------------ */
+
+interface SectionCardProps {
+  section: BlueprintSectionDef;
+  specArtifact: { artifact_id: string } | null;
+  specDetail: Record<string, unknown> | undefined;
+  childDoc: Record<string, unknown> | undefined;
+  currentProjectId: string | null;
+  onOpen: (key: string) => void;
+}
+
+function SectionCard({
+  section,
+  specArtifact,
+  specDetail,
+  childDoc,
+  currentProjectId,
+  onOpen,
+}: SectionCardProps) {
+  const isSpecFields = section.persistence.type === 'spec_fields';
+
+  const state: SectionState = isSpecFields
+    ? getSpecFieldsSectionState(specArtifact, specDetail)
+    : childDoc
+    ? 'in_progress'
+    : 'not_started';
+
+  const badge = getSectionBadgeProps(state);
+
+  // All sections need a spec artifact to be created/saved.
+  // Show "Generate Blueprint first" when no spec artifact exists for any not-started section.
+  const needsBlueprint = !specArtifact && state === 'not_started';
+
+  const cardStyle: React.CSSProperties =
+    state === 'not_started'
+      ? {
+          padding: 'var(--space-4)',
+          border: '1.5px dashed var(--color-border, #d0d0d0)',
+          opacity: 0.8,
+        }
+      : { padding: 'var(--space-4)' };
+
+  return (
+    <div
+      className="card"
+      style={cardStyle}
+      data-testid={`blueprint-section-card-${section.key}`}
+    >
+      {/* Card header */}
+      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+        <strong className="text-sm">
+          <span aria-hidden="true" style={{ marginRight: 6 }}>{section.icon}</span>
+          {section.label}
+        </strong>
+        <Badge label={badge.label} variant={badge.variant} />
+      </div>
+
+      {/* Summary — shown when data exists */}
+      {isSpecFields ? (
+        <SpecFieldsSummary specDetail={state === 'in_progress' ? specDetail : undefined} />
+      ) : childDoc ? (
+        <ChildDocSummary
+          docType={(section.persistence as Extract<typeof section.persistence, { type: 'child_document' }>).childDocType}
+          doc={childDoc}
+        />
+      ) : (
+        <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+          {section.description}
+        </p>
+      )}
+
+      {/* Action */}
+      {needsBlueprint ? (
+        <Link
+          className="btn btn-secondary btn-sm"
+          to={buildProjectPath('/new-run', currentProjectId)}
+        >
+          Generate Blueprint first
+        </Link>
+      ) : state === 'not_started' ? (
+        <>
+          <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+            Not started — create this section when you are ready to fill in this part of your Blueprint.
+          </p>
+          <button
+            className="btn btn-secondary btn-sm"
+            data-testid={`blueprint-create-section-${section.key}`}
+            onClick={() => onOpen(section.key)}
+          >
+            Create Section
+          </button>
+        </>
+      ) : (
+        <button
+          className="btn btn-secondary btn-sm"
+          data-testid={`blueprint-open-section-${section.key}`}
+          onClick={() => onOpen(section.key)}
+        >
+          Edit Section
+        </button>
+      )}
     </div>
   );
 }
