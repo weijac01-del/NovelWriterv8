@@ -3495,6 +3495,9 @@ class PlanningDocumentNotesUpdateRequest(BaseModel):
     notes: str | None = None
 
 
+PLANNING_NOTES_DOCUMENT_KINDS = {"sequence_notes", "planning_notes"}
+
+
 class ChapterPacketContinuityDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -13131,7 +13134,7 @@ def create_app() -> FastAPI:
         spec_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
-        if document_kind not in {"sequence_notes", "planning_notes"}:
+        if document_kind not in PLANNING_NOTES_DOCUMENT_KINDS:
             raise HTTPException(status_code=404, detail="Planning document not found.")
         resolved_spec_id = spec_id or _project_spec_id(project_id)
         planning_artifact = _seed_planning_artifact(resolved_spec_id)
