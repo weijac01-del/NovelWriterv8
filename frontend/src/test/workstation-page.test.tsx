@@ -1573,10 +1573,10 @@ describe('Archive Siege workstation page', () => {
     expect(screen.getByRole('button', { name: 'Document' })).toHaveClass('active');
     expect(screen.getByRole('button', { name: 'Reference' })).toHaveClass('active');
     expectBinderSelection('Novel Blueprint');
-    expect(screen.getByRole('button', { name: /Project Status & Progress/i })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('button', { name: 'Document Library' })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('button', { name: 'Writer Actions & Governance' })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('button', { name: 'Chapters' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: /Project Status & Progress/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Document Library' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Writer Actions & Governance' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Chapters' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Story Controls' })).toHaveAttribute('aria-expanded', 'false');
 
     await userEvent.click(screen.getByRole('button', { name: 'Overview' }));
@@ -1587,15 +1587,6 @@ describe('Archive Siege workstation page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Open Blueprint' }));
     await waitFor(() => expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0));
-
-    // Project Status & Progress disclosure is collapsed by default — expand it first
-    await userEvent.click(screen.getByRole('button', { name: /Project Status & Progress/i }));
-
-    // Workflow Details are collapsed by default — expand them
-    await userEvent.click(screen.getByRole('button', { name: /Workflow Details/i }));
-    expect(screen.getByText(/Open document: Novel Blueprint/i)).toBeInTheDocument();
-    expect(screen.getByText(/Next review gate: Planning/i)).toBeInTheDocument();
-    expect(screen.getByText(/Pre-draft readiness: Blocked \(4\/5\)/i)).toBeInTheDocument();
 
     // Story Controls disclosure is collapsed by default — open it before asserting its content
     await userEvent.click(screen.getAllByRole('button', { name: 'Story Controls' })[0]);
@@ -1617,11 +1608,12 @@ describe('Archive Siege workstation page', () => {
       'TEST-001',
     );
 
-    await userEvent.click(screen.getAllByText('Genre Bundle')[0]);
-    await waitFor(() => expect(screen.getByText(/Current choice: GB-THRILLER-PSYCHOLOGICAL-V1/i)).toBeInTheDocument());
-    expect(screen.getByText(/Source: repo · Rights: owned/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Reference path: libraries\/genre_bundles\/gb_thriller_psychological_v1\.md$/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Political Pressure Thriller' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Reference' }));
+    expect(screen.getByText('Style Packs')).toBeInTheDocument();
+    expect(screen.queryByText(/^Reference path:/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\[object Object]/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Political Pressure Thriller' })).not.toBeInTheDocument();
+    expect(createSpecChangeRequest).toHaveBeenCalledTimes(1);
 
     await userEvent.click(screen.getByText('Scene Plan'));
     await waitFor(() => expect(screen.getAllByText('Scene Planner').length).toBeGreaterThan(0));
