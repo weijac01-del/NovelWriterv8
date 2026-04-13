@@ -44,7 +44,9 @@ class ArchiveSiegeProvider:
     def seed_artifacts(self) -> dict[str, dict[str, Any]]:
         return self.seed_artifacts_builder()
 
-    def planning_board_project_id(self, artifact_id: str, session_project_id: str | None) -> str | None:
+    def planning_board_project_id(
+        self, artifact_id: str, session_project_id: str | None
+    ) -> str | None:
         if session_project_id:
             return session_project_id
         if artifact_id == ARCHIVE_SIEGE_PLANNING_BOARD_ID:

@@ -19,7 +19,13 @@ from fastapi.testclient import TestClient
 from novelwriter.web import app as web_app_module
 from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
-EXAMPLE_DIR = Path(__file__).resolve().parents[1] / "pipeline" / "03_PIPELINE" / "schemas" / "examples"
+EXAMPLE_DIR = (
+    Path(__file__).resolve().parents[1]
+    / "pipeline"
+    / "03_PIPELINE"
+    / "schemas"
+    / "examples"
+)
 
 
 # ---------------------------------------------------------------------------

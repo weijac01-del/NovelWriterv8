@@ -801,7 +801,9 @@ class BeatTracker:
         )
 
     @staticmethod
-    def _extract_planned_beats(spec: NovelSpec, child_docs: dict[str, Any] | None = None) -> list[str]:
+    def _extract_planned_beats(
+        spec: NovelSpec, child_docs: dict[str, Any] | None = None
+    ) -> list[str]:
         arch = _resolve_authoritative_value(
             spec,
             child_docs,

@@ -2095,7 +2095,11 @@ def _enforce_mode_policy_readiness(spec: NovelSpec, child_docs: dict[str, Any]) 
     """Enforce drafting readiness consistently for governed runtime."""
     from novelwriter.mode_policy import check_drafting_readiness, get_mode_policy
 
-    effective_mode = spec.mode_metadata.workflow_mode if spec.mode_metadata is not None else "hybrid"
+    effective_mode = (
+        spec.mode_metadata.workflow_mode
+        if spec.mode_metadata is not None
+        else "hybrid"
+    )
     policy = get_mode_policy(effective_mode)
     existing_documents: list[str] = ["premise"]
     if "market_positioning" in child_docs:
@@ -2440,7 +2444,9 @@ class GoldenPathRunner:
                         f"Drafted {len(draft.chapters)} chapters, "
                         f"{draft.total_word_count:,} words"
                         f" total via {_mode}. "
-                        f"Requested={drafter.last_requested_mode}, provider={drafter.last_provider_mode}, "
+                        "Requested="
+                        f"{drafter.last_requested_mode}, "
+                        f"provider={drafter.last_provider_mode}, "
                         f"template_fallback_chapters={drafter.last_template_fallback_chapters}."
                     ),
                 )
@@ -2788,7 +2794,9 @@ class GoldenPathRunner:
                         f"Drafted {len(draft.chapters)} chapters, "
                         f"{draft.total_word_count:,} words"
                         f" total via {_mode}. "
-                        f"Requested={drafter.last_requested_mode}, provider={drafter.last_provider_mode}, "
+                        "Requested="
+                        f"{drafter.last_requested_mode}, "
+                        f"provider={drafter.last_provider_mode}, "
                         f"template_fallback_chapters={drafter.last_template_fallback_chapters}."
                     ),
                 )

@@ -3791,6 +3791,8 @@ def _enforce_governance_gate(
 def _require_project_id(project_id: str | None) -> str:
     resolved = (project_id or "").strip()
     if resolved:
+        if _is_archive_siege_demo_project(resolved):
+            return resolved
         # Project-scoped surfaces must never fabricate default state for
         # unknown IDs; verify canonical project identity first.
         _load_project_record(resolved)
@@ -3978,7 +3980,10 @@ def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord |
     has_state = state_path.exists()
     has_scoped_artifacts = any(ARTIFACT_DIR.glob(f"{project_id}--*.json"))
     has_project_refs = False
-    if not has_scoped_artifacts:
+    if (
+        project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID
+        and not has_scoped_artifacts
+    ):
         refs_by_artifact = _get_artifact_refs()
         has_project_refs = any(
             any(ref.get("project_id") == project_id for ref in refs)
