@@ -47,24 +47,24 @@ const overlayStyle: React.CSSProperties = {
   position: 'fixed',
   inset: 0,
   zIndex: 1000,
-  background: 'rgba(0,0,0,0.45)',
+  background: 'rgba(0,0,0,0.55)',
   display: 'flex',
-  alignItems: 'flex-start',
+  alignItems: 'center',
   justifyContent: 'center',
-  overflowY: 'auto',
-  padding: '2rem 1rem',
+  padding: '24px',
 };
 
 const dialogStyle: React.CSSProperties = {
   position: 'relative',
-  width: '100%',
-  maxWidth: 900,
-  minHeight: '70vh',
+  width: 'calc(100% - 48px)',
+  height: 'calc(100vh - 48px)',
+  maxWidth: '1600px',
   background: 'var(--color-surface, #fff)',
   borderRadius: 'var(--radius-lg, 12px)',
-  boxShadow: '0 24px 64px rgba(0,0,0,0.22)',
+  boxShadow: '0 32px 80px rgba(0,0,0,0.28)',
   display: 'flex',
   flexDirection: 'column',
+  overflow: 'hidden',
 };
 
 const modalHeaderStyle: React.CSSProperties = {
@@ -81,6 +81,7 @@ const modalBodyStyle: React.CSSProperties = {
   flex: 1,
   overflowY: 'auto',
   padding: '1.5rem',
+  minHeight: 0,
 };
 
 const modalFooterStyle: React.CSSProperties = {
@@ -359,7 +360,7 @@ export function BlueprintSectionModal({
 }
 
 // ---------------------------------------------------------------------------
-// Spec-fields editor (Premise & Positioning)
+// Spec-fields editor (Book Design)
 // ---------------------------------------------------------------------------
 
 interface SpecFieldsEditorProps {

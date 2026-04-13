@@ -56,10 +56,10 @@ export interface BlueprintSectionDef {
  */
 export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
   {
-    key: 'premise_positioning',
-    label: 'Premise & Positioning',
+    key: 'book_design',
+    label: 'Book Design',
     description:
-      'Core concept, logline, premise, genre, subgenre, audience, tone, and narrative style.',
+      'Title, genre, premise, logline, concept, structure, style, voice, and core creative elements.',
     icon: '📖',
     persistence: { type: 'spec_fields' },
   },

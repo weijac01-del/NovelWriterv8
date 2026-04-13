@@ -3,7 +3,7 @@
  *
  * Proves the full Blueprint depth improvements:
  * – Blueprint Sections are presented in a full-screen modal (not inline widgets)
- * – Premise & Positioning editor shows grouped spec fields (Identity, Concept, etc.)
+ * – Book Design editor shows grouped spec fields (Identity, Concept, etc.)
  * – All 6 canonical child-doc editors are deeply structured
  * – Summaries render meaningful content on section cards
  * – scene_cards is gone (it was not a real Blueprint section)
@@ -103,15 +103,15 @@ function makeChildDocResponse(docType: string, payload: Record<string, unknown>)
 }
 
 // ---------------------------------------------------------------------------
-// Premise & Positioning — grouped fields in modal
+// Book Design — grouped fields in modal
 // ---------------------------------------------------------------------------
 
-describe('Premise & Positioning section — grouped fields', () => {
+describe('Book Design section — grouped fields', () => {
   it('section card shows spec data (title and genre) in the card summary', async () => {
     renderWithProviders(<BlueprintPage />);
     // Wait for spec detail to load (title appears once specDetailQuery resolves)
     await screen.findByText('My Novel');
-    const card = screen.getByTestId('blueprint-section-card-premise_positioning');
+    const card = screen.getByTestId('blueprint-section-card-book_design');
     expect(card).toHaveTextContent('My Novel');
     expect(card).toHaveTextContent('Fantasy');
   });
@@ -119,7 +119,7 @@ describe('Premise & Positioning section — grouped fields', () => {
   it('opening the section shows the modal with Blueprint Section label', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
     expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
     expect(screen.getByText('Blueprint Section')).toBeInTheDocument();
   });
@@ -127,7 +127,7 @@ describe('Premise & Positioning section — grouped fields', () => {
   it('modal body renders blueprint-edit-form with grouped sections', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
 
     const form = screen.getByTestId('blueprint-edit-form');
     expect(form).toBeInTheDocument();
@@ -137,7 +137,7 @@ describe('Premise & Positioning section — grouped fields', () => {
   it('modal renders Identity group with Title and Genre fields', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
 
     const identityGroup = screen.getByTestId('book-design-group-identity');
     expect(identityGroup).toBeInTheDocument();
@@ -148,7 +148,7 @@ describe('Premise & Positioning section — grouped fields', () => {
   it('modal renders all five canonical groups', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
 
     const form = screen.getByTestId('blueprint-edit-form');
     expect(form.querySelector('[data-testid="book-design-group-identity"]')).toBeInTheDocument();
@@ -161,7 +161,7 @@ describe('Premise & Positioning section — grouped fields', () => {
   it('modal hydrates existing spec values (title, genre, premise)', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
 
     expect((screen.getByLabelText('Title') as HTMLInputElement).value).toBe('My Novel');
     expect((screen.getByLabelText('Genre') as HTMLInputElement).value).toBe('Fantasy');
@@ -170,10 +170,10 @@ describe('Premise & Positioning section — grouped fields', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Premise & Positioning — sparse spec regression
+// Book Design — sparse spec regression
 // ---------------------------------------------------------------------------
 
-describe('Premise & Positioning — sparse spec regression', () => {
+describe('Book Design — sparse spec regression', () => {
   beforeEach(async () => {
     const { getArtifactDetail } = await import('../api/client');
     vi.mocked(getArtifactDetail).mockResolvedValue({
@@ -184,14 +184,14 @@ describe('Premise & Positioning — sparse spec regression', () => {
   it('modal renders Subgenre field even when absent from spec', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
     expect(screen.getByLabelText('Subgenre')).toBeInTheDocument();
   });
 
   it('modal renders Logline, Tone, and Central Conflict even when absent from spec', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
     expect(screen.getByLabelText('Logline')).toBeInTheDocument();
     expect(screen.getByLabelText('Tone')).toBeInTheDocument();
     expect(screen.getByLabelText('Central Conflict')).toBeInTheDocument();
@@ -202,12 +202,12 @@ describe('Premise & Positioning — sparse spec regression', () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
     const subgenreInput = screen.getByLabelText('Subgenre');
     await user.clear(subgenreInput);
     await user.type(subgenreInput, 'Epic Fantasy');
 
-    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-book_design'));
 
     await waitFor(() => {
       expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(
@@ -224,14 +224,14 @@ describe('Premise & Positioning — sparse spec regression', () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
 
     await user.clear(screen.getByLabelText('Subgenre'));
     await user.type(screen.getByLabelText('Subgenre'), 'Epic Fantasy');
     await user.clear(screen.getByLabelText('Tone'));
     await user.type(screen.getByLabelText('Tone'), 'Dark and gritty');
 
-    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-book_design'));
 
     await waitFor(() => {
       expect(vi.mocked(saveArtifact)).toHaveBeenCalledWith(

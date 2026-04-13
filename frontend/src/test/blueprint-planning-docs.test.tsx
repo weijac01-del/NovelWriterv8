@@ -143,7 +143,7 @@ describe('Blueprint Sections grid', () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-sections');
 
-    expect(screen.getByTestId('blueprint-section-card-premise_positioning')).toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-section-card-book_design')).toBeInTheDocument();
     expect(screen.getByTestId('blueprint-section-card-story_structure')).toBeInTheDocument();
     expect(screen.getByTestId('blueprint-section-card-cast')).toBeInTheDocument();
     expect(screen.getByTestId('blueprint-section-card-world_setting')).toBeInTheDocument();
@@ -166,8 +166,8 @@ describe('Blueprint Sections grid', () => {
     expect(notStartedBadges.length).toBeGreaterThan(0);
   });
 
-  it('shows "In progress" badge for Premise & Positioning when spec has data', async () => {
-    // Default mock returns title + genre — so Premise & Positioning = In progress
+  it('shows "In progress" badge for Book Design when spec has data', async () => {
+    // Default mock returns title + genre — so Book Design = In progress
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-sections');
     expect(await screen.findByText('In progress')).toBeInTheDocument();
@@ -186,16 +186,16 @@ describe('Blueprint Sections — action labels', () => {
     expect(createBtns.length).toBeGreaterThan(0);
   });
 
-  it('shows "Edit Section" for Premise & Positioning (which already has spec data)', async () => {
+  it('shows "Edit Section" for Book Design (which already has spec data)', async () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-sections');
-    // Premise & Positioning has data (mock returns title+genre) → "Edit Section"
-    expect(await screen.findByTestId('blueprint-open-section-premise_positioning')).toBeInTheDocument();
+    // Book Design has data (mock returns title+genre) → "Edit Section"
+    expect(await screen.findByTestId('blueprint-open-section-book_design')).toBeInTheDocument();
   });
 
-  it('Premise & Positioning section shows spec field data (title and genre)', async () => {
+  it('Book Design section shows spec field data (title and genre)', async () => {
     renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-section-card-premise_positioning');
+    await screen.findByTestId('blueprint-section-card-book_design');
     expect(await screen.findByText('My Novel')).toBeInTheDocument();
     expect(screen.getByText('Fantasy')).toBeInTheDocument();
   });
@@ -206,17 +206,17 @@ describe('Blueprint Sections — action labels', () => {
 // ---------------------------------------------------------------------------
 
 describe('Blueprint Sections — modal opens on action', () => {
-  it('clicking "Edit Section" on Premise & Positioning opens the full-screen modal', async () => {
+  it('clicking "Edit Section" on Book Design opens the full-screen modal', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
     const modal = screen.getByTestId('blueprint-section-modal');
     expect(modal).toBeInTheDocument();
     // Modal labels itself as a Blueprint Section
     expect(screen.getByText('Blueprint Section')).toBeInTheDocument();
     // Modal aria-label identifies the section
-    expect(modal).toHaveAttribute('aria-label', expect.stringContaining('Premise & Positioning'));
+    expect(modal).toHaveAttribute('aria-label', expect.stringContaining('Book Design'));
   });
 
   it('clicking "Create Section" on a child-doc section opens the full-screen modal', async () => {
@@ -275,8 +275,8 @@ describe('Blueprint Sections — modal saves', () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
-    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
-    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+    await user.click(await screen.findByTestId('blueprint-open-section-book_design'));
+    await user.click(screen.getByTestId('blueprint-section-modal-save-book_design'));
 
     await waitFor(() => {
       expect(vi.mocked(saveArtifact)).toHaveBeenCalledTimes(1);

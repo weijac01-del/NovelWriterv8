@@ -6,7 +6,7 @@
  *
  * This page renders the Blueprint Sections grid.  Each section is a
  * Blueprint-owned editable module backed either by the core spec artifact
- * (Premise & Positioning) or by a canonical child document.  All editing
+ * (Book Design) or by a canonical child document.  All editing
  * happens in a full-screen Blueprint Section modal — never in Writing Studio
  * and never through an artifact detail route.
  */
@@ -86,9 +86,24 @@ function SpecFieldsSummary({ specDetail }: SpecFieldsSummaryProps) {
   const title = getFieldFromArtifact(specDetail, 'title');
   const genre = getFieldFromArtifact(specDetail, 'genre');
   const subgenre = getFieldFromArtifact(specDetail, 'subgenre');
+  const logline = getFieldFromArtifact(specDetail, 'logline');
   const premise = getFieldFromArtifact(specDetail, 'premise');
+  // Fourth line: pick the first available compact design detail
+  const audience = getFieldFromArtifact(specDetail, 'audience');
+  const pov = getFieldFromArtifact(specDetail, 'point_of_view');
+  const structure = getFieldFromArtifact(specDetail, 'structure_model');
+  const designDetail = audience
+    ? `Audience: ${audience}`
+    : pov
+    ? `POV: ${pov}`
+    : structure
+    ? `Structure: ${structure}`
+    : null;
 
-  if (!title && !genre && !premise) return null;
+  if (!title && !genre && !logline && !premise) return null;
+
+  // Prefer logline for the excerpt line; fall back to premise
+  const excerpt = logline || premise;
 
   return (
     <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: 8 }}>
@@ -96,10 +111,13 @@ function SpecFieldsSummary({ specDetail }: SpecFieldsSummaryProps) {
       {(genre || subgenre) && (
         <div>{[genre, subgenre].filter(Boolean).join(' · ')}</div>
       )}
-      {premise && (
-        <div style={{ marginTop: 4 }}>
-          {premise.length > 120 ? premise.slice(0, 120) + '…' : premise}
+      {excerpt && (
+        <div style={{ marginTop: 4, fontStyle: 'italic' }}>
+          {excerpt.length > 140 ? excerpt.slice(0, 140) + '…' : excerpt}
         </div>
+      )}
+      {designDetail && (
+        <div style={{ marginTop: 3, opacity: 0.8 }}>{designDetail}</div>
       )}
     </div>
   );
@@ -202,7 +220,7 @@ export function BlueprintPage() {
       closeSection();
       queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
       queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
-      addToast('Premise & Positioning saved.', 'success');
+      addToast('Book Design saved.', 'success');
     },
     onError: (error: Error) => {
       addToast(describeApiError(error, `Failed to save: ${error.message}`), 'error');

@@ -1,7 +1,7 @@
 /**
  * Canonical Book Design field registry and helpers.
  *
- * These fields back the "Premise & Positioning" Blueprint section — they are
+ * These fields back the "Book Design" Blueprint section — they are
  * stored on the core spec artifact (novel_spec) and edited through the
  * full-screen Blueprint section modal.
  *
@@ -36,7 +36,7 @@ export interface ArtifactFieldMatch extends ArtifactFieldLocation {
 
 /**
  * Canonical Book Design field registry.
- * This is the authoritative list of fields shown in the Premise & Positioning
+ * This is the authoritative list of fields shown in the Book Design
  * Blueprint Section editor.
  */
 export const BOOK_DESIGN_FIELDS: readonly BookDesignFieldDef[] = [
