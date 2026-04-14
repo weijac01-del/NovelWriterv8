@@ -154,7 +154,7 @@ describe('Writing Studio boundary enforcement', () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
-    await user.click(screen.getByRole('button', { name: 'Exit without saving' }));
+    await user.click(screen.getByRole('button', { name: 'Return without saving' }));
     expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
@@ -174,7 +174,7 @@ describe('Writing Studio boundary enforcement', () => {
     const planningRef = await screen.findByTestId('reference-item-chapter-packet:CHPK-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
-    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('Reference only. Ownership: Planning Studio.');
+    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('From Planning Studio. Update it there when needed.');
     // Must not offer any mutation action
     expect(screen.queryByRole('button', { name: /^Save/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Edit/i })).not.toBeInTheDocument();

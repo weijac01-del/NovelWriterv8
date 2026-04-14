@@ -91,7 +91,9 @@ describe('workstationReferences', () => {
       'sequence-notes',
       'planning-notes',
     ]);
+    expect(refs[0].subtitle).toContain('includes scene card context');
     expect(refs[0].preview).toContain('Packet planning notes');
+    expect(refs[0].preview).toContain('Scene Card Context');
     expect(refs[1].label).toBe('Sequence Notes');
     expect(refs[1].subtitle).toContain('Planning Studio');
     expect(refs[2].subtitle).toContain('Planning Studio');

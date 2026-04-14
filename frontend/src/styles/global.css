@@ -389,7 +389,7 @@ img, svg {
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -4276,7 +4276,7 @@ img, svg {
 
 .ws-console-disclosure-body {
   margin-top: var(--space-3);
-  padding-top: var(--space-3);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
 }
 
@@ -6221,7 +6221,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 0.95rem 1rem;
+  padding: 0.8rem 0.95rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg);
@@ -6231,6 +6231,31 @@ a:focus-visible {
 .writing-studio-chapter-row:hover {
   border-color: var(--color-border-hover);
   background: var(--color-bg-secondary);
+}
+
+
+.writing-studio-chapter-row-main {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.writing-studio-chapter-label {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.writing-studio-chapter-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.writing-studio-chapter-row-action {
+  font-size: 0.76rem;
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .writing-studio-editor {
@@ -6258,6 +6283,16 @@ a:focus-visible {
   margin-left: auto;
 }
 
+
+.writing-studio-exit-action {
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+.writing-studio-exit-action:hover {
+  opacity: 1;
+}
+
 .writing-studio-reference-layout {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -6272,7 +6307,7 @@ a:focus-visible {
   background: var(--color-bg-secondary);
   display: grid;
   gap: 0.5rem;
-  max-height: 210px;
+  max-height: 150px;
   overflow: auto;
 }
 
