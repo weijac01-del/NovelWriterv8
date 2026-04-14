@@ -34,10 +34,10 @@ type PlanningDocGroup = {
 const GROUP_ORDER: PlanningGroupKey[] = ['chapter_packet', 'scene_card', 'sequence_notes', 'planning_notes'];
 
 const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = {
-  chapter_packet: { title: 'Chapter Packets', hint: 'Operational drafting briefs' },
-  scene_card: { title: 'Scene Cards', hint: 'Scene-level plan controls' },
-  sequence_notes: { title: 'Sequence Notes', hint: 'Reveal order and pacing logic' },
-  planning_notes: { title: 'Planning Notes', hint: 'Bounded studio prep notes' },
+  chapter_packet: { title: 'Chapter Packets', hint: 'Chapter drafting guidance' },
+  scene_card: { title: 'Scene Cards', hint: 'Scene intent and beat targets' },
+  sequence_notes: { title: 'Sequence Notes', hint: 'Cross-chapter flow and reveal timing' },
+  planning_notes: { title: 'Planning Notes', hint: 'Project drafting reminders' },
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
@@ -94,7 +94,7 @@ function packetApprovalLabel(value: ChapterPacket['approval_status']): string {
 
 function getRowContext(item: PlanningDocumentItem): string {
   if (item.kind === 'chapter_packet') {
-    return `Chapter ${item.packet.chapter_number} • ${item.packet.queue_state === 'ready_to_draft' ? 'Ready brief' : 'Packet brief'}`;
+    return `Chapter ${item.packet.chapter_number} • Drafting guidance`;
   }
   if (item.kind === 'scene_card') {
     const pov = item.row.pov?.trim();
@@ -105,7 +105,7 @@ function getRowContext(item: PlanningDocumentItem): string {
     return `Chapter ${item.row.chapter_number} scene plan`;
   }
   if (item.kind === 'sequence_notes') return 'Story order and pacing notes';
-  return 'Operational drafting notes';
+  return 'Project drafting notes';
 }
 
 function SceneCardEditorPanel({
@@ -146,7 +146,7 @@ function SceneCardEditorPanel({
         </label>
       </div>
       <label>
-        <div className="planning-editor-label">Scene Purpose & Watchpoints</div>
+        <div className="planning-editor-label">Scene Drafting Notes</div>
         <textarea className="input" rows={8} value={draft.notes} onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))} />
       </label>
       <div className="planning-editor-actions">
@@ -186,7 +186,7 @@ function ChapterPacketEditorPanel({
     <div className="planning-packet-editor">
       <div className="planning-packet-main">
         <div className="planning-packet-heading">
-          <h4>Operational Drafting Brief</h4>
+          <h4>Chapter Drafting Guide</h4>
         </div>
 
         <label>
@@ -195,19 +195,19 @@ function ChapterPacketEditorPanel({
         </label>
 
         <label>
-          <div className="planning-editor-label">Chapter-Specific Drafting Prep</div>
+          <div className="planning-editor-label">Chapter Drafting Notes</div>
           <textarea className="input" rows={14} value={draft.planning_notes} onChange={(event) => setDraft((current) => ({ ...current, planning_notes: event.target.value }))} />
         </label>
 
         <div className="planning-editor-actions">
           <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
-            {isSaving ? 'Saving packet…' : 'Save Chapter Packet'}
+            {isSaving ? 'Saving chapter packet…' : 'Save Chapter Packet'}
           </button>
         </div>
       </div>
 
       <aside className="planning-packet-sidebar" aria-label="Chapter Packet context">
-        <h5>Packet snapshot</h5>
+        <h5>Chapter context</h5>
         <ul>
           {packetSignals.map((signal, index) => (
             <li key={`${signal}-${index}`}>{signal}</li>
@@ -324,6 +324,9 @@ export function PlanningHubPage() {
     ? selectedDocumentId
     : planningDocuments[0]?.id ?? null;
   const selectedDocument = planningDocuments.find((item) => item.id === activeDocumentId) ?? null;
+  const notesOnlyStudio = planningDocuments.length > 0
+    && planningDocuments.every((item) => item.kind === 'sequence_notes' || item.kind === 'planning_notes');
+  const shouldShowGroupFilters = !notesOnlyStudio && groupedDocuments.length > 1;
 
   const bootstrapMutation = useMutation({
     mutationFn: () => bootstrapChapterPackets(currentProjectId ?? ''),
@@ -436,7 +439,7 @@ export function PlanningHubPage() {
           <div className="card-body">
             <h3>No planning documents yet</h3>
             <p className="text-sm text-muted" style={{ marginBottom: 12 }}>
-              Initialize Chapter Packets and other Planning Documents from Blueprint to begin operational planning.
+              Blueprint comes first. Start chapter planning here, then move to Writing Studio when chapter prose is ready.
             </p>
             <button
               className="btn btn-primary btn-sm"
@@ -447,7 +450,7 @@ export function PlanningHubPage() {
             </button>
             {!isSpecLocked ? (
               <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-                Lock Blueprint before operational planning begins.
+                Lock Blueprint before creating Planning Studio documents. Chapter prose stays in Writing Studio.
               </p>
             ) : null}
           </div>
@@ -459,35 +462,39 @@ export function PlanningHubPage() {
               <h3 className="card-title">Planning Documents</h3>
               <span className="text-xs text-muted">{planningDocuments.length} total</span>
             </div>
-            <div className="planning-document-filters" role="tablist" aria-label="Planning document groups">
-              <button
-                type="button"
-                className={`planning-filter-chip${activeGroup === 'all' ? ' active' : ''}`}
-                onClick={() => setActiveGroup('all')}
-              >
-                All
-              </button>
-              {groupedDocuments.map((group) => (
+            {shouldShowGroupFilters ? (
+              <div className="planning-document-filters" role="tablist" aria-label="Planning document groups">
                 <button
-                  key={group.key}
                   type="button"
-                  className={`planning-filter-chip${activeGroup === group.key ? ' active' : ''}`}
-                  onClick={() => setActiveGroup(group.key)}
+                  className={`planning-filter-chip${activeGroup === 'all' ? ' active' : ''}`}
+                  onClick={() => setActiveGroup('all')}
                 >
-                  {group.title}
+                  All
                 </button>
-              ))}
-            </div>
+                {groupedDocuments.map((group) => (
+                  <button
+                    key={group.key}
+                    type="button"
+                    className={`planning-filter-chip${activeGroup === group.key ? ' active' : ''}`}
+                    onClick={() => setActiveGroup(group.key)}
+                  >
+                    {group.title}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <div className="card-body planning-document-list-body">
               {groupedDocuments.map((group) => {
-                const shouldShowGroup = activeGroup === 'all' || activeGroup === group.key;
+                const shouldShowGroup = notesOnlyStudio || activeGroup === 'all' || activeGroup === group.key;
                 if (!shouldShowGroup) return null;
                 return (
                   <section key={group.key} className="planning-document-group" aria-label={group.title}>
-                    <div className="planning-document-group-header">
-                      <strong>{group.title}</strong>
-                      <span className="text-xs text-muted">{group.hint}</span>
-                    </div>
+                    {!notesOnlyStudio ? (
+                      <div className="planning-document-group-header">
+                        <strong>{group.title}</strong>
+                        <span className="text-xs text-muted">{group.hint}</span>
+                      </div>
+                    ) : null}
                     <div className="planning-document-group-items">
                       {group.items.map((item) => {
                         const selected = activeDocumentId === item.id;
@@ -525,7 +532,6 @@ export function PlanningHubPage() {
                 <h3 className="card-title">{selectedDocument?.title ?? 'Select a planning document'}</h3>
                 {selectedDocument ? <span className="text-xs text-muted">{selectedDocument.subtitle}</span> : null}
               </div>
-              {selectedDocument ? <Badge label="Active editor" variant="info" /> : null}
             </div>
             <div className="card-body planning-editor-body">
               {!selectedDocument ? null : selectedDocument.kind === 'scene_card' ? (
@@ -546,7 +552,7 @@ export function PlanningHubPage() {
                 <NotesEditorPanel
                   key={selectedDocument.id}
                   item={selectedDocument}
-                  label="Sequence Logic, Pacing, and Reveal Notes"
+                  label="Sequence Notes"
                   helper="Track reveal order, transitions, and pacing signals."
                   saveLabel="Save Sequence Notes"
                   isSaving={notesMutation.isPending}
@@ -556,8 +562,8 @@ export function PlanningHubPage() {
                 <NotesEditorPanel
                   key={selectedDocument.id}
                   item={selectedDocument}
-                  label="Operational Planning Notes"
-                  helper="Capture bounded drafting prep for this project."
+                  label="Planning Notes"
+                  helper="Capture project drafting reminders that belong in Planning Studio."
                   saveLabel="Save Planning Notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}

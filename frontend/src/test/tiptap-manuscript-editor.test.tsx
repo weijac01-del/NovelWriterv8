@@ -14,7 +14,7 @@ function getEditorSurface() {
 }
 
 describe('TiptapManuscriptEditor', () => {
-  it('renders the full StarterKit toolbar surface supported by TipTap v2 StarterKit', async () => {
+  it('renders a prose-focused manuscript toolbar', async () => {
     render(<TiptapManuscriptEditor content="<p>Draft</p>" onChange={vi.fn()} />);
 
     const toolbar = await screen.findByRole('toolbar', { name: /manuscript formatting controls/i });
@@ -29,12 +29,8 @@ describe('TiptapManuscriptEditor', () => {
       'Bold',
       'Italic',
       'Strike',
-      'Code',
       'Block quote',
       'Bullet list',
-      'Ordered list',
-      'Code block',
-      'Horizontal rule',
       'Line break',
       'Undo',
       'Redo',
@@ -42,6 +38,9 @@ describe('TiptapManuscriptEditor', () => {
 
     expectedButtons.forEach((label) => {
       expect(within(toolbar).getByRole('button', { name: label })).toBeInTheDocument();
+    });
+    ['Code', 'Ordered list', 'Code block', 'Horizontal rule'].forEach((label) => {
+      expect(within(toolbar).queryByRole('button', { name: label })).not.toBeInTheDocument();
     });
   });
 

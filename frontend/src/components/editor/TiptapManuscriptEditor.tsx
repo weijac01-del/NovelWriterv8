@@ -119,16 +119,6 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
             instance.chain().focus().toggleStrike().run();
           },
         },
-        {
-          label: 'Code',
-          visibleLabel: 'Code',
-          shortcut: 'Mod+E',
-          isActive: (instance) => instance.isActive('code'),
-          canRun: (instance) => instance.can().chain().focus().toggleCode().run(),
-          run: (instance) => {
-            instance.chain().focus().toggleCode().run();
-          },
-        },
       ],
     },
     {
@@ -152,34 +142,6 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
           canRun: (instance) => instance.can().chain().focus().toggleBulletList().run(),
           run: (instance) => {
             instance.chain().focus().toggleBulletList().run();
-          },
-        },
-        {
-          label: 'Ordered list',
-          visibleLabel: 'Numbers',
-          shortcut: 'Mod+Shift+7',
-          isActive: (instance) => instance.isActive('orderedList'),
-          canRun: (instance) => instance.can().chain().focus().toggleOrderedList().run(),
-          run: (instance) => {
-            instance.chain().focus().toggleOrderedList().run();
-          },
-        },
-        {
-          label: 'Code block',
-          visibleLabel: 'Code block',
-          shortcut: 'Mod+Alt+C',
-          isActive: (instance) => instance.isActive('codeBlock'),
-          canRun: (instance) => instance.can().chain().focus().toggleCodeBlock().run(),
-          run: (instance) => {
-            instance.chain().focus().toggleCodeBlock().run();
-          },
-        },
-        {
-          label: 'Horizontal rule',
-          visibleLabel: 'Rule',
-          canRun: (instance) => instance.can().chain().focus().setHorizontalRule().run(),
-          run: (instance) => {
-            instance.chain().focus().setHorizontalRule().run();
           },
         },
         {

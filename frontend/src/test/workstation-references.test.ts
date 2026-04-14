@@ -48,6 +48,33 @@ const chapterPackets: ChapterPacket[] = [
     release_ready: false,
     release_blockers: [],
   },
+  {
+    artifact_id: 'CHPK-2',
+    packet_id: 'CHPK-2',
+    chapter_id: 'CH-2',
+    chapter_number: 2,
+    title: 'Closing Move',
+    queue_state: 'planned',
+    approval_status: 'pending',
+    spec_id: 'SPEC-1',
+    spec_revision_id: 'SPEC-1',
+    planning_row_id: 'ROW-2',
+    planning_snapshot: { summary: 'Second packet summary', planning_notes: 'Second packet planning notes' },
+    trace_metadata: {},
+    manuscript_html: '<p>Draft 2</p>',
+    manuscript_revision_ids: [],
+    continuity_proposals: [],
+    qa_gate_results: [],
+    revision_tasks: [],
+    revision_lane_summary: [],
+    blocking_reasons: [],
+    regeneration_budget: 1,
+    regeneration_used: 0,
+    state_history: [],
+    checkpoint_id: 'draft',
+    release_ready: false,
+    release_blockers: [],
+  },
 ] as ChapterPacket[];
 
 describe('workstationReferences', () => {
@@ -88,15 +115,35 @@ describe('workstationReferences', () => {
 
     expect(refs.map((ref) => ref.id)).toEqual([
       'chapter-packet:CHPK-1',
+      'chapter-packet:CHPK-2',
       'sequence-notes',
       'planning-notes',
     ]);
-    expect(refs[0].subtitle).toContain('includes scene card context');
+    expect(refs[0].subtitle).toContain('includes scene context');
     expect(refs[0].preview).toContain('Packet planning notes');
-    expect(refs[0].preview).toContain('Scene Card Context');
-    expect(refs[1].label).toBe('Sequence Notes');
-    expect(refs[1].subtitle).toContain('Planning Studio');
+    expect(refs[0].preview).toContain('Scene Card');
+    expect(refs[2].label).toBe('Sequence Notes');
     expect(refs[2].subtitle).toContain('Planning Studio');
+    expect(refs[3].subtitle).toContain('Planning Studio');
     expect(refs.every((ref) => ref.readOnly)).toBe(true);
+  });
+
+  it('prioritizes active chapter references for drafting context', () => {
+    const refs = buildPlanningDocumentReferences({
+      planning: {
+        project_id: 'PROJ-001',
+        spec_id: 'SPEC-1',
+        rows: planningRows,
+        canonical_order: ['ROW-1'],
+        reorder_enabled: true,
+        sequence_notes: '',
+        planning_notes: '',
+      } as PlanningGridResponse,
+      packets: chapterPackets,
+      activeChapterNumber: 1,
+    });
+
+    expect(refs[0].id).toBe('chapter-packet:CHPK-1');
+    expect(refs[1].id).toBe('reference-scene-card:ROW-1');
   });
 });

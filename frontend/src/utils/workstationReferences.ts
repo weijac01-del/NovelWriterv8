@@ -1,5 +1,5 @@
 import { BLUEPRINT_SECTIONS } from '../config/blueprintSections';
-import { buildPlanningDocumentItems } from '../config/planningDocuments';
+import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
 import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
 import type { ChapterPacket, PlanningGridResponse } from '../types/api';
 
@@ -11,6 +11,8 @@ export interface WritingStudioReferenceItem {
   preview: string;
   readOnly: true;
 }
+
+const BLUEPRINT_PLACEHOLDER = 'Section content will appear here once Blueprint is filled in.';
 
 function sanitizeValue(value: unknown): string {
   if (value == null) return '';
@@ -29,7 +31,7 @@ function sectionPreview(
   specDetail: Record<string, unknown> | undefined,
   groups?: readonly string[],
 ): string {
-  if (!specDetail) return 'Section content will appear here once Blueprint is filled in.';
+  if (!specDetail) return BLUEPRINT_PLACEHOLDER;
   const lines = BOOK_DESIGN_EDIT_GROUPS
     .filter((group) => !groups || groups.includes(group.label))
     .flatMap((group) => group.fields)
@@ -37,11 +39,11 @@ function sectionPreview(
     .filter((field) => field.value)
     .slice(0, 5)
     .map((field) => `${field.label}: ${field.value}`);
-  return lines.join('\n') || 'Section content will appear here once Blueprint is filled in.';
+  return lines.join('\n') || BLUEPRINT_PLACEHOLDER;
 }
 
 function childPreview(childDoc: Record<string, unknown> | undefined): string {
-  if (!childDoc) return 'Section content will appear here once Blueprint is filled in.';
+  if (!childDoc) return BLUEPRINT_PLACEHOLDER;
   const lines = Object.entries(childDoc)
     .filter(([key]) => !['metadata', 'governance', 'dependencies', 'parent_blueprint_id', 'document_type'].includes(key))
     .map(([key, value]) => {
@@ -51,7 +53,7 @@ function childPreview(childDoc: Record<string, unknown> | undefined): string {
     })
     .filter((value): value is string => Boolean(value))
     .slice(0, 5);
-  return lines.join('\n') || 'Section content will appear here once Blueprint is filled in.';
+  return lines.join('\n') || BLUEPRINT_PLACEHOLDER;
 }
 
 export function buildBlueprintSectionReferences(options: {
@@ -79,13 +81,14 @@ export function buildBlueprintSectionReferences(options: {
       subtitle: 'Blueprint Section',
       preview,
       readOnly: true,
-    };
-  });
+    } satisfies WritingStudioReferenceItem;
+  }).filter((reference) => reference.preview !== BLUEPRINT_PLACEHOLDER);
 }
 
 export function buildPlanningDocumentReferences(options: {
   planning?: PlanningGridResponse;
   packets: ChapterPacket[];
+  activeChapterNumber?: number | null;
 }): WritingStudioReferenceItem[] {
   const planningItems = buildPlanningDocumentItems(options.planning, options.packets);
 
@@ -100,44 +103,78 @@ export function buildPlanningDocumentReferences(options: {
     }
   }
 
-  const references = planningItems
-    .filter((item) => item.kind !== 'scene_card')
-    .map((document) => {
-      if (document.kind === 'chapter_packet') {
-        const sceneCard = sceneCardByChapter.get(document.packet.chapter_number);
-        const sceneCardHighlights = sceneCard
-          ? [
-              sceneCard.pov ? `POV: ${sceneCard.pov}` : '',
-              sceneCard.structure_role ? `Structural Role: ${sceneCard.structure_role}` : '',
-              sceneCard.notes ? `Scene Purpose & Watchpoints: ${sceneCard.notes}` : '',
-            ].filter(Boolean).join('\n')
-          : '';
+  const chapterPackets = planningItems.filter((item): item is Extract<PlanningDocumentItem, { kind: 'chapter_packet' }> => item.kind === 'chapter_packet');
+  const sceneCards = planningItems.filter((item): item is Extract<PlanningDocumentItem, { kind: 'scene_card' }> => item.kind === 'scene_card');
+  const notesDocuments = planningItems.filter((item): item is Extract<PlanningDocumentItem, { kind: 'sequence_notes' | 'planning_notes' }> => item.kind === 'sequence_notes' || item.kind === 'planning_notes');
 
-        return {
-          id: document.id,
-          collection: 'planning',
-          label: document.title,
-          subtitle: sceneCard
-            ? `${document.subtitle} · includes scene card context`
-            : document.subtitle,
-          preview: [
-            sanitizeValue(document.packet.planning_snapshot?.summary),
-            sanitizeValue(document.packet.planning_snapshot?.planning_notes),
-            sceneCardHighlights ? `Scene Card Context\n${sceneCardHighlights}` : '',
-          ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
-          readOnly: true,
-        } satisfies WritingStudioReferenceItem;
-      }
+  const chapterPacketReferences = chapterPackets.map((document) => {
+    const sceneCard = sceneCardByChapter.get(document.packet.chapter_number);
+    const sceneCardHighlights = sceneCard
+      ? [
+          sceneCard.pov ? `POV: ${sceneCard.pov}` : '',
+          sceneCard.structure_role ? `Scene role: ${sceneCard.structure_role}` : '',
+          sceneCard.notes ? `Scene focus: ${sceneCard.notes}` : '',
+        ].filter(Boolean).join('\n')
+      : '';
 
-      return {
-        id: document.id,
-        collection: 'planning',
-        label: document.title,
-        subtitle: document.subtitle,
-        preview: document.notes.trim() || `${document.title} will appear here once Planning Studio captures it.`,
-        readOnly: true,
-      } satisfies WritingStudioReferenceItem;
+    return {
+      id: document.id,
+      collection: 'planning',
+      label: document.title,
+      subtitle: sceneCard
+        ? `${document.subtitle} · includes scene context`
+        : document.subtitle,
+      preview: [
+        sanitizeValue(document.packet.planning_snapshot?.summary),
+        sanitizeValue(document.packet.planning_snapshot?.planning_notes),
+        sceneCardHighlights ? `Scene Card\n${sceneCardHighlights}` : '',
+      ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
+      readOnly: true,
+      chapterNumber: document.packet.chapter_number,
+    } as const;
+  });
+
+  const noteReferences = notesDocuments
+    .filter((document) => document.notes.trim().length > 0)
+    .map((document) => ({
+      id: document.id,
+      collection: 'planning',
+      label: document.title,
+      subtitle: document.subtitle,
+      preview: document.notes.trim(),
+      readOnly: true,
+    } satisfies WritingStudioReferenceItem));
+
+  const activeChapterNumber = options.activeChapterNumber ?? null;
+  const prioritizedChapterPackets = activeChapterNumber == null
+    ? chapterPacketReferences.sort((a, b) => a.chapterNumber - b.chapterNumber)
+    : [
+        ...chapterPacketReferences.filter((reference) => reference.chapterNumber === activeChapterNumber),
+        ...chapterPacketReferences.filter((reference) => reference.chapterNumber !== activeChapterNumber),
+      ];
+
+  const references: WritingStudioReferenceItem[] = [
+    ...prioritizedChapterPackets.map(({ chapterNumber: _chapterNumber, ...reference }) => reference),
+    ...noteReferences,
+  ];
+
+  const activeSceneCard = activeChapterNumber == null
+    ? null
+    : sceneCards.find((card) => card.row.chapter_number === activeChapterNumber);
+  if (activeSceneCard) {
+    references.splice(1, 0, {
+      id: `reference-scene-card:${activeSceneCard.row.id}`,
+      collection: 'planning',
+      label: activeSceneCard.title || `Chapter ${activeSceneCard.row.chapter_number}`,
+      subtitle: `Scene Card · Chapter ${activeSceneCard.row.chapter_number}`,
+      preview: [
+        sanitizeValue(activeSceneCard.row.pov) ? `POV: ${sanitizeValue(activeSceneCard.row.pov)}` : '',
+        sanitizeValue(activeSceneCard.row.structure_role) ? `Scene role: ${sanitizeValue(activeSceneCard.row.structure_role)}` : '',
+        sanitizeValue(activeSceneCard.row.notes),
+      ].filter(Boolean).join('\n'),
+      readOnly: true,
     });
+  }
 
   return references.filter((reference, index, all) => all.findIndex((item) => item.id === reference.id) === index);
 }

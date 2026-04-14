@@ -39,5 +39,7 @@ describe('Planning Studio availability states', () => {
     vi.mocked(getPlanningGrid).mockResolvedValueOnce({ project_id: 'PROJ-001', spec_id: 'SPEC-1', rows: [] } as never);
     renderWithProviders(<PlanningHubPage />);
     expect(await screen.findByTestId('planning-studio-empty')).toBeInTheDocument();
+    expect(screen.getByText(/start chapter planning/i)).toBeInTheDocument();
+    expect(screen.queryByText(/operational planning/i)).not.toBeInTheDocument();
   });
 });

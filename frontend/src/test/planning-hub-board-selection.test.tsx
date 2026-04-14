@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import { within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
@@ -89,6 +90,7 @@ describe('Planning Studio', () => {
     expect(screen.getByTestId('planning-document-item-sequence-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-planning-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
+    expect(screen.queryByText('Open in editor')).not.toBeInTheDocument();
   });
 
   it('lets the writer switch from a scene card to a chapter packet editor', async () => {
@@ -97,7 +99,16 @@ describe('Planning Studio', () => {
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
     expect(screen.getByLabelText('Chapter Packet Title')).toBeInTheDocument();
-    expect(screen.getByLabelText('Chapter-Specific Drafting Prep')).toHaveValue('Packet notes');
+    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notes');
+  });
+
+  it('uses writer-facing scene-note labeling instead of watchpoint jargon', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
+    expect(screen.getByLabelText('Scene Drafting Notes')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Scene Purpose & Watchpoints')).not.toBeInTheDocument();
   });
 
   it('saves chapter packets inside Planning Studio instead of routing them into Writing Studio', async () => {
@@ -106,7 +117,7 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
-    await user.type(screen.getByLabelText('Chapter-Specific Drafting Prep'), ' updated');
+    await user.type(screen.getByLabelText('Chapter Drafting Notes'), ' updated');
     await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
@@ -120,12 +131,14 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-sequence-notes'));
-    expect(screen.getByLabelText('Sequence Logic, Pacing, and Reveal Notes')).toHaveValue(
+    const editor = screen.getByTestId('planning-document-editor');
+    const sequenceNotesField = within(editor).getByRole('textbox', { name: 'Sequence Notes' });
+    expect(sequenceNotesField).toHaveValue(
       'Move the breach reveal later so the chapter handoff lands harder.',
     );
 
     await user.type(
-      screen.getByLabelText('Sequence Logic, Pacing, and Reveal Notes'),
+      sequenceNotesField,
       ' Keep the transition between Chapters 3 and 4 explicit.',
     );
     await user.click(screen.getByRole('button', { name: 'Save Sequence Notes' }));

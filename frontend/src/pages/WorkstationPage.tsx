@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import {
@@ -37,20 +37,110 @@ function formatSavedAt(timestamp: number | null): string {
   return `Saved ${new Date(timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
 }
 
+function countWordsFromHtml(value: string): number {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .length;
+}
+
 function ChapterEditorPanel({
   packet,
   onClose,
   onSave,
-  isSaving,
-  lastSavedAt,
 }: {
   packet: ChapterPacket;
   onClose: () => void;
-  onSave: (content: string) => void;
-  isSaving: boolean;
-  lastSavedAt: number | null;
+  onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
 }) {
   const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
+  const [lastSavedContent, setLastSavedContent] = useState(packet.manuscript_html ?? '');
+  const [saveState, setSaveState] = useState<'saved' | 'unsaved' | 'autosaving' | 'manual_saving' | 'autosave_error' | 'manual_error'>('saved');
+  const [activeSaveSource, setActiveSaveSource] = useState<'manual' | 'autosave' | null>(null);
+  const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
+  const [hasPersistedDraft] = useState(packet.manuscript_html != null);
+  const autosaveTimeoutRef = useRef<number | null>(null);
+  const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
+  const latestContentRef = useRef(editorContent);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    latestContentRef.current = editorContent;
+  }, [editorContent]);
+
+  useEffect(() => () => {
+    mountedRef.current = false;
+    if (autosaveTimeoutRef.current !== null) {
+      window.clearTimeout(autosaveTimeoutRef.current);
+      autosaveTimeoutRef.current = null;
+    }
+  }, []);
+
+  const runSave = useCallback(async (content: string, source: 'manual' | 'autosave') => {
+    if (inFlightSaveSourceRef.current) return;
+    inFlightSaveSourceRef.current = source;
+    if (mountedRef.current) {
+      setActiveSaveSource(source);
+      setSaveState(source === 'manual' ? 'manual_saving' : 'autosaving');
+    }
+
+    try {
+      await onSave(content, source);
+      if (!mountedRef.current) return;
+      setLastSavedContent(content);
+      setLastSavedAt(Date.now());
+      setSaveState(latestContentRef.current === content ? 'saved' : 'unsaved');
+    } catch {
+      if (mountedRef.current) {
+        setSaveState(source === 'manual' ? 'manual_error' : 'autosave_error');
+      }
+    } finally {
+      inFlightSaveSourceRef.current = null;
+      if (mountedRef.current) {
+        setActiveSaveSource(null);
+      }
+    }
+  }, [onSave]);
+
+  useEffect(() => {
+    if (autosaveTimeoutRef.current !== null) {
+      window.clearTimeout(autosaveTimeoutRef.current);
+      autosaveTimeoutRef.current = null;
+    }
+    if (saveState !== 'unsaved' || inFlightSaveSourceRef.current) return undefined;
+
+    autosaveTimeoutRef.current = window.setTimeout(() => {
+      autosaveTimeoutRef.current = null;
+      void runSave(latestContentRef.current, 'autosave');
+    }, 1500);
+
+    return () => {
+      if (autosaveTimeoutRef.current !== null) {
+        window.clearTimeout(autosaveTimeoutRef.current);
+        autosaveTimeoutRef.current = null;
+      }
+    };
+  }, [runSave, saveState]);
+
+  const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
+  const isSaveInFlight = activeSaveSource !== null;
+
+  const saveStateLabel = isSaveInFlight
+    ? 'Saving changes…'
+    : saveState === 'autosave_error'
+      ? 'Autosave failed. Save again to retry.'
+      : saveState === 'manual_error'
+        ? 'Save failed. Try Save chapter prose again.'
+    : saveState === 'unsaved'
+        ? 'Unsaved changes'
+        : lastSavedAt
+          ? formatSavedAt(lastSavedAt)
+          : hasPersistedDraft
+            ? 'Saved in previous session'
+            : 'Not saved yet in this session';
 
   return (
     <div className="writing-studio-editor" data-testid="writing-studio-chapter-editor">
@@ -58,6 +148,7 @@ function ChapterEditorPanel({
         <div>
           <div className="text-xs text-muted">Chapter {packet.chapter_number}</div>
           <div style={{ fontWeight: 600 }}>{packet.title}</div>
+          <div className="text-xs text-muted" data-testid="writing-studio-word-count">{wordCount} words</div>
         </div>
         <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
           Return to chapter list
@@ -66,16 +157,31 @@ function ChapterEditorPanel({
 
       <TiptapManuscriptEditor
         content={editorContent}
-        onChange={setEditorContent}
-        disabled={isSaving}
+        onChange={(next) => {
+          setEditorContent(next);
+          if (!inFlightSaveSourceRef.current) {
+            setSaveState(next === lastSavedContent ? 'saved' : 'unsaved');
+          }
+        }}
       />
 
       <div className="writing-studio-editor-actions">
-        <button className="btn btn-primary" type="button" onClick={() => onSave(editorContent)} disabled={isSaving}>
-          {isSaving ? 'Saving chapter prose…' : 'Save chapter prose'}
+        <button
+          className="btn btn-primary"
+          type="button"
+          onClick={async () => {
+            if (autosaveTimeoutRef.current !== null) {
+              window.clearTimeout(autosaveTimeoutRef.current);
+              autosaveTimeoutRef.current = null;
+            }
+            await runSave(latestContentRef.current, 'manual');
+          }}
+          disabled={isSaveInFlight}
+        >
+          {activeSaveSource === 'manual' ? 'Saving chapter prose…' : 'Save chapter prose'}
         </button>
-        <span className="text-xs text-muted">{formatSavedAt(lastSavedAt)}</span>
-        <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={isSaving}>
+        <span className="text-xs text-muted">{saveStateLabel}</span>
+        <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={activeSaveSource === 'manual'}>
           Return without saving
         </button>
       </div>
@@ -94,6 +200,15 @@ function ReferenceSelectorGroup({
   activeReferenceId: string | null;
   onSelect: (id: string) => void;
 }) {
+  if (!references.length) {
+    return (
+      <div className="writing-studio-reference-group">
+        <div className="writing-studio-reference-group-title">{title} (0)</div>
+        <div className="text-xs text-muted">No saved documents yet.</div>
+      </div>
+    );
+  }
+
   return (
     <div className="writing-studio-reference-group">
       <div className="writing-studio-reference-group-title">{title} ({references.length})</div>
@@ -180,7 +295,6 @@ export function WorkstationPage() {
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
-  const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
 
   const selectedPacket = packets.find((packet) => packet.packet_id === selectedPacketId) ?? null;
 
@@ -202,20 +316,28 @@ export function WorkstationPage() {
   const planningReferences = useMemo(() => buildPlanningDocumentReferences({
     planning: planningQuery.data,
     packets,
-  }), [packets, planningQuery.data]);
+    activeChapterNumber: selectedPacket?.chapter_number ?? null,
+  }), [packets, planningQuery.data, selectedPacket?.chapter_number]);
 
   const referenceItems = useMemo(
     () => [...blueprintReferences, ...planningReferences],
     [blueprintReferences, planningReferences],
   );
+  const defaultReferenceId = selectedPacket
+    ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? null
+    : referenceItems[0]?.id ?? null;
+
+  useEffect(() => {
+    setSelectedReferenceId(null);
+  }, [selectedPacketId]);
 
   const activeReferenceId = selectedReferenceId && referenceItems.some((item) => item.id === selectedReferenceId)
     ? selectedReferenceId
-    : referenceItems[0]?.id ?? null;
+    : defaultReferenceId;
   const selectedReference = referenceItems.find((item) => item.id === activeReferenceId) ?? null;
 
   const saveMutation = useMutation({
-    mutationFn: (content: string) => {
+    mutationFn: ({ content }: { content: string; source: 'manual' | 'autosave' }) => {
       if (!selectedPacket || !currentProjectId) throw new Error('Select a chapter first.');
       return updateChapterPacket(
         selectedPacket.packet_id,
@@ -223,12 +345,13 @@ export function WorkstationPage() {
         currentProjectId,
       );
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
-      setLastSavedAt(Date.now());
-      addToast('Chapter prose saved.', 'success');
+      if (variables.source === 'manual') addToast('Chapter prose saved.', 'success');
     },
-    onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
+    onError: (error: Error, variables) => {
+      if (variables.source === 'manual') addToast(describeApiError(error, error.message), 'error');
+    },
   });
 
   if (
@@ -336,7 +459,7 @@ export function WorkstationPage() {
                           <span className="writing-studio-chapter-label">Chapter {packet.chapter_number}</span>
                           <span className="writing-studio-chapter-title">{packet.title}</span>
                         </span>
-                        <span className="writing-studio-chapter-row-action">Draft chapter</span>
+                        <span className="writing-studio-chapter-row-action">Open chapter</span>
                       </button>
                     ))}
                   </div>
@@ -344,10 +467,8 @@ export function WorkstationPage() {
                   <ChapterEditorPanel
                     key={selectedPacket.packet_id}
                     packet={selectedPacket}
-                    isSaving={saveMutation.isPending}
                     onClose={() => setSelectedPacketId(null)}
-                    onSave={(content) => saveMutation.mutate(content)}
-                    lastSavedAt={lastSavedAt}
+                    onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
                   />
                 )}
               </div>
@@ -380,7 +501,11 @@ export function WorkstationPage() {
                     </div>
 
                     <div className="writing-studio-reference-preview" data-testid="writing-studio-reference-preview">
-                      {selectedReference ? (
+                      {referenceItems.length === 0 ? (
+                        <div className="text-sm text-muted">
+                          No read-only references are available yet. Continue chapter prose drafting, then return to Blueprint or Planning Studio to add supporting context.
+                        </div>
+                      ) : selectedReference ? (
                         <>
                           <div className="text-xs text-muted">{selectedReference.subtitle}</div>
                           <div style={{ fontWeight: 600, margin: '0.35rem 0 0.5rem' }}>{selectedReference.label}</div>
@@ -390,7 +515,7 @@ export function WorkstationPage() {
                               : 'From Planning Studio. Update it there when needed.'}
                           </div>
                           <div className="writing-studio-reference-preview-content">
-                            {selectedReference.preview.trim() || 'Reference content is not available yet. Continue drafting with the available chapter packet context.'}
+                            {selectedReference.preview.trim() || 'This reference has no saved content yet. Continue drafting with chapter context, or add details in the owning surface.'}
                           </div>
                         </>
                       ) : (

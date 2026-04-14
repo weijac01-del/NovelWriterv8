@@ -1,8 +1,21 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
+import { useAppStore } from '../store/appStore';
+
+const addToastMock = vi.fn();
+
+function createDeferred<T>() {
+  let resolve: (value: T | PromiseLike<T>) => void = () => {};
+  let reject: (reason?: unknown) => void = () => {};
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
 
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
@@ -77,15 +90,37 @@ vi.mock('../hooks/useResolvedProject', () => ({
 }));
 
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
-  TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (next: string) => void }) => (
+  TiptapManuscriptEditor: ({ content, onChange, disabled }: { content: string; onChange: (next: string) => void; disabled?: boolean }) => (
     <div>
+      <div data-testid="mock-editor-disabled">{disabled ? 'disabled' : 'editable'}</div>
       <div>{content}</div>
-      <button onClick={() => onChange('<p>Rewritten chapter</p>')}>rewrite</button>
+      <label htmlFor="mock-chapter-editor">Chapter editor</label>
+      <textarea id="mock-chapter-editor" value={content} onChange={(event) => onChange(event.target.value)} />
+      <button type="button" onClick={() => onChange('<p>Rewritten chapter</p>')}>rewrite</button>
+      <button type="button" onClick={() => onChange('<p>Expanded chapter prose</p>')}>expand</button>
     </div>
   ),
 }));
 
 describe('Writing Studio', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useAppStore.setState({ addToast: addToastMock });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('shows a truthful initial save-state label for persisted chapter prose', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    expect(screen.getByText('Saved in previous session')).toBeInTheDocument();
+    expect(screen.queryByText('Not saved yet in this session')).not.toBeInTheDocument();
+  });
+
   it('starts in the chapter list state', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(await screen.findByTestId('writing-studio-chapter-list')).toBeInTheDocument();
@@ -99,11 +134,78 @@ describe('Writing Studio', () => {
 
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument();
+    expect(screen.getByTestId('writing-studio-word-count')).toHaveTextContent('2 words');
     await user.click(screen.getByText('rewrite'));
     await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+    expect(addToastMock).toHaveBeenCalledWith('Chapter prose saved.', 'success');
     await waitFor(() => expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument());
+  });
+
+  it('does not emit success toasts for autosave updates while drafting', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByText('rewrite'));
+
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled(), { timeout: 4000 });
+    expect(addToastMock).not.toHaveBeenCalledWith('Chapter prose saved.', 'success');
+  });
+
+  it('keeps the editor editable and prevents manual save overlap while autosave is in flight', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const deferred = createDeferred<{ ok: boolean; packet: Record<string, unknown>; release_state: Record<string, unknown> }>();
+    vi.mocked(updateChapterPacket).mockReturnValueOnce(deferred.promise as never);
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByText('rewrite'));
+
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(1), { timeout: 4000 });
+    expect(vi.mocked(updateChapterPacket).mock.calls[0]?.[1]).toMatchObject({ manuscriptHtml: '<p>Rewritten chapter</p>' });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Save chapter prose' })).toBeDisabled());
+    expect(screen.getByText('Saving changes…')).toBeInTheDocument();
+    expect(screen.getByTestId('mock-editor-disabled')).toHaveTextContent('editable');
+
+    await user.click(screen.getByText('expand'));
+    await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
+    expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(1);
+
+    deferred.resolve({ ok: true, packet: {}, release_state: {} });
+    await waitFor(() => expect(screen.getByText('Unsaved changes')).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Save chapter prose' })).toBeEnabled();
+    expect(addToastMock).not.toHaveBeenCalledWith('Chapter prose saved.', 'success');
+  });
+
+  it('shows manual-save-specific inline error text when manual save fails', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('save failed'));
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
+
+    await waitFor(() => expect(screen.getByText('Save failed. Try Save chapter prose again.')).toBeInTheDocument());
+    expect(screen.queryByText('Autosave failed. Save again to retry.')).not.toBeInTheDocument();
+  });
+
+  it('shows autosave-specific inline error text and keeps editor editable when autosave fails', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('autosave failed'));
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByText('rewrite'));
+
+    await waitFor(() => expect(screen.getByText('Autosave failed. Save again to retry.')).toBeInTheDocument(), { timeout: 4000 });
+    expect(screen.getByTestId('mock-editor-disabled')).toHaveTextContent('editable');
+    expect(screen.getByRole('button', { name: 'Save chapter prose' })).toBeEnabled();
   });
 
   it('toggles the read-only reference pane on and off', async () => {
@@ -116,15 +218,25 @@ describe('Writing Studio', () => {
   });
 
   it('shows Blueprint Sections and Planning Documents as reference-only with owning-surface cues', async () => {
+    const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     expect(await screen.findByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument();
     expect(screen.getByTestId('reference-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    await user.click(screen.getByTestId('writing-studio-open-CHPK-1'));
+    expect(screen.getByTestId('writing-studio-reference-preview')).toHaveTextContent('Opening Move');
+    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('From Planning Studio');
     expect(screen.queryByText('Edit in Blueprint')).not.toBeInTheDocument();
     expect(screen.queryByText('Edit in Planning Studio')).not.toBeInTheDocument();
     expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();
+  });
+
+  it('uses a non-ambiguous chapter open CTA label', async () => {
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    expect(await screen.findByText('Open chapter')).toBeInTheDocument();
+    expect(screen.queryByText('Draft chapter')).not.toBeInTheDocument();
   });
 
   it('shows an explicit error state when chapter packets fail to load and recovers on retry', async () => {
