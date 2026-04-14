@@ -6209,3 +6209,160 @@ a:focus-visible {
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
+
+.writing-studio-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.writing-studio-chapter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  text-align: left;
+}
+
+.writing-studio-chapter-row:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-secondary);
+}
+
+.writing-studio-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.writing-studio-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.writing-studio-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.writing-studio-editor-actions .btn:last-child {
+  margin-left: auto;
+}
+
+.writing-studio-reference-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.writing-studio-reference-selector {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+  background: var(--color-bg-secondary);
+  display: grid;
+  gap: 0.5rem;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.writing-studio-reference-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.writing-studio-reference-group-title {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.writing-studio-reference-group-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.writing-studio-reference-item {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.5rem;
+  background: transparent;
+  text-align: left;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.writing-studio-reference-item:hover {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+}
+
+.writing-studio-reference-item.is-active {
+  background: var(--color-primary-light);
+  border-color: var(--color-blue-200);
+}
+
+.writing-studio-reference-item-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.writing-studio-reference-item-subtitle {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.writing-studio-reference-preview {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.writing-studio-reference-preview-content {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow: auto;
+  min-height: 0;
+}
+
+.manuscript-shell {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.9) 0%, var(--color-bg) 8%);
+}
+
+.manuscript-toolbar {
+  gap: 0.35rem;
+  padding: 0.55rem;
+  background: rgba(248, 250, 252, 0.95);
+}
+
+.manuscript-toolbar-group {
+  gap: 0.2rem;
+  padding-right: 0.35rem;
+  margin-right: 0.35rem;
+}
+
+.manuscript-toolbar-button {
+  min-width: 32px;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.manuscript-editor .ProseMirror {
+  padding: 1.2rem 1.5rem;
+  max-width: 72ch;
+  margin: 0 auto;
+}

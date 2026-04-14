@@ -154,27 +154,27 @@ describe('Writing Studio boundary enforcement', () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
-    await user.click(screen.getByRole('button', { name: 'Exit Without Saving' }));
+    await user.click(screen.getByRole('button', { name: 'Exit without saving' }));
     expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });
 
   it('shows Blueprint Sections and Planning Documents as reference-only with explicit owning-surface cues', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
-    expect(screen.getByText('Planning Documents')).toBeInTheDocument();
-    expect(screen.getAllByText('Edit in Blueprint').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Edit in Planning Studio').length).toBeGreaterThan(0);
+    expect(await screen.findByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument();
+    expect(screen.getByTestId('reference-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    expect(screen.queryByText('Edit in Blueprint')).not.toBeInTheDocument();
+    expect(screen.queryByText('Edit in Planning Studio')).not.toBeInTheDocument();
   });
 
   it('clicking a planning reference shows reference-only preview and does not mutate chapter state', async () => {
     const { updateChapterPacket } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    const planningRef = await screen.findByTestId('reference-item-scene-card:ROW-1');
+    const planningRef = await screen.findByTestId('reference-item-chapter-packet:CHPK-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
-    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('Reference only — edit this material in Planning Studio.');
+    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('Reference only. Ownership: Planning Studio.');
     // Must not offer any mutation action
     expect(screen.queryByRole('button', { name: /^Save/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Edit/i })).not.toBeInTheDocument();
