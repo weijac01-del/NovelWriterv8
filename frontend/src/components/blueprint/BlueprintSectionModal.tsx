@@ -31,6 +31,7 @@ import {
   deleteFieldAtLocation,
   locationsMatch,
 } from './BookDesignFields';
+import { CHILD_DOCUMENT_LABELS } from '../../types/api';
 
 import { CharacterDocumentEditor } from './CharacterDocumentEditor';
 import { StoryStructureEditor } from './StoryStructureEditor';
@@ -187,6 +188,27 @@ function buildChildDocDraft(childDoc: Record<string, unknown> | undefined): Reco
   return { ...payload };
 }
 
+function isRenderableValue(value: unknown): value is string | number | boolean {
+  return ['string', 'number', 'boolean'].includes(typeof value);
+}
+
+function buildReadOnlyEntries(payload: Record<string, unknown>): Array<{ label: string; value: string }> {
+  const entries: Array<{ label: string; value: string }> = [];
+  Object.entries(payload).forEach(([key, value]) => {
+    if (isRenderableValue(value) && String(value).trim()) {
+      entries.push({ label: key.replaceAll('_', ' '), value: String(value) });
+      return;
+    }
+    if (Array.isArray(value)) {
+      const visible = value.filter(isRenderableValue).map(String).filter(Boolean);
+      if (visible.length) {
+        entries.push({ label: key.replaceAll('_', ' '), value: visible.slice(0, 3).join(' • ') });
+      }
+    }
+  });
+  return entries;
+}
+
 // ---------------------------------------------------------------------------
 // Props
 // ---------------------------------------------------------------------------
@@ -195,6 +217,7 @@ export interface BlueprintSectionModalProps {
   section: BlueprintSectionDef;
   isOpen: boolean;
   isSaving: boolean;
+  readOnly?: boolean;
 
   /** Spec artifact payload — used only for spec_fields sections. */
   specDetail: Record<string, unknown> | undefined;
@@ -222,6 +245,7 @@ export function BlueprintSectionModal({
   section,
   isOpen,
   isSaving,
+  readOnly = false,
   specDetail,
   onSaveSpecFields,
   childDoc,
@@ -290,8 +314,9 @@ export function BlueprintSectionModal({
   }, [specDetail, specDraft, originalKeys, originalLocations, onSaveSpecFields]);
 
   const handleChildDocChange = useCallback((field: string, value: unknown) => {
+    if (readOnly) return;
     setChildDocDraft((prev) => ({ ...prev, [field]: value }));
-  }, []);
+  }, [readOnly]);
 
   const handleSaveChildDoc = useCallback(() => {
     onSaveChildDoc(childDocDraft);
@@ -370,7 +395,30 @@ export function BlueprintSectionModal({
 
         {/* ── Body ── */}
         <div style={modalBodyStyle}>
-          {isSpecFields ? (
+          {readOnly ? (
+            <div
+              className="card"
+              style={{
+                marginBottom: '1rem',
+                borderStyle: 'dashed',
+                background: 'var(--color-bg-secondary, #f8fafc)',
+              }}
+            >
+              <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
+                <p className="text-xs text-muted" style={{ margin: 0 }}>
+                  Blueprint is locked. This section is open in read-only mode.
+                </p>
+              </div>
+            </div>
+          ) : null}
+          {readOnly ? (
+            <ReadOnlySectionView
+              section={section}
+              specDraft={specDraft}
+              childDocDraft={childDocDraft}
+              groups={sectionGroups}
+            />
+          ) : isSpecFields ? (
             <SpecFieldsEditor
               specDraft={specDraft}
               setSpecDraft={setSpecDraft}
@@ -419,26 +467,104 @@ export function BlueprintSectionModal({
 
         {/* ── Footer ── */}
         <div style={modalFooterStyle}>
+          {!readOnly ? (
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={isSaving}
+              data-testid={`blueprint-section-modal-save-${section.key}`}
+              onClick={handleSave}
+            >
+              {isSaving ? 'Saving…' : 'Save Section'}
+            </button>
+          ) : null}
           <button
             type="button"
-            className="btn btn-primary"
-            disabled={isSaving}
-            data-testid={`blueprint-section-modal-save-${section.key}`}
-            onClick={handleSave}
-          >
-            {isSaving ? 'Saving…' : 'Save Section'}
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
+            className={readOnly ? 'btn btn-primary' : 'btn btn-secondary'}
             disabled={isSaving}
             data-testid="blueprint-section-modal-cancel"
             onClick={onClose}
           >
-            Cancel
+            {readOnly ? 'Close' : 'Cancel'}
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+interface ReadOnlySectionViewProps {
+  section: BlueprintSectionDef;
+  specDraft: Record<string, string>;
+  childDocDraft: Record<string, unknown>;
+  groups?: readonly string[];
+}
+
+function ReadOnlySectionView({
+  section,
+  specDraft,
+  childDocDraft,
+  groups,
+}: ReadOnlySectionViewProps) {
+  const visibleGroups = BOOK_DESIGN_EDIT_GROUPS.filter((group) => !groups || groups.includes(group.label));
+  const childDocLabel =
+    section.persistence.type === 'child_document' || section.persistence.type === 'composite'
+      ? CHILD_DOCUMENT_LABELS[section.persistence.childDocType] ?? 'Section details'
+      : null;
+
+  const childDocEntries = buildReadOnlyEntries(childDocDraft).slice(0, 12);
+
+  return (
+    <div className="flex flex-col gap-6">
+      {visibleGroups.length > 0 ? (
+        <div className="card">
+          <div className="card-body">
+            {visibleGroups.map((group) => {
+              const fields = group.fields
+                .map((field) => ({ label: field.label, value: specDraft[field.key] ?? '' }))
+                .filter((field) => field.value.trim().length > 0);
+              if (!fields.length) return null;
+              return (
+                <div key={group.label} style={{ marginBottom: '1rem' }}>
+                  <div className="text-xs text-muted" style={{ textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>
+                    {group.label}
+                  </div>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {fields.map((field) => (
+                      <div key={field.label}>
+                        <div className="text-xs text-muted">{field.label}</div>
+                        <div className="text-sm">{field.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {childDocLabel ? (
+        <div className="card">
+          <div className="card-body">
+            <div className="text-xs text-muted" style={{ textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>
+              {childDocLabel}
+            </div>
+            {childDocEntries.length ? (
+              <div style={{ display: 'grid', gap: 6 }}>
+                {childDocEntries.map((entry) => (
+                  <div key={entry.label}>
+                    <div className="text-xs text-muted" style={{ textTransform: 'capitalize' }}>{entry.label}</div>
+                    <div className="text-sm">{entry.value}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-muted" style={{ margin: 0 }}>No section details captured yet.</p>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

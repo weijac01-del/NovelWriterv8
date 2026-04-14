@@ -1,16 +1,3 @@
-/**
- * BlueprintPage
- *
- * Blueprint is the project's governing design surface — not a Writing Studio
- * document and not a normal binder document.
- *
- * This page renders the Blueprint Sections grid.  Each section is a
- * Blueprint-owned editable module backed either by the core spec artifact
- * (Book Design) or by a canonical child document.  All editing
- * happens in a full-screen Blueprint Section modal — never in Writing Studio
- * and never through an artifact detail route.
- */
-
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
@@ -45,10 +32,6 @@ import {
 } from '../config/blueprintSections';
 import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
 
-/* ------------------------------------------------------------------ */
-/*  Section state helpers                                               */
-/* ------------------------------------------------------------------ */
-
 function getSectionBadgeProps(
   state: BlueprintSectionState,
 ): { label: string; variant: 'neutral' | 'info' | 'success' } {
@@ -57,9 +40,15 @@ function getSectionBadgeProps(
   return { label: 'Not started', variant: 'neutral' };
 }
 
-/* ------------------------------------------------------------------ */
-/*  Section card — compact summary for view mode                       */
-/* ------------------------------------------------------------------ */
+const SECTION_FOCUS: Record<string, string[]> = {
+  premise_positioning: ['Promise and hook', 'Reader and market fit'],
+  story_structure: ['Turning-point path', 'Escalation shape'],
+  cast: ['Character roles', 'Conflict dynamics'],
+  world_setting: ['World rules', 'Continuity anchors'],
+  chapter_spine: ['Chapter progression', 'Narrative momentum'],
+  style_editorial_intent: ['Voice and tone', 'Editorial non-negotiables'],
+  revision_guardrails: ['Preserve-on-revision list', 'High-risk drift points'],
+};
 
 interface SpecFieldsSummaryProps {
   specDetail: Record<string, unknown> | undefined;
@@ -79,7 +68,7 @@ function SpecFieldsSummary({ specDetail, groups }: SpecFieldsSummaryProps) {
   const featured = visibleFields.slice(0, 4);
 
   return (
-    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: 8 }}>
+    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.45, marginBottom: 8 }}>
       {featured.map((field, index) => (
         <div
           key={`${field.label}-${index}`}
@@ -101,10 +90,6 @@ function getChildDocForSection(
   }
   return undefined;
 }
-
-/* ------------------------------------------------------------------ */
-/*  Page component                                                     */
-/* ------------------------------------------------------------------ */
 
 export function BlueprintPage() {
   const navigate = useNavigate();
@@ -132,8 +117,6 @@ export function BlueprintPage() {
     [modePolicy?.hidden_document_types],
   );
 
-  /* ── Data queries ── */
-
   const artifactsQuery = useQuery({
     queryKey: ['blueprint-artifacts', currentProjectId],
     queryFn: () => getArtifacts(currentProjectId ? { project_id: currentProjectId } : undefined),
@@ -159,7 +142,6 @@ export function BlueprintPage() {
     enabled: hasProject,
   });
 
-  // Map child document type → full document record
   const childDocByType = useMemo(() => {
     const docs = childDocsQuery.data?.documents ?? [];
     const map = new Map<string, Record<string, unknown>>();
@@ -172,10 +154,7 @@ export function BlueprintPage() {
     return map;
   }, [childDocsQuery.data?.documents]);
 
-  /* ── Modal open/close state ── */
-
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
-
   const openSection = useCallback((key: string) => setOpenSectionKey(key), []);
   const closeSection = useCallback(() => setOpenSectionKey(null), []);
 
@@ -183,8 +162,6 @@ export function BlueprintPage() {
     () => BLUEPRINT_SECTIONS.find((s) => s.key === openSectionKey) ?? null,
     [openSectionKey],
   );
-
-  /* ── Save mutations ── */
 
   const saveSpecMutation = useMutation({
     mutationFn: (mergedPayload: Record<string, unknown>) => {
@@ -237,8 +214,6 @@ export function BlueprintPage() {
 
   const isSaving = saveSpecMutation.isPending || saveChildDocMutation.isPending;
 
-  /* ── Save callbacks for modal ── */
-
   const handleSaveSpecFields = useCallback(
     (mergedPayload: Record<string, unknown>) => {
       saveSpecMutation.mutate(mergedPayload);
@@ -279,8 +254,6 @@ export function BlueprintPage() {
     [openSectionDef, saveChildDocMutation, saveSpecMutation],
   );
 
-  /* ── Loading / auth gates ── */
-
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
   }
@@ -298,42 +271,35 @@ export function BlueprintPage() {
     return <LoadingSpinner message="Loading Blueprint…" />;
   }
 
-  const specLocked = isSpecLocked;
   const blueprintPersistenceState = formatPersistenceMode(blueprintPersistence);
-
-  /* ── Render ── */
+  const showBlueprintGuidance = !isSpecLocked && (
+    (handoff?.draft_blockers?.length ?? 0) > 0 || handoff?.draft_ready === false
+  );
 
   return (
     <div className="blueprint-page">
-      {/* ── Page header ── */}
       <div className="page-header">
         <div className="blueprint-header-stack">
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Blueprint</h1>
             <ModeIndicator compact />
             <Badge
-              label={formatSpecLockLabel(specLocked)}
-              variant={specLocked ? 'success' : 'warning'}
+              label={formatSpecLockLabel(isSpecLocked)}
+              variant={isSpecLocked ? 'success' : 'warning'}
             />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
-          <p className="blueprint-hero-copy">
-            Blueprint is your novel&apos;s governing design surface. Blueprint Sections are the
-            structured modules that make up your complete novel design.
-          </p>
           <p className="text-xs text-muted">{blueprintPersistenceState.description}</p>
         </div>
       </div>
 
-      {/* ── Mode-aware guidance ── */}
       <ModeAwareGuidance
-        showGuidance
-        showReadiness={!specLocked}
+        showGuidance={showBlueprintGuidance}
+        showReadiness={!isSpecLocked}
         draftingReady={handoff?.draft_ready ?? undefined}
         blockers={handoff?.draft_blockers ?? []}
       />
 
-      {/* ── Fresh project state ── */}
       {!specArtifact && (
         <div className="card mb-4" data-testid="blueprint-fresh-state">
           <div className="card-body">
@@ -349,10 +315,6 @@ export function BlueprintPage() {
                 <div className="stat-card-value" style={{ fontSize: '0.95rem' }}>Not yet created</div>
               </div>
             </div>
-            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              Blueprint is the governing design document for your novel. Generate it with AI to
-              populate your Blueprint Sections from your project context.
-            </p>
             <button
               className="btn btn-primary btn-sm"
               data-testid="blueprint-generate-btn"
@@ -364,13 +326,13 @@ export function BlueprintPage() {
         </div>
       )}
 
-      {/* ── Blueprint Sections grid ── */}
       <div className="card mb-4" data-testid="blueprint-sections">
         <div className="card-header">
           <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
-            Each section is a governed design module that belongs to the Blueprint. Edit sections
-            here — they are not Writing Studio documents.
+            {isSpecLocked
+              ? 'Blueprint is locked for editing. Open sections to review design decisions.'
+              : 'Blueprint is editable. Open sections to create or refine book-defining decisions.'}
           </span>
         </div>
         {isExportReady && (
@@ -381,13 +343,11 @@ export function BlueprintPage() {
         <div className="card-body">
           <div className="blueprint-foundation-grid">
             {BLUEPRINT_SECTIONS.filter((section) => {
-              // Always show sections with existing data.
-              // For child-doc sections, suppress "not started" cards for hidden types.
-               if (section.persistence.type === 'spec_fields') return true;
-               const { childDocType, legacyArtifactType } = section.persistence;
-               return (
-                 childDocByType.has(childDocType) ||
-                 !hiddenDocTypes.has(legacyArtifactType)
+              if (section.persistence.type === 'spec_fields') return true;
+              const { childDocType, legacyArtifactType } = section.persistence;
+              return (
+                childDocByType.has(childDocType) ||
+                !hiddenDocTypes.has(legacyArtifactType)
               );
             }).map((section) => (
               <SectionCard
@@ -395,36 +355,33 @@ export function BlueprintPage() {
                 section={section}
                 specArtifact={specArtifact}
                 specDetail={specDetail}
-                 childDoc={getChildDocForSection(section, childDocByType)}
-                 currentProjectId={currentProjectId}
-                 onOpen={openSection}
-               />
+                childDoc={getChildDocForSection(section, childDocByType)}
+                currentProjectId={currentProjectId}
+                specLocked={isSpecLocked}
+                onOpen={openSection}
+              />
             ))}
           </div>
         </div>
       </div>
 
-      {/* ── Full-screen section modal ── */}
       {openSectionDef && (
         <BlueprintSectionModal
           section={openSectionDef}
           isOpen={openSectionKey !== null}
           isSaving={isSaving}
-           specDetail={specDetail}
-           onSaveSpecFields={handleSaveSpecFields}
-           childDoc={getChildDocForSection(openSectionDef, childDocByType)}
-           onSaveChildDoc={handleSaveChildDoc}
-           onSaveComposite={handleSaveComposite}
-           onClose={closeSection}
-         />
+          readOnly={isSpecLocked}
+          specDetail={specDetail}
+          onSaveSpecFields={handleSaveSpecFields}
+          childDoc={getChildDocForSection(openSectionDef, childDocByType)}
+          onSaveChildDoc={handleSaveChildDoc}
+          onSaveComposite={handleSaveComposite}
+          onClose={closeSection}
+        />
       )}
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/*  SectionCard                                                        */
-/* ------------------------------------------------------------------ */
 
 interface SectionCardProps {
   section: BlueprintSectionDef;
@@ -432,6 +389,7 @@ interface SectionCardProps {
   specDetail: Record<string, unknown> | undefined;
   childDoc: Record<string, unknown> | undefined;
   currentProjectId: string | null;
+  specLocked: boolean;
   onOpen: (key: string) => void;
 }
 
@@ -441,6 +399,7 @@ function SectionCard({
   specDetail,
   childDoc,
   currentProjectId,
+  specLocked,
   onOpen,
 }: SectionCardProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
@@ -452,30 +411,16 @@ function SectionCard({
       : undefined;
 
   const state = getBlueprintSectionState(section, specArtifact, specDetail, childDoc);
-
   const badge = getSectionBadgeProps(state);
-
-  // All sections need a spec artifact to be created/saved.
-  // Show "Generate Blueprint first" when no spec artifact exists for any not-started section.
   const needsBlueprint = !specArtifact && state === 'not_started';
-
-  const cardStyle: React.CSSProperties =
-    state === 'not_started'
-      ? {
-          padding: 'var(--space-4)',
-          border: '1.5px dashed var(--color-border, #d0d0d0)',
-          opacity: 0.8,
-        }
-      : { padding: 'var(--space-4)' };
+  const focusPoints = SECTION_FOCUS[section.key] ?? [];
 
   return (
     <div
-      className="card"
-      style={cardStyle}
+      className={`card blueprint-section-card${specLocked ? ' is-locked' : ''}`}
       data-testid={`blueprint-section-card-${section.key}`}
     >
-      {/* Card header */}
-      <div className="flex items-center justify-between gap-2" style={{ marginBottom: 6 }}>
+      <div className="blueprint-section-card-header">
         <strong className="text-sm">
           <span aria-hidden="true" style={{ marginRight: 6 }}>{section.icon}</span>
           {section.label}
@@ -483,7 +428,12 @@ function SectionCard({
         <Badge label={badge.label} variant={badge.variant} />
       </div>
 
-      {/* Summary — shown when data exists */}
+      <div className="blueprint-section-focus-points">
+        {focusPoints.map((point) => (
+          <span key={point} className="blueprint-focus-chip">{point}</span>
+        ))}
+      </div>
+
       {isSpecFields ? (
         <SpecFieldsSummary specDetail={state !== 'not_started' ? specDetail : undefined} groups={specGroups} />
       ) : isComposite ? (
@@ -507,7 +457,6 @@ function SectionCard({
         </p>
       )}
 
-      {/* Action */}
       {needsBlueprint ? (
         <Link
           className="btn btn-secondary btn-sm"
@@ -515,26 +464,22 @@ function SectionCard({
         >
           Generate Blueprint first
         </Link>
-      ) : state === 'not_started' ? (
-        <>
-          <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
-            Not started — create this section when you are ready to fill in this part of your Blueprint.
-          </p>
-          <button
-            className="btn btn-secondary btn-sm"
-            data-testid={`blueprint-create-section-${section.key}`}
-            onClick={() => onOpen(section.key)}
-          >
-            Create Section
-          </button>
-        </>
-      ) : (
+      ) : specLocked ? (
         <button
           className="btn btn-secondary btn-sm"
+          type="button"
           data-testid={`blueprint-open-section-${section.key}`}
           onClick={() => onOpen(section.key)}
         >
-          {state === 'complete' ? 'Edit Section' : 'Continue Section'}
+          Open read-only
+        </button>
+      ) : (
+        <button
+          className="btn btn-secondary btn-sm"
+          data-testid={state === 'not_started' ? `blueprint-create-section-${section.key}` : `blueprint-open-section-${section.key}`}
+          onClick={() => onOpen(section.key)}
+        >
+          {state === 'not_started' ? 'Create Section' : state === 'complete' ? 'Edit Section' : 'Continue Section'}
         </button>
       )}
     </div>
