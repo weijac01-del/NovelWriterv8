@@ -15,7 +15,7 @@ vi.mock('../api/client', () => ({
   getProjectPipelineAnalytics: vi.fn().mockResolvedValue(null),
 }));
 
-import { getArtifacts, getProject, getRuns, getProjectHandoffState } from '../api/client';
+import { getArtifacts, getProject, getRuns, getProjectHandoffState, getGovernanceSummary } from '../api/client';
 
 describe('dashboard project context behavior', () => {
   beforeEach(() => {
@@ -28,6 +28,13 @@ describe('dashboard project context behavior', () => {
       currentProjectRecord: DEFAULT_TEST_PROJECT,
     });
     vi.mocked(getProject).mockResolvedValue(DEFAULT_TEST_PROJECT as never);
+    vi.mocked(getGovernanceSummary).mockResolvedValue({
+      warning_count: 0,
+      informational_count: 0,
+      unresolved_reconcile_count: 0,
+      open_impact_reports: 0,
+      next_actions: [],
+    } as never);
     vi.mocked(getProjectHandoffState).mockResolvedValue({
       project_id: 'TEST-001',
       title: 'Test Project',
@@ -108,6 +115,9 @@ describe('dashboard project context behavior', () => {
     expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Planning Studio/i })).not.toBeInTheDocument();
+    expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Working Document/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/SPEC-000001/i)).not.toBeInTheDocument();
   });
 
   it('shows an explicit no-project state instead of loading project data implicitly', async () => {

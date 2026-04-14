@@ -589,7 +589,7 @@ describe('ExportPage integration', () => {
       );
 
       // Governance blockers must appear as hard blockers, not warnings
-      const blockerSection = await screen.findByTestId('export-blockers');
+      const blockerSection = await screen.findByTestId('export-unblock-primary');
       expect(blockerSection).toBeInTheDocument();
       const blockerItem = screen.getByTestId('blocker-resolve-governance');
       expect(blockerItem).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
@@ -650,7 +650,7 @@ describe('ExportPage integration', () => {
       );
 
       // Blockers section must be visible
-      expect(await screen.findByTestId('export-blockers')).toBeInTheDocument();
+      expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
       // Badge should show Not Ready
       const badges = screen.getAllByText('Not Ready');
       expect(badges.length).toBeGreaterThanOrEqual(1);
@@ -681,7 +681,7 @@ describe('ExportPage integration', () => {
       );
 
       // Must appear in blockers section, NOT warnings
-      expect(await screen.findByTestId('export-blockers')).toBeInTheDocument();
+      expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
       expect(screen.getByText('Impact report SPEC-001 unresolved')).toBeInTheDocument();
       // The page should not say Ready when governance blocks
       const notReadyBadges = screen.getAllByText('Not Ready');
@@ -712,7 +712,7 @@ describe('ExportPage integration', () => {
       expect(screen.getByTestId('export-primary-action')).toBeInTheDocument();
       expect(screen.getByTestId('export-primary-action')).not.toBeDisabled();
       // No blockers section
-      expect(screen.queryByTestId('export-blockers')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('export-unblock-primary')).not.toBeInTheDocument();
     });
 
     it('editorial-only warnings do not masquerade as blockers', async () => {
@@ -740,7 +740,7 @@ describe('ExportPage integration', () => {
       // Warnings section visible
       expect(screen.getByTestId('export-warnings')).toBeInTheDocument();
       // But no blockers
-      expect(screen.queryByTestId('export-blockers')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('export-unblock-primary')).not.toBeInTheDocument();
       // Export action still available
       expect(screen.getByTestId('export-primary-action')).not.toBeDisabled();
     });
