@@ -41,12 +41,12 @@ describe('Blueprint locked-state behavior', () => {
     renderWithProviders(<BlueprintPage />);
 
     expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
-    expect(screen.getByText(/Blueprint is locked\. Open sections in read-only mode/i)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint is locked for editing\. Open sections to review design decisions/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Create Section/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Edit Section/i })).not.toBeInTheDocument();
     await user.click(screen.getAllByRole('button', { name: 'Open read-only' })[0]);
     expect(screen.getByText(/open in read-only mode/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Save Section' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 });

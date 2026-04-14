@@ -272,6 +272,9 @@ export function BlueprintPage() {
   }
 
   const blueprintPersistenceState = formatPersistenceMode(blueprintPersistence);
+  const showBlueprintGuidance = !isSpecLocked && (
+    (handoff?.draft_blockers?.length ?? 0) > 0 || handoff?.draft_ready === false
+  );
 
   return (
     <div className="blueprint-page">
@@ -291,7 +294,7 @@ export function BlueprintPage() {
       </div>
 
       <ModeAwareGuidance
-        showGuidance={!isSpecLocked}
+        showGuidance={showBlueprintGuidance}
         showReadiness={!isSpecLocked}
         draftingReady={handoff?.draft_ready ?? undefined}
         blockers={handoff?.draft_blockers ?? []}
@@ -328,7 +331,7 @@ export function BlueprintPage() {
           <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
             {isSpecLocked
-              ? 'Blueprint is locked. Open sections in read-only mode.'
+              ? 'Blueprint is locked for editing. Open sections to review design decisions.'
               : 'Blueprint is editable. Open sections to create or refine book-defining decisions.'}
           </span>
         </div>

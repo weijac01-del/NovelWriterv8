@@ -52,10 +52,60 @@ function summarizePacketSnapshot(snapshot: Record<string, unknown> | undefined):
   const summary = typeof snapshot.summary === 'string' ? snapshot.summary.trim() : '';
   const continuity = typeof snapshot.continuity_focus === 'string' ? snapshot.continuity_focus.trim() : '';
   const draftingRisks = typeof snapshot.risk_watch === 'string' ? snapshot.risk_watch.trim() : '';
-  if (summary) candidates.push(`Summary: ${summary}`);
-  if (continuity) candidates.push(`Continuity focus: ${continuity}`);
-  if (draftingRisks) candidates.push(`Risk watch: ${draftingRisks}`);
+  if (summary) candidates.push(`Chapter brief: ${summary}`);
+  if (continuity) candidates.push(`Continuity watch: ${continuity}`);
+  if (draftingRisks) candidates.push(`Revision watch: ${draftingRisks}`);
   return candidates.slice(0, 3);
+}
+
+function packetStatusLabel(value: ChapterPacket['queue_state']): string {
+  switch (value) {
+    case 'planned':
+      return 'Planning';
+    case 'ready_to_draft':
+      return 'Ready to draft';
+    case 'drafting':
+      return 'Drafting';
+    case 'continuity_review':
+      return 'Continuity review';
+    case 'qa_blocked':
+      return 'Blocked';
+    case 'revision_required':
+      return 'Revision needed';
+    case 'approved':
+      return 'Approved';
+    default:
+      return String(value).replaceAll('_', ' ');
+  }
+}
+
+function packetApprovalLabel(value: ChapterPacket['approval_status']): string {
+  switch (value) {
+    case 'pending':
+      return 'Pending review';
+    case 'approved':
+      return 'Approved';
+    case 'rejected':
+      return 'Needs revision';
+    default:
+      return String(value).replaceAll('_', ' ');
+  }
+}
+
+function getRowContext(item: PlanningDocumentItem): string {
+  if (item.kind === 'chapter_packet') {
+    return `Chapter ${item.packet.chapter_number} • ${item.packet.queue_state === 'ready_to_draft' ? 'Ready brief' : 'Packet brief'}`;
+  }
+  if (item.kind === 'scene_card') {
+    const pov = item.row.pov?.trim();
+    const role = item.row.structure_role?.trim();
+    if (pov && role) return `${pov} POV • ${role}`;
+    if (pov) return `${pov} POV`;
+    if (role) return role;
+    return `Chapter ${item.row.chapter_number} scene plan`;
+  }
+  if (item.kind === 'sequence_notes') return 'Story order and pacing notes';
+  return 'Operational drafting notes';
 }
 
 function SceneCardEditorPanel({
@@ -125,9 +175,11 @@ function ChapterPacketEditorPanel({
 
   const packetSignals = useMemo(() => {
     const lines = summarizePacketSnapshot(packetSnapshot);
-    const queue = item.packet.queue_state.replaceAll('_', ' ');
-    const approval = item.packet.approval_status.replaceAll('_', ' ');
-    return [`Queue state: ${queue}`, `Approval: ${approval}`, ...lines];
+    return [
+      `Drafting status: ${packetStatusLabel(item.packet.queue_state)}`,
+      `Review status: ${packetApprovalLabel(item.packet.approval_status)}`,
+      ...lines,
+    ];
   }, [item.packet.approval_status, item.packet.queue_state, packetSnapshot]);
 
   return (
@@ -155,7 +207,7 @@ function ChapterPacketEditorPanel({
       </div>
 
       <aside className="planning-packet-sidebar" aria-label="Chapter Packet context">
-        <h5>Packet context</h5>
+        <h5>Packet snapshot</h5>
         <ul>
           {packetSignals.map((signal, index) => (
             <li key={`${signal}-${index}`}>{signal}</li>
@@ -455,7 +507,7 @@ export function PlanningHubPage() {
                             </div>
                             <div className="planning-document-row-title">{item.title}</div>
                             <div className="text-xs text-muted planning-document-row-context">
-                              {item.description}
+                              {getRowContext(item)}
                             </div>
                           </button>
                         );
