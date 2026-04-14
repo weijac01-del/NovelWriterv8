@@ -47,7 +47,9 @@ export function ConceptSelectionStep({
               <div className="gp-concept-card-header">
                 <div>
                   <h3 className="gp-concept-card-title">{candidate.concept.metadata.summary}</h3>
-                  <p className="gp-concept-card-score">Score: {candidate.total_score.toFixed(3)}</p>
+                  {candidate.selection_reason && (
+                    <p className="gp-concept-card-score">{candidate.selection_reason}</p>
+                  )}
                 </div>
                 {isAutoPick && <span className="badge badge-info">Recommended</span>}
               </div>

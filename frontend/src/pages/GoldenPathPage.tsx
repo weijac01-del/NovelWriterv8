@@ -191,7 +191,7 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. Continuing through planning, drafting, Editorial Review, and export.', 'success');
+      addToast('Blueprint locked. Continuing through planning, drafting, and review.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');
@@ -240,8 +240,8 @@ export function GoldenPathPage() {
       terminalStatusToastRef.current = status;
       addToast(
         status === 'completed'
-          ? 'Workflow completed through export.'
-          : 'Workflow failed. Review the partial results for details.',
+          ? 'Guided Workflow is complete.'
+          : 'Guided Workflow stopped early. Review available results for next steps.',
         status === 'completed' ? 'success' : 'warning',
       );
     },
@@ -257,8 +257,8 @@ export function GoldenPathPage() {
         <div className="gp-page">
           <div className="error-state">
             <div className="error-state-icon">⚠️</div>
-            <p className="error-state-message">Could not load workflow {resumeRunId}.</p>
-            <p className="text-sm text-muted">The workflow ID may be invalid or the data may have been removed.</p>
+            <p className="error-state-message">Could not open this Guided Workflow session.</p>
+            <p className="text-sm text-muted">The session link may no longer be available.</p>
           </div>
         </div>
       );
@@ -267,7 +267,7 @@ export function GoldenPathPage() {
       <div className="gp-page">
         <div className="gp-page-content">
           <div className="loading-state">
-            <p className="text-muted">Opening workflow {resumeRunId}…</p>
+            <p className="text-muted">Opening Guided Workflow…</p>
           </div>
         </div>
       </div>
@@ -320,7 +320,6 @@ export function GoldenPathPage() {
 
         {step === 'spec-review' && runId && session && session.spec_summary && (
           <SpecReviewStep
-            runId={runId}
             specSummary={session.spec_summary}
             specId={session.spec_id}
             projectId={session.project_id ?? null}

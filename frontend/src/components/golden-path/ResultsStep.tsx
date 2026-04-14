@@ -12,6 +12,52 @@ interface ResultsStepProps {
   runDetail: RunDetail;
 }
 
+function documentLabel(prefix: string, index: number): string {
+  return `${prefix} ${index + 1}`;
+}
+
+function extractChapterNumber(value: string): number | null {
+  const direct = value.match(/chapter[-_\s]?(\d+)/i) ?? value.match(/\bch[-_\s]?(\d+)\b/i);
+  if (!direct) return null;
+  const parsed = Number(direct[1]);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function makeArtifactLabel(
+  artifactId: string,
+  opts: {
+    kind: 'concept' | 'blueprint' | 'planning' | 'draft' | 'qa' | 'revision' | 'other';
+    index: number;
+    total?: number;
+    projectTitle?: string | null;
+    chapterCount?: number | null;
+  },
+): string {
+  const { kind, index, total = 1, projectTitle, chapterCount } = opts;
+  if (kind === 'concept') {
+    if (total === 1) return projectTitle ? `Selected concept for ${projectTitle}` : 'Selected story concept';
+    return `Concept option ${index + 1}`;
+  }
+  if (kind === 'blueprint') {
+    return total > 1 ? `Novel Blueprint ${index + 1}` : 'Novel Blueprint';
+  }
+  if (kind === 'planning') {
+    if (chapterCount && chapterCount > 0) {
+      return total > 1
+        ? `Planning Studio packet set ${index + 1} (${chapterCount} chapters)`
+        : `Planning Studio packet set (${chapterCount} chapters)`;
+    }
+    return `Planning Studio document ${index + 1}`;
+  }
+  if (kind === 'draft') {
+    const chapterNumber = extractChapterNumber(artifactId);
+    return chapterNumber ? `Chapter ${chapterNumber} draft` : documentLabel('Chapter draft', index);
+  }
+  if (kind === 'qa') return documentLabel('Editorial assessment', index);
+  if (kind === 'revision') return total > 1 ? `Revision Plan ${index + 1}` : 'Revision Plan';
+  return documentLabel('Project document', index);
+}
+
 function filterArtifactsByType(
   artifacts: string[],
   matcher: (artifactId: string) => boolean,
@@ -44,6 +90,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const continuity = runDetail.continuity ?? [];
   const allExports = exportQuery.data?.exports ?? [];
   const planningSummary = (runDetail.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
+  const planningChapterCount = planningSummary && typeof planningSummary.chapter_count === 'number'
+    ? planningSummary.chapter_count
+    : null;
   const specSummary = (runDetail.checkpoint['spec_summary'] as GoldenPathSpecSummary | null | undefined) ?? null;
   const projectId = (runDetail.checkpoint['project_id'] as string | undefined) ?? null;
   const exports = filterProjectExports(allExports, runId, projectId);
@@ -51,13 +100,15 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     path: string,
     extra: Record<string, string | number | boolean | null | undefined> = {},
   ) => buildProjectPath(path, projectId, extra);
+  const blueprintLink = projectPath('/blueprint');
   const workstationLink = projectPath('/workstation');
   const planningLink = projectPath('/planning');
+  const sessionDetailsLink = projectPath(`/runs/${encodeURIComponent(runId)}`);
   const editorialLink = projectPath('/workstation', { focus: 'editorial' });
   const revisionLink = projectPath('/workstation', { focus: 'revision' });
   const exportLink = projectPath('/workstation', { focus: 'export', inspector: 'export' });
 
-  // Project handoff state — governed next-action intelligence
+  // Project handoff state for guided next actions
   const {
     handoff,
     surfaces,
@@ -79,7 +130,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     : qaPassed === false ? 'failed'
     : issues.length > 0 ? 'issues'
     : isFailed ? 'failed'
-    : overallStatus === 'completed' ? 'passed'
     : 'pending';
 
   const handoffExportBlockers = handoff?.export_blockers
@@ -88,6 +138,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const exportReady = qaStatus === 'passed'
     && !hasEditorialIssues
     && (actions.export?.allowed ?? isExportReady);
+  const workflowCompleted = overallStatus === 'completed';
+  const showReadyCelebration = workflowCompleted && exportReady && !isFailed;
+  const showCompletedNeedsAttention = workflowCompleted && !exportReady && !isFailed;
 
   // Group artifacts by likely type based on ID patterns
   const conceptArtifacts = filterArtifactsByType(
@@ -131,7 +184,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     const lower = f.name.toLowerCase();
     return lower.includes('manuscript') || lower.includes('novel') || lower.includes('draft');
   });
-  const primaryEditableArtifact = specArtifacts[0] ?? draftArtifacts[0] ?? artifacts[0] ?? null;
+  const draftedChapterCount = draftArtifacts.length > 0 ? draftArtifacts.length : null;
 
   const severityIcon = (severity: string) => {
     if (severity === 'error' || severity === 'critical') return '🔴';
@@ -140,9 +193,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   };
   const prioritizedNextActions: string[] = [];
   if (hasEditorialIssues) prioritizedNextActions.push('Resolve editorial findings in Writing Studio.');
-  if (!specLocked) prioritizedNextActions.push('Complete blueprint readiness and lock before deeper drafting/export decisions.');
+  if (qaStatus === 'pending') prioritizedNextActions.push('Confirm Editorial Review status before export.');
+  if (!specLocked) prioritizedNextActions.push('Lock your Blueprint before final export decisions.');
   if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply the prepared revision plan.');
-  if (!exportReady) prioritizedNextActions.push('Clear export blockers and governance prerequisites.');
+  if (!exportReady) prioritizedNextActions.push('Clear export blockers before downloading the final package.');
   if (prioritizedNextActions.length === 0) {
     prioritizedNextActions.push('Proceed to final export package and archive project outputs.');
   }
@@ -150,18 +204,25 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   return (
     <div className="gp-results">
       {/* Celebration header for successful completions */}
-      {!isFailed && (
+      {showReadyCelebration && (
         <div className="celebration-header">
           <div className="celebration-emoji">🎉</div>
           <h2 className="celebration-title">Your novel project is ready!</h2>
           <p className="celebration-subtitle">
-            {runDetail.project_title ?? 'Your Novel'} — workflow complete
+            {runDetail.project_title ?? 'Your Novel'} — ready for export
           </p>
           <div className="celebration-stats">
-            <div className="celebration-stat">
-              <div className="celebration-stat-value">{draftArtifacts.length}</div>
-              <div className="celebration-stat-label">Chapters Drafted</div>
-            </div>
+            {draftedChapterCount != null ? (
+              <div className="celebration-stat">
+                <div className="celebration-stat-value">{draftedChapterCount}</div>
+                <div className="celebration-stat-label">Chapter Drafts</div>
+              </div>
+            ) : hasManuscriptExport ? (
+              <div className="celebration-stat">
+                <div className="celebration-stat-value">✓</div>
+                <div className="celebration-stat-label">Manuscript Output</div>
+              </div>
+            ) : null}
             <div className="celebration-stat">
               <div className="celebration-stat-value">{specLocked ? '✓' : '—'}</div>
               <div className="celebration-stat-label">Blueprint Locked</div>
@@ -187,15 +248,21 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       )}
 
+      {showCompletedNeedsAttention && (
+        <div className="gp-results-header">
+          <h2 className="gp-results-title">Workflow complete — project needs attention</h2>
+          <p className="gp-results-subtitle">
+            Your workflow run finished, but you still need to resolve Blueprint, editorial, or export blockers before final export.
+          </p>
+        </div>
+      )}
+
       {/* Failed workflow header */}
       {isFailed && (
         <div className="gp-results-header">
           <h2 className="gp-results-title">⚠️ Partial Project Files</h2>
           <p className="gp-results-subtitle">
             The workflow did not complete fully. Here is what was produced before the error.
-          </p>
-          <p className="gp-results-run-id">
-            Workflow: <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)}><code>{runId}</code></Link>
           </p>
         </div>
       )}
@@ -267,10 +334,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </p>
           {conceptArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
-              {conceptArtifacts.map((id) => (
+              {conceptArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    {id}
+                  <Link to={sessionDetailsLink} className="gp-result-artifact-link">
+                    {makeArtifactLabel(id, { kind: 'concept', index, total: conceptArtifacts.length, projectTitle: runDetail.project_title })}
                   </Link>
                 </li>
               ))}
@@ -287,23 +354,18 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <h3 className="gp-result-card-title">Novel Blueprint</h3>
           </div>
           <p className="gp-result-card-description">
-            The locked blueprint: cast, plot, world, and structure.
+            {specLocked
+              ? 'The locked blueprint for cast, plot, world, and structure.'
+              : 'Your current blueprint draft for cast, plot, world, and structure.'}
           </p>
           {specArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
-              {specArtifacts.map((id) => (
+              {specArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    {id}
+                  <Link to={blueprintLink} className="gp-result-artifact-link">
+                    {makeArtifactLabel(id, { kind: 'blueprint', index, total: specArtifacts.length })}
                   </Link>
-                  {id.startsWith('SPEC-') && (
-                    <Link
-                      to={projectPath(`/editor/${encodeURIComponent(id)}`, { workflow: 'spec-review' })}
-                      className="gp-result-review-link"
-                    >
-                      Review Blueprint →
-                    </Link>
-                  )}
+                  <Link to={blueprintLink} className="gp-result-review-link">Edit in Blueprint →</Link>
                 </li>
               ))}
             </ul>
@@ -319,7 +381,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <h3 className="gp-result-card-title">Planning Studio</h3>
           </div>
           <p className="gp-result-card-description">
-            Chapter outlines, beat sheets, and narrative arc plans.
+            Chapter Packets, Scene Cards, Sequence Notes, and Planning Notes.
           </p>
           {planningSummary ? (
             <div className="gp-result-planning-summary">
@@ -331,10 +393,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </div>
           ) : planningArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
-              {planningArtifacts.map((id) => (
+              {planningArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    {id}
+                  <Link to={planningLink} className="gp-result-artifact-link">
+                    {makeArtifactLabel(id, { kind: 'planning', index, total: planningArtifacts.length, chapterCount: planningChapterCount })}
                   </Link>
                 </li>
               ))}
@@ -355,10 +417,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           </p>
           {draftArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
-              {draftArtifacts.map((id) => (
+              {draftArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    {id}
+                  <Link to={workstationLink} className="gp-result-artifact-link">
+                    {makeArtifactLabel(id, { kind: 'draft', index, total: draftArtifacts.length })}
                   </Link>
                 </li>
               ))}
@@ -436,17 +498,17 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               )}
               
                <div className="gp-result-supporting-links">
-                 {continuity.length > 0 && (
-                   <div className="gp-result-supporting-pill">
-                     <strong>{continuity.length}</strong> continuity check{continuity.length !== 1 ? 's' : ''} completed
-                   </div>
-                 )}
-                 {qaArtifacts.map((id) => (
-                   <Link key={id} to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    📄 View Editorial Assessment ({id})
-                  </Link>
-                ))}
-              </div>
+                  {continuity.length > 0 && (
+                    <div className="gp-result-supporting-pill">
+                      <strong>{continuity.length}</strong> continuity check{continuity.length !== 1 ? 's' : ''} completed
+                    </div>
+                  )}
+                  {qaArtifacts.map((id, index) => (
+                    <Link key={id} to={editorialLink} className="gp-result-artifact-link">
+                     📄 {makeArtifactLabel(id, { kind: 'qa', index, total: qaArtifacts.length })}
+                   </Link>
+                 ))}
+               </div>
               
               {qaArtifacts.length === 0 && issues.length === 0 && continuity.length === 0 && (
                 <p className="gp-result-empty">No editorial review notes are available yet</p>
@@ -470,10 +532,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               A revision plan was prepared to address editorial findings.
             </p>
             <ul className="gp-result-artifact-list">
-              {revisionArtifacts.map((id) => (
+              {revisionArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                    {id}
+                  <Link to={revisionLink} className="gp-result-artifact-link">
+                    {makeArtifactLabel(id, { kind: 'revision', index, total: revisionArtifacts.length })}
                   </Link>
                 </li>
               ))}
@@ -491,21 +553,20 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </div>
       )}
 
-      {/* Export Package section — governance-aware */}
+      {/* Export Package section */}
       <div className="gp-results-export">
         <div className="gp-result-card gp-result-card--wide gp-result-card--export">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📦</span>
             <h3 className="gp-result-card-title">Export &amp; Readiness</h3>
           </div>
-          {/* Governance-aware readiness indicator */}
           {!isFailed && (
             <div className="gp-result-export-readiness" data-testid="export-readiness" style={{ marginBottom: '1rem' }}>
               {exportReady ? (
                 <div style={{ background: 'var(--color-green-50, #f0fdf4)', border: '1px solid var(--color-green-200, #bbf7d0)', borderRadius: '0.375rem', padding: '0.75rem 1rem' }}>
                   <strong style={{ color: 'var(--color-green-800, #166534)' }}>✅ Project is ready for export.</strong>
                   <p style={{ margin: '0.25rem 0 0', fontSize: '0.875rem', color: 'var(--color-green-700, #15803d)' }}>
-                    All governed checks have passed. Download your finished project below.
+                    All checks have passed. Download your finished project below.
                   </p>
                 </div>
               ) : (
@@ -608,18 +669,24 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <div className="gp-results-other">
           <h3 className="gp-results-other-title">Other Documents</h3>
           <ul className="gp-result-artifact-list">
-            {otherArtifacts.map((id) => (
+            {otherArtifacts.map((id, index) => (
               <li key={id}>
-                <Link to={projectPath(`/artifacts/${encodeURIComponent(id)}`)} className="gp-result-artifact-link">
-                  {id}
-                </Link>
+                <span className="gp-result-artifact-link gp-result-artifact-text">
+                  {makeArtifactLabel(id, { kind: 'other', index, total: otherArtifacts.length })}
+                </span>
               </li>
             ))}
           </ul>
+          <p className="text-sm text-muted gp-result-helper-text">
+            Need the workflow record for these supporting files?{' '}
+            <Link to={sessionDetailsLink} className="gp-result-inline-link">
+              View session details →
+            </Link>
+          </p>
         </div>
       )}
 
-      {/* Governed Project Handoff — Next Actions */}
+      {/* Project handoff — next actions */}
       <div className="gp-results-next" data-testid="project-handoff">
         <h3 className="gp-results-next-title">
           {isFailed ? 'Recommended Next Steps' : 'Continue Your Project'}
@@ -658,7 +725,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             )}
             {governanceActions.length > 0 && (
               <div className="gp-results-governance-actions" data-testid="governance-actions">
-                <strong>Governance actions needed:</strong>
+                <strong>Action items:</strong>
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.25rem', fontSize: '0.875rem' }}>
                   {governanceActions.map((action, i) => <li key={i}>{action}</li>)}
                 </ul>
@@ -695,8 +762,8 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 <span>🖊️</span> <span>Continue in Writing Studio</span>
               </Link>
               {specArtifacts.length > 0 && (
-                <Link to={projectPath(`/artifacts/${encodeURIComponent(specArtifacts[0])}`)} className="gp-results-next-option">
-                  <span>📘</span> <span>Open Governing Documents</span>
+                <Link to={projectPath('/blueprint')} className="gp-results-next-option">
+                  <span>📘</span> <span>Open Blueprint</span>
                 </Link>
               )}
               <Link to={planningLink} className="gp-results-next-option">
@@ -716,21 +783,22 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <Link to={workstationLink} className="btn btn-primary" data-testid="open-writing-studio">
           🖊️ Open Writing Studio
         </Link>
-        <Link to={projectPath(`/runs/${encodeURIComponent(runId)}`)} className="btn btn-secondary">
-          View Workflow Details
+        <Link to={blueprintLink} className="btn btn-secondary" data-testid="open-blueprint">
+          📘 Open Blueprint
         </Link>
-        <Link to={projectPath('/artifacts')} className="btn btn-secondary">
-          View in Document Library
+        <Link to={planningLink} className="btn btn-secondary" data-testid="open-planning-studio">
+          📋 Open Planning Studio
         </Link>
-        {primaryEditableArtifact && (
-          <Link to={projectPath(`/editor/${encodeURIComponent(primaryEditableArtifact)}`)} className="btn btn-secondary">
-            Open in Editor
-          </Link>
-        )}
-        <Link to={projectPath('/analytics')} className="btn btn-secondary" data-testid="open-progress-quality">
-          📊 Progress &amp; Quality
+        <Link to={exportLink} className="btn btn-secondary" data-testid="open-release-readiness">
+          📦 Open Release Readiness
         </Link>
       </div>
+      <p className="text-sm text-muted gp-result-helper-text">
+        Need the workflow record?{' '}
+        <Link to={sessionDetailsLink} className="gp-result-inline-link">
+          View session details →
+        </Link>
+      </p>
     </div>
   );
 }

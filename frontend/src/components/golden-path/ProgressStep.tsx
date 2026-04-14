@@ -16,20 +16,19 @@ interface ProgressStepProps {
   onSSEComplete?: (status: 'completed' | 'failed') => void;
 }
 
-/** Canonical workflow stages in order. */
 const PIPELINE_STAGES = [
   { key: 'input_normalization', label: 'Project Intake', description: 'Preparing your story seed for the workflow' },
   { key: 'concept_generation', label: 'Concept Development', description: 'Creating multiple story concepts from your input' },
-  { key: 'concept_evaluation', label: 'Concept Review', description: 'Scoring and selecting the strongest concept' },
+  { key: 'concept_evaluation', label: 'Concept Review', description: 'Comparing options and preparing a recommendation' },
   { key: 'concept_greenlight', label: 'Concept Selection', description: 'Your chosen concept carries forward' },
   { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building a detailed blueprint for your novel' },
   { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking the blueprint for completeness and consistency' },
-  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking the blueprint as the governing baseline for downstream work' },
+  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking your Blueprint before planning and drafting' },
   { key: 'planning', label: 'Planning Studio', description: 'Planning the structure and arc of each chapter' },
   { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
   { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
-  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Running editorial quality checks on the draft' },
-  { key: 'revision', label: 'Revision Plan', description: 'Preparing the revision plan for any editorial issues flagged' },
+  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Reviewing the draft for editorial quality' },
+  { key: 'revision', label: 'Revision Plan', description: 'Preparing a revision plan for editorial findings' },
   { key: 'export', label: 'Export Package', description: 'Assembling your export package for download' },
 ] as const;
 
@@ -208,7 +207,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       <div className="gp-progress">
         <div className="gp-progress-header">
           <h2 className="gp-progress-title">Workflow in Progress</h2>
-          <p className="gp-progress-run-id">Workflow reference: <code>{runId}</code></p>
         </div>
         <div className="error-state">
           <div className="error-state-icon">⚠️</div>
@@ -228,12 +226,11 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
         <ModeIndicator compact />
         <p className="gp-progress-subtitle">
           {isCompleted
-            ? 'All workflow stages finished successfully. Your project files are ready — proceed to the results view for next steps.'
+            ? 'All guided steps finished successfully. Your project files are ready in the results view.'
             : isFailed
-              ? 'The workflow encountered an error. Review what was completed below, then check results for partial outputs.'
-              : 'NovelWriter is working through the workflow stages. This page updates automatically.'}
+              ? 'Guided Workflow encountered an error. Review completed work below, then continue from results.'
+              : 'NovelWriter is working through the guided steps. This page updates automatically.'}
         </p>
-        <p className="gp-progress-run-id">Workflow reference: <code>{runId}</code></p>
         <ModeAwareGuidance />
       </div>
 
@@ -246,7 +243,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             />
           </div>
           <span className="gp-progress-bar-label">
-            {completedCount} of {totalCount} workflow stages complete
+            {completedCount} of {totalCount} steps complete
           </span>
         </div>
       )}

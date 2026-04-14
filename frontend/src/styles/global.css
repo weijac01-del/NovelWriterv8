@@ -2906,6 +2906,12 @@ img, svg {
   text-decoration: none;
 }
 
+.gp-result-artifact-text {
+  color: var(--color-text);
+  cursor: default;
+  text-decoration: none;
+}
+
 .gp-result-review-link {
   display: inline-flex;
   margin-top: var(--space-1);
@@ -3034,6 +3040,10 @@ img, svg {
 
 .gp-result-inline-link:hover {
   text-decoration: underline;
+}
+
+.gp-result-helper-text {
+  margin-top: 0.75rem;
 }
 
 .gp-result-supporting-links {

@@ -8,7 +8,7 @@ const fieldStyle: React.CSSProperties = {
 };
 
 const sectionHeadingStyle: React.CSSProperties = {
-  fontWeight: 700, fontSize: '0.7rem', textTransform: 'uppercase',
+  fontWeight: 700, fontSize: '0.7rem',
   letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '0.4rem',
   marginTop: '0.75rem',
 };
@@ -37,9 +37,9 @@ export function StoryStructureEditor({ draft, onChange }: ChildDocEditorProps) {
           />
         </label>
         <label className="text-xs" style={{ display: 'block' }}>
-          Framework ID
+          Structure reference (optional)
           <input
-            aria-label="Framework ID"
+            aria-label="Structure reference"
             style={fieldStyle}
             value={str('framework_id')}
             onChange={(e) => onChange('framework_id', e.target.value || null)}

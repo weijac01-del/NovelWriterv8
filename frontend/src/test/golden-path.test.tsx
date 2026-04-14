@@ -233,8 +233,8 @@ describe('Golden Path — Launch Step', () => {
   it('surfaces a workflow explainer without pinning copy', () => {
     renderGoldenPath();
 
-    expect(screen.getByRole('heading', { level: 3, name: /What happens next\?/i })).toBeInTheDocument();
-    expect(screen.getByRole('list')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /Quick preview/i })).toBeInTheDocument();
+    expect(screen.getByText(/choose a concept, review your Blueprint/i)).toBeInTheDocument();
   });
 
   it('calls createRun when form is submitted with AI drafting enabled by default', async () => {
@@ -320,7 +320,9 @@ describe('Golden Path — Results Step', () => {
     await waitFor(() => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
-    expect(screen.getByText(/Mode: Quick Draft/)).toBeInTheDocument();
+    expect(screen.getByText(/Review & Lock Blueprint/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Quick Draft/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Ready to lock/i).length).toBeGreaterThan(0);
 
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     await user.click(screen.getByRole('button', { name: /Lock Blueprint and continue/i }));
@@ -362,7 +364,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
 
     const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
     expect(lockButton).toBeDisabled();
-    expect(screen.getByText(/You must confirm your review above before locking/i)).toBeInTheDocument();
+    expect(screen.getByText(/Confirm your review above to lock the Blueprint/i)).toBeInTheDocument();
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     expect(lockButton).toBeEnabled();
   });

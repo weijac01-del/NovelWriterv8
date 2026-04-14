@@ -224,7 +224,7 @@ export function CharacterDocumentEditor({ draft, onChange }: ChildDocEditorProps
               />
             </label>
             <label className="text-xs" style={{ display: 'block' }}>
-              Character IDs (comma-separated)
+              Character references (IDs, comma-separated)
               <input
                 aria-label="Relationship character IDs"
                 style={fieldStyle}

@@ -283,13 +283,11 @@ export function BlueprintPage() {
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Blueprint</h1>
             <ModeIndicator compact />
-            <Badge
-              label={formatSpecLockLabel(isSpecLocked)}
-              variant={isSpecLocked ? 'success' : 'warning'}
-            />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
-          <p className="text-xs text-muted">{blueprintPersistenceState.description}</p>
+          <p className="text-xs text-muted">
+            {formatSpecLockLabel(isSpecLocked)} · {blueprintPersistenceState.description}
+          </p>
         </div>
       </div>
 
@@ -331,8 +329,8 @@ export function BlueprintPage() {
           <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
             {isSpecLocked
-              ? 'Blueprint is locked for editing. Open sections to review design decisions.'
-              : 'Blueprint is editable. Open sections to create or refine book-defining decisions.'}
+              ? 'Blueprint is read-only. Open sections to review decisions.'
+              : 'Open sections to create or refine book-defining decisions.'}
           </span>
         </div>
         {isExportReady && (

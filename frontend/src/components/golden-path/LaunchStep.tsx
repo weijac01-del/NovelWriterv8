@@ -77,8 +77,8 @@ export function LaunchStep({
       <div className="gp-launch-header">
         <h2 className="gp-launch-title">Start a New Novel Project</h2>
         <p className="gp-launch-subtitle">
-          Enter a working title and optional story seed. NovelWriter will develop your concept,
-          build a blueprint, plan chapters, draft your manuscript, and run editorial checks — all automatically.
+          Start with a title and a story seed. Guided Workflow will help you choose a concept,
+          shape your Blueprint, and move into drafting.
         </p>
       </div>
 
@@ -241,22 +241,16 @@ export function LaunchStep({
             <span>Use AI drafting for chapter prose with template fallback if AI is unavailable.</span>
           </label>
           <span className="gp-field-hint">
-            Guided Workflow now defaults to AI drafting, but you can switch back to deterministic drafting if needed.
+            Guided Workflow uses AI drafting by default. Turn this off if you prefer template-only drafting.
           </span>
         </div>
       </div>
 
-      {/* What happens next */}
       <div className="gp-launch-explainer">
-        <h3 className="gp-launch-explainer-title">What happens next?</h3>
-        <ol className="gp-launch-steps-preview">
-          <li><strong>Concept Development</strong> — The system creates and evaluates multiple story concepts</li>
-          <li><strong>Novel Blueprint</strong> — A detailed blueprint is built and validated</li>
-          <li><strong>Blueprint Lock</strong> — The blueprint is locked to ensure consistency across all stages</li>
-          <li><strong>Chapter Planning &amp; Drafting</strong> — Chapters are planned and written</li>
-          <li><strong>Editorial Review</strong> — Continuity checks and quality assessment run automatically</li>
-          <li><strong>Export Package</strong> — Your finished draft is assembled for download</li>
-        </ol>
+        <h3 className="gp-launch-explainer-title">Quick preview</h3>
+        <p className="gp-field-hint" style={{ margin: 0 }}>
+          Next you&apos;ll choose a concept, review your Blueprint, and continue into drafting.
+        </p>
       </div>
 
       <div className="gp-launch-actions">

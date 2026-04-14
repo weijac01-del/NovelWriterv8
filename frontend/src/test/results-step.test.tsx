@@ -53,7 +53,7 @@ describe('results step', () => {
     } as never);
   });
 
-  it('links spec artifacts into the review-and-lock workflow', async () => {
+  it('routes Blueprint edits to the Blueprint surface from results', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-001"
@@ -90,12 +90,10 @@ describe('results step', () => {
       />,
     );
 
-    const reviewLinks = await screen.findAllByRole('link', { name: /Review Blueprint/i });
+    const reviewLinks = await screen.findAllByRole('link', { name: /Edit in Blueprint/i });
     expect(reviewLinks).toHaveLength(1);
-    expect(reviewLinks[0]).toHaveAttribute(
-      'href',
-      '/editor/SPEC-000001?project_id=PROJ-777&workflow=spec-review',
-    );
+    expect(reviewLinks[0]).toHaveAttribute('href', '/blueprint?project_id=PROJ-777');
+    expect(screen.getByRole('link', { name: 'Novel Blueprint' })).toHaveAttribute('href', '/blueprint?project_id=PROJ-777');
     expect(await screen.findByText(/A conspiracy hardens into open revolt/)).toBeInTheDocument();
     expect(screen.getByText('5,000')).toBeInTheDocument();
     const downloadBtn = screen.getByTestId('export-download-novel.epub');
@@ -111,7 +109,7 @@ describe('results step', () => {
     });
   });
 
-  it('recognizes MANU-* artifacts as draft output', async () => {
+  it('recognizes MANU-* artifacts as draft output with writer-facing labels', async () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-002"
@@ -126,9 +124,169 @@ describe('results step', () => {
       />,
     );
 
-    // MANU-000001 should appear as a draft artifact link, not in "No draft artifacts found"
-    expect(await screen.findByText('MANU-000001')).toBeInTheDocument();
-    expect(screen.queryByText('No draft artifacts found')).not.toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Chapter draft 1' })).toHaveAttribute('href', '/workstation');
+    expect(screen.queryByText('MANU-000001')).not.toBeInTheDocument();
+  });
+
+  it('routes results to owning surfaces and removes Document Library as a default CTA', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: false,
+      revision_applied: true,
+      planning_ready: true,
+      has_editorial_issues: true,
+      export_ready: false,
+      export_blockers: ['Editorial issues require review before export'],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [{ type: 'export', message: 'Editorial issues require review before export' }],
+      is_workflow_complete: true,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-OWNERSHIP"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: false, spec_locked: true, revision_applied: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [{ id: 'ISSUE-1', severity: 'error', description: 'Tighten the midpoint turn.' }],
+          continuity: [],
+          artifacts: ['CONCEPT-000001', 'SPEC-000001', 'PLAN-000001', 'MANU-000001', 'QA-000001', 'REV-000001', 'MISC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByRole('link', { name: /Selected story concept/i })).toHaveAttribute(
+      'href',
+      '/runs/RUN-OWNERSHIP?project_id=PROJ-777',
+    );
+    expect(screen.getByRole('link', { name: 'Novel Blueprint' })).toHaveAttribute('href', '/blueprint?project_id=PROJ-777');
+    expect(screen.getByRole('link', { name: 'Planning Studio document 1' })).toHaveAttribute('href', '/planning?project_id=PROJ-777');
+    expect(screen.getByRole('link', { name: 'Chapter draft 1' })).toHaveAttribute('href', '/workstation?project_id=PROJ-777');
+    expect(screen.getByRole('link', { name: /Editorial assessment 1/i })).toHaveAttribute(
+      'href',
+      '/workstation?project_id=PROJ-777&focus=editorial',
+    );
+    expect(screen.getByRole('link', { name: 'Revision Plan' })).toHaveAttribute(
+      'href',
+      '/workstation?project_id=PROJ-777&focus=revision',
+    );
+    expect(screen.getByTestId('open-writing-studio')).toHaveAttribute('href', '/workstation?project_id=PROJ-777');
+    expect(screen.getByTestId('open-blueprint')).toHaveAttribute('href', '/blueprint?project_id=PROJ-777');
+    expect(screen.getByTestId('open-planning-studio')).toHaveAttribute('href', '/planning?project_id=PROJ-777');
+    expect(screen.getByTestId('open-release-readiness')).toHaveAttribute(
+      'href',
+      '/workstation?project_id=PROJ-777&focus=export&inspector=export',
+    );
+    expect(screen.queryByRole('link', { name: /View in Document Library/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('CONCEPT-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('SPEC-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('PLAN-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('MANU-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('QA-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('REV-000001')).not.toBeInTheDocument();
+    expect(screen.queryByText('MISC-000001')).not.toBeInTheDocument();
+
+    const allLinks = screen.getAllByRole('link');
+    expect(allLinks.some((link) => (link.getAttribute('href') || '').includes('/artifacts/'))).toBe(false);
+    expect(screen.getByText('Project document 1').closest('a')).toBeNull();
+  });
+
+  it('does not show ready celebration when workflow completed but export is not ready', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: false,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: true,
+      export_ready: false,
+      export_blockers: ['Blueprint must be locked'],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [{ type: 'export', message: 'Blueprint must be locked' }],
+      is_workflow_complete: true,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-NEEDS-ATTN"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: false, spec_locked: false },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [{ id: 'i1', severity: 'error', description: 'Editorial issue' }],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Workflow complete — project needs attention/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Your novel project is ready!/i)).not.toBeInTheDocument();
+  });
+
+  it('shows ready celebration only when export-ready', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: true,
+      revision_applied: false,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: true,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: true,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-READY"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Your novel project is ready!/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/ready for export/i).length).toBeGreaterThan(0);
   });
 
   it('shows manuscript presence from export files when no artifact IDs match', async () => {
@@ -193,6 +351,93 @@ describe('results step', () => {
 
     expect(await screen.findByTestId('editorial-checkpoint')).toBeInTheDocument();
     expect(screen.getByText(/Editorial Review Passed/)).toBeInTheDocument();
+  });
+
+  it('does not infer Editorial Review passed when qa_passed is missing', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: null,
+      revision_applied: false,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: ['Editorial status unavailable'],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-QA-UNKNOWN"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Editorial Review Pending/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Editorial Review Passed/i)).not.toBeInTheDocument();
+  });
+
+  it('does not become export-ready solely from workflow completion when qa_passed is missing', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'PROJ-777',
+      title: '',
+      status: 'active',
+      workflow_mode: null,
+      run_id: null,
+      spec_id: null,
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: null,
+      revision_applied: false,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: true,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: true,
+      is_export_ready: true,
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-QA-UNKNOWN-2"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Workflow complete — project needs attention/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Your novel project is ready!/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Project is ready for export/i)).not.toBeInTheDocument();
   });
 
   it('shows governed handoff actions regardless of manuscript artifact shape', async () => {
@@ -342,7 +587,7 @@ describe('results step', () => {
     // The editorial resolution action should be present
     expect(await screen.findByText(/Resolve editorial findings in Writing Studio/i)).toBeInTheDocument();
     // Export blocker action should also be present
-    expect(screen.getByText(/Clear export blockers and governance prerequisites/i)).toBeInTheDocument();
+    expect(screen.getByText(/Clear export blockers before downloading the final package/i)).toBeInTheDocument();
     // The editorial action should appear before the export action in the list
     const checklist = (await screen.findByText(/Prioritized action checklist/i))
       .closest('div')?.textContent ?? '';
@@ -391,7 +636,44 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Complete blueprint readiness and lock/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Lock your Blueprint before final export decisions/i)).toBeInTheDocument();
+  });
+
+  it('describes unlocked Blueprint without claiming it is locked', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-UNLOCKED-BP"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: false },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Your current blueprint draft for cast, plot, world, and structure\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/The locked blueprint for cast, plot, world, and structure\./i)).not.toBeInTheDocument();
+  });
+
+  it('describes locked Blueprint as locked', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-LOCKED-BP"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/The locked blueprint for cast, plot, world, and structure\./i)).toBeInTheDocument();
   });
 
   it('shows export-ready action when no blockers exist', async () => {
@@ -415,5 +697,115 @@ describe('results step', () => {
     );
 
     expect(await screen.findByText(/Proceed to final export package/i)).toBeInTheDocument();
+  });
+
+  it('uses canonical Planning Studio taxonomy in results copy', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-014"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['plan-001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Chapter Packets, Scene Cards, Sequence Notes, and Planning Notes/i)).toBeInTheDocument();
+  });
+
+  it('shows export-ready success message only once', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-015"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: [],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Project is ready for export/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/All checks have passed\. Download your finished project below\./i)).toHaveLength(1);
+  });
+
+  it('keeps multiple artifact labels writer-facing and distinguishable', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-LABELS"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['CONCEPT-AAA', 'CONCEPT-BBB', 'REV-1', 'REV-2'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByRole('link', { name: 'Concept option 1' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Concept option 2' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Revision Plan 1' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Revision Plan 2' })).toBeInTheDocument();
+    expect(screen.queryByText('CONCEPT-AAA')).not.toBeInTheDocument();
+    expect(screen.queryByText('REV-1')).not.toBeInTheDocument();
+  });
+
+  it('renders multiple planning artifacts with distinct writer-facing labels', async () => {
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-PLANNING-LABELS"
+        runDetail={{
+          checkpoint: {
+            status: 'completed',
+            project_id: 'PROJ-777',
+            qa_passed: true,
+            spec_locked: true,
+          },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['plan-a', 'plan-b'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByRole('link', { name: 'Planning Studio document 1' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Planning Studio document 2' })).toBeInTheDocument();
+  });
+
+  it('ready celebration avoids misleading drafted-count stat when no chapter draft count is provable', async () => {
+    vi.mocked(getExportCenter).mockResolvedValue({
+      exports: [
+        { name: 'manuscript.epub', path: '06_EXPORTS/RUN-READY-MANU/manuscript.epub', size: 51200, format: 'epub' },
+      ],
+    } as never);
+
+    renderWithProviders(
+      <ResultsStep
+        runId="RUN-READY-MANU"
+        runDetail={{
+          checkpoint: { status: 'completed', project_id: 'PROJ-777', qa_passed: true, spec_locked: true },
+          timeline: [],
+          graph: { nodes: [], edges: [] },
+          issues: [],
+          continuity: [],
+          artifacts: ['SPEC-000001'],
+        }}
+      />,
+    );
+
+    expect(await screen.findByText(/Your novel project is ready!/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Chapter Drafts$/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Manuscript Output/i)).toBeInTheDocument();
   });
 });
