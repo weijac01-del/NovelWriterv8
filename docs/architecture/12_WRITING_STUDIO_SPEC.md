@@ -2,55 +2,93 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical refinement spec  
-**Date:** 2026-04-13  
+**Date:** 2026-04-14  
 **Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`
 
 ## 1) Purpose
 
-Defines Writing Studio as the chapter-prose-only writing surface.
+Defines Writing Studio as the canonical chapter-prose writing surface.
+
+This spec clarifies ownership, workspace behavior, and reference-pane expectations so implementation remains aligned with settled surface law.
 
 ## 2) Ownership
 
-Writing Studio edits only chapter prose/chapter drafts.
+Writing Studio owns chapter prose editing only.
 
-It must not edit Blueprint Sections or Planning Documents.
+It does not own editing for:
+- Blueprint Sections,
+- Planning Documents.
 
-## 3) Layout model
+Blueprint and Planning materials are reference context here, not editable content.
 
-Writing Studio uses a two-panel workspace:
-- **Left panel:** chapter list + active chapter prose editor.
-- **Right panel:** optional, resizable, read-only Blueprint + Planning reference pane.
+## 3) Two-panel workspace model
 
-## 4) Editing and reference boundaries
+Writing Studio follows a two-panel model:
+- **Left panel:** chapter list + active chapter prose editor
+- **Right panel:** optional, resizable, read-only Blueprint/Planning reference pane
 
-- Blueprint and Planning material in Writing Studio is read-only reference.
-- Cross-surface edit actions route to owning surfaces (Blueprint or Planning Studio).
-- Writing Studio must not present Blueprint as a peer editable document.
-- Writing Studio must not present chapter packets as editable in-place.
+The left panel is primary writing focus. The right panel is supportive context.
 
-## 5) Local navigation expectations
+## 4) Chapter list and editor flow
 
-Writing Studio should support:
-- quick chapter switching,
-- stable active chapter context,
-- optional reference selection,
-- explicit links to owning surfaces for upstream edits.
+Expected flow:
+1. select active chapter from chapter list,
+2. open/edit chapter prose in the active editor lane,
+3. optionally consult right-pane reference,
+4. continue drafting without cross-surface edit detours.
 
-## 6) Reference-pane behavior
+Chapter switching should preserve stable context and avoid reference-pane confusion.
 
-Reference pane behavior should include:
-- clear selected-item identity,
+## 5) Reference-pane behavior
+
+Reference pane should support:
+- selecting Blueprint section or planning document references,
+- clear source identity labels,
 - read-only rendering,
-- owner-aware helper text,
-- bounded empty states,
-- retry-capable failure states.
+- explicit “edit in owning surface” cues,
+- optional resizing without breaking prose focus.
+
+Reference pane must not expose hidden mutation controls for Blueprint or planning materials.
+
+## 6) Local navigation expectations
+
+Writing Studio should provide efficient local navigation for:
+- chapter switching,
+- reference switching,
+- quick route-outs to Blueprint or Planning Studio when upstream edits are required.
+
+It should not force users through generic artifact/admin routes for normal chapter writing flow.
 
 ## 7) Empty/error-state expectations
 
-- If Blueprint or planning context is required but unavailable, fail closed with explicit guidance.
-- If reference data fails, show recoverable retry messaging.
-- Do not silently degrade into editable fallback states.
+### Empty states
+- explain missing prerequisites (for example Blueprint/planning context),
+- provide concrete next actions,
+- avoid fake completeness language.
 
-## 8) Anti-clutter rule
+### Error states
+- provide retry pathways,
+- fail closed on invalid/missing required contracts,
+- avoid speculative fallback states that imply editable certainty.
 
-Normal writer flow in Writing Studio must avoid governance/admin/source clutter. Deep technical or compatibility details may exist but cannot dominate the chapter-writing experience.
+## 8) Anti-clutter and anti-confusion rules
+
+Writing Studio must avoid:
+- governance/admin/source clutter in normal writing flow,
+- Blueprint-as-peer-editable-document framing,
+- planning-editing-in-writing-surface behavior,
+- stale writer-facing naming (Workstation, Planning Board).
+
+## 9) Relationship to adjacent surfaces
+
+- Blueprint remains upstream design governance owner.
+- Planning Studio remains upstream operational planning owner.
+- Writing Studio remains downstream prose execution owner.
+
+Dependency/reconcile prompts may appear, but edit authority remains with owning surfaces.
+
+## 10) Implementation implications
+
+- Compatibility/document-detail routes may deep-link into Writing Studio for chapter prose.
+- Blueprint/planning compatibility detail pages should redirect editing actions to owning surfaces.
+- Future Writing Studio enhancements should protect chapter-focus and read-only reference boundaries.

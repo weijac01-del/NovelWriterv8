@@ -2,23 +2,41 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-13  
-**Depends on:** Architecture Decision, Governance State Model, Canonical Document Taxonomy
+**Date:** 2026-04-14  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `02_GOVERNANCE_STATE_MODEL.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`
 
 ## 1) Purpose
 
-Defines canonical dependency and propagation behavior across Blueprint, Planning Studio, and Writing Studio without ownership drift.
+This document defines dependency semantics, impact classification, and reconcile behavior for governed document relationships.
 
-## 2) Core dependency law
+It exists to prevent two failure modes:
+- shallow dependency metadata with no operational meaning, and
+- over-automated silent rewrites that erase governance traceability.
 
-1. Blueprint governs planning and prose intent upstream.
-2. Planning governs chapter execution posture downstream of Blueprint.
-3. Chapter prose derives from planning + Blueprint constraints.
-4. Dependencies are explicit and traceable.
-5. Propagation is visible and stateful; never silent large-scale rewrite.
+## 2) Dependency principles
 
-## 3) Canonical edge types
+1. Dependencies must be explicit and typeful.
+2. Not every dependency implies automatic propagation.
+3. Impact classification is required when governing inputs change.
+4. Freshness/conflict state must be traceable.
+5. Reconcile behavior must be visible and recorded.
+6. Ownership boundaries are never overridden by dependency edges.
+7. Silent large-scale rewrite is forbidden.
 
+## 3) Ownership-aware dependency law
+
+Canonical upstream/downstream relationship:
+- Blueprint governance -> planning intent -> chapter prose.
+
+Meaning:
+- Blueprint changes can impact planning and prose.
+- Planning changes can impact prose.
+- Dependency impact can require review/reconcile.
+- Dependency impact does **not** grant cross-surface edit authority.
+
+## 4) Canonical edge types
+
+Use these edge types consistently:
 - **governs**
 - **derives_from**
 - **references**
@@ -28,63 +46,96 @@ Defines canonical dependency and propagation behavior across Blueprint, Planning
 - **supersedes**
 - **conflicts_with**
 
-## 4) Core ownership-aware chains
-
-### Blueprint -> Planning chain
-Blueprint Sections govern Planning Documents.
-
-### Planning -> Prose chain
-Planning Documents govern/inform chapter draft intent.
-
-### Blueprint -> Prose reference chain
-Writing Studio may reference Blueprint in read-only form while drafting.
+### Edge semantics (concise)
+- `governs`: formal baseline authority.
+- `derives_from`: materially generated/built from upstream.
+- `references`: context use without formal governance.
+- `informs`: influences without strict baseline authority.
+- `depends_on`: cannot be interpreted/reviewed correctly without upstream.
+- `snapshots`: frozen point-in-time capture of upstream.
+- `supersedes`: replacement relationship across versions.
+- `conflicts_with`: direct contradiction requiring resolution.
 
 ## 5) Impact classes
 
-When upstream governing content changes, impact is classified as:
-- none
-- advisory
-- material
-- blocking
-- export-critical
+When upstream content changes, classify impact as:
+- **none**
+- **advisory**
+- **material**
+- **blocking**
+- **export-critical**
 
-Typical freshness outcomes:
+Typical mapping:
+- light `references` drift -> advisory,
+- governing assumption change -> material or blocking,
+- direct contradiction -> blocking,
+- release-affecting contradiction -> export-critical.
+
+## 6) Freshness/conflict outcomes
+
+Impact should drive freshness state transitions:
 - advisory -> impacted
 - material -> stale
 - contradiction -> conflicting
-- export-critical contradiction -> conflicting + blocked export state
+- export-critical contradiction -> conflicting + export blocked
 
-## 6) Propagation rules by mode
+Freshness flags are operational cues, not cosmetic labels.
 
-### Default (Hybrid)
-- detect and classify impact
-- mark affected documents
-- show recommended reconcile actions
-- require explicit accept/defer/reject posture
+## 7) Propagation behavior
 
-### Quick Draft
-- stronger lock and stronger stale/conflict surfacing
-- stricter unblock/reconcile expectations
-- still no silent untraceable major rewrites
+### 7.1 Default posture (Hybrid)
+1. detect change
+2. classify dependency impact
+3. mark affected documents
+4. produce recommended follow-through actions
+5. require explicit accept/defer/reject decisions for consequential updates
 
-## 7) Surface behavior expectations
+### 7.2 Quick Draft posture
+Quick Draft uses stricter propagation posture:
+- stronger lock expectations,
+- stronger stale/conflict surfacing,
+- tighter unblock/reconcile expectations.
 
-- Workflow: simplified impact summaries and next required actions.
-- Planning Studio: planning-impact context relevant to planning edits.
-- Writing Studio: reference + impact visibility for prose drafting; upstream edits remain in owning surfaces.
+Even in Quick Draft, silent broad rewrite remains disallowed.
 
-## 8) Reconcile record requirements
+## 8) Reconcile model
 
-Any reconcile action should retain traceable records of:
+Reconcile is the controlled response to upstream change impact.
+
+Reconcile may include:
+- regenerate derived planning/prose artifacts,
+- update snapshot-linked structures,
+- trigger manual review steps,
+- clear stale/conflicting states after verified alignment.
+
+### Reconcile record expectations
+A reconcile record should capture:
 - source version,
 - affected version,
-- impact class,
-- action taken,
-- resulting freshness/governance state.
+- edge type and impact class,
+- action performed,
+- resulting freshness/governance state,
+- actor and timestamp context.
 
-## 9) Anti-confusion enforcement
+## 9) Surface-level visibility expectations
 
-Dependency and propagation behavior must never be documented as permission to:
-- edit Blueprint from Writing Studio,
-- edit Planning Documents from Writing Studio,
-- treat compatibility detail/browser pages as ownership surfaces.
+- **Workflow:** simplified impact summaries and next required actions.
+- **Planning Studio:** planning-focused impact context for operational planning edits.
+- **Writing Studio:** reference-aware impact visibility for drafting while keeping upstream editing in owning surfaces.
+
+## 10) Ownership constraints during dependency handling
+
+Dependency relationships do not change editing boundaries:
+- Blueprint remains edited in Blueprint,
+- Planning Documents remain edited in Planning Studio,
+- chapter prose remains edited in Writing Studio.
+
+Dependency edges may trigger routing and reconcile prompts, not ownership transfer.
+
+## 11) Explicitly rejected behavior
+
+This model rejects:
+- silent project-wide rewrites,
+- automatic cross-surface mutation without user-visible governance,
+- dependency graphs treated as untyped loose metadata,
+- using dependency linkage to justify Blueprint/Planning editing inside Writing Studio.

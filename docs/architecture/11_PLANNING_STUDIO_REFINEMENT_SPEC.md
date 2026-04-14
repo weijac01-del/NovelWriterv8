@@ -2,54 +2,122 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical refinement spec  
-**Date:** 2026-04-13  
+**Date:** 2026-04-14  
 **Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`
 
 ## 1) Purpose
 
-Defines Planning Studio as the downstream execution-planning surface.
+This refinement spec defines Planning Studio as the downstream execution-planning surface.
 
-## 2) Ownership and role
+It provides operational clarity for planning ownership, document semantics, and completion/readiness behavior.
 
-Planning Studio owns editable Planning Documents and operationalizes Blueprint governance into drafting-ready planning intent.
+## 2) Role and ownership
 
-Planning Studio is not Blueprint and is not Writing Studio.
+Planning Studio:
+- operationalizes Blueprint governance,
+- owns planning-document editing,
+- prepares actionable drafting inputs for Writing Studio.
 
-## 3) Canonical Planning Documents
+Planning Studio is not:
+- Blueprint authoring,
+- chapter prose editing,
+- a generic dashboard,
+- a catch-all artifact browser.
 
-- Chapter Packets
-- Scene Cards
-- Sequence Notes
-- Planning Notes
+## 3) Canonical planning document inventory
 
-### Document meaning
-- **Chapter Packets:** operational drafting briefs with high drafting-readiness signal.
-- **Scene Cards:** bounded scene planning material.
-- **Sequence Notes:** bounded sequence-level planning and transition intent.
-- **Planning Notes:** bounded operational notes; not a junk drawer.
+Planning Studio owns exactly these canonical planning document types:
+1. Chapter Packets
+2. Scene Cards
+3. Sequence Notes
+4. Planning Notes
 
-## 4) Boundary rules
+## 4) Document-by-document semantics
 
-- Planning documents are edited only in Planning Studio.
-- Blueprint sections are not edited in Planning Studio.
-- Chapter prose is not edited in Planning Studio.
-- Planning Studio is not a dashboard or generic artifact browser.
+### 4.1 Chapter Packets
+Primary operational drafting brief per chapter.
 
-## 5) Completion/readiness meaning
+Expected content posture:
+- chapter objective,
+- key beats/turns,
+- continuity and dependency concerns,
+- actionable drafting cues.
 
-Completion is document-type-specific:
-- Chapter Packets require stronger draft-readiness completeness.
-- Scene Cards, Sequence Notes, and Planning Notes require purposeful operational completeness tied to planning intent.
+### 4.2 Scene Cards
+Scene-level planning units for intent, ordering, and scene-level purpose.
 
-## 6) Relationship to adjacent surfaces
+Expected posture:
+- bounded scene planning, not prose dumping.
 
-- Upstream: Blueprint governs planning assumptions.
-- Downstream: Writing Studio consumes planning output as read-only reference while editing chapter prose.
+### 4.3 Sequence Notes
+Sequence-level stitching and transition planning.
 
-## 7) Anti-confusion rules
+Expected posture:
+- sequence coherence,
+- transition logic,
+- grouped scene flow constraints.
 
-Planning Studio documentation must avoid:
+### 4.4 Planning Notes
+Bounded planning-layer notes for operational planning support.
+
+Expected posture:
+- planning utility,
+- bounded scope,
+- no drift into admin logs or unlimited junk-drawer usage.
+
+## 5) What belongs / what does not
+
+### Belongs
+- planning decomposition,
+- chapter operational readiness,
+- scene/sequence sequencing intent,
+- planning-layer risk and dependencies for drafting.
+
+### Does not belong
+- Blueprint section authoring,
+- chapter prose drafting,
+- unrestricted project administration or source-JSON authoring as primary flow.
+
+## 6) Completion and readiness meaning
+
+Completion must be document-type-specific:
+- Chapter Packets: stronger readiness expectations for drafting handoff.
+- Scene Cards / Sequence Notes / Planning Notes: purposeful operational completeness tied to planning outcomes.
+
+Simple text-length thresholds are insufficient for planning readiness semantics.
+
+## 7) Relationship to Blueprint
+
+Blueprint is upstream authority.
+
+Planning Studio should:
+- consume Blueprint assumptions,
+- surface conflicts/drift against Blueprint constraints,
+- route Blueprint-owned corrections back to Blueprint.
+
+Planning Studio must not redefine Blueprint section meaning.
+
+## 8) Relationship to Writing Studio
+
+Writing Studio is downstream prose execution.
+
+Planning Studio should:
+- provide operational inputs to prose drafting,
+- keep planning edits in Planning Studio,
+- allow Writing Studio to consume planning as read-only context.
+
+No planning-edit leakage into Writing Studio editing controls.
+
+## 9) Anti-confusion rules
+
+Planning Studio docs/UX must avoid:
+- Planning Board as active naming,
 - Blueprint/Planning conflation,
 - planning/prose conflation,
-- framing note documents as unbounded catch-all storage,
-- stale “Planning Board” active naming.
+- positioning Planning Notes as unrestricted catch-all storage.
+
+## 10) Implementation implications
+
+- Planning document APIs and UI should preserve type-specific semantics.
+- Compatibility routes may preview planning artifacts but should defer edits to Planning Studio.
+- Planning completeness indicators should remain type-aware and operational, not cosmetic.

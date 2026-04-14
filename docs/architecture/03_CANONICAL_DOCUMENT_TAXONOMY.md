@@ -2,31 +2,52 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-13  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+**Date:** 2026-04-14  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`, `12_WRITING_STUDIO_SPEC.md`
 
 ## 1) Purpose
 
-This document defines the canonical writer-facing and system-facing document taxonomy.
+This document defines the canonical document model for NovelWriter.
 
-It enforces a strict separation between:
-- Blueprint governance truth,
-- Planning execution truth,
-- chapter prose truth,
-- and compatibility/internal structures.
+It must do two things at once:
+1. keep writer-facing ownership clear (Blueprint / Planning Studio / Writing Studio), and
+2. preserve enough technical taxonomy detail for implementation, migration, and compatibility work.
 
-## 2) Governing model anchors
+## 2) Governing product law encoded by taxonomy
 
-- Blueprint defines the book.
-- Planning Studio operationalizes the book.
-- Writing Studio writes the book.
+- **Blueprint defines the book.**
+- **Planning Studio operationalizes the book.**
+- **Writing Studio writes the book.**
 
-Taxonomy must preserve these boundaries and must not collapse them into one mixed workspace model.
+Taxonomy is not neutral bookkeeping. It encodes ownership boundaries and prevents surface conflation.
 
-## 3) Canonical top-level families
+## 3) Core taxonomy principles
 
-### A. Blueprint family (governing upstream design)
-Editable only in Blueprint.
+1. Documents carry durable state and relationships.
+2. Writer-facing ownership boundaries are non-negotiable.
+3. `novel_spec` remains valid as a technical persistence shell.
+4. Writer-facing section models and internal persistence structures are related but not identical.
+5. Compatibility layers may exist, but cannot redefine ownership truth.
+6. High-value downstream governed classes (planning, prose, review, revision, export) must remain explicitly represented.
+7. Taxonomy must remain schema-authority compatible (ADR 0002).
+
+## 4) Scope levels
+
+NovelWriter documents can exist across these scope levels:
+- Series scope (future/deferred modes)
+- Project/book scope
+- Character scope
+- Planning scope (chapter/scene/sequence)
+- Prose execution scope
+- Editorial/revision/export scope
+- Compatibility/internal support scope
+
+Scope level does not override ownership surface.
+
+## 5) Canonical top-level families
+
+### 5.1 Blueprint family (governing upstream design)
+**Owner surface:** Blueprint only.
 
 Canonical Blueprint Sections:
 1. Premise & Positioning
@@ -37,73 +58,112 @@ Canonical Blueprint Sections:
 6. Style & Editorial Intent
 7. Revision Guardrails
 
-### B. Planning family (downstream execution planning)
-Editable only in Planning Studio.
+Blueprint family semantics:
+- governs planning and drafting intent,
+- remains structurally rich,
+- is edited via Blueprint section UX (not Writing Studio, not Planning Studio).
 
-Canonical Planning Documents:
+### 5.2 Planning family (downstream execution planning)
+**Owner surface:** Planning Studio only.
+
+Canonical planning documents:
 - Chapter Packets
 - Scene Cards
 - Sequence Notes
 - Planning Notes
 
-### C. Prose family (chapter writing)
-Editable only in Writing Studio.
+Planning family semantics:
+- operationalizes Blueprint design into actionable drafting preparation,
+- remains bounded to planning-layer truth,
+- is not chapter prose and not upstream Blueprint governance authoring.
+
+### 5.3 Prose execution family
+**Owner surface:** Writing Studio only.
 
 Canonical prose documents:
-- Chapter Draft / Chapter Prose
+- Chapter Draft / chapter prose
 
-### D. Review/revision/export family (governed downstream)
-These remain governed documents and outputs, edited in their owning surfaces and workflows, not collapsed into Blueprint/Planning ownership.
-Examples:
+Prose family semantics:
+- represents actual manuscript drafting output,
+- may reference Blueprint/Planning context,
+- does not absorb upstream editing authority.
+
+### 5.4 Editorial / revision / release family
+**Owner surface:** governed workflow and dedicated release/review flows.
+
+Typical classes:
 - Editorial Assessment
-- Revision Plan / revision-pass artifacts
-- Export package and release artifacts
+- Revision Plan and revision-pass artifacts
+- Continuity/consistency checks
+- Export/release artifacts
 
-### E. Compatibility and technical family
-Technical/internal forms that may back the product but do not control writer-facing ownership semantics.
+These are first-class governed outcomes, not optional side notes.
+
+### 5.5 Compatibility and technical persistence family
+**Owner surface:** internal/compatibility layers.
+
 Examples:
-- `novel_spec` (technical persistence shell behind Blueprint)
-- internal route names and compatibility editors
-- metadata/source envelopes
+- `novel_spec` (technical shell backing Blueprint)
+- artifact envelopes and provenance metadata
+- internal route-compatible document forms
+- support/control metadata used by runtime services
 
-## 4) `novel_spec` interpretation rule
+This family is real but cannot be presented as primary writer-facing ownership truth.
 
-`novel_spec` remains a legitimate technical object.
+## 6) `novel_spec` role and interpretation
 
-But canon requires:
-- writer-facing truth is **Blueprint**,
-- Blueprint section meaning is not reduced to raw source-object framing,
-- structured design data remains preserved,
-- and compatibility forms do not redefine ownership.
+`novel_spec` remains a technical persistence object and orchestration shell.
 
-## 5) Ownership boundaries
+Canon requirements:
+- writer-facing concept remains **Blueprint**,
+- Blueprint section semantics remain stable even when internal persistence evolves,
+- section model richness must not be destructively narrowed for UI convenience,
+- compatibility with older `novel_spec` forms remains deliberate and traceable.
 
-- Blueprint Sections are never normal editable documents inside Writing Studio.
-- Planning Documents are never normal editable documents inside Writing Studio.
-- Blueprint is not a planning board and not a document browser.
-- Planning Studio is not Blueprint and not a chapter prose editor.
-- Writing Studio is not a generic admin/detail browser for upstream editing.
+## 7) Writer-facing section model vs. internal model
 
-## 6) Compatibility routing classification
+The writer-facing model (seven Blueprint sections) is a usability and governance abstraction.
+The internal model may include:
+- nested structured fields,
+- child-document references,
+- additional technical metadata,
+- compatibility-era storage shapes.
 
-Legacy/compatibility routes may expose search/detail and deep-link entry, but the taxonomy owner must remain explicit:
-- Blueprint-owned artifact classes -> route to Blueprint for edit authority
-- planning-owned artifact classes -> route to Planning Studio for edit authority
-- chapter-prose-owned artifact classes -> route to Writing Studio for edit authority
+These layers must map coherently. They must not be conflated or collapsed.
 
-## 7) Anti-confusion constraints
+## 8) Downstream governed classes (implementation reasoning layer)
 
-Canonical taxonomy forbids presenting any of the following as active truth:
-- “Foundation Documents” as the governing model name
-- “Planning Board” as active surface terminology
-- Blueprint-as-peer-document in Writing Studio editing flow
-- planning/prose conflation through a single editable mixed-document pane
-- raw artifact/admin/source terminology as default writer mental model
+To keep implementation decisions coherent, contributors should reason about at least these downstream classes:
 
-## 8) Practical schema alignment rule
+1. **Operational planning briefs** (especially Chapter Packets)
+2. **Scene/sequence planning context** (Scene Cards + Sequence Notes)
+3. **Planning-layer scratch boundedness** (Planning Notes are bounded, not a junk drawer)
+4. **Chapter prose outputs** (chapter drafts)
+5. **Quality/revision outputs** (Editorial Assessment + Revision Plan)
+6. **Release artifacts** (export packages and release readiness outputs)
 
-Taxonomy is canon; implementation mappings must remain schema-safe:
-- preserve compatibility readers/writers,
-- preserve structured field richness,
-- map technical classes to writer-facing family ownership,
-- do not destructively flatten Blueprint structure to chase UI simplification.
+This provides enough model granularity for dependency and ownership routing decisions.
+
+## 9) Compatibility routing classification
+
+Compatibility routes (document browser/detail/editor) may expose many classes, but edit authority should defer by ownership:
+- Blueprint-owned classes -> Blueprint
+- Planning-owned classes -> Planning Studio
+- chapter-prose-owned classes -> Writing Studio
+- quality/revision/export classes -> their owning workflow surface
+
+## 10) Anti-confusion constraints
+
+Taxonomy canon explicitly forbids active framing that implies:
+- Blueprint is “Foundation Documents”
+- Planning Studio is “Planning Board”
+- Blueprint is an ordinary peer editable document inside Writing Studio
+- Planning documents are editable in Writing Studio
+- compatibility/internal persistence nouns are the default writer-facing product ontology
+
+## 11) Practical implementation implications
+
+- Schema and docs must remain aligned for promoted document classes.
+- New document classes should declare family, owner surface, and dependency role.
+- Migration work must preserve old-read compatibility while moving toward cleaner ownership behavior.
+- Taxonomy additions should not bypass terminology policy or UI boundary canon.

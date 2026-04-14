@@ -2,45 +2,82 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical terminology reference  
-**Date:** 2026-04-13
+**Date:** 2026-04-14
 
 ## 1) Purpose
 
-Defines cross-layer internal terminology and how it relates to writer-facing terminology policy.
+This file defines internal and cross-layer architectural vocabulary.
 
-`08_CANONICAL_TERMINOLOGY_POLICY.md` governs visible labels.
-This file governs internal architecture vocabulary.
+It complements, but does not replace, `08_CANONICAL_TERMINOLOGY_POLICY.md`:
+- `08` controls visible writer-facing labels,
+- `09` controls internal conceptual clarity across architecture, schema, runtime, and implementation docs.
 
-## 2) Canonical cross-layer stack
+## 2) Authority relationship with terminology policy
 
-| Problem | Canonical term | Meaning |
+Use this decision rule:
+- “What should users see?” -> follow `08`.
+- “What should system layers call this concept internally?” -> follow `09`.
+
+The two files must not conflict; they solve different layers of language discipline.
+
+## 3) Canonical cross-layer stack
+
+| Layering problem | Canonical term | Meaning |
 |---|---|---|
-| Backend processing/runtime | Engine Layer | Internal orchestration, generation, evaluation, storage, export |
-| Product interaction/UI | Surface Layer | Workflow, Blueprint, Planning Studio, Writing Studio, detail/search surfaces |
-| Authoritative abstract structure | Definition | Structural contract for fields and semantics |
-| Fillable starter structure | Template | User/operator starter form from a definition |
-| Durable populated item | Document | Stored governed record |
-| Reusable support material | Library Asset | Reusable content/configuration not treated as ordinary writer document |
+| backend processing/orchestration | **Engine Layer** | Internal runtime orchestration, generation, storage, evaluation, export, governance operations |
+| user interaction/presentation | **Surface Layer** | UI surfaces such as Workflow, Blueprint, Planning Studio, Writing Studio, and compatibility views |
+| authoritative abstract structure | **Definition** | Structural contract defining fields and semantics |
+| fillable starter derived from a definition | **Template** | Startable form used to create populated documents |
+| durable populated governed record | **Document** | Stored working/governed item used in product flow |
+| reusable support/config content | **Library Asset** | Reusable non-primary-writer content informing behavior, quality, or generation |
 
-## 3) Surface ownership model in stack terms
+## 4) Core distinction rules
 
-- Blueprint is a Surface Layer owner for Blueprint Section documents.
-- Planning Studio is a Surface Layer owner for Planning Documents.
-- Writing Studio is a Surface Layer owner for chapter prose documents.
-- Compatibility/document-detail surfaces are Surface Layer support routes, not ownership authorities.
+1. Definition != Template != Document.
+2. Library Asset is not automatically a writer-facing document.
+3. Surface Layer terminology can differ from Engine Layer identifiers.
+4. Internal route/object names do not define writer-facing ontology.
 
-## 4) Internal vs visible naming discipline
+## 5) Surface ownership in stack terms
 
-Internal names may differ:
-- internal: `novel_spec`, `artifact`, `/workstation`
-- visible: Blueprint, Document, Writing Studio
+Within Surface Layer semantics:
+- Blueprint is owner surface for Blueprint section authoring.
+- Planning Studio is owner surface for planning-document authoring.
+- Writing Studio is owner surface for chapter-prose authoring.
+- Compatibility surfaces are support/discovery surfaces; they do not supersede owner surfaces.
 
-No cross-layer terminology should imply that internal names redefine writer-facing ownership semantics.
+## 6) Internal-vs-visible mapping examples
 
-## 5) Anti-confusion constraints
+Examples of valid mapping:
+- internal `novel_spec` -> visible Blueprint
+- internal `/workstation` route -> visible Writing Studio
+- internal artifact envelope -> visible Document detail/metadata context
 
-System terminology must not model or imply:
-- Blueprint/Planning conflation
-- Planning/prose conflation
-- Blueprint as a peer editable Writing Studio document
-- Planning Board as canonical active surface term
+These mappings are valid only if ownership boundaries stay intact.
+
+## 7) Where Definition/Template/Document distinction matters most
+
+Contributors should preserve the distinction in:
+- schema and model discussions,
+- generation pipeline documentation,
+- import/export and fixture design,
+- compatibility migration notes,
+- architecture canon updates.
+
+Confusing these layers leads directly to taxonomy drift and UI/contract mismatch.
+
+## 8) Anti-confusion cross-layer constraints
+
+Internal terminology must not imply:
+- Blueprint/Planning/prose are one editable mixed class,
+- Planning Board is active canonical surface naming,
+- compatibility-detail routes are ownership authority,
+- technical persistence nouns should replace writer-facing product nouns.
+
+## 9) Practical usage guidance
+
+When drafting docs or implementation notes:
+1. pick the right layer (visible policy vs internal stack),
+2. use stack terms consistently,
+3. include mapping notes where internal and visible language diverge,
+4. avoid letting legacy terms re-enter active canon language.
