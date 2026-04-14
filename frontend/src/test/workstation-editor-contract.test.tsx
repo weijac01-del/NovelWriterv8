@@ -153,7 +153,7 @@ describe('Writing Studio editor contract', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByText('update-manuscript'));
-    await user.click(screen.getByRole('button', { name: 'Save Chapter Text' }));
+    await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
     await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
     const [, payload] = vi.mocked(updateChapterPacket).mock.calls[0];
     expect(payload).toHaveProperty('manuscriptHtml');
@@ -177,7 +177,7 @@ describe('Writing Studio editor contract', () => {
   it('Planning references in the right pane show read-only preview — no planning edit form', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    const planningRef = await screen.findByTestId('reference-item-scene-card:ROW-1');
+    const planningRef = await screen.findByTestId('reference-item-chapter-packet:CHPK-1');
     await user.click(planningRef);
     expect(screen.getByTestId('writing-studio-reference-preview')).toBeInTheDocument();
     // Planning edit fields must NOT appear

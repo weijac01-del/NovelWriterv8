@@ -23,6 +23,7 @@ import { describeApiError } from '../utils/apiErrors';
 import {
   buildBlueprintSectionReferences,
   buildPlanningDocumentReferences,
+  type WritingStudioReferenceItem,
 } from '../utils/workstationReferences';
 import type { ChapterPacket } from '../types/api';
 
@@ -45,14 +46,14 @@ function ChapterEditorPanel({
   const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-testid="writing-studio-chapter-editor">
-      <div className="flex items-center justify-between gap-2">
+    <div className="writing-studio-editor" data-testid="writing-studio-chapter-editor">
+      <div className="writing-studio-editor-header">
         <div>
           <div className="text-xs text-muted">Chapter {packet.chapter_number}</div>
           <div style={{ fontWeight: 600 }}>{packet.title}</div>
         </div>
         <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
-          Back to chapter list
+          Return to chapter list
         </button>
       </div>
       <TiptapManuscriptEditor
@@ -60,13 +61,49 @@ function ChapterEditorPanel({
         onChange={setEditorContent}
         disabled={isSaving}
       />
-      <div className="flex items-center gap-2">
+      <div className="writing-studio-editor-actions">
         <button className="btn btn-primary" type="button" onClick={() => onSave(editorContent)} disabled={isSaving}>
-          {isSaving ? 'Saving…' : 'Save Chapter Text'}
+          {isSaving ? 'Saving chapter prose…' : 'Save chapter prose'}
         </button>
-        <button className="btn btn-secondary" type="button" onClick={onClose}>
-          Exit Without Saving
+        <span className="text-xs text-muted">Only chapter prose is editable in Writing Studio.</span>
+        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} disabled={isSaving}>
+          Exit without saving
         </button>
+      </div>
+    </div>
+  );
+}
+
+function ReferenceSelectorGroup({
+  title,
+  references,
+  activeReferenceId,
+  onSelect,
+}: {
+  title: string;
+  references: WritingStudioReferenceItem[];
+  activeReferenceId: string | null;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <div className="writing-studio-reference-group">
+      <div className="writing-studio-reference-group-title">{title} ({references.length})</div>
+      <div className="writing-studio-reference-group-list">
+        {references.map((reference) => {
+          const active = reference.id === activeReferenceId;
+          return (
+            <button
+              key={reference.id}
+              type="button"
+              className={`writing-studio-reference-item ${active ? 'is-active' : ''}`}
+              onClick={() => onSelect(reference.id)}
+              data-testid={`reference-item-${reference.id}`}
+            >
+              <span className="writing-studio-reference-item-title">{reference.label}</span>
+              <span className="writing-studio-reference-item-subtitle">{reference.subtitle}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -140,8 +177,8 @@ export function WorkstationPage() {
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
     for (const doc of childDocsQuery.data?.documents ?? []) {
-      const type = (doc['document_type'] as string | undefined)
-        ?? ((doc['metadata'] as Record<string, unknown> | undefined)?.['type'] as string | undefined);
+      const type = (doc.document_type as string | undefined)
+        ?? ((doc.metadata as Record<string, unknown> | undefined)?.type as string | undefined);
       if (type) map.set(type, doc);
     }
     return map;
@@ -161,6 +198,7 @@ export function WorkstationPage() {
     () => [...blueprintReferences, ...planningReferences],
     [blueprintReferences, planningReferences],
   );
+
   const activeReferenceId = selectedReferenceId && referenceItems.some((item) => item.id === selectedReferenceId)
     ? selectedReferenceId
     : referenceItems[0]?.id ?? null;
@@ -177,8 +215,7 @@ export function WorkstationPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
-      addToast('Chapter prose saved.', 'success');
-      setSelectedPacketId(null);
+      addToast('Chapter prose saved. Continue writing or return to chapters when ready.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -253,7 +290,7 @@ export function WorkstationPage() {
           onClick={() => setShowReferencePane((current) => !current)}
           data-testid="writing-studio-reference-toggle"
         >
-          {showReferencePane ? 'Hide References' : 'Show References'}
+          {showReferencePane ? 'Hide references' : 'Show references'}
         </button>
       </div>
 
@@ -265,23 +302,22 @@ export function WorkstationPage() {
         />
       ) : (
         <Group orientation="horizontal" style={{ minHeight: '70vh' }}>
-          <Panel defaultSize={showReferencePane ? 65 : 100} minSize={55}>
+          <Panel defaultSize={showReferencePane ? 68 : 100} minSize={55}>
             <div className="card" style={{ minHeight: '70vh' }}>
               <div className="card-header">
                 <h3 className="card-title">{selectedPacket ? selectedPacket.title : 'Chapters'}</h3>
                 <span className="text-xs text-muted">
-                  {selectedPacket ? `Chapter ${selectedPacket.chapter_number}` : `${packets.length} chapters`}
+                  {selectedPacket ? `Chapter ${selectedPacket.chapter_number}` : `${packets.length} chapters ready to draft`}
                 </span>
               </div>
               <div className="card-body">
                 {!selectedPacket ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }} data-testid="writing-studio-chapter-list">
+                  <div className="writing-studio-chapter-list" data-testid="writing-studio-chapter-list">
                     {packets.map((packet) => (
                       <button
                         key={packet.packet_id}
                         type="button"
-                        className="btn btn-ghost"
-                        style={{ justifyContent: 'space-between', padding: '0.9rem 1rem', border: '1px solid var(--color-border, #d0d0d0)' }}
+                        className="writing-studio-chapter-row"
                         onClick={() => setSelectedPacketId(packet.packet_id)}
                         data-testid={`writing-studio-open-${packet.packet_id}`}
                       >
@@ -289,7 +325,7 @@ export function WorkstationPage() {
                           <strong>{`Chapter ${packet.chapter_number}`}</strong>
                           <span style={{ display: 'block', textAlign: 'left' }}>{packet.title}</span>
                         </span>
-                        <span className="text-xs text-muted">Open chapter</span>
+                        <span className="text-xs text-muted">Open prose editor</span>
                       </button>
                     ))}
                   </div>
@@ -309,65 +345,44 @@ export function WorkstationPage() {
           {showReferencePane ? (
             <>
               <Separator className="ws-panel-resize-handle" />
-              <Panel defaultSize={35} minSize={20}>
+              <Panel defaultSize={32} minSize={22}>
                 <div className="card" style={{ minHeight: '70vh' }} data-testid="writing-studio-reference-pane">
                   <div className="card-header">
-                    <h3 className="card-title">Read-Only Reference</h3>
-                    <span className="text-xs text-muted">Blueprint and Planning stay reference-only here</span>
+                    <h3 className="card-title">Read-only references</h3>
+                    <span className="text-xs text-muted">Blueprint and Planning stay reference-only in this workspace</span>
                   </div>
-                  <div className="card-body" style={{ display: 'grid', gridTemplateRows: 'auto auto minmax(0, 1fr)', gap: '1rem', minHeight: 0 }}>
-                    <div>
-                      <div className="text-xs text-muted" style={{ marginBottom: 8 }}>{REFERENCE_COLLECTION_LABELS.blueprint}</div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                        {blueprintReferences.map((reference) => (
-                          <button
-                            key={reference.id}
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => setSelectedReferenceId(reference.id)}
-                            data-testid={`reference-item-${reference.id}`}
-                            style={{ justifyContent: 'space-between' }}
-                          >
-                            <span>{reference.label}</span>
-                            <span className="text-xs text-muted">Edit in Blueprint</span>
-                          </button>
-                        ))}
-                      </div>
+                  <div className="card-body writing-studio-reference-layout">
+                    <div className="writing-studio-reference-selector">
+                      <ReferenceSelectorGroup
+                        title={REFERENCE_COLLECTION_LABELS.blueprint}
+                        references={blueprintReferences}
+                        activeReferenceId={activeReferenceId}
+                        onSelect={setSelectedReferenceId}
+                      />
+                      <ReferenceSelectorGroup
+                        title={REFERENCE_COLLECTION_LABELS.planning}
+                        references={planningReferences}
+                        activeReferenceId={activeReferenceId}
+                        onSelect={setSelectedReferenceId}
+                      />
                     </div>
 
-                    <div>
-                      <div className="text-xs text-muted" style={{ marginBottom: 8 }}>{REFERENCE_COLLECTION_LABELS.planning}</div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                        {planningReferences.map((reference) => (
-                          <button
-                            key={reference.id}
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => setSelectedReferenceId(reference.id)}
-                            data-testid={`reference-item-${reference.id}`}
-                            style={{ justifyContent: 'space-between' }}
-                          >
-                            <span>{reference.label}</span>
-                            <span className="text-xs text-muted">Edit in Planning Studio</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div style={{ borderTop: '1px solid var(--color-border, #d0d0d0)', paddingTop: '1rem', minHeight: 0 }} data-testid="writing-studio-reference-preview">
+                    <div className="writing-studio-reference-preview" data-testid="writing-studio-reference-preview">
                       {selectedReference ? (
                         <>
                           <div className="text-xs text-muted">{selectedReference.subtitle}</div>
-                          <div style={{ fontWeight: 600, margin: '0.35rem 0 0.75rem' }}>{selectedReference.label}</div>
+                          <div style={{ fontWeight: 600, margin: '0.35rem 0 0.5rem' }}>{selectedReference.label}</div>
                           <div className="text-xs text-muted" data-testid="writing-studio-reference-ownership" style={{ marginBottom: '0.75rem' }}>
                             {selectedReference.collection === 'blueprint'
-                              ? 'Reference only — edit this material in Blueprint.'
-                              : 'Reference only — edit this material in Planning Studio.'}
+                              ? 'Reference only. Ownership: Blueprint.'
+                              : 'Reference only. Ownership: Planning Studio.'}
                           </div>
-                          <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.9rem', lineHeight: 1.6 }}>{selectedReference.preview}</div>
+                          <div className="writing-studio-reference-preview-content">
+                            {selectedReference.preview.trim() || 'Reference content is not available yet. Continue drafting with the available chapter packet context.'}
+                          </div>
                         </>
                       ) : (
-                        <div className="text-sm text-muted">Choose a Blueprint Section or Planning Document to review beside the active chapter. Editing stays in the owning surface.</div>
+                        <div className="text-sm text-muted">Select a Blueprint Section or Planning Document to review beside the active chapter. Editing stays in the owning surface.</div>
                       )}
                     </div>
                   </div>

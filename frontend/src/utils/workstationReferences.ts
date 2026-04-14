@@ -87,43 +87,50 @@ export function buildPlanningDocumentReferences(options: {
   planning?: PlanningGridResponse;
   packets: ChapterPacket[];
 }): WritingStudioReferenceItem[] {
-  return buildPlanningDocumentItems(options.planning, options.packets).map((document) => {
-    if (document.kind === 'scene_card') {
+  const planningItems = buildPlanningDocumentItems(options.planning, options.packets);
+  const chaptersWithPacket = new Set(options.packets.map((packet) => packet.chapter_number));
+
+  const references = planningItems
+    .filter((item) => item.kind !== 'scene_card' || !chaptersWithPacket.has(item.row.chapter_number))
+    .map((document) => {
+      if (document.kind === 'scene_card') {
+        return {
+          id: document.id,
+          collection: 'planning',
+          label: document.title,
+          subtitle: document.subtitle,
+          preview: [
+            document.row.pov ? `POV: ${document.row.pov}` : '',
+            document.row.structure_role ? `Structural Role: ${document.row.structure_role}` : '',
+            document.row.notes ? `Scene Purpose & Watchpoints: ${document.row.notes}` : '',
+          ].filter(Boolean).join('\n'),
+          readOnly: true,
+        } satisfies WritingStudioReferenceItem;
+      }
+
+      if (document.kind === 'chapter_packet') {
+        return {
+          id: document.id,
+          collection: 'planning',
+          label: document.title,
+          subtitle: document.subtitle,
+          preview: [
+            sanitizeValue(document.packet.planning_snapshot?.summary),
+            sanitizeValue(document.packet.planning_snapshot?.planning_notes),
+          ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
+          readOnly: true,
+        } satisfies WritingStudioReferenceItem;
+      }
+
       return {
         id: document.id,
         collection: 'planning',
         label: document.title,
         subtitle: document.subtitle,
-        preview: [
-          document.row.pov ? `POV: ${document.row.pov}` : '',
-          document.row.structure_role ? `Structural Role: ${document.row.structure_role}` : '',
-          document.row.notes ? `Scene Purpose & Watchpoints: ${document.row.notes}` : '',
-        ].filter(Boolean).join('\n'),
+        preview: document.notes.trim() || `${document.title} will appear here once Planning Studio captures it.`,
         readOnly: true,
       } satisfies WritingStudioReferenceItem;
-    }
+    });
 
-    if (document.kind === 'chapter_packet') {
-      return {
-        id: document.id,
-        collection: 'planning',
-        label: document.title,
-        subtitle: document.subtitle,
-        preview: [
-          sanitizeValue(document.packet.planning_snapshot?.summary),
-          sanitizeValue(document.packet.planning_snapshot?.planning_notes),
-        ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
-        readOnly: true,
-      } satisfies WritingStudioReferenceItem;
-    }
-
-    return {
-      id: document.id,
-      collection: 'planning',
-      label: document.title,
-      subtitle: document.subtitle,
-      preview: document.notes.trim() || `${document.title} will appear here once Planning Studio captures it.`,
-      readOnly: true,
-    } satisfies WritingStudioReferenceItem;
-  });
+  return references.filter((reference, index, all) => all.findIndex((item) => item.id === reference.id) === index);
 }

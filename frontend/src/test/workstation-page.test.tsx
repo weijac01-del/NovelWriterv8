@@ -92,7 +92,7 @@ describe('Writing Studio', () => {
     expect(screen.getAllByText('Opening Move').length).toBeGreaterThan(0);
   });
 
-  it('opens the chapter editor, saves prose, and returns to the chapter list', async () => {
+  it('opens the chapter editor, saves prose, and keeps drafting in the editor', async () => {
     const { updateChapterPacket } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
@@ -100,10 +100,10 @@ describe('Writing Studio', () => {
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument();
     await user.click(screen.getByText('rewrite'));
-    await user.click(screen.getByRole('button', { name: 'Save Chapter Text' }));
+    await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
-    await waitFor(() => expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument());
   });
 
   it('toggles the read-only reference pane on and off', async () => {
@@ -118,10 +118,10 @@ describe('Writing Studio', () => {
   it('shows Blueprint Sections and Planning Documents as reference-only with owning-surface cues', async () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
-    expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
-    expect(screen.getByText('Planning Documents')).toBeInTheDocument();
-    expect(screen.getAllByText('Edit in Blueprint').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Edit in Planning Studio').length).toBeGreaterThan(0);
+    expect(await screen.findByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument();
+    expect(screen.getByTestId('reference-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    expect(screen.queryByText('Edit in Blueprint')).not.toBeInTheDocument();
+    expect(screen.queryByText('Edit in Planning Studio')).not.toBeInTheDocument();
     expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();
@@ -154,7 +154,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByText('Planning Documents')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-chapter-packet:CHPK-1')).toBeInTheDocument());
   });
 
   it('shows an explicit error state when Blueprint references fail to load and recovers on retry', async () => {
@@ -169,7 +169,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
   });
 
   it('shows an explicit error state when Blueprint status fails to load and recovers on retry', async () => {
@@ -184,7 +184,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
   });
 
   it('shows an explicit error state when Blueprint details fail to load and recovers on retry', async () => {
@@ -199,7 +199,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByText('Blueprint Sections')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
   });
 
   it('blocks Writing Studio if the project Blueprint is missing instead of opening in a degraded state', async () => {
