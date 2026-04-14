@@ -61,7 +61,9 @@ function getRecentDocumentLabel(doc: {
       baseLabel = 'Planning Document';
       break;
     default:
-      baseLabel = formatArtifactType(type) === 'Document' ? 'Project Document' : formatArtifactType(type);
+      baseLabel = formatArtifactType(type) === 'Document'
+        ? 'Document'
+        : formatArtifactType(type);
       break;
   }
 
@@ -143,6 +145,20 @@ export function DashboardPage() {
   }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
 
   const progressStages = useMemo(() => {
+    const canonicalStages = handoff?.progress?.stages;
+    if (canonicalStages && canonicalStages.length > 0) {
+      let blockedByPriorStage = false;
+      return canonicalStages.map((stage) => {
+        const normalizedDone = !blockedByPriorStage && stage.done;
+        if (!normalizedDone) blockedByPriorStage = true;
+        return {
+          key: stage.key,
+          label: stage.label,
+          done: normalizedDone,
+        };
+      });
+    }
+
     const orderedStages = [
       { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
       { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
@@ -162,9 +178,11 @@ export function DashboardPage() {
       return { ...stage, done: normalizedDone };
     });
   }, [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked]);
-  const completedStages = progressStages.filter((s) => s.done).length;
-  const progressPercent = Math.round((completedStages / progressStages.length) * 100);
-  const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
+  const completedStages = handoff?.progress?.completed ?? progressStages.filter((s) => s.done).length;
+  const progressPercent = handoff?.progress?.percent ?? Math.round((completedStages / progressStages.length) * 100);
+  const derivedCurrentStage = handoff?.progress?.current_stage
+    ?? progressStages.find((s) => !s.done)?.label
+    ?? 'Complete';
   const currentStage = derivedCurrentStage;
 
   const recentDocuments = useMemo(() => {

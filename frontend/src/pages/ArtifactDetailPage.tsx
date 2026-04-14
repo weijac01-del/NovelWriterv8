@@ -237,7 +237,7 @@ export function ArtifactDetailPage() {
   const optionLabelFor = (path: string, id: unknown) => {
     if (typeof id !== 'string' || !id) return 'Not set yet';
     return editorProfileQuery.data?.field_options?.[path]?.find((option) => option.id === id)?.label
-      ?? 'Selection details unavailable';
+      ?? 'Selection details are not available.';
   };
   const optionSummaryFor = (path: string, id: unknown) => {
     if (typeof id !== 'string' || !id) return null;

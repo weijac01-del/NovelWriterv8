@@ -11,11 +11,19 @@ vi.mock('../api/client', () => ({
   getProject: vi.fn(),
   getRuns: vi.fn(),
   getProjectHandoffState: vi.fn(),
+  getChapterPackets: vi.fn(),
   getGovernanceSummary: vi.fn().mockResolvedValue({ warning_count: 0, informational_count: 0, unresolved_reconcile_count: 0, open_impact_reports: 0, next_actions: [] }),
   getProjectPipelineAnalytics: vi.fn().mockResolvedValue(null),
 }));
 
-import { getArtifacts, getProject, getRuns, getProjectHandoffState, getGovernanceSummary } from '../api/client';
+import {
+  getArtifacts,
+  getProject,
+  getRuns,
+  getProjectHandoffState,
+  getGovernanceSummary,
+  getChapterPackets,
+} from '../api/client';
 
 describe('dashboard project context behavior', () => {
   beforeEach(() => {
@@ -96,6 +104,10 @@ describe('dashboard project context behavior', () => {
         },
       ],
     } as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({
+      packets: [],
+      release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
+    } as never);
   });
 
   it('does not render cross-surface quick navigation cards', async () => {
@@ -119,6 +131,56 @@ describe('dashboard project context behavior', () => {
     expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0);
     expect(screen.queryByText(/Working Document/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/SPEC-000001/i)).not.toBeInTheDocument();
+  });
+
+  it('uses canonical project progress from handoff state across Project Overview badges and stage text', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'TEST-001',
+      title: 'Test Project',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      run_id: 'RUN-001',
+      spec_id: 'SPEC-1',
+      workflow_status: 'completed',
+      spec_locked: true,
+      qa_passed: true,
+      revision_applied: false,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: false,
+      is_export_ready: false,
+      progress: {
+        completed: 2,
+        total: 6,
+        percent: 33,
+        current_stage: 'Planning',
+        stages: [
+          { key: 'blueprint', label: 'Blueprint', done: true },
+          { key: 'planning', label: 'Planning', done: false },
+          { key: 'drafting', label: 'Drafting', done: false },
+        ],
+      },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
+    );
+
+    expect(await screen.findByText('Current stage: Planning.')).toBeInTheDocument();
+    expect(screen.getByText('33%')).toBeInTheDocument();
+    expect(screen.getByText('(2 of 3 stages)')).toBeInTheDocument();
+    expect(screen.queryByText('Project Document')).not.toBeInTheDocument();
   });
 
   it('shows an explicit no-project state instead of loading project data implicitly', async () => {
