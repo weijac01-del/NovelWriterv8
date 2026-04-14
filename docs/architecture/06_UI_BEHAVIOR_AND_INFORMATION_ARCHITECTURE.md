@@ -2,78 +2,147 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-13
+**Date:** 2026-04-14  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`, `08_CANONICAL_TERMINOLOGY_POLICY.md`
 
 ## 1) Purpose
 
-Defines canonical user-facing surface model and ownership boundaries.
+This file defines how NovelWriter should feel and behave at the surface layer while enforcing settled ownership boundaries.
+
+It is both:
+- an information architecture canon, and
+- a behavioral guidance document for surface implementation decisions.
 
 ## 2) Primary surface model
 
-NovelWriter has three governing work surfaces:
-1. **Blueprint** (governing upstream design)
-2. **Planning Studio** (downstream planning execution)
-3. **Writing Studio** (chapter prose drafting)
+NovelWriter’s governing work surfaces are:
+1. **Blueprint** — upstream design governance
+2. **Planning Studio** — downstream planning execution
+3. **Writing Studio** — chapter prose drafting
 
-Workflow remains guided progression that routes into owning surfaces. It does not collapse ownership boundaries.
+Workflow remains the guided progression surface that helps users traverse these surfaces based on project state.
 
 ## 3) Governing IA law
 
-- **Blueprint defines the book**
-- **Planning Studio operationalizes the book**
-- **Writing Studio writes the book**
+- **Blueprint defines the book.**
+- **Planning Studio operationalizes the book.**
+- **Writing Studio writes the book.**
 
-## 4) Surface boundaries
+This law controls ownership, routing, copy, and interaction expectations.
 
-### Blueprint
-- owns Blueprint Section editing
-- uses section browser + full-screen section editor behavior
-- is not a generic document browser/admin source surface in normal flow
+## 4) Surface ownership boundaries
 
-### Planning Studio
-- owns editable Planning Documents:
-  - Chapter Packets
-  - Scene Cards
-  - Sequence Notes
-  - Planning Notes
-- is not Blueprint
-- is not Writing Studio
+### 4.1 Blueprint
+Blueprint owns:
+- Blueprint Section browsing,
+- Blueprint Section editing,
+- section-specific completeness/readiness guidance.
 
-### Writing Studio
-- edits chapter prose only
-- must use two-panel layout:
-  - left: chapter list + active chapter prose editor
-  - right: optional resizable read-only Blueprint/Planning reference
-- must not expose editable Blueprint/Planning controls
+Blueprint must not degrade into a generic artifact/source browser in normal writer flow.
 
-## 5) Compatibility routing rule
+### 4.2 Planning Studio
+Planning Studio owns editable planning documents:
+- Chapter Packets
+- Scene Cards
+- Sequence Notes
+- Planning Notes
 
-Compatibility routes (document browser/detail/editor) may remain for search, deep links, and diagnostics.
+Planning Studio is planning-focused and operational. It does not own Blueprint editing or chapter prose editing.
 
-When ownership is clear, compatibility surfaces defer users back to the owning surface:
+### 4.3 Writing Studio
+Writing Studio owns:
+- chapter list navigation,
+- active chapter prose editing,
+- chapter drafting flow.
+
+Writing Studio may display Blueprint/Planning context only as read-only reference.
+
+## 5) Two-level navigation expectations
+
+Expected model:
+- **global context** (project selection and application-wide actions), then
+- **project context** (Workflow + owning surfaces + supporting project views).
+
+Navigation should reduce clutter while preserving governance clarity.
+
+## 6) Compatibility routing behavior
+
+Compatibility routes (document browser/detail/editor) may exist for:
+- search,
+- deep links,
+- legacy paths,
+- inspection.
+
+When ownership is clear, compatibility routes must defer edits back to owning surfaces:
 - Blueprint-owned -> Blueprint
 - planning-owned -> Planning Studio
 - chapter-prose-owned -> Writing Studio
 
-## 6) Navigation expectations
+Compatibility convenience must not become ownership truth.
 
-Writer-facing navigation should foreground owning surfaces and avoid stale mixed-workspace framing.
+## 7) Local navigation and surface flow expectations
 
-The normal drafting path should not require writer traversal through raw artifact/admin/source interfaces.
+### 7.1 Blueprint flow
+- section browser first
+- open section into dedicated full-screen editing context
+- preserve Blueprint context while editing
 
-## 7) Reference-pane behavior expectations (Writing Studio)
+### 7.2 Planning Studio flow
+- list-plus-editor planning workflow
+- fast switching among planning doc types
+- clear guidance on planning completeness/readiness signals
 
-- read-only Blueprint/Planning context
-- explicit “edit in owning surface” affordances
-- clear empty state when no reference selection
-- clear fail-closed state with retry guidance when reference data fails to load
-- no hidden cross-surface mutation paths
+### 7.3 Writing Studio flow
+- chapter list selection on the left
+- active chapter prose editor on the left workflow column
+- optional reference-pane interactions on the right
+- maintain draft momentum with minimal governance clutter in the primary prose lane
 
-## 8) Anti-confusion rules
+## 8) Writing Studio reference-pane behavior
 
-UI/IA canon forbids active framing that implies:
-- Blueprint and Planning are the same surface
-- Blueprint is a peer editable document inside Writing Studio
-- Planning Documents are editable in Writing Studio
-- “Planning Board” as active product term
-- governance/admin/source clutter as normal writer flow for Blueprint and Planning work
+Reference pane should provide:
+- optional resizable read-only panel,
+- clear reference-type identity (Blueprint section vs planning document),
+- explicit owner-aware “edit in owning surface” cues,
+- no hidden write/mutate actions for Blueprint or Planning material,
+- stable behavior during chapter switching.
+
+## 9) Empty/error/fail-closed expectations
+
+### Empty states
+- explain what is missing,
+- show next actionable step,
+- avoid implying invisible default data.
+
+### Error states
+- show clear retry affordances,
+- avoid silent fallback to guessed governance state,
+- avoid rendering untrusted or invalid source as editable truth.
+
+### Fail-closed behavior
+If required data contracts are missing/invalid, prefer blocked guidance over speculative editable state.
+
+## 10) Copy and naming expectations
+
+IA behavior and visible labels must align with terminology canon:
+- Planning Studio (not Planning Board)
+- Writing Studio (not Workstation)
+- Blueprint (not Foundation Documents / spec-facing language in normal writer flow)
+
+## 11) Anti-confusion rules
+
+The surface layer must not imply:
+- Blueprint/Planning conflation,
+- Blueprint/Writing conflation,
+- planning/prose conflation,
+- Blueprint as editable peer document inside Writing Studio,
+- planning documents editable inside Writing Studio,
+- governance/admin/source detours as the default writer journey.
+
+## 12) Implementation guidance posture
+
+Contributors should treat this doc as behavioral canon for:
+- navigation and route architecture decisions,
+- surface ownership and UX boundary decisions,
+- compatibility route handling,
+- reference-pane UX and fail-closed behavior decisions.

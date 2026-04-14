@@ -2,38 +2,83 @@
 
 This file is the authoritative current implementation truth for NovelWriter.
 
+Use it for what is live now. Do not use it as architecture canon or historical archive.
+
 ## Scope
 
-- Covers what is live now in repo implementation and active contributor docs.
-- Does not replace architecture canon (`docs/architecture/`).
+- Covers: implemented surfaces, runtime behavior that materially affects contributors, and active documentation authority posture.
+- Does not cover: enduring canon rules in `docs/architecture/`, open-issue tracking in `docs/ACTIVE_ISSUES.md`, or historical-only context.
 
 ## Last verified
 
-- Branch: current working branch
-- Verified on: 2026-04-13
-- Basis: direct inspection of current docs and frontend/backend surface code.
+- Branch: PR #5 working branch
+- Verified on: 2026-04-14
+- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, tests, and active docs.
 
-## Live implementation truth
+## What is true now
 
-- NovelWriter is a governed, document-first system with a Python backend and React frontend.
-- Active documentation authority stack is: architecture canon -> current state -> active issues -> contributor entry docs -> historical/audit docs.
-- Core surface law is implemented in live UI routing and labels:
-  - Blueprint (`/blueprint`) as governing upstream surface.
-  - Planning Studio (`/planning`) as editable planning-document surface.
-  - Writing Studio (`/workstation`) as chapter-prose surface with read-only Blueprint/Planning references.
-- Blueprint is implemented as a seven-section model with section cards and full-screen section editing.
-- Planning Studio is implemented as list-plus-editor planning workflow for Chapter Packets, Scene Cards, Sequence Notes, and Planning Notes.
-- Writing Studio is implemented as chapter-focused workspace with owner-aware reference pane and non-editable upstream reference behavior.
-- Compatibility document routes (`/artifacts`, `/artifacts/:artifactId`, `/editor/:artifactId`) remain available for search/detail/deep links and route writers back to owning surfaces when ownership is clear.
-- Internal technical naming remains in code and route paths (for example `/workstation`, `novel_spec`, `artifact`) while writer-facing copy is canon-aligned.
+- NovelWriter is a governed, document-first system with a Python backend and React/Vite frontend.
+- Documentation authority is layered as: architecture canon -> current state -> active issues -> contributor/front-door docs -> historical audits.
+- `docs/status/DOC_IMPACT.yaml` and `scripts/check_doc_impact.py` are present for doc-impact governance receipts/checks.
+
+## Implemented now (high-signal)
+
+### Product surfaces and ownership
+- Frontend primary writer-facing surfaces include Project Selection, Workflow launch/detail, Project Overview, Blueprint, Planning Studio, Writing Studio, Documents browser/detail compatibility routes, Progress & Quality, and Settings.
+- Surface ownership model is implemented in live routing/copy behavior:
+  - Blueprint (`/blueprint`) for Blueprint Section authoring.
+  - Planning Studio (`/planning`) for Planning Document authoring.
+  - Writing Studio (`/workstation`) for chapter prose drafting with read-only Blueprint/Planning references.
+- Compatibility routes (`/artifacts`, `/artifacts/:artifactId`, `/editor/:artifactId`) remain available for search/detail/deep links and route edit intent back to owning surfaces when ownership is clear.
+
+### Blueprint implementation truth
+- Blueprint is implemented as a seven-section governing design surface (Premise & Positioning, Story Structure, Cast, World & Continuity, Chapter Spine, Style & Editorial Intent, Revision Guardrails).
+- Blueprint section editing uses full-screen modal takeover behavior with explicit section-state semantics (not-started / in-progress / complete).
+- Blueprint preserves structured spec-field richness behind writer-facing sections using `novel_spec` + related structured data instead of collapsing to shallow section placeholders.
+- Readiness routing for Blueprint-owned issues targets concrete writer-editable controls where available; advanced/source fallback remains secondary.
+
+### Planning Studio implementation truth
+- Planning Studio is implemented as list-plus-editor planning workflow.
+- Canonical live planning types are present as editable planning documents: Chapter Packets, Scene Cards, Sequence Notes, Planning Notes.
+- Chapter Packets are treated as operational drafting briefs; lighter planning note types remain bounded to planning use.
+- Planning completeness/readiness semantics are type-aware (stronger expectations for Chapter Packets than generic note types).
+
+### Writing Studio implementation truth
+- Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.
+- Writing Studio reference pane consumes Blueprint + Planning inventories as read-only context and provides owner-aware edit guidance.
+- Writing Studio fail-closed behavior includes explicit retry/blocked messaging when required chapter, planning, Blueprint, or reference data fails.
+
+### Fail-closed and governance-safety behavior
+- Display label formatters fail closed for unmapped statuses with explicit unknown-key labeling rather than silent title-casing.
+- Lock behavior is fail-closed for unknown `lock_status` values (non-`unlocked` treated as locked).
+- Mode hydration avoids marking fallback assumptions as fully hydrated canonical mode truth.
+- Editor rendering blocks guided editing when required source/editor contracts are invalid or missing.
+- Governance badges treat unknown freshness/reconcile/severity values as warning-level urgency.
+
+### Project-context and state authority behavior
+- Project context resolution avoids treating string-only provisional project context as fully resolved project records.
+- Project switch handling rewrites project-scoped return links to avoid stale-project replay.
+- Missing/deleted project handling prevents stale project-ID re-persistence during reentry.
+- Project handoff/progress state derives from durable evidence (Blueprint/planning/chapter/revision/export artifacts) rather than guided-session status alone.
+
+### Document detail and export behavior
+- Document Detail surfaces writer-facing blocked/repair guidance for missing governance/runtime metadata rather than permissive defaults.
+- Export blocker routing is deterministic by metadata classification (owning surface + blocker class), not regex over human-readable text.
+- Governance blocking reasons remain hard blockers (not downgraded to warnings).
+
+### Runtime and validation footprint
+- Backend governance/runtime controls for mode policy, propagation, evaluation/repair, and truth guardrails are present.
+- Repo includes backend/frontend test infrastructure, frontend type-check/build/lint scripts, and CI integrations.
 
 ## Not yet real now
 
-- Deferred workflow modes (Heavy Outliner, Discovery, Series) remain canon-defined but non-operational.
-- Legacy terminology still exists in historical docs/audits and internal technical contexts; those layers are non-authoritative for active product truth.
+- Deferred workflow modes (`heavy_outliner`, `discovery`, `series`) remain canon-defined but non-operational.
+- Some internal technical route/object names (`/workstation`, `artifact`, `novel_spec`) remain in code/contracts and are intentionally distinct from writer-facing canonical labels.
+- Historical audit documents can still include superseded naming; they are explicitly non-authoritative for current truth.
 
-## Documentation reconciliation status (2026-04-13)
+## Current implementation lane
 
-- Architecture canon updated to the settled surface model, including dedicated Blueprint, Planning Studio, and Writing Studio refinement/spec files.
-- Contributor entry docs updated to remove stale active terms and ownership ambiguity.
-- Audit docs remain historical and non-authoritative.
+- Keep the project-first control plane aligned to strict surface ownership.
+- Preserve Hybrid + Quick Draft as operational modes while deferred modes remain explicitly non-operational.
+- Continue fail-closed governance posture and compatibility-route ownership deferral.
+- Keep contributor truth centralized in architecture canon + this file + active issues ledger.
