@@ -337,7 +337,7 @@ export function EditorPage() {
     ? String((parsedPayload?.style_controls as Record<string, unknown>).palette_id)
     : null;
   const styleDirectionLabel = styleDirectionId
-    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? 'Style direction details unavailable'
+    ? styleDirectionOptions.find((option) => option.id === styleDirectionId)?.label ?? 'Style direction details are not available.'
     : null;
   const modeGuidance = mode === 'structured'
     ? `${guidedLabel} is the primary Blueprint workspace and keeps readiness issues tied to real controls.`

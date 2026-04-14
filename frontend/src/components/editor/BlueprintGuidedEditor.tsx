@@ -106,7 +106,7 @@ function sectionIssueCount(errors: ValidationError[], section: EditorProfileWrit
 
 function optionLabel(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
   if (!id) return null;
-  return options.find((option) => option.id === id)?.label ?? 'Selection details unavailable';
+  return options.find((option) => option.id === id)?.label ?? 'Selection details are not available.';
 }
 
 function optionSummary(options: EditorProfileFieldOption[], id: string | null | undefined): string | null {
