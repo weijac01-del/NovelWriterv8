@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
 
@@ -35,13 +36,17 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
 }));
 
 describe('Blueprint locked-state behavior', () => {
-  it('shows locked messaging and suppresses create/edit actions', async () => {
+  it('opens sections as read-only when locked', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
 
     expect(await screen.findByText('Blueprint Sections')).toBeInTheDocument();
-    expect(screen.getByText(/Blueprint is locked\. Sections are visible for reference/i)).toBeInTheDocument();
+    expect(screen.getByText(/Blueprint is locked\. Open sections in read-only mode/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Create Section/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Edit Section/i })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Locked for edits' }).length).toBeGreaterThan(0);
+    await user.click(screen.getAllByRole('button', { name: 'Open read-only' })[0]);
+    expect(screen.getByText(/open in read-only mode/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Save Section' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument();
   });
 });
