@@ -21,9 +21,9 @@ describe('SearchPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Search scope' })).toBeInTheDocument();
-    expect(screen.getByText(/Start typing to search by project name/i)).toBeInTheDocument();
+    expect(screen.getByText(/Start typing to search by project, workflow, or document/i)).toBeInTheDocument();
 
-    const input = screen.getByLabelText('Global workspace search');
+    const input = screen.getByLabelText('Project, workflow, and document search');
     await waitFor(() => {
       expect(document.activeElement).toBe(input);
     });
@@ -47,7 +47,7 @@ describe('SearchPage', () => {
     const user = userEvent.setup();
     renderWithRoute(<SearchPage />, '/search', '/search');
 
-    await user.type(screen.getByLabelText('Global workspace search'), 'workflow');
+    await user.type(screen.getByLabelText('Project, workflow, and document search'), 'workflow');
 
     await waitFor(() => {
       expect(globalSearch).toHaveBeenCalledWith('workflow');

@@ -43,6 +43,8 @@ describe('project selection page', () => {
     await waitFor(() =>
       expect(screen.getByText('Current Project')).toBeInTheDocument(),
     );
+    expect(screen.getByText('Pick a project to continue.')).toBeInTheDocument();
+    expect(screen.getByText("You're currently working in this project.")).toBeInTheDocument();
     // "Test Project" appears in both the current project card and the project grid
     expect(screen.getAllByText('Test Project').length).toBeGreaterThanOrEqual(1);
 
@@ -71,6 +73,7 @@ describe('project selection page', () => {
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
+    expect(screen.getByText(/create a new project to get started/i)).toBeInTheDocument();
     expect(screen.getByText(/use the New Project action in the global rail/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();

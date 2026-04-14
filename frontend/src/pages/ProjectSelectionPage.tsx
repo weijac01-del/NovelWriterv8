@@ -88,7 +88,7 @@ export function ProjectSelectionPage() {
       <div className="page-header projects-page-header">
         <div>
           <h1 className="page-title">Projects</h1>
-          <p className="page-subtitle projects-page-subtitle">Select a project to open its governed writing workspace.</p>
+          <p className="page-subtitle projects-page-subtitle">Pick a project to continue.</p>
           <p className="text-xs text-muted projects-page-helper">
             Need a new one? Use <strong>New Project</strong> in the global rail.
           </p>
@@ -118,7 +118,7 @@ export function ProjectSelectionPage() {
         <div className="hero-section">
           <h1 className="hero-title">Your next novel starts here</h1>
           <p className="hero-subtitle">
-            Select an existing project to continue. If you need a new project, use the New Project action in the global rail.
+            Create a new project to get started. Use the New Project action in the global rail.
           </p>
         </div>
       )}
@@ -132,7 +132,7 @@ export function ProjectSelectionPage() {
             <div className="card-header">
               <div className="card-header-text">
                 <h3 className="card-title">Current Project</h3>
-                <p className="card-subtitle">Your workspace, documents, and workflows stay focused on this project until you switch.</p>
+                <p className="card-subtitle">You're currently working in this project.</p>
               </div>
               <div className="page-actions" style={{ display: 'flex', gap: 8 }}>
                 <button
@@ -180,19 +180,13 @@ export function ProjectSelectionPage() {
                     {project.created_at && <span>Created {new Date(project.created_at).toLocaleDateString()}</span>}
                     {activity && <span>Active {formatRelativeTime(activity)}</span>}
                   </div>
-                  <div className="project-card-badges">
-                    <Badge label={project.status} variant={statusVariant(project.status)} />
+                <div className="project-card-badges">
+                  <Badge label={project.status} variant={statusVariant(project.status)} />
                     {project.workflow_mode && (
                       <ModeIndicator mode={project.workflow_mode} compact />
                     )}
                     {isCurrent && <Badge label="Current" variant="success" />}
-                  </div>
-                  <div className="project-card-quick-actions">
-                    <button type="button" className="project-card-quick-chip">Rename</button>
-                    <button type="button" className="project-card-quick-chip">Duplicate</button>
-                    <span className="project-card-quick-divider" aria-hidden="true" />
-                    <button type="button" className="project-card-quick-chip project-card-quick-chip--danger">Delete…</button>
-                  </div>
+                </div>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm project-card-open-button"

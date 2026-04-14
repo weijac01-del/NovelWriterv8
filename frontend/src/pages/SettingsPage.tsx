@@ -70,7 +70,7 @@ export function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Adjust workspace appearance and writing engine connections.</p>
+          <p className="page-subtitle">Choose your appearance and manage writing engines.</p>
         </div>
       </div>
 
@@ -101,7 +101,7 @@ export function SettingsPage() {
       </Card>
 
       <div style={{ marginTop: 'var(--space-4)' }}>
-        <Card title="Writing engines" subtitle="Connect and monitor engines used by Workflow and Writing Studio.">
+        <Card title="Writing engines" subtitle="Manage the engines used while you write.">
           <div className="settings-engine-header">
             <p className="settings-engine-summary">
               <strong>{providers.length}</strong> configured · <strong>{availableProviders}</strong> ready
@@ -112,7 +112,7 @@ export function SettingsPage() {
               aria-expanded={showTechnical}
             >
               {showTechnical ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-              <span>{showTechnical ? 'Hide advanced details' : 'Show advanced details'}</span>
+              <span>{showTechnical ? 'Hide provider details' : 'Show provider details'}</span>
             </button>
           </div>
 
@@ -126,7 +126,7 @@ export function SettingsPage() {
                     <strong>{provider.display_name}</strong>
                     <Badge label={status.label} variant={status.variant} />
                   </div>
-                  <p className="settings-engine-hint">Writer-facing status only. Internal identifiers stay hidden.</p>
+                  <p className="settings-engine-hint">Status and connection details for this engine.</p>
                   {showTechnical && technical.length > 0 && (
                     <div className="provider-details-grid settings-provider-details-grid">
                       {technical.map(([key, value]) => (
@@ -142,9 +142,9 @@ export function SettingsPage() {
             })}
 
             {providers.length === 0 && (
-              <EmptyState
-                title="No writing engines available"
-                message="Connect at least one writing engine to run guided workflows and Writing Studio actions."
+                <EmptyState
+                  title="No writing engines available"
+                message="Connect at least one writing engine to use Workflow and Writing Studio."
                 detail="Once a provider is configured, its status and availability will appear here."
               />
             )}

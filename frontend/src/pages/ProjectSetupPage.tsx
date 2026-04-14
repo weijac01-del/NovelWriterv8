@@ -11,35 +11,19 @@ type SupportedSetupMode = 'hybrid' | 'quick_draft';
 const MODE_OPTIONS: Array<{
   key: SupportedSetupMode;
   title: string;
-  subtitle: string;
   description: string;
   badge?: string;
-  effects: string[];
 }> = [
   {
     key: 'hybrid',
-    title: 'Guided & Flexible',
-    subtitle: 'Full creative freedom with structured checkpoints.',
-    description: 'Edit your Blueprint anytime, revise as you go. Stale documents produce warnings, not hard blockers. Ideal for most writers.',
+    title: 'Hybrid',
+    description: 'Recommended for most projects. Flexible pacing with clear guidance.',
     badge: 'Recommended',
-    effects: [
-      'Blueprint can be edited after locking (with review)',
-      'Stale documents show warnings, not blockers',
-      'Standard planning rigor and review tolerance',
-      'Relaxed readiness threshold for drafting',
-    ],
   },
   {
     key: 'quick_draft',
-    title: 'Fast & Focused',
-    subtitle: 'Streamlined path to a complete draft.',
-    description: 'Stronger locks, fewer decisions, faster output. Your Blueprint must be locked before drafting begins. Best when you want speed over flexibility.',
-    effects: [
-      'Blueprint must be locked before drafting begins',
-      'Stale documents block progress until resolved',
-      'Stronger lock posture across all documents',
-      'Strict readiness threshold and review tolerance',
-    ],
+    title: 'Quick Draft',
+    description: 'A tighter path to draft quickly. Lock Blueprint before drafting.',
   },
 ];
 
@@ -78,9 +62,9 @@ export function ProjectSetupPage() {
       setMode(project.workflow_mode ?? workflowMode);
       queryClient.invalidateQueries({ queryKey: ['projects'] });
       addToast('Project created — opening Blueprint.', 'success');
-      // Navigate to Blueprint so the seeded project data is immediately visible.
-      // Blueprint reads from the project record and allows generating or manually
-      // writing all planning documents from there.
+      // Navigate to Blueprint first because it is the upstream governing
+      // design surface for the project. Planning documents are authored later
+      // in Planning Studio under Blueprint guidance.
       navigate(buildProjectPath('/blueprint', project.project_id));
     },
     onError: (error: Error) => {
@@ -95,9 +79,7 @@ export function ProjectSetupPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">New Project</h1>
-          <p className="page-subtitle new-project-subtitle">
-            Give your novel a working title and choose how you want to work. You can always change details later.
-          </p>
+          <p className="page-subtitle new-project-subtitle">Name your project and begin in Blueprint.</p>
           <p className="text-sm text-muted new-project-required-note">
             Required: <strong>Working title</strong>. All other fields are optional setup helpers.
           </p>
@@ -240,16 +222,7 @@ export function ProjectSetupPage() {
                     <div className="mode-card-title">{option.title}</div>
                     {option.badge && <span className="mode-card-badge">{option.badge}</span>}
                   </div>
-                  <div className="mode-card-desc">
-                    <strong>{option.subtitle}</strong> {option.description}
-                  </div>
-                  {option.effects.length > 0 && (
-                    <ul className={`mode-card-effects ${workflowMode === option.key ? 'mode-card-effects--active' : ''}`}>
-                      {option.effects.map((effect) => (
-                        <li key={effect} className="text-xs text-muted">{effect}</li>
-                      ))}
-                    </ul>
-                  )}
+                  <div className="mode-card-desc">{option.description}</div>
                 </button>
               ))}
             </div>

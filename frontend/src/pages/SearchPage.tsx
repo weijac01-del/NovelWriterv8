@@ -8,9 +8,9 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { formatSearchResultKind } from '../utils/displayLabels';
 
 const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
-  all: 'Global search across all projects, workflows, and documents.',
-  run: 'Global search limited to workflow runs.',
-  artifact: 'Global search limited to documents.',
+  all: 'Search projects, workflows, and documents.',
+  run: 'Show workflow results only.',
+  artifact: 'Show document results only.',
 };
 
 export function SearchPage() {
@@ -62,7 +62,7 @@ export function SearchPage() {
       <div className="page-header search-page-header">
         <div>
           <h1 className="page-title">Search</h1>
-          <p className="page-subtitle">Find workflows and documents across projects.</p>
+          <p className="page-subtitle">Find projects, workflows, and documents.</p>
         </div>
       </div>
 
@@ -71,10 +71,10 @@ export function SearchPage() {
           <input
             id="search-page-input"
             className="input search-main-input"
-            placeholder="Global search: project name, chapter title, workflow, or document…"
+            placeholder="Search project name, chapter title, workflow, or document…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Global workspace search"
+            aria-label="Project, workflow, and document search"
           />
           {query.trim().length > 0 && query.trim().length < 2 && (
             <p className="text-xs text-muted">Type one more character to start searching.</p>
@@ -90,7 +90,7 @@ export function SearchPage() {
 
       {query.trim().length < 2 ? (
         <div className="search-empty-note">
-          Start typing to search by project name, chapter title, workflow name, or document type.
+          Start typing to search by project, workflow, or document.
         </div>
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />

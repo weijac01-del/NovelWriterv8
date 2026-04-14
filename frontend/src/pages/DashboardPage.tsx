@@ -3,10 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getArtifacts, getGovernanceSummary, getRuns, getChapterPackets } from '../api/client';
 import { Badge } from '../components/shared/Badge';
-import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import ModeIndicator from '../components/shared/ModeIndicator';
-import { GovernanceSummary } from '../components/shared/GovernanceSummary';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
@@ -71,12 +69,6 @@ function getRecentDocumentLabel(doc: {
     return `${baseLabel} • Version ${doc.revision_count}`;
   }
   return baseLabel;
-}
-
-function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | 'neutral' {
-  if (done) return 'success';
-  if (isCurrent) return 'info';
-  return 'neutral';
 }
 
 export function DashboardPage() {
@@ -192,11 +184,10 @@ export function DashboardPage() {
 
   const governanceSummary = governanceSummaryQuery.data;
   const advisoryCount = (governanceSummary?.warning_count ?? 0) + (governanceSummary?.informational_count ?? 0);
-  const unresolvedReconcileCount = governanceSummary?.unresolved_reconcile_count ?? 0;
-  const openImpactReports = governanceSummary?.open_impact_reports ?? 0;
-  const reviewAttentionCount = unresolvedReconcileCount + openImpactReports;
   const firstGovernanceAction = governanceSummary?.next_actions ? governanceSummary.next_actions[0] : undefined;
   const firstHandoffAction = handoff?.governance_next_actions ? handoff.governance_next_actions[0] : undefined;
+  const suggestion = firstHandoffAction ?? firstGovernanceAction;
+  const latestRun = runsQuery.data?.runs?.[0] ?? null;
 
   // Fresh project: no artifacts and no runs yet → show a "Get Started" state
   const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && (runsQuery.data?.runs.length ?? 0) === 0;
@@ -243,8 +234,8 @@ export function DashboardPage() {
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             {currentStage === 'Complete'
-              ? 'All stages complete — your novel is ready for export.'
-              : `Currently in ${currentStage} — ${progressPercent}% of the way there.`}
+              ? 'All major stages are complete.'
+              : `Current stage: ${currentStage}.`}
           </p>
         </div>
       </div>
@@ -263,7 +254,7 @@ export function DashboardPage() {
             </p>
             {draftingBlocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
-                <strong>Fast &amp; Focused mode:</strong> Lock your Blueprint before drafting begins.
+                <strong>Quick Draft mode:</strong> Lock your Blueprint before drafting begins.
               </div>
             )}
           </div>
@@ -273,8 +264,7 @@ export function DashboardPage() {
       {/* Writer Next Action */}
       <div className="card mb-4" data-testid="dashboard-next-action">
         <div className="card-header">
-          <h3 className="card-title">What to do next</h3>
-          <Badge label={currentStage === 'Complete' ? 'Ready to Export' : currentStage} variant={currentStage === 'Complete' ? 'success' : 'info'} />
+          <h3 className="card-title">Next step</h3>
         </div>
         <div className="card-body">
           <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
@@ -286,7 +276,24 @@ export function DashboardPage() {
             <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(buildProjectPath(primaryAction.route, currentProjectId))}>
               {primaryAction.label}
             </button>
+            {latestRun && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => {
+                  const params = new URLSearchParams({ run_id: latestRun.checkpoint_id, resume: '1' });
+                  navigate(`${buildProjectPath('/new-run', latestRun.project_id ?? currentProjectId)}?${params}`);
+                }}
+              >
+                Resume Workflow
+              </button>
+            )}
           </div>
+          {suggestion && (
+            <p className="text-xs text-muted" style={{ marginTop: '0.75rem' }}>
+              Helpful next step: {suggestion}
+            </p>
+          )}
           {blockers.length > 0 && (
             <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
               <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
@@ -299,10 +306,6 @@ export function DashboardPage() {
       <div className="card mb-4" data-testid="novel-progress">
         <div className="card-header">
           <h3 className="card-title">Novel Progress</h3>
-          <Badge
-            label={currentStage === 'Complete' ? 'All Stages Complete' : `Stage: ${currentStage}`}
-            variant={currentStage === 'Complete' ? 'success' : 'info'}
-          />
         </div>
         <div className="card-body">
           <div style={{ marginBottom: '1rem' }}>
@@ -348,10 +351,7 @@ export function DashboardPage() {
                   <span className={`text-sm ${stage.done || isCurrent ? 'font-medium' : 'text-muted'}`}>
                     {stage.label}
                   </span>
-                  <Badge
-                    label={stage.done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}
-                    variant={stageVariant(stage.done, isCurrent)}
-                  />
+                  <span className="text-xs text-muted">{stage.done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}</span>
                 </li>
               );
             })}
@@ -401,11 +401,11 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Project Signals */}
+      {/* Progress summary */}
       {handoff && (
         <div className="card mb-4" data-testid="project-handoff-banner">
           <div className="card-header">
-            <h3 className="card-title">Project signals</h3>
+            <h3 className="card-title">Progress summary</h3>
             <div className="flex gap-2 flex-wrap">
               {isSpecLocked && <Badge label="Blueprint Locked" variant="success" />}
               {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
@@ -420,8 +420,6 @@ export function DashboardPage() {
               </div>
             )}
             <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
-              <Badge label={`Chapters Drafted ${chapterProgress.totalPackets > 0 ? `${chapterProgress.draftedPackets}/${chapterProgress.totalPackets}` : '0'}`} variant="info" />
-              <Badge label={`Chapters Approved ${chapterProgress.approvedPackets}`} variant={chapterProgress.approvedPackets > 0 ? 'success' : 'neutral'} />
               {artifactTotals.total > 0 && <Badge label={`Documents ${artifactTotals.total}`} variant="neutral" />}
               {blockers.length > 0 && <Badge label={`Needs Attention ${blockers.length}`} variant="error" />}
             </div>
@@ -440,51 +438,11 @@ export function DashboardPage() {
             )}
             {advisoryCount > 0 && (
               <div className="dashboard-alert dashboard-alert--warning mb-2">
-                <strong>Suggestions:</strong> {firstGovernanceAction ?? firstHandoffAction ?? 'Review details in Progress & Quality.'}
+                <strong>Suggestions:</strong> {suggestion ?? 'Review details in Progress & Quality.'}
               </div>
             )}
-            {reviewAttentionCount > 0 && (
-              <div className="dashboard-alert dashboard-alert--warning">
-                Review attention needed: {unresolvedReconcileCount} review item{unresolvedReconcileCount !== 1 ? 's' : ''} and {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected.
-              </div>
-            )}
-
-            <DetailsDisclosure title="Governance details">
-              <GovernanceSummary
-                workflowMode={handoff.workflow_mode}
-                governingState={isSpecLocked ? 'locked' : 'unlocked'}
-                compact
-              />
-            </DetailsDisclosure>
           </div>
         </div>
-      )}
-
-      {(runsQuery.data?.runs.length ?? 0) > 0 && (
-        <DetailsDisclosure title="Workflow history">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
-            {runsQuery.data?.runs.map((run) => (
-              <div key={run.checkpoint_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border, #d0d0d0)' }}>
-                <span className="text-sm text-muted">
-                  {run.created_at
-                    ? `Run from ${new Date(run.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`
-                    : 'Saved workflow run'}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    const targetProjectId = run.project_id ?? null;
-                    const params = new URLSearchParams({ run_id: run.checkpoint_id, resume: '1' });
-                    navigate(`${buildProjectPath('/new-run', targetProjectId)}?${params}`);
-                  }}
-                >
-                  Resume workflow
-                </button>
-              </div>
-            ))}
-          </div>
-        </DetailsDisclosure>
       )}
 
     </div>

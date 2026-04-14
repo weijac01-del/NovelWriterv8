@@ -48,7 +48,7 @@ describe('SettingsPage', () => {
 
     expect(await screen.findByText((_, element) => element?.textContent === '2 configured · 1 ready')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /show advanced details/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show provider details/i }));
 
     expect(await screen.findByText('Connected to https://engine.example.com')).toBeInTheDocument();
     expect(screen.getByText('Saved')).toBeInTheDocument();

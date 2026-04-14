@@ -40,8 +40,8 @@ describe('ProjectSetupPage seed fields', () => {
     // Short premise textarea
     expect(screen.getByPlaceholderText(/one-sentence description/)).toBeInTheDocument();
     // Mode cards
-    expect(screen.getByText('Guided & Flexible')).toBeInTheDocument();
-    expect(screen.getByText('Fast & Focused')).toBeInTheDocument();
+    expect(screen.getByText('Hybrid')).toBeInTheDocument();
+    expect(screen.getByText('Quick Draft')).toBeInTheDocument();
   });
 
   it('disables submit until title is entered', async () => {
@@ -56,12 +56,11 @@ describe('ProjectSetupPage seed fields', () => {
     expect(submitBtn).toBeEnabled();
   });
 
-  it('shows mode effects when a mode card is selected', async () => {
+  it('shows short mode descriptions', async () => {
     renderWithProviders(<ProjectSetupPage />);
 
-    // Hybrid is selected by default, so its effects should be visible
-    expect(screen.getByText(/Blueprint can be edited after locking/)).toBeInTheDocument();
-    expect(screen.getByText(/Stale documents show warnings/)).toBeInTheDocument();
+    expect(screen.getByText(/Recommended for most projects/i)).toBeInTheDocument();
+    expect(screen.getByText(/Lock Blueprint before drafting/i)).toBeInTheDocument();
   });
 
   it('navigates to /blueprint after project creation (not /new-run)', async () => {

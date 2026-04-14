@@ -112,7 +112,8 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Workflow History/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Resume Workflow/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Planning Studio/i })).not.toBeInTheDocument();
     expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0);
@@ -228,7 +229,7 @@ describe('dashboard fresh-project and mode-aware gating', () => {
     // Mode warning must be visible when blueprint_approval_required and spec not locked
     const modePolicy = useModeStore.getState().policy;
     if (modePolicy?.blueprint_approval_required) {
-      expect(screen.getByText(/Fast.*Focused mode/i)).toBeInTheDocument();
+      expect(screen.getByText(/Quick Draft mode/i)).toBeInTheDocument();
     }
   });
 });
