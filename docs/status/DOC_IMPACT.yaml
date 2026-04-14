@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Final Writing Studio polish refines existing redesign behavior (reference presentation, scene-card context folding, and editor/action copy) without changing ownership model, implementation-truth claims, or open issue ledger entries."
-related_code_paths: ["frontend/src/pages/WorkstationPage.tsx", "frontend/src/utils/workstationReferences.ts", "frontend/src/styles/global.css", "frontend/src/test/workstation-truth.test.tsx", "frontend/src/test/workstation-references.test.ts"]
-verification_summary: ["cd frontend && npx vitest run src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx src/test/workstation-editor-contract.test.tsx src/test/workstation-references.test.ts", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
+justification: "Blueprint and Planning Studio changes are within existing settled ownership/surface contracts and improve UX density, grouping, and edit clarity without changing implementation-truth claims or open issue ledger scope."
+related_code_paths: ["frontend/src/pages/BlueprintPage.tsx", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/styles/global.css", "frontend/src/test/blueprint-locked-state.test.tsx"]
+verification_summary: ["cd frontend && npm test -- --run src/test/blueprint-planning-docs.test.tsx src/test/blueprint-depth.test.tsx src/test/blueprint-locked-state.test.tsx src/test/planning-hub-board-selection.test.tsx src/test/planning-hub-availability.test.tsx src/test/planning-hub-mode-guidance.test.tsx", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
