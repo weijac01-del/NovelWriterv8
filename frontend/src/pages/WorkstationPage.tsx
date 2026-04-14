@@ -32,16 +32,23 @@ type QueryFailure = {
   retry: () => void | Promise<unknown>;
 };
 
+function formatSavedAt(timestamp: number | null): string {
+  if (!timestamp) return 'Not saved yet in this session';
+  return `Saved ${new Date(timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+}
+
 function ChapterEditorPanel({
   packet,
   onClose,
   onSave,
   isSaving,
+  lastSavedAt,
 }: {
   packet: ChapterPacket;
   onClose: () => void;
   onSave: (content: string) => void;
   isSaving: boolean;
+  lastSavedAt: number | null;
 }) {
   const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
 
@@ -56,18 +63,20 @@ function ChapterEditorPanel({
           Return to chapter list
         </button>
       </div>
+
       <TiptapManuscriptEditor
         content={editorContent}
         onChange={setEditorContent}
         disabled={isSaving}
       />
+
       <div className="writing-studio-editor-actions">
         <button className="btn btn-primary" type="button" onClick={() => onSave(editorContent)} disabled={isSaving}>
           {isSaving ? 'Saving chapter prose…' : 'Save chapter prose'}
         </button>
-        <span className="text-xs text-muted">Only chapter prose is editable in Writing Studio.</span>
-        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} disabled={isSaving}>
-          Exit without saving
+        <span className="text-xs text-muted">{formatSavedAt(lastSavedAt)}</span>
+        <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={isSaving}>
+          Return without saving
         </button>
       </div>
     </div>
@@ -171,6 +180,7 @@ export function WorkstationPage() {
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
+  const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
 
   const selectedPacket = packets.find((packet) => packet.packet_id === selectedPacketId) ?? null;
 
@@ -215,7 +225,8 @@ export function WorkstationPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
-      addToast('Chapter prose saved. Continue writing or return to chapters when ready.', 'success');
+      setLastSavedAt(Date.now());
+      addToast('Chapter prose saved.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -321,11 +332,11 @@ export function WorkstationPage() {
                         onClick={() => setSelectedPacketId(packet.packet_id)}
                         data-testid={`writing-studio-open-${packet.packet_id}`}
                       >
-                        <span>
-                          <strong>{`Chapter ${packet.chapter_number}`}</strong>
-                          <span style={{ display: 'block', textAlign: 'left' }}>{packet.title}</span>
+                        <span className="writing-studio-chapter-row-main">
+                          <span className="writing-studio-chapter-label">Chapter {packet.chapter_number}</span>
+                          <span className="writing-studio-chapter-title">{packet.title}</span>
                         </span>
-                        <span className="text-xs text-muted">Open prose editor</span>
+                        <span className="writing-studio-chapter-row-action">Draft chapter</span>
                       </button>
                     ))}
                   </div>
@@ -336,6 +347,7 @@ export function WorkstationPage() {
                     isSaving={saveMutation.isPending}
                     onClose={() => setSelectedPacketId(null)}
                     onSave={(content) => saveMutation.mutate(content)}
+                    lastSavedAt={lastSavedAt}
                   />
                 )}
               </div>
@@ -374,8 +386,8 @@ export function WorkstationPage() {
                           <div style={{ fontWeight: 600, margin: '0.35rem 0 0.5rem' }}>{selectedReference.label}</div>
                           <div className="text-xs text-muted" data-testid="writing-studio-reference-ownership" style={{ marginBottom: '0.75rem' }}>
                             {selectedReference.collection === 'blueprint'
-                              ? 'Reference only. Ownership: Blueprint.'
-                              : 'Reference only. Ownership: Planning Studio.'}
+                              ? 'From Blueprint. Update it there when needed.'
+                              : 'From Planning Studio. Update it there when needed.'}
                           </div>
                           <div className="writing-studio-reference-preview-content">
                             {selectedReference.preview.trim() || 'Reference content is not available yet. Continue drafting with the available chapter packet context.'}

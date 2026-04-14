@@ -88,35 +88,42 @@ export function buildPlanningDocumentReferences(options: {
   packets: ChapterPacket[];
 }): WritingStudioReferenceItem[] {
   const planningItems = buildPlanningDocumentItems(options.planning, options.packets);
-  const chaptersWithPacket = new Set(options.packets.map((packet) => packet.chapter_number));
+
+  const sceneCardByChapter = new Map<number, { pov: string | null; structure_role: string | null; notes: string | null }>();
+  for (const item of planningItems) {
+    if (item.kind === 'scene_card') {
+      sceneCardByChapter.set(item.row.chapter_number, {
+        pov: item.row.pov,
+        structure_role: item.row.structure_role,
+        notes: item.row.notes,
+      });
+    }
+  }
 
   const references = planningItems
-    .filter((item) => item.kind !== 'scene_card' || !chaptersWithPacket.has(item.row.chapter_number))
+    .filter((item) => item.kind !== 'scene_card')
     .map((document) => {
-      if (document.kind === 'scene_card') {
-        return {
-          id: document.id,
-          collection: 'planning',
-          label: document.title,
-          subtitle: document.subtitle,
-          preview: [
-            document.row.pov ? `POV: ${document.row.pov}` : '',
-            document.row.structure_role ? `Structural Role: ${document.row.structure_role}` : '',
-            document.row.notes ? `Scene Purpose & Watchpoints: ${document.row.notes}` : '',
-          ].filter(Boolean).join('\n'),
-          readOnly: true,
-        } satisfies WritingStudioReferenceItem;
-      }
-
       if (document.kind === 'chapter_packet') {
+        const sceneCard = sceneCardByChapter.get(document.packet.chapter_number);
+        const sceneCardHighlights = sceneCard
+          ? [
+              sceneCard.pov ? `POV: ${sceneCard.pov}` : '',
+              sceneCard.structure_role ? `Structural Role: ${sceneCard.structure_role}` : '',
+              sceneCard.notes ? `Scene Purpose & Watchpoints: ${sceneCard.notes}` : '',
+            ].filter(Boolean).join('\n')
+          : '';
+
         return {
           id: document.id,
           collection: 'planning',
           label: document.title,
-          subtitle: document.subtitle,
+          subtitle: sceneCard
+            ? `${document.subtitle} · includes scene card context`
+            : document.subtitle,
           preview: [
             sanitizeValue(document.packet.planning_snapshot?.summary),
             sanitizeValue(document.packet.planning_snapshot?.planning_notes),
+            sceneCardHighlights ? `Scene Card Context\n${sceneCardHighlights}` : '',
           ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
           readOnly: true,
         } satisfies WritingStudioReferenceItem;
