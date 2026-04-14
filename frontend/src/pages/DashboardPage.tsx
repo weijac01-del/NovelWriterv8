@@ -12,9 +12,7 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { buildProjectPath } from '../utils/projectRoutes';
 import {
-  formatProjectState,
   formatArtifactType,
-  workflowStatusVariant,
 } from '../utils/displayLabels';
 
 const CHAPTER_DOC_TYPES = new Set(['chapter_draft', 'chapter_packet', 'chapter_outline', 'chapter_plan']);
@@ -92,7 +90,6 @@ export function DashboardPage() {
     isWorkflowComplete,
     hasEditorialIssues,
     isSpecLocked,
-    workflowStatus,
     draftAllowed,
   } = useProjectHandoffState(currentProjectId);
 
@@ -404,45 +401,36 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Project Status — below the primary action */}
+      {/* Project Signals */}
       {handoff && (
         <div className="card mb-4" data-testid="project-handoff-banner">
           <div className="card-header">
-            <h3 className="card-title">Project Status</h3>
+            <h3 className="card-title">Project signals</h3>
             <div className="flex gap-2 flex-wrap">
-              <Badge label={formatProjectState(workflowStatus)} variant={workflowStatusVariant(workflowStatus)} />
               {isSpecLocked && <Badge label="Blueprint Locked" variant="success" />}
               {hasEditorialIssues && <Badge label="Editorial Issues" variant="warning" />}
-              {isExportReady && <Badge label="Export Ready" variant="success" title="Export is ready: editorial checks passed, readiness gates cleared, and Blueprint is locked." />}
+              {isExportReady && <Badge label="Export Ready" variant="success" />}
               {!isExportReady && isWorkflowComplete && <Badge label="Export Blocked" variant="error" title="Export is blocked: resolve editorial issues and pass all readiness gates before exporting." />}
             </div>
           </div>
           <div className="card-body">
-            {handoff.workflow_substatus && (
-              <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
-                {handoff.workflow_substatus}
-              </p>
-            )}
             {!isFreshProject && !isSpecLocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
                 <strong>Blueprint is still editable.</strong> Lock Blueprint to unlock full drafting and export readiness checks.
               </div>
             )}
-            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-              <div className="card stat-card">
-                <div className="stat-card-label">Needs Attention</div>
-                <div className={`stat-card-value ${blockers.length > 0 ? 'text-error' : ''}`}>{blockers.length}</div>
-                <div className="stat-card-meta">Issues blocking progress right now</div>
-              </div>
-              {reviewAttentionCount > 0 && (
-                <div className="card stat-card">
-                <div className="stat-card-label">Pending Reviews</div>
-                <div className={`stat-card-value ${reviewAttentionCount > 0 ? 'text-warning' : ''}`}>{reviewAttentionCount}</div>
-                <div className="stat-card-meta">
-                  {unresolvedReconcileCount} review pending • {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected
-                </div>
-              </div>
-              )}
+            <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
+              <Badge label={`Chapters Drafted ${chapterProgress.totalPackets > 0 ? `${chapterProgress.draftedPackets}/${chapterProgress.totalPackets}` : '0'}`} variant="info" />
+              <Badge label={`Chapters Approved ${chapterProgress.approvedPackets}`} variant={chapterProgress.approvedPackets > 0 ? 'success' : 'neutral'} />
+              {artifactTotals.total > 0 && <Badge label={`Documents ${artifactTotals.total}`} variant="neutral" />}
+              {blockers.length > 0 && <Badge label={`Needs Attention ${blockers.length}`} variant="error" />}
+            </div>
+            <div className="text-xs text-muted" style={{ marginBottom: '0.75rem' }}>
+              <span data-testid="chapters-drafted-count">
+                Drafted: {chapterProgress.totalPackets > 0 ? `${chapterProgress.draftedPackets}/${chapterProgress.totalPackets}` : '0'}
+              </span>
+              {' · '}
+              <span data-testid="chapters-approved-count">Approved: {chapterProgress.approvedPackets}</span>
             </div>
 
             {blockers.length > 0 && (
@@ -461,7 +449,7 @@ export function DashboardPage() {
               </div>
             )}
 
-            <DetailsDisclosure title="Document Details">
+            <DetailsDisclosure title="Governance details">
               <GovernanceSummary
                 workflowMode={handoff.workflow_mode}
                 governingState={isSpecLocked ? 'locked' : 'unlocked'}
@@ -472,36 +460,16 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Manuscript Progress */}
-      <div className="grid-stats">
-        <div className="card stat-card">
-          <div className="stat-card-label">Chapters Drafted</div>
-          <div className="stat-card-value" data-testid="chapters-drafted-count">
-            {chapterProgress.totalPackets > 0
-              ? `${chapterProgress.draftedPackets}/${chapterProgress.totalPackets}`
-              : '0'}
-          </div>
-        </div>
-        <div className="card stat-card">
-          <div className="stat-card-label">Chapters Approved</div>
-          <div className="stat-card-value" data-testid="chapters-approved-count">
-            {chapterProgress.approvedPackets}
-          </div>
-        </div>
-        {artifactTotals.total > 0 && (
-          <div className="card stat-card">
-            <div className="stat-card-label">Documents</div>
-            <div className="stat-card-value">{artifactTotals.total}</div>
-          </div>
-        )}
-      </div>
-
       {(runsQuery.data?.runs.length ?? 0) > 0 && (
-        <DetailsDisclosure title="Workflow History">
+        <DetailsDisclosure title="Workflow history">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
             {runsQuery.data?.runs.map((run) => (
               <div key={run.checkpoint_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border, #d0d0d0)' }}>
-                <span className="text-sm">{run.checkpoint_id}</span>
+                <span className="text-sm text-muted">
+                  {run.created_at
+                    ? `Run from ${new Date(run.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`
+                    : 'Saved workflow run'}
+                </span>
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -511,7 +479,7 @@ export function DashboardPage() {
                     navigate(`${buildProjectPath('/new-run', targetProjectId)}?${params}`);
                   }}
                 >
-                  Open Workflow
+                  Resume workflow
                 </button>
               </div>
             ))}
