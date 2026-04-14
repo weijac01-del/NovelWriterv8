@@ -294,13 +294,42 @@ export function ExportPage() {
         </div>
         <div className="card-body">
           {hasTrueBlockers && (
-            <DetailsDisclosure title="Blocked actions">
+            <DetailsDisclosure title="Show blocked export actions">
               <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
                 These stay disabled until blockers are resolved.
               </p>
+              {exportActions.length > 0 ? (
+                <div className="flex flex-col gap-2">
+                  {exportActions.map((action) => {
+                    const resolvedCheckpoint = resolveExportCheckpointId(
+                      action.checkpoint_id,
+                      activeCheckpointId,
+                    );
+                    return (
+                      <button
+                        key={action.scope}
+                        className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
+                        onClick={() => exportMutation.mutate({
+                          scope: action.scope,
+                          artifactIdOverride: action.artifact_id ?? null,
+                          checkpointIdOverride: resolvedCheckpoint,
+                        })}
+                        disabled
+                        title={action.blocked_reason ?? action.description}
+                      >
+                        {action.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <EmptyState
+                  message="No export actions are available yet. Complete more workflow steps to enable export options."
+                />
+              )}
             </DetailsDisclosure>
           )}
-          {exportActions.length > 0 ? (
+          {!hasTrueBlockers && exportActions.length > 0 ? (
             <div className="flex flex-col gap-2">
               {exportActions.map((action) => {
                 const resolvedCheckpoint = resolveExportCheckpointId(
@@ -318,7 +347,6 @@ export function ExportPage() {
                   })}
                   disabled={
                     exportMutation.isPending
-                    || hasTrueBlockers
                     || action.available === false
                     || (action.scope === 'artifact' && !action.artifact_id)
                     || (
@@ -333,11 +361,11 @@ export function ExportPage() {
                 );
               })}
             </div>
-          ) : (
+          ) : !hasTrueBlockers ? (
               <EmptyState
               message="No export actions are available yet. Complete more workflow steps to enable export options."
             />
-          )}
+          ) : null}
         </div>
       </div>
 

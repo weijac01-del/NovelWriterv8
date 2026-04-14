@@ -242,7 +242,7 @@ export function AppLayout() {
             {!projectRailCollapsed && handoff && (
               <div style={{ marginTop: 6 }}>
                 <Badge
-                  label={handoff.is_export_ready ? 'Export ready' : handoff.has_editorial_issues ? 'Needs review' : 'In progress'}
+                  label={handoff.is_export_ready ? 'Export ready' : handoff.has_editorial_issues ? 'Needs review' : 'Workflow active'}
                   variant={handoff.is_export_ready ? 'success' : handoff.has_editorial_issues ? 'warning' : 'info'}
                 />
               </div>

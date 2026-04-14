@@ -17,11 +17,62 @@ import {
   workflowStatusVariant,
 } from '../utils/displayLabels';
 
-function getRecentDocumentLabel(type: string | null | undefined, sequence: number): string {
-  const writerLabel = formatArtifactType(type ?? 'unknown');
-  if (!type || type === 'unknown') return `Working Document ${sequence}`;
-  if (type === 'novel_spec') return 'Blueprint';
-  return `${writerLabel} ${sequence}`;
+const CHAPTER_DOC_TYPES = new Set(['chapter_draft', 'chapter_packet', 'chapter_outline', 'chapter_plan']);
+
+function extractChapterNumber(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const chapterMatch = value.match(/(?:chapter|ch)[-_ ]*0*(\d{1,3})/i);
+  if (chapterMatch?.[1]) return Number(chapterMatch[1]);
+  return null;
+}
+
+function getRecentDocumentLabel(doc: {
+  type: string | null | undefined;
+  artifact_id: string;
+  producer_step?: string | null;
+  revision_count?: number;
+}): string {
+  const type = doc.type ?? 'unknown';
+  const chapterNumber = CHAPTER_DOC_TYPES.has(type)
+    ? extractChapterNumber(doc.artifact_id) ?? extractChapterNumber(doc.producer_step)
+    : null;
+
+  let baseLabel: string;
+  switch (type) {
+    case 'novel_spec':
+      baseLabel = 'Novel Blueprint';
+      break;
+    case 'chapter_draft':
+      baseLabel = chapterNumber ? `Chapter ${chapterNumber} Draft` : 'Chapter Draft';
+      break;
+    case 'chapter_packet':
+      baseLabel = chapterNumber ? `Chapter ${chapterNumber} Packet` : 'Chapter Packet';
+      break;
+    case 'chapter_outline':
+    case 'chapter_plan':
+      baseLabel = chapterNumber ? `Chapter ${chapterNumber} Outline` : 'Chapter Outline';
+      break;
+    case 'qa_evaluation':
+      baseLabel = 'Editorial Assessment';
+      break;
+    case 'revision':
+      baseLabel = 'Revision Plan';
+      break;
+    case 'continuity_ledger':
+      baseLabel = 'Continuity Record';
+      break;
+    case 'planning':
+      baseLabel = 'Planning Document';
+      break;
+    default:
+      baseLabel = formatArtifactType(type) === 'Document' ? 'Project Document' : formatArtifactType(type);
+      break;
+  }
+
+  if ((doc.revision_count ?? 1) > 1) {
+    return `${baseLabel} • Version ${doc.revision_count}`;
+  }
+  return baseLabel;
 }
 
 function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | 'neutral' {
@@ -102,8 +153,8 @@ export function DashboardPage() {
     };
   }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
 
-  const progressStages = useMemo(
-    () => [
+  const progressStages = useMemo(() => {
+    const orderedStages = [
       { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
       { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
       { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
@@ -114,9 +165,14 @@ export function DashboardPage() {
       },
       { key: 'revision', label: 'Revision', done: handoff?.revision_applied ?? false },
       { key: 'export', label: 'Export Ready', done: isExportReady },
-    ],
-    [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked],
-  );
+    ];
+    let blockedByPriorStage = false;
+    return orderedStages.map((stage) => {
+      const normalizedDone = !blockedByPriorStage && stage.done;
+      if (!normalizedDone) blockedByPriorStage = true;
+      return { ...stage, done: normalizedDone };
+    });
+  }, [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked]);
   const completedStages = progressStages.filter((s) => s.done).length;
   const progressPercent = Math.round((completedStages / progressStages.length) * 100);
   const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
@@ -130,18 +186,12 @@ export function DashboardPage() {
       .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
       .slice(0, 6);
   }, [artifactsQuery.data?.artifacts]);
-  const recentDocumentRows = useMemo(() => {
-    const typeCounts = new Map<string, number>();
-    return recentDocuments.map((doc) => {
-      const typeKey = doc.type ?? 'unknown';
-      const count = (typeCounts.get(typeKey) ?? 0) + 1;
-      typeCounts.set(typeKey, count);
-      return {
-        ...doc,
-        writerLabel: getRecentDocumentLabel(doc.type, count),
-      };
-    });
-  }, [recentDocuments]);
+  const recentDocumentRows = useMemo(() => (
+    recentDocuments.map((doc) => ({
+      ...doc,
+      writerLabel: getRecentDocumentLabel(doc),
+    }))
+  ), [recentDocuments]);
 
   const governanceSummary = governanceSummaryQuery.data;
   const advisoryCount = (governanceSummary?.warning_count ?? 0) + (governanceSummary?.informational_count ?? 0);
@@ -238,9 +288,6 @@ export function DashboardPage() {
           <div className="flex gap-2 flex-wrap">
             <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(buildProjectPath(primaryAction.route, currentProjectId))}>
               {primaryAction.label}
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}>
-              Refresh overview
             </button>
           </div>
           {blockers.length > 0 && (

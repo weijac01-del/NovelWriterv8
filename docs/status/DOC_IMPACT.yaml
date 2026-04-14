@@ -4,5 +4,5 @@ active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
 justification: "This pass reorders and simplifies Project Overview, Export, and shell rail presentation without changing core governance state models, ownership contracts, or open issue status tracked in CURRENT_STATE/ACTIVE_ISSUES."
-related_code_paths: ["frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/components/layout/AppLayout.tsx", "frontend/src/test/export-release-flow.test.tsx"]
-verification_summary: ["cd frontend && npx tsc -b --noEmit", "cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx src/test/app-layout-toast-motion.test.tsx", "python scripts/check_doc_impact.py"]
+related_code_paths: ["frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/components/layout/AppLayout.tsx", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/export-release-flow.test.tsx"]
+verification_summary: ["cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx src/test/app-layout-toast-motion.test.tsx && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
