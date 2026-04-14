@@ -11,7 +11,7 @@
  * - No regressions to Blueprint, Writing Studio, or demoted routes
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { ExportPage } from '../pages/ExportPage';
 import { DashboardPage } from '../pages/DashboardPage';
@@ -54,6 +54,8 @@ import {
   getWorkstationGraph,
   getChapterPackets,
   getArtifacts,
+  getGovernanceSummary,
+  getProjectPipelineAnalytics,
   getRuns,
 } from '../api/client';
 
@@ -63,6 +65,17 @@ import {
 
 const PROJECT_ID = 'PROJ-EXPORT-TEST';
 const PROJECT_TITLE = 'Export Test Novel';
+
+function seedSharedApiDefaults() {
+  vi.mocked(getGovernanceSummary).mockResolvedValue({
+    warning_count: 0,
+    informational_count: 0,
+    unresolved_reconcile_count: 0,
+    open_impact_reports: 0,
+    next_actions: [],
+  } as never);
+  vi.mocked(getProjectPipelineAnalytics).mockResolvedValue(null as never);
+}
 
 function defaultHandoff(overrides: Record<string, unknown> = {}) {
   return {
@@ -239,6 +252,7 @@ function defaultPackets(overrides: Record<string, unknown> = {}) {
 }
 
 function seedExportContext() {
+  seedSharedApiDefaults();
   useAppStore.setState({
     currentProjectId: PROJECT_ID,
     currentProjectTitle: PROJECT_TITLE,
@@ -652,7 +666,7 @@ describe('ExportPage integration', () => {
       // Blockers section must be visible
       expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
       // Badge should show Not Ready
-      const badges = screen.getAllByText('Not Ready');
+      const badges = screen.getAllByText('Blocked');
       expect(badges.length).toBeGreaterThanOrEqual(1);
       // Primary export action should NOT be visible
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
@@ -682,10 +696,53 @@ describe('ExportPage integration', () => {
 
       // Must appear in blockers section, NOT warnings
       expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
-      expect(screen.getByText('Impact report SPEC-001 unresolved')).toBeInTheDocument();
+      expect(screen.getByText('Governance checks')).toBeInTheDocument();
       // The page should not say Ready when governance blocks
-      const notReadyBadges = screen.getAllByText('Not Ready');
+      const notReadyBadges = screen.getAllByText('Blocked');
       expect(notReadyBadges.length).toBeGreaterThanOrEqual(1);
+    });
+
+    it('keeps governance blockers visible when release blockers also exist', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(
+        defaultHandoff({
+          is_export_ready: false,
+          export_ready: false,
+          blockers: [],
+          export_blockers: [],
+          release_state: {
+            ready: false,
+            approved_count: 1,
+            total_count: 3,
+            blockers: ['2 chapters not yet approved'],
+          },
+        }),
+      );
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+        ready: false,
+        blocking_reasons: ['Impact report SPEC-999 unresolved'],
+      } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 1,
+          total_count: 3,
+          blockers: ['2 chapters not yet approved'],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets() as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      const unblock = await screen.findByTestId('export-unblock-primary');
+      expect(unblock).toBeInTheDocument();
+      expect(screen.getByTestId('blocker-resolve-governance')).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
+      expect(screen.getByTestId('blocker-resolve-chapter_approval')).toHaveAttribute('href', `/workstation?project_id=${PROJECT_ID}`);
     });
 
     it('shows Ready and primary export action when all checks pass', async () => {
@@ -743,6 +800,426 @@ describe('ExportPage integration', () => {
       expect(screen.queryByTestId('export-unblock-primary')).not.toBeInTheDocument();
       // Export action still available
       expect(screen.getByTestId('export-primary-action')).not.toBeDisabled();
+    });
+
+    it('shows a graceful next-step state when there are no drafted chapters yet', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(
+        defaultHandoff({
+          is_export_ready: false,
+          export_ready: false,
+        }),
+      );
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 0,
+          blockers: [],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 0,
+          blockers: [],
+        },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-not-meaningful')).toBeInTheDocument();
+      expect(screen.getByText('Continue in Writing Studio')).toBeInTheDocument();
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Project')).not.toBeInTheDocument();
+    });
+
+    it('shows "Not Ready Yet" (not "Blocked") when progress is simply incomplete', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(
+        defaultHandoff({
+          is_export_ready: false,
+          export_ready: false,
+          blockers: [],
+          export_blockers: [],
+        }),
+      );
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 1,
+          blockers: [],
+          chapter_clearance: [{ chapter_number: 1, queue_state: 'planned', packet_id: 'PKT-1', provenance_complete: false, blockers: [] }],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        packets: [{
+          artifact_id: 'ART-CH-1',
+          packet_id: 'PKT-1',
+          chapter_id: 'CH-1',
+          chapter_number: 1,
+          title: 'Chapter 1',
+          queue_state: 'planned',
+          approval_status: 'pending',
+          spec_id: 'SPEC-001',
+          spec_revision_id: 'SPEC-REV-1',
+          planning_row_id: 'PLAN-1',
+          planning_snapshot: {},
+          trace_metadata: {},
+          manuscript_html: '',
+          manuscript_revision_ids: [],
+          continuity_proposals: [],
+          qa_gate_results: [],
+          revision_tasks: [],
+          revision_lane_summary: [],
+          blocking_reasons: [],
+          regeneration_budget: 3,
+          regeneration_used: 0,
+          state_history: [],
+          checkpoint_id: 'CP-001',
+          release_ready: false,
+          release_blockers: [],
+        }],
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 1,
+          blockers: [],
+        },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      await waitFor(() => {
+        expect(screen.getAllByText('Not Ready Yet').length).toBeGreaterThanOrEqual(1);
+      });
+      expect(screen.queryByText('Blocked')).not.toBeInTheDocument();
+    });
+
+    it('treats planned-only chapter records as not meaningful for export actions', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(
+        defaultHandoff({
+          is_export_ready: true,
+          export_ready: true,
+        }),
+      );
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 2,
+          blockers: [],
+          chapter_clearance: [
+            { chapter_number: 1, queue_state: 'planned', packet_id: 'PKT-1', provenance_complete: false, blockers: [] },
+            { chapter_number: 2, queue_state: 'planned', packet_id: 'PKT-2', provenance_complete: false, blockers: [] },
+          ],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: {
+          ready: false,
+          approved_count: 0,
+          total_count: 2,
+          blockers: [],
+        },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-not-meaningful')).toBeInTheDocument();
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Project')).not.toBeInTheDocument();
+    });
+
+    it('keeps every export action paused when exportAllowed is false despite meaningful chapter progress', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: false,
+        export_ready: false,
+        recommended_surfaces: [
+          {
+            surface: 'workflow',
+            label: 'Workflow',
+            reason: 'Finish the remaining export readiness checks.',
+            priority: 1,
+            params: {},
+          },
+        ],
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 2,
+          total_count: 3,
+          blockers: [],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: {
+          ready: false,
+          approved_count: 2,
+          total_count: 3,
+          blockers: [],
+        },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-awaiting-gate')).toBeInTheDocument();
+      expect(screen.getAllByText('Not Ready Yet').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Show paused export actions' }));
+      expect(await screen.findByRole('button', { name: 'Export Release' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Export Project' })).toBeDisabled();
+    });
+
+    it('shows a truthful unavailable state when chapter packets cannot be loaded', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: null,
+      }) as never);
+      vi.mocked(getChapterPackets).mockRejectedValue(new Error('chapter packets unavailable'));
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-progress-unavailable')).toBeInTheDocument();
+      expect(screen.getByText(/couldn.?t load chapter readiness data/i)).toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: 'Retry chapter readiness' })).toHaveLength(2);
+      expect(screen.queryByTestId('export-progress-loading')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      expect(screen.getByText('Chapter readiness data is unavailable')).toBeInTheDocument();
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+    });
+
+    it('keeps loading and unavailable fallback states distinct while chapter progress is still loading', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: null,
+      }) as never);
+      let resolvePackets!: (value: unknown) => void;
+      vi.mocked(getChapterPackets).mockImplementation(
+        () => new Promise((resolve) => {
+          resolvePackets = resolve as (value: unknown) => void;
+        }) as ReturnType<typeof getChapterPackets>,
+      );
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-progress-loading')).toBeInTheDocument();
+      expect(screen.getByText(/still checking chapter readiness/i)).toBeInTheDocument();
+      expect(screen.getByText('Checking chapter readiness')).toBeInTheDocument();
+      expect(screen.queryByTestId('export-progress-unavailable')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Retry chapter readiness' })).not.toBeInTheDocument();
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      resolvePackets(defaultPackets({
+        release_state: null,
+      }));
+    });
+
+    it('routes release-summary next step to Blueprint for governance blockers', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: false,
+        export_ready: false,
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+        ready: false,
+        blocking_reasons: ['Impact report SPEC-001 unresolved'],
+      } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 1,
+          total_count: 3,
+          blockers: ['Impact report SPEC-001 unresolved'],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets() as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      fireEvent.click(summaryDisclosure);
+      const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
+      expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
+    });
+
+    it('routes release-summary next step to Writing Studio for chapter approval blockers', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: false,
+        export_ready: false,
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+        ready: true,
+        blocking_reasons: [],
+      } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 1,
+          total_count: 3,
+          blockers: ['2 chapters not yet approved'],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets() as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      fireEvent.click(summaryDisclosure);
+      const nextStepLink = await screen.findByRole('link', { name: 'Open Writing Studio' });
+      expect(nextStepLink).toHaveAttribute('href', `/workstation?project_id=${PROJECT_ID}`);
+    });
+
+    it('keeps mixed blockers truthful without contradictory export availability', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: true,
+        export_ready: true,
+        blockers: [{ type: 'export', message: 'Blueprint spec must be locked before export' }],
+        export_blockers: ['Blueprint spec must be locked before export'],
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({
+        ready: false,
+        blocking_reasons: ['Impact report SPEC-001 unresolved'],
+      } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: false,
+          approved_count: 1,
+          total_count: 3,
+          blockers: ['2 chapters not yet approved'],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets() as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
+      expect(screen.getAllByText('Blocked').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      fireEvent.click(summaryDisclosure);
+      const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
+      expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+    });
+
+    it('uses chapter-packet fallback when release state is missing to confirm meaningful progress', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: true,
+        export_ready: true,
+        release_state: null,
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: null,
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        packets: [
+          {
+            artifact_id: 'ART-CH-1',
+            packet_id: 'PKT-1',
+            chapter_id: 'CH-1',
+            chapter_number: 1,
+            title: 'Chapter 1',
+            queue_state: 'drafting',
+            approval_status: 'pending',
+            spec_id: 'SPEC-001',
+            spec_revision_id: 'SPEC-REV-1',
+            planning_row_id: 'PLAN-1',
+            planning_snapshot: {},
+            trace_metadata: {},
+            manuscript_html: '<p>Draft content</p>',
+            manuscript_revision_ids: [],
+            continuity_proposals: [],
+            qa_gate_results: [],
+            revision_tasks: [],
+            revision_lane_summary: [],
+            blocking_reasons: [],
+            regeneration_budget: 3,
+            regeneration_used: 0,
+            state_history: [],
+            checkpoint_id: 'CP-001',
+            release_ready: false,
+            release_blockers: [],
+          },
+        ],
+        release_state: null,
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByText('Ready')).toBeInTheDocument();
+      expect(screen.queryByTestId('export-progress-unavailable')).not.toBeInTheDocument();
+      expect(screen.getByText('Export Release')).toBeInTheDocument();
     });
   });
 
@@ -1147,7 +1624,7 @@ describe('No-regression checks', () => {
     expect(screen.getByText(/No export actions are available yet/)).toBeInTheDocument();
   });
 
-  it('ExportPage renders governance panel', async () => {
+  it('ExportPage renders internal readiness disclosure', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph() as never);
@@ -1164,7 +1641,7 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Governance Details')).toBeInTheDocument();
+    expect(screen.getByText('Advanced readiness checks (internal)')).toBeInTheDocument();
   });
 
   it('ExportPage shows project context gate when no project', async () => {
