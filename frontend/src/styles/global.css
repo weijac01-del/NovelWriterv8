@@ -6527,6 +6527,12 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.planning-document-row-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .planning-editor-header {
   display: flex;
   justify-content: space-between;
@@ -6557,7 +6563,7 @@ a:focus-visible {
 
 .planning-editor-actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   align-items: center;
   border-top: 1px solid var(--color-border);

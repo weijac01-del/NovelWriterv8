@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   bootstrapChapterPackets,
@@ -100,7 +100,6 @@ function SceneCardEditorPanel({
         <textarea className="input" rows={8} value={draft.notes} onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))} />
       </label>
       <div className="planning-editor-actions">
-        <span className="text-xs text-muted">Save updates here to keep scene intent synchronized with drafting briefs.</span>
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
           {isSaving ? 'Saving…' : 'Save Scene Card'}
         </button>
@@ -136,9 +135,6 @@ function ChapterPacketEditorPanel({
       <div className="planning-packet-main">
         <div className="planning-packet-heading">
           <h4>Operational Drafting Brief</h4>
-          <p className="text-sm text-muted">
-            Chapter Packets are edited in Planning Studio and consumed in Writing Studio as read-only drafting guidance.
-          </p>
         </div>
 
         <label>
@@ -152,9 +148,6 @@ function ChapterPacketEditorPanel({
         </label>
 
         <div className="planning-editor-actions">
-          <span className="text-xs text-muted">
-            Saved changes become the operative packet brief for chapter drafting.
-          </span>
           <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
             {isSaving ? 'Saving packet…' : 'Save Chapter Packet'}
           </button>
@@ -198,7 +191,6 @@ function NotesEditorPanel({
         <textarea className="input" rows={14} value={draft} onChange={(event) => setDraft(event.target.value)} />
       </label>
       <div className="planning-editor-actions">
-        <span className="text-xs text-muted">Planning notes are authored only in Planning Studio.</span>
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
           {isSaving ? 'Saving…' : saveLabel}
         </button>
@@ -267,6 +259,14 @@ export function PlanningHubPage() {
     const group = groupedDocuments.find((entry) => entry.key === activeGroup);
     return new Set((group?.items ?? []).map((item) => item.id));
   }, [activeGroup, groupedDocuments, planningDocuments]);
+
+  useEffect(() => {
+    if (visibleDocumentIds.size === 0) return;
+    if (!selectedDocumentId || !visibleDocumentIds.has(selectedDocumentId)) {
+      const nextVisible = planningDocuments.find((item) => visibleDocumentIds.has(item.id));
+      if (nextVisible) setSelectedDocumentId(nextVisible.id);
+    }
+  }, [planningDocuments, selectedDocumentId, visibleDocumentIds]);
 
   const activeDocumentId = selectedDocumentId && planningDocuments.some((item) => item.id === selectedDocumentId)
     ? selectedDocumentId
@@ -454,6 +454,9 @@ export function PlanningHubPage() {
                               <Badge label={badge.label} variant={badge.variant} />
                             </div>
                             <div className="planning-document-row-title">{item.title}</div>
+                            <div className="text-xs text-muted planning-document-row-context">
+                              {item.description}
+                            </div>
                           </button>
                         );
                       })}
@@ -473,9 +476,7 @@ export function PlanningHubPage() {
               {selectedDocument ? <Badge label="Active editor" variant="info" /> : null}
             </div>
             <div className="card-body planning-editor-body">
-              {!selectedDocument ? null : !visibleDocumentIds.has(selectedDocument.id) ? (
-                <p className="text-sm text-muted">Select a document in the active list filter to continue editing.</p>
-              ) : selectedDocument.kind === 'scene_card' ? (
+              {!selectedDocument ? null : selectedDocument.kind === 'scene_card' ? (
                 <SceneCardEditorPanel
                   key={selectedDocument.id}
                   item={selectedDocument}
@@ -494,7 +495,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Sequence Logic, Pacing, and Reveal Notes"
-                  helper="Sequence Notes capture sequencing logic, reveal-order reasoning, pacing concerns, and transition decisions. Keep them chapter-planning specific."
+                  helper="Track reveal order, transitions, and pacing signals."
                   saveLabel="Save Sequence Notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
@@ -504,7 +505,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Operational Planning Notes"
-                  helper="Planning Notes capture bounded drafting prep that belongs in Planning Studio rather than Blueprint or chapter prose."
+                  helper="Capture bounded drafting prep for this project."
                   saveLabel="Save Planning Notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}

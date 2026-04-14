@@ -138,4 +138,16 @@ describe('Planning Studio', () => {
       expect.anything(),
     ));
   });
+
+  it('auto-selects a visible item when switching list filters', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByRole('button', { name: 'Scene Cards' }));
+    expect(screen.getByLabelText('Scene Label')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Chapter Packets' }));
+    expect(screen.getByLabelText('Chapter Packet Title')).toBeInTheDocument();
+    expect(screen.queryByText(/Select a document in the active list filter/i)).not.toBeInTheDocument();
+  });
 });

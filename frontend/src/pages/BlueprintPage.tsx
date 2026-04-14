@@ -291,7 +291,7 @@ export function BlueprintPage() {
       </div>
 
       <ModeAwareGuidance
-        showGuidance
+        showGuidance={!isSpecLocked}
         showReadiness={!isSpecLocked}
         draftingReady={handoff?.draft_ready ?? undefined}
         blockers={handoff?.draft_blockers ?? []}
@@ -328,7 +328,7 @@ export function BlueprintPage() {
           <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
             {isSpecLocked
-              ? 'Blueprint is locked. Sections are visible for reference and cannot be edited.'
+              ? 'Blueprint is locked. Open sections in read-only mode.'
               : 'Blueprint is editable. Open sections to create or refine book-defining decisions.'}
           </span>
         </div>
@@ -362,11 +362,12 @@ export function BlueprintPage() {
         </div>
       </div>
 
-      {openSectionDef && !isSpecLocked && (
+      {openSectionDef && (
         <BlueprintSectionModal
           section={openSectionDef}
           isOpen={openSectionKey !== null}
           isSaving={isSaving}
+          readOnly={isSpecLocked}
           specDetail={specDetail}
           onSaveSpecFields={handleSaveSpecFields}
           childDoc={getChildDocForSection(openSectionDef, childDocByType)}
@@ -464,10 +465,10 @@ function SectionCard({
         <button
           className="btn btn-secondary btn-sm"
           type="button"
-          disabled
-          aria-disabled="true"
+          data-testid={`blueprint-open-section-${section.key}`}
+          onClick={() => onOpen(section.key)}
         >
-          Locked for edits
+          Open read-only
         </button>
       ) : (
         <button

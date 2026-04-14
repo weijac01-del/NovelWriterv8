@@ -195,6 +195,7 @@ export interface BlueprintSectionModalProps {
   section: BlueprintSectionDef;
   isOpen: boolean;
   isSaving: boolean;
+  readOnly?: boolean;
 
   /** Spec artifact payload — used only for spec_fields sections. */
   specDetail: Record<string, unknown> | undefined;
@@ -222,6 +223,7 @@ export function BlueprintSectionModal({
   section,
   isOpen,
   isSaving,
+  readOnly = false,
   specDetail,
   onSaveSpecFields,
   childDoc,
@@ -290,8 +292,9 @@ export function BlueprintSectionModal({
   }, [specDetail, specDraft, originalKeys, originalLocations, onSaveSpecFields]);
 
   const handleChildDocChange = useCallback((field: string, value: unknown) => {
+    if (readOnly) return;
     setChildDocDraft((prev) => ({ ...prev, [field]: value }));
-  }, []);
+  }, [readOnly]);
 
   const handleSaveChildDoc = useCallback(() => {
     onSaveChildDoc(childDocDraft);
@@ -370,7 +373,24 @@ export function BlueprintSectionModal({
 
         {/* ── Body ── */}
         <div style={modalBodyStyle}>
-          {isSpecFields ? (
+          {readOnly ? (
+            <div
+              className="card"
+              style={{
+                marginBottom: '1rem',
+                borderStyle: 'dashed',
+                background: 'var(--color-bg-secondary, #f8fafc)',
+              }}
+            >
+              <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
+                <p className="text-xs text-muted" style={{ margin: 0 }}>
+                  Blueprint is locked. This section is open in read-only mode.
+                </p>
+              </div>
+            </div>
+          ) : null}
+          <div style={readOnly ? { pointerEvents: 'none', opacity: 0.88 } : undefined}>
+            {isSpecFields ? (
             <SpecFieldsEditor
               specDraft={specDraft}
               setSpecDraft={setSpecDraft}
@@ -414,28 +434,31 @@ export function BlueprintSectionModal({
               draft={childDocDraft}
               onChange={handleChildDocChange}
             />
-          )}
+            )}
+          </div>
         </div>
 
         {/* ── Footer ── */}
         <div style={modalFooterStyle}>
+          {!readOnly ? (
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={isSaving}
+              data-testid={`blueprint-section-modal-save-${section.key}`}
+              onClick={handleSave}
+            >
+              {isSaving ? 'Saving…' : 'Save Section'}
+            </button>
+          ) : null}
           <button
             type="button"
-            className="btn btn-primary"
-            disabled={isSaving}
-            data-testid={`blueprint-section-modal-save-${section.key}`}
-            onClick={handleSave}
-          >
-            {isSaving ? 'Saving…' : 'Save Section'}
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
+            className={readOnly ? 'btn btn-primary' : 'btn btn-secondary'}
             disabled={isSaving}
             data-testid="blueprint-section-modal-cancel"
             onClick={onClose}
           >
-            Cancel
+            {readOnly ? 'Done' : 'Cancel'}
           </button>
         </div>
       </div>
