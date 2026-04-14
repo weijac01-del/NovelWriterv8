@@ -31,6 +31,7 @@ import {
   deleteFieldAtLocation,
   locationsMatch,
 } from './BookDesignFields';
+import { CHILD_DOCUMENT_LABELS } from '../../types/api';
 
 import { CharacterDocumentEditor } from './CharacterDocumentEditor';
 import { StoryStructureEditor } from './StoryStructureEditor';
@@ -185,6 +186,27 @@ function buildChildDocDraft(childDoc: Record<string, unknown> | undefined): Reco
   delete payload.parent_blueprint_id;
   delete payload.document_type;
   return { ...payload };
+}
+
+function isRenderableValue(value: unknown): value is string | number | boolean {
+  return ['string', 'number', 'boolean'].includes(typeof value);
+}
+
+function buildReadOnlyEntries(payload: Record<string, unknown>): Array<{ label: string; value: string }> {
+  const entries: Array<{ label: string; value: string }> = [];
+  Object.entries(payload).forEach(([key, value]) => {
+    if (isRenderableValue(value) && String(value).trim()) {
+      entries.push({ label: key.replaceAll('_', ' '), value: String(value) });
+      return;
+    }
+    if (Array.isArray(value)) {
+      const visible = value.filter(isRenderableValue).map(String).filter(Boolean);
+      if (visible.length) {
+        entries.push({ label: key.replaceAll('_', ' '), value: visible.slice(0, 3).join(' • ') });
+      }
+    }
+  });
+  return entries;
 }
 
 // ---------------------------------------------------------------------------
@@ -389,8 +411,14 @@ export function BlueprintSectionModal({
               </div>
             </div>
           ) : null}
-          <div style={readOnly ? { pointerEvents: 'none', opacity: 0.88 } : undefined}>
-            {isSpecFields ? (
+          {readOnly ? (
+            <ReadOnlySectionView
+              section={section}
+              specDraft={specDraft}
+              childDocDraft={childDocDraft}
+              groups={sectionGroups}
+            />
+          ) : isSpecFields ? (
             <SpecFieldsEditor
               specDraft={specDraft}
               setSpecDraft={setSpecDraft}
@@ -434,8 +462,7 @@ export function BlueprintSectionModal({
               draft={childDocDraft}
               onChange={handleChildDocChange}
             />
-            )}
-          </div>
+          )}
         </div>
 
         {/* ── Footer ── */}
@@ -458,10 +485,86 @@ export function BlueprintSectionModal({
             data-testid="blueprint-section-modal-cancel"
             onClick={onClose}
           >
-            {readOnly ? 'Done' : 'Cancel'}
+            {readOnly ? 'Close' : 'Cancel'}
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+interface ReadOnlySectionViewProps {
+  section: BlueprintSectionDef;
+  specDraft: Record<string, string>;
+  childDocDraft: Record<string, unknown>;
+  groups?: readonly string[];
+}
+
+function ReadOnlySectionView({
+  section,
+  specDraft,
+  childDocDraft,
+  groups,
+}: ReadOnlySectionViewProps) {
+  const visibleGroups = BOOK_DESIGN_EDIT_GROUPS.filter((group) => !groups || groups.includes(group.label));
+  const childDocLabel =
+    section.persistence.type === 'child_document' || section.persistence.type === 'composite'
+      ? CHILD_DOCUMENT_LABELS[section.persistence.childDocType] ?? 'Section details'
+      : null;
+
+  const childDocEntries = buildReadOnlyEntries(childDocDraft).slice(0, 12);
+
+  return (
+    <div className="flex flex-col gap-6">
+      {visibleGroups.length > 0 ? (
+        <div className="card">
+          <div className="card-body">
+            {visibleGroups.map((group) => {
+              const fields = group.fields
+                .map((field) => ({ label: field.label, value: specDraft[field.key] ?? '' }))
+                .filter((field) => field.value.trim().length > 0);
+              if (!fields.length) return null;
+              return (
+                <div key={group.label} style={{ marginBottom: '1rem' }}>
+                  <div className="text-xs text-muted" style={{ textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>
+                    {group.label}
+                  </div>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {fields.map((field) => (
+                      <div key={field.label}>
+                        <div className="text-xs text-muted">{field.label}</div>
+                        <div className="text-sm">{field.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {childDocLabel ? (
+        <div className="card">
+          <div className="card-body">
+            <div className="text-xs text-muted" style={{ textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>
+              {childDocLabel}
+            </div>
+            {childDocEntries.length ? (
+              <div style={{ display: 'grid', gap: 6 }}>
+                {childDocEntries.map((entry) => (
+                  <div key={entry.label}>
+                    <div className="text-xs text-muted" style={{ textTransform: 'capitalize' }}>{entry.label}</div>
+                    <div className="text-sm">{entry.value}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-muted" style={{ margin: 0 }}>No section details captured yet.</p>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
