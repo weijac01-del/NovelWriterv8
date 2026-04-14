@@ -7,10 +7,10 @@ import { useResolvedProject } from '../../hooks/useResolvedProject';
 import { buildProjectPath, isProjectFacingPath } from '../../utils/projectRoutes';
 import type { PrimarySurface } from '../../store/appStore';
 import { useProjectHandoffState } from '../../hooks/useProjectHandoffState';
-import { formatProjectState } from '../../utils/displayLabels';
 import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 import { CommandPalette } from '../command/CommandPalette';
 import { NAVIGATION_ICONS } from '../../lib/icons/navigationIcons';
+import { Badge } from '../shared/Badge';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -170,8 +170,6 @@ export function AppLayout() {
   const ChevronGlobal = globalRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
   const ChevronProject = projectRailCollapsed ? NAVIGATION_ICONS.chevronRight : NAVIGATION_ICONS.chevronLeft;
   const ProjectBadgeIcon = NAVIGATION_ICONS.projectBadge;
-  const StatusWarning = NAVIGATION_ICONS.statusWarning;
-  const StatusOk = NAVIGATION_ICONS.statusOk;
   const handleProjectSelection = useCallback(() => {
     clearCurrentProject();
     navigate('/projects');
@@ -241,19 +239,14 @@ export function AppLayout() {
             >
              {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-current-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
             </div>
-           {!projectRailCollapsed && handoff && (
-             <div className="project-rail-status" data-testid="project-state-indicator">
-              <span className={`project-state-dot project-state-dot--${handoff.workflow_status}`} />
-              <span className="project-state-label">{formatProjectState(handoff.workflow_status)}</span>
-              {handoff.has_editorial_issues && <StatusWarning size={14} aria-label="Editorial issues" />}
-              {handoff.is_export_ready && <StatusOk size={14} aria-label="Export ready" />}
-            </div>
-          )}
-          {!projectRailCollapsed && handoff?.workflow_substatus && (
-            <p className="text-xs text-muted" style={{ marginTop: 2 }}>
-              {handoff.workflow_substatus}
-            </p>
-          )}
+            {!projectRailCollapsed && handoff && (
+              <div style={{ marginTop: 6 }}>
+                <Badge
+                  label={handoff.is_export_ready ? 'Export ready' : handoff.has_editorial_issues ? 'Needs review' : 'In progress'}
+                  variant={handoff.is_export_ready ? 'success' : handoff.has_editorial_issues ? 'warning' : 'info'}
+                />
+              </div>
+            )}
         </div>
           <nav className="sidebar-nav" aria-label="Project navigation">
             {PROJECT_NAV_ITEMS.map((item) => {

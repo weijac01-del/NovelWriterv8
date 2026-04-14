@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Final Writing Studio polish refines existing redesign behavior (reference presentation, scene-card context folding, and editor/action copy) without changing ownership model, implementation-truth claims, or open issue ledger entries."
-related_code_paths: ["frontend/src/pages/WorkstationPage.tsx", "frontend/src/utils/workstationReferences.ts", "frontend/src/styles/global.css", "frontend/src/test/workstation-truth.test.tsx", "frontend/src/test/workstation-references.test.ts"]
-verification_summary: ["cd frontend && npx vitest run src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx src/test/workstation-editor-contract.test.tsx src/test/workstation-references.test.ts", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
+justification: "This pass reorders and simplifies Project Overview, Export, and shell rail presentation without changing core governance state models, ownership contracts, or open issue status tracked in CURRENT_STATE/ACTIVE_ISSUES."
+related_code_paths: ["frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/components/layout/AppLayout.tsx", "frontend/src/test/export-release-flow.test.tsx"]
+verification_summary: ["cd frontend && npx tsc -b --noEmit", "cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx src/test/app-layout-toast-motion.test.tsx", "python scripts/check_doc_impact.py"]

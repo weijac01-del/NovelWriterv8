@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { getArtifacts, getGovernanceSummary, getRuns, getProjectPipelineAnalytics, getChapterPackets } from '../api/client';
+import { getArtifacts, getGovernanceSummary, getRuns, getChapterPackets } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
@@ -17,12 +17,11 @@ import {
   workflowStatusVariant,
 } from '../utils/displayLabels';
 
-function getRecentDocumentLabel(type: string | null | undefined, artifactId: string): string {
+function getRecentDocumentLabel(type: string | null | undefined, sequence: number): string {
   const writerLabel = formatArtifactType(type ?? 'unknown');
-  const suffix = artifactId.split('-').slice(-1)[0] ?? artifactId;
-  if (!type || type === 'unknown') return `Document ${suffix}`;
+  if (!type || type === 'unknown') return `Working Document ${sequence}`;
   if (type === 'novel_spec') return 'Blueprint';
-  return `${writerLabel} · ${suffix}`;
+  return `${writerLabel} ${sequence}`;
 }
 
 function stageVariant(done: boolean, isCurrent: boolean): 'success' | 'info' | 'neutral' {
@@ -63,12 +62,6 @@ export function DashboardPage() {
     enabled: hasProject,
   });
 
-  const analyticsQuery = useQuery({
-    queryKey: ['home-pipeline-analytics', currentProjectId],
-    queryFn: () => getProjectPipelineAnalytics(currentProjectId!),
-    enabled: hasProject,
-  });
-
   // Governed chapter-packet state — provides release-aware drafting truth
   const packetsQuery = useQuery({
     queryKey: ['dashboard-chapter-packets', currentProjectId],
@@ -76,7 +69,6 @@ export function DashboardPage() {
     enabled: hasProject,
   });
 
-  const analyticsData = analyticsQuery.data;
   const artifactTotals = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
     const locked = artifacts.filter((a) => a.lock_status === 'locked').length;
@@ -111,19 +103,22 @@ export function DashboardPage() {
   }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
 
   const progressStages = useMemo(
-    () =>
-      handoff?.progress?.stages ?? [
-        { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
-        { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
-        { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
-        { key: 'editorial_review', label: 'Editorial Review', done: handoff?.qa_passed ?? false },
-        { key: 'revision', label: 'Revision', done: handoff?.revision_applied ?? false },
-        { key: 'export', label: 'Export Ready', done: isExportReady },
-      ],
-    [handoff, chapterProgress.hasDrafting, isExportReady, isSpecLocked],
+    () => [
+      { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
+      { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
+      { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
+      {
+        key: 'editorial_review',
+        label: 'Editorial Review',
+        done: (handoff?.qa_passed ?? false) && chapterProgress.approvedPackets > 0,
+      },
+      { key: 'revision', label: 'Revision', done: handoff?.revision_applied ?? false },
+      { key: 'export', label: 'Export Ready', done: isExportReady },
+    ],
+    [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked],
   );
-  const completedStages = handoff?.progress?.completed ?? progressStages.filter((s) => s.done).length;
-  const progressPercent = handoff?.progress?.percent ?? Math.round((completedStages / progressStages.length) * 100);
+  const completedStages = progressStages.filter((s) => s.done).length;
+  const progressPercent = Math.round((completedStages / progressStages.length) * 100);
   const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
   const currentStage = derivedCurrentStage;
 
@@ -135,6 +130,18 @@ export function DashboardPage() {
       .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
       .slice(0, 6);
   }, [artifactsQuery.data?.artifacts]);
+  const recentDocumentRows = useMemo(() => {
+    const typeCounts = new Map<string, number>();
+    return recentDocuments.map((doc) => {
+      const typeKey = doc.type ?? 'unknown';
+      const count = (typeCounts.get(typeKey) ?? 0) + 1;
+      typeCounts.set(typeKey, count);
+      return {
+        ...doc,
+        writerLabel: getRecentDocumentLabel(doc.type, count),
+      };
+    });
+  }, [recentDocuments]);
 
   const governanceSummary = governanceSummaryQuery.data;
   const advisoryCount = (governanceSummary?.warning_count ?? 0) + (governanceSummary?.informational_count ?? 0);
@@ -148,6 +155,18 @@ export function DashboardPage() {
   const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && (runsQuery.data?.runs.length ?? 0) === 0;
 
   const draftingBlocked = !draftAllowed;
+  const primaryAction = (() => {
+    if (isExportReady) {
+      return { label: 'Open Export', route: '/export', variant: 'btn-primary' };
+    }
+    if (!isSpecLocked) {
+      return { label: 'Lock Blueprint', route: '/blueprint', variant: 'btn-primary' };
+    }
+    if (!(handoff?.planning_ready ?? false)) {
+      return { label: 'Complete Planning', route: '/planning', variant: 'btn-primary' };
+    }
+    return { label: 'Continue Writing', route: '/workstation', variant: 'btn-primary' };
+  })();
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -203,6 +222,34 @@ export function DashboardPage() {
           </div>
         </div>
       )}
+
+      {/* Writer Next Action */}
+      <div className="card mb-4" data-testid="dashboard-next-action">
+        <div className="card-header">
+          <h3 className="card-title">What to do next</h3>
+          <Badge label={currentStage === 'Complete' ? 'Ready to Export' : currentStage} variant={currentStage === 'Complete' ? 'success' : 'info'} />
+        </div>
+        <div className="card-body">
+          <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+            {currentStage === 'Complete'
+              ? 'Your project is ready. Export when you are ready to publish.'
+              : `Focus on ${currentStage} to move this project forward.`}
+          </p>
+          <div className="flex gap-2 flex-wrap">
+            <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(buildProjectPath(primaryAction.route, currentProjectId))}>
+              {primaryAction.label}
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}>
+              Refresh overview
+            </button>
+          </div>
+          {blockers.length > 0 && (
+            <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
+              <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Novel Progress — stage-by-stage progress overview */}
       <div className="card mb-4" data-testid="novel-progress">
@@ -265,11 +312,6 @@ export function DashboardPage() {
               );
             })}
           </ul>
-          {blockers.length > 0 && (
-            <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
-              <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
-            </div>
-          )}
         </div>
       </div>
 
@@ -290,11 +332,10 @@ export function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {recentDocuments.map((doc) => (
+                {recentDocumentRows.map((doc) => (
                   <tr key={doc.artifact_id}>
                     <td className="text-sm" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
-                      <div className="font-medium">{getRecentDocumentLabel(doc.type, doc.artifact_id)}</div>
-                      <div className="text-xs text-muted">ID: {doc.artifact_id}</div>
+                      <div className="font-medium">{doc.writerLabel}</div>
                     </td>
                     <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                       {formatArtifactType(doc.type)}
@@ -344,20 +385,17 @@ export function DashboardPage() {
               <div className="card stat-card">
                 <div className="stat-card-label">Needs Attention</div>
                 <div className={`stat-card-value ${blockers.length > 0 ? 'text-error' : ''}`}>{blockers.length}</div>
-                <div className="stat-card-meta">Issues that must be resolved before continuing</div>
+                <div className="stat-card-meta">Issues blocking progress right now</div>
               </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Suggestions</div>
-                <div className={`stat-card-value ${advisoryCount > 0 ? 'text-warning' : ''}`}>{advisoryCount}</div>
-                <div className="stat-card-meta">Optional improvements and notes</div>
-              </div>
-              <div className="card stat-card">
+              {reviewAttentionCount > 0 && (
+                <div className="card stat-card">
                 <div className="stat-card-label">Pending Reviews</div>
                 <div className={`stat-card-value ${reviewAttentionCount > 0 ? 'text-warning' : ''}`}>{reviewAttentionCount}</div>
                 <div className="stat-card-meta">
                   {unresolvedReconcileCount} review pending • {openImpactReports} document{openImpactReports !== 1 ? 's' : ''} affected
                 </div>
               </div>
+              )}
             </div>
 
             {blockers.length > 0 && (
@@ -403,81 +441,35 @@ export function DashboardPage() {
             {chapterProgress.approvedPackets}
           </div>
         </div>
-        <div className="card stat-card">
-          <div className="stat-card-label">Documents</div>
-          <div className="stat-card-value">{artifactTotals.total}</div>
-        </div>
-        <div className="card stat-card">
-          <div className="stat-card-label">Locked Documents</div>
-          <div className="stat-card-value">{artifactTotals.locked}</div>
-        </div>
-        <div className="card stat-card">
-          <div className="stat-card-label">Workflows</div>
-          <div className="stat-card-value">{runsQuery.data?.runs.length ?? 0}</div>
-        </div>
+        {artifactTotals.total > 0 && (
+          <div className="card stat-card">
+            <div className="stat-card-label">Documents</div>
+            <div className="stat-card-value">{artifactTotals.total}</div>
+          </div>
+        )}
       </div>
 
-      {/* Workflow History — collapsible run list for routing and resume */}
       {(runsQuery.data?.runs.length ?? 0) > 0 && (
-        <div className="card mb-4">
-          <div className="card-body">
-            <DetailsDisclosure title="Workflow History">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
-                {runsQuery.data?.runs.map((run) => (
-                  <div key={run.checkpoint_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border, #d0d0d0)' }}>
-                    <span className="text-sm">{run.checkpoint_id}</span>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => {
-                        const targetProjectId = run.project_id ?? null;
-                        const params = new URLSearchParams({ run_id: run.checkpoint_id, resume: '1' });
-                        navigate(`${buildProjectPath('/new-run', targetProjectId)}?${params}`);
-                      }}
-                    >
-                      Open Workflow
-                    </button>
-                  </div>
-                ))}
+        <DetailsDisclosure title="Workflow History">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
+            {runsQuery.data?.runs.map((run) => (
+              <div key={run.checkpoint_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border, #d0d0d0)' }}>
+                <span className="text-sm">{run.checkpoint_id}</span>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    const targetProjectId = run.project_id ?? null;
+                    const params = new URLSearchParams({ run_id: run.checkpoint_id, resume: '1' });
+                    navigate(`${buildProjectPath('/new-run', targetProjectId)}?${params}`);
+                  }}
+                >
+                  Open Workflow
+                </button>
               </div>
-            </DetailsDisclosure>
+            ))}
           </div>
-        </div>
-      )}
-
-      {/* Progress & Quality Summary — fully absorbed, no link to old /analytics surface */}
-      {analyticsData && analyticsData.total_runs > 0 && (
-        <div className="card mb-4" data-testid="progress-quality-summary">
-          <div className="card-header">
-            <h3 className="card-title">Progress &amp; Quality</h3>
-          </div>
-          <div className="card-body">
-            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-              <div className="card stat-card">
-                <div className="stat-card-label">Completion Rate</div>
-                <div className="stat-card-value">{(analyticsData.success_rate * 100).toFixed(1)}%</div>
-                <Badge label={analyticsData.success_rate >= 0.8 ? 'Healthy' : 'Needs Attention'} variant={analyticsData.success_rate >= 0.8 ? 'success' : 'warning'} />
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Editorial Quality</div>
-                <div className="stat-card-value">{(analyticsData.qa_pass_rate * 100).toFixed(1)}%</div>
-                <Badge label={analyticsData.qa_pass_rate >= 0.7 ? 'Good' : 'Low'} variant={analyticsData.qa_pass_rate >= 0.7 ? 'success' : 'warning'} />
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Export Ready</div>
-                <div className="stat-card-value">
-                  <Badge label={isExportReady ? 'Ready' : 'Not Ready'} variant={isExportReady ? 'success' : 'error'} />
-                </div>
-              </div>
-            </div>
-            {handoff?.draft_ready != null && (
-              <div className="flex gap-2 flex-wrap" style={{ marginTop: 4 }}>
-                <Badge label={handoff.draft_ready ? 'Draft Ready' : 'Draft Blocked'} variant={handoff.draft_ready ? 'success' : 'error'} />
-                <Badge label={isWorkflowComplete ? 'Workflow Complete' : 'Workflow In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
-              </div>
-            )}
-          </div>
-        </div>
+        </DetailsDisclosure>
       )}
 
     </div>

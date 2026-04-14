@@ -173,7 +173,7 @@ export function ExportPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Follow this flow: confirm readiness, clear blockers, then deliver your export package.
+            Confirm readiness, clear blockers, and export.
           </p>
         </div>
       </div>
@@ -181,35 +181,64 @@ export function ExportPage() {
       {/* Mode-aware guidance — shows mode-specific export expectations */}
       <ModeAwareGuidance showGuidance={false} showReadiness blockers={handoff?.export_blockers ?? []} />
 
+      {structuredBlockers.length > 0 && (
+        <div className="card mb-4" data-testid="export-unblock-primary">
+          <div className="card-header">
+            <h3 className="card-title">Unblock export</h3>
+            <Badge label={`${structuredBlockers.length} blocker${structuredBlockers.length === 1 ? '' : 's'}`} variant="error" />
+          </div>
+          <div className="card-body">
+            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+              Resolve these first. Export actions unlock automatically.
+            </p>
+            <div className="flex flex-col gap-2">
+              {blockersByCategory.map(([category, group]) => {
+                const leadBlocker = group[0];
+                if (!leadBlocker) return null;
+                return (
+                  <div
+                    key={category}
+                    className="dashboard-alert dashboard-alert--error"
+                    data-testid="export-blocker-item"
+                    data-blocker-category={category}
+                    data-blocker-surface={leadBlocker.owningSurface}
+                  >
+                    <div className="flex items-center justify-between gap-2" style={{ marginBottom: '0.35rem' }}>
+                      <strong>{blockerGroupTitle(leadBlocker.category)}</strong>
+                      <Badge label={`${group.length}`} variant="error" />
+                    </div>
+                    <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+                      {leadBlocker.actionHint}
+                    </p>
+                    <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
+                      {leadBlocker.message}
+                    </p>
+                    <Link
+                      to={leadBlocker.resolveRoute}
+                      className="btn btn-primary btn-sm"
+                      data-testid={`blocker-resolve-${leadBlocker.category}`}
+                    >
+                      Resolve in {leadBlocker.surfaceLabel}
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
         <div className="card-header">
-          <h3 className="card-title">1) Readiness Summary</h3>
+          <h3 className="card-title">Readiness</h3>
         </div>
         <div className="card-body">
-          <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-            <div className="card stat-card">
-              <div className="stat-card-label">Export Ready</div>
-              <div className="stat-card-value">
-                <Badge label={effectiveExportReady ? 'Ready' : 'Not Ready'} variant={effectiveExportReady ? 'success' : 'error'} />
-              </div>
-            </div>
-            <div className="card stat-card">
-              <div className="stat-card-label">Blueprint Lock</div>
-              <div className="stat-card-value">
-                <Badge label={formatSpecLockLabel(isSpecLocked)} variant={isSpecLocked ? 'success' : 'warning'} />
-              </div>
-            </div>
-            <div className="card stat-card">
-              <div className="stat-card-label">Workflow Status</div>
-              <div className="stat-card-value">
-                <Badge label={isWorkflowComplete ? 'Complete' : 'In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
-              </div>
-            </div>
-            <div className="card stat-card">
-              <div className="stat-card-label">Chapters Approved</div>
-              <div className="stat-card-value">{releaseState?.approved_count ?? 0}/{releaseState?.total_count ?? 0}</div>
-            </div>
+          <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
+            <Badge label={effectiveExportReady ? 'Ready to Export' : 'Blocked'} variant={effectiveExportReady ? 'success' : 'error'} />
+            <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
+            <Badge label={isWorkflowComplete ? 'Workflow Complete' : 'Workflow In Progress'} variant={isWorkflowComplete ? 'success' : 'info'} />
+            <Badge label={`Chapters Approved: ${releaseState?.approved_count ?? 0}/${releaseState?.total_count ?? 0}`} variant={(releaseState?.approved_count ?? 0) > 0 ? 'info' : 'neutral'} />
           </div>
           {effectiveExportReady && structuredBlockers.length === 0 && primaryExportAction !== null && (
             <div>
@@ -242,55 +271,6 @@ export function ExportPage() {
         </div>
       </div>
 
-      {/* Hard Blockers — grouped for quicker action */}
-      {structuredBlockers.length > 0 && (
-        <div className="card mb-4" data-testid="export-blockers">
-          <div className="card-header">
-            <h3 className="card-title">2) Resolve Blockers</h3>
-            <Badge label={`${structuredBlockers.length}`} variant="error" />
-          </div>
-          <div className="card-body">
-            <p className="text-sm text-muted" style={{ marginBottom: '0.5rem' }}>
-              Resolve these grouped issues before exporting.
-            </p>
-            {blockersByCategory.map(([category, group]) => {
-              const leadBlocker = group[0];
-              if (!leadBlocker) return null;
-              return (
-                <div
-                  key={category}
-                  className="dashboard-alert dashboard-alert--error mb-2"
-                  data-testid="export-blocker-item"
-                  data-blocker-category={category}
-                  data-blocker-surface={leadBlocker.owningSurface}
-                >
-                  <div className="flex items-center justify-between gap-2" style={{ marginBottom: '0.35rem' }}>
-                    <strong>{blockerGroupTitle(leadBlocker.category)}</strong>
-                    <Badge label={`${group.length}`} variant="error" />
-                  </div>
-                  <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
-                    {leadBlocker.actionHint}
-                  </p>
-                  <ul className="text-sm" style={{ margin: '0 0 0.5rem 1rem' }}>
-                    {group.slice(0, 3).map((item) => (
-                      <li key={item.message}>{item.message}</li>
-                    ))}
-                    {group.length > 3 && <li>{group.length - 3} more item(s)…</li>}
-                  </ul>
-                  <Link
-                    to={leadBlocker.resolveRoute}
-                    className="btn btn-ghost btn-sm"
-                    data-testid={`blocker-resolve-${leadBlocker.category}`}
-                  >
-                    Open {leadBlocker.surfaceLabel}
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       {/* Advisory Warnings — non-blocking */}
       {advisoryWarnings.length > 0 && (
         <div className="card mb-4" data-testid="export-warnings">
@@ -310,13 +290,15 @@ export function ExportPage() {
       {/* Export Actions */}
       <div className="card mb-4" data-testid="export-actions">
         <div className="card-header">
-          <h3 className="card-title">3) Export</h3>
+          <h3 className="card-title">Export Actions</h3>
         </div>
         <div className="card-body">
           {hasTrueBlockers && (
-            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              Export actions are listed here for transparency and will unlock after blockers are resolved.
-            </p>
+            <DetailsDisclosure title="Blocked actions">
+              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+                These stay disabled until blockers are resolved.
+              </p>
+            </DetailsDisclosure>
           )}
           {exportActions.length > 0 ? (
             <div className="flex flex-col gap-2">
@@ -363,15 +345,16 @@ export function ExportPage() {
       {releaseState && (() => {
         const blockerCount = releaseState.blockers?.length ?? 0;
         return (
-        <div className="card mb-4" data-testid="export-release-state">
-          <div className="card-header">
-            <h3 className="card-title">Release Details</h3>
-            <Badge
-              label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
-              variant={releaseState.ready ? 'success' : 'warning'}
-            />
-          </div>
-          <div className="card-body">
+        <DetailsDisclosure title="Release details">
+          <div className="card mb-4" data-testid="export-release-state">
+            <div className="card-header">
+              <h3 className="card-title">Release Details</h3>
+              <Badge
+                label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
+                variant={releaseState.ready ? 'success' : 'warning'}
+              />
+            </div>
+            <div className="card-body">
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
               <div className="card stat-card">
                 <div className="stat-card-label">Approved Chapters</div>
@@ -421,8 +404,9 @@ export function ExportPage() {
                 ))}
               </DetailsDisclosure>
             ) : null}
+            </div>
           </div>
-        </div>
+        </DetailsDisclosure>
         );
       })()}
 
