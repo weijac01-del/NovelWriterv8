@@ -509,7 +509,7 @@ export function WorkstationPage() {
         />
       ) : (
         <Group orientation="horizontal" style={{ minHeight: '70vh' }}>
-          <Panel defaultSize={showReferencePane ? 68 : 100} minSize={55}>
+          <Panel defaultSize={showReferencePane ? 50 : 100} minSize={30}>
             <div className="card" style={{ minHeight: '70vh' }}>
               <div className="card-header">
                 <h3 className="card-title">{selectedPacket ? selectedPacket.title : 'Chapters'}</h3>
@@ -570,7 +570,7 @@ export function WorkstationPage() {
           {showReferencePane ? (
             <>
               <Separator className="ws-panel-resize-handle" />
-              <Panel defaultSize={32} minSize={22}>
+              <Panel defaultSize={50} minSize={22}>
                 <div className="card" style={{ minHeight: '70vh' }} data-testid="writing-studio-reference-pane">
                   <div className="card-header">
                     <h3 className="card-title">Read-only references</h3>
