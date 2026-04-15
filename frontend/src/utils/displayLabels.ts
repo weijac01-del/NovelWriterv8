@@ -626,7 +626,7 @@ export function formatPersistenceMode(
     case 'read_only':
       return {
         label: 'Read-only',
-        description: 'This surface shows the current system state but does not allow edits.',
+        description: 'This surface is locked for review and does not allow edits.',
         variant: 'warning',
       };
     case 'blocked':

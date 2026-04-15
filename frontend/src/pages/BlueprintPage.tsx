@@ -39,6 +39,17 @@ function getSectionBadgeProps(
   return { label: 'Not started', variant: 'neutral' };
 }
 
+function describeSectionState(state: BlueprintSectionState, locked: boolean): string {
+  if (locked) {
+    if (state === 'complete') return 'Locked with complete guidance for downstream planning and drafting.';
+    if (state === 'in_progress') return 'Locked with partial guidance recorded for this section.';
+    return 'Locked, but no section guidance is recorded yet.';
+  }
+  if (state === 'complete') return 'Section guidance is captured and ready for downstream planning.';
+  if (state === 'in_progress') return 'Section guidance is started. Continue shaping this part of the book design.';
+  return 'Section guidance has not been captured yet.';
+}
+
 const SECTION_FOCUS: Record<string, string[]> = {
   premise_positioning: ['Promise and hook', 'Reader and market fit'],
   story_structure: ['Turning-point path', 'Escalation shape'],
@@ -270,7 +281,45 @@ export function BlueprintPage() {
     return <LoadingSpinner message="Loading Blueprint…" />;
   }
 
+  if (specArtifact && (specDetailQuery.isLoading || childDocsQuery.isLoading)) {
+    return <LoadingSpinner message="Loading Blueprint section status…" />;
+  }
+
+  if (specDetailQuery.isError || childDocsQuery.isError) {
+    return (
+      <div className="blueprint-page">
+        <div className="page-header">
+          <div className="blueprint-header-stack">
+            <h1 className="page-title">Blueprint</h1>
+            <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
+          </div>
+        </div>
+        <div className="card mb-4" data-testid="blueprint-section-status-error">
+          <div className="card-header">
+            <h3 className="card-title">Section status is temporarily unavailable</h3>
+          </div>
+          <div className="card-body">
+            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+              We couldn’t load the latest Blueprint section details. Retry to confirm section truth before reviewing decisions.
+            </p>
+            <div className="flex gap-2 flex-wrap">
+              <button className="btn btn-secondary btn-sm" onClick={() => specDetailQuery.refetch()} disabled={!specArtifact}>
+                Retry Blueprint fields
+              </button>
+              <button className="btn btn-secondary btn-sm" onClick={() => childDocsQuery.refetch()}>
+                Retry section documents
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const blueprintPersistenceState = formatPersistenceMode(blueprintPersistence);
+  const blueprintHeaderStatus = isSpecLocked
+    ? 'Locked · Blueprint decisions are preserved and available for read-only review.'
+    : `${formatSpecLockLabel(isSpecLocked)} · Continue shaping the governing design for this book.`;
   const showBlueprintGuidance = !isSpecLocked && (
     (handoff?.draft_blockers?.length ?? 0) > 0 || handoff?.draft_ready === false
   );
@@ -282,7 +331,10 @@ export function BlueprintPage() {
           <h1 className="page-title">Blueprint</h1>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-xs text-muted">
-            {formatSpecLockLabel(isSpecLocked)} · {blueprintPersistenceState.description}
+            {blueprintHeaderStatus}
+          </p>
+          <p className="text-xs text-muted">
+            Persistence: {blueprintPersistenceState.label}. {blueprintPersistenceState.description}
           </p>
         </div>
       </div>
@@ -325,8 +377,8 @@ export function BlueprintPage() {
           <h3 className="card-title">Blueprint Sections</h3>
           <span className="text-xs text-muted">
             {isSpecLocked
-              ? 'Blueprint is read-only. Open sections to review decisions.'
-              : 'Open sections to create or refine book-defining decisions.'}
+              ? 'Blueprint is locked for writing, and each section remains available for review.'
+              : 'Capture and refine the book-defining decisions each downstream surface depends on.'}
           </span>
         </div>
         {isExportReady && (
@@ -408,6 +460,7 @@ function SectionCard({
   const badge = getSectionBadgeProps(state);
   const needsBlueprint = !specArtifact && state === 'not_started';
   const focusPoints = SECTION_FOCUS[section.key] ?? [];
+  const sectionStateSummary = describeSectionState(state, specLocked);
 
   return (
     <div
@@ -427,6 +480,10 @@ function SectionCard({
           <span key={point} className="blueprint-focus-chip">{point}</span>
         ))}
       </div>
+
+      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+        {sectionStateSummary}
+      </p>
 
       {isSpecFields ? (
         <SpecFieldsSummary specDetail={state !== 'not_started' ? specDetail : undefined} groups={specGroups} />
@@ -465,7 +522,7 @@ function SectionCard({
           data-testid={`blueprint-open-section-${section.key}`}
           onClick={() => onOpen(section.key)}
         >
-          Open read-only
+          Review section
         </button>
       ) : (
         <button

@@ -42,7 +42,7 @@ describe('Blueprint section depth', () => {
   it('shows meaningful card summaries without exposing internal document/admin language', async () => {
     renderWithProviders(<BlueprintPage />);
 
-    expect(await screen.findByText('Archive Siege')).toBeInTheDocument();
+    expect((await screen.findAllByText('Archive Siege')).length).toBeGreaterThan(0);
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
     expect(screen.queryByText(/document_type/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/artifact_id/i)).not.toBeInTheDocument();

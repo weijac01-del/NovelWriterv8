@@ -50,7 +50,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
     case 'revision':
       return 'Revisions';
     case 'governance':
-      return 'Governance checks';
+      return 'Blueprint checks';
     default:
       return 'Other blockers';
   }
@@ -59,17 +59,17 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
 function blockerGroupSummary(category: ExportBlockerEntry['category'], count: number) {
   switch (category) {
     case 'blueprint':
-      return `${count} Blueprint item${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention before release packaging.`;
+      return `${count} Blueprint decision${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention.`;
     case 'chapter_approval':
-      return `${count} chapter milestone${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} drafting or approval.`;
+      return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} drafting or approval.`;
     case 'editorial':
-      return `${count} editorial item${count === 1 ? '' : 's'} should be resolved before export.`;
+      return `${count} editorial issue${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} resolution.`;
     case 'provenance':
-      return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} source coverage checks.`;
+      return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} source confirmation.`;
     case 'revision':
       return `${count} revision task${count === 1 ? '' : 's'} remain${count === 1 ? 's' : ''} open.`;
     case 'governance':
-      return `${count} readiness check${count === 1 ? ' is' : 's are'} still blocking export.`;
+      return `${count} Blueprint governance check${count === 1 ? ' is' : 's are'} still blocking export.`;
     default:
       return `${count} item${count === 1 ? '' : 's'} need${count === 1 ? 's' : ''} review before export.`;
   }
@@ -80,7 +80,7 @@ function nextStepSummary(entry: ExportBlockerEntry | null) {
   switch (entry.category) {
     case 'blueprint':
     case 'governance':
-      return 'Address Blueprint readiness items before exporting.';
+      return 'Update Blueprint decisions before exporting.';
     case 'chapter_approval':
       return 'Finish chapter drafting and approvals before exporting.';
     case 'provenance':
@@ -237,7 +237,7 @@ export function ExportPage() {
         badgeLabel: 'Blocked',
         badgeVariant: 'error' as const,
         canExport: false,
-        summaryMessage: 'Resolve the remaining blockers first. Export actions unlock automatically.',
+        summaryMessage: 'Export is currently blocked. Resolve the items below first.',
         actionsMessage: 'These stay disabled until blockers are resolved.',
         actionsMode: 'disabled' as const,
       };
@@ -286,9 +286,9 @@ export function ExportPage() {
         actionsMode: 'disabled' as const,
       };
     }
-    return {
-      status: 'ready' as ExportReadinessStatus,
-      badgeLabel: 'Ready',
+      return {
+        status: 'ready' as ExportReadinessStatus,
+        badgeLabel: 'Ready',
       badgeVariant: 'success' as const,
       canExport: true,
       summaryMessage: 'All required checks passed. You can export now.',
@@ -304,8 +304,21 @@ export function ExportPage() {
     }
     return [...grouped.entries()];
   }, [structuredBlockers]);
+  const topBlockerSummary = useMemo(() => {
+    if (blockersByCategory.length === 0) return 'No blockers are currently recorded.';
+    return blockersByCategory
+      .map(([_, group]) => {
+        const leadBlocker = group[0];
+        if (!leadBlocker) return null;
+        return blockerGroupSummary(leadBlocker.category, group.length);
+      })
+      .filter((item): item is string => Boolean(item))
+      .slice(0, 3)
+      .join(' ');
+  }, [blockersByCategory]);
   const approvedCount = releaseState?.approved_count ?? 0;
   const totalCount = releaseState?.total_count ?? 0;
+  const hasLayeredStatusMismatch = Boolean(releaseState?.ready) && hasTrueBlockers;
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null
@@ -360,12 +373,12 @@ export function ExportPage() {
       {structuredBlockers.length > 0 && (
         <div className="card mb-4" data-testid="export-unblock-primary">
           <div className="card-header">
-            <h3 className="card-title">Unblock export</h3>
+            <h3 className="card-title">What is blocking export</h3>
             <Badge label={`${structuredBlockers.length} blocker${structuredBlockers.length === 1 ? '' : 's'}`} variant="error" />
           </div>
           <div className="card-body">
             <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              Resolve these first. Export actions unlock automatically.
+              {topBlockerSummary}
             </p>
             <div className="flex flex-col gap-2">
               {blockersByCategory.map(([category, group]) => {
@@ -404,7 +417,7 @@ export function ExportPage() {
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
         <div className="card-header">
-          <h3 className="card-title">Readiness</h3>
+          <h3 className="card-title">Export verdict</h3>
         </div>
         <div className="card-body">
           <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
@@ -415,6 +428,13 @@ export function ExportPage() {
             <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
             <Badge label={`Chapters Approved: ${approvedCount}/${totalCount}`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
           </div>
+          {hasLayeredStatusMismatch ? (
+            <DetailsDisclosure title="Why this verdict may differ from internal release signals">
+              <p className="text-sm text-muted" data-testid="export-layered-status-note" style={{ margin: 0 }}>
+                Internal release tracking can report ready while writer-facing blockers are still open. The blocker list above is the source of truth for when export can run.
+              </p>
+            </DetailsDisclosure>
+          ) : null}
           {readinessModel.status === 'not_ready' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-not-meaningful">
               <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
@@ -665,7 +685,7 @@ export function ExportPage() {
 
       {/* Governance Details */}
       {currentProjectId && (
-        <DetailsDisclosure title="Advanced readiness checks (internal)">
+        <DetailsDisclosure title="Technical readiness details (internal)">
           <GovernancePanel projectId={currentProjectId} />
         </DetailsDisclosure>
       )}

@@ -192,19 +192,44 @@ function isRenderableValue(value: unknown): value is string | number | boolean {
   return ['string', 'number', 'boolean'].includes(typeof value);
 }
 
+function humanizeKey(key: string): string {
+  return key
+    .replaceAll('_', ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function flattenReadOnlyValue(value: unknown): string | null {
+  if (isRenderableValue(value)) {
+    const text = String(value).trim();
+    return text.length ? text : null;
+  }
+  if (Array.isArray(value)) {
+    const flattened = value
+      .map((item) => flattenReadOnlyValue(item))
+      .filter((item): item is string => Boolean(item));
+    if (!flattened.length) return null;
+    return flattened.slice(0, 3).join(' • ');
+  }
+  if (value && typeof value === 'object') {
+    const parts = Object.entries(value as Record<string, unknown>)
+      .map(([key, nestedValue]) => {
+        const nested = flattenReadOnlyValue(nestedValue);
+        if (!nested) return null;
+        return `${humanizeKey(key)}: ${nested}`;
+      })
+      .filter((item): item is string => Boolean(item));
+    if (!parts.length) return null;
+    return parts.slice(0, 2).join(' • ');
+  }
+  return null;
+}
+
 function buildReadOnlyEntries(payload: Record<string, unknown>): Array<{ label: string; value: string }> {
   const entries: Array<{ label: string; value: string }> = [];
   Object.entries(payload).forEach(([key, value]) => {
-    if (isRenderableValue(value) && String(value).trim()) {
-      entries.push({ label: key.replaceAll('_', ' '), value: String(value) });
-      return;
-    }
-    if (Array.isArray(value)) {
-      const visible = value.filter(isRenderableValue).map(String).filter(Boolean);
-      if (visible.length) {
-        entries.push({ label: key.replaceAll('_', ' '), value: visible.slice(0, 3).join(' • ') });
-      }
-    }
+    const flattened = flattenReadOnlyValue(value);
+    if (!flattened) return;
+    entries.push({ label: humanizeKey(key), value: flattened });
   });
   return entries;
 }
@@ -362,16 +387,7 @@ export function BlueprintSectionModal({
         {/* ── Header ── */}
         <div style={modalHeaderStyle}>
           <div>
-            <div
-              style={{
-                fontSize: '0.65rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--color-text-muted)',
-                marginBottom: 6,
-              }}
-            >
+            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: 6 }}>
               Blueprint Section
             </div>
             <h2 id={`blueprint-section-modal-title-${section.key}`} style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -383,11 +399,12 @@ export function BlueprintSectionModal({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             className="btn btn-ghost btn-sm"
             style={{ flexShrink: 0, marginTop: 2 }}
             onClick={onClose}
-            aria-label="Close section editor"
+            aria-label="Close section"
           >
             ✕
           </button>
@@ -480,12 +497,12 @@ export function BlueprintSectionModal({
           ) : null}
           <button
             type="button"
-            className={readOnly ? 'btn btn-primary' : 'btn btn-secondary'}
+            className={readOnly ? 'btn btn-secondary' : 'btn btn-secondary'}
             disabled={isSaving}
             data-testid="blueprint-section-modal-cancel"
             onClick={onClose}
           >
-            {readOnly ? 'Close' : 'Cancel'}
+            {readOnly ? 'Done reviewing' : 'Cancel'}
           </button>
         </div>
       </div>
@@ -513,6 +530,28 @@ function ReadOnlySectionView({
       : null;
 
   const childDocEntries = buildReadOnlyEntries(childDocDraft).slice(0, 12);
+  const specFieldCount = visibleGroups.reduce((count, group) => (
+    count + group.fields.filter((field) => (specDraft[field.key] ?? '').trim().length > 0).length
+  ), 0);
+  const hasAnyReadOnlyContent = specFieldCount > 0 || childDocEntries.length > 0;
+
+  if (!hasAnyReadOnlyContent) {
+    return (
+      <div style={{ maxWidth: 760, margin: '0 auto' }}>
+        <div className="card">
+          <div className="card-body">
+            <h3 style={{ marginTop: 0, marginBottom: 8, fontSize: '1rem' }}>{section.label}</h3>
+            <p className="text-sm text-muted" style={{ marginBottom: 8 }}>
+              No section guidance is recorded yet for this project.
+            </p>
+            <p className="text-sm text-muted" style={{ margin: 0 }}>
+              This section will show your Blueprint decisions here once they are captured.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -559,9 +598,7 @@ function ReadOnlySectionView({
                   </div>
                 ))}
               </div>
-            ) : (
-              <p className="text-sm text-muted" style={{ margin: 0 }}>No section details captured yet.</p>
-            )}
+            ) : null}
           </div>
         </div>
       ) : null}
