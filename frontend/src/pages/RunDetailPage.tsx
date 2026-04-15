@@ -8,7 +8,7 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import type { GraphNode, Issue } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
-import { formatSeverity, formatWorkflowStatus, workflowStatusVariant } from '../utils/displayLabels';
+import { formatSeverity, formatStageLabel, formatWorkflowStatus, workflowStatusVariant } from '../utils/displayLabels';
 import { buildProjectPath } from '../utils/projectRoutes';
 
 
@@ -30,6 +30,17 @@ function formatStatusLabel(value: unknown): string {
   // Backend sends numeric 0 or boolean false for non-started steps; treat as empty
   if (!s || s === '0' || s === 'false') return '';
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function formatStepLabel(stepName: string | null | undefined, fallbackIndex: number): string {
+  if (!stepName) return `Step ${fallbackIndex + 1}`;
+  const formatted = formatStageLabel(stepName);
+  if (formatted !== 'Workflow stage unavailable') return formatted;
+  return stepName
+    .split(/[_-\s]+/g)
+    .filter(Boolean)
+    .map((token) => token.charAt(0).toUpperCase() + token.slice(1))
+    .join(' ');
 }
 
 function severityVariant(severity: string) {
@@ -130,12 +141,21 @@ export function RunDetailPage() {
   const isActive = runStatus === 'running' || runStatus === 'pending';
   const stale = isActive && updatedAt ? (now - updatedAt.getTime()) > 45_000 : false;
   const runSummary = summarizeRun(data.timeline, data.issues.length);
+  const writerSummary = (() => {
+    if (runStatus === 'completed') {
+      return 'This guided session finished. Review what it produced, then continue your real editing in Blueprint, Planning Studio, or Writing Studio.';
+    }
+    if (runStatus === 'failed') {
+      return 'This guided session stopped early. Use the summary below to see what completed and what still needs attention.';
+    }
+    return 'This guided session is still moving. Use this page to see progress, then return to the main writing surfaces when you are ready.';
+  })();
 
   return (
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to={buildProjectPath('/runs', runProjectId)}>Workflow History</Link>
+        <Link to={buildProjectPath('/runs', runProjectId)}>Guided Workflow</Link>
         <span className="breadcrumb-separator">/</span>
         <span>{checkpointId}</span>
       </div>
@@ -143,13 +163,13 @@ export function RunDetailPage() {
       {/* Header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">Workflow Detail</h1>
+          <h1 className="page-title">Guided session summary</h1>
           <p className="page-subtitle">
             {runProjectTitle
-              ? `${runProjectTitle} — Follow this workflow from start to finish`
-              : 'Follow this workflow from start to finish'}
+              ? `${runProjectTitle} — See what this guided pass completed and where to continue next`
+              : 'See what this guided pass completed and where to continue next'}
           </p>
-          <p className="text-xs text-muted text-mono">Workflow reference: {checkpointId}</p>
+          <p className="text-xs text-muted text-mono">Session reference: {checkpointId}</p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatWorkflowStatus(runStatus)} variant={workflowStatusVariant(runStatus)} />
             {checkpoint['created_at'] ? (
@@ -171,22 +191,22 @@ export function RunDetailPage() {
           )}
           {stale && (
             <p className="text-xs" style={{ color: '#92400e' }}>
-              Data may be stale. Refresh to fetch the latest stage activity.
+              This summary may be stale. Refresh to pull the latest guided progress.
             </p>
           )}
         </div>
         <div className="page-actions">
           <button className="btn btn-secondary" onClick={() => refetch()}>
-            Refresh
+            Refresh summary
           </button>
           <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/runs', runProjectId))}>
-            ← Workflow History
+            ← Guided Workflow
           </button>
         </div>
       </div>
 
       <div className="mb-6">
-        <Card title="Workflow Health Summary" subtitle="Current workflow status">
+        <Card title="What happened in this guided session" subtitle="Writer-facing summary">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />
@@ -197,16 +217,37 @@ export function RunDetailPage() {
               variant={runSummary.issues > 0 ? 'warning' : 'success'}
             />
           </div>
-          <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-            Use this summary to decide whether to continue monitoring, open Writing Studio for fixes, or proceed to export checks.
+          <p className="text-sm text-muted" style={{ marginTop: 8 }}>
+            {writerSummary}
           </p>
         </Card>
       </div>
 
+      {runProjectId && (
+        <div className="mb-6">
+          <Card title="Continue in the owner surfaces" subtitle="Use this page as a checkpoint, not a workspace">
+            <p className="text-sm text-muted" style={{ marginBottom: 12 }}>
+              Blueprint, Planning Studio, and Writing Studio remain the places to keep shaping the project.
+            </p>
+            <div className="flex gap-3 flex-wrap">
+              <Link className="btn btn-primary" to={buildProjectPath('/workstation', runProjectId)}>
+                Open Writing Studio
+              </Link>
+              <Link className="btn btn-secondary" to={buildProjectPath('/planning', runProjectId)}>
+                Open Planning Studio
+              </Link>
+              <Link className="btn btn-secondary" to={buildProjectPath('/blueprint', runProjectId)}>
+                Open Blueprint
+              </Link>
+            </div>
+          </Card>
+        </div>
+      )}
+
       {/* Timeline */}
       {data.timeline.length > 0 && (
         <div className="mb-6">
-          <Card title="Workflow Timeline" subtitle="Step-by-step progress">
+          <Card title="Guided path recap" subtitle="What completed in this session">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
                 const stepName = (step['step'] as string) ?? (step['name'] as string);
@@ -221,7 +262,7 @@ export function RunDetailPage() {
                   <span className="revision-dot" />
                   <div>
                     <div className="font-semibold text-sm">
-                      {stepName ?? `Step ${i + 1}`}
+                      {formatStepLabel(stepName, i)}
                     </div>
                     {stepStatus && noTimingOrRetry && (
                       <div className="text-xs text-muted">{stepStatusRaw || stepStatus}</div>
@@ -243,42 +284,46 @@ export function RunDetailPage() {
       {/* Graph visualization */}
       {data.graph.nodes.length > 0 && (
         <div className="mb-6">
-          <Card title="Workflow Map" subtitle="Stage progress overview">
-            <div className="graph-node-list">
-              {data.graph.nodes.map((node: GraphNode, i: number) => (
-                <div key={node.id}>
-                  <div className="graph-node">
-                    <Badge label={formatWorkflowStatus(node.status)} variant={workflowStatusVariant(node.status)} />
-                    <div className="graph-node-info">
-                      <div className="graph-node-label">{node.label}</div>
-                      <div className="graph-node-meta">
-                        Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : <span title="Unavailable">—</span>} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : <span title="Unavailable">—</span>} · Retries: {typeof node.retries === 'number' ? node.retries : <span title="Unavailable">—</span>}
-                      </div>
-                      {(node.status === 'running' || node.status === 'pending') && (
-                        <div className="text-xs text-muted" style={{ marginTop: 2 }}>
-                          ⏳ Waiting for {node.label} to complete…
+          <Card title="Advanced session diagnostics" subtitle="Internal detail for troubleshooting only">
+            <details>
+              <summary className="text-sm font-semibold" style={{ cursor: 'pointer', marginBottom: 12 }}>
+                Show internal runtime details
+              </summary>
+              <div className="graph-node-list">
+                {data.graph.nodes.map((node: GraphNode, i: number) => (
+                  <div key={node.id}>
+                    <div className="graph-node">
+                      <Badge label={formatWorkflowStatus(node.status)} variant={workflowStatusVariant(node.status)} />
+                      <div className="graph-node-info">
+                        <div className="graph-node-label">{formatStepLabel(node.id || node.label, i)}</div>
+                        <div className="graph-node-meta">
+                          Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : <span title="Unavailable">—</span>} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : <span title="Unavailable">—</span>} · Retries: {typeof node.retries === 'number' ? node.retries : <span title="Unavailable">—</span>}
                         </div>
-                      )}
+                        {(node.status === 'running' || node.status === 'pending') && (
+                          <div className="text-xs text-muted" style={{ marginTop: 2 }}>
+                            ⏳ Waiting for {formatStepLabel(node.id || node.label, i)} to complete…
+                          </div>
+                        )}
+                      </div>
                     </div>
+                    {i < data.graph.nodes.length - 1 && (
+                      <div className="graph-node-connector">↓</div>
+                    )}
                   </div>
-                  {i < data.graph.nodes.length - 1 && (
-                    <div className="graph-node-connector">↓</div>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
+                Internal metrics display <strong>—</strong> when timing, token, retry, or cost data was not emitted by the runtime.
+              </p>
+            </details>
           </Card>
         </div>
       )}
 
-      <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-        Stage metrics display <strong>—</strong> when timing, token, retry, or cost data was not emitted by the runtime.
-      </p>
-
       {/* Issues */}
       {data.issues.length > 0 && (
         <div className="mb-6">
-          <Card title="Issues" subtitle={`${data.issues.length} issue${data.issues.length !== 1 ? 's' : ''} found`}>
+          <Card title="Needs review" subtitle={`${data.issues.length} issue${data.issues.length !== 1 ? 's' : ''} found`}>
             <div className="flex flex-col gap-2">
               {data.issues.map((issue: Issue) => (
                 <div key={issue.id} className="flex items-center gap-3">
@@ -293,7 +338,7 @@ export function RunDetailPage() {
 
       {/* Documents */}
       {data.artifacts.length > 0 && (
-        <Card title="Documents" subtitle="Produced by this workflow">
+        <Card title="Documents from this session" subtitle="Reference outputs from the guided pass">
           <div className="flex flex-col gap-2">
             {data.artifacts.map((artifactId: string) => (
               <Link
@@ -312,11 +357,16 @@ export function RunDetailPage() {
       {/* Next actions for completed runs */}
       {runStatus === 'completed' && (
         <div className="mt-6">
-          <Card title="What's Next?">
+          <Card title="What to do next">
             <div className="flex gap-3 flex-wrap">
-              <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/new-run', runProjectId, { run_id: checkpointId!, resume: 1 }))}>Resume Workflow</button>
-              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse Documents</button>
-              <button className="btn btn-secondary" onClick={() => navigate('/new-project')}>Start New Project</button>
+              {runProjectId && (
+                <>
+                  <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/workstation', runProjectId))}>Continue in Writing Studio</button>
+                  <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/planning', runProjectId))}>Open Planning Studio</button>
+                  <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/blueprint', runProjectId))}>Review Blueprint</button>
+                </>
+              )}
+              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse session documents</button>
             </div>
           </Card>
         </div>

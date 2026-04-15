@@ -207,9 +207,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {showReadyCelebration && (
         <div className="celebration-header">
           <div className="celebration-emoji">🎉</div>
-          <h2 className="celebration-title">Your novel project is ready!</h2>
+          <h2 className="celebration-title">Your guided draft is ready</h2>
           <p className="celebration-subtitle">
-            {runDetail.project_title ?? 'Your Novel'} — ready for export
+            {runDetail.project_title ?? 'Your project'} — continue in the writer surfaces or export when you&apos;re ready
           </p>
           <div className="celebration-stats">
             {draftedChapterCount != null ? (
@@ -250,9 +250,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
 
       {showCompletedNeedsAttention && (
         <div className="gp-results-header">
-          <h2 className="gp-results-title">Workflow complete — project needs attention</h2>
+          <h2 className="gp-results-title">Guided pass complete — review before export</h2>
           <p className="gp-results-subtitle">
-            Your workflow run finished, but you still need to resolve Blueprint, editorial, or export blockers before final export.
+            The guided pass finished, but you still have Blueprint, editorial, or export follow-up to resolve in the owner surfaces.
           </p>
         </div>
       )}
@@ -260,9 +260,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {/* Failed workflow header */}
       {isFailed && (
         <div className="gp-results-header">
-          <h2 className="gp-results-title">⚠️ Partial Project Files</h2>
+          <h2 className="gp-results-title">⚠️ Guided pass stopped early</h2>
           <p className="gp-results-subtitle">
-            The workflow did not complete fully. Here is what was produced before the error.
+            Here&apos;s what the project produced before the guided pass stopped.
           </p>
         </div>
       )}
@@ -689,13 +689,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {/* Project handoff — next actions */}
       <div className="gp-results-next" data-testid="project-handoff">
         <h3 className="gp-results-next-title">
-          {isFailed ? 'Recommended Next Steps' : 'Continue Your Project'}
+          {isFailed ? 'Continue from the owner surfaces' : 'Keep working in the owner surfaces'}
         </h3>
         <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-          What’s next: (1) resolve editorial/revision blockers, (2) confirm release readiness, (3) export the final package.
+          This page is a guided summary only. Keep editing authority in Blueprint, Planning Studio, and Writing Studio.
         </p>
         <div className="card mb-3" style={{ padding: '0.75rem 1rem' }}>
-          <h4 className="text-sm font-semibold mb-1">Prioritized action checklist</h4>
+          <h4 className="text-sm font-semibold mb-1">Recommended next steps</h4>
           <ol className="text-sm text-muted" style={{ paddingLeft: '1rem', margin: 0 }}>
             {prioritizedNextActions.map((action, index) => (
               <li key={`${action}-${index}`}>{action}</li>
@@ -794,7 +794,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         </Link>
       </div>
       <p className="text-sm text-muted gp-result-helper-text">
-        Need the workflow record?{' '}
+        Need the guided session record?{' '}
         <Link to={sessionDetailsLink} className="gp-result-inline-link">
           View session details →
         </Link>

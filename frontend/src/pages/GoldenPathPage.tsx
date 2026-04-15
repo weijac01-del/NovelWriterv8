@@ -166,7 +166,7 @@ export function GoldenPathPage() {
       queryClient.invalidateQueries({ queryKey: ['runs'] });
     },
     onError: (error: Error) => {
-      addToast(`Failed to launch workflow: ${error.message}`, 'error');
+      addToast(`Couldn’t start guided setup: ${error.message}`, 'error');
     },
   });
 
@@ -175,11 +175,11 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('spec-review');
-      addToast('Blueprint generated. Review and lock it to continue.', 'success');
+      addToast('Blueprint draft ready. Review it and lock it when you want to continue.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('concepts');
-      addToast(`Failed to select concept: ${error.message}`, 'error');
+      addToast(`Couldn’t continue with that concept: ${error.message}`, 'error');
     },
   });
 
@@ -191,11 +191,11 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. Continuing through planning, drafting, and review.', 'success');
+      addToast('Blueprint locked. NovelWriter is moving into planning, drafting, and review.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');
-      addToast(`Workflow failed: ${error.message}`, 'error');
+      addToast(`Guided progress stopped: ${error.message}`, 'error');
     },
   });
 
@@ -209,9 +209,9 @@ export function GoldenPathPage() {
     if (terminalStatusToastRef.current === terminalStatus) return;
     terminalStatusToastRef.current = terminalStatus;
     if (terminalStatus === 'completed') {
-      addToast('Workflow completed through export.', 'success');
+      addToast('Guided draft ready. Review the project outputs when you’re ready.', 'success');
     } else {
-      addToast('Workflow failed. Review the partial results for details.', 'warning');
+      addToast('Guided progress stopped early. Review what was created and continue in the owner surfaces.', 'warning');
     }
   }, [addToast, baseStep, progressQuery.data?.status]);
 
@@ -240,8 +240,8 @@ export function GoldenPathPage() {
       terminalStatusToastRef.current = status;
       addToast(
         status === 'completed'
-          ? 'Guided Workflow is complete.'
-          : 'Guided Workflow stopped early. Review available results for next steps.',
+          ? 'Guided draft ready. Review results and continue in the owner surfaces.'
+          : 'Guided progress stopped early. Review available results for next steps.',
         status === 'completed' ? 'success' : 'warning',
       );
     },

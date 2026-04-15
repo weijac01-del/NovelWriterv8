@@ -75,10 +75,11 @@ export function LaunchStep({
   return (
     <form className="gp-launch" onSubmit={handleSubmit}>
       <div className="gp-launch-header">
-        <h2 className="gp-launch-title">Start a New Novel Project</h2>
+        <h2 className="gp-launch-title">Start your guided project setup</h2>
         <p className="gp-launch-subtitle">
-          Start with a title and a story seed. Guided Workflow will help you choose a concept,
-          shape your Blueprint, and move into drafting.
+          Start with a working title and a story spark. Guided Workflow will help you choose the
+          strongest direction, shape your Blueprint, and hand the project off to the main writing
+          surfaces.
         </p>
       </div>
 
@@ -120,7 +121,7 @@ export function LaunchStep({
               <option key={g} value={g}>{g}</option>
             ))}
           </select>
-          <span className="gp-field-hint">Helps guide concept development. The system will choose if left blank.</span>
+          <span className="gp-field-hint">Helps steer the concept options. NovelWriter can choose a fit if you leave this blank.</span>
         </div>
 
         {/* Themes — optional */}
@@ -138,7 +139,7 @@ export function LaunchStep({
             onChange={(e) => setThemes(e.target.value)}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">Comma-separated themes or keywords to inspire the story.</span>
+          <span className="gp-field-hint">Add a few themes, moods, or keywords to guide the story direction.</span>
         </div>
 
         {/* Story Seed — optional */}
@@ -156,7 +157,7 @@ export function LaunchStep({
             onChange={(e) => setSeed(e.target.value)}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">A premise seed, opening image, mood, or stray idea the system can build from. Completely optional.</span>
+          <span className="gp-field-hint">A premise seed, opening image, mood, or stray idea NovelWriter can build from.</span>
         </div>
 
         <div className="gp-field">
@@ -174,7 +175,7 @@ export function LaunchStep({
             onChange={(e) => setChapterCount(Number(e.target.value || 12))}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">Controls the scope of the generated chapter outline and draft.</span>
+          <span className="gp-field-hint">Sets the rough scope for planning and drafting.</span>
         </div>
 
         {/* Target word count — optional */}
@@ -197,7 +198,7 @@ export function LaunchStep({
             }}
             disabled={isSubmitting}
           />
-          <span className="gp-field-hint">Overall manuscript target in words. Defaults to chapter count × 5,000 if left blank.</span>
+          <span className="gp-field-hint">Optional overall draft target. If blank, NovelWriter estimates one from your chapter count.</span>
         </div>
 
         {/* Structure model — optional */}
@@ -222,7 +223,7 @@ export function LaunchStep({
             <option value="Snowflake Method">Snowflake Method</option>
             <option value="Other">Other</option>
           </select>
-          <span className="gp-field-hint">Shapes the chapter outline structure. The system will choose if left blank.</span>
+          <span className="gp-field-hint">Gives Guided Workflow a preferred story shape. NovelWriter can choose one for you if needed.</span>
         </div>
 
         <div className="gp-field">
@@ -238,18 +239,19 @@ export function LaunchStep({
               onChange={(e) => setUseAiDrafting(e.target.checked)}
               disabled={isSubmitting}
             />
-            <span>Use AI drafting for chapter prose with template fallback if AI is unavailable.</span>
+            <span>Use AI drafting for chapter prose, with template fallback if AI is unavailable.</span>
           </label>
           <span className="gp-field-hint">
-            Guided Workflow uses AI drafting by default. Turn this off if you prefer template-only drafting.
+            Leave this on for a fuller guided pass, or turn it off if you want template-only drafting support.
           </span>
         </div>
       </div>
 
       <div className="gp-launch-explainer">
-        <h3 className="gp-launch-explainer-title">Quick preview</h3>
+        <h3 className="gp-launch-explainer-title">What happens next</h3>
         <p className="gp-field-hint" style={{ margin: 0 }}>
-          Next you&apos;ll choose a concept, review your Blueprint, and continue into drafting.
+          You&apos;ll review concept options, lock your Blueprint, and then continue into planning,
+          drafting, and editorial review.
         </p>
       </div>
 
@@ -259,7 +261,7 @@ export function LaunchStep({
           className="btn btn-primary gp-launch-btn"
           disabled={!canLaunch || isSubmitting}
         >
-          {isSubmitting ? 'Launching…' : '🚀 Start Guided Workflow'}
+          {isSubmitting ? 'Starting…' : '🚀 Start guided setup'}
         </button>
         {!canLaunch && (
           <span className="gp-launch-hint">Enter a working title to begin</span>

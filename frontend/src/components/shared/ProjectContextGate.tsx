@@ -18,12 +18,12 @@ export function ProjectContextGate({
 }: ProjectContextGateProps) {
   const navigate = useNavigate();
   const title = invalidProjectId
-    ? 'This project could not be found.'
-    : `Open a project to start using ${surfaceLabel}.`;
+    ? 'That project link is no longer available.'
+    : `Choose a project to continue in ${surfaceLabel}.`;
   const detail = message
     ?? (invalidProjectId
-      ? `The project "${invalidProjectId}" is no longer available or the link is incorrect. Choose an existing project to continue your work.`
-      : `${surfaceLabel} requires an active project context. Choose a project below, or create a new one to get started.`);
+      ? `The project "${invalidProjectId}" is not available in this workspace anymore. Choose another project to keep writing.`
+      : `${surfaceLabel} needs an active project. Choose one below, or create a new project before you continue.`);
 
   return (
     <div className="card">
@@ -38,7 +38,7 @@ export function ProjectContextGate({
           </p>
           <div className="flex gap-2" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={() => navigate('/projects')}>
-              Choose Project
+              Choose a project
             </button>
             {secondaryAction && (
               <button className="btn btn-secondary" onClick={secondaryAction.onClick}>

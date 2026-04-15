@@ -39,6 +39,11 @@ function navItemIsActive(to: string, pathname: string): boolean {
     return pathname === '/planning'
       || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname);
   }
+  if (to === '/new-run') {
+    return pathname === '/new-run'
+      || ((pathname === '/runs' || pathname.startsWith('/runs/'))
+        && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname));
+  }
   if (to === '/workstation') {
     return pathname.startsWith('/workstation')
       || pathname.startsWith('/editor')
@@ -52,11 +57,7 @@ function navItemIsActive(to: string, pathname: string): boolean {
     return pathname === '/export' || pathname.startsWith('/export/');
   }
   if (to === '/dashboard') {
-    /* Home is also active for guided workflow, legacy /runs, and /analytics child views */
     return pathname === '/dashboard'
-      || pathname === '/new-run'
-      || ((pathname === '/runs' || pathname.startsWith('/runs/'))
-        && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname))
       || pathname === '/analytics' || pathname.startsWith('/analytics/');
   }
   return pathname === to || pathname.startsWith(`${to}/`);
@@ -129,7 +130,7 @@ export function AppLayout() {
   useEffect(() => {
     if (resolution === 'invalid' && requestedProjectId && missingProjectNoticeRef.current !== requestedProjectId) {
       missingProjectNoticeRef.current = requestedProjectId;
-      toast.warning(`Project ${requestedProjectId} could not be found. Select a project to continue.`);
+      toast.warning(`That project link is no longer available. Choose a project to continue.`);
     }
   }, [requestedProjectId, resolution]);
 
@@ -277,7 +278,7 @@ export function AppLayout() {
       <div className="main-wrapper">
         <div className="content-area">
           <main className="main-content">
-            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">Open an existing project or create a new one to get started.</div></div>}
+            {showProjectGateNotice && <div className="project-context-empty" data-testid="project-gate-notice"><div className="project-context-empty-text">We couldn’t reopen that project. Choose an existing project or start a new one to continue.</div></div>}
             <Outlet />
           </main>
 

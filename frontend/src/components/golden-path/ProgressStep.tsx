@@ -17,19 +17,19 @@ interface ProgressStepProps {
 }
 
 const PIPELINE_STAGES = [
-  { key: 'input_normalization', label: 'Project Intake', description: 'Preparing your story seed for the workflow' },
-  { key: 'concept_generation', label: 'Concept Development', description: 'Creating multiple story concepts from your input' },
-  { key: 'concept_evaluation', label: 'Concept Review', description: 'Comparing options and preparing a recommendation' },
-  { key: 'concept_greenlight', label: 'Concept Selection', description: 'Your chosen concept carries forward' },
-  { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building a detailed blueprint for your novel' },
-  { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking the blueprint for completeness and consistency' },
-  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Locking your Blueprint before planning and drafting' },
-  { key: 'planning', label: 'Planning Studio', description: 'Planning the structure and arc of each chapter' },
-  { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the full chapter drafts' },
-  { key: 'continuity_update', label: 'Continuity Check', description: 'Checking for consistency across the manuscript' },
-  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Reviewing the draft for editorial quality' },
-  { key: 'revision', label: 'Revision Plan', description: 'Preparing a revision plan for editorial findings' },
-  { key: 'export', label: 'Export Package', description: 'Assembling your export package for download' },
+  { key: 'input_normalization', label: 'Project Intake', description: 'Turning your notes into a workable story brief' },
+  { key: 'concept_generation', label: 'Concept Development', description: 'Exploring promising directions for the project' },
+  { key: 'concept_evaluation', label: 'Concept Review', description: 'Comparing the options and recommending a lead concept' },
+  { key: 'concept_greenlight', label: 'Concept Selection', description: 'Carrying your chosen concept forward into Blueprint work' },
+  { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building the governed story foundation for the project' },
+  { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking that the Blueprint is ready before drafting begins' },
+  { key: 'spec_lock', label: 'Blueprint Lock', description: 'Confirming the Blueprint so planning and drafting can continue' },
+  { key: 'planning', label: 'Planning Studio', description: 'Preparing chapter packets and supporting planning materials' },
+  { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the guided chapter draft set' },
+  { key: 'continuity_update', label: 'Continuity Check', description: 'Updating the continuity record for story consistency' },
+  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Reviewing the draft for editorial issues and readiness' },
+  { key: 'revision', label: 'Revision Plan', description: 'Preparing next-step revision guidance when needed' },
+  { key: 'export', label: 'Export Package', description: 'Preparing the project package for handoff or download' },
 ] as const;
 
 type StageStatus = 'completed' | 'running' | 'upcoming' | 'failed';
@@ -219,20 +219,20 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
 
   return (
     <div className="gp-progress">
-      <div className="gp-progress-header">
-        <h2 className="gp-progress-title">
-          {isCompleted ? '✅ Workflow Complete' : isFailed ? '❌ Workflow Failed' : '🔄 Manuscript in Progress…'}
-        </h2>
-        <ModeIndicator compact />
-        <p className="gp-progress-subtitle">
-          {isCompleted
-            ? 'All guided steps finished successfully. Your project files are ready in the results view.'
-            : isFailed
-              ? 'Guided Workflow encountered an error. Review completed work below, then continue from results.'
-              : 'NovelWriter is working through the guided steps. This page updates automatically.'}
-        </p>
-        <ModeAwareGuidance />
-      </div>
+        <div className="gp-progress-header">
+          <h2 className="gp-progress-title">
+            {isCompleted ? '✅ Guided draft ready' : isFailed ? '⚠️ Guided pass needs attention' : '🔄 Building your project…'}
+          </h2>
+          <ModeIndicator compact />
+          <p className="gp-progress-subtitle">
+            {isCompleted
+              ? 'The guided pass finished. Review what was created and continue in the main writing surfaces.'
+              : isFailed
+                ? 'The guided pass stopped early. Review completed work below, then continue in Blueprint, Planning Studio, or Writing Studio.'
+                : 'NovelWriter is moving through the guided steps for this project. This page updates automatically.'}
+          </p>
+          <ModeAwareGuidance />
+        </div>
 
       {totalCount > 0 && (
         <div className="gp-progress-bar-container">
@@ -243,7 +243,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
             />
           </div>
           <span className="gp-progress-bar-label">
-            {completedCount} of {totalCount} steps complete
+            {completedCount} of {totalCount} guided steps complete
           </span>
         </div>
       )}
@@ -269,11 +269,11 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
                   <div className="text-xs text-muted">{formatStageDuration(duration)}</div>
                 )}
                 {stageStatus === 'running' && (
-                  <div className="text-xs text-muted">In progress</div>
+                  <div className="text-xs text-muted">Working now</div>
                 )}
               </div>
               {stageStatus === 'running' && (
-                <span className="gp-stage-active-indicator">Active</span>
+                <span className="gp-stage-active-indicator">Current</span>
               )}
             </div>
           );
@@ -285,7 +285,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
           <div className="card-header">
             <h3 className="card-title">Planning Output Ready</h3>
             <p className="card-subtitle">
-              Planning is complete, and drafting can begin from the approved Planning Studio.{' '}
+              Planning support is ready. Continue actual planning edits in Planning Studio.{' '}
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {planningSummary.total_planned_words != null ? planningSummary.total_planned_words.toLocaleString() : '—'} words targeted
             </p>
@@ -302,18 +302,18 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
 
       {effectiveWorkflowState?.warnings?.length ? (
         <div className="card mt-4">
-          <div className="card-header"><h3 className="card-title">Review Notes</h3></div>
+          <div className="card-header"><h3 className="card-title">Notes to review</h3></div>
           <div className="card-body">
             <ul className="gp-result-artifact-list">
               {effectiveWorkflowState.warnings.map((warning) => <li key={warning}>{warning}</li>)}
             </ul>
-            <p className="text-sm text-muted">Next action: {effectiveWorkflowState.next_required_action}</p>
+            <p className="text-sm text-muted">Recommended next step: {effectiveWorkflowState.next_required_action}</p>
           </div>
         </div>
       ) : null}
 
       {isRunning && isLoading && (
-        <p className="gp-progress-polling text-sm text-muted">Refreshing live stage status…</p>
+        <p className="gp-progress-polling text-sm text-muted">Refreshing project progress…</p>
       )}
     </div>
   );
