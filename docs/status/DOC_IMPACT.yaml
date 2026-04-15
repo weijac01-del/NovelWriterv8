@@ -3,6 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Scoped frontend audit plus surgical Planning Studio notes-padding fix only: increased local NotesEditorPanel textarea padding in Planning Studio without changing save behavior, field semantics, contributor-truth docs, or the active issue ledger."
 justification: "Scoped Guided Workflow UI refinement only: widened the Review & Lock Blueprint step locally, added page-specific responsive framing, and restored deliberate empty-state rendering for missing Blueprint review data without changing workflow logic, routes, locking behavior, data contracts, or contributor-truth docs."
 related_code_paths:
   - "frontend/src/pages/GoldenPathPage.tsx"
@@ -16,11 +17,11 @@ verification_summary:
   - "Local static preview verified light/dark, wide/tablet, valid/invalid, and empty-promise/empty-cast states at /tmp/spec-review-preview/index.html; screenshot reference: https://github.com/user-attachments/assets/c49e0873-bc37-4e4f-b92b-449984115aba"
 justification: "Scoped frontend audit plus surgical Planning Studio notes-padding fix only: adjusted the Planning Notes/Sequence Notes textarea styling hook inside the existing Planning Studio page without changing product behavior, contributor-truth docs, or the active issue ledger."
 related_code_paths:
-  - "frontend/src/pages/PlanningHubPage.tsx"
   - "frontend/src/styles/global.css"
   - "frontend/src/test/planning-hub-board-selection.test.tsx"
 verification_summary:
   - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx"
-  - "cd frontend && npx eslint src/pages/PlanningHubPage.tsx src/test/planning-hub-board-selection.test.tsx (fails on pre-existing react-hooks warnings/errors in PlanningHubPage unrelated to this padding change)"
-  - "cd frontend && npx tsc -b --noEmit (fails on pre-existing unused imports in src/pages/ExportPage.tsx unrelated to this padding change)"
-  - "Manual verification with local backend/frontend dev servers after POST /api/demo/seed: /planning?project_id=PROJ-001 shows the NotesEditorPanel textarea with 12px internal padding and preserved save toast behavior; Chapter Packet textarea remained on the old shared input styling, confirming the fix stayed local to the notes editor path."
+  - "cd frontend && npx vite build"
+  - "cd frontend && npm run lint (fails on pre-existing ExportPage unused-import errors and react-hooks lint issues in PlanningHubPage/SearchPage unrelated to this CSS-only change)"
+  - "cd frontend && npm test (baseline pre-existing failures in export/editor/handoff/project-routing tests; unchanged by this CSS-only change)"
+  - "Manual verification with local backend/frontend dev servers after POST /api/demo/seed: /planning?project_id=PROJ-001 shows Sequence Notes with 16px internal padding and preserved save toast behavior; Chapter Packet textarea remains on shared input styling, confirming the fix stayed local to NotesEditorPanel."
