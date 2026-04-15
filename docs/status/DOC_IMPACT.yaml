@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped frontend cleanup only: refined writer-facing copy and support-surface routing for Guided Workflow, Run Detail, run-scoped planning handoff, no-project gate messaging, and shell navigation cues. No canonical product behavior, architecture authority, or open-issue ledger content changed."
+justification: "Scoped frontend cleanup only: refined writer-facing copy and support-surface routing for Guided Workflow, Run Detail, run-scoped planning handoff, no-project gate messaging, and shell navigation cues, plus closed the remaining Run Detail session-documents CTA gap so completed runs never expose an unscoped artifacts route without project context. No canonical product behavior, architecture authority, or open-issue ledger content changed."
 related_code_paths:
   - "frontend/src/components/golden-path/LaunchStep.tsx"
   - "frontend/src/components/golden-path/ProgressStep.tsx"
@@ -15,6 +15,5 @@ related_code_paths:
   - "frontend/src/pages/PlanningWorkspacePage.tsx"
   - "frontend/src/pages/RunDetailPage.tsx"
 verification_summary:
-  - "cd frontend && npm test -- src/test/golden-path.test.tsx src/test/run-detail-truth.test.tsx src/test/planning-workspace.test.tsx src/test/project-context-gates.test.tsx src/test/command-palette.test.tsx src/test/navigation-contract.test.ts src/test/app-redirect.test.tsx src/test/results-step.test.tsx"
+  - "cd frontend && npm test -- src/test/run-detail-truth.test.tsx src/test/golden-path.test.tsx src/test/command-palette.test.tsx"
   - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npm run lint (fails on pre-existing issues in ExportPage.tsx, PlanningHubPage.tsx, SearchPage.tsx, WorkstationPage.tsx, and utils/workstationReferences.ts)"
