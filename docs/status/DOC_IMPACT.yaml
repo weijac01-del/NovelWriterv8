@@ -3,6 +3,16 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Scoped Guided Workflow UI cleanup only: removed the page-local top workflow context rail so the stepper is the first main-content element on /new-run, without changing product behavior, architecture canon, contributor-truth docs, or the active issue ledger."
+related_code_paths:
+  - "frontend/src/pages/GoldenPathPage.tsx"
+  - "frontend/src/test/golden-path.test.tsx"
+verification_summary:
+  - "cd frontend && npm test -- src/test/golden-path.test.tsx"
+  - "cd frontend && npx tsc -b --noEmit && npx vite build"
+  - "cd frontend && npx eslint src/pages/GoldenPathPage.tsx src/test/golden-path.test.tsx"
+  - "cd frontend && npm run lint (fails in pre-existing unrelated files: src/pages/PlanningHubPage.tsx and src/pages/SearchPage.tsx)"
+  - "Manual verification with local backend/frontend dev servers at /new-run?project_id=PROJ-001 after POST /api/demo/seed: Guided Workflow opens with the stepper as the first main-content element and project navigation still reaches Planning Studio and back."
 justification: "Scoped frontend settings fix only: removed the user-facing System appearance option, kept Light/Dark behavior intact, and normalized persisted legacy `system` values to `light` inside the existing UI store. No contributor-truth, architecture canon, or active-issue documentation changed."
 related_code_paths:
   - "frontend/src/pages/SettingsPage.tsx"

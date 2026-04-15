@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders } from './utils';
+import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 import { GoldenPathPage } from '../pages/GoldenPathPage';
 
 // Mock the API client
@@ -235,6 +235,15 @@ describe('Golden Path — Launch Step', () => {
 
     expect(screen.getByRole('heading', { level: 3, name: /What happens next/i })).toBeInTheDocument();
     expect(screen.getByText(/review concept options, lock your Blueprint/i)).toBeInTheDocument();
+  });
+
+  it('does not render the workflow context rail above the guided workflow stepper', () => {
+    renderWithProviders(<GoldenPathPage />, ['/new-run?project_id=TEST-001'], {
+      project: DEFAULT_TEST_PROJECT,
+    });
+
+    expect(screen.queryByTestId('workflow-context-rail')).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: /Guided workflow progress/i })).toBeInTheDocument();
   });
 
   it('calls createRun when form is submitted with AI drafting enabled by default', async () => {
