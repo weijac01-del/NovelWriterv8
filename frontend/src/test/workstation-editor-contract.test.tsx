@@ -154,7 +154,7 @@ describe('Writing Studio editor contract', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByText('update-manuscript'));
-    await user.click(screen.getByRole('button', { name: 'Save now' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
     const [, payload] = vi.mocked(updateChapterPacket).mock.calls[0];
     expect(payload).toHaveProperty('manuscriptHtml');

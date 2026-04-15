@@ -24,7 +24,8 @@ interface ToolbarGroupConfig {
   buttons: ToolbarButtonConfig[];
 }
 
-const headingLevels = [1, 2] as const;
+const schemaHeadingLevels = [1, 2, 3, 4, 5, 6] as const;
+const toolbarHeadingLevels = [1, 2] as const;
 
 function preventToolbarFocus(event: MouseEvent<HTMLButtonElement>) {
   event.preventDefault();
@@ -35,7 +36,7 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
     extensions: [
       StarterKit.configure({
         heading: {
-          levels: [...headingLevels],
+          levels: [...schemaHeadingLevels],
         },
       }),
       Placeholder.configure({
@@ -74,7 +75,7 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
             instance.chain().focus().setParagraph().run();
           },
         },
-        ...headingLevels.map((level) => ({
+        ...toolbarHeadingLevels.map((level) => ({
           label: `Heading ${level}`,
           visibleLabel: `H${level}`,
           shortcut: `Mod+Alt+${level}`,

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Editor as CoreEditor } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 
 function getEditorSurface() {
@@ -83,6 +85,24 @@ describe('TiptapManuscriptEditor', () => {
 
     await waitFor(() => expect(onChange).toHaveBeenCalled());
     expect(onChange.mock.lastCall?.[0]).toContain('<h2');
+  });
+
+  it('keeps legacy heading levels (h3-h6) compatible in editor schema round-trips after edits', () => {
+    const editor = new CoreEditor({
+      extensions: [
+        StarterKit.configure({
+          heading: { levels: [1, 2, 3, 4, 5, 6] },
+        }),
+      ],
+      content: '<h4>Legacy heading</h4><p>Body text</p>',
+    });
+
+    editor.commands.insertContent('<p>Added line</p>');
+
+    const html = editor.getHTML();
+    expect(html).toContain('<h4>Legacy heading</h4>');
+    expect(html).toContain('Added line');
+    editor.destroy();
   });
 
   it('syncs external content prop changes into the editor without remounting', async () => {

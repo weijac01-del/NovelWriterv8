@@ -31,9 +31,8 @@ type QueryFailure = {
   retry: () => void | Promise<unknown>;
 };
 
-function formatSavedAt(timestamp: number | null): string {
-  if (!timestamp) return 'No saves in this session yet';
-  return `Saved at ${new Date(timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+function formatSavedAt(_timestamp: number | null): string {
+  return 'Saved';
 }
 
 function countWordsFromHtml(value: string): number {
@@ -49,19 +48,19 @@ function countWordsFromHtml(value: string): number {
 function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
   switch (value) {
     case 'planned':
-      return 'Planned';
+      return 'Plan ready';
     case 'ready_to_draft':
-      return 'Ready to draft';
+      return 'Ready to write';
     case 'drafting':
-      return 'Drafting';
+      return 'Draft in progress';
     case 'continuity_review':
-      return 'Continuity review';
+      return 'Draft under review';
     case 'qa_blocked':
-      return 'Blocked';
+      return 'Needs attention';
     case 'revision_required':
-      return 'Revision required';
+      return 'Revisions needed';
     case 'approved':
-      return 'Approved';
+      return 'Draft approved';
     default:
       return String(value).replaceAll('_', ' ');
   }
@@ -149,18 +148,16 @@ function ChapterEditorPanel({
   const isSaveInFlight = activeSaveSource !== null;
 
   const saveStateLabel = isSaveInFlight
-    ? 'Saving changes…'
+    ? 'Saving…'
     : saveState === 'autosave_error'
-      ? 'Autosave paused. Use Save now to retry.'
+      ? 'Autosave paused'
       : saveState === 'manual_error'
-        ? 'Save failed. Try Save now again.'
+        ? 'Save failed'
     : saveState === 'unsaved'
         ? 'Changes not saved yet'
-        : lastSavedAt
+        : (lastSavedAt || hasPersistedDraft)
           ? formatSavedAt(lastSavedAt)
-          : hasPersistedDraft
-            ? 'Previously saved draft loaded'
-            : 'No saves in this session yet';
+          : 'No saved changes yet';
 
   return (
     <div className="writing-studio-editor" data-testid="writing-studio-chapter-editor">
@@ -198,7 +195,7 @@ function ChapterEditorPanel({
           }}
           disabled={isSaveInFlight}
         >
-          {activeSaveSource === 'manual' ? 'Saving now…' : 'Save now'}
+          {activeSaveSource === 'manual' ? 'Saving…' : 'Save'}
         </button>
         <span className="text-xs text-muted">{saveStateLabel}</span>
         <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={activeSaveSource === 'manual'}>
@@ -214,17 +211,19 @@ function ReferenceSelectorGroup({
   references,
   activeReferenceId,
   onSelect,
+  emptyMessage,
 }: {
   title: string;
   references: WritingStudioReferenceItem[];
   activeReferenceId: string | null;
   onSelect: (id: string) => void;
+  emptyMessage?: string;
 }) {
   if (!references.length) {
     return (
       <div className="writing-studio-reference-group">
         <div className="writing-studio-reference-group-title">{title} (0)</div>
-        <div className="text-xs text-muted">No saved documents yet.</div>
+        <div className="text-xs text-muted">{emptyMessage ?? 'No saved documents yet.'}</div>
       </div>
     );
   }
@@ -476,6 +475,7 @@ export function WorkstationPage() {
                         className="writing-studio-chapter-row"
                         onClick={() => setSelectedPacketId(packet.packet_id)}
                         data-testid={`writing-studio-open-${packet.packet_id}`}
+                        aria-label={`Open Chapter ${packet.chapter_number}: ${packet.title}`}
                       >
                         <span className="writing-studio-chapter-row-main">
                           <span className="writing-studio-chapter-label">Chapter {packet.chapter_number}</span>
@@ -489,7 +489,7 @@ export function WorkstationPage() {
                             </span>
                           </span>
                         </span>
-                        <span className="writing-studio-chapter-row-action">Open chapter</span>
+                        <span className="writing-studio-chapter-row-action" aria-hidden="true">Open</span>
                       </button>
                       );
                     })}
@@ -522,6 +522,7 @@ export function WorkstationPage() {
                         references={blueprintReferences}
                         activeReferenceId={activeReferenceId}
                         onSelect={setSelectedReferenceId}
+                        emptyMessage="No Blueprint excerpts yet. Add section detail in Blueprint when you need reference context here."
                       />
                       <ReferenceSelectorGroup
                         title={REFERENCE_COLLECTION_LABELS.planning}

@@ -6281,6 +6281,12 @@ a:focus-visible {
   font-size: 0.76rem;
   color: var(--color-primary);
   font-weight: 600;
+  opacity: 0.72;
+  transition: opacity 140ms ease;
+}
+
+.writing-studio-chapter-row:hover .writing-studio-chapter-row-action {
+  opacity: 1;
 }
 
 .writing-studio-editor {

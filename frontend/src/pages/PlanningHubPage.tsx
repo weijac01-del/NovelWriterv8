@@ -554,7 +554,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Sequence Notes"
-                  helper="Track reveal order, transitions, and pacing signals."
+                  helper="Track reveal order, transitions, and pacing so chapters hand off smoothly."
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
@@ -564,7 +564,7 @@ export function PlanningHubPage() {
                   key={selectedDocument.id}
                   item={selectedDocument}
                   label="Planning Notes"
-                  helper="Capture project drafting reminders that belong in Planning Studio."
+                  helper="Capture drafting reminders that support chapter writing without changing Blueprint decisions."
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}
