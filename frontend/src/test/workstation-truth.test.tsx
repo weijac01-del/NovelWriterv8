@@ -127,7 +127,7 @@ describe('Writing Studio boundary enforcement', () => {
       clearCurrentProject: vi.fn(),
     });
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    expect(screen.getByText('Open a project to start using Writing Studio.')).toBeInTheDocument();
+    expect(screen.getByText('Choose a project to continue in Writing Studio.')).toBeInTheDocument();
   });
 
   it('starts in the chapter list state with no chapter editor open', async () => {

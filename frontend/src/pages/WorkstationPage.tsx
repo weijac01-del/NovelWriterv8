@@ -295,18 +295,6 @@ export function WorkstationPage() {
     enabled: !!specArtifact,
   });
 
-  const queryFailures = [
-    packetsQuery.isError ? { label: 'chapter packets', retry: () => packetsQuery.refetch() } : null,
-    planningQuery.isError ? { label: 'planning materials', retry: () => planningQuery.refetch() } : null,
-    childDocsQuery.isError ? { label: 'Blueprint references', retry: () => childDocsQuery.refetch() } : null,
-    artifactsQuery.isError ? { label: 'Blueprint status', retry: () => artifactsQuery.refetch() } : null,
-    specArtifact && specDetailQuery.isError ? { label: 'Blueprint details', retry: () => specDetailQuery.refetch() } : null,
-  ].filter(Boolean) as QueryFailure[];
-
-  const retryFailedQueries = () => {
-    queryFailures.forEach((failure) => failure.retry());
-  };
-
   const packets = useMemo(() => packetsQuery.data?.packets ?? [], [packetsQuery.data?.packets]);
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
@@ -347,14 +335,17 @@ export function WorkstationPage() {
     () => [...legacyBlueprintArtifactIds.entries()],
     [legacyBlueprintArtifactIds],
   );
+  const hasLegacyBlueprintArtifacts = legacyBlueprintEntries.length > 0;
 
   const legacyBlueprintQueries = useQueries({
     queries: legacyBlueprintEntries.map(([artifactType, artifactId]) => ({
       queryKey: ['writing-studio-legacy-artifact-detail', artifactType, artifactId],
       queryFn: () => getArtifactDetail(artifactId),
-      enabled: Boolean(specArtifact),
+      enabled: hasLegacyBlueprintArtifacts,
     })),
   });
+  const legacyBlueprintQueriesLoading = legacyBlueprintQueries.some((query) => query.isLoading);
+  const legacyBlueprintQueriesError = legacyBlueprintQueries.some((query) => query.isError);
 
   const legacyBlueprintArtifactsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -373,6 +364,25 @@ export function WorkstationPage() {
     }),
     [legacyBlueprintArtifactsByType, specDetailQuery.data?.artifact],
   );
+  const hasRecoveredBlueprintContext = Boolean(specArtifact) || legacyBlueprintFallbacks.size > 0;
+
+  const queryFailures = [
+    packetsQuery.isError ? { label: 'chapter packets', retry: () => packetsQuery.refetch() } : null,
+    planningQuery.isError ? { label: 'planning materials', retry: () => planningQuery.refetch() } : null,
+    childDocsQuery.isError ? { label: 'Blueprint references', retry: () => childDocsQuery.refetch() } : null,
+    artifactsQuery.isError ? { label: 'Blueprint status', retry: () => artifactsQuery.refetch() } : null,
+    specArtifact && specDetailQuery.isError ? { label: 'Blueprint details', retry: () => specDetailQuery.refetch() } : null,
+    hasLegacyBlueprintArtifacts && legacyBlueprintQueriesError
+      ? {
+          label: 'legacy Blueprint references',
+          retry: () => Promise.all(legacyBlueprintQueries.map((query) => query.refetch())),
+        }
+      : null,
+  ].filter(Boolean) as QueryFailure[];
+
+  const retryFailedQueries = () => {
+    queryFailures.forEach((failure) => failure.retry());
+  };
 
   const blueprintReferences = useMemo(() => buildBlueprintSectionReferences({
     specDetail: specDetailQuery.data?.artifact as Record<string, unknown> | undefined,
@@ -424,6 +434,7 @@ export function WorkstationPage() {
     || childDocsQuery.isLoading
     || artifactsQuery.isLoading
     || (!!specArtifact && specDetailQuery.isLoading)
+    || legacyBlueprintQueriesLoading
   ) {
     return <LoadingSpinner message="Loading Writing Studio…" />;
   }
@@ -444,13 +455,13 @@ export function WorkstationPage() {
         variant="error"
         title="Couldn’t load Writing Studio"
         message="Writing Studio needs chapter, planning, and Blueprint context before chapter prose can open."
-        detail={`Retry to restore: ${failedLabels}. Writing Studio stays blocked until that context is restored.`}
+        detail={`Retry to restore: ${failedLabels || 'legacy Blueprint references'}. Writing Studio stays blocked until that context is restored.`}
         action={{ label: 'Retry', onClick: retryFailedQueries }}
       />
     );
   }
 
-  if (!specArtifact) {
+  if (!hasRecoveredBlueprintContext) {
     return (
       <EmptyState
         variant="error"
@@ -462,7 +473,7 @@ export function WorkstationPage() {
     );
   }
 
-  const specLocked = specArtifact.lock_status === 'locked';
+  const specLocked = specArtifact ? specArtifact.lock_status === 'locked' : true;
 
   return (
     <div data-testid="writing-studio-page">

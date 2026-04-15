@@ -393,6 +393,101 @@ describe('Writing Studio', () => {
     expect(screen.queryByText('No Blueprint excerpts yet. Add section detail in Blueprint when you need reference context here.')).not.toBeInTheDocument();
   });
 
+  it('recovers Blueprint references from legacy artifacts even when no spec artifact is resolved', async () => {
+    const { getArtifacts, getArtifactDetail, listChildDocuments } = await import('../api/client');
+    vi.mocked(getArtifacts).mockResolvedValueOnce({
+      artifacts: [
+        { artifact_id: 'STRUCT-001', type: 'structure_model', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'CHARMAP-001', type: 'character_map', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'RELMAP-001', type: 'relationship_map', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'WORLD-001', type: 'world_rules', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'SCENES-001', type: 'scene_plan', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'NOTES-001', type: 'planning_notes', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'REV-001', type: 'revision_log', lock_status: 'unlocked', revision_count: 1 },
+      ],
+    } as never);
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({ documents: [], total: 0 } as never);
+    vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => {
+      if (artifactId === 'STRUCT-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Beat scaffold derived from the approved Blueprint.' },
+            framework_notes: 'The story runs on a Save the Cat thriller cadence.',
+            beat_scaffold: [
+              { label: 'Opening image', chapter_title: 'Opening Move' },
+              { label: 'Catalyst', chapter_title: 'Middle Shift' },
+              { label: 'Final image', chapter_title: 'Closing File' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'CHARMAP-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Character logic stays governed upstream.' },
+            entries: [
+              { name: 'Mara Vale', role: 'Protagonist' },
+              { name: 'Jonah Reed', role: 'Investigative ally' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'RELMAP-001') {
+        return {
+          artifact: {
+            entries: [{ label: 'Frictional alliance', dynamic: 'Truth first, trust second.' }],
+          },
+        } as never;
+      }
+      if (artifactId === 'WORLD-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'World rules define what records can change and what breaks.' },
+            entries: [{ domain: 'records', rule: 'Every rewrite leaves a visible checksum scar.' }],
+          },
+        } as never;
+      }
+      if (artifactId === 'SCENES-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Chapter spine tracks the governed chapter path.' },
+            rows: [
+              { chapter_number: 1, title: 'Opening Move', structure_role: 'Opening image' },
+              { chapter_number: 2, title: 'Middle Shift', structure_role: 'Catalyst' },
+              { chapter_number: 3, title: 'Closing File', structure_role: 'Final image' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'NOTES-001') {
+        return {
+          artifact: {
+            notes: [
+              { label: 'Runtime posture', text: 'Keep pressure clipped and scene-led.' },
+              { label: 'Revision guardrail', text: 'Do not soften the public-truth stakes.' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'REV-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Revision guardrails were captured after editorial review.' },
+            passes: [{ summary: 'Tightened evidentiary stakes without softening the thriller pace.' }],
+          },
+        } as never;
+      }
+      return { artifact: {} } as never;
+    });
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByTestId('writing-studio-page')).toBeInTheDocument();
+    expect(screen.getByTestId('reference-item-blueprint:story_structure')).toBeInTheDocument();
+    expect(screen.getByTestId('reference-item-blueprint:cast')).toBeInTheDocument();
+    expect(screen.queryByText('Blueprint is required before Writing Studio can open')).not.toBeInTheDocument();
+  });
+
   it('shows an explicit error state when chapter packets fail to load and recovers on retry', async () => {
     const { getChapterPackets } = await import('../api/client');
     const user = userEvent.setup();
@@ -435,7 +530,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:story_structure')).toBeInTheDocument());
   });
 
   it('shows an explicit error state when Blueprint status fails to load and recovers on retry', async () => {
@@ -450,7 +545,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:story_structure')).toBeInTheDocument());
   });
 
   it('shows an explicit error state when Blueprint details fail to load and recovers on retry', async () => {
@@ -465,7 +560,7 @@ describe('Writing Studio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
-    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:premise_positioning')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('reference-item-blueprint:story_structure')).toBeInTheDocument());
   });
 
   it('blocks Writing Studio if the project Blueprint is missing instead of opening in a degraded state', async () => {
