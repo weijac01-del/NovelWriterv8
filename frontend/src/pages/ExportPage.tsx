@@ -368,7 +368,11 @@ export function ExportPage() {
       </div>
 
       {/* Mode-aware guidance — shows mode-specific export expectations */}
-      <ModeAwareGuidance showGuidance={false} showReadiness blockers={handoff?.export_blockers ?? []} />
+      <ModeAwareGuidance
+        showGuidance={false}
+        showReadiness={structuredBlockers.length === 0 && !readinessModel.canExport}
+        blockers={handoff?.export_blockers ?? []}
+      />
 
       {structuredBlockers.length > 0 && (
         <div className="card mb-4" data-testid="export-unblock-primary">

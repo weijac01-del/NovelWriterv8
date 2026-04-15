@@ -32,6 +32,17 @@ function formatStatusLabel(value: unknown): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+function resolveRunStatus(checkpoint: Record<string, unknown>): string {
+  const directStatus = checkpoint['status'];
+  if (typeof directStatus === 'string' && directStatus.trim().length > 0) return directStatus;
+  const graphState = checkpoint['graph_state'];
+  if (graphState && typeof graphState === 'object') {
+    const nestedStatus = (graphState as Record<string, unknown>)['status'];
+    if (typeof nestedStatus === 'string' && nestedStatus.trim().length > 0) return nestedStatus;
+  }
+  return 'unknown';
+}
+
 function formatStepLabel(stepName: string | null | undefined, fallbackIndex: number): string {
   if (!stepName) return `Step ${fallbackIndex + 1}`;
   const formatted = formatStageLabel(stepName);
@@ -41,6 +52,74 @@ function formatStepLabel(stepName: string | null | undefined, fallbackIndex: num
     .filter(Boolean)
     .map((token) => token.charAt(0).toUpperCase() + token.slice(1))
     .join(' ');
+}
+
+function getStepKey(step: Record<string, unknown>, fallbackIndex: number): string {
+  const rawStep = step['step'] ?? step['step_id'] ?? step['stage'] ?? step['name'];
+  return typeof rawStep === 'string' && rawStep.trim().length > 0 ? rawStep : `step-${fallbackIndex}`;
+}
+
+function buildRunArtifactLabels(checkpoint: Record<string, unknown>) {
+  const labels = new Map<string, string>();
+  const draftingLabels = new Map<string, number>();
+  const stepRecords = Array.isArray(checkpoint['step_records'])
+    ? checkpoint['step_records'] as Array<Record<string, unknown>>
+    : [];
+
+  stepRecords.forEach((record) => {
+    const stage = typeof record.stage === 'string' ? record.stage : '';
+    const artifactIds = Array.isArray(record.artifact_ids) ? record.artifact_ids.filter((value): value is string => typeof value === 'string') : [];
+
+    artifactIds.forEach((artifactId, index) => {
+      let label = artifactId;
+      switch (stage) {
+        case 'research':
+          label = artifactId.startsWith('RSH-') ? 'Research Packet' : artifactId.startsWith('BRIEF-') ? 'Project Brief' : 'Research Document';
+          break;
+        case 'concept':
+          label = artifactId.startsWith('GRN-') ? 'Greenlight Record' : `Story Concept ${index + 1}`;
+          break;
+        case 'spec':
+          label = 'Blueprint';
+          break;
+        case 'lock':
+          label = 'Blueprint Lock Record';
+          break;
+        case 'planning':
+          if (artifactId.startsWith('STRUCT-')) label = 'Story Structure';
+          else if (artifactId.startsWith('SCENES-')) label = 'Chapter Spine';
+          else if (artifactId.startsWith('CHARMAP-')) label = 'Character Map';
+          else if (artifactId.startsWith('RELMAP-')) label = 'Relationship Map';
+          else if (artifactId.startsWith('WORLD-')) label = 'World Rules';
+          else if (artifactId.startsWith('NOTES-')) label = 'Planning Notes';
+          else label = 'Planning Document';
+          break;
+        case 'drafting': {
+          const currentCount = (draftingLabels.get(stage) ?? 0) + 1;
+          draftingLabels.set(stage, currentCount);
+          label = `Chapter ${currentCount} Draft`;
+          break;
+        }
+        case 'continuity_update':
+          label = 'Continuity Record';
+          break;
+        case 'qa_evaluation':
+          label = 'Editorial Assessment';
+          break;
+        case 'revision':
+          label = artifactId.startsWith('ED') ? 'Editorial Brief' : 'Revision Log';
+          break;
+        case 'export':
+          label = 'Export Manifest';
+          break;
+        default:
+          break;
+      }
+      labels.set(artifactId, label);
+    });
+  });
+
+  return labels;
 }
 
 function severityVariant(severity: string) {
@@ -88,20 +167,22 @@ export function RunDetailPage() {
     queryFn: () => getRunDetail(checkpointId!),
     enabled: !!checkpointId,
     refetchInterval: (query) => {
-      const status = (query.state.data?.checkpoint?.['status'] as string) ?? '';
+      const status = query.state.data?.checkpoint
+        ? resolveRunStatus(query.state.data.checkpoint)
+        : '';
       return status === 'running' || status === 'pending' ? 5000 : false;
     },
   });
 
-  const projectId = data?.project_id ?? null;
-  const projectTitle = data?.project_title ?? null;
+  const projectId = data?.project_id ?? (data?.checkpoint?.['project_id'] as string | undefined) ?? null;
+  const projectTitle = data?.project_title ?? (data?.checkpoint?.['project_title'] as string | undefined) ?? null;
 
   useEffect(() => {
     if (!projectId) return;
     setCurrentProject(projectId, projectTitle ?? projectId);
   }, [projectId, projectTitle, setCurrentProject]);
 
-  const checkpointStatus = (data?.checkpoint?.['status'] as string | undefined) ?? '';
+  const checkpointStatus = data?.checkpoint ? resolveRunStatus(data.checkpoint) : '';
 
   useEffect(() => {
     const isActive = checkpointStatus === 'running' || checkpointStatus === 'pending';
@@ -126,9 +207,12 @@ export function RunDetailPage() {
   }
 
   const checkpoint = data.checkpoint;
-  const runProjectId = data.project_id ?? null;
-  const runProjectTitle = data.project_title ?? (runProjectId ? currentProjectTitle : null) ?? runProjectId;
-  const runStatus = (checkpoint['status'] as string) ?? 'unknown';
+  const runProjectId = data.project_id ?? (checkpoint['project_id'] as string | undefined) ?? null;
+  const runProjectTitle = data.project_title
+    ?? (checkpoint['project_title'] as string | undefined)
+    ?? (runProjectId ? currentProjectTitle : null)
+    ?? runProjectId;
+  const runStatus = resolveRunStatus(checkpoint);
   const startedAt = checkpoint['created_at'] ? new Date(checkpoint['created_at'] as string).getTime() : null;
   const elapsedTime = (() => {
     if (!startedAt) return null;
@@ -141,6 +225,7 @@ export function RunDetailPage() {
   const isActive = runStatus === 'running' || runStatus === 'pending';
   const stale = isActive && updatedAt ? (now - updatedAt.getTime()) > 45_000 : false;
   const runSummary = summarizeRun(data.timeline, data.issues.length);
+  const runArtifactLabels = buildRunArtifactLabels(checkpoint);
   const writerSummary = (() => {
     if (runStatus === 'completed') {
       return 'This guided session finished. Review what it produced, then continue your real editing in Blueprint, Planning Studio, or Writing Studio.';
@@ -250,8 +335,8 @@ export function RunDetailPage() {
           <Card title="Guided path recap" subtitle="What completed in this session">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
-                const stepName = (step['step'] as string) ?? (step['name'] as string);
-                const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
+                 const stepName = getStepKey(step, i);
+                 const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
                 const stepStatusRaw = String(step['status'] ?? '');
                 const stepStatus = formatStatusLabel(step['status']);
                 const stepDuration = formatDuration(step['duration_ms'] ?? step['duration']);
@@ -340,16 +425,16 @@ export function RunDetailPage() {
       {data.artifacts.length > 0 && (
         <Card title="Documents from this session" subtitle="Reference outputs from the guided pass">
           <div className="flex flex-col gap-2">
-            {data.artifacts.map((artifactId: string) => (
-              <Link
-                key={artifactId}
-                to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
-                className="graph-node"
-              >
-                <span>📄</span>
-                <span className="text-mono text-sm">{artifactId}</span>
-              </Link>
-            ))}
+             {data.artifacts.map((artifactId: string) => (
+               <Link
+                 key={artifactId}
+                 to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
+                 className="graph-node"
+               >
+                 <span>📄</span>
+                 <span className="text-sm">{runArtifactLabels.get(artifactId) ?? artifactId}</span>
+               </Link>
+             ))}
           </div>
         </Card>
       )}

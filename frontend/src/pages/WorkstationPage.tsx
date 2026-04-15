@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import {
   getArtifacts,
@@ -25,13 +25,14 @@ import {
   type WritingStudioReferenceItem,
 } from '../utils/workstationReferences';
 import type { ChapterPacket } from '../types/api';
+import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 
 type QueryFailure = {
   label: string;
   retry: () => void | Promise<unknown>;
 };
 
-function formatSavedAt(_timestamp: number | null): string {
+function formatSavedAt(): string {
   return 'Saved';
 }
 
@@ -156,7 +157,7 @@ function ChapterEditorPanel({
     : saveState === 'unsaved'
         ? 'Changes not saved yet'
         : (lastSavedAt || hasPersistedDraft)
-          ? formatSavedAt(lastSavedAt)
+          ? formatSavedAt()
           : 'No saved changes yet';
 
   return (
@@ -327,10 +328,56 @@ export function WorkstationPage() {
     return map;
   }, [childDocsQuery.data?.documents]);
 
+  const legacyBlueprintArtifactIds = useMemo(() => {
+    const ids = new Map<string, string>();
+    (artifactsQuery.data?.artifacts ?? []).forEach((artifact) => {
+      if (!artifact.type || ids.has(artifact.type)) return;
+      if ([
+        'structure_model',
+        'character_map',
+        'relationship_map',
+        'world_rules',
+        'scene_plan',
+        'planning_notes',
+        'revision_log',
+      ].includes(artifact.type)) {
+        ids.set(artifact.type, artifact.artifact_id);
+      }
+    });
+    return ids;
+  }, [artifactsQuery.data?.artifacts]);
+
+  const legacyBlueprintQueries = useQueries({
+    queries: [...legacyBlueprintArtifactIds.entries()].map(([artifactType, artifactId]) => ({
+      queryKey: ['writing-studio-legacy-artifact-detail', artifactType, artifactId],
+      queryFn: () => getArtifactDetail(artifactId),
+      enabled: Boolean(specArtifact),
+    })),
+  });
+
+  const legacyBlueprintArtifactsByType = useMemo(() => {
+    const map = new Map<string, Record<string, unknown>>();
+    legacyBlueprintQueries.forEach((query, index) => {
+      const entry = [...legacyBlueprintArtifactIds.entries()][index];
+      if (!entry || !query.data?.artifact) return;
+      map.set(entry[0], query.data.artifact as Record<string, unknown>);
+    });
+    return map;
+  }, [legacyBlueprintArtifactIds, legacyBlueprintQueries]);
+
+  const legacyBlueprintFallbacks = useMemo(
+    () => buildLegacyBlueprintSectionFallbacks({
+      specDetail: specDetailQuery.data?.artifact as Record<string, unknown> | undefined,
+      legacyArtifactsByType: legacyBlueprintArtifactsByType,
+    }),
+    [legacyBlueprintArtifactsByType, specDetailQuery.data?.artifact],
+  );
+
   const blueprintReferences = useMemo(() => buildBlueprintSectionReferences({
     specDetail: specDetailQuery.data?.artifact as Record<string, unknown> | undefined,
     childDocsByType,
-  }), [childDocsByType, specDetailQuery.data?.artifact]);
+    legacyFallbacks: legacyBlueprintFallbacks,
+  }), [childDocsByType, legacyBlueprintFallbacks, specDetailQuery.data?.artifact]);
 
   const planningReferences = useMemo(() => buildPlanningDocumentReferences({
     planning: planningQuery.data,
@@ -345,10 +392,6 @@ export function WorkstationPage() {
   const defaultReferenceId = selectedPacket
     ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? null
     : referenceItems[0]?.id ?? null;
-
-  useEffect(() => {
-    setSelectedReferenceId(null);
-  }, [selectedPacketId]);
 
   const activeReferenceId = selectedReferenceId && referenceItems.some((item) => item.id === selectedReferenceId)
     ? selectedReferenceId
@@ -473,7 +516,10 @@ export function WorkstationPage() {
                         key={packet.packet_id}
                         type="button"
                         className="writing-studio-chapter-row"
-                        onClick={() => setSelectedPacketId(packet.packet_id)}
+                        onClick={() => {
+                          setSelectedPacketId(packet.packet_id);
+                          setSelectedReferenceId(null);
+                        }}
                         data-testid={`writing-studio-open-${packet.packet_id}`}
                         aria-label={`Open Chapter ${packet.chapter_number}: ${packet.title}`}
                       >
@@ -495,12 +541,15 @@ export function WorkstationPage() {
                     })}
                   </div>
                 ) : (
-                  <ChapterEditorPanel
-                    key={selectedPacket.packet_id}
-                    packet={selectedPacket}
-                    onClose={() => setSelectedPacketId(null)}
-                    onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
-                  />
+                    <ChapterEditorPanel
+                      key={selectedPacket.packet_id}
+                      packet={selectedPacket}
+                      onClose={() => {
+                        setSelectedPacketId(null);
+                        setSelectedReferenceId(null);
+                      }}
+                      onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
+                    />
                 )}
               </div>
             </div>

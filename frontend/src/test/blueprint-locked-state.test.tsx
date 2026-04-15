@@ -101,6 +101,106 @@ describe('Blueprint locked-state behavior', () => {
     expect(screen.getByRole('button', { name: 'Done reviewing' })).toBeInTheDocument();
   });
 
+  it('uses legacy seeded Blueprint artifacts for locked review cards when child documents are still absent', async () => {
+    vi.mocked(getArtifacts).mockResolvedValueOnce({
+      artifacts: [
+        { artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 },
+        { artifact_id: 'STRUCT-001', type: 'structure_model', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'CHARMAP-001', type: 'character_map', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'RELMAP-001', type: 'relationship_map', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'WORLD-001', type: 'world_rules', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'SCENES-001', type: 'scene_plan', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'NOTES-001', type: 'planning_notes', lock_status: 'unlocked', revision_count: 1 },
+        { artifact_id: 'REV-001', type: 'revision_log', lock_status: 'unlocked', revision_count: 1 },
+      ],
+    } as never);
+    vi.mocked(listChildDocuments).mockResolvedValueOnce({ documents: [], total: 0 } as never);
+    vi.mocked(getArtifactDetail).mockImplementation(async (artifactId: string) => {
+      if (artifactId === 'SPEC-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Archive Siege locked flagship Blueprint.' },
+            governance: { notes: ['Blueprint remains locked for downstream review.'] },
+            mode_metadata: { mode_note: 'Keep the suspense-clipped line pressure visible.' },
+          },
+        } as never;
+      }
+      if (artifactId === 'STRUCT-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Beat scaffold derived from the approved Blueprint.' },
+            framework_notes: 'The story runs on a Save the Cat thriller cadence.',
+            beat_scaffold: [
+              { label: 'Opening image', chapter_title: 'Opening Move' },
+              { label: 'Catalyst', chapter_title: 'Middle Shift' },
+              { label: 'Final image', chapter_title: 'Closing File' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'CHARMAP-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Character logic stays governed upstream.' },
+            entries: [
+              { name: 'Mara Vale', role: 'Protagonist' },
+              { name: 'Jonah Reed', role: 'Investigative ally' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'RELMAP-001') {
+        return { artifact: { entries: [{ label: 'Frictional alliance', dynamic: 'Truth first, trust second.' }] } } as never;
+      }
+      if (artifactId === 'WORLD-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'World rules define what records can change and what breaks.' },
+            entries: [{ domain: 'records', rule: 'Every rewrite leaves a visible checksum scar.' }],
+          },
+        } as never;
+      }
+      if (artifactId === 'SCENES-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Chapter spine tracks the governed chapter path.' },
+            rows: [
+              { chapter_number: 1, title: 'Opening Move', structure_role: 'Opening image' },
+              { chapter_number: 2, title: 'Middle Shift', structure_role: 'Catalyst' },
+              { chapter_number: 3, title: 'Closing File', structure_role: 'Final image' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'NOTES-001') {
+        return {
+          artifact: {
+            notes: [
+              { label: 'Runtime posture', text: 'Keep pressure clipped and scene-led.' },
+              { label: 'Revision guardrail', text: 'Do not soften the public-truth stakes.' },
+            ],
+          },
+        } as never;
+      }
+      if (artifactId === 'REV-001') {
+        return {
+          artifact: {
+            metadata: { summary: 'Revision guardrails were captured after editorial review.' },
+            passes: [{ summary: 'Tightened evidentiary stakes without softening the thriller pace.' }],
+          },
+        } as never;
+      }
+      return { artifact: {} } as never;
+    });
+
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByTestId('blueprint-section-card-story_structure')).toHaveTextContent('Complete');
+    expect(screen.getByTestId('blueprint-section-card-cast')).toHaveTextContent('Complete');
+    expect(screen.getByTestId('blueprint-section-card-style_editorial_intent')).toHaveTextContent('In progress');
+    expect(screen.queryByText('Locked, but no section guidance is recorded yet.')).not.toBeInTheDocument();
+  });
+
   it('does not show false not-started semantics while section-status data is still loading', async () => {
     vi.mocked(listChildDocuments).mockImplementation(
       () => new Promise((resolve) => setTimeout(() => resolve({ documents: [], total: 0 }), 20)) as never,

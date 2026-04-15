@@ -59,6 +59,7 @@ function childPreview(childDoc: Record<string, unknown> | undefined): string {
 export function buildBlueprintSectionReferences(options: {
   specDetail?: Record<string, unknown>;
   childDocsByType: Map<string, Record<string, unknown>>;
+  legacyFallbacks?: Map<string, { preview: string }>;
 }): WritingStudioReferenceItem[] {
   return BLUEPRINT_SECTIONS.map((section) => {
     const childDoc = (
@@ -74,15 +75,21 @@ export function buildBlueprintSectionReferences(options: {
             childPreview(childDoc),
           ].filter(Boolean).join('\n\n')
         : sectionPreview(options.specDetail, section.persistence.groups);
+    const fallbackPreview = options.legacyFallbacks?.get(section.key)?.preview ?? '';
     return {
       id: `blueprint:${section.key}`,
       collection: 'blueprint',
       label: section.label,
       subtitle: 'Blueprint Section',
-      preview,
+      preview: preview || fallbackPreview,
       readOnly: true,
     } satisfies WritingStudioReferenceItem;
   }).filter((reference) => reference.preview.trim().length > 0);
+}
+
+function withoutChapterNumber<T extends { chapterNumber: number }>(reference: T): Omit<T, 'chapterNumber'> {
+  const { chapterNumber, ...rest } = reference;
+  return rest;
 }
 
 export function buildPlanningDocumentReferences(options: {
@@ -154,7 +161,7 @@ export function buildPlanningDocumentReferences(options: {
       ];
 
   const references: WritingStudioReferenceItem[] = [
-    ...prioritizedChapterPackets.map(({ chapterNumber: _chapterNumber, ...reference }) => reference),
+    ...prioritizedChapterPackets.map(withoutChapterNumber),
     ...noteReferences,
   ];
 

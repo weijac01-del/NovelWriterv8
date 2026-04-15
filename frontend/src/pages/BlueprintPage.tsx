@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   getArtifacts,
@@ -21,6 +21,7 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
 import { getBlueprintSectionState, type BlueprintSectionState } from '../utils/blueprintCompletion';
+import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 import type { ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_LABELS } from '../types/api';
 import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
@@ -101,6 +102,29 @@ function getChildDocForSection(
   return undefined;
 }
 
+function LegacySectionSummary({ preview }: { preview: string }) {
+  const lines = preview
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 4);
+
+  if (!lines.length) return null;
+
+  return (
+    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.45, marginBottom: 8 }}>
+      {lines.map((line, index) => (
+        <div
+          key={`${line}-${index}`}
+          style={index === 0 ? { fontWeight: 600, color: 'var(--color-text)', marginBottom: 2 } : { marginTop: 3, opacity: 0.85 }}
+        >
+          {line}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function BlueprintPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -163,6 +187,51 @@ export function BlueprintPage() {
     });
     return map;
   }, [childDocsQuery.data?.documents]);
+
+  const legacyBlueprintArtifactIds = useMemo(() => {
+    const ids = new Map<string, string>();
+    (artifactsQuery.data?.artifacts ?? []).forEach((artifact) => {
+      if (!artifact.type || ids.has(artifact.type)) return;
+      if ([
+        'structure_model',
+        'character_map',
+        'relationship_map',
+        'world_rules',
+        'scene_plan',
+        'planning_notes',
+        'revision_log',
+      ].includes(artifact.type)) {
+        ids.set(artifact.type, artifact.artifact_id);
+      }
+    });
+    return ids;
+  }, [artifactsQuery.data?.artifacts]);
+
+  const legacyBlueprintQueries = useQueries({
+    queries: [...legacyBlueprintArtifactIds.entries()].map(([artifactType, artifactId]) => ({
+      queryKey: ['blueprint-legacy-artifact-detail', artifactType, artifactId],
+      queryFn: () => getArtifactDetail(artifactId),
+      enabled: Boolean(specArtifact),
+    })),
+  });
+
+  const legacyBlueprintArtifactsByType = useMemo(() => {
+    const map = new Map<string, Record<string, unknown>>();
+    legacyBlueprintQueries.forEach((query, index) => {
+      const entry = [...legacyBlueprintArtifactIds.entries()][index];
+      if (!entry || !query.data?.artifact) return;
+      map.set(entry[0], query.data.artifact as Record<string, unknown>);
+    });
+    return map;
+  }, [legacyBlueprintArtifactIds, legacyBlueprintQueries]);
+
+  const legacyBlueprintFallbacks = useMemo(
+    () => buildLegacyBlueprintSectionFallbacks({
+      specDetail,
+      legacyArtifactsByType: legacyBlueprintArtifactsByType,
+    }),
+    [legacyBlueprintArtifactsByType, specDetail],
+  );
 
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
   const openSection = useCallback((key: string) => setOpenSectionKey(key), []);
@@ -404,6 +473,7 @@ export function BlueprintPage() {
                 childDoc={getChildDocForSection(section, childDocByType)}
                 currentProjectId={currentProjectId}
                 specLocked={isSpecLocked}
+                legacyFallback={legacyBlueprintFallbacks.get(section.key)}
                 onOpen={openSection}
               />
             ))}
@@ -436,6 +506,7 @@ interface SectionCardProps {
   childDoc: Record<string, unknown> | undefined;
   currentProjectId: string | null;
   specLocked: boolean;
+  legacyFallback?: { preview: string; state: 'in_progress' | 'complete' };
   onOpen: (key: string) => void;
 }
 
@@ -446,6 +517,7 @@ function SectionCard({
   childDoc,
   currentProjectId,
   specLocked,
+  legacyFallback,
   onOpen,
 }: SectionCardProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
@@ -456,7 +528,8 @@ function SectionCard({
       ? section.persistence.specGroups
       : undefined;
 
-  const state = getBlueprintSectionState(section, specArtifact, specDetail, childDoc);
+  const computedState = getBlueprintSectionState(section, specArtifact, specDetail, childDoc);
+  const state = computedState === 'not_started' && legacyFallback ? legacyFallback.state : computedState;
   const badge = getSectionBadgeProps(state);
   const needsBlueprint = !specArtifact && state === 'not_started';
   const focusPoints = SECTION_FOCUS[section.key] ?? [];
@@ -507,6 +580,8 @@ function SectionCard({
           {section.description}
         </p>
       )}
+
+      {!childDoc && legacyFallback ? <LegacySectionSummary preview={legacyFallback.preview} /> : null}
 
       {needsBlueprint ? (
         <Link
