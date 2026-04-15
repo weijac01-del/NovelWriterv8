@@ -9,7 +9,7 @@ related_code_paths:
   - "frontend/src/styles/global.css"
   - "frontend/src/test/planning-hub-board-selection.test.tsx"
 verification_summary:
-  - "cd /home/runner/work/NovelWriterv6/NovelWriterv6/frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx"
-  - "cd /home/runner/work/NovelWriterv6/NovelWriterv6/frontend && npx eslint src/pages/PlanningHubPage.tsx src/test/planning-hub-board-selection.test.tsx (fails on pre-existing react-hooks warnings/errors in PlanningHubPage unrelated to this padding change)"
-  - "cd /home/runner/work/NovelWriterv6/NovelWriterv6/frontend && npx tsc -b --noEmit (fails on pre-existing unused imports in src/pages/ExportPage.tsx unrelated to this padding change)"
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx"
+  - "cd frontend && npx eslint src/pages/PlanningHubPage.tsx src/test/planning-hub-board-selection.test.tsx (fails on pre-existing react-hooks warnings/errors in PlanningHubPage unrelated to this padding change)"
+  - "cd frontend && npx tsc -b --noEmit (fails on pre-existing unused imports in src/pages/ExportPage.tsx unrelated to this padding change)"
   - "Manual verification with local backend/frontend dev servers after POST /api/demo/seed: /planning?project_id=PROJ-001 shows the NotesEditorPanel textarea with 12px internal padding and preserved save toast behavior; Chapter Packet textarea remained on the old shared input styling, confirming the fix stayed local to the notes editor path."
