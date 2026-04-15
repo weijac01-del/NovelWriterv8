@@ -88,8 +88,9 @@ export function buildBlueprintSectionReferences(options: {
 }
 
 function omitChapterNumber<T extends { chapterNumber: number }>(reference: T): Omit<T, 'chapterNumber'> {
-  const { chapterNumber, ...rest } = reference;
-  return rest;
+  return Object.fromEntries(
+    Object.entries(reference).filter(([key]) => key !== 'chapterNumber'),
+  ) as Omit<T, 'chapterNumber'>;
 }
 
 export function buildPlanningDocumentReferences(options: {

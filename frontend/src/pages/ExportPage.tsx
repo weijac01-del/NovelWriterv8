@@ -307,7 +307,7 @@ export function ExportPage() {
   const topBlockerSummary = useMemo(() => {
     if (blockersByCategory.length === 0) return 'No blockers are currently recorded.';
     return blockersByCategory
-      .map(([_, group]) => {
+      .map(([, group]) => {
         const leadBlocker = group[0];
         if (!leadBlocker) return null;
         return blockerGroupSummary(leadBlocker.category, group.length);
