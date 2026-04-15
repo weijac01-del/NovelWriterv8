@@ -231,6 +231,7 @@ export function ArtifactDetailPage() {
   const revisions = (historyQuery.data?.revisions ?? artifact.revision_history ?? []).map(
     (r) => (typeof r === 'string' ? r : r.revision_id),
   );
+  const owningSurfaceLabel = primaryAction.label.replace(/^✏️\s*/, '');
   const artifactTabs = isNovelSpec
     ? ARTIFACT_TABS.map((tab) => tab.id === 'rendered' ? { ...tab, label: 'Blueprint Summary' } : tab)
     : ARTIFACT_TABS;
@@ -581,6 +582,9 @@ export function ArtifactDetailPage() {
             {isNovelSpec
               ? 'Blueprint Detail — review the writer-facing summary, readiness, and downstream impact before editing or locking.'
               : 'Document Detail — review governance state, quality checks, version history, and downstream documents affected before editing or export.'}
+          </p>
+          <p className="text-xs text-muted" style={{ marginTop: '0.35rem' }}>
+            This detail route is reference-first. Continue editing in {owningSurfaceLabel}.
           </p>
           <div className="flex items-center gap-3 mt-2">
             <Badge label={formatArtifactType(artifact.metadata.type)} variant="neutral" />

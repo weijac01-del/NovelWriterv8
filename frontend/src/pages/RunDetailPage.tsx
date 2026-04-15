@@ -6,6 +6,7 @@ import { Card } from '../components/shared/Card';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
+import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import type { GraphNode, Issue } from '../types/api';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { formatSeverity, formatWorkflowStatus, workflowStatusVariant } from '../utils/displayLabels';
@@ -252,7 +253,7 @@ export function RunDetailPage() {
                     <div className="graph-node-info">
                       <div className="graph-node-label">{node.label}</div>
                       <div className="graph-node-meta">
-                        Tokens: {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : <span title="Unavailable">—</span>} · Cost: {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : <span title="Unavailable">—</span>} · Retries: {typeof node.retries === 'number' ? node.retries : <span title="Unavailable">—</span>}
+                        Stage health: {formatWorkflowStatus(node.status)}
                       </div>
                       {(node.status === 'running' || node.status === 'pending') && (
                         <div className="text-xs text-muted" style={{ marginTop: 2 }}>
@@ -271,9 +272,20 @@ export function RunDetailPage() {
         </div>
       )}
 
-      <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-        Stage metrics display <strong>—</strong> when timing, token, retry, or cost data was not emitted by the runtime.
-      </p>
+      <DetailsDisclosure title="Advanced workflow telemetry (internal)">
+        <div className="flex flex-col gap-2" style={{ marginTop: 8 }}>
+          <p className="text-xs text-muted">
+            This section is for troubleshooting and may include runtime counters.
+          </p>
+          {data.graph.nodes.length > 0 ? data.graph.nodes.map((node) => (
+            <p key={`telemetry-${node.id}`} className="text-xs text-muted">
+              {node.label}: tokens {typeof node.tokens === 'number' ? node.tokens.toLocaleString() : '—'} · cost {typeof node.cost === 'number' ? `$${node.cost.toFixed(4)}` : '—'} · retries {typeof node.retries === 'number' ? node.retries : '—'}
+            </p>
+          )) : (
+            <p className="text-xs text-muted">No telemetry records were emitted for this workflow.</p>
+          )}
+        </div>
+      </DetailsDisclosure>
 
       {/* Issues */}
       {data.issues.length > 0 && (
