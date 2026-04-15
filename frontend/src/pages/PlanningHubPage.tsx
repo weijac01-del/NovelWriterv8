@@ -242,7 +242,7 @@ function NotesEditorPanel({
       </div>
       <label className="planning-notes-field">
         <div className="planning-editor-label">{label}</div>
-        <textarea className="input" rows={12} value={draft} onChange={(event) => setDraft(event.target.value)} />
+        <textarea className="input planning-notes-textarea" rows={12} value={draft} onChange={(event) => setDraft(event.target.value)} />
       </label>
       <div className="planning-editor-actions">
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>

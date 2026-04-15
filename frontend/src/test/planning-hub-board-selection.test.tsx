@@ -137,6 +137,7 @@ describe('Planning Studio', () => {
     expect(sequenceNotesField).toHaveValue(
       'Move the breach reveal later so the chapter handoff lands harder.',
     );
+    expect(sequenceNotesField).toHaveClass('planning-notes-textarea');
 
     await user.type(
       sequenceNotesField,
