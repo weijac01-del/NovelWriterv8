@@ -79,7 +79,7 @@ function SpecFieldsSummary({ specDetail, groups }: SpecFieldsSummaryProps) {
   const featured = visibleFields.slice(0, 4);
 
   return (
-    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.45, marginBottom: 8 }}>
+    <div className="blueprint-section-body-text">
       {featured.map((field, index) => (
         <div
           key={`${field.label}-${index}`}
@@ -112,7 +112,7 @@ function LegacySectionSummary({ preview }: { preview: string }) {
   if (!lines.length) return null;
 
   return (
-    <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', lineHeight: 1.45, marginBottom: 8 }}>
+    <div className="blueprint-section-body-text">
       {lines.map((line, index) => (
         <div
           key={`${line}-${index}`}
@@ -570,7 +570,7 @@ function SectionCard({
         ))}
       </div>
 
-      <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+      <p className="text-xs text-muted">
         {sectionStateSummary}
       </p>
 
@@ -592,38 +592,40 @@ function SectionCard({
           doc={childDoc}
         />
       ) : (
-        <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+        <p className="text-xs text-muted">
           {section.description}
         </p>
       )}
 
       {!childDoc && legacyFallback ? <LegacySectionSummary preview={legacyFallback.preview} /> : null}
 
-      {needsBlueprint ? (
-        <Link
-          className="btn btn-secondary btn-sm"
-          to={buildProjectPath('/new-run', currentProjectId)}
-        >
-          Generate Blueprint first
-        </Link>
-      ) : specLocked ? (
-        <button
-          className="btn btn-secondary btn-sm"
-          type="button"
-          data-testid={`blueprint-open-section-${section.key}`}
-          onClick={() => onOpen(section.key)}
-        >
-          Review section
-        </button>
-      ) : (
-        <button
-          className="btn btn-secondary btn-sm"
-          data-testid={state === 'not_started' ? `blueprint-create-section-${section.key}` : `blueprint-open-section-${section.key}`}
-          onClick={() => onOpen(section.key)}
-        >
-          {state === 'not_started' ? 'Create Section' : state === 'complete' ? 'Edit Section' : 'Continue Section'}
-        </button>
-      )}
+      <div className="blueprint-section-card-footer">
+        {needsBlueprint ? (
+          <Link
+            className="btn btn-secondary btn-sm"
+            to={buildProjectPath('/new-run', currentProjectId)}
+          >
+            Generate Blueprint first
+          </Link>
+        ) : specLocked ? (
+          <button
+            className="btn btn-secondary btn-sm"
+            type="button"
+            data-testid={`blueprint-open-section-${section.key}`}
+            onClick={() => onOpen(section.key)}
+          >
+            Review section
+          </button>
+        ) : (
+          <button
+            className="btn btn-secondary btn-sm"
+            data-testid={state === 'not_started' ? `blueprint-create-section-${section.key}` : `blueprint-open-section-${section.key}`}
+            onClick={() => onOpen(section.key)}
+          >
+            {state === 'not_started' ? 'Create Section' : state === 'complete' ? 'Edit Section' : 'Continue Section'}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

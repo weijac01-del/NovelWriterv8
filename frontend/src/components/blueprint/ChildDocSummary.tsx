@@ -7,8 +7,6 @@ export interface ChildDocSummaryProps {
 
 /** Meaningful summary preview shown on a child-doc card when not in edit mode. */
 export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
-  const summaryStyle = { fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: 8, lineHeight: 1.5 };
-
   switch (docType) {
     case 'character_document': {
       const chars = (doc.characters as Array<{ name?: string }>) ?? [];
@@ -19,7 +17,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
         .filter(Boolean)
         .join(', ');
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <strong>{chars.length} character{chars.length !== 1 ? 's' : ''}</strong>
           {' · '}
           <span>{rels.length} relationship{rels.length !== 1 ? 's' : ''}</span>
@@ -33,7 +31,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
       const frameworkId = (doc.framework_id as string) || null;
       const actCount = Array.isArray(doc.act_summaries) ? (doc.act_summaries as unknown[]).length : 0;
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <strong>{beatModel}</strong>
           {frameworkId && <span> · {frameworkId}</span>}
           {actCount > 0 && <span> · {actCount} act{actCount !== 1 ? 's' : ''}</span>}
@@ -47,7 +45,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
       const overview = (doc.setting_overview as string) ?? '';
       const snippet = overview.length > 100 ? overview.slice(0, 100) + '…' : overview;
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <span>{locationCount} location{locationCount !== 1 ? 's' : ''}</span>
           {' · '}
           <span>{ruleCount} world rule{ruleCount !== 1 ? 's' : ''}</span>
@@ -61,7 +59,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
       const wordCount = (doc.target_word_count as number) ?? 0;
       const povPlan = (doc.pov_plan as string) || null;
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <strong>{chapterCount} chapter{chapterCount !== 1 ? 's' : ''}</strong>
           {' · '}
           <span>{wordCount.toLocaleString()} words</span>
@@ -75,7 +73,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
       const subgenre = (doc.subgenre as string) || null;
       const audience = (doc.audience_segment as string) || null;
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <strong>{genre}{subgenre ? ` / ${subgenre}` : ''}</strong>
           {audience && <div style={{ marginTop: 2 }}>Audience: {audience}</div>}
         </div>
@@ -88,7 +86,7 @@ export function ChildDocSummary({ docType, doc }: ChildDocSummaryProps) {
         ? (doc.non_regression_constraints as unknown[]).length
         : 0;
       return (
-        <div data-testid={`child-doc-summary-${docType}`} style={summaryStyle}>
+        <div data-testid={`child-doc-summary-${docType}`} className="blueprint-section-body-text">
           <span>{priorityCount} priorit{priorityCount !== 1 ? 'ies' : 'y'}</span>
           {' · '}
           <span>{constraintCount} constraint{constraintCount !== 1 ? 's' : ''}</span>
