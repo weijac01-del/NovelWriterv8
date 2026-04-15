@@ -11,6 +11,7 @@ import { GLOBAL_NAV_ITEMS, PROJECT_NAV_ITEMS } from './navigationContract';
 import { CommandPalette } from '../command/CommandPalette';
 import { NAVIGATION_ICONS } from '../../lib/icons/navigationIcons';
 import { Badge } from '../shared/Badge';
+import ModeIndicator from '../shared/ModeIndicator';
 
 const RETURN_TO_PARAM = 'return_to';
 const PROJECT_GATE_PARAM = 'project_gate';
@@ -217,11 +218,11 @@ export function AppLayout() {
         </nav>
       </motion.aside>
 
-        {hasProject && (
+      {hasProject && (
         <motion.aside className={`project-rail ${projectRailCollapsed ? 'collapsed' : ''}`} data-testid="project-rail" layout transition={{ duration: reduceMotion ? 0 : 0.15 }}>
           <div className="project-rail-header">
             <div className="project-rail-header-row">
-              {!projectRailCollapsed && <div className="project-rail-title">Current Project</div>}
+              {!projectRailCollapsed && <div className="project-rail-title">Project</div>}
               <button
                 className="sidebar-header-toggle shell-polish-focus"
                 onClick={toggleProjectRail}
@@ -232,22 +233,25 @@ export function AppLayout() {
               </button>
             </div>
             <div
-             className={`project-rail-current ${projectRailCollapsed ? 'project-rail-current--icon' : ''}`}
-             title="Current project"
-             aria-label={projectRailCollapsed ? 'Current project' : undefined}
-             data-testid="project-rail-current-project"
+              className={`project-rail-current ${projectRailCollapsed ? 'project-rail-current--icon' : ''}`}
+              title={currentProjectTitle ?? activeProjectId ?? 'Project'}
+              aria-label={projectRailCollapsed ? currentProjectTitle ?? activeProjectId ?? 'Project' : undefined}
+              data-testid="project-rail-current-project"
             >
-             {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-current-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
+              {projectRailCollapsed ? <ProjectBadgeIcon size={16} aria-hidden="true" /> : <span className="project-rail-current-name">{currentProjectTitle ?? activeProjectId ?? 'No project selected'}</span>}
             </div>
-            {!projectRailCollapsed && handoff && (
-              <div style={{ marginTop: 6 }}>
-                <Badge
-                  label={handoff.is_export_ready ? 'Export ready' : handoff.has_editorial_issues ? 'Needs review' : 'Workflow active'}
-                  variant={handoff.is_export_ready ? 'success' : handoff.has_editorial_issues ? 'warning' : 'info'}
-                />
+            {!projectRailCollapsed && (
+              <div style={{ marginTop: 6, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <ModeIndicator compact />
+                {handoff && (
+                  <Badge
+                    label={handoff.is_export_ready ? 'Export ready' : handoff.has_editorial_issues ? 'Needs review' : 'In progress'}
+                    variant={handoff.is_export_ready ? 'success' : handoff.has_editorial_issues ? 'warning' : 'info'}
+                  />
+                )}
               </div>
             )}
-        </div>
+          </div>
           <nav className="sidebar-nav" aria-label="Project navigation">
             {PROJECT_NAV_ITEMS.map((item) => {
               const Icon = NAVIGATION_ICONS[item.icon];
@@ -268,7 +272,7 @@ export function AppLayout() {
             })}
           </nav>
         </motion.aside>
-        )}
+      )}
 
       <div className="main-wrapper">
         <div className="content-area">

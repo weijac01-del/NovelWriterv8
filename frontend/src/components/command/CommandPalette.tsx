@@ -90,7 +90,7 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
           <CommandPrimitive.List className="shell-cmdk-list">
             <CommandPrimitive.Empty className="shell-cmdk-empty">No matching destinations.</CommandPrimitive.Empty>
 
-            <CommandPrimitive.Group heading="Global">
+            <CommandPrimitive.Group heading="App">
               {globalItems.map((item) => (
                 <CommandPaletteItem
                   key={`global-${item.to}`}
@@ -108,13 +108,13 @@ export function CommandPalette({ isOpen, onClose, activeProjectId, currentProjec
               <>
                 <CommandPrimitive.Separator className="shell-cmdk-separator" />
 
-                <CommandPrimitive.Group heading="Project">
+                <CommandPrimitive.Group heading={`Project · ${projectContext}`}>
                   {projectItems.map((item) => (
                     <CommandPaletteItem
                       key={`project-${item.to}`}
                       icon={item.icon}
                       label={item.label}
-                      description={`Current project: ${projectContext}`}
+                      description={item.tooltip}
                       keywords={[item.to, projectContext]}
                       onSelect={() => navigateTo(item.to, true)}
                       testId={`cmd-item-project-${item.to}`}

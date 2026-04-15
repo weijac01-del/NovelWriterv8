@@ -7,10 +7,10 @@ describe('navigation contract', () => {
     expect(GLOBAL_NAV_ITEMS.every((item) => item.scope === 'global')).toBe(true);
     expect(GLOBAL_NAV_ITEMS.every((item) => item.ariaLabel.includes('global action'))).toBe(true);
     expect(GLOBAL_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'Choose or switch project.',
+      'Browse or switch projects.',
       'Create a new project.',
-      'Search across all projects.',
-      'Manage workspace settings.',
+      'Search across your projects.',
+      'Adjust app settings.',
     ]);
   });
 
@@ -25,11 +25,11 @@ describe('navigation contract', () => {
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
     expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'Project overview — status, progress, next steps.',
-      'Define the governing Blueprint Sections for the book.',
-      'Write chapter prose with Blueprint and Planning references beside it.',
-      'Operationalize chapter structure, scene cards, and chapter packets.',
-      'Export readiness and packaging.',
+      'Overview, progress, and next steps.',
+      'Shape the book in Blueprint.',
+      'Draft chapter prose with Blueprint and Planning beside it.',
+      'Build chapter packets and planning documents.',
+      'Prepare the final export package.',
     ]);
   });
 

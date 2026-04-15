@@ -12,7 +12,6 @@ import {
 import { Badge } from '../components/shared/Badge';
 import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
@@ -415,7 +414,6 @@ export function PlanningHubPage() {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Planning Studio</h1>
-            <ModeIndicator compact />
             <Badge
               label={`Blueprint ${formatSpecLockLabel(isSpecLocked).toLowerCase()}`}
               variant={isSpecLocked ? 'success' : 'warning'}
@@ -446,7 +444,7 @@ export function PlanningHubPage() {
               onClick={() => bootstrapMutation.mutate()}
               disabled={bootstrapMutation.isPending || !isSpecLocked}
             >
-              {bootstrapMutation.isPending ? 'Initializing…' : 'Initialize Planning Documents'}
+              {bootstrapMutation.isPending ? 'Creating…' : 'Create planning documents'}
             </button>
             {!isSpecLocked ? (
               <p className="text-xs text-muted" style={{ marginTop: 8 }}>
