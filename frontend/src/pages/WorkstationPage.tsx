@@ -32,10 +32,6 @@ type QueryFailure = {
   retry: () => void | Promise<unknown>;
 };
 
-function formatSavedAt(): string {
-  return 'Saved';
-}
-
 function countWordsFromHtml(value: string): number {
   return value
     .replace(/<[^>]+>/g, ' ')
@@ -157,7 +153,7 @@ function ChapterEditorPanel({
     : saveState === 'unsaved'
         ? 'Changes not saved yet'
         : (lastSavedAt || hasPersistedDraft)
-          ? formatSavedAt()
+          ? 'Saved'
           : 'No saved changes yet';
 
   return (
@@ -347,8 +343,13 @@ export function WorkstationPage() {
     return ids;
   }, [artifactsQuery.data?.artifacts]);
 
+  const legacyBlueprintEntries = useMemo(
+    () => [...legacyBlueprintArtifactIds.entries()],
+    [legacyBlueprintArtifactIds],
+  );
+
   const legacyBlueprintQueries = useQueries({
-    queries: [...legacyBlueprintArtifactIds.entries()].map(([artifactType, artifactId]) => ({
+    queries: legacyBlueprintEntries.map(([artifactType, artifactId]) => ({
       queryKey: ['writing-studio-legacy-artifact-detail', artifactType, artifactId],
       queryFn: () => getArtifactDetail(artifactId),
       enabled: Boolean(specArtifact),
@@ -358,12 +359,12 @@ export function WorkstationPage() {
   const legacyBlueprintArtifactsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
     legacyBlueprintQueries.forEach((query, index) => {
-      const entry = [...legacyBlueprintArtifactIds.entries()][index];
+      const entry = legacyBlueprintEntries[index];
       if (!entry || !query.data?.artifact) return;
       map.set(entry[0], query.data.artifact as Record<string, unknown>);
     });
     return map;
-  }, [legacyBlueprintArtifactIds, legacyBlueprintQueries]);
+  }, [legacyBlueprintEntries, legacyBlueprintQueries]);
 
   const legacyBlueprintFallbacks = useMemo(
     () => buildLegacyBlueprintSectionFallbacks({

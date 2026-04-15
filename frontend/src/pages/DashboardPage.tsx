@@ -201,6 +201,8 @@ export function DashboardPage() {
       (p) => !['planned', 'ready_to_draft'].includes(p.queue_state),
     ).length;
     const manuscriptArtifacts = (artifactsQuery.data?.artifacts ?? []).filter((artifact) => MANUSCRIPT_TYPES.has(artifact.type ?? ''));
+    // Prefer the governed packet state when it has advanced, but keep manuscript artifacts as a floor so
+    // Project Overview stays truthful when saved prose exists before packet queue state catches up.
     const draftedPackets = Math.max(queueAdvancedPackets, Math.min(totalPackets, manuscriptArtifacts.length));
     const approvedPackets = releaseState?.approved_count ?? packets.filter(
       (p) => p.queue_state === 'approved',
@@ -236,7 +238,7 @@ export function DashboardPage() {
     const orderedStages = [
       { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
       { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
-       { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
+      { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
       {
         key: 'editorial_review',
         label: 'Editorial Review',
@@ -518,9 +520,9 @@ export function DashboardPage() {
                     <td className="text-sm" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                       <div className="font-medium">{doc.writerLabel}</div>
                     </td>
-                    <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
+                     <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                        {getRecentDocumentTypeLabel(doc.type)}
-                    </td>
+                     </td>
                     <td style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                       <Badge
                         label={doc.lock_status === 'locked' ? 'Locked' : 'Unlocked'}
