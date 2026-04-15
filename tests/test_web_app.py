@@ -1630,11 +1630,15 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     scene_notes_update = client.patch(
         f"/api/workstation/planning-grid/{row_id}",
         params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
-        json={"notes": "<p>Keep the <strong>breach</strong> visible on the page.</p>"},
+        json={
+            "title": "Inventory of the Dead Revised",
+            "notes": "<p>Keep the <strong>breach</strong> visible on the page.</p>",
+        },
     )
     assert scene_notes_update.status_code == 200
     refreshed = client.get("/api/workstation/planning-grid", params=_ws_params)
     updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
+    assert updated_row["title"] == "Inventory of the Dead Revised"
     assert updated_row["notes"] == "<p>Keep the <strong>breach</strong> visible on the page.</p>"
     assert refreshed.json()["sequence_notes"] == ""
     assert refreshed.json()["planning_notes"] == ""

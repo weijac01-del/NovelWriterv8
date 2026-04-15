@@ -3,25 +3,25 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped frontend audit plus surgical Planning Studio notes-padding fix only: increased local NotesEditorPanel textarea padding in Planning Studio without changing save behavior, field semantics, contributor-truth docs, or the active issue ledger."
-justification: "Scoped Guided Workflow UI refinement only: widened the Review & Lock Blueprint step locally, added page-specific responsive framing, and restored deliberate empty-state rendering for missing Blueprint review data without changing workflow logic, routes, locking behavior, data contracts, or contributor-truth docs."
+justification: "Scoped Planning Studio editor migration only: Scene Drafting Notes and Chapter Drafting Notes now reuse the existing full writing editor with compatibility handling, but contributor-truth docs and the open-issue ledger remain accurate without edits."
 related_code_paths:
-  - "frontend/src/pages/GoldenPathPage.tsx"
-  - "frontend/src/components/golden-path/SpecReviewStep.tsx"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "frontend/src/components/editor/TiptapManuscriptEditor.tsx"
+  - "frontend/src/utils/richText.ts"
+  - "frontend/src/config/planningDocuments.ts"
+  - "frontend/src/utils/workstationReferences.ts"
   - "frontend/src/styles/global.css"
-  - "frontend/src/test/golden-path.test.tsx"
-verification_summary:
-  - "cd frontend && npm test -- src/test/golden-path.test.tsx"
-  - "cd frontend && npx eslint src/pages/GoldenPathPage.tsx src/components/golden-path/SpecReviewStep.tsx src/test/golden-path.test.tsx"
-  - "cd frontend && npx tsc -b --noEmit (fails in pre-existing unrelated file src/pages/ExportPage.tsx because formatArtifactType and formatQueueState are unused imports)"
-  - "Local static preview verified light/dark, wide/tablet, valid/invalid, and empty-promise/empty-cast states at /tmp/spec-review-preview/index.html; screenshot reference: https://github.com/user-attachments/assets/c49e0873-bc37-4e4f-b92b-449984115aba"
-justification: "Scoped frontend audit plus surgical Planning Studio notes-padding fix only: adjusted the Planning Notes/Sequence Notes textarea styling hook inside the existing Planning Studio page without changing product behavior, contributor-truth docs, or the active issue ledger."
-related_code_paths:
-  - "frontend/src/styles/global.css"
+  - "src/novelwriter/web/app.py"
   - "frontend/src/test/planning-hub-board-selection.test.tsx"
+  - "frontend/src/test/planning-documents-completion.test.ts"
+  - "frontend/src/test/workstation-references.test.ts"
+  - "frontend/src/test/rich-text-utils.test.ts"
+  - "tests/test_web_app.py"
 verification_summary:
-  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx"
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx src/test/tiptap-manuscript-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/workstation-references.test.ts src/test/rich-text-utils.test.ts"
+  - "cd frontend && npx eslint src/pages/PlanningHubPage.tsx src/components/editor/TiptapManuscriptEditor.tsx src/config/planningDocuments.ts src/utils/workstationReferences.ts src/utils/richText.ts src/test/planning-hub-board-selection.test.tsx src/test/tiptap-manuscript-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/workstation-references.test.ts src/test/rich-text-utils.test.ts"
   - "cd frontend && npx vite build"
-  - "cd frontend && npm run lint (fails on pre-existing ExportPage unused-import errors and react-hooks lint issues in PlanningHubPage/SearchPage unrelated to this CSS-only change)"
-  - "cd frontend && npm test (baseline pre-existing failures in export/editor/handoff/project-routing tests; unchanged by this CSS-only change)"
-  - "Manual verification with local backend/frontend dev servers after POST /api/demo/seed: /planning?project_id=PROJ-001 shows Sequence Notes with 16px internal padding and preserved save toast behavior; Chapter Packet textarea remains on shared input styling, confirming the fix stayed local to NotesEditorPanel."
+  - "cd frontend && npx tsc -p /tmp/novelwriter-planning-editor-tsconfig.json --noEmit"
+  - "cd frontend && npx tsc -b --noEmit (pre-existing unrelated failures in src/pages/ExportPage.tsx: unused imports formatArtifactType and formatQueueState)"
+  - "cd /home/runner/work/NovelWriterv6/NovelWriterv6 && export PYTHONPATH=. && pytest tests/test_web_app.py -q -k \"planning_edit or rich_text_notes_strip_markup\""
+  - "Manual Playwright validation on http://127.0.0.1:5173/planning?project_id=PROJ-001 confirmed legacy plaintext Scene Drafting Notes rendered in the rich editor, both note editors accepted edits, both save toasts fired after persistence, chapter-packet content survived record switching and page reload, and backend reads returned saved HTML for scene-card notes and chapter-packet planning notes."

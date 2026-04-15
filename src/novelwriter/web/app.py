@@ -3468,6 +3468,7 @@ class BinderReorderRequest(BaseModel):
 class PlanningRowUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    title: str | None = None
     structure_role: str | None = None
     pov: str | None = None
     target_words: int | None = Field(default=None, ge=0)
