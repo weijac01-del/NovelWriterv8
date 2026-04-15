@@ -17,13 +17,13 @@ const MODE_OPTIONS: Array<{
   {
     key: 'hybrid',
     title: 'Hybrid',
-    description: 'Recommended for most projects. Flexible pacing with clear guidance.',
+    description: 'Plan with guidance, draft with context, and move steadily toward editorial review.',
     badge: 'Recommended',
   },
   {
     key: 'quick_draft',
     title: 'Quick Draft',
-    description: 'A tighter path to draft quickly. Lock Blueprint before drafting.',
+    description: 'Lock Blueprint, then jump into chapter drafting with a leaner writing path.',
   },
 ];
 
@@ -41,6 +41,7 @@ export function ProjectSetupPage() {
   const [structureModel, setStructureModel] = useState('');
   const [premise, setPremise] = useState('');
   const [workflowMode, setWorkflowMode] = useState<SupportedSetupMode>('hybrid');
+  const [showOptionalSetup, setShowOptionalSetup] = useState(false);
 
   const createProjectMutation = useMutation({
     mutationFn: () => {
@@ -79,10 +80,8 @@ export function ProjectSetupPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">New Project</h1>
-          <p className="page-subtitle new-project-subtitle">Name your project and begin in Blueprint.</p>
-          <p className="text-sm text-muted new-project-required-note">
-            Required: <strong>Working title</strong>. All other fields are optional setup helpers.
-          </p>
+          <p className="page-subtitle new-project-subtitle">Give your novel a working title, choose your writing mode, and begin.</p>
+          <p className="text-sm text-muted new-project-required-note">Only the title is required right now.</p>
         </div>
       </div>
 
@@ -102,113 +101,131 @@ export function ProjectSetupPage() {
             />
             {!title.trim() && (
               <p className="text-xs text-muted new-project-helper">
-                A working title is the only thing you need to get started.
+                This is the only required field.
               </p>
             )}
           </label>
 
-          {/* Genre */}
-          <label className="new-project-field">
-            <div className="text-sm new-project-field-label">
-              Genre <span className="new-project-optional">Optional</span>
-            </div>
-            <select
-              className="select"
-              value={genre}
-              onChange={(e) => setGenre(e.target.value)}
-            >
-              <option value="">Select a genre…</option>
-              <option value="Fantasy">Fantasy</option>
-              <option value="Science Fiction">Science Fiction</option>
-              <option value="Mystery">Mystery</option>
-              <option value="Thriller">Thriller</option>
-              <option value="Romance">Romance</option>
-              <option value="Literary Fiction">Literary Fiction</option>
-              <option value="Historical Fiction">Historical Fiction</option>
-              <option value="Horror">Horror</option>
-              <option value="Young Adult">Young Adult</option>
-              <option value="Other">Other</option>
-            </select>
-          </label>
-
-          {/* Target chapter count & word count — side by side */}
-          <div className="new-project-field-row">
-            <label className="new-project-field">
-              <div className="text-sm new-project-field-label">
-                Target chapter count <span className="new-project-optional">Optional</span>
+          <section className="new-project-optional-section">
+            <div className="new-project-optional-header">
+              <div>
+                <div className="text-sm new-project-field-label">Optional Blueprint setup</div>
+                <p className="text-xs text-muted new-project-helper">Add details now if you want Blueprint to start with more context.</p>
               </div>
-              <input
-                className="input"
-                type="number"
-                min={1}
-                inputMode="numeric"
-                placeholder="e.g., 25"
-                value={targetChapters}
-                onChange={(e) => setTargetChapters(e.target.value)}
-              />
-            </label>
-            <label className="new-project-field">
-              <div className="text-sm new-project-field-label">
-                Target word count <span className="new-project-optional">Optional</span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowOptionalSetup((show) => !show)}
+                aria-expanded={showOptionalSetup}
+              >
+                {showOptionalSetup ? 'Hide optional setup' : 'Customize setup'}
+              </button>
+            </div>
+
+            {showOptionalSetup && (
+              <div className="new-project-optional-grid">
+                {/* Genre */}
+                <label className="new-project-field">
+                  <div className="text-sm new-project-field-label">
+                    Genre <span className="new-project-optional">Optional</span>
+                  </div>
+                  <select
+                    className="select"
+                    value={genre}
+                    onChange={(e) => setGenre(e.target.value)}
+                  >
+                    <option value="">Select a genre…</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Literary Fiction">Literary Fiction</option>
+                    <option value="Historical Fiction">Historical Fiction</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Young Adult">Young Adult</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+
+                {/* Target chapter count & word count — side by side */}
+                <div className="new-project-field-row">
+                  <label className="new-project-field">
+                    <div className="text-sm new-project-field-label">
+                      Target chapter count <span className="new-project-optional">Optional</span>
+                    </div>
+                    <input
+                      className="input"
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      placeholder="e.g., 25"
+                      value={targetChapters}
+                      onChange={(e) => setTargetChapters(e.target.value)}
+                    />
+                  </label>
+                  <label className="new-project-field">
+                    <div className="text-sm new-project-field-label">
+                      Target word count <span className="new-project-optional">Optional</span>
+                    </div>
+                    <input
+                      className="input"
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      placeholder="e.g., 80000"
+                      value={targetWordCount}
+                      onChange={(e) => setTargetWordCount(e.target.value)}
+                    />
+                  </label>
+                </div>
+
+                {/* Story structure model */}
+                <label className="new-project-field">
+                  <div className="text-sm new-project-field-label">
+                    Story structure model <span className="new-project-optional">Optional</span>
+                  </div>
+                  <select
+                    className="select"
+                    value={structureModel}
+                    onChange={(e) => setStructureModel(e.target.value)}
+                  >
+                    <option value="">Select a framework…</option>
+                    <option value="Three-Act Structure">Three-Act Structure</option>
+                    <option value="Hero's Journey">Hero&apos;s Journey</option>
+                    <option value="Save the Cat">Save the Cat</option>
+                    <option value="Freytag's Pyramid">Freytag&apos;s Pyramid</option>
+                    <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
+                    <option value="Snowflake Method">Snowflake Method</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+
+                {/* Short premise */}
+                <label className="new-project-field">
+                  <div className="text-sm new-project-field-label">
+                    Short premise <span className="new-project-optional">Optional</span>
+                  </div>
+                  <textarea
+                    className="input new-project-premise-input"
+                    rows={3}
+                    maxLength={500}
+                    placeholder="One sentence about your novel's core conflict"
+                    value={premise}
+                    onChange={(e) => setPremise(e.target.value)}
+                  />
+                  <p className="text-xs text-muted new-project-counter">
+                    {premise.length}/500
+                  </p>
+                </label>
               </div>
-              <input
-                className="input"
-                type="number"
-                min={1}
-                inputMode="numeric"
-                placeholder="e.g., 80000"
-                value={targetWordCount}
-                onChange={(e) => setTargetWordCount(e.target.value)}
-              />
-            </label>
-          </div>
-
-          {/* Story structure model */}
-          <label className="new-project-field">
-            <div className="text-sm new-project-field-label">
-              Story structure model <span className="new-project-optional">Optional</span>
-            </div>
-            <p className="text-xs text-muted new-project-helper">
-              Choose a framework to shape chapter pacing and Blueprint guidance.
-            </p>
-            <select
-              className="select"
-              value={structureModel}
-              onChange={(e) => setStructureModel(e.target.value)}
-            >
-              <option value="">Select a framework…</option>
-              <option value="Three-Act Structure">Three-Act Structure</option>
-              <option value="Hero's Journey">Hero&apos;s Journey</option>
-              <option value="Save the Cat">Save the Cat</option>
-              <option value="Freytag's Pyramid">Freytag&apos;s Pyramid</option>
-              <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
-              <option value="Snowflake Method">Snowflake Method</option>
-              <option value="Other">Other</option>
-            </select>
-          </label>
-
-          {/* Short premise */}
-          <label className="new-project-field">
-            <div className="text-sm new-project-field-label">
-              Short premise <span className="new-project-optional">Optional</span>
-            </div>
-            <textarea
-              className="input new-project-premise-input"
-              rows={3}
-              maxLength={500}
-              placeholder="A one-sentence description of your novel's core concept"
-              value={premise}
-              onChange={(e) => setPremise(e.target.value)}
-            />
-            <p className="text-xs text-muted new-project-counter">
-              {premise.length}/500
-            </p>
-          </label>
+            )}
+          </section>
 
           {/* Mode selection — writer-intent framing */}
           <div>
             <div className="text-sm new-project-field-label" style={{ marginBottom: '0.5rem' }}>
-              How do you want to work?
+              Writing mode
             </div>
             <div className="mode-cards">
               {MODE_OPTIONS.map((option) => (
@@ -230,6 +247,7 @@ export function ProjectSetupPage() {
 
           {/* Actions */}
           <div className="new-project-actions">
+            <p className="text-xs text-muted new-project-actions-note">You can adjust setup details later in Blueprint.</p>
             <button
               className="btn btn-primary btn-lg"
               disabled={submitDisabled}

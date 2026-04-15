@@ -23,7 +23,7 @@ describe('SettingsPage', () => {
     useAppStore.setState({ theme: 'system' });
   });
 
-  it('shows cohesive writing engine summary and writer-friendly advanced detail values', async () => {
+  it('shows cohesive writing tools summary and writer-friendly advanced detail values', async () => {
     mockGetProviders.mockResolvedValue({
       providers: [
         {
@@ -46,9 +46,11 @@ describe('SettingsPage', () => {
 
     renderWithRoute(<SettingsPage />, '/settings', '/settings');
 
-    expect(await screen.findByText((_, element) => element?.textContent === '2 configured · 1 ready')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Writing tools' })).toBeInTheDocument();
+    expect(await screen.findByText((_, element) => element?.textContent === '1 ready now · 2 connected')).toBeInTheDocument();
+    expect(screen.getByText(/available in Workflow and Writing Studio/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /show provider details/i }));
+    fireEvent.click(screen.getByRole('button', { name: /show technical details/i }));
 
     expect(await screen.findByText('Connected to https://engine.example.com')).toBeInTheDocument();
     expect(screen.getByText('Saved')).toBeInTheDocument();

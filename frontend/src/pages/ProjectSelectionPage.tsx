@@ -29,6 +29,37 @@ function formatRelativeTime(dateStr: string): string {
   return date.toLocaleDateString();
 }
 
+function formatModeLabel(mode?: string | null): string {
+  return mode === 'quick_draft' ? 'Quick Draft' : 'Hybrid';
+}
+
+function formatStatusLabel(status?: string): string {
+  switch (status) {
+    case 'active': return 'In progress';
+    case 'completed': return 'Completed';
+    case 'archived': return 'Archived';
+    default: return 'Status unknown';
+  }
+}
+
+function projectStateSummary(project: {
+  workflow_mode?: string | null;
+  setup_context?: Record<string, string>;
+}): string {
+  const setup = project.setup_context ?? {};
+  const setupFacts = [
+    setup.genre ? `Genre: ${setup.genre}` : null,
+    setup.structure_model ? `Structure: ${setup.structure_model}` : null,
+    setup.target_chapters ? `Chapter target: ${setup.target_chapters}` : null,
+    setup.target_word_count ? `Word target: ${setup.target_word_count}` : null,
+  ].filter(Boolean);
+
+  if (setupFacts.length > 0) {
+    return `${setupFacts.join(' · ')} · Mode: ${formatModeLabel(project.workflow_mode)}`;
+  }
+  return `Mode: ${formatModeLabel(project.workflow_mode)} · Blueprint and planning details can be added anytime.`;
+}
+
 export function ProjectSelectionPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -141,7 +172,7 @@ export function ProjectSelectionPage() {
                   className="btn btn-primary btn-sm"
                   onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}
                 >
-                  Open overview
+                  Continue project
                 </button>
               </div>
             </div>
@@ -150,9 +181,14 @@ export function ProjectSelectionPage() {
                 <strong style={{ fontSize: 'var(--text-lg)' }}>{title}</strong>
                 <Badge label="Current" variant="success" />
                 {currentRecord?.status && (
-                  <Badge label={currentRecord.status} variant={statusVariant(currentRecord.status)} />
+                  <Badge label={formatStatusLabel(currentRecord.status)} variant={statusVariant(currentRecord.status)} />
                 )}
               </div>
+              {currentRecord && (
+                <p className="project-card-summary" style={{ marginTop: '0.5rem' }}>
+                  {projectStateSummary(currentRecord)}
+                </p>
+              )}
             </div>
           </div>
         );
@@ -163,6 +199,9 @@ export function ProjectSelectionPage() {
         <>
           <div className="page-header" style={{ marginBottom: 'var(--space-4)' }}>
             <h2 className="page-title" style={{ fontSize: 'var(--text-xl)' }}>Your Projects</h2>
+            <p className="text-sm text-muted" style={{ marginTop: '0.25rem' }}>
+              Pick up where you left off with your story world, planning, and chapter work.
+            </p>
           </div>
           <div className="project-cards-grid">
             {otherProjects.map((project) => {
@@ -176,20 +215,21 @@ export function ProjectSelectionPage() {
                 >
                   <div className="project-card-title">{project.title}</div>
                   <div className="project-card-meta">
-                    {project.created_at && <span>Created {new Date(project.created_at).toLocaleDateString()}</span>}
-                    {activity && <span>Active {formatRelativeTime(activity)}</span>}
+                    {project.created_at && <span className="project-card-meta-item">Started {new Date(project.created_at).toLocaleDateString()}</span>}
+                    {activity && <span className="project-card-meta-item">Last activity {formatRelativeTime(activity)}</span>}
                   </div>
+                  <p className="project-card-summary">{projectStateSummary(project)}</p>
                   <div className="project-card-badges">
-                    <Badge label={project.status} variant={statusVariant(project.status)} />
+                    <Badge label={formatStatusLabel(project.status)} variant={statusVariant(project.status)} />
                     {isCurrent && <Badge label="Current" variant="success" />}
                   </div>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm project-card-open-button"
                     onClick={() => handleSelectProject(project.project_id, project.title)}
-                    aria-label={`Open overview for ${project.title}`}
+                    aria-label={`Continue project ${project.title}`}
                   >
-                    Open overview
+                    Continue project
                   </button>
                 </article>
               );

@@ -24,11 +24,16 @@ describe('ProjectSetupPage seed fields', () => {
     vi.clearAllMocks();
   });
 
-  it('renders all seed input fields', () => {
+  it('renders all seed input fields', async () => {
     renderWithProviders(<ProjectSetupPage />);
 
     // Working title
     expect(screen.getByPlaceholderText(/The Last Cartographer/)).toBeInTheDocument();
+    // Optional fields are hidden until expanded
+    expect(screen.getByRole('button', { name: /customize setup/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Select a genre/)).not.toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole('button', { name: /customize setup/i }));
     // Genre dropdown
     expect(screen.getByText(/Select a genre/)).toBeInTheDocument();
     // Target chapter count
@@ -38,7 +43,7 @@ describe('ProjectSetupPage seed fields', () => {
     // Structure model dropdown
     expect(screen.getByText(/Select a framework/)).toBeInTheDocument();
     // Short premise textarea
-    expect(screen.getByPlaceholderText(/one-sentence description/)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/One sentence about your novel's core conflict/)).toBeInTheDocument();
     // Mode cards
     expect(screen.getByText('Hybrid')).toBeInTheDocument();
     expect(screen.getByText('Quick Draft')).toBeInTheDocument();
@@ -59,8 +64,8 @@ describe('ProjectSetupPage seed fields', () => {
   it('shows short mode descriptions', async () => {
     renderWithProviders(<ProjectSetupPage />);
 
-    expect(screen.getByText(/Recommended for most projects/i)).toBeInTheDocument();
-    expect(screen.getByText(/Lock Blueprint before drafting/i)).toBeInTheDocument();
+    expect(screen.getByText(/Plan with guidance, draft with context/i)).toBeInTheDocument();
+    expect(screen.getByText(/jump into chapter drafting with a leaner writing path/i)).toBeInTheDocument();
   });
 
   it('navigates to /blueprint after project creation (not /new-run)', async () => {
@@ -77,13 +82,14 @@ describe('ProjectSetupPage seed fields', () => {
     renderWithProviders(<ProjectSetupPage />);
 
     await user.type(screen.getByPlaceholderText(/The Last Cartographer/), 'My Novel');
+    await user.click(screen.getByRole('button', { name: /customize setup/i }));
     await user.selectOptions(screen.getByRole('combobox', { name: /Genre/i }), 'Fantasy');
     await user.clear(screen.getByPlaceholderText('e.g., 25'));
     await user.type(screen.getByPlaceholderText('e.g., 25'), '24');
     await user.clear(screen.getByPlaceholderText('e.g., 80000'));
     await user.type(screen.getByPlaceholderText('e.g., 80000'), '90000');
     await user.selectOptions(screen.getByRole('combobox', { name: /Story structure model/i }), 'Three-Act Structure');
-    await user.type(screen.getByPlaceholderText(/one-sentence description/), 'A mapmaker must outrun an empire.');
+    await user.type(screen.getByPlaceholderText(/One sentence about your novel's core conflict/), 'A mapmaker must outrun an empire.');
     await user.click(screen.getByRole('button', { name: /Create Project/i }));
 
     expect(createProject).toHaveBeenCalledWith({

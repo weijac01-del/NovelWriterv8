@@ -32,6 +32,12 @@ function getRecentDocumentLabel(doc: {
     ? extractChapterNumber(doc.artifact_id) ?? extractChapterNumber(doc.producer_step)
     : null;
 
+  const producerStepLabel = doc.producer_step
+    ? doc.producer_step
+      .replace(/[_-]+/g, ' ')
+      .replace(/\b\w/g, (match) => match.toUpperCase())
+    : null;
+
   let baseLabel: string;
   switch (type) {
     case 'novel_spec':
@@ -61,7 +67,7 @@ function getRecentDocumentLabel(doc: {
       break;
     default:
       baseLabel = formatArtifactType(type) === 'Document'
-        ? 'Document'
+        ? (producerStepLabel ? `${producerStepLabel} Notes` : 'Project Notes')
         : formatArtifactType(type);
       break;
   }
@@ -177,12 +183,16 @@ export function DashboardPage() {
       return { ...stage, done: normalizedDone };
     });
   }, [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked]);
-  const completedStages = handoff?.progress?.completed ?? progressStages.filter((s) => s.done).length;
-  const progressPercent = handoff?.progress?.percent ?? Math.round((completedStages / progressStages.length) * 100);
-  const derivedCurrentStage = handoff?.progress?.current_stage
-    ?? progressStages.find((s) => !s.done)?.label
-    ?? 'Complete';
-  const currentStage = derivedCurrentStage;
+  const completedStages = progressStages.filter((s) => s.done).length;
+  const progressPercent = Math.round((completedStages / progressStages.length) * 100);
+  const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
+  const canonicalCurrentStage = handoff?.progress?.current_stage?.trim();
+  const currentStage = canonicalCurrentStage && (
+    (canonicalCurrentStage === 'Complete' && derivedCurrentStage === 'Complete')
+    || canonicalCurrentStage === derivedCurrentStage
+  )
+    ? canonicalCurrentStage
+    : derivedCurrentStage;
 
   const recentDocuments = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
@@ -210,6 +220,30 @@ export function DashboardPage() {
   const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && (runsQuery.data?.runs.length ?? 0) === 0;
 
   const draftingBlocked = !draftAllowed;
+  // Post-drafting stage flags — shared by both nextStepGuidance and primaryAction
+  const qaAlreadyPassed = handoff?.qa_passed ?? false;
+  const revisionAlreadyApplied = handoff?.revision_applied ?? false;
+  const allPacketsDrafted =
+    chapterProgress.totalPackets > 0 &&
+    chapterProgress.draftedPackets >= chapterProgress.totalPackets;
+  const nextStepGuidance = (() => {
+    if (isExportReady) return 'Your manuscript has cleared readiness checks. Open Export to package the latest approved draft.';
+    if (!isSpecLocked) return 'Lock Blueprint to confirm your story direction before drafting and release checks.';
+    if (!(handoff?.planning_ready ?? false)) return 'Complete Planning so every chapter packet is ready before you draft.';
+    // Post-drafting stages: later stages checked first so the most advanced reached state wins
+    if (revisionAlreadyApplied) {
+      return 'Revision is complete. Prepare your manuscript for export — resolve any remaining blockers to unlock export.';
+    }
+    if (qaAlreadyPassed) {
+      return 'Editorial review passed. Apply the revision plan to finalize your manuscript before export.';
+    }
+    if (allPacketsDrafted) {
+      return 'All chapter packets are drafted. Run Editorial Review to assess your manuscript.';
+    }
+    return chapterProgress.totalPackets > 0
+      ? `Draft the next chapter packet (${chapterProgress.draftedPackets}/${chapterProgress.totalPackets} drafted).`
+      : 'Start drafting in Writing Studio to create your first chapter draft.';
+  })();
   const primaryAction = (() => {
     if (isExportReady) {
       return { label: 'Open Export', route: '/export', variant: 'btn-primary' };
@@ -219,6 +253,16 @@ export function DashboardPage() {
     }
     if (!(handoff?.planning_ready ?? false)) {
       return { label: 'Complete Planning', route: '/planning', variant: 'btn-primary' };
+    }
+    // Post-drafting stages: later stages checked first so the most advanced reached state wins
+    if (revisionAlreadyApplied) {
+      return { label: 'Prepare Export', route: '/export', variant: 'btn-primary' };
+    }
+    if (qaAlreadyPassed) {
+      return { label: 'Apply Revision', route: '/new-run', variant: 'btn-primary' };
+    }
+    if (allPacketsDrafted) {
+      return { label: 'Run Editorial Review', route: '/new-run', variant: 'btn-primary' };
     }
     return { label: 'Continue Writing', route: '/workstation', variant: 'btn-primary' };
   })();
@@ -249,7 +293,7 @@ export function DashboardPage() {
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             {currentStage === 'Complete'
               ? 'All major stages are complete.'
-              : `Current stage: ${currentStage}.`}
+              : `Current stage: ${currentStage}. ${completedStages} of ${progressStages.length} stages are complete.`}
           </p>
         </div>
       </div>
@@ -282,9 +326,7 @@ export function DashboardPage() {
         </div>
         <div className="card-body">
           <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-            {currentStage === 'Complete'
-              ? 'Your project is ready. Export when you are ready to publish.'
-              : `Focus on ${currentStage} to move this project forward.`}
+            {nextStepGuidance}
           </p>
           <div className="flex gap-2 flex-wrap">
             <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(buildProjectPath(primaryAction.route, currentProjectId))}>
@@ -374,12 +416,14 @@ export function DashboardPage() {
       </div>
 
       {/* Recent Writing Activity */}
-      {recentDocuments.length > 0 && (
-        <div className="card mb-4" data-testid="recent-document-activity">
-          <div className="card-header">
-            <h3 className="card-title">Recent Writing Activity</h3>
-          </div>
-          <div className="card-body">
+      <div className="card mb-4" data-testid="recent-document-activity">
+        <div className="card-header">
+          <h3 className="card-title">Recent Writing Activity</h3>
+        </div>
+        <div className="card-body">
+          {recentDocuments.length === 0 ? (
+            <p className="text-sm text-muted">No recent writing activity yet. Start in Blueprint or Planning Studio to build project momentum.</p>
+          ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr>
@@ -411,9 +455,9 @@ export function DashboardPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          )}
         </div>
-      )}
+      </div>
 
       {/* Progress summary */}
       {handoff && (
@@ -434,7 +478,13 @@ export function DashboardPage() {
               </div>
             )}
             <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
-              {artifactTotals.total > 0 && <Badge label={`Documents ${artifactTotals.total}`} variant="neutral" />}
+              {chapterProgress.totalPackets > 0 && (
+                <Badge label={`Chapter packets ${chapterProgress.totalPackets}`} variant="neutral" />
+              )}
+              {chapterProgress.totalPackets > 0 && (
+                <Badge label={`Drafted chapters ${chapterProgress.draftedPackets}`} variant="neutral" />
+              )}
+              {artifactTotals.locked > 0 && <Badge label={`Locked documents ${artifactTotals.locked}`} variant="neutral" />}
               {blockers.length > 0 && <Badge label={`Needs Attention ${blockers.length}`} variant="error" />}
             </div>
             <div className="text-xs text-muted" style={{ marginBottom: '0.75rem' }}>

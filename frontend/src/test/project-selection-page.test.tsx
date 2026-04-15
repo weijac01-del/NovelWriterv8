@@ -55,6 +55,8 @@ describe('project selection page', () => {
     // Should show both projects as cards and no duplicate creation CTA
     expect(screen.getByText('Second Project')).toBeInTheDocument();
     expect(screen.getByText(/Need a new one\? Use/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Mode: Hybrid/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Drafting is active for this project/i)).not.toBeInTheDocument();
     expect(screen.getAllByText('Test Project')).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
@@ -91,7 +93,7 @@ describe('project selection page', () => {
       { preserveProjectContext: true },
     );
 
-    await user.click(await screen.findByRole('button', { name: /open overview for second project/i }));
+    await user.click(await screen.findByRole('button', { name: /continue project second project/i }));
 
     expect(await screen.findByText('Dashboard Route')).toBeInTheDocument();
     expect(useAppStore.getState().currentProjectId).toBe('PROJ-002');

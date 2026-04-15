@@ -54,9 +54,9 @@ export function SettingsPage() {
     return (
       <EmptyState
         variant="error"
-        title="Couldn’t load writing engine settings"
-        message="Provider configuration is currently unavailable."
-        detail="Retry to restore provider status."
+        title="Couldn’t load writing tool settings"
+        message="Your writing tool configuration is temporarily unavailable."
+        detail="Retry to restore your available tools."
         action={{ label: 'Retry', onClick: () => refetch() }}
       />
     );
@@ -70,11 +70,11 @@ export function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Choose your appearance and manage writing engines.</p>
+          <p className="page-subtitle">Choose your appearance and manage your writing tools.</p>
         </div>
       </div>
 
-      <Card title="Appearance" subtitle="Choose your preferred color theme.">
+      <Card title="Appearance" subtitle="Pick the theme you want while writing.">
         <div className="appearance-segmented-control" role="tablist" aria-label="Theme appearance">
           {THEME_OPTIONS.map((option) => {
             const active = theme === option.key;
@@ -101,10 +101,10 @@ export function SettingsPage() {
       </Card>
 
       <div style={{ marginTop: 'var(--space-4)' }}>
-        <Card title="Writing engines" subtitle="Manage the engines used while you write.">
+        <Card title="Writing tools" subtitle="Choose which writing tools are ready when you start a session.">
           <div className="settings-engine-header">
             <p className="settings-engine-summary">
-              <strong>{providers.length}</strong> configured · <strong>{availableProviders}</strong> ready
+              <strong>{availableProviders}</strong> ready now · <strong>{providers.length}</strong> connected
             </p>
             <button
               className={`btn btn-ghost btn-sm settings-advanced-toggle ${showTechnical ? 'is-open' : ''}`}
@@ -112,9 +112,10 @@ export function SettingsPage() {
               aria-expanded={showTechnical}
             >
               {showTechnical ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-              <span>{showTechnical ? 'Hide provider details' : 'Show provider details'}</span>
+              <span>{showTechnical ? 'Hide technical details' : 'Show technical details'}</span>
             </button>
           </div>
+          <p className="settings-engine-intro">These tools become available in Workflow and Writing Studio when they are ready.</p>
 
           <div className="settings-engine-list">
             {providers.map((provider) => {
@@ -126,7 +127,7 @@ export function SettingsPage() {
                     <strong>{provider.display_name}</strong>
                     <Badge label={status.label} variant={status.variant} />
                   </div>
-                  <p className="settings-engine-hint">Status and connection details for this engine.</p>
+                  <p className="settings-engine-hint">{status.label === 'Ready' ? 'Use this tool for drafting and revision help.' : 'This tool is saved but currently unavailable.'}</p>
                   {showTechnical && technical.length > 0 && (
                     <div className="provider-details-grid settings-provider-details-grid">
                       {technical.map(([key, value]) => (
@@ -143,9 +144,9 @@ export function SettingsPage() {
 
             {providers.length === 0 && (
                 <EmptyState
-                  title="No writing engines available"
-                message="Connect at least one writing engine to use Workflow and Writing Studio."
-                detail="Once a provider is configured, its status and availability will appear here."
+                  title="No writing tools available"
+                message="Connect at least one writing tool to start Workflow or Writing Studio sessions."
+                detail="Once connected, tools will appear here with availability status."
               />
             )}
           </div>

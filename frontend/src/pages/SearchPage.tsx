@@ -8,10 +8,17 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { formatSearchResultKind } from '../utils/displayLabels';
 
 const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
-  all: 'Search projects, workflows, and documents.',
-  run: 'Show workflow results only.',
-  artifact: 'Show document results only.',
+  all: 'Search projects and documents together, with workflow runs included.',
+  run: 'Find workflow checkpoints and resumable runs.',
+  artifact: 'Find Blueprint, planning, and draft documents.',
 };
+
+const QUICK_SEARCH_SUGGESTIONS = [
+  'Chapter 12 draft',
+  'Archive Siege chapter packet',
+  'Latest editorial review',
+  'Runtime Quick Draft run',
+];
 
 export function SearchPage() {
   const navigate = useNavigate();
@@ -20,6 +27,7 @@ export function SearchPage() {
   const initial = searchParams.get('q') ?? '';
   const [query, setQuery] = useState(initial);
   const [scope, setScope] = useState<'all' | 'run' | 'artifact'>('all');
+  const [recentQueries, setRecentQueries] = useState<string[]>([]);
 
   useEffect(() => {
     const input = document.getElementById('search-page-input');
@@ -33,6 +41,16 @@ export function SearchPage() {
     if (query.trim()) next.set('q', query.trim());
     setSearchParams(next, { replace: true });
   }, [query, setSearchParams]);
+
+  useEffect(() => {
+    if (!query.trim()) return;
+    const value = query.trim();
+    setRecentQueries((current) => {
+      if (current[0] === value) return current;
+      const withoutDuplicate = current.filter((q) => q !== value);
+      return [value, ...withoutDuplicate].slice(0, 4);
+    });
+  }, [query]);
 
   const searchQuery = useQuery({
     queryKey: ['global-search', query],
@@ -80,8 +98,8 @@ export function SearchPage() {
             <p className="text-xs text-muted">Type one more character to start searching.</p>
           )}
           <div className="search-scope-toggle" role="group" aria-label="Search scope">
-            <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('all')}>All</button>
-            <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('run')}>Workflows</button>
+            <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('all')}>All results</button>
+            <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('run')}>Workflow runs</button>
             <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('artifact')}>Documents</button>
           </div>
           <p className="text-xs text-muted">{SCOPE_DESCRIPTIONS[scope]}</p>
@@ -90,7 +108,27 @@ export function SearchPage() {
 
       {query.trim().length < 2 ? (
         <div className="search-empty-note">
-          Start typing to search by project, workflow, or document.
+          <p className="search-empty-title">Start with a quick search</p>
+          <p className="search-empty-body">Look up chapter packets, workflow runs, and project documents from one place.</p>
+          <div className="search-suggestion-row">
+            {QUICK_SEARCH_SUGGESTIONS.map((suggestion) => (
+              <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => setQuery(suggestion)}>
+                {suggestion}
+              </button>
+            ))}
+          </div>
+          {recentQueries.length > 0 && (
+            <div>
+              <p className="text-xs text-muted" style={{ marginTop: '0.7rem', marginBottom: '0.35rem' }}>Recent</p>
+              <div className="search-suggestion-row">
+                {recentQueries.map((recent) => (
+                  <button key={recent} type="button" className="search-suggestion-chip" onClick={() => setQuery(recent)}>
+                    {recent}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : searchQuery.isLoading ? (
         <LoadingSpinner message="Searching..." />
@@ -100,7 +138,7 @@ export function SearchPage() {
             <h3 className="card-title">Results ({results.length})</h3>
           </div>
           {results.length === 0 ? (
-            <div className="search-empty-note">No matches yet. Try a broader term or switch the result scope.</div>
+            <div className="search-empty-note">No matches yet. Try a project title, chapter name, or broader phrase.</div>
           ) : (
             <div className="space-y-3">
               {Object.entries(grouped).map(([kind, items]) => (

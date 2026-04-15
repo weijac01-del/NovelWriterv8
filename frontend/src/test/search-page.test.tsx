@@ -21,7 +21,10 @@ describe('SearchPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Search scope' })).toBeInTheDocument();
-    expect(screen.getByText(/Start typing to search by project, workflow, or document/i)).toBeInTheDocument();
+    expect(screen.getByText(/Start with a quick search/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /chapter 12 draft/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /all results/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /workflow runs/i })).toBeInTheDocument();
 
     const input = screen.getByLabelText('Project, workflow, and document search');
     await waitFor(() => {

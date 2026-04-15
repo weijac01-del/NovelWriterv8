@@ -3,6 +3,9 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Post-drafting Next-step guidance correction in Project Overview: added stage-aware branching (all-drafted → editorial review, qa_passed → revision, revision_applied → export prep) with matching tests. No canonical product behavior or open issue scope changed."
+related_code_paths: ["frontend/src/pages/DashboardPage.tsx", "frontend/src/test/dashboard-page.test.tsx"]
+verification_summary: ["cd frontend && npm test -- --run src/test/dashboard-page.test.tsx (12 tests passed)", "cd frontend && npx tsc -b --noEmit (passed)"]
 justification: "Prompt 2 follow-up: reconciles Blueprint modal eyebrow token back to canonical 'Blueprint Section' per terminology policy, and updates blueprint-depth.test.tsx to handle multiple Archive Siege occurrences introduced by the section-card summary feature. No architecture, schema, or open-issue scope was changed."
 related_code_paths: ["frontend/src/components/blueprint/BlueprintSectionModal.tsx", "frontend/src/test/blueprint-depth.test.tsx"]
 verification_summary: ["cd frontend && npx vitest run src/test/blueprint-depth.test.tsx src/test/blueprint-locked-state.test.tsx src/test/export-release-flow.test.tsx src/test/blueprint-planning-docs.test.tsx src/test/blueprint-child-payload-truth.test.tsx src/test/blueprint-fresh-project.test.tsx", "cd frontend && npx tsc -b --noEmit"]
