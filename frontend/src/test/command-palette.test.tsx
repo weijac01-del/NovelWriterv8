@@ -376,9 +376,9 @@ describe('AppLayout — nav active states', () => {
     expect(planningLink).not.toHaveClass('active');
   });
 
-  it('marks the Project Overview link as active on /runs (child view)', () => {
+  it('marks the Guided Workflow link as active on /runs (child view)', () => {
     renderShell('/runs');
-    const link = screen.getByRole('link', { name: /project overview/i });
+    const link = screen.getByRole('link', { name: /guided workflow/i });
     expect(link).toHaveClass('active');
   });
 

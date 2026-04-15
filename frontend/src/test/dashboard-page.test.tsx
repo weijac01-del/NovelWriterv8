@@ -257,9 +257,9 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(
-      await screen.findByText('Open a project to start using Project Overview.'),
+      await screen.findByText('Choose a project to continue in Project Overview.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Choose Project' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Choose a project' })).toBeInTheDocument();
     expect(getRuns).not.toHaveBeenCalled();
     expect(getArtifacts).not.toHaveBeenCalled();
   });
@@ -277,10 +277,10 @@ describe('dashboard project context behavior', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
     expect(
-      await screen.findByText('This project could not be found.'),
+      await screen.findByText('That project link is no longer available.'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('The project "PROJ-MISSING" is no longer available or the link is incorrect. Choose an existing project to continue your work.'),
+      screen.getByText('The project "PROJ-MISSING" is not available in this workspace anymore. Choose another project to keep writing.'),
     ).toBeInTheDocument();
   });
 

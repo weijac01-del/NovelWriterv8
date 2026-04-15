@@ -40,7 +40,7 @@ describe('app routes', () => {
     expect(window.location.pathname).toBe('/projects');
     expect(window.location.search).toContain('project_gate=1');
     expect(decodeURIComponent(window.location.search)).toContain('return_to=/runs?filter=active');
-    expect(screen.getByText('Open an existing project or create a new one to get started.')).toBeInTheDocument();
+    expect(screen.getByText('We couldn’t reopen that project. Choose an existing project or start a new one to continue.')).toBeInTheDocument();
   });
 
 

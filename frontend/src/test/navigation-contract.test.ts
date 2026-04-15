@@ -17,6 +17,7 @@ describe('navigation contract', () => {
   it('keeps project rail limited to project actions', () => {
     expect(PROJECT_NAV_ITEMS.map((item) => item.to)).toEqual([
       '/dashboard',
+      '/new-run',
       '/blueprint',
       '/workstation',
       '/planning',
@@ -25,10 +26,11 @@ describe('navigation contract', () => {
     expect(PROJECT_NAV_ITEMS.every((item) => item.scope === 'project')).toBe(true);
     expect(PROJECT_NAV_ITEMS.every((item) => item.ariaLabel.includes('project action'))).toBe(true);
     expect(PROJECT_NAV_ITEMS.map((item) => item.tooltip)).toEqual([
-      'Overview, progress, and next steps.',
-      'Shape the book in Blueprint.',
+      'Return to the project hub and next steps.',
+      'Start or revisit the guided path for this project.',
+      'Shape the governed story foundation in Blueprint.',
       'Draft chapter prose with Blueprint and Planning beside it.',
-      'Build chapter packets and planning documents.',
+      'Refine chapter packets and planning documents.',
       'Prepare the final export package.',
     ]);
   });

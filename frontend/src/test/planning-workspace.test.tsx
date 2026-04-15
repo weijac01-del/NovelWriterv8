@@ -14,14 +14,15 @@ vi.mock('../hooks/useResolvedProject', () => ({
 }));
 
 describe('legacy planning route', () => {
-  it('redirects old run-scoped planning routes to the canonical Planning Studio surface', async () => {
+  it('renders a Planning Studio handoff instead of a competing run-scoped planning home', async () => {
     renderWithProviders(
       <Routes>
         <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
-        <Route path="/planning" element={<div>planning studio landing</div>} />
       </Routes>,
       ['/runs/RUN-1/planning'],
     );
-    expect(await screen.findByText('planning studio landing')).toBeInTheDocument();
+    expect(await screen.findByText(/Planning handoff for this guided session/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open Planning Studio/i })).toHaveAttribute('href', '/planning?project_id=PROJ-001');
+    expect(screen.getByRole('link', { name: /Back to session summary/i })).toHaveAttribute('href', '/runs/RUN-1?project_id=PROJ-001');
   });
 });

@@ -205,17 +205,17 @@ describe('Golden Path — Launch Step', () => {
   it('renders the launch form with required controls', () => {
     renderGoldenPath();
 
-    expect(screen.getByRole('heading', { level: 2, name: /Start a New Novel Project/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Start your guided project setup/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/Working Title/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Genre/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Story Seed/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Start Guided Workflow/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start guided setup/i })).toBeInTheDocument();
   });
 
   it('disables launch button when project name is empty', () => {
     renderGoldenPath();
 
-    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
+    const button = screen.getByRole('button', { name: /Start guided setup/i });
     expect(button).toBeDisabled();
   });
 
@@ -226,15 +226,15 @@ describe('Golden Path — Launch Step', () => {
     const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'My Test Novel');
 
-    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
+    const button = screen.getByRole('button', { name: /Start guided setup/i });
     expect(button).toBeEnabled();
   });
 
   it('surfaces a workflow explainer without pinning copy', () => {
     renderGoldenPath();
 
-    expect(screen.getByRole('heading', { level: 3, name: /Quick preview/i })).toBeInTheDocument();
-    expect(screen.getByText(/choose a concept, review your Blueprint/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /What happens next/i })).toBeInTheDocument();
+    expect(screen.getByText(/review concept options, lock your Blueprint/i)).toBeInTheDocument();
   });
 
   it('calls createRun when form is submitted with AI drafting enabled by default', async () => {
@@ -245,7 +245,7 @@ describe('Golden Path — Launch Step', () => {
     const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'My Test Novel');
 
-    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
+    const button = screen.getByRole('button', { name: /Start guided setup/i });
     await user.click(button);
 
     expect(mockCreateRun).toHaveBeenCalledWith(expect.objectContaining({
@@ -270,7 +270,7 @@ describe('Golden Path — Concept Selection', () => {
     const input = screen.getByLabelText(/Working Title/);
     await user.type(input, 'Progress Test');
 
-    const button = screen.getByRole('button', { name: /Start Guided Workflow/i });
+    const button = screen.getByRole('button', { name: /Start guided setup/i });
     await user.click(button);
 
     await waitFor(() => {
@@ -286,7 +286,7 @@ describe('Golden Path — Concept Selection', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Stages Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
     await waitFor(() => {
       expect(screen.getByText('Proxy Past')).toBeInTheDocument();
     });
@@ -313,7 +313,7 @@ describe('Golden Path — Results Step', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Results Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     // Should transition to blueprint review
@@ -332,7 +332,7 @@ describe('Golden Path — Results Step', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText(/Your novel project is ready/)).toBeInTheDocument();
+      expect(screen.getByText(/Your guided draft is ready/i)).toBeInTheDocument();
     });
   });
 
@@ -355,7 +355,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Launch Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
@@ -383,7 +383,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Health Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
 
     await waitFor(() => {
@@ -414,11 +414,11 @@ describe('Golden Path — Error States', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Error Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
 
     // Should stay on launch step
     await waitFor(() => {
-      expect(screen.getByText('Start a New Novel Project')).toBeInTheDocument();
+      expect(screen.getByText('Start your guided project setup')).toBeInTheDocument();
     });
   });
 
@@ -442,7 +442,7 @@ describe('Golden Path — Error States', () => {
     renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Fail Test');
-    await user.click(screen.getByRole('button', { name: /Start Guided Workflow/i }));
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
     await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
     await waitFor(() => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
@@ -451,8 +451,8 @@ describe('Golden Path — Error States', () => {
     await user.click(screen.getByRole('button', { name: /Lock Blueprint and continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Partial Project Files/)).toBeInTheDocument();
-      expect(screen.getByText('Workflow failed')).toBeInTheDocument();
+      expect(screen.getByText(/Guided pass stopped early/i)).toBeInTheDocument();
+      expect(screen.getByText(/Here's what the project produced before the guided pass stopped\./i)).toBeInTheDocument();
     });
   });
 

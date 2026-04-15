@@ -53,7 +53,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-002');
 
     await waitFor(() => {
-      expect(screen.getByText('concept_evaluation')).toBeInTheDocument();
+      expect(screen.getByText('Concept Review')).toBeInTheDocument();
     });
     // 1200ms → "1.2s", 65000ms → "1.1m"
     expect(screen.getByText(/1\.2s/)).toBeInTheDocument();
@@ -75,14 +75,13 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-003');
 
     await waitFor(() => {
-      expect(screen.getByText('concept_evaluation')).toBeInTheDocument();
+      expect(screen.getByText('Concept Review')).toBeInTheDocument();
     });
     // Should show status but not an empty " — " string
     expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
   });
 
-  // WS-4A — What's Next? card in RunDetailPage
-  it('shows What\'s Next card for completed runs', async () => {
+  it('shows next-step card for completed runs', async () => {
     vi.mocked(getRunDetail).mockResolvedValue({
       checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
       timeline: [],
@@ -95,10 +94,9 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-004');
 
     await waitFor(() => {
-      expect(screen.getByText("What's Next?")).toBeInTheDocument();
+      expect(screen.getByText(/What to do next/i)).toBeInTheDocument();
     });
-    // Should show action buttons
-    expect(screen.getByRole('button', { name: /Start New Project/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Browse session documents/i })).toBeInTheDocument();
   });
 
   it('does not show What\'s Next card for running workflows', async () => {
@@ -116,7 +114,7 @@ describe('run detail page truth', () => {
     await waitFor(() => {
       expect(screen.getAllByText(/In Progress|Running/i).length).toBeGreaterThan(0);
     });
-    expect(screen.queryByText("What's Next?")).not.toBeInTheDocument();
+    expect(screen.queryByText(/What to do next/i)).not.toBeInTheDocument();
   });
 
   it('shows elapsed time for running runs', async () => {
@@ -175,7 +173,7 @@ describe('run detail page truth', () => {
     await waitFor(() => {
       expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
-    expect(screen.queryByText(/Data may be stale/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/summary may be stale/i)).not.toBeInTheDocument();
   });
 
   it('shows stale warning for running runs when updated_at is old', async () => {
@@ -195,7 +193,7 @@ describe('run detail page truth', () => {
     renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-009');
 
     await waitFor(() => {
-      expect(screen.getByText(/Data may be stale/)).toBeInTheDocument();
+      expect(screen.getByText(/summary may be stale/i)).toBeInTheDocument();
     });
   });
 
@@ -248,8 +246,7 @@ describe('run detail page truth', () => {
       expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
     });
 
-    // The breadcrumb link to "Workflow History" must not include a project_id
-    const breadcrumbLink = screen.getByRole('link', { name: /Workflow History/i });
+    const breadcrumbLink = screen.getByRole('link', { name: /Guided Workflow/i });
     expect(breadcrumbLink).toBeInTheDocument();
     const href = breadcrumbLink.getAttribute('href') ?? '';
     expect(href).not.toContain('project_id');

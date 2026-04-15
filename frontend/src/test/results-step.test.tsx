@@ -242,8 +242,8 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Workflow complete — project needs attention/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Your novel project is ready!/i)).not.toBeInTheDocument();
+    expect(await screen.findByText(/Guided pass complete — review before export/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Your guided draft is ready/i)).not.toBeInTheDocument();
   });
 
   it('shows ready celebration only when export-ready', async () => {
@@ -285,8 +285,8 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Your novel project is ready!/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/ready for export/i).length).toBeGreaterThan(0);
+    expect(await screen.findByText(/Your guided draft is ready/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/continue in the writer surfaces or export when you/i).length).toBeGreaterThan(0);
   });
 
   it('shows manuscript presence from export files when no artifact IDs match', async () => {
@@ -435,8 +435,8 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Workflow complete — project needs attention/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Your novel project is ready!/i)).not.toBeInTheDocument();
+    expect(await screen.findByText(/Guided pass complete — review before export/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Your guided draft is ready/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Project is ready for export/i)).not.toBeInTheDocument();
   });
 
@@ -544,7 +544,7 @@ describe('results step', () => {
     expect(screen.queryByText('other-project.epub')).not.toBeInTheDocument();
   });
 
-  // Prioritized action checklist scenarios
+  // Recommended next-step scenarios
   it('shows editorial issue action first when hasEditorialIssues is true', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue({
       project_id: 'PROJ-777',
@@ -589,7 +589,7 @@ describe('results step', () => {
     // Export blocker action should also be present
     expect(screen.getByText(/Clear export blockers before downloading the final package/i)).toBeInTheDocument();
     // The editorial action should appear before the export action in the list
-    const checklist = (await screen.findByText(/Prioritized action checklist/i))
+    const checklist = (await screen.findByText(/Recommended next steps/i))
       .closest('div')?.textContent ?? '';
     const editorialIdx = checklist.indexOf('Resolve editorial findings');
     const exportIdx = checklist.indexOf('Clear export blockers');
@@ -732,7 +732,7 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Project is ready for export/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Proceed to final export package and archive project outputs/i)).toBeInTheDocument();
     expect(screen.getAllByText(/All checks have passed\. Download your finished project below\./i)).toHaveLength(1);
   });
 
@@ -804,7 +804,7 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Your novel project is ready!/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Your guided draft is ready/i)).toBeInTheDocument();
     expect(screen.queryByText(/^Chapter Drafts$/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Manuscript Output/i)).toBeInTheDocument();
   });
