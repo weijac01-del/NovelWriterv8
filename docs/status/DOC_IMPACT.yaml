@@ -3,6 +3,17 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Scoped Guided Workflow UI refinement only: widened the Review & Lock Blueprint step locally, added page-specific responsive framing, and restored deliberate empty-state rendering for missing Blueprint review data without changing workflow logic, routes, locking behavior, data contracts, or contributor-truth docs."
+related_code_paths:
+  - "frontend/src/pages/GoldenPathPage.tsx"
+  - "frontend/src/components/golden-path/SpecReviewStep.tsx"
+  - "frontend/src/styles/global.css"
+  - "frontend/src/test/golden-path.test.tsx"
+verification_summary:
+  - "cd frontend && npm test -- src/test/golden-path.test.tsx"
+  - "cd frontend && npx eslint src/pages/GoldenPathPage.tsx src/components/golden-path/SpecReviewStep.tsx src/test/golden-path.test.tsx"
+  - "cd frontend && npx tsc -b --noEmit (fails in pre-existing unrelated file src/pages/ExportPage.tsx because formatArtifactType and formatQueueState are unused imports)"
+  - "Local static preview verified light/dark, wide/tablet, valid/invalid, and empty-promise/empty-cast states at /tmp/spec-review-preview/index.html; screenshot reference: https://github.com/user-attachments/assets/c49e0873-bc37-4e4f-b92b-449984115aba"
 justification: "Scoped frontend audit plus surgical Planning Studio notes-padding fix only: adjusted the Planning Notes/Sequence Notes textarea styling hook inside the existing Planning Studio page without changing product behavior, contributor-truth docs, or the active issue ledger."
 related_code_paths:
   - "frontend/src/pages/PlanningHubPage.tsx"

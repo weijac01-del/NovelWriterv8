@@ -288,11 +288,13 @@ export function GoldenPathPage() {
     );
   }
 
+  const isSpecReviewStep = step === 'spec-review';
+
   return (
-    <div className="gp-page">
+    <div className={`gp-page${isSpecReviewStep ? ' gp-page--spec-review' : ''}`}>
       <StepIndicator current={step} />
 
-      <div className="gp-page-content">
+      <div className={`gp-page-content${isSpecReviewStep ? ' gp-page-content--spec-review' : ''}`}>
         {step === 'launch' && (
           <LaunchStep
             onLaunch={handleLaunch}

@@ -361,7 +361,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
   it('requires explicit approval before a valid blueprint can be locked', async () => {
     const user = userEvent.setup();
 
-    renderGoldenPath();
+    const { container } = renderGoldenPath();
 
     await user.type(screen.getByLabelText(/Working Title/), 'Launch Test');
     await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
@@ -371,11 +371,43 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
+    expect(container.querySelector('.gp-page--spec-review')).toBeTruthy();
+    expect(container.querySelector('.gp-page-content--spec-review')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Edit in Blueprint/i })).toHaveAttribute('href', '/blueprint?project_id=PROJ-001&focus=SPEC-001');
+
     const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
     expect(lockButton).toBeDisabled();
     expect(screen.getByText(/Confirm your review above to lock the Blueprint/i)).toBeInTheDocument();
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     expect(lockButton).toBeEnabled();
+  });
+
+  it('renders deliberate empty states for missing reader promise and cast data', async () => {
+    const user = userEvent.setup();
+    mockGreenlight.mockResolvedValue({
+      ...specReviewResponse,
+      spec_summary: {
+        ...specReviewResponse.spec_summary,
+        promise: null,
+        setting: null,
+        characters: [],
+      },
+    } as never);
+
+    renderGoldenPath();
+
+    await user.type(screen.getByLabelText(/Working Title/), 'Empty State Test');
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
+
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Reader Promise')).toBeInTheDocument();
+    expect(screen.getByText(/make the reader payoff explicit before locking/i)).toBeInTheDocument();
+    expect(screen.getByText(/World and setting details will be populated once the Blueprint is fully generated/i)).toBeInTheDocument();
+    expect(screen.getByText(/Review your story seed if you expected a cast/i)).toBeInTheDocument();
   });
 
   it('invalid blueprints never render a ready header', async () => {

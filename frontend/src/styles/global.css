@@ -2336,8 +2336,17 @@ img, svg {
   margin: 0 auto;
 }
 
+.gp-page--spec-review {
+  max-width: min(1040px, calc(100vw - 2rem));
+}
+
 .gp-page-content {
   animation: gp-fadeIn 0.3s ease;
+}
+
+.gp-page-content--spec-review {
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 @keyframes gp-fadeIn {
@@ -3733,29 +3742,172 @@ img, svg {
   margin: var(--space-1) 0 0;
 }
 
-/* ----- Blueprint review panels (SpecReviewStep) ----- */
-.gp-spec-review-panels {
+/* ----- Review & Lock Blueprint page (SpecReviewStep) ----- */
+
+.gp-spec-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Zone 1: Checkpoint header */
+
+.gp-spec-review-state {
+  margin-bottom: var(--space-3);
+}
+
+.gp-spec-review-state-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.01em;
+}
+
+.gp-spec-review-state-badge--ready {
+  background: var(--color-bg-success);
+  color: var(--color-text-success);
+}
+
+.gp-spec-review-state-badge--issues {
+  background: var(--color-bg-error);
+  color: var(--color-text-error);
+}
+
+.gp-spec-review-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+  line-height: var(--leading-tight);
+}
+
+.gp-spec-review-subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-relaxed);
+}
+
+.gp-spec-review-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.gp-spec-review-meta-item {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-medium);
+}
+
+.gp-spec-review-meta-sep {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  user-select: none;
+}
+
+/* Readiness issues block */
+
+.gp-spec-review-issues {
+  background: var(--color-bg-error);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.gp-spec-review-issues-heading {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-error);
+  margin: 0 0 var(--space-2);
+}
+
+.gp-spec-review-issues-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: var(--color-text-error);
+  font-size: var(--text-sm);
+}
+
+.gp-spec-review-issues-list li + li {
+  margin-top: var(--space-1);
+}
+
+/* Zone 2: Review content */
+
+.gp-spec-review-content-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.gp-spec-review-content {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.gp-spec-review-section-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.gp-spec-review-content-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: var(--space-2) 0 0;
+}
+
+.gp-spec-review-edit-link {
+  flex-shrink: 0;
+}
+
+.gp-spec-review-content-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.gp-spec-review-content-block {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.gp-spec-review-panel {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
+.gp-spec-review-content-block + .gp-spec-review-content-block {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
 }
 
-.gp-spec-review-panel-title {
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-tertiary);
-  margin-bottom: var(--space-3);
+/* 2-column compact field grid */
+
+.gp-spec-review-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+  margin: 0;
 }
 
-/* Blueprint summary dt/dd hierarchy */
+.gp-spec-review-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Blueprint summary label/value hierarchy */
+
 .gp-spec-review-dt {
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
@@ -3769,7 +3921,180 @@ img, svg {
   font-size: var(--text-sm);
   color: var(--color-text);
   font-weight: var(--font-medium);
-  margin: 0 0 var(--space-3);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+.gp-spec-review-dd--empty {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-normal);
+}
+
+/* Full-width prose fields (promise, setting) */
+
+.gp-spec-review-prose-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Cast section */
+
+.gp-spec-review-cast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gp-spec-review-characters {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.gp-spec-review-character {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+}
+
+.gp-spec-review-character:first-child {
+  padding-top: 0;
+}
+
+.gp-spec-review-character + .gp-spec-review-character {
+  border-top: 1px solid var(--color-border);
+}
+
+.gp-spec-review-character-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+.gp-spec-review-character-role {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.gp-spec-review-character-arc {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* Zone 3: Decision area */
+
+.gp-spec-review-decision {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.gp-spec-review-mode-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+.gp-spec-review-approval-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+  padding-top: var(--space-1);
+}
+
+.gp-spec-review-approval-checkbox {
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.gp-spec-review-approval-text {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+}
+
+.gp-spec-review-lock-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.gp-spec-review-lock-btn {
+  height: 40px;
+  padding: 0 var(--space-6);
+  font-weight: var(--font-semibold);
+}
+
+.gp-spec-review-lock-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+
+.gp-spec-review-decision-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .gp-page--spec-review {
+    max-width: min(880px, calc(100vw - 2rem));
+  }
+
+  .gp-spec-review-content-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gp-spec-review-edit-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .gp-page--spec-review {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .gp-page-content--spec-review {
+    max-width: 100%;
+  }
+
+  .gp-spec-review-fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+
+  .gp-spec-review-content,
+  .gp-spec-review-decision {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 560px) {
+  .gp-spec-review-meta-sep {
+    display: none;
+  }
 }
 
 /* Concept editorial notes list */

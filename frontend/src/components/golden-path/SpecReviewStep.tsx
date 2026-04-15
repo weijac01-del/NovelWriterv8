@@ -12,6 +12,17 @@ interface SpecReviewStepProps {
   onLockAndContinue: () => void;
 }
 
+const EMPTY_FIELD_VALUE = '—';
+const EMPTY_PROMISE_VALUE =
+  'Add a reader promise in Blueprint if you want to make the reader payoff explicit before locking.';
+const EMPTY_SETTING_VALUE =
+  'World and setting details will be populated once the Blueprint is fully generated.';
+
+function normalizeReviewText(value: string | null | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+}
+
 export function SpecReviewStep({
   specSummary,
   specId,
@@ -24,175 +35,165 @@ export function SpecReviewStep({
   const canLock = isValid && reviewApproved && !isSubmitting;
   const workflowModeLabel = formatWorkflowMode(specSummary.workflow_mode ?? 'hybrid');
   const workflowModeNote = formatWorkflowModeNote(specSummary.workflow_mode, specSummary.default_mode);
+  const lockStatusLabel = specSummary.lock_status === 'locked' ? 'Blueprint locked' : 'Ready to lock';
+  const genre = normalizeReviewText(specSummary.genre);
+  const audience = normalizeReviewText(specSummary.audience);
+  const beatModel = normalizeReviewText(specSummary.beat_model);
+  const theme = normalizeReviewText(specSummary.theme);
+  const promise = normalizeReviewText(specSummary.promise);
+  const setting = normalizeReviewText(specSummary.setting);
 
   return (
     <div className="gp-spec-review">
+
+      {/* ── Zone 1: Checkpoint header ── */}
       <div className="gp-spec-review-header">
-        <span className="gp-status-badge gp-status-badge--info" style={{ marginBottom: '0.5rem', display: 'inline-block' }}>
-          Blueprint checkpoint
-        </span>
+        <div className="gp-spec-review-state">
+          <span className={`gp-spec-review-state-badge ${isValid ? 'gp-spec-review-state-badge--ready' : 'gp-spec-review-state-badge--issues'}`}>
+            {isValid ? 'Blueprint ready to lock' : 'Blueprint needs changes'}
+          </span>
+        </div>
         <h2 className="gp-spec-review-title">Review Novel Blueprint</h2>
         <p className="gp-spec-review-subtitle">
           Review the core story choices below before locking your Blueprint and continuing to planning and drafting.
         </p>
-      </div>
-
-      <div className="gp-spec-review-panel gp-spec-review-panel--status">
-        <div className="gp-spec-review-status">
-          <span className={`gp-status-badge ${isValid ? 'gp-status-badge--success' : 'gp-status-badge--error'}`}>
-            {isValid ? 'Blueprint ready' : 'Blueprint needs changes'}
-          </span>
-          <span className="gp-status-badge gp-status-badge--info">
-            {specSummary.lock_status === 'locked' ? 'Blueprint locked' : 'Ready to lock'}
-          </span>
-          <span className="gp-status-badge gp-status-badge--info">
-            Mode: {workflowModeLabel}
-          </span>
-        </div>
-        <p className="text-sm text-muted">
-          {workflowModeNote}
-        </p>
-
-        {/* Readiness issues */}
-        {specSummary.issues.length > 0 && (
-          <div className="gp-spec-review-issues">
-            <h3>Readiness issues</h3>
-            <ul>
-              {specSummary.issues.map((issue) => (
-                <li key={issue}>{issue}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <p className="text-sm text-muted" style={{ marginTop: '0.75rem' }}>
-          Once you continue, Guided Workflow moves into Planning Studio and manuscript drafting.
-        </p>
-      </div>
-
-      {/* ── Panel 2: Summary Cards ── */}
-      <div className="gp-spec-review-panel">
-        <h3 className="gp-spec-review-panel-title">Blueprint Summary</h3>
-        <p className="gp-spec-review-panel-desc">
-          Confirm the structure, cast, and chapter direction before continuing.
-        </p>
-        <div className="gp-spec-review-grid">
-          {/* Market positioning */}
-          <div className="gp-spec-review-card">
-            <h3 className="gp-spec-review-card-title">📖 Market Positioning</h3>
-            <dl className="gp-spec-review-dl">
-              <div>
-                <dt className="gp-spec-review-dt">Genre</dt>
-                <dd className="gp-spec-review-dd">{specSummary.genre ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="gp-spec-review-dt">Target Audience</dt>
-                <dd className="gp-spec-review-dd">{specSummary.audience ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="gp-spec-review-dt">Reader Promise</dt>
-                <dd className="gp-spec-review-dd">{specSummary.promise ?? '—'}</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Story structure */}
-          <div className="gp-spec-review-card">
-            <h3 className="gp-spec-review-card-title">🏗️ Story Structure</h3>
-            <dl className="gp-spec-review-dl">
-              <div>
-                <dt className="gp-spec-review-dt">Story Structure Framework</dt>
-                <dd className="gp-spec-review-dd">{specSummary.beat_model ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="gp-spec-review-dt">Theme</dt>
-                <dd className="gp-spec-review-dd">{specSummary.theme ?? '—'}</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Chapter outline */}
-          <div className="gp-spec-review-card">
-            <h3 className="gp-spec-review-card-title">📋 Chapter Outline</h3>
-            <dl className="gp-spec-review-dl">
-              <div>
-                <dt className="gp-spec-review-dt">Chapters</dt>
-                <dd className="gp-spec-review-dd">{specSummary.chapter_count ?? '—'}</dd>
-              </div>
-              <div>
-                <dt className="gp-spec-review-dt">Target Words</dt>
-                <dd className="gp-spec-review-dd">{specSummary.target_word_count?.toLocaleString() ?? '—'}</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Setting */}
-          <div className="gp-spec-review-card">
-            <h3 className="gp-spec-review-card-title">🌍 World &amp; Setting</h3>
-            <p className="gp-spec-review-setting">
-              {specSummary.setting ?? 'World and setting details will be populated once the Blueprint is fully generated.'}
-            </p>
-          </div>
-
-          {/* Characters */}
-          <div className="gp-spec-review-card gp-spec-review-card--wide">
-            <h3 className="gp-spec-review-card-title">👥 Cast</h3>
-            {specSummary.characters.length > 0 ? (
-              <div className="gp-spec-review-characters">
-                {specSummary.characters.map((char) => (
-                  <div key={char.name} className="gp-spec-review-character">
-                    <strong>{char.name}</strong>
-                    <span className="gp-spec-review-character-role">{char.role}</span>
-                    {char.arc && <span className="gp-spec-review-character-arc">{char.arc}</span>}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="gp-result-empty">Characters will be populated once the Blueprint is fully generated. Review your story seed if you expected a cast.</p>
-            )}
-          </div>
+        <div className="gp-spec-review-meta">
+          <span className="gp-spec-review-meta-item">Mode: {workflowModeLabel}</span>
+          <span className="gp-spec-review-meta-sep" aria-hidden="true">·</span>
+          <span className="gp-spec-review-meta-item">{lockStatusLabel}</span>
         </div>
       </div>
 
-      {specId && (
-        <div className="gp-spec-review-panel gp-spec-review-panel--editor">
-          <h3 className="gp-spec-review-panel-title">Edit Blueprint</h3>
-          <p className="gp-spec-review-panel-desc">
-            Blueprint sections are edited in Blueprint.
-          </p>
-          <Link
-            to={buildProjectPath('/blueprint', projectId, { focus: specId })}
-            className="btn btn-secondary"
-          >
-            Edit in Blueprint
-          </Link>
+      {/* Readiness issues — shown prominently when present */}
+      {specSummary.issues.length > 0 && (
+        <div className="gp-spec-review-issues">
+          <p className="gp-spec-review-issues-heading">Readiness issues</p>
+          <ul className="gp-spec-review-issues-list">
+            {specSummary.issues.map((issue) => (
+              <li key={issue}>{issue}</li>
+            ))}
+          </ul>
         </div>
       )}
 
-      <div className="gp-spec-review-panel gp-spec-review-panel--approval">
-        <h3 className="gp-spec-review-panel-title">Lock confirmation</h3>
-        <p className="gp-spec-review-panel-desc">
-          Confirm that this Blueprint reflects your current story plan.
-        </p>
-        <div className="gp-spec-review-approval">
-          <label className="gp-spec-review-approval-label" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
-            <input
-              type="checkbox"
-              checked={reviewApproved}
-              onChange={(e) => setReviewApproved(e.target.checked)}
-              className="gp-spec-review-approval-checkbox"
-              data-testid="spec-review-approval-checkbox"
-              style={{ marginTop: '0.15rem', flexShrink: 0 }}
-            />
-            <span style={{ lineHeight: 1.5 }}>
-              I have reviewed this Blueprint and I&apos;m ready to lock it.
-            </span>
-          </label>
+      {/* ── Zone 2: Review content ── */}
+      <div className="gp-spec-review-content">
+        <div className="gp-spec-review-content-header">
+          <div>
+            <h3 className="gp-spec-review-section-title">Blueprint Summary</h3>
+            <p className="gp-spec-review-content-desc">
+              Confirm the structure, cast, and chapter direction before locking.
+            </p>
+          </div>
+          {specId && (
+            <Link
+              to={buildProjectPath('/blueprint', projectId, { focus: specId })}
+              className="btn btn-secondary btn-sm gp-spec-review-edit-link"
+            >
+              Edit in Blueprint
+            </Link>
+          )}
+        </div>
+
+        <div className="gp-spec-review-content-frame">
+          <section className="gp-spec-review-content-block" aria-label="Blueprint essentials">
+            <dl className="gp-spec-review-fields">
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Genre</dt>
+                <dd className={`gp-spec-review-dd${genre ? '' : ' gp-spec-review-dd--empty'}`}>
+                  {genre ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Target Audience</dt>
+                <dd className={`gp-spec-review-dd${audience ? '' : ' gp-spec-review-dd--empty'}`}>
+                  {audience ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Structure Framework</dt>
+                <dd className={`gp-spec-review-dd${beatModel ? '' : ' gp-spec-review-dd--empty'}`}>
+                  {beatModel ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Theme</dt>
+                <dd className={`gp-spec-review-dd${theme ? '' : ' gp-spec-review-dd--empty'}`}>
+                  {theme ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Chapters</dt>
+                <dd className={`gp-spec-review-dd${specSummary.chapter_count == null ? ' gp-spec-review-dd--empty' : ''}`}>
+                  {specSummary.chapter_count ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+              <div className="gp-spec-review-field">
+                <dt className="gp-spec-review-dt">Target Words</dt>
+                <dd className={`gp-spec-review-dd${specSummary.target_word_count == null ? ' gp-spec-review-dd--empty' : ''}`}>
+                  {specSummary.target_word_count?.toLocaleString() ?? EMPTY_FIELD_VALUE}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className="gp-spec-review-content-block" aria-label="Story direction">
+            <div className="gp-spec-review-prose-field">
+              <div className="gp-spec-review-dt">Reader Promise</div>
+              <div className={`gp-spec-review-dd${promise ? '' : ' gp-spec-review-dd--empty'}`}>
+                {promise ?? EMPTY_PROMISE_VALUE}
+              </div>
+            </div>
+
+            <div className="gp-spec-review-prose-field">
+              <div className="gp-spec-review-dt">World &amp; Setting</div>
+              <div className={`gp-spec-review-dd${setting ? '' : ' gp-spec-review-dd--empty'}`}>
+                {setting ?? EMPTY_SETTING_VALUE}
+              </div>
+            </div>
+          </section>
+
+          <section className="gp-spec-review-content-block" aria-label="Cast">
+            <div className="gp-spec-review-cast">
+              <div className="gp-spec-review-dt">Cast</div>
+              {specSummary.characters.length > 0 ? (
+                <div className="gp-spec-review-characters">
+                  {specSummary.characters.map((char) => (
+                    <div key={char.name} className="gp-spec-review-character">
+                      <span className="gp-spec-review-character-name">{char.name}</span>
+                      <span className="gp-spec-review-character-role">{char.role}</span>
+                      {char.arc && <span className="gp-spec-review-character-arc">{char.arc}</span>}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="gp-spec-review-dd gp-spec-review-dd--empty">
+                  Characters will be populated once the Blueprint is fully generated. Review your story seed if you expected a cast.
+                </div>
+              )}
+            </div>
+          </section>
         </div>
       </div>
 
-      <div className="gp-spec-review-panel gp-spec-review-panel--lock">
-        <div className="gp-spec-review-actions">
+      {/* ── Zone 3: Decision area ── */}
+      <div className="gp-spec-review-decision">
+        <p className="gp-spec-review-mode-note">{workflowModeNote}</p>
+
+        <label className="gp-spec-review-approval-row">
+          <input
+            type="checkbox"
+            checked={reviewApproved}
+            onChange={(e) => setReviewApproved(e.target.checked)}
+            className="gp-spec-review-approval-checkbox"
+            data-testid="spec-review-approval-checkbox"
+          />
+          <span className="gp-spec-review-approval-text">
+            I have reviewed this Blueprint and I&apos;m ready to lock it.
+          </span>
+        </label>
+
+        <div className="gp-spec-review-lock-area">
           <button
             className="btn btn-primary gp-spec-review-lock-btn"
             disabled={!canLock}
@@ -211,6 +212,10 @@ export function SpecReviewStep({
             </p>
           )}
         </div>
+
+        <p className="gp-spec-review-decision-note">
+          Once locked, Guided Workflow moves into Planning Studio and manuscript drafting.
+        </p>
       </div>
     </div>
   );
