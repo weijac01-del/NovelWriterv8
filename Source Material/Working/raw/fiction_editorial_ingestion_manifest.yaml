@@ -1,0 +1,696 @@
+manifest_version: '2026-04-13'
+purpose: Operational ingestion manifest for fiction-writing editorial asset system source discovery.
+canonical_internal_objects:
+- SourceAsset
+- Work
+- PassageAnchor
+- EntityMention
+- CharacterNode
+- EntityNode
+- EventInstance
+- QuoteUnit
+- ThemeNode
+- ThemeAssignment
+- DefectType
+- DefectInstance
+- RepairPattern
+- LexicalPattern
+- MotivationPattern
+- SettingProfile
+- RevisionCase
+lane_definitions:
+  canonical_ingest_now: Sources suitable for immediate structured normalization.
+  conditional_review_then_ingest: Sources with strong value but requiring manual license/quality/schema review before ingestion.
+  transfer_only: Sources valuable mainly as auxiliary modeling infrastructure, not primary canonical fiction content.
+sources:
+- id: litbank
+  name: LitBank
+  hosting_site: GitHub
+  url: https://github.com/dbamman/litbank
+  acquisition_lane: canonical_ingest_now
+  asset_type: fiction annotation corpus
+  license_status:
+    status: clear
+    label: CC BY 4.0
+  ingest_priority: 1
+  exact_pull_targets:
+  - entity annotation files
+  - event annotation files
+  - coreference annotation files
+  - quotation attribution files
+  - work/source metadata
+  keep_fields:
+  - work_id
+  - passage_id
+  - source_text_span_offsets
+  - entity_span
+  - entity_type
+  - coreference_cluster_id
+  - event_span
+  - event_trigger
+  - event_realis_or_asserted_status
+  - quotation_span
+  - quotation_attribution_link
+  - source_work_metadata
+  discard_or_do_not_promote:
+  - long raw passage text as user-facing pack content
+  - source-prose excerpts beyond minimal audit evidence
+  - source-specific annotation artifacts with no downstream semantic value
+  map_to_internal_objects:
+    SourceAsset:
+    - name
+    - url
+    - license_status
+    Work:
+    - work_id
+    - source_work_metadata
+    PassageAnchor:
+    - passage_id
+    - source_text_span_offsets
+    EntityMention:
+    - entity_span
+    - entity_type
+    - coreference_cluster_id
+    EventInstance:
+    - event_span
+    - event_trigger
+    - event_realis_or_asserted_status
+    QuoteUnit:
+    - quotation_span
+    - quotation_attribution_link
+  primary_pack_targets:
+  - editorial semantic gating rules
+  - scene lexicon and scene-function signals
+  - voice archetypes and dialogue behavior
+  - environment-description and setting-intelligence signals
+  - persona-system content
+  red_lines:
+  - Do not treat source text itself as canonical pack wording.
+  - Use text spans only as provenance, alignment, and audit evidence.
+- id: theme_ontology
+  name: Theme Ontology
+  hosting_site: GitHub
+  url: https://github.com/theme-ontology/theming
+  acquisition_lane: canonical_ingest_now
+  asset_type: literary theme ontology / knowledge base
+  license_status:
+    status: mixed_clear
+    label: MIT for project content; story descriptions CC BY-SA exception
+  ingest_priority: 2
+  exact_pull_targets:
+  - theme entries
+  - theme hierarchy edges
+  - story-to-theme assignments
+  - story collection metadata
+  keep_fields:
+  - theme_id
+  - theme_name
+  - theme_definition
+  - parent_theme_id
+  - child_theme_id
+  - story_id
+  - story_theme_assignment
+  - collection_id
+  - collection_membership
+  discard_or_do_not_promote:
+  - story descriptions into unrestricted canonical pack text without handling CC BY-SA obligations
+  map_to_internal_objects:
+    ThemeNode:
+    - theme_id
+    - theme_name
+    - theme_definition
+    ThemeAssignment:
+    - story_id
+    - story_theme_assignment
+    Work:
+    - story_id
+    - collection_id
+    - collection_membership
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - editorial semantic gating rules
+  - scene lexicon and scene-function signals
+  - environment-description and setting-intelligence signals
+  - persona-system content
+  red_lines:
+  - Story descriptions require separate downstream treatment because of the license exception.
+  - Do not mix CC BY-SA story-description text into MIT-only derived content without explicit handling.
+- id: constory_bench
+  name: ConStory-Bench
+  hosting_site: GitHub / Hugging Face
+  url: https://github.com/Picrew/ConStory-Bench
+  acquisition_lane: canonical_ingest_now
+  asset_type: story consistency benchmark and defect taxonomy
+  license_status:
+    status: partially_clear
+    label: Repository shows a license badge, but exact dataset-wide license should still be recorded during ingest.
+  ingest_priority: 3
+  exact_pull_targets:
+  - prompts.parquet
+  - stories.parquet
+  - evaluations/*.csv
+  keep_fields:
+  - prompt_id
+  - task_type
+  - story_id
+  - model_id_or_source
+  - defect_category
+  - defect_subtype
+  - evidence_span
+  - judge_output_or_checker_metadata
+  discard_or_do_not_promote:
+  - generated stories as positive exemplar prose
+  - benchmark judge prompts as canonical editorial doctrine
+  map_to_internal_objects:
+    Work:
+    - prompt_id
+    - story_id
+    - task_type
+    - model_id_or_source
+    DefectType:
+    - defect_category
+    - defect_subtype
+    DefectInstance:
+    - story_id
+    - defect_category
+    - defect_subtype
+    - evidence_span
+    PassageAnchor:
+    - evidence_span
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - editorial semantic gating rules
+  - repair precedents and defect-to-fix mappings
+  red_lines:
+  - Treat benchmark stories as test artifacts, not canonical writing models.
+  - Canonize defect structure and evidence logic, not the benchmark prompt phrasing.
+- id: verbnet
+  name: VerbNet
+  hosting_site: University of Colorado
+  url: https://verbs.colorado.edu/verbnet/
+  acquisition_lane: canonical_ingest_now
+  asset_type: verb lexicon with semantic-syntactic frames
+  license_status:
+    status: usable_with_review
+    label: Official site describes commercial-use availability under its license; preserve attribution and verify exact redistribution posture during implementation.
+  ingest_priority: 4
+  exact_pull_targets:
+  - verb class listings
+  - class hierarchy
+  - member verbs
+  - thematic roles
+  - selectional restrictions
+  - syntactic frames
+  - semantic predicates
+  keep_fields:
+  - verb_class_id
+  - parent_class_id
+  - member_verb
+  - thematic_role
+  - selectional_restriction
+  - syntactic_frame
+  - semantic_predicate
+  discard_or_do_not_promote:
+  - raw class IDs or notation as user-facing pack text
+  map_to_internal_objects:
+    LexicalPattern:
+    - verb_class_id
+    - member_verb
+    - syntactic_frame
+    - semantic_predicate
+    EventInstance:
+    - syntactic_frame
+    - semantic_predicate
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - scene lexicon and scene-function signals
+  - phrase-pattern and interaction-pattern structures
+  - environment-description and setting-intelligence signals
+  red_lines:
+  - Use as hidden semantic infrastructure rather than user-facing source language.
+- id: event2mind
+  name: Event2Mind
+  hosting_site: GitHub / project site
+  url: https://uwnlp.github.io/event2mind/data/
+  acquisition_lane: canonical_ingest_now
+  asset_type: event-to-intent/reaction commonsense dataset
+  license_status:
+    status: clear
+    label: MIT
+  ingest_priority: 5
+  exact_pull_targets:
+  - CSV annotation files with event, intent, emotion, sentiment columns
+  keep_fields:
+  - Source
+  - Event
+  - Xintent
+  - Xemotion
+  - Otheremotion
+  - Xsent
+  - Osent
+  discard_or_do_not_promote:
+  - raw crowd annotation strings as finished pack wording
+  map_to_internal_objects:
+    MotivationPattern:
+    - Event
+    - Xintent
+    - Xemotion
+    - Otheremotion
+    - Xsent
+    - Osent
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - voice archetypes and dialogue behavior
+  - phrase-pattern and interaction-pattern structures
+  - persona-system content
+  red_lines:
+  - Cluster and abstract free-form labels before using them in canonical packs.
+- id: streusle
+  name: STREUSLE
+  hosting_site: GitHub
+  url: https://github.com/nert-nlp/streusle
+  acquisition_lane: canonical_ingest_now
+  asset_type: lexical semantic corpus for MWEs and supersenses
+  license_status:
+    status: clear_mixed_components
+    label: Semantic annotations CC BY-SA 4.0; note redistributed source-sentence components separately.
+  ingest_priority: 6
+  exact_pull_targets:
+  - streusle.conllu
+  - JSON conversions derived from canonical format
+  - LEXCAT.txt
+  - MWES.txt
+  - SUPERSENSES.txt
+  - FORMAT.md
+  keep_fields:
+  - token_or_expression_boundary
+  - mwe_membership
+  - lexical_category
+  - supersense
+  - lextag
+  - construction_metadata
+  discard_or_do_not_promote:
+  - web-review raw source prose as exemplar prose
+  - format-only scaffolding without semantic payload
+  map_to_internal_objects:
+    LexicalPattern:
+    - token_or_expression_boundary
+    - mwe_membership
+    - lexical_category
+    - supersense
+    - lextag
+    - construction_metadata
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - phrase-pattern and interaction-pattern structures
+  - editorial semantic gating rules
+  - environment-description and setting-intelligence signals
+  red_lines:
+  - Treat STREUSLE as semantic infrastructure, not as a fiction-style corpus.
+- id: pdnc
+  name: Project Dialogism Novel Corpus (PDNC)
+  hosting_site: GitHub / ACL Anthology
+  url: https://github.com/Priya22/project-dialogism-novel-corpus
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: full-novel quotation attribution corpus
+  license_status:
+    status: unclear_for_dataset_reuse
+    label: High-value source, but dataset reuse terms should be verified explicitly before canonical ingest.
+  ingest_priority: 7
+  exact_pull_targets:
+  - PDNC-Novel-Index.csv
+  - PDNC-Author-Index.csv
+  - per-novel text.txt
+  - per-novel quotations.csv
+  - per-novel character_info.csv
+  keep_fields:
+  - Novel Code
+  - Folder Name
+  - narrative person
+  - narrator gender
+  - author metadata
+  - quoteId
+  - quoteText
+  - subQuotationList
+  - quoteByteSpans
+  - speaker
+  - addressees
+  - quoteType
+  - referringExpression
+  - mentionTextList
+  - mentionSpansList
+  - mentionEntitiesList
+  - Character ID
+  - Main Name
+  - Aliases
+  - Gender
+  - Category
+  discard_or_do_not_promote:
+  - full novel text as canonical pack wording
+  map_to_internal_objects:
+    Work:
+    - Novel Code
+    - Folder Name
+    - narrative person
+    - narrator gender
+    - author metadata
+    QuoteUnit:
+    - quoteId
+    - quoteText
+    - subQuotationList
+    - quoteByteSpans
+    - speaker
+    - addressees
+    - quoteType
+    - referringExpression
+    EntityMention:
+    - mentionTextList
+    - mentionSpansList
+    - mentionEntitiesList
+    CharacterNode:
+    - Character ID
+    - Main Name
+    - Aliases
+    - Gender
+    - Category
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - scene lexicon and scene-function signals
+  - voice archetypes and dialogue behavior
+  - phrase-pattern and interaction-pattern structures
+  - persona-system content
+  red_lines:
+  - Do not automate canonical ingest until dataset reuse terms are independently confirmed.
+  - Use dialogue structure and metadata first; raw novel text should remain provenance-only.
+- id: riqua
+  name: RiQuA
+  hosting_site: ACL Anthology / University of Stuttgart
+  url: https://aclanthology.org/2020.lrec-1.104/
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: rich quotation annotation corpus for literary text
+  license_status:
+    status: unclear
+    label: Review license and download conditions before ingest.
+  ingest_priority: 8
+  exact_pull_targets:
+  - quotation annotation files
+  - work metadata
+  - guidelines if distributable
+  keep_fields:
+  - work_id
+  - quotation_span
+  - quotation_type
+  - speaker
+  - addressee
+  - cue
+  discard_or_do_not_promote:
+  - full literary text as canonical pack wording
+  map_to_internal_objects:
+    Work:
+    - work_id
+    QuoteUnit:
+    - quotation_span
+    - quotation_type
+    - speaker
+    - addressee
+    - cue
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - voice archetypes and dialogue behavior
+  - phrase-pattern and interaction-pattern structures
+  - persona-system content
+  red_lines:
+  - Use as a second-wave enrichment source, especially for indirect quotation behavior.
+- id: tellmewhy
+  name: TellMeWhy
+  hosting_site: Hugging Face / project page / ACL Anthology
+  url: https://stonybrooknlp.github.io/tellmewhy/
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: why-question answering dataset over short narratives
+  license_status:
+    status: unknown
+    label: Hugging Face dataset card lists licensing information as more information needed.
+  ingest_priority: 9
+  exact_pull_targets:
+  - train/validation/test splits
+  - question-answer records
+  - human evaluation subset metadata
+  keep_fields:
+  - question_meta
+  - narrative
+  - question
+  - answer
+  - original_sentence_for_question
+  - narrative_lexical_overlap
+  - is_ques_answerable
+  - is_ques_answerable_annotator
+  - original_narrative_form
+  - helpful_sentences
+  - human_eval
+  - val_ann
+  - gram_ann
+  discard_or_do_not_promote:
+  - raw answer text as canonical motivation wording
+  map_to_internal_objects:
+    Work:
+    - question_meta
+    - narrative
+    - original_narrative_form
+    MotivationPattern:
+    - question
+    - answer
+    - original_sentence_for_question
+    - is_ques_answerable
+    - is_ques_answerable_annotator
+    - helpful_sentences
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - scene lexicon and scene-function signals
+  - voice archetypes and dialogue behavior
+  - persona-system content
+  red_lines:
+  - Abstract into motivation probes and explicit-versus-implicit causal logic before use.
+  - Do not move to canonical ingest until licensing is clarified.
+- id: golem_ontology
+  name: GOLEM Ontology
+  hosting_site: GitHub / project paper
+  url: https://github.com/GOLEM-lab/golem-ontology
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: ontology of fiction and narrative
+  license_status:
+    status: unclear_in_repo_surface
+    label: Treat as review-required for repository/ontology asset licensing.
+  ingest_priority: 10
+  exact_pull_targets:
+  - ontology files
+  - module files for characters
+  - module files for relationships
+  - module files for events
+  - module files for settings
+  - module files for narrative inference
+  - wiki or documentation for class/property explanations
+  keep_fields:
+  - class_id
+  - class_label
+  - property_id
+  - property_label
+  - domain
+  - range
+  - module
+  - hierarchy_relation
+  - narrative_component_relation
+  discard_or_do_not_promote:
+  - full ontology notation as user-facing pack language
+  - a second competing internal schema
+  map_to_internal_objects:
+    CharacterNode:
+    - class_id
+    - class_label
+    - hierarchy_relation
+    EventInstance:
+    - class_id
+    - property_id
+    - domain
+    - range
+    - narrative_component_relation
+    SettingProfile:
+    - class_id
+    - property_id
+    - domain
+    - range
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - scene lexicon and scene-function signals
+  - environment-description and setting-intelligence signals
+  - persona-system content
+  red_lines:
+  - Flatten GOLEM into the canonical schema; do not let it become a parallel schema.
+  - Use for schema alignment and relation design first, not prose content.
+- id: fictional_character_ontology
+  name: fictional-character-ontology
+  hosting_site: GitHub
+  url: https://github.com/lattice-8094/fictional-character-ontology
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: character ontology resource
+  license_status:
+    status: clear
+    label: MIT
+  ingest_priority: 11
+  exact_pull_targets:
+  - ontology/data files
+  - README and documentation
+  - paper-linked schema artifacts
+  keep_fields:
+  - class_id
+  - class_label
+  - relation_type
+  - trait_or_state_dimension
+  - role_dimension
+  - characterization_definition
+  discard_or_do_not_promote:
+  - research-only notebook scaffolding with no schema value
+  map_to_internal_objects:
+    CharacterNode:
+    - class_id
+    - class_label
+    - trait_or_state_dimension
+    - role_dimension
+    - characterization_definition
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - persona-system content
+  - voice archetypes and dialogue behavior
+  red_lines:
+  - Merge only the schema-tightening pieces; do not run this as a standalone ontology track.
+- id: lancaster_sensorimotor_norms
+  name: Lancaster Sensorimotor Norms
+  hosting_site: Lancaster University
+  url: https://www.lancaster.ac.uk/psychology/lsnorms/
+  acquisition_lane: conditional_review_then_ingest
+  asset_type: sensorimotor lexical norms
+  license_status:
+    status: review_required
+    label: Use citation and redistribution terms should be recorded during acquisition; article is open access.
+  ingest_priority: 12
+  exact_pull_targets:
+  - norm table
+  - dimension definitions
+  - supporting documentation
+  keep_fields:
+  - concept_or_lemma
+  - touch
+  - hearing
+  - smell
+  - taste
+  - vision
+  - interoception
+  - mouth_throat
+  - hand_arm
+  - foot_leg
+  - head
+  - torso
+  discard_or_do_not_promote:
+  - raw numeric values as user-facing pack text
+  map_to_internal_objects:
+    SettingProfile:
+    - concept_or_lemma
+    - touch
+    - hearing
+    - smell
+    - taste
+    - vision
+    - interoception
+    LexicalPattern:
+    - concept_or_lemma
+    - mouth_throat
+    - hand_arm
+    - foot_leg
+    - head
+    - torso
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - environment-description and setting-intelligence signals
+  - phrase-pattern and interaction-pattern structures
+  red_lines:
+  - Convert numeric norms into interpretable buckets or weighted heuristics before use.
+- id: re3
+  name: Re3
+  hosting_site: GitHub / TU Darmstadt data release
+  url: https://github.com/UKPLab/re3
+  acquisition_lane: transfer_only
+  asset_type: collaborative revision dataset and framework
+  license_status:
+    status: clear
+    label: Apache-2.0 for repository
+  ingest_priority: 13
+  exact_pull_targets:
+  - aligned edit datasets
+  - edit action labels
+  - edit intent labels
+  - linked review data
+  - response summaries
+  keep_fields:
+  - before_text
+  - after_text
+  - edit_action
+  - edit_intent
+  - granularity_level
+  - linked_review_request
+  - linked_response_summary
+  discard_or_do_not_promote:
+  - scholarly-domain taxonomy as direct fiction taxonomy
+  map_to_internal_objects:
+    RevisionCase:
+    - before_text
+    - after_text
+    - edit_action
+    - edit_intent
+    - granularity_level
+    - linked_review_request
+    - linked_response_summary
+    RepairPattern:
+    - edit_action
+    - edit_intent
+    SourceAsset:
+    - name
+    - url
+    - license_status
+  primary_pack_targets:
+  - editorial semantic gating rules
+  - repair precedents and defect-to-fix mappings
+  red_lines:
+  - Use only as transfer data for repair logic.
+  - Retaxonomize edit labels into fiction-relevant repair categories before any downstream use.
