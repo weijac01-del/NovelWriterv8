@@ -13,7 +13,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
@@ -142,9 +142,10 @@ describe('Writing Studio editor contract', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     // Manuscript content is passed to the prose editor
-    expect(screen.getByTestId('manuscript-editor-surface').textContent).toContain('Chapter prose here.');
+    const editorSurface = screen.getByTestId('manuscript-editor-surface');
+    expect(editorSurface.textContent).toContain('Chapter prose here.');
     // Planning notes from planning_snapshot must NOT be rendered in the editor
-    expect(screen.queryByText('Packet notes only for planning.')).not.toBeInTheDocument();
+    expect(within(editorSurface).queryByText('Packet notes only for planning.')).not.toBeInTheDocument();
   });
 
   it('saves updateChapterPacket with manuscriptHtml — not planning fields', async () => {
@@ -153,7 +154,7 @@ describe('Writing Studio editor contract', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByText('update-manuscript'));
-    await user.click(screen.getByRole('button', { name: 'Save chapter prose' }));
+    await user.click(screen.getByRole('button', { name: 'Save now' }));
     await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
     const [, payload] = vi.mocked(updateChapterPacket).mock.calls[0];
     expect(payload).toHaveProperty('manuscriptHtml');

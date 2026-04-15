@@ -235,11 +235,14 @@ function NotesEditorPanel({
   const [draft, setDraft] = useState(item.notes ?? '');
 
   return (
-    <div className="planning-editor-stack">
-      <p className="text-sm text-muted">{helper}</p>
-      <label>
+    <div className="planning-notes-editor">
+      <div className="planning-notes-intro">
+        <h4>{label}</h4>
+        <p className="text-sm text-muted">{helper}</p>
+      </div>
+      <label className="planning-notes-field">
         <div className="planning-editor-label">{label}</div>
-        <textarea className="input" rows={14} value={draft} onChange={(event) => setDraft(event.target.value)} />
+        <textarea className="input" rows={12} value={draft} onChange={(event) => setDraft(event.target.value)} />
       </label>
       <div className="planning-editor-actions">
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
@@ -552,7 +555,7 @@ export function PlanningHubPage() {
                   item={selectedDocument}
                   label="Sequence Notes"
                   helper="Track reveal order, transitions, and pacing signals."
-                  saveLabel="Save Sequence Notes"
+                  saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
                 />
@@ -562,7 +565,7 @@ export function PlanningHubPage() {
                   item={selectedDocument}
                   label="Planning Notes"
                   helper="Capture project drafting reminders that belong in Planning Studio."
-                  saveLabel="Save Planning Notes"
+                  saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}
                 />

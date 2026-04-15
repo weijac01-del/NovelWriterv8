@@ -22,16 +22,10 @@ describe('TiptapManuscriptEditor', () => {
       'Paragraph',
       'Heading 1',
       'Heading 2',
-      'Heading 3',
-      'Heading 4',
-      'Heading 5',
-      'Heading 6',
       'Bold',
       'Italic',
-      'Strike',
       'Block quote',
       'Bullet list',
-      'Line break',
       'Undo',
       'Redo',
     ];
@@ -39,7 +33,7 @@ describe('TiptapManuscriptEditor', () => {
     expectedButtons.forEach((label) => {
       expect(within(toolbar).getByRole('button', { name: label })).toBeInTheDocument();
     });
-    ['Code', 'Ordered list', 'Code block', 'Horizontal rule'].forEach((label) => {
+    ['Heading 3', 'Heading 4', 'Heading 5', 'Heading 6', 'Strike', 'Line break', 'Code', 'Ordered list', 'Code block', 'Horizontal rule'].forEach((label) => {
       expect(within(toolbar).queryByRole('button', { name: label })).not.toBeInTheDocument();
     });
   });
@@ -102,18 +96,4 @@ describe('TiptapManuscriptEditor', () => {
     expect(screen.queryByText('Original draft')).not.toBeInTheDocument();
   });
 
-  it('supports hard breaks from the toolbar without losing editor focus', async () => {
-    const user = userEvent.setup();
-    const onChange = vi.fn();
-    render(<TiptapManuscriptEditor content="<p>Line one</p>" onChange={onChange} />);
-
-    const editorSurface = getEditorSurface();
-    onChange.mockClear();
-    await user.click(editorSurface);
-    await user.click(screen.getByRole('button', { name: 'Line break' }));
-
-    await waitFor(() => expect(onChange).toHaveBeenCalled());
-    expect(onChange.mock.lastCall?.[0]).toContain('<br>');
-    expect(editorSurface).toHaveFocus();
-  });
 });

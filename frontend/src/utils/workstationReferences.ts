@@ -12,7 +12,7 @@ export interface WritingStudioReferenceItem {
   readOnly: true;
 }
 
-const BLUEPRINT_PLACEHOLDER = 'Section content will appear here once Blueprint is filled in.';
+const BLUEPRINT_PLACEHOLDER = '';
 
 function sanitizeValue(value: unknown): string {
   if (value == null) return '';
@@ -82,7 +82,7 @@ export function buildBlueprintSectionReferences(options: {
       preview,
       readOnly: true,
     } satisfies WritingStudioReferenceItem;
-  }).filter((reference) => reference.preview !== BLUEPRINT_PLACEHOLDER);
+  }).filter((reference) => reference.preview.trim().length > 0);
 }
 
 export function buildPlanningDocumentReferences(options: {
@@ -127,7 +127,7 @@ export function buildPlanningDocumentReferences(options: {
       preview: [
         sanitizeValue(document.packet.planning_snapshot?.summary),
         sanitizeValue(document.packet.planning_snapshot?.planning_notes),
-        sceneCardHighlights ? `Scene Card\n${sceneCardHighlights}` : '',
+        sceneCardHighlights ? `Scene Card:\n${sceneCardHighlights}` : '',
       ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
       readOnly: true,
       chapterNumber: document.packet.chapter_number,

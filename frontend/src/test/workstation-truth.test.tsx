@@ -154,7 +154,7 @@ describe('Writing Studio boundary enforcement', () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
-    await user.click(screen.getByRole('button', { name: 'Return without saving' }));
+    await user.click(screen.getByRole('button', { name: 'Back to chapter list' }));
     expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
   });

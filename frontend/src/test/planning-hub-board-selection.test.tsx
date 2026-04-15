@@ -133,6 +133,7 @@ describe('Planning Studio', () => {
     await user.click(await screen.findByTestId('planning-document-item-sequence-notes'));
     const editor = screen.getByTestId('planning-document-editor');
     const sequenceNotesField = within(editor).getByRole('textbox', { name: 'Sequence Notes' });
+    expect(within(editor).getAllByRole('heading', { name: 'Sequence Notes' }).length).toBeGreaterThan(0);
     expect(sequenceNotesField).toHaveValue(
       'Move the breach reveal later so the chapter handoff lands harder.',
     );
@@ -141,7 +142,7 @@ describe('Planning Studio', () => {
       sequenceNotesField,
       ' Keep the transition between Chapters 3 and 4 explicit.',
     );
-    await user.click(screen.getByRole('button', { name: 'Save Sequence Notes' }));
+    await user.click(screen.getByRole('button', { name: 'Save notes' }));
 
     await waitFor(() => expect(vi.mocked(updatePlanningDocumentNotes)).toHaveBeenCalledWith(
       'sequence_notes',
@@ -158,6 +159,7 @@ describe('Planning Studio', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Scene Cards' }));
     expect(screen.getByLabelText('Scene Label')).toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'Planning document groups' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Chapter Packets' }));
     expect(screen.getByLabelText('Chapter Packet Title')).toBeInTheDocument();

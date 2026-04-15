@@ -24,7 +24,7 @@ interface ToolbarGroupConfig {
   buttons: ToolbarButtonConfig[];
 }
 
-const headingLevels = [1, 2, 3, 4, 5, 6] as const;
+const headingLevels = [1, 2] as const;
 
 function preventToolbarFocus(event: MouseEvent<HTMLButtonElement>) {
   event.preventDefault();
@@ -109,16 +109,6 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
             instance.chain().focus().toggleItalic().run();
           },
         },
-        {
-          label: 'Strike',
-          visibleLabel: 'Strike',
-          shortcut: 'Mod+Shift+S',
-          isActive: (instance) => instance.isActive('strike'),
-          canRun: (instance) => instance.can().chain().focus().toggleStrike().run(),
-          run: (instance) => {
-            instance.chain().focus().toggleStrike().run();
-          },
-        },
       ],
     },
     {
@@ -142,15 +132,6 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
           canRun: (instance) => instance.can().chain().focus().toggleBulletList().run(),
           run: (instance) => {
             instance.chain().focus().toggleBulletList().run();
-          },
-        },
-        {
-          label: 'Line break',
-          visibleLabel: 'Break',
-          shortcut: 'Shift+Enter',
-          canRun: (instance) => instance.can().chain().focus().setHardBreak().run(),
-          run: (instance) => {
-            instance.chain().focus().setHardBreak().run();
           },
         },
       ],

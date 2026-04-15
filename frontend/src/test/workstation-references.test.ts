@@ -146,4 +146,13 @@ describe('workstationReferences', () => {
     expect(refs[0].id).toBe('chapter-packet:CHPK-1');
     expect(refs[1].id).toBe('reference-scene-card:ROW-1');
   });
+
+  it('omits Blueprint section placeholders when no real Blueprint content is available', () => {
+    const refs = buildBlueprintSectionReferences({
+      specDetail: {},
+      childDocsByType: new Map(),
+    });
+
+    expect(refs).toEqual([]);
+  });
 });

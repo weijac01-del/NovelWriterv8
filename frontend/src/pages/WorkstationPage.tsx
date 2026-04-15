@@ -32,8 +32,8 @@ type QueryFailure = {
 };
 
 function formatSavedAt(timestamp: number | null): string {
-  if (!timestamp) return 'Not saved yet in this session';
-  return `Saved ${new Date(timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+  if (!timestamp) return 'No saves in this session yet';
+  return `Saved at ${new Date(timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
 }
 
 function countWordsFromHtml(value: string): number {
@@ -44,6 +44,27 @@ function countWordsFromHtml(value: string): number {
     .split(/\s+/)
     .filter(Boolean)
     .length;
+}
+
+function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
+  switch (value) {
+    case 'planned':
+      return 'Planned';
+    case 'ready_to_draft':
+      return 'Ready to draft';
+    case 'drafting':
+      return 'Drafting';
+    case 'continuity_review':
+      return 'Continuity review';
+    case 'qa_blocked':
+      return 'Blocked';
+    case 'revision_required':
+      return 'Revision required';
+    case 'approved':
+      return 'Approved';
+    default:
+      return String(value).replaceAll('_', ' ');
+  }
 }
 
 function ChapterEditorPanel({
@@ -130,16 +151,16 @@ function ChapterEditorPanel({
   const saveStateLabel = isSaveInFlight
     ? 'Saving changes…'
     : saveState === 'autosave_error'
-      ? 'Autosave failed. Save again to retry.'
+      ? 'Autosave paused. Use Save now to retry.'
       : saveState === 'manual_error'
-        ? 'Save failed. Try Save chapter prose again.'
+        ? 'Save failed. Try Save now again.'
     : saveState === 'unsaved'
-        ? 'Unsaved changes'
+        ? 'Changes not saved yet'
         : lastSavedAt
           ? formatSavedAt(lastSavedAt)
           : hasPersistedDraft
-            ? 'Saved in previous session'
-            : 'Not saved yet in this session';
+            ? 'Previously saved draft loaded'
+            : 'No saves in this session yet';
 
   return (
     <div className="writing-studio-editor" data-testid="writing-studio-chapter-editor">
@@ -177,11 +198,11 @@ function ChapterEditorPanel({
           }}
           disabled={isSaveInFlight}
         >
-          {activeSaveSource === 'manual' ? 'Saving chapter prose…' : 'Save chapter prose'}
+          {activeSaveSource === 'manual' ? 'Saving now…' : 'Save now'}
         </button>
         <span className="text-xs text-muted">{saveStateLabel}</span>
         <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={activeSaveSource === 'manual'}>
-          Return without saving
+          Back to chapter list
         </button>
       </div>
     </div>
@@ -445,7 +466,10 @@ export function WorkstationPage() {
               <div className="card-body">
                 {!selectedPacket ? (
                   <div className="writing-studio-chapter-list" data-testid="writing-studio-chapter-list">
-                    {packets.map((packet) => (
+                    {packets.map((packet) => {
+                      const proseWords = countWordsFromHtml(packet.manuscript_html ?? '');
+                      const draftingState = formatChapterQueueState(packet.queue_state);
+                      return (
                       <button
                         key={packet.packet_id}
                         type="button"
@@ -456,10 +480,19 @@ export function WorkstationPage() {
                         <span className="writing-studio-chapter-row-main">
                           <span className="writing-studio-chapter-label">Chapter {packet.chapter_number}</span>
                           <span className="writing-studio-chapter-title">{packet.title}</span>
+                          <span className="writing-studio-chapter-signals">
+                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-state-${packet.packet_id}`}>
+                              {draftingState}
+                            </span>
+                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-words-${packet.packet_id}`}>
+                              {proseWords} words
+                            </span>
+                          </span>
                         </span>
                         <span className="writing-studio-chapter-row-action">Open chapter</span>
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 ) : (
                   <ChapterEditorPanel
@@ -513,7 +546,16 @@ export function WorkstationPage() {
                               : 'From Planning Studio. Update it there when needed.'}
                           </div>
                           <div className="writing-studio-reference-preview-content">
-                            {selectedReference.preview.trim() || 'This reference has no saved content yet. Continue drafting with chapter context, or add details in the owning surface.'}
+                            {(selectedReference.preview.trim()
+                              ? selectedReference.preview.trim().split('\n').map((line, index) => (
+                                <p
+                                  key={`${selectedReference.id}-line-${index}`}
+                                  className={line.endsWith(':') ? 'writing-studio-reference-subheading' : ''}
+                                >
+                                  {line}
+                                </p>
+                              ))
+                              : <p>This reference has no saved content yet. Continue drafting with chapter context, or add details in the owning surface.</p>)}
                           </div>
                         </>
                       ) : (
