@@ -3,6 +3,13 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Scoped frontend UI fix only: moved the Projects page supporting copy into the same local left-aligned title block as the 'Your Projects' heading so it no longer renders in the shared page-header right-side slot. No contributor-truth docs or issue-ledger content changed."
+related_code_paths:
+  - "frontend/src/pages/ProjectSelectionPage.tsx"
+  - "frontend/src/test/project-selection-page.test.tsx"
+verification_summary:
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/project-selection-page.test.tsx"
+  - "cd frontend && npx tsc -b --noEmit"
 justification: "Scoped Guided Workflow UI cleanup only: removed the page-local top workflow context rail so the stepper is the first main-content element on /new-run, without changing product behavior, architecture canon, contributor-truth docs, or the active issue ledger."
 related_code_paths:
   - "frontend/src/pages/GoldenPathPage.tsx"

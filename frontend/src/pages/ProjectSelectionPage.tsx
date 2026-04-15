@@ -198,10 +198,12 @@ export function ProjectSelectionPage() {
       {otherProjects.length > 0 && (
         <>
           <div className="page-header" style={{ marginBottom: 'var(--space-4)' }}>
-            <h2 className="page-title" style={{ fontSize: 'var(--text-xl)' }}>Your Projects</h2>
-            <p className="text-sm text-muted" style={{ marginTop: '0.25rem' }}>
-              Pick up where you left off with your story world, planning, and chapter work.
-            </p>
+            <div>
+              <h2 className="page-title" style={{ fontSize: 'var(--text-xl)' }}>Your Projects</h2>
+              <p className="text-sm text-muted" style={{ marginTop: '0.25rem' }}>
+                Pick up where you left off with your story world, planning, and chapter work.
+              </p>
+            </div>
           </div>
           <div className="project-cards-grid">
             {otherProjects.map((project) => {

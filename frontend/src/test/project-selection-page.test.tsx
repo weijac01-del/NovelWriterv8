@@ -51,6 +51,10 @@ describe('project selection page', () => {
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: /Your Projects/ })).toBeInTheDocument(),
     );
+    const projectHeading = screen.getByRole('heading', { name: /Your Projects/ });
+    expect(projectHeading.parentElement).toContainElement(
+      screen.getByText('Pick up where you left off with your story world, planning, and chapter work.'),
+    );
 
     // Should show both projects as cards and no duplicate creation CTA
     expect(screen.getByText('Second Project')).toBeInTheDocument();
