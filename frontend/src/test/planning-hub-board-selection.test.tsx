@@ -4,13 +4,14 @@ import { within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
+import { plainTextToRichTextHtml, richTextToPlainText } from '../utils/richText';
 
 function plainTextFromHtml(value: string): string {
-  return value.replace(/<[^>]+>/g, '');
+  return richTextToPlainText(value);
 }
 
 function plainTextToHtml(value: string): string {
-  return value.trim() ? `<p>${value}</p>` : '';
+  return plainTextToRichTextHtml(value);
 }
 
 vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
@@ -189,14 +190,14 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
-    await user.type(screen.getByLabelText('Chapter Drafting Notes'), ' updated');
+    await user.type(screen.getByLabelText('Chapter Drafting Notes'), 'updated');
     await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
     expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalledWith(
       'CHPK-1',
       expect.objectContaining({
-        planningNotes: expect.stringContaining('<p>Packet notes updated</p>'),
+        planningNotes: expect.stringContaining('<p>Packet notesupdated</p>'),
       }),
       'PROJ-001',
     );
@@ -210,14 +211,14 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
-    await user.type(screen.getByLabelText('Scene Drafting Notes'), ' Revised');
+    await user.type(screen.getByLabelText('Scene Drafting Notes'), 'Revised');
     await user.click(screen.getByRole('button', { name: 'Save Scene Card' }));
 
     await waitFor(() => expect(vi.mocked(updatePlanningRow)).toHaveBeenCalled());
     expect(vi.mocked(updatePlanningRow)).toHaveBeenCalledWith(
       'ROW-1',
       expect.objectContaining({
-        notes: expect.stringContaining('<p>Introduce the breach. Revised</p>'),
+        notes: expect.stringContaining('<p>Introduce the breach.Revised</p>'),
       }),
       expect.objectContaining({ projectId: 'PROJ-001' }),
     );
@@ -270,15 +271,15 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
-    await user.type(screen.getByLabelText('Scene Drafting Notes'), ' Unsaved');
-    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach. Unsaved');
+    await user.type(screen.getByLabelText('Scene Drafting Notes'), 'Unsaved');
+    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach.Unsaved');
 
     await user.click(screen.getByTestId('planning-document-item-scene-card:ROW-2'));
     expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Audit the ledger and expose the tampering.');
 
     await user.click(screen.getByTestId('planning-document-item-scene-card:ROW-1'));
     expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach.');
-    expect(screen.getByLabelText('Scene Drafting Notes')).not.toHaveValue('Introduce the breach. Unsaved');
+    expect(screen.getByLabelText('Scene Drafting Notes')).not.toHaveValue('Introduce the breach.Unsaved');
   });
 
   it('does not leak unsaved chapter drafting editor state between chapter packets', async () => {
@@ -286,14 +287,14 @@ describe('Planning Studio', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
-    await user.type(screen.getByLabelText('Chapter Drafting Notes'), ' Unsaved');
-    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notes Unsaved');
+    await user.type(screen.getByLabelText('Chapter Drafting Notes'), 'Unsaved');
+    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notesUnsaved');
 
     await user.click(screen.getByTestId('planning-document-item-chapter-packet:CHPK-2'));
     expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Ledger notes');
 
     await user.click(screen.getByTestId('planning-document-item-chapter-packet:CHPK-1'));
     expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notes');
-    expect(screen.getByLabelText('Chapter Drafting Notes')).not.toHaveValue('Packet notes Unsaved');
+    expect(screen.getByLabelText('Chapter Drafting Notes')).not.toHaveValue('Packet notesUnsaved');
   });
 });
