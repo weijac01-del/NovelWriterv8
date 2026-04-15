@@ -3,15 +3,15 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped frontend reconciliation pass only: aligned Project Overview, Blueprint, Writing Studio, Export, and Run Detail so same-project writer-facing truth stays coherent after the merged UI cleanup prompts, then tightened legacy Blueprint fallback recovery for Blueprint and Writing Studio when only legacy governed artifacts are present. No architecture canon, contributor-truth docs, or active issue ledger entries changed."
+justification: "Scoped frontend settings fix only: removed the user-facing System appearance option, kept Light/Dark behavior intact, and normalized persisted legacy `system` values to `light` inside the existing UI store. No contributor-truth, architecture canon, or active-issue documentation changed."
 related_code_paths:
-  - "frontend/src/pages/BlueprintPage.tsx"
-  - "frontend/src/pages/DashboardPage.tsx"
-  - "frontend/src/pages/ExportPage.tsx"
-  - "frontend/src/pages/RunDetailPage.tsx"
-  - "frontend/src/pages/WorkstationPage.tsx"
-  - "frontend/src/utils/legacyBlueprintFallbacks.ts"
-  - "frontend/src/utils/workstationReferences.ts"
+  - "frontend/src/pages/SettingsPage.tsx"
+  - "frontend/src/store/appStore.ts"
+  - "frontend/src/test/settings-page.test.tsx"
+  - "frontend/src/test/app-store-theme.test.ts"
 verification_summary:
-  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx src/test/run-detail-truth.test.tsx src/test/blueprint-locked-state.test.tsx src/test/blueprint-fresh-project.test.tsx src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx"
-  - "cd frontend && npx tsc -b --noEmit && npx vite build"
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/settings-page.test.tsx src/test/app-store-theme.test.ts"
+  - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx vite build"
+  - "cd frontend && npm run lint (fails on pre-existing unrelated react-hooks/set-state-in-effect issues in src/pages/PlanningHubPage.tsx and src/pages/SearchPage.tsx)"
+  - "Manual app check via running backend on 127.0.0.1:8000 and frontend on 127.0.0.1:5173, then verifying /settings shows only Light/Dark, both toggles apply, and a seeded localStorage theme of `system` rehydrates to `light`."
