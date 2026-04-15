@@ -12,14 +12,11 @@ import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
-import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import {
-  formatArtifactType,
-  formatQueueState,
   formatSpecLockLabel,
 } from '../utils/displayLabels';
 import {
@@ -668,31 +665,12 @@ export function ExportPage() {
               </div>
             )}
 
-            <DetailsDisclosure title="Advanced details (internal)">
-              <div className="flex flex-col gap-1">
-                <p className="text-xs text-muted">Blueprint revision reference: {releaseState.governing_spec_revision_id ?? 'Unavailable'}</p>
-                {Object.entries(releaseState.predraft_revision_ids ?? {}).map(([key, value]) => (
-                  <p key={key} className="text-xs text-muted">{formatArtifactType(key)}: {value ?? 'No saved version yet'}</p>
-                ))}
-                {releaseState.chapter_clearance?.length ? (
-                  <p className="text-xs text-muted">
-                    Chapter readiness records tracked: {releaseState.chapter_clearance.length}. Latest states include {releaseState.chapter_clearance.slice(0, 3).map((chapter) => `Chapter ${chapter.chapter_number} (${formatQueueState(chapter.queue_state)})`).join(', ')}.
-                  </p>
-                ) : null}
-              </div>
-            </DetailsDisclosure>
             </div>
           </div>
         </DetailsDisclosure>
         );
       })()}
 
-      {/* Governance Details */}
-      {currentProjectId && (
-        <DetailsDisclosure title="Technical readiness details (internal)">
-          <GovernancePanel projectId={currentProjectId} />
-        </DetailsDisclosure>
-      )}
     </div>
   );
 }
