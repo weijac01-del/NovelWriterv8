@@ -368,7 +368,7 @@ img, svg {
 }
 
 .project-rail {
-  width: var(--sidebar-width);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sidebar.collapsed,
@@ -4598,13 +4598,6 @@ img, svg {
    Two-Rail Navigation: Project Context
    ============================================================ */
 
-
-.project-rail {
-  width: var(--sidebar-width);
-  background: var(--color-slate-900);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 .project-rail.disabled {
   opacity: 0.9;
 }
@@ -4641,6 +4634,10 @@ img, svg {
 .project-rail.collapsed .project-rail-header {
   padding: var(--space-3);
   align-items: center;
+}
+
+.project-rail.collapsed .project-rail-header-row {
+  justify-content: center;
 }
 
 .project-rail.collapsed .project-rail-switch {
