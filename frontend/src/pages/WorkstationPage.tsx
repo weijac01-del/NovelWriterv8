@@ -14,7 +14,6 @@ import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEdi
 import { Badge } from '../components/shared/Badge';
 import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
@@ -407,7 +406,6 @@ export function WorkstationPage() {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Writing Studio</h1>
-            <ModeIndicator compact />
             <Badge
               label={`Blueprint ${formatSpecLockLabel(specLocked).toLowerCase()}`}
               variant={specLocked ? 'success' : 'warning'}

@@ -270,7 +270,7 @@ describe('AppLayout — command palette integration', () => {
     renderShell('/dashboard', DEFAULT_TEST_PROJECT);
 
     expect(useAppStore.getState().currentProjectId).toBe(DEFAULT_TEST_PROJECT.project_id);
-    await user.click(screen.getByRole('link', { name: /project selection \(global action\)/i }));
+    await user.click(screen.getByRole('link', { name: /projects \(global action\)/i }));
 
     expect(await screen.findByText('Projects Route')).toBeInTheDocument();
     expect(useAppStore.getState().currentProjectId).toBeNull();
@@ -314,7 +314,7 @@ describe('AppLayout — command palette integration', () => {
     expect(display.tagName).toBe('DIV');
     expect(display).toHaveClass('project-rail-current');
     expect(display).not.toHaveClass('project-rail-switch');
-    expect(display).toHaveAttribute('title', 'Current project');
+    expect(display).toHaveAttribute('title', 'Test Project');
   });
 });
 

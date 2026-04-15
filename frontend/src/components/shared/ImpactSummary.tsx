@@ -128,7 +128,7 @@ export function ImpactSummary({
       </ul>
       {showSurfaceLinks && (
         <div className="mt-3">
-          <span className="text-xs text-muted">Use the global rail or project rail to review impacted surfaces.</span>
+          <span className="text-xs text-muted">Use the side navigation to review impacted surfaces.</span>
         </div>
       )}
     </div>

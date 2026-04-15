@@ -80,7 +80,7 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
 
-    expect(screen.getByRole('button', { name: /Generate Blueprint with AI/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Generate Blueprint/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Write Blueprint in Studio/i })).not.toBeInTheDocument();
   });
 
@@ -89,7 +89,7 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-fresh-state');
 
-    await user.click(screen.getByRole('button', { name: /Generate Blueprint with AI/i }));
+    await user.click(screen.getByRole('button', { name: /Generate Blueprint/i }));
     expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/new-run'));
   });
 

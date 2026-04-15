@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { getArtifacts, getGovernanceSummary, getRuns, getChapterPackets } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
@@ -245,10 +244,7 @@ export function DashboardPage() {
     <div>
       <div className="page-header">
         <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Project Overview</h1>
-            <ModeIndicator compact />
-          </div>
+          <h1 className="page-title">Project Overview</h1>
           <p className="page-subtitle">{currentProjectTitle ?? `${currentProjectId} [loading]`}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
             {currentStage === 'Complete'

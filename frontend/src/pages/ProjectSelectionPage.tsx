@@ -2,12 +2,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
-import { useModeStore } from '../store/modeStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { Badge } from '../components/shared/Badge';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import { buildProjectPath, rewriteProjectScopedPath } from '../utils/projectRoutes';
 import { invalidateProjectScopedQueries } from '../utils/queryInvalidation';
+import { useModeStore } from '../store/modeStore';
 
 function statusVariant(status?: string) {
   switch (status) {
@@ -82,15 +81,18 @@ export function ProjectSelectionPage() {
   }
 
   const hasProjects = projects.length > 0;
+  const otherProjects = currentProjectId
+    ? projects.filter((project) => project.project_id !== currentProjectId)
+    : projects;
 
   return (
     <div className="projects-page">
       <div className="page-header projects-page-header">
         <div>
           <h1 className="page-title">Projects</h1>
-          <p className="page-subtitle projects-page-subtitle">Pick a project to continue.</p>
+          <p className="page-subtitle projects-page-subtitle">Choose a project to continue.</p>
           <p className="text-xs text-muted projects-page-helper">
-            Need a new one? Use <strong>New Project</strong> in the global rail.
+            Need a new one? Use <strong>New Project</strong> in the rail.
           </p>
         </div>
       </div>
@@ -118,7 +120,7 @@ export function ProjectSelectionPage() {
         <div className="hero-section">
           <h1 className="hero-title">Your next novel starts here</h1>
           <p className="hero-subtitle">
-            Create a new project to get started. Use the New Project action in the global rail.
+            Create a new project to get started. Use the New Project action in the rail.
           </p>
         </div>
       )}
@@ -131,15 +133,15 @@ export function ProjectSelectionPage() {
           <div className="card" style={{ marginBottom: 'var(--space-6)' }}>
             <div className="card-header">
               <div className="card-header-text">
-                <h3 className="card-title">Current Project</h3>
-                <p className="card-subtitle">You're currently working in this project.</p>
+                <h3 className="card-title">Continue with</h3>
+                <p className="card-subtitle">Jump back into the project already open in this session.</p>
               </div>
               <div className="page-actions" style={{ display: 'flex', gap: 8 }}>
                 <button
                   className="btn btn-primary btn-sm"
                   onClick={() => navigate(buildProjectPath('/dashboard', currentProjectId))}
                 >
-                  Open Project
+                  Open overview
                 </button>
               </div>
             </div>
@@ -150,9 +152,6 @@ export function ProjectSelectionPage() {
                 {currentRecord?.status && (
                   <Badge label={currentRecord.status} variant={statusVariant(currentRecord.status)} />
                 )}
-                {currentRecord?.workflow_mode && (
-                  <ModeIndicator mode={currentRecord.workflow_mode} compact />
-                )}
               </div>
             </div>
           </div>
@@ -160,13 +159,13 @@ export function ProjectSelectionPage() {
       })()}
 
       {/* ── Project Cards Grid ── */}
-      {hasProjects && (
+      {otherProjects.length > 0 && (
         <>
           <div className="page-header" style={{ marginBottom: 'var(--space-4)' }}>
             <h2 className="page-title" style={{ fontSize: 'var(--text-xl)' }}>Your Projects</h2>
           </div>
           <div className="project-cards-grid">
-            {projects.map((project) => {
+            {otherProjects.map((project) => {
               const activity = lastActivityMap.get(project.project_id);
               const isCurrent = project.project_id === currentProjectId;
               return (
@@ -180,20 +179,17 @@ export function ProjectSelectionPage() {
                     {project.created_at && <span>Created {new Date(project.created_at).toLocaleDateString()}</span>}
                     {activity && <span>Active {formatRelativeTime(activity)}</span>}
                   </div>
-                <div className="project-card-badges">
-                  <Badge label={project.status} variant={statusVariant(project.status)} />
-                    {project.workflow_mode && (
-                      <ModeIndicator mode={project.workflow_mode} compact />
-                    )}
+                  <div className="project-card-badges">
+                    <Badge label={project.status} variant={statusVariant(project.status)} />
                     {isCurrent && <Badge label="Current" variant="success" />}
-                </div>
+                  </div>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm project-card-open-button"
                     onClick={() => handleSelectProject(project.project_id, project.title)}
-                    aria-label={`Open project ${project.title}`}
+                    aria-label={`Open overview for ${project.title}`}
                   >
-                    Open Project
+                    Open overview
                   </button>
                 </article>
               );

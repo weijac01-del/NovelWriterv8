@@ -11,7 +11,6 @@ import { Badge } from '../components/shared/Badge';
 import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { GovernancePanel } from '../components/shared/GovernancePanel';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -343,7 +342,6 @@ export function ExportPage() {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="page-title">Export</h1>
-            <ModeIndicator compact />
             <Badge
               label={readinessModel.badgeLabel}
               variant={readinessModel.badgeVariant}

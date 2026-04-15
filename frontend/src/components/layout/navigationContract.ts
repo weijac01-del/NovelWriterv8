@@ -15,10 +15,10 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
   {
     to: '/projects',
     icon: 'projectSelection',
-    label: 'Project Selection',
+    label: 'Projects',
     scope: 'global',
-    tooltip: 'Choose or switch project.',
-    ariaLabel: 'Project Selection (global action)',
+    tooltip: 'Browse or switch projects.',
+    ariaLabel: 'Projects (global action)',
   },
   {
     to: '/new-project',
@@ -33,7 +33,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'search',
     label: 'Search',
     scope: 'global',
-    tooltip: 'Search across all projects.',
+    tooltip: 'Search across your projects.',
     ariaLabel: 'Search (global action)',
   },
   {
@@ -41,7 +41,7 @@ export const GLOBAL_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'settings',
     label: 'Settings',
     scope: 'global',
-    tooltip: 'Manage workspace settings.',
+    tooltip: 'Adjust app settings.',
     ariaLabel: 'Settings (global action)',
   },
 ] as const;
@@ -52,7 +52,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'home',
     label: 'Project Overview',
     scope: 'project',
-    tooltip: 'Project overview — status, progress, next steps.',
+    tooltip: 'Overview, progress, and next steps.',
     ariaLabel: 'Project Overview (project action)',
   },
   {
@@ -60,7 +60,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'blueprint',
     label: 'Blueprint',
     scope: 'project',
-    tooltip: 'Define the governing Blueprint Sections for the book.',
+    tooltip: 'Shape the book in Blueprint.',
     ariaLabel: 'Blueprint (project action)',
   },
   {
@@ -68,7 +68,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'writingStudio',
     label: 'Writing Studio',
     scope: 'project',
-    tooltip: 'Write chapter prose with Blueprint and Planning references beside it.',
+    tooltip: 'Draft chapter prose with Blueprint and Planning beside it.',
     ariaLabel: 'Writing Studio (project action)',
   },
   {
@@ -76,7 +76,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'planningBoard',
     label: 'Planning Studio',
     scope: 'project',
-    tooltip: 'Operationalize chapter structure, scene cards, and chapter packets.',
+    tooltip: 'Build chapter packets and planning documents.',
     ariaLabel: 'Planning Studio (project action)',
   },
   {
@@ -84,7 +84,7 @@ export const PROJECT_NAV_ITEMS: ReadonlyArray<NavigationContractItem> = [
     icon: 'export',
     label: 'Export',
     scope: 'project',
-    tooltip: 'Export readiness and packaging.',
+    tooltip: 'Prepare the final export package.',
     ariaLabel: 'Export (project action)',
   },
 ] as const;

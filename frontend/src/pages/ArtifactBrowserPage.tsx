@@ -6,7 +6,6 @@ import { DataTable } from '../components/shared/DataTable';
 import { FilterBar } from '../components/shared/FilterBar';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
@@ -310,14 +309,11 @@ export function ArtifactBrowserPage() {
       </div>
       <div className="page-header workspace-library-header">
         <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Document Library</h1>
-            {effectiveScope === 'project' && <ModeIndicator compact />}
-          </div>
+          <h1 className="page-title">Document Library</h1>
           <p className="page-subtitle">
             {effectiveScope === 'project'
-              ? `${currentProjectTitle ?? currentProjectId} — Project document library for governed writing documents`
-              : 'Global document library across all projects'}
+              ? `${currentProjectTitle ?? currentProjectId} — documents in this project`
+              : 'Documents across all projects'}
           </p>
         </div>
         <div className="flex gap-2 workspace-library-scope">
@@ -327,7 +323,7 @@ export function ArtifactBrowserPage() {
             disabled={!hasProject}
             title={!hasProject ? 'Open a project to filter by project scope' : undefined}
           >
-            Current Project
+            This Project
           </button>
           <button
             className={`btn btn-sm ${effectiveScope === 'global' ? 'btn-primary' : 'btn-secondary'}`}

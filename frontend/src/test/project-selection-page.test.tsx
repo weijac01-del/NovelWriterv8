@@ -41,12 +41,11 @@ describe('project selection page', () => {
 
     // Should show the current project card
     await waitFor(() =>
-      expect(screen.getByText('Current Project')).toBeInTheDocument(),
+      expect(screen.getByText('Continue with')).toBeInTheDocument(),
     );
-    expect(screen.getByText('Pick a project to continue.')).toBeInTheDocument();
-    expect(screen.getByText("You're currently working in this project.")).toBeInTheDocument();
-    // "Test Project" appears in both the current project card and the project grid
-    expect(screen.getAllByText('Test Project').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('Choose a project to continue.')).toBeInTheDocument();
+    expect(screen.getByText('Jump back into the project already open in this session.')).toBeInTheDocument();
+    expect(screen.getByText('Test Project')).toBeInTheDocument();
 
     // Should show the project cards grid heading
     await waitFor(() =>
@@ -56,6 +55,7 @@ describe('project selection page', () => {
     // Should show both projects as cards and no duplicate creation CTA
     expect(screen.getByText('Second Project')).toBeInTheDocument();
     expect(screen.getByText(/Need a new one\? Use/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Test Project')).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
 
@@ -74,7 +74,7 @@ describe('project selection page', () => {
       expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
     );
     expect(screen.getByText(/create a new project to get started/i)).toBeInTheDocument();
-    expect(screen.getByText(/use the New Project action in the global rail/i)).toBeInTheDocument();
+    expect(screen.getByText(/use the New Project action in the rail/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
@@ -91,7 +91,7 @@ describe('project selection page', () => {
       { preserveProjectContext: true },
     );
 
-    await user.click(await screen.findByRole('button', { name: /open project second project/i }));
+    await user.click(await screen.findByRole('button', { name: /open overview for second project/i }));
 
     expect(await screen.findByText('Dashboard Route')).toBeInTheDocument();
     expect(useAppStore.getState().currentProjectId).toBe('PROJ-002');

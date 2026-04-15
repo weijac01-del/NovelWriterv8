@@ -10,7 +10,6 @@ import {
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import ModeIndicator from '../components/shared/ModeIndicator';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
@@ -280,10 +279,7 @@ export function BlueprintPage() {
     <div className="blueprint-page">
       <div className="page-header">
         <div className="blueprint-header-stack">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="page-title">Blueprint</h1>
-            <ModeIndicator compact />
-          </div>
+          <h1 className="page-title">Blueprint</h1>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-xs text-muted">
             {formatSpecLockLabel(isSpecLocked)} · {blueprintPersistenceState.description}
@@ -318,7 +314,7 @@ export function BlueprintPage() {
               data-testid="blueprint-generate-btn"
               onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
             >
-              Generate Blueprint with AI
+              Generate Blueprint
             </button>
           </div>
         </div>
