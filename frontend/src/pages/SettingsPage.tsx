@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Laptop, Moon, Sun, ChevronDown, ChevronUp } from 'lucide-react';
+import { Moon, Sun, ChevronDown, ChevronUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { getProviders } from '../api/client';
 import { Card } from '../components/shared/Card';
@@ -8,7 +8,7 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import { Badge } from '../components/shared/Badge';
 import { formatProviderFieldLabel } from '../utils/displayLabels';
-import { useAppStore } from '../store/appStore';
+import { useAppStore, type ThemePreference } from '../store/appStore';
 import type { ProviderConfig } from '../types/api';
 
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
@@ -34,10 +34,9 @@ function formatProviderValue(key: string, value: unknown): string {
   return normalized;
 }
 
-const THEME_OPTIONS: Array<{ key: 'light' | 'dark' | 'system'; label: string; Icon: typeof Sun; description: string }> = [
+const THEME_OPTIONS: Array<{ key: ThemePreference; label: string; Icon: typeof Sun; description: string }> = [
   { key: 'light', label: 'Light', Icon: Sun, description: 'Bright canvas for daytime writing.' },
   { key: 'dark', label: 'Dark', Icon: Moon, description: 'Low-glare view for long sessions.' },
-  { key: 'system', label: 'System', Icon: Laptop, description: 'Matches your device appearance.' },
 ];
 
 export function SettingsPage() {

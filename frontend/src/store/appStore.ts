@@ -8,6 +8,18 @@ export interface Toast {
   type: 'success' | 'error' | 'info' | 'warning';
 }
 
+export type ThemePreference = 'light' | 'dark';
+
+const DEFAULT_THEME: ThemePreference = 'light';
+
+export function normalizeThemePreference(theme: unknown): ThemePreference {
+  return theme === 'dark' ? 'dark' : 'light';
+}
+
+function applyThemePreference(theme: ThemePreference) {
+  document.documentElement.setAttribute('data-theme', theme);
+}
+
 /**
  * Canonical primary surfaces the user may navigate between.
  * Matches architecture canon: Home, Blueprint, Writing Studio, Planning Studio, Export.
@@ -45,9 +57,9 @@ interface AppState {
   addToast: (message: string, type: Toast['type']) => void;
   removeToast: (id: string) => void;
 
-  /** Theme preference: 'light', 'dark', or 'system' (follows OS). */
-  theme: 'light' | 'dark' | 'system';
-  setTheme: (theme: 'light' | 'dark' | 'system') => void;
+  /** Theme preference: 'light' or 'dark'. */
+  theme: ThemePreference;
+  setTheme: (theme: ThemePreference) => void;
 
   searchOpen: boolean;
   searchQuery: string;
@@ -153,15 +165,10 @@ export const useAppStore = create<AppState>()(
       },
       removeToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-      theme: 'system',
+      theme: DEFAULT_THEME,
       setTheme: (theme) => {
         set({ theme });
-        // Apply theme to document
-        if (theme === 'system') {
-          document.documentElement.removeAttribute('data-theme');
-        } else {
-          document.documentElement.setAttribute('data-theme', theme);
-        }
+        applyThemePreference(theme);
       },
 
       searchOpen: false,
@@ -277,13 +284,9 @@ export const useAppStore = create<AppState>()(
           state,
           deriveRailState(state.globalRailUserCollapsed, state.projectRailUserCollapsed, state.railsAutoCollapsed),
         );
-        // Apply persisted theme on rehydration
-        const theme = state.theme ?? 'system';
-        if (theme !== 'system') {
-          document.documentElement.setAttribute('data-theme', theme);
-        } else {
-          document.documentElement.removeAttribute('data-theme');
-        }
+        const theme = normalizeThemePreference(state.theme);
+        state.theme = theme;
+        applyThemePreference(theme);
       },
     },
   ),

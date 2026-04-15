@@ -20,7 +20,7 @@ vi.mock('sonner', () => ({
 describe('SettingsPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    useAppStore.setState({ theme: 'system' });
+    useAppStore.setState({ theme: 'light' });
   });
 
   it('shows cohesive writing tools summary and writer-friendly advanced detail values', async () => {
@@ -63,6 +63,8 @@ describe('SettingsPage', () => {
 
     renderWithRoute(<SettingsPage />, '/settings', '/settings');
 
+    expect(screen.queryByRole('tab', { name: /system/i })).not.toBeInTheDocument();
+    expect(await screen.findAllByRole('tab')).toHaveLength(2);
     const darkToggle = await screen.findByRole('tab', { name: /dark/i });
     fireEvent.click(darkToggle);
     fireEvent.click(darkToggle);
