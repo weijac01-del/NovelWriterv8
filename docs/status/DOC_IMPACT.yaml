@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped frontend reconciliation pass only: aligned Project Overview, Blueprint, Writing Studio, Export, and Run Detail so same-project writer-facing truth stays coherent after the merged UI cleanup prompts. No architecture canon, contributor-truth docs, or active issue ledger entries changed."
+justification: "Scoped frontend reconciliation pass only: aligned Project Overview, Blueprint, Writing Studio, Export, and Run Detail so same-project writer-facing truth stays coherent after the merged UI cleanup prompts, then tightened legacy Blueprint fallback recovery for Blueprint and Writing Studio when only legacy governed artifacts are present. No architecture canon, contributor-truth docs, or active issue ledger entries changed."
 related_code_paths:
   - "frontend/src/pages/BlueprintPage.tsx"
   - "frontend/src/pages/DashboardPage.tsx"
@@ -13,5 +13,5 @@ related_code_paths:
   - "frontend/src/utils/legacyBlueprintFallbacks.ts"
   - "frontend/src/utils/workstationReferences.ts"
 verification_summary:
-  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/dashboard-page.test.tsx src/test/workstation-page.test.tsx src/test/blueprint-locked-state.test.tsx src/test/run-detail-truth.test.tsx src/test/export-release-flow.test.tsx"
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/dashboard-page.test.tsx src/test/export-release-flow.test.tsx src/test/run-detail-truth.test.tsx src/test/blueprint-locked-state.test.tsx src/test/blueprint-fresh-project.test.tsx src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx"
   - "cd frontend && npx tsc -b --noEmit && npx vite build"

@@ -211,14 +211,17 @@ export function BlueprintPage() {
     () => [...legacyBlueprintArtifactIds.entries()],
     [legacyBlueprintArtifactIds],
   );
+  const hasLegacyBlueprintArtifacts = legacyBlueprintEntries.length > 0;
 
   const legacyBlueprintQueries = useQueries({
     queries: legacyBlueprintEntries.map(([artifactType, artifactId]) => ({
       queryKey: ['blueprint-legacy-artifact-detail', artifactType, artifactId],
       queryFn: () => getArtifactDetail(artifactId),
-      enabled: Boolean(specArtifact),
+      enabled: hasLegacyBlueprintArtifacts,
     })),
   });
+  const legacyBlueprintQueriesLoading = legacyBlueprintQueries.some((query) => query.isLoading);
+  const legacyBlueprintQueriesError = legacyBlueprintQueries.some((query) => query.isError);
 
   const legacyBlueprintArtifactsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -355,11 +358,11 @@ export function BlueprintPage() {
     return <LoadingSpinner message="Loading Blueprint…" />;
   }
 
-  if (specArtifact && (specDetailQuery.isLoading || childDocsQuery.isLoading)) {
+  if (childDocsQuery.isLoading || (!!specArtifact && specDetailQuery.isLoading) || legacyBlueprintQueriesLoading) {
     return <LoadingSpinner message="Loading Blueprint section status…" />;
   }
 
-  if (specDetailQuery.isError || childDocsQuery.isError) {
+  if (specDetailQuery.isError || childDocsQuery.isError || legacyBlueprintQueriesError) {
     return (
       <div className="blueprint-page">
         <div className="page-header">
@@ -383,6 +386,14 @@ export function BlueprintPage() {
               <button className="btn btn-secondary btn-sm" onClick={() => childDocsQuery.refetch()}>
                 Retry section documents
               </button>
+              {hasLegacyBlueprintArtifacts && (
+                <button
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => Promise.all(legacyBlueprintQueries.map((query) => query.refetch()))}
+                >
+                  Retry legacy Blueprint references
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -420,7 +431,7 @@ export function BlueprintPage() {
         blockers={handoff?.draft_blockers ?? []}
       />
 
-      {!specArtifact && (
+      {!specArtifact && !hasLegacyBlueprintArtifacts && (
         <div className="card mb-4" data-testid="blueprint-fresh-state">
           <div className="card-body">
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
