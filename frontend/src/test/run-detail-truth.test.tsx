@@ -83,6 +83,7 @@ describe('run detail page truth', () => {
 
   it('shows next-step card for completed runs', async () => {
     vi.mocked(getRunDetail).mockResolvedValue({
+      project_id: 'PROJ-001',
       checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
       timeline: [],
       graph: { nodes: [], edges: [] },
@@ -96,7 +97,10 @@ describe('run detail page truth', () => {
     await waitFor(() => {
       expect(screen.getByText(/What to do next/i)).toBeInTheDocument();
     });
-    expect(screen.getByRole('button', { name: /Browse session documents/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Browse session documents/i })).toHaveAttribute(
+      'href',
+      '/artifacts?project_id=PROJ-001',
+    );
   });
 
   it('does not show What\'s Next card for running workflows', async () => {
@@ -250,5 +254,28 @@ describe('run detail page truth', () => {
     expect(breadcrumbLink).toBeInTheDocument();
     const href = breadcrumbLink.getAttribute('href') ?? '';
     expect(href).not.toContain('project_id');
+  });
+
+  it('does not expose an unscoped session-documents action when project context is absent', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      project_id: undefined,
+      project_title: undefined,
+      checkpoint: { status: 'completed', created_at: '2026-01-15T10:00:00Z' },
+      timeline: [],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: ['ART-001'],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-NODOCS');
+
+    await waitFor(() => {
+      expect(screen.getByText(/What to do next/i)).toBeInTheDocument();
+    });
+
+    expect(screen.queryByRole('link', { name: /Browse session documents/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Browse session documents/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Session documents are only available from a project-linked guided session\./i)).toBeInTheDocument();
   });
 });

@@ -364,10 +364,17 @@ export function RunDetailPage() {
                   <button className="btn btn-primary" onClick={() => navigate(buildProjectPath('/workstation', runProjectId))}>Continue in Writing Studio</button>
                   <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/planning', runProjectId))}>Open Planning Studio</button>
                   <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/blueprint', runProjectId))}>Review Blueprint</button>
+                  <Link className="btn btn-secondary" to={buildProjectPath('/artifacts', runProjectId)}>
+                    Browse session documents
+                  </Link>
                 </>
               )}
-              <button className="btn btn-secondary" onClick={() => navigate(buildProjectPath('/artifacts', runProjectId))}>Browse session documents</button>
             </div>
+            {!runProjectId && (
+              <p className="text-sm text-muted" style={{ marginTop: 12 }}>
+                Session documents are only available from a project-linked guided session.
+              </p>
+            )}
           </Card>
         </div>
       )}
