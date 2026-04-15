@@ -4,6 +4,7 @@ import json
 import logging
 import mimetypes
 import os
+import re
 import secrets
 import threading
 import time
@@ -13,6 +14,7 @@ from copy import deepcopy
 from datetime import UTC, datetime
 from difflib import unified_diff
 from functools import cache, lru_cache
+from html import unescape
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
@@ -2241,6 +2243,34 @@ def _archive_siege_chapter_blueprint(chapter_number: int) -> dict[str, Any]:
     )
 
 
+_STORED_RICH_TEXT_PATTERN = re.compile(
+    r"</(p|div|h[1-6]|ul|ol|li|blockquote|pre|code|strong|em|b|i)>|<br\s*/?>",
+    re.IGNORECASE,
+)
+
+
+def _rich_text_to_plain_text(value: Any) -> str:
+    if not isinstance(value, str):
+        return ""
+    normalized = value.strip()
+    if not normalized:
+        return ""
+    if not _STORED_RICH_TEXT_PATTERN.search(normalized):
+        return normalized
+    plain = re.sub(r"<li\b[^>]*>", "- ", normalized, flags=re.IGNORECASE)
+    plain = re.sub(r"<br\s*/?>", "\n", plain, flags=re.IGNORECASE)
+    plain = re.sub(
+        r"</(p|div|h[1-6]|blockquote|pre|li|ul|ol)>",
+        "\n",
+        plain,
+        flags=re.IGNORECASE,
+    )
+    plain = re.sub(r"<[^>]+>", "", plain)
+    plain = unescape(plain).replace("\xa0", " ")
+    plain = re.sub(r"\n{3,}", "\n\n", plain)
+    return plain.strip()
+
+
 def _chapter_context_text(
     *,
     packet: dict[str, Any] | None = None,
@@ -2258,7 +2288,7 @@ def _chapter_context_text(
         (packet or {}).get("title"),
         (row or {}).get("title"),
         (row or {}).get("chapter_summary"),
-        (row or {}).get("notes"),
+        _rich_text_to_plain_text((row or {}).get("notes")),
         snapshot.get("summary"),
         (chapter or {}).get("summary"),
         " ".join(str(item) for item in key_events if item),
@@ -2306,7 +2336,7 @@ def _archive_siege_governing_matrix(
     )
     chapter_summary = (
         resolved_row.get("chapter_summary")
-        or resolved_row.get("notes")
+        or _rich_text_to_plain_text(resolved_row.get("notes"))
         or snapshot.get("summary")
         or chapter.get("summary")
         or ""
@@ -6089,7 +6119,9 @@ def _project_planning_chapters(project_id: str) -> list[dict[str, Any]]:
                 or f"CH-{project_id}-{int(row.get('chapter_number') or 0):03d}",
                 "chapter_number": int(row.get("chapter_number") or 0),
                 "title": row.get("title") or f"Chapter {int(row.get('chapter_number') or 0)}",
-                "summary": row.get("chapter_summary") or row.get("notes") or "",
+                "summary": row.get("chapter_summary")
+                or _rich_text_to_plain_text(row.get("notes"))
+                or "",
                 "pov_character": row.get("pov") or "Unassigned",
                 "word_count_target": int(row.get("target_words") or 0),
                 "key_events": row.get("key_events") or [],

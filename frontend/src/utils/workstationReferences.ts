@@ -2,6 +2,7 @@ import { BLUEPRINT_SECTIONS } from '../config/blueprintSections';
 import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
 import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
 import type { ChapterPacket, PlanningGridResponse } from '../types/api';
+import { richTextToPlainText } from './richText';
 
 export interface WritingStudioReferenceItem {
   id: string;
@@ -16,7 +17,7 @@ const BLUEPRINT_PLACEHOLDER = '';
 
 function sanitizeValue(value: unknown): string {
   if (value == null) return '';
-  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'string') return richTextToPlainText(value);
   if (typeof value === 'number' || typeof value === 'boolean') return String(value);
   if (Array.isArray(value)) {
     return value
@@ -106,7 +107,7 @@ export function buildPlanningDocumentReferences(options: {
       sceneCardByChapter.set(item.row.chapter_number, {
         pov: item.row.pov,
         structure_role: item.row.structure_role,
-        notes: item.row.notes,
+        notes: richTextToPlainText(item.row.notes),
       });
     }
   }
@@ -143,13 +144,13 @@ export function buildPlanningDocumentReferences(options: {
   });
 
   const noteReferences = notesDocuments
-    .filter((document) => document.notes.trim().length > 0)
+    .filter((document) => richTextToPlainText(document.notes).length > 0)
     .map((document) => ({
       id: document.id,
       collection: 'planning',
       label: document.title,
       subtitle: document.subtitle,
-      preview: document.notes.trim(),
+      preview: richTextToPlainText(document.notes),
       readOnly: true,
     } satisfies WritingStudioReferenceItem));
 

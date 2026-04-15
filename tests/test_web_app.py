@@ -1627,6 +1627,15 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
     assert updated_row["status"] == "drafting"
     assert updated_row["target_words"] == 1200
+    scene_notes_update = client.patch(
+        f"/api/workstation/planning-grid/{row_id}",
+        params={"spec_id": "SPEC-000001", "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        json={"notes": "<p>Keep the <strong>breach</strong> visible on the page.</p>"},
+    )
+    assert scene_notes_update.status_code == 200
+    refreshed = client.get("/api/workstation/planning-grid", params=_ws_params)
+    updated_row = next(row for row in refreshed.json()["rows"] if row["id"] == row_id)
+    assert updated_row["notes"] == "<p>Keep the <strong>breach</strong> visible on the page.</p>"
     assert refreshed.json()["sequence_notes"] == ""
     assert refreshed.json()["planning_notes"] == ""
 
@@ -1704,6 +1713,43 @@ def test_workstation_planning_edit_and_reorder_rules(tmp_path: Path):
     )
     assert updated_packet["title"] == "Planning Studio Chapter"
     assert updated_packet["planning_snapshot"]["planning_notes"] == "Packet planning note"
+
+    rich_packet_update = client.patch(
+        f"/api/workstation/chapter-packets/{packet_id}/planning",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+        json={
+            "title": "Planning Studio Chapter",
+            "planning_notes": "<p>Packet <strong>planning</strong> note</p>",
+        },
+    )
+    assert rich_packet_update.status_code == 200
+    refreshed_packets = client.get(
+        "/api/workstation/chapter-packets",
+        params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
+    )
+    updated_packet = next(
+        packet for packet in refreshed_packets.json()["packets"] if packet["packet_id"] == packet_id
+    )
+    assert (
+        updated_packet["planning_snapshot"]["planning_notes"]
+        == "<p>Packet <strong>planning</strong> note</p>"
+    )
+
+
+def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path):
+    rich_text_notes = (
+        "<p>Keep the <strong>breach</strong> visible.</p><ul><li>Land the reveal</li></ul>"
+    )
+
+    assert (
+        web_app_module._rich_text_to_plain_text(rich_text_notes)
+        == "Keep the breach visible.\n- Land the reveal"
+    )
+    assert web_app_module._chapter_context_text(
+        row={"title": "Opening Move", "notes": rich_text_notes}
+    ) == (
+        "opening move keep the breach visible.\n- land the reveal"
+    )
 
 
 def test_artifact_lock_conflict_and_revision_safe_save(tmp_path: Path):

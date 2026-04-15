@@ -5,6 +5,32 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
 
+function plainTextFromHtml(value: string): string {
+  return value.replace(/<[^>]+>/g, '');
+}
+
+function plainTextToHtml(value: string): string {
+  return value.trim() ? `<p>${value}</p>` : '';
+}
+
+vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
+  TiptapManuscriptEditor: ({
+    content,
+    onChange,
+    ariaLabel,
+  }: {
+    content: string;
+    onChange: (value: string) => void;
+    ariaLabel?: string;
+  }) => (
+    <textarea
+      aria-label={ariaLabel ?? 'Rich text editor'}
+      value={plainTextFromHtml(content)}
+      onChange={(event) => onChange(plainTextToHtml(event.target.value))}
+    />
+  ),
+}));
+
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
     artifacts: [{ artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
@@ -14,50 +40,93 @@ vi.mock('../api/client', () => ({
     spec_id: 'SPEC-1',
     sequence_notes: 'Move the breach reveal later so the chapter handoff lands harder.',
     planning_notes: 'Draft the packet only after continuity evidence is locked.',
-    rows: [{
-      id: 'ROW-1',
-      order: 1,
-      spec_id: 'SPEC-1',
-      chapter_number: 1,
-      title: 'Opening Move',
-      structure_role: 'Act I',
-      pov: 'Maya',
-      target_words: 2500,
-      status: 'planned',
-      notes: 'Introduce the breach.',
-    }],
+    rows: [
+      {
+        id: 'ROW-1',
+        order: 1,
+        spec_id: 'SPEC-1',
+        chapter_number: 1,
+        title: 'Opening Move',
+        structure_role: 'Act I',
+        pov: 'Maya',
+        target_words: 2500,
+        status: 'planned',
+        notes: 'Introduce the breach.',
+      },
+      {
+        id: 'ROW-2',
+        order: 2,
+        spec_id: 'SPEC-1',
+        chapter_number: 2,
+        title: 'Audit Pressure',
+        structure_role: 'Act I escalation',
+        pov: 'Jonah',
+        target_words: 2700,
+        status: 'planned',
+        notes: 'Audit the ledger and expose the tampering.',
+      },
+    ],
   }),
   getChapterPackets: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-1',
-    packets: [{
-      artifact_id: 'CHPK-1',
-      packet_id: 'CHPK-1',
-      chapter_id: 'CH-1',
-      chapter_number: 1,
-      title: 'Opening Move',
-      queue_state: 'planned',
-      approval_status: 'pending',
-      spec_id: 'SPEC-1',
-      spec_revision_id: 'SPEC-1',
-      planning_row_id: 'ROW-1',
-      planning_snapshot: { planning_notes: 'Packet notes' },
-      trace_metadata: {},
-      manuscript_html: '<p>Draft</p>',
-      manuscript_revision_ids: [],
-      continuity_proposals: [],
-      qa_gate_results: [],
-      revision_tasks: [],
-      revision_lane_summary: [],
-      blocking_reasons: [],
-      regeneration_budget: 1,
-      regeneration_used: 0,
-      state_history: [],
-      checkpoint_id: 'draft',
-      release_ready: false,
-      release_blockers: [],
-    }],
-    release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+    packets: [
+      {
+        artifact_id: 'CHPK-1',
+        packet_id: 'CHPK-1',
+        chapter_id: 'CH-1',
+        chapter_number: 1,
+        title: 'Opening Move',
+        queue_state: 'planned',
+        approval_status: 'pending',
+        spec_id: 'SPEC-1',
+        spec_revision_id: 'SPEC-1',
+        planning_row_id: 'ROW-1',
+        planning_snapshot: { planning_notes: 'Packet notes' },
+        trace_metadata: {},
+        manuscript_html: '<p>Draft</p>',
+        manuscript_revision_ids: [],
+        continuity_proposals: [],
+        qa_gate_results: [],
+        revision_tasks: [],
+        revision_lane_summary: [],
+        blocking_reasons: [],
+        regeneration_budget: 1,
+        regeneration_used: 0,
+        state_history: [],
+        checkpoint_id: 'draft',
+        release_ready: false,
+        release_blockers: [],
+      },
+      {
+        artifact_id: 'CHPK-2',
+        packet_id: 'CHPK-2',
+        chapter_id: 'CH-2',
+        chapter_number: 2,
+        title: 'Audit Pressure',
+        queue_state: 'planned',
+        approval_status: 'pending',
+        spec_id: 'SPEC-1',
+        spec_revision_id: 'SPEC-1',
+        planning_row_id: 'ROW-2',
+        planning_snapshot: { planning_notes: 'Ledger notes' },
+        trace_metadata: {},
+        manuscript_html: '<p>Draft</p>',
+        manuscript_revision_ids: [],
+        continuity_proposals: [],
+        qa_gate_results: [],
+        revision_tasks: [],
+        revision_lane_summary: [],
+        blocking_reasons: [],
+        regeneration_budget: 1,
+        regeneration_used: 0,
+        state_history: [],
+        checkpoint_id: 'draft',
+        release_ready: false,
+        release_blockers: [],
+      },
+    ],
+    release_state: { ready: false, approved_count: 0, total_count: 2, blockers: [] },
   }),
   updatePlanningRow: vi.fn().mockResolvedValue({ ok: true }),
   updateChapterPacketPlanning: vi.fn().mockResolvedValue({ ok: true }),
@@ -86,7 +155,9 @@ describe('Planning Studio', () => {
     expect(await screen.findByText('Planning Studio')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-list')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-scene-card:ROW-1')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-scene-card:ROW-2')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-chapter-packet:CHPK-1')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-document-item-chapter-packet:CHPK-2')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-sequence-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-planning-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
@@ -108,6 +179,7 @@ describe('Planning Studio', () => {
 
     await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
     expect(screen.getByLabelText('Scene Drafting Notes')).toBeInTheDocument();
+    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach.');
     expect(screen.queryByLabelText('Scene Purpose & Watchpoints')).not.toBeInTheDocument();
   });
 
@@ -121,8 +193,34 @@ describe('Planning Studio', () => {
     await user.click(screen.getByRole('button', { name: 'Save Chapter Packet' }));
 
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
+    expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalledWith(
+      'CHPK-1',
+      expect.objectContaining({
+        planningNotes: expect.stringContaining('<p>Packet notes updated</p>'),
+      }),
+      'PROJ-001',
+    );
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Writing Studio/i })).not.toBeInTheDocument();
+  });
+
+  it('saves scene drafting notes through the planning row update path as editor HTML', async () => {
+    const { updatePlanningRow } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
+    await user.type(screen.getByLabelText('Scene Drafting Notes'), ' Revised');
+    await user.click(screen.getByRole('button', { name: 'Save Scene Card' }));
+
+    await waitFor(() => expect(vi.mocked(updatePlanningRow)).toHaveBeenCalled());
+    expect(vi.mocked(updatePlanningRow)).toHaveBeenCalledWith(
+      'ROW-1',
+      expect.objectContaining({
+        notes: expect.stringContaining('<p>Introduce the breach. Revised</p>'),
+      }),
+      expect.objectContaining({ projectId: 'PROJ-001' }),
+    );
   });
 
   it('keeps Sequence Notes editable in Planning Studio as a bounded planning document', async () => {
@@ -165,5 +263,37 @@ describe('Planning Studio', () => {
     await user.click(screen.getByRole('button', { name: 'Chapter Packets' }));
     expect(screen.getByLabelText('Chapter Packet Title')).toBeInTheDocument();
     expect(screen.queryByText(/Select a document in the active list filter/i)).not.toBeInTheDocument();
+  });
+
+  it('does not leak unsaved scene drafting editor state between scene cards', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByTestId('planning-document-item-scene-card:ROW-1'));
+    await user.type(screen.getByLabelText('Scene Drafting Notes'), ' Unsaved');
+    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach. Unsaved');
+
+    await user.click(screen.getByTestId('planning-document-item-scene-card:ROW-2'));
+    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Audit the ledger and expose the tampering.');
+
+    await user.click(screen.getByTestId('planning-document-item-scene-card:ROW-1'));
+    expect(screen.getByLabelText('Scene Drafting Notes')).toHaveValue('Introduce the breach.');
+    expect(screen.getByLabelText('Scene Drafting Notes')).not.toHaveValue('Introduce the breach. Unsaved');
+  });
+
+  it('does not leak unsaved chapter drafting editor state between chapter packets', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1'));
+    await user.type(screen.getByLabelText('Chapter Drafting Notes'), ' Unsaved');
+    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notes Unsaved');
+
+    await user.click(screen.getByTestId('planning-document-item-chapter-packet:CHPK-2'));
+    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Ledger notes');
+
+    await user.click(screen.getByTestId('planning-document-item-chapter-packet:CHPK-1'));
+    expect(screen.getByLabelText('Chapter Drafting Notes')).toHaveValue('Packet notes');
+    expect(screen.getByLabelText('Chapter Drafting Notes')).not.toHaveValue('Packet notes Unsaved');
   });
 });

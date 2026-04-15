@@ -7048,6 +7048,27 @@ a:focus-visible {
   padding-top: 0.8rem;
 }
 
+.planning-rich-text-field .manuscript-editor {
+  min-height: 320px;
+}
+
+.planning-rich-text-field .manuscript-editor .ProseMirror {
+  min-height: 320px;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.1rem;
+}
+
+.planning-rich-text-field--scene .manuscript-editor,
+.planning-rich-text-field--scene .manuscript-editor .ProseMirror {
+  min-height: 220px;
+}
+
+.planning-rich-text-field--chapter .manuscript-editor,
+.planning-rich-text-field--chapter .manuscript-editor .ProseMirror {
+  min-height: 320px;
+}
+
 .planning-packet-editor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);

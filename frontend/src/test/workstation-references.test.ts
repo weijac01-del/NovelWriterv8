@@ -104,13 +104,19 @@ describe('workstationReferences', () => {
       planning: {
         project_id: 'PROJ-001',
         spec_id: 'SPEC-1',
-        rows: planningRows,
+        rows: [{ ...planningRows[0], notes: '<p>Introduce the <strong>breach</strong>.</p>' }],
         canonical_order: ['ROW-1'],
         reorder_enabled: true,
         sequence_notes: 'Check reveal order.',
         planning_notes: 'Keep chapter prep lean.',
       } as PlanningGridResponse,
-      packets: chapterPackets,
+      packets: [
+        {
+          ...chapterPackets[0],
+          planning_snapshot: { summary: 'Packet summary', planning_notes: '<p>Packet <strong>planning</strong> notes</p>' },
+        },
+        chapterPackets[1],
+      ],
     });
 
     expect(refs.map((ref) => ref.id)).toEqual([
@@ -122,6 +128,7 @@ describe('workstationReferences', () => {
     expect(refs[0].subtitle).toContain('includes scene context');
     expect(refs[0].preview).toContain('Packet planning notes');
     expect(refs[0].preview).toContain('Scene Card');
+    expect(refs[0].preview).not.toContain('<strong>');
     expect(refs[2].label).toBe('Sequence Notes');
     expect(refs[2].subtitle).toContain('Planning Studio');
     expect(refs[3].subtitle).toContain('Planning Studio');

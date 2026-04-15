@@ -8,6 +8,8 @@ interface TiptapManuscriptEditorProps {
   content: string;
   disabled?: boolean;
   onChange: (nextContent: string) => void;
+  placeholder?: string;
+  ariaLabel?: string;
 }
 
 interface ToolbarButtonConfig {
@@ -31,7 +33,13 @@ function preventToolbarFocus(event: MouseEvent<HTMLButtonElement>) {
   event.preventDefault();
 }
 
-export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapManuscriptEditorProps) {
+export function TiptapManuscriptEditor({
+  content,
+  disabled,
+  onChange,
+  placeholder = 'Begin chapter prose…',
+  ariaLabel = 'Manuscript editor',
+}: TiptapManuscriptEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -40,11 +48,16 @@ export function TiptapManuscriptEditor({ content, disabled, onChange }: TiptapMa
         },
       }),
       Placeholder.configure({
-        placeholder: 'Begin chapter prose…',
+        placeholder,
       }),
     ],
     content,
     editable: !disabled,
+    editorProps: {
+      attributes: {
+        'aria-label': ariaLabel,
+      },
+    },
     onUpdate: ({ editor: instance }) => {
       onChange(instance.getHTML());
     },

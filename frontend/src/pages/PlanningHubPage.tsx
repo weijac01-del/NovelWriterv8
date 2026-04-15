@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   bootstrapChapterPackets,
@@ -10,6 +10,7 @@ import {
   updatePlanningRow,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
+import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
@@ -20,6 +21,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
+import { coerceStoredRichText, prepareRichTextForStorage } from '../utils/richText';
 
 type PlanningGroupKey = 'chapter_packet' | 'scene_card' | 'sequence_notes' | 'planning_notes';
 
@@ -121,7 +123,7 @@ function SceneCardEditorPanel({
     pov: item.row.pov ?? '',
     structure_role: item.row.structure_role ?? '',
     target_words: String(item.row.target_words ?? ''),
-    notes: item.row.notes ?? '',
+    notes: coerceStoredRichText(item.row.notes),
   });
 
   return (
@@ -144,10 +146,15 @@ function SceneCardEditorPanel({
           <input className="input" type="number" value={draft.target_words} onChange={(event) => setDraft((current) => ({ ...current, target_words: event.target.value }))} />
         </label>
       </div>
-      <label>
-        <div className="planning-editor-label">Scene Drafting Notes</div>
-        <textarea className="input" rows={8} value={draft.notes} onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))} />
-      </label>
+      <div className="planning-editor-label">Scene Drafting Notes</div>
+      <div className="planning-rich-text-field planning-rich-text-field--scene">
+        <TiptapManuscriptEditor
+          content={draft.notes}
+          ariaLabel="Scene Drafting Notes"
+          placeholder="Capture scene intent, beats, and drafting guidance…"
+          onChange={(next) => setDraft((current) => ({ ...current, notes: next }))}
+        />
+      </div>
       <div className="planning-editor-actions">
         <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
           {isSaving ? 'Saving…' : 'Save Scene Card'}
@@ -166,14 +173,14 @@ function ChapterPacketEditorPanel({
   onSave: (draft: Record<string, string>) => void;
   isSaving: boolean;
 }) {
-  const packetSnapshot = item.packet.planning_snapshot ?? {};
+  const packetSnapshot = item.packet.planning_snapshot;
   const [draft, setDraft] = useState({
     title: item.packet.title ?? '',
-    planning_notes: String(packetSnapshot.planning_notes ?? ''),
+    planning_notes: coerceStoredRichText(packetSnapshot?.planning_notes),
   });
 
   const packetSignals = useMemo(() => {
-    const lines = summarizePacketSnapshot(packetSnapshot);
+    const lines = summarizePacketSnapshot(packetSnapshot ?? undefined);
     return [
       `Drafting status: ${packetStatusLabel(item.packet.queue_state)}`,
       `Review status: ${packetApprovalLabel(item.packet.approval_status)}`,
@@ -193,10 +200,15 @@ function ChapterPacketEditorPanel({
           <input className="input" value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
         </label>
 
-        <label>
-          <div className="planning-editor-label">Chapter Drafting Notes</div>
-          <textarea className="input" rows={14} value={draft.planning_notes} onChange={(event) => setDraft((current) => ({ ...current, planning_notes: event.target.value }))} />
-        </label>
+        <div className="planning-editor-label">Chapter Drafting Notes</div>
+        <div className="planning-rich-text-field planning-rich-text-field--chapter">
+          <TiptapManuscriptEditor
+            content={draft.planning_notes}
+            ariaLabel="Chapter Drafting Notes"
+            placeholder="Capture chapter drafting guidance, constraints, and reminders…"
+            onChange={(next) => setDraft((current) => ({ ...current, planning_notes: next }))}
+          />
+        </div>
 
         <div className="planning-editor-actions">
           <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
@@ -314,17 +326,9 @@ export function PlanningHubPage() {
     return new Set((group?.items ?? []).map((item) => item.id));
   }, [activeGroup, groupedDocuments, planningDocuments]);
 
-  useEffect(() => {
-    if (visibleDocumentIds.size === 0) return;
-    if (!selectedDocumentId || !visibleDocumentIds.has(selectedDocumentId)) {
-      const nextVisible = planningDocuments.find((item) => visibleDocumentIds.has(item.id));
-      if (nextVisible) setSelectedDocumentId(nextVisible.id);
-    }
-  }, [planningDocuments, selectedDocumentId, visibleDocumentIds]);
-
-  const activeDocumentId = selectedDocumentId && planningDocuments.some((item) => item.id === selectedDocumentId)
+  const activeDocumentId = selectedDocumentId && visibleDocumentIds.has(selectedDocumentId)
     ? selectedDocumentId
-    : planningDocuments[0]?.id ?? null;
+    : planningDocuments.find((item) => visibleDocumentIds.has(item.id))?.id ?? null;
   const selectedDocument = planningDocuments.find((item) => item.id === activeDocumentId) ?? null;
   const notesOnlyStudio = planningDocuments.length > 0
     && planningDocuments.every((item) => item.kind === 'sequence_notes' || item.kind === 'planning_notes');
@@ -342,15 +346,15 @@ export function PlanningHubPage() {
   const sceneMutation = useMutation({
     mutationFn: ({ row, draft }: { row: PlanningRow; draft: Record<string, string> }) => updatePlanningRow(
       row.id,
-      {
-        title: draft.title,
-        pov: draft.pov,
-        structure_role: draft.structure_role,
-        target_words: Number(draft.target_words || 0),
-        notes: draft.notes,
-      },
-      { projectId: currentProjectId ?? '' },
-    ),
+        {
+          title: draft.title,
+          pov: draft.pov,
+          structure_role: draft.structure_role,
+          target_words: Number(draft.target_words || 0),
+          notes: prepareRichTextForStorage(draft.notes),
+        },
+        { projectId: currentProjectId ?? '' },
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-grid', currentProjectId] });
       addToast('Scene Card saved.', 'success');
@@ -363,7 +367,7 @@ export function PlanningHubPage() {
       packet.packet_id,
       {
         title: draft.title,
-        planningNotes: draft.planning_notes,
+        planningNotes: prepareRichTextForStorage(draft.planning_notes),
       },
       currentProjectId ?? '',
     ),

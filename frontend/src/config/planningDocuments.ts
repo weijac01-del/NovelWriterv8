@@ -1,4 +1,5 @@
 import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
+import { richTextToPlainText } from '../utils/richText';
 
 export type PlanningDocumentCompletionState = 'not_started' | 'in_progress' | 'complete';
 
@@ -73,18 +74,19 @@ export type PlanningDocumentItem =
     };
 
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
+  const sceneNotes = richTextToPlainText(row.notes);
   const hasCoreSceneShape = hasText(row.title)
     && hasText(row.pov)
     && hasText(row.structure_role)
     && hasPositiveNumber(row.target_words);
-  if (!hasCoreSceneShape && !hasText(row.notes)) return 'not_started';
-  if (hasCoreSceneShape && hasActionablePlanningText(row.notes)) return 'complete';
+  if (!hasCoreSceneShape && !hasText(sceneNotes)) return 'not_started';
+  if (hasCoreSceneShape && hasActionablePlanningText(sceneNotes)) return 'complete';
   return 'in_progress';
 }
 
 function completionFromChapterPacket(packet: ChapterPacket): PlanningDocumentCompletionState {
-  const planningNotes = String(packet.planning_snapshot?.planning_notes ?? '').trim();
-  const summary = String(packet.planning_snapshot?.summary ?? '').trim();
+  const planningNotes = richTextToPlainText(packet.planning_snapshot?.planning_notes);
+  const summary = richTextToPlainText(packet.planning_snapshot?.summary);
   const canDraftFromPacket = hasText(packet.title)
     && hasActionablePlanningText(planningNotes)
     && (hasActionablePlanningText(summary) || packet.queue_state !== 'planned');
@@ -125,7 +127,7 @@ export function buildPlanningDocumentItems(
     kind: 'scene_card',
     title: row.title || `Chapter ${row.chapter_number}`,
     subtitle: `Scene Card · Chapter ${row.chapter_number}`,
-    description: row.notes || 'Scene-level planning for this chapter.',
+    description: richTextToPlainText(row.notes) || 'Scene-level planning for this chapter.',
     completionState: completionFromSceneCard(row),
     row,
   }));
@@ -136,8 +138,8 @@ export function buildPlanningDocumentItems(
     title: packet.title || `Chapter ${packet.chapter_number}`,
     subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
     description:
-      String(packet.planning_snapshot?.planning_notes ?? '').trim()
-      || String(packet.planning_snapshot?.summary ?? '').trim()
+      richTextToPlainText(packet.planning_snapshot?.planning_notes)
+      || richTextToPlainText(packet.planning_snapshot?.summary)
       || 'Operational drafting brief for this chapter.',
     completionState: completionFromChapterPacket(packet),
     packet,

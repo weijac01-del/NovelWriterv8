@@ -136,5 +136,41 @@ describe('Planning document completion', () => {
     expect(items.find((item) => item.id === 'scene-card:ROW-1')?.completionState).toBe('in_progress');
     expect(items.find((item) => item.id === 'scene-card:ROW-2')?.completionState).toBe('complete');
   });
-});
 
+  it('evaluates stored rich-text drafting notes by their plain-text content', () => {
+    const items = buildPlanningDocumentItems(
+      buildPlanning({
+        rows: [
+          {
+            id: 'ROW-HTML',
+            order: 1,
+            spec_id: 'SPEC-1',
+            chapter_number: 1,
+            title: 'Opening Move',
+            structure_role: 'Act I',
+            pov: 'Maya',
+            target_words: 2500,
+            status: 'planned',
+            notes: '<p>Show Maya losing control of the audit trail and make the breach evidence impossible to ignore.</p>',
+          },
+        ],
+        canonical_order: ['ROW-HTML'],
+      }),
+      [
+        buildPacket({
+          packet_id: 'CHPK-HTML',
+          artifact_id: 'CHPK-HTML',
+          title: 'Opening Move',
+          queue_state: 'ready_to_draft',
+          planning_snapshot: {
+            summary: '<p>Maya discovers the breach and realizes the council already knows.</p>',
+            planning_notes: '<p>Draft from Maya’s close POV and keep the breach evidence visible on the page.</p>',
+          },
+        }),
+      ],
+    );
+
+    expect(items.find((item) => item.id === 'scene-card:ROW-HTML')?.completionState).toBe('complete');
+    expect(items.find((item) => item.id === 'chapter-packet:CHPK-HTML')?.completionState).toBe('complete');
+  });
+});
