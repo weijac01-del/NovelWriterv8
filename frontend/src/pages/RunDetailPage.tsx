@@ -61,7 +61,7 @@ function getStepKey(step: Record<string, unknown>, fallbackIndex: number): strin
 
 function buildRunArtifactLabels(checkpoint: Record<string, unknown>) {
   const labels = new Map<string, string>();
-  const draftingLabels = new Map<string, number>();
+  const chapterCounters = new Map<string, number>();
   const stepRecords = Array.isArray(checkpoint['step_records'])
     ? checkpoint['step_records'] as Array<Record<string, unknown>>
     : [];
@@ -95,8 +95,8 @@ function buildRunArtifactLabels(checkpoint: Record<string, unknown>) {
           else label = 'Planning Document';
           break;
         case 'drafting': {
-          const currentCount = (draftingLabels.get(stage) ?? 0) + 1;
-          draftingLabels.set(stage, currentCount);
+          const currentCount = (chapterCounters.get(stage) ?? 0) + 1;
+          chapterCounters.set(stage, currentCount);
           label = `Chapter ${currentCount} Draft`;
           break;
         }
@@ -335,30 +335,30 @@ export function RunDetailPage() {
           <Card title="Guided path recap" subtitle="What completed in this session">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
-                 const stepName = getStepKey(step, i);
-                 const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
+                const stepName = getStepKey(step, i);
+                const stepKey = stepName ? `${stepName}-${i}` : `step-${i}`;
                 const stepStatusRaw = String(step['status'] ?? '');
                 const stepStatus = formatStatusLabel(step['status']);
                 const stepDuration = formatDuration(step['duration_ms'] ?? step['duration']);
                 const retries = typeof step['retries'] === 'number' ? `${step['retries']} retr${step['retries'] === 1 ? 'y' : 'ies'}` : '—';
                 const noTimingOrRetry = stepDuration === '—' && retries === '—';
                 return (
-                <div key={stepKey} className="revision-item">
-                  <span className="revision-dot" />
-                  <div>
-                    <div className="font-semibold text-sm">
-                      {formatStepLabel(stepName, i)}
-                    </div>
-                    {stepStatus && noTimingOrRetry && (
-                      <div className="text-xs text-muted">{stepStatusRaw || stepStatus}</div>
-                    )}
-                    {!noTimingOrRetry && (
-                      <div className="text-xs text-muted">
-                        {[stepStatus, stepDuration, retries].filter(Boolean).join(' · ')}
+                  <div key={stepKey} className="revision-item">
+                    <span className="revision-dot" />
+                    <div>
+                      <div className="font-semibold text-sm">
+                        {formatStepLabel(stepName, i)}
                       </div>
-                    )}
+                      {stepStatus && noTimingOrRetry && (
+                        <div className="text-xs text-muted">{stepStatusRaw || stepStatus}</div>
+                      )}
+                      {!noTimingOrRetry && (
+                        <div className="text-xs text-muted">
+                          {[stepStatus, stepDuration, retries].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>
@@ -425,16 +425,16 @@ export function RunDetailPage() {
       {data.artifacts.length > 0 && (
         <Card title="Documents from this session" subtitle="Reference outputs from the guided pass">
           <div className="flex flex-col gap-2">
-             {data.artifacts.map((artifactId: string) => (
-               <Link
-                 key={artifactId}
-                 to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
-                 className="graph-node"
-               >
-                 <span>📄</span>
-                 <span className="text-sm">{runArtifactLabels.get(artifactId) ?? artifactId}</span>
-               </Link>
-             ))}
+            {data.artifacts.map((artifactId: string) => (
+              <Link
+                key={artifactId}
+                to={buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, runProjectId)}
+                className="graph-node"
+              >
+                <span>📄</span>
+                <span className="text-sm">{runArtifactLabels.get(artifactId) ?? artifactId}</span>
+              </Link>
+            ))}
           </div>
         </Card>
       )}

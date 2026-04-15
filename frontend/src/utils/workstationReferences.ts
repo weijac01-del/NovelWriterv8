@@ -87,7 +87,7 @@ export function buildBlueprintSectionReferences(options: {
   }).filter((reference) => reference.preview.trim().length > 0);
 }
 
-function withoutChapterNumber<T extends { chapterNumber: number }>(reference: T): Omit<T, 'chapterNumber'> {
+function omitChapterNumber<T extends { chapterNumber: number }>(reference: T): Omit<T, 'chapterNumber'> {
   const { chapterNumber, ...rest } = reference;
   return rest;
 }
@@ -161,7 +161,7 @@ export function buildPlanningDocumentReferences(options: {
       ];
 
   const references: WritingStudioReferenceItem[] = [
-    ...prioritizedChapterPackets.map(withoutChapterNumber),
+    ...prioritizedChapterPackets.map(omitChapterNumber),
     ...noteReferences,
   ];
 

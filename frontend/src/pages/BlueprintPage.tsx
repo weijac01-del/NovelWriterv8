@@ -207,8 +207,13 @@ export function BlueprintPage() {
     return ids;
   }, [artifactsQuery.data?.artifacts]);
 
+  const legacyBlueprintEntries = useMemo(
+    () => [...legacyBlueprintArtifactIds.entries()],
+    [legacyBlueprintArtifactIds],
+  );
+
   const legacyBlueprintQueries = useQueries({
-    queries: [...legacyBlueprintArtifactIds.entries()].map(([artifactType, artifactId]) => ({
+    queries: legacyBlueprintEntries.map(([artifactType, artifactId]) => ({
       queryKey: ['blueprint-legacy-artifact-detail', artifactType, artifactId],
       queryFn: () => getArtifactDetail(artifactId),
       enabled: Boolean(specArtifact),
@@ -218,12 +223,12 @@ export function BlueprintPage() {
   const legacyBlueprintArtifactsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
     legacyBlueprintQueries.forEach((query, index) => {
-      const entry = [...legacyBlueprintArtifactIds.entries()][index];
+      const entry = legacyBlueprintEntries[index];
       if (!entry || !query.data?.artifact) return;
       map.set(entry[0], query.data.artifact as Record<string, unknown>);
     });
     return map;
-  }, [legacyBlueprintArtifactIds, legacyBlueprintQueries]);
+  }, [legacyBlueprintEntries, legacyBlueprintQueries]);
 
   const legacyBlueprintFallbacks = useMemo(
     () => buildLegacyBlueprintSectionFallbacks({
