@@ -142,7 +142,7 @@ describe('dashboard project context behavior', () => {
     expect(screen.getByRole('button', { name: /Resume Workflow/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Planning Studio/i })).not.toBeInTheDocument();
-    expect(screen.getAllByText('Novel Blueprint').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Blueprint').length).toBeGreaterThan(0);
     expect(screen.getByText('Analysis Notes')).toBeInTheDocument();
     expect(screen.queryByText(/DOC-ABCD/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Working Document/i)).not.toBeInTheDocument();
@@ -451,7 +451,7 @@ describe('dashboard next-step guidance stage alignment', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    expect(await screen.findByText(/Draft the next chapter packet \(1\/3 drafted\)\./)).toBeInTheDocument();
+    expect(await screen.findByText(/Continue chapter drafting in Writing Studio \(1\/3 chapter drafts saved\)\./)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue Writing' })).toBeInTheDocument();
   });
 
@@ -473,8 +473,84 @@ describe('dashboard next-step guidance stage alignment', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    expect(await screen.findByText(/All chapter packets are drafted\. Run Editorial Review/)).toBeInTheDocument();
+    expect(await screen.findByText(/All chapter drafts are in place\. Run Editorial Review/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Run Editorial Review' })).toBeInTheDocument();
+  });
+
+  it('keeps dashboard guidance in Writing Studio when revision flags race ahead of real draft progress', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      ...BASE_HANDOFF,
+      qa_passed: true,
+      revision_applied: true,
+      is_workflow_complete: true,
+      is_export_ready: false,
+    } as never);
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'MANU-000001',
+          type: 'manuscript',
+          lock_status: 'unlocked',
+          project_id: 'TEST-001',
+          checkpoint_id: 'RUN-001',
+          producer_step: 'drafting',
+          project_ids: ['TEST-001'],
+          run_ids: ['RUN-001'],
+          revision_id: 'MANU-000001',
+          revision_count: 1,
+          updated_at: '2026-01-02T00:00:00Z',
+          updated_by: 'test',
+        },
+        {
+          artifact_id: 'MANU-000002',
+          type: 'manuscript',
+          lock_status: 'unlocked',
+          project_id: 'TEST-001',
+          checkpoint_id: 'RUN-001',
+          producer_step: 'drafting',
+          project_ids: ['TEST-001'],
+          run_ids: ['RUN-001'],
+          revision_id: 'MANU-000002',
+          revision_count: 1,
+          updated_at: '2026-01-03T00:00:00Z',
+          updated_by: 'test',
+        },
+        {
+          artifact_id: 'SPEC-000001',
+          type: 'novel_spec',
+          lock_status: 'locked',
+          project_id: 'TEST-001',
+          checkpoint_id: 'RUN-001',
+          producer_step: 'spec',
+          project_ids: ['TEST-001'],
+          run_ids: ['RUN-001'],
+          revision_id: 'SPEC-000001',
+          revision_count: 1,
+          updated_at: '2026-01-01T00:00:00Z',
+          updated_by: 'test',
+        },
+      ],
+    } as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({
+      packets: [
+        { queue_state: 'planned', packet_id: 'PKT-1', chapter_number: 1, title: 'Ch 1' },
+        { queue_state: 'planned', packet_id: 'PKT-2', chapter_number: 2, title: 'Ch 2' },
+        { queue_state: 'planned', packet_id: 'PKT-3', chapter_number: 3, title: 'Ch 3' },
+      ],
+      release_state: { ready: false, approved_count: 0, total_count: 3, blockers: ['still blocked'] },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    expect(await screen.findByText(/Continue chapter drafting in Writing Studio \(2\/3 chapter drafts saved\)\./)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue Writing' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open Export' })).not.toBeInTheDocument();
   });
 
   it('shows revision guidance when QA has passed and revision is not yet applied', async () => {
@@ -526,8 +602,8 @@ describe('dashboard next-step guidance stage alignment', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    expect(await screen.findByText(/Revision is complete\. Prepare your manuscript for export/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Prepare Export' })).toBeInTheDocument();
+    expect(await screen.findByText(/Revision is complete\. Resolve the remaining export blockers/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Export' })).toBeInTheDocument();
   });
 
   it('shows export guidance when project is export-ready — no regression', async () => {

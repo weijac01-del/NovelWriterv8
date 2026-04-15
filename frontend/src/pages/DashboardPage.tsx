@@ -12,7 +12,24 @@ import {
   formatArtifactType,
 } from '../utils/displayLabels';
 
-const CHAPTER_DOC_TYPES = new Set(['chapter_draft', 'chapter_packet', 'chapter_outline', 'chapter_plan']);
+const CHAPTER_DOC_TYPES = new Set(['chapter_draft', 'chapter_packet', 'chapter_outline', 'chapter_plan', 'manuscript']);
+const MANUSCRIPT_TYPES = new Set(['chapter_draft', 'manuscript']);
+const RECENT_ACTIVITY_PRIORITY: Record<string, number> = {
+  novel_spec: 0,
+  manuscript: 1,
+  chapter_draft: 1,
+  chapter_packet: 2,
+  scene_plan: 3,
+  planning_notes: 4,
+  qa_results: 5,
+  continuity_ledger: 6,
+  revision_log: 7,
+  structure_model: 8,
+  character_map: 9,
+  relationship_map: 10,
+  world_rules: 11,
+  export_manifest: 12,
+};
 
 function extractChapterNumber(value: string | null | undefined): number | null {
   if (!value) return null;
@@ -41,7 +58,10 @@ function getRecentDocumentLabel(doc: {
   let baseLabel: string;
   switch (type) {
     case 'novel_spec':
-      baseLabel = 'Novel Blueprint';
+      baseLabel = 'Blueprint';
+      break;
+    case 'manuscript':
+      baseLabel = chapterNumber ? `Chapter ${chapterNumber} Draft` : 'Chapter Draft';
       break;
     case 'chapter_draft':
       baseLabel = chapterNumber ? `Chapter ${chapterNumber} Draft` : 'Chapter Draft';
@@ -62,6 +82,33 @@ function getRecentDocumentLabel(doc: {
     case 'continuity_ledger':
       baseLabel = 'Continuity Record';
       break;
+    case 'scene_plan':
+      baseLabel = 'Chapter Spine';
+      break;
+    case 'planning_notes':
+      baseLabel = 'Planning Notes';
+      break;
+    case 'structure_model':
+      baseLabel = 'Story Structure';
+      break;
+    case 'character_map':
+      baseLabel = 'Character Map';
+      break;
+    case 'relationship_map':
+      baseLabel = 'Relationship Map';
+      break;
+    case 'world_rules':
+      baseLabel = 'World Rules';
+      break;
+    case 'qa_results':
+      baseLabel = 'Editorial Assessment';
+      break;
+    case 'revision_log':
+      baseLabel = 'Revision Log';
+      break;
+    case 'export_manifest':
+      baseLabel = 'Export Manifest';
+      break;
     case 'planning':
       baseLabel = 'Planning Document';
       break;
@@ -76,6 +123,27 @@ function getRecentDocumentLabel(doc: {
     return `${baseLabel} • Version ${doc.revision_count}`;
   }
   return baseLabel;
+}
+
+function getRecentDocumentTypeLabel(type: string | null | undefined): string {
+  switch (type) {
+    case 'novel_spec':
+      return 'Blueprint';
+    case 'manuscript':
+      return 'Chapter Draft';
+    case 'scene_plan':
+      return 'Chapter Spine';
+    case 'planning_notes':
+      return 'Planning Notes';
+    case 'structure_model':
+      return 'Story Structure';
+    case 'qa_results':
+      return 'Editorial Assessment';
+    case 'revision_log':
+      return 'Revision Log';
+    default:
+      return formatArtifactType(type ?? '');
+  }
 }
 
 export function DashboardPage() {
@@ -129,17 +197,15 @@ export function DashboardPage() {
     const packets = packetsQuery.data?.packets ?? [];
     const releaseState = packetsQuery.data?.release_state;
     const totalPackets = packets.length;
-    // A chapter is considered "drafted" when it has advanced beyond planned/ready_to_draft
-    const draftedPackets = packets.filter(
+    const queueAdvancedPackets = packets.filter(
       (p) => !['planned', 'ready_to_draft'].includes(p.queue_state),
     ).length;
+    const manuscriptArtifacts = (artifactsQuery.data?.artifacts ?? []).filter((artifact) => MANUSCRIPT_TYPES.has(artifact.type ?? ''));
+    const draftedPackets = Math.max(queueAdvancedPackets, Math.min(totalPackets, manuscriptArtifacts.length));
     const approvedPackets = releaseState?.approved_count ?? packets.filter(
       (p) => p.queue_state === 'approved',
     ).length;
-    const hasDrafting = totalPackets > 0 ? draftedPackets > 0 : (
-      // Fall back to artifact count only when no packets exist at all
-      (artifactsQuery.data?.artifacts ?? []).filter((a) => a.type === 'chapter_draft').length > 0
-    );
+    const hasDrafting = draftedPackets > 0;
     return {
       totalPackets,
       draftedPackets,
@@ -148,6 +214,9 @@ export function DashboardPage() {
       releaseReady: releaseState?.ready ?? false,
     };
   }, [packetsQuery.data, artifactsQuery.data?.artifacts]);
+  const allPacketsDrafted =
+    chapterProgress.totalPackets > 0 &&
+    chapterProgress.draftedPackets >= chapterProgress.totalPackets;
 
   const progressStages = useMemo(() => {
     const canonicalStages = handoff?.progress?.stages;
@@ -167,7 +236,7 @@ export function DashboardPage() {
     const orderedStages = [
       { key: 'blueprint', label: 'Blueprint', done: isSpecLocked },
       { key: 'planning', label: 'Planning', done: handoff?.planning_ready ?? false },
-      { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
+       { key: 'drafting', label: 'Drafting', done: chapterProgress.hasDrafting },
       {
         key: 'editorial_review',
         label: 'Editorial Review',
@@ -182,7 +251,7 @@ export function DashboardPage() {
       if (!normalizedDone) blockedByPriorStage = true;
       return { ...stage, done: normalizedDone };
     });
-  }, [handoff, chapterProgress.hasDrafting, chapterProgress.approvedPackets, isExportReady, isSpecLocked]);
+  }, [handoff, chapterProgress.approvedPackets, chapterProgress.hasDrafting, isExportReady, isSpecLocked]);
   const completedStages = progressStages.filter((s) => s.done).length;
   const progressPercent = Math.round((completedStages / progressStages.length) * 100);
   const derivedCurrentStage = progressStages.find((s) => !s.done)?.label ?? 'Complete';
@@ -196,10 +265,25 @@ export function DashboardPage() {
 
   const recentDocuments = useMemo(() => {
     const artifacts = artifactsQuery.data?.artifacts ?? [];
-    const lowValueTypes = new Set(['export_package', 'execution_log', 'run_summary', 'brief']);
+    const lowValueTypes = new Set([
+      'export_package',
+      'execution_log',
+      'run_summary',
+      'brief',
+      'seed_packet',
+      'research_packet',
+      'concept_packet',
+      'greenlight_record',
+      'lock_record',
+      'normalized_brief',
+    ]);
     return [...artifacts]
       .filter((a) => a.updated_at && !lowValueTypes.has(a.type ?? ''))
-      .sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
+      .sort((a, b) => {
+        const priorityDelta = (RECENT_ACTIVITY_PRIORITY[a.type ?? ''] ?? 99) - (RECENT_ACTIVITY_PRIORITY[b.type ?? ''] ?? 99);
+        if (priorityDelta !== 0) return priorityDelta;
+        return (b.updated_at ?? '').localeCompare(a.updated_at ?? '');
+      })
       .slice(0, 6);
   }, [artifactsQuery.data?.artifacts]);
   const recentDocumentRows = useMemo(() => (
@@ -223,26 +307,22 @@ export function DashboardPage() {
   // Post-drafting stage flags — shared by both nextStepGuidance and primaryAction
   const qaAlreadyPassed = handoff?.qa_passed ?? false;
   const revisionAlreadyApplied = handoff?.revision_applied ?? false;
-  const allPacketsDrafted =
-    chapterProgress.totalPackets > 0 &&
-    chapterProgress.draftedPackets >= chapterProgress.totalPackets;
   const nextStepGuidance = (() => {
     if (isExportReady) return 'Your manuscript has cleared readiness checks. Open Export to package the latest approved draft.';
     if (!isSpecLocked) return 'Lock Blueprint to confirm your story direction before drafting and release checks.';
     if (!(handoff?.planning_ready ?? false)) return 'Complete Planning so every chapter packet is ready before you draft.';
-    // Post-drafting stages: later stages checked first so the most advanced reached state wins
-    if (revisionAlreadyApplied) {
-      return 'Revision is complete. Prepare your manuscript for export — resolve any remaining blockers to unlock export.';
+    if (!allPacketsDrafted) {
+      return chapterProgress.totalPackets > 0
+        ? `Continue chapter drafting in Writing Studio (${chapterProgress.draftedPackets}/${chapterProgress.totalPackets} chapter drafts saved).`
+        : 'Start drafting in Writing Studio to create your first chapter draft.';
     }
     if (qaAlreadyPassed) {
+      if (revisionAlreadyApplied) {
+        return 'Revision is complete. Resolve the remaining export blockers, then package the approved manuscript.';
+      }
       return 'Editorial review passed. Apply the revision plan to finalize your manuscript before export.';
     }
-    if (allPacketsDrafted) {
-      return 'All chapter packets are drafted. Run Editorial Review to assess your manuscript.';
-    }
-    return chapterProgress.totalPackets > 0
-      ? `Draft the next chapter packet (${chapterProgress.draftedPackets}/${chapterProgress.totalPackets} drafted).`
-      : 'Start drafting in Writing Studio to create your first chapter draft.';
+    return 'All chapter drafts are in place. Run Editorial Review to assess the manuscript before revision and export.';
   })();
   const primaryAction = (() => {
     if (isExportReady) {
@@ -254,17 +334,16 @@ export function DashboardPage() {
     if (!(handoff?.planning_ready ?? false)) {
       return { label: 'Complete Planning', route: '/planning', variant: 'btn-primary' };
     }
-    // Post-drafting stages: later stages checked first so the most advanced reached state wins
-    if (revisionAlreadyApplied) {
-      return { label: 'Prepare Export', route: '/export', variant: 'btn-primary' };
+    if (!allPacketsDrafted) {
+      return { label: 'Continue Writing', route: '/workstation', variant: 'btn-primary' };
     }
     if (qaAlreadyPassed) {
+      if (revisionAlreadyApplied) {
+        return { label: 'Open Export', route: '/export', variant: 'btn-primary' };
+      }
       return { label: 'Apply Revision', route: '/new-run', variant: 'btn-primary' };
     }
-    if (allPacketsDrafted) {
-      return { label: 'Run Editorial Review', route: '/new-run', variant: 'btn-primary' };
-    }
-    return { label: 'Continue Writing', route: '/workstation', variant: 'btn-primary' };
+    return { label: 'Run Editorial Review', route: '/new-run', variant: 'btn-primary' };
   })();
 
   if (resolution === 'resolving') {
@@ -440,7 +519,7 @@ export function DashboardPage() {
                       <div className="font-medium">{doc.writerLabel}</div>
                     </td>
                     <td className="text-sm text-muted" style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
-                      {formatArtifactType(doc.type)}
+                       {getRecentDocumentTypeLabel(doc.type)}
                     </td>
                     <td style={{ padding: '0.375rem 0.5rem', borderBottom: '1px solid var(--color-border, #e2e8f0)' }}>
                       <Badge

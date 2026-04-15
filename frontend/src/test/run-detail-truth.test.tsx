@@ -278,4 +278,40 @@ describe('run detail page truth', () => {
     expect(screen.queryByRole('button', { name: /Browse session documents/i })).not.toBeInTheDocument();
     expect(screen.getByText(/Session documents are only available from a project-linked guided session\./i)).toBeInTheDocument();
   });
+
+  it('uses graph_state status, timeline step_id, and writer-facing session document labels when legacy run detail omits flattened fields', async () => {
+    vi.mocked(getRunDetail).mockResolvedValue({
+      checkpoint: {
+        checkpoint_id: 'GPRUN-LEGACY',
+        project_id: 'PROJ-001',
+        project_title: 'Archive Siege',
+        created_at: '2026-01-15T10:00:00Z',
+        graph_state: { status: 'completed' },
+        step_records: [
+          { stage: 'spec', artifact_ids: ['SPEC-000001'] },
+          { stage: 'drafting', artifact_ids: ['MANU-000001', 'MANU-000002'] },
+          { stage: 'export', artifact_ids: ['EXPORT-000001'] },
+        ],
+      },
+      timeline: [
+        { step_id: 'spec', status: 'completed', duration_ms: 1200 },
+        { step_id: 'drafting', status: 'completed', duration_ms: 5400 },
+      ],
+      graph: { nodes: [], edges: [] },
+      issues: [],
+      continuity: [],
+      artifacts: ['SPEC-000001', 'MANU-000001', 'EXPORT-000001'],
+    } as never);
+
+    renderWithRoute(<RunDetailPage />, '/runs/:checkpointId', '/runs/GPRUN-LEGACY');
+
+    await waitFor(() => {
+      expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
+    });
+    expect(screen.getByText('Blueprint')).toBeInTheDocument();
+    expect(screen.getByText('Chapter 1 Draft')).toBeInTheDocument();
+    expect(screen.getByText('Export Manifest')).toBeInTheDocument();
+    expect(screen.queryByText(/Status unavailable/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Manuscript Draft')).toBeInTheDocument();
+  });
 });
