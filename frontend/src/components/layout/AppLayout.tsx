@@ -163,7 +163,7 @@ export function AppLayout() {
   }, [handleKeyDown]);
 
   useEffect(() => {
-    const handleResize = () => setRailsCollapsed(window.innerWidth < 980);
+    const handleResize = () => setRailsCollapsed(window.innerWidth < 1024);
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
