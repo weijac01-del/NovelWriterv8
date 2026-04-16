@@ -122,11 +122,11 @@ describe('Blueprint surface contract', () => {
     expect(modal).toBeInTheDocument();
     expect(overlay).toHaveStyle({ inset: '0px', background: 'rgba(0,0,0,0.65)' });
     expect(modal).toHaveStyle({ width: '100%', height: '100%', borderRadius: '0' });
-    expect(document.body.style.overflow).toBe('hidden');
+    // Scroll lock is now handled by Radix Dialog's react-remove-scroll primitive
+    expect(modal).toHaveAttribute('role', 'dialog');
 
     await user.click(screen.getByTestId('blueprint-section-modal-cancel'));
     expect(screen.queryByTestId('blueprint-section-modal')).not.toBeInTheDocument();
-    expect(document.body.style.overflow).toBe('');
   });
 
   it('supports Escape to close the Blueprint Section modal without leaving Blueprint', async () => {

@@ -1,3 +1,5 @@
+import * as Dialog from '@radix-ui/react-dialog';
+
 interface ConfirmDialogProps {
   open: boolean;
   title: string;
@@ -8,23 +10,34 @@ interface ConfirmDialogProps {
 }
 
 export function ConfirmDialog({ open, title, message, detail, onConfirm, onCancel }: ConfirmDialogProps) {
-  if (!open) return null;
-
   return (
-    <div className="dialog-overlay" onClick={onCancel}>
-      <div className="dialog" onClick={(e) => e.stopPropagation()}>
-        <h2 className="dialog-title">{title}</h2>
-        <p className="dialog-message">{message}</p>
-        {detail && <p className="dialog-detail">{detail}</p>}
-        <div className="dialog-actions">
-          <button className="btn btn-secondary" onClick={onCancel}>
-            Cancel
-          </button>
-          <button className="btn btn-primary" onClick={onConfirm}>
-            Confirm
-          </button>
-        </div>
-      </div>
-    </div>
+    <Dialog.Root open={open} onOpenChange={(isOpen) => { if (!isOpen) onCancel(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="dialog-overlay" />
+        <Dialog.Content
+          className="dialog"
+          style={{
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 101,
+            animation: 'radix-dialog-center-in 0.2s ease-out',
+          }}
+        >
+          <Dialog.Title className="dialog-title">{title}</Dialog.Title>
+          <Dialog.Description className="dialog-message">{message}</Dialog.Description>
+          {detail && <p className="dialog-detail">{detail}</p>}
+          <div className="dialog-actions">
+            <button className="btn btn-secondary" onClick={onCancel}>
+              Cancel
+            </button>
+            <button className="btn btn-primary" onClick={onConfirm}>
+              Confirm
+            </button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

@@ -14,7 +14,8 @@
  *   workflow. The user stays in the Blueprint product context.
  */
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
 import type { ChildDocumentType } from '../../types/api';
 import type { BlueprintSectionDef } from '../../config/blueprintSections';
 import type { ChildDocEditorProps } from './MarketPositioningEditor';
@@ -45,18 +46,14 @@ import { RevisionPlanEditor } from './RevisionPlanEditor';
 // ---------------------------------------------------------------------------
 
 /**
- * Full-screen overlay: covers the entire viewport to suppress the underlying
- * page and give the section editor a dedicated, visually dominant workspace.
- * We keep 0 padding so the dialog fills the screen edge-to-edge.
+ * Backdrop overlay: covers the entire viewport with a semi-transparent
+ * background to suppress the underlying page.
  */
 const overlayStyle: React.CSSProperties = {
   position: 'fixed',
   inset: 0,
   zIndex: 1000,
   background: 'rgba(0,0,0,0.65)',
-  display: 'flex',
-  alignItems: 'stretch',
-  justifyContent: 'stretch',
 };
 
 /**
@@ -64,7 +61,9 @@ const overlayStyle: React.CSSProperties = {
  * Blueprint Section editing is a dedicated governed workspace, not a popup.
  */
 const dialogStyle: React.CSSProperties = {
-  position: 'relative',
+  position: 'fixed',
+  inset: 0,
+  zIndex: 1001,
   width: '100%',
   height: '100%',
   maxWidth: 'none',
@@ -295,7 +294,6 @@ export function BlueprintSectionModal({
 
   // --- Child-doc state ---
   const [childDocDraft, setChildDocDraft] = useState<Record<string, unknown>>({});
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   // Hydrate draft when modal opens
   useEffect(() => {
@@ -309,27 +307,9 @@ export function BlueprintSectionModal({
     if (!isSpecFields || isComposite) {
       setChildDocDraft(buildChildDocDraft(childDoc));
     }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
     // Re-hydrate only when the section changes or the modal re-opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, section.key, onClose]);
+  }, [isOpen, section.key]);
 
   // --- Save handlers ---
   const handleSaveSpec = useCallback(() => {
@@ -360,8 +340,6 @@ export function BlueprintSectionModal({
     specDraft,
   ]);
 
-  if (!isOpen) return null;
-
   const handleSave = isSpecFields
     ? handleSaveSpec
     : isComposite
@@ -369,144 +347,144 @@ export function BlueprintSectionModal({
       : handleSaveChildDoc;
 
   return (
-    <div
-      style={overlayStyle}
-      data-testid="blueprint-section-modal-overlay"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        style={dialogStyle}
-        data-testid="blueprint-section-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={`blueprint-section-modal-title-${section.key}`}
-        aria-describedby={`blueprint-section-modal-description-${section.key}`}
-      >
-        {/* ── Header ── */}
-        <div style={modalHeaderStyle}>
-          <div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: 6 }}>
-              Blueprint Section
-            </div>
-            <h2 id={`blueprint-section-modal-title-${section.key}`} style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span aria-hidden="true">{section.icon}</span>
-              {section.label}
-            </h2>
-            <p id={`blueprint-section-modal-description-${section.key}`} style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
-              {section.description}
-            </p>
-          </div>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="btn btn-ghost btn-sm"
-            style={{ flexShrink: 0, marginTop: 2 }}
-            onClick={onClose}
-            aria-label="Close section"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* ── Body ── */}
-        <div style={modalBodyStyle}>
-          {readOnly ? (
-            <div
-              className="card"
-              style={{
-                marginBottom: '1rem',
-                borderStyle: 'dashed',
-                background: 'var(--color-bg-secondary, #f8fafc)',
-              }}
-            >
-              <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
-                <p className="text-xs text-muted" style={{ margin: 0 }}>
-                  Blueprint is locked. This section is open in read-only mode.
-                </p>
+    <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay
+          style={overlayStyle}
+          data-testid="blueprint-section-modal-overlay"
+        />
+        <Dialog.Content
+          style={dialogStyle}
+          data-testid="blueprint-section-modal"
+        >
+          {/* ── Header ── */}
+          <div style={modalHeaderStyle}>
+            <div>
+              <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: 6 }}>
+                Blueprint Section
               </div>
+              <Dialog.Title asChild>
+                <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span aria-hidden="true">{section.icon}</span>
+                  {section.label}
+                </h2>
+              </Dialog.Title>
+              <Dialog.Description asChild>
+                <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+                  {section.description}
+                </p>
+              </Dialog.Description>
             </div>
-          ) : null}
-          {readOnly ? (
-            <ReadOnlySectionView
-              section={section}
-              specDraft={specDraft}
-              childDocDraft={childDocDraft}
-              groups={sectionGroups}
-            />
-          ) : isSpecFields ? (
-            <SpecFieldsEditor
-              specDraft={specDraft}
-              setSpecDraft={setSpecDraft}
-              groups={sectionGroups}
-              inputStyle={inputStyle}
-            />
-          ) : isComposite ? (
-            <div className="flex flex-col gap-6">
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                style={{ flexShrink: 0, marginTop: 2 }}
+                aria-label="Close section"
+              >
+                ✕
+              </button>
+            </Dialog.Close>
+          </div>
+
+          {/* ── Body ── */}
+          <div style={modalBodyStyle}>
+            {readOnly ? (
+              <div
+                className="card"
+                style={{
+                  marginBottom: '1rem',
+                  borderStyle: 'dashed',
+                  background: 'var(--color-bg-secondary, #f8fafc)',
+                }}
+              >
+                <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
+                  <p className="text-xs text-muted" style={{ margin: 0 }}>
+                    Blueprint is locked. This section is open in read-only mode.
+                  </p>
+                </div>
+              </div>
+            ) : null}
+            {readOnly ? (
+              <ReadOnlySectionView
+                section={section}
+                specDraft={specDraft}
+                childDocDraft={childDocDraft}
+                groups={sectionGroups}
+              />
+            ) : isSpecFields ? (
               <SpecFieldsEditor
                 specDraft={specDraft}
                 setSpecDraft={setSpecDraft}
                 groups={sectionGroups}
                 inputStyle={inputStyle}
               />
-              <div>
-                <div
-                  style={{
-                    fontWeight: 700,
-                    fontSize: '0.65rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: 'var(--color-text-muted)',
-                    marginBottom: '0.75rem',
-                  }}
-                >
-                  Section-owned document details
-                </div>
-                <ChildDocEditorDispatch
-                  childDocType={section.persistence.childDocType}
-                  draft={childDocDraft}
-                  onChange={handleChildDocChange}
+            ) : isComposite ? (
+              <div className="flex flex-col gap-6">
+                <SpecFieldsEditor
+                  specDraft={specDraft}
+                  setSpecDraft={setSpecDraft}
+                  groups={sectionGroups}
+                  inputStyle={inputStyle}
                 />
+                <div>
+                  <div
+                    style={{
+                      fontWeight: 700,
+                      fontSize: '0.65rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      color: 'var(--color-text-muted)',
+                      marginBottom: '0.75rem',
+                    }}
+                  >
+                    Section-owned document details
+                  </div>
+                  <ChildDocEditorDispatch
+                    childDocType={section.persistence.childDocType}
+                    draft={childDocDraft}
+                    onChange={handleChildDocChange}
+                  />
+                </div>
               </div>
-            </div>
-          ) : (
-            <ChildDocEditorDispatch
-              childDocType={
-                (section.persistence as Extract<typeof section.persistence, { type: 'child_document' }>)
-                  .childDocType
-              }
-              draft={childDocDraft}
-              onChange={handleChildDocChange}
-            />
-          )}
-        </div>
+            ) : (
+              <ChildDocEditorDispatch
+                childDocType={
+                  (section.persistence as Extract<typeof section.persistence, { type: 'child_document' }>)
+                    .childDocType
+                }
+                draft={childDocDraft}
+                onChange={handleChildDocChange}
+              />
+            )}
+          </div>
 
-        {/* ── Footer ── */}
-        <div style={modalFooterStyle}>
-          {!readOnly ? (
+          {/* ── Footer ── */}
+          <div style={modalFooterStyle}>
+            {!readOnly ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={isSaving}
+                data-testid={`blueprint-section-modal-save-${section.key}`}
+                onClick={handleSave}
+              >
+                {isSaving ? 'Saving…' : 'Save Section'}
+              </button>
+            ) : null}
             <button
               type="button"
-              className="btn btn-primary"
+              className={readOnly ? 'btn btn-secondary' : 'btn btn-secondary'}
               disabled={isSaving}
-              data-testid={`blueprint-section-modal-save-${section.key}`}
-              onClick={handleSave}
+              data-testid="blueprint-section-modal-cancel"
+              onClick={onClose}
             >
-              {isSaving ? 'Saving…' : 'Save Section'}
+              {readOnly ? 'Done reviewing' : 'Cancel'}
             </button>
-          ) : null}
-          <button
-            type="button"
-            className={readOnly ? 'btn btn-secondary' : 'btn btn-secondary'}
-            disabled={isSaving}
-            data-testid="blueprint-section-modal-cancel"
-            onClick={onClose}
-          >
-            {readOnly ? 'Done reviewing' : 'Cancel'}
-          </button>
-        </div>
-      </div>
-    </div>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
