@@ -47,7 +47,8 @@ import { RevisionPlanEditor } from './RevisionPlanEditor';
 
 /**
  * Backdrop overlay: covers the entire viewport with a semi-transparent
- * background to suppress the underlying page.
+ * background to suppress the underlying page and give the full-screen
+ * section editor a dedicated, visually dominant workspace.
  */
 const overlayStyle: React.CSSProperties = {
   position: 'fixed',
