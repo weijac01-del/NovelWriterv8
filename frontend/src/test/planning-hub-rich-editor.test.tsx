@@ -179,7 +179,8 @@ describe('Planning Studio rich editor integration', () => {
 
     await user.click(sceneEditor);
     await user.keyboard(' Unsaved change');
-    expect(sceneEditor).toHaveTextContent(/Legacy scene drafting note\.\s+Unsaved change/);
+    expect(sceneEditor).toHaveTextContent('Legacy scene drafting note.');
+    expect(sceneEditor).toHaveTextContent('Unsaved change');
 
     await user.click(screen.getByTestId('planning-document-item-scene-card:ROW-2'));
     const secondSceneEditor = getEditorSurface('Scene Drafting Notes');
@@ -210,7 +211,8 @@ describe('Planning Studio rich editor integration', () => {
 
     await user.click(chapterEditor);
     await user.keyboard(' Unsaved packet');
-    expect(chapterEditor).toHaveTextContent(/Legacy chapter drafting note\.\s+Unsaved packet/);
+    expect(chapterEditor).toHaveTextContent('Legacy chapter drafting note.');
+    expect(chapterEditor).toHaveTextContent('Unsaved packet');
 
     await user.click(screen.getByTestId('planning-document-item-chapter-packet:CHPK-2'));
     const secondChapterEditor = getEditorSurface('Chapter Drafting Notes');

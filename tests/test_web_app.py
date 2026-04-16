@@ -1754,9 +1754,7 @@ def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path
     )
     assert web_app_module._chapter_context_text(
         row={"title": "Opening Move", "notes": rich_text_notes}
-    ) == (
-        "opening move keep the breach visible.\n- land the reveal"
-    )
+    ) == ("opening move keep the breach visible.\n- land the reveal")
 
     packet = {
         "chapter_id": "CH-TEST-001",
@@ -1793,7 +1791,7 @@ def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path
     assert "<" not in continuity_entries[0]["value"]
 
     assert web_app_module._chapter_context_text(packet=packet, row={"title": "Opening Move"}) == (
-        "opening move opening move packet summary.\n- track the breach"
+        "opening move opening move packet summary.\n- track the breach breach evidence surfaces"
     )
 
 

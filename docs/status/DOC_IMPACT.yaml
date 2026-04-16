@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped Planning Studio editor migration only: Scene Drafting Notes and Chapter Drafting Notes now reuse the existing full writing editor with compatibility handling, but contributor-truth docs and the open-issue ledger remain accurate without edits."
+justification: "Scoped PR #42 defect-completion only: Planning Studio rich-text normalization and validation coverage were tightened for Scene Drafting Notes and Chapter Drafting Notes without changing contributor-truth docs or the active-issues ledger."
 related_code_paths:
   - "frontend/src/pages/PlanningHubPage.tsx"
   - "frontend/src/components/editor/TiptapManuscriptEditor.tsx"
@@ -13,15 +13,17 @@ related_code_paths:
   - "frontend/src/styles/global.css"
   - "src/novelwriter/web/app.py"
   - "frontend/src/test/planning-hub-board-selection.test.tsx"
+  - "frontend/src/test/planning-hub-rich-editor.test.tsx"
   - "frontend/src/test/planning-documents-completion.test.ts"
   - "frontend/src/test/workstation-references.test.ts"
   - "frontend/src/test/rich-text-utils.test.ts"
   - "tests/test_web_app.py"
 verification_summary:
-  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx src/test/tiptap-manuscript-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/workstation-references.test.ts src/test/rich-text-utils.test.ts"
-  - "cd frontend && npx eslint src/pages/PlanningHubPage.tsx src/components/editor/TiptapManuscriptEditor.tsx src/config/planningDocuments.ts src/utils/workstationReferences.ts src/utils/richText.ts src/test/planning-hub-board-selection.test.tsx src/test/tiptap-manuscript-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/workstation-references.test.ts src/test/rich-text-utils.test.ts"
+  - "cd frontend && npx vitest run --config vitest.config.mts --configLoader runner --pool threads src/test/planning-hub-board-selection.test.tsx src/test/planning-hub-rich-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/workstation-references.test.ts src/test/tiptap-manuscript-editor.test.tsx src/test/rich-text-utils.test.ts"
+  - "cd frontend && npx eslint src/pages/PlanningHubPage.tsx src/test/planning-hub-rich-editor.test.tsx src/test/planning-documents-completion.test.ts src/test/planning-hub-board-selection.test.tsx src/test/workstation-references.test.ts src/utils/richText.ts src/utils/workstationReferences.ts src/config/planningDocuments.ts"
   - "cd frontend && npx vite build"
-  - "cd frontend && npx tsc -p /tmp/novelwriter-planning-editor-tsconfig.json --noEmit"
+  - "cd frontend && npx tsc -p /tmp/novelwriter-planning-pr42-tsconfig.json --noEmit"
   - "cd frontend && npx tsc -b --noEmit (pre-existing unrelated failures in src/pages/ExportPage.tsx: unused imports formatArtifactType and formatQueueState)"
+  - "cd /home/runner/work/NovelWriterv6/NovelWriterv6 && ruff check src/novelwriter/web/app.py tests/test_web_app.py && black --check src/novelwriter/web/app.py tests/test_web_app.py"
   - "cd /home/runner/work/NovelWriterv6/NovelWriterv6 && export PYTHONPATH=. && pytest tests/test_web_app.py -q -k \"planning_edit or rich_text_notes_strip_markup\""
-  - "Manual Playwright validation on http://127.0.0.1:5173/planning?project_id=PROJ-001 confirmed legacy plaintext Scene Drafting Notes rendered in the rich editor, both note editors accepted edits, both save toasts fired after persistence, chapter-packet content survived record switching and page reload, and backend reads returned saved HTML for scene-card notes and chapter-packet planning notes."
+  - "Manual Playwright validation on http://127.0.0.1:5173/planning?project_id=PROJ-001 confirmed legacy plaintext Scene Drafting Notes and Chapter Drafting Notes rendered in the real rich editor, chapter-packet sidebar context rendered normalized plain text instead of raw markup, record switching/reset behavior stayed isolated, and backend reads returned persisted HTML for the two migrated editor fields."

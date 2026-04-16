@@ -4023,10 +4023,7 @@ def _recover_project_record_from_local_state(project_id: str) -> ProjectRecord |
     has_state = state_path.exists()
     has_scoped_artifacts = any(ARTIFACT_DIR.glob(f"{project_id}--*.json"))
     has_project_refs = False
-    if (
-        project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID
-        and not has_scoped_artifacts
-    ):
+    if project_id != ARCHIVE_SIEGE_DEMO_PROJECT_ID and not has_scoped_artifacts:
         refs_by_artifact = _get_artifact_refs()
         has_project_refs = any(
             any(ref.get("project_id") == project_id for ref in refs)
