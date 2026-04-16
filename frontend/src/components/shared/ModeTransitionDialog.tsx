@@ -119,15 +119,15 @@ export default function ModeTransitionDialog({
         <Dialog.Content
           className="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto"
           style={contentStyle}
-          aria-describedby={undefined}
         >
           <div className="p-6">
             <Dialog.Title asChild>
               <h2 className="text-lg font-semibold mb-2">Change Workflow Mode</h2>
             </Dialog.Title>
-            <p className="text-sm text-gray-600 mb-4">
-              Current mode: <strong>{formatWorkflowMode(currentMode)}</strong>
-            </p>
+            <Dialog.Description className="text-sm text-gray-600 mb-4">
+              Switching modes changes governance posture, lock behavior, and readiness requirements across the project.
+              Current mode: {formatWorkflowMode(currentMode)}.
+            </Dialog.Description>
 
             {/* Mode selection */}
             <div className="space-y-2 mb-4">
@@ -232,6 +232,7 @@ export default function ModeTransitionDialog({
           {/* Actions */}
           <div className="flex justify-end gap-2 p-4 border-t">
             <button
+              type="button"
               onClick={onClose}
               className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
               disabled={loading}
@@ -239,6 +240,7 @@ export default function ModeTransitionDialog({
               Cancel
             </button>
             <button
+              type="button"
               onClick={() => onConfirm(targetMode)}
               disabled={targetMode === currentMode || loading}
               className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"

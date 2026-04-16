@@ -29,10 +29,10 @@ export function ConfirmDialog({ open, title, message, detail, onConfirm, onCance
           <Dialog.Description className="dialog-message">{message}</Dialog.Description>
           {detail && <p className="dialog-detail">{detail}</p>}
           <div className="dialog-actions">
-            <button className="btn btn-secondary" onClick={onCancel}>
+            <button type="button" className="btn btn-secondary" onClick={onCancel}>
               Cancel
             </button>
-            <button className="btn btn-primary" onClick={onConfirm}>
+            <button type="button" className="btn btn-primary" onClick={onConfirm}>
               Confirm
             </button>
           </div>
