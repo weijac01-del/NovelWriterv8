@@ -1804,7 +1804,9 @@ def _archive_siege_planning_board_payload(
                 "chapter_id": row["chapter_id"],
                 "chapter_number": row["chapter_number"],
                 "title": row["title"],
-                "summary": row.get("chapter_summary") or row.get("notes", ""),
+                "summary": _rich_text_to_plain_text(row.get("chapter_summary"))
+                or _rich_text_to_plain_text(row.get("notes"))
+                or "",
                 "pov_character": row["pov"],
                 "word_count_target": row["target_words"],
                 "key_events": chapter.get("key_events") or row.get("key_events", []),
@@ -2271,6 +2273,12 @@ def _rich_text_to_plain_text(value: Any) -> str:
     return plain.strip()
 
 
+def _planning_snapshot_plain_text(snapshot: dict[str, Any] | None, key: str) -> str:
+    if not isinstance(snapshot, dict):
+        return ""
+    return _rich_text_to_plain_text(snapshot.get(key))
+
+
 def _chapter_context_text(
     *,
     packet: dict[str, Any] | None = None,
@@ -2278,6 +2286,7 @@ def _chapter_context_text(
     chapter: dict[str, Any] | None = None,
 ) -> str:
     snapshot = (packet or {}).get("planning_snapshot", {})
+    summary = _planning_snapshot_plain_text(snapshot, "summary")
     key_events = (
         (row or {}).get("key_events")
         or snapshot.get("key_events")
@@ -2289,7 +2298,7 @@ def _chapter_context_text(
         (row or {}).get("title"),
         (row or {}).get("chapter_summary"),
         _rich_text_to_plain_text((row or {}).get("notes")),
-        snapshot.get("summary"),
+        summary,
         (chapter or {}).get("summary"),
         " ".join(str(item) for item in key_events if item),
     ]
@@ -2331,13 +2340,14 @@ def _archive_siege_governing_matrix(
     )
     chapter = _archive_siege_chapter_blueprint(resolved_chapter_number)
     snapshot = (packet or {}).get("planning_snapshot", {})
+    summary = _planning_snapshot_plain_text(snapshot, "summary")
     structure_role = str(
         resolved_row.get("structure_role") or snapshot.get("structure_role") or "Chapter beat"
     )
     chapter_summary = (
         resolved_row.get("chapter_summary")
         or _rich_text_to_plain_text(resolved_row.get("notes"))
-        or snapshot.get("summary")
+        or summary
         or chapter.get("summary")
         or ""
     )
@@ -3135,7 +3145,8 @@ def _chapter_packet_seed_payload(
                 "structure_role": row["structure_role"],
                 "pov": row["pov"],
                 "target_words": row["target_words"],
-                "summary": row.get("chapter_summary") or chapter["summary"],
+                "summary": _rich_text_to_plain_text(row.get("chapter_summary"))
+                or _rich_text_to_plain_text(chapter["summary"]),
                 "key_events": row.get("key_events") or chapter["key_events"],
             },
             "title": chapter["title"],
@@ -3187,7 +3198,8 @@ def _chapter_packet_seed_payload(
             "structure_role": row["structure_role"],
             "pov": row["pov"],
             "target_words": row["target_words"],
-            "summary": row.get("chapter_summary") or chapter["summary"],
+            "summary": _rich_text_to_plain_text(row.get("chapter_summary"))
+            or _rich_text_to_plain_text(chapter["summary"]),
             "key_events": row.get("key_events") or chapter["key_events"],
             "emotional_arc": row.get("emotional_arc") or chapter["emotional_arc"],
             "governed_by_spec_revision_id": context["governed_revision"],
@@ -8717,12 +8729,13 @@ def _draft_continuity_entries(packet: dict[str, Any]) -> list[dict[str, Any]]:
     snapshot = packet.get("planning_snapshot", {})
     chapter_id = packet.get("chapter_id")
     scene_ref = f"SCENE-{chapter_id}"
+    summary = _planning_snapshot_plain_text(snapshot, "summary")
     entries = [
         {
             "entry_type": "knowledge",
             "entity_id": "CHAR-000001",
             "key": f"{chapter_id.lower()}-evidence",
-            "value": snapshot.get("summary", ""),
+            "value": summary,
             "scene_ref": scene_ref,
             "chapter_ref": chapter_id,
         }
@@ -8890,6 +8903,7 @@ def _evaluate_packet_qa(packet: dict[str, Any], project_id: str) -> list[dict[st
     plain = _manuscript_plain_text(packet.get("manuscript_html", ""))
     snapshot = packet.get("planning_snapshot", {})
     structure_role = str(snapshot.get("structure_role", ""))
+    summary = _planning_snapshot_plain_text(snapshot, "summary")
     project_title = _project_title(project_id)
     qa_gates = []
 
@@ -8908,7 +8922,7 @@ def _evaluate_packet_qa(packet: dict[str, Any], project_id: str) -> list[dict[st
     )
     blueprint_tokens = [
         token.lower()
-        for token in (f"{snapshot.get('summary', '')} {' '.join(snapshot.get('key_events', []))}")
+        for token in (f"{summary} {' '.join(snapshot.get('key_events', []))}")
         .replace("/", " ")
         .split()
         if len(token) >= 5
@@ -9310,7 +9324,9 @@ def _sync_chapter_packets_from_predraft(
                 "structure_role": row.get("structure_role"),
                 "pov": row.get("pov"),
                 "target_words": row.get("target_words"),
-                "summary": row.get("chapter_summary") or row.get("notes", ""),
+                "summary": _rich_text_to_plain_text(row.get("chapter_summary"))
+                or _rich_text_to_plain_text(row.get("notes"))
+                or "",
                 "key_events": row.get("key_events", []),
                 "emotional_arc": row.get("emotional_arc", ""),
                 "governed_by_spec_revision_id": governed_revision,

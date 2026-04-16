@@ -1744,6 +1744,9 @@ def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path
     rich_text_notes = (
         "<p>Keep the <strong>breach</strong> visible.</p><ul><li>Land the reveal</li></ul>"
     )
+    rich_packet_summary = (
+        "<p>Packet <strong>summary</strong>.</p><ul><li>Track the breach</li></ul>"
+    )
 
     assert (
         web_app_module._rich_text_to_plain_text(rich_text_notes)
@@ -1753,6 +1756,44 @@ def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path
         row={"title": "Opening Move", "notes": rich_text_notes}
     ) == (
         "opening move keep the breach visible.\n- land the reveal"
+    )
+
+    packet = {
+        "chapter_id": "CH-TEST-001",
+        "chapter_number": 1,
+        "title": "Opening Move",
+        "planning_snapshot": {
+            "summary": rich_packet_summary,
+            "structure_role": "Opening image",
+            "pov": "Mara Vale",
+            "target_words": 1800,
+            "key_events": ["Breach evidence surfaces"],
+        },
+    }
+    matrix = web_app_module._archive_siege_governing_matrix(
+        packet=packet,
+        row={
+            "chapter_number": 1,
+            "title": "Opening Move",
+            "notes": "",
+            "structure_role": "Opening image",
+            "pov": "Mara Vale",
+            "target_words": 1800,
+            "key_events": ["Breach evidence surfaces"],
+        },
+    )
+    assert matrix["scene_obligations"][0]["summary"] == "Packet summary.\n- Track the breach"
+    assert matrix["scene_obligations"][0]["expected_signals"] == [
+        "Packet summary.\n- Track the breach"
+    ]
+    assert "<" not in json.dumps(matrix)
+
+    continuity_entries = web_app_module._draft_continuity_entries(packet)
+    assert continuity_entries[0]["value"] == "Packet summary.\n- Track the breach"
+    assert "<" not in continuity_entries[0]["value"]
+
+    assert web_app_module._chapter_context_text(packet=packet, row={"title": "Opening Move"}) == (
+        "opening move opening move packet summary.\n- track the breach"
     )
 
 

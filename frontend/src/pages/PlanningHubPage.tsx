@@ -21,7 +21,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
-import { coerceStoredRichText, prepareRichTextForStorage } from '../utils/richText';
+import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
 
 type PlanningGroupKey = 'chapter_packet' | 'scene_card' | 'sequence_notes' | 'planning_notes';
 
@@ -50,12 +50,16 @@ function completionBadge(state: PlanningDocumentItem['completionState']): { labe
 function summarizePacketSnapshot(snapshot: Record<string, unknown> | undefined): string[] {
   if (!snapshot) return [];
   const candidates: string[] = [];
-  const summary = typeof snapshot.summary === 'string' ? snapshot.summary.trim() : '';
-  const continuity = typeof snapshot.continuity_focus === 'string' ? snapshot.continuity_focus.trim() : '';
-  const draftingRisks = typeof snapshot.risk_watch === 'string' ? snapshot.risk_watch.trim() : '';
-  if (summary) candidates.push(`Chapter brief: ${summary}`);
-  if (continuity) candidates.push(`Continuity watch: ${continuity}`);
-  if (draftingRisks) candidates.push(`Revision watch: ${draftingRisks}`);
+  const normalizedSnapshotLines: Array<[label: string, value: unknown]> = [
+    ['Chapter brief', snapshot.summary],
+    ['Continuity watch', snapshot.continuity_focus],
+    ['Revision watch', snapshot.risk_watch],
+  ];
+
+  normalizedSnapshotLines.forEach(([label, value]) => {
+    const normalized = richTextToPlainText(value);
+    if (normalized) candidates.push(`${label}: ${normalized}`);
+  });
   return candidates.slice(0, 3);
 }
 
