@@ -126,7 +126,6 @@ export default function ModeTransitionDialog({
             </Dialog.Title>
             <Dialog.Description className="text-sm text-gray-600 mb-4">
               Switching modes changes governance posture, lock behavior, and readiness requirements across the project.
-              Current mode: {formatWorkflowMode(currentMode)}.
             </Dialog.Description>
 
             {/* Mode selection */}
