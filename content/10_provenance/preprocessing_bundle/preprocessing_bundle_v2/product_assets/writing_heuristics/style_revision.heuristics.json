@@ -1,0 +1,9 @@
+{
+  "id": "style_revision",
+  "label": "Style Revision",
+  "surface": "writing_studio",
+  "heuristics": [],
+  "source_refs": [
+    "writing_style"
+  ]
+}

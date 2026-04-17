@@ -1,0 +1,18 @@
+{
+  "id": "save_the_cat",
+  "label": "Save the Cat",
+  "type": "structure_model",
+  "description": "A beat-sheet scaffold to support high-level story and chapter planning.",
+  "stages": [],
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "sequence_refinement"
+  ],
+  "source_refs": [
+    "save_the_cat"
+  ]
+}

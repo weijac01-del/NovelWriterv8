@@ -9,6 +9,7 @@ from pathlib import Path
 import typer
 from pydantic import ValidationError
 
+from novelwriter.content_pipeline import build_content_tree, validate_content_tree
 from novelwriter.models import SCHEMA_MODEL_REGISTRY
 
 app = typer.Typer(add_completion=False)
@@ -120,6 +121,30 @@ def ingest(
     record_path = ingest_dir / f"{metadata['id']}__{source.stem}.json"
     record_path.write_text(json.dumps(metadata, indent=2, sort_keys=True))
     typer.echo(f"Ingested metadata to {record_path}.")
+
+
+@app.command("build-content")
+def build_content() -> None:
+    """Build the governed content tree and runtime bundles."""
+    summary = build_content_tree()
+    typer.echo(
+        "Built content tree: "
+        f"{summary['canonical_asset_count']} canonical assets, "
+        f"{summary['corpus_record_count']} corpus records, "
+        f"{summary['runtime_bundle_count']} runtime bundles."
+    )
+
+
+@app.command("validate-content")
+def validate_content() -> None:
+    """Validate the governed content tree and runtime bundles."""
+    summary = validate_content_tree()
+    typer.echo(
+        "Validated content tree: "
+        f"{summary['canonical_asset_count']} canonical assets, "
+        f"{summary['corpus_record_count']} corpus records, "
+        f"{summary['runtime_bundle_count']} runtime bundles."
+    )
 
 
 # ---------------------------------------------------------------------------

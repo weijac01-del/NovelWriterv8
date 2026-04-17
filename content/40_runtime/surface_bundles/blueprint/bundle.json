@@ -1,0 +1,320 @@
+{
+  "bundle_id": "blueprint_bundle",
+  "compactness_model": {
+    "max_summary_words": 35,
+    "no_corpus_payloads": true,
+    "no_raw_editorial_pack_bodies": true
+  },
+  "description": "Blueprint scaffolds, structure-model summaries, and light support only.",
+  "items": [
+    {
+      "asset_id": "cast",
+      "data": {
+        "field_group_labels": [
+          "Protagonist Core",
+          "Major Forces Around the Protagonist",
+          "Cast Roster",
+          "Consistency and Voice"
+        ],
+        "purpose": "Define the major characters, roles, motivations, and arc pressure."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Cast",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/cast.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_spine",
+      "data": {
+        "field_group_labels": [
+          "Spine Overview",
+          "Progression Checks"
+        ],
+        "purpose": "Define the high-level progression of the book across parts, sequences, or chapters."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Chapter Spine",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/chapter_spine.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "premise_positioning",
+      "data": {
+        "field_group_labels": [
+          "Core Premise",
+          "Reader Positioning",
+          "Story Engine",
+          "Optional Plot-Family Bias"
+        ],
+        "purpose": "Define the book's core premise, reader promise, and market-facing identity."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Premise & Positioning",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/premise_positioning.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A guided premise builder that turns the idea into a usable story promise rather than a blank notes page.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "revision_guardrails",
+      "data": {
+        "field_group_labels": [
+          "Must Preserve",
+          "Likely Failure Modes",
+          "Revision Order"
+        ],
+        "purpose": "Define what the draft must preserve, where it is likely to fail, and how revision should be prioritized."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Revision Guardrails",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/revision_guardrails.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "story_structure",
+      "data": {
+        "field_group_labels": [
+          "Model Selection",
+          "Macro Turns",
+          "Escalation Logic"
+        ],
+        "purpose": "Define the novel's macro shape, turning points, and escalation logic."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Story Structure",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/story_structure.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "style_editorial_intent",
+      "data": {
+        "field_group_labels": [
+          "Narrative Stance",
+          "Prose Texture",
+          "Dialogue, Exposition, and Interiority",
+          "Editorial Guardrails"
+        ],
+        "purpose": "Define how the prose should feel, what it should privilege, and what it should avoid."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "Style & Editorial Intent",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/style_editorial_intent.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "world_continuity",
+      "data": {
+        "field_group_labels": [
+          "Setting Baseline",
+          "Rules and Constraints",
+          "Continuity Objects and Locations"
+        ],
+        "purpose": "Define setting logic, fixed rules, continuity anchors, and reusable story facts."
+      },
+      "family": "templates",
+      "kind": "section_scaffold",
+      "label": "World & Continuity",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/blueprint_sections/world_continuity.json",
+      "subfamily": "blueprint_sections",
+      "summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_24",
+      "data": {
+        "blueprint_targets": [
+          "story_structure",
+          "chapter_spine"
+        ],
+        "stage_labels": [
+          "1. Really Bad Day",
+          "2. Something Peculiar",
+          "3. Grasping at Straws",
+          "4. Call to Adventure",
+          "5. Head in Sand"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/chapter_24.json",
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "data": {
+        "blueprint_targets": [
+          "story_structure",
+          "chapter_spine"
+        ],
+        "stage_labels": []
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "Custom / Freeform",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/custom.json",
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "data": {
+        "blueprint_targets": [
+          "story_structure",
+          "chapter_spine"
+        ],
+        "stage_labels": [
+          "Ordinary World",
+          "Call to Adventure",
+          "Refusal / Resistance",
+          "Guidance / Threshold Aid",
+          "Crossing the Threshold"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "Hero's Journey",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/hero_journey.json",
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "data": {
+        "blueprint_targets": [
+          "story_structure",
+          "chapter_spine"
+        ],
+        "stage_labels": [
+          "Opening Image",
+          "Theme Stated",
+          "Set-up",
+          "Catalyst",
+          "Debate"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "Save the Cat",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/save_the_cat.json",
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "data": {
+        "blueprint_targets": [
+          "premise_positioning",
+          "story_structure"
+        ],
+        "stage_labels": []
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "Seven Basic Plots",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/seven_basic_plots.json",
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "data": {
+        "blueprint_targets": [
+          "premise_positioning",
+          "story_structure",
+          "chapter_spine"
+        ],
+        "stage_labels": [
+          "Setup",
+          "Disaster One",
+          "Disaster Two",
+          "Disaster Three",
+          "Ending"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "structure_model_summary",
+      "label": "Snowflake 3-Disaster Spine",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/snowflake_progression.json",
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "visibility": "support_visible"
+    }
+  ],
+  "schema_version": "content.runtime-bundle.v1",
+  "surface": "blueprint"
+}

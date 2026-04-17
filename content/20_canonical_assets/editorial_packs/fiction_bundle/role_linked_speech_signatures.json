@@ -1,0 +1,739 @@
+{
+  "asset_family": "editorial_packs",
+  "asset_id": "role_linked_speech_signatures",
+  "asset_subfamily": "fiction_bundle",
+  "display": {
+    "compact_summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "label": "Role Linked Speech Signatures",
+    "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": false,
+    "source_bundle": "fiction_editorial_pack_bundle_v2",
+    "source_traces": [
+      {
+        "schema_path": "role_linked_speech_signatures.schema.json",
+        "seed_path": "role_linked_speech_signatures.seed.json"
+      }
+    ]
+  },
+  "payload": {
+    "bundle_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "entries": [
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "scene-local spike",
+          "stable character habit"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Nonfluencies such as um and uh can act as a stable speech-signature feature rather than mere noise.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_nonfluency_profile",
+        "label": "nonfluency_profile",
+        "linked_constructs": [
+          "hedge_profile",
+          "pause_hesitation_profile"
+        ],
+        "negative_indicators": [
+          "perfectly smooth dialogue for a character meant to sound hesitant or off-the-cuff"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "hesitation",
+            "casualness",
+            "processing load"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a character\u2019s speech needs a recurring texture of hesitation or looseness.",
+        "required_fields": {
+          "definition": "Nonfluencies such as um and uh can act as a stable speech-signature feature.",
+          "feature_family": "fluency",
+          "feature_name": "nonfluency_profile"
+        },
+        "signals_or_cues": [
+          "um, uh, filler bursts",
+          "contrastive overuse relative to peers"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "front-loaded assent",
+          "scattered assent"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Frequent yes-type assents can function as a distinctive alignment signature for a character.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_assent_profile",
+        "label": "assent_profile",
+        "linked_constructs": [
+          "supporting_response",
+          "tag_question_profile"
+        ],
+        "negative_indicators": [
+          "alignment asserted in summary but not reflected in utterance behavior"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "accommodation",
+            "eagerness",
+            "surface agreement"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a character should read as accommodating, eager, or reflexively affiliative.",
+        "required_fields": {
+          "definition": "Frequent assent markers can function as a distinctive alignment signature.",
+          "feature_family": "assent_alignment",
+          "feature_name": "assent_profile"
+        },
+        "signals_or_cues": [
+          "yes, yea, yeah, assent-first turn entries"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "mild hedge profile",
+          "dense hedge profile"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Hedges such as it seems, kind of, and I mean form a reusable signature of softened commitment or calibrated uncertainty.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_hedge_profile",
+        "label": "hedge_profile",
+        "linked_constructs": [
+          "dispreferred_response",
+          "tag_question_profile"
+        ],
+        "negative_indicators": [
+          "high-certainty stance with no verbal modulation where the character should sound cautious"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "uncertainty",
+            "tact",
+            "qualification"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a character should sound cautious, face-saving, or strategically non-absolute.",
+        "required_fields": {
+          "definition": "Hedges form a reusable signature of softened commitment or calibrated uncertainty.",
+          "feature_family": "hedging",
+          "feature_name": "hedge_profile"
+        },
+        "signals_or_cues": [
+          "it seems",
+          "kind of",
+          "I mean",
+          "sort of",
+          "I think"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "frequent soft tags",
+          "rare but strategic tags"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Tag-question density can mark a speaker\u2019s tendency to seek confirmation, soften assertion, or keep alignment in play.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_tag_question_profile",
+        "label": "tag_question_profile",
+        "linked_constructs": [
+          "confirmation_seeking_pressure",
+          "assent_profile"
+        ],
+        "negative_indicators": [
+          "speaker persistently seeks confirmation but uses only blunt declaratives"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "confirmation-seeking",
+            "softened assertion",
+            "alignment maintenance"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a speaker should sound invitational, insecure, or socially calibrating rather than purely declarative.",
+        "required_fields": {
+          "definition": "Tag-question density marks a speaker\u2019s tendency to seek confirmation or soften assertion.",
+          "feature_family": "questioning",
+          "feature_name": "tag_question_profile"
+        },
+        "signals_or_cues": [
+          "right, isn\u2019t it, don\u2019t you, do you"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "open-question heavy",
+          "confirmation-question heavy"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Question-mark density and question-leading discourse indicate how often a character pushes talk by inquiry rather than by assertion.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_questioning_profile",
+        "label": "questioning_profile",
+        "linked_constructs": [
+          "elaborating_question_pressure",
+          "confrontational_challenge"
+        ],
+        "negative_indicators": [
+          "interrogative role described but dialogue remains mostly declarative"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "curiosity",
+            "control",
+            "probing"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a character should drive scenes by probing, interviewing, or cornering others.",
+        "required_fields": {
+          "definition": "Question density indicates how often a character advances interaction through inquiry.",
+          "feature_family": "questioning",
+          "feature_name": "questioning_profile"
+        },
+        "signals_or_cues": [
+          "frequent question syntax",
+          "recipient-targeted probing"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "single-step concession",
+          "stacked concession chains"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Concession and contrast markers help distinguish speakers who routinely qualify, pivot, or balance positions.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_concession_profile",
+        "label": "concession_profile",
+        "linked_constructs": [
+          "hedge_profile",
+          "syntactic_complexity_profile"
+        ],
+        "negative_indicators": [
+          "character is meant to balance positions but speaks only in flat binaries"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "balance",
+            "diplomacy",
+            "argumentative calibration"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a voice should feel rhetorically layered or strategically balanced.",
+        "required_fields": {
+          "definition": "Concession markers distinguish speakers who routinely qualify or pivot positions.",
+          "feature_family": "concession",
+          "feature_name": "concession_profile"
+        },
+        "signals_or_cues": [
+          "though, however, on the other hand, even if"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "low-self-reference reserve",
+          "high-self-reference intensity"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Self-reference density can mark egocentricity, vulnerability, self-monitoring, or narrative inwardness depending on context.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_self_reference_profile",
+        "label": "self_reference_profile",
+        "linked_constructs": [
+          "confession_disclosure_patterns",
+          "internal_narration"
+        ],
+        "negative_indicators": [
+          "speaker is supposed to center self but barely self-references"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "self-focus",
+            "confessionality",
+            "self-monitoring"
+          ],
+          "measurement_hint": "rate",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LIN_WALKER_2011",
+          "source_title": "All the World's a Stage: Learning Character Models from Film",
+          "source_type": "conference paper",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when tuning how self-centered, vulnerable, or confessional a speaker sounds.",
+        "required_fields": {
+          "definition": "Self-reference density marks how strongly speech centers the speaker.",
+          "feature_family": "self_reference",
+          "feature_name": "self_reference_profile"
+        },
+        "signals_or_cues": [
+          "I, me, my, self-referring stance"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "strong fingerprint",
+          "weak fingerprint"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Characters can be differentiated by lexical features that diverge from a background distribution and act as distinct stylistic fingerprints.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_lexical_distinctiveness_profile",
+        "label": "lexical_distinctiveness_profile",
+        "linked_constructs": [
+          "dialect_register_profile",
+          "syntactic_complexity_profile"
+        ],
+        "negative_indicators": [
+          "all characters share nearly identical lexicon despite intended differentiation"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against author or ensemble baseline",
+          "likely_social_signal": [
+            "idiolect",
+            "habit",
+            "role marking"
+          ],
+          "measurement_hint": "distinctiveness_weight",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Supports lexical and syntactic distinctiveness as measurable voice differentiation; based on drama rather than prose fiction.",
+          "pack_usefulness_score": 4,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_VISHNUBHOTLA_2019",
+          "source_title": "Are Fictional Voices Distinguishable? Classifying Character Voices in Modern Drama",
+          "source_type": "conference paper",
+          "specificity_score": 4,
+          "structural_richness_score": 4
+        },
+        "repair_implication": "Use when voices need to be empirically differentiable rather than descriptively asserted.",
+        "required_fields": {
+          "definition": "Distinct lexical choices can function as measurable stylistic fingerprints for characters.",
+          "feature_family": "lexical_distinctiveness",
+          "feature_name": "lexical_distinctiveness_profile"
+        },
+        "signals_or_cues": [
+          "recurrent favored words or collocations",
+          "lexical deviation from ensemble baseline"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "high-complexity profile",
+          "short-burst profile"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Average sentence length, word length, and related syntactic or structural measures can function as role-linked style markers.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_syntactic_complexity_profile",
+        "label": "syntactic_complexity_profile",
+        "linked_constructs": [
+          "lexical_distinctiveness_profile",
+          "concession_profile"
+        ],
+        "negative_indicators": [
+          "character is coded as elaborate or highly educated but never differs syntactically from peers"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against peer set",
+          "likely_social_signal": [
+            "education",
+            "control",
+            "verbal elaboration"
+          ],
+          "measurement_hint": "aggregate_complexity",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Supports lexical and syntactic distinctiveness as measurable voice differentiation; based on drama rather than prose fiction.",
+          "pack_usefulness_score": 4,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_VISHNUBHOTLA_2019",
+          "source_title": "Are Fictional Voices Distinguishable? Classifying Character Voices in Modern Drama",
+          "source_type": "conference paper",
+          "specificity_score": 4,
+          "structural_richness_score": 4
+        },
+        "repair_implication": "Use when social position or rhetorical control should register in sentence design.",
+        "required_fields": {
+          "definition": "Syntactic and structural measures can function as role-linked style markers.",
+          "feature_family": "syntactic_complexity",
+          "feature_name": "syntactic_complexity_profile"
+        },
+        "signals_or_cues": [
+          "longer sentences",
+          "longer content words",
+          "multi-clause constructions"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "stable address norm",
+          "negotiated address change",
+          "contested address term"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Address terms and negotiations over them can serve as foregrounded relational markers of hierarchy, intimacy, and role understanding.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_address_term_profile",
+        "label": "address_term_profile",
+        "linked_constructs": [
+          "relationship_management_dimension",
+          "role_understanding_discussion"
+        ],
+        "negative_indicators": [
+          "major status or intimacy shifts with no change in address behavior"
+        ],
+        "optional_fields": {
+          "contrastive_use": "across relation states",
+          "likely_social_signal": [
+            "hierarchy",
+            "intimacy",
+            "role negotiation"
+          ],
+          "measurement_hint": "presence_and_shift",
+          "scene_or_character_scope": "exchange"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 3,
+          "authority_score": 4,
+          "notes": "Useful source for address-term negotiations, meta-comments on relational work, and role-understanding disputes; transfer from subtitled drama to prose fiction should be treated cautiously.",
+          "pack_usefulness_score": 4,
+          "provenance_flag": "cross_medium_transfer",
+          "source_id": "SRC_LOCHER_2020_RELWORK",
+          "source_title": "Moments of relational work in English fan translations of Korean TV drama",
+          "source_type": "peer-reviewed pragmatics article",
+          "specificity_score": 5,
+          "structural_richness_score": 4
+        },
+        "repair_implication": "Use when relationship change should become visible in actual terms of address rather than only in exposition.",
+        "required_fields": {
+          "definition": "Address terms and negotiations over them foreground hierarchy, intimacy, and role understanding.",
+          "feature_family": "address_terms",
+          "feature_name": "address_term_profile"
+        },
+        "signals_or_cues": [
+          "title choice",
+          "name choice",
+          "kin term or honorific choice",
+          "explicit negotiation of how to address someone"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "local burst of intensity",
+          "habitual loudness"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Exclamative and semantically loud utterance design can function as a durable feature of how a character exerts pressure or occupies sonic space.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_emphasis_intensity_profile",
+        "label": "emphasis_intensity_profile",
+        "linked_constructs": [
+          "loud_dialogue_escalation",
+          "confrontational_challenge"
+        ],
+        "negative_indicators": [
+          "reporting verb says shouted but utterance itself has no semantic force"
+        ],
+        "optional_fields": {
+          "contrastive_use": "within tense exchanges",
+          "likely_social_signal": [
+            "force",
+            "urgency",
+            "volubility"
+          ],
+          "measurement_hint": "semantic_intensity",
+          "scene_or_character_scope": "utterance"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Useful source for loud dialogue semantics and structural effects of loudness in novels.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_KATSMA_2014",
+          "source_title": "Loudness in the Novel",
+          "source_type": "computational literary research pamphlet",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when pressure should register in wording itself, not just in dialogue tags.",
+        "required_fields": {
+          "definition": "Exclamative and semantically loud utterance design can function as a durable pressure feature.",
+          "feature_family": "emphasis_intensity",
+          "feature_name": "emphasis_intensity_profile"
+        },
+        "signals_or_cues": [
+          "imperatives",
+          "exclamations",
+          "force-laden lexical choices"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "light register tint",
+          "dense social marking"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "lexicon_slot",
+        "definition": "Dialectal, accent-linked, or register-marked choices can help differentiate voices when used selectively and consistently.",
+        "domain": "speech_signature_features",
+        "entry_id": "rls_dialect_register_profile",
+        "label": "dialect_register_profile",
+        "linked_constructs": [
+          "lexical_distinctiveness_profile",
+          "characterisation_signal_model"
+        ],
+        "negative_indicators": [
+          "one-off eye-dialect with no broader pattern",
+          "stereotyped overmarking"
+        ],
+        "optional_fields": {
+          "contrastive_use": "against ensemble norm",
+          "likely_social_signal": [
+            "region",
+            "class",
+            "group identity"
+          ],
+          "measurement_hint": "marker_density",
+          "scene_or_character_scope": "character"
+        },
+        "pack_id": "role_linked_speech_signatures",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.2.0",
+        "provenance": {
+          "abstraction_safety_score": 5,
+          "authority_score": 5,
+          "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_LOCHER_2023",
+          "source_title": "Fiction and Pragmatics",
+          "source_type": "book-length academic element",
+          "specificity_score": 4,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when social placement should be audible without collapsing into caricature.",
+        "required_fields": {
+          "definition": "Dialectal or register-marked choices can differentiate voices when used selectively and consistently.",
+          "feature_family": "dialect_register",
+          "feature_name": "dialect_register_profile"
+        },
+        "signals_or_cues": [
+          "consistent register or dialect markers",
+          "lexical items tied to social placement"
+        ],
+        "support_strength": "moderate-strong"
+      }
+    ],
+    "entry_count": 12,
+    "pack_id": "role_linked_speech_signatures",
+    "pack_status": "canonical_framework",
+    "schema": {
+      "$id": "role_linked_speech_signatures.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "allOf": [
+        {
+          "$ref": "./shared_base_entry.schema.json"
+        }
+      ],
+      "description": "Schema overlay for role-linked speech-signature feature entries.",
+      "title": "Role Linked Speech Signatures"
+    }
+  },
+  "provenance": {
+    "notes": "Bundle status: canonical_framework",
+    "rights": "mixed",
+    "source_layer": "editorial_seed_bundle",
+    "source_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "source_path": "content/10_provenance/editorial_bundle/role_linked_speech_signatures.seed.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "prompt_shaping",
+      "suggestion_engine"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

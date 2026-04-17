@@ -1,0 +1,19 @@
+{
+  "id": "chapter_24",
+  "label": "24-Chapter Structure",
+  "type": "structure_model",
+  "description": "A chapter/beat scaffold for novel planning.",
+  "stages": [],
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "scene_card",
+    "sequence_refinement"
+  ],
+  "source_refs": [
+    "chapter_24"
+  ]
+}

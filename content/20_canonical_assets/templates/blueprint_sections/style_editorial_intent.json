@@ -1,0 +1,185 @@
+{
+  "asset_family": "templates",
+  "asset_id": "style_editorial_intent",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+    "label": "Style & Editorial Intent",
+    "summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices."
+  },
+  "governance": {
+    "overlay_applied": true,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/style_editorial_intent.template.json",
+        "overlay_asset_path": "product_assets/blueprint_sections/style_editorial_intent.template.json"
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "State who sees the story and how close the prose sits to their mind.",
+            "id": "pov_and_distance",
+            "label": "POV and Psychic Distance",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Example: close third past with occasional compressed summary between dramatized scenes.",
+            "id": "tense_and_temporal_feel",
+            "label": "Tense and Temporal Feel",
+            "required": false,
+            "type": "short_text"
+          },
+          {
+            "help_text": "Detached, intimate, ironic, lyrical, blunt, tender, severe, or similar.",
+            "id": "narrator_attitude",
+            "label": "Narrator Attitude",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "narrative_stance",
+        "label": "Narrative Stance"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Concrete words, degree of ornament, technicality, slang, formality, and image density.",
+            "id": "diction_register",
+            "label": "Diction Register",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What kind of cadence should dominate, and when should it change?",
+            "id": "sentence_rhythm",
+            "label": "Sentence Rhythm",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "State what kinds of images recur and what kinds feel wrong for this book.",
+            "id": "imagery_policy",
+            "label": "Imagery Policy",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "State what a normal good page should feel like before special moments intensify or simplify the prose.",
+            "id": "default_scene_texture",
+            "label": "Default Scene Texture",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "prose_texture",
+        "label": "Prose Texture"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "How direct, compressed, subtext-heavy, witty, formal, or overlapping should speech feel?",
+            "id": "dialogue_norms",
+            "label": "Dialogue Norms",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What information should be dramatized, what may be summarized, and what should stay implicit?",
+            "id": "exposition_policy",
+            "label": "Exposition Policy",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "How often should the prose name thought versus imply it through selection, action, or image?",
+            "id": "interiority_policy",
+            "label": "Interiority Policy",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "dialogue_exposition_and_interiority",
+        "label": "Dialogue, Exposition, and Interiority"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Short qualities worth protecting in revision.",
+            "id": "must_preserve_style_qualities",
+            "label": "Must-Preserve Style Qualities",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "Common drift to avoid.",
+            "id": "avoidances",
+            "label": "Avoidances",
+            "placeholder": "generic fantasy diction, on-the-nose dialogue, exposition blocks, repeated body-language tics",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "Brief labels for the line-edit failures that most often pull this book off-style.",
+            "id": "line_level_drift_signals",
+            "label": "Line-Level Drift Signals",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "editorial_guardrails",
+        "label": "Editorial Guardrails"
+      }
+    ],
+    "id": "style_editorial_intent",
+    "label": "Style & Editorial Intent",
+    "purpose": "Define how the prose should feel, what it should privilege, and what it should avoid.",
+    "source_refs": [
+      "writing_style",
+      "show_dont_tell",
+      "narrative_techniques",
+      "literary_devices"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/style_editorial_intent.template.json",
+    "source_refs": [
+      "writing_style",
+      "show_dont_tell",
+      "narrative_techniques",
+      "literary_devices"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

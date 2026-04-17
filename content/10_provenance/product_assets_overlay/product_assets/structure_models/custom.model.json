@@ -1,0 +1,15 @@
+{
+  "id": "custom",
+  "label": "Custom / Freeform",
+  "type": "structure_model",
+  "description": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "scene_card",
+    "sequence_refinement"
+  ]
+}

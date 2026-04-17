@@ -1,0 +1,1880 @@
+{
+  "entries": [
+    {
+      "asset_id": "cast",
+      "family": "templates",
+      "label": "Cast",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/cast.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_spine",
+      "family": "templates",
+      "label": "Chapter Spine",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/chapter_spine.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "premise_positioning",
+      "family": "templates",
+      "label": "Premise & Positioning",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/premise_positioning.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A guided premise builder that turns the idea into a usable story promise rather than a blank notes page.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "revision_guardrails",
+      "family": "templates",
+      "label": "Revision Guardrails",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/revision_guardrails.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "story_structure",
+      "family": "templates",
+      "label": "Story Structure",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/story_structure.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "style_editorial_intent",
+      "family": "templates",
+      "label": "Style & Editorial Intent",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/style_editorial_intent.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "world_continuity",
+      "family": "templates",
+      "label": "World & Continuity",
+      "path": "content/20_canonical_assets/templates/blueprint_sections/world_continuity.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "blueprint_sections",
+      "summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+      "surface_targets": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "literary_devices",
+      "family": "resources",
+      "label": "literary_devices",
+      "path": "content/20_canonical_assets/resources/craft_ontology/literary_devices.json",
+      "runtime_roles": [
+        "reference_summary"
+      ],
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "narrative_techniques",
+      "family": "resources",
+      "label": "narrative_techniques",
+      "path": "content/20_canonical_assets/resources/craft_ontology/narrative_techniques.json",
+      "runtime_roles": [
+        "reference_summary"
+      ],
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "chapter_packet",
+      "family": "templates",
+      "label": "Chapter Packet",
+      "path": "content/20_canonical_assets/templates/planning_templates/chapter_packet.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "planning_templates",
+      "summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+      "surface_targets": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "planning_note",
+      "family": "templates",
+      "label": "Planning Note",
+      "path": "content/20_canonical_assets/templates/planning_templates/planning_note.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "planning_templates",
+      "summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+      "surface_targets": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "scene_card",
+      "family": "templates",
+      "label": "Scene Card",
+      "path": "content/20_canonical_assets/templates/planning_templates/scene_card.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "planning_templates",
+      "summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+      "surface_targets": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "sequence_refinement",
+      "family": "templates",
+      "label": "Sequence Refinement",
+      "path": "content/20_canonical_assets/templates/planning_templates/sequence_refinement.json",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "subfamily": "planning_templates",
+      "summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+      "surface_targets": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "source_map",
+      "family": "source_index",
+      "label": "source_map",
+      "path": "content/20_canonical_assets/source_index/core/source_map.json",
+      "runtime_roles": [
+        "traceability"
+      ],
+      "subfamily": "core",
+      "summary": "Structured content asset.",
+      "surface_targets": [],
+      "visibility": "provenance_only"
+    },
+    {
+      "asset_id": "chapter_24",
+      "family": "structure_models",
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "path": "content/20_canonical_assets/structure_models/core/chapter_24.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "family": "structure_models",
+      "label": "Custom / Freeform",
+      "path": "content/20_canonical_assets/structure_models/core/custom.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "family": "structure_models",
+      "label": "Hero's Journey",
+      "path": "content/20_canonical_assets/structure_models/core/hero_journey.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "family": "structure_models",
+      "label": "Save the Cat",
+      "path": "content/20_canonical_assets/structure_models/core/save_the_cat.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "family": "structure_models",
+      "label": "Seven Basic Plots",
+      "path": "content/20_canonical_assets/structure_models/core/seven_basic_plots.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "family": "structure_models",
+      "label": "Snowflake 3-Disaster Spine",
+      "path": "content/20_canonical_assets/structure_models/core/snowflake_progression.json",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "surface_targets": [
+        "blueprint",
+        "guided_workflow",
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "emotion_rendering",
+      "family": "heuristics",
+      "label": "Emotion Rendering",
+      "path": "content/20_canonical_assets/heuristics/writing/emotion_rendering.json",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "subfamily": "writing",
+      "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "surface_targets": [
+        "planning_studio",
+        "writing_studio",
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_health",
+      "family": "heuristics",
+      "label": "Scene Health",
+      "path": "content/20_canonical_assets/heuristics/writing/scene_health.json",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "subfamily": "writing",
+      "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+      "surface_targets": [
+        "planning_studio",
+        "writing_studio",
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "show_dont_tell",
+      "family": "heuristics",
+      "label": "Show, Don't Tell",
+      "path": "content/20_canonical_assets/heuristics/writing/show_dont_tell.json",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "subfamily": "writing",
+      "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "surface_targets": [
+        "planning_studio",
+        "writing_studio",
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "style_revision",
+      "family": "heuristics",
+      "label": "Style Revision",
+      "path": "content/20_canonical_assets/heuristics/writing/style_revision.json",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "subfamily": "writing",
+      "summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+      "surface_targets": [
+        "planning_studio",
+        "writing_studio",
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "characterisation_relational_signals",
+      "family": "editorial_packs",
+      "label": "Characterisation Relational Signals",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/characterisation_relational_signals.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "concealment_secret_burden",
+      "family": "editorial_packs",
+      "label": "Concealment Secret Burden",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/concealment_secret_burden.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "confession_disclosure_patterns",
+      "family": "editorial_packs",
+      "label": "Confession Disclosure Patterns",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/confession_disclosure_patterns.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "discourse_presentation_ontology",
+      "family": "editorial_packs",
+      "label": "Discourse Presentation Ontology",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/discourse_presentation_ontology.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "interaction_primitives",
+      "family": "editorial_packs",
+      "label": "Interaction Primitives",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/interaction_primitives.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "pressure_refusal_confrontation",
+      "family": "editorial_packs",
+      "label": "Pressure Refusal Confrontation",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/pressure_refusal_confrontation.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "role_linked_speech_signatures",
+      "family": "editorial_packs",
+      "label": "Role Linked Speech Signatures",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/role_linked_speech_signatures.json",
+      "runtime_roles": [
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_qc_rules",
+      "family": "editorial_packs",
+      "label": "Scene Qc Rules",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_qc_rules.json",
+      "runtime_roles": [
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_structure_cycle",
+      "family": "editorial_packs",
+      "label": "Scene Structure Cycle",
+      "path": "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_structure_cycle.json",
+      "runtime_roles": [
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surface_targets": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_514",
+      "family": "corpus",
+      "label": "litbank_work_514",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_514.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_18581",
+      "family": "corpus",
+      "label": "litbank_work_18581",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_18581.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_5348",
+      "family": "corpus",
+      "label": "litbank_work_5348",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_5348.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_158",
+      "family": "corpus",
+      "label": "litbank_work_158",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_158.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_105",
+      "family": "corpus",
+      "label": "litbank_work_105",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_105.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1342",
+      "family": "corpus",
+      "label": "litbank_work_1342",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1342.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1206",
+      "family": "corpus",
+      "label": "litbank_work_1206",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1206.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_969",
+      "family": "corpus",
+      "label": "litbank_work_969",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_969.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1260",
+      "family": "corpus",
+      "label": "litbank_work_1260",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1260.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_768",
+      "family": "corpus",
+      "label": "litbank_work_768",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_768.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2095",
+      "family": "corpus",
+      "label": "litbank_work_2095",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2095.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_113",
+      "family": "corpus",
+      "label": "litbank_work_113",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_113.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_6053",
+      "family": "corpus",
+      "label": "litbank_work_6053",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_6053.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_62",
+      "family": "corpus",
+      "label": "litbank_work_62",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_62.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_78",
+      "family": "corpus",
+      "label": "litbank_work_78",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_78.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2084",
+      "family": "corpus",
+      "label": "litbank_work_2084",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2084.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_11",
+      "family": "corpus",
+      "label": "litbank_work_11",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_11.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_24",
+      "family": "corpus",
+      "label": "litbank_work_24",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_24.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_44",
+      "family": "corpus",
+      "label": "litbank_work_44",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_44.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_472",
+      "family": "corpus",
+      "label": "litbank_work_472",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_472.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1695",
+      "family": "corpus",
+      "label": "litbank_work_1695",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1695.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_160",
+      "family": "corpus",
+      "label": "litbank_work_160",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_160.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1155",
+      "family": "corpus",
+      "label": "litbank_work_1155",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1155.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_155",
+      "family": "corpus",
+      "label": "litbank_work_155",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_155.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_219",
+      "family": "corpus",
+      "label": "litbank_work_219",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_219.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_974",
+      "family": "corpus",
+      "label": "litbank_work_974",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_974.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_940",
+      "family": "corpus",
+      "label": "litbank_work_940",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_940.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_73",
+      "family": "corpus",
+      "label": "litbank_work_73",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_73.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_876",
+      "family": "corpus",
+      "label": "litbank_work_876",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_876.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_521",
+      "family": "corpus",
+      "label": "litbank_work_521",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_521.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1023",
+      "family": "corpus",
+      "label": "litbank_work_1023",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1023.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_766",
+      "family": "corpus",
+      "label": "litbank_work_766",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_766.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1400",
+      "family": "corpus",
+      "label": "litbank_work_1400",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1400.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_730",
+      "family": "corpus",
+      "label": "litbank_work_730",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_730.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1661",
+      "family": "corpus",
+      "label": "litbank_work_1661",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1661.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2852",
+      "family": "corpus",
+      "label": "litbank_work_2852",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2852.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_233",
+      "family": "corpus",
+      "label": "litbank_work_233",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_233.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_15265",
+      "family": "corpus",
+      "label": "litbank_work_15265",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_15265.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_145",
+      "family": "corpus",
+      "label": "litbank_work_145",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_145.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_550",
+      "family": "corpus",
+      "label": "litbank_work_550",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_550.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_12677",
+      "family": "corpus",
+      "label": "litbank_work_12677",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_12677.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_6593",
+      "family": "corpus",
+      "label": "litbank_work_6593",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_6593.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_9830",
+      "family": "corpus",
+      "label": "litbank_work_9830",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_9830.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_805",
+      "family": "corpus",
+      "label": "litbank_work_805",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_805.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2775",
+      "family": "corpus",
+      "label": "litbank_work_2775",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2775.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2641",
+      "family": "corpus",
+      "label": "litbank_work_2641",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2641.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2891",
+      "family": "corpus",
+      "label": "litbank_work_2891",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2891.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_4276",
+      "family": "corpus",
+      "label": "litbank_work_4276",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_4276.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_32",
+      "family": "corpus",
+      "label": "litbank_work_32",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_32.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_502",
+      "family": "corpus",
+      "label": "litbank_work_502",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_502.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_3457",
+      "family": "corpus",
+      "label": "litbank_work_3457",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_3457.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_711",
+      "family": "corpus",
+      "label": "litbank_work_711",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_711.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2166",
+      "family": "corpus",
+      "label": "litbank_work_2166",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2166.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_27",
+      "family": "corpus",
+      "label": "litbank_work_27",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_27.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_110",
+      "family": "corpus",
+      "label": "litbank_work_110",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_110.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_77",
+      "family": "corpus",
+      "label": "litbank_work_77",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_77.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_33",
+      "family": "corpus",
+      "label": "litbank_work_33",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_33.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_95",
+      "family": "corpus",
+      "label": "litbank_work_95",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_95.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_41",
+      "family": "corpus",
+      "label": "litbank_work_41",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_41.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_208",
+      "family": "corpus",
+      "label": "litbank_work_208",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_208.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_432",
+      "family": "corpus",
+      "label": "litbank_work_432",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_432.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_209",
+      "family": "corpus",
+      "label": "litbank_work_209",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_209.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_367",
+      "family": "corpus",
+      "label": "litbank_work_367",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_367.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2807",
+      "family": "corpus",
+      "label": "litbank_work_2807",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2807.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_4217",
+      "family": "corpus",
+      "label": "litbank_work_4217",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_4217.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2814",
+      "family": "corpus",
+      "label": "litbank_work_2814",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2814.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_4300",
+      "family": "corpus",
+      "label": "litbank_work_4300",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_4300.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_217",
+      "family": "corpus",
+      "label": "litbank_work_217",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_217.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_543",
+      "family": "corpus",
+      "label": "litbank_work_543",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_543.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_215",
+      "family": "corpus",
+      "label": "litbank_work_215",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_215.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_351",
+      "family": "corpus",
+      "label": "litbank_work_351",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_351.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_11231",
+      "family": "corpus",
+      "label": "litbank_work_11231",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_11231.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2489",
+      "family": "corpus",
+      "label": "litbank_work_2489",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2489.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_45",
+      "family": "corpus",
+      "label": "litbank_work_45",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_45.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_41286",
+      "family": "corpus",
+      "label": "litbank_work_41286",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_41286.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_60",
+      "family": "corpus",
+      "label": "litbank_work_60",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_60.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_932",
+      "family": "corpus",
+      "label": "litbank_work_932",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_932.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1064",
+      "family": "corpus",
+      "label": "litbank_work_1064",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1064.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_4051",
+      "family": "corpus",
+      "label": "litbank_work_4051",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_4051.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_3268",
+      "family": "corpus",
+      "label": "litbank_work_3268",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_3268.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_434",
+      "family": "corpus",
+      "label": "litbank_work_434",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_434.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_171",
+      "family": "corpus",
+      "label": "litbank_work_171",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_171.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_271",
+      "family": "corpus",
+      "label": "litbank_work_271",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_271.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_84",
+      "family": "corpus",
+      "label": "litbank_work_84",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_84.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_120",
+      "family": "corpus",
+      "label": "litbank_work_120",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_120.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_345",
+      "family": "corpus",
+      "label": "litbank_work_345",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_345.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_829",
+      "family": "corpus",
+      "label": "litbank_work_829",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_829.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_8867",
+      "family": "corpus",
+      "label": "litbank_work_8867",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_8867.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_599",
+      "family": "corpus",
+      "label": "litbank_work_599",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_599.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_76",
+      "family": "corpus",
+      "label": "litbank_work_76",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_76.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_74",
+      "family": "corpus",
+      "label": "litbank_work_74",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_74.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1327",
+      "family": "corpus",
+      "label": "litbank_work_1327",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1327.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_238",
+      "family": "corpus",
+      "label": "litbank_work_238",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_238.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_5230",
+      "family": "corpus",
+      "label": "litbank_work_5230",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_5230.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_36",
+      "family": "corpus",
+      "label": "litbank_work_36",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_36.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_541",
+      "family": "corpus",
+      "label": "litbank_work_541",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_541.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_174",
+      "family": "corpus",
+      "label": "litbank_work_174",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_174.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_2005",
+      "family": "corpus",
+      "label": "litbank_work_2005",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_2005.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_16357",
+      "family": "corpus",
+      "label": "litbank_work_16357",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_16357.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_work_1245",
+      "family": "corpus",
+      "label": "litbank_work_1245",
+      "path": "content/30_corpus/normalized/litbank/work_manifest_rows/litbank_work_1245.json",
+      "runtime_roles": [
+        "future_derived_signals"
+      ],
+      "subfamily": "manifest_row",
+      "summary": "manifest_row",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_pilot_entity_extract_1023_bleak_house_sample",
+      "family": "corpus",
+      "label": "litbank_pilot_entity_extract_1023_bleak_house_sample",
+      "path": "content/30_corpus/normalized/litbank/pilot_samples/litbank_pilot_entity_extract_1023_bleak_house_sample.json",
+      "runtime_roles": [
+        "future_entity_signals"
+      ],
+      "subfamily": "pilot_entity_extract",
+      "summary": "pilot_entity_extract",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "litbank_pilot_entity_mentions_1023_bleak_house_sample",
+      "family": "corpus",
+      "label": "litbank_pilot_entity_mentions_1023_bleak_house_sample",
+      "path": "content/30_corpus/normalized/litbank/pilot_samples/litbank_pilot_entity_mentions_1023_bleak_house_sample.json",
+      "runtime_roles": [
+        "future_entity_signals"
+      ],
+      "subfamily": "pilot_entity_mentions",
+      "summary": "pilot_entity_mentions",
+      "surface_targets": [],
+      "visibility": "hidden_runtime_support"
+    }
+  ],
+  "schema_version": "content.asset-registry.v1"
+}

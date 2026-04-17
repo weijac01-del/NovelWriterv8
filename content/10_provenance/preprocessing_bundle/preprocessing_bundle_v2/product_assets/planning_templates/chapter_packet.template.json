@@ -1,0 +1,23 @@
+{
+  "id": "chapter_packet",
+  "label": "Chapter Packet",
+  "surface": "planning_studio",
+  "purpose": "Operationalize a chapter before prose drafting begins.",
+  "description": "Define what the chapter needs to accomplish.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

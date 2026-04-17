@@ -1,0 +1,19 @@
+{
+  "id": "world_continuity",
+  "label": "World & Continuity",
+  "surface": "blueprint",
+  "purpose": "Define the world baseline, continuity anchors, and fixed constraints.",
+  "description": "Capture the setting logic and facts the draft should not violate.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [],
+  "source_refs": [
+    "narrative_techniques",
+    "literary_devices"
+  ]
+}

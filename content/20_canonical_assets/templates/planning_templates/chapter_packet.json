@@ -1,0 +1,190 @@
+{
+  "asset_family": "templates",
+  "asset_id": "chapter_packet",
+  "asset_subfamily": "planning_templates",
+  "display": {
+    "compact_summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+    "label": "Chapter Packet",
+    "summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/planning_templates/chapter_packet.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "description": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+    "editable_surface": "planning_studio",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "Working title or number.",
+            "id": "chapter_label",
+            "label": "Chapter Label",
+            "required": true,
+            "type": "short_text"
+          },
+          {
+            "help_text": "What must this chapter accomplish in the story?",
+            "id": "chapter_job",
+            "label": "Chapter Job",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Read-only references to premise, structure, cast, world, style, and guardrails.",
+            "id": "linked_blueprint_refs",
+            "label": "Blueprint Inputs to Honor",
+            "required": false,
+            "type": "read_only_refs"
+          },
+          {
+            "help_text": "Optional structure-model beat assigned to this chapter.",
+            "id": "active_structure_beat",
+            "label": "Active Structure Beat",
+            "required": false,
+            "type": "short_text"
+          }
+        ],
+        "id": "chapter_identity",
+        "label": "Chapter Identity"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Where are we emotionally and situationally when the chapter begins?",
+            "id": "opening_state",
+            "label": "Opening State",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What is different by the end?",
+            "id": "closing_state",
+            "label": "Closing State",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What change, reveal, loss, commitment, or pressure cannot simply be undone?",
+            "id": "irreversible_change",
+            "label": "Irreversible Change",
+            "required": false,
+            "type": "short_text"
+          },
+          {
+            "help_text": "What unresolved pressure should pull the reader into the next chapter?",
+            "id": "chapter_end_pull",
+            "label": "Chapter-End Pull",
+            "required": false,
+            "type": "short_text"
+          }
+        ],
+        "id": "chapter_movement",
+        "label": "Chapter Movement"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "High-value scene list for the chapter.",
+            "id": "planned_scenes",
+            "label": "Planned Scenes",
+            "prompt": "For each scene, note the POV, scene job, pressure source, turn or reveal, and exit state.",
+            "required": true,
+            "type": "ordered_cards"
+          },
+          {
+            "help_text": "How should quiet, tension, action, revelation, or emotional processing be balanced?",
+            "id": "chapter_pacing_mix",
+            "label": "Pacing Mix",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "scene_plan",
+        "label": "Scene Plan"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "State how the chapter's main attempts run into resistance.",
+            "id": "chapter_goal_conflict_chain",
+            "label": "Goal / Conflict Chain",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Facts, timeline details, objects, injuries, secrets, or relationship states to preserve.",
+            "id": "continuity_checks",
+            "label": "Continuity Checks",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "What should the prose emphasize when this packet is handed off for drafting?",
+            "id": "prose_emphasis",
+            "label": "Writing Studio Emphasis",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "pressure_and_handoff",
+        "label": "Pressure and Drafting Handoff"
+      }
+    ],
+    "id": "chapter_packet",
+    "label": "Chapter Packet",
+    "purpose": "Operationalize a chapter before prose drafting begins.",
+    "read_only_surfaces": [
+      "writing_studio"
+    ],
+    "scaffold_behavior": {
+      "model_specific_prompts": true,
+      "notes": "Structure models may prefill beat guidance, but the packet remains editable and book-specific.",
+      "supports_structure_models": true
+    },
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ],
+    "surface": "planning_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/planning_templates/chapter_packet.template.json",
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "planning_studio"
+    ],
+    "visibility": "user_visible"
+  }
+}

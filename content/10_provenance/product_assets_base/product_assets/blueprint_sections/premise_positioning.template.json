@@ -1,0 +1,193 @@
+{
+  "id": "premise_positioning",
+  "label": "Premise & Positioning",
+  "surface": "blueprint",
+  "purpose": "Define the book's core premise, reader promise, and market-facing identity.",
+  "description": "A guided premise builder that turns the idea into a usable story promise rather than a blank notes page.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "core_premise",
+      "label": "Core Premise",
+      "fields": [
+        {
+          "id": "hook_sentence",
+          "label": "Hook Sentence",
+          "type": "short_text",
+          "required": true,
+          "help_text": "One sentence that frames protagonist, pressure, and stakes.",
+          "placeholder": "A disgraced cartographer must cross a shifting empire before the map that exposes its crimes is erased forever.",
+          "prompt": "Write a concrete, saleable one-line premise with a protagonist, a disruptive pressure, and what will be lost if the protagonist fails."
+        },
+        {
+          "id": "premise_expansion",
+          "label": "Premise Expansion",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Expand the hook into setup, engine, and consequence.",
+          "placeholder": "Who the protagonist is, what changes, what they pursue, and why that pursuit cannot stay small.",
+          "prompt": "In one tight paragraph, explain the normal world, the disruption, the pursuit, and the core cost of failure."
+        },
+        {
+          "id": "story_question",
+          "label": "Story Question",
+          "type": "short_text",
+          "required": true,
+          "help_text": "The question that should feel open until late in the book.",
+          "placeholder": "Can she expose the empire before becoming the very thing she hates?"
+        },
+        {
+          "id": "emotional_promise",
+          "label": "Emotional Promise",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What readers should feel repeatedly while reading.",
+          "placeholder": "Claustrophobic political pressure, yearning, escalating dread, and hard-won moral clarity."
+        }
+      ]
+    },
+    {
+      "id": "reader_positioning",
+      "label": "Reader Positioning",
+      "fields": [
+        {
+          "id": "genre_mode",
+          "label": "Primary Genre / Mode",
+          "type": "choice",
+          "required": true,
+          "options": [
+            "fantasy",
+            "science_fiction",
+            "romance",
+            "thriller",
+            "mystery",
+            "historical",
+            "literary",
+            "horror",
+            "upmarket",
+            "young_adult",
+            "cross_genre",
+            "other"
+          ],
+          "help_text": "Choose the dominant reading contract, not every ingredient."
+        },
+        {
+          "id": "promise_of_premise",
+          "label": "Promise of the Premise",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What the reader expects to repeatedly get from the book once the premise starts moving.",
+          "placeholder": "Forbidden archives, political pursuit, map-based reveals, and escalating moral compromises."
+        },
+        {
+          "id": "audience_fit",
+          "label": "Audience Fit",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Name the likely reader and what they are coming for.",
+          "placeholder": "Readers who want propulsive commercial fantasy with precise worldbuilding and an emotional loyalty thread."
+        },
+        {
+          "id": "comparable_lane",
+          "label": "Comparable Lane",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Use as a positioning aid, not a marketing paragraph.",
+          "placeholder": "Think court-intrigue fantasy energy with a map/secret-archive puzzle spine."
+        }
+      ]
+    },
+    {
+      "id": "story_engine",
+      "label": "Story Engine",
+      "fields": [
+        {
+          "id": "protagonist_want_vs_need",
+          "label": "Want vs Need",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State the concrete pursuit and the deeper correction the story will force.",
+          "placeholder": "She wants to reclaim status by finding the lost chart; she needs to stop treating truth as something she can control."
+        },
+        {
+          "id": "source_of_pressure",
+          "label": "Primary Pressure Source",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Who or what keeps the premise active scene after scene.",
+          "placeholder": "Imperial censors, a rival navigator, and the fact that every recovered map exposes another lie."
+        },
+        {
+          "id": "thematic_question",
+          "label": "Thematic Question",
+          "type": "short_text",
+          "required": false,
+          "help_text": "Phrase the deep issue as a live question rather than a sermon.",
+          "placeholder": "What does truth cost when belonging depends on a lie?"
+        }
+      ]
+    },
+    {
+      "id": "plot_family_bias",
+      "label": "Optional Plot-Family Bias",
+      "fields": [
+        {
+          "id": "selected_plot_family",
+          "label": "Selected Plot Family",
+          "type": "choice",
+          "required": false,
+          "options": [
+            "overcoming_the_monster",
+            "rags_to_riches",
+            "the_quest",
+            "voyage_and_return",
+            "comedy",
+            "tragedy",
+            "rebirth",
+            "custom"
+          ],
+          "help_text": "Optional. Use only if the family sharpens the premise."
+        },
+        {
+          "id": "why_this_family_fits",
+          "label": "Why This Family Fits",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Explain what this classification clarifies for planning.",
+          "placeholder": "This is fundamentally a quest narrative, but the emotional landing depends on rebirth."
+        },
+        {
+          "id": "anti_formula_note",
+          "label": "Anti-Formula Note",
+          "type": "long_text",
+          "required": false,
+          "help_text": "State what should not become mechanical.",
+          "placeholder": "Do not force every turn into a genre-beat cliché. The political map mystery should drive the shape."
+        }
+      ]
+    }
+  ],
+  "optional_scaffolds": [
+    {
+      "id": "seven_basic_plots",
+      "label": "Seven Basic Plots Lens",
+      "when_to_use": "Use when the premise feels broad or hard to classify.",
+      "prompt": "Which plot family most cleanly explains the protagonist's trajectory, and what promise does that create for the reader?"
+    },
+    {
+      "id": "snowflake_progression",
+      "label": "Snowflake Premise Compression",
+      "when_to_use": "Use when the premise is still fuzzy.",
+      "prompt": "Compress the book into a sharp one-line hook, then a paragraph containing setup, three major disasters or reversals, and the ending direction."
+    }
+  ],
+  "source_refs": [
+    "snowflake",
+    "seven_basic_plots"
+  ]
+}

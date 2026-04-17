@@ -1,0 +1,133 @@
+{
+  "id": "cast",
+  "label": "Cast",
+  "surface": "blueprint",
+  "purpose": "Define the major characters, roles, motivations, and arc pressure.",
+  "description": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "protagonist_core",
+      "label": "Protagonist Core",
+      "fields": [
+        {
+          "id": "protagonist_summary",
+          "label": "Protagonist Summary",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Describe the protagonist in terms of role, want, pressure, and contradiction.",
+          "placeholder": "A brilliant but status-starved archivist who mistakes control for safety."
+        },
+        {
+          "id": "motivation_goal_conflict",
+          "label": "Motivation, Goal, Conflict",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Use abstract motivation, concrete goal, and what blocks it."
+        },
+        {
+          "id": "misbelief_or_flaw",
+          "label": "Misbelief / Flaw",
+          "type": "short_text",
+          "required": true,
+          "help_text": "State the false belief, limiting trait, or emotional armor."
+        },
+        {
+          "id": "arc_shift",
+          "label": "Arc Shift",
+          "type": "short_text",
+          "required": true,
+          "help_text": "What does the protagonist become capable of by the end?"
+        }
+      ]
+    },
+    {
+      "id": "major_forces",
+      "label": "Major Forces Around the Protagonist",
+      "fields": [
+        {
+          "id": "antagonistic_force",
+          "label": "Antagonistic Force",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Name the person, system, or competing desire creating the main pressure."
+        },
+        {
+          "id": "ally_and_relationship_pressure",
+          "label": "Ally / Relationship Pressure",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Who supports, complicates, or emotionally exposes the protagonist?"
+        },
+        {
+          "id": "relationship_fault_lines",
+          "label": "Relationship Fault Lines",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Short labels for high-value tension lines.",
+          "placeholder": "mentor distrust, sibling resentment, forbidden loyalty, debt, envy"
+        }
+      ]
+    },
+    {
+      "id": "cast_roster",
+      "label": "Cast Roster",
+      "fields": [
+        {
+          "id": "major_characters",
+          "label": "Major Characters",
+          "type": "array_of_objects",
+          "required": true,
+          "help_text": "One row per important character.",
+          "prompt": "For each character include name, story role, concrete desire, pressure exerted on the protagonist, contradiction, and likely change."
+        },
+        {
+          "id": "supporting_functional_roles",
+          "label": "Functional Roles Still Missing",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Use this to spot gaps such as skeptic, mentor, betrayer, witness, foil, or pressure agent."
+        }
+      ]
+    },
+    {
+      "id": "consistency_and_voice",
+      "label": "Consistency and Voice",
+      "fields": [
+        {
+          "id": "identity_anchors",
+          "label": "Identity Anchors",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Compact facts or traits that should stay stable.",
+          "prompt": "For each anchor note the character, the fixed trait or history fact, and why the story depends on it."
+        },
+        {
+          "id": "voice_tells",
+          "label": "Voice Tells",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Optional shorthand for making dialogue and interiority distinguishable.",
+          "prompt": "For each major character note one diction habit, one avoidance, and one pressure tell."
+        }
+      ]
+    }
+  ],
+  "optional_scaffolds": [
+    {
+      "id": "snowflake_character_sheet",
+      "label": "Snowflake Character Logic",
+      "when_to_use": "Use when a character feels flat or interchangeable.",
+      "prompt": "For each major character, clarify motivation, goal, conflict, epiphany, and one-paragraph storyline."
+    }
+  ],
+  "source_refs": [
+    "snowflake",
+    "misc_emotion_research"
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "asset_family": "editorial_packs",
+  "asset_id": "scene_structure_cycle",
+  "asset_subfamily": "fiction_bundle",
+  "display": {
+    "compact_summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "label": "Scene Structure Cycle",
+    "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": false,
+    "source_bundle": "fiction_editorial_pack_bundle_v2",
+    "source_traces": [
+      {
+        "schema_path": "scene_structure_cycle.schema.json",
+        "seed_path": "scene_structure_cycle.seed.json"
+      }
+    ]
+  },
+  "payload": {
+    "bundle_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "entries": [
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "late_goal_entry",
+          "interrupted_scene",
+          "reordered_scene_segments"
+        ],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "A pressure unit structured around a goal, opposition related to that goal, and an ending setback or disaster.",
+        "domain": "scene_structure",
+        "entry_id": "ssc_scene_gcd",
+        "label": "goal_conflict_disaster_scene",
+        "linked_constructs": [
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "no active goal",
+          "no meaningful resistance",
+          "soft resolution with no forward pressure"
+        ],
+        "optional_fields": {
+          "conflict_driver": null,
+          "disaster_type": "setback",
+          "goal_statement": null,
+          "moment_to_summary_ratio": "high",
+          "stakes_level": "medium"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If pressure is weak, clarify the goal, sharpen opposition, or worsen the ending turn.",
+        "required_fields": {
+          "definition": "A pressure unit structured around goal, conflict, and tactical disaster.",
+          "primary_function": "pressure",
+          "unit_type": "scene"
+        },
+        "signals_or_cues": [
+          "present-time action pressure",
+          "active objective pursuit",
+          "meaningful opposition",
+          "ending deterioration or complication"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "compressed_sequel",
+          "reordered_sequel_segments",
+          "sequel_interrupted_by_new_scene"
+        ],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "An aftermath unit that processes the prior setback through feeling, thought, decision, and next action.",
+        "domain": "sequel_structure",
+        "entry_id": "ssc_sequel_etda",
+        "label": "emotion_thought_decision_action_sequel",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene"
+        ],
+        "negative_indicators": [
+          "static brooding with no decision",
+          "summary that does not alter trajectory"
+        ],
+        "optional_fields": {
+          "decision_phase": null,
+          "emotion_phase": null,
+          "next_action": null,
+          "pace_mode": "balanced",
+          "thought_phase": null
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If aftermath drags, compress reflection and force a decision or next action.",
+        "required_fields": {
+          "definition": "An aftermath unit organized by feeling, thought, decision, and action.",
+          "primary_function": "aftermath",
+          "unit_type": "sequel"
+        },
+        "signals_or_cues": [
+          "reflection after setback",
+          "processing rather than direct contest",
+          "decision that points toward a new goal"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "A scene may open after the goal has already been engaged, with the objective clarified shortly after entry.",
+        "domain": "scene_structure",
+        "entry_id": "ssc_var_late_goal",
+        "label": "late_goal_entry",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "late_goal_entry"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "A scene may open after the goal has already been engaged, with the objective clarified shortly after entry.",
+          "primary_function": "pressure",
+          "unit_type": "scene"
+        },
+        "signals_or_cues": [
+          "in medias res pressure",
+          "goal becomes explicit after entry"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "A scene may be broken by outside action or competing material without losing the main pressure line.",
+        "domain": "scene_structure",
+        "entry_id": "ssc_var_interrupted_scene",
+        "label": "interrupted_scene",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "interrupted_scene"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "A scene may be broken by outside action or competing material without losing the main pressure line.",
+          "primary_function": "pressure",
+          "unit_type": "scene"
+        },
+        "signals_or_cues": [
+          "pressure temporarily displaced",
+          "return to unresolved objective"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "Scene components may appear in altered order while preserving causal legibility.",
+        "domain": "scene_structure",
+        "entry_id": "ssc_var_reordered_scene",
+        "label": "reordered_scene_segments",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "reordered_scene_segments"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "Scene components may appear in altered order while preserving causal legibility.",
+          "primary_function": "pressure",
+          "unit_type": "scene"
+        },
+        "signals_or_cues": [
+          "goal or conflict inferred before explicit naming",
+          "causal chain remains recoverable"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "A sequel may compress one or more aftermath phases when pacing demands speed.",
+        "domain": "sequel_structure",
+        "entry_id": "ssc_var_compressed_sequel",
+        "label": "compressed_sequel",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "compressed_sequel"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "A sequel may compress one or more aftermath phases when pacing demands speed.",
+          "primary_function": "aftermath",
+          "unit_type": "sequel"
+        },
+        "signals_or_cues": [
+          "short reflective passage",
+          "rapid move from feeling to decision"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "The sequel phases may appear in altered order without losing the processing function.",
+        "domain": "sequel_structure",
+        "entry_id": "ssc_var_reordered_sequel",
+        "label": "reordered_sequel_segments",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "reordered_sequel_segments"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "The sequel phases may appear in altered order without losing the processing function.",
+          "primary_function": "aftermath",
+          "unit_type": "sequel"
+        },
+        "signals_or_cues": [
+          "thought may precede overt feeling",
+          "decision may emerge before explicit summary of options"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "pattern",
+        "definition": "A new pressure unit may cut into sequel processing before it finishes in full.",
+        "domain": "sequel_structure",
+        "entry_id": "ssc_var_sequel_interrupt",
+        "label": "sequel_interrupted_by_new_scene",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene",
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "variation causes reader confusion or breaks causal continuity"
+        ],
+        "optional_fields": {
+          "variation_type": "sequel_interrupted_by_new_scene"
+        },
+        "pack_id": "scene_structure_cycle",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+        "required_fields": {
+          "definition": "A new pressure unit may cut into sequel processing before it finishes in full.",
+          "primary_function": "aftermath",
+          "unit_type": "sequel"
+        },
+        "signals_or_cues": [
+          "external interruption",
+          "unfinished reflection carried forward"
+        ],
+        "support_strength": "moderate-strong"
+      }
+    ],
+    "entry_count": 8,
+    "pack_id": "scene_structure_cycle",
+    "pack_status": "canonical_first_wave",
+    "schema": {
+      "$id": "scene_structure_cycle.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "allOf": [
+        {
+          "$ref": "./shared_base_entry.schema.json"
+        }
+      ],
+      "description": "Schema overlay for scene/sequel structural entries.",
+      "title": "Scene Structure Cycle Entry"
+    }
+  },
+  "provenance": {
+    "notes": "Bundle status: canonical_first_wave",
+    "rights": "mixed",
+    "source_layer": "editorial_seed_bundle",
+    "source_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "source_path": "content/10_provenance/editorial_bundle/scene_structure_cycle.seed.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "diagnostics",
+      "validation",
+      "suggestion_engine"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

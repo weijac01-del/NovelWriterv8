@@ -1,0 +1,66 @@
+{
+  "id": "show_dont_tell",
+  "label": "Show, Don't Tell",
+  "surface": "writing_studio",
+  "heuristics": [
+    {
+      "id": "named_emotion_overuse",
+      "issue_type": "told_emotion",
+      "description": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "feedback_template": "Replace the named emotion with behavior, subtext, or a concrete physical interaction that lets the reader infer it.",
+      "severity": "medium"
+    },
+    {
+      "id": "thought_verb_explanation",
+      "issue_type": "overexplained_interiority",
+      "description": "The prose leans on thought-summary verbs such as knew, realized, understood, or wanted instead of dramatizing the moment.",
+      "feedback_template": "Convert the abstract thought into a lived beat: an image, choice, line of dialogue, sensory detail, or action under pressure.",
+      "severity": "medium"
+    },
+    {
+      "id": "summary_replacing_drama",
+      "issue_type": "over_summary",
+      "description": "An important moment is being summarized instead of staged as an actual scene beat.",
+      "feedback_template": "Dramatize the important part. Turn the summary into a live interaction with resistance and consequence.",
+      "severity": "high"
+    },
+    {
+      "id": "generic_physical_tell",
+      "issue_type": "cliche_body_tell",
+      "description": "Body-language cues are generic, repetitive, or detached from the specific character and moment.",
+      "feedback_template": "Use a more character-specific action or interaction with the setting instead of a stock physical tell.",
+      "severity": "medium"
+    },
+    {
+      "id": "sensory_field_too_thin",
+      "issue_type": "thin_sensory_grounding",
+      "description": "The scene explains what matters but does not make the moment physically present.",
+      "feedback_template": "Add selective sensory detail that belongs to this exact place, pressure, and viewpoint mind.",
+      "severity": "medium"
+    },
+    {
+      "id": "dialogue_carries_subtext_poorly",
+      "issue_type": "on_the_nose_dialogue",
+      "description": "Characters say the emotional point or conflict too directly when subtext would be stronger.",
+      "feedback_template": "Let the dialogue angle around the truth. Use avoidance, deflection, implication, or misalignment to create subtext.",
+      "severity": "medium"
+    },
+    {
+      "id": "authorial_explanation_intrudes",
+      "issue_type": "author_analysis",
+      "description": "The prose steps outside the scene to explain what the reader could infer.",
+      "feedback_template": "Cut the explanation and trust the scene. Keep only the concrete details that allow the inference to happen.",
+      "severity": "high"
+    },
+    {
+      "id": "showing_everything",
+      "issue_type": "missing_selective_telling",
+      "description": "The draft overdramatizes minor connective material that could be compressed.",
+      "feedback_template": "Reserve full dramatization for consequential scenes. Compress low-value connective matter so high-value scenes stay vivid.",
+      "severity": "low"
+    }
+  ],
+  "source_refs": [
+    "show_dont_tell"
+  ]
+}

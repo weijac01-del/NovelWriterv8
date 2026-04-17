@@ -1,0 +1,876 @@
+{
+  "entries": [
+    {
+      "asset_id": "cast",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Cast",
+      "subfamily": "blueprint_sections",
+      "summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_spine",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Chapter Spine",
+      "subfamily": "blueprint_sections",
+      "summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "premise_positioning",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Premise & Positioning",
+      "subfamily": "blueprint_sections",
+      "summary": "A guided premise builder that turns the idea into a usable story promise rather than a blank notes page.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "revision_guardrails",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Revision Guardrails",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "story_structure",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Story Structure",
+      "subfamily": "blueprint_sections",
+      "summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "style_editorial_intent",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "Style & Editorial Intent",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "world_continuity",
+      "family": "templates",
+      "keywords": [
+        "section_scaffold",
+        "scaffold",
+        "template"
+      ],
+      "label": "World & Continuity",
+      "subfamily": "blueprint_sections",
+      "summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_24",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Custom / Freeform",
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Hero's Journey",
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Save the Cat",
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Seven Basic Plots",
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "family": "structure_models",
+      "keywords": [
+        "structure_model_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Snowflake 3-Disaster Spine",
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "surfaces": [
+        "blueprint"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "cast",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Cast",
+      "subfamily": "blueprint_sections",
+      "summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_spine",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Chapter Spine",
+      "subfamily": "blueprint_sections",
+      "summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "premise_positioning",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Premise & Positioning",
+      "subfamily": "blueprint_sections",
+      "summary": "A guided premise builder that turns the idea into a usable story promise rather than a blank notes page.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "revision_guardrails",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Revision Guardrails",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "story_structure",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Story Structure",
+      "subfamily": "blueprint_sections",
+      "summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "style_editorial_intent",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "Style & Editorial Intent",
+      "subfamily": "blueprint_sections",
+      "summary": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "world_continuity",
+      "family": "templates",
+      "keywords": [
+        "compact_scaffold_summary",
+        "scaffold",
+        "template"
+      ],
+      "label": "World & Continuity",
+      "subfamily": "blueprint_sections",
+      "summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "chapter_24",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Custom / Freeform",
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Hero's Journey",
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Save the Cat",
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Seven Basic Plots",
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "family": "structure_models",
+      "keywords": [
+        "light_model_choice",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Snowflake 3-Disaster Spine",
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "surfaces": [
+        "guided_workflow"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "emotion_rendering",
+      "family": "heuristics",
+      "keywords": [
+        "applied_heuristic_summary",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Emotion Rendering",
+      "subfamily": "writing",
+      "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_health",
+      "family": "heuristics",
+      "keywords": [
+        "applied_heuristic_summary",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Scene Health",
+      "subfamily": "writing",
+      "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "show_dont_tell",
+      "family": "heuristics",
+      "keywords": [
+        "applied_heuristic_summary",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Show, Don't Tell",
+      "subfamily": "writing",
+      "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "chapter_packet",
+      "family": "templates",
+      "keywords": [
+        "planning_template",
+        "scaffold",
+        "template"
+      ],
+      "label": "Chapter Packet",
+      "subfamily": "planning_templates",
+      "summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "planning_note",
+      "family": "templates",
+      "keywords": [
+        "planning_template",
+        "scaffold",
+        "template"
+      ],
+      "label": "Planning Note",
+      "subfamily": "planning_templates",
+      "summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "scene_card",
+      "family": "templates",
+      "keywords": [
+        "planning_template",
+        "scaffold",
+        "template"
+      ],
+      "label": "Scene Card",
+      "subfamily": "planning_templates",
+      "summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "sequence_refinement",
+      "family": "templates",
+      "keywords": [
+        "planning_template",
+        "scaffold",
+        "template"
+      ],
+      "label": "Sequence Refinement",
+      "subfamily": "planning_templates",
+      "summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+      "surfaces": [
+        "planning_studio"
+      ],
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "emotion_rendering",
+      "family": "heuristics",
+      "keywords": [
+        "compact_reference",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Emotion Rendering",
+      "subfamily": "writing",
+      "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "surfaces": [
+        "writing_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_health",
+      "family": "heuristics",
+      "keywords": [
+        "compact_reference",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Scene Health",
+      "subfamily": "writing",
+      "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+      "surfaces": [
+        "writing_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "show_dont_tell",
+      "family": "heuristics",
+      "keywords": [
+        "compact_reference",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Show, Don't Tell",
+      "subfamily": "writing",
+      "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "surfaces": [
+        "writing_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "style_revision",
+      "family": "heuristics",
+      "keywords": [
+        "compact_reference",
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "label": "Style Revision",
+      "subfamily": "writing",
+      "summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+      "surfaces": [
+        "writing_studio"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "chapter_24",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Custom / Freeform",
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Hero's Journey",
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Save the Cat",
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Seven Basic Plots",
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "family": "structure_models",
+      "keywords": [
+        "deep_reference_summary",
+        "selection_summary",
+        "structure_model"
+      ],
+      "label": "Snowflake 3-Disaster Spine",
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "literary_devices",
+      "family": "resources",
+      "keywords": [
+        "deep_reference_summary",
+        "reference_summary"
+      ],
+      "label": "literary_devices",
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "narrative_techniques",
+      "family": "resources",
+      "keywords": [
+        "deep_reference_summary",
+        "reference_summary"
+      ],
+      "label": "narrative_techniques",
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "characterisation_relational_signals",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "label": "Characterisation Relational Signals",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "concealment_secret_burden",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "label": "Concealment Secret Burden",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "confession_disclosure_patterns",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "label": "Confession Disclosure Patterns",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "discourse_presentation_ontology",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "label": "Discourse Presentation Ontology",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "interaction_primitives",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "label": "Interaction Primitives",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "pressure_refusal_confrontation",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "label": "Pressure Refusal Confrontation",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "role_linked_speech_signatures",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "label": "Role Linked Speech Signatures",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_qc_rules",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "label": "Scene Qc Rules",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_structure_cycle",
+      "family": "editorial_packs",
+      "keywords": [
+        "pack_metadata",
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "label": "Scene Structure Cycle",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "surfaces": [
+        "reference_panels"
+      ],
+      "visibility": "hidden_runtime_support"
+    }
+  ],
+  "schema_version": "content.surface-search-index.v1"
+}

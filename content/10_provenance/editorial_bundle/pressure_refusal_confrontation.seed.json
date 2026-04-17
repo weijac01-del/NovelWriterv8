@@ -1,0 +1,511 @@
+[
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_elaborating_question_pressure",
+    "label": "elaborating_question_pressure",
+    "definition": "An interrogative-pressure move opens an epistemic gap and projects an elaborated response or sequence expansion.",
+    "domain": "interaction_pressure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "pressure",
+      "trigger_format": "open_question",
+      "projected_uptake": "elaborated_response",
+      "pressure_intensity": "medium",
+      "definition": "An interrogative-pressure move projects an elaborated response or sequence expansion."
+    },
+    "optional_fields": {
+      "mitigation_profile": "variable",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "low",
+      "resistance_mode": null
+    },
+    "signals_or_cues": [
+      "questioner displays not-knowing stance",
+      "recipient is treated as knowing",
+      "response space opens rather than closes"
+    ],
+    "negative_indicators": [
+      "question format already presumes the answer",
+      "exchange closes instantly without elaboration"
+    ],
+    "allowed_variations": [
+      "follow-up questioning",
+      "insert expansions",
+      "pressure loop"
+    ],
+    "linked_constructs": [
+      "adjacency_pair",
+      "preferred_response",
+      "sequence_expansion"
+    ],
+    "repair_implication": "Use when pressure should extract information rather than force confirmation.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_confirmation_seeking_pressure",
+    "label": "confirmation_seeking_pressure",
+    "definition": "A declarative or tag-question pressure move narrows the epistemic gap and pushes toward confirmation and closure rather than open elaboration.",
+    "domain": "interaction_pressure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "pressure",
+      "trigger_format": "declarative_plus_tag",
+      "projected_uptake": "confirmation",
+      "pressure_intensity": "medium",
+      "definition": "A confirmation-seeking move pushes toward confirmation and sequence closure."
+    },
+    "optional_fields": {
+      "mitigation_profile": "low",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "high",
+      "resistance_mode": null
+    },
+    "signals_or_cues": [
+      "greater commitment to an expected answer",
+      "tag or declarative syntax pressures toward yes/no uptake"
+    ],
+    "negative_indicators": [
+      "recipient is invited to elaborate freely",
+      "question opens rather than narrows the field"
+    ],
+    "allowed_variations": [
+      "bare declarative pressure",
+      "tag-question pressure"
+    ],
+    "linked_constructs": [
+      "sequence_closure_confirmation",
+      "delayed_mitigated_refusal"
+    ],
+    "repair_implication": "Use when a speaker is trying to pin down or box in the other speaker rather than invite exploration.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_direct_refusal",
+    "label": "direct_refusal",
+    "definition": "A refusal answers the prior project by openly declining, rejecting, or refusing compliance.",
+    "domain": "interaction_refusal",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "refusal",
+      "trigger_format": "direct_statement",
+      "projected_uptake": "refusal",
+      "pressure_intensity": "high",
+      "definition": "A direct refusal openly declines the prior project."
+    },
+    "optional_fields": {
+      "mitigation_profile": "low",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "medium",
+      "resistance_mode": "overt"
+    },
+    "signals_or_cues": [
+      "clear rejection of request, offer, invitation, or line of action"
+    ],
+    "negative_indicators": [
+      "answer remains ambiguous",
+      "speaker avoids commitment altogether"
+    ],
+    "allowed_variations": [
+      "brief no",
+      "reason-giving refusal",
+      "moral refusal"
+    ],
+    "linked_constructs": [
+      "confrontational_challenge",
+      "delayed_mitigated_refusal"
+    ],
+    "repair_implication": "Use when opposition should be unmistakable and interactionally costly.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_delayed_mitigated_refusal",
+    "label": "delayed_mitigated_refusal",
+    "definition": "A socially difficult refusal is commonly delayed and mitigated rather than delivered as an instant blunt rejection.",
+    "domain": "interaction_refusal",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "refusal",
+      "trigger_format": "response_with_delay",
+      "projected_uptake": "refusal",
+      "pressure_intensity": "high",
+      "definition": "A dispreferred refusal is delayed and mitigated rather than immediate and blunt."
+    },
+    "optional_fields": {
+      "mitigation_profile": "high",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "medium",
+      "resistance_mode": "mitigated"
+    },
+    "signals_or_cues": [
+      "pause, hedge, apology, account, softener before the refusal lands"
+    ],
+    "negative_indicators": [
+      "immediate bare rejection with no social cushioning"
+    ],
+    "allowed_variations": [
+      "reluctant refusal",
+      "face-saving refusal",
+      "qualified disagreement"
+    ],
+    "linked_constructs": [
+      "dispreferred_response",
+      "confronting_response"
+    ],
+    "repair_implication": "Use when a refusal should preserve some social surface while still resisting.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_confrontational_challenge",
+    "label": "confrontational_challenge",
+    "definition": "A confrontational challenge takes up a prior move by opposing, questioning, or testing it rather than supporting it.",
+    "domain": "interaction_confrontation",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "confrontation",
+      "trigger_format": "direct_statement",
+      "projected_uptake": "defense",
+      "pressure_intensity": "high",
+      "definition": "A challenge opposes the prior move and forces defense, revision, or retreat."
+    },
+    "optional_fields": {
+      "mitigation_profile": "variable",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "low",
+      "resistance_mode": "overt"
+    },
+    "signals_or_cues": [
+      "counterclaim, accusation, contradiction, testing move"
+    ],
+    "negative_indicators": [
+      "acceptance or ratification of prior project"
+    ],
+    "allowed_variations": [
+      "open challenge",
+      "skeptical challenge",
+      "status challenge"
+    ],
+    "linked_constructs": [
+      "confronting_response",
+      "interruption_escalation"
+    ],
+    "repair_implication": "Use when the exchange needs overt contest rather than indirect pressure.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_silence_or_laughter_resistance",
+    "label": "silence_or_laughter_resistance",
+    "definition": "Silence or laughter can function as resistant uptake, carrying confrontation or discomfort without explicit verbal refusal.",
+    "domain": "interaction_refusal",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "refusal",
+      "trigger_format": "silence_or_laughter",
+      "projected_uptake": "withdrawal",
+      "pressure_intensity": "medium",
+      "definition": "Silence or laughter can serve as resistant uptake rather than neutral filler."
+    },
+    "optional_fields": {
+      "mitigation_profile": "variable",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "variable",
+      "resistance_mode": "indirect"
+    },
+    "signals_or_cues": [
+      "withheld answer",
+      "laugh that deflects or unsettles",
+      "nonverbal refusal to ratify the project"
+    ],
+    "negative_indicators": [
+      "silence with no discernible interactional relevance"
+    ],
+    "allowed_variations": [
+      "awkward silence",
+      "deflecting laugh",
+      "hostile laugh"
+    ],
+    "linked_constructs": [
+      "nonverbal_contextual_move",
+      "dispreferred_response"
+    ],
+    "repair_implication": "Use when refusal or resistance should remain oblique and subtext-heavy.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_interruption_escalation",
+    "label": "interruption_escalation",
+    "definition": "Interruptive cut-ins escalate pressure by seizing turn control before the current action is complete.",
+    "domain": "interaction_escalation",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "escalation",
+      "trigger_format": "interruptive_cut_in",
+      "projected_uptake": "defense",
+      "pressure_intensity": "high",
+      "definition": "An interruption escalates confrontation by seizing the floor mid-action."
+    },
+    "optional_fields": {
+      "mitigation_profile": "low",
+      "loudness_profile": "variable",
+      "interruption_flag": true,
+      "closure_tendency": "low",
+      "resistance_mode": "overt"
+    },
+    "signals_or_cues": [
+      "overlap used as power move",
+      "recipient loses completion rights",
+      "tempo rises through turn theft"
+    ],
+    "negative_indicators": [
+      "cleanly completed turn exchange"
+    ],
+    "allowed_variations": [
+      "urgent interruption",
+      "aggressive interruption",
+      "defensive interruption"
+    ],
+    "linked_constructs": [
+      "interruption_move",
+      "confrontational_challenge",
+      "loud_dialogue_escalation"
+    ],
+    "repair_implication": "Use when dominance struggle should be visible in turn-taking itself.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_loud_dialogue_escalation",
+    "label": "loud_dialogue_escalation",
+    "definition": "Loud dialogue escalates felt pressure not only through reporting verbs but through the semantic content and structure of the utterance itself.",
+    "domain": "interaction_escalation",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "escalation",
+      "trigger_format": "loud_utterance",
+      "projected_uptake": "defense",
+      "pressure_intensity": "critical",
+      "definition": "Loud dialogue intensifies plot effect and reader psychology through semantic and structural loudness."
+    },
+    "optional_fields": {
+      "mitigation_profile": "low",
+      "loudness_profile": "loud",
+      "interruption_flag": false,
+      "closure_tendency": "low",
+      "resistance_mode": "overt"
+    },
+    "signals_or_cues": [
+      "imperatives, exclamations, semantically forceful wording",
+      "aural intensity shapes plot effect and reader experience"
+    ],
+    "negative_indicators": [
+      "reporting verb alone does all the work",
+      "content remains semantically flat"
+    ],
+    "allowed_variations": [
+      "explicit shouting",
+      "semantic loudness without shout verb",
+      "clustered loud exchanges"
+    ],
+    "linked_constructs": [
+      "confrontational_challenge",
+      "interruption_escalation"
+    ],
+    "repair_implication": "Use when conflict intensity should be carried by utterance design, not just by said-bookisms.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KATSMA_2014",
+      "source_title": "Loudness in the Novel",
+      "source_type": "computational literary research pamphlet",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Useful source for loud dialogue semantics and structural effects of loudness in novels."
+    }
+  },
+  {
+    "pack_id": "pressure_refusal_confrontation",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "prc_sequence_closure_confirmation",
+    "label": "sequence_closure_confirmation",
+    "definition": "A confirmation response closes pressure more readily than an elaborating response because the question format commits more heavily to an expected answer.",
+    "domain": "interaction_closure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "interaction_family": "closure",
+      "trigger_format": "confirmation_request",
+      "projected_uptake": "closure",
+      "pressure_intensity": "low",
+      "definition": "A confirmation response tends to close the sequence more quickly than an elaborated answer."
+    },
+    "optional_fields": {
+      "mitigation_profile": "low",
+      "loudness_profile": "neutral",
+      "interruption_flag": false,
+      "closure_tendency": "high",
+      "resistance_mode": "none"
+    },
+    "signals_or_cues": [
+      "yes/no confirmation",
+      "minimal uptake",
+      "reduced expansion potential"
+    ],
+    "negative_indicators": [
+      "answer blooms into extended new information"
+    ],
+    "allowed_variations": [
+      "tag-question closure",
+      "declarative confirmation"
+    ],
+    "linked_constructs": [
+      "confirmation_seeking_pressure",
+      "preferred_response"
+    ],
+    "repair_implication": "Use when a speaker seeks containment and closure rather than exploration.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  }
+]

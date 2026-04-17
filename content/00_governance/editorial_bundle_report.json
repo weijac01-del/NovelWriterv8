@@ -1,0 +1,16 @@
+{
+  "bundle_id": "fiction_editorial_pack_bundle_v2",
+  "pack_statuses": {
+    "characterisation_relational_signals": "canonical_framework",
+    "concealment_secret_burden": "canonical_framework",
+    "confession_disclosure_patterns": "provisional_pending_corroboration",
+    "discourse_presentation_ontology": "canonical_first_wave",
+    "interaction_primitives": "canonical_first_wave",
+    "pressure_refusal_confrontation": "canonical_first_wave",
+    "role_linked_speech_signatures": "canonical_framework",
+    "scene_qc_rules": "canonical_first_wave",
+    "scene_structure_cycle": "canonical_first_wave"
+  },
+  "schema_version": "content.editorial-bundle-report.v1",
+  "source_count": 13
+}

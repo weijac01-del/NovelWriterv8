@@ -1,0 +1,143 @@
+{
+  "id": "scene_card",
+  "label": "Scene Card",
+  "surface": "planning_studio",
+  "purpose": "Capture scene-level intent, pressure, and handoff details before prose drafting.",
+  "description": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [
+    {
+      "id": "scene_identity",
+      "label": "Scene Identity",
+      "fields": [
+        {
+          "id": "scene_label",
+          "label": "Scene Label",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "id": "scene_mode",
+          "label": "Scene Mode",
+          "type": "choice",
+          "required": true,
+          "options": [
+            "proactive",
+            "reactive",
+            "hybrid",
+            "transition"
+          ],
+          "help_text": "Use proactive for goal-driven scenes and reactive for fallout / decision scenes."
+        },
+        {
+          "id": "pov_time_location",
+          "label": "POV / Time / Location",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Name who carries the scene, when it happens, and where it unfolds."
+        }
+      ]
+    },
+    {
+      "id": "scene_pressure",
+      "label": "Scene Pressure",
+      "fields": [
+        {
+          "id": "goal_or_reaction",
+          "label": "Goal or Reaction",
+          "type": "long_text",
+          "required": true,
+          "help_text": "If proactive, state the concrete goal. If reactive, state the immediate emotional or practical fallout."
+        },
+        {
+          "id": "conflict_or_dilemma",
+          "label": "Conflict or Dilemma",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What blocks progress, or what impossible choice must be faced?"
+        },
+        {
+          "id": "stakes_and_clock",
+          "label": "Stakes and Clock",
+          "type": "long_text",
+          "required": false,
+          "help_text": "What makes this scene matter now?"
+        }
+      ]
+    },
+    {
+      "id": "scene_turn",
+      "label": "Scene Turn",
+      "fields": [
+        {
+          "id": "entry_hook",
+          "label": "Entry Hook",
+          "type": "short_text",
+          "required": false,
+          "help_text": "What puts the scene under tension as it starts?"
+        },
+        {
+          "id": "turn_or_reveal",
+          "label": "Turn or Reveal",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What changes in the scene?"
+        },
+        {
+          "id": "exit_state",
+          "label": "Exit State",
+          "type": "long_text",
+          "required": true,
+          "help_text": "End with the setback, decision, question, or altered pressure that leads forward."
+        }
+      ]
+    },
+    {
+      "id": "continuity_and_handoff",
+      "label": "Continuity and Handoff",
+      "fields": [
+        {
+          "id": "continuity_inputs",
+          "label": "Continuity Inputs",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "What facts enter this scene already true?"
+        },
+        {
+          "id": "continuity_outputs",
+          "label": "Continuity Outputs",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "What facts leave this scene newly true?"
+        },
+        {
+          "id": "sensory_and_subtext_note",
+          "label": "Sensory / Subtext Note",
+          "type": "long_text",
+          "required": false,
+          "help_text": "One practical note on what the prose should make vivid without overexplaining."
+        },
+        {
+          "id": "do_not_overexplain",
+          "label": "Do Not Overexplain",
+          "type": "short_text",
+          "required": false,
+          "help_text": "Optional reminder of what should stay implicit."
+        }
+      ]
+    }
+  ],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true,
+    "notes": "When scene mode is proactive, surface goal-conflict-disaster prompts. When reactive, surface reaction-dilemma-decision prompts."
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "narrative_techniques"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene_qc_rules.schema.json",
+  "title": "Scene Quality Control Rule Entry",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for scene-level editorial rule entries."
+}

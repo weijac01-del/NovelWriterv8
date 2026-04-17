@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "role_linked_speech_signatures.schema.json",
+  "title": "Role Linked Speech Signatures",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for role-linked speech-signature feature entries."
+}

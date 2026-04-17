@@ -1,0 +1,95 @@
+{
+  "id": "chapter_spine",
+  "label": "Chapter Spine",
+  "surface": "blueprint",
+  "purpose": "Define the high-level progression of the book across parts, sequences, or chapters.",
+  "description": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "spine_overview",
+      "label": "Spine Overview",
+      "fields": [
+        {
+          "id": "book_parts",
+          "label": "Book Parts / Major Movements",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Optional higher-level grouping before chapter-level mapping."
+        },
+        {
+          "id": "chapter_spine_entries",
+          "label": "Chapter / Sequence Spine",
+          "type": "ordered_cards",
+          "required": true,
+          "help_text": "Map the story in order before prose drafting.",
+          "prompt": "For each chapter or sequence include a label, structural job, pressure change, reveal or turn, and exit question."
+        }
+      ]
+    },
+    {
+      "id": "progression_checks",
+      "label": "Progression Checks",
+      "fields": [
+        {
+          "id": "escalation_path",
+          "label": "Escalation Path",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Explain how the story becomes more costly, pressured, or irreversible across the spine."
+        },
+        {
+          "id": "chapter_end_hooks",
+          "label": "Chapter-End Hook Strategy",
+          "type": "long_text",
+          "required": false,
+          "help_text": "What kinds of unresolved pressure should typically pull the reader forward?"
+        },
+        {
+          "id": "macro_balance_notes",
+          "label": "Macro Balance Notes",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Track pacing imbalances, quiet stretches, repetition, or overloaded clusters."
+        }
+      ]
+    }
+  ],
+  "optional_scaffolds": [
+    {
+      "id": "snowflake_progression",
+      "label": "Snowflake 3-Disaster Spine",
+      "when_to_use": "Use when building a clean top-down spine.",
+      "prompt": "Lay out the setup, disaster one, disaster two, disaster three, and ending across the chapter progression."
+    },
+    {
+      "id": "chapter_24",
+      "label": "24-Chapter / 25-Beat Spine",
+      "when_to_use": "Use when you want chapter-scale propulsion.",
+      "prompt": "Map each chapter against the commercial beats, especially the pinch points, midpoint, second plot point, and rebirth coda."
+    },
+    {
+      "id": "hero_journey",
+      "label": "Hero's Journey Spine",
+      "when_to_use": "Use when the book is transformation-led.",
+      "prompt": "Make sure the chapter progression clearly moves from departure to initiation to return."
+    },
+    {
+      "id": "save_the_cat",
+      "label": "Save the Cat Spine",
+      "when_to_use": "Use when premise delivery and beat clarity matter.",
+      "prompt": "Place the catalyst, break into two, midpoint, all is lost, dark night, finale, and closing image across the chapter progression."
+    }
+  ],
+  "source_refs": [
+    "chapter_24",
+    "hero_thousand_faces",
+    "save_the_cat",
+    "snowflake"
+  ]
+}

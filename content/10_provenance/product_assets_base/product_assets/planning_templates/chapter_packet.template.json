@@ -1,0 +1,141 @@
+{
+  "id": "chapter_packet",
+  "label": "Chapter Packet",
+  "surface": "planning_studio",
+  "purpose": "Operationalize a chapter before prose drafting begins.",
+  "description": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [
+    {
+      "id": "chapter_identity",
+      "label": "Chapter Identity",
+      "fields": [
+        {
+          "id": "chapter_label",
+          "label": "Chapter Label",
+          "type": "short_text",
+          "required": true,
+          "help_text": "Working title or number."
+        },
+        {
+          "id": "chapter_job",
+          "label": "Chapter Job",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What must this chapter accomplish in the story?"
+        },
+        {
+          "id": "linked_blueprint_refs",
+          "label": "Blueprint Inputs to Honor",
+          "type": "read_only_refs",
+          "required": false,
+          "help_text": "Read-only references to premise, structure, cast, world, style, and guardrails."
+        },
+        {
+          "id": "active_structure_beat",
+          "label": "Active Structure Beat",
+          "type": "short_text",
+          "required": false,
+          "help_text": "Optional structure-model beat assigned to this chapter."
+        }
+      ]
+    },
+    {
+      "id": "chapter_movement",
+      "label": "Chapter Movement",
+      "fields": [
+        {
+          "id": "opening_state",
+          "label": "Opening State",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Where are we emotionally and situationally when the chapter begins?"
+        },
+        {
+          "id": "closing_state",
+          "label": "Closing State",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What is different by the end?"
+        },
+        {
+          "id": "irreversible_change",
+          "label": "Irreversible Change",
+          "type": "short_text",
+          "required": false,
+          "help_text": "What change, reveal, loss, commitment, or pressure cannot simply be undone?"
+        },
+        {
+          "id": "chapter_end_pull",
+          "label": "Chapter-End Pull",
+          "type": "short_text",
+          "required": false,
+          "help_text": "What unresolved pressure should pull the reader into the next chapter?"
+        }
+      ]
+    },
+    {
+      "id": "scene_plan",
+      "label": "Scene Plan",
+      "fields": [
+        {
+          "id": "planned_scenes",
+          "label": "Planned Scenes",
+          "type": "ordered_cards",
+          "required": true,
+          "help_text": "High-value scene list for the chapter.",
+          "prompt": "For each scene, note the POV, scene job, pressure source, turn or reveal, and exit state."
+        },
+        {
+          "id": "chapter_pacing_mix",
+          "label": "Pacing Mix",
+          "type": "long_text",
+          "required": false,
+          "help_text": "How should quiet, tension, action, revelation, or emotional processing be balanced?"
+        }
+      ]
+    },
+    {
+      "id": "pressure_and_handoff",
+      "label": "Pressure and Drafting Handoff",
+      "fields": [
+        {
+          "id": "chapter_goal_conflict_chain",
+          "label": "Goal / Conflict Chain",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State how the chapter's main attempts run into resistance."
+        },
+        {
+          "id": "continuity_checks",
+          "label": "Continuity Checks",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Facts, timeline details, objects, injuries, secrets, or relationship states to preserve."
+        },
+        {
+          "id": "prose_emphasis",
+          "label": "Writing Studio Emphasis",
+          "type": "long_text",
+          "required": false,
+          "help_text": "What should the prose emphasize when this packet is handed off for drafting?"
+        }
+      ]
+    }
+  ],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true,
+    "notes": "Structure models may prefill beat guidance, but the packet remains editable and book-specific."
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

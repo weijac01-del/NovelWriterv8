@@ -1,0 +1,207 @@
+[
+  {
+    "pack_id": "characterisation_relational_signals",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_framework",
+    "entry_id": "crs_characterisation_signal_model",
+    "label": "characterisation_signal_model",
+    "definition": "Characterisation emerges from multiple coordinated signals rather than from a single voice tag or trait label.",
+    "domain": "voice_and_characterisation",
+    "abstraction_level": "high",
+    "construct_kind": "framework",
+    "required_fields": {
+      "signal_family": "indexical_feature",
+      "definition": "Characterisation emerges from multiple coordinated signals rather than from a single voice tag or trait label."
+    },
+    "optional_fields": {
+      "role_label": null,
+      "identity_label": null,
+      "trait_bundle": [],
+      "voice_style": [],
+      "speech_content_profile": [],
+      "action_profile": [],
+      "comportment_profile": [],
+      "dress_signal": [],
+      "indexical_lexis": [],
+      "indexical_syntax": [],
+      "indexical_accent_or_phonology": [],
+      "relational_work_mode": "mixed"
+    },
+    "signals_or_cues": [
+      "coherence across speech, conduct, and social marking",
+      "multiple cue families align"
+    ],
+    "negative_indicators": [
+      "voice label unsupported by linguistic or behavioral evidence"
+    ],
+    "allowed_variations": [
+      "cue emphasis can vary by scene"
+    ],
+    "linked_constructs": [
+      "layered_communication_model",
+      "relationship_management_dimension"
+    ],
+    "repair_implication": "Use when character voice feels asserted rather than evidenced.",
+    "support_strength": "strong",
+    "canonization_status": "framework_only",
+    "provenance": {
+      "source_id": "SRC_LOCHER_2023",
+      "source_title": "Fiction and Pragmatics",
+      "source_type": "book-length academic element",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
+    }
+  },
+  {
+    "pack_id": "characterisation_relational_signals",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_framework",
+    "entry_id": "crs_layered_communication_model",
+    "label": "layered_communication_model",
+    "definition": "Fiction operates through a fictional contract and multiple communication layers, especially character-to-character and creator-to-audience communication.",
+    "domain": "interaction_and_reader_model",
+    "abstraction_level": "high",
+    "construct_kind": "framework",
+    "required_fields": {
+      "signal_family": "role_identity",
+      "definition": "Fiction operates through a fictional contract and multiple communication layers, especially character-to-character and creator-to-audience communication."
+    },
+    "optional_fields": {
+      "role_label": null,
+      "identity_label": null,
+      "relational_work_mode": "mixed"
+    },
+    "signals_or_cues": [
+      "intradiegetic exchange",
+      "extradiegetic framing",
+      "reader-facing communicative design"
+    ],
+    "negative_indicators": [
+      "treating all fictional communication as a single flat layer"
+    ],
+    "allowed_variations": [
+      "different layers can dominate in different passages"
+    ],
+    "linked_constructs": [
+      "characterisation_signal_model",
+      "relationship_management_dimension"
+    ],
+    "repair_implication": "Use when modeling interaction effects at scene level versus text level.",
+    "support_strength": "strong",
+    "canonization_status": "framework_only",
+    "provenance": {
+      "source_id": "SRC_LOCHER_2023",
+      "source_title": "Fiction and Pragmatics",
+      "source_type": "book-length academic element",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
+    }
+  },
+  {
+    "pack_id": "characterisation_relational_signals",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_framework",
+    "entry_id": "crs_relationship_management_dimension",
+    "label": "relationship_management_dimension",
+    "definition": "Dialogue and conduct can create, maintain, challenge, or renegotiate relationships.",
+    "domain": "relational_work",
+    "abstraction_level": "medium",
+    "construct_kind": "framework",
+    "required_fields": {
+      "signal_family": "relational_work",
+      "definition": "Dialogue and conduct can create, maintain, challenge, or renegotiate relationships."
+    },
+    "optional_fields": {
+      "relational_work_mode": "maintain"
+    },
+    "signals_or_cues": [
+      "supportive alignment",
+      "status assertion",
+      "repair attempt",
+      "challenge or distancing move"
+    ],
+    "negative_indicators": [
+      "relationship state changes with no textual signals"
+    ],
+    "allowed_variations": [
+      "mixed relational work within one exchange"
+    ],
+    "linked_constructs": [
+      "characterisation_signal_model"
+    ],
+    "repair_implication": "Use when relation shifts feel abrupt or unearned.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "framework_only",
+    "provenance": {
+      "source_id": "SRC_LOCHER_2023",
+      "source_title": "Fiction and Pragmatics",
+      "source_type": "book-length academic element",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
+    }
+  },
+  {
+    "pack_id": "characterisation_relational_signals",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_framework",
+    "entry_id": "crs_indexical_lexis",
+    "label": "indexical_lexis_and_syntax",
+    "definition": "Character voice and social placement can be signaled through lexical and syntactic indexicals rather than explicit exposition alone.",
+    "domain": "voice_and_characterisation",
+    "abstraction_level": "high",
+    "construct_kind": "framework",
+    "required_fields": {
+      "signal_family": "indexical_feature",
+      "definition": "Character voice and social placement can be signaled through lexical and syntactic indexicals rather than explicit exposition alone."
+    },
+    "optional_fields": {
+      "indexical_lexis": [],
+      "indexical_syntax": [],
+      "indexical_accent_or_phonology": []
+    },
+    "signals_or_cues": [
+      "repeated lexical preferences",
+      "patterned syntax choices",
+      "socially marked speech habits"
+    ],
+    "negative_indicators": [
+      "flat interchangeable diction across speakers"
+    ],
+    "allowed_variations": [
+      "lexis and syntax can signal role, relation, or stance"
+    ],
+    "linked_constructs": [
+      "characterisation_signal_model"
+    ],
+    "repair_implication": "Use when speakers feel undifferentiated at the linguistic level.",
+    "support_strength": "strong",
+    "canonization_status": "framework_only",
+    "provenance": {
+      "source_id": "SRC_LOCHER_2023",
+      "source_title": "Fiction and Pragmatics",
+      "source_type": "book-length academic element",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
+    }
+  }
+]

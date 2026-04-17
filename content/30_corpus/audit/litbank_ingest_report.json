@@ -1,0 +1,7 @@
+{
+  "manifest_row_count": 100,
+  "note": "These are manifest rows and pilot samples, not normalized entity output.",
+  "phase_one_visibility": "hidden_runtime_support",
+  "pilot_sample_count": 2,
+  "schema_version": "content.litbank-audit.v1"
+}

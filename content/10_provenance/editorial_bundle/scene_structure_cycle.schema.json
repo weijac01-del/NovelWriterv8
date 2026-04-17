@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene_structure_cycle.schema.json",
+  "title": "Scene Structure Cycle Entry",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for scene/sequel structural entries."
+}

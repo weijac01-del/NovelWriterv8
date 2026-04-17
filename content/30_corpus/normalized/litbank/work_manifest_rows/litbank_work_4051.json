@@ -1,0 +1,53 @@
+{
+  "asset_id": "litbank_work_4051",
+  "corpus": {
+    "confidence_level": "manifest-derived",
+    "derivation_method": "manifest_row_extraction",
+    "not_user_visible_raw": true,
+    "source_layer": "entities/brat manifest",
+    "source_manifest_id": "litbank_entities_manifest_100works"
+  },
+  "corpus_namespace": "litbank",
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "imported",
+    "ship_to_frontend": false,
+    "source_bundle": "litbank_entity_extraction_bundle",
+    "source_traces": [
+      {
+        "manifest_row": "4051"
+      }
+    ]
+  },
+  "payload": {
+    "author": "Praed, Campbell, Mrs.",
+    "auto_slug": "lady_bridget_in_the_nevernever_land_a_story_of_australian_life",
+    "filename": "4051_lady_bridget_in_the_nevernever_land_a_story_of_australian_life_brat.ann",
+    "gutenberg_id": "4051",
+    "notes": "Deterministic candidate derived from LitBank corpus table title normalization; not individually fetched in this pass.",
+    "raw_url": "https://github.com/dbamman/litbank/raw/master/entities/brat/4051_lady_bridget_in_the_nevernever_land_a_story_of_australian_life_brat.ann",
+    "repo_slug": "lady_bridget_in_the_nevernever_land_a_story_of_australian_life",
+    "status": "candidate",
+    "title": "Lady Bridget in the Never-Never Land: a story of Australian life",
+    "year": "1915"
+  },
+  "provenance": {
+    "notes": "Deterministic candidate derived from LitBank corpus table title normalization; not individually fetched in this pass.",
+    "rights": "cc_by_4_0",
+    "source_layer": "entities_manifest",
+    "source_manifest_id": "litbank_entities_manifest_100works",
+    "source_path": "Source Material/Working/raw/litbank_entities_manifest_100works.json",
+    "source_refs": []
+  },
+  "record_type": "manifest_row",
+  "schema_version": "content.corpus-record.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "future_derived_signals"
+    ],
+    "surface_targets": [],
+    "visibility": "hidden_runtime_support"
+  }
+}

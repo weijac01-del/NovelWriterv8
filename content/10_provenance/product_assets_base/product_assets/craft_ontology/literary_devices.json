@@ -1,0 +1,56 @@
+{
+  "id": "literary_devices",
+  "terms": [
+    {
+      "id": "imagery",
+      "label": "Imagery",
+      "short_description": "Language that makes a scene tangible through sensory or concrete detail.",
+      "blueprint_relevance": "Useful when defining style and sensory bias.",
+      "planning_relevance": "Scene planning can note one or two image anchors without scripting prose.",
+      "writing_studio_relevance": "Strengthens presence and specificity when used selectively."
+    },
+    {
+      "id": "metaphor",
+      "label": "Metaphor",
+      "short_description": "A comparison that treats one thing as another to intensify meaning or feeling.",
+      "blueprint_relevance": "Helpful when a book relies on a recurring image system.",
+      "planning_relevance": "Better planned as a light pattern than forced line by line.",
+      "writing_studio_relevance": "Use when it sharpens perception instead of sounding decorative."
+    },
+    {
+      "id": "symbolism",
+      "label": "Symbolism",
+      "short_description": "An object, place, gesture, or event carries meaning beyond its literal role.",
+      "blueprint_relevance": "Good for tracking recurring objects and thematic anchors.",
+      "planning_relevance": "Useful when an object should evolve in meaning across scenes.",
+      "writing_studio_relevance": "Works best when grounded in story action rather than announced."
+    },
+    {
+      "id": "motif",
+      "label": "Motif",
+      "short_description": "A repeated image, phrase, or idea that gains force through recurrence.",
+      "blueprint_relevance": "Can be set at the style or thematic level to avoid accidental randomness.",
+      "planning_relevance": "Helps sequence planning place repetitions intentionally.",
+      "writing_studio_relevance": "A revision tool for coherence, not a license for repetition without growth."
+    },
+    {
+      "id": "irony",
+      "label": "Irony",
+      "short_description": "A meaningful gap exists between appearance and reality, expectation and result, or speech and intent.",
+      "blueprint_relevance": "Useful for tonal design and character contradiction.",
+      "planning_relevance": "Can shape reversals, reveals, and relational tension.",
+      "writing_studio_relevance": "Often strengthens subtext and endings when not over-signaled."
+    },
+    {
+      "id": "understatement",
+      "label": "Understatement",
+      "short_description": "The prose deliberately states less than the emotional or factual weight of the moment.",
+      "blueprint_relevance": "Useful if the book's voice relies on restraint.",
+      "planning_relevance": "Helpful for scenes where quiet delivery makes the moment stronger.",
+      "writing_studio_relevance": "Can heighten force by trusting the reader to feel what is not loudly named."
+    }
+  ],
+  "source_refs": [
+    "literary_devices"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "bundle_id": "writing_studio_bundle",
+  "compactness_model": {
+    "no_heavy_editorial_panels": true,
+    "no_large_template_library": true,
+    "prose_first": true
+  },
+  "description": "Compact prose-first read-only support only.",
+  "items": [
+    {
+      "asset_id": "emotion_rendering",
+      "data": {
+        "reminders": [
+          "Tie the feeling to motivation. Make clear what the character wanted, feared, or believed that this moment threatens.",
+          "Vary the rendering. Use a mix of action, restraint, voice, image, subtext, and only occasional physical tells."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "compact_reference",
+      "label": "Emotion Rendering",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/emotion_rendering.json",
+      "subfamily": "writing",
+      "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_health",
+      "data": {
+        "reminders": [
+          "Give the scene a concrete immediate goal. The reader should know what the viewpoint character wants before resistance really starts.",
+          "Increase friction. Add an obstacle, competing desire, withholding, interruption, or cost that makes success uncertain."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "compact_reference",
+      "label": "Scene Health",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/scene_health.json",
+      "subfamily": "writing",
+      "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "show_dont_tell",
+      "data": {
+        "reminders": [
+          "Replace the named emotion with behavior, subtext, or a concrete physical interaction that lets the reader infer it.",
+          "Convert the abstract thought into a lived beat: an image, choice, line of dialogue, sensory detail, or action under pressure."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "compact_reference",
+      "label": "Show, Don't Tell",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/show_dont_tell.json",
+      "subfamily": "writing",
+      "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "style_revision",
+      "data": {
+        "reminders": [
+          "Replace the generic wording with a more exact noun or a verb that carries the action cleanly.",
+          "Vary sentence movement. Use contrast in length, cadence, and emphasis to match tension and release."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "compact_reference",
+      "label": "Style Revision",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/style_revision.json",
+      "subfamily": "writing",
+      "summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+      "visibility": "hidden_runtime_support"
+    }
+  ],
+  "schema_version": "content.runtime-bundle.v1",
+  "surface": "writing_studio"
+}

@@ -1,0 +1,145 @@
+{
+  "id": "chapter_24",
+  "label": "24-Chapter / 25-Beat Commercial Spine",
+  "type": "structure_model",
+  "description": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+  "stages": [
+    {
+      "id": "ch_01_really_bad_day",
+      "label": "1. Really Bad Day",
+      "prompt": "Open with the ordinary world under strain. Show flaw, lack, want, and sources of everyday conflict."
+    },
+    {
+      "id": "ch_02_something_peculiar",
+      "label": "2. Something Peculiar",
+      "prompt": "Introduce something strange, unusual, or promising that interrupts normal expectations, even if it is dismissed."
+    },
+    {
+      "id": "ch_03_grasping_at_straws",
+      "label": "3. Grasping at Straws",
+      "prompt": "Let the protagonist try to stabilize ordinary life while setbacks accumulate."
+    },
+    {
+      "id": "ch_04_call_to_adventure",
+      "label": "4. Call to Adventure",
+      "prompt": "Bring the obvious disruption or invitation the protagonist can no longer ignore."
+    },
+    {
+      "id": "ch_05_head_in_sand",
+      "label": "5. Head in Sand",
+      "prompt": "Show resistance, denial, or an attempt to keep the old life intact."
+    },
+    {
+      "id": "ch_06_pull_out_rug",
+      "label": "6. Pull Out Rug",
+      "prompt": "Complicate the resistance. Make the old-world solution clearly inadequate."
+    },
+    {
+      "id": "ch_07_enemies_allies",
+      "label": "7. Enemies & Allies",
+      "prompt": "Move into the new mode of the story. Introduce allies, rivals, roles, and a changed social map."
+    },
+    {
+      "id": "ch_08_games_trials",
+      "label": "8. Games & Trials",
+      "prompt": "Deliver early trials, friction, and the visible promise of the premise."
+    },
+    {
+      "id": "ch_09_earning_respect",
+      "label": "9. Earning Respect",
+      "prompt": "Give the protagonist a limited win or earned foothold that suggests progress."
+    },
+    {
+      "id": "ch_10_first_battle",
+      "label": "10. First Battle",
+      "prompt": "Stage the first major confrontation or pinch point. Clarify the stakes and show the scale of the threat."
+    },
+    {
+      "id": "ch_11_reaction_and_fallout",
+      "label": "11. Fallout",
+      "prompt": "Show the consequences of the first major clash and how it changes the protagonist's view of the problem."
+    },
+    {
+      "id": "ch_12_pressure_mounts",
+      "label": "12. Pressure Mounts",
+      "prompt": "Keep conflict rising. The protagonist is still reacting more than driving."
+    },
+    {
+      "id": "ch_13_mirror_stage",
+      "label": "13. Mirror Stage",
+      "prompt": "Trigger self-recognition, a painful realization, or a shift from victimhood toward agency."
+    },
+    {
+      "id": "ch_14_plan_of_attack",
+      "label": "14. Plan of Attack",
+      "prompt": "Let the protagonist form a more active strategy against the problem or antagonist."
+    },
+    {
+      "id": "ch_15_crucial_role",
+      "label": "15. Crucial Role",
+      "prompt": "Assign the protagonist a decisive responsibility, mission, or place in the conflict."
+    },
+    {
+      "id": "ch_16_second_battle",
+      "label": "16. Second Battle",
+      "prompt": "Execute the plan and collide more directly with the antagonistic force."
+    },
+    {
+      "id": "ch_17_surprise_failure",
+      "label": "17. Surprise Failure",
+      "prompt": "Make the plan fail in an ugly or unexpected way. Faulty assumptions should cost something real."
+    },
+    {
+      "id": "ch_18_shocking_revelation",
+      "label": "18. Shocking Revelation",
+      "prompt": "Reveal the larger truth, full threat, or true antagonist logic. Raise the stakes again."
+    },
+    {
+      "id": "ch_19_giving_up",
+      "label": "19. Giving Up",
+      "prompt": "Drive the protagonist into collapse, despair, or apparent defeat."
+    },
+    {
+      "id": "ch_20_pep_talk",
+      "label": "20. Pep Talk",
+      "prompt": "Allow support, honesty, or reorientation that reopens the possibility of action."
+    },
+    {
+      "id": "ch_21_seizing_the_sword",
+      "label": "21. Seizing the Sword",
+      "prompt": "Have the protagonist deliberately recommit, even with only a slim chance of success."
+    },
+    {
+      "id": "ch_22_ultimate_defeat",
+      "label": "22. Ultimate Defeat",
+      "prompt": "At the start of the final battle pattern, let all hope appear lost and force confrontation with the fatal flaw."
+    },
+    {
+      "id": "ch_23_unexpected_victory",
+      "label": "23. Unexpected Victory",
+      "prompt": "Unlock the new understanding, sacrifice, ally, or capacity that makes victory possible."
+    },
+    {
+      "id": "ch_24_bittersweet_reflection",
+      "label": "24. Bittersweet Reflection",
+      "prompt": "Show the cost of victory and how far the protagonist has come."
+    },
+    {
+      "id": "ch_25_death_of_self",
+      "label": "25. Death of Self / Rebirth",
+      "prompt": "Land the transformed identity, service, humility, acknowledgment, or return coda that proves the old self is gone."
+    }
+  ],
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "scene_card",
+    "sequence_refinement"
+  ],
+  "source_refs": [
+    "chapter_24"
+  ]
+}

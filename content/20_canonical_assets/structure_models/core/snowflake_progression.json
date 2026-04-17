@@ -1,0 +1,92 @@
+{
+  "asset_family": "structure_models",
+  "asset_id": "snowflake_progression",
+  "asset_subfamily": "core",
+  "display": {
+    "compact_summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+    "label": "Snowflake 3-Disaster Spine",
+    "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/structure_models/snowflake_progression.model.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "blueprint_targets": [
+      "premise_positioning",
+      "story_structure",
+      "chapter_spine"
+    ],
+    "description": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+    "id": "snowflake_progression",
+    "label": "Snowflake 3-Disaster Spine",
+    "planning_targets": [
+      "chapter_packet",
+      "sequence_refinement"
+    ],
+    "source_refs": [
+      "snowflake"
+    ],
+    "stages": [
+      {
+        "id": "setup",
+        "label": "Setup",
+        "prompt": "Establish the normal world, the protagonist's desire, the missing piece, and the line of pressure that will destabilize everything."
+      },
+      {
+        "id": "disaster_1",
+        "label": "Disaster One",
+        "prompt": "Deliver the first major turn or disaster that ends the initial mode of life and forces the story into a new phase."
+      },
+      {
+        "id": "disaster_2",
+        "label": "Disaster Two",
+        "prompt": "Escalate through the protagonist's attempts to fix things. The strategy should worsen or deepen the problem."
+      },
+      {
+        "id": "disaster_3",
+        "label": "Disaster Three",
+        "prompt": "Drive the protagonist into the major crisis that forces the final act. This should feel like the costliest failure or revelation yet."
+      },
+      {
+        "id": "ending",
+        "label": "Ending",
+        "prompt": "Resolve the outer conflict and the inner change. Make clear what was won, lost, or transformed."
+      }
+    ],
+    "type": "structure_model"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/structure_models/snowflake_progression.model.json",
+    "source_refs": [
+      "snowflake"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "selection_summary",
+      "structure_model"
+    ],
+    "surface_targets": [
+      "blueprint",
+      "guided_workflow",
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

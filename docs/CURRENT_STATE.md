@@ -69,6 +69,10 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 ### Runtime and validation footprint
 - Backend governance/runtime controls for mode policy, propagation, evaluation/repair, and truth guardrails are present.
 - Repo includes backend/frontend test infrastructure, frontend type-check/build/lint scripts, and CI integrations.
+- Repo now includes a governed five-trunk content tree under `content/` with separate governance, provenance, canonical asset, corpus, and runtime layers.
+- Canonical content is normalized as one-file-per-asset JSON envelopes, with product-asset micro-pass overlays applied by exact-path replacement and enforced conflict checks.
+- Runtime-facing content is emitted as compact surface bundles and registries under `content/40_runtime`; the web app does not yet consume these bundles and continues to use its existing direct-file loading paths.
+- LitBank is staged only as corpus manifest rows and pilot entity samples under `content/30_corpus`; no normalized entity output and no visible LitBank UI content is shipped in phase one.
 
 ## Not yet real now
 

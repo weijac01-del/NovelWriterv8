@@ -1,0 +1,18 @@
+{
+  "id": "seven_basic_plots",
+  "label": "Seven Basic Plots",
+  "type": "plot_family_model",
+  "description": "Optional story-family classification and prompt biasing.",
+  "families": [],
+  "meta_plot_phases": [],
+  "blueprint_targets": [
+    "premise_positioning",
+    "story_structure"
+  ],
+  "planning_targets": [
+    "chapter_packet"
+  ],
+  "source_refs": [
+    "seven_basic_plots"
+  ]
+}

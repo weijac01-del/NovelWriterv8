@@ -1,0 +1,16 @@
+{
+  "id": "custom",
+  "label": "Custom / Freeform",
+  "type": "structure_model",
+  "description": "No prescribed scaffold. Use freeform structure fields.",
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "scene_card",
+    "sequence_refinement"
+  ],
+  "source_refs": []
+}

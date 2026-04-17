@@ -1,0 +1,10 @@
+{
+  "id": "scene_health",
+  "label": "Scene Health",
+  "surface": "writing_studio",
+  "heuristics": [],
+  "source_refs": [
+    "snowflake",
+    "chapter_24"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "planning_note",
+  "label": "Planning Note",
+  "surface": "planning_studio",
+  "purpose": "Capture flexible but execution-oriented planning notes tied to the book, a chapter, or a scene.",
+  "description": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [
+    {
+      "id": "note_context",
+      "label": "Note Context",
+      "fields": [
+        {
+          "id": "note_type",
+          "label": "Note Type",
+          "type": "choice",
+          "required": true,
+          "options": [
+            "chapter_problem",
+            "scene_problem",
+            "continuity_note",
+            "research_gap",
+            "character_logic",
+            "structure_adjustment",
+            "revision_reminder",
+            "other"
+          ]
+        },
+        {
+          "id": "linked_scope",
+          "label": "Linked Scope",
+          "type": "short_text",
+          "required": true,
+          "help_text": "Name the chapter, scene, section, or relationship this note affects."
+        }
+      ]
+    },
+    {
+      "id": "note_content",
+      "label": "Note Content",
+      "fields": [
+        {
+          "id": "problem_or_question",
+          "label": "Problem or Question",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "working_answer",
+          "label": "Working Answer",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "id": "downstream_action",
+          "label": "Downstream Action",
+          "type": "short_text",
+          "required": false,
+          "help_text": "What should be changed in planning or drafting because of this note?"
+        }
+      ]
+    }
+  ],
+  "scaffold_behavior": {
+    "supports_structure_models": false,
+    "model_specific_prompts": false,
+    "notes": "Use only for execution notes. Do not draft prose here."
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "asset_family": "templates",
+  "asset_id": "story_structure",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+    "label": "Story Structure",
+    "summary": "A structure editor for selecting an optional model and translating it into the book's actual turning points."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/story_structure.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "This is optional guidance, not hard law.",
+            "id": "active_structure_model",
+            "label": "Active Structure Model",
+            "options": [
+              "custom",
+              "snowflake_progression",
+              "chapter_24",
+              "hero_journey",
+              "save_the_cat"
+            ],
+            "required": true,
+            "type": "choice"
+          },
+          {
+            "help_text": "Capture what this model clarifies for this book.",
+            "id": "model_fit_reason",
+            "label": "Why This Model Fits",
+            "placeholder": "The 24-chapter scaffold helps because this is a propulsive commercial story with frequent turning pressure.",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Record where you plan to bend or ignore the model.",
+            "id": "anti_rigidity_note",
+            "label": "Anti-Rigidity Note",
+            "placeholder": "The midpoint will be emotional and political rather than action-heavy.",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "model_selection",
+        "label": "Model Selection"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "What is normal, missing, or unstable before the real plot takes hold?",
+            "id": "opening_state",
+            "label": "Opening State",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What begins the actual story pressure?",
+            "id": "inciting_disruption",
+            "label": "Inciting Disruption",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "The commitment, crossing, or no-return point that ends the initial setup.",
+            "id": "first_major_turn",
+            "label": "First Major Turn",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "The moment that changes the protagonist's understanding, commitment, or strategy.",
+            "id": "midpoint_shift",
+            "label": "Midpoint Shift",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "The devastating turn, dark-night pressure, or crisis that forces the final mode of action.",
+            "id": "second_major_turn",
+            "label": "Second Major Turn",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "How the ending resolves the external conflict and the internal change.",
+            "id": "final_resolution_shape",
+            "label": "Final Resolution Shape",
+            "required": true,
+            "type": "long_text"
+          }
+        ],
+        "id": "macro_turns",
+        "label": "Macro Turns"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Track the move from reactive to proactive, naive to informed, selfish to sacrificial, or similar.",
+            "id": "protagonist_strategy_shift",
+            "label": "How the Protagonist's Strategy Changes",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "State how opposition escalates across the book.",
+            "id": "antagonist_pressure_curve",
+            "label": "Antagonist / Pressure Curve",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What must the protagonist lose, risk, or surrender for the ending to feel earned?",
+            "id": "sacrifice_and_cost",
+            "label": "Sacrifice and Cost",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Optional ordered map of planned structural beats.",
+            "id": "structural_signposts",
+            "label": "Structural Signposts",
+            "prompt": "For each major beat, note the beat label, what happens, why it matters, and how it changes the next section.",
+            "required": false,
+            "type": "ordered_cards"
+          }
+        ],
+        "id": "escalation_logic",
+        "label": "Escalation Logic"
+      }
+    ],
+    "id": "story_structure",
+    "label": "Story Structure",
+    "optional_scaffolds": [
+      {
+        "id": "snowflake_progression",
+        "label": "Snowflake 3-Disaster Spine",
+        "prompt": "Map the book as setup, three escalating disasters or reversals, and the ending. Keep the second and third disasters tied to the protagonist's attempts to fix things.",
+        "when_to_use": "Use when you want a clean high-level spine first."
+      },
+      {
+        "id": "chapter_24",
+        "label": "24-Chapter Commercial Spine",
+        "prompt": "Map the story against the act breaks, pinch points, midpoint, dark night, final battle, and rebirth coda.",
+        "when_to_use": "Use when you want frequent turns and chapter-level propulsion."
+      },
+      {
+        "id": "hero_journey",
+        "label": "Hero's Journey Lens",
+        "prompt": "Track departure, initiation, and return, and make sure the outer journey changes the protagonist's inner self.",
+        "when_to_use": "Use when the story is identity- or transformation-driven."
+      },
+      {
+        "id": "save_the_cat",
+        "label": "Save the Cat Beat Lens",
+        "prompt": "Map the opening image, theme, catalyst, break into two, midpoint, all is lost, dark night, finale, and closing image.",
+        "when_to_use": "Use when you want a strong premise-driven beat sheet."
+      }
+    ],
+    "purpose": "Define the novel's macro shape, turning points, and escalation logic.",
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/story_structure.template.json",
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

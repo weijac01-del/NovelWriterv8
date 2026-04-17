@@ -1,0 +1,24 @@
+{
+  "id": "chapter_spine",
+  "label": "Chapter Spine",
+  "surface": "blueprint",
+  "purpose": "Define the high-level narrative spine across the book.",
+  "description": "Capture what the book broadly does over its major movements or chapters.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [
+    "chapter_24",
+    "hero_journey",
+    "save_the_cat"
+  ],
+  "source_refs": [
+    "chapter_24",
+    "hero_thousand_faces",
+    "save_the_cat"
+  ]
+}

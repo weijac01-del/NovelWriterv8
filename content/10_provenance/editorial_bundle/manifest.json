@@ -1,0 +1,56 @@
+{
+  "bundle_id": "fiction_editorial_pack_bundle_v2",
+  "bundle_version": "0.2.0",
+  "created_files": [
+    "README.md",
+    "characterisation_relational_signals.schema.json",
+    "characterisation_relational_signals.seed.json",
+    "concealment_secret_burden.schema.json",
+    "concealment_secret_burden.seed.json",
+    "confession_disclosure_patterns.schema.json",
+    "confession_disclosure_patterns.seed.json",
+    "discourse_presentation_ontology.schema.json",
+    "discourse_presentation_ontology.seed.json",
+    "interaction_primitives.schema.json",
+    "interaction_primitives.seed.json",
+    "manifest.json",
+    "pressure_refusal_confrontation.schema.json",
+    "pressure_refusal_confrontation.seed.json",
+    "role_linked_speech_signatures.schema.json",
+    "role_linked_speech_signatures.seed.json",
+    "scene_qc_rules.schema.json",
+    "scene_qc_rules.seed.json",
+    "scene_structure_cycle.schema.json",
+    "scene_structure_cycle.seed.json",
+    "shared_base_entry.schema.json",
+    "sources.json"
+  ],
+  "pack_statuses": {
+    "discourse_presentation_ontology": "canonical_first_wave",
+    "scene_structure_cycle": "canonical_first_wave",
+    "scene_qc_rules": "canonical_first_wave",
+    "characterisation_relational_signals": "canonical_framework",
+    "confession_disclosure_patterns": "provisional_pending_corroboration",
+    "interaction_primitives": "canonical_first_wave",
+    "pressure_refusal_confrontation": "canonical_first_wave",
+    "role_linked_speech_signatures": "canonical_framework",
+    "concealment_secret_burden": "canonical_framework"
+  },
+  "entry_counts": {
+    "discourse_presentation_ontology": 17,
+    "scene_structure_cycle": 8,
+    "scene_qc_rules": 6,
+    "characterisation_relational_signals": 4,
+    "confession_disclosure_patterns": 5,
+    "interaction_primitives": 12,
+    "pressure_refusal_confrontation": 9,
+    "role_linked_speech_signatures": 12,
+    "concealment_secret_burden": 10
+  },
+  "notes": [
+    "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "Interaction and pressure packs are grounded in sequence organization, preference structure, fiction-facing speech-move analysis, and loudness work.",
+    "Role-linked speech signatures and concealment-secret burden are framework packs intended to support later archetype and disclosure work.",
+    "Confession/disclosure remains provisional pending additional literary corroboration."
+  ]
+}

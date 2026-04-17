@@ -1,0 +1,179 @@
+{
+  "asset_family": "templates",
+  "asset_id": "cast",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+    "label": "Cast",
+    "summary": "A structured cast builder focused on desire, conflict, relationship pressure, and change."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/cast.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A structured cast builder focused on desire, conflict, relationship pressure, and change.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "Describe the protagonist in terms of role, want, pressure, and contradiction.",
+            "id": "protagonist_summary",
+            "label": "Protagonist Summary",
+            "placeholder": "A brilliant but status-starved archivist who mistakes control for safety.",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Use abstract motivation, concrete goal, and what blocks it.",
+            "id": "motivation_goal_conflict",
+            "label": "Motivation, Goal, Conflict",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "State the false belief, limiting trait, or emotional armor.",
+            "id": "misbelief_or_flaw",
+            "label": "Misbelief / Flaw",
+            "required": true,
+            "type": "short_text"
+          },
+          {
+            "help_text": "What does the protagonist become capable of by the end?",
+            "id": "arc_shift",
+            "label": "Arc Shift",
+            "required": true,
+            "type": "short_text"
+          }
+        ],
+        "id": "protagonist_core",
+        "label": "Protagonist Core"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Name the person, system, or competing desire creating the main pressure.",
+            "id": "antagonistic_force",
+            "label": "Antagonistic Force",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Who supports, complicates, or emotionally exposes the protagonist?",
+            "id": "ally_and_relationship_pressure",
+            "label": "Ally / Relationship Pressure",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Short labels for high-value tension lines.",
+            "id": "relationship_fault_lines",
+            "label": "Relationship Fault Lines",
+            "placeholder": "mentor distrust, sibling resentment, forbidden loyalty, debt, envy",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "major_forces",
+        "label": "Major Forces Around the Protagonist"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "One row per important character.",
+            "id": "major_characters",
+            "label": "Major Characters",
+            "prompt": "For each character include name, story role, concrete desire, pressure exerted on the protagonist, contradiction, and likely change.",
+            "required": true,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Use this to spot gaps such as skeptic, mentor, betrayer, witness, foil, or pressure agent.",
+            "id": "supporting_functional_roles",
+            "label": "Functional Roles Still Missing",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "cast_roster",
+        "label": "Cast Roster"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Compact facts or traits that should stay stable.",
+            "id": "identity_anchors",
+            "label": "Identity Anchors",
+            "prompt": "For each anchor note the character, the fixed trait or history fact, and why the story depends on it.",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Optional shorthand for making dialogue and interiority distinguishable.",
+            "id": "voice_tells",
+            "label": "Voice Tells",
+            "prompt": "For each major character note one diction habit, one avoidance, and one pressure tell.",
+            "required": false,
+            "type": "array_of_objects"
+          }
+        ],
+        "id": "consistency_and_voice",
+        "label": "Consistency and Voice"
+      }
+    ],
+    "id": "cast",
+    "label": "Cast",
+    "optional_scaffolds": [
+      {
+        "id": "snowflake_character_sheet",
+        "label": "Snowflake Character Logic",
+        "prompt": "For each major character, clarify motivation, goal, conflict, epiphany, and one-paragraph storyline.",
+        "when_to_use": "Use when a character feels flat or interchangeable."
+      }
+    ],
+    "purpose": "Define the major characters, roles, motivations, and arc pressure.",
+    "source_refs": [
+      "snowflake",
+      "misc_emotion_research"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/cast.template.json",
+    "source_refs": [
+      "snowflake",
+      "misc_emotion_research"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

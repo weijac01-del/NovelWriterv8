@@ -1,0 +1,706 @@
+[
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_adjacency_pair",
+    "label": "adjacency_pair",
+    "definition": "An initiating action and the response it makes relevant form a central unit of sequence construction.",
+    "domain": "sequence_organization",
+    "abstraction_level": "high",
+    "construct_kind": "framework",
+    "required_fields": {
+      "move_role": "pair_unit",
+      "sequence_position": "cross_turn",
+      "alignment_profile": "mixed",
+      "definition": "An initiating action and the response it makes relevant form a central unit of sequence construction."
+    },
+    "optional_fields": {
+      "response_relevance": "projects a type-relevant next action"
+    },
+    "signals_or_cues": [
+      "first action selects a type of response",
+      "second action is made relevant by the first"
+    ],
+    "negative_indicators": [
+      "isolated turns with no projected uptake"
+    ],
+    "allowed_variations": [
+      "simple pair",
+      "pair with expansions",
+      "pair linked to nonverbal action"
+    ],
+    "linked_constructs": [
+      "initiating_move",
+      "responding_move",
+      "sequence_expansion"
+    ],
+    "repair_implication": "Use to model the minimum interactional skeleton before adding tone or content.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SCHEGLOFF_2007",
+      "source_title": "Sequence Organization in Interaction: A Primer in Conversation Analysis I",
+      "source_type": "book excerpt",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Core source for adjacency pairs and sequence expansion logic."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_initiating_move",
+    "label": "initiating_move",
+    "definition": "A first-position move launches an action and makes a response relevant.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "initiating",
+      "sequence_position": "first_pair_part",
+      "alignment_profile": "neutral",
+      "definition": "A first-position move launches an action and makes a response relevant."
+    },
+    "optional_fields": {
+      "response_relevance": null,
+      "delay_profile": null,
+      "mitigation_profile": null,
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "request, offer, question, complaint, summons, announcement",
+      "sets agenda for the next move"
+    ],
+    "negative_indicators": [
+      "no clear next-action relevance",
+      "utterance does not project uptake"
+    ],
+    "allowed_variations": [
+      "question initiation",
+      "directive initiation",
+      "assessment initiation"
+    ],
+    "linked_constructs": [
+      "adjacency_pair",
+      "responding_move",
+      "preferred_response",
+      "dispreferred_response"
+    ],
+    "repair_implication": "Use when exchanges need a clearer first move that actually creates pressure or response expectation.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SCHEGLOFF_2007",
+      "source_title": "Sequence Organization in Interaction: A Primer in Conversation Analysis I",
+      "source_type": "book excerpt",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Core source for adjacency pairs and sequence expansion logic."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_responding_move",
+    "label": "responding_move",
+    "definition": "A response move answers, accepts, rejects, resists, or otherwise takes up a prior initiating move.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "responding",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "mixed",
+      "definition": "A response move takes up a prior initiating move."
+    },
+    "optional_fields": {
+      "response_relevance": null,
+      "delay_profile": null,
+      "mitigation_profile": null,
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "comes after a prior projected action",
+      "uptake is legible as answer, acceptance, rejection, or resistance"
+    ],
+    "negative_indicators": [
+      "turn ignores or obscures the action it is supposed to answer"
+    ],
+    "allowed_variations": [
+      "brief uptake",
+      "expanded uptake",
+      "uptake plus explanation"
+    ],
+    "linked_constructs": [
+      "initiating_move",
+      "preferred_response",
+      "dispreferred_response"
+    ],
+    "repair_implication": "Use when the exchange needs visible uptake rather than parallel monologue.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_continuing_move",
+    "label": "continuing_move",
+    "definition": "A continuation extends, enhances, or elaborates a speaker\u2019s own earlier move, either within the turn or after another speaker\u2019s brief uptake.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "continuing",
+      "sequence_position": "turn_internal",
+      "alignment_profile": "neutral",
+      "definition": "A continuation extends or elaborates a speaker\u2019s own earlier move."
+    },
+    "optional_fields": {
+      "response_relevance": null,
+      "delay_profile": null,
+      "mitigation_profile": null,
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "speaker resumes or prolongs an earlier line of action",
+      "elaboration remains tied to prior speaker project"
+    ],
+    "negative_indicators": [
+      "new turn appears unrelated to earlier move",
+      "continuation resets instead of extending"
+    ],
+    "allowed_variations": [
+      "self-elaboration",
+      "post-uptake elaboration"
+    ],
+    "linked_constructs": [
+      "initiating_move",
+      "responding_move",
+      "sequence_expansion"
+    ],
+    "repair_implication": "Use when one speaker needs to keep control of a line of action without fully restarting the exchange.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_supporting_response",
+    "label": "supporting_response",
+    "definition": "A response aligns with the prior move\u2019s project and supports its direction, even when the response is brief or interpersonal.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "supporting",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "supportive",
+      "definition": "A response aligns with and supports the prior move\u2019s project."
+    },
+    "optional_fields": {
+      "response_relevance": "alignment",
+      "delay_profile": "typically low",
+      "mitigation_profile": "low",
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "high"
+    },
+    "signals_or_cues": [
+      "acceptance",
+      "agreement",
+      "supportive laughter or affiliative uptake"
+    ],
+    "negative_indicators": [
+      "overt resistance",
+      "delayed mitigation that weakens alignment"
+    ],
+    "allowed_variations": [
+      "brief assent",
+      "supportive reaction",
+      "expanded supportive response"
+    ],
+    "linked_constructs": [
+      "preferred_response",
+      "responding_move"
+    ],
+    "repair_implication": "Use when a scene needs visible alignment rather than mere adjacency.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_confronting_response",
+    "label": "confronting_response",
+    "definition": "A response opposes, challenges, resists, or otherwise works against the prior move\u2019s project.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "confronting",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "confronting",
+      "definition": "A response opposes or resists the prior move\u2019s project."
+    },
+    "optional_fields": {
+      "response_relevance": "opposition",
+      "delay_profile": "variable",
+      "mitigation_profile": "variable",
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "high",
+      "solidarity_sensitivity": "high"
+    },
+    "signals_or_cues": [
+      "challenge, rejection, contradiction, resistance",
+      "uptake changes the directional force of the exchange"
+    ],
+    "negative_indicators": [
+      "pure assent or supportive elaboration"
+    ],
+    "allowed_variations": [
+      "open challenge",
+      "softened challenge",
+      "resisting non-answer"
+    ],
+    "linked_constructs": [
+      "responding_move",
+      "dispreferred_response",
+      "interruption_move"
+    ],
+    "repair_implication": "Use when the scene needs explicit friction rather than ambient disagreement.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_preferred_response",
+    "label": "preferred_response",
+    "definition": "A preferred response aligns with the project established by the immediately preceding turn and is normally produced without delay.",
+    "domain": "preference_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "move_role": "preferred_response",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "preferred",
+      "definition": "A next action that aligns with the project of the previous turn and tends to arrive without delay."
+    },
+    "optional_fields": {
+      "response_relevance": "alignment",
+      "delay_profile": "low",
+      "mitigation_profile": "low",
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "quick uptake",
+      "accepting or confirming response",
+      "type-conforming answer"
+    ],
+    "negative_indicators": [
+      "delayed onset",
+      "heavy mitigation",
+      "evasiveness"
+    ],
+    "allowed_variations": [
+      "acceptance",
+      "confirmation",
+      "agreement"
+    ],
+    "linked_constructs": [
+      "supporting_response",
+      "dispreferred_response"
+    ],
+    "repair_implication": "Use to distinguish smooth alignment from socially difficult uptake.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_dispreferred_response",
+    "label": "dispreferred_response",
+    "definition": "A dispreferred response resists the prior project and is typically delayed, mitigated, or otherwise marked as interactionally difficult.",
+    "domain": "preference_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "move_role": "dispreferred_response",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "dispreferred",
+      "definition": "A next action that resists the prior project and tends to be delayed and mitigated."
+    },
+    "optional_fields": {
+      "response_relevance": "resistance",
+      "delay_profile": "high",
+      "mitigation_profile": "high",
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "silence or pause before refusal",
+      "hedging, apology, explanation, mitigation"
+    ],
+    "negative_indicators": [
+      "instant unsoftened acceptance"
+    ],
+    "allowed_variations": [
+      "soft refusal",
+      "qualified disagreement",
+      "reluctant noncompliance"
+    ],
+    "linked_constructs": [
+      "confronting_response",
+      "preferred_response",
+      "delay_move"
+    ],
+    "repair_implication": "Use when a refusal or disagreement should feel socially costly rather than merely blunt.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_sequence_expansion",
+    "label": "sequence_expansion",
+    "definition": "A sequence can expand before or after the core response, prolonging the interactional project beyond a minimal pair.",
+    "domain": "sequence_organization",
+    "abstraction_level": "high",
+    "construct_kind": "framework",
+    "required_fields": {
+      "move_role": "expansion",
+      "sequence_position": "post_response_expansion",
+      "alignment_profile": "mixed",
+      "definition": "A sequence can expand around a core pair rather than ending with the first response."
+    },
+    "optional_fields": {
+      "response_relevance": "extended uptake",
+      "delay_profile": null,
+      "mitigation_profile": null,
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "clarification, elaboration, inserted sub-sequence, post-response follow-through"
+    ],
+    "negative_indicators": [
+      "exchange closes immediately with no further uptake where pressure still exists"
+    ],
+    "allowed_variations": [
+      "pre-expansion",
+      "insert expansion",
+      "post-expansion"
+    ],
+    "linked_constructs": [
+      "adjacency_pair",
+      "initiating_move",
+      "responding_move"
+    ],
+    "repair_implication": "Use when an exchange needs room for clarification, escalation, or aftershocks.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SCHEGLOFF_2007",
+      "source_title": "Sequence Organization in Interaction: A Primer in Conversation Analysis I",
+      "source_type": "book excerpt",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Core source for adjacency pairs and sequence expansion logic."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_interruption_move",
+    "label": "interruption_move",
+    "definition": "An interruptive move cuts into an ongoing turn and can accelerate confrontation, urgency, or control struggle.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "interruption",
+      "sequence_position": "cross_turn",
+      "alignment_profile": "mixed",
+      "definition": "An interruptive move cuts into an ongoing turn."
+    },
+    "optional_fields": {
+      "response_relevance": "turn seizure",
+      "delay_profile": "low",
+      "mitigation_profile": "low",
+      "interruption_flag": true,
+      "nonverbal_flag": false,
+      "repair_target": null,
+      "status_sensitivity": "high",
+      "solidarity_sensitivity": "high"
+    },
+    "signals_or_cues": [
+      "overlap or cut-in",
+      "speaker steals floor before completion"
+    ],
+    "negative_indicators": [
+      "neatly allocated turn-taking",
+      "response waits for completion"
+    ],
+    "allowed_variations": [
+      "urgent interruption",
+      "aggressive interruption",
+      "supportive interruption"
+    ],
+    "linked_constructs": [
+      "confronting_response",
+      "pressure_questioning",
+      "loud_dialogue_escalation"
+    ],
+    "repair_implication": "Use when urgency or dominance needs to show in interaction management itself.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_repair_initiation",
+    "label": "repair_initiation",
+    "definition": "A repair move interrupts the forward line of action to resolve trouble in hearing, understanding, or formulation.",
+    "domain": "repair",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "repair",
+      "sequence_position": "cross_turn",
+      "alignment_profile": "neutral",
+      "definition": "A repair move addresses trouble in hearing, understanding, or formulation."
+    },
+    "optional_fields": {
+      "response_relevance": "trouble resolution",
+      "delay_profile": "variable",
+      "mitigation_profile": "variable",
+      "interruption_flag": false,
+      "nonverbal_flag": false,
+      "repair_target": "prior turn or current turn",
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "mixed"
+    },
+    "signals_or_cues": [
+      "clarification request",
+      "self-repair or other-initiated repair"
+    ],
+    "negative_indicators": [
+      "interaction proceeds as if no trouble exists"
+    ],
+    "allowed_variations": [
+      "self-repair",
+      "other-initiation",
+      "embedded repair"
+    ],
+    "linked_constructs": [
+      "sequence_expansion",
+      "responding_move"
+    ],
+    "repair_implication": "Use when an exchange needs visible negotiation of misunderstanding rather than seamless comprehension.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_KASPER_WAGNER_2014",
+      "source_title": "Conversation Analysis in Applied Linguistics",
+      "source_type": "peer-reviewed journal article",
+      "authority_score": 5,
+      "specificity_score": 4,
+      "structural_richness_score": 4,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 4,
+      "provenance_flag": "none",
+      "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
+    }
+  },
+  {
+    "pack_id": "interaction_primitives",
+    "pack_version": "0.2.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ip_nonverbal_contextual_move",
+    "label": "nonverbal_contextual_move",
+    "definition": "Silence, laughter, and other nonverbal reactions can function as supporting or confronting responses within a fictional exchange.",
+    "domain": "dialogue_move_grammar",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "move_role": "nonverbal",
+      "sequence_position": "second_pair_part",
+      "alignment_profile": "mixed",
+      "definition": "Nonverbal reactions can function as meaningful responses in interaction."
+    },
+    "optional_fields": {
+      "response_relevance": "reaction",
+      "delay_profile": "variable",
+      "mitigation_profile": "variable",
+      "interruption_flag": false,
+      "nonverbal_flag": true,
+      "repair_target": null,
+      "status_sensitivity": "mixed",
+      "solidarity_sensitivity": "high"
+    },
+    "signals_or_cues": [
+      "laughter, silence, visible reaction, withheld uptake"
+    ],
+    "negative_indicators": [
+      "purely decorative stage business with no interactional meaning"
+    ],
+    "allowed_variations": [
+      "supportive laugh",
+      "confronting silence",
+      "awkward pause"
+    ],
+    "linked_constructs": [
+      "supporting_response",
+      "confronting_response",
+      "dispreferred_response"
+    ],
+    "repair_implication": "Use when subtext should be carried by reaction rather than by explicit wording.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_TROYER_2008",
+      "source_title": "Dialogue and discourse structure: A speech move analysis of Sherman Alexie's story 'What You Pawn I Will Redeem'",
+      "source_type": "scholarly book chapter",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
+    }
+  }
+]

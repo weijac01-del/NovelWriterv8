@@ -1,0 +1,100 @@
+{
+  "asset_family": "resources",
+  "asset_id": "literary_devices",
+  "asset_subfamily": "craft_ontology",
+  "display": {
+    "compact_summary": "Structured content asset.",
+    "label": "literary_devices",
+    "summary": "Structured content asset."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/craft_ontology/literary_devices.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "id": "literary_devices",
+    "source_refs": [
+      "literary_devices"
+    ],
+    "terms": [
+      {
+        "blueprint_relevance": "Useful when defining style and sensory bias.",
+        "id": "imagery",
+        "label": "Imagery",
+        "planning_relevance": "Scene planning can note one or two image anchors without scripting prose.",
+        "short_description": "Language that makes a scene tangible through sensory or concrete detail.",
+        "writing_studio_relevance": "Strengthens presence and specificity when used selectively."
+      },
+      {
+        "blueprint_relevance": "Helpful when a book relies on a recurring image system.",
+        "id": "metaphor",
+        "label": "Metaphor",
+        "planning_relevance": "Better planned as a light pattern than forced line by line.",
+        "short_description": "A comparison that treats one thing as another to intensify meaning or feeling.",
+        "writing_studio_relevance": "Use when it sharpens perception instead of sounding decorative."
+      },
+      {
+        "blueprint_relevance": "Good for tracking recurring objects and thematic anchors.",
+        "id": "symbolism",
+        "label": "Symbolism",
+        "planning_relevance": "Useful when an object should evolve in meaning across scenes.",
+        "short_description": "An object, place, gesture, or event carries meaning beyond its literal role.",
+        "writing_studio_relevance": "Works best when grounded in story action rather than announced."
+      },
+      {
+        "blueprint_relevance": "Can be set at the style or thematic level to avoid accidental randomness.",
+        "id": "motif",
+        "label": "Motif",
+        "planning_relevance": "Helps sequence planning place repetitions intentionally.",
+        "short_description": "A repeated image, phrase, or idea that gains force through recurrence.",
+        "writing_studio_relevance": "A revision tool for coherence, not a license for repetition without growth."
+      },
+      {
+        "blueprint_relevance": "Useful for tonal design and character contradiction.",
+        "id": "irony",
+        "label": "Irony",
+        "planning_relevance": "Can shape reversals, reveals, and relational tension.",
+        "short_description": "A meaningful gap exists between appearance and reality, expectation and result, or speech and intent.",
+        "writing_studio_relevance": "Often strengthens subtext and endings when not over-signaled."
+      },
+      {
+        "blueprint_relevance": "Useful if the book's voice relies on restraint.",
+        "id": "understatement",
+        "label": "Understatement",
+        "planning_relevance": "Helpful for scenes where quiet delivery makes the moment stronger.",
+        "short_description": "The prose deliberately states less than the emotional or factual weight of the moment.",
+        "writing_studio_relevance": "Can heighten force by trusting the reader to feel what is not loudly named."
+      }
+    ]
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/craft_ontology/literary_devices.json",
+    "source_refs": [
+      "literary_devices"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "reference_summary"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

@@ -1,0 +1,547 @@
+{
+  "source_name": "LitBank",
+  "source_file": "entities/brat/1023_bleak_house_brat.ann",
+  "internal_object": "EntityMention",
+  "records": [
+    {
+      "id": "T2",
+      "mention_type": "FAC",
+      "text": "Lincoln 's Inn Hall",
+      "span": {
+        "start": 96,
+        "end": 115
+      }
+    },
+    {
+      "id": "T3",
+      "mention_type": "LOC",
+      "text": "Holborn Hill",
+      "span": {
+        "start": 361,
+        "end": 373
+      }
+    },
+    {
+      "id": "T4",
+      "mention_type": "FAC",
+      "text": "the streets",
+      "span": {
+        "start": 163,
+        "end": 174
+      }
+    },
+    {
+      "id": "T6",
+      "mention_type": "LOC",
+      "text": "green aits",
+      "span": {
+        "start": 1143,
+        "end": 1153
+      }
+    },
+    {
+      "id": "T7",
+      "mention_type": "LOC",
+      "text": "meadows",
+      "span": {
+        "start": 1158,
+        "end": 1165
+      }
+    },
+    {
+      "id": "T8",
+      "mention_type": "GPE",
+      "text": "Essex",
+      "span": {
+        "start": 1312,
+        "end": 1317
+      }
+    },
+    {
+      "id": "T9",
+      "mention_type": "VEH",
+      "text": "great ships",
+      "span": {
+        "start": 1465,
+        "end": 1476
+      }
+    },
+    {
+      "id": "T11",
+      "mention_type": "FAC",
+      "text": "their wards",
+      "span": {
+        "start": 1627,
+        "end": 1638
+      }
+    },
+    {
+      "id": "T13",
+      "mention_type": "PER",
+      "text": "his shivering little ' prentice boy",
+      "span": {
+        "start": 1785,
+        "end": 1820
+      }
+    },
+    {
+      "id": "T14",
+      "mention_type": "PER",
+      "text": "the wrathful skipper",
+      "span": {
+        "start": 1691,
+        "end": 1711
+      }
+    },
+    {
+      "id": "T16",
+      "mention_type": "FAC",
+      "text": "his close cabin",
+      "span": {
+        "start": 1722,
+        "end": 1737
+      }
+    },
+    {
+      "id": "T18",
+      "mention_type": "FAC",
+      "text": "the streets",
+      "span": {
+        "start": 2053,
+        "end": 2064
+      }
+    },
+    {
+      "id": "T19",
+      "mention_type": "PER",
+      "text": "husbandman",
+      "span": {
+        "start": 2134,
+        "end": 2144
+      }
+    },
+    {
+      "id": "T20",
+      "mention_type": "PER",
+      "text": "ploughboy",
+      "span": {
+        "start": 2149,
+        "end": 2158
+      }
+    },
+    {
+      "id": "T22",
+      "mention_type": "LOC",
+      "text": "the spongey fields",
+      "span": {
+        "start": 2094,
+        "end": 2112
+      }
+    },
+    {
+      "id": "T24",
+      "mention_type": "FAC",
+      "text": "the muddy streets",
+      "span": {
+        "start": 2352,
+        "end": 2369
+      }
+    },
+    {
+      "id": "T26",
+      "mention_type": "FAC",
+      "text": "Lincoln 's Inn Hall",
+      "span": {
+        "start": 2542,
+        "end": 2561
+      }
+    },
+    {
+      "id": "T28",
+      "mention_type": "PER",
+      "text": "hoary sinners",
+      "span": {
+        "start": 2846,
+        "end": 2859
+      }
+    },
+    {
+      "id": "T30",
+      "mention_type": "FAC",
+      "text": "heaven",
+      "span": {
+        "start": 2893,
+        "end": 2899
+      }
+    },
+    {
+      "id": "T32",
+      "mention_type": "PER",
+      "text": "the Lord High Chancellor",
+      "span": {
+        "start": 2945,
+        "end": 2969
+      }
+    },
+    {
+      "id": "T36",
+      "mention_type": "PER",
+      "text": "players",
+      "span": {
+        "start": 3706,
+        "end": 3713
+      }
+    },
+    {
+      "id": "T39",
+      "mention_type": "PER",
+      "text": "masters",
+      "span": {
+        "start": 4177,
+        "end": 4184
+      }
+    },
+    {
+      "id": "T40",
+      "mention_type": "PER",
+      "text": "masters",
+      "span": {
+        "start": 4167,
+        "end": 4174
+      }
+    },
+    {
+      "id": "T42",
+      "mention_type": "PER",
+      "text": "the registrar",
+      "span": {
+        "start": 4019,
+        "end": 4032
+      }
+    },
+    {
+      "id": "T44",
+      "mention_type": "FAC",
+      "text": "the place",
+      "span": {
+        "start": 4465,
+        "end": 4474
+      }
+    },
+    {
+      "id": "T46",
+      "mention_type": "PER",
+      "text": "the Lord High Chancellor",
+      "span": {
+        "start": 4694,
+        "end": 4718
+      }
+    },
+    {
+      "id": "T47",
+      "mention_type": "LOC",
+      "text": "every shire",
+      "span": {
+        "start": 4913,
+        "end": 4924
+      }
+    },
+    {
+      "id": "T48",
+      "mention_type": "FAC",
+      "text": "its decaying houses",
+      "span": {
+        "start": 4867,
+        "end": 4886
+      }
+    },
+    {
+      "id": "T49",
+      "mention_type": "PER",
+      "text": "every man",
+      "span": {
+        "start": 5127,
+        "end": 5136
+      }
+    },
+    {
+      "id": "T50",
+      "mention_type": "PER",
+      "text": "its worn-out lunatic",
+      "span": {
+        "start": 4937,
+        "end": 4957
+      }
+    },
+    {
+      "id": "T52",
+      "mention_type": "PER",
+      "text": "its practitioners",
+      "span": {
+        "start": 5378,
+        "end": 5395
+      }
+    },
+    {
+      "id": "T53",
+      "mention_type": "PER",
+      "text": "the Lord Chancellor",
+      "span": {
+        "start": 5545,
+        "end": 5564
+      }
+    },
+    {
+      "id": "T55",
+      "mention_type": "PER",
+      "text": "the judge",
+      "span": {
+        "start": 5777,
+        "end": 5786
+      }
+    },
+    {
+      "id": "T62",
+      "mention_type": "PER",
+      "text": "The short-hand writers",
+      "span": {
+        "start": 6083,
+        "end": 6105
+      }
+    },
+    {
+      "id": "T65",
+      "mention_type": "FAC",
+      "text": "the hall",
+      "span": {
+        "start": 6320,
+        "end": 6328
+      }
+    },
+    {
+      "id": "T66",
+      "mention_type": "LOC",
+      "text": "the side of the hall",
+      "span": {
+        "start": 6308,
+        "end": 6328
+      }
+    },
+    {
+      "id": "T69",
+      "mention_type": "PER",
+      "text": "A sallow prisoner",
+      "span": {
+        "start": 6807,
+        "end": 6824
+      }
+    },
+    {
+      "id": "T70",
+      "mention_type": "PER",
+      "text": "the Chancellor",
+      "span": {
+        "start": 7306,
+        "end": 7320
+      }
+    },
+    {
+      "id": "T71",
+      "mention_type": "GPE",
+      "text": "Shropshire",
+      "span": {
+        "start": 7256,
+        "end": 7266
+      }
+    },
+    {
+      "id": "T72",
+      "mention_type": "PER",
+      "text": "the Chancellor",
+      "span": {
+        "start": 7408,
+        "end": 7422
+      }
+    },
+    {
+      "id": "T74",
+      "mention_type": "PER",
+      "text": "the judge",
+      "span": {
+        "start": 7565,
+        "end": 7574
+      }
+    },
+    {
+      "id": "T76",
+      "mention_type": "PER",
+      "text": "this suitor",
+      "span": {
+        "start": 7716,
+        "end": 7727
+      }
+    },
+    {
+      "id": "T80",
+      "mention_type": "PER",
+      "text": "no man alive",
+      "span": {
+        "start": 7942,
+        "end": 7954
+      }
+    },
+    {
+      "id": "T81",
+      "mention_type": "PER",
+      "text": "no two Chancery lawyers",
+      "span": {
+        "start": 8047,
+        "end": 8070
+      }
+    },
+    {
+      "id": "T82",
+      "mention_type": "PER",
+      "text": "Innumerable children",
+      "span": {
+        "start": 8170,
+        "end": 8190
+      }
+    },
+    {
+      "id": "T89",
+      "mention_type": "PER",
+      "text": "grandmothers",
+      "span": {
+        "start": 8754,
+        "end": 8766
+      }
+    },
+    {
+      "id": "T91",
+      "mention_type": "PER",
+      "text": "three Jarndyces",
+      "span": {
+        "start": 8928,
+        "end": 8943
+      }
+    },
+    {
+      "id": "T93",
+      "mention_type": "PER",
+      "text": "Chancellors",
+      "span": {
+        "start": 8790,
+        "end": 8801
+      }
+    },
+    {
+      "id": "T94",
+      "mention_type": "PER",
+      "text": "mothers",
+      "span": {
+        "start": 8742,
+        "end": 8749
+      }
+    },
+    {
+      "id": "T98",
+      "mention_type": "PER",
+      "text": "Every master in Chancery",
+      "span": {
+        "start": 9322,
+        "end": 9346
+      }
+    },
+    {
+      "id": "T102",
+      "mention_type": "FAC",
+      "text": "hall",
+      "span": {
+        "start": 9594,
+        "end": 9598
+      }
+    },
+    {
+      "id": "T103",
+      "mention_type": "PER",
+      "text": "Articled clerks",
+      "span": {
+        "start": 9601,
+        "end": 9616
+      }
+    },
+    {
+      "id": "T104",
+      "mention_type": "PER",
+      "text": "The last Lord Chancellor",
+      "span": {
+        "start": 9678,
+        "end": 9702
+      }
+    },
+    {
+      "id": "T110",
+      "mention_type": "PER",
+      "text": "no man",
+      "span": {
+        "start": 10420,
+        "end": 10426
+      }
+    },
+    {
+      "id": "T113",
+      "mention_type": "PER",
+      "text": "the wretched suitors",
+      "span": {
+        "start": 10664,
+        "end": 10684
+      }
+    },
+    {
+      "id": "T116",
+      "mention_type": "PER",
+      "text": "his own mother",
+      "span": {
+        "start": 11022,
+        "end": 11036
+      }
+    },
+    {
+      "id": "T118",
+      "mention_type": "FAC",
+      "text": "the office",
+      "span": {
+        "start": 11329,
+        "end": 11339
+      }
+    },
+    {
+      "id": "T121",
+      "mention_type": "FAC",
+      "text": "Chancery",
+      "span": {
+        "start": 13,
+        "end": 21
+      }
+    },
+    {
+      "id": "T122",
+      "mention_type": "GPE",
+      "text": "London",
+      "span": {
+        "start": 22,
+        "end": 28
+      }
+    },
+    {
+      "id": "T123",
+      "mention_type": "PER",
+      "text": "Lord Chancellor",
+      "span": {
+        "start": 69,
+        "end": 84
+      }
+    }
+  ]
+}

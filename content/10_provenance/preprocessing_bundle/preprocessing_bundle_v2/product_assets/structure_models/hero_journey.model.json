@@ -1,0 +1,18 @@
+{
+  "id": "hero_journey",
+  "label": "Hero's Journey",
+  "type": "structure_model",
+  "description": "A mythic adventure scaffold based on departure, initiation, and return.",
+  "stages": [],
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "scene_card"
+  ],
+  "source_refs": [
+    "hero_thousand_faces"
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "asset_id": "litbank_pilot_entity_mentions_1023_bleak_house_sample",
+  "corpus": {
+    "confidence_level": "pilot_sample",
+    "derivation_method": "pilot_bundle_normalization",
+    "not_user_visible_raw": true,
+    "source_layer": "entity_sample",
+    "source_manifest_id": "litbank_entities_manifest_100works"
+  },
+  "corpus_namespace": "litbank",
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "imported",
+    "ship_to_frontend": false,
+    "source_bundle": "litbank_entity_extraction_bundle",
+    "source_traces": [
+      {
+        "sample_file": "litbank_pilot_entity_mentions_1023_bleak_house_sample.json"
+      }
+    ]
+  },
+  "payload": {
+    "internal_object": "EntityMention",
+    "records": [
+      {
+        "id": "T2",
+        "mention_type": "FAC",
+        "span": {
+          "end": 115,
+          "start": 96
+        },
+        "text": "Lincoln 's Inn Hall"
+      },
+      {
+        "id": "T3",
+        "mention_type": "LOC",
+        "span": {
+          "end": 373,
+          "start": 361
+        },
+        "text": "Holborn Hill"
+      },
+      {
+        "id": "T4",
+        "mention_type": "FAC",
+        "span": {
+          "end": 174,
+          "start": 163
+        },
+        "text": "the streets"
+      },
+      {
+        "id": "T6",
+        "mention_type": "LOC",
+        "span": {
+          "end": 1153,
+          "start": 1143
+        },
+        "text": "green aits"
+      },
+      {
+        "id": "T7",
+        "mention_type": "LOC",
+        "span": {
+          "end": 1165,
+          "start": 1158
+        },
+        "text": "meadows"
+      },
+      {
+        "id": "T8",
+        "mention_type": "GPE",
+        "span": {
+          "end": 1317,
+          "start": 1312
+        },
+        "text": "Essex"
+      },
+      {
+        "id": "T9",
+        "mention_type": "VEH",
+        "span": {
+          "end": 1476,
+          "start": 1465
+        },
+        "text": "great ships"
+      },
+      {
+        "id": "T11",
+        "mention_type": "FAC",
+        "span": {
+          "end": 1638,
+          "start": 1627
+        },
+        "text": "their wards"
+      },
+      {
+        "id": "T13",
+        "mention_type": "PER",
+        "span": {
+          "end": 1820,
+          "start": 1785
+        },
+        "text": "his shivering little ' prentice boy"
+      },
+      {
+        "id": "T14",
+        "mention_type": "PER",
+        "span": {
+          "end": 1711,
+          "start": 1691
+        },
+        "text": "the wrathful skipper"
+      },
+      {
+        "id": "T16",
+        "mention_type": "FAC",
+        "span": {
+          "end": 1737,
+          "start": 1722
+        },
+        "text": "his close cabin"
+      },
+      {
+        "id": "T18",
+        "mention_type": "FAC",
+        "span": {
+          "end": 2064,
+          "start": 2053
+        },
+        "text": "the streets"
+      },
+      {
+        "id": "T19",
+        "mention_type": "PER",
+        "span": {
+          "end": 2144,
+          "start": 2134
+        },
+        "text": "husbandman"
+      },
+      {
+        "id": "T20",
+        "mention_type": "PER",
+        "span": {
+          "end": 2158,
+          "start": 2149
+        },
+        "text": "ploughboy"
+      },
+      {
+        "id": "T22",
+        "mention_type": "LOC",
+        "span": {
+          "end": 2112,
+          "start": 2094
+        },
+        "text": "the spongey fields"
+      },
+      {
+        "id": "T24",
+        "mention_type": "FAC",
+        "span": {
+          "end": 2369,
+          "start": 2352
+        },
+        "text": "the muddy streets"
+      },
+      {
+        "id": "T26",
+        "mention_type": "FAC",
+        "span": {
+          "end": 2561,
+          "start": 2542
+        },
+        "text": "Lincoln 's Inn Hall"
+      },
+      {
+        "id": "T28",
+        "mention_type": "PER",
+        "span": {
+          "end": 2859,
+          "start": 2846
+        },
+        "text": "hoary sinners"
+      },
+      {
+        "id": "T30",
+        "mention_type": "FAC",
+        "span": {
+          "end": 2899,
+          "start": 2893
+        },
+        "text": "heaven"
+      },
+      {
+        "id": "T32",
+        "mention_type": "PER",
+        "span": {
+          "end": 2969,
+          "start": 2945
+        },
+        "text": "the Lord High Chancellor"
+      },
+      {
+        "id": "T36",
+        "mention_type": "PER",
+        "span": {
+          "end": 3713,
+          "start": 3706
+        },
+        "text": "players"
+      },
+      {
+        "id": "T39",
+        "mention_type": "PER",
+        "span": {
+          "end": 4184,
+          "start": 4177
+        },
+        "text": "masters"
+      },
+      {
+        "id": "T40",
+        "mention_type": "PER",
+        "span": {
+          "end": 4174,
+          "start": 4167
+        },
+        "text": "masters"
+      },
+      {
+        "id": "T42",
+        "mention_type": "PER",
+        "span": {
+          "end": 4032,
+          "start": 4019
+        },
+        "text": "the registrar"
+      },
+      {
+        "id": "T44",
+        "mention_type": "FAC",
+        "span": {
+          "end": 4474,
+          "start": 4465
+        },
+        "text": "the place"
+      },
+      {
+        "id": "T46",
+        "mention_type": "PER",
+        "span": {
+          "end": 4718,
+          "start": 4694
+        },
+        "text": "the Lord High Chancellor"
+      },
+      {
+        "id": "T47",
+        "mention_type": "LOC",
+        "span": {
+          "end": 4924,
+          "start": 4913
+        },
+        "text": "every shire"
+      },
+      {
+        "id": "T48",
+        "mention_type": "FAC",
+        "span": {
+          "end": 4886,
+          "start": 4867
+        },
+        "text": "its decaying houses"
+      },
+      {
+        "id": "T49",
+        "mention_type": "PER",
+        "span": {
+          "end": 5136,
+          "start": 5127
+        },
+        "text": "every man"
+      },
+      {
+        "id": "T50",
+        "mention_type": "PER",
+        "span": {
+          "end": 4957,
+          "start": 4937
+        },
+        "text": "its worn-out lunatic"
+      },
+      {
+        "id": "T52",
+        "mention_type": "PER",
+        "span": {
+          "end": 5395,
+          "start": 5378
+        },
+        "text": "its practitioners"
+      },
+      {
+        "id": "T53",
+        "mention_type": "PER",
+        "span": {
+          "end": 5564,
+          "start": 5545
+        },
+        "text": "the Lord Chancellor"
+      },
+      {
+        "id": "T55",
+        "mention_type": "PER",
+        "span": {
+          "end": 5786,
+          "start": 5777
+        },
+        "text": "the judge"
+      },
+      {
+        "id": "T62",
+        "mention_type": "PER",
+        "span": {
+          "end": 6105,
+          "start": 6083
+        },
+        "text": "The short-hand writers"
+      },
+      {
+        "id": "T65",
+        "mention_type": "FAC",
+        "span": {
+          "end": 6328,
+          "start": 6320
+        },
+        "text": "the hall"
+      },
+      {
+        "id": "T66",
+        "mention_type": "LOC",
+        "span": {
+          "end": 6328,
+          "start": 6308
+        },
+        "text": "the side of the hall"
+      },
+      {
+        "id": "T69",
+        "mention_type": "PER",
+        "span": {
+          "end": 6824,
+          "start": 6807
+        },
+        "text": "A sallow prisoner"
+      },
+      {
+        "id": "T70",
+        "mention_type": "PER",
+        "span": {
+          "end": 7320,
+          "start": 7306
+        },
+        "text": "the Chancellor"
+      },
+      {
+        "id": "T71",
+        "mention_type": "GPE",
+        "span": {
+          "end": 7266,
+          "start": 7256
+        },
+        "text": "Shropshire"
+      },
+      {
+        "id": "T72",
+        "mention_type": "PER",
+        "span": {
+          "end": 7422,
+          "start": 7408
+        },
+        "text": "the Chancellor"
+      },
+      {
+        "id": "T74",
+        "mention_type": "PER",
+        "span": {
+          "end": 7574,
+          "start": 7565
+        },
+        "text": "the judge"
+      },
+      {
+        "id": "T76",
+        "mention_type": "PER",
+        "span": {
+          "end": 7727,
+          "start": 7716
+        },
+        "text": "this suitor"
+      },
+      {
+        "id": "T80",
+        "mention_type": "PER",
+        "span": {
+          "end": 7954,
+          "start": 7942
+        },
+        "text": "no man alive"
+      },
+      {
+        "id": "T81",
+        "mention_type": "PER",
+        "span": {
+          "end": 8070,
+          "start": 8047
+        },
+        "text": "no two Chancery lawyers"
+      },
+      {
+        "id": "T82",
+        "mention_type": "PER",
+        "span": {
+          "end": 8190,
+          "start": 8170
+        },
+        "text": "Innumerable children"
+      },
+      {
+        "id": "T89",
+        "mention_type": "PER",
+        "span": {
+          "end": 8766,
+          "start": 8754
+        },
+        "text": "grandmothers"
+      },
+      {
+        "id": "T91",
+        "mention_type": "PER",
+        "span": {
+          "end": 8943,
+          "start": 8928
+        },
+        "text": "three Jarndyces"
+      },
+      {
+        "id": "T93",
+        "mention_type": "PER",
+        "span": {
+          "end": 8801,
+          "start": 8790
+        },
+        "text": "Chancellors"
+      },
+      {
+        "id": "T94",
+        "mention_type": "PER",
+        "span": {
+          "end": 8749,
+          "start": 8742
+        },
+        "text": "mothers"
+      },
+      {
+        "id": "T98",
+        "mention_type": "PER",
+        "span": {
+          "end": 9346,
+          "start": 9322
+        },
+        "text": "Every master in Chancery"
+      },
+      {
+        "id": "T102",
+        "mention_type": "FAC",
+        "span": {
+          "end": 9598,
+          "start": 9594
+        },
+        "text": "hall"
+      },
+      {
+        "id": "T103",
+        "mention_type": "PER",
+        "span": {
+          "end": 9616,
+          "start": 9601
+        },
+        "text": "Articled clerks"
+      },
+      {
+        "id": "T104",
+        "mention_type": "PER",
+        "span": {
+          "end": 9702,
+          "start": 9678
+        },
+        "text": "The last Lord Chancellor"
+      },
+      {
+        "id": "T110",
+        "mention_type": "PER",
+        "span": {
+          "end": 10426,
+          "start": 10420
+        },
+        "text": "no man"
+      },
+      {
+        "id": "T113",
+        "mention_type": "PER",
+        "span": {
+          "end": 10684,
+          "start": 10664
+        },
+        "text": "the wretched suitors"
+      },
+      {
+        "id": "T116",
+        "mention_type": "PER",
+        "span": {
+          "end": 11036,
+          "start": 11022
+        },
+        "text": "his own mother"
+      },
+      {
+        "id": "T118",
+        "mention_type": "FAC",
+        "span": {
+          "end": 11339,
+          "start": 11329
+        },
+        "text": "the office"
+      },
+      {
+        "id": "T121",
+        "mention_type": "FAC",
+        "span": {
+          "end": 21,
+          "start": 13
+        },
+        "text": "Chancery"
+      },
+      {
+        "id": "T122",
+        "mention_type": "GPE",
+        "span": {
+          "end": 28,
+          "start": 22
+        },
+        "text": "London"
+      },
+      {
+        "id": "T123",
+        "mention_type": "PER",
+        "span": {
+          "end": 84,
+          "start": 69
+        },
+        "text": "Lord Chancellor"
+      }
+    ],
+    "source_file": "entities/brat/1023_bleak_house_brat.ann",
+    "source_name": "LitBank"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "cc_by_4_0",
+    "source_layer": "pilot_entity_sample",
+    "source_manifest_id": "litbank_entities_manifest_100works",
+    "source_path": "Source Material/Working/raw/litbank_pilot_entity_mentions_1023_bleak_house_sample.json",
+    "source_refs": []
+  },
+  "record_type": "pilot_entity_mentions",
+  "schema_version": "content.corpus-record.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "future_entity_signals"
+    ],
+    "surface_targets": [],
+    "visibility": "hidden_runtime_support"
+  }
+}

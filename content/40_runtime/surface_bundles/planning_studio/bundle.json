@@ -1,0 +1,176 @@
+{
+  "bundle_id": "planning_studio_bundle",
+  "compactness_model": {
+    "max_summary_words": 35,
+    "no_pack_browser": true,
+    "primary_visible_home_for_templates": true
+  },
+  "description": "Planning templates and compact applied heuristics.",
+  "items": [
+    {
+      "asset_id": "emotion_rendering",
+      "data": {
+        "signals": [
+          "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+          "The draft reuses the same physiological or verbal signal for many different emotional beats.",
+          "The feeling is described internally, but it does not affect what the character does with the setting or other people."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "applied_heuristic_summary",
+      "label": "Emotion Rendering",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/emotion_rendering.json",
+      "subfamily": "writing",
+      "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_health",
+      "data": {
+        "signals": [
+          "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+          "The character moves through the scene without meaningful resistance, pressure, or tradeoff.",
+          "The scene ends in roughly the same emotional and informational state in which it began."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "applied_heuristic_summary",
+      "label": "Scene Health",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/scene_health.json",
+      "subfamily": "writing",
+      "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "show_dont_tell",
+      "data": {
+        "signals": [
+          "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+          "The prose leans on thought-summary verbs such as knew, realized, understood, or wanted instead of dramatizing the moment.",
+          "An important moment is being summarized instead of staged as an actual scene beat."
+        ]
+      },
+      "family": "heuristics",
+      "kind": "applied_heuristic_summary",
+      "label": "Show, Don't Tell",
+      "runtime_roles": [
+        "suggestion_engine",
+        "diagnostics",
+        "validation"
+      ],
+      "source_asset_path": "content/20_canonical_assets/heuristics/writing/show_dont_tell.json",
+      "subfamily": "writing",
+      "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "chapter_packet",
+      "data": {
+        "field_group_labels": [
+          "Chapter Identity",
+          "Chapter Movement",
+          "Scene Plan",
+          "Pressure and Drafting Handoff"
+        ],
+        "read_only_surfaces": [
+          "writing_studio"
+        ]
+      },
+      "family": "templates",
+      "kind": "planning_template",
+      "label": "Chapter Packet",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/chapter_packet.json",
+      "subfamily": "planning_templates",
+      "summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "planning_note",
+      "data": {
+        "field_group_labels": [
+          "Note Context",
+          "Note Content"
+        ],
+        "read_only_surfaces": [
+          "writing_studio"
+        ]
+      },
+      "family": "templates",
+      "kind": "planning_template",
+      "label": "Planning Note",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/planning_note.json",
+      "subfamily": "planning_templates",
+      "summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "scene_card",
+      "data": {
+        "field_group_labels": [
+          "Scene Identity",
+          "Scene Pressure",
+          "Scene Turn",
+          "Continuity and Handoff"
+        ],
+        "read_only_surfaces": [
+          "writing_studio"
+        ]
+      },
+      "family": "templates",
+      "kind": "planning_template",
+      "label": "Scene Card",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/scene_card.json",
+      "subfamily": "planning_templates",
+      "summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+      "visibility": "user_visible"
+    },
+    {
+      "asset_id": "sequence_refinement",
+      "data": {
+        "field_group_labels": [
+          "Sequence Scope",
+          "Order Logic",
+          "Causality and Actions"
+        ],
+        "read_only_surfaces": [
+          "writing_studio"
+        ]
+      },
+      "family": "templates",
+      "kind": "planning_template",
+      "label": "Sequence Refinement",
+      "runtime_roles": [
+        "scaffold",
+        "template"
+      ],
+      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/sequence_refinement.json",
+      "subfamily": "planning_templates",
+      "summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+      "visibility": "user_visible"
+    }
+  ],
+  "schema_version": "content.runtime-bundle.v1",
+  "surface": "planning_studio"
+}

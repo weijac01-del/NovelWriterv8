@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "discourse_presentation_ontology.schema.json",
+  "title": "Discourse Presentation Ontology Entry",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for discourse presentation entries."
+}

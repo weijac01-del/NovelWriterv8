@@ -1,0 +1,22 @@
+{
+  "id": "sequence_refinement",
+  "label": "Sequence Refinement",
+  "surface": "planning_studio",
+  "purpose": "Refine ordering, pacing, and sequence logic across the plan.",
+  "description": "Support sequence-level changes without redefining Blueprint authority.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true
+  },
+  "source_refs": [
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

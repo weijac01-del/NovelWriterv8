@@ -1,0 +1,67 @@
+{
+  "id": "emotion_rendering",
+  "label": "Emotion Rendering",
+  "surface": "writing_studio",
+  "heuristics": [
+    {
+      "id": "emotion_not_tied_to_motivation",
+      "issue_type": "ungrounded_emotion",
+      "description": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+      "feedback_template": "Tie the feeling to motivation. Make clear what the character wanted, feared, or believed that this moment threatens.",
+      "severity": "high"
+    },
+    {
+      "id": "repetitive_emotion_signals",
+      "issue_type": "repetitive_signal",
+      "description": "The draft reuses the same physiological or verbal signal for many different emotional beats.",
+      "feedback_template": "Vary the rendering. Use a mix of action, restraint, voice, image, subtext, and only occasional physical tells.",
+      "severity": "medium"
+    },
+    {
+      "id": "emotion_without_scene_interaction",
+      "issue_type": "floating_emotion",
+      "description": "The feeling is described internally, but it does not affect what the character does with the setting or other people.",
+      "feedback_template": "Externalize some of the emotion through choice, avoidance, touch, movement, or how the character handles objects and people.",
+      "severity": "medium"
+    },
+    {
+      "id": "sentiment_without_pressure",
+      "issue_type": "soft_sentiment",
+      "description": "The draft asks for feeling without enough conflict, cost, or vulnerability around the moment.",
+      "feedback_template": "Increase the pressure around the emotional beat. Feeling lands harder when it is costly, resisted, or badly timed.",
+      "severity": "medium"
+    },
+    {
+      "id": "subtext_absent",
+      "issue_type": "missing_subtext",
+      "description": "Characters announce what they feel or mean instead of letting the emotional reality leak through behavior and misalignment.",
+      "feedback_template": "Create subtext. Let the spoken line and the real emotional line differ.",
+      "severity": "medium"
+    },
+    {
+      "id": "psychic_distance_too_far",
+      "issue_type": "distance_too_far",
+      "description": "The narration stays so external or explanatory that the reader cannot feel the character's interior stakes.",
+      "feedback_template": "Move closer to the viewpoint experience with sharper interior selection, concrete noticing, and value-laden detail.",
+      "severity": "medium"
+    },
+    {
+      "id": "psychic_distance_too_close_for_moment",
+      "issue_type": "distance_too_close",
+      "description": "The draft zooms so far into feeling that forward momentum stalls.",
+      "feedback_template": "Trim interior processing and return to action sooner. Keep emotional depth, but let the scene keep moving.",
+      "severity": "low"
+    },
+    {
+      "id": "relationship_charge_missing",
+      "issue_type": "flat_relationship_emotion",
+      "description": "The scene states the relationship matters, but the interaction does not show history, vulnerability, resentment, loyalty, or asymmetry.",
+      "feedback_template": "Add a relational tell. Let the interaction reveal the specific emotional logic of this pair, not a generic feeling label.",
+      "severity": "high"
+    }
+  ],
+  "source_refs": [
+    "misc_emotion_research",
+    "show_dont_tell"
+  ]
+}

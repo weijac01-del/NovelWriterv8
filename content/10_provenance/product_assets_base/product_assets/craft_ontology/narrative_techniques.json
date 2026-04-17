@@ -1,0 +1,56 @@
+{
+  "id": "narrative_techniques",
+  "terms": [
+    {
+      "id": "foreshadowing",
+      "label": "Foreshadowing",
+      "short_description": "Earlier details quietly prepare the reader for a later turn, reveal, or consequence.",
+      "blueprint_relevance": "Useful when planting promised later payoffs in structure or chapter spine.",
+      "planning_relevance": "Helps scene cards record setup beats that should echo later.",
+      "writing_studio_relevance": "Use lightly so hints feel earned rather than obvious."
+    },
+    {
+      "id": "flashback",
+      "label": "Flashback",
+      "short_description": "A move to earlier events used to reveal context, motive, or hidden cause.",
+      "blueprint_relevance": "Best planned only when past material changes present stakes.",
+      "planning_relevance": "Flag where a backstory reveal belongs and what job it performs.",
+      "writing_studio_relevance": "Use when dramatizing the past adds value beyond summary."
+    },
+    {
+      "id": "frame_story",
+      "label": "Frame Story",
+      "short_description": "One narrative encloses another and changes how the inner story is received.",
+      "blueprint_relevance": "Relevant only if the book has an explicit layered narration design.",
+      "planning_relevance": "Use to separate outer-frame beats from inner-story beats.",
+      "writing_studio_relevance": "Maintain clear voice and transition rules between layers."
+    },
+    {
+      "id": "subtext",
+      "label": "Subtext",
+      "short_description": "The real emotional or strategic meaning sits beneath the literal words or actions.",
+      "blueprint_relevance": "Useful for dialogue and relationship design in style intent.",
+      "planning_relevance": "Scene cards can note what is spoken versus what is actually being negotiated.",
+      "writing_studio_relevance": "A key tool for avoiding on-the-nose dialogue and overexplained emotion."
+    },
+    {
+      "id": "psychic_distance",
+      "label": "Psychic Distance",
+      "short_description": "The felt closeness between the prose and a character's mind.",
+      "blueprint_relevance": "Belongs in style/editorial intent as a narrative stance choice.",
+      "planning_relevance": "Helpful when deciding whether a scene should be intimate, detached, or strategically mixed.",
+      "writing_studio_relevance": "Affects emotional intensity, clarity, and pacing."
+    },
+    {
+      "id": "story_within_story",
+      "label": "Story Within a Story",
+      "short_description": "A contained secondary narrative appears inside the main narrative and alters meaning or context.",
+      "blueprint_relevance": "Use sparingly and only when it carries real thematic or structural value.",
+      "planning_relevance": "Treat embedded stories as deliberate units with a job, not decorative inserts.",
+      "writing_studio_relevance": "Keep boundaries and relevance clear."
+    }
+  ],
+  "source_refs": [
+    "narrative_techniques"
+  ]
+}

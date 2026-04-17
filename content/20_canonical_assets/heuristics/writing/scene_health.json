@@ -1,0 +1,130 @@
+{
+  "asset_family": "heuristics",
+  "asset_id": "scene_health",
+  "asset_subfamily": "writing",
+  "display": {
+    "compact_summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+    "label": "Scene Health",
+    "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/writing_heuristics/scene_health.heuristics.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "heuristics": [
+      {
+        "description": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
+        "feedback_template": "Give the scene a concrete immediate goal. The reader should know what the viewpoint character wants before resistance really starts.",
+        "id": "scene_missing_clear_goal",
+        "issue_type": "weak_goal",
+        "severity": "high"
+      },
+      {
+        "description": "The character moves through the scene without meaningful resistance, pressure, or tradeoff.",
+        "feedback_template": "Increase friction. Add an obstacle, competing desire, withholding, interruption, or cost that makes success uncertain.",
+        "id": "scene_low_resistance",
+        "issue_type": "weak_conflict",
+        "severity": "high"
+      },
+      {
+        "description": "The scene ends in roughly the same emotional and informational state in which it began.",
+        "feedback_template": "Add a turn, reveal, setback, decision, or altered relationship state so the next scene has a reason to exist.",
+        "id": "scene_no_turn",
+        "issue_type": "missing_turn",
+        "severity": "high"
+      },
+      {
+        "description": "A proactive scene ends without a real setback, complication, or pressure increase.",
+        "feedback_template": "Make the exit costlier. A strong proactive scene usually ends in failure, partial failure, or a success that creates a worse problem.",
+        "id": "scene_disaster_too_soft",
+        "issue_type": "soft_exit",
+        "severity": "medium"
+      },
+      {
+        "description": "A fallout scene jumps straight to the next action without reaction, dilemma, or decision.",
+        "feedback_template": "Let the scene process the previous setback. Show reaction, force a dilemma, then land on a decision that creates the next goal.",
+        "id": "reactive_scene_skips_processing",
+        "issue_type": "missing_reaction_dilemma_decision",
+        "severity": "medium"
+      },
+      {
+        "description": "The scene feels adjacent to the story rather than caused by what happened before it.",
+        "feedback_template": "Tighten the because-chain. Make clear how the previous scene's outcome forces this scene into existence.",
+        "id": "scene_weak_because_chain",
+        "issue_type": "weak_causality",
+        "severity": "high"
+      },
+      {
+        "description": "The prose states or implies a problem, but the cost of failure does not feel active in the scene.",
+        "feedback_template": "Sharpen what will be lost, exposed, delayed, or worsened if the character fails here.",
+        "id": "scene_stakes_not_felt",
+        "issue_type": "weak_stakes",
+        "severity": "medium"
+      },
+      {
+        "description": "The scene does not deliver the kind of conflict, novelty, or pressure the book's premise promises.",
+        "feedback_template": "Ask what readers came for from this premise, then make the scene express some version of that promise.",
+        "id": "scene_promise_of_premise_absent",
+        "issue_type": "premise_underdelivery",
+        "severity": "medium"
+      },
+      {
+        "description": "The scene spends too long warming up or enters after the most interesting pressure has already passed.",
+        "feedback_template": "Enter closer to the pressure point. Start where the desire, conflict, or uneasy fallout becomes active.",
+        "id": "scene_entry_too_late_or_too_early",
+        "issue_type": "entry_drag",
+        "severity": "medium"
+      },
+      {
+        "description": "The scene closes cleanly without a forward-driving question, cost, or decision.",
+        "feedback_template": "End on unresolved pressure: a setback, a charged question, a decision, a reveal, or a looming consequence.",
+        "id": "scene_exit_without_pull",
+        "issue_type": "weak_exit_pull",
+        "severity": "medium"
+      }
+    ],
+    "id": "scene_health",
+    "label": "Scene Health",
+    "source_refs": [
+      "snowflake",
+      "chapter_24"
+    ],
+    "surface": "writing_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/writing_heuristics/scene_health.heuristics.json",
+    "source_refs": [
+      "snowflake",
+      "chapter_24"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "suggestion_engine",
+      "diagnostics",
+      "validation"
+    ],
+    "surface_targets": [
+      "planning_studio",
+      "writing_studio",
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

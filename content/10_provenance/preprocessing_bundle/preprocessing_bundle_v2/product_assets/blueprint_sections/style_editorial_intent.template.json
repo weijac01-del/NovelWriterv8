@@ -1,0 +1,21 @@
+{
+  "id": "style_editorial_intent",
+  "label": "Style & Editorial Intent",
+  "surface": "blueprint",
+  "purpose": "Define how the book should feel on the page.",
+  "description": "Capture voice, tone, diction, rhythm, and editorial priorities.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [],
+  "source_refs": [
+    "writing_style",
+    "show_dont_tell",
+    "narrative_techniques",
+    "literary_devices"
+  ]
+}

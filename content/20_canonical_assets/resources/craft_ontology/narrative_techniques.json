@@ -1,0 +1,100 @@
+{
+  "asset_family": "resources",
+  "asset_id": "narrative_techniques",
+  "asset_subfamily": "craft_ontology",
+  "display": {
+    "compact_summary": "Structured content asset.",
+    "label": "narrative_techniques",
+    "summary": "Structured content asset."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/craft_ontology/narrative_techniques.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "id": "narrative_techniques",
+    "source_refs": [
+      "narrative_techniques"
+    ],
+    "terms": [
+      {
+        "blueprint_relevance": "Useful when planting promised later payoffs in structure or chapter spine.",
+        "id": "foreshadowing",
+        "label": "Foreshadowing",
+        "planning_relevance": "Helps scene cards record setup beats that should echo later.",
+        "short_description": "Earlier details quietly prepare the reader for a later turn, reveal, or consequence.",
+        "writing_studio_relevance": "Use lightly so hints feel earned rather than obvious."
+      },
+      {
+        "blueprint_relevance": "Best planned only when past material changes present stakes.",
+        "id": "flashback",
+        "label": "Flashback",
+        "planning_relevance": "Flag where a backstory reveal belongs and what job it performs.",
+        "short_description": "A move to earlier events used to reveal context, motive, or hidden cause.",
+        "writing_studio_relevance": "Use when dramatizing the past adds value beyond summary."
+      },
+      {
+        "blueprint_relevance": "Relevant only if the book has an explicit layered narration design.",
+        "id": "frame_story",
+        "label": "Frame Story",
+        "planning_relevance": "Use to separate outer-frame beats from inner-story beats.",
+        "short_description": "One narrative encloses another and changes how the inner story is received.",
+        "writing_studio_relevance": "Maintain clear voice and transition rules between layers."
+      },
+      {
+        "blueprint_relevance": "Useful for dialogue and relationship design in style intent.",
+        "id": "subtext",
+        "label": "Subtext",
+        "planning_relevance": "Scene cards can note what is spoken versus what is actually being negotiated.",
+        "short_description": "The real emotional or strategic meaning sits beneath the literal words or actions.",
+        "writing_studio_relevance": "A key tool for avoiding on-the-nose dialogue and overexplained emotion."
+      },
+      {
+        "blueprint_relevance": "Belongs in style/editorial intent as a narrative stance choice.",
+        "id": "psychic_distance",
+        "label": "Psychic Distance",
+        "planning_relevance": "Helpful when deciding whether a scene should be intimate, detached, or strategically mixed.",
+        "short_description": "The felt closeness between the prose and a character's mind.",
+        "writing_studio_relevance": "Affects emotional intensity, clarity, and pacing."
+      },
+      {
+        "blueprint_relevance": "Use sparingly and only when it carries real thematic or structural value.",
+        "id": "story_within_story",
+        "label": "Story Within a Story",
+        "planning_relevance": "Treat embedded stories as deliberate units with a job, not decorative inserts.",
+        "short_description": "A contained secondary narrative appears inside the main narrative and alters meaning or context.",
+        "writing_studio_relevance": "Keep boundaries and relevance clear."
+      }
+    ]
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/craft_ontology/narrative_techniques.json",
+    "source_refs": [
+      "narrative_techniques"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "reference_summary"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

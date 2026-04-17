@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pressure_refusal_confrontation.schema.json",
+  "title": "Pressure Refusal Confrontation",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for pressure, refusal, confrontation, and escalation entries."
+}

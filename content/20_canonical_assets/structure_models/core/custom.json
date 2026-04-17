@@ -1,0 +1,60 @@
+{
+  "asset_family": "structure_models",
+  "asset_id": "custom",
+  "asset_subfamily": "core",
+  "display": {
+    "compact_summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+    "label": "Custom / Freeform",
+    "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map."
+  },
+  "governance": {
+    "overlay_applied": true,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/structure_models/custom.model.json",
+        "overlay_asset_path": "product_assets/structure_models/custom.model.json"
+      }
+    ]
+  },
+  "payload": {
+    "blueprint_targets": [
+      "story_structure",
+      "chapter_spine"
+    ],
+    "description": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+    "id": "custom",
+    "label": "Custom / Freeform",
+    "planning_targets": [
+      "chapter_packet",
+      "scene_card",
+      "sequence_refinement"
+    ],
+    "type": "structure_model"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/structure_models/custom.model.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "selection_summary",
+      "structure_model"
+    ],
+    "surface_targets": [
+      "blueprint",
+      "guided_workflow",
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

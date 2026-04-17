@@ -1,0 +1,1043 @@
+{
+  "source_name": "LitBank",
+  "source_repository": "dbamman/litbank",
+  "source_file": "entities/brat/1023_bleak_house_brat.ann",
+  "source_work": "Bleak House",
+  "source_gutenberg_id": 1023,
+  "extraction_scope": "Pilot sample from one BRAT entity annotation file",
+  "parser_notes": [
+    "Parsed BRAT text-bound entity annotations from a single LitBank file.",
+    "This pilot sample uses the surface text included in each BRAT annotation row.",
+    "Offsets are carried through directly from the source annotation file."
+  ],
+  "record_count": 60,
+  "label_distribution": {
+    "FAC": 14,
+    "LOC": 6,
+    "GPE": 3,
+    "VEH": 1,
+    "PER": 36
+  },
+  "records": [
+    {
+      "annotation_id": "T2",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 96,
+      "end_offset": 115,
+      "surface_text": "Lincoln 's Inn Hall",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "Lincoln 's Inn Hall",
+        "span": {
+          "start": 96,
+          "end": 115
+        }
+      }
+    },
+    {
+      "annotation_id": "T3",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 361,
+      "end_offset": 373,
+      "surface_text": "Holborn Hill",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "Holborn Hill",
+        "span": {
+          "start": 361,
+          "end": 373
+        }
+      }
+    },
+    {
+      "annotation_id": "T4",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 163,
+      "end_offset": 174,
+      "surface_text": "the streets",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the streets",
+        "span": {
+          "start": 163,
+          "end": 174
+        }
+      }
+    },
+    {
+      "annotation_id": "T6",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 1143,
+      "end_offset": 1153,
+      "surface_text": "green aits",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "green aits",
+        "span": {
+          "start": 1143,
+          "end": 1153
+        }
+      }
+    },
+    {
+      "annotation_id": "T7",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 1158,
+      "end_offset": 1165,
+      "surface_text": "meadows",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "meadows",
+        "span": {
+          "start": 1158,
+          "end": 1165
+        }
+      }
+    },
+    {
+      "annotation_id": "T8",
+      "layer": "entity",
+      "label": "GPE",
+      "start_offset": 1312,
+      "end_offset": 1317,
+      "surface_text": "Essex",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "GPE",
+        "text": "Essex",
+        "span": {
+          "start": 1312,
+          "end": 1317
+        }
+      }
+    },
+    {
+      "annotation_id": "T9",
+      "layer": "entity",
+      "label": "VEH",
+      "start_offset": 1465,
+      "end_offset": 1476,
+      "surface_text": "great ships",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "VEH",
+        "text": "great ships",
+        "span": {
+          "start": 1465,
+          "end": 1476
+        }
+      }
+    },
+    {
+      "annotation_id": "T11",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 1627,
+      "end_offset": 1638,
+      "surface_text": "their wards",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "their wards",
+        "span": {
+          "start": 1627,
+          "end": 1638
+        }
+      }
+    },
+    {
+      "annotation_id": "T13",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 1785,
+      "end_offset": 1820,
+      "surface_text": "his shivering little ' prentice boy",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "his shivering little ' prentice boy",
+        "span": {
+          "start": 1785,
+          "end": 1820
+        }
+      }
+    },
+    {
+      "annotation_id": "T14",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 1691,
+      "end_offset": 1711,
+      "surface_text": "the wrathful skipper",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the wrathful skipper",
+        "span": {
+          "start": 1691,
+          "end": 1711
+        }
+      }
+    },
+    {
+      "annotation_id": "T16",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 1722,
+      "end_offset": 1737,
+      "surface_text": "his close cabin",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "his close cabin",
+        "span": {
+          "start": 1722,
+          "end": 1737
+        }
+      }
+    },
+    {
+      "annotation_id": "T18",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 2053,
+      "end_offset": 2064,
+      "surface_text": "the streets",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the streets",
+        "span": {
+          "start": 2053,
+          "end": 2064
+        }
+      }
+    },
+    {
+      "annotation_id": "T19",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 2134,
+      "end_offset": 2144,
+      "surface_text": "husbandman",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "husbandman",
+        "span": {
+          "start": 2134,
+          "end": 2144
+        }
+      }
+    },
+    {
+      "annotation_id": "T20",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 2149,
+      "end_offset": 2158,
+      "surface_text": "ploughboy",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "ploughboy",
+        "span": {
+          "start": 2149,
+          "end": 2158
+        }
+      }
+    },
+    {
+      "annotation_id": "T22",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 2094,
+      "end_offset": 2112,
+      "surface_text": "the spongey fields",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "the spongey fields",
+        "span": {
+          "start": 2094,
+          "end": 2112
+        }
+      }
+    },
+    {
+      "annotation_id": "T24",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 2352,
+      "end_offset": 2369,
+      "surface_text": "the muddy streets",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the muddy streets",
+        "span": {
+          "start": 2352,
+          "end": 2369
+        }
+      }
+    },
+    {
+      "annotation_id": "T26",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 2542,
+      "end_offset": 2561,
+      "surface_text": "Lincoln 's Inn Hall",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "Lincoln 's Inn Hall",
+        "span": {
+          "start": 2542,
+          "end": 2561
+        }
+      }
+    },
+    {
+      "annotation_id": "T28",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 2846,
+      "end_offset": 2859,
+      "surface_text": "hoary sinners",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "hoary sinners",
+        "span": {
+          "start": 2846,
+          "end": 2859
+        }
+      }
+    },
+    {
+      "annotation_id": "T30",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 2893,
+      "end_offset": 2899,
+      "surface_text": "heaven",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "heaven",
+        "span": {
+          "start": 2893,
+          "end": 2899
+        }
+      }
+    },
+    {
+      "annotation_id": "T32",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 2945,
+      "end_offset": 2969,
+      "surface_text": "the Lord High Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the Lord High Chancellor",
+        "span": {
+          "start": 2945,
+          "end": 2969
+        }
+      }
+    },
+    {
+      "annotation_id": "T36",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 3706,
+      "end_offset": 3713,
+      "surface_text": "players",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "players",
+        "span": {
+          "start": 3706,
+          "end": 3713
+        }
+      }
+    },
+    {
+      "annotation_id": "T39",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 4177,
+      "end_offset": 4184,
+      "surface_text": "masters",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "masters",
+        "span": {
+          "start": 4177,
+          "end": 4184
+        }
+      }
+    },
+    {
+      "annotation_id": "T40",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 4167,
+      "end_offset": 4174,
+      "surface_text": "masters",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "masters",
+        "span": {
+          "start": 4167,
+          "end": 4174
+        }
+      }
+    },
+    {
+      "annotation_id": "T42",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 4019,
+      "end_offset": 4032,
+      "surface_text": "the registrar",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the registrar",
+        "span": {
+          "start": 4019,
+          "end": 4032
+        }
+      }
+    },
+    {
+      "annotation_id": "T44",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 4465,
+      "end_offset": 4474,
+      "surface_text": "the place",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the place",
+        "span": {
+          "start": 4465,
+          "end": 4474
+        }
+      }
+    },
+    {
+      "annotation_id": "T46",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 4694,
+      "end_offset": 4718,
+      "surface_text": "the Lord High Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the Lord High Chancellor",
+        "span": {
+          "start": 4694,
+          "end": 4718
+        }
+      }
+    },
+    {
+      "annotation_id": "T47",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 4913,
+      "end_offset": 4924,
+      "surface_text": "every shire",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "every shire",
+        "span": {
+          "start": 4913,
+          "end": 4924
+        }
+      }
+    },
+    {
+      "annotation_id": "T48",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 4867,
+      "end_offset": 4886,
+      "surface_text": "its decaying houses",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "its decaying houses",
+        "span": {
+          "start": 4867,
+          "end": 4886
+        }
+      }
+    },
+    {
+      "annotation_id": "T49",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 5127,
+      "end_offset": 5136,
+      "surface_text": "every man",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "every man",
+        "span": {
+          "start": 5127,
+          "end": 5136
+        }
+      }
+    },
+    {
+      "annotation_id": "T50",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 4937,
+      "end_offset": 4957,
+      "surface_text": "its worn-out lunatic",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "its worn-out lunatic",
+        "span": {
+          "start": 4937,
+          "end": 4957
+        }
+      }
+    },
+    {
+      "annotation_id": "T52",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 5378,
+      "end_offset": 5395,
+      "surface_text": "its practitioners",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "its practitioners",
+        "span": {
+          "start": 5378,
+          "end": 5395
+        }
+      }
+    },
+    {
+      "annotation_id": "T53",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 5545,
+      "end_offset": 5564,
+      "surface_text": "the Lord Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the Lord Chancellor",
+        "span": {
+          "start": 5545,
+          "end": 5564
+        }
+      }
+    },
+    {
+      "annotation_id": "T55",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 5777,
+      "end_offset": 5786,
+      "surface_text": "the judge",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the judge",
+        "span": {
+          "start": 5777,
+          "end": 5786
+        }
+      }
+    },
+    {
+      "annotation_id": "T62",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 6083,
+      "end_offset": 6105,
+      "surface_text": "The short-hand writers",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "The short-hand writers",
+        "span": {
+          "start": 6083,
+          "end": 6105
+        }
+      }
+    },
+    {
+      "annotation_id": "T65",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 6320,
+      "end_offset": 6328,
+      "surface_text": "the hall",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the hall",
+        "span": {
+          "start": 6320,
+          "end": 6328
+        }
+      }
+    },
+    {
+      "annotation_id": "T66",
+      "layer": "entity",
+      "label": "LOC",
+      "start_offset": 6308,
+      "end_offset": 6328,
+      "surface_text": "the side of the hall",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "LOC",
+        "text": "the side of the hall",
+        "span": {
+          "start": 6308,
+          "end": 6328
+        }
+      }
+    },
+    {
+      "annotation_id": "T69",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 6807,
+      "end_offset": 6824,
+      "surface_text": "A sallow prisoner",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "A sallow prisoner",
+        "span": {
+          "start": 6807,
+          "end": 6824
+        }
+      }
+    },
+    {
+      "annotation_id": "T70",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 7306,
+      "end_offset": 7320,
+      "surface_text": "the Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the Chancellor",
+        "span": {
+          "start": 7306,
+          "end": 7320
+        }
+      }
+    },
+    {
+      "annotation_id": "T71",
+      "layer": "entity",
+      "label": "GPE",
+      "start_offset": 7256,
+      "end_offset": 7266,
+      "surface_text": "Shropshire",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "GPE",
+        "text": "Shropshire",
+        "span": {
+          "start": 7256,
+          "end": 7266
+        }
+      }
+    },
+    {
+      "annotation_id": "T72",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 7408,
+      "end_offset": 7422,
+      "surface_text": "the Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the Chancellor",
+        "span": {
+          "start": 7408,
+          "end": 7422
+        }
+      }
+    },
+    {
+      "annotation_id": "T74",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 7565,
+      "end_offset": 7574,
+      "surface_text": "the judge",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the judge",
+        "span": {
+          "start": 7565,
+          "end": 7574
+        }
+      }
+    },
+    {
+      "annotation_id": "T76",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 7716,
+      "end_offset": 7727,
+      "surface_text": "this suitor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "this suitor",
+        "span": {
+          "start": 7716,
+          "end": 7727
+        }
+      }
+    },
+    {
+      "annotation_id": "T80",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 7942,
+      "end_offset": 7954,
+      "surface_text": "no man alive",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "no man alive",
+        "span": {
+          "start": 7942,
+          "end": 7954
+        }
+      }
+    },
+    {
+      "annotation_id": "T81",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8047,
+      "end_offset": 8070,
+      "surface_text": "no two Chancery lawyers",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "no two Chancery lawyers",
+        "span": {
+          "start": 8047,
+          "end": 8070
+        }
+      }
+    },
+    {
+      "annotation_id": "T82",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8170,
+      "end_offset": 8190,
+      "surface_text": "Innumerable children",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "Innumerable children",
+        "span": {
+          "start": 8170,
+          "end": 8190
+        }
+      }
+    },
+    {
+      "annotation_id": "T89",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8754,
+      "end_offset": 8766,
+      "surface_text": "grandmothers",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "grandmothers",
+        "span": {
+          "start": 8754,
+          "end": 8766
+        }
+      }
+    },
+    {
+      "annotation_id": "T91",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8928,
+      "end_offset": 8943,
+      "surface_text": "three Jarndyces",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "three Jarndyces",
+        "span": {
+          "start": 8928,
+          "end": 8943
+        }
+      }
+    },
+    {
+      "annotation_id": "T93",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8790,
+      "end_offset": 8801,
+      "surface_text": "Chancellors",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "Chancellors",
+        "span": {
+          "start": 8790,
+          "end": 8801
+        }
+      }
+    },
+    {
+      "annotation_id": "T94",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 8742,
+      "end_offset": 8749,
+      "surface_text": "mothers",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "mothers",
+        "span": {
+          "start": 8742,
+          "end": 8749
+        }
+      }
+    },
+    {
+      "annotation_id": "T98",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 9322,
+      "end_offset": 9346,
+      "surface_text": "Every master in Chancery",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "Every master in Chancery",
+        "span": {
+          "start": 9322,
+          "end": 9346
+        }
+      }
+    },
+    {
+      "annotation_id": "T102",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 9594,
+      "end_offset": 9598,
+      "surface_text": "hall",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "hall",
+        "span": {
+          "start": 9594,
+          "end": 9598
+        }
+      }
+    },
+    {
+      "annotation_id": "T103",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 9601,
+      "end_offset": 9616,
+      "surface_text": "Articled clerks",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "Articled clerks",
+        "span": {
+          "start": 9601,
+          "end": 9616
+        }
+      }
+    },
+    {
+      "annotation_id": "T104",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 9678,
+      "end_offset": 9702,
+      "surface_text": "The last Lord Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "The last Lord Chancellor",
+        "span": {
+          "start": 9678,
+          "end": 9702
+        }
+      }
+    },
+    {
+      "annotation_id": "T110",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 10420,
+      "end_offset": 10426,
+      "surface_text": "no man",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "no man",
+        "span": {
+          "start": 10420,
+          "end": 10426
+        }
+      }
+    },
+    {
+      "annotation_id": "T113",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 10664,
+      "end_offset": 10684,
+      "surface_text": "the wretched suitors",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "the wretched suitors",
+        "span": {
+          "start": 10664,
+          "end": 10684
+        }
+      }
+    },
+    {
+      "annotation_id": "T116",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 11022,
+      "end_offset": 11036,
+      "surface_text": "his own mother",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "his own mother",
+        "span": {
+          "start": 11022,
+          "end": 11036
+        }
+      }
+    },
+    {
+      "annotation_id": "T118",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 11329,
+      "end_offset": 11339,
+      "surface_text": "the office",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "the office",
+        "span": {
+          "start": 11329,
+          "end": 11339
+        }
+      }
+    },
+    {
+      "annotation_id": "T121",
+      "layer": "entity",
+      "label": "FAC",
+      "start_offset": 13,
+      "end_offset": 21,
+      "surface_text": "Chancery",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "FAC",
+        "text": "Chancery",
+        "span": {
+          "start": 13,
+          "end": 21
+        }
+      }
+    },
+    {
+      "annotation_id": "T122",
+      "layer": "entity",
+      "label": "GPE",
+      "start_offset": 22,
+      "end_offset": 28,
+      "surface_text": "London",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "GPE",
+        "text": "London",
+        "span": {
+          "start": 22,
+          "end": 28
+        }
+      }
+    },
+    {
+      "annotation_id": "T123",
+      "layer": "entity",
+      "label": "PER",
+      "start_offset": 69,
+      "end_offset": 84,
+      "surface_text": "Lord Chancellor",
+      "normalized_object": "EntityMention",
+      "normalized_fields": {
+        "mention_type": "PER",
+        "text": "Lord Chancellor",
+        "span": {
+          "start": 69,
+          "end": 84
+        }
+      }
+    }
+  ]
+}

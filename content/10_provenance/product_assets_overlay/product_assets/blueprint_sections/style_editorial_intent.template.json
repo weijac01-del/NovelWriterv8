@@ -1,0 +1,137 @@
+{
+  "id": "style_editorial_intent",
+  "label": "Style & Editorial Intent",
+  "surface": "blueprint",
+  "purpose": "Define how the prose should feel, what it should privilege, and what it should avoid.",
+  "description": "A practical style brief for voice, tone, diction, dialogue, imagery, and exposition choices.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "narrative_stance",
+      "label": "Narrative Stance",
+      "fields": [
+        {
+          "id": "pov_and_distance",
+          "label": "POV and Psychic Distance",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State who sees the story and how close the prose sits to their mind."
+        },
+        {
+          "id": "tense_and_temporal_feel",
+          "label": "Tense and Temporal Feel",
+          "type": "short_text",
+          "required": false,
+          "help_text": "Example: close third past with occasional compressed summary between dramatized scenes."
+        },
+        {
+          "id": "narrator_attitude",
+          "label": "Narrator Attitude",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Detached, intimate, ironic, lyrical, blunt, tender, severe, or similar."
+        }
+      ]
+    },
+    {
+      "id": "prose_texture",
+      "label": "Prose Texture",
+      "fields": [
+        {
+          "id": "diction_register",
+          "label": "Diction Register",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Concrete words, degree of ornament, technicality, slang, formality, and image density."
+        },
+        {
+          "id": "sentence_rhythm",
+          "label": "Sentence Rhythm",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What kind of cadence should dominate, and when should it change?"
+        },
+        {
+          "id": "imagery_policy",
+          "label": "Imagery Policy",
+          "type": "long_text",
+          "required": false,
+          "help_text": "State what kinds of images recur and what kinds feel wrong for this book."
+        },
+        {
+          "id": "default_scene_texture",
+          "label": "Default Scene Texture",
+          "type": "long_text",
+          "required": false,
+          "help_text": "State what a normal good page should feel like before special moments intensify or simplify the prose."
+        }
+      ]
+    },
+    {
+      "id": "dialogue_exposition_and_interiority",
+      "label": "Dialogue, Exposition, and Interiority",
+      "fields": [
+        {
+          "id": "dialogue_norms",
+          "label": "Dialogue Norms",
+          "type": "long_text",
+          "required": true,
+          "help_text": "How direct, compressed, subtext-heavy, witty, formal, or overlapping should speech feel?"
+        },
+        {
+          "id": "exposition_policy",
+          "label": "Exposition Policy",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What information should be dramatized, what may be summarized, and what should stay implicit?"
+        },
+        {
+          "id": "interiority_policy",
+          "label": "Interiority Policy",
+          "type": "long_text",
+          "required": false,
+          "help_text": "How often should the prose name thought versus imply it through selection, action, or image?"
+        }
+      ]
+    },
+    {
+      "id": "editorial_guardrails",
+      "label": "Editorial Guardrails",
+      "fields": [
+        {
+          "id": "must_preserve_style_qualities",
+          "label": "Must-Preserve Style Qualities",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Short qualities worth protecting in revision."
+        },
+        {
+          "id": "avoidances",
+          "label": "Avoidances",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Common drift to avoid.",
+          "placeholder": "generic fantasy diction, on-the-nose dialogue, exposition blocks, repeated body-language tics"
+        },
+        {
+          "id": "line_level_drift_signals",
+          "label": "Line-Level Drift Signals",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Brief labels for the line-edit failures that most often pull this book off-style."
+        }
+      ]
+    }
+  ],
+  "source_refs": [
+    "writing_style",
+    "show_dont_tell",
+    "narrative_techniques",
+    "literary_devices"
+  ]
+}

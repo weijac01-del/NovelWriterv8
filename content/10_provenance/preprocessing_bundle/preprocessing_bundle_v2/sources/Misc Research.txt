@@ -1,0 +1,1025 @@
+
+Go to writing
+r/writing
+•
+6y ago
+jefrye
+aka Jennifer
+
+On Writing Emotion: How to Show, not Tell
+Discussion
+For many of us, emotion is the heart of storytelling. Yet we’ve all (likely) looked at something we’ve written and realized that it’s just not working on an emotional level, with no idea what went wrong.
+
+So often, “what went wrong” is that we’re telling, and not showing. “Telling” increases psychic distance between the reader and the characters and makes it hard to elicit an emotional response. But how, exactly, can we “show” emotion in a way that resonates with readers?
+
+In this post, I’m going to break down four techniques often used to convey character emotion, roughly organized from most tell-y to most show-y.
+
+1. Naming the emotion. In this approach, the author states the character’s emotion by using it as an adjective or adverb, personifying it, or otherwise “naming” it. Some examples:
+
+Amy was angry. “How dare you!”
+
+“How dare you!” Amy said angrily.
+
+Anger flashed across Amy’s face. “How dare you!”
+
+How easy is it? Arguably the easiest. New writers, in particular, seem to rely on this as their default because it's so straightforward.
+
+How interesting/evocative is it? Not very. Different people show emotion in different ways, and merely stating the emotion does little to show what’s happening or demonstrate the character’s personality. Furthermore, it’s often too straightforward: there’s zero subtext, which can be boring.
+
+When should it be used? Rarely, especially if the emotion is one the reader is expecting (or can infer through subtext). In fact, naming the emotion can often weaken an otherwise-strong sentence or passage. In the examples above, for instance, the dialogue alone is likely enough to clue in most readers that the speaker is angry--it’s repetitive for the author to spell it out. This technique should generally be reserved for cases when the author feels a need to either highlight or clarify an unexpected emotional reaction.
+
+2. Using said-isms. In this approach, the author replaces the dialogue tag “said” with something more creative. Many writers seem to think that this is an easy way to “show,” but it’s actually a way of “telling” the reader how to read the dialogue. Some examples (this is a good time to note that, while “anger” is a loose theme, my examples aren’t meant to be synonymous with one another):
+
+”How dare you!” Amy screamed.
+
+”How dare you!” wailed Amy.
+
+Amy shrieked, “How dare you!”
+
+How easy is it? Also fairly easy. In fact, if a writer is having difficulty coming up with a dialogue tag that is “creative enough”--tags like “gurgled” or “hummed” or “avowed” or “phonated”--there is a good chance it is too creative and will be distracting to readers.
+
+How interesting/evocative is it? Again, not very. By itself, a said-ism is unlikely to paint a vivid picture or show a character’s personality.
+
+When should it be used? This is a can of worms I don’t really want to open, but suffice to say that using said-isms to convey emotion is rarely, if ever, effective. Additionally, keep in mind that simply using “said” is unlikely to take the reader out of the story or rob the scene of its emotional impact--”said” is a perfectly fine choice that is often the best option.
+
+3. Showing the physical/physiological reaction. In this approach, the author focuses solely on the effect the emotion is having on the character.
+
+”How dare you!” said Amy, her heartbeat pulsing in her ears.
+
+The color drained from Amy’s face. “How dare you!”
+
+”How dare you!” Amy clenched her fists.
+
+How easy is it? This is noticeably more difficult to pull off than the prior two techniques. Not only is it often hard to remember/imagine how an emotion feels, but the author also has to believably translate that emotion to a specific character.
+
+How interesting/evocative is it? The reader is finally getting a glimpse into the characters, who are hopefully starting to feel more real and unique.
+
+When should it be used? While this may be more “show-y” than the first two techniques, it should still be used with caution. If characters are constantly experiencing pounding hearts or sweating palms or tightening throats or dropping stomachs, it can seem repetitive, melodramatic, and/or cliche (and also...maybe the character should see a doctor?). Writers probably ought to reserve this for the most intense emotional reactions. Additionally, the author needs to be careful when it comes to point-of-view: if Amy is not the POV character, the first example would be out of place.
+
+4. Showing the external action. In this approach, the author shows the emotion through the character’s interactions with the setting/other characters. It’s about as close to “showing” as an author can get. Some examples:
+
+Amy gripped the champagne flute so tightly her knuckles went white. “How dare you!”
+
+“How dare you!” Amy grabbed the first thing she could find--a hairdryer on the bathroom counter--and hurled it at John’s head.
+
+Metal rasped on metal as Amy drew her sword. “How dare you!”
+
+How easy is it? As you can probably tell from the deteriorating quality of my examples, this is the most difficult to pull off. It requires the most reliance on subtext and the greatest understanding of human behavior. If an author gets it wrong, characters can seem erratic, ridiculous, and generally unbelievable.
+
+How interesting/evocative is it? Done correctly, this is the most interesting method of showing emotion. It grounds the character in a scene and creates a more immersive experience for the reader. It also allows the reader to figure things out for themselves through the subtext of the character’s actions (which can be much more subtle and interesting than the examples I’ve given).
+
+When should it be used? If it’s not clear already, I think this should be a writer’s primary tool for showing character emotion. (I should probably note that, for consistency, my examples have been paired with dialogue as “action beats.” However, I’m not saying that every piece of dialogue needs an action beat--in fact, these techniques can be used independent of dialogue.) Using this technique can also help writers struggling with “white room syndrome.”
+
+Lest you think the examples I gave were too obvious or one-note, let’s look at some other examples with more nuanced emotions:
+
+Nervousness:
+
+“Is that a yes?” José looked nervous.
+
+José whispered, “Is that a yes?”
+
+“Is that a yes?” José said, his heart racing.
+
+José tried to be discreet as he wiped his sweaty palms against his slacks. “Is that a yes?”
+
+Disgust:
+
+Dan looked disgusted. “You’re going to eat this?”
+
+“You’re going to eat this?” cringed Dan.
+
+His nose wrinkling, Dan asked, “You’re going to eat this?”
+
+Dan pushed back his own plate as if the squid was on the verge of reanimation. “You’re going to eat this?”
+
+Wistfulness:
+
+“I remember being young once,” Nghia said wistfully.
+
+Nghia lamented, “I remember being young once.”
+
+Nghia’s eyes got a far-off look. “I remember being young once.”
+
+“I remember being young once.” Nghia picked up a faded, framed photograph and brushed dust from the glass.
+
+Some final thoughts:
+
+The distinctions I’ve made are a little arbitrary. There aren’t any actual “writing rules” that distinguish these techniques. While I hope this will help some of you better communicate your character’s emotions, I don’t intend this to be read as a set of rules about--or even a comprehensive guide to--writing emotion. As such, most authors will use a combination of these techniques, often in a single sentence or paragraph. Variety is the spice of life!
+
+Know your genre. Middle Grade readers, for instance, won’t be able to pick on highly nuanced subtext; conversely, naming emotions may be too heavy-handed and on-the-nose for readers of adult literary fiction. Be familiar with your intended audience and the conventions in your genre, and keep that in mind as you’re choosing how to portray emotion.
+
+=====
+
+How can you show a platonic relationship between the opposite gender.
+
+
+HarperSilvertongue17
+•
+7y ago
+Forgive my long post, but I can actually speak on this as someone who really only likes to write platonic relationships in their work. This is also writing under the assumption that we want just a friendship between the two, and not a romance (if the characters naturally fall in love throughout the story, do it!)
+
+Firstly, our culture hard-wires us into believing that should two people of the opposite gender meet, it must be because of attraction (even though statistically that's not true. Think about it: how many people of the opposite gender/gender of your attraction do you actually start flirting or start relationships with? You're more likely to be friends with someone of any gender than you are to be romantically involved in them). So we have this predisposition to start writing people of opposite genders like they are attracted to one another. We also have a tendency to read into dialogue with the assumption that it has to be low-key flirting that will lead to romance. Suddenly, "hey, wanna come to my house and play games" is said in an alluring voice with sexy-saxaphone background music, because why else would a girl ask a guy to come over to her house to play on her old N64?
+
+Secondly, there's actually this thing called platonic love. It's not romantic love or even sexual attraction, but can definitely come across as it. This is the friend you would never kiss on the lips, but would definitely kiss on the forehead to comfort them. It's the friendship where you would never hug them to show that you're into them, but you'd hug them forever if they were crying. They are the BFF you would take a bullet for, the BFF you would run over to their house in the middle of the night without a second thought if they needed you. Essentially, it's a BFF relationship without the kissing, flirting and everything else. Now, everything I just told you comes across as a romantic relationship (and is why so many platonic friendships in different medias of fiction are interpreted as "romantic" by fans).
+
+The relationship between Judy Hopps and Nick Wilde in "Zootopia" is a phenomenal platonic relationship between opposite genders: they banter, but do not flirt. They care about each other, but neither makes a pass at the other (nor has any intention). Their conversations have each character wanting something, but that "something" is not the other person's affection (I know it's a movie and not a piece of writing, but they did a really good job with the relationship).
+
+So, the trick that I have told people is to write like the people are the same gender initially (keeping the personalities the same), and then change the pronouns. If that doesn't work for you, try practicing a dialogue between you and your opposite-gendered friends. Most likely, that conversation will not have romantic undertones nor will it lead to a romance at the end.
+
+Aaaaand thank you for coming to my TedTalk!
+
+===================
+
+
+character
+Editing Locked
+1.2K views • 0 edits • latest by GulDucat 6 years ago
+Character: A Method Approach
+Creating characters is one of the most, if not the most important aspect in creating a good story. Characters are your bread and butter - the pieces of story that you create in your mind and the pieces that other people relate to and talk about. Whether you love or hate characters like Jay Gatsby, Scout Finch, or Harry Potter, their respective authors spent hours making them come alive as relatable human beings. That's now your job, too - to use your words to create believable lives in your fictional world.
+
+Bone Structure
+TL; DR: This link contains a template to help organize the details about your characters. Use as much or as little of it as you'd like, and feel free to add your own unique categories.
+
+Before I go into more detail, I want to add a little disclaimer. Depending on your story, it's not necessary to immediately include all the information in your story that you invent (in some cases parts of your character's background might be left out entirely). However, as a writer you must know all the minute details about your characters if you want them to seem realistic and consistent. Take The Great Gatsby for example. Readers might not know in the beginning why the title character spends so much money throwing extravagant parties at his own expense, but Fitzgerald did.
+
+In order to understand a character's actions within a story, we have to understand their motivation. Where do the actions come from? Take a person's physical make-up. There are very different ways in which a healthy person and a sick person present themselves (Unbreakable by M. Night Shyamalan is a good example of this concept). Is your character fat? Athletic? Does he hate the size of his nose or have a bum leg? All of that will affect his outlook on the world and his interactions with other people. Maybe she's like a Greek god - a perfect physical specimen of humanity. In that case, she'll have a different background that will change who she is and how she interacts within your story. Romeo and Juliet wouldn't be the same story if its characters were adults, rather than hormone-driven young teens.
+
+The same holds true for a character's background (their childhood home, schooling, jobs growing up) and their outlook or psychology (dreams, ambitions, secrets). These three dimensions build on each other and should be built up before you ever put a pen to paper on your novel itself. If you can't write a one page biography about your main character, how do you expect to write an entire novel about him?
+
+What's in a Name?
+Ok, so you've read all that and now you want to jump in. Great. You sit down with your character template and you're ready to go. Except you're stuck. How the heck do you come up with a good name? Don't stress out about it too much, but the fact is that character's names do make a difference based on the associations involved. If you're writing historical fiction, a name like Cornelius or Erasmus might be fitting. They probably wouldn't work as well for a novel about a hip New Yorker (unless your story were about how that New Yorker rebelled against his extremely strict aristocratic family to strike out on his own).
+
+Names either confirm or contradict previous associations your readers have, and you can and should deliberately use this to your advantage (Think Chuck vs. Charles, Jonathan vs. Jack, or Priscilla vs. Peggie).
+
+A few things to avoid, however. While it may be acceptable in comic books, think about how many people with alliterating names that you know in real life. My guess is not very many. Also try to avoid giving characters similar names to each other. If your male leads are named Karson, Kolton, Karter, and Kerry, you might need to rethink that in order to help your readers keep the characters separate in their own heads. Even initials - like having a minor character named Ron Smithson and an antagonist named Rich Sampson - should be avoided. The more you do to help your readers, the more likely they are to read your book cover to cover and pass on the recommendation to their friends.
+
+Observe the World Around You
+As with any creative art, technique and guides like this can only take you so far. At a certain point, some writers will create engaging and believable characters while others will create cardboard cutouts. The simplest way to improve this problem is to look at the world around you. Everyone you see in your daily life is fair game for your stories. Spend time people watching. Make up stories about them in your head. Try to sketch out the distilled essence of how they look.
+
+Myths often contain characters meant to be archetypes or the embodiment of specific qualities. It never hurts to stock up on your knowledge of these types of stories to help develop your own characters. That advice holds true on a broader scale. Read, read, and READ. The more books and stories you read or movies you watch, the better understanding you develop of character, development, and interaction.
+
+Try to make time to create miscellaneous characters on a regular basis. You never know what sketch might inspire your next project.
+
+Round Hole? Use a Round Peg
+It sounds simple and obvious, but make sure that your character fits the story you're trying to tell. The plot of your story is controlled as much by the characters you place in its setting as by the events you occur. If you try to push your characters into situations that make no sense for them to be in, they will rebel and your story will fail. As a writer, this often means you have to be flexible enough to give up your starting ideas or characters in favor of better, stronger ones that fit the story better.
+
+In other words, your characters should be able to perform the actions that you set out for them in your plot. In Harry Potter, it was entirely conceivable at the time the 6th book came out that spoilers Snape could kill Dumbledore. If Ron or Hermione did the same, however, it would defy six books worth of lore. Another example would be trying to place Holden Caufield in the plot of First Blood. Don't strain your audience's suspension of disbelief. You'll lose your readers if you have characters act in ways that defies logic or the way you've built up your story.
+
+That being said, surprising your readers is an entirely desirable thing, but you should surprise them in a way that makes them think you're clever, instead of thinking you're an idiot. Going back to Harry Potter, the plot twist in book 6 is that Snape kills Dumbledore. The plot twist in book 7 is that Dumbledore told him to, and that Snape played along out of his loyalty and his love for Lily Potter. That is the kind of surprise you should be going for in your own works. Make your characters fit their roles, and fit the plot.
+
+Show Don't Tell!!
+This is the most basic piece of writing advice ever given, and it's still the most forgotten. Don't feel bad though. Everyone makes this mistake on a regular basis.
+
+Following my own advice, I'm including a piece of Norse mythology here to illustrate the power of showing vs. telling. Loki, in an effort to save himself, has put the god's apples of youth in the hands of their enemies. Without the apples, the gods have begun to age rapidly and in their panic have called a council to set things right.
+
+"It is true," said Loki, "that I walked out of Asgard with Idun. But then I had no choice." Loki told them how the eagle that had carried him off when he was trekking in Midgard [the land of men] was none other than the giant Thiazi. "And I had to agree to those threats to escape with my life," said Loki.
+
+"Did you have to fulfill them?" asked Odin.
+
+Loki's eyes gleamed, red and green.
+
+"Since you consort with eagles," said Odin, "we'll draw a blood-eagle on your back."
+
+"No," said Loki, and he shrank before Odin's savage eye.
+
+"And your rib-cage will spring apart."
+
+"No," said Loki, cowering.
+
+"Like wings," said Odin, and his teeth were clenched.
+
+"I will find Idun and her apples," said Loki. "If Freyja will lend me her falcon skin, I'll fly at once into Jotunheim [the land of the giants]. I swear it."
+
+Then Odin shook and released Loki, and Freyja, beautiful Freyja, her face like a pouch now and her hair falling out, went directly to her hall with him. She pulled down the falcon skin hanging over one of the beams.
+
+"You're not quite so beautiful now that you're bald," said Loki.
+
+Freyja said nothing. Her body shook. She wept tears of gold and handed Loki the falcon skin. Taken from *The Norse Myths** by Kevin Crossley-Holland*
+
+There's a lot going on in this, so let's take a second to analyze it. Even without a knowledge of Norse myth, these characters has been made clear enough with this simple exchange. For those who don't know, Odin has only one eye - a fact that readers are reminded of in this passage. Rather than go through a laundry list of boring physical characteristics that most readers would skip or ignore anyways, the images of the gods are left for the readers to create save for the most important and relevant details.
+
+The personality traits of the characters are also shown through this scene. Loki's selfishness is what created the problem. The author never has to tell us that Loki thinks only for himself. We see it ourselves when he is willing to trade the lives of the gods in order to escape the giant Thiazi. His fear of the powerful Odin is also made clear when his excuses quickly turn to cowering once threatened. One of the most telling pieces of characterization occurs at the very end. Loki does not leave without taunting Freyja, a goddess known mainly for her beauty and the lust which it inspires, on how ugly she has become.
+
+All of this is a lot more interesting to read than paragraphs describing character traits or facial features. These are the things that engage your readers and these are the things that your reader remembers long after they've closed your book. Go through your own writing. Are there any instances where you pause the action to talk about something unimportant? Do you bombard reader by trying to paint a portrait every time you introduce a character? While there are places where description is necessary, it shouldn't be there to take up space. SHOW YOUR CHARACTERS IN ACTION, DON'T JUST TELL ABOUT THEM.
+
+
+
+
+Character Template
+Updated automatically every 5 minutes
+Name:
+
+Job:
+
+Age:
+
+Height:
+
+Weight:
+
+Hair:
+
+Eyes:
+
+Voice:
+
+Scars:
+
+Emotional:
+
+Childhood home:
+
+Background:
+
+Born:
+
+Birthplace:
+
+Astrological sign:
+
+Parents:
+
+Siblings:
+
+Marital status:
+
+Spouse name:
+
+Children:
+
+Influences:
+
+School:
+
+College:
+
+First job:
+
+Others:
+
+Present job:
+
+Philosophy:
+
+Ambitions:
+
+Fantasies:
+
+Favorite Color:
+
+Closest friends:
+
+Acquaintances:
+
+Enemies:
+
+Is afraid of:
+
+Sees self as:
+
+Is seen as:
+
+Best character traits:
+
+Worst character traits:
+
+Most important thing to know:
+
+Darkest secret:
+
+How far will he go:
+
+Problems at beginning:
+
+Present problem:
+
+How will it get worse:
+
+
+
+
+World Building
+World building has some things in common with creating the setting, but there are differences. World building is on a larger scale than setting. It will deal with the literal size of your world, the places and peoples on it, what resources are available.
+
+Note: Not every story, or every writer, needs or wants the same amount of world building. Tolkien did a huge amount of world building, but you do not have to do the same amount to have a good story. Generally, you need only consider this if you are writing some form of fantasy or science fiction. In addition, I am going to assume you are writing some type of fantasy or science fiction if you are reading this page. Finally, on this page, there will be questions to consider when building the world your story is set in. You do not need to consider every question. You can leave some until later, to see if it ever comes up. You can ignore some altogether, and never answer them, just leave it to the reader (or perhaps a sequel) to fill in the blanks. How much effort you put into this is entirely up to you, and more effort does not instantly mean a better book.
+
+Our Earth
+An alternate Earth
+A different planet
+Our Earth
+When first building the world your story takes place in, there are a few things to consider. The first is Where?
+
+Does your story take place on our Earth? An alternate Earth? A different planet?
+
+If you have an idea in your head for a story, then this part has probably already been answered. Lets assume, for the moment, that you have chosen to set it on our Earth.
+
+But now we zoom farther in. All right, its on Earth. But where? If you're book is set on our Earth, the you generally want to pick a city or country as your character's base. This will be their home turf.
+
+Alternate Earth
+But what about an alternate Earth?
+
+Well, first, you have to decide what is different about it? The difference I have seen most often is the addition of intelligent non-human races, either on our Earth or out in space. But there are some questions you should think about. Examples include;
+
+How often do the different races meet?
+Are they friendly? Neutral? Hostile?
+What is their culture like?
+How do they communicate with us?
+What is their language like?
+How many of them are their?
+What do they want from us?
+What do we want from them?
+Or maybe there is no other race? Perhaps some major event went differently in this other Earth? First thing to consider is what event? The event in questions lets you know a few things about the world. How far back the event is, for instance, tells you how different the world could be, as a result. The could is important. Just because an something hundreds, or possibly thousands of years ago happened a different way, doesn't necessarily mean the world will be radically different.
+
+So what did or did not happen?
+
+Perhaps America lost their War for Independence.
+
+Because of that, did Britain manage to maintain control of the rest of their Empire?
+
+Meaning Germany would be defeated much quicker in 1914, resulting in a possible 0 world wars and Britain as the leading power in the world?
+
+Or perhaps Columbus never discovered the new world?
+
+Or he did, but the Native American tribes manage to defeat the settlers?
+
+Hell, did some dinosaurs survive the event that brought their extinction?
+
+Now, lets pretend some dinosaurs survived extinction. If you were writing a novel along those lines, there are a lot of things you would need to think about.
+
+How did they survive for?
+Did they survive until humankind evolved?
+2.1. Did humankind evolve?
+2.2. How did we survive with dinosaurs about?
+What other events went different with dinosaurs around?
+What relationship do we have with them?
+4.1 Did we harness them as we did horses and oxen?
+4.2. Is there a mutually beneficial relationship between us?
+4.3. Or did they enslave us?
+4.4. Is their segregation between dinosaurs and humanity?
+4.5. Are we at war?
+All of this is entirely up to you, the writer.
+
+A different planet
+How similar to Earth?
+Are there humans?
+If yes, how long?
+If no, who?
+
+Water:land ratio
+
+Size
+
+Sun(s)? Size, colour, orbit time.
+
+Moon(s) Size, colour, orbit time.
+
+Stars. Brightness, size, number.
+
+Gravity
+
+Plants
+
+Animals
+
+Civilisation
+
+Cultures
+
+Wars? How long ago, how many?
+
+Who won, who lost?
+
+Seasons, tides, wind.
+
+Magic & Technology
+"Any sufficiently advance technology is indistinguishable from magic." - Arthur C. Clarke.
+
+When thinking about the magic or technology (or both) used in your story, there are yet more questions to ask yourself.
+
+The first is where does it come from.
+
+In the case of magic, is it a gift from some god or gods to their followers? Is it the energy of of the world itself? Is it the life, energy or even sanity of the person using it? Some other source, perhaps sinister, perhaps not?
+
+For technology, are there nanobots? Faster than light travel? What are the energy requirements, and how are they met? How long has this technology been around? Did humanity (or whatever other species you have introduced) discover it? Or was it given to them? Who gave them it, and why?
+
+The second is how is it used.
+
+Do you need to say the magic words? Visualise what you want the magic to do? Do you need some sort of equipment, such as a wand, staff or other paraphernalia?
+
+Do the engines need time to cool down after each subspace jump? Do the high energy weapons need time to recharge? Do you need a license from the Galactic Alliance to own certain weapons/ships/robots?
+
+The third is what it can do.
+
+Can it be used to create fire? Or does it bend sunlight to create a flame? Can it be used to breathe underwater? Or in space?
+
+Can the nanobots actually make you younger, or only look it? Can you grow organs in a lab?
+
+Along with that is what can't the magic do.
+
+Can it raise the dead? Rewind time?
+
+Can you give someone bionic enhancements to completely replace a lost limb? Can you replace damaged parts of someone's brain?
+
+
+plot
+Editing Locked
+801 views • 0 edits • latest by GulDucat 7 years ago
+Put very simply, plot is things that happen in your story. There are a number of theories about plot, the most famous probably being Joseph Campbell's monomyth (hero's journey) concept. There is also the idea of there being only seven plots in Western Civilization popularized by Christopher Booker. Brandon Sanderson discusses three basic plot types in his lecture series. There are also two "Seven Point Plots", one explained by Algis Budrys and the other explained by author Dan Wells. An important thing to consider when developing your plot is the relationship - or the conflict - between events in your story and the characters and the setting.
+
+Joseph Campbell wrote his book The Hero with a Thousand Faces in 1949. In it, he argues that there is a fundamental monomyth underlying mythology and storytelling. He draws on a number of ancient examples (focused on Western Civilization) to provide the steps in what he called the hero's journey. Those steps are (from wikipedia) "The hero's journey" begins in the ordinary world. He must depart from the ordinary world, when he receives a call to adventure. With the help of a mentor, the hero will cross a guarded threshold, leading him to a supernatural world, where familiar laws and order do not apply. There, the hero will embark on a road of trials, where he is tested along the way. The archetypal hero is sometimes assisted by allies. As the hero faces the ordeal, he encounters the greatest challenge of the journey. Upon rising to the challenge, the hero will receive a reward, or boon. Campbell's theory of the monomyth continues with the inclusion of a metaphorical death and resurrection. The hero must then decide to return with this boon to the ordinary world. The hero then faces more trials on the road back. Upon the hero's return, the boon or gift may be used to improve the hero's ordinary world, in what Campbell calls, the application of the boon. Campbell drew from Carl Jung's theories to construct his ideas,
+
+Christopher Booker released his book The Seven Basic Plots: Why We Tell Stories in 2004. In it, he argues that there are seven basic storylines. He draws on a number of ancient and modern examples, including several from Japanese culture. He also discusses the "rule of three" in which uses of three objects or events is used to demonstrate various concepts in story. The seven basic plots are (from wikipedia): Overcoming the monster, Rags to Riches, The Quest, Voyage and Return, Comedy, Tragedy, and Rebirth. Each of these basic plots has a series of steps involved, some required and others optional.
+
+Brandon Sanderson discusses plot and argues for three basic structures: The Hero's Journey, the Rags to Riches, and the Underdog Sports Story. The Hero's Journey follows Campbell's approach and structure. Rags to Riches echoes Booker's structure under the same title. The third, the Sports story, he explains by referencing Orson Scott Card's novel Ender's Game.
+
+Algis Budrys seven point plot is as follows (from Writing to the Point): 1. Character 2. in context (setting) 3. with a problem 4. effort to solve 5. unexpected failure (repeat 4&5 at least 3x) 6. Victory (or death) 7. Validation. This book is a brilliant work on storytelling and is a brief and simple read, but is difficult to find. Budrys said that "A story subjects its characters to a process: to a growing up, or an enlightenment, or in the case where a villain is the central character, to an enlightenment and a disaster." He makes the argument that these seven steps are anticipated by western readers, and so "the manuscript is not the story". As long as the story itself is complete, the manuscript can only show a slice of the actual plot to the readers.
+
+Dan Wells explains the seven point plot he follows in a Writing Excuses podcast as well as in a lecture available on youtube. Briefly, his seven points are: Hook, Plot Turn One, Pinch One, Midpoint, Pinch Two, Plot Turn Two, Resolution. He argues that this applies regardless of genre, but that understanding genre tropes is critical to applying this method. A hook in an action story is very different than the hook in romance, for example. Wells argues for at least two failures for each successful attempt at resolution in the plot.
+
+It is important to consider that none of these should be viewed as prescriptive. They are useful structuring tools, valuable approaches to seeking out solutions if the plot isn't working, great for brainstorming and plotting. Trying to force a story onto these structures, however, might result in an artificial and contrived story. Plot structure is a valuable tool in the writer's toolkit, but reading extensively and thinking about these concepts in relation to what is both read and written is a better approach.
+
+
+This entire comment is a massive spoiler for The Hunger Games and The Murder Of Roger Ackroyd. I'm not spoiler tagging anything, because I like being able to use formatting, the series ended years ago, and it would be deucedly inconvenient to tag the whole post like a redacted CIA document.
+
+Ready?
+
+Good.
+
+The absolute worst execution of a first-person viewpoint narrator keeping secrets I have ever seen was at the climax of the Hunger Games trilogy. Now, I'm sure there were a lot of people who didn't notice the sleight-of-hand trick, because they were too immersed in the story to recognize what the author did, and that honestly speaks very well of the way the author drew readers into the world and the characters. I'm not here to bash the series, but that is the closest I've ever gotten to actually throwing a book across the room, once I re-read the scene after noticing something felt really, really off about it. Not because what happened seemed particularly out of character, or didn't make sense, but because...
+
+Katniss Everdeen's first person narration entirely drops her internal thoughts (opinions, musings, etc., as opposed to merely describing things and events) for 2-4 pages, so it can make her extremely unexpected action at the end of those pages shocking as hell.
+
+For context, this is a series where the reader has, by this point, spent 2.95 books of a trilogy being dragged through seemingly the majority of the surface thoughts of Katniss' mind, since she's the sole first-person narrator and the protagonist, and favors a nearly stream-of-consciousness narration style. We hear everything. Everything from her opinions and worries about stuff from politics and fashion to public persona and agonizing over which boy to take in the love triangle, her little doubts about the next action she should take, and her regrets about some of the actions she did take. That's fine. She's actually a rather engaging first-person narrator, and hearing her internal musings about even stuff that's only tangentially related to the matter at hand generally worked.
+
+Then it's total radio silence on all of that for the climax, just so it's a shock to the reader when she suddenly shoots the leader of the successful rebellion she'd been supporting (who recently revealed that they were probably little different than the regime they'd just toppled - or at least would continue some of its practices that had impacted Katniss most deeply) instead of the overthrown dictator she was supposed to be a one-woman 'firing squad' for. (A dictator who had definitely acted as if they had it out for Katniss personally for the majority of the series.)
+
+This, this is how you don't do it. Katniss' actions make perfect sense in light of her general character, what she's been through, and what she's just heard from the person she kills. I don't have any narrative issues with it - basically, she's supposed to execute the Tsar, and kills Stalin (who's here to watch the execution) instead, to use a clumsy analogy. Someone else can finish off the Tsar, Katniss has a track record of going after bigger picture goals, and it's shown that she's struggling with a lot of mental issues caused by what she's been through, which even the (somewhat) 'happily ever after' semi-epilogue makes clear that if she ever gets over them, it's going to take a very long time.
+
+All of that makes sense.
+
+The problem is that the author broke the implicit contract with the reader, built up over nearly three books, that said something along the lines of "Katniss is going to tell you whatever crosses her mind in her narrations", and they broke it for a few pages at a pivotal moment so they could get more shock value out of their final twist.
+
+It's establishing and maintaining that expectation for a long period of time then suddenly breaking it for a single moment for an obviously Doylist purpose that gets my goat. It wasn't the narrator as a character keeping the secrets, but the author keeping the secrets out of the narration for those few pages to make the twist hit harder. (I would have thrown that book across the room if it wasn't on loan from a friend.)
+
+For stuff like The Murder Of Roger Ackroyd, you can hit the reveal at the end and pick back through the book for all the places before that the narrator left out a few minutes here, or an hour there, or glossed over committing the crime with "I did what was necessary" (which, in the original context, doesn't imply "I killed the guy and set up a ton of red herrings to throw potential detectives off"). The unreliability of the narrator is present throughout the story, and entirely in character, although you won't pick up on it until you know the truth.
+
+That's doing it right.
+
+Picture of David Farland
+By David Farland
+Posted on February 5, 2019
+I am currently in Denver but thought I would share some of the checklists I use to make sure my stories are “up to snuff.” I think that setting is a great place to begin being it is integral for your stories. Can you imagine Lord of the Rings without The Shire or Mordor? Or The Empire Strikes Back without Dagobah? No matter how much (or little) a setting is used, they are one of the most necessary elements that you must perfect for your story.
+
+So here is a list of things that I might consider in creating a piece.
+
+First, a word of warning.  When I was very young, perhaps four, I remember seeing a little robot in a store, with flashing lights and wheels that made it move.  To me it seemed magical, nearly alive.  My parents bought it for me for at Christmas, and a few weeks later it malfunctioned, so I took a hammer to it and pulled out the pieces to see what made it work—a battery, a tiny motor, some small colored lights, cheap paint and stickers.
+
+Your story should be more than the sum of its parts.  It should feel magical, alive.
+
+But when we go through a checklist like this, we’re looking at the parts and not the whole.  When you’re composing your story and editing it, you must be constantly aware of the whole story, keeping it in mind, even as you examine it in detail, making sure that one part doesn’t overbalance another.
+
+ 
+
+Setting
+
+My goal with my settings is to transport the reader into my world—not just through the senses, but also emotionally and intellectually.  I want to make them feel, keep them thinking.  This can often be done by using settings that fascinate the reader, that call to them.
+
+1)      Do I have unique settings that the reader will find intriguing?  In short, is there something that makes my setting different from anything the reader has seen before?
+
+2)      If my setting is in our world, is it “sexy” or mundane.  (People are drawn to sexy settings.  Even if we place a story in a McDonald’s, we need to bring it to life, make it enjoyable.)
+
+3)      Do I have any scenes that might be more interesting if the setting were moved elsewhere?  (For example, let’s say that I want to show that a king is warlike.  Do I open with him speaking to his counselors at a feast, or on the battlefield?)
+
+4)      Do I suffer by having repetitive settings?  For example, if I set two scenes in the same living room, would one of them be more interesting if I moved it elsewhere?
+
+5)      Do my descriptions of settings have enough detail to transport the reader?
+
+6)      Did I bring my setting to life using all of the senses—sight, sound, taste, feel, smell?
+
+7)      Do my character’s feelings about the setting get across?
+
+8)      Do I want to show a setting in the past, present, and suggest a future? (For example, I might talk about a college’s historical growth and importance, etc.)
+
+9)      Can a setting be strengthened by describing what it is not?
+
+10)   Does my setting resonate with others within its genre?
+
+11)   Do my settings have duality—a sometimes ambiguous nature?  (For example, my character might love the church where she was married, have fond memories of it, and yet feel a sense of betrayal because her marriage eventually turned ugly.  So the setting becomes bittersweet.)
+
+12)   Do my settings create potential conflicts in and of themselves that aren’t explored in the text?  (If I have a prairie with tall grass and wildfires are a threat, should I have a wildfire in the tale?)
+
+13)   Do my characters and my societies grow out of my setting?  (If I’ve got a historical setting, do my characters have occupations and attitudes consistent with the milieu?  Beyond that, with every society there is almost always a counter-movement.  Do I deal with those?)
+
+14)   Is my setting, my world, in danger?  Do I want it to be?
+
+15)   Does my world have a life of its own?  For example, if I create a fantasy village, does it have a history, a character of its own?  Do I need to create a cast for the village—a mayor, teacher, etc.?
+
+16)   Is my setting logically consistent?  (For example, let’s say that I have a merchant town.  Where would a merchant town most likely be?  On a trade route or port—quite possibly at the junction of the two.  So I need to consider how fully I’ve developed the world.)
+
+17)   Is my setting fully realized?  (Let’s say I have a forest.  What kinds of trees and plants would be in that forest?  What kind of animals?  What’s the history of that forest?  When did it last have rain or snow?  What’s unique about that forest? Etc.)
+
+18)   Does my setting intrude into every scene, so that my reader is always grounded?  (If I were to set my story in a field, for example, and I have men preparing for battle, I might want to have a lord look up and notice that buzzards are flapping up out of the oaks in the distance, already gathering for the feast.  I might want to mention the sun warming my protagonist’s armor, the flies buzzing about his horse’s ears, and so on—all while he is holding an important conversation.
+
+19)   Are there any settings that have symbolic import, whose meanings need to be brought to the forefront?
+
+Picture of David Farland
+By David Farland
+Posted on December 8, 2021
+When I’m looking at a story, one of the simple things I look at is setting. There are so many aspects to setting, so let’s just look at a few:
+1. Is your milieu intriguing?
+Many authors will set a story in the most blasé of places. Often, the story is set “somewhere in the USA”. While for certain types of stories this may be completely appropriate, in most cases it’s not. It’s as if the writer has suffered brain death and couldn’t bother to come up with a real milieu. In most cases, it helps if you choose a particular place to set your story, and a particular date.
+
+2. Is the world fully created?
+If you’re using a real-world setting, then “creating” that world is a matter of capturing it—learning its history, culture, and future. It’s not enough just to research a setting, you have to know it, get it into your bones. This usually means that you must travel to that setting and spend some time there. You can’t just blow through Amarillo, Texas and expect to really know the place.
+
+In a science fiction tale, if you want to set your story on a planet, then creating a setting might require you to decide what kind of star system your planet is set in, along with the planet’s composition, rotation, axial tilt, number of moons, type of atmosphere, and so on. You may have to think about how to create alien life-forms, and develop their life-cycles, and perhaps create their histories, languages, and societies. Just getting those kinds of details takes some concentration.
+
+If you’re creating a fantasy world, then you may have to look even further—into creating the flora and fauna of your world, along with cultures and subculture, the magic systems and economic systems, societies, languages, histories, religions, and so on.
+
+So I look at how robust your setting is. I consider how fully developed it is. I ask myself, “Has this author put enough thought into the setting to create the illusion that this is a real place?”
+
+3. Does your setting produce interesting characters and conflicts?
+A well-developed setting has a profound effect on characterization. To a large degree, you’re a product of your environment—of your culture, your society, your school system, your family influences, and so on. In a story, this must also be true.
+
+So, I look at your world and ask myself, “How well has this author taken advantage of his or her milieu? Had she missed opportunities to make her characters more interesting?” If you’re creating a fantasy world, and you develop a particularly fascinating subculture, then you may want to consider placing one of your characters in that culture.
+
+But the setting doesn’t just help develop characters, it also creates its own conflicts. Thus, if you have a story where a world is enshrouded by a continual electric storm, how does that affect your tale?
+
+4. How well do you display your world?
+Some authors don’t show their settings well at all. I often see stories where there is no background, no mountains or forests in the distance. Often, the author doesn’t bother to mention what time of day it is, or what the weather is like.
+
+In other stories, authors even forget to mention the mid-ground. In other words, if they’re in a small town, they give no details about nearby houses, streets, or crowds.
+
+Other authors even forget to mention what is close by, so that when a character is sitting eating lunch at a table, someone may suddenly speak up—appearing out of nowhere.
+
+Many authors don’t involve all of the senses. They go “cinematic” on me, so that they only show me things from the outside, never referring to the sense of taste, or touch. These authors often forget to get into the heads of their protagonists, so that we don’t hear their thought or sense their emotions.
+
+Remember, the best-selling novels in almost every genre do one thing well above all others: they transport the reader fully into a well-developed milieu.
+
+storyline
+Editing Locked
+157 views • 0 edits • latest by windchaser89 12 years ago
+Storyline is a new website for fun, hot potato style of collaborative writing.
+
+It works in this way: George creates a story and adds a paragraph. Tim continues with a second paragraph. Bob adds a third paragraph and so on.
+
+Stories continue in unexpected ways and could help writers explore new ideas for writing by just a simple prompt.
+
+"I started Zero with a few paragraphs of a really weird short story I wrote a few months ago, trying to see where others would take it from just the intro. I must say, from the little we have, I'm intrigued, and I want to be a part of this work, this strange deviated clone of my original creation. I want to see what others can do with it, what we can make together."
+
+Try the website for yourself: http://storyline.io
+
+Starting stories is as easy as creating a title
+
+19 genres to choose from
+
+Super easy to continue stories. All submissions have a time limit!
+
+Write well and receive hearts!
+
+Appear on the champions list when you have accumulated a lot of hearts !
+
+Desktop and mobile friendly woohoo!
+
+The website is ideal for casual writers who want to enjoy creative writing without writing full stories. :)
+
+
+
+"Does My Character Work Okay?" - How To Tell For Yourself!
+
+The matter of whether our characters are believable and likeable is possibly one of the biggest anxieties we have as writers. After all, so much hinges on the audience finding them interesting enough to want to know what happens to them next. What we can and should do to ensure that our characters work as intended isn't always clear to us. This article is intended to help you figure it out for yourself with eleven simple questions.
+
+
+Now Playing
+
+
+
+
+
+
+
+
+
+x
+video of: Killzone: Shadow Fall - Chap 7 The Handler: Escort Dr.Massar &#34;Without My Work My Life is Nothing&#34;Play Video
+Killzone: Shadow Fall - Chap 7 The Handler: Escort Dr.Massar "Without My Work My Life is Nothing"
+
+Watch on
+Video channel logo
+Killzone: Shadow Fall - Chap 7 The Handler: Escort Dr.Massar "Without My Work My Life is Nothing"
+This article is also intended to serve as a replacement for the Universal Mary Sue Test. Although the test will stay up in case you want to view it for any reason, it is now considered a finished (if imperfect) product and a relic of the past. Although many writers have found such tests to be useful, they have always been fraught with problems - as is the very term "Mary Sue" itself.
+
+So why is the concept of a Mary Sue so unhelpful? What can you do instead? Read on and find out!
+
+Last updated: May 4, 2021
+
+Table of Contents
+
+Why we should move on from using the term "Mary Sue."
+1. Is this what resonates with your target audience right now? Are they interested in this kind of character?
+2. Does everything about your character feel organic and natural within the context of the setting?
+3. Is your character humanized enough to feel like a real person?
+4. Do you avoid using your character's traits in an ostentatious or shallow way?
+5. Is your character given a balanced set of skills and weaknesses? Is your character be genuinely challenged and thrown for a loop by the problems that arise in the story, while still able to do something to move the plot forward?
+6. Does your character gain or accomplish things in a way that makes sense and feels natural in context?
+7. Are other sympathetic characters allowed to have wants, needs, feelings, and opinions that matter, even when they conflict with what this character wants, needs, feels, and thinks?
+8. Are others allowed to dislike and disagree with your character without being framed as ignorant, incompetent, or villainous?
+9. Do you avoid pitting your character against contrived antagonists?
+10. Do you avoid trying to prove your character's skill or value through competition or comparison against others?
+11. Do you have healthy and appropriate emotional boundaries between yourself and your character?
+What to do if you're still stuck.
+In summary!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Also take a look at:
+Reasons Your Character Might Be Boring
+How To Avoid Making Your Story And Characters Feel Contrived
+How Good Story & Character Ideas Can Go Bad
+Setting Rules & Limitations In Your World: Why & How You Need To Do This
+Telling Story Canon From Personal Bias, Erroneous Memories, & Fanwank
+Canon Character Analysis Questions
+Framing: What It Is And How To Use It
+
+Character Infatuation & Over-Identification - Do You Have These Problems?
+"Is This A Good Idea For My Story/Setting/Character?" - How To Answer This For Yourself!
+"Help! I Need Ideas For My Story/Setting/Character!" - How To Get Ideas For Yourself!
+Simple Tips To Put Yourself In The Shoes Of Characters Who Aren't You
+How To Write & Roleplay Characters Who Are Different From You (Or, How To Stop Writing Self-Inserts!)
+The Problem With Making The Universe Revolve Around The Main Characters
+Protagonist-Centered Morality: What It Is, And How You Can Avoid It
+How To Build Up A Believable Romance
+
+Things About Skills, Talents, & Knowledge Writers Need To Know
+On Writing & Roleplaying Older Characters
+On Writing & Roleplaying Smart Characters
+A Few Things Writers Need To Know About Maturity & Mental Development
+On Giving Your Characters Flaws & Weaknesses
+
+Villain Motives Made Easy
+How To Create And Write An Arch-Nemesis
+
+
+Enjoyed this? Don't forget to share with your friends, and please consider supporting my work on Patreon!
+
+Back to Developing, Refining, & Troubleshooting Ideas
+Back to Character Conceptualization & Creation
+Go to a random page!
+
+Author’s note: This text is not meant to provide in-depth analysis of antisocial personality disorder, but rather to aid writers in distinguishing between the various aspects of the condition. Antisocial personality disorder is a spectrum. Consequently, well-developed characters are neither “good” nor “evil,” but rather something in between.
+
+Stepping into the mind of someone who is capable of committing horrible crimes can be disturbing, but it’s a necessity for the committed author.
+
+
+← This icon will alert you to summaries or reminders
+
+
+← This icon will alert you to a note.
+
+Contents
+What is Antisocial Personality Disorder?
+
+What is a Sociopath?
+
+What is a Psychopath?
+
+Is Your Character a Psychopath?
+
+A Note on Psychosis
+
+Bad Guy Clichés
+
+What is Anti-Social Personality Disorder?
+“The guy was oh-goddin’ all over the place. I gave the guy thirty minutes, but God never showed up. And he never changed the circumstances. And that was that.” —Richard ‘The Ice Man’ Kuklinski, convicted contract killer
+
+From Mayo Clinic:
+
+Antisocial personality disorder is a type of chronic mental condition in which a person’s ways of thinking, perceiving situations and relating to others are dysfunctional — and destructive. People with antisocial personality disorder typically have no regard for right and wrong and often disregard the rights, wishes and feelings of others.
+Those with antisocial personality disorder tend to antagonize, manipulate or treat others either harshly or with callous indifference. They may often violate the law, landing in frequent trouble, yet they show no guilt or remorse. They may lie, behave violently or impulsively, and have problems with drug and alcohol use. These characteristics typically make people with antisocial personality disorder unable to fulfill responsibilities related to family, work or school.
+
+Anchoring your bad guy’s malice in an existing mental condition will help you keep their behavior consistent, and it will help you come up with convincing backstory. However, there is no need to mention a specific mental condition in your narrative — unless you want to.
+
+The terms psychopath and sociopath are often used interchangeably. However, some experts reserve the term “psychopath” for cases in which heredity is the primary cause of antisocial behavior. Other experts use the term “psychopath” to refer to an extreme form of antisocial personality disorder. Yet, according to the Diagnostic and Statistical Manual of Mental Disorders, psychopathy and sociopathy are one and the same. In fact, both conditions are listed under the heading of “antisocial personality disorder.”
+
+There are several factors that contribute to this condition. For instance, researchers have found that certain genes can predispose a child to antisocial tendencies. This is the “nature” component. There is also the “nurture” component: the home life of an individual is predictive of how they cope with a predisposition to antisocial behavior.
+
+Let’s simplify things by making a distinction between the sociopath and the high-functioning psychopath. After all, this isn’t a clinical setting.
+
+
+In many cases, antisocial personality disorder is the result of emotional trauma and physical damage early in life. An abusive home environment combined with damage to the frontal lobe during the formative years is particularly catastrophic. This combination stunts the individual’s ability to empathize with others. The frontal lobe—the part of the neocortex that contains the most dopamine receptors—is responsible for distinguishing between “good” and “bad” choices as well as predicting long-term consequences.
+
+em·pa·thy
+ˈempəTHē
+noun:
+the ability to understand and share the feelings of another.
+The most common form of damage to the frontal lobe is traumatic brain injury. This damage often occurs via vehicular accidents, falls and violence. When abuse comes from a trusted family member or is the result of neglect, the child’s psychological development may become stunted.
+
+What is Sociopathy?
+“I contend that there are clear and significant distinctions between sociopathy and psychopathy.” —Dr. Scott Bonn
+
+Sociopaths are slaves to impulse, and they seek immediate gratification wherever possible. Consequently, these individuals rarely find success in business. According to Dr. Scott Bonn, Professor of Criminology at Drew University, you’re likely to find sociopaths on the fringes of society. Often anxious, these individuals have trouble holding a job, and they move a lot. Sociopaths have a hard time forming meaningful connections with others, though unlike their psychopath counterparts, they are capable of feeling empathy. However, sociopaths are able to suppress feelings of guilt or remorse in order to “get the job done.”
+
+According to Dr. Bonn, sociopaths may form loyalties to an individual or an organization, but they disregard the rules of society as a whole. Lacking the emotional maturity to articulate their feelings, they are prone to fits of rage.
+
+A sociopath’s crimes tend to be executed with little forethought. Even premeditated murder will appear a helter-skelter affair. These individuals may prefer weapons that allow them to kill at close range, and a sociopath is more likely than a psychopath to kill with whatever is handy. Likely murder weapons:
+
+• Knife
+
+• Club
+
+• Garrote
+
+• Crowbar
+
+• Pipe
+
+• Ax
+
+• Machete
+
+
+The above is a generalization. Don’t be afraid to step away from this template or to mix in the traits described below.
+
+What is psychopathy?
+“He will choose you, disarm you with his words, and control you with his presence. He will delight you with his wit and his plans. He will show you a good time, but you will always get the bill.” —Robert D. Hare
+
+To the psychopath, other human beings are mannequins to be posed as they see fit. Because the psychopath feels nothing for others, they are capable of atrocities that normal people cannot imagine committing.
+
+
+Think of it this way: you see someone stepping on an ant, and you think, “Oh, that’s a shame.” Still, you get over it quickly. After all, it’s only an ant, right? This is how the “full-blown” psychopath views other human beings. While narcissism may play a role, the primary factor at play is a lack of empathy. When dealing with a psychopath, it’s easy to confuse remorse for regret at having been caught.
+
+The psychopath’s crimes tend to be well thought out. These individuals create contingency plans. The psychopath keeps a mental catalog of potential victims, sorted by vulnerability.
+
+These people prefer weapons that kill cleanly or from a distance, and they are not opposed to hiring an assassin to do the dirty work. The assassin—a tool that can talk—then becomes a liability. It is rumored that the infamous hit man Richard Klunkinksi—in prison, disowned by his family and with nothing to lose—was a few days from testifying against his former employers. He died in prison before he could take the stand. Foul play is suspected, but was never proven.
+
+
+The high-functioning psychopath kills either from a distance or up-close, but with something that leaves little trace.
+
+• Sniper rifle
+
+• Cyanide
+
+• Assassin
+
+The psychopath views the mentally healthy individual as weak. The concept of love is foreign. While some psychopaths are sexual predators, all psychopaths are emotional predators. Some—but not all—harm animals in their youth and graduate to humans in early adulthood.
+
+Criminologists refer to these individuals as serial killers because they kill regularly. These individuals kill to experience a physiological or psychological release. The satisfaction they get from killing tends to ebb with time, however, prompting them to kill more often.
+
+Few psychopaths become serial killers. The FBI estimates that there are 100–200 serial killers active in the U.S. at any time, but there may be as many as 1,886,000 individuals with antisocial personality disorder in the United States.
+
+The harm these individuals impart is not always for the sake of violence. More often, it is a result of their need to utterly control another. According to the serial killer Jeffrey Dahmer, his actions were an attempt to keep his lovers where he wanted them, even if he could only retain control of their bodies.
+
+Individuals with extreme antisocial personality disorders are emotionally bankrupt, and their only satisfaction comes from bending others to their will. Although their emotional repertoire is extremely shallow, they are capable of emulating the emotions of others. These individuals are disarming because they understand at a fundamental level that normal people are motivated by a few basic needs:
+
+
+When a psychopath identifies a target, they will attempt to fill these needs if doing so meets two criteria: low risk and high reward. Naturally, this creates dependence in the victim and sets up a parasitic relationship in which the psychopath withholds “love” if their own “needs” are not met in turn. On a small scale, this can describe a dysfunctional marriage. On a large scale, it can represent the relationship between a cult leader and his followers.
+
+Note that the psychopath does not have the same emotional needs as their victims, but will claim to. This is a device that allows them to leverage their understanding of the fragile ego they are attempting to crack. During the early phases of the relationship, the abuser will appear charming, even kind and caring. Sadly, this charm is paper-thin. Once the victim is emotionally dependent on the abuser, this veneer tends to crumble.
+
+While the sociopath may try to minimize collateral damage, the psychopath does so only if there is a benefit to be had. However, it is a misconception that all psychopaths are cold-blooded killers. While the psychopath can kill without hesitation, few actually do. Murder is messy, and above all, the psychopath seeks to address their inherent loneliness. They can’t do this from death row. Unlike a sociopath, a high-functioning psychopath is capable of waiting years for revenge. Retribution often comes when the victim least expects it, and by that time, there are many degrees of separation between the psychopath and the crime itself.
+
+In his letters to Gawker Media, Texan spree-killer Douglas Feldman claimed that many psychopaths get away with murder. There is some truth to this. Because some psychopaths are charming and adept at manipulating others, they can reach high levels in society. Around 4% of CEOs display strong psychopathic tendencies. Only 2% of the general population displays these traits. Once in a powerful position, a psychopath can operate from the shadows.
+
+
+There is another variant of the antisocial personality: the prosocial psychopath. These individuals are able to function in society without preying on others—much. They have the same challenges that antisocial psychopaths do, with one basic difference: they were well-loved in their formative years. Prosocial psychopaths may recognize the inherent value in human life, but are still capable of disregarding society’s laws.
+
+Just for fun, let’s look at two fictional candidates: Batman and Dexter. Batman disregards his society’s rules, is extremely secretive and is perhaps paranoid. The caped-crusader is irritable and aggressive and often finds himself in fights. Bruce Wayne had a troubled childhood. However, the case for Batman being any type of psychopath ends there, I’m afraid. Batman falls short on the other traits, though a few are certainly debatable:
+
+Get Tommy J. Charles’s stories in your inbox
+Join Medium for free to get updates from this writer.
+
+Enter your email
+Subscribe
+
+Remember me for faster sign in
+
+• Impulsivity or failure to plan ahead.
+
+• Deceitfulness.
+
+• Reckless disregard for safety of self or others.
+
+• Consistent irresponsibility —failure to hold a job.
+
+• Lack of remorse.
+
+• Insensitivity to pain.
+
+On to an armchair analysis of Dexter. The man is certainly a psychopath, but I think any argument that he is prosocial falls flat, and here’s why: Harry didn’t change Dexter’s outcome by nurturing him. Harry merely diverted an existing urge into a more productive channel.
+
+
+High-functioning psychopaths are capable of disguising themselves as normal, and they operate in the open. Sociopaths aren’t good at fitting in and often operate on the fringes of society. There is a correlation between the ability to delay gratification and anxiety level. Specifically, the more anxious sociopath is less able to curtail reward-seeking behavior.
+
+Is Your Character a Psychopath?
+“The eyes of a psychopath will deceive you, they will destroy you. They will take from you your innocence, your pride and eventually your soul. These eyes do not see what you and I can see. Behind these eyes, one finds only blackness, the absence of light. These are of a psychopath.” —Dr. Samuel Loomis
+
+You can take an objective measure of where your villain falls in the antisocial spectrum by referring to the Hare Psychopathy Checklist. This is a series of questions aimed at measuring a person’s psychopathic tendencies.
+
+From MindDisorders:
+
+The twenty traits assessed by the PCL-R score are:
+glib and superficial charm
+grandiose (exaggeratedly high) estimation of self
+need for stimulation
+pathological lying
+cunning and manipulativeness
+lack of remorse or guilt
+shallow affect (superficial emotional responsiveness)
+callousness and lack of empathy
+parasitic lifestyle
+poor behavioral controls
+sexual promiscuity
+early behavior problems
+lack of realistic long-term goals
+impulsivity
+irresponsibility
+failure to accept responsibility for own actions
+many short-term marital relationships
+juvenile delinquency
+revocation of conditional release
+criminal versatility
+A score of 25 to 30 is considered borderline, and anything above 30 is considered psychopathic. A score of 40 is a “perfect score” and indicates that the individual is more or less capable of anything. Important: don’t try to perform this test on yourself or a loved-one. The test must be carried out by a qualified professional. For our purposes, though, it’s fine to step into your antagonist’s mind—if you dare—and take this quiz.
+
+A Quick Note on Psychosis
+“In my most psychotic stages, I imagine myself chewing on sidewalks and bulging and swallowing sunlight and clouds.” —Andy Behrman, mental health advocate
+
+I want to point out before moving on that while psychosis can occasionally drive an individual to commit atrocious acts, most serial killers are not suffering from psychosis. An individual who experiences psychosis, but is on their doctor-prescribed drug/therapy regimen, is not significantly more dangerous than anyone else. Additionally, psychosis has nothing to do with childhood trauma in most cases.
+
+Battling Bad Guy Clichés
+“Clichés remind and reassure us that we’re not alone, that others have trod this ground long ago.” —Miguel Syjuco
+
+It’s easy to create a bad guy who is too evil. If you don’t build your antagonist up in layers of light and dark, your work will suffer. An evil antagonist is predictable, even boring. Even psychopaths are capable of acts of kindness—though their motivation for doing so is likely unclear and not what you would expect.
+
+A cliché becomes a cliché because it works. However, once a particular phrase or character trait becomes overused, its effectiveness wears off. Check the following list to see how many attributes your antagonist matches. One or two isn’t a big deal, but if you’re hitting a lot of these, you might want to take your baddy back to the lab.
+
+Your character’s name:
+• Is an ominous noun. Examples: Blade, Phalanx, Torch, etc.
+
+• Is based on their rap sheet or previous accomplishments. Example: Jail Break.
+
+• Contains a title like “Dark Lord.”
+
+• Is just one of many.
+
+• Contains the word “Death.”
+
+Your character’s origin:
+• Your character is a deity.
+
+• Your character is of the “fallen angel” type.
+
+• Your character is an ancient, brooding intelligence brought back to power by a bumbling fool.
+
+• Your character is a member of an “evil” race.
+
+• Your character lives forever unless wounded by a particular weapon.
+
+• Your character is a vampire or werewolf.
+
+• Your character has betrayed their family or clan and is now an outcast
+
+• Is more powerful than would be expected given their race/species.
+
+Your character’s relationships:
+• Your character has a family member or close friend who is “one of the good guys.”
+
+• Your character became evil while lurking in the shadow of the protagonist.
+
+• Your character has a secret crush on the protagonist.
+
+• Your character is forced to marry the protagonist.
+
+• Your character has an intense rivalry with the protagonist.
+
+• Your character massacred the protagonist’s family or clan.
+
+• Your character has hoards of minions at his disposal.
+
+Your character’s deeds:
+• Your character is known for holding public executions.
+
+• Your character destroys his or her own minions for pleasure or to achieve some magical or mechanical end.
+
+• Your character tortures prisoners.
+
+• Your character is a rapist.
+
+• Your character punishes minions for failing a task even though the task was impossible to begin with.
+
+• Your character destroys entire villages simply because they can.
+
+• Your character has no regard for nature.
+
+• Your character experiments on people.
+
+Your character’s traits:
+• Your character is vulnerable to a spell, a weapon or some other unique artifact.
+
+• Your character is most often seen raging at the minions.
+
+• Your character is brought down by his or her own megalomania or narcissism.
+
+• Your character uses the words “fool” and “weakling” to describe people.
+
+• Your character monologues at length about the genius of their evil plan.
+
+• Your character tends to do the above while holding the protagonist at their mercy—often allowing the protagonist to escape.
+
+• Your character hisses or cackles.
+
+• Your character wears a cloak.
+
+• Your character dresses in black.
+
+• Your character has serpentine eyes.
+
+One sure-fire way to rid your story of cliché is to identify your character’s vice and replace it. For instance, if your villain is a police officer with a drinking problem, why not make him addicted to orange lollipops instead? Instead of raging at a sullen spouse, how about if they blame their financial hardships on their dentist. Sure, it’s illogical, but personality quirks that are hard to understand are inherently unnerving.
+
+
+Another trick: instead of making your character’s villainy clear through backstory, reveal their diabolical inner workings in small ways throughout the entire book. Remember: show, don’t tell.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

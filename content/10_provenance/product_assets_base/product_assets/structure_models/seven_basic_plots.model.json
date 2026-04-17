@@ -1,0 +1,92 @@
+{
+  "id": "seven_basic_plots",
+  "label": "Seven Basic Plots",
+  "type": "plot_family_model",
+  "description": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+  "families": [
+    {
+      "id": "overcoming_the_monster",
+      "label": "Overcoming the Monster",
+      "description": "The protagonist confronts a threatening force that endangers them or their world.",
+      "prompt": "What is the monster, how does it threaten life as known, and what kind of courage or sacrifice is required to defeat it?"
+    },
+    {
+      "id": "rags_to_riches",
+      "label": "Rags to Riches",
+      "description": "The protagonist rises into possibility, loses what was gained, and earns a truer version of value or belonging.",
+      "prompt": "What rise is offered, what false version of success seduces the protagonist, and what mature form of gain remains at the end?"
+    },
+    {
+      "id": "the_quest",
+      "label": "The Quest",
+      "description": "The protagonist and companions pursue an object, destination, or mission through escalating obstacles.",
+      "prompt": "What is being sought, why does it matter, and what temptations or trials should shape the road?"
+    },
+    {
+      "id": "voyage_and_return",
+      "label": "Voyage and Return",
+      "description": "The protagonist enters a strange world, survives or learns from it, and returns changed.",
+      "prompt": "What makes the new world strange, what rules govern it, and what lesson or cost comes back with the protagonist?"
+    },
+    {
+      "id": "comedy",
+      "label": "Comedy",
+      "description": "Conflict grows increasingly entangled until a clarifying turn resolves confusion into connection or order.",
+      "prompt": "What misunderstandings or social knots are tightening, and what resolving event could untangle them?"
+    },
+    {
+      "id": "tragedy",
+      "label": "Tragedy",
+      "description": "A major flaw, blindness, or fatal choice drives the protagonist toward ruin.",
+      "prompt": "What flaw or error becomes self-destruction, and where could the character have turned back but does not?"
+    },
+    {
+      "id": "rebirth",
+      "label": "Rebirth",
+      "description": "A shocking event forces the protagonist to change and become capable of a better way of living.",
+      "prompt": "What must break the old self, and what changed mode of being proves the rebirth? "
+    }
+  ],
+  "meta_plot_phases": [
+    {
+      "id": "stasis_and_lack",
+      "label": "Stasis and Lack",
+      "prompt": "Show what is missing, wrong, trapped, or asleep in the protagonist's current life."
+    },
+    {
+      "id": "disruption",
+      "label": "Disruption",
+      "prompt": "Introduce the event or force that makes continuation impossible."
+    },
+    {
+      "id": "progress_with_pressure",
+      "label": "Progress Under Pressure",
+      "prompt": "Let the protagonist pursue a goal while opposition and cost keep escalating."
+    },
+    {
+      "id": "crisis",
+      "label": "Crisis",
+      "prompt": "Force the story into a point where the old method fails or the core truth cannot be avoided."
+    },
+    {
+      "id": "transformation",
+      "label": "Transformation",
+      "prompt": "State how the protagonist changes, matures, collapses, or clarifies."
+    },
+    {
+      "id": "aftermath",
+      "label": "Aftermath",
+      "prompt": "Land the resulting order, loss, return, or bittersweet new equilibrium."
+    }
+  ],
+  "blueprint_targets": [
+    "premise_positioning",
+    "story_structure"
+  ],
+  "planning_targets": [
+    "chapter_packet"
+  ],
+  "source_refs": [
+    "seven_basic_plots"
+  ]
+}

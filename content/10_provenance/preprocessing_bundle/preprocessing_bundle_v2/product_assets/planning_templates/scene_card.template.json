@@ -1,0 +1,21 @@
+{
+  "id": "scene_card",
+  "label": "Scene Card",
+  "surface": "planning_studio",
+  "purpose": "Capture scene-level intent, movement, and pressure.",
+  "description": "Define what the scene is doing and why it matters.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "narrative_techniques"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "world_continuity",
+  "label": "World & Continuity",
+  "surface": "blueprint",
+  "purpose": "Define setting logic, fixed rules, continuity anchors, and reusable story facts.",
+  "description": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "setting_baseline",
+      "label": "Setting Baseline",
+      "fields": [
+        {
+          "id": "setting_summary",
+          "label": "Setting Summary",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State where and when the story happens, and what makes this environment narratively active."
+        },
+        {
+          "id": "lived_in_details",
+          "label": "Lived-In Details",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Specific recurring details that make the setting feel particular.",
+          "placeholder": "salt-fog docks, ration stamps, prayer-bells at dusk, cracked green tiles"
+        },
+        {
+          "id": "setting_operating_pressure",
+          "label": "Setting Operating Pressure",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State what the setting naturally produces for the story: scarcity, surveillance, weather danger, class friction, travel delay, ritual constraint, or similar."
+        },
+        {
+          "id": "setting_conflict_sources",
+          "label": "Setting-Driven Conflict Sources",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State how the environment itself creates friction, obstacle, or mood."
+        }
+      ]
+    },
+    {
+      "id": "rules_and_constraints",
+      "label": "Rules and Constraints",
+      "fields": [
+        {
+          "id": "world_rules",
+          "label": "World Rules",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Use for magic, technology, institutions, or social rules that must stay consistent.",
+          "prompt": "For each rule, state what is true, what it permits, what it forbids, and the visible consequence of breaking it."
+        },
+        {
+          "id": "impossible_or_false",
+          "label": "What Is Not True Here",
+          "type": "long_text",
+          "required": false,
+          "help_text": "List assumptions the prose should not accidentally import."
+        },
+        {
+          "id": "timeline_anchors",
+          "label": "Timeline Anchors",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Record dates, durations, or ordering facts the book must respect."
+        },
+        {
+          "id": "continuity_constants",
+          "label": "Continuity Constants",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Reusable facts that later scenes should inherit without re-deciding them.",
+          "prompt": "For each constant, note the fact, where it applies, and what contradiction would look like."
+        }
+      ]
+    },
+    {
+      "id": "continuity_objects_and_locations",
+      "label": "Continuity Objects and Locations",
+      "fields": [
+        {
+          "id": "active_timeline_threads",
+          "label": "Active Timeline Threads",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Track moving facts that affect later scenes, such as wounds, travel, investigations, deadlines, or hidden knowledge.",
+          "prompt": "For each thread, note what is advancing, who knows it, and what the next scene must still respect."
+        },
+        {
+          "id": "recurring_locations",
+          "label": "Recurring Locations",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Store reusable location anchors rather than rewriting them from scratch."
+        },
+        {
+          "id": "recurring_objects_symbols",
+          "label": "Recurring Objects / Symbols",
+          "type": "array_of_objects",
+          "required": false,
+          "help_text": "Record items that carry plot, continuity, or symbolic weight."
+        },
+        {
+          "id": "continuity_red_flags",
+          "label": "Known Continuity Red Flags",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Short reminders of the contradictions most likely to happen."
+        }
+      ]
+    }
+  ],
+  "source_refs": [
+    "narrative_techniques",
+    "literary_devices"
+  ]
+}

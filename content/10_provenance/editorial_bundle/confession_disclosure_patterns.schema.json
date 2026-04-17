@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "confession_disclosure_patterns.schema.json",
+  "title": "Confession and Disclosure Pattern Entry",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for confessional/disclosure pattern entries."
+}

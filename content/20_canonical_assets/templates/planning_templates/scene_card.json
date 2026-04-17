@@ -1,0 +1,190 @@
+{
+  "asset_family": "templates",
+  "asset_id": "scene_card",
+  "asset_subfamily": "planning_templates",
+  "display": {
+    "compact_summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+    "label": "Scene Card",
+    "summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/planning_templates/scene_card.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "description": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
+    "editable_surface": "planning_studio",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "id": "scene_label",
+            "label": "Scene Label",
+            "required": true,
+            "type": "short_text"
+          },
+          {
+            "help_text": "Use proactive for goal-driven scenes and reactive for fallout / decision scenes.",
+            "id": "scene_mode",
+            "label": "Scene Mode",
+            "options": [
+              "proactive",
+              "reactive",
+              "hybrid",
+              "transition"
+            ],
+            "required": true,
+            "type": "choice"
+          },
+          {
+            "help_text": "Name who carries the scene, when it happens, and where it unfolds.",
+            "id": "pov_time_location",
+            "label": "POV / Time / Location",
+            "required": true,
+            "type": "long_text"
+          }
+        ],
+        "id": "scene_identity",
+        "label": "Scene Identity"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "If proactive, state the concrete goal. If reactive, state the immediate emotional or practical fallout.",
+            "id": "goal_or_reaction",
+            "label": "Goal or Reaction",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What blocks progress, or what impossible choice must be faced?",
+            "id": "conflict_or_dilemma",
+            "label": "Conflict or Dilemma",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What makes this scene matter now?",
+            "id": "stakes_and_clock",
+            "label": "Stakes and Clock",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "scene_pressure",
+        "label": "Scene Pressure"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "What puts the scene under tension as it starts?",
+            "id": "entry_hook",
+            "label": "Entry Hook",
+            "required": false,
+            "type": "short_text"
+          },
+          {
+            "help_text": "What changes in the scene?",
+            "id": "turn_or_reveal",
+            "label": "Turn or Reveal",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "End with the setback, decision, question, or altered pressure that leads forward.",
+            "id": "exit_state",
+            "label": "Exit State",
+            "required": true,
+            "type": "long_text"
+          }
+        ],
+        "id": "scene_turn",
+        "label": "Scene Turn"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "What facts enter this scene already true?",
+            "id": "continuity_inputs",
+            "label": "Continuity Inputs",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "What facts leave this scene newly true?",
+            "id": "continuity_outputs",
+            "label": "Continuity Outputs",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "One practical note on what the prose should make vivid without overexplaining.",
+            "id": "sensory_and_subtext_note",
+            "label": "Sensory / Subtext Note",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Optional reminder of what should stay implicit.",
+            "id": "do_not_overexplain",
+            "label": "Do Not Overexplain",
+            "required": false,
+            "type": "short_text"
+          }
+        ],
+        "id": "continuity_and_handoff",
+        "label": "Continuity and Handoff"
+      }
+    ],
+    "id": "scene_card",
+    "label": "Scene Card",
+    "purpose": "Capture scene-level intent, pressure, and handoff details before prose drafting.",
+    "read_only_surfaces": [
+      "writing_studio"
+    ],
+    "scaffold_behavior": {
+      "model_specific_prompts": true,
+      "notes": "When scene mode is proactive, surface goal-conflict-disaster prompts. When reactive, surface reaction-dilemma-decision prompts.",
+      "supports_structure_models": true
+    },
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "narrative_techniques"
+    ],
+    "surface": "planning_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/planning_templates/scene_card.template.json",
+    "source_refs": [
+      "snowflake",
+      "chapter_24",
+      "narrative_techniques"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "planning_studio"
+    ],
+    "visibility": "user_visible"
+  }
+}

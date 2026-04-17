@@ -1,0 +1,126 @@
+{
+  "asset_family": "structure_models",
+  "asset_id": "hero_journey",
+  "asset_subfamily": "core",
+  "display": {
+    "compact_summary": "A transformation-led journey model centered on departure, initiation, and return.",
+    "label": "Hero's Journey",
+    "summary": "A transformation-led journey model centered on departure, initiation, and return."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/structure_models/hero_journey.model.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "blueprint_targets": [
+      "story_structure",
+      "chapter_spine"
+    ],
+    "description": "A transformation-led journey model centered on departure, initiation, and return.",
+    "id": "hero_journey",
+    "label": "Hero's Journey",
+    "planning_targets": [
+      "chapter_packet",
+      "scene_card"
+    ],
+    "source_refs": [
+      "hero_thousand_faces"
+    ],
+    "stages": [
+      {
+        "id": "ordinary_world",
+        "label": "Ordinary World",
+        "prompt": "Establish the protagonist before the journey, including lack, misbelief, or unresolved need."
+      },
+      {
+        "id": "call_to_adventure",
+        "label": "Call to Adventure",
+        "prompt": "Introduce the summons, disruption, or invitation that opens the journey."
+      },
+      {
+        "id": "refusal_or_resistance",
+        "label": "Refusal / Resistance",
+        "prompt": "Show fear, doubt, or attachment to the old world."
+      },
+      {
+        "id": "meeting_guidance",
+        "label": "Guidance / Threshold Aid",
+        "prompt": "Introduce help, knowledge, or a figure that enables the crossing."
+      },
+      {
+        "id": "crossing_the_threshold",
+        "label": "Crossing the Threshold",
+        "prompt": "Move the protagonist into the new world or new mode of reality."
+      },
+      {
+        "id": "trials_allies_enemies",
+        "label": "Trials, Allies, Enemies",
+        "prompt": "Test the protagonist through conflict, affiliation, and role discovery."
+      },
+      {
+        "id": "approach",
+        "label": "Approach to the Ordeal",
+        "prompt": "Narrow the story toward the central danger, revelation, or impossible task."
+      },
+      {
+        "id": "ordeal",
+        "label": "Ordeal",
+        "prompt": "Deliver the major confrontation, symbolic death, or crisis point that breaks the old self."
+      },
+      {
+        "id": "reward",
+        "label": "Reward / Boon",
+        "prompt": "State what is gained after surviving the ordeal: knowledge, object, freedom, alliance, or truth."
+      },
+      {
+        "id": "road_back",
+        "label": "Road Back",
+        "prompt": "Complicate the return. Do not let the boon close the story too early."
+      },
+      {
+        "id": "resurrection",
+        "label": "Resurrection",
+        "prompt": "Force the final proving where the transformed self is tested under maximum pressure."
+      },
+      {
+        "id": "return_with_boon",
+        "label": "Return with Boon",
+        "prompt": "Show the protagonist returning with something that can change ordinary life, even if the return is bittersweet."
+      }
+    ],
+    "type": "structure_model"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/structure_models/hero_journey.model.json",
+    "source_refs": [
+      "hero_thousand_faces"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "selection_summary",
+      "structure_model"
+    ],
+    "surface_targets": [
+      "blueprint",
+      "guided_workflow",
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

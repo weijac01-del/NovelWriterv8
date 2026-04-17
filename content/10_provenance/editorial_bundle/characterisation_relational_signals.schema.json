@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "characterisation_relational_signals.schema.json",
+  "title": "Characterisation and Relational Signals Entry",
+  "allOf": [
+    {
+      "$ref": "./shared_base_entry.schema.json"
+    }
+  ],
+  "description": "Schema overlay for characterisation and relational signal framework entries."
+}

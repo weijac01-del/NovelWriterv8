@@ -1,0 +1,135 @@
+{
+  "asset_family": "templates",
+  "asset_id": "revision_guardrails",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+    "label": "Revision Guardrails",
+    "summary": "A practical guardrail file for keeping drafting and revision aligned with the actual book."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/revision_guardrails.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "Core elements the draft must not accidentally erase or flatten.",
+            "id": "nonnegotiable_elements",
+            "label": "Non-Negotiable Elements",
+            "prompt": "List the element, why it matters, and what failure would look like.",
+            "required": true,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Relationship lines that should not get drowned out by plot mechanics.",
+            "id": "core_relationships_to_protect",
+            "label": "Core Relationships to Protect",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "must_preserve",
+        "label": "Must Preserve"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Use brief issue labels.",
+            "id": "known_story_risks",
+            "label": "Known Story Risks",
+            "placeholder": "middle drift, generic politics, weak antagonist visibility, emotion overexplained",
+            "required": true,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "Line-level or scene-level drift to watch for.",
+            "id": "known_prose_risks",
+            "label": "Known Prose Risks",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "likely_failure_modes",
+        "label": "Likely Failure Modes"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "State the order in which problems should be fixed.",
+            "id": "revision_priority_order",
+            "label": "Revision Priority Order",
+            "prompt": "Each card should name the pass, what it checks, and what success looks like.",
+            "required": true,
+            "type": "ordered_cards"
+          },
+          {
+            "help_text": "Short repeatable checks for every chapter.",
+            "id": "chapter_level_checklist",
+            "label": "Chapter-Level Checkpoints",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "revision_order",
+        "label": "Revision Order"
+      }
+    ],
+    "id": "revision_guardrails",
+    "label": "Revision Guardrails",
+    "optional_scaffolds": [],
+    "purpose": "Define what the draft must preserve, where it is likely to fail, and how revision should be prioritized.",
+    "source_refs": [
+      "show_dont_tell",
+      "misc_emotion_research",
+      "snowflake",
+      "chapter_24",
+      "writing_style"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/revision_guardrails.template.json",
+    "source_refs": [
+      "show_dont_tell",
+      "misc_emotion_research",
+      "snowflake",
+      "chapter_24",
+      "writing_style"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

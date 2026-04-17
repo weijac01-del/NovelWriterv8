@@ -1,0 +1,6 @@
+{
+  "note": "LitBank is staged as corpus manifest rows and pilot entity samples only in phase one. Normalized entity output is deferred.",
+  "schema_version": "content.litbank-derived-signals.v1",
+  "signals": [],
+  "status": "deferred_phase_one"
+}

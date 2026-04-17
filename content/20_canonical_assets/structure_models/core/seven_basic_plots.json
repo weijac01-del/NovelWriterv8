@@ -1,0 +1,162 @@
+{
+  "asset_family": "structure_models",
+  "asset_id": "seven_basic_plots",
+  "asset_subfamily": "core",
+  "display": {
+    "compact_summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+    "label": "Seven Basic Plots",
+    "summary": "An optional plot-family classifier that biases prompts without becoming invisible law."
+  },
+  "governance": {
+    "overlay_applied": true,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/structure_models/seven_basic_plots.model.json",
+        "overlay_asset_path": "product_assets/structure_models/seven_basic_plots.model.json"
+      }
+    ]
+  },
+  "payload": {
+    "blueprint_targets": [
+      "premise_positioning",
+      "story_structure"
+    ],
+    "description": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+    "families": [
+      {
+        "description": "A dangerous force threatens the protagonist or their world and must be confronted or destroyed.",
+        "id": "overcoming_the_monster",
+        "label": "Overcoming the Monster",
+        "planning_biases": [
+          "Escalate the threat early so the danger feels real, not abstract.",
+          "Keep the hostile force active enough to shape chapter pressure.",
+          "Build toward confrontation, sacrifice, or a hard-won method of defeat."
+        ]
+      },
+      {
+        "description": "The protagonist rises toward status, love, power, or belonging, loses it, and earns a truer form of value.",
+        "id": "rags_to_riches",
+        "label": "Rags to Riches",
+        "planning_biases": [
+          "Track the rise in visible steps so the gain feels concrete.",
+          "Include a false reward or distorted success that later proves costly.",
+          "Make the ending show what kind of gain was actually worth having."
+        ]
+      },
+      {
+        "description": "The protagonist and allies pursue a mission, destination, or object through trials and temptations.",
+        "id": "the_quest",
+        "label": "The Quest",
+        "planning_biases": [
+          "Give the quest object or destination clear practical and emotional stakes.",
+          "Use trials that reveal character rather than only adding mileage.",
+          "Let helpers, companions, and betrayals reshape the route."
+        ]
+      },
+      {
+        "description": "The protagonist enters an unfamiliar world, survives its rules, and returns altered by the experience.",
+        "id": "voyage_and_return",
+        "label": "Voyage and Return",
+        "planning_biases": [
+          "Make the new world feel rule-bound and meaningfully unlike ordinary life.",
+          "Use discovery and disorientation as active sources of scene pressure.",
+          "Show what the protagonist can no longer see the old world the same way."
+        ]
+      },
+      {
+        "description": "Complications, misunderstandings, and social tangles accumulate until a clarifying turn restores connection or order.",
+        "id": "comedy",
+        "label": "Comedy",
+        "planning_biases": [
+          "Let misunderstandings compound rather than resolve too early.",
+          "Keep social friction, concealment, and collision driving scene design.",
+          "Aim the resolution toward recognition, reunion, pairing, or restored coherence."
+        ]
+      },
+      {
+        "description": "A fatal flaw, blindness, obsession, or self-destructive choice drives the protagonist toward ruin.",
+        "id": "tragedy",
+        "label": "Tragedy",
+        "planning_biases": [
+          "Keep the flaw tied to active decisions, not passive misfortune alone.",
+          "Show credible moments where reversal was possible but refused.",
+          "Let the ending feel causally earned by the protagonist's pattern of choice."
+        ]
+      },
+      {
+        "description": "A damaged or trapped protagonist is forced through crisis into moral, emotional, or spiritual renewal.",
+        "id": "rebirth",
+        "label": "Rebirth",
+        "planning_biases": [
+          "Establish the locked old self clearly before change begins.",
+          "Use a catalytic event or relationship that breaks the old pattern open.",
+          "Treat the ending as visible changed conduct, not just stated insight."
+        ]
+      }
+    ],
+    "id": "seven_basic_plots",
+    "label": "Seven Basic Plots",
+    "meta_plot_phases": [
+      {
+        "id": "anticipation",
+        "label": "Anticipation",
+        "prompt": "Establish the ordinary pattern, the lack, and the coming disturbance."
+      },
+      {
+        "id": "dream",
+        "label": "Dream",
+        "prompt": "Let the protagonist move into apparent progress, attraction, or early success."
+      },
+      {
+        "id": "frustration",
+        "label": "Frustration",
+        "prompt": "Complicate that progress with resistance, cost, confusion, or mounting pressure."
+      },
+      {
+        "id": "nightmare",
+        "label": "Nightmare",
+        "prompt": "Drive the story into collapse, exposure, defeat, or the worst version of the conflict."
+      },
+      {
+        "id": "resolution",
+        "label": "Resolution",
+        "prompt": "Land the final outcome and show the resulting order, loss, return, or renewal."
+      }
+    ],
+    "planning_targets": [
+      "chapter_packet"
+    ],
+    "source_refs": [
+      "seven_basic_plots"
+    ],
+    "type": "plot_family_model"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/structure_models/seven_basic_plots.model.json",
+    "source_refs": [
+      "seven_basic_plots"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "selection_summary",
+      "structure_model"
+    ],
+    "surface_targets": [
+      "blueprint",
+      "guided_workflow",
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

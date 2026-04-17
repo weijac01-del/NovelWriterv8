@@ -1,0 +1,86 @@
+{
+  "id": "revision_guardrails",
+  "label": "Revision Guardrails",
+  "surface": "blueprint",
+  "purpose": "Define what the draft must preserve, where it is likely to fail, and how revision should be prioritized.",
+  "description": "A practical guardrail file for keeping drafting and revision aligned with the actual book.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "must_preserve",
+      "label": "Must Preserve",
+      "fields": [
+        {
+          "id": "nonnegotiable_elements",
+          "label": "Non-Negotiable Elements",
+          "type": "array_of_objects",
+          "required": true,
+          "help_text": "Core elements the draft must not accidentally erase or flatten.",
+          "prompt": "List the element, why it matters, and what failure would look like."
+        },
+        {
+          "id": "core_relationships_to_protect",
+          "label": "Core Relationships to Protect",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Relationship lines that should not get drowned out by plot mechanics."
+        }
+      ]
+    },
+    {
+      "id": "likely_failure_modes",
+      "label": "Likely Failure Modes",
+      "fields": [
+        {
+          "id": "known_story_risks",
+          "label": "Known Story Risks",
+          "type": "chip_list",
+          "required": true,
+          "help_text": "Use brief issue labels.",
+          "placeholder": "middle drift, generic politics, weak antagonist visibility, emotion overexplained"
+        },
+        {
+          "id": "known_prose_risks",
+          "label": "Known Prose Risks",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Line-level or scene-level drift to watch for."
+        }
+      ]
+    },
+    {
+      "id": "revision_order",
+      "label": "Revision Order",
+      "fields": [
+        {
+          "id": "revision_priority_order",
+          "label": "Revision Priority Order",
+          "type": "ordered_cards",
+          "required": true,
+          "help_text": "State the order in which problems should be fixed.",
+          "prompt": "Each card should name the pass, what it checks, and what success looks like."
+        },
+        {
+          "id": "chapter_level_checklist",
+          "label": "Chapter-Level Checkpoints",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Short repeatable checks for every chapter."
+        }
+      ]
+    }
+  ],
+  "optional_scaffolds": [],
+  "source_refs": [
+    "show_dont_tell",
+    "misc_emotion_research",
+    "snowflake",
+    "chapter_24",
+    "writing_style"
+  ]
+}

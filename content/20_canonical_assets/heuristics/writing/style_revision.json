@@ -1,0 +1,123 @@
+{
+  "asset_family": "heuristics",
+  "asset_id": "style_revision",
+  "asset_subfamily": "writing",
+  "display": {
+    "compact_summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+    "label": "Style Revision",
+    "summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/writing_heuristics/style_revision.heuristics.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "heuristics": [
+      {
+        "description": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+        "feedback_template": "Replace the generic wording with a more exact noun or a verb that carries the action cleanly.",
+        "id": "vague_nouns_and_verbs",
+        "issue_type": "generic_diction",
+        "severity": "medium"
+      },
+      {
+        "description": "Sentence length and shape stay too uniform, flattening the reading experience.",
+        "feedback_template": "Vary sentence movement. Use contrast in length, cadence, and emphasis to match tension and release.",
+        "id": "sentence_rhythm_monotony",
+        "issue_type": "flat_rhythm",
+        "severity": "medium"
+      },
+      {
+        "description": "Paragraphs run long, repeat themselves, or bury the useful beat.",
+        "feedback_template": "Break or tighten the paragraph. Keep one main movement per paragraph and cut repetition.",
+        "id": "paragraph_drag",
+        "issue_type": "draggy_paragraphing",
+        "severity": "medium"
+      },
+      {
+        "description": "The prose style shifts away from the established narrative attitude or vocabulary of the book.",
+        "feedback_template": "Realign the passage with the book's chosen voice, distance, and diction register.",
+        "id": "voice_inconsistency",
+        "issue_type": "voice_drift",
+        "severity": "high"
+      },
+      {
+        "description": "The wording feels inherited, predictable, or too familiar to carry force.",
+        "feedback_template": "Replace the prefab phrase with language more specific to this character, place, or pressure.",
+        "id": "cliche_or_prefab_phrasing",
+        "issue_type": "cliche",
+        "severity": "medium"
+      },
+      {
+        "description": "Extra modifiers are doing work that stronger nouns, verbs, or image choice should do.",
+        "feedback_template": "Cut the padding and strengthen the core wording instead.",
+        "id": "adjective_adverb_padding",
+        "issue_type": "padding",
+        "severity": "low"
+      },
+      {
+        "description": "Different characters sound too similar in word choice, rhythm, or level of directness.",
+        "feedback_template": "Differentiate the voices through diction habits, pacing, omission, and what each speaker refuses to say.",
+        "id": "dialogue_same_voice",
+        "issue_type": "undifferentiated_dialogue",
+        "severity": "high"
+      },
+      {
+        "description": "The draft inserts dense explanatory material that stalls scene energy.",
+        "feedback_template": "Distribute exposition more selectively. Keep only what the moment needs, and fold the rest into later action or implication.",
+        "id": "exposition_block",
+        "issue_type": "exposition_overload",
+        "severity": "high"
+      },
+      {
+        "description": "The imagery does not feel attached to the story's world, tone, or viewpoint mind.",
+        "feedback_template": "Use image choices that belong to this narrator, setting, and emotional field rather than reaching for random ornament.",
+        "id": "image_system_incoherent",
+        "issue_type": "imagery_drift",
+        "severity": "medium"
+      }
+    ],
+    "id": "style_revision",
+    "label": "Style Revision",
+    "source_refs": [
+      "writing_style",
+      "show_dont_tell"
+    ],
+    "surface": "writing_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/writing_heuristics/style_revision.heuristics.json",
+    "source_refs": [
+      "writing_style",
+      "show_dont_tell"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "suggestion_engine",
+      "diagnostics",
+      "validation"
+    ],
+    "surface_targets": [
+      "planning_studio",
+      "writing_studio",
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

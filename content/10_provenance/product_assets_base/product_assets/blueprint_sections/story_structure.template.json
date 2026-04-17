@@ -1,0 +1,167 @@
+{
+  "id": "story_structure",
+  "label": "Story Structure",
+  "surface": "blueprint",
+  "purpose": "Define the novel's macro shape, turning points, and escalation logic.",
+  "description": "A structure editor for selecting an optional model and translating it into the book's actual turning points.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [
+    {
+      "id": "model_selection",
+      "label": "Model Selection",
+      "fields": [
+        {
+          "id": "active_structure_model",
+          "label": "Active Structure Model",
+          "type": "choice",
+          "required": true,
+          "options": [
+            "custom",
+            "snowflake_progression",
+            "chapter_24",
+            "hero_journey",
+            "save_the_cat"
+          ],
+          "help_text": "This is optional guidance, not hard law."
+        },
+        {
+          "id": "model_fit_reason",
+          "label": "Why This Model Fits",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Capture what this model clarifies for this book.",
+          "placeholder": "The 24-chapter scaffold helps because this is a propulsive commercial story with frequent turning pressure."
+        },
+        {
+          "id": "anti_rigidity_note",
+          "label": "Anti-Rigidity Note",
+          "type": "long_text",
+          "required": false,
+          "help_text": "Record where you plan to bend or ignore the model.",
+          "placeholder": "The midpoint will be emotional and political rather than action-heavy."
+        }
+      ]
+    },
+    {
+      "id": "macro_turns",
+      "label": "Macro Turns",
+      "fields": [
+        {
+          "id": "opening_state",
+          "label": "Opening State",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What is normal, missing, or unstable before the real plot takes hold?"
+        },
+        {
+          "id": "inciting_disruption",
+          "label": "Inciting Disruption",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What begins the actual story pressure?"
+        },
+        {
+          "id": "first_major_turn",
+          "label": "First Major Turn",
+          "type": "long_text",
+          "required": true,
+          "help_text": "The commitment, crossing, or no-return point that ends the initial setup."
+        },
+        {
+          "id": "midpoint_shift",
+          "label": "Midpoint Shift",
+          "type": "long_text",
+          "required": true,
+          "help_text": "The moment that changes the protagonist's understanding, commitment, or strategy."
+        },
+        {
+          "id": "second_major_turn",
+          "label": "Second Major Turn",
+          "type": "long_text",
+          "required": true,
+          "help_text": "The devastating turn, dark-night pressure, or crisis that forces the final mode of action."
+        },
+        {
+          "id": "final_resolution_shape",
+          "label": "Final Resolution Shape",
+          "type": "long_text",
+          "required": true,
+          "help_text": "How the ending resolves the external conflict and the internal change."
+        }
+      ]
+    },
+    {
+      "id": "escalation_logic",
+      "label": "Escalation Logic",
+      "fields": [
+        {
+          "id": "protagonist_strategy_shift",
+          "label": "How the Protagonist's Strategy Changes",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Track the move from reactive to proactive, naive to informed, selfish to sacrificial, or similar."
+        },
+        {
+          "id": "antagonist_pressure_curve",
+          "label": "Antagonist / Pressure Curve",
+          "type": "long_text",
+          "required": true,
+          "help_text": "State how opposition escalates across the book."
+        },
+        {
+          "id": "sacrifice_and_cost",
+          "label": "Sacrifice and Cost",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What must the protagonist lose, risk, or surrender for the ending to feel earned?"
+        },
+        {
+          "id": "structural_signposts",
+          "label": "Structural Signposts",
+          "type": "ordered_cards",
+          "required": false,
+          "help_text": "Optional ordered map of planned structural beats.",
+          "prompt": "For each major beat, note the beat label, what happens, why it matters, and how it changes the next section."
+        }
+      ]
+    }
+  ],
+  "optional_scaffolds": [
+    {
+      "id": "snowflake_progression",
+      "label": "Snowflake 3-Disaster Spine",
+      "when_to_use": "Use when you want a clean high-level spine first.",
+      "prompt": "Map the book as setup, three escalating disasters or reversals, and the ending. Keep the second and third disasters tied to the protagonist's attempts to fix things."
+    },
+    {
+      "id": "chapter_24",
+      "label": "24-Chapter Commercial Spine",
+      "when_to_use": "Use when you want frequent turns and chapter-level propulsion.",
+      "prompt": "Map the story against the act breaks, pinch points, midpoint, dark night, final battle, and rebirth coda."
+    },
+    {
+      "id": "hero_journey",
+      "label": "Hero's Journey Lens",
+      "when_to_use": "Use when the story is identity- or transformation-driven.",
+      "prompt": "Track departure, initiation, and return, and make sure the outer journey changes the protagonist's inner self."
+    },
+    {
+      "id": "save_the_cat",
+      "label": "Save the Cat Beat Lens",
+      "when_to_use": "Use when you want a strong premise-driven beat sheet.",
+      "prompt": "Map the opening image, theme, catalyst, break into two, midpoint, all is lost, dark night, finale, and closing image."
+    }
+  ],
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

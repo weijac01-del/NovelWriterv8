@@ -1,0 +1,348 @@
+{
+  "bundle_id": "reference_panels_bundle",
+  "compactness_model": {
+    "deep_inspection_only": true,
+    "no_raw_pack_dump": true,
+    "not_primary_browsing_home": true
+  },
+  "description": "Deeper read-only summaries and metadata only.",
+  "items": [
+    {
+      "asset_id": "chapter_24",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "24-Chapter / 25-Beat Commercial Spine",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/chapter_24.json",
+      "subfamily": "core",
+      "summary": "A commercial-novel scaffold commonly framed as 24 chapters, here represented with the rebirth coda as a twenty-fifth beat.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "custom",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "Custom / Freeform",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/custom.json",
+      "subfamily": "core",
+      "summary": "No prescribed scaffold. Use only the book's own turning logic and chapter map.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "hero_journey",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "Hero's Journey",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/hero_journey.json",
+      "subfamily": "core",
+      "summary": "A transformation-led journey model centered on departure, initiation, and return.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "save_the_cat",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "Save the Cat",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/save_the_cat.json",
+      "subfamily": "core",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "seven_basic_plots",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "Seven Basic Plots",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/seven_basic_plots.json",
+      "subfamily": "core",
+      "summary": "An optional plot-family classifier that biases prompts without becoming invisible law.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "snowflake_progression",
+      "data": {
+        "surface_targets": [
+          "blueprint",
+          "guided_workflow",
+          "reference_panels"
+        ]
+      },
+      "family": "structure_models",
+      "kind": "deep_reference_summary",
+      "label": "Snowflake 3-Disaster Spine",
+      "runtime_roles": [
+        "selection_summary",
+        "structure_model"
+      ],
+      "source_asset_path": "content/20_canonical_assets/structure_models/core/snowflake_progression.json",
+      "subfamily": "core",
+      "summary": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "literary_devices",
+      "data": {
+        "surface_targets": [
+          "reference_panels"
+        ]
+      },
+      "family": "resources",
+      "kind": "deep_reference_summary",
+      "label": "literary_devices",
+      "runtime_roles": [
+        "reference_summary"
+      ],
+      "source_asset_path": "content/20_canonical_assets/resources/craft_ontology/literary_devices.json",
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "narrative_techniques",
+      "data": {
+        "surface_targets": [
+          "reference_panels"
+        ]
+      },
+      "family": "resources",
+      "kind": "deep_reference_summary",
+      "label": "narrative_techniques",
+      "runtime_roles": [
+        "reference_summary"
+      ],
+      "source_asset_path": "content/20_canonical_assets/resources/craft_ontology/narrative_techniques.json",
+      "subfamily": "craft_ontology",
+      "summary": "Structured content asset.",
+      "visibility": "support_visible"
+    },
+    {
+      "asset_id": "characterisation_relational_signals",
+      "data": {
+        "entry_count": 4,
+        "pack_status": "canonical_framework",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Characterisation Relational Signals",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/characterisation_relational_signals.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "concealment_secret_burden",
+      "data": {
+        "entry_count": 10,
+        "pack_status": "canonical_framework",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Concealment Secret Burden",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/concealment_secret_burden.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "confession_disclosure_patterns",
+      "data": {
+        "entry_count": 5,
+        "pack_status": "provisional_pending_corroboration",
+        "review_state": "provisional"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Confession Disclosure Patterns",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/confession_disclosure_patterns.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "discourse_presentation_ontology",
+      "data": {
+        "entry_count": 17,
+        "pack_status": "canonical_first_wave",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Discourse Presentation Ontology",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/discourse_presentation_ontology.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "interaction_primitives",
+      "data": {
+        "entry_count": 12,
+        "pack_status": "canonical_first_wave",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Interaction Primitives",
+      "runtime_roles": [
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/interaction_primitives.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "pressure_refusal_confrontation",
+      "data": {
+        "entry_count": 9,
+        "pack_status": "canonical_first_wave",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Pressure Refusal Confrontation",
+      "runtime_roles": [
+        "prompt_shaping",
+        "diagnostics"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/pressure_refusal_confrontation.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "role_linked_speech_signatures",
+      "data": {
+        "entry_count": 12,
+        "pack_status": "canonical_framework",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Role Linked Speech Signatures",
+      "runtime_roles": [
+        "prompt_shaping",
+        "suggestion_engine"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/role_linked_speech_signatures.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_qc_rules",
+      "data": {
+        "entry_count": 6,
+        "pack_status": "canonical_first_wave",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Scene Qc Rules",
+      "runtime_roles": [
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_qc_rules.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    },
+    {
+      "asset_id": "scene_structure_cycle",
+      "data": {
+        "entry_count": 8,
+        "pack_status": "canonical_first_wave",
+        "review_state": "canonical"
+      },
+      "family": "editorial_packs",
+      "kind": "pack_metadata",
+      "label": "Scene Structure Cycle",
+      "runtime_roles": [
+        "diagnostics",
+        "validation",
+        "suggestion_engine"
+      ],
+      "source_asset_path": "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_structure_cycle.json",
+      "subfamily": "fiction_bundle",
+      "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+      "visibility": "hidden_runtime_support"
+    }
+  ],
+  "schema_version": "content.runtime-bundle.v1",
+  "surface": "reference_panels"
+}

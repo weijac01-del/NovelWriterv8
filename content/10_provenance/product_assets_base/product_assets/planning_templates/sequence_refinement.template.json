@@ -1,0 +1,101 @@
+{
+  "id": "sequence_refinement",
+  "label": "Sequence Refinement",
+  "surface": "planning_studio",
+  "purpose": "Refine ordering, pacing, and causality across multiple planned chapters or scenes.",
+  "description": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [
+    {
+      "id": "sequence_scope",
+      "label": "Sequence Scope",
+      "fields": [
+        {
+          "id": "sequence_label",
+          "label": "Sequence Label",
+          "type": "short_text",
+          "required": true
+        },
+        {
+          "id": "covered_units",
+          "label": "Covered Chapters / Scenes",
+          "type": "chip_list",
+          "required": true
+        },
+        {
+          "id": "sequence_job",
+          "label": "Sequence Job",
+          "type": "long_text",
+          "required": true,
+          "help_text": "What should this stretch of story accomplish that no single chapter can carry alone?"
+        }
+      ]
+    },
+    {
+      "id": "order_logic",
+      "label": "Order Logic",
+      "fields": [
+        {
+          "id": "current_order_and_why",
+          "label": "Current Order and Why",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "id": "escalation_ladder",
+          "label": "Escalation Ladder",
+          "type": "ordered_cards",
+          "required": false,
+          "help_text": "How should pressure rise across the sequence?"
+        },
+        {
+          "id": "redundancy_or_drag",
+          "label": "Redundancy / Drag Risks",
+          "type": "chip_list",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "causality_and_actions",
+      "label": "Causality and Actions",
+      "fields": [
+        {
+          "id": "because_chain",
+          "label": "Because-Chain",
+          "type": "long_text",
+          "required": true,
+          "help_text": "Explain why each major beat causes the next beat, rather than merely following it."
+        },
+        {
+          "id": "weak_links",
+          "label": "Weak Links",
+          "type": "chip_list",
+          "required": false,
+          "help_text": "Moments that feel unearned, under-motivated, or badly ordered."
+        },
+        {
+          "id": "planned_changes",
+          "label": "Planned Changes",
+          "type": "ordered_cards",
+          "required": true,
+          "help_text": "List the move, cut, merge, split, or addition you intend to make."
+        }
+      ]
+    }
+  ],
+  "scaffold_behavior": {
+    "supports_structure_models": true,
+    "model_specific_prompts": true,
+    "notes": "Use structure models to test whether a sequence is missing a turn, pressure step, or recovery beat."
+  },
+  "source_refs": [
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "asset_family": "templates",
+  "asset_id": "world_continuity",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+    "label": "World & Continuity",
+    "summary": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur."
+  },
+  "governance": {
+    "overlay_applied": true,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/world_continuity.template.json",
+        "overlay_asset_path": "product_assets/blueprint_sections/world_continuity.template.json"
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A continuity-first world file meant to prevent drift, contradiction, and generic setting blur.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "State where and when the story happens, and what makes this environment narratively active.",
+            "id": "setting_summary",
+            "label": "Setting Summary",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Specific recurring details that make the setting feel particular.",
+            "id": "lived_in_details",
+            "label": "Lived-In Details",
+            "placeholder": "salt-fog docks, ration stamps, prayer-bells at dusk, cracked green tiles",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "State what the setting naturally produces for the story: scarcity, surveillance, weather danger, class friction, travel delay, ritual constraint, or similar.",
+            "id": "setting_operating_pressure",
+            "label": "Setting Operating Pressure",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "State how the environment itself creates friction, obstacle, or mood.",
+            "id": "setting_conflict_sources",
+            "label": "Setting-Driven Conflict Sources",
+            "required": true,
+            "type": "long_text"
+          }
+        ],
+        "id": "setting_baseline",
+        "label": "Setting Baseline"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Use for magic, technology, institutions, or social rules that must stay consistent.",
+            "id": "world_rules",
+            "label": "World Rules",
+            "prompt": "For each rule, state what is true, what it permits, what it forbids, and the visible consequence of breaking it.",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "List assumptions the prose should not accidentally import.",
+            "id": "impossible_or_false",
+            "label": "What Is Not True Here",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Record dates, durations, or ordering facts the book must respect.",
+            "id": "timeline_anchors",
+            "label": "Timeline Anchors",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Reusable facts that later scenes should inherit without re-deciding them.",
+            "id": "continuity_constants",
+            "label": "Continuity Constants",
+            "prompt": "For each constant, note the fact, where it applies, and what contradiction would look like.",
+            "required": false,
+            "type": "array_of_objects"
+          }
+        ],
+        "id": "rules_and_constraints",
+        "label": "Rules and Constraints"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Track moving facts that affect later scenes, such as wounds, travel, investigations, deadlines, or hidden knowledge.",
+            "id": "active_timeline_threads",
+            "label": "Active Timeline Threads",
+            "prompt": "For each thread, note what is advancing, who knows it, and what the next scene must still respect.",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Store reusable location anchors rather than rewriting them from scratch.",
+            "id": "recurring_locations",
+            "label": "Recurring Locations",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Record items that carry plot, continuity, or symbolic weight.",
+            "id": "recurring_objects_symbols",
+            "label": "Recurring Objects / Symbols",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Short reminders of the contradictions most likely to happen.",
+            "id": "continuity_red_flags",
+            "label": "Known Continuity Red Flags",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "continuity_objects_and_locations",
+        "label": "Continuity Objects and Locations"
+      }
+    ],
+    "id": "world_continuity",
+    "label": "World & Continuity",
+    "purpose": "Define setting logic, fixed rules, continuity anchors, and reusable story facts.",
+    "source_refs": [
+      "narrative_techniques",
+      "literary_devices"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/world_continuity.template.json",
+    "source_refs": [
+      "narrative_techniques",
+      "literary_devices"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

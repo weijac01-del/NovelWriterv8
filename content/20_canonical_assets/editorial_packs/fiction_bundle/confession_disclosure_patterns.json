@@ -1,0 +1,342 @@
+{
+  "asset_family": "editorial_packs",
+  "asset_id": "confession_disclosure_patterns",
+  "asset_subfamily": "fiction_bundle",
+  "display": {
+    "compact_summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "label": "Confession Disclosure Patterns",
+    "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": true,
+    "review_state": "provisional",
+    "ship_to_frontend": false,
+    "source_bundle": "fiction_editorial_pack_bundle_v2",
+    "source_traces": [
+      {
+        "schema_path": "confession_disclosure_patterns.schema.json",
+        "seed_path": "confession_disclosure_patterns.seed.json"
+      }
+    ]
+  },
+  "payload": {
+    "bundle_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "entries": [
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "mixed motive with positive effect"
+        ],
+        "canonization_status": "provisional",
+        "construct_kind": "taxonomy",
+        "definition": "A confession that functions as a regenerative interaction rather than mere disclosure.",
+        "domain": "disclosure_patterns",
+        "entry_id": "cdp_transformative_confession",
+        "label": "transformative_confession",
+        "linked_constructs": [
+          "faulty_confessional_setup",
+          "false_confession"
+        ],
+        "negative_indicators": [
+          "confession produces only shock, distortion, or relational damage"
+        ],
+        "optional_fields": {
+          "addressee_structure": "single_addressee",
+          "authenticity_status": "authentic",
+          "confessional_setup_quality": "sound",
+          "outcome_polarity": "positive",
+          "participant_effect": "regenerative",
+          "rhetorical_intent": [
+            "repair",
+            "relief"
+          ]
+        },
+        "pack_id": "confession_disclosure_patterns",
+        "pack_status": "provisional_pending_corroboration",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 3,
+          "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "dissertation_source",
+          "source_id": "SRC_LEY_CONFESSION",
+          "source_title": "Kenosis and Confession in Dostoevsky",
+          "source_type": "dissertation",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use to distinguish healing disclosure from manipulative or structurally broken disclosure.",
+        "required_fields": {
+          "canonization_status": "provisional",
+          "confession_mode": "transformative",
+          "definition": "A confession that functions as a regenerative interaction rather than mere disclosure."
+        },
+        "signals_or_cues": [
+          "confession changes relational state constructively",
+          "disclosure is addressee-sensitive rather than purely self-dumping"
+        ],
+        "support_strength": "moderate"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "can coexist with sincere motive"
+        ],
+        "canonization_status": "provisional",
+        "construct_kind": "taxonomy",
+        "definition": "A confessional exchange that fails because the interactional setup is structurally wrong or relationally unstable.",
+        "domain": "disclosure_patterns",
+        "entry_id": "cdp_faulty_confessional_setup",
+        "label": "faulty_confessional_setup",
+        "linked_constructs": [
+          "transformative_confession",
+          "negative_confessional_outcome"
+        ],
+        "negative_indicators": [
+          "constructive addressee-sensitive repair"
+        ],
+        "optional_fields": {
+          "addressee_structure": "mixed",
+          "authenticity_status": "mixed",
+          "confessional_setup_quality": "flawed",
+          "outcome_polarity": "mixed",
+          "participant_effect": "negative",
+          "rhetorical_intent": [
+            "repair"
+          ]
+        },
+        "pack_id": "confession_disclosure_patterns",
+        "pack_status": "provisional_pending_corroboration",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 3,
+          "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "dissertation_source",
+          "source_id": "SRC_LEY_CONFESSION",
+          "source_title": "Kenosis and Confession in Dostoevsky",
+          "source_type": "dissertation",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when the scene intends confession but the interactional arrangement breaks the intended effect.",
+        "required_fields": {
+          "canonization_status": "provisional",
+          "confession_mode": "faulty_setup",
+          "definition": "A confessional exchange that fails because the interactional setup is structurally wrong or relationally unstable."
+        },
+        "signals_or_cues": [
+          "poor addressee fit",
+          "misjudged confessional timing or framing",
+          "negative relational consequence despite disclosure"
+        ],
+        "support_strength": "moderate"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "mode may shift among sympathy bid, tactical sincerity, and preemption"
+        ],
+        "canonization_status": "provisional",
+        "construct_kind": "taxonomy",
+        "definition": "A family of confessional uses that operate rhetorically, including sympathy-seeking, tactical sincerity, and counterargument preemption.",
+        "domain": "disclosure_patterns",
+        "entry_id": "cdp_rhetorical_confession_modes",
+        "label": "rhetorical_confession_modes",
+        "linked_constructs": [
+          "transformative_confession",
+          "false_confession"
+        ],
+        "negative_indicators": [
+          "disclosure with no rhetorical pressure at all"
+        ],
+        "optional_fields": {
+          "addressee_structure": "single_addressee",
+          "authenticity_status": "mixed",
+          "confessional_setup_quality": "ambiguous",
+          "outcome_polarity": "mixed",
+          "participant_effect": "mixed",
+          "rhetorical_intent": [
+            "sympathy",
+            "persuasion",
+            "preemption"
+          ]
+        },
+        "pack_id": "confession_disclosure_patterns",
+        "pack_status": "provisional_pending_corroboration",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 3,
+          "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "dissertation_source",
+          "source_id": "SRC_LEY_CONFESSION",
+          "source_title": "Kenosis and Confession in Dostoevsky",
+          "source_type": "dissertation",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when disclosure functions as argument or positioning rather than pure release.",
+        "required_fields": {
+          "canonization_status": "provisional",
+          "confession_mode": "sympathy_bid",
+          "definition": "A family of confessional uses that operate rhetorically, including sympathy-seeking, tactical sincerity, and counterargument preemption."
+        },
+        "signals_or_cues": [
+          "confession framed to win sympathy or credibility",
+          "disclosure anticipates resistance or judgment"
+        ],
+        "support_strength": "moderate"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "false confession mixed with sympathy bid"
+        ],
+        "canonization_status": "provisional",
+        "construct_kind": "taxonomy",
+        "definition": "A confessional move that distorts, substitutes, insinuates, or shocks rather than repairing relation truthfully.",
+        "domain": "disclosure_patterns",
+        "entry_id": "cdp_false_confession",
+        "label": "false_confession",
+        "linked_constructs": [
+          "transformative_confession",
+          "faulty_confessional_setup"
+        ],
+        "negative_indicators": [
+          "confession leads to constructive understanding"
+        ],
+        "optional_fields": {
+          "addressee_structure": "authority_target",
+          "authenticity_status": "false",
+          "confessional_setup_quality": "manipulative",
+          "outcome_polarity": "negative",
+          "participant_effect": "negative",
+          "rhetorical_intent": [
+            "distortion",
+            "shock"
+          ]
+        },
+        "pack_id": "confession_disclosure_patterns",
+        "pack_status": "provisional_pending_corroboration",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 3,
+          "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "dissertation_source",
+          "source_id": "SRC_LEY_CONFESSION",
+          "source_title": "Kenosis and Confession in Dostoevsky",
+          "source_type": "dissertation",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when a disclosure scene is meant to damage, deflect, or manipulate rather than heal.",
+        "required_fields": {
+          "canonization_status": "provisional",
+          "confession_mode": "false_confession",
+          "definition": "A confessional move that distorts, substitutes, insinuates, or shocks rather than repairing relation truthfully."
+        },
+        "signals_or_cues": [
+          "disclosure used instrumentally",
+          "relation worsens or fragments after the confession"
+        ],
+        "support_strength": "moderate"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "negative outcome can follow false or flawed confession"
+        ],
+        "canonization_status": "provisional",
+        "construct_kind": "taxonomy",
+        "definition": "A confessional exchange whose net effect is negativity, damage, or self-disintegration rather than relief or repair.",
+        "domain": "disclosure_patterns",
+        "entry_id": "cdp_negative_confessional_outcome",
+        "label": "negative_confessional_outcome",
+        "linked_constructs": [
+          "false_confession",
+          "faulty_confessional_setup"
+        ],
+        "negative_indicators": [
+          "clear regenerative or reconciling effect"
+        ],
+        "optional_fields": {
+          "addressee_structure": "mixed",
+          "authenticity_status": "indeterminate",
+          "confessional_setup_quality": "flawed",
+          "outcome_polarity": "negative",
+          "participant_effect": "disintegrative",
+          "rhetorical_intent": [
+            "relief"
+          ]
+        },
+        "pack_id": "confession_disclosure_patterns",
+        "pack_status": "provisional_pending_corroboration",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 3,
+          "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "dissertation_source",
+          "source_id": "SRC_LEY_CONFESSION",
+          "source_title": "Kenosis and Confession in Dostoevsky",
+          "source_type": "dissertation",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when evaluating whether a disclosure scene succeeds on its own relational terms.",
+        "required_fields": {
+          "canonization_status": "provisional",
+          "confession_mode": "faulty_setup",
+          "definition": "A confessional exchange whose net effect is negativity, damage, or self-disintegration rather than relief or repair."
+        },
+        "signals_or_cues": [
+          "no positive participant effect",
+          "confession intensifies judgment, fragmentation, or despair"
+        ],
+        "support_strength": "moderate"
+      }
+    ],
+    "entry_count": 5,
+    "pack_id": "confession_disclosure_patterns",
+    "pack_status": "provisional_pending_corroboration",
+    "schema": {
+      "$id": "confession_disclosure_patterns.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "allOf": [
+        {
+          "$ref": "./shared_base_entry.schema.json"
+        }
+      ],
+      "description": "Schema overlay for confessional/disclosure pattern entries.",
+      "title": "Confession and Disclosure Pattern Entry"
+    }
+  },
+  "provenance": {
+    "notes": "Bundle status: provisional_pending_corroboration",
+    "rights": "mixed",
+    "source_layer": "editorial_seed_bundle",
+    "source_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "source_path": "content/10_provenance/editorial_bundle/confession_disclosure_patterns.seed.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "prompt_shaping",
+      "diagnostics"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

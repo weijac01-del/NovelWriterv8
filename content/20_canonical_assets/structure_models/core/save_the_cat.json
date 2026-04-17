@@ -1,0 +1,141 @@
+{
+  "asset_family": "structure_models",
+  "asset_id": "save_the_cat",
+  "asset_subfamily": "core",
+  "display": {
+    "compact_summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+    "label": "Save the Cat",
+    "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/structure_models/save_the_cat.model.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "blueprint_targets": [
+      "story_structure",
+      "chapter_spine"
+    ],
+    "description": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+    "id": "save_the_cat",
+    "label": "Save the Cat",
+    "planning_targets": [
+      "chapter_packet",
+      "sequence_refinement"
+    ],
+    "source_refs": [
+      "save_the_cat"
+    ],
+    "stages": [
+      {
+        "id": "opening_image",
+        "label": "Opening Image",
+        "prompt": "Present a vivid snapshot of the protagonist's problem and the story's tonal promise."
+      },
+      {
+        "id": "theme_stated",
+        "label": "Theme Stated",
+        "prompt": "Let the story's deeper truth be voiced or hinted before the protagonist understands it."
+      },
+      {
+        "id": "set_up",
+        "label": "Set-up",
+        "prompt": "Build the protagonist's current world, lack, flaw, and social context."
+      },
+      {
+        "id": "catalyst",
+        "label": "Catalyst",
+        "prompt": "Introduce the event that changes life as it was."
+      },
+      {
+        "id": "debate",
+        "label": "Debate",
+        "prompt": "Show hesitation, fear, and the question of whether to go forward."
+      },
+      {
+        "id": "break_into_two",
+        "label": "Break Into Two",
+        "prompt": "Have the protagonist choose or be forced into the new world of Act Two."
+      },
+      {
+        "id": "b_story",
+        "label": "B Story",
+        "prompt": "Introduce the relational or thematic thread that helps the protagonist confront the deeper issue."
+      },
+      {
+        "id": "fun_and_games",
+        "label": "Fun & Games",
+        "prompt": "Deliver the promise of the premise through exploratory conflict, novelty, and reader payoff."
+      },
+      {
+        "id": "midpoint",
+        "label": "Midpoint",
+        "prompt": "Trigger the major twist, escalation, or changed goal that makes the story feel newly serious."
+      },
+      {
+        "id": "bad_guys_close_in",
+        "label": "Bad Guys Close In",
+        "prompt": "Increase pressure, complexity, isolation, and strategic failure after the midpoint."
+      },
+      {
+        "id": "all_is_lost",
+        "label": "All Is Lost",
+        "prompt": "Bring the protagonist to the low point where something dies, ends, or appears unrecoverable."
+      },
+      {
+        "id": "dark_night_of_the_soul",
+        "label": "Dark Night of the Soul",
+        "prompt": "Let the protagonist process the collapse and confront what has been wrong in them."
+      },
+      {
+        "id": "break_into_three",
+        "label": "Break Into Three",
+        "prompt": "Generate the new understanding, alliance, or commitment that makes the finale possible."
+      },
+      {
+        "id": "finale",
+        "label": "Finale",
+        "prompt": "Execute the final plan, confrontation, and transformed victory or failure."
+      },
+      {
+        "id": "closing_image",
+        "label": "Closing Image",
+        "prompt": "End on an image that proves the change from the opening image."
+      }
+    ],
+    "type": "structure_model"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/structure_models/save_the_cat.model.json",
+    "source_refs": [
+      "save_the_cat"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "selection_summary",
+      "structure_model"
+    ],
+    "surface_targets": [
+      "blueprint",
+      "guided_workflow",
+      "reference_panels"
+    ],
+    "visibility": "support_visible"
+  }
+}

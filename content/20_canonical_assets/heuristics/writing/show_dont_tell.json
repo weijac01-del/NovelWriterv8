@@ -1,0 +1,114 @@
+{
+  "asset_family": "heuristics",
+  "asset_id": "show_dont_tell",
+  "asset_subfamily": "writing",
+  "display": {
+    "compact_summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+    "label": "Show, Don't Tell",
+    "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/writing_heuristics/show_dont_tell.heuristics.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "heuristics": [
+      {
+        "description": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
+        "feedback_template": "Replace the named emotion with behavior, subtext, or a concrete physical interaction that lets the reader infer it.",
+        "id": "named_emotion_overuse",
+        "issue_type": "told_emotion",
+        "severity": "medium"
+      },
+      {
+        "description": "The prose leans on thought-summary verbs such as knew, realized, understood, or wanted instead of dramatizing the moment.",
+        "feedback_template": "Convert the abstract thought into a lived beat: an image, choice, line of dialogue, sensory detail, or action under pressure.",
+        "id": "thought_verb_explanation",
+        "issue_type": "overexplained_interiority",
+        "severity": "medium"
+      },
+      {
+        "description": "An important moment is being summarized instead of staged as an actual scene beat.",
+        "feedback_template": "Dramatize the important part. Turn the summary into a live interaction with resistance and consequence.",
+        "id": "summary_replacing_drama",
+        "issue_type": "over_summary",
+        "severity": "high"
+      },
+      {
+        "description": "Body-language cues are generic, repetitive, or detached from the specific character and moment.",
+        "feedback_template": "Use a more character-specific action or interaction with the setting instead of a stock physical tell.",
+        "id": "generic_physical_tell",
+        "issue_type": "cliche_body_tell",
+        "severity": "medium"
+      },
+      {
+        "description": "The scene explains what matters but does not make the moment physically present.",
+        "feedback_template": "Add selective sensory detail that belongs to this exact place, pressure, and viewpoint mind.",
+        "id": "sensory_field_too_thin",
+        "issue_type": "thin_sensory_grounding",
+        "severity": "medium"
+      },
+      {
+        "description": "Characters say the emotional point or conflict too directly when subtext would be stronger.",
+        "feedback_template": "Let the dialogue angle around the truth. Use avoidance, deflection, implication, or misalignment to create subtext.",
+        "id": "dialogue_carries_subtext_poorly",
+        "issue_type": "on_the_nose_dialogue",
+        "severity": "medium"
+      },
+      {
+        "description": "The prose steps outside the scene to explain what the reader could infer.",
+        "feedback_template": "Cut the explanation and trust the scene. Keep only the concrete details that allow the inference to happen.",
+        "id": "authorial_explanation_intrudes",
+        "issue_type": "author_analysis",
+        "severity": "high"
+      },
+      {
+        "description": "The draft overdramatizes minor connective material that could be compressed.",
+        "feedback_template": "Reserve full dramatization for consequential scenes. Compress low-value connective matter so high-value scenes stay vivid.",
+        "id": "showing_everything",
+        "issue_type": "missing_selective_telling",
+        "severity": "low"
+      }
+    ],
+    "id": "show_dont_tell",
+    "label": "Show, Don't Tell",
+    "source_refs": [
+      "show_dont_tell"
+    ],
+    "surface": "writing_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/writing_heuristics/show_dont_tell.heuristics.json",
+    "source_refs": [
+      "show_dont_tell"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "suggestion_engine",
+      "diagnostics",
+      "validation"
+    ],
+    "surface_targets": [
+      "planning_studio",
+      "writing_studio",
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

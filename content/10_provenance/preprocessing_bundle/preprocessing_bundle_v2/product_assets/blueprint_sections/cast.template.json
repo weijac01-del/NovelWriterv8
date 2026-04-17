@@ -1,0 +1,19 @@
+{
+  "id": "cast",
+  "label": "Cast",
+  "surface": "blueprint",
+  "purpose": "Define the main characters, roles, motivations, and arc logic.",
+  "description": "Capture who drives the story and how they change.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [],
+  "source_refs": [
+    "snowflake",
+    "misc_emotion_research"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "story_structure",
+  "label": "Story Structure",
+  "surface": "blueprint",
+  "purpose": "Define the novel's macro narrative shape and structural model.",
+  "description": "Capture the core structural logic of the book.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [
+    "custom",
+    "chapter_24",
+    "hero_journey",
+    "save_the_cat"
+  ],
+  "source_refs": [
+    "snowflake",
+    "chapter_24",
+    "hero_thousand_faces",
+    "seven_basic_plots",
+    "save_the_cat"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "show_dont_tell",
+  "label": "Show, Don't Tell",
+  "surface": "writing_studio",
+  "heuristics": [],
+  "source_refs": [
+    "show_dont_tell"
+  ]
+}

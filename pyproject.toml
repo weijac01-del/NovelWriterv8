@@ -63,6 +63,7 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 "src/novelwriter/cli.py" = ["B008"]  # typer.Option() / typer.Argument() in defaults is idiomatic
 "src/novelwriter/web/app.py" = ["E501"]  # long string literals in data dicts; second-pass cleanup
+"src/novelwriter/content_pipeline/build.py" = ["E501"]  # generated content mapping tables are clearer without forced wrapping
 
 [tool.pytest.ini_options]
 addopts = "-ra"

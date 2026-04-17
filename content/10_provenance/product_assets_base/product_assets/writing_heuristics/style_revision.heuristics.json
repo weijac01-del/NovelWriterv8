@@ -1,0 +1,74 @@
+{
+  "id": "style_revision",
+  "label": "Style Revision",
+  "surface": "writing_studio",
+  "heuristics": [
+    {
+      "id": "vague_nouns_and_verbs",
+      "issue_type": "generic_diction",
+      "description": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
+      "feedback_template": "Replace the generic wording with a more exact noun or a verb that carries the action cleanly.",
+      "severity": "medium"
+    },
+    {
+      "id": "sentence_rhythm_monotony",
+      "issue_type": "flat_rhythm",
+      "description": "Sentence length and shape stay too uniform, flattening the reading experience.",
+      "feedback_template": "Vary sentence movement. Use contrast in length, cadence, and emphasis to match tension and release.",
+      "severity": "medium"
+    },
+    {
+      "id": "paragraph_drag",
+      "issue_type": "draggy_paragraphing",
+      "description": "Paragraphs run long, repeat themselves, or bury the useful beat.",
+      "feedback_template": "Break or tighten the paragraph. Keep one main movement per paragraph and cut repetition.",
+      "severity": "medium"
+    },
+    {
+      "id": "voice_inconsistency",
+      "issue_type": "voice_drift",
+      "description": "The prose style shifts away from the established narrative attitude or vocabulary of the book.",
+      "feedback_template": "Realign the passage with the book's chosen voice, distance, and diction register.",
+      "severity": "high"
+    },
+    {
+      "id": "cliche_or_prefab_phrasing",
+      "issue_type": "cliche",
+      "description": "The wording feels inherited, predictable, or too familiar to carry force.",
+      "feedback_template": "Replace the prefab phrase with language more specific to this character, place, or pressure.",
+      "severity": "medium"
+    },
+    {
+      "id": "adjective_adverb_padding",
+      "issue_type": "padding",
+      "description": "Extra modifiers are doing work that stronger nouns, verbs, or image choice should do.",
+      "feedback_template": "Cut the padding and strengthen the core wording instead.",
+      "severity": "low"
+    },
+    {
+      "id": "dialogue_same_voice",
+      "issue_type": "undifferentiated_dialogue",
+      "description": "Different characters sound too similar in word choice, rhythm, or level of directness.",
+      "feedback_template": "Differentiate the voices through diction habits, pacing, omission, and what each speaker refuses to say.",
+      "severity": "high"
+    },
+    {
+      "id": "exposition_block",
+      "issue_type": "exposition_overload",
+      "description": "The draft inserts dense explanatory material that stalls scene energy.",
+      "feedback_template": "Distribute exposition more selectively. Keep only what the moment needs, and fold the rest into later action or implication.",
+      "severity": "high"
+    },
+    {
+      "id": "image_system_incoherent",
+      "issue_type": "imagery_drift",
+      "description": "The imagery does not feel attached to the story's world, tone, or viewpoint mind.",
+      "feedback_template": "Use image choices that belong to this narrator, setting, and emotional field rather than reaching for random ornament.",
+      "severity": "medium"
+    }
+  ],
+  "source_refs": [
+    "writing_style",
+    "show_dont_tell"
+  ]
+}

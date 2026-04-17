@@ -1,0 +1,856 @@
+[
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_nv",
+    "label": "narrator_voice_representation",
+    "definition": "Narration represents the existence or quality of voice without fully rendering direct or indirect utterance content.",
+    "domain": "narration_and_voice",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "voice",
+      "presentation_mode": "narrator_voice_representation",
+      "directness_scale_position": "narrated",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "quotation_flag": false,
+      "ambiguity_flag": false
+    },
+    "signals_or_cues": [
+      "reference to speaking or voicing without full quotation",
+      "strong narrator framing"
+    ],
+    "negative_indicators": [
+      "sustained rendered utterance",
+      "clear direct quotation"
+    ],
+    "allowed_variations": [
+      "brief summary mention",
+      "extended narrated voicing"
+    ],
+    "linked_constructs": [
+      "narrator_representation_of_speech_act",
+      "internal_narration"
+    ],
+    "repair_implication": "Use when the text needs voice presence without switching into rendered dialogue.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_ni",
+    "label": "internal_narration",
+    "definition": "Narration presents interior process without requiring fully marked direct or indirect thought rendering.",
+    "domain": "interiority",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "internal_narration",
+      "presentation_mode": "internal_narration",
+      "directness_scale_position": "narrated",
+      "narratorial_mediation_level": "medium"
+    },
+    "optional_fields": {
+      "inferred_flag": false,
+      "ambiguity_flag": false
+    },
+    "signals_or_cues": [
+      "narrated mental movement",
+      "interior orientation without quotation"
+    ],
+    "negative_indicators": [
+      "fully external action summary only"
+    ],
+    "allowed_variations": [
+      "tight psychic distance",
+      "looser narrated interiority"
+    ],
+    "linked_constructs": [
+      "indirect_thought",
+      "free_indirect_thought"
+    ],
+    "repair_implication": "Use to preserve interior access without over-marking thought.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_nrsa",
+    "label": "narrator_representation_of_speech_act",
+    "definition": "Narration reports that a speech act occurred, often at a summarizing level, without rendering the utterance itself.",
+    "domain": "dialogue_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "speech",
+      "presentation_mode": "narrator_representation_of_speech_act",
+      "directness_scale_position": "narrated",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "speech act named or summarized",
+      "high narratorial compression"
+    ],
+    "negative_indicators": [
+      "full utterance rendering"
+    ],
+    "allowed_variations": [
+      "topicless summary",
+      "topic-explicit summary"
+    ],
+    "linked_constructs": [
+      "indirect_speech",
+      "narrator_voice_representation"
+    ],
+    "repair_implication": "Use when the fact of the act matters more than its exact wording.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_is",
+    "label": "indirect_speech",
+    "definition": "Speech is represented through narratorial mediation rather than direct quotation.",
+    "domain": "dialogue_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "speech",
+      "presentation_mode": "indirect_speech",
+      "directness_scale_position": "indirect",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "reporting clause plus content paraphrase",
+      "deictic adjustment away from speaker center"
+    ],
+    "negative_indicators": [
+      "full quotation framing"
+    ],
+    "allowed_variations": [
+      "single clause",
+      "multi-clause paraphrase"
+    ],
+    "linked_constructs": [
+      "free_indirect_speech",
+      "narrator_representation_of_speech_act"
+    ],
+    "repair_implication": "Use when speech content matters but exact voicing should remain mediated.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fis",
+    "label": "free_indirect_speech",
+    "definition": "Speech is rendered in a blended form between narratorial mediation and speaker-colored expression.",
+    "domain": "dialogue_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "speech",
+      "presentation_mode": "free_indirect_speech",
+      "directness_scale_position": "free_indirect",
+      "narratorial_mediation_level": "medium"
+    },
+    "optional_fields": {
+      "quotation_flag": false,
+      "ambiguity_flag": false
+    },
+    "signals_or_cues": [
+      "speaker-colored diction within narrative syntax",
+      "partial deictic pull toward speaker perspective"
+    ],
+    "negative_indicators": [
+      "pure quotation markers only",
+      "fully neutral paraphrase"
+    ],
+    "allowed_variations": [
+      "localized blend",
+      "extended blended passage"
+    ],
+    "linked_constructs": [
+      "indirect_speech",
+      "free_indirect_thought",
+      "internal_narration"
+    ],
+    "repair_implication": "Use when speaker perspective should bleed into narration without full quotation.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_ds",
+    "label": "direct_speech",
+    "definition": "Speech is rendered as quoted or otherwise directly presented utterance.",
+    "domain": "dialogue_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "speech",
+      "presentation_mode": "direct_speech",
+      "directness_scale_position": "direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": true
+    },
+    "signals_or_cues": [
+      "quotation or clear direct-rendering markers",
+      "speaker-centered wording"
+    ],
+    "negative_indicators": [
+      "heavy paraphrase"
+    ],
+    "allowed_variations": [
+      "quoted block",
+      "brief quoted line"
+    ],
+    "linked_constructs": [
+      "free_direct_speech",
+      "free_indirect_speech"
+    ],
+    "repair_implication": "Use when exact wording or speaker performance matters.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fds",
+    "label": "free_direct_speech",
+    "definition": "Speech is rendered directly with minimal narratorial framing.",
+    "domain": "dialogue_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "speech",
+      "presentation_mode": "free_direct_speech",
+      "directness_scale_position": "free_direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": true,
+      "reporting_signal_present": false
+    },
+    "signals_or_cues": [
+      "unframed utterance",
+      "speaker-centered wording without explicit reporting clause"
+    ],
+    "negative_indicators": [
+      "heavy narrator mediation"
+    ],
+    "allowed_variations": [
+      "embedded unframed line",
+      "extended unframed run"
+    ],
+    "linked_constructs": [
+      "direct_speech"
+    ],
+    "repair_implication": "Use for immediacy, speed, or dramatic immersion.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_nrw",
+    "label": "narrator_representation_of_writing",
+    "definition": "Narration summarizes or signals a writing act without reproducing the written wording.",
+    "domain": "writing_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "writing",
+      "presentation_mode": "narrator_representation_of_writing",
+      "directness_scale_position": "narrated",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "writing act named or summarized",
+      "high compression"
+    ],
+    "negative_indicators": [
+      "rendered letter or note content"
+    ],
+    "allowed_variations": [
+      "brief summary mention",
+      "topic-explicit summary"
+    ],
+    "linked_constructs": [
+      "indirect_writing",
+      "direct_writing"
+    ],
+    "repair_implication": "Use when the existence of a written act matters more than the text itself.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_iw",
+    "label": "indirect_writing",
+    "definition": "Written content is paraphrased through narratorial mediation rather than reproduced directly.",
+    "domain": "writing_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "writing",
+      "presentation_mode": "indirect_writing",
+      "directness_scale_position": "indirect",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "reported content of writing",
+      "mediated syntax"
+    ],
+    "negative_indicators": [
+      "fully reproduced text"
+    ],
+    "allowed_variations": [
+      "single paraphrased clause",
+      "multi-sentence summary"
+    ],
+    "linked_constructs": [
+      "free_indirect_writing",
+      "direct_writing"
+    ],
+    "repair_implication": "Use when written content matters but exact wording does not.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fiw",
+    "label": "free_indirect_writing",
+    "definition": "Written discourse is rendered in a blended form between narratorial mediation and the imagined wording of the written source.",
+    "domain": "writing_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "writing",
+      "presentation_mode": "free_indirect_writing",
+      "directness_scale_position": "free_indirect",
+      "narratorial_mediation_level": "medium"
+    },
+    "optional_fields": {},
+    "signals_or_cues": [
+      "written-source flavor inside mediated narration",
+      "partial blend of writer and narrator stance"
+    ],
+    "negative_indicators": [
+      "pure quotation or full paraphrase"
+    ],
+    "allowed_variations": [
+      "brief embedded blend",
+      "sustained blend"
+    ],
+    "linked_constructs": [
+      "indirect_writing",
+      "free_indirect_speech"
+    ],
+    "repair_implication": "Use for letters, notes, or documents when written voice should color the narration.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_dw",
+    "label": "direct_writing",
+    "definition": "Written content is reproduced directly rather than summarized or paraphrased.",
+    "domain": "writing_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "writing",
+      "presentation_mode": "direct_writing",
+      "directness_scale_position": "direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": true
+    },
+    "signals_or_cues": [
+      "quoted or clearly reproduced written wording",
+      "document-like textual boundary"
+    ],
+    "negative_indicators": [
+      "mere report of writing"
+    ],
+    "allowed_variations": [
+      "short written insert",
+      "extended reproduced document"
+    ],
+    "linked_constructs": [
+      "free_direct_writing",
+      "indirect_writing"
+    ],
+    "repair_implication": "Use when exact written wording is narratively important.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fdw",
+    "label": "free_direct_writing",
+    "definition": "Written content is reproduced directly with minimal narratorial framing.",
+    "domain": "writing_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "writing",
+      "presentation_mode": "free_direct_writing",
+      "directness_scale_position": "free_direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": true,
+      "reporting_signal_present": false
+    },
+    "signals_or_cues": [
+      "unframed reproduced writing",
+      "document voice presented with little mediation"
+    ],
+    "negative_indicators": [
+      "heavy framing"
+    ],
+    "allowed_variations": [
+      "single free-direct insert",
+      "extended embedded document"
+    ],
+    "linked_constructs": [
+      "direct_writing"
+    ],
+    "repair_implication": "Use for immediacy or document-voice immersion.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_nrta",
+    "label": "narrator_representation_of_thought_act",
+    "definition": "Narration reports that a thought act occurred without rendering its detailed content.",
+    "domain": "thought_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "thought",
+      "presentation_mode": "narrator_representation_of_thought_act",
+      "directness_scale_position": "narrated",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "thought act named or summarized",
+      "strong narrative compression"
+    ],
+    "negative_indicators": [
+      "fully rendered thinking"
+    ],
+    "allowed_variations": [
+      "topicless summary",
+      "topic-explicit summary"
+    ],
+    "linked_constructs": [
+      "indirect_thought",
+      "internal_narration"
+    ],
+    "repair_implication": "Use when cognitive action matters more than exact mental wording.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_it",
+    "label": "indirect_thought",
+    "definition": "Thought content is paraphrased through narratorial mediation rather than directly rendered.",
+    "domain": "thought_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "thought",
+      "presentation_mode": "indirect_thought",
+      "directness_scale_position": "indirect",
+      "narratorial_mediation_level": "high"
+    },
+    "optional_fields": {
+      "reporting_signal_present": true
+    },
+    "signals_or_cues": [
+      "cognitive content reported by narrator",
+      "deictic adjustment away from thinker center"
+    ],
+    "negative_indicators": [
+      "fully interior direct wording"
+    ],
+    "allowed_variations": [
+      "brief paraphrase",
+      "extended mediated thought"
+    ],
+    "linked_constructs": [
+      "free_indirect_thought",
+      "internal_narration"
+    ],
+    "repair_implication": "Use when thought content matters but exact mental phrasing should remain mediated.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fit",
+    "label": "free_indirect_thought",
+    "definition": "Thought is rendered in a blended form between narratorial mediation and thinker-colored expression.",
+    "domain": "thought_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "thought",
+      "presentation_mode": "free_indirect_thought",
+      "directness_scale_position": "free_indirect",
+      "narratorial_mediation_level": "medium"
+    },
+    "optional_fields": {},
+    "signals_or_cues": [
+      "thinker-colored diction within narrative syntax",
+      "partial psychic blending"
+    ],
+    "negative_indicators": [
+      "pure quoted thought",
+      "fully neutral summary"
+    ],
+    "allowed_variations": [
+      "brief interior blend",
+      "extended interior blend"
+    ],
+    "linked_constructs": [
+      "indirect_thought",
+      "internal_narration",
+      "free_indirect_speech"
+    ],
+    "repair_implication": "Use for close interior access without overt quotation marks or heavy reporting.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_dt",
+    "label": "direct_thought",
+    "definition": "Thought is rendered directly rather than paraphrased or summarized.",
+    "domain": "thought_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "thought",
+      "presentation_mode": "direct_thought",
+      "directness_scale_position": "direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": true
+    },
+    "signals_or_cues": [
+      "quoted or clearly direct mental wording",
+      "thinker-centered phrasing"
+    ],
+    "negative_indicators": [
+      "mere report that someone thought"
+    ],
+    "allowed_variations": [
+      "brief direct thought",
+      "extended interior monologue"
+    ],
+    "linked_constructs": [
+      "free_direct_thought",
+      "free_indirect_thought"
+    ],
+    "repair_implication": "Use when exact mental phrasing matters.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  },
+  {
+    "pack_id": "discourse_presentation_ontology",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "dpo_fdt",
+    "label": "free_direct_thought",
+    "definition": "Thought is rendered directly with minimal narratorial framing.",
+    "domain": "thought_rendering",
+    "abstraction_level": "medium",
+    "construct_kind": "taxonomy",
+    "required_fields": {
+      "presentation_domain": "thought",
+      "presentation_mode": "free_direct_thought",
+      "directness_scale_position": "free_direct",
+      "narratorial_mediation_level": "low"
+    },
+    "optional_fields": {
+      "quotation_flag": false,
+      "reporting_signal_present": false
+    },
+    "signals_or_cues": [
+      "unframed mental wording",
+      "interior immediacy with little reporting"
+    ],
+    "negative_indicators": [
+      "heavy narratorial introduction"
+    ],
+    "allowed_variations": [
+      "short burst",
+      "sustained interior stream"
+    ],
+    "linked_constructs": [
+      "direct_thought"
+    ],
+    "repair_implication": "Use for high immediacy in interior access.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_SEMINO_SHORT_2004",
+      "source_title": "Corpus Stylistics: Speech, Writing and Thought Presentation in a Corpus of English Writing",
+      "source_type": "book-length corpus stylistics reference",
+      "authority_score": 5,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 5,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "none",
+      "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
+    }
+  }
+]

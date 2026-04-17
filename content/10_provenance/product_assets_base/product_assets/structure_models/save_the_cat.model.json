@@ -1,0 +1,94 @@
+{
+  "id": "save_the_cat",
+  "label": "Save the Cat",
+  "type": "structure_model",
+  "description": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+  "stages": [
+    {
+      "id": "opening_image",
+      "label": "Opening Image",
+      "prompt": "Present a vivid snapshot of the protagonist's problem and the story's tonal promise."
+    },
+    {
+      "id": "theme_stated",
+      "label": "Theme Stated",
+      "prompt": "Let the story's deeper truth be voiced or hinted before the protagonist understands it."
+    },
+    {
+      "id": "set_up",
+      "label": "Set-up",
+      "prompt": "Build the protagonist's current world, lack, flaw, and social context."
+    },
+    {
+      "id": "catalyst",
+      "label": "Catalyst",
+      "prompt": "Introduce the event that changes life as it was."
+    },
+    {
+      "id": "debate",
+      "label": "Debate",
+      "prompt": "Show hesitation, fear, and the question of whether to go forward."
+    },
+    {
+      "id": "break_into_two",
+      "label": "Break Into Two",
+      "prompt": "Have the protagonist choose or be forced into the new world of Act Two."
+    },
+    {
+      "id": "b_story",
+      "label": "B Story",
+      "prompt": "Introduce the relational or thematic thread that helps the protagonist confront the deeper issue."
+    },
+    {
+      "id": "fun_and_games",
+      "label": "Fun & Games",
+      "prompt": "Deliver the promise of the premise through exploratory conflict, novelty, and reader payoff."
+    },
+    {
+      "id": "midpoint",
+      "label": "Midpoint",
+      "prompt": "Trigger the major twist, escalation, or changed goal that makes the story feel newly serious."
+    },
+    {
+      "id": "bad_guys_close_in",
+      "label": "Bad Guys Close In",
+      "prompt": "Increase pressure, complexity, isolation, and strategic failure after the midpoint."
+    },
+    {
+      "id": "all_is_lost",
+      "label": "All Is Lost",
+      "prompt": "Bring the protagonist to the low point where something dies, ends, or appears unrecoverable."
+    },
+    {
+      "id": "dark_night_of_the_soul",
+      "label": "Dark Night of the Soul",
+      "prompt": "Let the protagonist process the collapse and confront what has been wrong in them."
+    },
+    {
+      "id": "break_into_three",
+      "label": "Break Into Three",
+      "prompt": "Generate the new understanding, alliance, or commitment that makes the finale possible."
+    },
+    {
+      "id": "finale",
+      "label": "Finale",
+      "prompt": "Execute the final plan, confrontation, and transformed victory or failure."
+    },
+    {
+      "id": "closing_image",
+      "label": "Closing Image",
+      "prompt": "End on an image that proves the change from the opening image."
+    }
+  ],
+  "blueprint_targets": [
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "sequence_refinement"
+  ],
+  "source_refs": [
+    "save_the_cat"
+  ]
+}

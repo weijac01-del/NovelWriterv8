@@ -1,0 +1,374 @@
+{
+  "asset_family": "editorial_packs",
+  "asset_id": "scene_qc_rules",
+  "asset_subfamily": "fiction_bundle",
+  "display": {
+    "compact_summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "label": "Scene Qc Rules",
+    "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": false,
+    "source_bundle": "fiction_editorial_pack_bundle_v2",
+    "source_traces": [
+      {
+        "schema_path": "scene_qc_rules.schema.json",
+        "seed_path": "scene_qc_rules.seed.json"
+      }
+    ]
+  },
+  "payload": {
+    "bundle_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "entries": [
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "A scene goal should matter to the larger story problem rather than functioning as disconnected filler.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_goal_story_relevance",
+        "label": "scene_goal_relevant_to_story_question",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene"
+        ],
+        "negative_indicators": [
+          "detached episode feeling",
+          "activity without trajectory"
+        ],
+        "optional_fields": {
+          "applies_to": "scene",
+          "failure_indicator": "The scene could be removed without changing the story trajectory.",
+          "repair_priority": "high",
+          "repair_strategy": [
+            "replace the goal with one tied to the main line",
+            "merge the scene with a more consequential unit"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, the scene is a structural rewrite candidate.",
+        "required_fields": {
+          "check_question": "Does the scene goal matter to the larger story question?",
+          "pass_condition": "The goal directly advances, complicates, or blocks the broader story line.",
+          "rule_type": "relevance",
+          "severity": "fail"
+        },
+        "signals_or_cues": [
+          "goal has clear story consequence"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "Opposition in the scene should directly bear on the goal rather than serving as ornamental friction.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_conflict_goal_alignment",
+        "label": "conflict_about_scene_goal",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene"
+        ],
+        "negative_indicators": [
+          "banter or obstruction with no story leverage"
+        ],
+        "optional_fields": {
+          "applies_to": "scene",
+          "failure_indicator": "Conflict exists but does not change the goal attempt.",
+          "repair_priority": "high",
+          "repair_strategy": [
+            "tie the obstacle directly to the objective",
+            "replace side-friction with goal-relevant resistance"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, pressure is cosmetic rather than structural.",
+        "required_fields": {
+          "check_question": "Is the conflict actually about the scene goal?",
+          "pass_condition": "The opposition materially impedes or reshapes the goal pursuit.",
+          "rule_type": "pressure",
+          "severity": "fail"
+        },
+        "signals_or_cues": [
+          "goal pursuit and resistance are causally linked"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "The scene should make it legible why the goal matters now.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_stakes_visible",
+        "label": "stakes_visible_and_felt",
+        "linked_constructs": [
+          "goal_conflict_disaster_scene"
+        ],
+        "negative_indicators": [
+          "busy action with no consequence load"
+        ],
+        "optional_fields": {
+          "applies_to": "scene",
+          "failure_indicator": "Goal pursuit feels arbitrary or low-pressure despite nominal conflict.",
+          "repair_priority": "medium",
+          "repair_strategy": [
+            "specify the cost of failure",
+            "embed time, relation, or consequence pressure"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, increase consequence clarity before adding more surface action.",
+        "required_fields": {
+          "check_question": "Are the stakes of success or failure legible within the scene?",
+          "pass_condition": "The reader can infer what changes if the protagonist succeeds or fails.",
+          "rule_type": "stakes",
+          "severity": "warning"
+        },
+        "signals_or_cues": [
+          "reader can infer cost or payoff"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "Even with structural variation, the reader should remain oriented to the viewpoint character's current pressure.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_viewpoint_pressure",
+        "label": "viewpoint_pressure_maintained",
+        "linked_constructs": [
+          "late_goal_entry",
+          "interrupted_scene",
+          "reordered_scene_segments"
+        ],
+        "negative_indicators": [
+          "interruption causes loss of scene logic"
+        ],
+        "optional_fields": {
+          "applies_to": "both",
+          "failure_indicator": "Digressions or interruptions obscure the protagonist's live concern.",
+          "repair_priority": "medium",
+          "repair_strategy": [
+            "restore pressure reminders",
+            "trim interruption material",
+            "re-anchor to the active concern"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, variation is creating noise instead of energy.",
+        "required_fields": {
+          "check_question": "Does the reader stay oriented to what the viewpoint character is worried about right now?",
+          "pass_condition": "Variation does not sever the pressure line or confuse the reader about the active concern.",
+          "rule_type": "orientation",
+          "severity": "warning"
+        },
+        "signals_or_cues": [
+          "pressure line remains recoverable through variation"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "A scene-ending turn should worsen, complicate, or at minimum leave unresolved the protagonist's position.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_disaster_worsens_position",
+        "label": "disaster_worsens_position",
+        "linked_constructs": [
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "clean resolution with no renewed demand"
+        ],
+        "optional_fields": {
+          "applies_to": "scene",
+          "failure_indicator": "The scene ends flatly, with no worsened pressure and no sequel demand.",
+          "repair_priority": "medium",
+          "repair_strategy": [
+            "replace the ending beat with setback, reversal, or complication",
+            "move the scene cut later"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, the unit often lacks propulsion into the next beat.",
+        "required_fields": {
+          "check_question": "Does the ending turn worsen or complicate the protagonist's position?",
+          "pass_condition": "The ending forces renewed processing, a new decision, or a harder next move.",
+          "rule_type": "pressure",
+          "severity": "warning"
+        },
+        "signals_or_cues": [
+          "ending generates aftermath need"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [],
+        "canonization_status": "ready",
+        "construct_kind": "rule",
+        "definition": "A sequel should not remain static; it should produce a decision or action orientation.",
+        "domain": "scene_revision",
+        "entry_id": "sqc_sequel_requires_decision",
+        "label": "sequel_requires_decision",
+        "linked_constructs": [
+          "emotion_thought_decision_action_sequel"
+        ],
+        "negative_indicators": [
+          "circular thought with no movement"
+        ],
+        "optional_fields": {
+          "applies_to": "sequel",
+          "failure_indicator": "The character broods or summarizes without trajectory change.",
+          "repair_priority": "medium",
+          "repair_strategy": [
+            "compress rumination",
+            "force choice under pressure",
+            "convert passive reflection into decision"
+          ]
+        },
+        "pack_id": "scene_qc_rules",
+        "pack_status": "canonical_first_wave",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 4,
+          "authority_score": 4,
+          "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "mirror_access",
+          "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+          "source_title": "Scene & Structure",
+          "source_type": "book-length craft reference",
+          "specificity_score": 5,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "If it fails, aftermath becomes stall rather than bridge.",
+        "required_fields": {
+          "check_question": "Does the aftermath processing produce a decision or next action?",
+          "pass_condition": "Reflection leads to a changed intention, choice, or next move.",
+          "rule_type": "pressure",
+          "severity": "warning"
+        },
+        "signals_or_cues": [
+          "reflection culminates in next-step orientation"
+        ],
+        "support_strength": "strong"
+      }
+    ],
+    "entry_count": 6,
+    "pack_id": "scene_qc_rules",
+    "pack_status": "canonical_first_wave",
+    "schema": {
+      "$id": "scene_qc_rules.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "allOf": [
+        {
+          "$ref": "./shared_base_entry.schema.json"
+        }
+      ],
+      "description": "Schema overlay for scene-level editorial rule entries.",
+      "title": "Scene Quality Control Rule Entry"
+    }
+  },
+  "provenance": {
+    "notes": "Bundle status: canonical_first_wave",
+    "rights": "mixed",
+    "source_layer": "editorial_seed_bundle",
+    "source_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "source_path": "content/10_provenance/editorial_bundle/scene_qc_rules.seed.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "diagnostics",
+      "validation",
+      "suggestion_engine"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

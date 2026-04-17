@@ -1,0 +1,122 @@
+{
+  "asset_family": "templates",
+  "asset_id": "planning_note",
+  "asset_subfamily": "planning_templates",
+  "display": {
+    "compact_summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+    "label": "Planning Note",
+    "summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/planning_templates/planning_note.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "description": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
+    "editable_surface": "planning_studio",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "id": "note_type",
+            "label": "Note Type",
+            "options": [
+              "chapter_problem",
+              "scene_problem",
+              "continuity_note",
+              "research_gap",
+              "character_logic",
+              "structure_adjustment",
+              "revision_reminder",
+              "other"
+            ],
+            "required": true,
+            "type": "choice"
+          },
+          {
+            "help_text": "Name the chapter, scene, section, or relationship this note affects.",
+            "id": "linked_scope",
+            "label": "Linked Scope",
+            "required": true,
+            "type": "short_text"
+          }
+        ],
+        "id": "note_context",
+        "label": "Note Context"
+      },
+      {
+        "fields": [
+          {
+            "id": "problem_or_question",
+            "label": "Problem or Question",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "id": "working_answer",
+            "label": "Working Answer",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What should be changed in planning or drafting because of this note?",
+            "id": "downstream_action",
+            "label": "Downstream Action",
+            "required": false,
+            "type": "short_text"
+          }
+        ],
+        "id": "note_content",
+        "label": "Note Content"
+      }
+    ],
+    "id": "planning_note",
+    "label": "Planning Note",
+    "purpose": "Capture flexible but execution-oriented planning notes tied to the book, a chapter, or a scene.",
+    "read_only_surfaces": [
+      "writing_studio"
+    ],
+    "scaffold_behavior": {
+      "model_specific_prompts": false,
+      "notes": "Use only for execution notes. Do not draft prose here.",
+      "supports_structure_models": false
+    },
+    "source_refs": [
+      "snowflake",
+      "chapter_24"
+    ],
+    "surface": "planning_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/planning_templates/planning_note.template.json",
+    "source_refs": [
+      "snowflake",
+      "chapter_24"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "planning_studio"
+    ],
+    "visibility": "user_visible"
+  }
+}

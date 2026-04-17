@@ -1,0 +1,53 @@
+{
+  "asset_id": "litbank_work_5348",
+  "corpus": {
+    "confidence_level": "manifest-derived",
+    "derivation_method": "manifest_row_extraction",
+    "not_user_visible_raw": true,
+    "source_layer": "entities/brat manifest",
+    "source_manifest_id": "litbank_entities_manifest_100works"
+  },
+  "corpus_namespace": "litbank",
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "imported",
+    "ship_to_frontend": false,
+    "source_bundle": "litbank_entity_extraction_bundle",
+    "source_traces": [
+      {
+        "manifest_row": "5348"
+      }
+    ]
+  },
+  "payload": {
+    "author": "Alger, Horatio, Jr.",
+    "auto_slug": "ragged_dick_or_street_life_in_new_york_with_the_bootblacks",
+    "filename": "5348_ragged_dick_or_street_life_in_new_york_with_the_bootblacks_brat.ann",
+    "gutenberg_id": "5348",
+    "notes": "Deterministic candidate derived from LitBank corpus table title normalization; not individually fetched in this pass.",
+    "raw_url": "https://github.com/dbamman/litbank/raw/master/entities/brat/5348_ragged_dick_or_street_life_in_new_york_with_the_bootblacks_brat.ann",
+    "repo_slug": "ragged_dick_or_street_life_in_new_york_with_the_bootblacks",
+    "status": "candidate",
+    "title": "Ragged Dick, Or, Street Life in New York with the Boot-Blacks",
+    "year": "1868"
+  },
+  "provenance": {
+    "notes": "Deterministic candidate derived from LitBank corpus table title normalization; not individually fetched in this pass.",
+    "rights": "cc_by_4_0",
+    "source_layer": "entities_manifest",
+    "source_manifest_id": "litbank_entities_manifest_100works",
+    "source_path": "Source Material/Working/raw/litbank_entities_manifest_100works.json",
+    "source_refs": []
+  },
+  "record_type": "manifest_row",
+  "schema_version": "content.corpus-record.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "future_derived_signals"
+    ],
+    "surface_targets": [],
+    "visibility": "hidden_runtime_support"
+  }
+}

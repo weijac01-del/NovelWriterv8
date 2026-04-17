@@ -1,0 +1,390 @@
+[
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_scene_gcd",
+    "label": "goal_conflict_disaster_scene",
+    "definition": "A pressure unit structured around a goal, opposition related to that goal, and an ending setback or disaster.",
+    "domain": "scene_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "scene",
+      "primary_function": "pressure",
+      "definition": "A pressure unit structured around goal, conflict, and tactical disaster."
+    },
+    "optional_fields": {
+      "goal_statement": null,
+      "conflict_driver": null,
+      "disaster_type": "setback",
+      "stakes_level": "medium",
+      "moment_to_summary_ratio": "high"
+    },
+    "signals_or_cues": [
+      "present-time action pressure",
+      "active objective pursuit",
+      "meaningful opposition",
+      "ending deterioration or complication"
+    ],
+    "negative_indicators": [
+      "no active goal",
+      "no meaningful resistance",
+      "soft resolution with no forward pressure"
+    ],
+    "allowed_variations": [
+      "late_goal_entry",
+      "interrupted_scene",
+      "reordered_scene_segments"
+    ],
+    "linked_constructs": [
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "If pressure is weak, clarify the goal, sharpen opposition, or worsen the ending turn.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_sequel_etda",
+    "label": "emotion_thought_decision_action_sequel",
+    "definition": "An aftermath unit that processes the prior setback through feeling, thought, decision, and next action.",
+    "domain": "sequel_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "sequel",
+      "primary_function": "aftermath",
+      "definition": "An aftermath unit organized by feeling, thought, decision, and action."
+    },
+    "optional_fields": {
+      "emotion_phase": null,
+      "thought_phase": null,
+      "decision_phase": null,
+      "next_action": null,
+      "pace_mode": "balanced"
+    },
+    "signals_or_cues": [
+      "reflection after setback",
+      "processing rather than direct contest",
+      "decision that points toward a new goal"
+    ],
+    "negative_indicators": [
+      "static brooding with no decision",
+      "summary that does not alter trajectory"
+    ],
+    "allowed_variations": [
+      "compressed_sequel",
+      "reordered_sequel_segments",
+      "sequel_interrupted_by_new_scene"
+    ],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene"
+    ],
+    "repair_implication": "If aftermath drags, compress reflection and force a decision or next action.",
+    "support_strength": "strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_late_goal",
+    "label": "late_goal_entry",
+    "definition": "A scene may open after the goal has already been engaged, with the objective clarified shortly after entry.",
+    "domain": "scene_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "scene",
+      "primary_function": "pressure",
+      "definition": "A scene may open after the goal has already been engaged, with the objective clarified shortly after entry."
+    },
+    "optional_fields": {
+      "variation_type": "late_goal_entry"
+    },
+    "signals_or_cues": [
+      "in medias res pressure",
+      "goal becomes explicit after entry"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_interrupted_scene",
+    "label": "interrupted_scene",
+    "definition": "A scene may be broken by outside action or competing material without losing the main pressure line.",
+    "domain": "scene_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "scene",
+      "primary_function": "pressure",
+      "definition": "A scene may be broken by outside action or competing material without losing the main pressure line."
+    },
+    "optional_fields": {
+      "variation_type": "interrupted_scene"
+    },
+    "signals_or_cues": [
+      "pressure temporarily displaced",
+      "return to unresolved objective"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_reordered_scene",
+    "label": "reordered_scene_segments",
+    "definition": "Scene components may appear in altered order while preserving causal legibility.",
+    "domain": "scene_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "scene",
+      "primary_function": "pressure",
+      "definition": "Scene components may appear in altered order while preserving causal legibility."
+    },
+    "optional_fields": {
+      "variation_type": "reordered_scene_segments"
+    },
+    "signals_or_cues": [
+      "goal or conflict inferred before explicit naming",
+      "causal chain remains recoverable"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_compressed_sequel",
+    "label": "compressed_sequel",
+    "definition": "A sequel may compress one or more aftermath phases when pacing demands speed.",
+    "domain": "sequel_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "sequel",
+      "primary_function": "aftermath",
+      "definition": "A sequel may compress one or more aftermath phases when pacing demands speed."
+    },
+    "optional_fields": {
+      "variation_type": "compressed_sequel"
+    },
+    "signals_or_cues": [
+      "short reflective passage",
+      "rapid move from feeling to decision"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_reordered_sequel",
+    "label": "reordered_sequel_segments",
+    "definition": "The sequel phases may appear in altered order without losing the processing function.",
+    "domain": "sequel_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "sequel",
+      "primary_function": "aftermath",
+      "definition": "The sequel phases may appear in altered order without losing the processing function."
+    },
+    "optional_fields": {
+      "variation_type": "reordered_sequel_segments"
+    },
+    "signals_or_cues": [
+      "thought may precede overt feeling",
+      "decision may emerge before explicit summary of options"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  },
+  {
+    "pack_id": "scene_structure_cycle",
+    "pack_version": "0.1.0",
+    "pack_status": "canonical_first_wave",
+    "entry_id": "ssc_var_sequel_interrupt",
+    "label": "sequel_interrupted_by_new_scene",
+    "definition": "A new pressure unit may cut into sequel processing before it finishes in full.",
+    "domain": "sequel_structure",
+    "abstraction_level": "medium",
+    "construct_kind": "pattern",
+    "required_fields": {
+      "unit_type": "sequel",
+      "primary_function": "aftermath",
+      "definition": "A new pressure unit may cut into sequel processing before it finishes in full."
+    },
+    "optional_fields": {
+      "variation_type": "sequel_interrupted_by_new_scene"
+    },
+    "signals_or_cues": [
+      "external interruption",
+      "unfinished reflection carried forward"
+    ],
+    "negative_indicators": [
+      "variation causes reader confusion or breaks causal continuity"
+    ],
+    "allowed_variations": [],
+    "linked_constructs": [
+      "goal_conflict_disaster_scene",
+      "emotion_thought_decision_action_sequel"
+    ],
+    "repair_implication": "Variation is acceptable only if orientation and causal legibility remain intact.",
+    "support_strength": "moderate-strong",
+    "canonization_status": "ready",
+    "provenance": {
+      "source_id": "SRC_BICKHAM_SCENE_STRUCTURE",
+      "source_title": "Scene & Structure",
+      "source_type": "book-length craft reference",
+      "authority_score": 4,
+      "specificity_score": 5,
+      "structural_richness_score": 5,
+      "abstraction_safety_score": 4,
+      "pack_usefulness_score": 5,
+      "provenance_flag": "mirror_access",
+      "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
+    }
+  }
+]

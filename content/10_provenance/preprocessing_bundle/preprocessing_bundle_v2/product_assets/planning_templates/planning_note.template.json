@@ -1,0 +1,20 @@
+{
+  "id": "planning_note",
+  "label": "Planning Note",
+  "surface": "planning_studio",
+  "purpose": "Capture additional execution-planning notes tied to the book or chapter.",
+  "description": "A flexible planning surface that remains downstream from Blueprint.",
+  "editable_surface": "planning_studio",
+  "read_only_surfaces": [
+    "writing_studio"
+  ],
+  "field_groups": [],
+  "scaffold_behavior": {
+    "supports_structure_models": false,
+    "model_specific_prompts": false
+  },
+  "source_refs": [
+    "snowflake",
+    "chapter_24"
+  ]
+}

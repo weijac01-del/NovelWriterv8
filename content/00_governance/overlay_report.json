@@ -1,0 +1,12 @@
+{
+  "base_bundle": "novelwriter_product_assets_completed.zip",
+  "mode": "exact_relative_path_replace",
+  "overlaid_paths": [
+    "product_assets/blueprint_sections/style_editorial_intent.template.json",
+    "product_assets/blueprint_sections/world_continuity.template.json",
+    "product_assets/structure_models/custom.model.json",
+    "product_assets/structure_models/seven_basic_plots.model.json"
+  ],
+  "overlay_bundle": "product_assets_final_micro_pass_files.zip",
+  "schema_version": "content.overlay-report.v1"
+}

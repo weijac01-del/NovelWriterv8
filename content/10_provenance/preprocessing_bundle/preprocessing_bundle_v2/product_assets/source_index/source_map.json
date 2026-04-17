@@ -1,0 +1,111 @@
+{
+  "sources": [
+    {
+      "id": "snowflake",
+      "label": "Snowflake Method / Perfect Scene",
+      "used_for": [
+        "product_assets/blueprint_sections/premise_positioning.template.json",
+        "product_assets/blueprint_sections/story_structure.template.json",
+        "product_assets/blueprint_sections/cast.template.json",
+        "product_assets/blueprint_sections/revision_guardrails.template.json",
+        "product_assets/planning_templates/chapter_packet.template.json",
+        "product_assets/planning_templates/scene_card.template.json",
+        "product_assets/planning_templates/planning_note.template.json",
+        "product_assets/writing_heuristics/scene_health.heuristics.json"
+      ]
+    },
+    {
+      "id": "chapter_24",
+      "label": "24-Chapter Plot Outline",
+      "used_for": [
+        "product_assets/blueprint_sections/story_structure.template.json",
+        "product_assets/blueprint_sections/chapter_spine.template.json",
+        "product_assets/blueprint_sections/revision_guardrails.template.json",
+        "product_assets/planning_templates/chapter_packet.template.json",
+        "product_assets/planning_templates/scene_card.template.json",
+        "product_assets/planning_templates/planning_note.template.json",
+        "product_assets/planning_templates/sequence_refinement.template.json",
+        "product_assets/structure_models/chapter_24.model.json",
+        "product_assets/writing_heuristics/scene_health.heuristics.json"
+      ]
+    },
+    {
+      "id": "show_dont_tell",
+      "label": "Show, Don't Tell",
+      "used_for": [
+        "product_assets/blueprint_sections/style_editorial_intent.template.json",
+        "product_assets/blueprint_sections/revision_guardrails.template.json",
+        "product_assets/writing_heuristics/show_dont_tell.heuristics.json"
+      ]
+    },
+    {
+      "id": "misc_emotion_research",
+      "label": "Misc Research emotion-writing material",
+      "used_for": [
+        "product_assets/blueprint_sections/cast.template.json",
+        "product_assets/blueprint_sections/revision_guardrails.template.json",
+        "product_assets/writing_heuristics/emotion_rendering.heuristics.json"
+      ]
+    },
+    {
+      "id": "hero_thousand_faces",
+      "label": "The Hero with a Thousand Faces",
+      "used_for": [
+        "product_assets/blueprint_sections/story_structure.template.json",
+        "product_assets/blueprint_sections/chapter_spine.template.json",
+        "product_assets/planning_templates/chapter_packet.template.json",
+        "product_assets/planning_templates/sequence_refinement.template.json",
+        "product_assets/structure_models/hero_journey.model.json"
+      ]
+    },
+    {
+      "id": "seven_basic_plots",
+      "label": "The Seven Basic Plots",
+      "used_for": [
+        "product_assets/blueprint_sections/premise_positioning.template.json",
+        "product_assets/blueprint_sections/story_structure.template.json",
+        "product_assets/planning_templates/chapter_packet.template.json",
+        "product_assets/planning_templates/sequence_refinement.template.json",
+        "product_assets/structure_models/seven_basic_plots.model.json"
+      ]
+    },
+    {
+      "id": "save_the_cat",
+      "label": "Save the Cat",
+      "used_for": [
+        "product_assets/blueprint_sections/story_structure.template.json",
+        "product_assets/blueprint_sections/chapter_spine.template.json",
+        "product_assets/planning_templates/chapter_packet.template.json",
+        "product_assets/planning_templates/sequence_refinement.template.json",
+        "product_assets/structure_models/save_the_cat.model.json"
+      ]
+    },
+    {
+      "id": "writing_style",
+      "label": "Writing Style",
+      "used_for": [
+        "product_assets/blueprint_sections/style_editorial_intent.template.json",
+        "product_assets/writing_heuristics/style_revision.heuristics.json"
+      ]
+    },
+    {
+      "id": "narrative_techniques",
+      "label": "Narrative Techniques",
+      "used_for": [
+        "product_assets/blueprint_sections/world_continuity.template.json",
+        "product_assets/blueprint_sections/style_editorial_intent.template.json",
+        "product_assets/planning_templates/scene_card.template.json",
+        "product_assets/craft_ontology/narrative_techniques.json"
+      ]
+    },
+    {
+      "id": "literary_devices",
+      "label": "Literary Devices",
+      "used_for": [
+        "product_assets/blueprint_sections/world_continuity.template.json",
+        "product_assets/blueprint_sections/style_editorial_intent.template.json",
+        "product_assets/craft_ontology/literary_devices.json"
+      ]
+    }
+  ]
+}

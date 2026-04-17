@@ -1,0 +1,149 @@
+{
+  "asset_family": "templates",
+  "asset_id": "sequence_refinement",
+  "asset_subfamily": "planning_templates",
+  "display": {
+    "compact_summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+    "label": "Sequence Refinement",
+    "summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/planning_templates/sequence_refinement.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "description": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
+    "editable_surface": "planning_studio",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "id": "sequence_label",
+            "label": "Sequence Label",
+            "required": true,
+            "type": "short_text"
+          },
+          {
+            "id": "covered_units",
+            "label": "Covered Chapters / Scenes",
+            "required": true,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "What should this stretch of story accomplish that no single chapter can carry alone?",
+            "id": "sequence_job",
+            "label": "Sequence Job",
+            "required": true,
+            "type": "long_text"
+          }
+        ],
+        "id": "sequence_scope",
+        "label": "Sequence Scope"
+      },
+      {
+        "fields": [
+          {
+            "id": "current_order_and_why",
+            "label": "Current Order and Why",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "How should pressure rise across the sequence?",
+            "id": "escalation_ladder",
+            "label": "Escalation Ladder",
+            "required": false,
+            "type": "ordered_cards"
+          },
+          {
+            "id": "redundancy_or_drag",
+            "label": "Redundancy / Drag Risks",
+            "required": false,
+            "type": "chip_list"
+          }
+        ],
+        "id": "order_logic",
+        "label": "Order Logic"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Explain why each major beat causes the next beat, rather than merely following it.",
+            "id": "because_chain",
+            "label": "Because-Chain",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Moments that feel unearned, under-motivated, or badly ordered.",
+            "id": "weak_links",
+            "label": "Weak Links",
+            "required": false,
+            "type": "chip_list"
+          },
+          {
+            "help_text": "List the move, cut, merge, split, or addition you intend to make.",
+            "id": "planned_changes",
+            "label": "Planned Changes",
+            "required": true,
+            "type": "ordered_cards"
+          }
+        ],
+        "id": "causality_and_actions",
+        "label": "Causality and Actions"
+      }
+    ],
+    "id": "sequence_refinement",
+    "label": "Sequence Refinement",
+    "purpose": "Refine ordering, pacing, and causality across multiple planned chapters or scenes.",
+    "read_only_surfaces": [
+      "writing_studio"
+    ],
+    "scaffold_behavior": {
+      "model_specific_prompts": true,
+      "notes": "Use structure models to test whether a sequence is missing a turn, pressure step, or recovery beat.",
+      "supports_structure_models": true
+    },
+    "source_refs": [
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ],
+    "surface": "planning_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/planning_templates/sequence_refinement.template.json",
+    "source_refs": [
+      "chapter_24",
+      "hero_thousand_faces",
+      "seven_basic_plots",
+      "save_the_cat"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "planning_studio"
+    ],
+    "visibility": "user_visible"
+  }
+}

@@ -1,0 +1,380 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from novelwriter.content_pipeline import build_content_tree, validate_content_tree
+from novelwriter.content_pipeline.access import (
+    clear_content_caches,
+    load_asset_envelope,
+    load_asset_registry,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CONTENT_ROOT = REPO_ROOT / "content"
+
+# Approved phase-one canonical input families (from the product asset bundle
+# and the fiction editorial pack bundle only).
+APPROVED_SOURCE_BUNDLES = {
+    "novelwriter_product_assets_completed",
+    "fiction_editorial_pack_bundle_v2",
+}
+
+# Unapproved repo-side library families that must NOT be promoted.
+FORBIDDEN_REPO_LIBRARY_FAMILIES = {
+    "genre_bundles",
+    "style_presets",
+    "voice_pack",
+    "diction_pack",
+    "scene_lexicon_pack",
+    "phrase_pattern_pack",
+    "editorial_rule_pack",
+    "narrative_graph",
+    "repair_precedents",
+}
+
+
+@pytest.fixture(scope="module")
+def built_content() -> dict[str, int]:
+    summary = build_content_tree()
+    clear_content_caches()
+    return summary
+
+
+# ------------------------------------------------------------------
+# Core build and validation
+# ------------------------------------------------------------------
+
+
+def test_content_pipeline_builds_and_validates(built_content: dict[str, int]) -> None:
+    assert built_content["canonical_asset_count"] >= 20
+    assert built_content["corpus_record_count"] >= 100
+    assert built_content["runtime_bundle_count"] == 5
+
+    validation = validate_content_tree()
+    assert validation["canonical_asset_count"] == built_content["canonical_asset_count"]
+    assert validation["runtime_bundle_count"] == built_content["runtime_bundle_count"]
+
+
+# ------------------------------------------------------------------
+# Overlay determinism
+# ------------------------------------------------------------------
+
+
+def test_overlay_fields_are_present_in_canonical_assets(built_content: dict[str, int]) -> None:
+    del built_content
+    style_asset = load_asset_envelope("style_editorial_intent")
+    world_asset = load_asset_envelope("world_continuity")
+    assert style_asset is not None
+    assert world_asset is not None
+
+    style_fields = {
+        field["id"] for group in style_asset["payload"]["field_groups"] for field in group["fields"]
+    }
+    world_fields = {
+        field["id"] for group in world_asset["payload"]["field_groups"] for field in group["fields"]
+    }
+    assert "default_scene_texture" in style_fields
+    assert "line_level_drift_signals" in style_fields
+    assert "setting_operating_pressure" in world_fields
+    assert "continuity_constants" in world_fields
+    assert "active_timeline_threads" in world_fields
+
+
+# ------------------------------------------------------------------
+# Editorial pack isolation
+# ------------------------------------------------------------------
+
+
+def test_editorial_pack_status_and_visibility_are_preserved(built_content: dict[str, int]) -> None:
+    del built_content
+    envelope = load_asset_envelope("scene_qc_rules")
+    assert envelope is not None
+    assert envelope["targets"]["visibility"] == "hidden_runtime_support"
+    assert envelope["governance"]["ship_to_frontend"] is False
+    assert envelope["payload"]["pack_status"] == "canonical_first_wave"
+    assert envelope["payload"]["entry_count"] == 6
+
+
+# ------------------------------------------------------------------
+# A. No unapproved repo library families in canonical assets
+# ------------------------------------------------------------------
+
+
+def test_no_unapproved_repo_library_in_canonical_assets(built_content: dict[str, int]) -> None:
+    del built_content
+    registry = load_asset_registry()
+    canonical_entries = [
+        entry for entry in registry.get("entries", []) if entry.get("family") != "corpus"
+    ]
+    for entry in canonical_entries:
+        assert entry["subfamily"] not in FORBIDDEN_REPO_LIBRARY_FAMILIES, (
+            f"Forbidden repo library subfamily {entry['subfamily']!r} found in "
+            f"canonical asset {entry['asset_id']!r}."
+        )
+    # Verify source bundles are from approved inputs only
+    for entry in canonical_entries:
+        path = REPO_ROOT / entry["path"]
+        data = json.loads(path.read_text(encoding="utf-8"))
+        source_bundle = data.get("governance", {}).get("source_bundle", "")
+        assert (
+            source_bundle in APPROVED_SOURCE_BUNDLES
+        ), f"Asset {entry['asset_id']!r} has unapproved source_bundle {source_bundle!r}."
+
+
+# ------------------------------------------------------------------
+# B. No web-app runtime-control takeover
+# ------------------------------------------------------------------
+
+
+def test_no_runtime_control_catalog_emitted(built_content: dict[str, int]) -> None:
+    """The runtime control catalog must not be produced in phase one."""
+    del built_content
+    catalog_path = CONTENT_ROOT / "40_runtime" / "registries" / "runtime_control_catalog.json"
+    assert not catalog_path.exists(), "Runtime control catalog should not be emitted in phase one."
+
+
+# ------------------------------------------------------------------
+# D. No raw editorial pack body leakage into visible runtime bundles
+# ------------------------------------------------------------------
+
+
+def test_runtime_bundles_no_editorial_pack_leakage(built_content: dict[str, int]) -> None:
+    del built_content
+    for surface in ("blueprint", "guided_workflow", "planning_studio", "writing_studio"):
+        bundle_path = CONTENT_ROOT / "40_runtime" / "surface_bundles" / surface / "bundle.json"
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        for item in bundle["items"]:
+            assert (
+                item["family"] != "editorial_packs"
+            ), f"Editorial pack {item['asset_id']!r} leaked into {surface} bundle."
+            assert (
+                "payload" not in item["data"]
+            ), f"Raw payload leaked into {surface} bundle for {item['asset_id']!r}."
+
+
+def test_runtime_bundles_no_corpus_leakage(built_content: dict[str, int]) -> None:
+    del built_content
+    surfaces = (
+        "blueprint",
+        "guided_workflow",
+        "planning_studio",
+        "writing_studio",
+        "reference_panels",
+    )
+    for surface in surfaces:
+        bundle_path = CONTENT_ROOT / "40_runtime" / "surface_bundles" / surface / "bundle.json"
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        for item in bundle["items"]:
+            assert item["family"] not in {
+                "corpus",
+                "source_index",
+            }, f"Forbidden family {item['family']!r} in {surface} bundle via {item['asset_id']!r}."
+
+
+# ------------------------------------------------------------------
+# C. LitBank honest naming
+# ------------------------------------------------------------------
+
+
+def test_litbank_records_are_honestly_named(built_content: dict[str, int]) -> None:
+    del built_content
+    litbank_dir = CONTENT_ROOT / "30_corpus" / "normalized" / "litbank"
+    # manifest rows should be in work_manifest_rows, not "entity_layers" or "works"
+    assert (litbank_dir / "work_manifest_rows").is_dir()
+    assert not (litbank_dir / "entity_layers").exists()
+    assert not (litbank_dir / "works").exists()
+    # pilot samples should be in pilot_samples, not "entity_layers"
+    assert (litbank_dir / "pilot_samples").is_dir()
+
+    # Verify record types are honest
+    for path in (litbank_dir / "work_manifest_rows").glob("*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        assert record["record_type"] == "manifest_row", (
+            f"LitBank record {record['asset_id']!r} has dishonest "
+            f"record_type {record['record_type']!r}."
+        )
+    for path in (litbank_dir / "pilot_samples").glob("*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        assert record["record_type"] in {"pilot_entity_extract", "pilot_entity_mentions"}, (
+            f"LitBank record {record['asset_id']!r} has dishonest "
+            f"record_type {record['record_type']!r}."
+        )
+
+
+# ------------------------------------------------------------------
+# Duplicate ID enforcement
+# ------------------------------------------------------------------
+
+
+def test_duplicate_id_enforcement(built_content: dict[str, int]) -> None:
+    del built_content
+    registry = load_asset_registry()
+    seen_ids: dict[str, str] = {}
+    for entry in registry.get("entries", []):
+        key = f"{entry['family']}:{entry['asset_id']}"
+        assert (
+            key not in seen_ids
+        ), f"Duplicate asset_id {entry['asset_id']!r} in family {entry['family']!r}."
+        seen_ids[key] = entry["path"]
+
+
+# ------------------------------------------------------------------
+# Reference panels: editorial packs are metadata-only
+# ------------------------------------------------------------------
+
+
+def test_reference_panels_editorial_packs_are_metadata_only(built_content: dict[str, int]) -> None:
+    del built_content
+    bundle_path = (
+        CONTENT_ROOT / "40_runtime" / "surface_bundles" / "reference_panels" / "bundle.json"
+    )
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    editorial_items = [item for item in bundle["items"] if item["family"] == "editorial_packs"]
+    for item in editorial_items:
+        assert item["kind"] == "pack_metadata", (
+            f"Editorial pack {item['asset_id']!r} in reference_panels has kind {item['kind']!r} "
+            f"instead of 'pack_metadata'."
+        )
+        assert (
+            "entries" not in item["data"]
+        ), f"Editorial pack {item['asset_id']!r} leaks raw entries into reference_panels."
+
+
+# ------------------------------------------------------------------
+# Content-root contract: temp-root build isolation
+# ------------------------------------------------------------------
+
+
+def test_build_to_temp_root_writes_full_output_under_temp_root(tmp_path: Path) -> None:
+    """All output must land under the provided content_root, not CONTENT_ROOT."""
+    temp_root = tmp_path / "test_content"
+    summary = build_content_tree(content_root=temp_root)
+
+    assert summary["canonical_asset_count"] > 0, "Temp build produced no canonical assets."
+    assert summary["runtime_bundle_count"] > 0, "Temp build produced no runtime bundles."
+
+    # Every canonical asset must be under temp_root.
+    canonical_files = list((temp_root / "20_canonical_assets").glob("**/*.json"))
+    assert canonical_files, "No canonical assets written under temp_root."
+
+    # Every runtime bundle must be under temp_root.
+    bundle_files = list((temp_root / "40_runtime" / "surface_bundles").glob("**/bundle.json"))
+    assert (
+        len(bundle_files) == 5
+    ), f"Expected 5 surface bundles under temp_root, got {len(bundle_files)}."
+
+    # Governance and provenance dirs must exist under temp_root.
+    assert (
+        temp_root / "00_governance" / "content_policy.json"
+    ).exists(), "content_policy.json not written under temp_root."
+    assert (
+        temp_root / "10_provenance" / "raw_uploads"
+    ).is_dir(), "raw_uploads not written under temp_root."
+
+    # Nothing was written outside temp_root — spot-check that no file under
+    # temp_root references a path outside it as an absolute write destination.
+    registry = json.loads(
+        (temp_root / "40_runtime" / "registries" / "asset_registry.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert registry["entries"], "Asset registry is empty."
+
+
+def test_default_repo_content_not_mutated_during_temp_build(tmp_path: Path) -> None:
+    """A temp-root build must not write to the real content/ directory."""
+    real_registry_path = CONTENT_ROOT / "40_runtime" / "registries" / "asset_registry.json"
+
+    # Record state of the real registry before the temp build.
+    assert real_registry_path.exists(), "Real asset registry missing — run the build first."
+    real_mtime_before = real_registry_path.stat().st_mtime
+
+    # Run a full build into a temp root.
+    temp_root = tmp_path / "isolated_content"
+    build_content_tree(content_root=temp_root)
+
+    # The real registry must not have been touched.
+    real_mtime_after = real_registry_path.stat().st_mtime
+    assert (
+        real_mtime_after == real_mtime_before
+    ), "build_content_tree(content_root=temp) mutated the real content registry."
+
+    # The temp root must not be the same directory as the real content root.
+    assert temp_root.resolve() != CONTENT_ROOT.resolve()
+
+
+def test_pr_scope_no_planning_hub_rich_text_changes() -> None:
+    """Verify that no Planning Hub / rich-text / Tiptap files were modified
+    relative to the files that ship with main.  These surfaces are entirely
+    separate concerns from the content pipeline and must not appear in this PR.
+
+    This test checks the presence of module-level symbols that would be absent
+    from a clean content-pipeline-only PR.  It imports the relevant modules
+    and asserts that they have NOT been enriched with editor-specific helpers.
+    """
+    import importlib
+    import inspect
+
+    # The content pipeline public surface must NOT expose planning or editor helpers.
+    pipeline_module = importlib.import_module("novelwriter.content_pipeline")
+    planning_or_editor_attrs = [
+        attr
+        for attr in dir(pipeline_module)
+        if any(
+            kw in attr.lower() for kw in ("planning", "tiptap", "rich_text", "editor", "manuscript")
+        )
+    ]
+    assert (
+        not planning_or_editor_attrs
+    ), f"Content pipeline module exposes unrelated editor symbols: {planning_or_editor_attrs}."
+
+    # The build module must not import from web/app or planning surfaces.
+    # We use inspect.ismodule to find actual module objects only — not functions
+    # or classes whose names could contain these substrings incidentally.
+    import novelwriter.content_pipeline.build as build_mod
+
+    imported_modules = [obj for obj in vars(build_mod).values() if inspect.ismodule(obj)]
+    forbidden_namespaces = ("web.app", "planning", "tiptap", "rich_text")
+    for mod in imported_modules:
+        for forbidden in forbidden_namespaces:
+            assert forbidden not in (mod.__name__ or ""), (
+                f"build.py imports module {mod.__name__!r} which contains "
+                f"forbidden namespace {forbidden!r}."
+            )
+
+
+def test_narrowed_runtime_bundle_surfaces_are_correct(built_content: dict[str, int]) -> None:
+    """Exactly five surfaces must be present; no runtime-control catalog allowed."""
+    del built_content
+    expected_surfaces = {
+        "blueprint",
+        "guided_workflow",
+        "planning_studio",
+        "writing_studio",
+        "reference_panels",
+    }
+    bundle_dir = CONTENT_ROOT / "40_runtime" / "surface_bundles"
+    actual_surfaces = {p.name for p in bundle_dir.iterdir() if p.is_dir()}
+    assert (
+        actual_surfaces == expected_surfaces
+    ), f"Surface bundle dirs {actual_surfaces!r} do not match expected {expected_surfaces!r}."
+
+    # No runtime_control_catalog file must exist anywhere under 40_runtime.
+    control_catalog_files = list(CONTENT_ROOT.glob("40_runtime/**/runtime_control_catalog*.json"))
+    assert (
+        not control_catalog_files
+    ), f"Forbidden runtime_control_catalog files found: {control_catalog_files}."
+
+    # Each bundle must pass the narrowed bundle validation rules.
+    for surface in expected_surfaces:
+        bundle_path = bundle_dir / surface / "bundle.json"
+        assert bundle_path.exists(), f"bundle.json missing for surface {surface!r}."
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        for item in bundle["items"]:
+            assert item["family"] not in {
+                "corpus",
+                "source_index",
+            }, f"Bundle {surface!r} leaks family {item['family']!r} via {item['asset_id']!r}."

@@ -1,0 +1,31 @@
+{
+  "content_model": "five_trunk",
+  "overlay_policy": {
+    "base_bundle": "novelwriter_product_assets_completed.zip",
+    "id_mismatch": "error",
+    "mode": "exact_relative_path_replace",
+    "overlay_bundle": "product_assets_final_micro_pass_files.zip",
+    "unknown_target": "error"
+  },
+  "phase_one_rules": {
+    "no_heavy_editorial_pack_panels": true,
+    "no_raw_corpus_ui": true,
+    "no_raw_upload_runtime_consumption": true,
+    "no_visible_pack_browser": true
+  },
+  "taxonomy": [
+    "templates",
+    "structure_models",
+    "heuristics",
+    "editorial_packs",
+    "resources",
+    "source_index",
+    "corpus_derived_signals"
+  ],
+  "visibility_classes": [
+    "user_visible",
+    "support_visible",
+    "hidden_runtime_support",
+    "provenance_only"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "asset_family": "templates",
+  "asset_id": "chapter_spine",
+  "asset_subfamily": "blueprint_sections",
+  "display": {
+    "compact_summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+    "label": "Chapter Spine",
+    "summary": "A macro map of what each stretch of the book must accomplish before detailed planning begins."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/blueprint_sections/chapter_spine.template.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "default_editor_mode": "full_screen",
+    "description": "A macro map of what each stretch of the book must accomplish before detailed planning begins.",
+    "field_groups": [
+      {
+        "fields": [
+          {
+            "help_text": "Optional higher-level grouping before chapter-level mapping.",
+            "id": "book_parts",
+            "label": "Book Parts / Major Movements",
+            "required": false,
+            "type": "array_of_objects"
+          },
+          {
+            "help_text": "Map the story in order before prose drafting.",
+            "id": "chapter_spine_entries",
+            "label": "Chapter / Sequence Spine",
+            "prompt": "For each chapter or sequence include a label, structural job, pressure change, reveal or turn, and exit question.",
+            "required": true,
+            "type": "ordered_cards"
+          }
+        ],
+        "id": "spine_overview",
+        "label": "Spine Overview"
+      },
+      {
+        "fields": [
+          {
+            "help_text": "Explain how the story becomes more costly, pressured, or irreversible across the spine.",
+            "id": "escalation_path",
+            "label": "Escalation Path",
+            "required": true,
+            "type": "long_text"
+          },
+          {
+            "help_text": "What kinds of unresolved pressure should typically pull the reader forward?",
+            "id": "chapter_end_hooks",
+            "label": "Chapter-End Hook Strategy",
+            "required": false,
+            "type": "long_text"
+          },
+          {
+            "help_text": "Track pacing imbalances, quiet stretches, repetition, or overloaded clusters.",
+            "id": "macro_balance_notes",
+            "label": "Macro Balance Notes",
+            "required": false,
+            "type": "long_text"
+          }
+        ],
+        "id": "progression_checks",
+        "label": "Progression Checks"
+      }
+    ],
+    "id": "chapter_spine",
+    "label": "Chapter Spine",
+    "optional_scaffolds": [
+      {
+        "id": "snowflake_progression",
+        "label": "Snowflake 3-Disaster Spine",
+        "prompt": "Lay out the setup, disaster one, disaster two, disaster three, and ending across the chapter progression.",
+        "when_to_use": "Use when building a clean top-down spine."
+      },
+      {
+        "id": "chapter_24",
+        "label": "24-Chapter / 25-Beat Spine",
+        "prompt": "Map each chapter against the commercial beats, especially the pinch points, midpoint, second plot point, and rebirth coda.",
+        "when_to_use": "Use when you want chapter-scale propulsion."
+      },
+      {
+        "id": "hero_journey",
+        "label": "Hero's Journey Spine",
+        "prompt": "Make sure the chapter progression clearly moves from departure to initiation to return.",
+        "when_to_use": "Use when the book is transformation-led."
+      },
+      {
+        "id": "save_the_cat",
+        "label": "Save the Cat Spine",
+        "prompt": "Place the catalyst, break into two, midpoint, all is lost, dark night, finale, and closing image across the chapter progression.",
+        "when_to_use": "Use when premise delivery and beat clarity matter."
+      }
+    ],
+    "purpose": "Define the high-level progression of the book across parts, sequences, or chapters.",
+    "source_refs": [
+      "chapter_24",
+      "hero_thousand_faces",
+      "save_the_cat",
+      "snowflake"
+    ],
+    "status_model": [
+      "not_started",
+      "in_progress",
+      "complete"
+    ],
+    "surface": "blueprint"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/blueprint_sections/chapter_spine.template.json",
+    "source_refs": [
+      "chapter_24",
+      "hero_thousand_faces",
+      "save_the_cat",
+      "snowflake"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "scaffold",
+      "template"
+    ],
+    "surface_targets": [
+      "blueprint"
+    ],
+    "visibility": "user_visible"
+  }
+}

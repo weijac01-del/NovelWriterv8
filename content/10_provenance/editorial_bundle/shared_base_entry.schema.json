@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shared_base_entry.schema.json",
+  "title": "Shared Base Pack Entry Schema",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "pack_version",
+    "pack_status",
+    "entry_id",
+    "label",
+    "definition",
+    "domain",
+    "abstraction_level",
+    "construct_kind",
+    "required_fields",
+    "optional_fields",
+    "signals_or_cues",
+    "negative_indicators",
+    "allowed_variations",
+    "linked_constructs",
+    "repair_implication",
+    "support_strength",
+    "canonization_status",
+    "provenance"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string"
+    },
+    "pack_version": {
+      "type": "string"
+    },
+    "pack_status": {
+      "enum": [
+        "canonical_first_wave",
+        "canonical_framework",
+        "provisional_pending_corroboration"
+      ]
+    },
+    "entry_id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "abstraction_level": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "construct_kind": {
+      "enum": [
+        "taxonomy",
+        "framework",
+        "pattern",
+        "modifier_set",
+        "rule",
+        "lexicon_slot",
+        "outcome_model"
+      ]
+    },
+    "required_fields": {
+      "type": "object"
+    },
+    "optional_fields": {
+      "type": "object"
+    },
+    "signals_or_cues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_variations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "linked_constructs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repair_implication": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "support_strength": {
+      "enum": [
+        "strong",
+        "moderate",
+        "weak",
+        "moderate-strong"
+      ]
+    },
+    "canonization_status": {
+      "enum": [
+        "ready",
+        "framework_only",
+        "provisional"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_title",
+        "source_type",
+        "authority_score",
+        "specificity_score",
+        "structural_richness_score",
+        "abstraction_safety_score",
+        "pack_usefulness_score",
+        "provenance_flag",
+        "notes"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string"
+        },
+        "authority_score": {
+          "type": "integer"
+        },
+        "specificity_score": {
+          "type": "integer"
+        },
+        "structural_richness_score": {
+          "type": "integer"
+        },
+        "abstraction_safety_score": {
+          "type": "integer"
+        },
+        "pack_usefulness_score": {
+          "type": "integer"
+        },
+        "provenance_flag": {
+          "enum": [
+            "none",
+            "mirror_access",
+            "dissertation_source",
+            "cross_medium_transfer"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

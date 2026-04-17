@@ -1,0 +1,21 @@
+{
+  "id": "revision_guardrails",
+  "label": "Revision Guardrails",
+  "surface": "blueprint",
+  "purpose": "Define the major risks, must-preserve elements, and quality priorities.",
+  "description": "Capture what must survive drafting and what is likely to need attention later.",
+  "status_model": [
+    "not_started",
+    "in_progress",
+    "complete"
+  ],
+  "default_editor_mode": "full_screen",
+  "field_groups": [],
+  "optional_scaffolds": [],
+  "source_refs": [
+    "show_dont_tell",
+    "misc_emotion_research",
+    "snowflake",
+    "chapter_24"
+  ]
+}

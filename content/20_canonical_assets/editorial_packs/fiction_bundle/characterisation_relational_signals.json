@@ -1,0 +1,267 @@
+{
+  "asset_family": "editorial_packs",
+  "asset_id": "characterisation_relational_signals",
+  "asset_subfamily": "fiction_bundle",
+  "display": {
+    "compact_summary": "v2 is cumulative and includes all first-wave files plus second-wave packs.",
+    "label": "Characterisation Relational Signals",
+    "summary": "v2 is cumulative and includes all first-wave files plus second-wave packs."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": false,
+    "source_bundle": "fiction_editorial_pack_bundle_v2",
+    "source_traces": [
+      {
+        "schema_path": "characterisation_relational_signals.schema.json",
+        "seed_path": "characterisation_relational_signals.seed.json"
+      }
+    ]
+  },
+  "payload": {
+    "bundle_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "entries": [
+      {
+        "abstraction_level": "high",
+        "allowed_variations": [
+          "cue emphasis can vary by scene"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "framework",
+        "definition": "Characterisation emerges from multiple coordinated signals rather than from a single voice tag or trait label.",
+        "domain": "voice_and_characterisation",
+        "entry_id": "crs_characterisation_signal_model",
+        "label": "characterisation_signal_model",
+        "linked_constructs": [
+          "layered_communication_model",
+          "relationship_management_dimension"
+        ],
+        "negative_indicators": [
+          "voice label unsupported by linguistic or behavioral evidence"
+        ],
+        "optional_fields": {
+          "action_profile": [],
+          "comportment_profile": [],
+          "dress_signal": [],
+          "identity_label": null,
+          "indexical_accent_or_phonology": [],
+          "indexical_lexis": [],
+          "indexical_syntax": [],
+          "relational_work_mode": "mixed",
+          "role_label": null,
+          "speech_content_profile": [],
+          "trait_bundle": [],
+          "voice_style": []
+        },
+        "pack_id": "characterisation_relational_signals",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 5,
+          "authority_score": 5,
+          "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_LOCHER_2023",
+          "source_title": "Fiction and Pragmatics",
+          "source_type": "book-length academic element",
+          "specificity_score": 4,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when character voice feels asserted rather than evidenced.",
+        "required_fields": {
+          "definition": "Characterisation emerges from multiple coordinated signals rather than from a single voice tag or trait label.",
+          "signal_family": "indexical_feature"
+        },
+        "signals_or_cues": [
+          "coherence across speech, conduct, and social marking",
+          "multiple cue families align"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "high",
+        "allowed_variations": [
+          "different layers can dominate in different passages"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "framework",
+        "definition": "Fiction operates through a fictional contract and multiple communication layers, especially character-to-character and creator-to-audience communication.",
+        "domain": "interaction_and_reader_model",
+        "entry_id": "crs_layered_communication_model",
+        "label": "layered_communication_model",
+        "linked_constructs": [
+          "characterisation_signal_model",
+          "relationship_management_dimension"
+        ],
+        "negative_indicators": [
+          "treating all fictional communication as a single flat layer"
+        ],
+        "optional_fields": {
+          "identity_label": null,
+          "relational_work_mode": "mixed",
+          "role_label": null
+        },
+        "pack_id": "characterisation_relational_signals",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 5,
+          "authority_score": 5,
+          "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_LOCHER_2023",
+          "source_title": "Fiction and Pragmatics",
+          "source_type": "book-length academic element",
+          "specificity_score": 4,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when modeling interaction effects at scene level versus text level.",
+        "required_fields": {
+          "definition": "Fiction operates through a fictional contract and multiple communication layers, especially character-to-character and creator-to-audience communication.",
+          "signal_family": "role_identity"
+        },
+        "signals_or_cues": [
+          "intradiegetic exchange",
+          "extradiegetic framing",
+          "reader-facing communicative design"
+        ],
+        "support_strength": "strong"
+      },
+      {
+        "abstraction_level": "medium",
+        "allowed_variations": [
+          "mixed relational work within one exchange"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "framework",
+        "definition": "Dialogue and conduct can create, maintain, challenge, or renegotiate relationships.",
+        "domain": "relational_work",
+        "entry_id": "crs_relationship_management_dimension",
+        "label": "relationship_management_dimension",
+        "linked_constructs": [
+          "characterisation_signal_model"
+        ],
+        "negative_indicators": [
+          "relationship state changes with no textual signals"
+        ],
+        "optional_fields": {
+          "relational_work_mode": "maintain"
+        },
+        "pack_id": "characterisation_relational_signals",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 5,
+          "authority_score": 5,
+          "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_LOCHER_2023",
+          "source_title": "Fiction and Pragmatics",
+          "source_type": "book-length academic element",
+          "specificity_score": 4,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when relation shifts feel abrupt or unearned.",
+        "required_fields": {
+          "definition": "Dialogue and conduct can create, maintain, challenge, or renegotiate relationships.",
+          "signal_family": "relational_work"
+        },
+        "signals_or_cues": [
+          "supportive alignment",
+          "status assertion",
+          "repair attempt",
+          "challenge or distancing move"
+        ],
+        "support_strength": "moderate-strong"
+      },
+      {
+        "abstraction_level": "high",
+        "allowed_variations": [
+          "lexis and syntax can signal role, relation, or stance"
+        ],
+        "canonization_status": "framework_only",
+        "construct_kind": "framework",
+        "definition": "Character voice and social placement can be signaled through lexical and syntactic indexicals rather than explicit exposition alone.",
+        "domain": "voice_and_characterisation",
+        "entry_id": "crs_indexical_lexis",
+        "label": "indexical_lexis_and_syntax",
+        "linked_constructs": [
+          "characterisation_signal_model"
+        ],
+        "negative_indicators": [
+          "flat interchangeable diction across speakers"
+        ],
+        "optional_fields": {
+          "indexical_accent_or_phonology": [],
+          "indexical_lexis": [],
+          "indexical_syntax": []
+        },
+        "pack_id": "characterisation_relational_signals",
+        "pack_status": "canonical_framework",
+        "pack_version": "0.1.0",
+        "provenance": {
+          "abstraction_safety_score": 5,
+          "authority_score": 5,
+          "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features.",
+          "pack_usefulness_score": 5,
+          "provenance_flag": "none",
+          "source_id": "SRC_LOCHER_2023",
+          "source_title": "Fiction and Pragmatics",
+          "source_type": "book-length academic element",
+          "specificity_score": 4,
+          "structural_richness_score": 5
+        },
+        "repair_implication": "Use when speakers feel undifferentiated at the linguistic level.",
+        "required_fields": {
+          "definition": "Character voice and social placement can be signaled through lexical and syntactic indexicals rather than explicit exposition alone.",
+          "signal_family": "indexical_feature"
+        },
+        "signals_or_cues": [
+          "repeated lexical preferences",
+          "patterned syntax choices",
+          "socially marked speech habits"
+        ],
+        "support_strength": "strong"
+      }
+    ],
+    "entry_count": 4,
+    "pack_id": "characterisation_relational_signals",
+    "pack_status": "canonical_framework",
+    "schema": {
+      "$id": "characterisation_relational_signals.schema.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "allOf": [
+        {
+          "$ref": "./shared_base_entry.schema.json"
+        }
+      ],
+      "description": "Schema overlay for characterisation and relational signal framework entries.",
+      "title": "Characterisation and Relational Signals Entry"
+    }
+  },
+  "provenance": {
+    "notes": "Bundle status: canonical_framework",
+    "rights": "mixed",
+    "source_layer": "editorial_seed_bundle",
+    "source_manifest_id": "fiction_editorial_pack_bundle_v2",
+    "source_path": "content/10_provenance/editorial_bundle/characterisation_relational_signals.seed.json",
+    "source_refs": []
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "prompt_shaping",
+      "diagnostics"
+    ],
+    "surface_targets": [
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "snowflake_progression",
+  "label": "Snowflake 3-Disaster Spine",
+  "type": "structure_model",
+  "description": "A high-level progression based on setup, three escalating disasters or reversals, and the ending.",
+  "stages": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "prompt": "Establish the normal world, the protagonist's desire, the missing piece, and the line of pressure that will destabilize everything."
+    },
+    {
+      "id": "disaster_1",
+      "label": "Disaster One",
+      "prompt": "Deliver the first major turn or disaster that ends the initial mode of life and forces the story into a new phase."
+    },
+    {
+      "id": "disaster_2",
+      "label": "Disaster Two",
+      "prompt": "Escalate through the protagonist's attempts to fix things. The strategy should worsen or deepen the problem."
+    },
+    {
+      "id": "disaster_3",
+      "label": "Disaster Three",
+      "prompt": "Drive the protagonist into the major crisis that forces the final act. This should feel like the costliest failure or revelation yet."
+    },
+    {
+      "id": "ending",
+      "label": "Ending",
+      "prompt": "Resolve the outer conflict and the inner change. Make clear what was won, lost, or transformed."
+    }
+  ],
+  "blueprint_targets": [
+    "premise_positioning",
+    "story_structure",
+    "chapter_spine"
+  ],
+  "planning_targets": [
+    "chapter_packet",
+    "sequence_refinement"
+  ],
+  "source_refs": [
+    "snowflake"
+  ]
+}

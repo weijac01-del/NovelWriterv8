@@ -1,0 +1,116 @@
+{
+  "asset_family": "heuristics",
+  "asset_id": "emotion_rendering",
+  "asset_subfamily": "writing",
+  "display": {
+    "compact_summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+    "label": "Emotion Rendering",
+    "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land."
+  },
+  "governance": {
+    "overlay_applied": false,
+    "provisional": false,
+    "review_state": "canonical",
+    "ship_to_frontend": true,
+    "source_bundle": "novelwriter_product_assets_completed",
+    "source_traces": [
+      {
+        "base_asset_path": "product_assets/writing_heuristics/emotion_rendering.heuristics.json",
+        "overlay_asset_path": null
+      }
+    ]
+  },
+  "payload": {
+    "heuristics": [
+      {
+        "description": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
+        "feedback_template": "Tie the feeling to motivation. Make clear what the character wanted, feared, or believed that this moment threatens.",
+        "id": "emotion_not_tied_to_motivation",
+        "issue_type": "ungrounded_emotion",
+        "severity": "high"
+      },
+      {
+        "description": "The draft reuses the same physiological or verbal signal for many different emotional beats.",
+        "feedback_template": "Vary the rendering. Use a mix of action, restraint, voice, image, subtext, and only occasional physical tells.",
+        "id": "repetitive_emotion_signals",
+        "issue_type": "repetitive_signal",
+        "severity": "medium"
+      },
+      {
+        "description": "The feeling is described internally, but it does not affect what the character does with the setting or other people.",
+        "feedback_template": "Externalize some of the emotion through choice, avoidance, touch, movement, or how the character handles objects and people.",
+        "id": "emotion_without_scene_interaction",
+        "issue_type": "floating_emotion",
+        "severity": "medium"
+      },
+      {
+        "description": "The draft asks for feeling without enough conflict, cost, or vulnerability around the moment.",
+        "feedback_template": "Increase the pressure around the emotional beat. Feeling lands harder when it is costly, resisted, or badly timed.",
+        "id": "sentiment_without_pressure",
+        "issue_type": "soft_sentiment",
+        "severity": "medium"
+      },
+      {
+        "description": "Characters announce what they feel or mean instead of letting the emotional reality leak through behavior and misalignment.",
+        "feedback_template": "Create subtext. Let the spoken line and the real emotional line differ.",
+        "id": "subtext_absent",
+        "issue_type": "missing_subtext",
+        "severity": "medium"
+      },
+      {
+        "description": "The narration stays so external or explanatory that the reader cannot feel the character's interior stakes.",
+        "feedback_template": "Move closer to the viewpoint experience with sharper interior selection, concrete noticing, and value-laden detail.",
+        "id": "psychic_distance_too_far",
+        "issue_type": "distance_too_far",
+        "severity": "medium"
+      },
+      {
+        "description": "The draft zooms so far into feeling that forward momentum stalls.",
+        "feedback_template": "Trim interior processing and return to action sooner. Keep emotional depth, but let the scene keep moving.",
+        "id": "psychic_distance_too_close_for_moment",
+        "issue_type": "distance_too_close",
+        "severity": "low"
+      },
+      {
+        "description": "The scene states the relationship matters, but the interaction does not show history, vulnerability, resentment, loyalty, or asymmetry.",
+        "feedback_template": "Add a relational tell. Let the interaction reveal the specific emotional logic of this pair, not a generic feeling label.",
+        "id": "relationship_charge_missing",
+        "issue_type": "flat_relationship_emotion",
+        "severity": "high"
+      }
+    ],
+    "id": "emotion_rendering",
+    "label": "Emotion Rendering",
+    "source_refs": [
+      "misc_emotion_research",
+      "show_dont_tell"
+    ],
+    "surface": "writing_studio"
+  },
+  "provenance": {
+    "notes": null,
+    "rights": "owned",
+    "source_layer": "product_asset_bundle",
+    "source_manifest_id": "source_map",
+    "source_path": "product_assets/writing_heuristics/emotion_rendering.heuristics.json",
+    "source_refs": [
+      "misc_emotion_research",
+      "show_dont_tell"
+    ]
+  },
+  "schema_version": "content.asset-envelope.v1",
+  "status": "active",
+  "targets": {
+    "runtime_roles": [
+      "suggestion_engine",
+      "diagnostics",
+      "validation"
+    ],
+    "surface_targets": [
+      "planning_studio",
+      "writing_studio",
+      "reference_panels"
+    ],
+    "visibility": "hidden_runtime_support"
+  }
+}
