@@ -1,5 +1,10 @@
 # NovelWriter v4 — Audit Plan v2 (Execution Shopping List)
 
+> Historical / non-authoritative.
+> This execution shopping list was generated for an earlier branch-specific audit pass.
+> It contains stale terminology, branch metadata, and implementation assumptions and must not be used as current repo authority.
+> Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` instead.
+
 > **Updated**: 2026-04-01  
 > **Scope**: Live repo execution checklist (one discrete change per item)  
 > **Branch baseline**: `work`  

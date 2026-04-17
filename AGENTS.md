@@ -10,7 +10,7 @@ The system provides three modes of operation:
 - **Writing Studio** — full-control workspace for document editing, Blueprint governance, and version management
 - **Quick Draft** — constrained auxiliary mode for rapid generation under existing governance
 
-**Planning Board** is a planning surface reached from Workflow and Writing Studio, not a replacement for either one.
+**Planning Studio** is a planning surface reached from Workflow and Writing Studio, not a replacement for either one.
 
 The AI writer is downstream of research and Blueprint governance. Preserve that ordering.
 

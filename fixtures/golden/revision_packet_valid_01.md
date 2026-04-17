@@ -1,5 +1,9 @@
 # Revision Packet — Valid 01
 
+> Historical / compatibility-only fixture.
+> `revision_packet` is retired from the active schema registry on the current default branch.
+> Keep this fixture only for archived-schema compatibility and historical interpretation.
+
 **Artifact:** Revision Packet
 
 ## Payload (JSON)
@@ -41,7 +45,7 @@
 ```
 
 ## Repo Basis
-- `metadata` required fields and enums from `revision_packet.schema.json`.
+- `metadata` required fields and enums from `pipeline/03_PIPELINE/schemas/archived/revision_packet.schema.json`.
 - Required fields: `spec_id`, `spec_revision`, `target_ref`, `target_version`, `revision_pass`, `revision_scope`, `pass_summary`, `issues`.
 
 ## Assumptions

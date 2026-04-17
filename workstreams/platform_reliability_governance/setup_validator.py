@@ -352,47 +352,57 @@ def check_canonical_files(repo_root: Path | None = None) -> list[CheckResult]:
 
 
 def check_governance_files(repo_root: Path | None = None) -> list[CheckResult]:
-    """Verify governance policy files are present."""
+    """Verify current authority and governance files are present."""
     if repo_root is None:
         repo_root = Path.cwd()
-    gov_dir = _resolve_repo_path(repo_root, "governance", "docs/governance")
-    expected = [
-        "policy_matrix.md",
-        "risk_register.md",
-        "ids_and_versioning.md",
-        "rights_provenance.md",
-        "originality_safe_style_policy.md",
-        "tag_taxonomy.md",
-        "drafting_logging_and_traceability.md",
-        "trend_sources_policy.md",
-    ]
+    expected = {
+        "docs/architecture/README.md": ("docs/architecture/README.md",),
+        "docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md": (
+            "docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md",
+        ),
+        "docs/architecture/02_GOVERNANCE_STATE_MODEL.md": (
+            "docs/architecture/02_GOVERNANCE_STATE_MODEL.md",
+        ),
+        "docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md": (
+            "docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md",
+        ),
+        "docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md": (
+            "docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md",
+        ),
+        "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md": (
+            "docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md",
+        ),
+        "docs/CURRENT_STATE.md": ("docs/CURRENT_STATE.md",),
+        "docs/ACTIVE_ISSUES.md": ("docs/ACTIVE_ISSUES.md",),
+    }
     results: list[CheckResult] = []
-    if gov_dir is None:
+    architecture_root = _resolve_repo_path(repo_root, "docs/architecture")
+    if architecture_root is None:
         results.append(
             CheckResult(
-                name="governance_dir",
+                name="governance_authority_root",
                 status=CheckStatus.failed,
-                message="governance policy directory missing",
-                remediation="Restore docs/governance/ (or legacy governance/) with policy files",
+                message="architecture canon directory missing",
+                remediation="Restore docs/architecture/ and status docs from the default branch",
             )
         )
         return results
-    for fname in expected:
-        fpath = gov_dir / fname
-        if fpath.exists():
+    for display_name, candidates in expected.items():
+        fpath = _resolve_repo_path(repo_root, *candidates)
+        if fpath is not None:
             results.append(
                 CheckResult(
-                    name=f"governance_{fname}",
+                    name=f"governance_{display_name}",
                     status=CheckStatus.passed,
-                    message=f"{fname} present",
+                    message=f"{display_name} present",
                 )
             )
         else:
             results.append(
                 CheckResult(
-                    name=f"governance_{fname}",
+                    name=f"governance_{display_name}",
                     status=CheckStatus.warning,
-                    message=f"governance/{fname} missing",
+                    message=f"{display_name} missing",
                 )
             )
     return results

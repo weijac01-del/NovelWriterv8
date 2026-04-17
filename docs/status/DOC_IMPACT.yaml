@@ -3,12 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Documentation correction pass only: replaced root README with a current front-door README (PR #47) and fixed a broken quick-start command (npm run typecheck does not exist in frontend/package.json; realigned to CONTRIBUTING.md canonical setup). Also corrected pyproject.toml readme path from START_HERE.md to README.md. No runtime behavior, product surfaces, routes, schemas, or implementation truth changed."
-related_code_paths:
-  - "README.md"
-  - "pyproject.toml"
-verification_summary:
-  - "Confirmed all README-linked files exist: docs/architecture/README.md, docs/CURRENT_STATE.md, docs/ACTIVE_ISSUES.md, docs/status/DOC_IMPACT.yaml, frontend/README.md, CONTRIBUTING.md, AGENTS.md"
-  - "Confirmed frontend/package.json defines no typecheck script; corrected quick-start aligns to CONTRIBUTING.md canonical setup"
-  - "Confirmed pyproject.toml readme = \"README.md\" points to an existing file"
-  - "No code, route, UI, test, or CI files modified"
+justification: "After rebasing onto current origin/main, this PR no longer changes the authoritative status docs. The remaining diff is limited to non-authoritative cleanup: contributor guidance wording, historical artifact demotion, archived prompt/fixture framing, and workstream governance reference repairs that do not change live product truth beyond what current main already documents."
+related_code_paths: ["AGENTS.md", "docs/editorial/ASSET_INVENTORY.md", "pipeline/07_PROMPTS/INDEX.md", "pipeline/07_PROMPTS/MANIFEST.json", "pipeline/07_PROMPTS/revision_packet_prompt.md", "workstreams/Audit/AUDIT_PLAN.md", "workstreams/Audit/AUDIT_PLAN_v2.md", "workstreams/PLAN.md", "workstreams/audit/TEST_SUITE_AUDIT_INVENTORY.md", "workstreams/platform_reliability_governance/README.md", "workstreams/platform_reliability_governance/governance_enforcer.py", "workstreams/platform_reliability_governance/manifest_validator.py", "workstreams/platform_reliability_governance/production_manifest.json", "workstreams/platform_reliability_governance/runbooks/governance_audit.md", "workstreams/platform_reliability_governance/runbooks/troubleshooting.md", "workstreams/platform_reliability_governance/setup_validator.py", "workstreams/source_intelligence_retrieval/reference/policy_matrix.md"]
+verification_summary: ["Fetched full history, rebased this branch onto origin/main, and resolved the only rebase conflicts by keeping current main's authoritative governed-content truth in docs/CURRENT_STATE.md and docs/content_pipeline.md", "Confirmed the final branch diff versus origin/main is limited to AGENTS.md, docs/editorial, pipeline prompt docs, workstream governance files, and historical artifact/fixture cleanup files", "Validated the reconciled no_doc_impact receipt against scripts/check_doc_impact.py", "Validated the touched governance tooling with workstreams/platform_reliability_governance/tests/test_setup_validator.py after installing the repo's dev requirements"]

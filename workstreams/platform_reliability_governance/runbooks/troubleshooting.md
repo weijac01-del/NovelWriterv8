@@ -46,25 +46,25 @@ python -c "import novelwriter; print('OK')"
 
 ---
 
-## Issue: "Drafting blocked — spec not locked"
+## Issue: "Drafting blocked — governing baseline not established"
 
-**Cause:** The pipeline correctly enforces GOV-001 (lock-before-draft).
+**Cause:** The pipeline correctly enforces GOV-001 (no drafting until Blueprint/governing-baseline prerequisites are satisfied). Internal compatibility helpers may still expose technical `spec` field names.
 
 **Fix:**
-1. Review spec for completeness:
+1. Review Blueprint/spec data for completeness:
    ```python
    from novelwriter.golden_path import SpecValidator
    valid, issues = SpecValidator().validate(spec)
    print(issues)
    ```
 2. Fix any validation issues.
-3. Lock the spec:
+3. Establish the governing baseline / lock the internal spec record:
    ```python
    from novelwriter.golden_path import SpecLocker
    locked_spec = SpecLocker().lock(spec)
    ```
 
-**Check:** `spec.lock_status` should be `"locked"` before drafting.
+**Check:** the internal `spec.lock_status` field should be `"locked"` before drafting.
 
 ---
 
@@ -170,12 +170,15 @@ python -m workstreams.platform_reliability_governance.cli audit-log
 
 ## Issue: Setup validation fails on "missing governance files"
 
-**Cause:** Running from wrong directory or governance/ folder not present.
+**Cause:** Running from the wrong directory or the current architecture/status authority docs are missing.
 
 **Fix:**
 1. Ensure you're running from the repository root.
-2. Verify governance files exist: `ls governance/`
-3. If missing, check out from main branch.
+2. Verify the authority files exist:
+   ```bash
+   ls docs/architecture/README.md docs/CURRENT_STATE.md docs/ACTIVE_ISSUES.md
+   ```
+3. If missing, restore them from the default branch.
 
 ---
 

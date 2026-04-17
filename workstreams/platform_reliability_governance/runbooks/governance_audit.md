@@ -162,15 +162,17 @@ For a complete governance audit, preserve:
 
 ## Governance Policy Reference
 
+The source column below names the closest current authority or enforcement location in this repo. Legacy `governance/*`, `MVP_GOLDEN_PATH.md`, and `artifact_and_state_contracts.md` paths are no longer active authorities.
+
 | ID | Policy | Severity | Source |
 |----|--------|----------|--------|
-| GOV-001 | Spec must be locked before drafting | Blocking | MVP_GOLDEN_PATH.md Stage F |
-| GOV-002 | do_not_use_for_generation blocks generation input | Blocking | governance/rights_provenance.md |
-| GOV-003 | All artifacts must have provenance | Blocking | governance/rights_provenance.md |
-| GOV-004 | Status transitions must follow valid paths | Blocking | artifact_and_state_contracts.md |
-| GOV-005 | Spec must meet minimum requirements before lock | Blocking | golden_path.py SpecValidator |
-| GOV-006 | Tags should use controlled vocabulary | Advisory | governance/tag_taxonomy.md |
-| GOV-007 | Export must contain audit-trail artifacts | Warning | MVP_ACCEPTANCE_CRITERIA.md Stage 12 |
+| GOV-001 | Blueprint / governing baseline must be locked before drafting | Blocking | `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`; `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`; `workstreams/platform_reliability_governance/governance_enforcer.py` |
+| GOV-002 | `do_not_use_for_generation` blocks generation input | Blocking | `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`; `workstreams/platform_reliability_governance/governance_enforcer.py` |
+| GOV-003 | All artifacts must carry provenance metadata | Blocking | `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`; `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`; `workstreams/platform_reliability_governance/governance_enforcer.py` |
+| GOV-004 | Status transitions must follow valid paths | Blocking | `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`; `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`; `workstreams/platform_reliability_governance/governance_enforcer.py` |
+| GOV-005 | Internal spec/Blueprint lock prerequisites must be met before lock | Blocking | `workstreams/platform_reliability_governance/governance_enforcer.py`; `src/novelwriter/golden_path.py` |
+| GOV-006 | Tags should use controlled vocabulary | Advisory | `workstreams/platform_reliability_governance/governance_enforcer.py` |
+| GOV-007 | Export must contain audit-trail artifacts | Warning | `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`; `workstreams/platform_reliability_governance/governance_enforcer.py` |
 
 ---
 

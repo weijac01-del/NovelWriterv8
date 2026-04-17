@@ -1,5 +1,10 @@
 # NovelWriter v4 — Full Implementation Audit Plan
 
+> Historical / non-authoritative.
+> This branch-specific audit plan is retained as historical implementation context only.
+> It predates the current authority stack and contains stale terminology, branch names, and completion claims.
+> Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for current repo truth.
+
 > **Last Updated**: 2026-04-01  
 > **Branch**: `copilot/add-project-selection-flow`  
 > **Scope**: Comprehensive audit of all workstreams, phases, and implementation areas  

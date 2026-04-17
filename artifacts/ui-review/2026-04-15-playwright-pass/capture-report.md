@@ -1,4 +1,8 @@
-# Screenshot Audit Capture Report
+# Historical Screenshot Audit Capture Report
+
+> Historical / non-authoritative.
+> This report captures one branch-specific Playwright run from 2026-04-15.
+> It is retained as evidence only; current product terminology and route truth are defined by the authority stack, not by this capture log.
 
 **Date:** 2026-04-15  
 **Branch:** `claude/screenshot-audit-capture-xiOzD`  

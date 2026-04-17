@@ -2,10 +2,10 @@
   "id": "MANIFEST-07_PROMPTS",
   "type": "manifest",
   "status": "active",
-  "version": "v1.0",
+  "version": "v1.1",
   "created": "2025-01-28",
-  "updated": "2025-01-28",
-  "summary": "Manifest for 07_PROMPTS.",
+  "updated": "2026-04-17",
+  "summary": "Manifest for 07_PROMPTS, including archived compatibility prompts.",
   "entries": [
     {"path": "README.md", "type": "doc", "id": "DOC-07_PROMPTS-README"},
     {"path": "INDEX.md", "type": "doc", "id": "DOC-07_PROMPTS-INDEX"},

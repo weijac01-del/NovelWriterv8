@@ -91,7 +91,7 @@ class GovernanceReport:
 
 
 # ---------------------------------------------------------------------------
-# Valid transitions per artifact_and_state_contracts.md
+# Valid transitions aligned to the current governance state model.
 # draft → active → locked → superseded → archived
 # ---------------------------------------------------------------------------
 VALID_STATUS_TRANSITIONS: dict[str, set[str]] = {
@@ -102,7 +102,7 @@ VALID_STATUS_TRANSITIONS: dict[str, set[str]] = {
     "archived": set(),  # terminal
 }
 
-# Controlled tag vocabulary from governance/tag_taxonomy.md
+# Controlled tag vocabulary used by this subsystem.
 # This is a representative subset; in production, load from the actual file
 CONTROLLED_TAG_PREFIXES = {
     "genre:",
@@ -230,7 +230,7 @@ def check_status_transition(
 ) -> list[PolicyViolation]:
     """GOV-004: Artifact status transitions must follow valid paths.
 
-    Per artifact_and_state_contracts.md, the lifecycle is:
+    Per the current governance state model used by this subsystem, the lifecycle is:
     draft → active → locked → superseded → archived
     """
     violations: list[PolicyViolation] = []
@@ -302,7 +302,7 @@ def check_tag_vocabulary(
 ) -> list[PolicyViolation]:
     """GOV-006: Tags should conform to controlled vocabulary.
 
-    Per governance/tag_taxonomy.md, tags should use recognized prefixes.
+    Tags should use recognized prefixes from this subsystem's controlled vocabulary.
     """
     violations: list[PolicyViolation] = []
     for tag in tags:
@@ -324,7 +324,7 @@ def check_tag_vocabulary(
 def check_export_traceability(export_manifest: dict) -> list[PolicyViolation]:
     """GOV-007: Export must contain audit-trail artifacts.
 
-    Per MVP_ACCEPTANCE_CRITERIA.md Stage 12, the export package must include
+    Per the current export-traceability posture enforced by this subsystem, the export package must include
     manuscript, locked spec snapshot, QA + revision records.
     """
     violations: list[PolicyViolation] = []

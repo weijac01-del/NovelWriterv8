@@ -22,11 +22,11 @@ This workstream provides the platform reliability and governance tooling that ma
 
 ### Architecture Alignment
 
-This tooling layer supports the canonical pipeline:
+This tooling layer supports the canonical governed lifecycle:
 
-**research → concept → greenlight → spec → validate → lock → plan → draft → continuity → QA → revision → export**
+**research → concept → greenlight → Blueprint → readiness check → governing baseline → plan → draft → continuity → Editorial Review → revision → export**
 
-It does not modify the pipeline itself. It provides operational infrastructure that makes the pipeline more reliable, auditable, and production-trustworthy.
+It does not modify the workflow itself. It provides operational infrastructure that makes the governed lifecycle more reliable, auditable, and production-trustworthy.
 
 ---
 
@@ -200,13 +200,13 @@ Test coverage by module:
 
 ## Relationship to Canonical Materials
 
-This tooling implements operational enforcement of rules defined in:
-- `governance/policy_matrix.md` — risk → QA gate mapping
-- `governance/rights_provenance.md` — provenance tracking requirements
-- `governance/ids_and_versioning.md` — ID format and versioning conventions
-- `governance/tag_taxonomy.md` — controlled tag vocabulary
-- `artifact_and_state_contracts.md` — artifact lifecycle and metadata requirements
-- `MVP_ACCEPTANCE_CRITERIA.md` — export traceability requirements
-- `MVP_GOLDEN_PATH.md` — lock-before-draft discipline
+This tooling implements operational checks aligned to the current repo authorities:
+- `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md` — governed lifecycle ordering and surface law
+- `docs/architecture/02_GOVERNANCE_STATE_MODEL.md` — governance/readiness/review posture and traceability expectations
+- `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md` — document classes and ownership boundaries
+- `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md` — dependency and export/reconcile semantics
+- `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md` — schema authority and boundary rules
+- `docs/CURRENT_STATE.md` — live implementation posture
+- `pipeline/03_PIPELINE/SCHEMA_REGISTRY.json` — active machine-readable schema inventory
 
-This tooling does **not** modify any canonical documents. It reads and enforces them.
+This tooling does **not** define canonical policy. It reads and enforces the current repo truth.

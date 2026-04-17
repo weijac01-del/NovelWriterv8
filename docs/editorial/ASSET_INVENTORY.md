@@ -2,7 +2,8 @@
 
 _Last updated: 2026-04-01_
 
-This inventory supports WS-8A in `workstreams/Audit/AUDIT_PLAN.md`.
+This inventory was first assembled during the historical WS-8A audit track.
+Use this file as the live inventory; do not treat `workstreams/Audit/AUDIT_PLAN.md` as an active authority source.
 It classifies current editorial asset families into:
 - **Operational**
 - **High-value-unused**

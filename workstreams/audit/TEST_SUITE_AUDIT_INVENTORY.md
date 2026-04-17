@@ -1,5 +1,9 @@
 # TEST SUITE AUDIT INVENTORY
 
+> Historical / non-authoritative.
+> This inventory records a prior audit snapshot and includes stale path context and historical terminology.
+> It is retained as audit evidence only and must not be treated as current testing authority or cleanup guidance.
+
 Audit date: 2026-04-01 (UTC)
 
 Scope: repository-wide test suite, fixture layer, snapshot layer, test helpers/utilities, and test execution configuration. This is an **inventory pass only**; no cleanup actions were performed.

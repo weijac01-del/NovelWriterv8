@@ -1,4 +1,9 @@
-# Screenshot Index — NovelWriterv6 UI Audit
+# Historical Screenshot Index — NovelWriterv6 UI Audit
+
+> Historical / non-authoritative.
+> This branch-specific capture index documents a 2026-04-15 Playwright pass only.
+> Route labels, terminology, and page framing in this file may lag current repo truth; use `docs/CURRENT_STATE.md` and architecture canon for active guidance.
+
 **Captured:** 2026-04-15  |  **Branch:** claude/screenshot-audit-capture-xiOzD  |  **Viewport:** 1440×1024
 
 | # | File | Route | Page / State | Project | Description | Status |

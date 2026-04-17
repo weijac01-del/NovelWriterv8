@@ -17,11 +17,11 @@ from enum import Enum
 from pathlib import Path
 
 
-# Canonical patterns from governance/ids_and_versioning.md
+# Canonical patterns aligned to the active schema inventory and architecture canon.
 STABLE_ID_PATTERN = re.compile(r"^[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 VERSION_PATTERN = re.compile(r"^v\d+\.\d+$")
 
-# Required metadata fields per artifact_and_state_contracts.md
+# Required metadata fields aligned to the active artifact envelopes and schema contracts.
 REQUIRED_METADATA_FIELDS = {
     "id",
     "type",
