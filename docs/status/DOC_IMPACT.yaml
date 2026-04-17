@@ -1,37 +1,13 @@
-result: doc_impact_resolved
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - "Runtime and validation footprint"
+current_state_sections: []
 active_issues_changes: []
-justification: "Corrective pass on PR 43: removed scope drift (repo library ingestion, runtime control catalog), reverted unauthorized web-app behavior changes (runtime-control catalog lookups, content-pipeline loader hooks, rich-text removal), fixed LitBank naming (manifest_row, pilot_entity_extract/mentions, work_manifest_rows, pilot_samples), narrowed runtime bundles to approved placement strategy, strengthened tests. Updated CURRENT_STATE.md to reflect that the web app does not yet consume content pipeline bundles and that LitBank is staged as manifest rows and pilot samples only."
+justification: "Scoped corrective fix only: parameterized content-pipeline read helpers to honor caller-supplied content roots, added focused regression tests, and left product behavior/docs unchanged."
 related_code_paths:
-  - "src/novelwriter/content_pipeline/build.py"
   - "src/novelwriter/content_pipeline/access.py"
-  - "src/novelwriter/content_pipeline/paths.py"
-  - "src/novelwriter/web/app.py"
-  - "src/novelwriter/scene_engine.py"
-  - "src/novelwriter/evaluation/evaluators.py"
-  - "src/novelwriter/editorial_intelligence.py"
-  - "src/novelwriter/repair/precedents.py"
   - "tests/test_content_pipeline.py"
-  - "tests/test_web_app.py"
-  - "docs/content_pipeline.md"
-  - "docs/CURRENT_STATE.md"
 verification_summary:
-  - "python -m pytest tests/ -q: 1015 passed, 3 skipped"
-  - "Content pipeline build: 33 canonical assets, 102 corpus records, 5 runtime bundles"
-  - "10 content pipeline tests pass including scope-drift enforcement, runtime-control catalog absence, editorial pack leakage checks, corpus leakage checks, LitBank honest naming, duplicate ID enforcement"
-justification: "Scoped OSS adoption: migrated ConfirmDialog, ModeTransitionDialog, and BlueprintSectionModal from custom modal infrastructure to Radix Dialog primitives. No behavior, workflow logic, or visual design changes. CURRENT_STATE claim that Blueprint uses full-screen modal takeover is still accurate — the underlying primitive changed but the surface behavior is preserved."
-related_code_paths:
-  - "frontend/src/components/shared/ConfirmDialog.tsx"
-  - "frontend/src/components/shared/ModeTransitionDialog.tsx"
-  - "frontend/src/components/blueprint/BlueprintSectionModal.tsx"
-  - "frontend/src/styles/global.css"
-  - "frontend/src/test/blueprint-planning-docs.test.tsx"
-  - "frontend/package.json"
-verification_summary:
-  - "cd frontend && npx tsc -b --noEmit (same 2 pre-existing ExportPage errors only)"
-  - "cd frontend && npm test (4 pre-existing test file failures, 64 passed — same as baseline)"
-  - "cd frontend && npx vite build (success)"
-  - "cd frontend && npm run lint (3 pre-existing errors only)"
+  - "ruff check src/novelwriter/content_pipeline/access.py tests/test_content_pipeline.py"
+  - "black --check --target-version py312 src/novelwriter/content_pipeline/access.py tests/test_content_pipeline.py"
+  - "export PYTHONPATH=. && python -m pytest tests/test_content_pipeline.py -q"

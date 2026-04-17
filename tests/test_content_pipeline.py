@@ -9,7 +9,9 @@ from novelwriter.content_pipeline import build_content_tree, validate_content_tr
 from novelwriter.content_pipeline.access import (
     clear_content_caches,
     load_asset_envelope,
+    load_asset_payload,
     load_asset_registry,
+    load_json_file,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -304,6 +306,75 @@ def test_default_repo_content_not_mutated_during_temp_build(tmp_path: Path) -> N
 
     # The temp root must not be the same directory as the real content root.
     assert temp_root.resolve() != CONTENT_ROOT.resolve()
+
+
+def test_access_helpers_can_read_isolated_temp_root_build_outputs(tmp_path: Path) -> None:
+    temp_root = tmp_path / "isolated_content"
+    build_content_tree(content_root=temp_root)
+    clear_content_caches()
+
+    registry = load_asset_registry(content_root=temp_root)
+    assert registry["entries"], "Temp-root asset registry should not be empty."
+
+    envelope = load_asset_envelope("style_editorial_intent", content_root=temp_root)
+    payload = load_asset_payload("style_editorial_intent", content_root=temp_root)
+    assert envelope is not None
+    assert payload == envelope["payload"]
+
+    bundle_registry = load_json_file(
+        f"{temp_root.name}/40_runtime/registries/runtime_bundle_registry.json",
+        content_root=temp_root,
+    )
+    first_bundle_path = bundle_registry["bundles"][0]["path"]
+    bundle = load_json_file(first_bundle_path, content_root=temp_root)
+    assert bundle["surface"] == bundle_registry["bundles"][0]["surface"]
+    assert bundle["items"], "Temp-root runtime bundle should contain items."
+
+
+def test_explicit_content_root_no_fallback(tmp_path: Path) -> None:
+    temp_root = tmp_path / "isolated_content"
+    build_content_tree(content_root=temp_root)
+    clear_content_caches()
+
+    asset_id = "style_editorial_intent"
+    temp_registry = load_asset_registry(content_root=temp_root)
+    temp_entry = next(
+        (entry for entry in temp_registry["entries"] if entry["asset_id"] == asset_id),
+        None,
+    )
+    assert temp_entry is not None
+    temp_path = temp_root.parent / temp_entry["path"]
+    temp_envelope = json.loads(temp_path.read_text(encoding="utf-8"))
+    temp_envelope["payload"]["_temp_root_marker"] = "isolated-read"
+    temp_path.write_text(
+        json.dumps(temp_envelope, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    clear_content_caches()
+
+    isolated_payload = load_asset_payload(asset_id, content_root=temp_root)
+    default_payload = load_asset_payload(asset_id)
+    assert isolated_payload["_temp_root_marker"] == "isolated-read"
+    assert "_temp_root_marker" not in default_payload
+
+
+def test_default_access_helpers_still_read_repo_content_tree(built_content: dict[str, int]) -> None:
+    del built_content
+    clear_content_caches()
+
+    registry = load_asset_registry()
+    registry_path = CONTENT_ROOT / "40_runtime" / "registries" / "asset_registry.json"
+    assert registry == json.loads(registry_path.read_text(encoding="utf-8"))
+
+    entry = next(
+        (item for item in registry["entries"] if item["asset_id"] == "style_editorial_intent"),
+        None,
+    )
+    assert entry is not None
+    envelope = load_asset_envelope("style_editorial_intent")
+    expected_path = REPO_ROOT / entry["path"]
+    assert envelope == json.loads(expected_path.read_text(encoding="utf-8"))
 
 
 def test_pr_scope_no_planning_hub_rich_text_changes() -> None:
