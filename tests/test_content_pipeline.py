@@ -338,7 +338,11 @@ def test_explicit_content_root_reads_do_not_fall_back_to_repo_content(tmp_path: 
 
     asset_id = "style_editorial_intent"
     temp_registry = load_asset_registry(content_root=temp_root)
-    temp_entry = next(entry for entry in temp_registry["entries"] if entry["asset_id"] == asset_id)
+    temp_entry = next(
+        (entry for entry in temp_registry["entries"] if entry["asset_id"] == asset_id),
+        None,
+    )
+    assert temp_entry is not None
     temp_path = temp_root.parent / temp_entry["path"]
     temp_envelope = json.loads(temp_path.read_text(encoding="utf-8"))
     temp_envelope["payload"]["_temp_root_marker"] = "isolated-read"
@@ -364,8 +368,10 @@ def test_default_access_helpers_still_read_repo_content_tree(built_content: dict
     assert registry == json.loads(registry_path.read_text(encoding="utf-8"))
 
     entry = next(
-        item for item in registry["entries"] if item["asset_id"] == "style_editorial_intent"
+        (item for item in registry["entries"] if item["asset_id"] == "style_editorial_intent"),
+        None,
     )
+    assert entry is not None
     envelope = load_asset_envelope("style_editorial_intent")
     expected_path = REPO_ROOT / entry["path"]
     assert envelope == json.loads(expected_path.read_text(encoding="utf-8"))
