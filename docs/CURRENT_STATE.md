@@ -71,7 +71,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Repo includes backend/frontend test infrastructure, frontend type-check/build/lint scripts, and CI integrations.
 - Repo now includes a governed five-trunk content tree under `content/` with separate governance, provenance, canonical asset, corpus, and runtime layers.
 - Canonical content is normalized as one-file-per-asset JSON envelopes, with product-asset micro-pass overlays applied by exact-path replacement and enforced conflict checks.
-- Runtime-facing content is emitted as compact surface bundles and registries under `content/40_runtime`; the web app does not yet consume these bundles and continues to use its existing direct-file loading paths.
+- Runtime-facing content is emitted as compact surface bundles and registries under `content/40_runtime`. The web app now consumes governed runtime bundles for the approved phase-one surfaces (Blueprint, Guided Workflow, Planning Studio, Writing Studio, Reference Panels) via `/api/governed-content/surface-bundle/{surface}` and `/api/governed-content/framework-registry`. The story-framework registry and framework planning roles are sourced from governed canonical assets with narrow deprecated fallbacks for backward compatibility. Hardcoded content sources for integrated families are fenced as deprecated fallbacks and are no longer the live authoritative path.
 - LitBank is staged only as corpus manifest rows and pilot entity samples under `content/30_corpus`; no normalized entity output and no visible LitBank UI content is shipped in phase one.
 
 ## Not yet real now
