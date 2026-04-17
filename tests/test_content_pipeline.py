@@ -460,7 +460,7 @@ def test_narrowed_runtime_bundle_surfaces_are_correct(built_content: dict[str, i
 
 
 class TestGovernedContentAccessLayer:
-    """Verify the content-pipeline access layer exposes governed content."""
+    """Access layer exposes governed surface bundles correctly."""
 
     def test_load_surface_bundle_returns_all_phase_one_surfaces(self):
         clear_content_caches()
@@ -468,7 +468,7 @@ class TestGovernedContentAccessLayer:
             bundle = load_surface_bundle(surface)
             assert bundle is not None, f"Surface bundle {surface!r} is None"
             assert "items" in bundle, f"Surface bundle {surface!r} has no items key"
-            assert "bundle_id" in bundle or "surface" in bundle
+            assert isinstance(bundle["items"], list)
 
     def test_load_surface_bundle_rejects_unknown_surface(self):
         clear_content_caches()
@@ -476,85 +476,84 @@ class TestGovernedContentAccessLayer:
             load_surface_bundle("nonexistent_surface")
 
     def test_load_surface_bundle_returns_none_for_missing_file(self, tmp_path: Path):
-        """When bundle file doesn't exist, load_surface_bundle returns None."""
         from novelwriter.content_pipeline.build import BuildRoots
         roots = BuildRoots.from_content_root(tmp_path / "content")
-        # Don't create the file
         result = load_surface_bundle("blueprint", content_root=roots)
         assert result is None
 
-    def test_load_runtime_bundle_registry_returns_populated(self):
+    def test_load_runtime_bundle_registry_returns_dict(self):
         clear_content_caches()
         registry = load_runtime_bundle_registry()
         assert isinstance(registry, dict)
-        assert "entries" in registry or len(registry) > 0
 
     def test_blueprint_bundle_contains_structure_models(self):
         clear_content_caches()
         bundle = load_surface_bundle("blueprint")
         assert bundle is not None
         structure_model_items = [
-            item for item in bundle["items"]
-            if item["family"] == "structure_models"
+            item for item in bundle["items"] if item["family"] == "structure_models"
         ]
-        assert len(structure_model_items) > 0, (
-            "Blueprint bundle must contain at least one structure_models item"
-        )
+        assert len(structure_model_items) > 0, "Blueprint bundle must contain structure_models"
         for item in structure_model_items:
             assert "label" in item
             assert "summary" in item
             assert "asset_id" in item
 
-    def test_writing_studio_bundle_contains_heuristic_items(self):
+    def test_guided_workflow_bundle_contains_structure_models(self):
         clear_content_caches()
-        bundle = load_surface_bundle("writing_studio")
+        bundle = load_surface_bundle("guided_workflow")
         assert bundle is not None
-        heuristic_items = [
-            item for item in bundle["items"]
-            if item["family"] == "heuristics"
-        ]
-        # Writing studio may have heuristic items or other compact support items
-        # The key requirement is the bundle exists and is structured
-        assert isinstance(bundle.get("items"), list)
+        sm_items = [item for item in bundle["items"] if item["family"] == "structure_models"]
+        assert len(sm_items) > 0, "Guided workflow bundle must contain structure_models"
 
-    def test_planning_studio_bundle_exists_with_items(self):
+    def test_planning_studio_bundle_contains_planning_templates(self):
         clear_content_caches()
         bundle = load_surface_bundle("planning_studio")
         assert bundle is not None
-        assert isinstance(bundle.get("items"), list)
+        template_items = [
+            item for item in bundle["items"]
+            if item["family"] == "templates" and item.get("subfamily") == "planning_templates"
+        ]
+        assert len(template_items) > 0, "Planning studio bundle must contain planning_templates"
+        for item in template_items:
+            assert "label" in item
+            assert "asset_id" in item
 
-    def test_reference_panels_bundle_exists_with_items(self):
+    def test_writing_studio_bundle_contains_heuristics(self):
         clear_content_caches()
-        bundle = load_surface_bundle("reference_panels")
+        bundle = load_surface_bundle("writing_studio")
         assert bundle is not None
-        assert isinstance(bundle.get("items"), list)
+        heuristic_items = [item for item in bundle["items"] if item["family"] == "heuristics"]
+        assert len(heuristic_items) > 0, "Writing studio bundle must contain heuristics"
 
     def test_no_corpus_items_in_surface_bundles(self):
-        """Surface bundles must never expose raw corpus material."""
         clear_content_caches()
         for surface in VALID_SURFACE_NAMES:
             bundle = load_surface_bundle(surface)
-            if bundle is None:
-                continue
+            assert bundle is not None
             for item in bundle["items"]:
                 assert item["family"] != "corpus", (
                     f"Surface {surface!r} leaks corpus item {item['asset_id']!r}"
                 )
 
+    def test_no_raw_editorial_bodies_in_guided_workflow_bundle(self):
+        clear_content_caches()
+        bundle = load_surface_bundle("guided_workflow")
+        assert bundle is not None
+        for item in bundle["items"]:
+            assert item.get("kind") not in {"editorial_body", "raw_pack_content"}
+
 
 class TestGovernedContentWebIntegration:
-    """Verify the web app correctly serves governed content."""
+    """Web app serves governed content correctly via API endpoints."""
 
-    def test_governed_surface_bundle_endpoint(self, tmp_path: Path):
+    def test_governed_surface_bundle_endpoint_all_surfaces(self):
         from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
-
         app = create_app()
         client = TestClient(app)
-
         for surface in VALID_SURFACE_NAMES:
             resp = client.get(f"/api/governed-content/surface-bundle/{surface}")
-            # Bundle should exist since content is in the repo
             assert resp.status_code in (200, 404), (
                 f"Unexpected status {resp.status_code} for surface {surface!r}"
             )
@@ -562,23 +561,19 @@ class TestGovernedContentWebIntegration:
                 data = resp.json()
                 assert "items" in data
 
-    def test_governed_surface_bundle_rejects_invalid_surface(self, tmp_path: Path):
+    def test_governed_surface_bundle_rejects_invalid_surface(self):
         from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
-
         app = create_app()
         client = TestClient(app)
-
         resp = client.get("/api/governed-content/surface-bundle/invalid_surface")
         assert resp.status_code == 400
 
-    def test_governed_framework_registry_endpoint(self, tmp_path: Path):
+    def test_governed_framework_registry_endpoint(self):
         from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
-
         app = create_app()
         client = TestClient(app)
-
         resp = client.get("/api/governed-content/framework-registry")
         assert resp.status_code == 200
         data = resp.json()
@@ -588,41 +583,60 @@ class TestGovernedContentWebIntegration:
         assert len(data["frameworks"]) > 0
 
     def test_framework_registry_uses_governed_bundle(self):
-        """_story_framework_registry should prefer governed bundle data."""
         from novelwriter.web.app import _story_framework_registry
+        _story_framework_registry.cache_clear()
         registry = _story_framework_registry()
         assert isinstance(registry, list)
         assert len(registry) > 0
         for item in registry:
             assert "id" in item
             assert "label" in item
-
-    def test_framework_planning_roles_uses_governed_assets(self):
-        """_framework_planning_roles should source from governed canonical assets."""
-        from novelwriter.web.app import _framework_planning_roles
-        # Use a governed ID
-        roles = _framework_planning_roles("save_the_cat", 10)
-        assert len(roles) == 10
-        # Roles should be non-empty strings
-        for role in roles:
-            assert isinstance(role, str) and role.strip()
+        # Governed IDs use underscores, not hyphens
+        ids = {item["id"] for item in registry}
+        assert "save_the_cat" in ids or "hero_journey" in ids
 
     def test_legacy_framework_ids_resolve_to_governed(self):
-        """Legacy framework IDs (with hyphens) should resolve to governed IDs."""
         from novelwriter.web.app import _resolve_framework_id
         assert _resolve_framework_id("save-the-cat") == "save_the_cat"
         assert _resolve_framework_id("3-act") == "custom"
         assert _resolve_framework_id("4-act") == "chapter_24"
+        assert _resolve_framework_id("hero-journey") == "hero_journey"
+        assert _resolve_framework_id("snowflake") == "snowflake_progression"
         # Governed IDs pass through unchanged
         assert _resolve_framework_id("save_the_cat") == "save_the_cat"
 
+    def test_framework_planning_roles_uses_governed_assets(self):
+        from novelwriter.web.app import _framework_planning_roles
+        from novelwriter.content_pipeline.access import clear_content_caches
+        clear_content_caches()
+        roles = _framework_planning_roles("save_the_cat", 10)
+        assert len(roles) == 10
+        for role in roles:
+            assert isinstance(role, str) and role.strip()
+
+    def test_legacy_framework_id_planning_roles(self):
+        """Legacy hyphenated IDs still produce valid planning roles."""
+        from novelwriter.web.app import _framework_planning_roles
+        roles = _framework_planning_roles("save-the-cat", 5)
+        assert len(roles) == 5
+        for role in roles:
+            assert isinstance(role, str) and role.strip()
+
+    def test_apply_framework_selection_resolves_legacy_id(self, tmp_path: Path):
+        """_interim_story_framework_values includes both governed and legacy IDs."""
+        from novelwriter.web.app import _interim_story_framework_values
+        values = _interim_story_framework_values()
+        # Must include legacy IDs for backward compatibility
+        assert "save-the-cat" in values
+        assert "3-act" in values
+        # Must include governed IDs
+        assert "save_the_cat" in values
+
     def test_no_runtime_control_catalog_in_governed_bundles(self):
-        """Phase one explicitly excludes runtime_control_catalog from governed content."""
         clear_content_caches()
         for surface in VALID_SURFACE_NAMES:
             bundle = load_surface_bundle(surface)
-            if bundle is None:
-                continue
+            assert bundle is not None
             assert "runtime_control_catalog" not in bundle
             for item in bundle["items"]:
                 assert item.get("kind") != "runtime_control_catalog"

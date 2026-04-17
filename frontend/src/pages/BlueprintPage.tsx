@@ -53,7 +53,7 @@ function describeSectionState(state: BlueprintSectionState, locked: boolean): st
   return 'Section guidance has not been captured yet.';
 }
 
-/** Fallback section focus points used when governed content is unavailable. */
+/** Fallback section focus used only when the governed blueprint bundle is unavailable. */
 const SECTION_FOCUS_FALLBACK: Record<string, string[]> = {
   premise_positioning: ['Promise and hook', 'Reader and market fit'],
   story_structure: ['Turning-point path', 'Escalation shape'],
@@ -64,9 +64,16 @@ const SECTION_FOCUS_FALLBACK: Record<string, string[]> = {
   revision_guardrails: ['Preserve-on-revision list', 'High-risk drift points'],
 };
 
+// The governed asset uses "world_continuity" but Blueprint's section key is "world_setting".
+const GOVERNED_SCAFFOLD_TO_SECTION_KEY: Record<string, string> = {
+  world_continuity: 'world_setting',
+};
+
 /**
  * Build section focus map from governed blueprint scaffolds.
- * Falls back to hardcoded values when governed content is unavailable.
+ * When governed scaffolds are available they are the authoritative source.
+ * Falls back to SECTION_FOCUS_FALLBACK only when the governed bundle is absent
+ * (degraded mode), logged via GovernedContentProvider's error state.
  */
 function buildSectionFocus(
   governedScaffolds: ReturnType<typeof extractBlueprintScaffolds>,
@@ -74,22 +81,14 @@ function buildSectionFocus(
   if (governedScaffolds.length === 0) return SECTION_FOCUS_FALLBACK;
   const governed: Record<string, string[]> = {};
   for (const scaffold of governedScaffolds) {
-    // Map governed asset_id (e.g. "world_continuity") to section key (e.g. "world_setting")
     const sectionKey = GOVERNED_SCAFFOLD_TO_SECTION_KEY[scaffold.assetId] ?? scaffold.assetId;
-    governed[sectionKey] = scaffold.fieldGroupLabels.slice(0, 2);
+    if (scaffold.fieldGroupLabels.length > 0) {
+      governed[sectionKey] = scaffold.fieldGroupLabels.slice(0, 2);
+    }
   }
-  // Merge: governed overrides fallback for matching keys
+  // Governed overrides fallback for matching section keys; fallback fills gaps.
   return { ...SECTION_FOCUS_FALLBACK, ...governed };
 }
-
-/**
- * Maps governed scaffold asset_ids to Blueprint section keys.
- * The governed asset uses "world_continuity" but the section key is
- * "world_setting" — this mapping resolves the difference.
- */
-const GOVERNED_SCAFFOLD_TO_SECTION_KEY: Record<string, string> = {
-  world_continuity: 'world_setting',
-};
 
 interface SpecFieldsSummaryProps {
   specDetail: Record<string, unknown> | undefined;
@@ -175,7 +174,8 @@ export function BlueprintPage() {
     blueprintPersistence,
   } = useProjectHandoffState(currentProjectId);
 
-  // Governed content: blueprint scaffolds and structure models
+  // Governed content: blueprint scaffolds drive section focus points.
+  // Governed source is authoritative; fallback only activates in degraded mode.
   const { bundles: governedBundles } = useGovernedContent();
   const governedScaffolds = useMemo(
     () => extractBlueprintScaffolds(governedBundles.blueprint),

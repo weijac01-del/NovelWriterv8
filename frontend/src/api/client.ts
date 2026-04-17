@@ -223,6 +223,7 @@ export const createGoldenPathRun = (body: {
   chapter_count: number;
   target_word_count: number;
   use_ai_drafting?: boolean;
+  structure_model_id?: string;
 }) =>
   request<GoldenPathRunDetail>('/api/golden-path/runs', {
     method: 'POST',
@@ -916,20 +917,10 @@ export type GovernedSurfaceName =
   | 'writing_studio'
   | 'reference_panels';
 
-/**
- * Fetch the governed runtime surface bundle for a given surface.
- * This is the authoritative live source for phase-one governed content.
- */
 export const getGovernedSurfaceBundle = (surface: GovernedSurfaceName) =>
   request<GovernedSurfaceBundle>(
     `/api/governed-content/surface-bundle/${encodeURIComponent(surface)}`,
   );
 
-/**
- * Fetch the authoritative story-framework registry sourced from the
- * governed blueprint surface bundle.
- */
 export const getGovernedFrameworkRegistry = () =>
-  request<GovernedFrameworkRegistry>(
-    '/api/governed-content/framework-registry',
-  );
+  request<GovernedFrameworkRegistry>('/api/governed-content/framework-registry');

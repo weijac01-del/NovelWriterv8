@@ -60,11 +60,10 @@ VALID_SURFACE_NAMES = frozenset(
 def load_surface_bundle(
     surface: str, content_root: Path | BuildRoots | None = None
 ) -> dict[str, Any] | None:
-    """Load a governed runtime surface bundle by surface name.
+    """Load a governed runtime surface bundle by name.
 
     Returns the parsed bundle dict or ``None`` when the bundle file does not
-    exist.  Raises ``ValueError`` for unknown surface names so callers cannot
-    silently request an invalid surface.
+    exist.  Raises ``ValueError`` for unknown surface names.
     """
     if surface not in VALID_SURFACE_NAMES:
         raise ValueError(
@@ -77,7 +76,7 @@ def load_surface_bundle(
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=4)
 def load_runtime_bundle_registry(
     content_root: Path | BuildRoots | None = None,
 ) -> dict[str, Any]:

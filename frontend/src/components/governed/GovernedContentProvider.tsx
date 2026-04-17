@@ -1,13 +1,14 @@
 /**
- * GovernedContentProvider — React context that pre-loads governed runtime
- * surface bundles and exposes them to surface pages.
+ * GovernedContentProvider — React context that pre-loads all five governed
+ * runtime surface bundles and makes them available to surface pages.
  *
- * This provider is the sole live entry point for governed phase-one content in
- * the frontend.  Surface pages consume it via ``useGovernedContent()`` and
- * never fetch bundles directly.
+ * This is the sole live entry point for governed phase-one content in the
+ * frontend. Surface pages consume it via `useGovernedContent()` and never
+ * fetch bundles directly.
  *
- * If a bundle fails to load, the context reports the error so surfaces can
- * fail closed with a visible diagnostic rather than silently degrading.
+ * If a bundle fails to load, the context records the error so surfaces can
+ * fail closed with a visible diagnostic rather than silently degrading to
+ * hardcoded behavior as business-as-usual.
  */
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
@@ -17,16 +18,12 @@ import type { GovernedSurfaceBundle } from '../../types/api';
 // Types
 // ---------------------------------------------------------------------------
 
-type GovernedSurfaceName =
+export type GovernedSurfaceName =
   | 'blueprint'
   | 'guided_workflow'
   | 'planning_studio'
   | 'writing_studio'
   | 'reference_panels';
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
 
 export interface GovernedContentMap {
   blueprint: GovernedSurfaceBundle | null;
@@ -57,14 +54,14 @@ const defaultValue: GovernedContentContextValue = {
 const GovernedContentContext = createContext<GovernedContentContextValue>(defaultValue);
 
 // ---------------------------------------------------------------------------
-// Internal fetch — uses fetch() directly to avoid api/client import issues
-// in tests that partially mock the api client module.
+// Internal fetch — uses fetch() directly to avoid api/client module import
+// issues in tests that partially mock the api client module.
 // ---------------------------------------------------------------------------
 
-async function fetchSurfaceBundle(surface: string): Promise<GovernedSurfaceBundle> {
+async function fetchSurfaceBundle(surface: GovernedSurfaceName): Promise<GovernedSurfaceBundle> {
   const resp = await fetch(
     `/api/governed-content/surface-bundle/${encodeURIComponent(surface)}`,
-    { headers: { 'Content-Type': 'application/json' } },
+    { headers: { Accept: 'application/json' } },
   );
   if (!resp.ok) {
     throw new Error(`${resp.status} ${resp.statusText}`);
@@ -105,7 +102,7 @@ export function GovernedContentProvider({ children }: { children: React.ReactNod
       ),
     ).then((results) => {
       if (cancelled) return;
-      const nextBundles = { ...defaultValue.bundles };
+      const nextBundles: GovernedContentMap = { ...defaultValue.bundles };
       const nextErrors: Partial<Record<GovernedSurfaceName, string>> = {};
 
       for (const result of results) {
@@ -116,6 +113,10 @@ export function GovernedContentProvider({ children }: { children: React.ReactNod
           }
           if (error) {
             nextErrors[surface] = error;
+            console.warn(
+              `[GovernedContentProvider] Bundle load failed for surface "${surface}": ${error}. ` +
+                'Surfaces using this bundle will operate in degraded mode.',
+            );
           }
         }
       }
@@ -146,6 +147,15 @@ export function GovernedContentProvider({ children }: { children: React.ReactNod
 // Consumer hook
 // ---------------------------------------------------------------------------
 
+/**
+ * Access governed surface bundles loaded by GovernedContentProvider.
+ *
+ * When `loading` is true, all bundles are null — surfaces must handle this.
+ * When a bundle is null after loading, `errors[surface]` explains why.
+ * Surfaces must not silently fall through to hardcoded sources as if nothing
+ * happened; they must use the governed bundle when available and operate in
+ * explicitly degraded mode when it is not.
+ */
 export function useGovernedContent(): GovernedContentContextValue {
   return useContext(GovernedContentContext);
 }

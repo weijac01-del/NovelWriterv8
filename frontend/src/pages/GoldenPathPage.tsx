@@ -54,7 +54,9 @@ export function GoldenPathPage() {
   const [searchParams] = useSearchParams();
   const routeProjectId = getProjectIdFromSearch(`?${searchParams.toString()}`);
 
-  // Governed content: structure model options for the launch step
+  // Governed content: structure model options from the guided_workflow bundle.
+  // These are the authoritative options for LaunchStep. Falls back to hardcoded
+  // options in LaunchStep when the bundle is unavailable (degraded mode).
   const { bundles: governedBundles } = useGovernedContent();
   const governedStructureModels = useMemo(
     () => extractStructureModels(governedBundles.guided_workflow),
@@ -169,6 +171,8 @@ export function GoldenPathPage() {
         chapter_count: input.chapterCount,
         target_word_count: input.wordCount ?? Math.max(input.chapterCount * 5000, 30000),
         use_ai_drafting: input.useAiDrafting,
+        // Pass governed ID so backend can apply _apply_framework_selection after spec build.
+        structure_model_id: input.structureModelId || undefined,
       }),
     onSuccess: (data) => {
       setActiveRunId(data.run_id);
@@ -317,7 +321,7 @@ export function GoldenPathPage() {
             isSubmitting={createRunMutation.isPending}
             initialTitle={currentProjectTitle ?? currentProjectRecord?.title ?? ''}
             initialGenre={initialGenre}
-            initialStructureModel={initialStructureModel}
+            initialStructureModelId={initialStructureModel}
             initialSeed={initialSeed}
             initialChapterCount={initialChapterCount}
             initialWordCount={initialWordCount}

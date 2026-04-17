@@ -28,6 +28,8 @@ import { useGovernedContent } from '../components/governed/GovernedContentProvid
 import { extractWritingCues } from '../hooks/useGovernedContent';
 import type { ChapterPacket } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractWritingCues } from '../hooks/useGovernedContent';
 
 type QueryFailure = {
   label: string;
@@ -262,26 +264,19 @@ export function WorkstationPage() {
     hasProject,
   } = useResolvedProject();
 
-  // Governed content: compact writing cues for the reference pane
+  // Governed content: compact writing cues injected as read-only references.
   const { bundles: governedBundles } = useGovernedContent();
-  const writingCues = useMemo(
-    () => extractWritingCues(governedBundles.writing_studio),
-    [governedBundles.writing_studio],
-  );
-
-  // Build governed writing cue references (compact, read-only)
-  const governedCueReferences = useMemo<WritingStudioReferenceItem[]>(
-    () =>
-      writingCues.map((cue) => ({
-        id: `governed-cue-${cue.assetId}`,
-        collection: 'blueprint' as const,
-        label: cue.label,
-        subtitle: 'Governed writing support',
-        preview: cue.reminders.join('\n'),
-        readOnly: true as const,
-      })),
-    [writingCues],
-  );
+  const governedCueReferences = useMemo<WritingStudioReferenceItem[]>(() => {
+    const cues = extractWritingCues(governedBundles.writing_studio);
+    return cues.map((cue) => ({
+      id: `governed-cue-${cue.assetId}`,
+      collection: 'blueprint' as const,
+      label: cue.label,
+      subtitle: 'Governed writing support',
+      preview: cue.reminders.join('\n'),
+      readOnly: true as const,
+    }));
+  }, [governedBundles.writing_studio]);
 
   const packetsQuery = useQuery({
     queryKey: ['writing-studio-packets', currentProjectId],

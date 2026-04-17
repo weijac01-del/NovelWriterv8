@@ -2,10 +2,15 @@ import type { LaunchInput } from '../components/golden-path/LaunchStep';
 import type { GoldenPathRunDetail, RunDetail } from '../types/api';
 
 export function buildSeedIdea(input: LaunchInput): string {
+  // Use the human-readable label for the seed idea (AI context prompt).
+  // The governed ID travels separately as structure_model_id in the API call.
+  const structureHint = input.structureModelLabel.trim()
+    ? `Structure: ${input.structureModelLabel.trim()}`
+    : '';
   const seedParts = [
     input.seed.trim(),
     input.themes.trim(),
-    input.structureModel ? `Structure: ${input.structureModel}` : '',
+    structureHint,
     input.genre.trim(),
     input.projectName.trim(),
   ].filter(Boolean);
