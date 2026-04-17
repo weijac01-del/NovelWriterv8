@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
+import { buildSeedIdea, normalizeStructureModelId, sessionToRunDetail } from '../utils/goldenPath';
 import { isNovelSpecArtifact } from '../utils/artifacts';
 import type { GoldenPathRunDetail } from '../types/api';
 
@@ -79,6 +79,28 @@ describe('golden path helper utilities', () => {
     expect(seedIdea).toBe(
       "History is being rewritten. Structure: Hero's Journey. Thriller. Archive Siege",
     );
+  });
+
+  it('normalizes legacy structure labels and aliases into governed IDs', () => {
+    expect(normalizeStructureModelId('save-the-cat')).toBe('save_the_cat');
+    expect(normalizeStructureModelId('Three-Act Structure')).toBe('custom');
+    expect(normalizeStructureModelId('Snowflake Method')).toBe('snowflake_progression');
+    expect(normalizeStructureModelId("Hero's Journey")).toBe('hero_journey');
+    expect(normalizeStructureModelId('Hero’s Journey')).toBe('hero_journey');
+    expect(normalizeStructureModelId('heros journey')).toBe('hero_journey');
+  });
+
+  it('normalizes direct governed IDs without governed options', () => {
+    expect(normalizeStructureModelId('chapter_24')).toBe('chapter_24');
+    expect(normalizeStructureModelId('save_the_cat')).toBe('save_the_cat');
+  });
+
+  it('prefers governed option labels when normalizing current surface values', () => {
+    expect(
+      normalizeStructureModelId('24-Chapter / 25-Beat Commercial Spine', [
+        { id: 'chapter_24', label: '24-Chapter / 25-Beat Commercial Spine' },
+      ]),
+    ).toBe('chapter_24');
   });
 
   it('maps a golden path session to run detail status and artifacts', () => {

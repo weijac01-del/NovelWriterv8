@@ -13,7 +13,7 @@ import { ResultsStep } from '../components/golden-path/ResultsStep';
 import { ConceptSelectionStep } from '../components/golden-path/ConceptSelectionStep';
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathRunDetail } from '../types/api';
-import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
+import { buildSeedIdea, normalizeStructureModelId, sessionToRunDetail } from '../utils/goldenPath';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { extractStructureModels } from '../hooks/useGovernedContent';
@@ -140,7 +140,11 @@ export function GoldenPathPage() {
   const setupTargetChapters = currentProjectRecord?.setup_context?.target_chapters ?? '';
   const setupTargetWordCount = currentProjectRecord?.setup_context?.target_word_count ?? '';
   const initialGenre = searchParams.get('genre') ?? setupGenre;
-  const initialStructureModel = searchParams.get('structure') ?? setupStructureModel;
+  const requestedStructureModel = searchParams.get('structure') ?? setupStructureModel;
+  const initialStructureModel = useMemo(
+    () => normalizeStructureModelId(requestedStructureModel, structureModelOptions),
+    [requestedStructureModel, structureModelOptions],
+  );
   const initialSeed = searchParams.get('premise') ?? setupPremise;
   const initialChapterCount = useMemo(() => {
     const raw = searchParams.get('chapter_count');
@@ -322,6 +326,7 @@ export function GoldenPathPage() {
             initialTitle={currentProjectTitle ?? currentProjectRecord?.title ?? ''}
             initialGenre={initialGenre}
             initialStructureModelId={initialStructureModel}
+            structureModelHydrationKey={requestedStructureModel}
             initialSeed={initialSeed}
             initialChapterCount={initialChapterCount}
             initialWordCount={initialWordCount}

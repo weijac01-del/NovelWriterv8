@@ -23,7 +23,6 @@ import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
-import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
 
 // Maps planning document kind to governed template asset ID

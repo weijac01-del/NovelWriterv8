@@ -11,6 +11,20 @@ import { GovernedContentProvider } from '../components/governed/GovernedContentP
 import { PlanningHubPage } from '../pages/PlanningHubPage';
 import type { GovernedSurfaceBundle } from '../types/api';
 
+function makeBundle(
+  surface: string,
+  items: GovernedSurfaceBundle['items'],
+): GovernedSurfaceBundle {
+  return {
+    bundle_id: `${surface}-bundle`,
+    surface,
+    schema_version: 'content.runtime-bundle.v1',
+    description: `${surface} test bundle`,
+    compactness_model: {},
+    items,
+  };
+}
+
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
     artifacts: [{ artifact_id: 'SPEC-1', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 }],
@@ -65,10 +79,7 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
   useProjectHandoffState: () => ({ isSpecLocked: false }),
 }));
 
-const PLANNING_STUDIO_BUNDLE: GovernedSurfaceBundle = {
-  surface: 'planning_studio',
-  generated_at: '2026-01-01T00:00:00Z',
-  items: [
+const PLANNING_STUDIO_BUNDLE: GovernedSurfaceBundle = makeBundle('planning_studio', [
     {
       asset_id: 'chapter_packet',
       family: 'templates',
@@ -76,6 +87,9 @@ const PLANNING_STUDIO_BUNDLE: GovernedSurfaceBundle = {
       kind: 'planning_template',
       label: 'Chapter Packet',
       summary: 'Chapter drafting guidance',
+      visibility: 'user_visible',
+      runtime_roles: ['template'],
+      source_asset_path: 'content/test/chapter_packet.json',
       data: {
         field_group_labels: ['Opening Hook', 'Scene Goals', 'Turning Point', 'Chapter Close'],
         read_only_surfaces: [],
@@ -88,19 +102,18 @@ const PLANNING_STUDIO_BUNDLE: GovernedSurfaceBundle = {
       kind: 'planning_template',
       label: 'Scene Card',
       summary: 'Scene intent and beat targets',
+      visibility: 'user_visible',
+      runtime_roles: ['template'],
+      source_asset_path: 'content/test/scene_card.json',
       data: {
         field_group_labels: ['Scene Intent', 'Beat Target', 'POV Anchor'],
         read_only_surfaces: [],
       },
     },
   ],
-};
+);
 
-const EMPTY_BUNDLE: GovernedSurfaceBundle = {
-  surface: 'blueprint',
-  generated_at: '2026-01-01T00:00:00Z',
-  items: [],
-};
+const EMPTY_BUNDLE: GovernedSurfaceBundle = makeBundle('blueprint', []);
 
 function mockFetchWithBundle(bundleMap: Record<string, GovernedSurfaceBundle | null>) {
   vi.stubGlobal('fetch', vi.fn((url: string) => {

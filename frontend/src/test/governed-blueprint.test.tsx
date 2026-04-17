@@ -11,6 +11,20 @@ import { GovernedContentProvider } from '../components/governed/GovernedContentP
 import { BlueprintPage } from '../pages/BlueprintPage';
 import type { GovernedSurfaceBundle } from '../types/api';
 
+function makeBundle(
+  surface: string,
+  items: GovernedSurfaceBundle['items'],
+): GovernedSurfaceBundle {
+  return {
+    bundle_id: `${surface}-bundle`,
+    surface,
+    schema_version: 'content.runtime-bundle.v1',
+    description: `${surface} test bundle`,
+    compactness_model: {},
+    items,
+  };
+}
+
 vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({
     artifacts: [
@@ -72,10 +86,7 @@ vi.mock('../hooks/useResolvedProject', () => ({
   }),
 }));
 
-const BLUEPRINT_BUNDLE: GovernedSurfaceBundle = {
-  surface: 'blueprint',
-  generated_at: '2026-01-01T00:00:00Z',
-  items: [
+const BLUEPRINT_BUNDLE: GovernedSurfaceBundle = makeBundle('blueprint', [
     {
       asset_id: 'world_continuity',
       family: 'templates',
@@ -83,19 +94,18 @@ const BLUEPRINT_BUNDLE: GovernedSurfaceBundle = {
       kind: 'section_template',
       label: 'World & Continuity',
       summary: 'World building section',
+      visibility: 'user_visible',
+      runtime_roles: ['scaffold'],
+      source_asset_path: 'content/test/world_continuity.json',
       data: {
         purpose: 'Establish the fictional world',
         field_group_labels: ['Governed: Setting', 'Governed: Physical Laws', 'Governed: Continuity Rules'],
       },
     },
   ],
-};
+);
 
-const EMPTY_BUNDLE: GovernedSurfaceBundle = {
-  surface: 'guided_workflow',
-  generated_at: '2026-01-01T00:00:00Z',
-  items: [],
-};
+const EMPTY_BUNDLE: GovernedSurfaceBundle = makeBundle('guided_workflow', []);
 
 function mockFetchWithBundle(bundleMap: Record<string, GovernedSurfaceBundle | null>) {
   vi.stubGlobal('fetch', vi.fn((url: string) => {

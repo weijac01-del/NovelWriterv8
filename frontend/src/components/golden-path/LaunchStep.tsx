@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 
 export interface StructureModelOption {
   /** Governed asset ID — the canonical selection value. */
@@ -7,11 +7,20 @@ export interface StructureModelOption {
   label: string;
 }
 
-/** Fallback options used only when the governed bundle is unavailable (degraded mode). */
+/**
+ * Fallback options used only when the governed bundle is unavailable (degraded mode).
+ *
+ * Must cover every governed ID that normalizeStructureModelId() can intentionally
+ * return without governed bundle options present (i.e. all IDs in GOVERNED_STRUCTURE_MODEL_IDS
+ * in goldenPath.ts). Labels must match the live governed bundle labels exactly so
+ * that degraded-mode display is coherent with governed-mode display.
+ */
 const FALLBACK_STRUCTURE_MODEL_OPTIONS: StructureModelOption[] = [
   { id: 'save_the_cat', label: 'Save the Cat' },
   { id: 'hero_journey', label: "Hero's Journey" },
   { id: 'snowflake_progression', label: 'Snowflake 3-Disaster Spine' },
+  { id: 'chapter_24', label: '24-Chapter / 25-Beat Commercial Spine' },
+  { id: 'seven_basic_plots', label: 'Seven Basic Plots' },
   { id: 'custom', label: 'Custom / Freeform' },
 ];
 
@@ -24,6 +33,7 @@ interface LaunchStepProps {
   initialSeed?: string;
   initialChapterCount?: number;
   initialStructureModelId?: string;
+  structureModelHydrationKey?: string;
   initialWordCount?: number | null;
   /**
    * Governed structure model options from the guided_workflow bundle.
@@ -59,6 +69,53 @@ const GENRE_OPTIONS = [
   'Other',
 ];
 
+type StructureModelSelectionState = {
+  selectedId: string;
+  hydrationKey: string;
+  userHasChosen: boolean;
+};
+
+type StructureModelSelectionAction =
+  | {
+    type: 'hydrate';
+    initialStructureModelId: string;
+    hydrationKey: string;
+  }
+  | {
+    type: 'user_select';
+    value: string;
+  };
+
+function structureModelSelectionReducer(
+  state: StructureModelSelectionState,
+  action: StructureModelSelectionAction,
+): StructureModelSelectionState {
+  if (action.type === 'user_select') {
+    return {
+      ...state,
+      selectedId: action.value,
+      userHasChosen: true,
+    };
+  }
+
+  if (action.hydrationKey !== state.hydrationKey) {
+    return {
+      selectedId: action.initialStructureModelId,
+      hydrationKey: action.hydrationKey,
+      userHasChosen: false,
+    };
+  }
+
+  if (state.userHasChosen || state.selectedId === action.initialStructureModelId) {
+    return state;
+  }
+
+  return {
+    ...state,
+    selectedId: action.initialStructureModelId,
+  };
+}
+
 export function LaunchStep({
   onLaunch,
   isSubmitting,
@@ -68,6 +125,7 @@ export function LaunchStep({
   initialSeed = '',
   initialChapterCount = 12,
   initialStructureModelId = '',
+  structureModelHydrationKey = '',
   initialWordCount = null,
   structureModelOptions,
 }: LaunchStepProps) {
@@ -83,16 +141,30 @@ export function LaunchStep({
   const [seed, setSeed] = useState(initialSeed);
   const [chapterCount, setChapterCount] = useState(initialChapterCount);
   const [useAiDrafting, setUseAiDrafting] = useState(true);
-  // structureModelId holds the governed asset ID (e.g. "save_the_cat"), not the label.
-  const [structureModelId, setStructureModelId] = useState(initialStructureModelId);
+  const [structureModelSelection, dispatchStructureModelSelection] = useReducer(
+    structureModelSelectionReducer,
+    {
+      selectedId: initialStructureModelId,
+      hydrationKey: structureModelHydrationKey,
+      userHasChosen: false,
+    },
+  );
   const [wordCount, setWordCount] = useState<number | null>(initialWordCount);
+
+  useEffect(() => {
+    dispatchStructureModelSelection({
+      type: 'hydrate',
+      initialStructureModelId,
+      hydrationKey: structureModelHydrationKey,
+    });
+  }, [initialStructureModelId, structureModelHydrationKey]);
 
   const canLaunch = projectName.trim().length > 0;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canLaunch || isSubmitting) return;
-    const selectedModel = models.find((m) => m.id === structureModelId);
+    const selectedModel = models.find((m) => m.id === structureModelSelection.selectedId);
     onLaunch({
       projectName: projectName.trim(),
       genre,
@@ -100,7 +172,7 @@ export function LaunchStep({
       seed: seed.trim(),
       chapterCount,
       useAiDrafting,
-      structureModelId,
+      structureModelId: structureModelSelection.selectedId,
       structureModelLabel: selectedModel?.label ?? '',
       wordCount,
     });
@@ -244,8 +316,10 @@ export function LaunchStep({
             id="gp-structure-model"
             name="gp-structure-model"
             className="gp-field-input"
-            value={structureModelId}
-            onChange={(e) => setStructureModelId(e.target.value)}
+            value={structureModelSelection.selectedId}
+            onChange={(e) => {
+              dispatchStructureModelSelection({ type: 'user_select', value: e.target.value });
+            }}
             disabled={isSubmitting}
           >
             <option value="">— No preference —</option>

@@ -6,7 +6,7 @@ import { richTextToPlainText } from './richText';
 
 export interface WritingStudioReferenceItem {
   id: string;
-  collection: 'blueprint' | 'planning';
+  collection: 'blueprint' | 'planning' | 'governed_cue';
   label: string;
   subtitle: string;
   preview: string;

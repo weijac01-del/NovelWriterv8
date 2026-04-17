@@ -10,10 +10,6 @@ import {
 } from '../hooks/useGovernedContent';
 import type { GovernedSurfaceBundle } from '../types/api';
 
-function makeBundle(items: GovernedSurfaceBundle['items']): GovernedSurfaceBundle {
-  return { surface: 'test', generated_at: '2026-01-01', items };
-}
-
 function makeItem(
   overrides: Partial<GovernedSurfaceBundle['items'][number]>,
 ): GovernedSurfaceBundle['items'][number] {
@@ -24,8 +20,22 @@ function makeItem(
     kind: 'template',
     label: 'Test Item',
     summary: 'A test item',
+    visibility: 'user_visible',
+    runtime_roles: [],
+    source_asset_path: 'content/test.json',
     data: {},
     ...overrides,
+  };
+}
+
+function makeBundle(items: GovernedSurfaceBundle['items']): GovernedSurfaceBundle {
+  return {
+    bundle_id: 'test-bundle',
+    surface: 'test',
+    schema_version: 'content.runtime-bundle.v1',
+    description: 'Test bundle',
+    compactness_model: {},
+    items,
   };
 }
 

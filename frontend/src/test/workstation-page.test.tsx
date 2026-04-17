@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { GovernedContentProvider } from '../components/governed/GovernedContentProvider';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
@@ -105,11 +106,13 @@ vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
 describe('Writing Studio', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllGlobals();
     useAppStore.setState({ addToast: addToastMock });
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
   it('shows a truthful initial save-state label for persisted chapter prose', async () => {
@@ -278,6 +281,64 @@ describe('Writing Studio', () => {
     expect(screen.queryByText(/Advanced Source/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Writer Actions/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Governance/i)).not.toBeInTheDocument();
+  });
+
+  it('surfaces governed writing cues as reachable read-only references', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('fetch', vi.fn((url: string) => {
+      const surface = (url as string).split('/').pop() ?? '';
+      const emptyBundle = {
+        bundle_id: `${surface}-bundle`,
+        surface,
+        schema_version: 'content.runtime-bundle.v1',
+        description: `${surface} test bundle`,
+        compactness_model: {},
+        items: [],
+      };
+      if (surface !== 'writing_studio') {
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(emptyBundle) });
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve({
+          ...emptyBundle,
+          items: [
+            {
+              asset_id: 'scene_health',
+              family: 'heuristics',
+              subfamily: 'writing',
+              kind: 'compact_reference',
+              label: 'Scene Health',
+              summary: 'Keep immediate scene pressure legible.',
+              visibility: 'hidden_runtime_support',
+              runtime_roles: ['diagnostics'],
+              source_asset_path: 'content/test/scene_health.json',
+              data: {
+                reminders: [
+                  'Give the scene a concrete immediate goal.',
+                  'Increase friction so success stays uncertain.',
+                ],
+              },
+            },
+          ],
+        }),
+      });
+    }));
+
+    renderWithRoute(
+      <GovernedContentProvider>
+        <WorkstationPage />
+      </GovernedContentProvider>,
+      '/workstation',
+      '/workstation',
+    );
+
+    expect(await screen.findByTestId('reference-item-governed-cue-scene_health')).toBeInTheDocument();
+    await user.click(screen.getByTestId('reference-item-governed-cue-scene_health'));
+    expect(screen.getByTestId('writing-studio-reference-preview')).toHaveTextContent('Scene Health');
+    expect(screen.getByTestId('writing-studio-reference-preview')).toHaveTextContent('Give the scene a concrete immediate goal.');
+    expect(screen.getByTestId('writing-studio-reference-ownership')).toHaveTextContent('From governed writing cues');
   });
 
   it('keeps Blueprint-degraded state honest when Blueprint excerpts are unavailable', async () => {

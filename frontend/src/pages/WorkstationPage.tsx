@@ -28,8 +28,6 @@ import { useGovernedContent } from '../components/governed/GovernedContentProvid
 import { extractWritingCues } from '../hooks/useGovernedContent';
 import type { ChapterPacket } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
-import { useGovernedContent } from '../components/governed/GovernedContentProvider';
-import { extractWritingCues } from '../hooks/useGovernedContent';
 
 type QueryFailure = {
   label: string;
@@ -270,7 +268,7 @@ export function WorkstationPage() {
     const cues = extractWritingCues(governedBundles.writing_studio);
     return cues.map((cue) => ({
       id: `governed-cue-${cue.assetId}`,
-      collection: 'blueprint' as const,
+      collection: 'governed_cue',
       label: cue.label,
       subtitle: 'Governed writing support',
       preview: cue.reminders.join('\n'),
@@ -419,7 +417,7 @@ export function WorkstationPage() {
     [blueprintReferences, governedCueReferences, planningReferences],
   );
   const defaultReferenceId = selectedPacket
-    ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? null
+    ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? governedCueReferences[0]?.id ?? null
     : referenceItems[0]?.id ?? null;
 
   const activeReferenceId = selectedReferenceId && referenceItems.some((item) => item.id === selectedReferenceId)
@@ -506,7 +504,7 @@ export function WorkstationPage() {
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
           <p className="text-sm text-muted" style={{ marginTop: '0.375rem' }}>
-            Writing Studio edits chapter prose only. Blueprint Sections and Planning Documents stay read-only here.
+            Writing Studio edits chapter prose only. Blueprint, Planning, and governed writing cues stay read-only here.
           </p>
         </div>
         <button
@@ -592,7 +590,7 @@ export function WorkstationPage() {
                 <div className="card" style={{ minHeight: '70vh' }} data-testid="writing-studio-reference-pane">
                   <div className="card-header">
                     <h3 className="card-title">Read-only references</h3>
-                    <span className="text-xs text-muted">Blueprint and Planning stay reference-only in this workspace</span>
+                    <span className="text-xs text-muted">Blueprint, Planning, and writing cues stay reference-only in this workspace</span>
                   </div>
                   <div className="card-body writing-studio-reference-layout">
                     <div className="writing-studio-reference-selector">
@@ -609,6 +607,13 @@ export function WorkstationPage() {
                         activeReferenceId={activeReferenceId}
                         onSelect={setSelectedReferenceId}
                       />
+                      <ReferenceSelectorGroup
+                        title="Writing Cues"
+                        references={governedCueReferences}
+                        activeReferenceId={activeReferenceId}
+                        onSelect={setSelectedReferenceId}
+                        emptyMessage="No governed writing cues are available right now."
+                      />
                     </div>
 
                     <div className="writing-studio-reference-preview" data-testid="writing-studio-reference-preview">
@@ -623,7 +628,9 @@ export function WorkstationPage() {
                           <div className="text-xs text-muted" data-testid="writing-studio-reference-ownership" style={{ marginBottom: '0.75rem' }}>
                             {selectedReference.collection === 'blueprint'
                               ? 'From Blueprint. Update it there when needed.'
-                              : 'From Planning Studio. Update it there when needed.'}
+                              : selectedReference.collection === 'planning'
+                                ? 'From Planning Studio. Update it there when needed.'
+                                : 'From governed writing cues. Review it here while chapter prose stays the editable source of truth.'}
                           </div>
                           <div className="writing-studio-reference-preview-content">
                             {(selectedReference.preview.trim()
@@ -639,7 +646,7 @@ export function WorkstationPage() {
                           </div>
                         </>
                       ) : (
-                        <div className="text-sm text-muted">Select a Blueprint Section or Planning Document to review beside the active chapter. Editing stays in the owning surface.</div>
+                        <div className="text-sm text-muted">Select a Blueprint Section, Planning Document, or Writing Cue to review beside the active chapter. Editing stays in the owning surface.</div>
                       )}
                     </div>
                   </div>

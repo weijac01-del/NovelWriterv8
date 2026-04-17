@@ -45,7 +45,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Writing Studio implementation truth
 - Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.
-- Writing Studio reference pane consumes Blueprint + Planning inventories as read-only context and provides owner-aware edit guidance.
+- Writing Studio reference pane consumes Blueprint + Planning inventories plus compact governed writing cues as read-only context and provides owner-aware edit guidance.
 - Writing Studio fail-closed behavior includes explicit retry/blocked messaging when required chapter, planning, Blueprint, or reference data fails.
 
 ### Fail-closed and governance-safety behavior
@@ -75,6 +75,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Backend exposes two governed API endpoints: `GET /api/governed-content/surface-bundle/{surface}` and `GET /api/governed-content/framework-registry`.
 - Frontend `GovernedContentProvider` loads all five surface bundles on mount via `Promise.allSettled`; individual bundle failures are error-per-surface, not all-or-nothing.
 - Guided Workflow now passes governed structure model asset IDs (e.g. `save_the_cat`) to the backend rather than freetext labels.
+- Guided Workflow launch-state hydration normalizes legacy structure-model query/setup values (legacy aliases, old labels, and governed IDs) into governed IDs, re-hydrates late-arriving governed option matches, and stops prop-driven reseeding after the writer explicitly changes the selector.
 - Legacy framework IDs (`save-the-cat`, `4-act`, etc.) are resolved to governed IDs at backend ingestion via `_resolve_framework_id`; Archive Siege fixture data still contains the old IDs and is not retroactively rewritten.
 - LitBank is staged only as corpus manifest rows and pilot entity samples under `content/30_corpus`; no normalized entity output and no visible LitBank UI content is shipped in phase one.
 
