@@ -1,5 +1,20 @@
 import { useState } from 'react';
 
+export interface StructureModelOption {
+  /** Governed asset ID — the canonical selection value. */
+  id: string;
+  /** Human-readable display label. */
+  label: string;
+}
+
+/** Fallback options used only when the governed bundle is unavailable (degraded mode). */
+const FALLBACK_STRUCTURE_MODEL_OPTIONS: StructureModelOption[] = [
+  { id: 'save_the_cat', label: 'Save the Cat' },
+  { id: 'hero_journey', label: "Hero's Journey" },
+  { id: 'snowflake_progression', label: 'Snowflake 3-Disaster Spine' },
+  { id: 'custom', label: 'Custom / Freeform' },
+];
+
 interface LaunchStepProps {
   onLaunch: (input: LaunchInput) => void;
   isSubmitting: boolean;
@@ -8,8 +23,14 @@ interface LaunchStepProps {
   initialThemes?: string;
   initialSeed?: string;
   initialChapterCount?: number;
-  initialStructureModel?: string;
+  initialStructureModelId?: string;
   initialWordCount?: number | null;
+  /**
+   * Governed structure model options from the guided_workflow bundle.
+   * When provided and non-empty, these are the live authoritative source.
+   * When absent or empty, FALLBACK_STRUCTURE_MODEL_OPTIONS activates (degraded mode).
+   */
+  structureModelOptions?: StructureModelOption[];
 }
 
 export interface LaunchInput {
@@ -19,7 +40,10 @@ export interface LaunchInput {
   seed: string;
   chapterCount: number;
   useAiDrafting: boolean;
-  structureModel: string;
+  /** Governed structure model asset ID, or empty string for no preference. */
+  structureModelId: string;
+  /** Human-readable label for the selected structure model (for display/seed). */
+  structureModelLabel: string;
   wordCount: number | null;
 }
 
@@ -43,16 +67,24 @@ export function LaunchStep({
   initialThemes = '',
   initialSeed = '',
   initialChapterCount = 12,
-  initialStructureModel = '',
+  initialStructureModelId = '',
   initialWordCount = null,
+  structureModelOptions,
 }: LaunchStepProps) {
+  // Use governed options when available; fall back to hardcoded in degraded mode.
+  const models =
+    structureModelOptions && structureModelOptions.length > 0
+      ? structureModelOptions
+      : FALLBACK_STRUCTURE_MODEL_OPTIONS;
+
   const [projectName, setProjectName] = useState(initialTitle);
   const [genre, setGenre] = useState(initialGenre);
   const [themes, setThemes] = useState(initialThemes);
   const [seed, setSeed] = useState(initialSeed);
   const [chapterCount, setChapterCount] = useState(initialChapterCount);
   const [useAiDrafting, setUseAiDrafting] = useState(true);
-  const [structureModel, setStructureModel] = useState(initialStructureModel);
+  // structureModelId holds the governed asset ID (e.g. "save_the_cat"), not the label.
+  const [structureModelId, setStructureModelId] = useState(initialStructureModelId);
   const [wordCount, setWordCount] = useState<number | null>(initialWordCount);
 
   const canLaunch = projectName.trim().length > 0;
@@ -60,6 +92,7 @@ export function LaunchStep({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canLaunch || isSubmitting) return;
+    const selectedModel = models.find((m) => m.id === structureModelId);
     onLaunch({
       projectName: projectName.trim(),
       genre,
@@ -67,7 +100,8 @@ export function LaunchStep({
       seed: seed.trim(),
       chapterCount,
       useAiDrafting,
-      structureModel,
+      structureModelId,
+      structureModelLabel: selectedModel?.label ?? '',
       wordCount,
     });
   };
@@ -201,7 +235,7 @@ export function LaunchStep({
           <span className="gp-field-hint">Optional overall draft target. If blank, NovelWriter estimates one from your chapter count.</span>
         </div>
 
-        {/* Structure model — optional */}
+        {/* Structure model — governed-ID-first select */}
         <div className="gp-field">
           <label className="gp-field-label" htmlFor="gp-structure-model">
             Story Structure Model <span className="gp-field-optional">optional</span>
@@ -210,18 +244,15 @@ export function LaunchStep({
             id="gp-structure-model"
             name="gp-structure-model"
             className="gp-field-input"
-            value={structureModel}
-            onChange={(e) => setStructureModel(e.target.value)}
+            value={structureModelId}
+            onChange={(e) => setStructureModelId(e.target.value)}
             disabled={isSubmitting}
           >
             <option value="">— No preference —</option>
-            <option value="Three-Act Structure">Three-Act Structure</option>
-            <option value="Hero's Journey">Hero's Journey</option>
-            <option value="Save the Cat">Save the Cat</option>
-            <option value="Freytag's Pyramid">Freytag's Pyramid</option>
-            <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
-            <option value="Snowflake Method">Snowflake Method</option>
-            <option value="Other">Other</option>
+            {/* option value is the governed asset ID; display text is the human label */}
+            {models.map((model) => (
+              <option key={model.id} value={model.id}>{model.label}</option>
+            ))}
           </select>
           <span className="gp-field-hint">Gives Guided Workflow a preferred story shape. NovelWriter can choose one for you if needed.</span>
         </div>

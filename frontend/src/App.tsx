@@ -20,6 +20,7 @@ import { ProjectSetupPage } from './pages/ProjectSetupPage';
 import { useAppStore, reentryPathForSurface } from './store/appStore';
 import { getProjects } from './api/client';
 import { buildProjectPath } from './utils/projectRoutes';
+import { GovernedContentProvider } from './components/governed/GovernedContentProvider';
 import { Toaster } from 'sonner';
 import './styles/shell-polish.css';
 
@@ -93,33 +94,35 @@ function ReentryRedirect() {
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Toaster position="top-right" richColors closeButton />
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<ReentryRedirect />} />
-            <Route path="/projects" element={<ProjectSelectionPage />} />
-            <Route path="/new-project" element={<ProjectSetupPage />} />
-            <Route path="/new-run" element={<GoldenPathPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/blueprint" element={<BlueprintPage />} />
-            <Route path="/export" element={<ExportPage />} />
-            {/* /runs, /artifacts, /analytics demoted — redirect to primary surfaces, preserving project context */}
-            <Route path="/runs" element={<ContextPreservingRedirect to="/dashboard" />} />
-            <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
-            <Route path="/artifacts" element={<ContextPreservingRedirect to="/workstation" />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/workstation" element={<WorkstationPage />} />
-            <Route path="/planning" element={<PlanningHubPage />} />
-            <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
-            <Route path="/editor/:artifactId" element={<EditorPage />} />
-            <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
-            <Route path="/analytics" element={<ContextPreservingRedirect to="/dashboard" />} />
-            <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <GovernedContentProvider>
+        <BrowserRouter>
+          <Toaster position="top-right" richColors closeButton />
+          <Routes>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<ReentryRedirect />} />
+              <Route path="/projects" element={<ProjectSelectionPage />} />
+              <Route path="/new-project" element={<ProjectSetupPage />} />
+              <Route path="/new-run" element={<GoldenPathPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/blueprint" element={<BlueprintPage />} />
+              <Route path="/export" element={<ExportPage />} />
+              {/* /runs, /artifacts, /analytics demoted — redirect to primary surfaces, preserving project context */}
+              <Route path="/runs" element={<ContextPreservingRedirect to="/dashboard" />} />
+              <Route path="/runs/:checkpointId" element={<RunDetailPage />} />
+              <Route path="/artifacts" element={<ContextPreservingRedirect to="/workstation" />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/workstation" element={<WorkstationPage />} />
+              <Route path="/planning" element={<PlanningHubPage />} />
+              <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
+              <Route path="/editor/:artifactId" element={<EditorPage />} />
+              <Route path="/compare/:artifactId/:otherRevision" element={<ComparePage />} />
+              <Route path="/analytics" element={<ContextPreservingRedirect to="/dashboard" />} />
+              <Route path="/runs/:runId/planning" element={<PlanningWorkspacePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </GovernedContentProvider>
     </QueryClientProvider>
   );
 }

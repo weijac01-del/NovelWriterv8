@@ -56,6 +56,8 @@ import type {
   FieldOwnershipResponse,
   RegisterGovernanceResponse,
   ChildDocumentExportReadiness,
+  GovernedSurfaceBundle,
+  GovernedFrameworkRegistry,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -221,6 +223,7 @@ export const createGoldenPathRun = (body: {
   chapter_count: number;
   target_word_count: number;
   use_ai_drafting?: boolean;
+  structure_model_id?: string;
 }) =>
   request<GoldenPathRunDetail>('/api/golden-path/runs', {
     method: 'POST',
@@ -902,3 +905,22 @@ export const getChildDocumentExportReadiness = (projectId: string) =>
   request<ChildDocumentExportReadiness>(
     `/api/child-documents/${encodeURIComponent(projectId)}/export-readiness`,
   );
+
+// ---------------------------------------------------------------------------
+// Governed content system
+// ---------------------------------------------------------------------------
+
+export type GovernedSurfaceName =
+  | 'blueprint'
+  | 'guided_workflow'
+  | 'planning_studio'
+  | 'writing_studio'
+  | 'reference_panels';
+
+export const getGovernedSurfaceBundle = (surface: GovernedSurfaceName) =>
+  request<GovernedSurfaceBundle>(
+    `/api/governed-content/surface-bundle/${encodeURIComponent(surface)}`,
+  );
+
+export const getGovernedFrameworkRegistry = () =>
+  request<GovernedFrameworkRegistry>('/api/governed-content/framework-registry');

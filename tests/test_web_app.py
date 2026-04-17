@@ -1310,7 +1310,8 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
     spec_detail = client.get("/api/artifacts/SPEC-000001")
     assert spec_detail.status_code == 200
-    assert spec_detail.json()["artifact"]["story_architecture"]["framework_id"] == "4-act"
+    # Legacy ID "4-act" resolves to governed ID "chapter_24" when persisted
+    assert spec_detail.json()["artifact"]["story_architecture"]["framework_id"] == "chapter_24"
 
     planning_after = client.get("/api/workstation/planning-grid", params=_ws_params).json()
     before_roles = [row["structure_role"] for row in planning_before["rows"]]

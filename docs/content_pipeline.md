@@ -135,9 +135,53 @@ Enforced now:
 - no editorial-pack items in non-reference surface bundles
 - no runtime control catalog that could serve as a de facto control browser
 
-## Web-app isolation
+## Live governed surface integrations
 
-Phase one does **not** change live web-app behavior. The content pipeline emits runtime bundles and registries, but the app continues to use its existing direct-file loading paths for runtime controls, editorial packs, scene lexicons, narrative graphs, and repair precedents. Integration with the content pipeline is deferred to a future approved phase.
+Phase one connects the governed runtime bundles to the following four surfaces. Each integration is live — not deferred:
+
+### Blueprint
+- `GovernedContentProvider` loads `content/40_runtime/surface_bundles/blueprint/bundle.json`.
+- `extractBlueprintScaffolds(bundle)` extracts `templates/blueprint_sections` items.
+- `BlueprintPage` calls `buildSectionFocus(governedScaffolds)` to derive authoritative section focus points.
+- When the bundle is absent, `buildSectionFocus` falls back to `SECTION_FOCUS_FALLBACK` (hardcoded, degraded mode only).
+
+### Guided Workflow
+- `GovernedContentProvider` loads `content/40_runtime/surface_bundles/guided_workflow/bundle.json`.
+- `extractStructureModels(bundle)` extracts `structure_models` items as `{ id: assetId, label }` options.
+- `LaunchStep` select uses **governed asset IDs as option values** (e.g. `save_the_cat`), not display labels.
+- `GoldenPathPage` passes `structure_model_id` to `createGoldenPathRun`; the backend validates against `_interim_story_framework_values()` and calls `_apply_framework_selection()` during greenlight.
+- Legacy frontend labels (`save-the-cat` etc.) are resolved to governed IDs at backend ingestion via `_resolve_framework_id`.
+- Fallback options in `FALLBACK_STRUCTURE_MODEL_OPTIONS` also use governed IDs; the fallback activates only when the bundle fails to load.
+
+### Planning Studio
+- `GovernedContentProvider` loads `content/40_runtime/surface_bundles/planning_studio/bundle.json`.
+- `extractPlanningTemplates(bundle)` extracts `templates/planning_templates` items with `kind === 'planning_template'`.
+- `PlanningHubPage` renders `PlanningTemplateGuide` inside each editor panel showing governed `fieldGroupLabels` as chips.
+- `data-testid={planning-template-guide-${kind}}` is present when governed content is loaded.
+- When the bundle is absent, `PlanningTemplateGuide` renders nothing (silent degraded mode).
+
+### Writing Studio
+- `GovernedContentProvider` loads `content/40_runtime/surface_bundles/writing_studio/bundle.json`.
+- `extractWritingCues(bundle)` extracts `heuristics/compact_reference` items.
+- `WorkstationPage` prepends governed cue references to the reference pane item list.
+- Cue items have `id: governed-cue-${assetId}` and `subtitle: 'Governed writing support'`.
+
+### Deferred surfaces
+- `reference_panels` bundle is loaded by `GovernedContentProvider` but no phase-one surface consumes it yet.
+- Direct/detail compatibility routes (`/artifacts`, `/artifacts/:id`, `/editor/:id`) are not integrated in phase one; the integration claim was removed from prior PR drafts.
+
+## Backend governed API
+
+The app now exposes two governed content endpoints:
+
+- `GET /api/governed-content/surface-bundle/{surface}` — returns the surface bundle JSON (400 for unknown surface name, 404 when bundle file absent, 200 with bundle).
+- `GET /api/governed-content/framework-registry` — returns `{"frameworks": [...], "legacy_id_map": {...}}` for the governed structure model registry.
+
+These endpoints are backed by `load_surface_bundle(surface)` in `content_pipeline/access.py`, which is `@lru_cache`'d per surface name.
+
+## Web-app isolation (pre-phase-one behaviors)
+
+The app continues to use its existing direct-file loading paths for runtime controls, editorial packs, scene lexicons, narrative graphs, and repair precedents. These were not migrated in phase one.
 
 ## Validation
 

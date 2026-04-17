@@ -22,6 +22,46 @@ import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
 import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
+
+// Maps planning document kind to governed template asset ID
+const PLANNING_KIND_TO_TEMPLATE_ID: Record<string, string> = {
+  chapter_packet: 'chapter_packet',
+  scene_card: 'scene_card',
+  sequence_notes: 'sequence_refinement',
+  planning_notes: 'planning_note',
+};
+
+/**
+ * Shows the governed template field structure for a planning document kind.
+ * This is the primary visible home for governed planning scaffolds in phase one.
+ * Only rendered when governed content is available; collapses silently otherwise.
+ */
+function PlanningTemplateGuide({
+  kind,
+  templates,
+}: {
+  kind: string;
+  templates: PlanningTemplate[];
+}) {
+  const templateId = PLANNING_KIND_TO_TEMPLATE_ID[kind];
+  const template = templateId ? templates.find((t) => t.assetId === templateId) : undefined;
+  if (!template || template.fieldGroupLabels.length === 0) return null;
+
+  return (
+    <div className="planning-template-guide" data-testid={`planning-template-guide-${kind}`}>
+      <div className="planning-template-guide-header">
+        <span className="planning-template-guide-label">Template structure</span>
+      </div>
+      <div className="planning-template-guide-fields">
+        {template.fieldGroupLabels.map((label) => (
+          <span key={label} className="planning-template-guide-field">{label}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 type PlanningGroupKey = 'chapter_packet' | 'scene_card' | 'sequence_notes' | 'planning_notes';
 
@@ -117,10 +157,12 @@ function SceneCardEditorPanel({
   item,
   onSave,
   isSaving,
+  planningTemplates,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'scene_card' }>;
   onSave: (draft: Record<string, string>) => void;
   isSaving: boolean;
+  planningTemplates: PlanningTemplate[];
 }) {
   const [draft, setDraft] = useState({
     title: item.row.title ?? '',
@@ -132,6 +174,7 @@ function SceneCardEditorPanel({
 
   return (
     <div className="planning-editor-stack">
+      <PlanningTemplateGuide kind="scene_card" templates={planningTemplates} />
       <label>
         <div className="planning-editor-label">Scene Label</div>
         <input className="input" value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
@@ -172,10 +215,12 @@ function ChapterPacketEditorPanel({
   item,
   onSave,
   isSaving,
+  planningTemplates,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'chapter_packet' }>;
   onSave: (draft: Record<string, string>) => void;
   isSaving: boolean;
+  planningTemplates: PlanningTemplate[];
 }) {
   const packetSnapshot = item.packet.planning_snapshot;
   const [draft, setDraft] = useState({
@@ -198,6 +243,7 @@ function ChapterPacketEditorPanel({
         <div className="planning-packet-heading">
           <h4>Chapter Drafting Guide</h4>
         </div>
+        <PlanningTemplateGuide kind="chapter_packet" templates={planningTemplates} />
 
         <label>
           <div className="planning-editor-label">Chapter Packet Title</div>
@@ -240,6 +286,7 @@ function NotesEditorPanel({
   saveLabel,
   onSave,
   isSaving,
+  planningTemplates,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'sequence_notes' | 'planning_notes' }>;
   label: string;
@@ -247,6 +294,7 @@ function NotesEditorPanel({
   saveLabel: string;
   onSave: (draft: string) => void;
   isSaving: boolean;
+  planningTemplates: PlanningTemplate[];
 }) {
   const [draft, setDraft] = useState(item.notes ?? '');
 
@@ -256,6 +304,7 @@ function NotesEditorPanel({
         <h4>{label}</h4>
         <p className="text-sm text-muted">{helper}</p>
       </div>
+      <PlanningTemplateGuide kind={item.kind} templates={planningTemplates} />
       <label className="planning-notes-field">
         <div className="planning-editor-label">{label}</div>
         <textarea className="input planning-notes-textarea" rows={12} value={draft} onChange={(event) => setDraft(event.target.value)} />
@@ -280,6 +329,15 @@ export function PlanningHubPage() {
   const addToast = useAppStore((state) => state.addToast);
   const queryClient = useQueryClient();
   const { isSpecLocked } = useProjectHandoffState(currentProjectId);
+
+  // Governed content: planning templates provide structural scaffolding guidance
+  // for each planning document type.  This is the authoritative governed source
+  // for planning scaffold metadata in phase one.
+  const { bundles: governedBundles } = useGovernedContent();
+  const planningTemplates = useMemo(
+    () => extractPlanningTemplates(governedBundles.planning_studio),
+    [governedBundles.planning_studio],
+  );
 
   const artifactsQuery = useQuery({
     queryKey: ['planning-studio-artifacts', currentProjectId],
@@ -549,6 +607,7 @@ export function PlanningHubPage() {
                   item={selectedDocument}
                   isSaving={sceneMutation.isPending}
                   onSave={(draft) => sceneMutation.mutate({ row: selectedDocument.row, draft })}
+                  planningTemplates={planningTemplates}
                 />
               ) : selectedDocument.kind === 'chapter_packet' ? (
                 <ChapterPacketEditorPanel
@@ -556,6 +615,7 @@ export function PlanningHubPage() {
                   item={selectedDocument}
                   isSaving={packetMutation.isPending}
                   onSave={(draft) => packetMutation.mutate({ packet: selectedDocument.packet, draft })}
+                  planningTemplates={planningTemplates}
                 />
               ) : selectedDocument.kind === 'sequence_notes' ? (
                 <NotesEditorPanel
@@ -566,6 +626,7 @@ export function PlanningHubPage() {
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
+                  planningTemplates={planningTemplates}
                 />
               ) : (
                 <NotesEditorPanel
@@ -576,6 +637,7 @@ export function PlanningHubPage() {
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
                   onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}
+                  planningTemplates={planningTemplates}
                 />
               )}
             </div>

@@ -26,6 +26,8 @@ import {
 } from '../utils/workstationReferences';
 import type { ChapterPacket } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractWritingCues } from '../hooks/useGovernedContent';
 
 type QueryFailure = {
   label: string;
@@ -260,6 +262,20 @@ export function WorkstationPage() {
     hasProject,
   } = useResolvedProject();
 
+  // Governed content: compact writing cues injected as read-only references.
+  const { bundles: governedBundles } = useGovernedContent();
+  const governedCueReferences = useMemo<WritingStudioReferenceItem[]>(() => {
+    const cues = extractWritingCues(governedBundles.writing_studio);
+    return cues.map((cue) => ({
+      id: `governed-cue-${cue.assetId}`,
+      collection: 'blueprint' as const,
+      label: cue.label,
+      subtitle: 'Governed writing support',
+      preview: cue.reminders.join('\n'),
+      readOnly: true as const,
+    }));
+  }, [governedBundles.writing_studio]);
+
   const packetsQuery = useQuery({
     queryKey: ['writing-studio-packets', currentProjectId],
     queryFn: () => getChapterPackets({ projectId: currentProjectId ?? '' }),
@@ -397,8 +413,8 @@ export function WorkstationPage() {
   }), [packets, planningQuery.data, selectedPacket?.chapter_number]);
 
   const referenceItems = useMemo(
-    () => [...blueprintReferences, ...planningReferences],
-    [blueprintReferences, planningReferences],
+    () => [...blueprintReferences, ...governedCueReferences, ...planningReferences],
+    [blueprintReferences, governedCueReferences, planningReferences],
   );
   const defaultReferenceId = selectedPacket
     ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? null
