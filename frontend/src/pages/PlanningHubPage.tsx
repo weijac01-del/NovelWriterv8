@@ -21,6 +21,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
 
 type PlanningGroupKey = 'chapter_packet' | 'scene_card' | 'sequence_notes' | 'planning_notes';
@@ -280,6 +281,12 @@ export function PlanningHubPage() {
   const addToast = useAppStore((state) => state.addToast);
   const queryClient = useQueryClient();
   const { isSpecLocked } = useProjectHandoffState(currentProjectId);
+
+  // Governed content: planning templates and structure models are loaded
+  // globally via GovernedContentProvider and consumed by child components.
+  // The hook call here ensures the page's bundle state is available.
+  const { bundles: governedBundles } = useGovernedContent();
+  void governedBundles.planning_studio; // consumed via GovernedContentProvider
 
   const artifactsQuery = useQuery({
     queryKey: ['planning-studio-artifacts', currentProjectId],

@@ -22,6 +22,8 @@ import { describeApiError } from '../utils/apiErrors';
 import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
 import { getBlueprintSectionState, type BlueprintSectionState } from '../utils/blueprintCompletion';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractBlueprintScaffolds } from '../hooks/useGovernedContent';
 import type { ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_LABELS } from '../types/api';
 import { ChildDocSummary } from '../components/blueprint/ChildDocSummary';
@@ -51,7 +53,8 @@ function describeSectionState(state: BlueprintSectionState, locked: boolean): st
   return 'Section guidance has not been captured yet.';
 }
 
-const SECTION_FOCUS: Record<string, string[]> = {
+/** Fallback section focus points used when governed content is unavailable. */
+const SECTION_FOCUS_FALLBACK: Record<string, string[]> = {
   premise_positioning: ['Promise and hook', 'Reader and market fit'],
   story_structure: ['Turning-point path', 'Escalation shape'],
   cast: ['Character roles', 'Conflict dynamics'],
@@ -59,6 +62,33 @@ const SECTION_FOCUS: Record<string, string[]> = {
   chapter_spine: ['Chapter progression', 'Narrative momentum'],
   style_editorial_intent: ['Voice and tone', 'Editorial non-negotiables'],
   revision_guardrails: ['Preserve-on-revision list', 'High-risk drift points'],
+};
+
+/**
+ * Build section focus map from governed blueprint scaffolds.
+ * Falls back to hardcoded values when governed content is unavailable.
+ */
+function buildSectionFocus(
+  governedScaffolds: ReturnType<typeof extractBlueprintScaffolds>,
+): Record<string, string[]> {
+  if (governedScaffolds.length === 0) return SECTION_FOCUS_FALLBACK;
+  const governed: Record<string, string[]> = {};
+  for (const scaffold of governedScaffolds) {
+    // Map governed asset_id (e.g. "world_continuity") to section key (e.g. "world_setting")
+    const sectionKey = GOVERNED_SCAFFOLD_TO_SECTION_KEY[scaffold.assetId] ?? scaffold.assetId;
+    governed[sectionKey] = scaffold.fieldGroupLabels.slice(0, 2);
+  }
+  // Merge: governed overrides fallback for matching keys
+  return { ...SECTION_FOCUS_FALLBACK, ...governed };
+}
+
+/**
+ * Maps governed scaffold asset_ids to Blueprint section keys.
+ * The governed asset uses "world_continuity" but the section key is
+ * "world_setting" — this mapping resolves the difference.
+ */
+const GOVERNED_SCAFFOLD_TO_SECTION_KEY: Record<string, string> = {
+  world_continuity: 'world_setting',
 };
 
 interface SpecFieldsSummaryProps {
@@ -144,6 +174,17 @@ export function BlueprintPage() {
     isSpecLocked,
     blueprintPersistence,
   } = useProjectHandoffState(currentProjectId);
+
+  // Governed content: blueprint scaffolds and structure models
+  const { bundles: governedBundles } = useGovernedContent();
+  const governedScaffolds = useMemo(
+    () => extractBlueprintScaffolds(governedBundles.blueprint),
+    [governedBundles.blueprint],
+  );
+  const sectionFocus = useMemo(
+    () => buildSectionFocus(governedScaffolds),
+    [governedScaffolds],
+  );
 
   const modePolicy = useModeStore((s) => s.policy);
   const hiddenDocTypes = useMemo(
@@ -490,6 +531,7 @@ export function BlueprintPage() {
                 currentProjectId={currentProjectId}
                 specLocked={isSpecLocked}
                 legacyFallback={legacyBlueprintFallbacks.get(section.key)}
+                sectionFocus={sectionFocus}
                 onOpen={openSection}
               />
             ))}
@@ -523,6 +565,7 @@ interface SectionCardProps {
   currentProjectId: string | null;
   specLocked: boolean;
   legacyFallback?: { preview: string; state: 'in_progress' | 'complete' };
+  sectionFocus: Record<string, string[]>;
   onOpen: (key: string) => void;
 }
 
@@ -534,6 +577,7 @@ function SectionCard({
   currentProjectId,
   specLocked,
   legacyFallback,
+  sectionFocus,
   onOpen,
 }: SectionCardProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
@@ -548,7 +592,7 @@ function SectionCard({
   const state = computedState === 'not_started' && legacyFallback ? legacyFallback.state : computedState;
   const badge = getSectionBadgeProps(state);
   const needsBlueprint = !specArtifact && state === 'not_started';
-  const focusPoints = SECTION_FOCUS[section.key] ?? [];
+  const focusPoints = sectionFocus[section.key] ?? [];
   const sectionStateSummary = describeSectionState(state, specLocked);
 
   return (

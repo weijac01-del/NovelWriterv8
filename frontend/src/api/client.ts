@@ -56,6 +56,8 @@ import type {
   FieldOwnershipResponse,
   RegisterGovernanceResponse,
   ChildDocumentExportReadiness,
+  GovernedSurfaceBundle,
+  GovernedFrameworkRegistry,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -901,4 +903,33 @@ export const registerChildGovernance = (projectId: string, blueprintId: string) 
 export const getChildDocumentExportReadiness = (projectId: string) =>
   request<ChildDocumentExportReadiness>(
     `/api/child-documents/${encodeURIComponent(projectId)}/export-readiness`,
+  );
+
+// ---------------------------------------------------------------------------
+// Governed content system
+// ---------------------------------------------------------------------------
+
+export type GovernedSurfaceName =
+  | 'blueprint'
+  | 'guided_workflow'
+  | 'planning_studio'
+  | 'writing_studio'
+  | 'reference_panels';
+
+/**
+ * Fetch the governed runtime surface bundle for a given surface.
+ * This is the authoritative live source for phase-one governed content.
+ */
+export const getGovernedSurfaceBundle = (surface: GovernedSurfaceName) =>
+  request<GovernedSurfaceBundle>(
+    `/api/governed-content/surface-bundle/${encodeURIComponent(surface)}`,
+  );
+
+/**
+ * Fetch the authoritative story-framework registry sourced from the
+ * governed blueprint surface bundle.
+ */
+export const getGovernedFrameworkRegistry = () =>
+  request<GovernedFrameworkRegistry>(
+    '/api/governed-content/framework-registry',
   );

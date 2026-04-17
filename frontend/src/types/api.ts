@@ -1439,3 +1439,40 @@ export const CHILD_DOCUMENT_DESCRIPTIONS: Record<ChildDocumentType, string> = {
   chapter_outline_document: 'Chapter count, targets, POV plan, and pacing.',
   revision_plan: 'Revision priorities, goals, guardrails, and constraints.',
 };
+
+// ---------------------------------------------------------------------------
+// Governed content system types
+// ---------------------------------------------------------------------------
+
+export interface GovernedBundleItem {
+  asset_id: string;
+  family: string;
+  subfamily: string;
+  kind: string;
+  label: string;
+  summary: string;
+  visibility: string;
+  runtime_roles: string[];
+  source_asset_path: string;
+  data: Record<string, unknown>;
+}
+
+export interface GovernedSurfaceBundle {
+  bundle_id: string;
+  surface: string;
+  schema_version: string;
+  description: string;
+  compactness_model: Record<string, unknown>;
+  items: GovernedBundleItem[];
+}
+
+export interface GovernedFrameworkEntry {
+  id: string;
+  label: string;
+  summary: string;
+}
+
+export interface GovernedFrameworkRegistry {
+  frameworks: GovernedFrameworkEntry[];
+  legacy_id_map: Record<string, string>;
+}

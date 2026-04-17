@@ -15,6 +15,8 @@ import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathRunDetail } from '../types/api';
 import { buildSeedIdea, sessionToRunDetail } from '../utils/goldenPath';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractStructureModels } from '../hooks/useGovernedContent';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 
 const POLL_INTERVAL_MS = 1500;
@@ -51,6 +53,20 @@ export function GoldenPathPage() {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const routeProjectId = getProjectIdFromSearch(`?${searchParams.toString()}`);
+
+  // Governed content: structure model options for the launch step
+  const { bundles: governedBundles } = useGovernedContent();
+  const governedStructureModels = useMemo(
+    () => extractStructureModels(governedBundles.guided_workflow),
+    [governedBundles.guided_workflow],
+  );
+  const structureModelOptions = useMemo(
+    () =>
+      governedStructureModels.length > 0
+        ? governedStructureModels.map((m) => ({ id: m.assetId, label: m.label }))
+        : undefined,
+    [governedStructureModels],
+  );
 
   // Support ?run_id=...&resume=1 for guided re-entry
   const resumeRunId = searchParams.get('run_id');
@@ -305,6 +321,7 @@ export function GoldenPathPage() {
             initialSeed={initialSeed}
             initialChapterCount={initialChapterCount}
             initialWordCount={initialWordCount}
+            structureModelOptions={structureModelOptions}
           />
         )}
 
