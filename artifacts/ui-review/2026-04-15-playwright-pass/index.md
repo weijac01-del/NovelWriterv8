@@ -1,5 +1,11 @@
-# Historical Screenshot Index — NovelWriterv6 UI Audit
+# Historical Screenshot Index — NovelWriter UI Audit  [DEMO-SEEDED]
 
+> **⚠ DEMO-SEEDED CAPTURE — not ordinary product truth.**
+> All screenshots in this index were taken against demo-seeded state only:
+> the "Archive Siege" demo project (`PROJ-001` / run `GPRUN-ARCHIVE-SIEGE`) and
+> draft project `PROJ-2E0D54`.  They are historical audit evidence only and
+> do not represent live user data or ordinary product behavior.
+>
 > Historical / non-authoritative.
 > This branch-specific capture index documents a 2026-04-15 Playwright pass only.
 > Route labels, terminology, and page framing in this file may lag current repo truth; use `docs/CURRENT_STATE.md` and architecture canon for active guidance.

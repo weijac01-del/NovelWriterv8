@@ -1,8 +1,14 @@
-# Historical Screenshot Audit Capture Report
+# Historical Screenshot Audit Capture Report  [DEMO-SEEDED]
 
+> **⚠ DEMO-SEEDED CAPTURE — not ordinary product truth.**
+> All screenshots in this report were taken against demo-seeded state: the "Archive Siege" demo project
+> (`PROJ-001` / run `GPRUN-ARCHIVE-SIEGE`) and a secondary draft project (`PROJ-2E0D54`).
+> These captures are retained as historical audit evidence only.
+> They do not represent live user data or ordinary product behavior for real user projects.
+>
 > Historical / non-authoritative.
 > This report captures one branch-specific Playwright run from 2026-04-15.
-> It is retained as evidence only; current product terminology and route truth are defined by the authority stack, not by this capture log.
+> Current product terminology and route truth are defined by the authority stack, not by this capture log.
 
 **Date:** 2026-04-15  
 **Branch:** `claude/screenshot-audit-capture-xiOzD`  
@@ -47,11 +53,11 @@ Run: `node scripts/screenshot-capture.mjs` from repo root.
 
 ---
 
-## 2. Credentials / Data / Seed State
+## 2. Credentials / Data / Seed State  [DEMO-SEEDED — not real user data]
 
 No authentication is required. The app runs as a local single-user control plane.
 
-Demo data was seeded via:
+**All captures below use demo-seeded data only.** Demo data was seeded via:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/demo/seed
@@ -67,7 +73,7 @@ A second project — **Runtime Quick Draft** (`PROJ-2E0D54`) — already existed
 
 ---
 
-## 3. Routes / States Captured
+## 3. Routes / States Captured  [all PROJ-001 captures are demo-seeded — not real user state]
 
 ### A. Global / Shell Surfaces
 
