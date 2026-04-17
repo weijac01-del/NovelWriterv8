@@ -9,15 +9,11 @@ from .build import BuildRoots
 from .paths import CONTENT_ROOT
 
 
-def _coerce_build_roots(content_root: Path | BuildRoots | None) -> BuildRoots:
+@lru_cache(maxsize=32)
+def _resolve_build_roots(content_root: Path | BuildRoots | None) -> BuildRoots:
     if isinstance(content_root, BuildRoots):
         return content_root
     return BuildRoots.from_content_root(content_root or CONTENT_ROOT)
-
-
-@lru_cache(maxsize=32)
-def _resolve_build_roots(content_root: Path | BuildRoots | None) -> BuildRoots:
-    return _coerce_build_roots(content_root)
 
 
 @lru_cache(maxsize=32)

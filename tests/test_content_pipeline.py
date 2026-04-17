@@ -331,7 +331,7 @@ def test_access_helpers_can_read_isolated_temp_root_build_outputs(tmp_path: Path
     assert bundle["items"], "Temp-root runtime bundle should contain items."
 
 
-def test_explicit_content_root_reads_do_not_fall_back_to_repo_content(tmp_path: Path) -> None:
+def test_explicit_content_root_no_fallback(tmp_path: Path) -> None:
     temp_root = tmp_path / "isolated_content"
     build_content_tree(content_root=temp_root)
     clear_content_caches()
