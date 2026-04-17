@@ -37,6 +37,10 @@ from novelwriter.models import (
 )
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
+from novelwriter.content_pipeline.access import (
+    load_surface_bundle,
+    VALID_SURFACE_NAMES,
+)
 from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_CHARACTER_MAP_ID,
     ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID,
@@ -141,55 +145,66 @@ def _library_ids(path: Path, prefix: str) -> list[str]:
 
 def _interim_story_framework_values() -> list[str]:
     """
-    INTERIM framework registry seam.
+    Framework ID list consumed by ``_artifact_editor_profile()`` and framework
+    validation gates.
 
-    This list is intentionally isolated from `_artifact_editor_profile()` so we can
-    migrate to a canonical spec-framework registry once one exists in repo assets.
+    Returns **both** governed IDs and legacy alias IDs so that existing
+    persisted artifacts remain valid.  The editor profile enum exposes only
+    governed IDs; this function is the validation allow-list.
     """
-    return ["3-act", "4-act", "hero-journey", "save-the-cat", "snowflake"]
+    registry = _story_framework_registry()
+    governed = [item["id"] for item in registry]
+    return governed + list(_LEGACY_FRAMEWORK_ID_MAP.keys())
 
 
+# Maps legacy persisted framework IDs to governed asset IDs so that existing
+# artifacts remain loadable after the migration.  New projects write governed
+# IDs directly.
+_LEGACY_FRAMEWORK_ID_MAP: dict[str, str] = {
+    "3-act": "custom",
+    "4-act": "chapter_24",
+    "hero-journey": "hero_journey",
+    "save-the-cat": "save_the_cat",
+    "snowflake": "snowflake_progression",
+}
+
+
+def _resolve_framework_id(framework_id: str) -> str:
+    """Return governed framework ID, resolving legacy aliases."""
+    return _LEGACY_FRAMEWORK_ID_MAP.get(framework_id, framework_id)
+
+
+@lru_cache(maxsize=1)
 def _story_framework_registry() -> list[dict[str, str]]:
+    """Authoritative framework registry sourced from the governed blueprint bundle.
+
+    Falls back to a minimal hardcoded list if the governed bundle is missing or
+    corrupt so the app never starts in a broken state.  The fallback is
+    intentionally narrow — it signals degraded mode, not business-as-usual.
+    """
+    bundle = load_surface_bundle("blueprint")
+    if bundle is not None:
+        items: list[dict[str, str]] = []
+        for entry in bundle.get("items", []):
+            if entry.get("family") == "structure_models":
+                items.append(
+                    {
+                        "id": entry["asset_id"],
+                        "label": entry["label"],
+                        "summary": entry["summary"],
+                    }
+                )
+        if items:
+            return items
+    logger.warning(
+        "Governed blueprint bundle missing or empty — using minimal fallback"
+        " framework registry.  This means the content pipeline has not been"
+        " built or the runtime bundles are missing."
+    )
     return [
-        {
-            "id": "3-act",
-            "label": "3-Act",
-            "summary": (
-                "Classical setup, escalation, and resolution spine for clean act-turn"
-                " governance."
-            ),
-        },
-        {
-            "id": "4-act",
-            "label": "4-Act",
-            "summary": (
-                "Commercial break-friendly escalation model with a more explicit"
-                " second-half hinge."
-            ),
-        },
-        {
-            "id": "hero-journey",
-            "label": "Hero Journey",
-            "summary": (
-                "Mythic transformation scaffold with threshold, ordeal, and return" " emphasis."
-            ),
-        },
-        {
-            "id": "save-the-cat",
-            "label": "Save the Cat",
-            "summary": (
-                "Beat-explicit commercial framework with catalyst, midpoint reversal,"
-                " all-is-lost, and finale checkpoints."
-            ),
-        },
-        {
-            "id": "snowflake",
-            "label": "Snowflake",
-            "summary": (
-                "Expansion-first planning model that grows premise into progressively"
-                " richer structural layers."
-            ),
-        },
+        {"id": "save_the_cat", "label": "Save the Cat", "summary": "Beat-explicit commercial framework."},
+        {"id": "hero_journey", "label": "Hero's Journey", "summary": "Mythic transformation scaffold."},
+        {"id": "custom", "label": "Custom / Freeform", "summary": "No prescribed scaffold."},
     ]
 
 
@@ -372,7 +387,7 @@ def _runtime_control_json_options_cached(
 
 
 def _framework_runtime_control_options() -> list[dict[str, Any]]:
-    return [
+    options = [
         {
             "id": item["id"],
             "label": item["label"],
@@ -382,6 +397,25 @@ def _framework_runtime_control_options() -> list[dict[str, Any]]:
         }
         for item in _story_framework_registry()
     ]
+    # Include legacy alias IDs as valid option IDs so that specs persisted
+    # before the governed content migration still pass runtime control
+    # validation.  Legacy aliases are not shown in the UI; they are only
+    # accepted as valid selections.
+    governed_ids = {o["id"] for o in options}
+    for legacy_id, governed_id in _LEGACY_FRAMEWORK_ID_MAP.items():
+        if legacy_id not in governed_ids:
+            governed_item = next(
+                (o for o in options if o["id"] == governed_id), None
+            )
+            if governed_item:
+                options.append(
+                    {
+                        **governed_item,
+                        "id": legacy_id,
+                        "legacy_alias_for": governed_id,
+                    }
+                )
+    return options
 
 
 def _archive_siege_runtime_control_definitions() -> list[dict[str, Any]]:
@@ -1022,7 +1056,37 @@ def _archive_siege_planning_rows() -> list[dict[str, Any]]:
 
 
 def _framework_planning_roles(framework_id: str, chapter_count: int) -> list[str]:
-    templates = {
+    """Return planning role labels for a framework, sourced from governed assets.
+
+    Canonical stage labels come from the governed canonical asset payload.
+    Legacy framework IDs are resolved via ``_resolve_framework_id`` before
+    lookup.  If the governed asset is unavailable or has no stages, the
+    function falls back to a generic beat-label pattern so planning never
+    silently breaks.
+    """
+    from novelwriter.content_pipeline.access import load_asset_payload
+
+    resolved_id = _resolve_framework_id(framework_id)
+    payload = load_asset_payload(resolved_id)
+    if payload and isinstance(payload.get("stages"), list) and payload["stages"]:
+        stage_labels = [s.get("label", f"Beat {i+1}") for i, s in enumerate(payload["stages"])]
+    else:
+        stage_labels = _framework_planning_roles_fallback(framework_id)
+
+    if not stage_labels:
+        return [f"Beat {i+1}" for i in range(max(chapter_count, 1))][:chapter_count]
+    roles = [stage_labels[index % len(stage_labels)] for index in range(max(chapter_count, 1))]
+    return roles[:chapter_count]
+
+
+def _framework_planning_roles_fallback(framework_id: str) -> list[str]:
+    """Narrow fallback for planning roles when governed assets are unavailable.
+
+    This only covers legacy IDs that may appear in persisted artifacts from
+    before the governed content migration.  New governed IDs without canonical
+    asset payloads fall through to the generic beat-label pattern.
+    """
+    legacy_templates: dict[str, list[str]] = {
         "save-the-cat": [
             "Opening image",
             "Theme stated / Debate",
@@ -1084,9 +1148,7 @@ def _framework_planning_roles(framework_id: str, chapter_count: int) -> list[str
             "Resolution pass",
         ],
     }
-    selected = templates.get(framework_id, templates["save-the-cat"])
-    roles = [selected[index % len(selected)] for index in range(max(chapter_count, 1))]
-    return roles[:chapter_count]
+    return legacy_templates.get(framework_id, [])
 
 
 def _archive_siege_active_spec() -> dict[str, Any]:
@@ -9389,6 +9451,7 @@ def _sync_archive_siege_predraft_artifacts(
 def _apply_framework_selection(framework_id: str, project_id: str) -> dict[str, Any]:
     if framework_id not in _interim_story_framework_values():
         raise HTTPException(status_code=400, detail="Unknown framework id.")
+    resolved_id = _resolve_framework_id(framework_id)
     spec_id = _project_spec_id(project_id)
     spec = _seed_artifact_if_missing(spec_id)
     if spec.get("lock_status") == "locked":
@@ -9398,10 +9461,10 @@ def _apply_framework_selection(framework_id: str, project_id: str) -> dict[str, 
         )
 
     spec = json.loads(json.dumps(spec))
-    spec.setdefault("story_architecture", {})["framework_id"] = framework_id
-    spec["story_architecture"]["beat_model"] = framework_id
+    spec.setdefault("story_architecture", {})["framework_id"] = resolved_id
+    spec["story_architecture"]["beat_model"] = resolved_id
     framework_summary = next(
-        (item["summary"] for item in _story_framework_registry() if item["id"] == framework_id),
+        (item["summary"] for item in _story_framework_registry() if item["id"] == resolved_id),
         f"{_project_title(project_id)} framework updated.",
     )
     spec["story_architecture"]["framework_notes"] = framework_summary
@@ -10599,6 +10662,49 @@ def create_app() -> FastAPI:
                 "required" if strict_critical_router_policy else "best_effort"
             ),
             "critical_routers": critical_router_status,
+        }
+
+    # ------------------------------------------------------------------
+    # Governed content system — surface bundle API
+    # ------------------------------------------------------------------
+
+    @app.get("/api/governed-content/surface-bundle/{surface}")
+    def governed_surface_bundle(surface: str) -> dict:
+        """Serve a governed runtime surface bundle.
+
+        Returns the full bundle for the requested surface.  Returns 404
+        if the surface name is valid but the bundle file is missing, and
+        400 for unknown surface names.  This endpoint is the single
+        authoritative live source for governed surface content on the
+        integrated phase-one surfaces.
+        """
+        if surface not in VALID_SURFACE_NAMES:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unknown surface {surface!r}; valid: {sorted(VALID_SURFACE_NAMES)}",
+            )
+        bundle = load_surface_bundle(surface)
+        if bundle is None:
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"Governed runtime bundle for surface {surface!r} not found.  "
+                    "Ensure the content pipeline has been built."
+                ),
+            )
+        return bundle
+
+    @app.get("/api/governed-content/framework-registry")
+    def governed_framework_registry() -> dict:
+        """Return the authoritative story-framework registry.
+
+        Sources from the governed blueprint surface bundle.  The
+        response includes the framework list and a legacy-ID mapping
+        so the frontend can resolve old persisted IDs.
+        """
+        return {
+            "frameworks": _story_framework_registry(),
+            "legacy_id_map": dict(_LEGACY_FRAMEWORK_ID_MAP),
         }
 
     @app.get("/api/examples/novel-spec")

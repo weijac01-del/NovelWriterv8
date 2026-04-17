@@ -1310,7 +1310,8 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
     spec_detail = client.get("/api/artifacts/SPEC-000001")
     assert spec_detail.status_code == 200
-    assert spec_detail.json()["artifact"]["story_architecture"]["framework_id"] == "4-act"
+    # Legacy ID "4-act" is resolved to governed ID "chapter_24" in the spec
+    assert spec_detail.json()["artifact"]["story_architecture"]["framework_id"] == "chapter_24"
 
     planning_after = client.get("/api/workstation/planning-grid", params=_ws_params).json()
     before_roles = [row["structure_role"] for row in planning_before["rows"]]
@@ -2071,6 +2072,8 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     framework_enum = profile["json_schema"]["properties"]["story_architecture"]["properties"][
         "framework_id"
     ]["enum"]
+    # Framework enum includes both governed IDs and legacy aliases
+    assert "save_the_cat" in framework_enum
     assert "save-the-cat" in framework_enum
     runtime_props = profile["json_schema"]["properties"]["runtime_controls"]["properties"]
     assert "GB-THRILLER-PSYCHOLOGICAL-V1" in runtime_props["genre_bundle_id"]["enum"]
