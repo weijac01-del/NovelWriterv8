@@ -135,9 +135,23 @@ Enforced now:
 - no editorial-pack items in non-reference surface bundles
 - no runtime control catalog that could serve as a de facto control browser
 
-## Web-app isolation
+## Web-app integration status
 
-Phase one does **not** change live web-app behavior. The content pipeline emits runtime bundles and registries, but the app continues to use its existing direct-file loading paths for runtime controls, editorial packs, scene lexicons, narrative graphs, and repair precedents. Integration with the content pipeline is deferred to a future approved phase.
+The web app now consumes governed runtime surface bundles for all five approved phase-one surfaces:
+
+| Surface | Governed endpoint | Content sourced |
+|---------|------------------|----------------|
+| Blueprint | `/api/governed-content/surface-bundle/blueprint` | Section scaffolds, structure model summaries |
+| Guided Workflow | `/api/governed-content/surface-bundle/guided_workflow` | Structure model choices |
+| Planning Studio | `/api/governed-content/surface-bundle/planning_studio` | Planning templates, structure models |
+| Writing Studio | `/api/governed-content/surface-bundle/writing_studio` | Compact writing cues |
+| Reference Panels | `/api/governed-content/surface-bundle/reference_panels` | Read-only summaries, pack metadata |
+
+The authoritative story-framework registry and framework planning roles are sourced from governed canonical assets via `load_surface_bundle("blueprint")` and `load_asset_payload()` respectively.
+
+Hardcoded content sources that previously served the same data are fenced as deprecated fallbacks. They only activate when governed bundles are missing (e.g., content pipeline has not been built). New governed IDs are the live authoritative source of truth.
+
+Repo-side library families (genre bundles, style presets, editorial runtime packs, repair precedents, etc.) remain on their existing direct-file paths and are **not** part of the governed content system in phase one.
 
 ## Validation
 

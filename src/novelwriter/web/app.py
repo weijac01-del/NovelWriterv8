@@ -196,6 +196,10 @@ def _story_framework_registry() -> list[dict[str, str]]:
                 )
         if items:
             return items
+    # ------ DEPRECATED FALLBACK ------
+    # This minimal hardcoded list only fires when governed bundles are absent.
+    # Once content/40_runtime/surface_bundles/ is reliably built, this fallback
+    # should be removed.  Its presence indicates degraded mode.
     logger.warning(
         "Governed blueprint bundle missing or empty — using minimal fallback"
         " framework registry.  This means the content pipeline has not been"
@@ -1081,6 +1085,11 @@ def _framework_planning_roles(framework_id: str, chapter_count: int) -> list[str
 
 def _framework_planning_roles_fallback(framework_id: str) -> list[str]:
     """Narrow fallback for planning roles when governed assets are unavailable.
+
+    .. deprecated::
+        This fallback exists only for backward compatibility with persisted
+        artifacts created before the governed content migration.  New framework
+        IDs added to the governed canonical assets will not appear here.
 
     This only covers legacy IDs that may appear in persisted artifacts from
     before the governed content migration.  New governed IDs without canonical
