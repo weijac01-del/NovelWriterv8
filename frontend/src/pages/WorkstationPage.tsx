@@ -24,6 +24,8 @@ import {
   buildPlanningDocumentReferences,
   type WritingStudioReferenceItem,
 } from '../utils/workstationReferences';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { extractWritingCues } from '../hooks/useGovernedContent';
 import type { ChapterPacket } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';

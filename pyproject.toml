@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "novelwriter"
 version = "0.1.0"
 description = "Variable-first novel generation pipeline MVP."
-readme = "START_HERE.md"
+readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }
 authors = [

@@ -2072,6 +2072,8 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     framework_enum = profile["json_schema"]["properties"]["story_architecture"]["properties"][
         "framework_id"
     ]["enum"]
+    # Framework enum includes both governed IDs and legacy aliases
+    assert "save_the_cat" in framework_enum
     assert "save-the-cat" in framework_enum
     runtime_props = profile["json_schema"]["properties"]["runtime_controls"]["properties"]
     assert "GB-THRILLER-PSYCHOLOGICAL-V1" in runtime_props["genre_bundle_id"]["enum"]

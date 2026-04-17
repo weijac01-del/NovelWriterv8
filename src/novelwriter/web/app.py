@@ -42,6 +42,10 @@ from novelwriter.content_pipeline.access import (
 )
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
+from novelwriter.content_pipeline.access import (
+    load_surface_bundle,
+    VALID_SURFACE_NAMES,
+)
 from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_CHARACTER_MAP_ID,
     ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID,
@@ -170,6 +174,9 @@ def _interim_story_framework_values() -> list[str]:
     governed = [item["id"] for item in registry]
     return governed + list(_LEGACY_FRAMEWORK_ID_MAP.keys())
 
+def _resolve_framework_id(framework_id: str) -> str:
+    """Return governed framework ID, resolving legacy aliases."""
+    return _LEGACY_FRAMEWORK_ID_MAP.get(framework_id, framework_id)
 
 @lru_cache(maxsize=1)
 def _story_framework_registry() -> list[dict[str, str]]:

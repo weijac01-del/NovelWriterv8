@@ -21,6 +21,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
+import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
