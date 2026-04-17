@@ -80,10 +80,12 @@ scripts/              — tooling and governance scripts
 ## Contributor quick-start
 
 ```bash
-pip install -e ".[dev]"
-pytest
-cd frontend && npm install && npm run typecheck && npm run build
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+npm ci --prefix frontend
 ```
+
+Canonical commands: `make test`, `make test-frontend`, `make lint`.
 
 See `CONTRIBUTING.md` for full contributor protocol. See `AGENTS.md` for agent/AI contributor rules.
 

@@ -3,11 +3,12 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped corrective fix only: parameterized content-pipeline read helpers to honor caller-supplied content roots, added focused regression tests, and left product behavior/docs unchanged."
+justification: "Documentation correction pass only: replaced root README with a current front-door README (PR #47) and fixed a broken quick-start command (npm run typecheck does not exist in frontend/package.json; realigned to CONTRIBUTING.md canonical setup). Also corrected pyproject.toml readme path from START_HERE.md to README.md. No runtime behavior, product surfaces, routes, schemas, or implementation truth changed."
 related_code_paths:
-  - "src/novelwriter/content_pipeline/access.py"
-  - "tests/test_content_pipeline.py"
+  - "README.md"
+  - "pyproject.toml"
 verification_summary:
-  - "ruff check src/novelwriter/content_pipeline/access.py tests/test_content_pipeline.py"
-  - "black --check --target-version py312 src/novelwriter/content_pipeline/access.py tests/test_content_pipeline.py"
-  - "export PYTHONPATH=. && python -m pytest tests/test_content_pipeline.py -q"
+  - "Confirmed all README-linked files exist: docs/architecture/README.md, docs/CURRENT_STATE.md, docs/ACTIVE_ISSUES.md, docs/status/DOC_IMPACT.yaml, frontend/README.md, CONTRIBUTING.md, AGENTS.md"
+  - "Confirmed frontend/package.json defines no typecheck script; corrected quick-start aligns to CONTRIBUTING.md canonical setup"
+  - "Confirmed pyproject.toml readme = \"README.md\" points to an existing file"
+  - "No code, route, UI, test, or CI files modified"
