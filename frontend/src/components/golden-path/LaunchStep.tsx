@@ -1,5 +1,21 @@
 import { useState } from 'react';
 
+export interface StructureModelOption {
+  id: string;
+  label: string;
+}
+
+/** Fallback options used when governed content is unavailable. */
+const FALLBACK_STRUCTURE_MODEL_OPTIONS: StructureModelOption[] = [
+  { id: 'Three-Act Structure', label: 'Three-Act Structure' },
+  { id: "Hero's Journey", label: "Hero's Journey" },
+  { id: 'Save the Cat', label: 'Save the Cat' },
+  { id: "Freytag's Pyramid", label: "Freytag's Pyramid" },
+  { id: 'Seven-Point Story Structure', label: 'Seven-Point Story Structure' },
+  { id: 'Snowflake Method', label: 'Snowflake Method' },
+  { id: 'Other', label: 'Other' },
+];
+
 interface LaunchStepProps {
   onLaunch: (input: LaunchInput) => void;
   isSubmitting: boolean;
@@ -10,6 +26,8 @@ interface LaunchStepProps {
   initialChapterCount?: number;
   initialStructureModel?: string;
   initialWordCount?: number | null;
+  /** Governed structure model options. Falls back to hardcoded if empty. */
+  structureModelOptions?: StructureModelOption[];
 }
 
 export interface LaunchInput {
@@ -45,7 +63,11 @@ export function LaunchStep({
   initialChapterCount = 12,
   initialStructureModel = '',
   initialWordCount = null,
+  structureModelOptions,
 }: LaunchStepProps) {
+  const models = structureModelOptions && structureModelOptions.length > 0
+    ? structureModelOptions
+    : FALLBACK_STRUCTURE_MODEL_OPTIONS;
   const [projectName, setProjectName] = useState(initialTitle);
   const [genre, setGenre] = useState(initialGenre);
   const [themes, setThemes] = useState(initialThemes);
@@ -215,13 +237,9 @@ export function LaunchStep({
             disabled={isSubmitting}
           >
             <option value="">— No preference —</option>
-            <option value="Three-Act Structure">Three-Act Structure</option>
-            <option value="Hero's Journey">Hero's Journey</option>
-            <option value="Save the Cat">Save the Cat</option>
-            <option value="Freytag's Pyramid">Freytag's Pyramid</option>
-            <option value="Seven-Point Story Structure">Seven-Point Story Structure</option>
-            <option value="Snowflake Method">Snowflake Method</option>
-            <option value="Other">Other</option>
+            {models.map((model) => (
+              <option key={model.id} value={model.label}>{model.label}</option>
+            ))}
           </select>
           <span className="gp-field-hint">Gives Guided Workflow a preferred story shape. NovelWriter can choose one for you if needed.</span>
         </div>
