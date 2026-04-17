@@ -2,43 +2,61 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
-from .paths import CONTENT_ROOT, REPO_ROOT
+from .build import BuildRoots
+from .paths import CONTENT_ROOT
 
 
-@lru_cache(maxsize=1)
-def load_asset_registry() -> dict[str, Any]:
-    path = CONTENT_ROOT / "40_runtime" / "registries" / "asset_registry.json"
+def _coerce_build_roots(content_root: Path | BuildRoots | None) -> BuildRoots:
+    if isinstance(content_root, BuildRoots):
+        return content_root
+    return BuildRoots.from_content_root(content_root or CONTENT_ROOT)
+
+
+@lru_cache(maxsize=32)
+def _resolve_build_roots(content_root: Path | BuildRoots | None) -> BuildRoots:
+    return _coerce_build_roots(content_root)
+
+
+@lru_cache(maxsize=32)
+def load_asset_registry(content_root: Path | BuildRoots | None = None) -> dict[str, Any]:
+    roots = _resolve_build_roots(content_root)
+    path = roots.runtime_root / "registries" / "asset_registry.json"
     if not path.exists():
         return {"entries": []}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=256)
-def load_json_file(relative_path: str) -> Any:
-    path = REPO_ROOT / relative_path
+def load_json_file(relative_path: str, content_root: Path | BuildRoots | None = None) -> Any:
+    roots = _resolve_build_roots(content_root)
+    path = roots.repo_root / relative_path
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=256)
-def load_asset_envelope(asset_id: str) -> dict[str, Any] | None:
-    registry = load_asset_registry()
+def load_asset_envelope(
+    asset_id: str, content_root: Path | BuildRoots | None = None
+) -> dict[str, Any] | None:
+    registry = load_asset_registry(content_root)
     for entry in registry.get("entries", []):
         if entry.get("asset_id") == asset_id and entry.get("family") != "corpus":
-            return load_json_file(str(entry["path"]))
+            return load_json_file(str(entry["path"]), content_root)
     return None
 
 
 @lru_cache(maxsize=256)
-def load_asset_payload(asset_id: str) -> Any:
-    envelope = load_asset_envelope(asset_id)
+def load_asset_payload(asset_id: str, content_root: Path | BuildRoots | None = None) -> Any:
+    envelope = load_asset_envelope(asset_id, content_root)
     if not envelope:
         return None
     return envelope.get("payload")
 
 
 def clear_content_caches() -> None:
+    _resolve_build_roots.cache_clear()
     load_asset_registry.cache_clear()
     load_json_file.cache_clear()
     load_asset_envelope.cache_clear()
