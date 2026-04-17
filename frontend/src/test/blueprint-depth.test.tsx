@@ -9,7 +9,7 @@ vi.mock('../api/client', () => ({
     artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 }],
   }),
   getArtifactDetail: vi.fn().mockResolvedValue({
-    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
+    artifact: { title: 'Test Novel', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
   }),
   saveArtifact: vi.fn().mockResolvedValue({ artifact_id: 'SPEC-001', artifact: {} }),
   listChildDocuments: vi.fn().mockResolvedValue({
@@ -22,7 +22,7 @@ vi.mock('../api/client', () => ({
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: () => ({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Archive Siege',
+    currentProjectTitle: 'Test Novel',
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,
@@ -42,7 +42,7 @@ describe('Blueprint section depth', () => {
   it('shows meaningful card summaries without exposing internal document/admin language', async () => {
     renderWithProviders(<BlueprintPage />);
 
-    expect((await screen.findAllByText('Archive Siege')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Test Novel')).length).toBeGreaterThan(0);
     expect(screen.getByText('Story Structure')).toBeInTheDocument();
     expect(screen.queryByText(/document_type/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/artifact_id/i)).not.toBeInTheDocument();

@@ -998,5 +998,6 @@
     },
     "success": true,
     "error": null
-  }
+  },
+  "is_demo": true
 }

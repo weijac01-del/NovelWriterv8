@@ -290,8 +290,9 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
         <ResultsStep runId="RUN-FALLBACK" runDetail={defaultRunDetail() as never} />,
       );
 
-      // Fallback options should be present
-      expect(await screen.findByText(/Continue in Writing Studio/)).toBeInTheDocument();
+      // Fallback options should be present — multiple elements with the same text may exist
+      const writingLinks = await screen.findAllByText(/Continue in Writing Studio/);
+      expect(writingLinks.length).toBeGreaterThanOrEqual(1);
       // Multiple Planning Studio elements exist (card + fallback link) — just verify at least one
       const planningLinks = screen.getAllByText(/Open Planning Studio/);
       expect(planningLinks.length).toBeGreaterThanOrEqual(1);

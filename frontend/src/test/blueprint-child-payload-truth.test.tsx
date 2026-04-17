@@ -66,12 +66,15 @@ describe('blueprint child payload truth', () => {
       type: 'character_document',
     }));
     expect(payload.parent_blueprint_id).toBe('SPEC-001');
+    // New child documents must NOT pre-earn governance or export posture.
+    // governing_state must start as 'non_governing' (not 'governing').
+    // export_state must start as 'not_ready' (not 'ready_with_warnings').
     expect(payload.governance).toEqual(expect.objectContaining({
       lifecycle_state: 'active',
       review_state: 'unreviewed',
-      governing_state: 'governing',
+      governing_state: 'non_governing',
       readiness_state: 'not_checked',
-      export_state: 'ready_with_warnings',
+      export_state: 'not_ready',
     }));
     expect(payload.dependencies).toEqual(expect.arrayContaining([
       expect.objectContaining({

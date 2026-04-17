@@ -119,14 +119,13 @@ describe('modeStore', () => {
       expect(state.policy?.mode).toBe('quick_draft');
     });
 
-    it('setMode does NOT mark hydrated when no policy is provided (fallback used)', () => {
+    it('setMode does NOT mark hydrated and leaves policy null when no policy is provided', () => {
       useModeStore.getState().setMode('quick_draft');
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('quick_draft');
       expect(state.effectiveMode).toBe('quick_draft');
       expect(state.hydrated).toBe(false);
-      expect(state.policy).not.toBeNull();
-      expect(state.policy?.mode).toBe('quick_draft');
+      expect(state.policy).toBeNull();
     });
 
     it('setMode resolves deferred modes to default (not hydrated without real policy)', () => {
@@ -134,7 +133,7 @@ describe('modeStore', () => {
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('heavy_outliner');
       expect(state.effectiveMode).toBe('hybrid');
-      expect(state.policy?.mode).toBe('hybrid');
+      expect(state.policy).toBeNull();
       expect(state.hydrated).toBe(false);
     });
 
@@ -163,7 +162,8 @@ describe('modeStore', () => {
     });
 
     it('persists project mode shape for cross-surface reentry', () => {
-      useModeStore.getState().setMode('quick_draft');
+      const policy = getFallbackPolicy('quick_draft');
+      useModeStore.getState().setMode('quick_draft', policy);
       const raw = localStorage.getItem('nw-mode-state');
       expect(raw).toBeTruthy();
       const parsed = JSON.parse(raw ?? '{}');

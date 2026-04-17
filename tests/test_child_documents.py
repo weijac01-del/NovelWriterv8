@@ -54,6 +54,8 @@ EXAMPLES_DIR = SCHEMAS_DIR / "examples"
 def _load_novel_spec_example() -> NovelSpec:
     """Load the canonical novel_spec example as a NovelSpec instance."""
     example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
+    # Strip schema-documentation-only annotations before model validation.
+    example.pop("_example_context", None)
     return NovelSpec.model_validate(example)
 
 
@@ -230,6 +232,7 @@ class TestSchemaParity:
     @pytest.mark.parametrize("doc_type", list(CHILD_DOCUMENT_TYPES))
     def test_example_validates_against_model(self, doc_type):
         example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+        example.pop("_example_context", None)
         model = SCHEMA_MODEL_REGISTRY[doc_type]
         model.model_validate(example)
 
@@ -559,6 +562,7 @@ class TestEdgeCases:
         }
         for name, model in models.items():
             example = json.loads((EXAMPLES_DIR / f"{name}.json").read_text())
+            example.pop("_example_context", None)
             instance = model.model_validate(example)
             assert instance.metadata.type == name
             assert instance.parent_blueprint_id is not None
@@ -606,6 +610,7 @@ class TestLegacyBlueprintMigrationCoverage:
     def test_detects_revision_posture_inline(self):
         example_path = EXAMPLES_DIR / "novel_spec.json"
         spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+        spec_data.pop("_example_context", None)
 
         for fields in FIELD_OWNERSHIP_MAP.values():
             for field_name in fields:
@@ -623,6 +628,7 @@ class TestLegacyBlueprintMigrationCoverage:
     def test_fully_migrated_returns_false(self):
         example_path = EXAMPLES_DIR / "novel_spec.json"
         spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+        spec_data.pop("_example_context", None)
 
         for fields in FIELD_OWNERSHIP_MAP.values():
             for field_name in fields:
@@ -635,6 +641,7 @@ class TestLegacyBlueprintMigrationCoverage:
         from pydantic import ValidationError
 
         base_data = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+        base_data.pop("_example_context", None)
         all_fields = [field for fields in FIELD_OWNERSHIP_MAP.values() for field in fields]
 
         # Capture the real example values before nulling out all legacy fields.

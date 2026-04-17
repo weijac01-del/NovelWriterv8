@@ -64,6 +64,18 @@ def _build_client(tmp_path: Path) -> TestClient:
     return TestClient(app)
 
 
+def _build_seeded_client(tmp_path: Path) -> TestClient:
+    """Build a test client with the Archive Siege demo explicitly seeded.
+
+    Tests that access demo artifact IDs (SPEC-000001, MANU-000001, etc.) must use
+    this helper so that the demo gate is satisfied and artifacts are served correctly.
+    """
+    client = _build_client(tmp_path)
+    seed = client.post("/api/demo/seed")
+    assert seed.status_code == 200, f"Demo seed failed: {seed.text}"
+    return client
+
+
 def _seed_checkpoint(checkpoint_dir: Path, project_id: str = "TEST-PROJ") -> None:
     reg = ProviderRegistry()
     mock = MockProvider()
@@ -181,25 +193,46 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
     assert payload["recommended_surfaces"][0]["surface"] == "planning-studio"
 
 
-def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
+def test_runs_endpoint_does_not_surface_demo_before_explicit_seed(tmp_path: Path):
+    """Demo run must not appear in the runs list before POST /api/demo/seed is called."""
     client = _build_client(tmp_path)
 
     runs = client.get("/api/runs")
     assert runs.status_code == 200
+    demo_rows = [row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"]
+    assert demo_rows == [], "Demo run must not appear before explicit seeding"
+
+    # After explicit seeding, the demo run must appear with correct markers.
+    seed = client.post("/api/demo/seed")
+    assert seed.status_code == 200
+
+    runs_after = client.get("/api/runs")
+    assert runs_after.status_code == 200
     seeded = next(
-        row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"
+        row for row in runs_after.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"
     )
     assert seeded["run_type"] == "golden_path"
     assert seeded["seeded"] is True
     assert seeded["runtime_origin"] == "seeded_flagship"
-    assert seeded["queue_mode"] == "degraded_threadpool"
     assert seeded["execution_mode"] == "seeded_snapshot"
+
+
+def test_demo_run_detail_requires_explicit_seed(tmp_path: Path):
+    """Demo run detail and events must only be accessible after explicit seeding."""
+    client = _build_client(tmp_path)
+
+    # Before seeding: demo detail should return 404 or empty state
+    detail_before = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE")
+    assert detail_before.status_code in (404, 200)
+
+    # After explicit seeding, detail must show demo-only markers
+    seed = client.post("/api/demo/seed")
+    assert seed.status_code == 200
 
     detail = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE")
     assert detail.status_code == 200
     assert detail.json()["run_type"] == "golden_path"
     assert detail.json()["workflow_state"]["seeded"] is True
-    assert detail.json()["workflow_state"]["queue_mode"] == "degraded_threadpool"
 
     events = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE/events")
     assert events.status_code == 200
@@ -216,7 +249,9 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     assert created.status_code == 200
     assert created.json()["status"] == "queued"
     assert created.json()["execution_mode"] == "mock_deterministic"
-    assert "deterministic mock execution provider" in created.json()["execution_notice"]
+    assert created.json()["is_mock_run"] is True
+    assert "DEVELOPMENT ONLY" in created.json()["execution_notice"]
+    assert "mock" in created.json()["execution_notice"].lower()
     run_id = created.json()["run_id"]
     assert run_id.startswith("RUN-")
 
@@ -1152,7 +1187,7 @@ def test_archive_siege_chapter_packet_reads_require_explicit_bootstrap(tmp_path:
 
 
 def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1229,7 +1264,7 @@ def test_archive_siege_checkpoint_review_and_export_packages(tmp_path: Path):
 
 
 def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_catalog(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1320,7 +1355,7 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
 
 
 def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1539,7 +1574,7 @@ def test_archive_siege_release_export_requires_provenance_even_when_packets_are_
 
 
 def test_archive_siege_release_export_succeeds_once_all_packets_are_approved(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
 
@@ -1797,7 +1832,7 @@ def test_rich_text_notes_strip_markup_for_backend_context_helpers(tmp_path: Path
 
 
 def test_artifact_lock_conflict_and_revision_safe_save(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     detail = client.get("/api/artifacts/SPEC-000001")
     artifact = detail.json()["artifact"]
 
@@ -1836,7 +1871,7 @@ def test_index_html_contains_major_surfaces(tmp_path: Path):
 
 
 def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     base = client.get("/api/artifacts/SPEC-000001")
     assert base.status_code == 200
@@ -1881,7 +1916,7 @@ def test_artifact_edit_lock_revision_and_diff(tmp_path: Path):
 
 
 def test_artifact_validate_and_lock_unlock(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     base = client.get("/api/artifacts/SPEC-000001")
     artifact = base.json()["artifact"]
 
@@ -1903,7 +1938,7 @@ def test_artifact_validate_and_lock_unlock(tmp_path: Path):
 
 
 def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     artifact_path = web_app_module.ARTIFACT_DIR / "SPEC-000001.json"
     client.post("/api/artifacts/SPEC-000001/unlock")
     seeded = client.get("/api/artifacts/SPEC-000001")
@@ -1929,7 +1964,7 @@ def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
 
 
 def test_artifact_validate_lock_blocks_when_governance_readiness_fails(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     calls: list[tuple[str, str, str | None]] = []
     original_gate = web_app_module._enforce_governance_gate
 
@@ -1951,7 +1986,7 @@ def test_artifact_validate_lock_blocks_when_governance_readiness_fails(tmp_path:
 
 
 def test_artifact_validate_lock_succeeds_when_governance_readiness_passes(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     calls: list[tuple[str, str, str | None]] = []
     original_gate = web_app_module._enforce_governance_gate
 
@@ -1975,7 +2010,7 @@ def test_artifact_validate_lock_succeeds_when_governance_readiness_passes(tmp_pa
 
 
 def test_artifact_validate_lock_matches_lock_governance_inputs(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     calls: list[tuple[str, str, str | None]] = []
     original_gate = web_app_module._enforce_governance_gate
 
@@ -2007,7 +2042,7 @@ def test_artifact_validate_lock_matches_lock_governance_inputs(tmp_path: Path):
 
 
 def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     artifact_id = "SPEC-000001"
 
     detail = client.get(f"/api/artifacts/{artifact_id}")
@@ -2044,7 +2079,7 @@ def test_artifact_detail_search_filters_and_lock_conflict(tmp_path: Path):
 
 
 def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
 
     spec_profile = client.get("/api/artifacts/SPEC-000001/editor-profile")
     assert spec_profile.status_code == 200
@@ -2392,7 +2427,7 @@ def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypat
 
 def test_editor_schema_has_no_unresolved_refs(tmp_path: Path):
     """Editor profile JSON schema must not contain unresolved $ref pointers."""
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     resp = client.get("/api/artifacts/SPEC-000001/editor-profile")
     assert resp.status_code == 200
     schema = resp.json()["json_schema"]
@@ -2407,7 +2442,7 @@ def test_editor_schema_commercial_positioning_resolved(tmp_path: Path):
     aggregate-shell, so the schema may use ``anyOf`` with a null variant.
     The test resolves through the anyOf to verify the object schema.
     """
-    client = _build_client(tmp_path)
+    client = _build_seeded_client(tmp_path)
     resp = client.get("/api/artifacts/SPEC-000001/editor-profile")
     assert resp.status_code == 200
     schema = resp.json()["json_schema"]

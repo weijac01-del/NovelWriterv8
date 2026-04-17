@@ -50,5 +50,6 @@
   "midpoint_turn": "Signal reveals betrayal.",
   "parent_blueprint_id": "SPEC-000001",
   "theme_statement": "Trust under pressure.",
-  "twist_budget": 2
+  "twist_budget": 2,
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

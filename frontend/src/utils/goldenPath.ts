@@ -122,8 +122,8 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
         id: stage.stage,
         label: stage.stage,
         status: mapStageStatus(stage.status),
-        tokens: 0,
-        cost: 0,
+        tokens: stage.token_usage ?? null,
+        cost: stage.cost ?? null,
       })),
       edges: session.stages.slice(1).map((stage, index) => ({
         source: session.stages[index].stage,

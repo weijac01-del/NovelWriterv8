@@ -47,6 +47,18 @@ def _build_client(tmp_path: Path) -> TestClient:
     return TestClient(app)
 
 
+def _build_seeded_client(tmp_path: Path) -> TestClient:
+    """Build a test client with the demo project explicitly seeded.
+
+    Tests that access demo artifact IDs (SPEC-000001, MANU-000001, etc.) must use
+    this helper instead of _build_client to prevent reliance on silent demo fallbacks.
+    """
+    client = _build_client(tmp_path)
+    seed = client.post("/api/demo/seed")
+    assert seed.status_code == 200, f"Demo seed failed: {seed.text}"
+    return client
+
+
 def _get_manuscript_artifact(client: TestClient, artifact_id: str = "MANU-000001") -> dict:
     resp = client.get(f"/api/artifacts/{artifact_id}")
     assert resp.status_code == 200, f"Expected 200, got {resp.status_code}: {resp.text}"
@@ -67,7 +79,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """An artifact ID that does not exist must not receive an editable profile."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         resp = client.get("/api/artifacts/UNKNOWN-DOES-NOT-EXIST-999/editor-profile")
         assert resp.status_code in {404, 422}, (
             f"Unknown artifact must return 404 or 422, not {resp.status_code}. "
@@ -78,7 +90,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """Novel spec artifacts must return a structured profile with real schema."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         resp = client.get(f"/api/artifacts/{ARCHIVE_SIEGE_SPEC_ID}/editor-profile")
         assert resp.status_code == 200
         profile = resp.json()
@@ -132,7 +144,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """Manuscript artifacts must return a profile with manuscript_field explicitly set."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         manu_id = ARCHIVE_SIEGE_MANUSCRIPT_IDS[0]
         resp = client.get(f"/api/artifacts/{manu_id}/editor-profile")
         assert resp.status_code == 200
@@ -157,7 +169,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """The profile's manuscript_field must match the canonical 'manuscript_html' key."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         manu_id = ARCHIVE_SIEGE_MANUSCRIPT_IDS[0]
         resp = client.get(f"/api/artifacts/{manu_id}/editor-profile")
         assert resp.status_code == 200
@@ -178,7 +190,7 @@ class TestEditorProfileEndpointStrictness:
         WILL FAIL pre-demolition if the implementation uses _manuscript_text_field() which
         falls back to 'manuscript.html' or 'draft_text' depending on payload shape.
         """
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         manu_id = ARCHIVE_SIEGE_MANUSCRIPT_IDS[0]
 
         # Get current artifact and strip the canonical field to simulate missing manuscript_html
@@ -206,7 +218,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """Artifacts with unsupported/unknown types must return 422, not a catch-all profile."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         # Write an artifact with an unsupported type directly to disk
         artifact_dir = web_app_module.ARTIFACT_DIR
         artifact_id = "CUSTOM-UNSUPPORTED-001"
@@ -246,7 +258,7 @@ class TestEditorProfileEndpointStrictness:
         self, tmp_path: Path
     ) -> None:
         """supported_modes must be a specific, non-empty list — not an invented fallback."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         resp = client.get(f"/api/artifacts/{ARCHIVE_SIEGE_SPEC_ID}/editor-profile")
         assert resp.status_code == 200
         profile = resp.json()
@@ -272,7 +284,7 @@ class TestManuscriptSaveStrictness:
 
     def test_missing_manuscript_html_is_rejected(self, tmp_path: Path) -> None:
         """Saving a manuscript artifact without manuscript_html must be rejected."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         payload = {k: v for k, v in body.items() if k != "manuscript_html"}
         resp = client.post(
@@ -286,7 +298,7 @@ class TestManuscriptSaveStrictness:
 
     def test_non_string_manuscript_html_dict_is_rejected(self, tmp_path: Path) -> None:
         """A manuscript payload where manuscript_html is a dict must be rejected."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = {"nested": "<p>wrong shape</p>"}
         resp = client.post(
@@ -299,7 +311,7 @@ class TestManuscriptSaveStrictness:
 
     def test_non_string_manuscript_html_list_is_rejected(self, tmp_path: Path) -> None:
         """A manuscript payload where manuscript_html is a list must be rejected."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = ["<p>part one</p>", "<p>part two</p>"]
         resp = client.post(
@@ -312,7 +324,7 @@ class TestManuscriptSaveStrictness:
 
     def test_non_string_manuscript_html_integer_is_rejected(self, tmp_path: Path) -> None:
         """A manuscript payload where manuscript_html is an integer must be rejected."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = 42
         resp = client.post(
@@ -325,7 +337,7 @@ class TestManuscriptSaveStrictness:
 
     def test_none_manuscript_html_is_rejected(self, tmp_path: Path) -> None:
         """A manuscript payload where manuscript_html is null/None must be rejected."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = None
         resp = client.post(
@@ -340,7 +352,7 @@ class TestManuscriptSaveStrictness:
         self, tmp_path: Path
     ) -> None:
         """Non-canonical manuscript.html nested shape must be rejected, not coerced."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         payload = {k: v for k, v in body.items() if k != "manuscript_html"}
         payload["manuscript"] = {"html": "<p>Rewritten prose.</p>"}
@@ -358,7 +370,7 @@ class TestManuscriptSaveStrictness:
 
     def test_valid_string_manuscript_html_is_accepted(self, tmp_path: Path) -> None:
         """A valid string manuscript_html must be accepted."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = "<p>Valid chapter prose.</p>"
         resp = client.post(
@@ -378,7 +390,7 @@ class TestManuscriptSaveStrictness:
         This test verifies that validation catches blank content — it must not silently
         treat a blank editor surface as a successfully edited manuscript.
         """
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = "   "  # whitespace-only
         resp = client.post(
@@ -406,7 +418,7 @@ class TestSaveDiffIdentityStrictness:
         self, tmp_path: Path
     ) -> None:
         """Saving an artifact must return the same or a derived artifact_id."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         resp = client.post(
             "/api/artifacts/MANU-000001",
@@ -424,7 +436,7 @@ class TestSaveDiffIdentityStrictness:
         self, tmp_path: Path
     ) -> None:
         """Diff endpoint must work when both revisions are valid and comparable."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
 
         # Create a second revision to diff against
         body = _get_manuscript_artifact(client)
@@ -449,7 +461,7 @@ class TestSaveDiffIdentityStrictness:
         self, tmp_path: Path
     ) -> None:
         """create_revision=True must produce a new child ID, not reuse the parent ID."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         body = _get_manuscript_artifact(client)
         body["manuscript_html"] = "<p>Prose for new revision.</p>"
         resp = client.post(
@@ -477,7 +489,7 @@ class TestProfileDetailConsistency:
         self, tmp_path: Path
     ) -> None:
         """Manuscript artifact detail.type and profile.canonical_mode must be consistent."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         manu_id = ARCHIVE_SIEGE_MANUSCRIPT_IDS[0]
 
         detail_resp = client.get(f"/api/artifacts/{manu_id}")
@@ -499,7 +511,7 @@ class TestProfileDetailConsistency:
         self, tmp_path: Path
     ) -> None:
         """Novel spec detail.type and profile.canonical_mode must be consistent."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
 
         detail_resp = client.get(f"/api/artifacts/{ARCHIVE_SIEGE_SPEC_ID}")
         assert detail_resp.status_code == 200
@@ -521,7 +533,7 @@ class TestProfileDetailConsistency:
     ) -> None:
         """Profile.manuscript_field must point to a key that actually exists in the
         artifact's payload and contains a string value."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
         manu_id = ARCHIVE_SIEGE_MANUSCRIPT_IDS[0]
 
         detail_resp = client.get(f"/api/artifacts/{manu_id}")
@@ -553,7 +565,7 @@ class TestProfileDetailConsistency:
     ) -> None:
         """A structured profile's json_schema must be non-trivial — it must have
         at least the expected top-level properties for the artifact type."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
 
         profile_resp = client.get(f"/api/artifacts/{ARCHIVE_SIEGE_SPEC_ID}/editor-profile")
         assert profile_resp.status_code == 200
@@ -582,7 +594,7 @@ class TestProfileDetailConsistency:
         self, tmp_path: Path
     ) -> None:
         """Profile.artifact_type must match the artifact's metadata.type from detail."""
-        client = _build_client(tmp_path)
+        client = _build_seeded_client(tmp_path)
 
         detail_resp = client.get(f"/api/artifacts/{ARCHIVE_SIEGE_SPEC_ID}")
         assert detail_resp.status_code == 200

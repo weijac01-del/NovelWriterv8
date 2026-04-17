@@ -15,7 +15,7 @@ vi.mock('../api/client', () => ({
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: () => ({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Archive Siege',
+    currentProjectTitle: 'Test Novel',
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,

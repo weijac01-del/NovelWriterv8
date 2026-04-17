@@ -131,7 +131,7 @@ export const useModeStore = create<ModeState>()(
         set({
           storedMode: (rawMode as WorkflowMode) ?? null,
           effectiveMode: effective,
-          policy: policy ?? getFallbackPolicy(effective),
+          policy: policy ?? null,
           hydrated: hasRealPolicy,
         });
       },

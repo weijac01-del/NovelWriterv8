@@ -46,5 +46,6 @@
   },
   "parent_blueprint_id": "SPEC-000001",
   "pov_plan": "Single POV",
-  "target_word_count": 80000
+  "target_word_count": 80000,
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

@@ -4307,7 +4307,11 @@ def _list_runtime_runs(
             continue
         rows.append(enriched)
 
-    for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
+    # Only include the Archive Siege demo session when it has been explicitly seeded.
+    # This prevents the demo run from silently appearing in the runs list for users
+    # who have not bootstrapped the demo via POST /api/demo/seed.
+    demo_sessions = [_archive_siege_session_state()] if _archive_siege_demo_seeded() else []
+    for session in [*demo_sessions, *_list_golden_path_sessions()]:
         enriched = _golden_path_run_row(session)
         if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
             continue
@@ -5022,6 +5026,7 @@ def _archive_siege_metadata(
 
 def _archive_siege_spec_payload() -> dict[str, Any]:
     payload = json.loads((EXAMPLE_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+    payload.pop("_example_context", None)
     payload["metadata"]["id"] = ARCHIVE_SIEGE_SPEC_ID
     payload["metadata"]["status"] = "locked"
     payload["metadata"]["summary"] = "Archive Siege locked flagship Novel Spec."
@@ -6786,12 +6791,23 @@ def _project_id_for_seedable_artifact(artifact_id: str) -> str | None:
     return None
 
 
+def _archive_siege_demo_seeded() -> bool:
+    """Return True only when the Archive Siege demo has been explicitly bootstrapped.
+
+    Demo artifact fallbacks must never be served unless the demo was seeded
+    via POST /api/demo/seed.  Checking for the project-record file is the
+    minimal, safe proxy for that condition.
+    """
+    return _project_record_path(ARCHIVE_SIEGE_DEMO_PROJECT_ID).exists()
+
+
 def _load_artifact_for_read(artifact_id: str) -> dict:
     """Read-only artifact loader: never writes to disk.
 
-    Returns the artifact payload from disk if it exists, or from the
-    in-memory demo provider for known demo artifacts.  Raises 404 if
-    the artifact cannot be found by any read-only path.
+    Returns the artifact payload from disk if it exists.  For known demo
+    artifacts, falls back to the in-memory demo provider ONLY when the
+    demo project has been explicitly seeded (POST /api/demo/seed).  Raises
+    404 for any artifact that cannot be found by an authoritative path.
     """
     path = _artifact_path(artifact_id)
     if path.exists():
@@ -6799,50 +6815,28 @@ def _load_artifact_for_read(artifact_id: str) -> dict:
             return _archive_siege_active_spec()
         return json.loads(path.read_text(encoding="utf-8"))
 
-    # Fall back to in-memory demo payloads — no disk writes.
-    if _is_archive_siege_demo_artifact(artifact_id):
+    # Demo in-memory fallbacks are only valid after explicit seeding.
+    if _is_archive_siege_demo_artifact(artifact_id) and _archive_siege_demo_seeded():
         demo_payload = _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
         if demo_payload is not None:
             return demo_payload
 
-    if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
-        return _archive_siege_spec_payload()
-    if artifact_id in {
-        ARCHIVE_SIEGE_STRUCTURE_ID,
-        ARCHIVE_SIEGE_SCENE_PLAN_ID,
-        ARCHIVE_SIEGE_CHARACTER_MAP_ID,
-        ARCHIVE_SIEGE_RELATIONSHIP_MAP_ID,
-        ARCHIVE_SIEGE_WORLD_RULES_ID,
-        ARCHIVE_SIEGE_PLANNING_NOTES_ID,
-        ARCHIVE_SIEGE_PLANNING_BOARD_ID,
-    }:
-        payload = _archive_siege_predraft_artifacts().get(artifact_id)
-        if payload is not None:
-            return payload
-    if artifact_id == "MANU-000001":
-        return {
-            "metadata": {
-                "id": artifact_id,
-                "type": "manuscript",
-                "status": "active",
-                "version": "v1.0",
-                "created": "2026-01-01",
-                "updated": "2026-01-01",
-                "depends_on": ["SPEC-000001"],
-                "tags": ["manuscript", "chapter"],
-                "provenance": {"source": "generated", "rights": "owned"},
-                "summary": "Opening chapter manuscript artifact.",
-            },
-            "chapter_number": 1,
-            "title": "Chapter One",
-            "manuscript_html": "<p>Rain found the station long before dawn.</p>",
-            "lock_status": "unlocked",
-            "revision_id": artifact_id,
-            "parent_revision": None,
-            "revision_history": [artifact_id],
-            "updated_by": "system-seed",
-            "updated_at": datetime.now(tz=UTC).isoformat(),
-        }
+        if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
+            return _archive_siege_spec_payload()
+        if artifact_id in {
+            ARCHIVE_SIEGE_STRUCTURE_ID,
+            ARCHIVE_SIEGE_SCENE_PLAN_ID,
+            ARCHIVE_SIEGE_CHARACTER_MAP_ID,
+            ARCHIVE_SIEGE_RELATIONSHIP_MAP_ID,
+            ARCHIVE_SIEGE_WORLD_RULES_ID,
+            ARCHIVE_SIEGE_PLANNING_NOTES_ID,
+            ARCHIVE_SIEGE_PLANNING_BOARD_ID,
+        }:
+            payload = _archive_siege_predraft_artifacts().get(artifact_id)
+            if payload is not None:
+                return payload
+        if artifact_id in ARCHIVE_SIEGE_MANUSCRIPT_IDS and _archive_siege_demo_seeded():
+            return _archive_siege_demo_provider().seed_artifacts().get(artifact_id) or {}
 
     project_id = _project_id_for_seedable_artifact(artifact_id)
     if project_id:
@@ -7660,7 +7654,9 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
                     producer_type=step.step_type,
                 )
 
-    for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
+    # Only include the Archive Siege demo session in artifact refs when explicitly seeded.
+    demo_sessions_for_refs = [_archive_siege_session_state()] if _archive_siege_demo_seeded() else []
+    for session in [*demo_sessions_for_refs, *_list_golden_path_sessions()]:
         project_id = _golden_path_session_project_id(session)
         checkpoint_id = session.run_id
         detail = _golden_path_detail_payload(session)
@@ -11853,7 +11849,11 @@ def create_app() -> FastAPI:
     def create_run(request: RunRequest) -> dict:
         graph = _load_graph(request.pipeline)
         run_id = _new_id("RUN")
+        # This endpoint uses a mock execution engine (development/testing only).
+        # It does not perform real AI generation and must not be mistaken for
+        # production pipeline execution.
         execution_mode = "mock_deterministic"
+        is_mock_run = True
         EVENT_BUS.publish(
             run_id,
             {
@@ -11862,6 +11862,7 @@ def create_app() -> FastAPI:
                 "pipeline": request.pipeline,
                 "project_id": request.project_id,
                 "execution_mode": execution_mode,
+                "is_mock_run": is_mock_run,
                 "timestamp": datetime.now(tz=UTC).isoformat(),
             },
         )
@@ -11873,6 +11874,7 @@ def create_app() -> FastAPI:
                     "type": "run_started",
                     "run_id": run_id,
                     "execution_mode": execution_mode,
+                    "is_mock_run": is_mock_run,
                     "timestamp": datetime.now(tz=UTC).isoformat(),
                 },
             )
@@ -11894,6 +11896,7 @@ def create_app() -> FastAPI:
                         "failure_step": "engine_unavailable",
                         "error": str(exc),
                         "execution_mode": execution_mode,
+                        "is_mock_run": is_mock_run,
                         "timestamp": datetime.now(tz=UTC).isoformat(),
                     },
                 )
@@ -11909,6 +11912,7 @@ def create_app() -> FastAPI:
                         "tokens": step.token_count,
                         "cost": step.cost_estimate,
                         "execution_mode": execution_mode,
+                        "is_mock_run": is_mock_run,
                         "timestamp": datetime.now(tz=UTC).isoformat(),
                     },
                 )
@@ -11920,6 +11924,7 @@ def create_app() -> FastAPI:
                     "success": trace.success,
                     "failure_step": trace.failure_step,
                     "execution_mode": execution_mode,
+                    "is_mock_run": is_mock_run,
                     "timestamp": datetime.now(tz=UTC).isoformat(),
                 },
             )
@@ -11929,8 +11934,11 @@ def create_app() -> FastAPI:
             "run_id": run_id,
             "status": "queued",
             "execution_mode": execution_mode,
+            "is_mock_run": is_mock_run,
             "execution_notice": (
-                "This run uses the deterministic mock execution provider in this environment."
+                "DEVELOPMENT ONLY: This run uses the deterministic mock execution provider."
+                " It does not perform real AI generation. Do not treat mock run output as"
+                " authoritative production results."
             ),
         }
 

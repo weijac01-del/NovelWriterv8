@@ -40,7 +40,7 @@ describe('Blueprint structured coverage and completion', () => {
       section!,
       { artifact_id: 'SPEC-1' },
       {
-        title: 'Archive Siege',
+        title: 'Test Novel',
         genre: 'Thriller',
         premise: 'A city archive turns predatory.',
         logline: 'A records clerk must stop a truth war.',
@@ -56,7 +56,7 @@ describe('Blueprint structured coverage and completion', () => {
       section!,
       { artifact_id: 'SPEC-1' },
       {
-        title: 'Archive Siege',
+        title: 'Test Novel',
         genre: 'Thriller',
         audience: 'Adult thriller readers',
         premise: 'A city archive turns predatory.',

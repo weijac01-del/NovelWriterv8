@@ -357,5 +357,6 @@
       "changed_at": "2026-03-27T12:30:00+00:00",
       "note": "Continuity and QA resolved."
     }
-  ]
+  ],
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

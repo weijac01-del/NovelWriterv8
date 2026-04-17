@@ -789,6 +789,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <Link to={planningLink} className="btn btn-secondary" data-testid="open-planning-studio">
           📋 Open Planning Studio
         </Link>
+        <Link to={projectPath('/analytics')} className="btn btn-secondary" data-testid="open-progress-quality">
+          📊 Progress & Quality
+        </Link>
         <Link to={exportLink} className="btn btn-secondary" data-testid="open-release-readiness">
           📦 Open Release Readiness
         </Link>

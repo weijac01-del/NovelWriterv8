@@ -332,18 +332,18 @@ class TestSceneEngine:
     def sample_spec(self):
         from novelwriter.models import NovelSpec
 
-        return NovelSpec.model_validate(
-            json.loads(
-                (
-                    Path(__file__).resolve().parents[1]
-                    / "pipeline"
-                    / "03_PIPELINE"
-                    / "schemas"
-                    / "examples"
-                    / "novel_spec.json"
-                ).read_text(encoding="utf-8")
-            )
+        raw = json.loads(
+            (
+                Path(__file__).resolve().parents[1]
+                / "pipeline"
+                / "03_PIPELINE"
+                / "schemas"
+                / "examples"
+                / "novel_spec.json"
+            ).read_text(encoding="utf-8")
         )
+        raw.pop("_example_context", None)
+        return NovelSpec.model_validate(raw)
 
     def test_arc_decomposer(self, sample_spec):
         from novelwriter.scene_engine import ArcDecomposer

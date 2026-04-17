@@ -14,10 +14,10 @@ const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
 };
 
 const QUICK_SEARCH_SUGGESTIONS = [
-  'Chapter 12 draft',
-  'Archive Siege chapter packet',
+  'Chapter draft',
   'Latest editorial review',
-  'Runtime Quick Draft run',
+  'Planning document',
+  'Character document',
 ];
 
 export function SearchPage() {

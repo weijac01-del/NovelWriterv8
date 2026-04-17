@@ -3,6 +3,8 @@ type LegacySectionState = 'in_progress' | 'complete';
 export interface LegacyBlueprintSectionFallback {
   preview: string;
   state: LegacySectionState;
+  /** Always true — marks this as a legacy-derived provisional preview, not loaded child-document truth. */
+  isLegacy: true;
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -37,7 +39,7 @@ function blueprintSummary(
     notes[0] ?? null,
   ]);
   return preview
-    ? { preview, state: 'in_progress' }
+    ? { preview, state: 'in_progress', isLegacy: true }
     : null;
 }
 
@@ -58,6 +60,7 @@ function storyStructureSummary(
   return {
     preview,
     state: beatScaffold.length >= 3 && asString(structureModel?.framework_notes) ? 'complete' : 'in_progress',
+    isLegacy: true,
   };
 }
 
@@ -82,6 +85,7 @@ function castSummary(
   return {
     preview,
     state: characters.length >= 2 && relationships.length > 0 ? 'complete' : 'in_progress',
+    isLegacy: true,
   };
 }
 
@@ -101,6 +105,7 @@ function worldSummary(
   return {
     preview,
     state: entries.length > 0 ? 'complete' : 'in_progress',
+    isLegacy: true,
   };
 }
 
@@ -122,6 +127,7 @@ function chapterSpineSummary(
   return {
     preview,
     state: rows.length >= 3 ? 'complete' : 'in_progress',
+    isLegacy: true,
   };
 }
 
@@ -145,7 +151,7 @@ function styleSummary(
     modeNote,
   ]);
   return preview
-    ? { preview, state: 'in_progress' }
+    ? { preview, state: 'in_progress', isLegacy: true }
     : null;
 }
 
@@ -163,6 +169,7 @@ function revisionSummary(
   return {
     preview,
     state: passes.length > 0 ? 'complete' : 'in_progress',
+    isLegacy: true,
   };
 }
 

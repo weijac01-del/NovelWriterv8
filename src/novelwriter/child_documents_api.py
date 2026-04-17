@@ -230,8 +230,9 @@ async def migrate_blueprint(
     Extracts inline substantive content into first-class child documents,
     stores them, and returns the migration result.
     """
+    blueprint = {k: v for k, v in body.blueprint.items() if k != "_example_context"}
     try:
-        spec = NovelSpec.model_validate(body.blueprint)
+        spec = NovelSpec.model_validate(blueprint)
     except Exception as exc:
         raise HTTPException(status_code=422, detail=f"Invalid Blueprint: {exc}") from exc
 
@@ -470,6 +471,7 @@ async def save_child_document(
     else:
         payload = body
 
+    payload.pop("_example_context", None)
     model = SCHEMA_MODEL_REGISTRY.get(document_type)
     if model is None:
         raise HTTPException(status_code=500, detail=f"No model for {document_type}")

@@ -23,7 +23,7 @@ vi.mock('../api/client', () => ({
     artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
   }),
   getArtifactDetail: vi.fn().mockResolvedValue({
-    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
+    artifact: { title: 'Test Novel', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
   }),
   getChapterPackets: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
@@ -83,7 +83,7 @@ vi.mock('../api/client', () => ({
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: () => ({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Archive Siege',
+    currentProjectTitle: 'Test Novel',
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,
@@ -369,7 +369,7 @@ describe('Writing Studio', () => {
       if (artifactId === 'SPEC-001') {
         return {
           artifact: {
-            metadata: { summary: 'Archive Siege locked flagship Blueprint.' },
+            metadata: { summary: 'Locked test Blueprint.' },
             governance: { notes: ['Blueprint remains locked for downstream review.'] },
             mode_metadata: { mode_note: 'Keep the suspense-clipped line pressure visible.' },
           },

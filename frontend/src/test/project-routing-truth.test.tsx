@@ -63,7 +63,7 @@ describe('project routing truth', () => {
 
   it('dashboard_recent_run_without_project_id_stays_project_agnostic', async () => {
     const user = userEvent.setup();
-    const { DashboardPage } = await import('../pages/DashboardPage');
+    const { RunsPage } = await import('../pages/RunsPage');
 
     vi.mocked(getRuns).mockResolvedValue({
       runs: [
@@ -80,17 +80,14 @@ describe('project routing truth', () => {
 
     renderWithProviders(
       <Routes>
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/runs" element={<RunsPage />} />
         <Route path="/new-run" element={<LocationEcho />} />
       </Routes>,
-      ['/dashboard'],
+      ['/runs'],
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
     );
 
-    // Workflow History is closed by default; open it to reveal the run list
-    await waitFor(() => expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: /Workflow History/i }));
-
+    // Workflow History is the page heading — runs are shown directly without an accordion
     await waitFor(() => expect(screen.getByText('RUN-UNSCOPED')).toBeInTheDocument());
     await user.click(screen.getByRole('button', { name: 'Open Workflow' }));
 

@@ -56,5 +56,6 @@
       "rule": "Official records flow through a provenance chain.",
       "rule_id": "WRLD-000001"
     }
-  ]
+  ],
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

@@ -81,7 +81,7 @@ describe('workstationReferences', () => {
   it('builds blueprint section references from spec fields and child docs', () => {
     const refs = buildBlueprintSectionReferences({
       specDetail: {
-        title: 'Archive Siege',
+        title: 'Test Novel',
         genre: 'Thriller',
         premise: 'A city archive is weaponized.',
         tone: 'Pressured',

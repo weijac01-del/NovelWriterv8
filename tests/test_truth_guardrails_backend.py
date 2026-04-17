@@ -72,6 +72,33 @@ def test_projects_list_does_not_auto_seed_demo_records(tmp_path: Path):
     assert ARCHIVE_SIEGE_DEMO_PROJECT_ID not in project_ids
 
 
+def test_demo_artifacts_return_404_before_explicit_seed(tmp_path: Path):
+    """Demo artifact IDs must return 404 before POST /api/demo/seed is called.
+
+    This is the core silent-substitution guardrail: demo in-memory payloads
+    must never be silently returned as authoritative artifact truth before
+    the demo has been explicitly bootstrapped.
+    """
+    client = _build_client(tmp_path)
+    for artifact_id in ["SPEC-000001", "STRUCT-000001", "SCENES-000001"]:
+        resp = client.get(f"/api/artifacts/{artifact_id}")
+        assert resp.status_code == 404, (
+            f"Demo artifact {artifact_id} must return 404 before seeding, "
+            f"got {resp.status_code}"
+        )
+
+
+def test_demo_run_does_not_appear_in_runs_list_before_seed(tmp_path: Path):
+    """GET /api/runs must not surface the demo run before POST /api/demo/seed."""
+    client = _build_client(tmp_path)
+    resp = client.get("/api/runs")
+    assert resp.status_code == 200
+    run_ids = [r["checkpoint_id"] for r in resp.json()["runs"]]
+    assert "GPRUN-ARCHIVE-SIEGE" not in run_ids, (
+        "Demo run must not appear in runs list before explicit seeding"
+    )
+
+
 def test_project_load_missing_returns_404_without_creating_state(tmp_path: Path):
     """GET /api/projects/{id} for a missing project returns 404 and creates
     no state on disk."""
@@ -120,30 +147,44 @@ def test_artifact_detail_get_does_not_create_files_for_demo_artifacts(tmp_path: 
     )
 
 
-def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
-    """GET /api/artifacts/SPEC-000001 should return the demo spec payload
-    from in-memory data, without persisting it to the artifact directory."""
+def test_artifact_detail_get_requires_explicit_demo_seed_before_returning_demo_spec(tmp_path: Path):
+    """GET /api/artifacts/SPEC-000001 must return 404 before demo seeding.
+
+    Demo artifacts must not be served from in-memory fallbacks in unseeded state.
+    After explicit POST /api/demo/seed, the spec is available on disk and can be read.
+    """
     client = _build_client(tmp_path)
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     spec_path = artifact_dir / "SPEC-000001.json"
     assert not spec_path.exists(), "Precondition: spec file should not exist yet"
 
-    resp = client.get("/api/artifacts/SPEC-000001")
-    assert resp.status_code == 200
+    # Before seeding: demo artifacts must not be served (no silent substitution)
+    resp_before = client.get("/api/artifacts/SPEC-000001")
+    assert resp_before.status_code == 404, (
+        "Demo spec must return 404 before explicit seeding — not silently served from memory"
+    )
+    assert not spec_path.exists(), "No file must be created on a 404 response"
 
-    body = resp.json()
+    # After explicit seeding via POST /api/demo/seed:
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    resp_after = client.get("/api/artifacts/SPEC-000001")
+    assert resp_after.status_code == 200
+    body = resp_after.json()
     assert body["artifact_id"] == "SPEC-000001"
     assert body["type"] == "novel_spec"
-    # The spec must NOT have been persisted to disk
-    assert not spec_path.exists(), (
-        "GET /api/artifacts/SPEC-000001 created the spec file on disk"
-    )
 
 
 def test_artifact_history_get_does_not_create_files(tmp_path: Path):
     """GET /api/artifacts/{id}/history must not write to disk."""
     client = _build_client(tmp_path)
+
+    # Seed demo first so the artifact is accessible
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
 
@@ -160,6 +201,10 @@ def test_artifact_history_get_does_not_create_files(tmp_path: Path):
 def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
     """GET /api/artifacts/{id}/diff/{other} must not write to disk."""
     client = _build_client(tmp_path)
+
+    # Seed demo first so the artifact is accessible
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
@@ -515,3 +560,26 @@ def test_new_chapter_packets_start_neutral_until_authoritative_actions(
     assert any(
         "not been bootstrapped" in b for b in body["release_state"]["blockers"]
     )
+
+
+# ---------------------------------------------------------------------------
+# Mock execution truth
+# ---------------------------------------------------------------------------
+
+
+def test_post_runs_labels_mock_execution_explicitly(tmp_path: Path):
+    """POST /api/runs must explicitly label mock execution runs as development-only.
+
+    The execution_notice must be clear that the run does not perform real AI generation.
+    The is_mock_run flag must be present and True.
+    """
+    client = _build_client(tmp_path)
+
+    resp = client.post("/api/runs", json={"pipeline": "chapter", "project_id": "TEST-PROJ"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["execution_mode"] == "mock_deterministic"
+    assert body["is_mock_run"] is True
+    assert "DEVELOPMENT ONLY" in body["execution_notice"]
+    assert "mock" in body["execution_notice"].lower()
+    assert "not perform real AI generation" in body["execution_notice"]

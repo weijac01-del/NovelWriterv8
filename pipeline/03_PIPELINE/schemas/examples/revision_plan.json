@@ -48,5 +48,6 @@
       "guardrail": "Do not collapse the institutional process into exposition.",
       "priority": "developmental"
     }
-  ]
+  ],
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

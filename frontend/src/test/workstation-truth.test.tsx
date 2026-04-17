@@ -25,7 +25,7 @@ vi.mock('../api/client', () => ({
     artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
   }),
   getArtifactDetail: vi.fn().mockResolvedValue({
-    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
+    artifact: { title: 'Test Novel', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
   }),
   getChapterPackets: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
@@ -87,7 +87,7 @@ vi.mock('../api/client', () => ({
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: vi.fn().mockReturnValue({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Archive Siege',
+    currentProjectTitle: 'Test Novel',
     currentProjectRecord: null,
     requestedProjectId: 'PROJ-001',
     routeProjectId: 'PROJ-001',

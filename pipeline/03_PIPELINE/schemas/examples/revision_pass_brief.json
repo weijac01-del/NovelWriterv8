@@ -52,5 +52,6 @@
   "target_document_ids": [
     "CH-001",
     "CH-002"
-  ]
+  ],
+  "_example_context": "Archive Siege demo example only. Not a neutral canonical schema template."
 }

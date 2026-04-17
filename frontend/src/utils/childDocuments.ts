@@ -254,11 +254,11 @@ export function buildChildDocumentPayload(options: {
     governance: {
       lifecycle_state: 'active',
       review_state: 'unreviewed',
-      governing_state: 'governing',
+      governing_state: 'non_governing',
       freshness_state: 'fresh',
       readiness_state: 'not_checked',
       reconcile_state: 'not_required',
-      export_state: 'ready_with_warnings',
+      export_state: 'not_ready',
     },
     dependencies: [
       {

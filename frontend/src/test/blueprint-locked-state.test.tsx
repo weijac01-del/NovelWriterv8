@@ -17,7 +17,7 @@ import { getArtifacts, getArtifactDetail, listChildDocuments } from '../api/clie
 vi.mock('../hooks/useResolvedProject', () => ({
   useResolvedProject: () => ({
     currentProjectId: 'PROJ-001',
-    currentProjectTitle: 'Archive Siege',
+    currentProjectTitle: 'Test Novel',
     requestedProjectId: 'PROJ-001',
     resolution: 'resolved',
     hasProject: true,
@@ -40,7 +40,7 @@ describe('Blueprint locked-state behavior', () => {
     } as never);
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
-        title: 'Archive Siege',
+        title: 'Test Novel',
         genre: 'Thriller',
         premise: 'A city archive becomes a weapon.',
         setting: 'The National Archive district',
@@ -119,7 +119,7 @@ describe('Blueprint locked-state behavior', () => {
       if (artifactId === 'SPEC-001') {
         return {
           artifact: {
-            metadata: { summary: 'Archive Siege locked flagship Blueprint.' },
+            metadata: { summary: 'Locked test Blueprint.' },
             governance: { notes: ['Blueprint remains locked for downstream review.'] },
             mode_metadata: { mode_note: 'Keep the suspense-clipped line pressure visible.' },
           },

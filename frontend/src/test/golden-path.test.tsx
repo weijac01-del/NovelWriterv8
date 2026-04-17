@@ -1,3 +1,9 @@
+/**
+ * golden-path.test.tsx — Golden Path UI workflow tests.
+ *
+ * Tests here use generic mock data (not the Archive Siege demo project).
+ * They verify ordinary Golden Path UI behavior, not demo-seeded state.
+ */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -72,7 +78,7 @@ const awaitingResponse = {
   concept_candidates: [
     {
       concept: {
-        metadata: { id: 'CPT-001', summary: 'Archive Siege' },
+        metadata: { id: 'CPT-001', summary: 'Test concept' },
         logline: 'An archivist fights a memory startup rewriting town history.',
         target_audience: 'Adult commercial thriller readers',
         differentiation: 'Civic conspiracy through memory economics.',
@@ -100,8 +106,8 @@ const awaitingResponse = {
   auto_selected_concept_id: 'CPT-001',
   selected_concept_id: null,
   artifact_ids: ['PKT-001', 'PKT-002', 'CPT-001', 'CPT-002'],
-  project_id: 'PROJ-001',
-  project_title: 'Archive Siege',
+  project_id: 'TEST-PROJ-001',
+  project_title: 'Test Novel',
   spec_id: null,
   spec_locked: false,
   qa_passed: null,
@@ -146,8 +152,8 @@ const completedResponse = {
   auto_selected_concept_id: 'CPT-001',
   selected_concept_id: 'CPT-001',
   artifact_ids: ['CPT-001', 'SPEC-001', 'draft-ch1', 'qa-report'],
-  project_id: 'PROJ-001',
-  project_title: 'Archive Siege',
+  project_id: 'TEST-PROJ-001',
+  project_title: 'Test Novel',
   spec_id: 'SPEC-001',
   spec_locked: true,
   spec_summary: null,
@@ -284,7 +290,7 @@ describe('Golden Path — Concept Selection', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Choose Your Concept/)).toBeInTheDocument();
-      expect(screen.getByText('Archive Siege')).toBeInTheDocument();
+      expect(screen.getByText('Test concept')).toBeInTheDocument();
     });
   });
 
@@ -373,7 +379,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
 
     expect(container.querySelector('.gp-page--spec-review')).toBeTruthy();
     expect(container.querySelector('.gp-page-content--spec-review')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Edit in Blueprint/i })).toHaveAttribute('href', '/blueprint?project_id=PROJ-001&focus=SPEC-001');
+    expect(screen.getByRole('link', { name: /Edit in Blueprint/i })).toHaveAttribute('href', '/blueprint?project_id=TEST-PROJ-001&focus=SPEC-001');
 
     const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
     expect(lockButton).toBeDisabled();

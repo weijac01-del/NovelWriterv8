@@ -180,7 +180,7 @@ describe('artifact detail page', () => {
     const user = userEvent.setup();
     vi.mocked(getArtifactDetail).mockResolvedValueOnce({
       project_id: 'PROJ-001',
-      project_title: 'Archive Siege',
+      project_title: 'Test Novel',
       artifact: {
         metadata: { id: 'artifact-a', type: 'chapter_packet', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
         revision_id: 'rev-2',

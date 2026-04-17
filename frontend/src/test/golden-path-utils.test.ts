@@ -31,10 +31,10 @@ function makeSession(overrides: Partial<GoldenPathRunDetail> = {}): GoldenPathRu
 describe('golden path helper utilities', () => {
   it('builds a seed idea from non-empty launch inputs', () => {
     const seedIdea = buildSeedIdea({
-      projectName: 'Archive Siege',
+      projectName: 'Signal Fire',
       genre: 'Speculative Thriller',
-      themes: 'memory markets',
-      seed: 'History is being rewritten in real time',
+      themes: 'memory and loss',
+      seed: 'A cartographer finds maps that predict disasters',
       chapterCount: 6,
       useAiDrafting: true,
       structureModelId: '',
@@ -43,13 +43,13 @@ describe('golden path helper utilities', () => {
     });
 
     expect(seedIdea).toBe(
-      'History is being rewritten in real time. memory markets. Speculative Thriller. Archive Siege',
+      'A cartographer finds maps that predict disasters. memory and loss. Speculative Thriller. Signal Fire',
     );
   });
 
   it('falls back to the project name when optional launch fields are empty', () => {
     const seedIdea = buildSeedIdea({
-      projectName: 'Archive Siege',
+      projectName: 'Signal Fire',
       genre: '',
       themes: '',
       seed: '',
@@ -60,15 +60,15 @@ describe('golden path helper utilities', () => {
       wordCount: null,
     });
 
-    expect(seedIdea).toBe('Archive Siege');
+    expect(seedIdea).toBe('Signal Fire');
   });
 
   it('includes structure model label in seed idea when provided', () => {
     const seedIdea = buildSeedIdea({
-      projectName: 'Archive Siege',
+      projectName: 'Signal Fire',
       genre: 'Thriller',
       themes: '',
-      seed: 'History is being rewritten',
+      seed: 'A cartographer discovers predictive maps',
       chapterCount: 12,
       useAiDrafting: true,
       structureModelId: 'hero_journey',
@@ -77,7 +77,7 @@ describe('golden path helper utilities', () => {
     });
 
     expect(seedIdea).toBe(
-      "History is being rewritten. Structure: Hero's Journey. Thriller. Archive Siege",
+      "A cartographer discovers predictive maps. Structure: Hero's Journey. Thriller. Signal Fire",
     );
   });
 
@@ -178,5 +178,20 @@ describe('golden path helper utilities', () => {
     for (let i = 0; i < detail!.timeline.length; i++) {
       expect(detail!.timeline[i].status).toBe(detail!.graph.nodes[i].status);
     }
+  });
+
+  it('graph nodes carry real token/cost from stage data, not fabricated zeros', () => {
+    const sessionWithMetrics = makeSession({
+      stages: [
+        { stage: 'concept_evaluation', status: 'success', artifact_ids: [], summary: 'done', token_usage: 1500, cost: 0.003 },
+        { stage: 'drafting', status: 'success', artifact_ids: [], summary: 'drafted', token_usage: null, cost: null },
+      ],
+    });
+    const detail = sessionToRunDetail(sessionWithMetrics);
+    expect(detail?.graph.nodes[0].tokens).toBe(1500);
+    expect(detail?.graph.nodes[0].cost).toBe(0.003);
+    // When metrics are absent they must be null, not fabricated zeros
+    expect(detail?.graph.nodes[1].tokens).toBeNull();
+    expect(detail?.graph.nodes[1].cost).toBeNull();
   });
 });

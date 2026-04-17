@@ -284,7 +284,7 @@ describe('run detail page truth', () => {
       checkpoint: {
         checkpoint_id: 'GPRUN-LEGACY',
         project_id: 'PROJ-001',
-        project_title: 'Archive Siege',
+        project_title: 'Test Novel',
         created_at: '2026-01-15T10:00:00Z',
         graph_state: { status: 'completed' },
         step_records: [
