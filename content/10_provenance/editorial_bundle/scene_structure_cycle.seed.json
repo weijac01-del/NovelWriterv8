@@ -54,7 +54,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -109,7 +111,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -155,7 +159,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -201,7 +207,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -247,7 +255,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -293,7 +303,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -339,7 +351,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "scene_structure_cycle",
@@ -385,6 +399,8 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Strong structural craft source; current extraction based on archive-text access rather than publisher-hosted edition."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   }
 ]
