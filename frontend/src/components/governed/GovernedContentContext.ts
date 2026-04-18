@@ -1,12 +1,8 @@
 import { createContext } from 'react';
+import type { GovernedSurfaceName } from '../../api/client';
 import type { GovernedSurfaceBundle } from '../../types/api';
 
-export type GovernedSurfaceName =
-  | 'blueprint'
-  | 'guided_workflow'
-  | 'planning_studio'
-  | 'writing_studio'
-  | 'reference_panels';
+export type { GovernedSurfaceName };
 
 export interface GovernedContentMap {
   blueprint: GovernedSurfaceBundle | null;

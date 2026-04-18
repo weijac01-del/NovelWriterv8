@@ -27,7 +27,10 @@ export function SearchPage() {
   const initial = searchParams.get('q') ?? '';
   const [query, setQuery] = useState(initial);
   const [scope, setScope] = useState<'all' | 'run' | 'artifact'>('all');
-  const [recentQueries, setRecentQueries] = useState<string[]>([]);
+  const [recentQueries, setRecentQueries] = useState<string[]>(() => {
+    const trimmed = initial.trim();
+    return trimmed.length >= 2 ? [trimmed] : [];
+  });
 
   const applyQuery = (nextQuery: string) => {
     setQuery(nextQuery);
