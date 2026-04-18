@@ -12,8 +12,8 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 ## Last verified
 
 - Branch: PR #5 working branch
-- Verified on: 2026-04-14
-- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, tests, and active docs.
+- Verified on: 2026-04-18
+- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `tests/test_chapter_import.py`, `frontend/src/test/chapter-draft-import.test.tsx`, and active docs.
 
 ## What is true now
 
@@ -47,7 +47,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.
 - Writing Studio reference pane consumes Blueprint + Planning inventories plus compact governed writing cues as read-only context and provides owner-aware edit guidance.
 - Writing Studio fail-closed behavior includes explicit retry/blocked messaging when required chapter, planning, Blueprint, or reference data fails.
-- **V1 Chapter Draft Import is live**: when a chapter is open in Writing Studio, an "Import Chapter Draft" button appears in the editor header. Writers can upload a `.txt`, `.md`, or `.docx` file, preview extracted prose, choose Replace or Append mode, then commit via the normal chapter save path. No AI involvement, no mutation of Blueprint/Planning. Backend endpoint: `POST /api/workstation/chapter-import/preview`. Implementation: `src/novelwriter/imports/chapter_import.py`, `frontend/src/features/imports/ChapterDraftImportModal.tsx`. 50 backend tests, 13 frontend tests.
+- **V1 Chapter Draft Import is live**: when a chapter is open in Writing Studio, an "Import Chapter Draft" button appears in the editor header. Writers can upload a `.txt`, `.md`, or `.docx` file, preview extracted prose, choose Replace or Append mode, then commit via the normal chapter save path. The latest selected file owns preview state (stale async responses are ignored), failed append-save retries reuse the same composed content instead of duplicating imported prose, and sanitized zero-word imports are rejected as unusable. No AI involvement, no mutation of Blueprint/Planning. Backend endpoint: `POST /api/workstation/chapter-import/preview`. Implementation: `src/novelwriter/imports/chapter_import.py`, `frontend/src/features/imports/ChapterDraftImportModal.tsx`. 55 backend tests, 17 frontend tests.
 
 ### Fail-closed and governance-safety behavior
 - Display label formatters fail closed for unmapped statuses with explicit unknown-key labeling rather than silent title-casing.

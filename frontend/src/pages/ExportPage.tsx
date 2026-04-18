@@ -17,8 +17,6 @@ import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import {
-  formatArtifactType,
-  formatQueueState,
   formatSpecLockLabel,
 } from '../utils/displayLabels';
 import {

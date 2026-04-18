@@ -38,8 +38,10 @@ export function ChapterDraftImportModal({
   const [importMode, setImportMode] = useState<'replace' | 'append'>('replace');
   const [selectedFilename, setSelectedFilename] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewRequestIdRef = useRef(0);
 
   function reset() {
+    previewRequestIdRef.current += 1;
     setPreviewState({ kind: 'idle' });
     setCommitState({ kind: 'idle' });
     setImportMode('replace');
@@ -55,6 +57,7 @@ export function ChapterDraftImportModal({
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
+    const requestId = ++previewRequestIdRef.current;
 
     setSelectedFilename(file.name);
     setCommitState({ kind: 'idle' });
@@ -62,8 +65,10 @@ export function ChapterDraftImportModal({
 
     try {
       const data = await importChapterDraftPreview(file, projectId);
+      if (previewRequestIdRef.current !== requestId) return;
       setPreviewState({ kind: 'ready', data });
     } catch (err) {
+      if (previewRequestIdRef.current !== requestId) return;
       setPreviewState({
         kind: 'error',
         message: describeApiError(err instanceof Error ? err : new Error(String(err)), 'Import preview could not be generated.'),

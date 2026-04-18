@@ -1,8 +1,8 @@
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections: ["Last verified", "Writing Studio implementation truth"]
 active_issues_changes: []
-justification: "This follow-up is limited to frontend API-client/request typing and import regression tests for the existing V1 Chapter Draft Import behavior. It does not change product truth, open-issue status, or the writer-facing implementation claims already recorded in CURRENT_STATE."
-related_code_paths: ["frontend/src/api/client.ts", "frontend/src/test/chapter-draft-import.test.tsx"]
-verification_summary: ["pytest tests/test_chapter_import.py -q", "npx vitest run src/test/chapter-draft-import.test.tsx", "npx tsc -b --noEmit (still fails on pre-existing unused imports in frontend/src/pages/ExportPage.tsx)", "npx vite build"]
+justification: "PR #5 changes live Writing Studio behavior and this correction pass updates CURRENT_STATE to match the actual branch: stale preview responses are ignored, failed append-import retries are idempotent, sanitized zero-word imports are rejected, and the verified metadata/test-count claims are refreshed. This branch therefore has real current-state impact and is not a no_doc_impact case."
+related_code_paths: ["docs/CURRENT_STATE.md", "docs/status/DOC_IMPACT.yaml", "frontend/src/features/imports/ChapterDraftImportModal.tsx", "frontend/src/pages/WorkstationPage.tsx", "frontend/src/test/chapter-draft-import.test.tsx", "src/novelwriter/imports/chapter_import.py", "tests/test_chapter_import.py", "frontend/src/pages/ExportPage.tsx"]
+verification_summary: ["pytest tests/test_chapter_import.py -q", "npx vitest run src/test/chapter-draft-import.test.tsx", "npx tsc -b --noEmit", "npx vite build"]

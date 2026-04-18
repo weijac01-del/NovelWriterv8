@@ -35,6 +35,13 @@ type QueryFailure = {
   retry: () => void | Promise<unknown>;
 };
 
+type PendingImportAttempt = {
+  importedContent: string;
+  mode: 'replace' | 'append';
+  baseContent: string;
+  composedContent: string;
+};
+
 function countWordsFromHtml(value: string): number {
   return value
     .replace(/<[^>]+>/g, ' ')
@@ -98,6 +105,7 @@ function ChapterEditorPanel({
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
   const mountedRef = useRef(true);
+  const pendingImportAttemptRef = useRef<PendingImportAttempt | null>(null);
 
   useEffect(() => {
     latestContentRef.current = editorContent;
@@ -170,23 +178,45 @@ function ChapterEditorPanel({
   }, [runSave, saveState]);
 
   const handleImportConfirm = useCallback(async (importedContent: string, mode: 'replace' | 'append') => {
-    const currentContent = latestContentRef.current;
-    const shouldSeparate = mode === 'append' && hasMeaningfulHtmlContent(currentContent);
-    const newContent = mode === 'replace'
-      ? importedContent
-      : shouldSeparate
-        ? `${currentContent}<p></p>${importedContent}`
-        : importedContent;
+    const pendingAttempt = pendingImportAttemptRef.current;
+    const shouldReusePendingAttempt = pendingAttempt != null
+      && pendingAttempt.importedContent === importedContent
+      && pendingAttempt.mode === mode
+      && latestContentRef.current === pendingAttempt.composedContent;
+    const baseContent = shouldReusePendingAttempt
+      ? pendingAttempt.baseContent
+      : latestContentRef.current;
+    const shouldSeparate = mode === 'append' && hasMeaningfulHtmlContent(baseContent);
+    const newContent = shouldReusePendingAttempt
+      ? pendingAttempt.composedContent
+      : mode === 'replace'
+        ? importedContent
+        : shouldSeparate
+          ? `${baseContent}<p></p>${importedContent}`
+          : importedContent;
 
-    setEditorContent(newContent);
-    latestContentRef.current = newContent;
+    if (!shouldReusePendingAttempt) {
+      pendingImportAttemptRef.current = {
+        importedContent,
+        mode,
+        baseContent,
+        composedContent: newContent,
+      };
+      setEditorContent(newContent);
+      latestContentRef.current = newContent;
+    }
 
     if (autosaveTimeoutRef.current !== null) {
       window.clearTimeout(autosaveTimeoutRef.current);
       autosaveTimeoutRef.current = null;
     }
 
-    await runSave(newContent, 'manual', { rethrow: true });
+    try {
+      await runSave(newContent, 'manual', { rethrow: true });
+      pendingImportAttemptRef.current = null;
+    } catch (error) {
+      throw error;
+    }
   }, [runSave]);
 
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
@@ -231,7 +261,9 @@ function ChapterEditorPanel({
       <TiptapManuscriptEditor
         content={editorContent}
         onChange={(next) => {
+          pendingImportAttemptRef.current = null;
           setEditorContent(next);
+          latestContentRef.current = next;
           if (!inFlightSaveSourceRef.current) {
             setSaveState(next === lastSavedContent ? 'saved' : 'unsaved');
           }
@@ -261,7 +293,10 @@ function ChapterEditorPanel({
 
       <ChapterDraftImportModal
         open={importModalOpen}
-        onOpenChange={setImportModalOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) pendingImportAttemptRef.current = null;
+          setImportModalOpen(nextOpen);
+        }}
         projectId={projectId}
         currentHasContent={hasMeaningfulHtmlContent(editorContent)}
         onConfirm={handleImportConfirm}

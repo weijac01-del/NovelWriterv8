@@ -318,6 +318,10 @@ class TestExtractAndNormalize:
         assert "<script>" not in result["preview_content"]
         assert "Normal text." in result["preview_content"]
 
+    def test_rejects_textless_sanitized_markdown(self):
+        with pytest.raises(ValueError, match="usable prose"):
+            extract_and_normalize("diagram.md", b"![Diagram only](diagram.png)")
+
 
 # ---------------------------------------------------------------------------
 # API endpoint tests
@@ -327,17 +331,16 @@ class TestChapterImportApiEndpoint:
     """Integration tests for POST /api/workstation/chapter-import/preview."""
 
     @pytest.fixture()
-    def client(self, tmp_path):
-        import os
+    def client(self, tmp_path, monkeypatch):
         from novelwriter.web import app as web_app_module
         from fastapi.testclient import TestClient
 
-        os.environ["NOVELWRITER_QUEUE_MODE"] = "degraded_threadpool"
-        web_app_module.CHECKPOINT_DIR = tmp_path / "checkpoints"
-        web_app_module.EDITORIAL_DIR = tmp_path / "editorial"
-        web_app_module.BENCHMARK_DIR = tmp_path / "benchmarks"
-        web_app_module.ARTIFACT_DIR = tmp_path / "artifacts"
-        web_app_module.REPO_ROOT = tmp_path
+        monkeypatch.setenv("NOVELWRITER_QUEUE_MODE", "degraded_threadpool")
+        monkeypatch.setattr(web_app_module, "CHECKPOINT_DIR", tmp_path / "checkpoints")
+        monkeypatch.setattr(web_app_module, "EDITORIAL_DIR", tmp_path / "editorial")
+        monkeypatch.setattr(web_app_module, "BENCHMARK_DIR", tmp_path / "benchmarks")
+        monkeypatch.setattr(web_app_module, "ARTIFACT_DIR", tmp_path / "artifacts")
+        monkeypatch.setattr(web_app_module, "REPO_ROOT", tmp_path)
 
         for d in [
             web_app_module.CHECKPOINT_DIR,
@@ -415,6 +418,11 @@ class TestChapterImportApiEndpoint:
         resp = self._upload(client, "chapter.md", malicious, "text/markdown")
         assert resp.status_code == 200
         assert "<script>" not in resp.json()["preview_content"]
+
+    def test_textless_sanitized_markdown_returns_422(self, client):
+        resp = self._upload(client, "diagram.md", b"![Diagram only](diagram.png)", "text/markdown")
+        assert resp.status_code == 422
+        assert "usable prose" in resp.json()["detail"]
 
     def test_no_chapter_is_mutated_by_preview(self, client):
         """Preview endpoint must not write to any chapter — it is read-only extraction."""

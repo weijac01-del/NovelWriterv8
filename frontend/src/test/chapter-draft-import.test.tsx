@@ -20,6 +20,7 @@ import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
 import type { ChapterPacketListResponse } from '../types/api';
+import type { ChapterDraftImportPreviewResponse } from '../api/client';
 
 const addToastMock = vi.fn();
 
@@ -56,6 +57,16 @@ function buildChapterPacketsResponse(manuscriptHtml = '<p>Existing draft prose.<
     }],
     release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
   };
+}
+
+function createDeferred<T>() {
+  let resolve: (value: T | PromiseLike<T>) => void = () => {};
+  let reject: (reason?: unknown) => void = () => {};
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
 }
 
 vi.mock('../api/client', () => ({
@@ -287,6 +298,86 @@ describe('Chapter Draft Import — V1', () => {
     expect(screen.getByTestId('chapter-import-confirm')).toBeDisabled();
   });
 
+  it('keeps the latest overlapping preview success and ignores stale success responses', async () => {
+    const { importChapterDraftPreview } = await import('../api/client');
+    const first = createDeferred<ChapterDraftImportPreviewResponse>();
+    const second = createDeferred<ChapterDraftImportPreviewResponse>();
+    vi.mocked(importChapterDraftPreview)
+      .mockImplementationOnce(() => first.promise)
+      .mockImplementationOnce(() => second.promise);
+
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const fileInput = screen.getByTestId('chapter-import-file-input');
+    await user.upload(fileInput, new File(['File A'], 'chapter-a.txt', { type: 'text/plain' }));
+    await user.upload(fileInput, new File(['File B'], 'chapter-b.txt', { type: 'text/plain' }));
+
+    second.resolve({
+      ok: true,
+      filename: 'chapter-b.txt',
+      file_type: 'txt',
+      preview_content: '<p>Preview from B.</p>',
+      word_count: 3,
+      warnings: [],
+    });
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-content')).toHaveTextContent('Preview from B.'));
+    expect(screen.getByText('chapter-b.txt')).toBeInTheDocument();
+
+    first.resolve({
+      ok: true,
+      filename: 'chapter-a.txt',
+      file_type: 'txt',
+      preview_content: '<p>Preview from A.</p>',
+      word_count: 3,
+      warnings: [],
+    });
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-content')).toHaveTextContent('Preview from B.'));
+    expect(screen.queryByText('Preview from A.')).not.toBeInTheDocument();
+    expect(screen.getByText('chapter-b.txt')).toBeInTheDocument();
+  });
+
+  it('keeps the latest overlapping preview success and ignores stale errors', async () => {
+    const { importChapterDraftPreview } = await import('../api/client');
+    const first = createDeferred<ChapterDraftImportPreviewResponse>();
+    const second = createDeferred<ChapterDraftImportPreviewResponse>();
+    vi.mocked(importChapterDraftPreview)
+      .mockImplementationOnce(() => first.promise)
+      .mockImplementationOnce(() => second.promise);
+
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const fileInput = screen.getByTestId('chapter-import-file-input');
+    await user.upload(fileInput, new File(['File A'], 'chapter-a.txt', { type: 'text/plain' }));
+    await user.upload(fileInput, new File(['File B'], 'chapter-b.txt', { type: 'text/plain' }));
+
+    second.resolve({
+      ok: true,
+      filename: 'chapter-b.txt',
+      file_type: 'txt',
+      preview_content: '<p>Fresh preview.</p>',
+      word_count: 2,
+      warnings: [],
+    });
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-content')).toHaveTextContent('Fresh preview.'));
+
+    first.reject(new Error('Stale preview failure'));
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-content')).toHaveTextContent('Fresh preview.'));
+    expect(screen.queryByTestId('chapter-import-preview-error')).not.toBeInTheDocument();
+    expect(screen.queryByText('Stale preview failure')).not.toBeInTheDocument();
+  });
+
   it('shows a commit error when save fails and keeps the save-state UI honest', async () => {
     const { updateChapterPacket } = await import('../api/client');
     vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('save failed'));
@@ -314,6 +405,38 @@ describe('Chapter Draft Import — V1', () => {
     expect(screen.getByText('Save failed')).toBeInTheDocument();
     expect(screen.queryByText('Saved')).not.toBeInTheDocument();
     expect(addToastMock).toHaveBeenCalledWith('save failed', 'error');
+  });
+
+  it('does not duplicate appended prose when retrying after a failed import save', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const response = buildChapterPacketsResponse();
+    vi.mocked(updateChapterPacket)
+      .mockRejectedValueOnce(new Error('save failed'))
+      .mockResolvedValueOnce({ ok: true, packet: response.packets[0], release_state: response.release_state });
+
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Some text.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-confirm')).not.toBeDisabled());
+
+    await user.click(screen.getByTestId('chapter-import-mode-append'));
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+    await waitFor(() => expect(screen.getByTestId('chapter-import-commit-error')).toBeInTheDocument());
+
+    const firstSavedHtml = vi.mocked(updateChapterPacket).mock.calls[0]?.[1]?.manuscriptHtml ?? '';
+    expect(firstSavedHtml).toBe('<p>Existing draft prose.</p><p></p><p>Imported prose content.</p>');
+
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(2));
+
+    const secondSavedHtml = vi.mocked(updateChapterPacket).mock.calls[1]?.[1]?.manuscriptHtml ?? '';
+    expect(secondSavedHtml).toBe(firstSavedHtml);
+    expect(secondSavedHtml.match(/Imported prose content\./g)).toHaveLength(1);
   });
 
   it('surfaces import success through the real Writing Studio save state', async () => {

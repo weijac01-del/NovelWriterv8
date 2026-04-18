@@ -204,11 +204,10 @@ def extract_and_normalize(filename: str, content: bytes) -> dict[str, Any]:
         raise ValueError(f"Unsupported file type: {ext}")
 
     clean_html = sanitize_html(raw_html)
-
-    if not clean_html.strip():
-        raise ValueError("The selected file did not contain usable prose content.")
-
     word_count = count_words_from_html(clean_html)
+
+    if not clean_html.strip() or word_count == 0:
+        raise ValueError("The selected file did not contain usable prose content.")
 
     return {
         "filename": filename,
