@@ -11,47 +11,14 @@
  * hardcoded behavior as business-as-usual.
  */
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { GovernedSurfaceBundle } from '../../types/api';
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export type GovernedSurfaceName =
-  | 'blueprint'
-  | 'guided_workflow'
-  | 'planning_studio'
-  | 'writing_studio'
-  | 'reference_panels';
-
-export interface GovernedContentMap {
-  blueprint: GovernedSurfaceBundle | null;
-  guided_workflow: GovernedSurfaceBundle | null;
-  planning_studio: GovernedSurfaceBundle | null;
-  writing_studio: GovernedSurfaceBundle | null;
-  reference_panels: GovernedSurfaceBundle | null;
-}
-
-export interface GovernedContentContextValue {
-  bundles: GovernedContentMap;
-  loading: boolean;
-  errors: Partial<Record<GovernedSurfaceName, string>>;
-}
-
-const defaultValue: GovernedContentContextValue = {
-  bundles: {
-    blueprint: null,
-    guided_workflow: null,
-    planning_studio: null,
-    writing_studio: null,
-    reference_panels: null,
-  },
-  loading: true,
-  errors: {},
-};
-
-const GovernedContentContext = createContext<GovernedContentContextValue>(defaultValue);
+import {
+  defaultGovernedContentValue,
+  GovernedContentContext,
+  type GovernedContentMap,
+  type GovernedSurfaceName,
+} from './GovernedContentContext';
 
 // ---------------------------------------------------------------------------
 // Internal fetch — uses fetch() directly to avoid api/client module import
@@ -82,7 +49,7 @@ const SURFACES: GovernedSurfaceName[] = [
 ];
 
 export function GovernedContentProvider({ children }: { children: React.ReactNode }) {
-  const [bundles, setBundles] = useState<GovernedContentMap>(defaultValue.bundles);
+  const [bundles, setBundles] = useState<GovernedContentMap>(defaultGovernedContentValue.bundles);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<Partial<Record<GovernedSurfaceName, string>>>({});
 
@@ -102,7 +69,7 @@ export function GovernedContentProvider({ children }: { children: React.ReactNod
       ),
     ).then((results) => {
       if (cancelled) return;
-      const nextBundles: GovernedContentMap = { ...defaultValue.bundles };
+      const nextBundles: GovernedContentMap = { ...defaultGovernedContentValue.bundles };
       const nextErrors: Partial<Record<GovernedSurfaceName, string>> = {};
 
       for (const result of results) {
@@ -141,21 +108,4 @@ export function GovernedContentProvider({ children }: { children: React.ReactNod
       {children}
     </GovernedContentContext.Provider>
   );
-}
-
-// ---------------------------------------------------------------------------
-// Consumer hook
-// ---------------------------------------------------------------------------
-
-/**
- * Access governed surface bundles loaded by GovernedContentProvider.
- *
- * When `loading` is true, all bundles are null — surfaces must handle this.
- * When a bundle is null after loading, `errors[surface]` explains why.
- * Surfaces must not silently fall through to hardcoded sources as if nothing
- * happened; they must use the governed bundle when available and operate in
- * explicitly degraded mode when it is not.
- */
-export function useGovernedContent(): GovernedContentContextValue {
-  return useContext(GovernedContentContext);
 }
