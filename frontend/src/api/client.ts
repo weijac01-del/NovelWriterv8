@@ -217,6 +217,16 @@ export const createProject = (body: {
 export const getProject = (projectId: string) =>
   request<ProjectRecord>(`/api/projects/${encodeURIComponent(projectId)}`);
 
+export const provisionProjectBlueprint = (projectId: string) =>
+  request<{
+    project_id: string;
+    spec_id: string | null;
+    created: boolean;
+    artifact: Record<string, unknown>;
+  }>(`/api/projects/${encodeURIComponent(projectId)}/blueprint/provision`, {
+    method: 'POST',
+  });
+
 export const getProjectHandoffState = (projectId: string) =>
   request<ProjectHandoffState>(`/api/projects/${encodeURIComponent(projectId)}/handoff-state`);
 

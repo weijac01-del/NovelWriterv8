@@ -33,6 +33,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Blueprint implementation truth
 - Blueprint is implemented as a seven-section governing design surface (Premise & Positioning, Story Structure, Cast, World & Continuity, Chapter Spine, Style & Editorial Intent, Revision Guardrails).
+- New projects now auto-provision an unlocked Blueprint shell artifact at project creation, and Blueprint also exposes an explicit on-surface "Create Blueprint" provisioning action for legacy/fresh projects that still have no Blueprint artifact.
 - Blueprint section editing uses full-screen modal takeover behavior with explicit section-state semantics (not-started / in-progress / complete).
 - Blueprint preserves structured spec-field richness behind writer-facing sections using `novel_spec` + related structured data instead of collapsing to shallow section placeholders.
 - Readiness routing for Blueprint-owned issues targets concrete writer-editable controls where available; advanced/source fallback remains secondary.

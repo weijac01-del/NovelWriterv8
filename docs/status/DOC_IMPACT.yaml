@@ -1,8 +1,8 @@
 result: current_state_updated
 current_state_updated: true
 active_issues_updated: false
-current_state_sections: ["Last verified", "Writing Studio implementation truth"]
+current_state_sections: ["Blueprint implementation truth"]
 active_issues_changes: []
-justification: "PR #5 now reconciles with current main and changes live Writing Studio behavior. CURRENT_STATE is updated to match the repaired branch: current governed-content hook wiring is used, stale preview responses are ignored, failed append-import retries are idempotent, sanitized zero-word imports are rejected, multipart preview requests stay multipart-safe, and the verified metadata/test counts reflect the current branch truth. This is real current-state impact, not a no_doc_impact case."
-related_code_paths: ["docs/CURRENT_STATE.md", "docs/status/DOC_IMPACT.yaml", "frontend/src/api/client.ts", "frontend/src/components/governed/GovernedContentContext.ts", "frontend/src/features/imports/ChapterDraftImportModal.tsx", "frontend/src/hooks/useGovernedContentContext.ts", "frontend/src/pages/WorkstationPage.tsx", "frontend/src/test/api-client-route-authority.test.ts", "frontend/src/test/chapter-draft-import.test.tsx", "frontend/src/test/workstation-page.test.tsx", "pyproject.toml", "src/novelwriter/imports/chapter_import.py", "src/novelwriter/web/app.py", "tests/test_chapter_import.py"]
-verification_summary: ["pytest tests/test_chapter_import.py -q", "npx vitest run src/test/api-client-route-authority.test.ts src/test/chapter-draft-import.test.tsx src/test/workstation-page.test.tsx", "npx tsc -b --noEmit", "npx vite build"]
+justification: "This patch changes live product behavior for fresh projects and Blueprint/Guided Workflow separation: projects now provision an initial unlocked Blueprint shell, Blueprint offers an explicit on-surface create path, and Guided Workflow spec review now includes a true stop/return action. CURRENT_STATE was updated to reflect this implementation truth."
+related_code_paths: ["docs/CURRENT_STATE.md", "docs/status/DOC_IMPACT.yaml", "frontend/src/api/client.ts", "frontend/src/components/golden-path/SpecReviewStep.tsx", "frontend/src/pages/BlueprintPage.tsx", "frontend/src/pages/GoldenPathPage.tsx", "frontend/src/test/blueprint-fresh-project.test.tsx", "frontend/src/test/golden-path.test.tsx", "src/novelwriter/web/app.py", "tests/test_web_app.py"]
+verification_summary: ["pytest tests/test_web_app.py -q", "cd frontend && npx vitest run src/test/blueprint-fresh-project.test.tsx src/test/golden-path.test.tsx", "cd frontend && npx tsc -b --noEmit"]

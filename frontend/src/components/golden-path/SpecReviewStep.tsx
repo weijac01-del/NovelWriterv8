@@ -10,6 +10,7 @@ interface SpecReviewStepProps {
   projectId?: string | null;
   isSubmitting: boolean;
   onLockAndContinue: () => void;
+  onReturnToBlueprint?: () => void;
 }
 
 const EMPTY_FIELD_VALUE = '—';
@@ -29,6 +30,7 @@ export function SpecReviewStep({
   projectId,
   isSubmitting,
   onLockAndContinue,
+  onReturnToBlueprint,
 }: SpecReviewStepProps) {
   const isValid = specSummary.valid;
   const [reviewApproved, setReviewApproved] = useState(false);
@@ -194,6 +196,15 @@ export function SpecReviewStep({
         </label>
 
         <div className="gp-spec-review-lock-area">
+          {projectId && (
+            <button
+              className="btn btn-secondary gp-spec-review-lock-btn"
+              type="button"
+              onClick={onReturnToBlueprint}
+            >
+              Save Blueprint and return to Blueprint
+            </button>
+          )}
           <button
             className="btn btn-primary gp-spec-review-lock-btn"
             disabled={!canLock}
@@ -214,7 +225,7 @@ export function SpecReviewStep({
         </div>
 
         <p className="gp-spec-review-decision-note">
-          Once locked, Guided Workflow moves into Planning Studio and manuscript drafting.
+          You can return to Blueprint now, or lock to continue through Guided Workflow.
         </p>
       </div>
     </div>

@@ -127,6 +127,39 @@ def test_create_project_persists_setup_context(tmp_path: Path):
 
     saved = web_app_module._load_project_record(payload["project_id"])
     assert saved.setup_context == payload["setup_context"]
+    assert isinstance(saved.spec_id, str) and saved.spec_id.startswith("SPEC-")
+    spec_payload = web_app_module._load_artifact_for_read(saved.spec_id)
+    assert spec_payload["metadata"]["type"] == "novel_spec"
+    assert spec_payload["lock_status"] == "unlocked"
+    assert spec_payload["chapter_plan"]["chapter_count"] == 24
+    assert spec_payload["commercial_positioning"]["genre"] == "Fantasy"
+
+
+def test_blueprint_provision_endpoint_creates_shell_for_legacy_project(tmp_path: Path):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Legacy Project", "workflow_mode": "hybrid", "context": {}},
+    )
+    project_id = created.json()["project_id"]
+    record = web_app_module._load_project_record(project_id)
+
+    # Simulate a legacy pre-fix project with no spec_id/artifact.
+    record = record.model_copy(update={"spec_id": None})
+    web_app_module._save_project_record(record)
+
+    first = client.post(f"/api/projects/{project_id}/blueprint/provision")
+    assert first.status_code == 200
+    body = first.json()
+    assert body["created"] is True
+    assert isinstance(body["spec_id"], str) and body["spec_id"].startswith("SPEC-")
+    assert body["artifact"]["metadata"]["id"] == body["spec_id"]
+    assert body["artifact"]["lock_status"] == "unlocked"
+
+    second = client.post(f"/api/projects/{project_id}/blueprint/provision")
+    assert second.status_code == 200
+    assert second.json()["created"] is False
+    assert second.json()["spec_id"] == body["spec_id"]
 
 
 def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: Path):

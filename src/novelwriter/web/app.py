@@ -1248,6 +1248,120 @@ def _project_mode_metadata(project_id: str) -> dict[str, Any]:
     }
 
 
+def _apply_project_setup_context_to_blueprint(
+    payload: dict[str, Any], setup_context: dict[str, str]
+) -> None:
+    commercial = payload.setdefault("commercial_positioning", {})
+    chapter_plan = payload.setdefault("chapter_plan", {})
+    story_arch = payload.setdefault("story_architecture", {})
+
+    genre = str(setup_context.get("genre") or "").strip()
+    premise = str(setup_context.get("premise") or "").strip()
+    target_chapters_raw = str(setup_context.get("target_chapters") or "").strip()
+    target_word_count_raw = str(setup_context.get("target_word_count") or "").strip()
+    structure_model = str(setup_context.get("structure_model") or "").strip()
+
+    if genre:
+        commercial["genre"] = genre
+    if premise:
+        commercial["promise_statement"] = premise
+    if structure_model:
+        story_arch["beat_model"] = structure_model
+
+    if target_chapters_raw:
+        try:
+            target_chapters = int(target_chapters_raw)
+        except ValueError:
+            target_chapters = None
+        if target_chapters and target_chapters > 0:
+            chapter_plan["chapter_count"] = target_chapters
+            targets = chapter_plan.get("chapter_targets")
+            if isinstance(targets, list):
+                if len(targets) < target_chapters:
+                    targets.extend(
+                        [
+                            f"Chapter {index}: Extend Blueprint chapter intent."
+                            for index in range(len(targets) + 1, target_chapters + 1)
+                        ]
+                    )
+                elif len(targets) > target_chapters:
+                    del targets[target_chapters:]
+                chapter_plan["chapter_targets"] = targets
+
+    if target_word_count_raw:
+        try:
+            target_word_count = int(target_word_count_raw)
+        except ValueError:
+            target_word_count = None
+        if target_word_count and target_word_count > 0:
+            chapter_plan["target_word_count"] = target_word_count
+
+
+def _build_project_blueprint_shell(record: ProjectRecord, spec_id: str) -> dict[str, Any]:
+    payload = _load_classified_json(
+        EXAMPLE_DIR / "novel_spec.json",
+        allow_non_live=False,
+        context="Blueprint shell template",
+    )
+    payload.pop("_classification", None)
+    metadata = payload.setdefault("metadata", {})
+    metadata["id"] = spec_id
+    metadata["type"] = "novel_spec"
+    metadata["status"] = "draft"
+    metadata["summary"] = f"Blueprint draft for {record.title}."
+    metadata["depends_on"] = []
+
+    payload["lock_status"] = "unlocked"
+    payload["lock_owner"] = None
+    payload["lock_reason"] = None
+    payload["mode_metadata"] = _project_mode_metadata(record.project_id)
+
+    # Shell Blueprint has no approved downstream governance snapshot yet.
+    payload["governance"] = {}
+    payload["linked_documents"] = []
+    payload["dependencies"] = []
+    payload["governing_baseline"] = {}
+    payload["compiled_governing_snapshot"] = {}
+
+    _apply_project_setup_context_to_blueprint(payload, record.setup_context)
+
+    now = datetime.now(tz=UTC).isoformat()
+    payload["revision_id"] = spec_id
+    payload["parent_revision"] = None
+    payload["revision_history"] = [spec_id]
+    payload["updated_by"] = "project-bootstrap"
+    payload["updated_at"] = now
+    payload["lock_updated_at"] = now
+    return payload
+
+
+def _ensure_project_blueprint_shell(project_id: str) -> tuple[ProjectRecord, dict[str, Any], bool]:
+    record = _load_project_record(project_id)
+    spec_id = record.spec_id or _new_id("SPEC")
+    created = False
+    payload = _read_artifact_if_exists(spec_id)
+
+    if payload is None:
+        payload = _build_project_blueprint_shell(record, spec_id)
+        _write_json(_artifact_path(spec_id), payload)
+        created = True
+
+    if record.spec_id != spec_id:
+        now = datetime.now(tz=UTC).isoformat()
+        record = record.model_copy(update={"spec_id": spec_id, "updated_at": now})
+        _save_project_record(record)
+
+    workstation_state = _load_workstation_state(project_id)
+    if workstation_state.get("default_artifact_id") != spec_id:
+        workstation_state["default_artifact_id"] = spec_id
+        workstation_state["last_selected_artifact_id"] = (
+            workstation_state.get("last_selected_artifact_id") or spec_id
+        )
+        _save_workstation_state(project_id, workstation_state)
+
+    return record, payload, created
+
+
 def _archive_siege_schema_authority() -> dict[str, Any]:
     return {
         "authoritative_layer": "src/novelwriter/models.py",
@@ -11010,11 +11124,22 @@ def create_app() -> FastAPI:
         if setup_context:
             workstation_state["initial_context"] = setup_context
         _save_workstation_state(project_id, workstation_state)
+        record, _payload, _created = _ensure_project_blueprint_shell(project_id)
         return record.model_dump(mode="json")
 
     @app.get("/api/projects/{project_id}")
     def project_detail(project_id: str) -> dict:
         return _load_project_record(project_id).model_dump(mode="json")
+
+    @app.post("/api/projects/{project_id}/blueprint/provision")
+    def provision_project_blueprint(project_id: str) -> dict:
+        record, payload, created = _ensure_project_blueprint_shell(project_id)
+        return {
+            "project_id": project_id,
+            "spec_id": record.spec_id,
+            "created": created,
+            "artifact": payload,
+        }
 
     @app.post("/api/demo/seed")
     def seed_demo_project() -> dict:
