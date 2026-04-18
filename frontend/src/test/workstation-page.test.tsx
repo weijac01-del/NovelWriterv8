@@ -78,6 +78,14 @@ vi.mock('../api/client', () => ({
     total: 1,
   }),
   updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  importChapterDraftPreview: vi.fn().mockResolvedValue({
+    ok: true,
+    filename: 'chapter.txt',
+    file_type: 'txt',
+    preview_content: '<p>Imported prose.</p>',
+    word_count: 2,
+    warnings: [],
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({

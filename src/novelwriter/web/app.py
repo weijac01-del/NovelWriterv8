@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -13018,6 +13018,36 @@ def create_app() -> FastAPI:
             "packet": _chapter_packet_api_payload(updated, project_id, release_state),
             "release_state": release_state,
         }
+
+    @app.post("/api/workstation/chapter-import/preview")
+    async def workstation_chapter_import_preview(
+        file: UploadFile = File(...),
+        project_id: str | None = None,
+    ) -> dict:
+        """Extract and normalize an uploaded file for chapter draft import preview.
+
+        Supports .txt, .md, and .docx source files.
+        Returns a sanitized HTML preview suitable for Writing Studio's Tiptap editor.
+        No chapter is modified by this endpoint; the caller commits via the existing
+        chapter-packet update path.
+        """
+        from novelwriter.imports.chapter_import import extract_and_normalize
+
+        filename = file.filename or ""
+        content = await file.read()
+
+        try:
+            payload = extract_and_normalize(filename, content)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
+        except Exception as exc:
+            logger.exception("Chapter import preview failed unexpectedly: %s", exc)
+            raise HTTPException(
+                status_code=500,
+                detail="Import preview could not be generated. Try a different file.",
+            )
+
+        return {"ok": True, **payload}
 
     @app.post("/api/workstation/export-package")
     def workstation_export_package(

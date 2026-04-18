@@ -453,6 +453,46 @@ export const updateChapterPacket = (
     },
   );
 
+export interface ChapterDraftImportPreviewResponse {
+  ok: boolean;
+  filename: string;
+  file_type: string;
+  preview_content: string;
+  word_count: number;
+  warnings: string[];
+}
+
+export const importChapterDraftPreview = async (
+  file: File,
+  projectId: string,
+): Promise<ChapterDraftImportPreviewResponse> => {
+  const url = `/api/workstation/chapter-import/preview?project_id=${encodeURIComponent(projectId)}`;
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const resp = await fetch(url, { method: 'POST', body: formData });
+  const text = await resp.text();
+  let data: Record<string, unknown> | null = null;
+  if (text) {
+    try {
+      data = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      data = { detail: text };
+    }
+  }
+  if (!resp.ok) {
+    const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
+    throw new ApiError(
+      resp.status,
+      String(detail || 'Import preview failed'),
+      detail,
+      url,
+      'POST',
+    );
+  }
+  return (data ?? {}) as ChapterDraftImportPreviewResponse;
+};
+
 export const updateChapterPacketPlanning = (
   packetRef: string,
   payload: { title: string; planningNotes?: string | null },

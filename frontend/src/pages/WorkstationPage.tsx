@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChapterDraftImportModal } from '../features/imports/ChapterDraftImportModal';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import {
@@ -67,10 +68,12 @@ function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
 
 function ChapterEditorPanel({
   packet,
+  projectId,
   onClose,
   onSave,
 }: {
   packet: ChapterPacket;
+  projectId: string;
   onClose: () => void;
   onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
 }) {
@@ -80,6 +83,7 @@ function ChapterEditorPanel({
   const [activeSaveSource, setActiveSaveSource] = useState<'manual' | 'autosave' | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [hasPersistedDraft] = useState(packet.manuscript_html != null);
+  const [importModalOpen, setImportModalOpen] = useState(false);
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
@@ -143,6 +147,24 @@ function ChapterEditorPanel({
     };
   }, [runSave, saveState]);
 
+  const handleImportConfirm = useCallback(async (importedContent: string, mode: 'replace' | 'append') => {
+    const newContent = mode === 'replace'
+      ? importedContent
+      : `${latestContentRef.current}<p></p>${importedContent}`;
+
+    setEditorContent(newContent);
+    latestContentRef.current = newContent;
+
+    if (autosaveTimeoutRef.current !== null) {
+      window.clearTimeout(autosaveTimeoutRef.current);
+      autosaveTimeoutRef.current = null;
+    }
+
+    // Call onSave directly (not runSave) so errors propagate to the modal's error handler.
+    // runSave catches errors internally so they would be swallowed before reaching the modal.
+    await onSave(newContent, 'manual');
+  }, [onSave]);
+
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
 
@@ -166,9 +188,20 @@ function ChapterEditorPanel({
           <div style={{ fontWeight: 600 }}>{packet.title}</div>
           <div className="text-xs text-muted" data-testid="writing-studio-word-count">{wordCount} words</div>
         </div>
-        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
-          Return to chapter list
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <button
+            className="btn btn-secondary btn-sm"
+            type="button"
+            onClick={() => setImportModalOpen(true)}
+            disabled={isSaveInFlight}
+            data-testid="chapter-import-open-modal"
+          >
+            Import Chapter Draft
+          </button>
+          <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
+            Return to chapter list
+          </button>
+        </div>
       </div>
 
       <TiptapManuscriptEditor
@@ -201,6 +234,14 @@ function ChapterEditorPanel({
           Back to chapter list
         </button>
       </div>
+
+      <ChapterDraftImportModal
+        open={importModalOpen}
+        onOpenChange={setImportModalOpen}
+        projectId={projectId}
+        currentHasContent={editorContent.trim().length > 0}
+        onConfirm={handleImportConfirm}
+      />
     </div>
   );
 }
@@ -572,6 +613,7 @@ export function WorkstationPage() {
                     <ChapterEditorPanel
                       key={selectedPacket.packet_id}
                       packet={selectedPacket}
+                      projectId={currentProjectId ?? ''}
                       onClose={() => {
                         setSelectedPacketId(null);
                         setSelectedReferenceId(null);

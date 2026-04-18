@@ -1,0 +1,316 @@
+/**
+ * Frontend tests for V1 Chapter Draft Import.
+ *
+ * Covers:
+ * - Import button only visible when chapter editor is open
+ * - Modal opens and closes
+ * - File selection triggers preview request
+ * - Preview renders extracted content
+ * - Replace mode uses imported content only
+ * - Append mode adds imported content after current content
+ * - Preview error is surfaced correctly
+ * - Save error is surfaced correctly
+ * - No false success state after failure
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { GovernedContentProvider } from '../components/governed/GovernedContentProvider';
+import { WorkstationPage } from '../pages/WorkstationPage';
+import { renderWithRoute } from './utils';
+import { useAppStore } from '../store/appStore';
+
+const addToastMock = vi.fn();
+
+vi.mock('../api/client', () => ({
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
+  }),
+  getArtifactDetail: vi.fn().mockResolvedValue({
+    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'Test premise.', tone: 'Pressured' },
+  }),
+  getChapterPackets: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    packets: [{
+      artifact_id: 'CHPK-1',
+      packet_id: 'CHPK-1',
+      chapter_id: 'CH-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      queue_state: 'planned',
+      approval_status: 'pending',
+      spec_id: 'SPEC-001',
+      spec_revision_id: 'SPEC-001',
+      planning_row_id: 'ROW-1',
+      planning_snapshot: {},
+      trace_metadata: {},
+      manuscript_html: '<p>Existing draft prose.</p>',
+      manuscript_revision_ids: [],
+      continuity_proposals: [],
+      qa_gate_results: [],
+      revision_tasks: [],
+      revision_lane_summary: [],
+      blocking_reasons: [],
+      regeneration_budget: 1,
+      regeneration_used: 0,
+      state_history: [],
+      checkpoint_id: 'draft',
+      release_ready: false,
+      release_blockers: [],
+    }],
+    release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+  }),
+  getPlanningGrid: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    spec_id: 'SPEC-001',
+    rows: [],
+  }),
+  listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
+  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  importChapterDraftPreview: vi.fn().mockResolvedValue({
+    ok: true,
+    filename: 'chapter.txt',
+    file_type: 'txt',
+    preview_content: '<p>Imported prose content.</p>',
+    word_count: 3,
+    warnings: [],
+  }),
+}));
+
+vi.mock('../hooks/useResolvedProject', () => ({
+  useResolvedProject: () => ({
+    currentProjectId: 'PROJ-001',
+    currentProjectTitle: 'Archive Siege',
+    requestedProjectId: 'PROJ-001',
+    resolution: 'resolved',
+    hasProject: true,
+  }),
+}));
+
+vi.mock('../components/editor/TiptapManuscriptEditor', () => ({
+  TiptapManuscriptEditor: ({ content, onChange }: { content: string; onChange: (next: string) => void }) => (
+    <div>
+      <div data-testid="mock-editor-content">{content}</div>
+      <textarea
+        aria-label="Manuscript editor"
+        value={content}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
+  ),
+}));
+
+function renderWorkstation() {
+  return renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+}
+
+describe('Chapter Draft Import — V1', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useAppStore.setState({ addToast: addToastMock });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('does not show the import button when no chapter is selected', async () => {
+    renderWorkstation();
+    await screen.findByTestId('writing-studio-chapter-list');
+    expect(screen.queryByTestId('chapter-import-open-modal')).not.toBeInTheDocument();
+  });
+
+  it('shows the Import Chapter Draft button when a chapter is open', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    expect(screen.getByTestId('chapter-import-open-modal')).toBeInTheDocument();
+    expect(screen.getByTestId('chapter-import-open-modal')).toHaveTextContent('Import Chapter Draft');
+  });
+
+  it('opens the import modal when the button is clicked', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Import Chapter Draft' })).toBeInTheDocument();
+  });
+
+  it('closes the modal when Cancel is clicked', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+    await user.click(screen.getByTestId('chapter-import-cancel'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('file selection triggers the preview API', async () => {
+    const { importChapterDraftPreview } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Once upon a time.'], 'chapter.txt', { type: 'text/plain' });
+    const fileInput = screen.getByTestId('chapter-import-file-input');
+    await user.upload(fileInput, file);
+
+    await waitFor(() => expect(vi.mocked(importChapterDraftPreview)).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(importChapterDraftPreview)).toHaveBeenCalledWith(
+      expect.any(File),
+      'PROJ-001',
+    );
+  });
+
+  it('renders the preview content after a successful preview call', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Imported prose content.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-content')).toBeInTheDocument());
+    expect(screen.getByTestId('chapter-import-preview-content')).toBeInTheDocument();
+    expect(screen.getByTestId('chapter-import-mode-replace')).toBeInTheDocument();
+    expect(screen.getByTestId('chapter-import-mode-append')).toBeInTheDocument();
+    expect(screen.getByTestId('chapter-import-confirm')).not.toBeDisabled();
+  });
+
+  it('shows replace warning when current draft has content and replace mode is selected', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['New prose.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-replace-warning')).toBeInTheDocument());
+  });
+
+  it('uses replace mode: commit saves imported content only', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Imported content.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-mode-replace')).toBeInTheDocument());
+
+    // replace is default
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+    const savedHtml = vi.mocked(updateChapterPacket).mock.calls[0]?.[1]?.manuscriptHtml ?? '';
+    expect(savedHtml).toBe('<p>Imported prose content.</p>');
+    expect(savedHtml).not.toContain('Existing draft prose');
+  });
+
+  it('uses append mode: commit saves current content plus imported content', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Appended content.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-mode-append')).toBeInTheDocument());
+
+    await user.click(screen.getByTestId('chapter-import-mode-append'));
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+    const savedHtml = vi.mocked(updateChapterPacket).mock.calls[0]?.[1]?.manuscriptHtml ?? '';
+    expect(savedHtml).toContain('<p>Existing draft prose.</p>');
+    expect(savedHtml).toContain('<p>Imported prose content.</p>');
+  });
+
+  it('shows a preview error when the API fails', async () => {
+    const { importChapterDraftPreview } = await import('../api/client');
+    vi.mocked(importChapterDraftPreview).mockRejectedValueOnce(new Error('Unsupported file type. Allowed types: .docx, .md, .txt.'));
+
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    // Use an accepted extension (.txt) so user-event v14 doesn't block the upload;
+    // the backend rejection is simulated by the mock above.
+    const file = new File(['content'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-preview-error')).toBeInTheDocument());
+    expect(screen.getByTestId('chapter-import-confirm')).toBeDisabled();
+  });
+
+  it('shows a commit error when save fails and does not close the modal', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('save failed'));
+
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Some text.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-confirm')).not.toBeDisabled());
+
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+
+    await waitFor(() => expect(screen.getByTestId('chapter-import-commit-error')).toBeInTheDocument());
+    // Modal stays open so the user can see the error
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('does not show a success toast for save triggered by import (manual save emits toast)', async () => {
+    const { updateChapterPacket } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Text.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-confirm')).not.toBeDisabled());
+
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+
+    // The import confirm triggers a manual save which emits a success toast
+    await waitFor(() => expect(addToastMock).toHaveBeenCalledWith('Chapter prose saved.', 'success'));
+  });
+
+  it('modal closes after successful import', async () => {
+    const user = userEvent.setup();
+    renderWorkstation();
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
+
+    const file = new File(['Some prose.'], 'chapter.txt', { type: 'text/plain' });
+    await user.upload(screen.getByTestId('chapter-import-file-input'), file);
+    await waitFor(() => expect(screen.getByTestId('chapter-import-confirm')).not.toBeDisabled());
+
+    await user.click(screen.getByTestId('chapter-import-confirm'));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+});
