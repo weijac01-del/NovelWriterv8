@@ -288,6 +288,25 @@ def test_artifact_404_after_file_deletion(tmp_path: Path):
     assert not spec_path.exists()
 
 
+def test_seeded_session_reads_honor_persisted_session_file(tmp_path: Path):
+    """Ordinary demo session-backed reads must use the persisted seeded session file."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    session_path = (
+        web_app_module.CHECKPOINT_DIR / "golden-path-session-GPRUN-ARCHIVE-SIEGE.json"
+    )
+    payload = json.loads(session_path.read_text(encoding="utf-8"))
+    payload["project_title"] = "Edited Persisted Session Title"
+    payload["status"] = "failed"
+    session_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    session = web_app_module._archive_siege_session_state()
+    assert session.project_title == "Edited Persisted Session Title"
+    assert session.status == "failed"
+
+
 # ---------------------------------------------------------------------------
 # Read/Write Purity — Runtime Controls
 # ---------------------------------------------------------------------------

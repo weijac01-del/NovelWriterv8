@@ -6636,6 +6636,23 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
 
 
 def _archive_siege_session_state() -> GoldenPathSessionState:
+    path = _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID)
+    if path.exists():
+        try:
+            return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001 - fail honest on unreadable seeded session state
+            raise HTTPException(
+                status_code=404,
+                detail="Archive Siege demo session state is unreadable.",
+            ) from exc
+    if not _ARCHIVE_SIEGE_SEEDING:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege demo session state not found. "
+                "Call POST /api/demo/seed before accessing demo session state."
+            ),
+        )
     payload = _archive_siege_run_detail_payload()
     return GoldenPathSessionState(
         run_id=ARCHIVE_SIEGE_RUN_ID,
