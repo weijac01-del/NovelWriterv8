@@ -15,4 +15,4 @@ verification_summary:
   - "GET /api/examples/novel-spec now enforces explicit non-live opt-in before returning classified example payloads."
   - "Archive Siege and Golden Path session/workflow readers plus artifact/chapter-packet/project-record runtime readers now route through `_load_classified_json(...)` with explicit opt-in only for seeded demo paths."
   - "Runtime mode/readiness and benchmark/evidence readers that consume JSON files now use `_load_classified_json(...)` for non-live boundary enforcement."
-  - "Backend guardrail tests now include request-level 409 proof for classified artifact reads without opt-in, classified fake session filtering from `/api/runs`, and bounded fixture normalization assertions."
+  - "Backend guardrail tests now include project-record, workflow-state, workstation-state, chapter-packet, and checkpoint-mapping regressions proving newly guarded reader families fail closed or suppress classified non-live payloads without opt-in."
