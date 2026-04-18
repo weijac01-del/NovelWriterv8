@@ -60,6 +60,11 @@ function PlanningTemplateGuide({
           <span key={label} className="planning-template-guide-field">{label}</span>
         ))}
       </div>
+      <p className="text-xs text-muted" data-testid={`planning-template-guide-contract-note-${authority.kind}`}>
+        Governed template groups are scaffold guidance. Live writes in Planning Studio persist only:
+        {' '}
+        {authority.liveWritableFields.join(', ')}.
+      </p>
     </div>
   );
 }
@@ -304,6 +309,11 @@ function NotesEditorPanel({
       <div className="planning-notes-intro">
         <h4>{label}</h4>
         <p className="text-sm text-muted">{helper}</p>
+        <p className="text-xs text-muted" data-testid={`planning-notes-posture-${item.kind}`}>
+          {item.authority.semanticPosture}
+          {' '}
+          {item.authority.liveWritableSurfaceSummary}
+        </p>
       </div>
       <PlanningTemplateGuide authority={item.authority} templates={planningTemplates} />
       <label className="planning-notes-field">
@@ -590,6 +600,13 @@ export function PlanningHubPage() {
               <div>
                 <h3 className="card-title">{selectedDocument?.title ?? 'Select a planning document'}</h3>
                 {selectedDocument ? <span className="text-xs text-muted">{selectedDocument.subtitle}</span> : null}
+                {selectedDocument ? (
+                  <p className="text-xs text-muted" data-testid={`planning-document-contract-${selectedDocument.kind}`}>
+                    {selectedDocument.authority.semanticPosture}
+                    {' '}
+                    {selectedDocument.authority.liveWritableSurfaceSummary}
+                  </p>
+                ) : null}
               </div>
             </div>
             <div className="card-body planning-editor-body">

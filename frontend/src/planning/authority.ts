@@ -31,6 +31,8 @@ export interface PlanningDocumentAuthority<K extends PlanningDocumentKind = Plan
   kind: K;
   templateAssetId: PlanningDocumentTemplateAssetId;
   owningSavePath: PlanningDocumentSavePath;
+  semanticPosture: string;
+  liveWritableSurfaceSummary: string;
   liveWritableFields: readonly string[];
   systemOwnedFields: readonly string[];
   contextOwnedFields: readonly string[];
@@ -64,6 +66,8 @@ const PLANNING_DOCUMENT_AUTHORITIES: {
     kind: 'chapter_packet',
     templateAssetId: 'chapter_packet',
     owningSavePath: 'PATCH /api/workstation/chapter-packets/:packetRef/planning?project_id=:projectId',
+    semanticPosture: 'Primary operational drafting brief per chapter.',
+    liveWritableSurfaceSummary: 'Planning Studio edits only packet title and planning notes; other packet fields remain system/context-owned.',
     liveWritableFields: CHAPTER_PACKET_WRITABLE_FIELDS,
     systemOwnedFields: [
       'artifact_id',
@@ -118,6 +122,8 @@ const PLANNING_DOCUMENT_AUTHORITIES: {
     kind: 'scene_card',
     templateAssetId: 'scene_card',
     owningSavePath: 'PATCH /api/workstation/planning-grid/:rowId?project_id=:projectId',
+    semanticPosture: 'Bounded scene-level intent, role, POV, and drafting notes.',
+    liveWritableSurfaceSummary: 'Scene cards are the richest structured planning target currently writable in Planning Studio.',
     liveWritableFields: SCENE_CARD_WRITABLE_FIELDS,
     systemOwnedFields: ['id', 'order', 'spec_id', 'chapter_number', 'status'],
     contextOwnedFields: [],
@@ -132,6 +138,8 @@ const PLANNING_DOCUMENT_AUTHORITIES: {
     kind: 'sequence_notes',
     templateAssetId: 'sequence_refinement',
     owningSavePath: 'PATCH /api/workstation/planning-documents/sequence_notes?project_id=:projectId',
+    semanticPosture: 'Singleton sequence-level stitching notes for order, handoff, transition, and reveal timing.',
+    liveWritableSurfaceSummary: 'Single notes body only; governed templates are guidance and do not imply structured field persistence.',
     liveWritableFields: NOTES_WRITABLE_FIELDS,
     systemOwnedFields: ['project_id', 'spec_id', 'document_kind'],
     contextOwnedFields: [],
@@ -145,6 +153,8 @@ const PLANNING_DOCUMENT_AUTHORITIES: {
     kind: 'planning_notes',
     templateAssetId: 'planning_note',
     owningSavePath: 'PATCH /api/workstation/planning-documents/planning_notes?project_id=:projectId',
+    semanticPosture: 'Singleton bounded planning-utility notes supporting drafting execution.',
+    liveWritableSurfaceSummary: 'Single notes body only; not a generic project log and not a structured template-backed write contract.',
     liveWritableFields: NOTES_WRITABLE_FIELDS,
     systemOwnedFields: ['project_id', 'spec_id', 'document_kind'],
     contextOwnedFields: [],

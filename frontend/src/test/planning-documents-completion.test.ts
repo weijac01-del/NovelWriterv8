@@ -98,6 +98,26 @@ describe('Planning document completion', () => {
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-COMPLETE')?.completionState).toBe('complete');
   });
 
+  it('does not mark Chapter Packets complete when queue state has not moved toward drafting', () => {
+    const items = buildPlanningDocumentItems(
+      buildPlanning(),
+      [
+        buildPacket({
+          packet_id: 'CHPK-PLANNED',
+          artifact_id: 'CHPK-PLANNED',
+          queue_state: 'planned',
+          planning_snapshot: {
+            summary: 'Maya discovers the breach and aligns the chapter objective.',
+            planning_notes:
+              'Draft the chapter from Maya POV, preserve continuity dependencies, and hand off the reveal to the next packet.',
+          },
+        }),
+      ],
+    );
+
+    expect(items.find((item) => item.id === 'chapter-packet:CHPK-PLANNED')?.completionState).toBe('in_progress');
+  });
+
   it('requires scene purpose before a Scene Card is complete', () => {
     const items = buildPlanningDocumentItems(
       buildPlanning({
@@ -178,5 +198,18 @@ describe('Planning document completion', () => {
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-HTML')?.description).toBe(
       'Draft from Maya’s close POV and keep the breach evidence visible on the page.',
     );
+  });
+
+  it('keeps singleton note documents bounded until they contain multi-step operational planning content', () => {
+    const items = buildPlanningDocumentItems(
+      buildPlanning({
+        sequence_notes: 'Maybe adjust pacing.',
+        planning_notes: 'Draft chapter 5.',
+      }),
+      [],
+    );
+
+    expect(items.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('in_progress');
+    expect(items.find((item) => item.kind === 'planning_notes')?.completionState).toBe('in_progress');
   });
 });

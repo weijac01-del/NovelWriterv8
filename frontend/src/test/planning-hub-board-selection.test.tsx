@@ -256,6 +256,12 @@ describe('Planning Studio', () => {
       },
       expect.anything(),
     ));
+    expect(screen.getByTestId('planning-notes-posture-sequence_notes')).toHaveTextContent(
+      'Single notes body only',
+    );
+    expect(screen.getByTestId('planning-document-contract-sequence_notes')).toHaveTextContent(
+      'Singleton sequence-level stitching notes',
+    );
   });
 
   it('auto-selects a visible item when switching list filters', async () => {

@@ -19,6 +19,13 @@ function hasPositiveNumber(value: unknown): boolean {
   return typeof value === 'number' && Number.isFinite(value) && value > 0;
 }
 
+function normalizeForSignals(value: string): string {
+  return value
+    .replace(/\r\n/g, '\n')
+    .replace(/(•|-)\s+/g, '')
+    .trim();
+}
+
 function countMeaningfulLines(value: string): number {
   return value
     .split('\n')
@@ -31,16 +38,39 @@ function wordCount(value: string): number {
   return value.trim().split(/\s+/).filter(Boolean).length;
 }
 
-function hasActionablePlanningText(value: string): boolean {
-  return wordCount(value) >= 8 && countMeaningfulLines(value) >= 1;
+function countSignalHits(value: string, signals: readonly string[]): number {
+  const normalized = normalizeForSignals(value).toLowerCase();
+  return signals.reduce((count, signal) => (normalized.includes(signal) ? count + 1 : count), 0);
 }
 
-function containsSequencingKeywords(value: string): boolean {
-  return /(sequence|order|reveal|transition|pace|pacing|escalat|move|reshuffle|timing)/i.test(value);
+function hasActionablePlanningText(value: string, minWords = 12): boolean {
+  return wordCount(value) >= minWords && countMeaningfulLines(value) >= 1;
 }
 
-function containsOperationalPlanningKeywords(value: string): boolean {
-  return /(chapter|packet|scene|draft|brief|prep|continuity|outline|blocker|dependency|evidence)/i.test(value);
+const SEQUENCING_SIGNALS = [
+  'before',
+  'after',
+  'then',
+  'reveal',
+  'handoff',
+  'transition',
+  'pacing',
+  'escalat',
+  'sequence',
+] as const;
+
+const SCENE_ALIGNMENT_SIGNALS = ['scene', 'beat', 'turn', 'goal', 'pov', 'conflict', 'reveal', 'escalat', 'evidence'] as const;
+const CHAPTER_OPERATIONAL_SIGNALS = ['chapter', 'packet', 'draft', 'continuity', 'blocker', 'dependency', 'scene', 'pov', 'reveal'] as const;
+const PLANNING_UTILITY_SIGNALS = ['chapter', 'scene', 'packet', 'draft', 'risk', 'dependency', 'continuity'] as const;
+
+function hasSequencingReadiness(value: string): boolean {
+  return hasActionablePlanningText(value, 14)
+    && countSignalHits(value, SEQUENCING_SIGNALS) >= 2;
+}
+
+function hasPlanningUtilityReadiness(value: string): boolean {
+  return hasActionablePlanningText(value, 14)
+    && countSignalHits(value, PLANNING_UTILITY_SIGNALS) >= 2;
 }
 
 type PlanningDocumentItemBase<K extends PlanningDocumentKind> = {
@@ -79,8 +109,10 @@ function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionSt
     && hasText(row.pov)
     && hasText(row.structure_role)
     && hasPositiveNumber(row.target_words);
+  const hasOperationalSceneIntent = hasActionablePlanningText(sceneNotes, 12)
+    && (countSignalHits(sceneNotes, SCENE_ALIGNMENT_SIGNALS) >= 1 || wordCount(sceneNotes) >= 16);
   if (!hasCoreSceneShape && !hasText(sceneNotes)) return 'not_started';
-  if (hasCoreSceneShape && hasActionablePlanningText(sceneNotes)) return 'complete';
+  if (hasCoreSceneShape && hasOperationalSceneIntent) return 'complete';
   return 'in_progress';
 }
 
@@ -90,9 +122,23 @@ function completionFromChapterPacket(
 ): PlanningDocumentCompletionState {
   const planningNotes = richTextToPlainText(planningSnapshot.planning_notes);
   const summary = richTextToPlainText(planningSnapshot.summary);
+  const continuityFocus = richTextToPlainText(planningSnapshot.continuity_focus);
+  const riskWatch = richTextToPlainText(planningSnapshot.risk_watch);
+  const hasOperationalNotes = hasActionablePlanningText(planningNotes, 12)
+    && countSignalHits(planningNotes, CHAPTER_OPERATIONAL_SIGNALS) >= 2;
+  const hasOperationalContext = [
+    hasActionablePlanningText(summary, 8),
+    hasActionablePlanningText(continuityFocus, 8),
+    hasActionablePlanningText(riskWatch, 8),
+  ].filter(Boolean).length >= 1;
+  const queueStateIndicatesDraftMovement = packet.queue_state === 'ready_to_draft'
+    || packet.queue_state === 'drafting'
+    || packet.queue_state === 'continuity_review'
+    || packet.queue_state === 'approved';
   const canDraftFromPacket = hasText(packet.title)
-    && hasActionablePlanningText(planningNotes)
-    && (hasActionablePlanningText(summary) || packet.queue_state !== 'planned');
+    && hasOperationalNotes
+    && hasOperationalContext
+    && queueStateIndicatesDraftMovement;
   if (!hasText(packet.title) && !planningNotes && !summary) return 'not_started';
   if (canDraftFromPacket) return 'complete';
   return 'in_progress';
@@ -101,14 +147,14 @@ function completionFromChapterPacket(
 function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasActionablePlanningText(trimmed) && containsSequencingKeywords(trimmed)) return 'complete';
+  if (hasSequencingReadiness(trimmed)) return 'complete';
   return 'in_progress';
 }
 
 function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasActionablePlanningText(trimmed) && containsOperationalPlanningKeywords(trimmed)) return 'complete';
+  if (hasPlanningUtilityReadiness(trimmed)) return 'complete';
   return 'in_progress';
 }
 
@@ -168,7 +214,7 @@ export function buildPlanningDocumentItems(
       kind: 'sequence_notes',
       title: 'Sequence Notes',
       subtitle: 'Planning Document · Planning Studio',
-      description: sequenceNotes.trim() || 'Track ordering, pacing, transitions, and reveal-order logic.',
+      description: sequenceNotes.trim() || 'Bounded singleton for chapter/scene ordering, transitions, and reveal-order logic.',
       completionState: completionFromSequenceNotes(sequenceNotes),
       identity: sequenceIdentity,
       authority: getPlanningDocumentAuthority('sequence_notes'),
@@ -179,7 +225,7 @@ export function buildPlanningDocumentItems(
       kind: 'planning_notes',
       title: 'Planning Notes',
       subtitle: 'Planning Document · Planning Studio',
-      description: planningNotes.trim() || 'Capture bounded drafting prep that belongs in Planning Studio, not Blueprint or prose.',
+      description: planningNotes.trim() || 'Bounded singleton for planning-side drafting utility; not Blueprint authoring or prose storage.',
       completionState: completionFromPlanningNotes(planningNotes),
       identity: planningIdentity,
       authority: getPlanningDocumentAuthority('planning_notes'),

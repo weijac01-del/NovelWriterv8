@@ -3,63 +3,17 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This pass remediates frontend truth-signaling and fixture/example boundary labeling without changing canonical product-state claims in CURRENT_STATE or ACTIVE_ISSUES."
+justification: "Planning Studio semantic-hardening is implemented in frontend authority/readiness logic and tests only. It does not change architecture canon, CURRENT_STATE implementation claims, or ACTIVE_ISSUES ledger entries."
 related_code_paths:
-  - frontend/src/pages/SearchPage.tsx
-  - frontend/src/utils/legacyBlueprintFallbacks.ts
-  - frontend/src/utils/goldenPath.ts
-  - frontend/src/test/search-page.test.tsx
-  - frontend/src/test/golden-path-utils.test.ts
-  - fixtures/golden_path_demo.json
-  - fixtures/document_boundary/project_blueprint_boundary_fixture.json
-  - pipeline/03_PIPELINE/schemas/examples/novel_spec.json
-  - pipeline/03_PIPELINE/schemas/examples/seed_packet.json
-  - pipeline/03_PIPELINE/schemas/examples/chapter_packet.json
-  - pipeline/03_PIPELINE/schemas/examples/character_document.json
-  - pipeline/03_PIPELINE/schemas/examples/chapter_outline_document.json
-  - pipeline/03_PIPELINE/schemas/examples/story_structure.json
-  - pipeline/03_PIPELINE/schemas/examples/world_setting.json
-  - pipeline/03_PIPELINE/schemas/examples/market_positioning.json
-  - pipeline/03_PIPELINE/schemas/examples/continuity_ledger.json
-  - pipeline/03_PIPELINE/schemas/examples/revision_plan.json
-  - pipeline/03_PIPELINE/schemas/examples/revision_log.json
-  - pipeline/03_PIPELINE/schemas/examples/revision_pass_brief.json
-  - pipeline/03_PIPELINE/schemas/examples/draft_bundle.json
-  - pipeline/03_PIPELINE/schemas/examples/planning_artifact.json
-  - pipeline/03_PIPELINE/schemas/examples/export_bundle.json
-  - pipeline/06_EXPORTS/checkpoints/project-record-PROJ-001.json
-  - pipeline/06_EXPORTS/checkpoints/workflow-state-GPRUN-ARCHIVE-SIEGE.json
-  - pipeline/06_EXPORTS/checkpoints/golden-path-session-GPRUN-ARCHIVE-SIEGE.json
-  - pipeline/06_EXPORTS/checkpoints/workstation-state-PROJ-001.json
-  - pipeline/06_EXPORTS/checkpoints/workstation-state-PROJ-2E0D54.json
-  - pipeline/06_EXPORTS/checkpoints/project-record-PROJ-2E0D54.json
-  - pipeline/06_EXPORTS/archive_siege/archive-siege-project-bundle.json
-  - pipeline/06_EXPORTS/archive_siege/archive-siege-export-manifest.json
+  - frontend/src/config/planningDocuments.ts
+  - frontend/src/planning/authority.ts
+  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/hooks/useGovernedContent.ts
+  - frontend/src/test/planning-documents-completion.test.ts
+  - frontend/src/test/planning-document-authority.test.ts
+  - frontend/src/test/planning-hub-board-selection.test.tsx
+  - frontend/src/test/governed-planning-studio.test.tsx
 verification_summary:
-  - "Search quick suggestions are no longer demo-project branded."
-  - "Legacy Blueprint fallback summaries are explicitly labeled as fallback summaries."
-  - "Golden Path session conversion now reports unknown status instead of implying running state."
-  - "Fixture/example/checkpoint JSON artifacts now carry explicit non-live classification metadata."
-justification: "This PR hardens existing Planning Studio frontend authority without changing architecture canon, live product-surface ownership, or the open-issues ledger. All three client mutation boundaries now use canonical authority-derived payload types (ChapterPacketPlanningPayload, SceneCardPlanningPayload, PlanningNotesPayload). buildPlanningNotesPayload is now authority-driven using the same loop-over-WRITABLE_FIELDS pattern as the other two builders. The cast in PlanningHubPage is eliminated by using item.kind directly."
-related_code_paths:
-  - "frontend/src/api/client.ts"
-  - "frontend/src/config/planningDocuments.ts"
-  - "frontend/src/pages/PlanningHubPage.tsx"
-  - "frontend/src/planning/authority.ts"
-  - "frontend/src/test/api-client-route-authority.test.ts"
-  - "frontend/src/test/planning-document-authority.test.ts"
-  - "frontend/src/test/planning-hub-board-selection.test.tsx"
-  - "frontend/src/types/api.ts"
-verification_summary:
-  - "Targeted tests: 44/44 pass across planning-document-authority, api-client-route-authority, planning-hub-board-selection."
-  - "Full test suite: 628/634 pass. The 6 failing tests (editor-page, export-release-flow, phase6-handoff, project-routing-truth) are pre-existing — confirmed identical failures on previous commit before any current-session changes."
-  - "tsc: 2 errors in ExportPage.tsx (formatArtifactType, formatQueueState unused imports) — pre-existing, file untouched."
-justification: "This remediation remains limited to backend runtime truth guards and backend regression tests. It does not change the authoritative current-state or active-issue claims; it further tightens Archive Siege demo read behavior so ordinary session/workflow reads honor persisted seeded session files instead of reconstructing in-memory fallback state."
-related_code_paths: ["src/novelwriter/web/app.py", "tests/test_web_app.py", "tests/test_truth_guardrails_backend.py", "tests/test_editor_contract_guardrails.py"]
-verification_summary: ["Inspected docs/CURRENT_STATE.md and docs/ACTIVE_ISSUES.md before implementation", "Confirmed the final code diff is limited to backend runtime helper behavior and backend test guardrails", "Updated the backend truth posture so ordinary seeded session reads prefer persisted session state and fail honest when the seeded session file is missing or unreadable", "No documentation authority file content required update because the live implementation claim remains the same high-level posture: explicit demo seeding and fail-open honest backend reads"]
-justification: "Frontend truth-remediation changes are scoped exclusively to frontend source and test files. No product truth claims, workflow behavior contracts, or architecture canon are changed. All changes eliminate client-side fake-state / pre-earned governance posture behavior (fallback policy auto-assignment, pre-earned governance fields, heuristic complete-state, fabricated run-detail defaults, demo-themed search suggestions). No CURRENT_STATE.md or ACTIVE_ISSUES.md claims are affected."
-related_code_paths: ["frontend/src/store/modeStore.ts", "frontend/src/utils/childDocuments.ts", "frontend/src/utils/legacyBlueprintFallbacks.ts", "frontend/src/utils/goldenPath.ts", "frontend/src/pages/SearchPage.tsx", "frontend/src/test/blueprint-child-payload-truth.test.tsx", "frontend/src/test/child-documents.test.ts", "frontend/src/test/blueprint-locked-state.test.tsx"]
-verification_summary: ["All 20 owned test files pass (163 tests)", "Pre-existing failures in out-of-scope test files are unchanged", "TypeScript type check: only pre-existing errors in out-of-scope ExportPage.tsx", "Out-of-scope mode-store.test.ts tests that blessed old fake-state behavior now fail — cannot fix, reported as out-of-scope dependency"]
-justification: "Final pass completing the non-runtime framing slice (PR #1). All changes are docs/scripts/content metadata only — no backend, frontend, test, or fixture files touched. (1) screenshot-capture.mjs and UI review artifacts: demo-seeded framing (previous passes). (2) workstreams/PLAN.md: stale NovelWriterv6 absolute paths replaced (previous pass). (3) Object-format JSON files (18 files): _layer and _is_live_state annotations (previous pass). (4) Historical doc banners: docs/audits/repository-truth-audit-2026-04-11.md, docs/testing/TESTING_PLAYBOOK.md, workstreams/Audit/AUDIT_PLAN_v2.md (previous pass). (5) seed.json files (9 files, 83 entries): _layer: static_governed_provenance_seed and _is_live_state: false added to every individual entry — now self-classifying without depending on manifest.json. (6) shared_base_entry.schema.json: patternProperties added for ^_ prefix to formally allow classification metadata fields while preserving additionalProperties: false for content fields. (7) editorial_bundle/README.md: static/governed/non-live banner added. No current-state or active-issues claims are altered by any of these changes."
-related_code_paths: ["scripts/screenshot-capture.mjs", "artifacts/ui-review/2026-04-15-playwright-pass/capture-report.md", "artifacts/ui-review/2026-04-15-playwright-pass/index.md", "workstreams/PLAN.md", "docs/audits/repository-truth-audit-2026-04-11.md", "docs/testing/TESTING_PLAYBOOK.md", "workstreams/Audit/AUDIT_PLAN_v2.md", "content/10_provenance/editorial_bundle/manifest.json", "content/10_provenance/editorial_bundle/README.md", "content/10_provenance/editorial_bundle/shared_base_entry.schema.json", "content/10_provenance/editorial_bundle/characterisation_relational_signals.seed.json", "content/10_provenance/editorial_bundle/concealment_secret_burden.seed.json", "content/10_provenance/editorial_bundle/confession_disclosure_patterns.seed.json", "content/10_provenance/editorial_bundle/discourse_presentation_ontology.seed.json", "content/10_provenance/editorial_bundle/interaction_primitives.seed.json", "content/10_provenance/editorial_bundle/pressure_refusal_confrontation.seed.json", "content/10_provenance/editorial_bundle/role_linked_speech_signatures.seed.json", "content/10_provenance/editorial_bundle/scene_qc_rules.seed.json", "content/10_provenance/editorial_bundle/scene_structure_cycle.seed.json", "content/00_governance/content_policy.json", "content/40_runtime/registries/asset_registry.json", "content/40_runtime/search_indexes/surface_search_index.json", "content/40_runtime/surface_bundles/blueprint/bundle.json", "content/40_runtime/surface_bundles/guided_workflow/bundle.json", "content/40_runtime/surface_bundles/planning_studio/bundle.json", "content/40_runtime/surface_bundles/reference_panels/bundle.json", "content/40_runtime/surface_bundles/writing_studio/bundle.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/characterisation_relational_signals.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/concealment_secret_burden.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/confession_disclosure_patterns.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/discourse_presentation_ontology.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/interaction_primitives.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/pressure_refusal_confrontation.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/role_linked_speech_signatures.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_qc_rules.json", "content/20_canonical_assets/editorial_packs/fiction_bundle/scene_structure_cycle.json"]
-verification_summary: ["All 9 seed.json files: every entry (83 total) carries _layer: static_governed_provenance_seed and _is_live_state: false — self-classifying without manifest.json", "shared_base_entry.schema.json: patternProperties ^_ added, additionalProperties: false preserved for content fields, JSON parses cleanly", "All 18 object-format JSON files parse cleanly with _layer and _is_live_state present and correct", "editorial_bundle/README.md: static/governed/non-live banner added", "No stale NovelWriterv6 or absolute path references in any explicitly scoped file", "No backend, frontend, test, or pipeline fixture files were touched"]
+  - "Per-kind readiness/completion logic is now type-aware across chapter packets, scene cards, sequence notes, and planning notes."
+  - "Singleton note-document semantic posture is explicit (bounded scope, single notes body write contract) in authority metadata and editor UI messaging."
+  - "Planning template guide now explicitly distinguishes governed scaffold richness from the live writable save contract."

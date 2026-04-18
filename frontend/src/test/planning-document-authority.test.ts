@@ -158,6 +158,12 @@ describe('Planning document authority', () => {
       'governing_matrix',
     ]);
     expect(sequenceNotes?.authority.liveWritableFields).toEqual(['notes']);
+    expect(sequenceNotes?.authority.semanticPosture).toContain('Singleton');
+    expect(sequenceNotes?.authority.liveWritableSurfaceSummary).toContain('Single notes body only');
+    const planningNotes = items.find((item) => item.kind === 'planning_notes');
+    expect(planningNotes?.authority.liveWritableFields).toEqual(['notes']);
+    expect(planningNotes?.authority.semanticPosture).toContain('Singleton');
+    expect(planningNotes?.authority.liveWritableSurfaceSummary).toContain('not a generic project log');
 
     expect(buildSceneCardPlanningPayload({
       title: 'Opening Move',
@@ -217,6 +223,7 @@ describe('Planning document authority', () => {
       'Scene Plan',
       'Pressure and Drafting Handoff',
     ]);
+    expect(chapterPacket?.authority.liveWritableSurfaceSummary).toContain('title and planning notes');
   });
 });
 
