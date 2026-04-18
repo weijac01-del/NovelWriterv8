@@ -540,50 +540,33 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
 
 
 def _archive_siege_runtime_controls_payload() -> dict[str, Any]:
-    payload = {
-        "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
-        "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
-        "selected_packs": {
-            "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
-            "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
-            "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
-            "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
-            "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
-            "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
-        },
-        "control_notes": [
-            "Archive Siege surfaces extracted packs as runtime controls, not archive-only outputs.",
-            "Unknown-rights imported packs stay in structured abstraction mode for downstream use.",
-        ],
-    }
-    spec_path = _artifact_path(ARCHIVE_SIEGE_SPEC_ID)
-    if spec_path.exists():
-        spec_payload = json.loads(spec_path.read_text(encoding="utf-8"))
-        runtime = spec_payload.get("runtime_controls")
-        if isinstance(runtime, dict):
-            payload["genre_bundle_id"] = (
-                runtime.get("genre_bundle_id") or payload["genre_bundle_id"]
-            )
-            payload["style_preset_id"] = (
-                runtime.get("style_preset_id") or payload["style_preset_id"]
-            )
-            selected = runtime.get("selected_packs", {})
-            if isinstance(selected, dict):
-                payload["selected_packs"].update(
-                    {key: value for key, value in selected.items() if value}
-                )
-            notes = runtime.get("control_notes")
-            if isinstance(notes, list) and notes:
-                payload["control_notes"] = notes
+    fallback_control_notes = [
+        "Archive Siege surfaces extracted packs as runtime controls, not archive-only outputs.",
+        "Unknown-rights imported packs stay in structured abstraction mode for downstream use.",
+    ]
+    if _ARCHIVE_SIEGE_SEEDING:
+        spec_payload = _archive_siege_spec_payload()
+    else:
+        spec_payload = _archive_siege_active_spec()
+    runtime = spec_payload.get("runtime_controls")
+    if not isinstance(runtime, dict):
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege persisted spec is missing runtime_controls. "
+                "Ordinary reads do not reconstruct demo runtime controls in-memory."
+            ),
+        )
+    payload = deepcopy(runtime)
+    payload.setdefault("selected_packs", {})
+    payload.setdefault("control_notes", fallback_control_notes)
     return payload
 
 
 def _archive_siege_selected_framework_id() -> str | None:
-    spec_path = _artifact_path(ARCHIVE_SIEGE_SPEC_ID)
-    if spec_path.exists():
-        spec_payload = json.loads(spec_path.read_text(encoding="utf-8"))
-        return _selected_framework_id_from_spec(spec_payload)
-    return _selected_framework_id_from_spec(_archive_siege_spec_payload())
+    if _ARCHIVE_SIEGE_SEEDING:
+        return _selected_framework_id_from_spec(_archive_siege_spec_payload())
+    return _selected_framework_id_from_spec(_archive_siege_active_spec())
 
 
 def _archive_siege_runtime_control_definition(control_path: str) -> dict[str, Any]:
@@ -1151,51 +1134,18 @@ def _framework_planning_roles_fallback(framework_id: str) -> list[str]:
 def _archive_siege_active_spec() -> dict[str, Any]:
     path = _artifact_path(ARCHIVE_SIEGE_SPEC_ID)
     if path.exists():
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        defaults = _archive_siege_spec_payload()
-        changed = False
-        for field in (
-            "relationships",
-            "world_rules",
-            "revision_posture",
-            "export_posture",
-            "runtime_controls",
-            "mode_metadata",
-            "governance",
-            "linked_documents",
-            "dependencies",
-            "governing_baseline",
-            "compiled_governing_snapshot",
-            "schema_authority",
-        ):
-            if field not in payload and field in defaults:
-                payload[field] = defaults[field]
-                changed = True
-        if "story_architecture" in defaults:
-            story_architecture = payload.setdefault("story_architecture", {})
-            for field in ("framework_id", "framework_notes"):
-                if not story_architecture.get(field) and defaults["story_architecture"].get(field):
-                    story_architecture[field] = defaults["story_architecture"][field]
-                    changed = True
-        if "mode_metadata" in defaults:
-            mode_metadata = payload.setdefault("mode_metadata", {})
-            for field in (
-                "workflow_mode",
-                "default_mode",
-                "stronger_lock_posture",
-                "mode_note",
-                "active_document_stack",
-                "hidden_document_types",
-                "required_before_drafting",
-                "mode_set_at",
-                "mode_origin",
-            ):
-                if mode_metadata.get(field) != defaults["mode_metadata"].get(field):
-                    mode_metadata[field] = defaults["mode_metadata"][field]
-                    changed = True
-        if changed:
-            payload = deepcopy(payload)
-        return payload
+        return json.loads(path.read_text(encoding="utf-8"))
+    # Never silently merge or reconstruct demo spec state on ordinary reads.
+    # Only active seeding may use the in-memory seed payload before the file is
+    # written to disk.
+    if not _ARCHIVE_SIEGE_SEEDING:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege spec not found. "
+                "Call POST /api/demo/seed before accessing demo artifacts."
+            ),
+        )
     return _archive_siege_spec_payload()
 
 
@@ -3986,8 +3936,8 @@ def _save_golden_path_session(session: GoldenPathSessionState) -> None:
 
 
 def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
-    if run_id == ARCHIVE_SIEGE_RUN_ID:
-        _ensure_archive_siege_seeded()
+    # Read-only: never auto-seeds.  The Archive Siege demo session only
+    # exists on disk after an explicit POST /api/demo/seed call.
     path = _golden_path_session_path(run_id)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Golden Path run not found")
@@ -3995,8 +3945,7 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
 
 
 def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState | None:
-    if run_id == ARCHIVE_SIEGE_RUN_ID:
-        _ensure_archive_siege_seeded()
+    # Read-only: never auto-seeds.  Returns None when no session file exists.
     path = _golden_path_session_path(run_id)
     if not path.exists():
         return None
@@ -4007,13 +3956,13 @@ def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState 
 
 
 def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
+    # Reads all persisted session files, including the Archive Siege demo
+    # session if it was explicitly seeded.  No auto-seeding occurs here.
     sessions: list[GoldenPathSessionState] = []
     for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
         try:
             session = GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001 - best-effort runtime discovery
-            continue
-        if session.run_id == ARCHIVE_SIEGE_RUN_ID:
             continue
         sessions.append(session)
     return sessions
@@ -4188,10 +4137,21 @@ def _golden_path_session_project_id(session: GoldenPathSessionState) -> str | No
     return None
 
 
+def _archive_siege_is_seeded() -> bool:
+    """Return True only when Archive Siege was explicitly seeded via POST /api/demo/seed.
+
+    The golden-path session file is the canonical seeding marker: it is written
+    exclusively by ``_ensure_archive_siege_seeded()`` and is never created as a
+    side-effect of any ordinary read path.  No in-memory demo fallback, artifact
+    read, or workflow-state request must cross this gate without checking it.
+    """
+    return _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists()
+
+
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
     if _is_archive_siege_demo_project(project_id):
         # Only return the demo session if it was explicitly seeded to disk
-        if _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists():
+        if _archive_siege_is_seeded():
             return _archive_siege_session_state()
         return None
     for session in _list_golden_path_sessions():
@@ -4307,7 +4267,9 @@ def _list_runtime_runs(
             continue
         rows.append(enriched)
 
-    for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
+    # Only include persisted golden-path sessions (no unconditional demo injection).
+    # The Archive Siege demo session appears here only after explicit POST /api/demo/seed.
+    for session in _list_golden_path_sessions():
         enriched = _golden_path_run_row(session)
         if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
             continue
@@ -4570,11 +4532,32 @@ def _persist_planning_board(
 
 def _workflow_state_payload(run_id: str) -> dict:
     if run_id == ARCHIVE_SIEGE_RUN_ID:
-        _ensure_archive_siege_seeded()
-    if run_id == ARCHIVE_SIEGE_RUN_ID:
-        payload = _archive_siege_workflow_payload()
-        _write_json(_workflow_state_path(run_id), payload)
-        return payload
+        # Missing state fails open honestly: ordinary demo workflow reads must
+        # use the persisted workflow-state file written during explicit seeding.
+        if not _archive_siege_is_seeded():
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "Archive Siege demo workflow state not found. "
+                    "Call POST /api/demo/seed before accessing demo run state."
+                ),
+            )
+        path = _workflow_state_path(run_id)
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, ValueError):
+                raise HTTPException(
+                    status_code=404,
+                    detail="Archive Siege demo workflow state is unreadable.",
+                ) from None
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege demo workflow state file is missing. "
+                "Ordinary reads do not reconstruct demo workflow state in-memory."
+            ),
+        )
     path = _workflow_state_path(run_id)
     session: GoldenPathSessionState | None = None
     should_persist = not path.exists()
@@ -4983,7 +4966,9 @@ def _read_artifact_for_view(artifact_id: str) -> dict[str, Any] | None:
     payload = _read_artifact_if_exists(artifact_id)
     if payload is not None:
         return payload
-    if _is_archive_siege_demo_artifact(artifact_id):
+    # Ordinary view paths must use persisted files. Only active seeding may
+    # consult in-memory demo payloads before those files exist on disk.
+    if _is_archive_siege_demo_artifact(artifact_id) and _ARCHIVE_SIEGE_SEEDING:
         return _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
     return None
 
@@ -6273,7 +6258,7 @@ def _project_governing_context(
     runtime_controls: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     spec = spec_payload or (
-        (_read_artifact_for_view(ARCHIVE_SIEGE_SPEC_ID) or _archive_siege_spec_payload())
+        _archive_siege_active_spec()
         if _is_archive_siege_demo_project(project_id)
         else _project_spec_payload(project_id)
     )
@@ -6651,6 +6636,23 @@ def _archive_siege_workflow_payload() -> dict[str, Any]:
 
 
 def _archive_siege_session_state() -> GoldenPathSessionState:
+    path = _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID)
+    if path.exists():
+        try:
+            return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001 - fail honest on unreadable seeded session state
+            raise HTTPException(
+                status_code=404,
+                detail="Archive Siege demo session state is unreadable.",
+            ) from exc
+    if not _ARCHIVE_SIEGE_SEEDING:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege demo session state not found. "
+                "Call POST /api/demo/seed before accessing demo session state."
+            ),
+        )
     payload = _archive_siege_run_detail_payload()
     return GoldenPathSessionState(
         run_id=ARCHIVE_SIEGE_RUN_ID,
@@ -6789,60 +6791,23 @@ def _project_id_for_seedable_artifact(artifact_id: str) -> str | None:
 def _load_artifact_for_read(artifact_id: str) -> dict:
     """Read-only artifact loader: never writes to disk.
 
-    Returns the artifact payload from disk if it exists, or from the
-    in-memory demo provider for known demo artifacts.  Raises 404 if
-    the artifact cannot be found by any read-only path.
+    Returns the artifact payload from disk if it exists. For known demo
+    artifact IDs that have no disk file, only active seeding may consult the
+    in-memory seed payload before files are written.
+    Raises 404 for any artifact that cannot be located by a truthful read-only
+    path (missing real state never silently falls back to demo content).
     """
     path = _artifact_path(artifact_id)
     if path.exists():
-        if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
-            return _archive_siege_active_spec()
+        # Always read the persisted file as-is; never override with seeded defaults.
         return json.loads(path.read_text(encoding="utf-8"))
 
-    # Fall back to in-memory demo payloads — no disk writes.
-    if _is_archive_siege_demo_artifact(artifact_id):
+    # Ordinary reads must use persisted demo files. Only active seeding may
+    # consult in-memory demo payloads before the file exists on disk.
+    if _is_archive_siege_demo_artifact(artifact_id) and _ARCHIVE_SIEGE_SEEDING:
         demo_payload = _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
         if demo_payload is not None:
             return demo_payload
-
-    if artifact_id == ARCHIVE_SIEGE_SPEC_ID:
-        return _archive_siege_spec_payload()
-    if artifact_id in {
-        ARCHIVE_SIEGE_STRUCTURE_ID,
-        ARCHIVE_SIEGE_SCENE_PLAN_ID,
-        ARCHIVE_SIEGE_CHARACTER_MAP_ID,
-        ARCHIVE_SIEGE_RELATIONSHIP_MAP_ID,
-        ARCHIVE_SIEGE_WORLD_RULES_ID,
-        ARCHIVE_SIEGE_PLANNING_NOTES_ID,
-        ARCHIVE_SIEGE_PLANNING_BOARD_ID,
-    }:
-        payload = _archive_siege_predraft_artifacts().get(artifact_id)
-        if payload is not None:
-            return payload
-    if artifact_id == "MANU-000001":
-        return {
-            "metadata": {
-                "id": artifact_id,
-                "type": "manuscript",
-                "status": "active",
-                "version": "v1.0",
-                "created": "2026-01-01",
-                "updated": "2026-01-01",
-                "depends_on": ["SPEC-000001"],
-                "tags": ["manuscript", "chapter"],
-                "provenance": {"source": "generated", "rights": "owned"},
-                "summary": "Opening chapter manuscript artifact.",
-            },
-            "chapter_number": 1,
-            "title": "Chapter One",
-            "manuscript_html": "<p>Rain found the station long before dawn.</p>",
-            "lock_status": "unlocked",
-            "revision_id": artifact_id,
-            "parent_revision": None,
-            "revision_history": [artifact_id],
-            "updated_by": "system-seed",
-            "updated_at": datetime.now(tz=UTC).isoformat(),
-        }
 
     project_id = _project_id_for_seedable_artifact(artifact_id)
     if project_id:
@@ -7660,7 +7625,10 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
                     producer_type=step.step_type,
                 )
 
-    for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
+    for session in [
+        *([_archive_siege_session_state()] if _archive_siege_is_seeded() else []),
+        *_list_golden_path_sessions(),
+    ]:
         project_id = _golden_path_session_project_id(session)
         checkpoint_id = session.run_id
         detail = _golden_path_detail_payload(session)
@@ -10357,6 +10325,16 @@ def _seed_planning_artifact(spec_id: str) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
 
     if spec_id == ARCHIVE_SIEGE_SPEC_ID:
+        # Ordinary routes must use the persisted planning artifact file.
+        # Only active seeding may materialize the initial demo planning file.
+        if not _ARCHIVE_SIEGE_SEEDING:
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "Archive Siege planning artifact not found. "
+                    "Call POST /api/demo/seed before accessing demo planning data."
+                ),
+            )
         payload = _archive_siege_scene_plan_payload()
         _write_json(path, payload)
         return payload
@@ -11853,7 +11831,10 @@ def create_app() -> FastAPI:
     def create_run(request: RunRequest) -> dict:
         graph = _load_graph(request.pipeline)
         run_id = _new_id("RUN")
-        execution_mode = "mock_deterministic"
+        # Derive execution_mode from the actual provider type rather than hardcoding
+        # a string literal.  The engine always uses MockProvider in this environment;
+        # be explicit that this is a mock-only path and not live AI execution.
+        execution_mode = MockProvider.EXECUTION_MODE
         EVENT_BUS.publish(
             run_id,
             {
@@ -11930,7 +11911,8 @@ def create_app() -> FastAPI:
             "status": "queued",
             "execution_mode": execution_mode,
             "execution_notice": (
-                "This run uses the deterministic mock execution provider in this environment."
+                "Mock provider active — no real AI provider is configured."
+                " Results are deterministic test output only."
             ),
         }
 
