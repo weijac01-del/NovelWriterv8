@@ -44,6 +44,7 @@ import {
   getArtifactEditorProfile,
   getArtifactHistory,
   getArtifacts,
+  getProjectHandoffState,
   getRuns,
 } from '../api/client';
 
@@ -77,6 +78,40 @@ describe('project routing truth', () => {
         },
       ],
     } as never);
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'TEST-001',
+      workflow_status: 'in_progress',
+      recommended_surfaces: [],
+      blockers: [],
+      next_actions: [],
+      suggested_next_step: null,
+      handoff_notes: null,
+      spec_locked: false,
+      draft_allowed: false,
+      export_ready: false,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: false,
+      continuity_ok: false,
+      provenance_complete: false,
+      pending_editorial_items: 0,
+      mode: 'workflow',
+      policy: null,
+      export_blockers: [],
+      release_state: null,
+      progress: {
+        current_stage: 'Blueprint',
+        stages: [
+          { key: 'blueprint', label: 'Blueprint', done: false },
+          { key: 'planning', label: 'Planning', done: false },
+          { key: 'drafting', label: 'Drafting', done: false },
+          { key: 'editorial_review', label: 'Editorial Review', done: false },
+          { key: 'revision', label: 'Revision', done: false },
+          { key: 'export', label: 'Export Ready', done: false },
+        ],
+      },
+    } as never);
+    vi.mocked(getArtifacts).mockResolvedValue({ artifacts: [] } as never);
 
     renderWithProviders(
       <Routes>
@@ -87,12 +122,8 @@ describe('project routing truth', () => {
       { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
     );
 
-    // Workflow History is closed by default; open it to reveal the run list
-    await waitFor(() => expect(screen.getByRole('button', { name: /Workflow History/i })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: /Workflow History/i }));
-
-    await waitFor(() => expect(screen.getByText('RUN-UNSCOPED')).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: 'Open Workflow' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Resume Workflow' })).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'Resume Workflow' }));
 
     await waitFor(() =>
       expect(screen.getByText('/new-run?run_id=RUN-UNSCOPED&resume=1')).toBeInTheDocument(),
