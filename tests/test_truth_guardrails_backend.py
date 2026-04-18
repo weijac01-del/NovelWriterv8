@@ -58,6 +58,27 @@ def _save_project_record(tmp_path: Path, record: dict) -> None:
     path.write_text(json.dumps(record), encoding="utf-8")
 
 
+def test_schema_examples_with_classification_declare_non_live_semantics() -> None:
+    """Classified example JSON files must declare non-live semantics consistently."""
+    classified_count = 0
+    invalid: list[str] = []
+    for path in sorted(EXAMPLE_DIR.glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        classification = payload.get("_classification")
+        if not isinstance(classification, dict):
+            continue
+        classified_count += 1
+        if (
+            classification.get("is_live_runtime_state") is not False
+            or classification.get("scope") != "fixture_or_example_only"
+            or classification.get("requires_explicit_demo_or_test_opt_in") is not True
+        ):
+            invalid.append(path.name)
+
+    assert classified_count > 0, "Expected at least one classified schema example fixture."
+    assert not invalid, f"Invalid non-live _classification in example files: {invalid}"
+
+
 # ---------------------------------------------------------------------------
 # Seed / Demo Isolation
 # ---------------------------------------------------------------------------

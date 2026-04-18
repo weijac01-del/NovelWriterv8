@@ -63,6 +63,7 @@ DEMO_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_path_d
 def demo_input() -> GoldenPathInput:
     """Demo scenario fixture; do not treat as generic runtime truth."""
     data = json.loads(DEMO_FIXTURE.read_text(encoding="utf-8"))
+    data.pop("_classification", None)
     return GoldenPathInput(**data)
 
 

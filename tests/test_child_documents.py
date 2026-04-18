@@ -53,8 +53,15 @@ EXAMPLES_DIR = SCHEMAS_DIR / "examples"
 
 def _load_novel_spec_example() -> NovelSpec:
     """Load the canonical novel_spec example as a NovelSpec instance."""
-    example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
+    example = _load_example_json("novel_spec")
     return NovelSpec.model_validate(example)
+
+
+def _load_example_json(example_name: str) -> dict:
+    payload = json.loads((EXAMPLES_DIR / f"{example_name}.json").read_text())
+    if isinstance(payload, dict):
+        payload.pop("_classification", None)
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -229,7 +236,7 @@ class TestSchemaParity:
 
     @pytest.mark.parametrize("doc_type", list(CHILD_DOCUMENT_TYPES))
     def test_example_validates_against_model(self, doc_type):
-        example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+        example = _load_example_json(doc_type)
         model = SCHEMA_MODEL_REGISTRY[doc_type]
         model.model_validate(example)
 
@@ -358,7 +365,7 @@ class TestChildDocumentAPI:
         assert resp.status_code == 422
 
     def test_save_and_retrieve_child_document(self, client):
-        example = json.loads((EXAMPLES_DIR / "market_positioning.json").read_text())
+        example = _load_example_json("market_positioning")
         resp = client.put(
             "/api/child-documents/PROJ-001/market_positioning",
             json=example,
@@ -371,7 +378,7 @@ class TestChildDocumentAPI:
         assert resp2.json()["document"]["genre"] == example["genre"]
 
     def test_save_accepts_envelope_wrapped_document_payload(self, client):
-        example = json.loads((EXAMPLES_DIR / "story_structure.json").read_text())
+        example = _load_example_json("story_structure")
         resp = client.put(
             "/api/child-documents/PROJ-ENVELOPE/story_structure",
             json={"document": example},
@@ -381,7 +388,7 @@ class TestChildDocumentAPI:
 
     @pytest.mark.parametrize("doc_type", list(CHILD_DOCUMENT_TYPES))
     def test_save_and_retrieve_all_canonical_child_document_examples(self, client, doc_type):
-        example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+        example = _load_example_json(doc_type)
 
         save_resp = client.put(
             f"/api/child-documents/PROJ-API/{doc_type}",
@@ -417,7 +424,7 @@ class TestChildDocumentAPI:
     def test_updates_preserve_real_content_fields(
         self, client, doc_type, field_path, updated_value
     ):
-        example = json.loads((EXAMPLES_DIR / f"{doc_type}.json").read_text())
+        example = _load_example_json(doc_type)
 
         target = example
         for key in field_path[:-1]:
@@ -437,7 +444,7 @@ class TestChildDocumentAPI:
         assert actual == updated_value
 
     def test_migrate_endpoint(self, client):
-        spec_example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
+        spec_example = _load_example_json("novel_spec")
         resp = client.post(
             "/api/child-documents/PROJ-MIG/migrate",
             json={"project_id": "PROJ-MIG", "blueprint": spec_example},
@@ -475,7 +482,7 @@ class TestGovernanceIntegration:
 
     def test_register_governance_with_children(self, client):
         # First migrate a blueprint to create child documents
-        spec_example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
+        spec_example = _load_example_json("novel_spec")
         client.post(
             "/api/child-documents/PROJ-GOV/migrate",
             json={"project_id": "PROJ-GOV", "blueprint": spec_example},
@@ -500,7 +507,7 @@ class TestGovernanceIntegration:
         assert resp.json()["edges_registered"] == 0
 
     def test_governance_edges_appear_in_dependency_list(self, client):
-        spec_example = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text())
+        spec_example = _load_example_json("novel_spec")
         client.post(
             "/api/child-documents/PROJ-GOV2/migrate",
             json={"project_id": "PROJ-GOV2", "blueprint": spec_example},
@@ -558,7 +565,7 @@ class TestEdgeCases:
             "revision_plan": RevisionPlanDocument,
         }
         for name, model in models.items():
-            example = json.loads((EXAMPLES_DIR / f"{name}.json").read_text())
+            example = _load_example_json(name)
             instance = model.model_validate(example)
             assert instance.metadata.type == name
             assert instance.parent_blueprint_id is not None
@@ -604,8 +611,7 @@ class TestLegacyBlueprintMigrationCoverage:
     """Regression guard for partial migration detection across ownership-map fields."""
 
     def test_detects_revision_posture_inline(self):
-        example_path = EXAMPLES_DIR / "novel_spec.json"
-        spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+        spec_data = _load_example_json("novel_spec")
 
         for fields in FIELD_OWNERSHIP_MAP.values():
             for field_name in fields:
@@ -621,8 +627,7 @@ class TestLegacyBlueprintMigrationCoverage:
         assert is_legacy_blueprint(spec) is True
 
     def test_fully_migrated_returns_false(self):
-        example_path = EXAMPLES_DIR / "novel_spec.json"
-        spec_data = json.loads(example_path.read_text(encoding="utf-8"))
+        spec_data = _load_example_json("novel_spec")
 
         for fields in FIELD_OWNERSHIP_MAP.values():
             for field_name in fields:
@@ -634,7 +639,7 @@ class TestLegacyBlueprintMigrationCoverage:
     def test_covers_all_ownership_map_fields(self):
         from pydantic import ValidationError
 
-        base_data = json.loads((EXAMPLES_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+        base_data = _load_example_json("novel_spec")
         all_fields = [field for fields in FIELD_OWNERSHIP_MAP.values() for field in fields]
 
         # Capture the real example values before nulling out all legacy fields.

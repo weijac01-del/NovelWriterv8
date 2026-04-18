@@ -25,6 +25,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from novelwriter.artifacts import EvalReport
+from novelwriter.content_pipeline.access import (
+    VALID_SURFACE_NAMES,
+    load_asset_payload,
+    load_surface_bundle,
+)
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
@@ -35,17 +40,8 @@ from novelwriter.models import (
     ProjectRecord,
     SpecChangeRequest,
 )
-from novelwriter.content_pipeline.access import (
-    VALID_SURFACE_NAMES,
-    load_asset_payload,
-    load_surface_bundle,
-)
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
-from novelwriter.content_pipeline.access import (
-    load_surface_bundle,
-    VALID_SURFACE_NAMES,
-)
 from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_CHARACTER_MAP_ID,
     ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID,
@@ -331,6 +327,27 @@ def _json_asset_option(
         "gating_status": gating_status,
         "source_path": str(path.relative_to(_asset_repo_root())),
     }
+
+
+def _load_classified_json(path: Path, *, allow_non_live: bool, context: str) -> dict[str, Any]:
+    """Load JSON and enforce non-live artifact boundaries via `_classification`."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        return payload
+    classification = payload.get("_classification")
+    if not isinstance(classification, dict):
+        return payload
+    is_live_runtime_state = bool(classification.get("is_live_runtime_state"))
+    requires_explicit_opt_in = bool(classification.get("requires_explicit_demo_or_test_opt_in"))
+    if not is_live_runtime_state and requires_explicit_opt_in and not allow_non_live:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                f"{context} is classified as non-live fixture/example state and requires "
+                "explicit demo/test opt-in."
+            ),
+        )
+    return payload
 
 
 def _runtime_control_markdown_options(
@@ -5007,6 +5024,7 @@ def _archive_siege_metadata(
 
 def _archive_siege_spec_payload() -> dict[str, Any]:
     payload = json.loads((EXAMPLE_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+    payload.pop("_classification", None)
     payload["metadata"]["id"] = ARCHIVE_SIEGE_SPEC_ID
     payload["metadata"]["status"] = "locked"
     payload["metadata"]["summary"] = "Archive Siege locked flagship Novel Spec."
@@ -10683,9 +10701,13 @@ def create_app() -> FastAPI:
         }
 
     @app.get("/api/examples/novel-spec")
-    def example_novel_spec() -> dict:
+    def example_novel_spec(allow_non_live: bool = False) -> dict:
         path = EXAMPLE_DIR / "novel_spec.json"
-        return json.loads(path.read_text(encoding="utf-8"))
+        return _load_classified_json(
+            path,
+            allow_non_live=allow_non_live,
+            context="Example novel spec",
+        )
 
     @app.get("/api/examples/context-bundle")
     def example_context_bundle() -> dict:

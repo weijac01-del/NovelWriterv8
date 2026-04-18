@@ -3,14 +3,15 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This correction pass keeps scope in Planning Studio frontend semantics/tests and aligns status labeling with live writable contracts. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
+justification: "This backend pass enforces non-live `_classification` opt-in for example payload consumption and adds backend truth-guardrail coverage. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
 related_code_paths:
-  - frontend/src/config/planningDocuments.ts
-  - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/test/planning-documents-completion.test.ts
-  - frontend/src/test/planning-hub-board-selection.test.tsx
-  - frontend/src/test/governed-planning-studio.test.tsx
+  - src/novelwriter/web/app.py
+  - tests/test_web_app.py
+  - tests/test_truth_guardrails_backend.py
+  - tests/test_golden_path.py
+  - tests/test_revision_engine.py
+  - tests/test_child_documents.py
 verification_summary:
-  - "Planning status badges now represent authoring coverage from live writable fields, not heuristic readiness claims."
-  - "Chapter Packet badge logic now depends only on writable packet fields (title and planning_notes), removing queue/system/context contradiction."
-  - "Template guidance rendering now drops template labels that collide with writable-field tokens, preventing template metadata from being treated as writable contract authority."
+  - "GET /api/examples/novel-spec now enforces explicit non-live opt-in before returning classified example payloads."
+  - "Archive Siege seeding strips fixture-only `_classification` metadata before converting example payloads into runtime artifact state."
+  - "Backend guardrail tests assert classification semantics for classified schema examples, and test fixtures strip `_classification` before strict model validation."
