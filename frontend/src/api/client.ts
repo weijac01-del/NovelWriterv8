@@ -62,6 +62,12 @@ import type {
 
 import type { ChildDocumentType } from '../types/api';
 
+import type {
+  ChapterPacketPlanningPayload,
+  PlanningNotesPayload,
+  SceneCardPlanningPayload,
+} from '../planning/authority';
+
 export class ApiError extends Error {
   status: number;
   payload?: unknown;
@@ -124,14 +130,14 @@ function withProjectQuery(path: string, projectId?: string | null): string {
   return `${path}${separator}project_id=${encodeURIComponent(projectId)}`;
 }
 
-function requireProjectId(projectId: string | null | undefined, endpoint: string): string {
+function requireProjectId(projectId: string | null | undefined, endpoint: string, method = 'GET'): string {
   if (typeof projectId === 'string' && projectId.trim().length > 0) return projectId;
   throw new ApiError(
     400,
     'Missing project_id for project-scoped endpoint.',
     { detail: 'project_id is required', error_code: 'missing_project', endpoint },
     endpoint,
-    'GET',
+    method,
     'missing_project',
   );
 }
@@ -420,7 +426,7 @@ export const createSpecChangeRequest = (
 
 export const bootstrapChapterPackets = (projectId : string) =>
   request<ChapterPacketBootstrapResponse>(
-    `/api/workstation/chapter-packets/bootstrap?project_id=${encodeURIComponent(projectId)}`,
+    `/api/workstation/chapter-packets/bootstrap?project_id=${encodeURIComponent(requireProjectId(projectId, '/api/workstation/chapter-packets/bootstrap', 'POST'))}`,
     { method: 'POST' },
   );
 
@@ -455,17 +461,14 @@ export const updateChapterPacket = (
 
 export const updateChapterPacketPlanning = (
   packetRef: string,
-  payload: { title: string; planningNotes?: string | null },
+  payload: ChapterPacketPlanningPayload,
   projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
-    `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/planning?project_id=${encodeURIComponent(projectId)}`,
+    `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/planning?project_id=${encodeURIComponent(requireProjectId(projectId, `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/planning`, 'PATCH'))}`,
     {
       method: 'PATCH',
-      body: JSON.stringify({
-        title: payload.title,
-        planning_notes: payload.planningNotes ?? null,
-      }),
+      body: JSON.stringify(payload),
     },
   );
 
@@ -551,11 +554,16 @@ export const getPlanningGrid = (params?: { projectId?: string; specId?: string; 
 
 export const updatePlanningRow = (
   rowId: string,
-  payload: Record<string, unknown>,
+  payload: SceneCardPlanningPayload,
   params?: { projectId?: string; specId?: string },
 ) => {
+  const projectId = requireProjectId(
+    params?.projectId,
+    `/api/workstation/planning-grid/${encodeURIComponent(rowId)}`,
+    'PATCH',
+  );
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? '');
+  query.set('project_id', projectId);
   if (params?.specId) query.set('spec_id', params.specId);
   return request<{ ok: boolean }>(`/api/workstation/planning-grid/${encodeURIComponent(rowId)}?${query.toString()}`, {
     method: 'PATCH',
@@ -565,17 +573,22 @@ export const updatePlanningRow = (
 
 export const updatePlanningDocumentNotes = (
   documentKind: 'sequence_notes' | 'planning_notes',
-  payload: { notes?: string | null },
+  payload: PlanningNotesPayload,
   params?: { projectId?: string; specId?: string },
 ) => {
+  const projectId = requireProjectId(
+    params?.projectId,
+    `/api/workstation/planning-documents/${encodeURIComponent(documentKind)}`,
+    'PATCH',
+  );
   const query = new URLSearchParams();
-  query.set('project_id', params?.projectId ?? '');
+  query.set('project_id', projectId);
   if (params?.specId) query.set('spec_id', params.specId);
   return request<{ ok: boolean; document_kind: string; notes: string; revision_id?: string }>(
     `/api/workstation/planning-documents/${encodeURIComponent(documentKind)}?${query.toString()}`,
     {
       method: 'PATCH',
-      body: JSON.stringify({ notes: payload.notes ?? null }),
+      body: JSON.stringify(payload),
     },
   );
 };
@@ -584,8 +597,13 @@ export const reorderPlanningRows = (
   orderedIds: string[],
   options?: { projectId?: string; specId?: string; sortedMode?: boolean; filteredMode?: boolean },
 ) => {
+  const projectId = requireProjectId(
+    options?.projectId,
+    '/api/workstation/planning-grid/reorder',
+    'POST',
+  );
   const query = new URLSearchParams();
-  query.set('project_id', options?.projectId ?? '');
+  query.set('project_id', projectId);
   if (options?.specId) query.set('spec_id', options.specId);
   return request<{ ok: boolean }>(`/api/workstation/planning-grid/reorder?${query.toString()}`, {
     method: 'POST',

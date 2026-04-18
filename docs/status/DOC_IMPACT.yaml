@@ -3,6 +3,20 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "This PR hardens existing Planning Studio frontend authority without changing architecture canon, live product-surface ownership, or the open-issues ledger. All three client mutation boundaries now use canonical authority-derived payload types (ChapterPacketPlanningPayload, SceneCardPlanningPayload, PlanningNotesPayload). buildPlanningNotesPayload is now authority-driven using the same loop-over-WRITABLE_FIELDS pattern as the other two builders. The cast in PlanningHubPage is eliminated by using item.kind directly."
+related_code_paths:
+  - "frontend/src/api/client.ts"
+  - "frontend/src/config/planningDocuments.ts"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "frontend/src/planning/authority.ts"
+  - "frontend/src/test/api-client-route-authority.test.ts"
+  - "frontend/src/test/planning-document-authority.test.ts"
+  - "frontend/src/test/planning-hub-board-selection.test.tsx"
+  - "frontend/src/types/api.ts"
+verification_summary:
+  - "Targeted tests: 44/44 pass across planning-document-authority, api-client-route-authority, planning-hub-board-selection."
+  - "Full test suite: 628/634 pass. The 6 failing tests (editor-page, export-release-flow, phase6-handoff, project-routing-truth) are pre-existing — confirmed identical failures on previous commit before any current-session changes."
+  - "tsc: 2 errors in ExportPage.tsx (formatArtifactType, formatQueueState unused imports) — pre-existing, file untouched."
 justification: "This remediation remains limited to backend runtime truth guards and backend regression tests. It does not change the authoritative current-state or active-issue claims; it further tightens Archive Siege demo read behavior so ordinary session/workflow reads honor persisted seeded session files instead of reconstructing in-memory fallback state."
 related_code_paths: ["src/novelwriter/web/app.py", "tests/test_web_app.py", "tests/test_truth_guardrails_backend.py", "tests/test_editor_contract_guardrails.py"]
 verification_summary: ["Inspected docs/CURRENT_STATE.md and docs/ACTIVE_ISSUES.md before implementation", "Confirmed the final code diff is limited to backend runtime helper behavior and backend test guardrails", "Updated the backend truth posture so ordinary seeded session reads prefer persisted session state and fail honest when the seeded session file is missing or unreadable", "No documentation authority file content required update because the live implementation claim remains the same high-level posture: explicit demo seeding and fail-open honest backend reads"]

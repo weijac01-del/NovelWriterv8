@@ -759,6 +759,13 @@ export interface ChapterReleaseClearance {
   blockers: string[];
 }
 
+export interface ChapterPacketPlanningSnapshot {
+  planning_notes?: string;
+  summary?: string;
+  continuity_focus?: string;
+  risk_watch?: string;
+}
+
 export interface ChapterPacket {
   artifact_id: string;
   packet_id: string;
@@ -777,7 +784,7 @@ export interface ChapterPacket {
   planning_row_id: string;
   structure_artifact_id?: string | null;
   scene_plan_artifact_id?: string | null;
-  planning_snapshot: Record<string, unknown>;
+  planning_snapshot: ChapterPacketPlanningSnapshot;
   runtime_controls_snapshot?: Record<string, unknown> | null;
   trace_metadata: Record<string, unknown>;
   manuscript_html: string;

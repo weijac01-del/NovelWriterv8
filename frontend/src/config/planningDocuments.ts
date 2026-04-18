@@ -1,4 +1,12 @@
-import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
+import {
+  buildPlanningDocumentIdentity,
+  getPlanningDocumentAuthority,
+  normalizeChapterPacketPlanningSnapshot,
+  type PlanningDocumentAuthority,
+  type PlanningDocumentIdentity,
+  type PlanningDocumentKind,
+} from '../planning/authority';
+import type { ChapterPacket, ChapterPacketPlanningSnapshot, PlanningGridResponse, PlanningRow } from '../types/api';
 import { richTextToPlainText } from '../utils/richText';
 
 export type PlanningDocumentCompletionState = 'not_started' | 'in_progress' | 'complete';
@@ -35,43 +43,35 @@ function containsOperationalPlanningKeywords(value: string): boolean {
   return /(chapter|packet|scene|draft|brief|prep|continuity|outline|blocker|dependency|evidence)/i.test(value);
 }
 
+type PlanningDocumentItemBase<K extends PlanningDocumentKind> = {
+  id: string;
+  kind: K;
+  title: string;
+  subtitle: string;
+  description: string;
+  completionState: PlanningDocumentCompletionState;
+  identity: PlanningDocumentIdentity<K>;
+  authority: PlanningDocumentAuthority<K>;
+};
+
 export type PlanningDocumentItem =
   | {
-      id: string;
       kind: 'scene_card';
-      title: string;
-      subtitle: string;
-      description: string;
-      completionState: PlanningDocumentCompletionState;
       row: PlanningRow;
-    }
+    } & PlanningDocumentItemBase<'scene_card'>
   | {
-      id: string;
       kind: 'chapter_packet';
-      title: string;
-      subtitle: string;
-      description: string;
-      completionState: PlanningDocumentCompletionState;
       packet: ChapterPacket;
-    }
+      planningSnapshot: ChapterPacketPlanningSnapshot;
+    } & PlanningDocumentItemBase<'chapter_packet'>
   | {
-      id: 'sequence-notes';
       kind: 'sequence_notes';
-      title: 'Sequence Notes';
-      subtitle: string;
-      description: string;
-      completionState: PlanningDocumentCompletionState;
       notes: string;
-    }
+    } & PlanningDocumentItemBase<'sequence_notes'>
   | {
-      id: 'planning-notes';
       kind: 'planning_notes';
-      title: 'Planning Notes';
-      subtitle: string;
-      description: string;
-      completionState: PlanningDocumentCompletionState;
       notes: string;
-    };
+    } & PlanningDocumentItemBase<'planning_notes'>;
 
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
   const sceneNotes = richTextToPlainText(row.notes);
@@ -84,9 +84,12 @@ function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionSt
   return 'in_progress';
 }
 
-function completionFromChapterPacket(packet: ChapterPacket): PlanningDocumentCompletionState {
-  const planningNotes = richTextToPlainText(packet.planning_snapshot?.planning_notes);
-  const summary = richTextToPlainText(packet.planning_snapshot?.summary);
+function completionFromChapterPacket(
+  packet: ChapterPacket,
+  planningSnapshot: ChapterPacketPlanningSnapshot,
+): PlanningDocumentCompletionState {
+  const planningNotes = richTextToPlainText(planningSnapshot.planning_notes);
+  const summary = richTextToPlainText(planningSnapshot.summary);
   const canDraftFromPacket = hasText(packet.title)
     && hasActionablePlanningText(planningNotes)
     && (hasActionablePlanningText(summary) || packet.queue_state !== 'planned');
@@ -123,47 +126,63 @@ export function buildPlanningDocumentItems(
   }
 
   const sceneCards: PlanningDocumentItem[] = rows.map((row) => ({
-    id: `scene-card:${row.id}`,
+    id: buildPlanningDocumentIdentity('scene_card', row.id).uiSelectionId,
     kind: 'scene_card',
     title: row.title || `Chapter ${row.chapter_number}`,
     subtitle: `Scene Card · Chapter ${row.chapter_number}`,
     description: richTextToPlainText(row.notes) || 'Scene-level planning for this chapter.',
     completionState: completionFromSceneCard(row),
+    identity: buildPlanningDocumentIdentity('scene_card', row.id),
+    authority: getPlanningDocumentAuthority('scene_card'),
     row,
   }));
 
-  const chapterPackets: PlanningDocumentItem[] = packets.map((packet) => ({
-    id: `chapter-packet:${packet.packet_id}`,
-    kind: 'chapter_packet',
-    title: packet.title || `Chapter ${packet.chapter_number}`,
-    subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
-    description:
-      richTextToPlainText(packet.planning_snapshot?.planning_notes)
-      || richTextToPlainText(packet.planning_snapshot?.summary)
-      || 'Operational drafting brief for this chapter.',
-    completionState: completionFromChapterPacket(packet),
-    packet,
-  }));
+  const chapterPackets: PlanningDocumentItem[] = packets.map((packet) => {
+    const planningSnapshot = normalizeChapterPacketPlanningSnapshot(packet.planning_snapshot);
+    const identity = buildPlanningDocumentIdentity('chapter_packet', packet.packet_id);
+    return {
+      id: identity.uiSelectionId,
+      kind: 'chapter_packet',
+      title: packet.title || `Chapter ${packet.chapter_number}`,
+      subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
+      description:
+        richTextToPlainText(planningSnapshot.planning_notes)
+        || richTextToPlainText(planningSnapshot.summary)
+        || 'Operational drafting brief for this chapter.',
+      completionState: completionFromChapterPacket(packet, planningSnapshot),
+      identity,
+      authority: getPlanningDocumentAuthority('chapter_packet'),
+      packet,
+      planningSnapshot,
+    };
+  });
+
+  const sequenceIdentity = buildPlanningDocumentIdentity('sequence_notes');
+  const planningIdentity = buildPlanningDocumentIdentity('planning_notes');
 
   return [
     ...chapterPackets,
     ...sceneCards,
     {
-      id: 'sequence-notes',
+      id: sequenceIdentity.uiSelectionId,
       kind: 'sequence_notes',
       title: 'Sequence Notes',
       subtitle: 'Planning Document · Planning Studio',
       description: sequenceNotes.trim() || 'Track ordering, pacing, transitions, and reveal-order logic.',
       completionState: completionFromSequenceNotes(sequenceNotes),
+      identity: sequenceIdentity,
+      authority: getPlanningDocumentAuthority('sequence_notes'),
       notes: sequenceNotes,
     },
     {
-      id: 'planning-notes',
+      id: planningIdentity.uiSelectionId,
       kind: 'planning_notes',
       title: 'Planning Notes',
       subtitle: 'Planning Document · Planning Studio',
       description: planningNotes.trim() || 'Capture bounded drafting prep that belongs in Planning Studio, not Blueprint or prose.',
       completionState: completionFromPlanningNotes(planningNotes),
+      identity: planningIdentity,
+      authority: getPlanningDocumentAuthority('planning_notes'),
       notes: planningNotes,
     },
   ];

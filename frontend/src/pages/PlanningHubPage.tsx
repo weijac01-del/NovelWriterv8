@@ -16,22 +16,23 @@ import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
+import {
+  buildChapterPacketPlanningPayload,
+  buildPlanningNotesPayload,
+  buildSceneCardPlanningPayload,
+  type PlanningDocumentAuthority,
+  type ChapterPacketPlanningDraft,
+  type PlanningDocumentKind,
+  type SceneCardPlanningDraft,
+} from '../planning/authority';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
-import type { ChapterPacket, PlanningRow } from '../types/api';
+import type { ChapterPacket, ChapterPacketPlanningSnapshot } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';
-import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
+import { coerceStoredRichText, richTextToPlainText } from '../utils/richText';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
-
-// Maps planning document kind to governed template asset ID
-const PLANNING_KIND_TO_TEMPLATE_ID: Record<string, string> = {
-  chapter_packet: 'chapter_packet',
-  scene_card: 'scene_card',
-  sequence_notes: 'sequence_refinement',
-  planning_notes: 'planning_note',
-};
 
 /**
  * Shows the governed template field structure for a planning document kind.
@@ -39,18 +40,18 @@ const PLANNING_KIND_TO_TEMPLATE_ID: Record<string, string> = {
  * Only rendered when governed content is available; collapses silently otherwise.
  */
 function PlanningTemplateGuide({
-  kind,
+  authority,
   templates,
 }: {
-  kind: string;
+  authority: PlanningDocumentAuthority<PlanningDocumentKind>;
   templates: PlanningTemplate[];
 }) {
-  const templateId = PLANNING_KIND_TO_TEMPLATE_ID[kind];
+  const templateId = authority.templateAssetId;
   const template = templateId ? templates.find((t) => t.assetId === templateId) : undefined;
   if (!template || template.fieldGroupLabels.length === 0) return null;
 
   return (
-    <div className="planning-template-guide" data-testid={`planning-template-guide-${kind}`}>
+    <div className="planning-template-guide" data-testid={`planning-template-guide-${authority.kind}`}>
       <div className="planning-template-guide-header">
         <span className="planning-template-guide-label">Template structure</span>
       </div>
@@ -87,7 +88,7 @@ function completionBadge(state: PlanningDocumentItem['completionState']): { labe
   return { label: 'Not started', variant: 'neutral' };
 }
 
-function summarizePacketSnapshot(snapshot: Record<string, unknown> | undefined): string[] {
+function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
   if (!snapshot) return [];
   const candidates: string[] = [];
   const normalizedSnapshotLines: Array<[label: string, value: unknown]> = [
@@ -160,7 +161,7 @@ function SceneCardEditorPanel({
   planningTemplates,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'scene_card' }>;
-  onSave: (draft: Record<string, string>) => void;
+  onSave: (draft: SceneCardPlanningDraft) => void;
   isSaving: boolean;
   planningTemplates: PlanningTemplate[];
 }) {
@@ -174,7 +175,7 @@ function SceneCardEditorPanel({
 
   return (
     <div className="planning-editor-stack">
-      <PlanningTemplateGuide kind="scene_card" templates={planningTemplates} />
+      <PlanningTemplateGuide authority={item.authority} templates={planningTemplates} />
       <label>
         <div className="planning-editor-label">Scene Label</div>
         <input className="input" value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} />
@@ -218,18 +219,18 @@ function ChapterPacketEditorPanel({
   planningTemplates,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'chapter_packet' }>;
-  onSave: (draft: Record<string, string>) => void;
+  onSave: (draft: ChapterPacketPlanningDraft) => void;
   isSaving: boolean;
   planningTemplates: PlanningTemplate[];
 }) {
-  const packetSnapshot = item.packet.planning_snapshot;
+  const packetSnapshot = item.planningSnapshot;
   const [draft, setDraft] = useState({
     title: item.packet.title ?? '',
-    planning_notes: coerceStoredRichText(packetSnapshot?.planning_notes),
+    planning_notes: coerceStoredRichText(packetSnapshot.planning_notes),
   });
 
   const packetSignals = useMemo(() => {
-    const lines = summarizePacketSnapshot(packetSnapshot ?? undefined);
+    const lines = summarizePacketSnapshot(packetSnapshot);
     return [
       `Drafting status: ${packetStatusLabel(item.packet.queue_state)}`,
       `Review status: ${packetApprovalLabel(item.packet.approval_status)}`,
@@ -243,7 +244,7 @@ function ChapterPacketEditorPanel({
         <div className="planning-packet-heading">
           <h4>Chapter Drafting Guide</h4>
         </div>
-        <PlanningTemplateGuide kind="chapter_packet" templates={planningTemplates} />
+        <PlanningTemplateGuide authority={item.authority} templates={planningTemplates} />
 
         <label>
           <div className="planning-editor-label">Chapter Packet Title</div>
@@ -304,7 +305,7 @@ function NotesEditorPanel({
         <h4>{label}</h4>
         <p className="text-sm text-muted">{helper}</p>
       </div>
-      <PlanningTemplateGuide kind={item.kind} templates={planningTemplates} />
+      <PlanningTemplateGuide authority={item.authority} templates={planningTemplates} />
       <label className="planning-notes-field">
         <div className="planning-editor-label">{label}</div>
         <textarea className="input planning-notes-textarea" rows={12} value={draft} onChange={(event) => setDraft(event.target.value)} />
@@ -383,15 +384,15 @@ export function PlanningHubPage() {
   }, [planningDocuments]);
 
   const visibleDocumentIds = useMemo(() => {
-    if (activeGroup === 'all') return new Set(planningDocuments.map((item) => item.id));
+    if (activeGroup === 'all') return new Set(planningDocuments.map((item) => item.identity.uiSelectionId));
     const group = groupedDocuments.find((entry) => entry.key === activeGroup);
-    return new Set((group?.items ?? []).map((item) => item.id));
+    return new Set((group?.items ?? []).map((item) => item.identity.uiSelectionId));
   }, [activeGroup, groupedDocuments, planningDocuments]);
 
   const activeDocumentId = selectedDocumentId && visibleDocumentIds.has(selectedDocumentId)
     ? selectedDocumentId
-    : planningDocuments.find((item) => visibleDocumentIds.has(item.id))?.id ?? null;
-  const selectedDocument = planningDocuments.find((item) => item.id === activeDocumentId) ?? null;
+    : planningDocuments.find((item) => visibleDocumentIds.has(item.identity.uiSelectionId))?.identity.uiSelectionId ?? null;
+  const selectedDocument = planningDocuments.find((item) => item.identity.uiSelectionId === activeDocumentId) ?? null;
   const notesOnlyStudio = planningDocuments.length > 0
     && planningDocuments.every((item) => item.kind === 'sequence_notes' || item.kind === 'planning_notes');
   const shouldShowGroupFilters = !notesOnlyStudio && groupedDocuments.length > 1;
@@ -406,17 +407,11 @@ export function PlanningHubPage() {
   });
 
   const sceneMutation = useMutation({
-    mutationFn: ({ row, draft }: { row: PlanningRow; draft: Record<string, string> }) => updatePlanningRow(
-      row.id,
-        {
-          title: draft.title,
-          pov: draft.pov,
-          structure_role: draft.structure_role,
-          target_words: Number(draft.target_words || 0),
-          notes: prepareRichTextForStorage(draft.notes),
-        },
-        { projectId: currentProjectId ?? '' },
-      ),
+    mutationFn: ({ row, draft }: { row: Extract<PlanningDocumentItem, { kind: 'scene_card' }>; draft: SceneCardPlanningDraft }) => updatePlanningRow(
+      row.identity.targetId,
+      buildSceneCardPlanningPayload(draft),
+      { projectId: currentProjectId ?? '' },
+    ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-grid', currentProjectId] });
       addToast('Scene Card saved.', 'success');
@@ -425,12 +420,9 @@ export function PlanningHubPage() {
   });
 
   const packetMutation = useMutation({
-    mutationFn: ({ packet, draft }: { packet: ChapterPacket; draft: Record<string, string> }) => updateChapterPacketPlanning(
-      packet.packet_id,
-      {
-        title: draft.title,
-        planningNotes: prepareRichTextForStorage(draft.planning_notes),
-      },
+    mutationFn: ({ packet, draft }: { packet: Extract<PlanningDocumentItem, { kind: 'chapter_packet' }>; draft: ChapterPacketPlanningDraft }) => updateChapterPacketPlanning(
+      packet.identity.targetId,
+      buildChapterPacketPlanningPayload(draft),
       currentProjectId ?? '',
     ),
     onSuccess: () => {
@@ -441,14 +433,14 @@ export function PlanningHubPage() {
   });
 
   const notesMutation = useMutation({
-    mutationFn: ({ kind, notes }: { kind: 'sequence_notes' | 'planning_notes'; notes: string }) => updatePlanningDocumentNotes(
-      kind,
-      { notes },
+    mutationFn: ({ item, notes }: { item: Extract<PlanningDocumentItem, { kind: 'sequence_notes' | 'planning_notes' }>; notes: string }) => updatePlanningDocumentNotes(
+      item.kind,
+      buildPlanningNotesPayload({ notes }),
       { projectId: currentProjectId ?? '' },
     ),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-grid', currentProjectId] });
-      addToast(variables.kind === 'sequence_notes' ? 'Sequence Notes saved.' : 'Planning Notes saved.', 'success');
+      addToast(variables.item.kind === 'sequence_notes' ? 'Sequence Notes saved.' : 'Planning Notes saved.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
@@ -564,14 +556,14 @@ export function PlanningHubPage() {
                     ) : null}
                     <div className="planning-document-group-items">
                       {group.items.map((item) => {
-                        const selected = activeDocumentId === item.id;
+                        const selected = activeDocumentId === item.identity.uiSelectionId;
                         const badge = completionBadge(item.completionState);
                         return (
                           <button
-                            key={item.id}
+                            key={item.identity.uiSelectionId}
                             type="button"
-                            data-testid={`planning-document-item-${item.id}`}
-                            onClick={() => setSelectedDocumentId(item.id)}
+                            data-testid={`planning-document-item-${item.identity.uiSelectionId}`}
+                            onClick={() => setSelectedDocumentId(item.identity.uiSelectionId)}
                             className={`planning-document-row${selected ? ' active' : ''}`}
                             aria-current={selected ? 'true' : undefined}
                           >
@@ -603,40 +595,40 @@ export function PlanningHubPage() {
             <div className="card-body planning-editor-body">
               {!selectedDocument ? null : selectedDocument.kind === 'scene_card' ? (
                 <SceneCardEditorPanel
-                  key={selectedDocument.id}
+                  key={selectedDocument.identity.uiSelectionId}
                   item={selectedDocument}
                   isSaving={sceneMutation.isPending}
-                  onSave={(draft) => sceneMutation.mutate({ row: selectedDocument.row, draft })}
+                  onSave={(draft) => sceneMutation.mutate({ row: selectedDocument, draft })}
                   planningTemplates={planningTemplates}
                 />
               ) : selectedDocument.kind === 'chapter_packet' ? (
                 <ChapterPacketEditorPanel
-                  key={selectedDocument.id}
+                  key={selectedDocument.identity.uiSelectionId}
                   item={selectedDocument}
                   isSaving={packetMutation.isPending}
-                  onSave={(draft) => packetMutation.mutate({ packet: selectedDocument.packet, draft })}
+                  onSave={(draft) => packetMutation.mutate({ packet: selectedDocument, draft })}
                   planningTemplates={planningTemplates}
                 />
               ) : selectedDocument.kind === 'sequence_notes' ? (
                 <NotesEditorPanel
-                  key={selectedDocument.id}
+                  key={selectedDocument.identity.uiSelectionId}
                   item={selectedDocument}
                   label="Sequence Notes"
                   helper="Track reveal order, transitions, and pacing so chapters hand off smoothly."
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
-                  onSave={(notes) => notesMutation.mutate({ kind: 'sequence_notes', notes })}
+                  onSave={(notes) => notesMutation.mutate({ item: selectedDocument, notes })}
                   planningTemplates={planningTemplates}
                 />
               ) : (
                 <NotesEditorPanel
-                  key={selectedDocument.id}
+                  key={selectedDocument.identity.uiSelectionId}
                   item={selectedDocument}
                   label="Planning Notes"
                   helper="Capture drafting reminders that support chapter writing without changing Blueprint decisions."
                   saveLabel="Save notes"
                   isSaving={notesMutation.isPending}
-                  onSave={(notes) => notesMutation.mutate({ kind: 'planning_notes', notes })}
+                  onSave={(notes) => notesMutation.mutate({ item: selectedDocument, notes })}
                   planningTemplates={planningTemplates}
                 />
               )}
