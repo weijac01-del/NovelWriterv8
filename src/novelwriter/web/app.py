@@ -344,15 +344,13 @@ def _load_classified_json(path: Path, *, allow_non_live: bool, context: str) -> 
     requires_explicit_opt_in_value = classification.get(
         "requires_explicit_demo_or_test_opt_in"
     )
-    has_invalid_classification_flags = not isinstance(
-        is_live_runtime_state_value, bool
-    ) or not isinstance(requires_explicit_opt_in_value, bool)
-    is_live_runtime_state = is_live_runtime_state_value is True
-    requires_explicit_opt_in = requires_explicit_opt_in_value is True
-    if (
-        (has_invalid_classification_flags or (is_live_runtime_state is False and requires_explicit_opt_in))
-        and not allow_non_live
-    ):
+    flags_valid = isinstance(is_live_runtime_state_value, bool) and isinstance(
+        requires_explicit_opt_in_value, bool
+    )
+    non_live_requires_opt_in = flags_valid and (
+        not is_live_runtime_state_value and requires_explicit_opt_in_value
+    )
+    if (not flags_valid or non_live_requires_opt_in) and not allow_non_live:
         raise HTTPException(
             status_code=409,
             detail=(
