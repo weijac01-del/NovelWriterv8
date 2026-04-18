@@ -22,7 +22,7 @@ import { describeApiError } from '../utils/apiErrors';
 import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
 import { getBlueprintSectionState, type BlueprintSectionState } from '../utils/blueprintCompletion';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
-import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractBlueprintScaffolds } from '../hooks/useGovernedContent';
 import type { ChildDocumentType } from '../types/api';
 import { CHILD_DOCUMENT_LABELS } from '../types/api';

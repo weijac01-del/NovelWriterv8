@@ -15,7 +15,7 @@ import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathRunDetail } from '../types/api';
 import { buildSeedIdea, normalizeStructureModelId, sessionToRunDetail } from '../utils/goldenPath';
 import { getProjectIdFromSearch } from '../utils/projectRoutes';
-import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractStructureModels } from '../hooks/useGovernedContent';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
 

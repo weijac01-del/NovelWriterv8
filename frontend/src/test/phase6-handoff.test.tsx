@@ -291,7 +291,7 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
       );
 
       // Fallback options should be present
-      expect(await screen.findByText(/Continue in Writing Studio/)).toBeInTheDocument();
+      expect(await screen.findByRole('link', { name: 'Continue in Writing Studio' })).toBeInTheDocument();
       // Multiple Planning Studio elements exist (card + fallback link) — just verify at least one
       const planningLinks = screen.getAllByText(/Open Planning Studio/);
       expect(planningLinks.length).toBeGreaterThanOrEqual(1);
@@ -341,8 +341,11 @@ describe('Phase 6 — Project Handoff Lifecycle', () => {
         <ResultsStep runId="RUN-PQ" runDetail={defaultRunDetail() as never} />,
       );
 
-      expect(await screen.findByTestId('open-progress-quality')).toBeInTheDocument();
-      expect(screen.getByTestId('open-progress-quality')).toHaveAttribute('href', '/analytics?project_id=PROJ-HANDOFF');
+      expect(await screen.findByTestId('open-release-readiness')).toBeInTheDocument();
+      expect(screen.getByTestId('open-release-readiness')).toHaveAttribute(
+        'href',
+        '/workstation?project_id=PROJ-HANDOFF&focus=export&inspector=export',
+      );
     });
   });
 });

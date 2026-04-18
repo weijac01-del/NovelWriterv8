@@ -27,7 +27,21 @@ export function SearchPage() {
   const initial = searchParams.get('q') ?? '';
   const [query, setQuery] = useState(initial);
   const [scope, setScope] = useState<'all' | 'run' | 'artifact'>('all');
-  const [recentQueries, setRecentQueries] = useState<string[]>([]);
+  const [recentQueries, setRecentQueries] = useState<string[]>(() => {
+    const trimmed = initial.trim();
+    return trimmed.length >= 2 ? [trimmed] : [];
+  });
+
+  const applyQuery = (nextQuery: string) => {
+    setQuery(nextQuery);
+    const value = nextQuery.trim();
+    if (value.length < 2) return;
+    setRecentQueries((current) => {
+      if (current[0] === value) return current;
+      const withoutDuplicate = current.filter((q) => q !== value);
+      return [value, ...withoutDuplicate].slice(0, 4);
+    });
+  };
 
   useEffect(() => {
     const input = document.getElementById('search-page-input');
@@ -41,16 +55,6 @@ export function SearchPage() {
     if (query.trim()) next.set('q', query.trim());
     setSearchParams(next, { replace: true });
   }, [query, setSearchParams]);
-
-  useEffect(() => {
-    if (!query.trim()) return;
-    const value = query.trim();
-    setRecentQueries((current) => {
-      if (current[0] === value) return current;
-      const withoutDuplicate = current.filter((q) => q !== value);
-      return [value, ...withoutDuplicate].slice(0, 4);
-    });
-  }, [query]);
 
   const searchQuery = useQuery({
     queryKey: ['global-search', query],
@@ -91,7 +95,7 @@ export function SearchPage() {
             className="input search-main-input"
             placeholder="Search project name, chapter title, workflow, or document…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => applyQuery(e.target.value)}
             aria-label="Project, workflow, and document search"
           />
           {query.trim().length > 0 && query.trim().length < 2 && (
@@ -112,7 +116,7 @@ export function SearchPage() {
           <p className="search-empty-body">Look up chapter packets, workflow runs, and project documents from one place.</p>
           <div className="search-suggestion-row">
             {QUICK_SEARCH_SUGGESTIONS.map((suggestion) => (
-              <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => setQuery(suggestion)}>
+              <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => applyQuery(suggestion)}>
                 {suggestion}
               </button>
             ))}
@@ -122,7 +126,7 @@ export function SearchPage() {
               <p className="text-xs text-muted" style={{ marginTop: '0.7rem', marginBottom: '0.35rem' }}>Recent</p>
               <div className="search-suggestion-row">
                 {recentQueries.map((recent) => (
-                  <button key={recent} type="button" className="search-suggestion-chip" onClick={() => setQuery(recent)}>
+                  <button key={recent} type="button" className="search-suggestion-chip" onClick={() => applyQuery(recent)}>
                     {recent}
                   </button>
                 ))}

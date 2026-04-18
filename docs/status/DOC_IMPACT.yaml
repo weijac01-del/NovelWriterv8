@@ -16,3 +16,16 @@ verification_summary:
   - "Archive Siege and Golden Path session/workflow readers plus artifact/chapter-packet/project-record runtime readers now route through `_load_classified_json(...)` with explicit opt-in only for seeded demo paths."
   - "Runtime mode/readiness and benchmark/evidence readers that consume JSON files now use `_load_classified_json(...)` for non-live boundary enforcement."
   - "Backend guardrail tests now include project-record, workflow-state, workstation-state, chapter-packet, and checkpoint-mapping regressions proving newly guarded reader families fail closed or suppress classified non-live payloads without opt-in."
+  - frontend/src/config/planningDocuments.ts
+  - frontend/src/pages/PlanningHubPage.tsx
+  - frontend/src/test/planning-documents-completion.test.ts
+  - frontend/src/test/planning-hub-board-selection.test.tsx
+  - frontend/src/test/governed-planning-studio.test.tsx
+  - frontend/src/components/governed/GovernedContentContext.ts
+  - frontend/src/pages/SearchPage.tsx
+verification_summary:
+  - "Planning status badges now represent authoring coverage from live writable fields, not heuristic readiness claims."
+  - "Chapter Packet badge logic now depends only on writable packet fields (title and planning_notes), removing queue/system/context contradiction."
+  - "Template guidance rendering now drops template labels that collide with writable-field tokens, preventing template metadata from being treated as writable contract authority."
+  - "GovernedSurfaceName is now sourced solely from api/client.ts via re-export in GovernedContentContext.ts, eliminating the risk of the two definitions drifting."
+  - "SearchPage recentQueries is now initialized from the initial URL ?q= param (when length >= 2), keeping recent-search behavior consistent with handler-driven updates."

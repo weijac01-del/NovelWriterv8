@@ -30,7 +30,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, ChapterPacketPlanningSnapshot } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
-import { useGovernedContent } from '../components/governed/GovernedContentProvider';
+import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { coerceStoredRichText, richTextToPlainText } from '../utils/richText';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
 
@@ -96,9 +96,9 @@ const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = 
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
-  if (state === 'complete') return { label: 'Authoring complete', variant: 'success' };
-  if (state === 'in_progress') return { label: 'Authoring in progress', variant: 'info' };
-  return { label: 'Authoring not started', variant: 'neutral' };
+  if (state === 'complete') return { label: 'Coverage complete (heuristic)', variant: 'success' };
+  if (state === 'in_progress') return { label: 'Coverage in progress (heuristic)', variant: 'info' };
+  return { label: 'Coverage not started (heuristic)', variant: 'neutral' };
 }
 
 function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
