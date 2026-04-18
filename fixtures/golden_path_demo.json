@@ -5,5 +5,10 @@
   "genre": "Literary Thriller",
   "style_preset": "literary",
   "target_word_count": 60000,
-  "chapter_count": 12
+  "chapter_count": 12,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

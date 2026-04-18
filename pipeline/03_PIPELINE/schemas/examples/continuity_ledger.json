@@ -6,9 +6,16 @@
     "version": "v1.0",
     "created": "2025-01-28",
     "updated": "2025-01-28",
-    "depends_on": ["SPEC-000001"],
-    "tags": ["continuity"],
-    "provenance": {"source": "generated", "rights": "owned"},
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "continuity"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
     "summary": "Continuity ledger for draft."
   },
   "entities": [
@@ -27,7 +34,17 @@
     }
   ],
   "setup_payoff": [
-    {"setup": "Signal glitch", "payoff": "Decoded in climax"}
+    {
+      "setup": "Signal glitch",
+      "payoff": "Decoded in climax"
+    }
   ],
-  "unresolved_threads": ["Who sent the signal?"]
+  "unresolved_threads": [
+    "Who sent the signal?"
+  ],
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

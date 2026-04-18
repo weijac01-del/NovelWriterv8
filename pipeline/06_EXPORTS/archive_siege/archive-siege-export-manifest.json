@@ -7,5 +7,10 @@
     "project",
     "release"
   ],
-  "generated_at": "2026-03-27T12:00:00+00:00"
+  "generated_at": "2026-03-27T12:00:00+00:00",
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

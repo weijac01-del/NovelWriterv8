@@ -623,5 +623,10 @@
   "runtime_origin": "seeded_flagship",
   "seeded": true,
   "degraded_fallback_active": false,
-  "queue_error": null
+  "queue_error": null,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

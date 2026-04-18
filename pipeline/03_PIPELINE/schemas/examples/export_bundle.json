@@ -10,5 +10,10 @@
   "files_written": [
     "exports/archive-siege.epub",
     "exports/archive-siege-bundle.json"
-  ]
+  ],
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

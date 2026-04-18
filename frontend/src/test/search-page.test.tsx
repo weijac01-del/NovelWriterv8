@@ -23,6 +23,9 @@ describe('SearchPage', () => {
     expect(screen.getByRole('group', { name: 'Search scope' })).toBeInTheDocument();
     expect(screen.getByText(/Start with a quick search/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /chapter 12 draft/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /blueprint outline/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /archive siege chapter packet/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /runtime quick draft run/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /all results/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /workflow runs/i })).toBeInTheDocument();
 

@@ -93,6 +93,19 @@ export function buildSeedIdea(input: LaunchInput): string {
 export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
   if (!session) return undefined;
 
+  function mapRunStatus(status: string): string {
+    switch (status) {
+      case 'completed':
+        return 'completed';
+      case 'failed':
+        return 'failed';
+      case 'running':
+        return 'running';
+      default:
+        return 'unknown';
+    }
+  }
+
   function mapStageStatus(status: string): string {
     return status === 'success' ? 'completed' : status;
   }
@@ -101,12 +114,7 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
     checkpoint: {
       project_id: session.project_id,
       project_title: session.project_title ?? null,
-      status:
-        session.status === 'completed'
-          ? 'completed'
-          : session.status === 'failed'
-            ? 'failed'
-            : 'running',
+      status: mapRunStatus(session.status),
       spec_locked: session.spec_locked ?? false,
       revision_applied: session.revision_applied ?? false,
       planning_summary: session.planning_summary ?? null,

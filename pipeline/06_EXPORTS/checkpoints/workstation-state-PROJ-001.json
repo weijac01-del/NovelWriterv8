@@ -103,5 +103,10 @@
     "CHPK-ARCHIVE-009": "CHPK-ARCHIVE-009",
     "CHPK-ARCHIVE-010": "CHPK-ARCHIVE-010"
   },
-  "last_selected_chapter_packet_id": "CHPK-ARCHIVE-002"
+  "last_selected_chapter_packet_id": "CHPK-ARCHIVE-002",
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

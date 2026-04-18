@@ -15,5 +15,10 @@
   "last_selected_artifact_id": null,
   "last_selected_row_id": null,
   "chapter_packet_current_ids": {},
-  "last_selected_chapter_packet_id": null
+  "last_selected_chapter_packet_id": null,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }
