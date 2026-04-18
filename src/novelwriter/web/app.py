@@ -1196,6 +1196,20 @@ def _archive_siege_active_spec() -> dict[str, Any]:
         if changed:
             payload = deepcopy(payload)
         return payload
+    # Never silently serve the in-memory demo spec when the file doesn't exist.
+    # Two legitimate cases may reach here without a disk file:
+    #   1. Active seeding: _ARCHIVE_SIEGE_SEEDING is True — the spec payload is
+    #      needed to build other seed artifacts before any file has been written.
+    #   2. Post-seed: the session file is the authoritative seeding marker.
+    # Any other caller is accessing uninitialized demo state and must seed first.
+    if not (_ARCHIVE_SIEGE_SEEDING or _archive_siege_is_seeded()):
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Archive Siege spec not found. "
+                "Call POST /api/demo/seed before accessing demo artifacts."
+            ),
+        )
     return _archive_siege_spec_payload()
 
 
@@ -4187,10 +4201,21 @@ def _golden_path_session_project_id(session: GoldenPathSessionState) -> str | No
     return None
 
 
+def _archive_siege_is_seeded() -> bool:
+    """Return True only when Archive Siege was explicitly seeded via POST /api/demo/seed.
+
+    The golden-path session file is the canonical seeding marker: it is written
+    exclusively by ``_ensure_archive_siege_seeded()`` and is never created as a
+    side-effect of any ordinary read path.  No in-memory demo fallback, artifact
+    read, or workflow-state request must cross this gate without checking it.
+    """
+    return _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists()
+
+
 def _golden_path_session_for_project(project_id: str) -> GoldenPathSessionState | None:
     if _is_archive_siege_demo_project(project_id):
         # Only return the demo session if it was explicitly seeded to disk
-        if _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID).exists():
+        if _archive_siege_is_seeded():
             return _archive_siege_session_state()
         return None
     for session in _list_golden_path_sessions():
@@ -4571,9 +4596,17 @@ def _persist_planning_board(
 
 def _workflow_state_payload(run_id: str) -> dict:
     if run_id == ARCHIVE_SIEGE_RUN_ID:
-        # Read-only: never auto-seeds.  Serve the persisted workflow-state
-        # file if it exists (written during explicit POST /api/demo/seed),
-        # otherwise fall back to the in-memory payload without writing to disk.
+        # Missing state fails open honestly: the demo run only exists after an
+        # explicit POST /api/demo/seed call.  Never serve in-memory demo payload
+        # for an unseeded run — that would masquerade as ordinary runtime state.
+        if not _archive_siege_is_seeded():
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "Archive Siege demo workflow state not found. "
+                    "Call POST /api/demo/seed before accessing demo run state."
+                ),
+            )
         path = _workflow_state_path(run_id)
         if path.exists():
             try:
@@ -4989,7 +5022,11 @@ def _read_artifact_for_view(artifact_id: str) -> dict[str, Any] | None:
     payload = _read_artifact_if_exists(artifact_id)
     if payload is not None:
         return payload
-    if _is_archive_siege_demo_artifact(artifact_id):
+    # In-memory demo fallback is only valid after explicit POST /api/demo/seed
+    # or during active seeding (the session marker is written after artifacts).
+    if _is_archive_siege_demo_artifact(artifact_id) and (
+        _ARCHIVE_SIEGE_SEEDING or _archive_siege_is_seeded()
+    ):
         return _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
     return None
 
@@ -6796,17 +6833,23 @@ def _load_artifact_for_read(artifact_id: str) -> dict:
     """Read-only artifact loader: never writes to disk.
 
     Returns the artifact payload from disk if it exists.  For known demo
-    artifact IDs that have no disk file yet, falls back to the in-memory
-    seed_artifacts() payload (only for explicitly isolated demo artifacts).
-    Raises 404 if the artifact cannot be found by any read-only path.
+    artifact IDs that have no disk file, serves the in-memory seed payload
+    **only** when Archive Siege was explicitly seeded via POST /api/demo/seed.
+    Raises 404 for any artifact that cannot be located by a truthful read-only
+    path (missing real state never silently falls back to demo content).
     """
     path = _artifact_path(artifact_id)
     if path.exists():
         # Always read the persisted file as-is; never override with seeded defaults.
         return json.loads(path.read_text(encoding="utf-8"))
 
-    # Demo-only in-memory fallback: return known demo payload without disk writes.
-    if _is_archive_siege_demo_artifact(artifact_id):
+    # Demo-only in-memory fallback: only valid after explicit POST /api/demo/seed
+    # or while seeding is actively in progress (artifacts are written before the
+    # session marker, so the seeding flag is the correct gate here).
+    # Without this gate, demo artifacts would masquerade as ordinary state.
+    if _is_archive_siege_demo_artifact(artifact_id) and (
+        _ARCHIVE_SIEGE_SEEDING or _archive_siege_is_seeded()
+    ):
         demo_payload = _archive_siege_demo_provider().seed_artifacts().get(artifact_id)
         if demo_payload is not None:
             return demo_payload
@@ -7627,7 +7670,10 @@ def _get_artifact_refs() -> dict[str, list[dict]]:
                     producer_type=step.step_type,
                 )
 
-    for session in [_archive_siege_session_state(), *_list_golden_path_sessions()]:
+    for session in [
+        *([_archive_siege_session_state()] if _archive_siege_is_seeded() else []),
+        *_list_golden_path_sessions(),
+    ]:
         project_id = _golden_path_session_project_id(session)
         checkpoint_id = session.run_id
         detail = _golden_path_detail_payload(session)
@@ -10324,6 +10370,18 @@ def _seed_planning_artifact(spec_id: str) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
 
     if spec_id == ARCHIVE_SIEGE_SPEC_ID:
+        # Write-through is only valid when Archive Siege was explicitly seeded
+        # or while seeding is in progress (the session marker is written after
+        # artifact files, so use the seeding flag as the gate here).
+        # Without this gate the endpoint would auto-create demo content on reads.
+        if not (_ARCHIVE_SIEGE_SEEDING or _archive_siege_is_seeded()):
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "Archive Siege planning artifact not found. "
+                    "Call POST /api/demo/seed before accessing demo planning data."
+                ),
+            )
         payload = _archive_siege_scene_plan_payload()
         _write_json(path, payload)
         return payload

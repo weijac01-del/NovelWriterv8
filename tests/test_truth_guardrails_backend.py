@@ -121,13 +121,19 @@ def test_artifact_detail_get_does_not_create_files_for_demo_artifacts(tmp_path: 
 
 
 def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
-    """GET /api/artifacts/SPEC-000001 should return the demo spec payload
-    from in-memory data, without persisting it to the artifact directory."""
+    """After explicit seeding, GET /api/artifacts/SPEC-000001 must read from
+    the seeded file on disk and must not create any additional artifact files."""
     client = _build_client(tmp_path)
+
+    # Seed must happen explicitly before the demo spec is accessible.
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     spec_path = artifact_dir / "SPEC-000001.json"
-    assert not spec_path.exists(), "Precondition: spec file should not exist yet"
+    assert spec_path.exists(), "Seeding must write SPEC-000001.json to disk"
+
+    files_before = set(artifact_dir.iterdir())
 
     resp = client.get("/api/artifacts/SPEC-000001")
     assert resp.status_code == 200
@@ -135,15 +141,20 @@ def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
     body = resp.json()
     assert body["artifact_id"] == "SPEC-000001"
     assert body["type"] == "novel_spec"
-    # The spec must NOT have been persisted to disk
-    assert not spec_path.exists(), (
-        "GET /api/artifacts/SPEC-000001 created the spec file on disk"
+    # The read must not create any additional artifact files.
+    files_after = set(artifact_dir.iterdir())
+    assert files_after == files_before, (
+        f"GET /api/artifacts/SPEC-000001 created new files: "
+        f"{[p.name for p in files_after - files_before]}"
     )
 
 
 def test_artifact_history_get_does_not_create_files(tmp_path: Path):
-    """GET /api/artifacts/{id}/history must not write to disk."""
+    """After explicit seeding, GET /api/artifacts/{id}/history must not write to disk."""
     client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
 
@@ -158,8 +169,10 @@ def test_artifact_history_get_does_not_create_files(tmp_path: Path):
 
 
 def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
-    """GET /api/artifacts/{id}/diff/{other} must not write to disk."""
+    """After explicit seeding, GET /api/artifacts/{id}/diff/{other} must not write to disk."""
     client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
@@ -180,8 +193,15 @@ def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
 
 
 def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
-    """GET workstation project-graph must not write any state to disk."""
+    """After explicit seeding, GET workstation project-graph must be read-only.
+
+    The graph endpoint must not write any new artifact files and must not
+    modify the workstation state file written before the request.
+    """
     client = _build_client(tmp_path)
+
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
     state_file = (
@@ -189,7 +209,8 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
         / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
     )
 
-    # Manually create minimal state so the GET succeeds without needing seed
+    # Overwrite with a trimmed-down state (no chapter_packet_current_ids)
+    # to validate the read-only contract on our written state.
     state = web_app_module._default_workstation_state(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     state["revision"] = 7
     state.pop("binder_order", None)
@@ -199,15 +220,22 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
     state_file.write_text(json.dumps(state), encoding="utf-8")
     before = state_file.read_text(encoding="utf-8")
 
+    # Record all artifact files before the graph read.
+    artifacts_before = set(web_app_module.ARTIFACT_DIR.glob("*.json"))
+
     graph = client.get("/api/workstation/project-graph", params=_ws_params)
     assert graph.status_code == 200
-    body = graph.json()
-    assert body["chapter_packets"] == []
 
-    # GUARDRAIL: State file unchanged after read
-    assert state_file.read_text(encoding="utf-8") == before
-    # GUARDRAIL: No artifacts auto-created
-    assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+    # GUARDRAIL: State file must be unchanged after read.
+    assert state_file.read_text(encoding="utf-8") == before, (
+        "project-graph must not modify the workstation state file"
+    )
+    # GUARDRAIL: No new artifact files must be created by the read.
+    artifacts_after = set(web_app_module.ARTIFACT_DIR.glob("*.json"))
+    assert artifacts_after == artifacts_before, (
+        f"project-graph created new artifact files: "
+        f"{[p.name for p in artifacts_after - artifacts_before]}"
+    )
 
 
 def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_packets(
