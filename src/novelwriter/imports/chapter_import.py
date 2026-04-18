@@ -68,6 +68,7 @@ def extract_txt(content: bytes) -> str:
     except Exception as exc:
         raise ValueError("Could not decode the text file.") from exc
 
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     raw_blocks = re.split(r"\n[ \t]*\n", text)
     parts: list[str] = []
     for block in raw_blocks:

@@ -39,10 +39,20 @@ function countWordsFromHtml(value: string): number {
   return value
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
+    .replace(/&#160;/g, ' ')
     .trim()
     .split(/\s+/)
     .filter(Boolean)
     .length;
+}
+
+function hasMeaningfulHtmlContent(value: string): boolean {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/\u00a0/g, ' ')
+    .trim()
+    .length > 0;
 }
 
 function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
@@ -101,8 +111,17 @@ function ChapterEditorPanel({
     }
   }, []);
 
-  const runSave = useCallback(async (content: string, source: 'manual' | 'autosave') => {
-    if (inFlightSaveSourceRef.current) return;
+  const runSave = useCallback(async (
+    content: string,
+    source: 'manual' | 'autosave',
+    options?: { rethrow?: boolean },
+  ) => {
+    if (inFlightSaveSourceRef.current) {
+      if (options?.rethrow) {
+        throw new Error('A save is already in progress.');
+      }
+      return;
+    }
     inFlightSaveSourceRef.current = source;
     if (mountedRef.current) {
       setActiveSaveSource(source);
@@ -115,9 +134,12 @@ function ChapterEditorPanel({
       setLastSavedContent(content);
       setLastSavedAt(Date.now());
       setSaveState(latestContentRef.current === content ? 'saved' : 'unsaved');
-    } catch {
+    } catch (error) {
       if (mountedRef.current) {
         setSaveState(source === 'manual' ? 'manual_error' : 'autosave_error');
+      }
+      if (options?.rethrow) {
+        throw error;
       }
     } finally {
       inFlightSaveSourceRef.current = null;
@@ -148,9 +170,13 @@ function ChapterEditorPanel({
   }, [runSave, saveState]);
 
   const handleImportConfirm = useCallback(async (importedContent: string, mode: 'replace' | 'append') => {
+    const currentContent = latestContentRef.current;
+    const shouldSeparate = mode === 'append' && hasMeaningfulHtmlContent(currentContent);
     const newContent = mode === 'replace'
       ? importedContent
-      : `${latestContentRef.current}<p></p>${importedContent}`;
+      : shouldSeparate
+        ? `${currentContent}<p></p>${importedContent}`
+        : importedContent;
 
     setEditorContent(newContent);
     latestContentRef.current = newContent;
@@ -160,10 +186,8 @@ function ChapterEditorPanel({
       autosaveTimeoutRef.current = null;
     }
 
-    // Call onSave directly (not runSave) so errors propagate to the modal's error handler.
-    // runSave catches errors internally so they would be swallowed before reaching the modal.
-    await onSave(newContent, 'manual');
-  }, [onSave]);
+    await runSave(newContent, 'manual', { rethrow: true });
+  }, [runSave]);
 
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
@@ -239,7 +263,7 @@ function ChapterEditorPanel({
         open={importModalOpen}
         onOpenChange={setImportModalOpen}
         projectId={projectId}
-        currentHasContent={editorContent.trim().length > 0}
+        currentHasContent={hasMeaningfulHtmlContent(editorContent)}
         onConfirm={handleImportConfirm}
       />
     </div>

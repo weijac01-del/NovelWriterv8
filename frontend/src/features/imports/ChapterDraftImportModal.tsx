@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { type ChangeEvent, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { importChapterDraftPreview } from '../../api/client';
 import type { ChapterDraftImportPreviewResponse } from '../../api/client';
@@ -52,7 +52,7 @@ export function ChapterDraftImportModal({
     onOpenChange(nextOpen);
   }
 
-  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+  async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
 

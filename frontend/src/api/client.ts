@@ -124,21 +124,24 @@ function withProjectQuery(path: string, projectId?: string | null): string {
   return `${path}${separator}project_id=${encodeURIComponent(projectId)}`;
 }
 
-function requireProjectId(projectId: string | null | undefined, endpoint: string): string {
+function requireProjectId(projectId: string | null | undefined, endpoint: string, method = 'GET'): string {
   if (typeof projectId === 'string' && projectId.trim().length > 0) return projectId;
   throw new ApiError(
     400,
     'Missing project_id for project-scoped endpoint.',
     { detail: 'project_id is required', error_code: 'missing_project', endpoint },
     endpoint,
-    'GET',
+    method,
     'missing_project',
   );
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const defaultHeaders = options.body instanceof FormData
+    ? {}
+    : { 'Content-Type': 'application/json' };
   const resp = await fetch(path, {
-    headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
+    headers: { ...defaultHeaders, ...options.headers as Record<string, string> },
     ...options,
   });
   const text = await resp.text();
@@ -466,31 +469,12 @@ export const importChapterDraftPreview = async (
   file: File,
   projectId: string,
 ): Promise<ChapterDraftImportPreviewResponse> => {
-  const url = `/api/workstation/chapter-import/preview?project_id=${encodeURIComponent(projectId)}`;
+  const endpoint = '/api/workstation/chapter-import/preview';
+  const resolvedProjectId = requireProjectId(projectId, endpoint, 'POST');
+  const url = `${endpoint}?project_id=${encodeURIComponent(resolvedProjectId)}`;
   const formData = new FormData();
   formData.append('file', file);
-
-  const resp = await fetch(url, { method: 'POST', body: formData });
-  const text = await resp.text();
-  let data: Record<string, unknown> | null = null;
-  if (text) {
-    try {
-      data = JSON.parse(text) as Record<string, unknown>;
-    } catch {
-      data = { detail: text };
-    }
-  }
-  if (!resp.ok) {
-    const detail = data?.error ?? data?.detail ?? `${resp.status} ${resp.statusText}`;
-    throw new ApiError(
-      resp.status,
-      String(detail || 'Import preview failed'),
-      detail,
-      url,
-      'POST',
-    );
-  }
-  return (data ?? {}) as ChapterDraftImportPreviewResponse;
+  return request<ChapterDraftImportPreviewResponse>(url, { method: 'POST', body: formData });
 };
 
 export const updateChapterPacketPlanning = (

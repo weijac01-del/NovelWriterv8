@@ -16,6 +16,7 @@ import {
   getFieldOwnership,
   getPlanningGrid,
   getWorkstationGraph,
+  importChapterDraftPreview,
   listChildDocuments,
   migrateBlueprint,
   registerChildGovernance,
@@ -198,6 +199,28 @@ describe('workstation planning route authority', () => {
         endpoint: '/api/workstation/planning-grid',
       });
     }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_chapter_import_preview_route', async () => {
+    await importChapterDraftPreview(
+      new File(['chapter text'], 'chapter.txt', { type: 'text/plain' }),
+      'ROUTE-P11',
+    );
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/chapter-import/preview?project_id=ROUTE-P11');
+    expect(fetchCalls[0].method).toBe('POST');
+  });
+
+  it('rejects_missing_project_id_for_chapter_import_preview', async () => {
+    await expect(importChapterDraftPreview(
+      new File(['chapter text'], 'chapter.txt', { type: 'text/plain' }),
+      '   ',
+    )).rejects.toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/chapter-import/preview',
+        method: 'POST',
+      });
     expect(fetchCalls).toHaveLength(0);
   });
 });

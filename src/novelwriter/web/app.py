@@ -13031,10 +13031,34 @@ def create_app() -> FastAPI:
         No chapter is modified by this endpoint; the caller commits via the existing
         chapter-packet update path.
         """
-        from novelwriter.imports.chapter_import import extract_and_normalize
+        from novelwriter.imports.chapter_import import (
+            MAX_FILE_SIZE_BYTES,
+            extract_and_normalize,
+        )
+
+        project_id = _require_project_id(project_id)
 
         filename = file.filename or ""
-        content = await file.read()
+        chunks: list[bytes] = []
+        total_size = 0
+
+        try:
+            while True:
+                chunk = await file.read(1024 * 1024)
+                if not chunk:
+                    break
+                total_size += len(chunk)
+                if total_size > MAX_FILE_SIZE_BYTES:
+                    max_mb = MAX_FILE_SIZE_BYTES // (1024 * 1024)
+                    raise HTTPException(
+                        status_code=422,
+                        detail=f"File is too large. Maximum size is {max_mb} MB.",
+                    )
+                chunks.append(chunk)
+        finally:
+            await file.close()
+
+        content = b"".join(chunks)
 
         try:
             payload = extract_and_normalize(filename, content)

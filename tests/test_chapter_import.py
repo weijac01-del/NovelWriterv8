@@ -12,9 +12,11 @@ import io
 from pathlib import Path
 
 import pytest
+from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
 from novelwriter.imports.chapter_import import (
     ALLOWED_EXTENSIONS,
+    MAX_FILE_SIZE_BYTES,
     count_words_from_html,
     extract_and_normalize,
     extract_docx,
@@ -135,6 +137,12 @@ class TestExtractTxt:
         assert "&lt;" in html
         assert "&gt;" in html
         assert "<p>" in html
+
+    def test_normalizes_windows_line_endings(self):
+        content = b"First paragraph.\r\n\r\nSecond line one.\r\nSecond line two."
+        html = extract_txt(content)
+        assert "<p>First paragraph.</p>" in html
+        assert "<p>Second line one. Second line two.</p>" in html
 
 
 # ---------------------------------------------------------------------------
@@ -345,8 +353,17 @@ class TestChapterImportApiEndpoint:
     def _upload(self, client, filename: str, content: bytes, content_type: str = "text/plain"):
         return client.post(
             "/api/workstation/chapter-import/preview",
+            params={"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID},
             files={"file": (filename, content, content_type)},
         )
+
+    def test_requires_project_id(self, client):
+        resp = client.post(
+            "/api/workstation/chapter-import/preview",
+            files={"file": ("story.txt", b"Once upon a time.", "text/plain")},
+        )
+        assert resp.status_code == 400
+        assert "Project selection is required" in resp.json()["detail"]
 
     def test_txt_upload_returns_preview(self, client):
         resp = self._upload(client, "story.txt", b"Once upon a time in a land far away.")
@@ -387,6 +404,11 @@ class TestChapterImportApiEndpoint:
     def test_empty_file_returns_422(self, client):
         resp = self._upload(client, "empty.txt", b"", "text/plain")
         assert resp.status_code == 422
+
+    def test_oversized_file_returns_422(self, client):
+        resp = self._upload(client, "big.txt", b"x" * (MAX_FILE_SIZE_BYTES + 1), "text/plain")
+        assert resp.status_code == 422
+        assert "Maximum size is 5 MB" in resp.json()["detail"]
 
     def test_preview_content_is_sanitized(self, client):
         malicious = b"Safe text.\n\n<script>alert('xss')</script>\n\nMore text."
