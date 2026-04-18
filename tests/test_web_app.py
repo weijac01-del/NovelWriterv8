@@ -1224,10 +1224,7 @@ def test_archive_siege_chapter_packet_reads_require_explicit_bootstrap(tmp_path:
     )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
-    assert packets.status_code == 200
-    body = packets.json()
-    assert body["packets"] == []
-    assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
+    assert packets.status_code == 404
     assert not state_file.exists()
     assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
 

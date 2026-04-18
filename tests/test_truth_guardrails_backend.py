@@ -241,8 +241,7 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
 def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_packets(
     tmp_path: Path,
 ):
-    """GET chapter-packets for an un-bootstrapped project returns empty
-    without creating state files or artifacts."""
+    """GET chapter-packets must fail honestly before explicit demo seeding."""
     client = _build_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
@@ -252,14 +251,41 @@ def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_
     )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
-    assert packets.status_code == 200
-    body = packets.json()
-    assert body["packets"] == []
-    assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
+    assert packets.status_code == 404
 
     # GUARDRAIL: No implicit state creation
     assert not state_file.exists()
     assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+
+
+def test_workflow_state_404_after_file_deletion(tmp_path: Path):
+    """Seeded demo workflow-state reads must not reconstruct missing files in-memory."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    state_path = web_app_module.CHECKPOINT_DIR / "workflow-state-GPRUN-ARCHIVE-SIEGE.json"
+    assert state_path.exists()
+    state_path.unlink()
+
+    resp = client.get("/api/golden-path/runs/GPRUN-ARCHIVE-SIEGE/workflow-state")
+    assert resp.status_code == 404
+    assert not state_path.exists()
+
+
+def test_artifact_404_after_file_deletion(tmp_path: Path):
+    """Seeded demo artifact reads must not reconstruct missing files in-memory."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    spec_path = web_app_module.ARTIFACT_DIR / "SPEC-000001.json"
+    assert spec_path.exists()
+    spec_path.unlink()
+
+    resp = client.get("/api/artifacts/SPEC-000001")
+    assert resp.status_code == 404
+    assert not spec_path.exists()
 
 
 # ---------------------------------------------------------------------------
