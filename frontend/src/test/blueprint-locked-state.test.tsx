@@ -195,8 +195,8 @@ describe('Blueprint locked-state behavior', () => {
 
     renderWithProviders(<BlueprintPage />);
 
-    expect(await screen.findByTestId('blueprint-section-card-story_structure')).toHaveTextContent('Complete');
-    expect(screen.getByTestId('blueprint-section-card-cast')).toHaveTextContent('Complete');
+    expect(await screen.findByTestId('blueprint-section-card-story_structure')).toHaveTextContent('In progress');
+    expect(screen.getByTestId('blueprint-section-card-cast')).toHaveTextContent('In progress');
     expect(screen.getByTestId('blueprint-section-card-style_editorial_intent')).toHaveTextContent('In progress');
     expect(screen.queryByText('Locked, but no section guidance is recorded yet.')).not.toBeInTheDocument();
   });
@@ -287,8 +287,8 @@ describe('Blueprint locked-state behavior', () => {
 
     const storyStructureCard = await screen.findByTestId('blueprint-section-card-story_structure');
     const castCard = screen.getByTestId('blueprint-section-card-cast');
-    expect(storyStructureCard).toHaveTextContent('Complete');
-    expect(castCard).toHaveTextContent('Complete');
+    expect(storyStructureCard).toHaveTextContent('In progress');
+    expect(castCard).toHaveTextContent('In progress');
     expect(screen.queryByTestId('blueprint-fresh-state')).not.toBeInTheDocument();
     expect(storyStructureCard).not.toHaveTextContent('Locked, but no section guidance is recorded yet.');
     expect(castCard).not.toHaveTextContent('Locked, but no section guidance is recorded yet.');

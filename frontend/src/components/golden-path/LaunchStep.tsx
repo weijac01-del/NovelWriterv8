@@ -344,10 +344,10 @@ export function LaunchStep({
               onChange={(e) => setUseAiDrafting(e.target.checked)}
               disabled={isSubmitting}
             />
-            <span>Use AI drafting for chapter prose, with template fallback if AI is unavailable.</span>
+            <span>Use AI drafting for chapter prose.</span>
           </label>
           <span className="gp-field-hint">
-            Leave this on for a fuller guided pass, or turn it off if you want template-only drafting support.
+            Leave this on for the full guided pass. Turn it off to skip AI-generated prose.
           </span>
         </div>
       </div>

@@ -87,7 +87,7 @@ export function buildSeedIdea(input: LaunchInput): string {
     input.genre.trim(),
     input.projectName.trim(),
   ].filter(Boolean);
-  return seedParts.join('. ') || `${input.projectName.trim()} novel premise.`;
+  return seedParts.join('. ') || input.projectName.trim();
 }
 
 export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDetail | undefined {
@@ -122,8 +122,9 @@ export function sessionToRunDetail(session: GoldenPathRunDetail | null): RunDeta
         id: stage.stage,
         label: stage.stage,
         status: mapStageStatus(stage.status),
-        tokens: 0,
-        cost: 0,
+        // GoldenPathStage uses token_usage/cost; GraphNode uses tokens/cost.
+        tokens: stage.token_usage ?? null,
+        cost: stage.cost ?? null,
       })),
       edges: session.stages.slice(1).map((stage, index) => ({
         source: session.stages[index].stage,

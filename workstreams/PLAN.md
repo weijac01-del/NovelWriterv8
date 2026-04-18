@@ -5,7 +5,7 @@
 > Do not use it for current repo truth, implementation guidance, or validation targets.
 
 Use these current sources instead:
-- `/home/runner/work/NovelWriterv6/NovelWriterv6/docs/architecture/README.md`
-- `/home/runner/work/NovelWriterv6/NovelWriterv6/docs/CURRENT_STATE.md`
-- `/home/runner/work/NovelWriterv6/NovelWriterv6/docs/ACTIVE_ISSUES.md`
-- `/home/runner/work/NovelWriterv6/NovelWriterv6/AGENTS.md`
+- `docs/architecture/README.md`
+- `docs/CURRENT_STATE.md`
+- `docs/ACTIVE_ISSUES.md`
+- `AGENTS.md`

@@ -1,5 +1,7 @@
 {
   "bundle_id": "planning_studio_bundle",
+  "_layer": "static_governed_bundle",
+  "_is_live_state": false,
   "compactness_model": {
     "max_summary_words": 35,
     "no_pack_browser": true,

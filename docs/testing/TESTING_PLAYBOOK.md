@@ -1,6 +1,11 @@
-# Testing Playbook (Post Cleanup Wave 3)
+# Testing Playbook — Current Guidance
 
-This guide defines the durable testing structure for NovelWriter and prevents test-suite drift back into stale, duplicated, or brittle coverage.
+> **Active guidance document.**
+> This playbook defines the durable testing structure for NovelWriter.
+> It is NOT a historical snapshot and IS the current authoritative reference for test taxonomy, fixture discipline, and coverage rules.
+> Do not confuse this with historical audit artifacts in `docs/audits/` or `workstreams/Audit/`.
+
+This guide prevents test-suite drift back into stale, duplicated, or brittle coverage.
 
 ## 1) Test taxonomy and ownership
 

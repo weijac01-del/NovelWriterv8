@@ -1,9 +1,15 @@
 /**
- * NovelWriterv6 — Playwright Screenshot Audit Capture
- * Captures the full UI for second-pass UI/UX review.
+ * NovelWriter — Playwright Screenshot Audit Capture  [DEMO CAPTURE SCRIPT]
+ *
+ * ⚠ DEMO-SEEDED CAPTURE: This script drives the UI against demo-seeded state only.
+ * It seeds the "Archive Siege" demo project (PROJ-001 / GPRUN-ARCHIVE-SIEGE) and a
+ * secondary draft project (PROJ-2E0D54) before taking any screenshots.  Screenshots
+ * produced by this script do NOT represent ordinary product truth for real user
+ * projects.  They are audit evidence of demo-backed UI surface coverage only.
  *
  * Run: node scripts/screenshot-capture.mjs
  * Requires: backend on :8000, frontend on :5173, Playwright installed.
+ * Requires: demo seed endpoint POST /api/demo/seed reachable on the backend.
  */
 
 import { chromium } from '../frontend/node_modules/playwright/index.mjs';
@@ -96,7 +102,9 @@ page.on('console', (msg) => {
   if (msg.type() === 'error') console.warn(`  [page error] ${msg.text().slice(0, 120)}`);
 });
 
-console.log('\n=== NovelWriterv6 Screenshot Audit ===');
+console.log('\n=== [DEMO-SEEDED CAPTURE] NovelWriter Screenshot Audit ===');
+console.log('⚠ All captures use demo-seeded state (PROJ-001 / GPRUN-ARCHIVE-SIEGE / PROJ-2E0D54).');
+console.log('  These screenshots are audit evidence only — not ordinary product truth.\n');
 console.log(`Output dir: ${OUT_DIR}`);
 console.log(`Viewport: ${VIEWPORT.width}x${VIEWPORT.height}`);
 console.log(`Demo project: ${DEMO_PROJECT_ID} "${DEMO_PROJECT_TITLE}"\n`);
@@ -318,7 +326,7 @@ await screenshot(14, '14-planning-studio-empty.png', {
   desc: 'Planning Studio for a sparse project showing empty or initialization state.',
 });
 
-// Back to demo project for workstation
+// Back to demo project (PROJ-001 / Archive Siege) for workstation captures
 // 15. Writing Studio — chapter list
 await goto(await projectUrl('/workstation'));
 await waitForSelector('[class*="workstation"], [data-testid="workstation"], [class*="chapter"], h1', { state: 'visible' });
@@ -594,7 +602,12 @@ await browser.close();
 // Write index markdown
 // ────────────────────────────────────────────────────────────────────────────
 const indexLines = [
-  '# Screenshot Index — NovelWriterv6 UI Audit',
+  '# Screenshot Index — NovelWriter UI Audit  [DEMO-SEEDED]',
+  '',
+  '> ⚠ DEMO-SEEDED CAPTURE: All screenshots in this index were taken against demo-seeded state only',
+  '> (Archive Siege project `PROJ-001` / run `GPRUN-ARCHIVE-SIEGE` / draft project `PROJ-2E0D54`).',
+  '> They are historical audit evidence and do not represent ordinary product truth for real user projects.',
+  '',
   `**Captured:** 2026-04-15  |  **Branch:** claude/screenshot-audit-capture-xiOzD  |  **Viewport:** 1440×1024`,
   '',
   '| # | File | Route | Page / State | Project | Description | Status |',

@@ -69,17 +69,21 @@ describe('blueprint child payload truth', () => {
     expect(payload.governance).toEqual(expect.objectContaining({
       lifecycle_state: 'active',
       review_state: 'unreviewed',
-      governing_state: 'governing',
-      readiness_state: 'not_checked',
-      export_state: 'ready_with_warnings',
     }));
+    // Pre-earned governance posture fields must NOT be present on a client-created payload.
+    expect(payload.governance).not.toHaveProperty('governing_state');
+    expect(payload.governance).not.toHaveProperty('freshness_state');
+    expect(payload.governance).not.toHaveProperty('readiness_state');
+    expect(payload.governance).not.toHaveProperty('reconcile_state');
+    expect(payload.governance).not.toHaveProperty('export_state');
     expect(payload.dependencies).toEqual(expect.arrayContaining([
       expect.objectContaining({
         impact_level: 'material',
-        freshness_state: 'fresh',
-        reconcile_state: 'not_required',
       }),
     ]));
+    // Dependency freshness/reconcile posture must not be pre-earned on the client.
+    expect((payload.dependencies as Array<Record<string, unknown>>)[0]).not.toHaveProperty('freshness_state');
+    expect((payload.dependencies as Array<Record<string, unknown>>)[0]).not.toHaveProperty('reconcile_state');
   });
 
   it('normalizes temporary nested ids once and keeps stable ids stable across save cycles', async () => {

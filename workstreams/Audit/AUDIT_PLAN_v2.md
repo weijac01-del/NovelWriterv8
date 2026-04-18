@@ -1,8 +1,10 @@
-# NovelWriter v4 — Audit Plan v2 (Execution Shopping List)
+# NovelWriter — Audit Plan v2  [HISTORICAL SNAPSHOT]
 
-> Historical / non-authoritative.
-> This execution shopping list was generated for an earlier branch-specific audit pass.
-> It contains stale terminology, branch metadata, and implementation assumptions and must not be used as current repo authority.
+> **⚠ HISTORICAL SNAPSHOT — not current repo authority.**
+> This document was an execution shopping list generated for an earlier branch-specific audit pass (v4-era, branch baseline `work`, as of 2026-04-01).
+> It contains stale terminology, stale TODO items, stale branch metadata, and implementation assumptions that may no longer apply.
+> **Do not use this document to guide current code changes, tests, or product behavior.**
+> **All TODO items in this document are historical and may already be completed, superseded, or invalidated.**
 > Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` instead.
 
 > **Updated**: 2026-04-01  
@@ -12,7 +14,10 @@
 
 ---
 
-## How to use this plan (AI-optimized)
+## How to use this plan  [HISTORICAL — do not follow]
+
+> **⚠ This section is historical.** These instructions were for an earlier audit pass and must not be followed as current guidance.
+> All items below may already be done, superseded, or invalidated. Check `docs/CURRENT_STATE.md` and `docs/ACTIVE_ISSUES.md` before taking any action.
 
 For **every item** below, run the same micro-loop:
 
@@ -26,7 +31,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track A — Writer-facing terminology and page framing
+## Track A — Writer-facing terminology and page framing  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +45,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track B — Results, compare trust, and handoff clarity
+## Track B — Results, compare trust, and handoff clarity  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -52,7 +57,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track C — Loading/empty/error state quality and telemetry truth
+## Track C — Loading/empty/error state quality and telemetry truth  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -64,7 +69,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track D — Navigation and project context integrity
+## Track D — Navigation and project context integrity  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -75,7 +80,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track E — Backend quality depth (seed fidelity, QA, revision effectiveness)
+## Track E — Backend quality depth (seed fidelity, QA, revision effectiveness)  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -90,7 +95,7 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`.
 
 ---
 
-## Track F — Editorial asset operationalization
+## Track F — Editorial asset operationalization  [HISTORICAL — status unknown, do not act on TODOs]
 
 | ID | Status | Discrete change | Identify (exact signal) | Remediate (exact action) | Files to change | Dependency changes | Targeted validation |
 |---|---|---|---|---|---|---|---|
@@ -120,7 +125,7 @@ An item is **DONE** only when all are true:
 
 ---
 
-## Global validation commands (only when a batch spans multiple tracks)
+## Global validation commands  [HISTORICAL — these were the validation commands for this audit pass, not current guidance]
 
 ```bash
 ruff check src tests && black --check src tests
@@ -133,11 +138,12 @@ npm test --prefix frontend
 
 ---
 
-## Live PR Ledger
+## Historical PR Ledger  [FROZEN — as of 2026-04-01; not a live record]
 
-> This ledger is the execution-facing record for the 30 most recent merged authored PRs represented by the current `main` history.
->
-> PR refs are listed when they were surfaced in live GitHub or commit metadata; rows marked `not surfaced` are still exact by commit SHA and title from `main`.
+> **⚠ FROZEN HISTORICAL RECORD.** This ledger was the execution-facing record for the 30 most recent merged PRs as of 2026-04-01.
+> It is NOT kept up to date and must NOT be used as current PR history or validation guidance.
+> PR refs, commits, validation tracks, and evidence rows are frozen at the time of writing.
+> For current PR history, check GitHub directly.
 
 ### Inventory
 
@@ -174,14 +180,14 @@ npm test --prefix frontend
 | 29 | `7668e47` | `not surfaced` | Test: wave4 stabilize suite and close project-identity gaps | `frontend/src/test/*`, `tests/test_*` harnesses | `Harness/Audit` |
 | 30 | `d2e8021` | `#52` | Add enhanced EmptyState and UX improvements for runs, compare, editor, and results | `frontend/src/pages/*`, `frontend/src/components/shared/EmptyState.tsx` | `Writer/UI` |
 
-### Validation Tracks
+### Validation Tracks  [HISTORICAL — frozen at 2026-04-01; not current guidance]
 
 - `Shell/Nav`: `npm test --prefix frontend -- src/test/command-palette.test.tsx src/test/app-layout-toast-motion.test.tsx src/test/planning-workspace.test.tsx src/test/dashboard-page.test.tsx`
 - `Writer/UI`: `npm test --prefix frontend -- src/test/run-detail-truth.test.tsx src/test/results-step.test.tsx src/test/workstation-page.test.tsx && npx tsc -b --noEmit --prefix frontend && npm run lint --prefix frontend`
 - `Backend`: `python -m pytest tests/test_mode_policy.py tests/test_child_documents.py tests/test_round2_governance_export.py tests/test_revision_engine.py tests/test_golden_path.py -q --basetemp=.pytest_tmp_backend`
 - `Harness/Audit`: `python -m pytest tests/test_web_app.py -q --maxfail=1 --basetemp=.pytest_tmp_web_app_full`
 
-### Evidence Table
+### Evidence Table  [HISTORICAL — regressions listed here may already be resolved]
 
 | Symptom | Reproduction command | Impacted PR(s) | Root cause | Fix commit | Validation result | Classification |
 |---|---|---|---|---|---|---|

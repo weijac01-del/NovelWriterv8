@@ -1,4 +1,4 @@
-type LegacySectionState = 'in_progress' | 'complete';
+type LegacySectionState = 'in_progress';
 
 export interface LegacyBlueprintSectionFallback {
   preview: string;
@@ -57,7 +57,7 @@ function storyStructureSummary(
   if (!preview) return null;
   return {
     preview,
-    state: beatScaffold.length >= 3 && asString(structureModel?.framework_notes) ? 'complete' : 'in_progress',
+    state: 'in_progress',
   };
 }
 
@@ -81,7 +81,7 @@ function castSummary(
   if (!preview) return null;
   return {
     preview,
-    state: characters.length >= 2 && relationships.length > 0 ? 'complete' : 'in_progress',
+    state: 'in_progress',
   };
 }
 
@@ -100,7 +100,7 @@ function worldSummary(
   if (!preview) return null;
   return {
     preview,
-    state: entries.length > 0 ? 'complete' : 'in_progress',
+    state: 'in_progress',
   };
 }
 
@@ -121,7 +121,7 @@ function chapterSpineSummary(
   if (!preview) return null;
   return {
     preview,
-    state: rows.length >= 3 ? 'complete' : 'in_progress',
+    state: 'in_progress',
   };
 }
 
@@ -144,9 +144,11 @@ function styleSummary(
     runtimePosture,
     modeNote,
   ]);
-  return preview
-    ? { preview, state: 'in_progress' }
-    : null;
+  if (!preview) return null;
+  return {
+    preview,
+    state: 'in_progress',
+  };
 }
 
 function revisionSummary(
@@ -162,7 +164,7 @@ function revisionSummary(
   if (!preview) return null;
   return {
     preview,
-    state: passes.length > 0 ? 'complete' : 'in_progress',
+    state: 'in_progress',
   };
 }
 

@@ -252,13 +252,12 @@ export function buildChildDocumentPayload(options: {
     },
     parent_blueprint_id: parentBlueprintId,
     governance: {
+      // Only set honest lifecycle/review state that the frontend can assert.
+      // Governance posture fields (governing_state, freshness_state,
+      // readiness_state, reconcile_state, export_state) are backend authority
+      // and must not be pre-earned on the client.
       lifecycle_state: 'active',
       review_state: 'unreviewed',
-      governing_state: 'governing',
-      freshness_state: 'fresh',
-      readiness_state: 'not_checked',
-      reconcile_state: 'not_required',
-      export_state: 'ready_with_warnings',
     },
     dependencies: [
       {
@@ -266,8 +265,6 @@ export function buildChildDocumentPayload(options: {
         document_type: 'novel_spec',
         relation: 'derives_from',
         impact_level: 'material',
-        freshness_state: 'fresh',
-        reconcile_state: 'not_required',
         summary: CHILD_DOCUMENT_DESCRIPTIONS[docType],
       },
     ],
