@@ -181,14 +181,47 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
     assert payload["recommended_surfaces"][0]["surface"] == "planning-studio"
 
 
-def test_runs_endpoint_surfaces_seeded_flagship_runtime(tmp_path: Path):
+def test_runs_endpoint_does_not_auto_include_seeded_archive_siege(tmp_path: Path):
+    """GET /api/runs must NOT auto-include Archive Siege without explicit seeding.
+
+    The demo run should only appear after a deliberate POST /api/demo/seed call.
+    This is the anti-leak guardrail: no seeded flagship runtime appears without
+    an explicit bootstrap action.
+    """
     client = _build_client(tmp_path)
 
     runs = client.get("/api/runs")
     assert runs.status_code == 200
-    seeded = next(
-        row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"
+    run_ids = [row["checkpoint_id"] for row in runs.json()["runs"]]
+    assert "GPRUN-ARCHIVE-SIEGE" not in run_ids, (
+        "Archive Siege demo run must not appear in /api/runs without explicit seeding"
     )
+
+    detail = client.get("/api/runs/GPRUN-ARCHIVE-SIEGE")
+    assert detail.status_code == 404, (
+        "Archive Siege run detail must return 404 before explicit seeding"
+    )
+
+
+def test_demo_run_appears_with_seeded_markers_after_explicit_seed(tmp_path: Path):
+    """After explicit POST /api/demo/seed the Archive Siege run appears in
+    /api/runs with the correct demo markers — seeded, seeded_flagship, etc.
+
+    This is a demo-contract-only test.  It requires an explicit seed action
+    and must not be used to prove ordinary product truth.
+    """
+    client = _build_client(tmp_path)
+
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    runs = client.get("/api/runs")
+    assert runs.status_code == 200
+    seeded = next(
+        (row for row in runs.json()["runs"] if row["checkpoint_id"] == "GPRUN-ARCHIVE-SIEGE"),
+        None,
+    )
+    assert seeded is not None, "Archive Siege run must appear after explicit seed"
     assert seeded["run_type"] == "golden_path"
     assert seeded["seeded"] is True
     assert seeded["runtime_origin"] == "seeded_flagship"
@@ -215,8 +248,13 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     )
     assert created.status_code == 200
     assert created.json()["status"] == "queued"
-    assert created.json()["execution_mode"] == "mock_deterministic"
-    assert "deterministic mock execution provider" in created.json()["execution_notice"]
+    # execution_mode must reflect the actual provider — mock in this environment
+    assert "mock" in created.json()["execution_mode"]
+    # execution_notice must be explicit that this is mock-only, not framed as
+    # working production runtime
+    notice = created.json()["execution_notice"]
+    assert "mock" in notice.lower()
+    assert "real" in notice.lower() or "not configured" in notice.lower()
     run_id = created.json()["run_id"]
     assert run_id.startswith("RUN-")
 
@@ -1909,7 +1947,12 @@ def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
     seeded = client.get("/api/artifacts/SPEC-000001")
     artifact = seeded.json()["artifact"]
     valid_artifact = json.loads(json.dumps(artifact))
-    artifact.pop("story_architecture", None)
+    # Make the spec invalid by setting story_architecture to a partial object that
+    # is missing required StoryArchitecture fields (beat_model, act_summaries, etc.).
+    # Removing story_architecture entirely would still be valid (it is an optional
+    # field on NovelSpec); providing it with only optional sub-fields is what
+    # triggers a validation failure.
+    artifact["story_architecture"] = {"framework_id": "save-the-cat"}
     artifact_path.write_text(json.dumps(artifact), encoding="utf-8")
 
     blocked = client.post("/api/artifacts/SPEC-000001/validate-lock", json={"editor": "tester-a"})
@@ -1926,6 +1969,7 @@ def test_artifact_validate_lock_blocks_invalid_specs(tmp_path: Path):
     assert locked.json()["ok"] is True
     assert locked.json()["artifact"]["lock_status"] == "locked"
     assert locked.json()["lock"]["locked_by"] == "tester-a"
+
 
 
 def test_artifact_validate_lock_blocks_when_governance_readiness_fails(tmp_path: Path):
