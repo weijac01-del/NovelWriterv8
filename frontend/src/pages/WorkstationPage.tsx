@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChapterDraftImportModal } from '../features/imports/ChapterDraftImportModal';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import {
@@ -34,14 +35,31 @@ type QueryFailure = {
   retry: () => void | Promise<unknown>;
 };
 
+type PendingImportAttempt = {
+  importedContent: string;
+  mode: 'replace' | 'append';
+  baseContent: string;
+  composedContent: string;
+};
+
 function countWordsFromHtml(value: string): number {
   return value
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
+    .replace(/&#160;/g, ' ')
     .trim()
     .split(/\s+/)
     .filter(Boolean)
     .length;
+}
+
+function hasMeaningfulHtmlContent(value: string): boolean {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/\u00a0/g, ' ')
+    .trim()
+    .length > 0;
 }
 
 function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
@@ -67,10 +85,12 @@ function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
 
 function ChapterEditorPanel({
   packet,
+  projectId,
   onClose,
   onSave,
 }: {
   packet: ChapterPacket;
+  projectId: string;
   onClose: () => void;
   onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
 }) {
@@ -80,10 +100,12 @@ function ChapterEditorPanel({
   const [activeSaveSource, setActiveSaveSource] = useState<'manual' | 'autosave' | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [hasPersistedDraft] = useState(packet.manuscript_html != null);
+  const [importModalOpen, setImportModalOpen] = useState(false);
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
   const mountedRef = useRef(true);
+  const pendingImportAttemptRef = useRef<PendingImportAttempt | null>(null);
 
   useEffect(() => {
     latestContentRef.current = editorContent;
@@ -97,8 +119,17 @@ function ChapterEditorPanel({
     }
   }, []);
 
-  const runSave = useCallback(async (content: string, source: 'manual' | 'autosave') => {
-    if (inFlightSaveSourceRef.current) return;
+  const runSave = useCallback(async (
+    content: string,
+    source: 'manual' | 'autosave',
+    options?: { rethrow?: boolean },
+  ) => {
+    if (inFlightSaveSourceRef.current) {
+      if (options?.rethrow) {
+        throw new Error('A save is already in progress.');
+      }
+      return;
+    }
     inFlightSaveSourceRef.current = source;
     if (mountedRef.current) {
       setActiveSaveSource(source);
@@ -111,9 +142,12 @@ function ChapterEditorPanel({
       setLastSavedContent(content);
       setLastSavedAt(Date.now());
       setSaveState(latestContentRef.current === content ? 'saved' : 'unsaved');
-    } catch {
+    } catch (error) {
       if (mountedRef.current) {
         setSaveState(source === 'manual' ? 'manual_error' : 'autosave_error');
+      }
+      if (options?.rethrow) {
+        throw error;
       }
     } finally {
       inFlightSaveSourceRef.current = null;
@@ -143,6 +177,48 @@ function ChapterEditorPanel({
     };
   }, [runSave, saveState]);
 
+  const handleImportConfirm = useCallback(async (importedContent: string, mode: 'replace' | 'append') => {
+    const pendingAttempt = pendingImportAttemptRef.current;
+    const shouldReusePendingAttempt = pendingAttempt != null
+      && pendingAttempt.importedContent === importedContent
+      && pendingAttempt.mode === mode
+      && latestContentRef.current === pendingAttempt.composedContent;
+    const baseContent = shouldReusePendingAttempt
+      ? pendingAttempt.baseContent
+      : latestContentRef.current;
+    const shouldSeparate = mode === 'append' && hasMeaningfulHtmlContent(baseContent);
+    const newContent = shouldReusePendingAttempt
+      ? pendingAttempt.composedContent
+      : mode === 'replace'
+        ? importedContent
+        : shouldSeparate
+          ? `${baseContent}<p></p>${importedContent}`
+          : importedContent;
+
+    if (!shouldReusePendingAttempt) {
+      pendingImportAttemptRef.current = {
+        importedContent,
+        mode,
+        baseContent,
+        composedContent: newContent,
+      };
+      setEditorContent(newContent);
+      latestContentRef.current = newContent;
+    }
+
+    if (autosaveTimeoutRef.current !== null) {
+      window.clearTimeout(autosaveTimeoutRef.current);
+      autosaveTimeoutRef.current = null;
+    }
+
+    try {
+      await runSave(newContent, 'manual', { rethrow: true });
+      pendingImportAttemptRef.current = null;
+    } catch (error) {
+      throw error;
+    }
+  }, [runSave]);
+
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
 
@@ -166,15 +242,28 @@ function ChapterEditorPanel({
           <div style={{ fontWeight: 600 }}>{packet.title}</div>
           <div className="text-xs text-muted" data-testid="writing-studio-word-count">{wordCount} words</div>
         </div>
-        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
-          Return to chapter list
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <button
+            className="btn btn-secondary btn-sm"
+            type="button"
+            onClick={() => setImportModalOpen(true)}
+            disabled={isSaveInFlight}
+            data-testid="chapter-import-open-modal"
+          >
+            Import Chapter Draft
+          </button>
+          <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} data-testid="writing-studio-close-editor">
+            Return to chapter list
+          </button>
+        </div>
       </div>
 
       <TiptapManuscriptEditor
         content={editorContent}
         onChange={(next) => {
+          pendingImportAttemptRef.current = null;
           setEditorContent(next);
+          latestContentRef.current = next;
           if (!inFlightSaveSourceRef.current) {
             setSaveState(next === lastSavedContent ? 'saved' : 'unsaved');
           }
@@ -201,6 +290,17 @@ function ChapterEditorPanel({
           Back to chapter list
         </button>
       </div>
+
+      <ChapterDraftImportModal
+        open={importModalOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) pendingImportAttemptRef.current = null;
+          setImportModalOpen(nextOpen);
+        }}
+        projectId={projectId}
+        currentHasContent={hasMeaningfulHtmlContent(editorContent)}
+        onConfirm={handleImportConfirm}
+      />
     </div>
   );
 }
@@ -572,6 +672,7 @@ export function WorkstationPage() {
                     <ChapterEditorPanel
                       key={selectedPacket.packet_id}
                       packet={selectedPacket}
+                      projectId={currentProjectId ?? ''}
                       onClose={() => {
                         setSelectedPacketId(null);
                         setSelectedReferenceId(null);

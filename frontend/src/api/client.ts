@@ -143,9 +143,13 @@ function requireProjectId(projectId: string | null | undefined, endpoint: string
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
   const resp = await fetch(path, {
-    headers: { 'Content-Type': 'application/json', ...options.headers as Record<string, string> },
     ...options,
+    headers,
   });
   const text = await resp.text();
   let data: Record<string, unknown> | null = null;
@@ -458,6 +462,27 @@ export const updateChapterPacket = (
       }),
     },
   );
+
+export interface ChapterDraftImportPreviewResponse {
+  ok: boolean;
+  filename: string;
+  file_type: string;
+  preview_content: string;
+  word_count: number;
+  warnings: string[];
+}
+
+export const importChapterDraftPreview = async (
+  file: File,
+  projectId: string,
+): Promise<ChapterDraftImportPreviewResponse> => {
+  const endpoint = '/api/workstation/chapter-import/preview';
+  const resolvedProjectId = requireProjectId(projectId, endpoint, 'POST');
+  const url = `${endpoint}?project_id=${encodeURIComponent(resolvedProjectId)}`;
+  const formData = new FormData();
+  formData.append('file', file);
+  return request<ChapterDraftImportPreviewResponse>(url, { method: 'POST', body: formData });
+};
 
 export const updateChapterPacketPlanning = (
   packetRef: string,

@@ -8,24 +8,8 @@ import { useAppStore } from '../store/appStore';
 
 const addToastMock = vi.fn();
 
-function createDeferred<T>() {
-  let resolve: (value: T | PromiseLike<T>) => void = () => {};
-  let reject: (reason?: unknown) => void = () => {};
-  const promise = new Promise<T>((res, rej) => {
-    resolve = res;
-    reject = rej;
-  });
-  return { promise, resolve, reject };
-}
-
-vi.mock('../api/client', () => ({
-  getArtifacts: vi.fn().mockResolvedValue({
-    artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
-  }),
-  getArtifactDetail: vi.fn().mockResolvedValue({
-    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
-  }),
-  getChapterPackets: vi.fn().mockResolvedValue({
+function buildDefaultChapterResponse() {
+  return {
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
     packets: [{
@@ -56,7 +40,27 @@ vi.mock('../api/client', () => ({
       release_blockers: [],
     }],
     release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+  } as const;
+}
+
+function createDeferred<T>() {
+  let resolve: (value: T | PromiseLike<T>) => void = () => {};
+  let reject: (reason?: unknown) => void = () => {};
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+vi.mock('../api/client', () => ({
+  getArtifacts: vi.fn().mockResolvedValue({
+    artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'locked', revision_count: 1 }],
   }),
+  getArtifactDetail: vi.fn().mockResolvedValue({
+    artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
+  }),
+  getChapterPackets: vi.fn().mockImplementation(() => Promise.resolve(buildDefaultChapterResponse())),
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
@@ -77,7 +81,22 @@ vi.mock('../api/client', () => ({
     documents: [{ document_type: 'story_structure', act_summaries: ['Act I'], midpoint_turn: 'Reveal' }],
     total: 1,
   }),
-  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  updateChapterPacket: vi.fn().mockImplementation(() => {
+    const response = buildDefaultChapterResponse();
+    return Promise.resolve({
+      ok: true,
+      packet: response.packets[0],
+      release_state: response.release_state,
+    });
+  }),
+  importChapterDraftPreview: vi.fn().mockResolvedValue({
+    ok: true,
+    filename: 'chapter.txt',
+    file_type: 'txt',
+    preview_content: '<p>Imported prose.</p>',
+    word_count: 2,
+    warnings: [],
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -224,7 +243,12 @@ describe('Writing Studio', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(1);
 
-    deferred.resolve({ ok: true, packet: {}, release_state: {} });
+    const response = buildDefaultChapterResponse();
+    deferred.resolve({
+      ok: true,
+      packet: response.packets[0],
+      release_state: response.release_state,
+    });
     await waitFor(() => expect(screen.getByText('Changes not saved yet')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
     expect(addToastMock).not.toHaveBeenCalledWith('Chapter prose saved.', 'success');

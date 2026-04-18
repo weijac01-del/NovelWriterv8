@@ -18,6 +18,10 @@ dependencies = [
   "fastapi>=0.115.0",
   "rq>=1.16.2",
   "redis>=5.2.1",
+  "python-docx>=1.0",
+  "markdown>=3.4",
+  "bleach>=6.0",
+  "python-multipart>=0.0.22",
 ]
 
 [project.optional-dependencies]

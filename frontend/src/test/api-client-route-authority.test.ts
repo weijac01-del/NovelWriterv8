@@ -17,6 +17,7 @@ import {
   getFieldOwnership,
   getPlanningGrid,
   getWorkstationGraph,
+  importChapterDraftPreview,
   listChildDocuments,
   migrateBlueprint,
   reorderPlanningRows,
@@ -38,7 +39,13 @@ const MINIMAL_SCENE_CARD_PAYLOAD: SceneCardPlanningPayload = {
 };
 
 // Intercept fetch to inspect request URL + body without a real backend.
-const fetchCalls: Array<{ url: string; method: string; body: string | null }> = [];
+const fetchCalls: Array<{
+  url: string;
+  method: string;
+  body: string | null;
+  rawBody: BodyInit | null | undefined;
+  headers: Headers;
+}> = [];
 const originalFetch = globalThis.fetch;
 
 beforeAll(() => {
@@ -46,7 +53,13 @@ beforeAll(() => {
     const url = typeof input === 'string' ? input : input.toString();
     const method = init?.method ?? 'GET';
     const body = typeof init?.body === 'string' ? init.body : null;
-    fetchCalls.push({ url, method, body });
+    fetchCalls.push({
+      url,
+      method,
+      body,
+      rawBody: init?.body,
+      headers: new Headers(init?.headers),
+    });
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
@@ -213,6 +226,30 @@ describe('workstation planning route authority', () => {
         endpoint: '/api/workstation/planning-grid',
       });
     }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_chapter_import_preview_route', async () => {
+    await importChapterDraftPreview(
+      new File(['chapter text'], 'chapter.txt', { type: 'text/plain' }),
+      'ROUTE-P11',
+    );
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/chapter-import/preview?project_id=ROUTE-P11');
+    expect(fetchCalls[0].method).toBe('POST');
+    expect(fetchCalls[0].rawBody).toBeInstanceOf(FormData);
+    expect(fetchCalls[0].headers.has('Content-Type')).toBe(false);
+  });
+
+  it('rejects_missing_project_id_for_chapter_import_preview', async () => {
+    await expect(importChapterDraftPreview(
+      new File(['chapter text'], 'chapter.txt', { type: 'text/plain' }),
+      '   ',
+    )).rejects.toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/chapter-import/preview',
+        method: 'POST',
+      });
     expect(fetchCalls).toHaveLength(0);
   });
 
