@@ -1156,7 +1156,11 @@ def _framework_planning_roles_fallback(framework_id: str) -> list[str]:
 def _archive_siege_active_spec() -> dict[str, Any]:
     path = _artifact_path(ARCHIVE_SIEGE_SPEC_ID)
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        return _load_classified_json(
+            path,
+            allow_non_live=_allow_archive_siege_non_live_opt_in(),
+            context="Archive Siege spec artifact",
+        )
     # Never silently merge or reconstruct demo spec state on ordinary reads.
     # Only active seeding may use the in-memory seed payload before the file is
     # written to disk.
@@ -1941,7 +1945,11 @@ def _archive_siege_runtime_control_detail(control_path: str) -> dict[str, Any]:
         absolute = _asset_repo_root() / source_path
         if absolute.exists():
             if absolute.suffix.lower() == ".json":
-                preview = json.loads(absolute.read_text(encoding="utf-8"))
+                preview = _load_classified_json(
+                    absolute,
+                    allow_non_live=False,
+                    context=f"Runtime control preview {absolute.name}",
+                )
             else:
                 preview = absolute.read_text(encoding="utf-8")
         else:
@@ -2042,7 +2050,11 @@ def _chapter_packet_sort_key(payload: dict[str, Any]) -> tuple[int, str, str]:
 def _discover_chapter_packet_artifacts(project_id: str) -> dict[str, dict[str, Any]]:
     packets: dict[str, dict[str, Any]] = {}
     for path in ARTIFACT_DIR.glob("*.json"):
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Chapter packet discovery in {path.name}",
+        )
         if not _chapter_packet_matches_project(payload, project_id):
             continue
         packet_id = str(payload.get("packet_id") or "")
@@ -2064,7 +2076,11 @@ def _current_chapter_packet_artifacts(
         path = _artifact_path(artifact_id)
         if not path.exists():
             continue
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Chapter packet {artifact_id}",
+        )
         if not _chapter_packet_matches_project(payload, project_id):
             continue
         packets[packet_id] = payload
@@ -4063,7 +4079,12 @@ def _load_project_record_if_present(project_id: str) -> ProjectRecord | None:
     try:
         from novelwriter.mode_policy import validate_persisted_mode
 
-        record = ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Project record {project_id}",
+        )
+        record = ProjectRecord.model_validate(payload)
         # Persisted mode must be strictly valid in normal runtime paths.
         validate_persisted_mode(record.workflow_mode)
         return record
@@ -4132,7 +4153,12 @@ def _list_project_records() -> list[ProjectRecord]:
     records: dict[str, ProjectRecord] = {}
     for path in sorted(CHECKPOINT_DIR.glob("project-record-*.json")):
         try:
-            record = ProjectRecord.model_validate_json(path.read_text(encoding="utf-8"))
+            payload = _load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Project record {path.name}",
+            )
+            record = ProjectRecord.model_validate(payload)
         except Exception:  # noqa: BLE001 - best-effort runtime discovery
             continue
         records[record.project_id] = record
@@ -4522,7 +4548,11 @@ def _load_planning_board(run_id: str, board_id: str | None = None) -> dict:
         # migrate legacy run-scoped planning state if present
         legacy_path = _planning_state_path(run_id)
         if legacy_path.exists():
-            legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
+            legacy = _load_classified_json(
+                legacy_path,
+                allow_non_live=False,
+                context=f"Legacy planning state {run_id}",
+            )
             persisted_order = legacy.get("chapter_order", [])
             if set(persisted_order) == set(default_order):
                 default_order = persisted_order
@@ -6131,7 +6161,11 @@ def _project_runtime_control_detail(project_id: str, control_path: str) -> dict[
         absolute = _asset_repo_root() / source_path
         if absolute.exists():
             if absolute.suffix.lower() == ".json":
-                preview = json.loads(absolute.read_text(encoding="utf-8"))
+                preview = _load_classified_json(
+                    absolute,
+                    allow_non_live=False,
+                    context=f"Runtime control preview {absolute.name}",
+                )
             else:
                 preview = absolute.read_text(encoding="utf-8")
         else:
@@ -6389,7 +6423,11 @@ def _project_checkpoint_for_artifact(project_id: str, artifact_id: str | None) -
         return "export"
     path = _artifact_path(artifact_id)
     if path.exists():
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Artifact checkpoint mapping {artifact_id}",
+        )
         if payload.get("metadata", {}).get("type") == "chapter_packet":
             return _packet_state_checkpoint(payload.get("queue_state", "planned"))
     return None
@@ -8276,7 +8314,13 @@ def _load_workstation_state(project_id: str) -> dict:
     path = _workstation_state_path(project_id)
     if not path.exists():
         return json.loads(json.dumps(_default_workstation_state(project_id)))
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _load_classified_json(
+        path,
+        allow_non_live=(
+            _is_archive_siege_demo_project(project_id) and _allow_archive_siege_non_live_opt_in()
+        ),
+        context=f"Workstation state {project_id}",
+    )
 
 
 def _save_workstation_state(project_id: str, state: dict) -> None:
@@ -8319,7 +8363,11 @@ def _bootstrap_chapter_packets(project_id: str) -> None:
             current_ids[packet_id] = packet_id
             changed = True
             continue
-        existing = json.loads(packet_path.read_text(encoding="utf-8"))
+        existing = _load_classified_json(
+            packet_path,
+            allow_non_live=False,
+            context=f"Chapter packet bootstrap {packet_path.name}",
+        )
         upgraded = json.loads(json.dumps(existing))
         needs_revision_task_refresh = upgraded.get(
             "queue_state"
@@ -8394,7 +8442,11 @@ def _resolve_chapter_packet_artifact_id(packet_ref: str, project_id: str) -> str
         return current_ids[packet_ref]
     path = _artifact_path(packet_ref)
     if path.exists():
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Chapter packet resolution {packet_ref}",
+        )
         if _chapter_packet_matches_project(payload, project_id):
             return packet_ref
     raise HTTPException(status_code=404, detail="Chapter packet not found.")
@@ -8402,7 +8454,11 @@ def _resolve_chapter_packet_artifact_id(packet_ref: str, project_id: str) -> str
 
 def _load_chapter_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     artifact_id = _resolve_chapter_packet_artifact_id(packet_ref, project_id)
-    payload = json.loads(_artifact_path(artifact_id).read_text(encoding="utf-8"))
+    payload = _load_classified_json(
+        _artifact_path(artifact_id),
+        allow_non_live=False,
+        context=f"Chapter packet read {artifact_id}",
+    )
     if payload.get("metadata", {}).get("type") != "chapter_packet":
         raise HTTPException(status_code=404, detail="Chapter packet not found.")
     return payload
@@ -8936,7 +8992,15 @@ def _project_runtime_artifact_payload(
 ) -> dict[str, Any]:
     path = _artifact_path(artifact_id)
     stamp = datetime.now(tz=UTC)
-    payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    payload = (
+        _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Runtime artifact payload {artifact_id}",
+        )
+        if path.exists()
+        else {}
+    )
     payload.setdefault("metadata", {})
     payload["metadata"].update(
         _archive_siege_metadata(
@@ -10056,7 +10120,11 @@ def _archive_siege_checkpoint_for_artifact(artifact_id: str | None) -> str | Non
             return checkpoint_id
     path = _artifact_path(artifact_id)
     if path.exists():
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=False,
+            context=f"Archive Siege checkpoint mapping {artifact_id}",
+        )
         if payload.get("metadata", {}).get("type") == "chapter_packet":
             return _packet_state_checkpoint(payload.get("queue_state", "planned"))
         if payload.get("metadata", {}).get("type") in {
@@ -10406,7 +10474,13 @@ def _seed_planning_artifact(spec_id: str) -> dict:
     planning_id = _planning_artifact_id(spec_id)
     path = _artifact_path(planning_id)
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        return _load_classified_json(
+            path,
+            allow_non_live=(
+                spec_id == ARCHIVE_SIEGE_SPEC_ID and _allow_archive_siege_non_live_opt_in()
+            ),
+            context=f"Planning artifact {planning_id}",
+        )
 
     if spec_id == ARCHIVE_SIEGE_SPEC_ID:
         # Ordinary routes must use the persisted planning artifact file.
@@ -11772,7 +11846,11 @@ def create_app() -> FastAPI:
         existing_docs: set[str] = set()
         for path in sorted(ARTIFACT_DIR.glob(f"{project_id}--*.json")):
             try:
-                data = json.loads(path.read_text(encoding="utf-8"))
+                data = _load_classified_json(
+                    path,
+                    allow_non_live=False,
+                    context=f"Project mode warning artifact {path.name}",
+                )
                 atype = str(data.get("artifact_type") or data.get("type") or "").strip()
                 if atype:
                     existing_docs.add(atype)
@@ -11846,7 +11924,11 @@ def create_app() -> FastAPI:
         existing_docs: list[str] = []
         for path in sorted(ARTIFACT_DIR.glob(f"{project_id}--*.json")):
             try:
-                data = json.loads(path.read_text(encoding="utf-8"))
+                data = _load_classified_json(
+                    path,
+                    allow_non_live=False,
+                    context=f"Project mode readiness artifact {path.name}",
+                )
                 atype = data.get("artifact_type") or data.get("type") or ""
                 if atype:
                     existing_docs.append(atype)
@@ -13840,7 +13922,11 @@ def create_app() -> FastAPI:
         files = sorted(BENCHMARK_DIR.glob("benchmark_*.json"))
         runs = []
         for f in files[-20:]:
-            data = json.loads(f.read_text(encoding="utf-8"))
+            data = _load_classified_json(
+                f,
+                allow_non_live=False,
+                context=f"Benchmark summary {f.name}",
+            )
             runs.append(
                 {
                     "id": data.get("metadata", {}).get("id", f.stem),
@@ -14087,7 +14173,11 @@ def create_app() -> FastAPI:
         """Get execution run evidence or checkpoint."""
         evidence_path = EXECUTION_EVIDENCE_DIR / f"{run_id}.evidence.json"
         if evidence_path.exists():
-            return json.loads(evidence_path.read_text(encoding="utf-8"))
+            return _load_classified_json(
+                evidence_path,
+                allow_non_live=False,
+                context=f"Execution evidence {run_id}",
+            )
 
         from novelwriter.execution.checkpoint import CheckpointManager
 

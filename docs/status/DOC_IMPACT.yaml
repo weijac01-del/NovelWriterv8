@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This backend pass enforces non-live `_classification` opt-in for example payload consumption and adds backend truth-guardrail coverage. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
+justification: "This backend pass expands `_classification` enforcement across API-facing example/checkpoint/artifact JSON readers in `src/novelwriter/web/app.py` and adds request-level guardrail tests. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
 related_code_paths:
   - src/novelwriter/web/app.py
   - tests/test_web_app.py
@@ -13,6 +13,6 @@ related_code_paths:
   - tests/test_child_documents.py
 verification_summary:
   - "GET /api/examples/novel-spec now enforces explicit non-live opt-in before returning classified example payloads."
-  - "Archive Siege seeding strips fixture-only `_classification` metadata before converting example payloads into runtime artifact state."
-  - "Checkpoint/session/workflow/artifact JSON consumers now enforce `_classification` boundaries so non-live payloads require explicit demo opt-in."
-  - "Backend guardrail tests assert classification semantics for classified schema examples, filter classified fake run sessions from ordinary run listings, and bound fixture normalization to explicitly classified non-live fixtures."
+  - "Archive Siege and Golden Path session/workflow readers plus artifact/chapter-packet/project-record runtime readers now route through `_load_classified_json(...)` with explicit opt-in only for seeded demo paths."
+  - "Runtime mode/readiness and benchmark/evidence readers that consume JSON files now use `_load_classified_json(...)` for non-live boundary enforcement."
+  - "Backend guardrail tests now include request-level 409 proof for classified artifact reads without opt-in, classified fake session filtering from `/api/runs`, and bounded fixture normalization assertions."

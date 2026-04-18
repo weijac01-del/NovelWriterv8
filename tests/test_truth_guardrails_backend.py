@@ -189,6 +189,30 @@ def test_artifact_history_get_does_not_create_files(tmp_path: Path):
     )
 
 
+def test_artifact_detail_rejects_classified_non_live_payload_without_opt_in(tmp_path: Path):
+    """Ordinary artifact reads must 409 on classified non-live payloads."""
+    client = _build_client(tmp_path)
+    artifact_id = "ART-CLASSIFIED-0001"
+    artifact_path = web_app_module.ARTIFACT_DIR / f"{artifact_id}.json"
+    artifact_path.write_text(
+        json.dumps(
+            {
+                "metadata": {"id": artifact_id, "type": "novel_spec"},
+                "_classification": {
+                    "is_live_runtime_state": False,
+                    "scope": "fixture_or_example_only",
+                    "requires_explicit_demo_or_test_opt_in": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    resp = client.get(f"/api/artifacts/{artifact_id}")
+    assert resp.status_code == 409
+    assert "requires explicit demo/test opt-in" in resp.json()["detail"]
+
+
 def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
     """After explicit seeding, GET /api/artifacts/{id}/diff/{other} must not write to disk."""
     client = _build_client(tmp_path)
