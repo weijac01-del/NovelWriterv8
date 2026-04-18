@@ -10,6 +10,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   ApiError,
+  bootstrapChapterPackets,
   getChapterPackets,
   getChildDocument,
   getChildDocumentExportReadiness,
@@ -19,12 +20,32 @@ import {
   importChapterDraftPreview,
   listChildDocuments,
   migrateBlueprint,
+  reorderPlanningRows,
   registerChildGovernance,
   saveChildDocument,
+  updateChapterPacketPlanning,
+  updatePlanningDocumentNotes,
+  updatePlanningRow,
 } from '../api/client';
+import type { SceneCardPlanningPayload } from '../planning/authority';
+
+/** Minimal full SceneCardPlanningPayload used in route-authority tests (only URL behavior is under test). */
+const MINIMAL_SCENE_CARD_PAYLOAD: SceneCardPlanningPayload = {
+  title: 'Opening Move',
+  pov: '',
+  structure_role: '',
+  target_words: 0,
+  notes: null,
+};
 
 // Intercept fetch to inspect request URL + body without a real backend.
-const fetchCalls: Array<{ url: string; method: string; body: string | null }> = [];
+const fetchCalls: Array<{
+  url: string;
+  method: string;
+  body: string | null;
+  rawBody: BodyInit | null | undefined;
+  headers: Headers;
+}> = [];
 const originalFetch = globalThis.fetch;
 
 beforeAll(() => {
@@ -32,7 +53,13 @@ beforeAll(() => {
     const url = typeof input === 'string' ? input : input.toString();
     const method = init?.method ?? 'GET';
     const body = typeof init?.body === 'string' ? init.body : null;
-    fetchCalls.push({ url, method, body });
+    fetchCalls.push({
+      url,
+      method,
+      body,
+      rawBody: init?.body,
+      headers: new Headers(init?.headers),
+    });
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
@@ -210,6 +237,8 @@ describe('workstation planning route authority', () => {
     expect(fetchCalls).toHaveLength(1);
     expect(fetchCalls[0].url).toBe('/api/workstation/chapter-import/preview?project_id=ROUTE-P11');
     expect(fetchCalls[0].method).toBe('POST');
+    expect(fetchCalls[0].rawBody).toBeInstanceOf(FormData);
+    expect(fetchCalls[0].headers.has('Content-Type')).toBe(false);
   });
 
   it('rejects_missing_project_id_for_chapter_import_preview', async () => {
@@ -221,6 +250,115 @@ describe('workstation planning route authority', () => {
         endpoint: '/api/workstation/chapter-import/preview',
         method: 'POST',
       });
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_bootstrap_route', async () => {
+    await bootstrapChapterPackets('ROUTE-P11');
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/chapter-packets/bootstrap?project_id=ROUTE-P11');
+    expect(fetchCalls[0].method).toBe('POST');
+  });
+
+  it('rejects_missing_project_id_for_bootstrap', async () => {
+    expect(() => bootstrapChapterPackets('')).toThrowError(ApiError);
+    try {
+      bootstrapChapterPackets('');
+    } catch (error) {
+      expect(error).toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/chapter-packets/bootstrap',
+        method: 'POST',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_packet_planning_mutation_route', async () => {
+    await updateChapterPacketPlanning('PKT-11', { title: 'Opening Move', planning_notes: 'Packet note' }, 'ROUTE-P12');
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/chapter-packets/PKT-11/planning?project_id=ROUTE-P12');
+    expect(fetchCalls[0].method).toBe('PATCH');
+  });
+
+  it('rejects_missing_project_id_for_packet_planning_mutation', async () => {
+    expect(() => updateChapterPacketPlanning('PKT-11', { title: 'Opening Move', planning_notes: null }, '')).toThrowError(ApiError);
+    try {
+      updateChapterPacketPlanning('PKT-11', { title: 'Opening Move', planning_notes: null }, '');
+    } catch (error) {
+      expect(error).toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/chapter-packets/PKT-11/planning',
+        method: 'PATCH',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_planning_row_mutation_route', async () => {
+    await updatePlanningRow('ROW-11', MINIMAL_SCENE_CARD_PAYLOAD, { projectId: 'ROUTE-P13', specId: 'SPEC-13' });
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/planning-grid/ROW-11?project_id=ROUTE-P13&spec_id=SPEC-13');
+    expect(fetchCalls[0].method).toBe('PATCH');
+  });
+
+  it('rejects_missing_project_id_for_planning_row_mutation', async () => {
+    expect(() => updatePlanningRow('ROW-11', MINIMAL_SCENE_CARD_PAYLOAD)).toThrowError(ApiError);
+    try {
+      updatePlanningRow('ROW-11', MINIMAL_SCENE_CARD_PAYLOAD);
+    } catch (error) {
+      expect(error).toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/planning-grid/ROW-11',
+        method: 'PATCH',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_planning_notes_mutation_route', async () => {
+    await updatePlanningDocumentNotes(
+      'sequence_notes',
+      { notes: 'Move the reveal later.' },
+      { projectId: 'ROUTE-P14', specId: 'SPEC-14' },
+    );
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/planning-documents/sequence_notes?project_id=ROUTE-P14&spec_id=SPEC-14');
+    expect(fetchCalls[0].method).toBe('PATCH');
+  });
+
+  it('rejects_missing_project_id_for_planning_notes_mutation', async () => {
+    expect(() => updatePlanningDocumentNotes('planning_notes', { notes: 'Reminder' })).toThrowError(ApiError);
+    try {
+      updatePlanningDocumentNotes('planning_notes', { notes: 'Reminder' });
+    } catch (error) {
+      expect(error).toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/planning-documents/planning_notes',
+        method: 'PATCH',
+      });
+    }
+    expect(fetchCalls).toHaveLength(0);
+  });
+
+  it('uses_the_current_planning_reorder_route', async () => {
+    await reorderPlanningRows(['ROW-1', 'ROW-2'], { projectId: 'ROUTE-P15', specId: 'SPEC-15' });
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].url).toBe('/api/workstation/planning-grid/reorder?project_id=ROUTE-P15&spec_id=SPEC-15');
+    expect(fetchCalls[0].method).toBe('POST');
+  });
+
+  it('rejects_missing_project_id_for_planning_reorder', async () => {
+    expect(() => reorderPlanningRows(['ROW-1', 'ROW-2'])).toThrowError(ApiError);
+    try {
+      reorderPlanningRows(['ROW-1', 'ROW-2']);
+    } catch (error) {
+      expect(error).toMatchObject({
+        errorCode: 'missing_project',
+        endpoint: '/api/workstation/planning-grid/reorder',
+        method: 'POST',
+      });
+    }
     expect(fetchCalls).toHaveLength(0);
   });
 });

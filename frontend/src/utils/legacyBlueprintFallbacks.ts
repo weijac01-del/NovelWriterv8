@@ -27,6 +27,18 @@ function metadataSummary(artifact: Record<string, unknown> | undefined): string 
   return asString(asRecord(artifact?.metadata)?.summary);
 }
 
+
+const LEGACY_FALLBACK_PREFIX = '[Legacy fallback summary — verify source documents]';
+
+function markLegacyFallback(preview: string): string {
+  if (preview.trimStart().startsWith(LEGACY_FALLBACK_PREFIX)) {
+    return preview;
+  }
+
+  return `${LEGACY_FALLBACK_PREFIX}
+${preview}`;
+}
+
 function blueprintSummary(
   specDetail: Record<string, unknown> | undefined,
 ): LegacyBlueprintSectionFallback | null {
@@ -37,7 +49,7 @@ function blueprintSummary(
     notes[0] ?? null,
   ]);
   return preview
-    ? { preview, state: 'in_progress' }
+    ? { preview: markLegacyFallback(preview), state: 'in_progress' }
     : null;
 }
 
@@ -56,7 +68,7 @@ function storyStructureSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }
@@ -80,7 +92,7 @@ function castSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }
@@ -99,7 +111,7 @@ function worldSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }
@@ -120,7 +132,7 @@ function chapterSpineSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }
@@ -146,7 +158,7 @@ function styleSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }
@@ -163,7 +175,7 @@ function revisionSummary(
   ]);
   if (!preview) return null;
   return {
-    preview,
+    preview: markLegacyFallback(preview),
     state: 'in_progress',
   };
 }

@@ -162,6 +162,10 @@ describe('Planning Studio', () => {
     expect(screen.getByTestId('planning-document-item-sequence-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-planning-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-authoring-status-note')).toHaveTextContent(
+      'Status badges show Planning Studio authoring coverage from live writable fields only.',
+    );
+    expect(screen.getAllByText(/Authoring /i).length).toBeGreaterThan(0);
     expect(screen.queryByText('Open in editor')).not.toBeInTheDocument();
   });
 
@@ -196,9 +200,10 @@ describe('Planning Studio', () => {
     await waitFor(() => expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalled());
     expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalledWith(
       'CHPK-1',
-      expect.objectContaining({
-        planningNotes: expect.stringContaining('<p>Packet notesupdated</p>'),
-      }),
+      {
+        title: 'Opening Move',
+        planning_notes: expect.stringContaining('<p>Packet notesupdated</p>'),
+      },
       'PROJ-001',
     );
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
@@ -217,9 +222,13 @@ describe('Planning Studio', () => {
     await waitFor(() => expect(vi.mocked(updatePlanningRow)).toHaveBeenCalled());
     expect(vi.mocked(updatePlanningRow)).toHaveBeenCalledWith(
       'ROW-1',
-      expect.objectContaining({
+      {
+        title: 'Opening Move',
+        pov: 'Maya',
+        structure_role: 'Act I',
+        target_words: 2500,
         notes: expect.stringContaining('<p>Introduce the breach.Revised</p>'),
-      }),
+      },
       expect.objectContaining({ projectId: 'PROJ-001' }),
     );
   });
@@ -246,11 +255,17 @@ describe('Planning Studio', () => {
 
     await waitFor(() => expect(vi.mocked(updatePlanningDocumentNotes)).toHaveBeenCalledWith(
       'sequence_notes',
-      expect.objectContaining({
+      {
         notes: expect.stringContaining('Keep the transition between Chapters 3 and 4 explicit.'),
-      }),
+      },
       expect.anything(),
     ));
+    expect(screen.getByTestId('planning-notes-posture-sequence_notes')).toHaveTextContent(
+      'Single notes body only',
+    );
+    expect(screen.getByTestId('planning-document-contract-sequence_notes')).toHaveTextContent(
+      'Singleton sequence-level stitching notes',
+    );
   });
 
   it('auto-selects a visible item when switching list filters', async () => {

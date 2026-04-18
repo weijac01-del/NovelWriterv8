@@ -46,5 +46,10 @@
   },
   "parent_blueprint_id": "SPEC-000001",
   "pov_plan": "Single POV",
-  "target_word_count": 80000
+  "target_word_count": 80000,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

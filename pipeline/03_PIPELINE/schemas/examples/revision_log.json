@@ -26,5 +26,10 @@
   "total_issues_resolved": 3,
   "passes": [],
   "revision_complete": true,
-  "summary": "All issues resolved in 2 passes."
+  "summary": "All issues resolved in 2 passes.",
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

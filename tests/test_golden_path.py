@@ -58,6 +58,13 @@ DEMO_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_path_d
 def demo_input() -> GoldenPathInput:
     """Load the demo-only fixture for narrative scenario coverage."""
     data = json.loads(DEMO_FIXTURE.read_text(encoding="utf-8"))
+    classification = data.get("_classification")
+    assert classification == {
+        "is_live_runtime_state": False,
+        "scope": "fixture_or_example_only",
+        "requires_explicit_demo_or_test_opt_in": True,
+    }
+    data.pop("_classification")
     return GoldenPathInput(**data)
 
 

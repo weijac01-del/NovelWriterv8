@@ -627,8 +627,12 @@ export function ExportPage() {
         const blockerCount = releaseState.blockers?.length ?? 0;
         const blockedChapters = Math.max(totalCount - approvedCount, 0);
         return (
-        <DetailsDisclosure title="Release readiness summary">
-          <div className="card mb-4" data-testid="export-release-state">
+          <>
+            <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+              Technical readiness details (internal)
+            </p>
+            <DetailsDisclosure title="Release readiness summary">
+              <div className="card mb-4" data-testid="export-release-state">
             <div className="card-header">
               <h3 className="card-title">Release Readiness</h3>
               <Badge
@@ -666,8 +670,9 @@ export function ExportPage() {
             )}
 
             </div>
-          </div>
-        </DetailsDisclosure>
+              </div>
+            </DetailsDisclosure>
+          </>
         );
       })()}
 

@@ -52,5 +52,10 @@
   "target_document_ids": [
     "CH-001",
     "CH-002"
-  ]
+  ],
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

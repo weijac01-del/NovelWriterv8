@@ -157,5 +157,10 @@
     "Child-document projection writer must log extraction provenance and keep compatibility references on the shell.",
     "Chapter packet bridge must expose chapter brief and chapter draft views without breaking existing packet readers.",
     "Project artifact registry bridge must support mixed old-shell and new-child-document layouts."
-  ]
+  ],
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

@@ -83,7 +83,14 @@ vi.mock('../api/client', () => ({
     rows: [],
   }),
   listChildDocuments: vi.fn().mockResolvedValue({ documents: [], total: 0 }),
-  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  updateChapterPacket: vi.fn().mockImplementation(() => {
+    const response = buildChapterPacketsResponse();
+    return Promise.resolve({
+      ok: true,
+      packet: response.packets[0],
+      release_state: response.release_state,
+    });
+  }),
   importChapterDraftPreview: vi.fn().mockResolvedValue({
     ok: true,
     filename: 'chapter.txt',

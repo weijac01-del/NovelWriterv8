@@ -50,5 +50,10 @@
   "midpoint_turn": "Signal reveals betrayal.",
   "parent_blueprint_id": "SPEC-000001",
   "theme_statement": "Trust under pressure.",
-  "twist_budget": 2
+  "twist_budget": 2,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

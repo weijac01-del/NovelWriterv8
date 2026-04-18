@@ -357,5 +357,10 @@
       "changed_at": "2026-03-27T12:30:00+00:00",
       "note": "Continuity and QA resolved."
     }
-  ]
+  ],
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

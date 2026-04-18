@@ -9,5 +9,10 @@
       "word_count": 3184
     }
   ],
-  "total_word_count": 3184
+  "total_word_count": 3184,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

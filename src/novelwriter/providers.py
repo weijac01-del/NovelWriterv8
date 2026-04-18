@@ -149,6 +149,10 @@ class MockProvider(ProviderInterface):
     via the *responses* constructor parameter.
     """
 
+    # Execution mode identifier reported to callers so they can surface it
+    # transparently rather than hardcoding a string literal at each call site.
+    EXECUTION_MODE: str = "mock_deterministic"
+
     _default_responses: dict[str, str] = {
         "concept_generation": (
             "A reclusive cartographer discovers that the maps she draws predict "

@@ -45,29 +45,26 @@ function buildPlanning(overrides: Partial<PlanningGridResponse> = {}): PlanningG
 }
 
 describe('Planning document completion', () => {
-  it('keeps Sequence Notes and Planning Notes in progress until they carry purposeful planning logic', () => {
-    const partialItems = buildPlanningDocumentItems(
+  it('uses writable-body presence for singleton note authoring completion', () => {
+    const emptyItems = buildPlanningDocumentItems(
       buildPlanning({
-        sequence_notes: 'Maybe move this later.',
-        planning_notes: 'Need more prep.',
+        sequence_notes: '',
+        planning_notes: '',
       }),
       [],
     );
 
-    const completeItems = buildPlanningDocumentItems(
+    const authoredItems = buildPlanningDocumentItems(
       buildPlanning({
-        sequence_notes:
-          'Move the council reveal after the breach chapter so the pacing escalates before the institutional conspiracy becomes explicit.',
-        planning_notes:
-          'Draft Chapter 4 only after the packet brief confirms the breach evidence, because that chapter must pay off the archive continuity rule cleanly.',
+        sequence_notes: 'Move the reveal after Chapter 3.',
+        planning_notes: 'Draft Chapter 4 after continuity check.',
       }),
       [],
     );
 
-    expect(partialItems.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('in_progress');
-    expect(partialItems.find((item) => item.kind === 'planning_notes')?.completionState).toBe('in_progress');
-    expect(completeItems.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('complete');
-    expect(completeItems.find((item) => item.kind === 'planning_notes')?.completionState).toBe('complete');
+    expect(emptyItems).toEqual([]);
+    expect(authoredItems.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('complete');
+    expect(authoredItems.find((item) => item.kind === 'planning_notes')?.completionState).toBe('complete');
   });
 
   it('treats Chapter Packets as complete only when they are genuinely draft-ready', () => {
@@ -77,16 +74,15 @@ describe('Planning document completion', () => {
         buildPacket({
           packet_id: 'CHPK-IN-PROGRESS',
           artifact_id: 'CHPK-IN-PROGRESS',
-          title: 'Opening Move',
+          title: '',
           planning_snapshot: { planning_notes: 'Need notes.' },
         }),
         buildPacket({
           packet_id: 'CHPK-COMPLETE',
           artifact_id: 'CHPK-COMPLETE',
           title: 'Opening Move',
-          queue_state: 'ready_to_draft',
+          queue_state: 'planned',
           planning_snapshot: {
-            summary: 'Maya discovers the archive breach and realizes the city is rewriting evidence in real time.',
             planning_notes:
               'Draft from Maya’s close POV, keep the breach evidence visible, and land the scene on the reveal that the council already knows.',
           },
@@ -96,6 +92,24 @@ describe('Planning document completion', () => {
 
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-IN-PROGRESS')?.completionState).toBe('in_progress');
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-COMPLETE')?.completionState).toBe('complete');
+  });
+
+  it('does not allow queue state to silently control authoring completion badges', () => {
+    const items = buildPlanningDocumentItems(
+      buildPlanning(),
+      [
+        buildPacket({
+          packet_id: 'CHPK-PLANNED',
+          artifact_id: 'CHPK-PLANNED',
+          queue_state: 'continuity_review',
+          planning_snapshot: {
+            planning_notes: '',
+          },
+        }),
+      ],
+    );
+
+    expect(items.find((item) => item.id === 'chapter-packet:CHPK-PLANNED')?.completionState).toBe('in_progress');
   });
 
   it('requires scene purpose before a Scene Card is complete', () => {
@@ -110,7 +124,7 @@ describe('Planning document completion', () => {
             title: 'Opening Move',
             structure_role: 'Act I',
             pov: 'Maya',
-            target_words: 2500,
+            target_words: 0,
             status: 'planned',
             notes: 'Intro scene.',
           },
@@ -178,5 +192,18 @@ describe('Planning document completion', () => {
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-HTML')?.description).toBe(
       'Draft from Maya’s close POV and keep the breach evidence visible on the page.',
     );
+  });
+
+  it('treats singleton note-document completion as writable-body authoring coverage', () => {
+    const items = buildPlanningDocumentItems(
+      buildPlanning({
+        sequence_notes: '',
+        planning_notes: 'Draft chapter 5.',
+      }),
+      [],
+    );
+
+    expect(items.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('not_started');
+    expect(items.find((item) => item.kind === 'planning_notes')?.completionState).toBe('complete');
   });
 });

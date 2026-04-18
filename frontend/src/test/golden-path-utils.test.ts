@@ -167,6 +167,17 @@ describe('golden path helper utilities', () => {
     expect(detail?.timeline[1]).toMatchObject({ step: 'drafting', status: 'completed', duration_ms: 5400 });
   });
 
+
+  it('maps unknown session status to unknown instead of implying active progress', () => {
+    const detail = sessionToRunDetail(
+      makeSession({
+        // Simulate an unsupported backend status value.
+        status: 'queued' as unknown as GoldenPathRunDetail['status'],
+      }),
+    );
+    expect(detail?.checkpoint.status).toBe('unknown');
+  });
+
   it('completed run renders completed status, not unknown', () => {
     const detail = sessionToRunDetail(makeSession({ status: 'completed' }));
     expect(detail?.checkpoint.status).toBe('completed');

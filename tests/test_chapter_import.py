@@ -424,12 +424,22 @@ class TestChapterImportApiEndpoint:
         assert resp.status_code == 422
         assert "usable prose" in resp.json()["detail"]
 
-    def test_no_chapter_is_mutated_by_preview(self, client):
-        """Preview endpoint must not write to any chapter — it is read-only extraction."""
+    def test_no_chapter_is_mutated_by_preview(self, client, monkeypatch):
+        """Preview endpoint must not touch chapter mutation helpers — it is read-only extraction."""
+        from novelwriter.web import app as web_app_module
+
+        def _unexpected_mutation(*args, **kwargs):
+            raise AssertionError("preview endpoint must not call chapter mutation helpers")
+
+        monkeypatch.setattr(web_app_module, "_bootstrap_chapter_packets", _unexpected_mutation)
+        monkeypatch.setattr(web_app_module, "_update_packet_manuscript", _unexpected_mutation)
+
         txt = b"A test chapter paragraph."
         resp = self._upload(client, "draft.txt", txt)
         assert resp.status_code == 200
-        # The endpoint returns extraction only — no packet_id, no chapter reference.
         data = resp.json()
+        assert data["ok"] is True
+        # The endpoint returns extraction only — no chapter packet write payload.
         assert "packet_id" not in data
         assert "packet" not in data
+        assert "release_state" not in data

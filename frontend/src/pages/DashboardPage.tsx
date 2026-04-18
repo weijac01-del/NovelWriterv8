@@ -419,7 +419,7 @@ export function DashboardPage() {
                 className="btn btn-secondary"
                 onClick={() => {
                   const params = new URLSearchParams({ run_id: latestRun.checkpoint_id, resume: '1' });
-                  navigate(`${buildProjectPath('/new-run', latestRun.project_id ?? currentProjectId)}?${params}`);
+                  navigate(`${buildProjectPath('/new-run', latestRun.project_id ?? null)}?${params}`);
                 }}
               >
                 Resume Workflow

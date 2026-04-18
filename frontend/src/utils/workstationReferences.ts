@@ -134,8 +134,8 @@ export function buildPlanningDocumentReferences(options: {
         ? `${document.subtitle} · includes scene context`
         : document.subtitle,
       preview: [
-        sanitizeValue(document.packet.planning_snapshot?.summary),
-        sanitizeValue(document.packet.planning_snapshot?.planning_notes),
+        sanitizeValue(document.planningSnapshot.summary),
+        sanitizeValue(document.planningSnapshot.planning_notes),
         sceneCardHighlights ? `Scene Card:\n${sceneCardHighlights}` : '',
       ].filter(Boolean).join('\n\n') || 'Chapter Packet reference available in read-only mode.',
       readOnly: true,

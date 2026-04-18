@@ -124,6 +124,10 @@ export interface PlanningTemplate {
  * Extract planning templates from the planning studio bundle.
  * These templates provide governed structural guidance for each planning
  * document type (Chapter Packet, Scene Card, etc.).
+ *
+ * Important: this selector returns guidance metadata only. The live writable
+ * contract for Planning Studio saves remains in planning authority metadata
+ * and API payload builders, not in governed template bundle fields.
  */
 export function extractPlanningTemplates(
   bundle: GovernedSurfaceBundle | null,

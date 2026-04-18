@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from novelwriter.web import app as web_app_module
@@ -56,6 +57,27 @@ def _save_project_record(tmp_path: Path, record: dict) -> None:
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     path = checkpoint_dir / f"project-record-{record['project_id']}.json"
     path.write_text(json.dumps(record), encoding="utf-8")
+
+
+def test_schema_examples_with_classification_declare_non_live_semantics() -> None:
+    """Classified example JSON files must declare non-live semantics consistently."""
+    classified_count = 0
+    invalid: list[str] = []
+    for path in sorted(EXAMPLE_DIR.glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        classification = payload.get("_classification")
+        if not isinstance(classification, dict):
+            continue
+        classified_count += 1
+        if (
+            classification.get("is_live_runtime_state") is not False
+            or classification.get("scope") != "fixture_or_example_only"
+            or classification.get("requires_explicit_demo_or_test_opt_in") is not True
+        ):
+            invalid.append(path.name)
+
+    assert classified_count > 0, "Expected at least one classified schema example fixture."
+    assert not invalid, f"Invalid non-live _classification in example files: {invalid}"
 
 
 # ---------------------------------------------------------------------------
@@ -121,13 +143,19 @@ def test_artifact_detail_get_does_not_create_files_for_demo_artifacts(tmp_path: 
 
 
 def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
-    """GET /api/artifacts/SPEC-000001 should return the demo spec payload
-    from in-memory data, without persisting it to the artifact directory."""
+    """After explicit seeding, GET /api/artifacts/SPEC-000001 must read from
+    the seeded file on disk and must not create any additional artifact files."""
     client = _build_client(tmp_path)
+
+    # Seed must happen explicitly before the demo spec is accessible.
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     spec_path = artifact_dir / "SPEC-000001.json"
-    assert not spec_path.exists(), "Precondition: spec file should not exist yet"
+    assert spec_path.exists(), "Seeding must write SPEC-000001.json to disk"
+
+    files_before = set(artifact_dir.iterdir())
 
     resp = client.get("/api/artifacts/SPEC-000001")
     assert resp.status_code == 200
@@ -135,15 +163,20 @@ def test_artifact_detail_get_returns_demo_spec_without_writing(tmp_path: Path):
     body = resp.json()
     assert body["artifact_id"] == "SPEC-000001"
     assert body["type"] == "novel_spec"
-    # The spec must NOT have been persisted to disk
-    assert not spec_path.exists(), (
-        "GET /api/artifacts/SPEC-000001 created the spec file on disk"
+    # The read must not create any additional artifact files.
+    files_after = set(artifact_dir.iterdir())
+    assert files_after == files_before, (
+        f"GET /api/artifacts/SPEC-000001 created new files: "
+        f"{[p.name for p in files_after - files_before]}"
     )
 
 
 def test_artifact_history_get_does_not_create_files(tmp_path: Path):
-    """GET /api/artifacts/{id}/history must not write to disk."""
+    """After explicit seeding, GET /api/artifacts/{id}/history must not write to disk."""
     client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
 
@@ -157,9 +190,35 @@ def test_artifact_history_get_does_not_create_files(tmp_path: Path):
     )
 
 
-def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
-    """GET /api/artifacts/{id}/diff/{other} must not write to disk."""
+def test_artifact_detail_rejects_classified_non_live_payload_without_opt_in(tmp_path: Path):
+    """Ordinary artifact reads must 409 on classified non-live payloads."""
     client = _build_client(tmp_path)
+    artifact_id = "ART-CLASSIFIED-0001"
+    artifact_path = web_app_module.ARTIFACT_DIR / f"{artifact_id}.json"
+    artifact_path.write_text(
+        json.dumps(
+            {
+                "metadata": {"id": artifact_id, "type": "novel_spec"},
+                "_classification": {
+                    "is_live_runtime_state": False,
+                    "scope": "fixture_or_example_only",
+                    "requires_explicit_demo_or_test_opt_in": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    resp = client.get(f"/api/artifacts/{artifact_id}")
+    assert resp.status_code == 409
+    assert "requires explicit demo/test opt-in" in resp.json()["detail"]
+
+
+def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
+    """After explicit seeding, GET /api/artifacts/{id}/diff/{other} must not write to disk."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     artifact_dir = web_app_module.ARTIFACT_DIR
     files_before = set(artifact_dir.iterdir()) if artifact_dir.exists() else set()
@@ -180,8 +239,15 @@ def test_artifact_diff_get_does_not_create_files(tmp_path: Path):
 
 
 def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
-    """GET workstation project-graph must not write any state to disk."""
+    """After explicit seeding, GET workstation project-graph must be read-only.
+
+    The graph endpoint must not write any new artifact files and must not
+    modify the workstation state file written before the request.
+    """
     client = _build_client(tmp_path)
+
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
     state_file = (
@@ -189,7 +255,8 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
         / f"workstation-state-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}.json"
     )
 
-    # Manually create minimal state so the GET succeeds without needing seed
+    # Overwrite with a trimmed-down state (no chapter_packet_current_ids)
+    # to validate the read-only contract on our written state.
     state = web_app_module._default_workstation_state(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     state["revision"] = 7
     state.pop("binder_order", None)
@@ -199,22 +266,28 @@ def test_workstation_project_graph_get_does_not_create_state(tmp_path: Path):
     state_file.write_text(json.dumps(state), encoding="utf-8")
     before = state_file.read_text(encoding="utf-8")
 
+    # Record all artifact files before the graph read.
+    artifacts_before = set(web_app_module.ARTIFACT_DIR.glob("*.json"))
+
     graph = client.get("/api/workstation/project-graph", params=_ws_params)
     assert graph.status_code == 200
-    body = graph.json()
-    assert body["chapter_packets"] == []
 
-    # GUARDRAIL: State file unchanged after read
-    assert state_file.read_text(encoding="utf-8") == before
-    # GUARDRAIL: No artifacts auto-created
-    assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+    # GUARDRAIL: State file must be unchanged after read.
+    assert state_file.read_text(encoding="utf-8") == before, (
+        "project-graph must not modify the workstation state file"
+    )
+    # GUARDRAIL: No new artifact files must be created by the read.
+    artifacts_after = set(web_app_module.ARTIFACT_DIR.glob("*.json"))
+    assert artifacts_after == artifacts_before, (
+        f"project-graph created new artifact files: "
+        f"{[p.name for p in artifacts_after - artifacts_before]}"
+    )
 
 
 def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_packets(
     tmp_path: Path,
 ):
-    """GET chapter-packets for an un-bootstrapped project returns empty
-    without creating state files or artifacts."""
+    """GET chapter-packets must fail honestly before explicit demo seeding."""
     client = _build_client(tmp_path)
 
     _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
@@ -224,14 +297,221 @@ def test_chapter_packets_list_get_returns_unbootstrapped_state_without_creating_
     )
 
     packets = client.get("/api/workstation/chapter-packets", params=_ws_params)
-    assert packets.status_code == 200
-    body = packets.json()
-    assert body["packets"] == []
-    assert "Chapter packets have not been bootstrapped yet." in body["release_state"]["blockers"]
+    assert packets.status_code == 404
 
     # GUARDRAIL: No implicit state creation
     assert not state_file.exists()
     assert not any(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+
+
+def test_workflow_state_404_after_file_deletion(tmp_path: Path):
+    """Seeded demo workflow-state reads must not reconstruct missing files in-memory."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    state_path = web_app_module.CHECKPOINT_DIR / "workflow-state-GPRUN-ARCHIVE-SIEGE.json"
+    assert state_path.exists()
+    state_path.unlink()
+
+    resp = client.get("/api/golden-path/runs/GPRUN-ARCHIVE-SIEGE/workflow-state")
+    assert resp.status_code == 404
+    assert not state_path.exists()
+
+
+def test_artifact_404_after_file_deletion(tmp_path: Path):
+    """Seeded demo artifact reads must not reconstruct missing files in-memory."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    spec_path = web_app_module.ARTIFACT_DIR / "SPEC-000001.json"
+    assert spec_path.exists()
+    spec_path.unlink()
+
+    resp = client.get("/api/artifacts/SPEC-000001")
+    assert resp.status_code == 404
+    assert not spec_path.exists()
+
+
+def test_seeded_session_reads_honor_persisted_session_file(tmp_path: Path):
+    """Ordinary demo session-backed reads must use the persisted seeded session file."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    session_path = (
+        web_app_module.CHECKPOINT_DIR / "golden-path-session-GPRUN-ARCHIVE-SIEGE.json"
+    )
+    payload = json.loads(session_path.read_text(encoding="utf-8"))
+    payload["project_title"] = "Edited Persisted Session Title"
+    payload["status"] = "failed"
+    session_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    session = web_app_module._archive_siege_session_state()
+    assert session.project_title == "Edited Persisted Session Title"
+    assert session.status == "failed"
+
+
+def test_runs_list_excludes_classified_non_live_sessions_without_explicit_demo_opt_in(
+    tmp_path: Path,
+):
+    """Non-demo run IDs must not load classified non-live session payloads."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    archive_session_path = (
+        web_app_module.CHECKPOINT_DIR / "golden-path-session-GPRUN-ARCHIVE-SIEGE.json"
+    )
+    archive_session = json.loads(archive_session_path.read_text(encoding="utf-8"))
+
+    fake_run_id = "GPRUN-CLASSIFIED-FIXTURE"
+    archive_session["run_id"] = fake_run_id
+    archive_session["project_id"] = "PROJ-FIXTURE-ONLY"
+    archive_session["_classification"] = {
+        "is_live_runtime_state": False,
+        "scope": "fixture_or_example_only",
+        "requires_explicit_demo_or_test_opt_in": True,
+    }
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{fake_run_id}.json").write_text(
+        json.dumps(archive_session),
+        encoding="utf-8",
+    )
+
+    runs = client.get("/api/runs")
+    assert runs.status_code == 200
+    run_ids = {row["checkpoint_id"] for row in runs.json()["runs"]}
+    assert fake_run_id not in run_ids
+
+
+def test_project_record_list_and_load_skip_classified_non_live_payloads(tmp_path: Path):
+    """Classified non-live project-record files must not be treated as live project truth."""
+    client = _build_client(tmp_path)
+    project_id = "PROJ-CLASSIFIED-RECORD"
+    record_path = web_app_module.CHECKPOINT_DIR / f"project-record-{project_id}.json"
+    record_path.write_text(
+        json.dumps(
+            {
+                "project_id": project_id,
+                "title": "Fixture-only Project",
+                "_classification": {
+                    "is_live_runtime_state": False,
+                    "scope": "fixture_or_example_only",
+                    "requires_explicit_demo_or_test_opt_in": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    listed = client.get("/api/projects")
+    assert listed.status_code == 200
+    listed_ids = {item["project_id"] for item in listed.json()["projects"]}
+    assert project_id not in listed_ids
+
+    loaded = client.get(f"/api/projects/{project_id}")
+    assert loaded.status_code == 404
+
+
+def test_workflow_state_endpoint_rejects_classified_non_live_state_without_opt_in(tmp_path: Path):
+    """Non-demo run workflow-state reads must 409 on classified non-live payload files."""
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/golden-path/runs",
+        json={
+            "seed_idea": "A courier finds tomorrow's news in burned envelopes.",
+            "title": "Classified Workflow State",
+            "genre": "Speculative Thriller",
+        },
+    )
+    assert created.status_code == 200
+    run_id = created.json()["run_id"]
+    first_read = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert first_read.status_code == 200
+    workflow_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+    workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
+    workflow["_classification"] = {
+        "is_live_runtime_state": False,
+        "scope": "fixture_or_example_only",
+        "requires_explicit_demo_or_test_opt_in": True,
+    }
+    workflow_path.write_text(json.dumps(workflow), encoding="utf-8")
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert resp.status_code == 409
+    assert "requires explicit demo/test opt-in" in resp.json()["detail"]
+
+
+def test_workstation_state_consumer_rejects_classified_non_live_payload(tmp_path: Path):
+    """Workstation state consumer must 409 on classified non-live state."""
+    _build_client(tmp_path)
+    project_id = "PROJ-STATE-CLASSIFIED"
+    state_path = web_app_module.CHECKPOINT_DIR / f"workstation-state-{project_id}.json"
+    state_path.write_text(
+        json.dumps(
+            {
+                "project_id": project_id,
+                "revision": 1,
+                "_classification": {
+                    "is_live_runtime_state": False,
+                    "scope": "fixture_or_example_only",
+                    "requires_explicit_demo_or_test_opt_in": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(HTTPException) as exc:
+        web_app_module._load_workstation_state(project_id)
+    assert exc.value.status_code == 409
+
+
+def test_chapter_packet_listing_rejects_classified_non_live_packet_payload(tmp_path: Path):
+    """Chapter-packet discovery/listing paths must 409 on classified non-live packet payloads."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    project_id = seeded.json()["project_id"]
+
+    packet_path = next(web_app_module.ARTIFACT_DIR.glob("CHPK-ARCHIVE-*.json"))
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    packet["_classification"] = {
+        "is_live_runtime_state": False,
+        "scope": "fixture_or_example_only",
+        "requires_explicit_demo_or_test_opt_in": True,
+    }
+    packet_path.write_text(json.dumps(packet), encoding="utf-8")
+
+    resp = client.get("/api/workstation/chapter-packets", params={"project_id": project_id})
+    assert resp.status_code == 409
+    assert "requires explicit demo/test opt-in" in resp.json()["detail"]
+
+
+def test_archive_checkpoint_mapping_consumer_rejects_classified_non_live_artifact(tmp_path: Path):
+    """Artifact-backed checkpoint mapping helpers must 409 on classified non-live payloads."""
+    _build_client(tmp_path)
+    artifact_id = "ART-CHECKPOINT-CLASSIFIED"
+    path = web_app_module.ARTIFACT_DIR / f"{artifact_id}.json"
+    path.write_text(
+        json.dumps(
+            {
+                "metadata": {"id": artifact_id, "type": "chapter_packet"},
+                "queue_state": "planned",
+                "_classification": {
+                    "is_live_runtime_state": False,
+                    "scope": "fixture_or_example_only",
+                    "requires_explicit_demo_or_test_opt_in": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(HTTPException) as exc:
+        web_app_module._archive_siege_checkpoint_for_artifact(artifact_id)
+    assert exc.value.status_code == 409
 
 
 # ---------------------------------------------------------------------------
