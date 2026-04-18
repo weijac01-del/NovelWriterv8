@@ -3,8 +3,19 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This correction pass keeps scope in Planning Studio frontend semantics/tests and aligns status labeling with live writable contracts. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
+justification: "This backend pass expands `_classification` enforcement across API-facing example/checkpoint/artifact JSON readers in `src/novelwriter/web/app.py` and adds request-level guardrail tests. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
 related_code_paths:
+  - src/novelwriter/web/app.py
+  - tests/test_web_app.py
+  - tests/test_truth_guardrails_backend.py
+  - tests/test_golden_path.py
+  - tests/test_revision_engine.py
+  - tests/test_child_documents.py
+verification_summary:
+  - "GET /api/examples/novel-spec now enforces explicit non-live opt-in before returning classified example payloads."
+  - "Archive Siege and Golden Path session/workflow readers plus artifact/chapter-packet/project-record runtime readers now route through `_load_classified_json(...)` with explicit opt-in only for seeded demo paths."
+  - "Runtime mode/readiness and benchmark/evidence readers that consume JSON files now use `_load_classified_json(...)` for non-live boundary enforcement."
+  - "Backend guardrail tests now include project-record, workflow-state, workstation-state, chapter-packet, and checkpoint-mapping regressions proving newly guarded reader families fail closed or suppress classified non-live payloads without opt-in."
   - frontend/src/config/planningDocuments.ts
   - frontend/src/pages/PlanningHubPage.tsx
   - frontend/src/test/planning-documents-completion.test.ts

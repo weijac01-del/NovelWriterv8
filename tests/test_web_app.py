@@ -322,6 +322,10 @@ def test_context_inspector_and_examples(tmp_path: Path):
     client = _build_client(tmp_path)
 
     spec = client.get("/api/examples/novel-spec")
+    assert spec.status_code == 409
+    assert "requires explicit demo/test opt-in" in spec.json()["detail"]
+
+    spec = client.get("/api/examples/novel-spec", params={"allow_non_live": "true"})
     assert spec.status_code == 200
     assert spec.json()["metadata"]["type"] == "novel_spec"
     assert spec.json()["story_architecture"]["framework_id"] == "save-the-cat"
