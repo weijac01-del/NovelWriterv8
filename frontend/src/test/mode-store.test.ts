@@ -119,14 +119,15 @@ describe('modeStore', () => {
       expect(state.policy?.mode).toBe('quick_draft');
     });
 
-    it('setMode does NOT mark hydrated when no policy is provided (fallback used)', () => {
+    it('setMode does NOT mark hydrated and leaves policy null when no policy is provided', () => {
       useModeStore.getState().setMode('quick_draft');
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('quick_draft');
       expect(state.effectiveMode).toBe('quick_draft');
       expect(state.hydrated).toBe(false);
-      expect(state.policy).not.toBeNull();
-      expect(state.policy?.mode).toBe('quick_draft');
+      // Policy must stay null until the backend provides authoritative data.
+      // The frontend must not substitute a client-side fallback as governance truth.
+      expect(state.policy).toBeNull();
     });
 
     it('setMode resolves deferred modes to default (not hydrated without real policy)', () => {
@@ -134,7 +135,8 @@ describe('modeStore', () => {
       const state = useModeStore.getState();
       expect(state.storedMode).toBe('heavy_outliner');
       expect(state.effectiveMode).toBe('hybrid');
-      expect(state.policy?.mode).toBe('hybrid');
+      // Policy remains null — backend has not confirmed governance for this mode.
+      expect(state.policy).toBeNull();
       expect(state.hydrated).toBe(false);
     });
 
@@ -169,7 +171,8 @@ describe('modeStore', () => {
       const parsed = JSON.parse(raw ?? '{}');
       expect(parsed.state.storedMode).toBe('quick_draft');
       expect(parsed.state.effectiveMode).toBe('quick_draft');
-      expect(parsed.state.policy?.mode).toBe('quick_draft');
+      // Policy must be null in persisted state when no real backend policy was provided.
+      expect(parsed.state.policy).toBeNull();
     });
   });
 });

@@ -89,11 +89,6 @@ describe('child document payload adapters', () => {
       governance: {
         lifecycle_state: 'active',
         review_state: 'unreviewed',
-        governing_state: 'governing',
-        freshness_state: 'fresh',
-        readiness_state: 'not_checked',
-        reconcile_state: 'not_required',
-        export_state: 'ready_with_warnings',
       },
       dependencies: [
         expect.objectContaining({
@@ -103,6 +98,16 @@ describe('child document payload adapters', () => {
         }),
       ],
     });
+    // Pre-earned governance posture must not be present in the client payload.
+    const governance = payload.governance as Record<string, unknown>;
+    expect(governance).not.toHaveProperty('governing_state');
+    expect(governance).not.toHaveProperty('freshness_state');
+    expect(governance).not.toHaveProperty('readiness_state');
+    expect(governance).not.toHaveProperty('reconcile_state');
+    expect(governance).not.toHaveProperty('export_state');
+    const dep = (payload.dependencies as Array<Record<string, unknown>>)[0];
+    expect(dep).not.toHaveProperty('freshness_state');
+    expect(dep).not.toHaveProperty('reconcile_state');
     expectedFields.forEach((field) => {
       expect(payload).toHaveProperty(field);
     });

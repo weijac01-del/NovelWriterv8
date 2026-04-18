@@ -15,9 +15,9 @@ const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
 
 const QUICK_SEARCH_SUGGESTIONS = [
   'Chapter 12 draft',
-  'Archive Siege chapter packet',
+  'Chapter packet',
   'Latest editorial review',
-  'Runtime Quick Draft run',
+  'Latest workflow run',
 ];
 
 export function SearchPage() {

@@ -131,7 +131,10 @@ export const useModeStore = create<ModeState>()(
         set({
           storedMode: (rawMode as WorkflowMode) ?? null,
           effectiveMode: effective,
-          policy: policy ?? getFallbackPolicy(effective),
+          // Only use a real backend policy. Keep policy null until the backend
+          // has provided authoritative governance data so that consumers cannot
+          // accidentally treat a client-side fallback as confirmed backend truth.
+          policy: hasRealPolicy ? policy : null,
           hydrated: hasRealPolicy,
         });
       },
