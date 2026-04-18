@@ -14,4 +14,5 @@ related_code_paths:
 verification_summary:
   - "GET /api/examples/novel-spec now enforces explicit non-live opt-in before returning classified example payloads."
   - "Archive Siege seeding strips fixture-only `_classification` metadata before converting example payloads into runtime artifact state."
-  - "Backend guardrail tests assert classification semantics for classified schema examples, and test fixtures strip `_classification` before strict model validation."
+  - "Checkpoint/session/workflow/artifact JSON consumers now enforce `_classification` boundaries so non-live payloads require explicit demo opt-in."
+  - "Backend guardrail tests assert classification semantics for classified schema examples, filter classified fake run sessions from ordinary run listings, and bound fixture normalization to explicitly classified non-live fixtures."

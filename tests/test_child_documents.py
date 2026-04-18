@@ -60,7 +60,14 @@ def _load_novel_spec_example() -> NovelSpec:
 def _load_example_json(example_name: str) -> dict:
     payload = json.loads((EXAMPLES_DIR / f"{example_name}.json").read_text())
     if isinstance(payload, dict):
-        payload.pop("_classification", None)
+        classification = payload.get("_classification")
+        if classification is not None:
+            assert classification == {
+                "is_live_runtime_state": False,
+                "scope": "fixture_or_example_only",
+                "requires_explicit_demo_or_test_opt_in": True,
+            }
+            payload.pop("_classification")
     return payload
 
 

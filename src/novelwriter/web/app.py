@@ -350,6 +350,11 @@ def _load_classified_json(path: Path, *, allow_non_live: bool, context: str) -> 
     return payload
 
 
+def _allow_archive_siege_non_live_opt_in() -> bool:
+    """Return whether Archive Siege non-live payload reads are explicitly opted in."""
+    return _ARCHIVE_SIEGE_SEEDING or _archive_siege_is_seeded()
+
+
 def _runtime_control_markdown_options(
     relative_parts: tuple[str, ...], prefix: str
 ) -> list[dict[str, Any]]:
@@ -3958,7 +3963,14 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
     path = _golden_path_session_path(run_id)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Golden Path run not found")
-    return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+    payload = _load_classified_json(
+        path,
+        allow_non_live=(
+            run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
+        ),
+        context=f"Golden Path session {run_id}",
+    )
+    return GoldenPathSessionState.model_validate(payload)
 
 
 def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState | None:
@@ -3967,7 +3979,14 @@ def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState 
     if not path.exists():
         return None
     try:
-        return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+        payload = _load_classified_json(
+            path,
+            allow_non_live=(
+                run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
+            ),
+            context=f"Golden Path session {run_id}",
+        )
+        return GoldenPathSessionState.model_validate(payload)
     except Exception:  # noqa: BLE001 - best-effort runtime discovery
         return None
 
@@ -3977,8 +3996,16 @@ def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
     # session if it was explicitly seeded.  No auto-seeding occurs here.
     sessions: list[GoldenPathSessionState] = []
     for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
+        run_id = path.stem.replace("golden-path-session-", "")
         try:
-            session = GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+            payload = _load_classified_json(
+                path,
+                allow_non_live=(
+                    run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
+                ),
+                context=f"Golden Path session {run_id}",
+            )
+            session = GoldenPathSessionState.model_validate(payload)
         except Exception:  # noqa: BLE001 - best-effort runtime discovery
             continue
         sessions.append(session)
@@ -4562,7 +4589,11 @@ def _workflow_state_payload(run_id: str) -> dict:
         path = _workflow_state_path(run_id)
         if path.exists():
             try:
-                return json.loads(path.read_text(encoding="utf-8"))
+                return _load_classified_json(
+                    path,
+                    allow_non_live=_allow_archive_siege_non_live_opt_in(),
+                    context="Archive Siege workflow state",
+                )
             except (json.JSONDecodeError, ValueError):
                 raise HTTPException(
                     status_code=404,
@@ -4580,7 +4611,11 @@ def _workflow_state_payload(run_id: str) -> dict:
     should_persist = not path.exists()
     if path.exists():
         try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload = _load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Workflow state {run_id}",
+            )
         except (json.JSONDecodeError, ValueError):
             # Malformed/empty workflow-state JSON — fall through to
             # rebuild from session state instead of crashing the stream.
@@ -4976,7 +5011,11 @@ def _read_artifact_if_exists(artifact_id: str) -> dict[str, Any] | None:
     path = _artifact_path(artifact_id)
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _load_classified_json(
+        path,
+        allow_non_live=False,
+        context=f"Artifact {artifact_id}",
+    )
 
 
 def _read_artifact_for_view(artifact_id: str) -> dict[str, Any] | None:
@@ -5023,7 +5062,11 @@ def _archive_siege_metadata(
 
 
 def _archive_siege_spec_payload() -> dict[str, Any]:
-    payload = json.loads((EXAMPLE_DIR / "novel_spec.json").read_text(encoding="utf-8"))
+    payload = _load_classified_json(
+        EXAMPLE_DIR / "novel_spec.json",
+        allow_non_live=_allow_archive_siege_non_live_opt_in(),
+        context="Archive Siege novel_spec example",
+    )
     payload.pop("_classification", None)
     payload["metadata"]["id"] = ARCHIVE_SIEGE_SPEC_ID
     payload["metadata"]["status"] = "locked"
@@ -6531,7 +6574,11 @@ def _archive_siege_run_detail_payload() -> dict[str, Any]:
 def _archive_siege_workflow_payload() -> dict[str, Any]:
     state_path = _workstation_state_path(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     state = (
-        json.loads(state_path.read_text(encoding="utf-8"))
+        _load_classified_json(
+            state_path,
+            allow_non_live=_allow_archive_siege_non_live_opt_in(),
+            context="Archive Siege workstation state",
+        )
         if state_path.exists()
         else _archive_siege_project_state(ARCHIVE_SIEGE_DEMO_PROJECT_ID)
     )
@@ -6657,7 +6704,12 @@ def _archive_siege_session_state() -> GoldenPathSessionState:
     path = _golden_path_session_path(ARCHIVE_SIEGE_RUN_ID)
     if path.exists():
         try:
-            return GoldenPathSessionState.model_validate_json(path.read_text(encoding="utf-8"))
+            payload = _load_classified_json(
+                path,
+                allow_non_live=_allow_archive_siege_non_live_opt_in(),
+                context="Archive Siege session state",
+            )
+            return GoldenPathSessionState.model_validate(payload)
         except Exception as exc:  # noqa: BLE001 - fail honest on unreadable seeded session state
             raise HTTPException(
                 status_code=404,
@@ -6818,7 +6870,13 @@ def _load_artifact_for_read(artifact_id: str) -> dict:
     path = _artifact_path(artifact_id)
     if path.exists():
         # Always read the persisted file as-is; never override with seeded defaults.
-        return json.loads(path.read_text(encoding="utf-8"))
+        return _load_classified_json(
+            path,
+            allow_non_live=(
+                _ARCHIVE_SIEGE_SEEDING and _is_archive_siege_demo_artifact(artifact_id)
+            ),
+            context=f"Artifact {artifact_id}",
+        )
 
     # Ordinary reads must use persisted demo files. Only active seeding may
     # consult in-memory demo payloads before the file exists on disk.
@@ -6833,10 +6891,18 @@ def _load_artifact_for_read(artifact_id: str) -> dict:
             # Read-only: return existing planning artifact without creating it
             planning_path = _artifact_path(artifact_id)
             if planning_path.exists():
-                return json.loads(planning_path.read_text(encoding="utf-8"))
+                return _load_classified_json(
+                    planning_path,
+                    allow_non_live=False,
+                    context=f"Planning artifact {artifact_id}",
+                )
         if artifact_id in _project_runtime_artifact_ids(project_id):
             if path.exists():
-                return json.loads(path.read_text(encoding="utf-8"))
+                return _load_classified_json(
+                    path,
+                    allow_non_live=False,
+                    context=f"Artifact {artifact_id}",
+                )
 
     raise HTTPException(status_code=404, detail="Artifact not found")
 

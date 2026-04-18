@@ -328,6 +328,38 @@ def test_seeded_session_reads_honor_persisted_session_file(tmp_path: Path):
     assert session.status == "failed"
 
 
+def test_runs_list_excludes_classified_non_live_sessions_without_explicit_demo_opt_in(
+    tmp_path: Path,
+):
+    """Non-demo run IDs must not load classified non-live session payloads."""
+    client = _build_client(tmp_path)
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    archive_session_path = (
+        web_app_module.CHECKPOINT_DIR / "golden-path-session-GPRUN-ARCHIVE-SIEGE.json"
+    )
+    archive_session = json.loads(archive_session_path.read_text(encoding="utf-8"))
+
+    fake_run_id = "GPRUN-CLASSIFIED-FIXTURE"
+    archive_session["run_id"] = fake_run_id
+    archive_session["project_id"] = "PROJ-FIXTURE-ONLY"
+    archive_session["_classification"] = {
+        "is_live_runtime_state": False,
+        "scope": "fixture_or_example_only",
+        "requires_explicit_demo_or_test_opt_in": True,
+    }
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{fake_run_id}.json").write_text(
+        json.dumps(archive_session),
+        encoding="utf-8",
+    )
+
+    runs = client.get("/api/runs")
+    assert runs.status_code == 200
+    run_ids = {row["checkpoint_id"] for row in runs.json()["runs"]}
+    assert fake_run_id not in run_ids
+
+
 # ---------------------------------------------------------------------------
 # Read/Write Purity — Runtime Controls
 # ---------------------------------------------------------------------------
