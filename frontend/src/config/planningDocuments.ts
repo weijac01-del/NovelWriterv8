@@ -19,58 +19,10 @@ function hasPositiveNumber(value: unknown): boolean {
   return typeof value === 'number' && Number.isFinite(value) && value > 0;
 }
 
-function normalizeForSignals(value: string): string {
-  return value
-    .replace(/\r\n/g, '\n')
-    .replace(/(•|-)\s+/g, '')
-    .trim();
-}
-
-function countMeaningfulLines(value: string): number {
-  return value
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .length;
-}
-
-function wordCount(value: string): number {
-  return value.trim().split(/\s+/).filter(Boolean).length;
-}
-
-function countSignalHits(value: string, signals: readonly string[]): number {
-  const normalized = normalizeForSignals(value).toLowerCase();
-  return signals.reduce((count, signal) => (normalized.includes(signal) ? count + 1 : count), 0);
-}
-
-function hasActionablePlanningText(value: string, minWords = 12): boolean {
-  return wordCount(value) >= minWords && countMeaningfulLines(value) >= 1;
-}
-
-const SEQUENCING_SIGNALS = [
-  'before',
-  'after',
-  'then',
-  'reveal',
-  'handoff',
-  'transition',
-  'pacing',
-  'escalat',
-  'sequence',
-] as const;
-
-const SCENE_ALIGNMENT_SIGNALS = ['scene', 'beat', 'turn', 'goal', 'pov', 'conflict', 'reveal', 'escalat', 'evidence'] as const;
-const CHAPTER_OPERATIONAL_SIGNALS = ['chapter', 'packet', 'draft', 'continuity', 'blocker', 'dependency', 'scene', 'pov', 'reveal'] as const;
-const PLANNING_UTILITY_SIGNALS = ['chapter', 'scene', 'packet', 'draft', 'risk', 'dependency', 'continuity'] as const;
-
-function hasSequencingReadiness(value: string): boolean {
-  return hasActionablePlanningText(value, 14)
-    && countSignalHits(value, SEQUENCING_SIGNALS) >= 2;
-}
-
-function hasPlanningUtilityReadiness(value: string): boolean {
-  return hasActionablePlanningText(value, 14)
-    && countSignalHits(value, PLANNING_UTILITY_SIGNALS) >= 2;
+function hasMeaningfulText(value: string, minWords = 1): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  return trimmed.split(/\s+/).filter(Boolean).length >= minWords;
 }
 
 type PlanningDocumentItemBase<K extends PlanningDocumentKind> = {
@@ -105,14 +57,16 @@ export type PlanningDocumentItem =
 
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
   const sceneNotes = richTextToPlainText(row.notes);
-  const hasCoreSceneShape = hasText(row.title)
-    && hasText(row.pov)
-    && hasText(row.structure_role)
-    && hasPositiveNumber(row.target_words);
-  const hasOperationalSceneIntent = hasActionablePlanningText(sceneNotes, 12)
-    && (countSignalHits(sceneNotes, SCENE_ALIGNMENT_SIGNALS) >= 1 || wordCount(sceneNotes) >= 16);
-  if (!hasCoreSceneShape && !hasText(sceneNotes)) return 'not_started';
-  if (hasCoreSceneShape && hasOperationalSceneIntent) return 'complete';
+  const writableValuesPresent = [
+    hasText(row.title),
+    hasText(row.pov),
+    hasText(row.structure_role),
+    hasPositiveNumber(row.target_words),
+    hasMeaningfulText(sceneNotes),
+  ];
+  const presentCount = writableValuesPresent.filter(Boolean).length;
+  if (presentCount === 0) return 'not_started';
+  if (presentCount === writableValuesPresent.length) return 'complete';
   return 'in_progress';
 }
 
@@ -121,41 +75,23 @@ function completionFromChapterPacket(
   planningSnapshot: ChapterPacketPlanningSnapshot,
 ): PlanningDocumentCompletionState {
   const planningNotes = richTextToPlainText(planningSnapshot.planning_notes);
-  const summary = richTextToPlainText(planningSnapshot.summary);
-  const continuityFocus = richTextToPlainText(planningSnapshot.continuity_focus);
-  const riskWatch = richTextToPlainText(planningSnapshot.risk_watch);
-  const hasOperationalNotes = hasActionablePlanningText(planningNotes, 12)
-    && countSignalHits(planningNotes, CHAPTER_OPERATIONAL_SIGNALS) >= 2;
-  const hasOperationalContext = [
-    hasActionablePlanningText(summary, 8),
-    hasActionablePlanningText(continuityFocus, 8),
-    hasActionablePlanningText(riskWatch, 8),
-  ].filter(Boolean).length >= 1;
-  const queueStateIndicatesDraftMovement = packet.queue_state === 'ready_to_draft'
-    || packet.queue_state === 'drafting'
-    || packet.queue_state === 'continuity_review'
-    || packet.queue_state === 'approved';
-  const canDraftFromPacket = hasText(packet.title)
-    && hasOperationalNotes
-    && hasOperationalContext
-    && queueStateIndicatesDraftMovement;
-  if (!hasText(packet.title) && !planningNotes && !summary) return 'not_started';
-  if (canDraftFromPacket) return 'complete';
+  const hasWritableTitle = hasText(packet.title);
+  const hasWritablePlanningNotes = hasMeaningfulText(planningNotes);
+  if (!hasWritableTitle && !hasWritablePlanningNotes) return 'not_started';
+  if (hasWritableTitle && hasWritablePlanningNotes) return 'complete';
   return 'in_progress';
 }
 
 function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasSequencingReadiness(trimmed)) return 'complete';
-  return 'in_progress';
+  return hasMeaningfulText(trimmed) ? 'complete' : 'in_progress';
 }
 
 function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  if (hasPlanningUtilityReadiness(trimmed)) return 'complete';
-  return 'in_progress';
+  return hasMeaningfulText(trimmed) ? 'complete' : 'in_progress';
 }
 
 export function buildPlanningDocumentItems(

@@ -162,6 +162,10 @@ describe('Planning Studio', () => {
     expect(screen.getByTestId('planning-document-item-sequence-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-item-planning-notes')).toBeInTheDocument();
     expect(screen.getByTestId('planning-document-editor')).toBeInTheDocument();
+    expect(screen.getByTestId('planning-authoring-status-note')).toHaveTextContent(
+      'Status badges show Planning Studio authoring coverage from live writable fields only.',
+    );
+    expect(screen.getAllByText(/Authoring /i).length).toBeGreaterThan(0);
     expect(screen.queryByText('Open in editor')).not.toBeInTheDocument();
   });
 

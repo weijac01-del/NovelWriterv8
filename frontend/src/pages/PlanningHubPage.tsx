@@ -49,6 +49,14 @@ function PlanningTemplateGuide({
   const templateId = authority.templateAssetId;
   const template = templateId ? templates.find((t) => t.assetId === templateId) : undefined;
   if (!template || template.fieldGroupLabels.length === 0) return null;
+  const writableFieldTokens = new Set(
+    authority.liveWritableFields.map((field) => field.toLowerCase().replaceAll(/[^a-z0-9]/g, '')),
+  );
+  const safeGuidanceGroups = template.fieldGroupLabels.filter((label) => {
+    const normalized = label.toLowerCase().replaceAll(/[^a-z0-9]/g, '');
+    return !writableFieldTokens.has(normalized);
+  });
+  if (safeGuidanceGroups.length === 0) return null;
 
   return (
     <div className="planning-template-guide" data-testid={`planning-template-guide-${authority.kind}`}>
@@ -56,7 +64,7 @@ function PlanningTemplateGuide({
         <span className="planning-template-guide-label">Template structure</span>
       </div>
       <div className="planning-template-guide-fields">
-        {template.fieldGroupLabels.map((label) => (
+        {safeGuidanceGroups.map((label) => (
           <span key={label} className="planning-template-guide-field">{label}</span>
         ))}
       </div>
@@ -88,9 +96,9 @@ const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = 
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
-  if (state === 'complete') return { label: 'Complete', variant: 'success' };
-  if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
-  return { label: 'Not started', variant: 'neutral' };
+  if (state === 'complete') return { label: 'Authoring complete', variant: 'success' };
+  if (state === 'in_progress') return { label: 'Authoring in progress', variant: 'info' };
+  return { label: 'Authoring not started', variant: 'neutral' };
 }
 
 function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
@@ -531,6 +539,9 @@ export function PlanningHubPage() {
               <h3 className="card-title">Planning Documents</h3>
               <span className="text-xs text-muted">{planningDocuments.length} total</span>
             </div>
+            <p className="text-xs text-muted" data-testid="planning-authoring-status-note" style={{ padding: '0 16px 8px' }}>
+              Status badges show Planning Studio authoring coverage from live writable fields only.
+            </p>
             {shouldShowGroupFilters ? (
               <div className="planning-document-filters" role="tablist" aria-label="Planning document groups">
                 <button

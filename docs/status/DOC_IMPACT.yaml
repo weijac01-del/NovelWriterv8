@@ -3,17 +3,14 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Planning Studio semantic-hardening is implemented in frontend authority/readiness logic and tests only. It does not change architecture canon, CURRENT_STATE implementation claims, or ACTIVE_ISSUES ledger entries."
+justification: "This correction pass keeps scope in Planning Studio frontend semantics/tests and aligns status labeling with live writable contracts. It does not change architecture canon, CURRENT_STATE implementation truth, or ACTIVE_ISSUES entries."
 related_code_paths:
   - frontend/src/config/planningDocuments.ts
-  - frontend/src/planning/authority.ts
   - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/hooks/useGovernedContent.ts
   - frontend/src/test/planning-documents-completion.test.ts
-  - frontend/src/test/planning-document-authority.test.ts
   - frontend/src/test/planning-hub-board-selection.test.tsx
   - frontend/src/test/governed-planning-studio.test.tsx
 verification_summary:
-  - "Per-kind readiness/completion logic is now type-aware across chapter packets, scene cards, sequence notes, and planning notes."
-  - "Singleton note-document semantic posture is explicit (bounded scope, single notes body write contract) in authority metadata and editor UI messaging."
-  - "Planning template guide now explicitly distinguishes governed scaffold richness from the live writable save contract."
+  - "Planning status badges now represent authoring coverage from live writable fields, not heuristic readiness claims."
+  - "Chapter Packet badge logic now depends only on writable packet fields (title and planning_notes), removing queue/system/context contradiction."
+  - "Template guidance rendering now drops template labels that collide with writable-field tokens, preventing template metadata from being treated as writable contract authority."

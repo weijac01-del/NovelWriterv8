@@ -91,7 +91,7 @@ const PLANNING_STUDIO_BUNDLE: GovernedSurfaceBundle = makeBundle('planning_studi
       runtime_roles: ['template'],
       source_asset_path: 'content/test/chapter_packet.json',
       data: {
-        field_group_labels: ['Opening Hook', 'Scene Goals', 'Turning Point', 'Chapter Close'],
+        field_group_labels: ['Opening Hook', 'Scene Goals', 'Turning Point', 'Chapter Close', 'planning_notes'],
         read_only_surfaces: [],
       },
     },
@@ -186,6 +186,7 @@ describe('Planning Studio — governed template guide integration', () => {
     expect(screen.getByText('Scene Goals')).toBeInTheDocument();
     expect(screen.getByText('Turning Point')).toBeInTheDocument();
     expect(screen.getByText('Chapter Close')).toBeInTheDocument();
+    expect(screen.queryByText('planning_notes')).not.toBeInTheDocument();
     expect(screen.getByTestId('planning-template-guide-contract-note-chapter_packet')).toHaveTextContent(
       'Live writes in Planning Studio persist only: title, planning_notes.',
     );
