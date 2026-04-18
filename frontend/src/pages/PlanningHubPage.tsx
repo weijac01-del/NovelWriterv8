@@ -15,6 +15,11 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { buildPlanningDocumentItems, type PlanningDocumentItem } from '../config/planningDocuments';
+import {
+  buildChapterPacketWritablePatch,
+  buildPlanningNotesWritablePatch,
+  buildSceneCardWritablePatch,
+} from '../planning/authority';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useAppStore } from '../store/appStore';
@@ -22,7 +27,7 @@ import type { ChapterPacket, PlanningRow } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
 import { useGovernedContent } from '../components/governed/GovernedContentProvider';
-import { coerceStoredRichText, prepareRichTextForStorage, richTextToPlainText } from '../utils/richText';
+import { coerceStoredRichText, richTextToPlainText } from '../utils/richText';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
 
 // Maps planning document kind to governed template asset ID
@@ -408,13 +413,7 @@ export function PlanningHubPage() {
   const sceneMutation = useMutation({
     mutationFn: ({ row, draft }: { row: PlanningRow; draft: Record<string, string> }) => updatePlanningRow(
       row.id,
-        {
-          title: draft.title,
-          pov: draft.pov,
-          structure_role: draft.structure_role,
-          target_words: Number(draft.target_words || 0),
-          notes: prepareRichTextForStorage(draft.notes),
-        },
+        buildSceneCardWritablePatch(row, draft),
         { projectId: currentProjectId ?? '' },
       ),
     onSuccess: () => {
@@ -427,10 +426,7 @@ export function PlanningHubPage() {
   const packetMutation = useMutation({
     mutationFn: ({ packet, draft }: { packet: ChapterPacket; draft: Record<string, string> }) => updateChapterPacketPlanning(
       packet.packet_id,
-      {
-        title: draft.title,
-        planningNotes: prepareRichTextForStorage(draft.planning_notes),
-      },
+      buildChapterPacketWritablePatch(packet, draft),
       currentProjectId ?? '',
     ),
     onSuccess: () => {
@@ -443,7 +439,7 @@ export function PlanningHubPage() {
   const notesMutation = useMutation({
     mutationFn: ({ kind, notes }: { kind: 'sequence_notes' | 'planning_notes'; notes: string }) => updatePlanningDocumentNotes(
       kind,
-      { notes },
+      buildPlanningNotesWritablePatch(kind, { notes }),
       { projectId: currentProjectId ?? '' },
     ),
     onSuccess: (_, variables) => {

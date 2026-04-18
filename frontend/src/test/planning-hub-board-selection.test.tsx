@@ -197,7 +197,7 @@ describe('Planning Studio', () => {
     expect(vi.mocked(updateChapterPacketPlanning)).toHaveBeenCalledWith(
       'CHPK-1',
       expect.objectContaining({
-        planningNotes: expect.stringContaining('<p>Packet notesupdated</p>'),
+        planning_notes: expect.stringContaining('<p>Packet notesupdated</p>'),
       }),
       'PROJ-001',
     );

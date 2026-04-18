@@ -1,4 +1,5 @@
 import type { ChapterPacket, PlanningGridResponse, PlanningRow } from '../types/api';
+import { buildPlanningDocumentIdentity } from '../planning/authority';
 import { richTextToPlainText } from '../utils/richText';
 
 export type PlanningDocumentCompletionState = 'not_started' | 'in_progress' | 'complete';
@@ -122,18 +123,23 @@ export function buildPlanningDocumentItems(
     return [];
   }
 
-  const sceneCards: PlanningDocumentItem[] = rows.map((row) => ({
-    id: `scene-card:${row.id}`,
+  const sceneCards: PlanningDocumentItem[] = rows.map((row) => {
+    const identity = buildPlanningDocumentIdentity({ kind: 'scene_card', targetId: row.id });
+    return ({
+    id: identity.uiSelectionId,
     kind: 'scene_card',
     title: row.title || `Chapter ${row.chapter_number}`,
     subtitle: `Scene Card · Chapter ${row.chapter_number}`,
     description: richTextToPlainText(row.notes) || 'Scene-level planning for this chapter.',
     completionState: completionFromSceneCard(row),
     row,
-  }));
+  });
+  });
 
-  const chapterPackets: PlanningDocumentItem[] = packets.map((packet) => ({
-    id: `chapter-packet:${packet.packet_id}`,
+  const chapterPackets: PlanningDocumentItem[] = packets.map((packet) => {
+    const identity = buildPlanningDocumentIdentity({ kind: 'chapter_packet', targetId: packet.packet_id });
+    return ({
+    id: identity.uiSelectionId,
     kind: 'chapter_packet',
     title: packet.title || `Chapter ${packet.chapter_number}`,
     subtitle: `Chapter Packet · Chapter ${packet.chapter_number}`,
@@ -143,7 +149,8 @@ export function buildPlanningDocumentItems(
       || 'Operational drafting brief for this chapter.',
     completionState: completionFromChapterPacket(packet),
     packet,
-  }));
+  });
+  });
 
   return [
     ...chapterPackets,

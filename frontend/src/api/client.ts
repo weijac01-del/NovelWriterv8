@@ -453,19 +453,23 @@ export const updateChapterPacket = (
     },
   );
 
+function mapChapterPacketPlanningPatchToApiRequest(payload: { title: string; planning_notes?: string | null }) {
+  return {
+    title: payload.title,
+    planning_notes: payload.planning_notes ?? null,
+  };
+}
+
 export const updateChapterPacketPlanning = (
   packetRef: string,
-  payload: { title: string; planningNotes?: string | null },
+  payload: { title: string; planning_notes?: string | null },
   projectId : string,
 ) =>
   request<ChapterPacketActionResponse>(
     `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/planning?project_id=${encodeURIComponent(projectId)}`,
     {
       method: 'PATCH',
-      body: JSON.stringify({
-        title: payload.title,
-        planning_notes: payload.planningNotes ?? null,
-      }),
+      body: JSON.stringify(mapChapterPacketPlanningPatchToApiRequest(payload)),
     },
   );
 
