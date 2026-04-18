@@ -333,13 +333,26 @@ def _load_classified_json(path: Path, *, allow_non_live: bool, context: str) -> 
     """Load JSON and enforce non-live artifact boundaries via `_classification`."""
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
-        return payload
+        raise HTTPException(
+            status_code=500,
+            detail=f"{context} must be a JSON object at the document root.",
+        )
     classification = payload.get("_classification")
     if not isinstance(classification, dict):
         return payload
-    is_live_runtime_state = bool(classification.get("is_live_runtime_state"))
-    requires_explicit_opt_in = bool(classification.get("requires_explicit_demo_or_test_opt_in"))
-    if not is_live_runtime_state and requires_explicit_opt_in and not allow_non_live:
+    is_live_runtime_state_value = classification.get("is_live_runtime_state")
+    requires_explicit_opt_in_value = classification.get(
+        "requires_explicit_demo_or_test_opt_in"
+    )
+    has_invalid_classification_flags = not isinstance(
+        is_live_runtime_state_value, bool
+    ) or not isinstance(requires_explicit_opt_in_value, bool)
+    is_live_runtime_state = is_live_runtime_state_value is True
+    requires_explicit_opt_in = requires_explicit_opt_in_value is True
+    if (
+        (has_invalid_classification_flags or (is_live_runtime_state is False and requires_explicit_opt_in))
+        and not allow_non_live
+    ):
         raise HTTPException(
             status_code=409,
             detail=(
