@@ -1,6 +1,13 @@
-# Repository Truth Audit — 2026-04-11
+# Repository Truth Audit — 2026-04-11  [HISTORICAL SNAPSHOT]
 
-> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
+> **⚠ HISTORICAL SNAPSHOT — point-in-time audit only, not current state.**
+> This document records findings as of 2026-04-11 and must not be used as:
+> - a current state assessment of the repository,
+> - actionable guidance for code changes or cleanup,
+> - a product truth reference, or
+> - evidence of current test coverage or runtime behavior.
+> Some or all findings below may have been remediated since this audit was written.
+> Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
 
 
 ## Bottom-line judgment
