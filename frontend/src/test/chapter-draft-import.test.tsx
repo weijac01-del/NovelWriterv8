@@ -16,14 +16,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getChapterPackets } from '../api/client';
-import { GovernedContentProvider } from '../components/governed/GovernedContentProvider';
 import { WorkstationPage } from '../pages/WorkstationPage';
 import { renderWithRoute } from './utils';
 import { useAppStore } from '../store/appStore';
+import type { ChapterPacketListResponse } from '../types/api';
 
 const addToastMock = vi.fn();
 
-function buildChapterPacketsResponse(manuscriptHtml = '<p>Existing draft prose.</p>') {
+function buildChapterPacketsResponse(manuscriptHtml = '<p>Existing draft prose.</p>'): ChapterPacketListResponse {
   return {
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
@@ -294,12 +294,13 @@ describe('Chapter Draft Import — V1', () => {
     const user = userEvent.setup();
     renderWorkstation();
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
-    await user.click(screen.getByTestId('chapter-import-open-modal'));
-    await screen.findByRole('dialog');
 
     await user.clear(screen.getByLabelText('Manuscript editor'));
     await user.type(screen.getByLabelText('Manuscript editor'), '<p>Unsaved local change.</p>');
     expect(screen.getByText('Changes not saved yet')).toBeInTheDocument();
+
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
 
     const file = new File(['Some text.'], 'chapter.txt', { type: 'text/plain' });
     await user.upload(screen.getByTestId('chapter-import-file-input'), file);
@@ -320,12 +321,13 @@ describe('Chapter Draft Import — V1', () => {
     const user = userEvent.setup();
     renderWorkstation();
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
-    await user.click(screen.getByTestId('chapter-import-open-modal'));
-    await screen.findByRole('dialog');
 
     await user.clear(screen.getByLabelText('Manuscript editor'));
     await user.type(screen.getByLabelText('Manuscript editor'), '<p>Unsaved local change.</p>');
     expect(screen.getByText('Changes not saved yet')).toBeInTheDocument();
+
+    await user.click(screen.getByTestId('chapter-import-open-modal'));
+    await screen.findByRole('dialog');
 
     const file = new File(['Text.'], 'chapter.txt', { type: 'text/plain' });
     await user.upload(screen.getByTestId('chapter-import-file-input'), file);

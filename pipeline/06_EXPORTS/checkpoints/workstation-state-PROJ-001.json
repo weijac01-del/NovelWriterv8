@@ -3,7 +3,7 @@
   "project_title": "Archive Siege",
   "run_id": "GPRUN-ARCHIVE-SIEGE",
   "flagship_run_id": "GPRUN-ARCHIVE-SIEGE",
-  "revision": 0,
+  "revision": 1,
   "binder_order": [
     "PKT-000001",
     "BRIEF-000001",

@@ -137,12 +137,13 @@ function requireProjectId(projectId: string | null | undefined, endpoint: string
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const defaultHeaders = options.body instanceof FormData
-    ? {}
-    : { 'Content-Type': 'application/json' };
+  const headers = new Headers(options.headers);
+  if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
   const resp = await fetch(path, {
-    headers: { ...defaultHeaders, ...options.headers as Record<string, string> },
     ...options,
+    headers,
   });
   const text = await resp.text();
   let data: Record<string, unknown> | null = null;
