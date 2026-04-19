@@ -42,4 +42,13 @@ describe('Planning Studio availability states', () => {
     expect(screen.getByText(/start chapter planning/i)).toBeInTheDocument();
     expect(screen.queryByText(/operational planning/i)).not.toBeInTheDocument();
   });
+
+  it('routes Blueprint-missing planning state directly to Blueprint', async () => {
+    const { getArtifacts, getPlanningGrid } = await import('../api/client');
+    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] } as never);
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({ project_id: 'PROJ-001', spec_id: null, rows: [] } as never);
+    renderWithProviders(<PlanningHubPage />);
+    expect(await screen.findByTestId('planning-studio-empty-blueprint')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+  });
 });

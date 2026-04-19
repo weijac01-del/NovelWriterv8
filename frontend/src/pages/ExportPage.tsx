@@ -315,7 +315,6 @@ export function ExportPage() {
   }, [blockersByCategory]);
   const approvedCount = releaseState?.approved_count ?? 0;
   const totalCount = releaseState?.total_count ?? 0;
-  const hasLayeredStatusMismatch = Boolean(releaseState?.ready) && hasTrueBlockers;
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null
@@ -429,13 +428,6 @@ export function ExportPage() {
             <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
             <Badge label={`Chapters Approved: ${approvedCount}/${totalCount}`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
           </div>
-          {hasLayeredStatusMismatch ? (
-            <DetailsDisclosure title="Why this verdict may differ from internal release signals">
-              <p className="text-sm text-muted" data-testid="export-layered-status-note" style={{ margin: 0 }}>
-                Internal release tracking can report ready while writer-facing blockers are still open. The blocker list above is the source of truth for when export can run.
-              </p>
-            </DetailsDisclosure>
-          ) : null}
           {readinessModel.status === 'not_ready' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-not-meaningful">
               <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
@@ -622,59 +614,18 @@ export function ExportPage() {
         </div>
       </div>
 
-      {/* Release Summary */}
-      {releaseState && (() => {
-        const blockerCount = releaseState.blockers?.length ?? 0;
-        const blockedChapters = Math.max(totalCount - approvedCount, 0);
-        return (
-          <>
-            <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
-              Technical readiness details (internal)
+      {readinessModel.status === 'blocked' && releaseNextStepEntry ? (
+        <div className="card mb-4" data-testid="export-next-step">
+          <div className="card-body">
+            <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
+              <strong>Next action:</strong> {nextStepSummary(releaseNextStepEntry)}
             </p>
-            <DetailsDisclosure title="Release readiness summary">
-              <div className="card mb-4" data-testid="export-release-state">
-            <div className="card-header">
-              <h3 className="card-title">Release Readiness</h3>
-              <Badge
-                label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
-                variant={releaseState.ready ? 'success' : 'warning'}
-              />
-            </div>
-            <div className="card-body">
-            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-              <div className="card stat-card">
-                <div className="stat-card-label">Approved Chapters</div>
-                <div className="stat-card-value">{releaseState.approved_count}/{releaseState.total_count}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Chapters needing attention</div>
-                <div className="stat-card-value">{blockedChapters}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Source coverage</div>
-                <div className="stat-card-value">
-                  <Badge label={releaseState.provenance_complete ? 'Complete' : 'Needs review'} variant={releaseState.provenance_complete ? 'success' : 'warning'} />
-                </div>
-              </div>
-            </div>
-
-            {!releaseState.ready && blockerCount > 0 && (
-              <div style={{ marginBottom: 8 }}>
-                <p className="text-sm" style={{ marginBottom: 4 }}>
-                  <strong>What to do next:</strong> {nextStepSummary(releaseNextStepEntry)}
-                </p>
-                <Link to={releaseNextStepEntry?.resolveRoute ?? `/workstation?project_id=${currentProjectId}`} className="btn btn-secondary btn-sm">
-                  {releaseNextStepEntry ? `Open ${releaseNextStepEntry.surfaceLabel}` : 'Open Writing Studio'}
-                </Link>
-              </div>
-            )}
-
-            </div>
-              </div>
-            </DetailsDisclosure>
-          </>
-        );
-      })()}
+            <Link to={releaseNextStepEntry.resolveRoute} className="btn btn-secondary btn-sm">
+              Open {releaseNextStepEntry.surfaceLabel}
+            </Link>
+          </div>
+        </div>
+      ) : null}
 
     </div>
   );

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChapterDraftImportModal } from '../features/imports/ChapterDraftImportModal';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
+import { useNavigate } from 'react-router-dom';
 import {
   getArtifacts,
   getArtifactDetail,
@@ -17,6 +18,7 @@ import { EmptyState } from '../components/shared/EmptyState';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
+import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
 import { formatSpecLockLabel } from '../utils/displayLabels';
 import { describeApiError } from '../utils/apiErrors';
@@ -29,6 +31,7 @@ import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractWritingCues } from '../hooks/useGovernedContent';
 import type { ChapterPacket } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
+import { buildProjectPath } from '../utils/projectRoutes';
 
 type QueryFailure = {
   label: string;
@@ -352,6 +355,7 @@ function ReferenceSelectorGroup({
 }
 
 export function WorkstationPage() {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const addToast = useAppStore((state) => state.addToast);
   const {
@@ -361,6 +365,7 @@ export function WorkstationPage() {
     resolution,
     hasProject,
   } = useResolvedProject();
+  const { draftAllowed } = useProjectHandoffState(currentProjectId);
 
   // Governed content: compact writing cues injected as read-only references.
   const { bundles: governedBundles } = useGovernedContent();
@@ -583,8 +588,8 @@ export function WorkstationPage() {
         variant="error"
         title="Blueprint is required before Writing Studio can open"
         message="Writing Studio writes chapter prose downstream of Blueprint and Planning Studio."
-        detail="Retry to restore the project Blueprint before opening chapter prose."
-        action={{ label: 'Retry', onClick: () => artifactsQuery.refetch() }}
+        detail="Complete or restore Blueprint first, then return to Writing Studio."
+        action={{ label: 'Open Blueprint', onClick: () => navigate(buildProjectPath('/blueprint', currentProjectId)) }}
       />
     );
   }
@@ -621,7 +626,11 @@ export function WorkstationPage() {
         <EmptyState
           title="No chapters ready yet"
           message="Planning Studio prepares chapter packets before Writing Studio can open chapter prose."
-          detail="Initialize or complete planning documents first, then return here to write the chapter text."
+          detail="Initialize or complete planning documents first, then return here to write chapter prose."
+          action={{
+            label: draftAllowed ? 'Open Planning Studio' : 'Open Blueprint',
+            onClick: () => navigate(buildProjectPath(draftAllowed ? '/planning' : '/blueprint', currentProjectId)),
+          }}
         />
       ) : (
         <Group orientation="horizontal" style={{ minHeight: '70vh' }}>

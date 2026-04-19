@@ -465,11 +465,6 @@ export function DashboardPage() {
               Helpful next step: {suggestion}
             </p>
           )}
-          {blockers.length > 0 && (
-            <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
-              <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
-            </div>
-          )}
         </div>
       </div>
 
@@ -600,7 +595,6 @@ export function DashboardPage() {
                 <Badge label={`Drafted chapters ${chapterProgress.draftedPackets}`} variant="neutral" />
               )}
               {artifactTotals.locked > 0 && <Badge label={`Locked documents ${artifactTotals.locked}`} variant="neutral" />}
-              {blockers.length > 0 && <Badge label={`Needs Attention ${blockers.length}`} variant="error" />}
             </div>
             <div className="text-xs text-muted" style={{ marginBottom: '0.75rem' }}>
               <span data-testid="chapters-drafted-count">

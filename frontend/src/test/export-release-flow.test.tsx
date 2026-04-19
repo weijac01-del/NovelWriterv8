@@ -819,6 +819,7 @@ describe('ExportPage integration', () => {
         },
       }) as never);
       vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        packets: [],
         release_state: {
           ready: false,
           approved_count: 0,
@@ -932,6 +933,35 @@ describe('ExportPage integration', () => {
         },
       }) as never);
       vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        packets: [
+          {
+            artifact_id: 'ART-CH-1',
+            packet_id: 'PKT-1',
+            chapter_id: 'CH-1',
+            chapter_number: 1,
+            title: 'Chapter 1',
+            queue_state: 'planned',
+            approval_status: 'pending',
+            spec_id: 'SPEC-001',
+            spec_revision_id: 'SPEC-REV-1',
+            planning_row_id: 'PLAN-1',
+            planning_snapshot: {},
+            trace_metadata: {},
+            manuscript_html: '',
+            manuscript_revision_ids: [],
+            continuity_proposals: [],
+            qa_gate_results: [],
+            revision_tasks: [],
+            revision_lane_summary: [],
+            blocking_reasons: [],
+            regeneration_budget: 3,
+            regeneration_used: 0,
+            state_history: [],
+            checkpoint_id: 'CP-001',
+            release_ready: false,
+            release_blockers: [],
+          },
+        ],
         release_state: {
           ready: false,
           approved_count: 0,
@@ -1087,8 +1117,6 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
-      fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
       expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
     });
@@ -1120,8 +1148,6 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
-      fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Writing Studio' });
       expect(nextStepLink).toHaveAttribute('href', `/workstation?project_id=${PROJECT_ID}`);
     });
@@ -1159,8 +1185,6 @@ describe('ExportPage integration', () => {
       expect(screen.getAllByText('Blocked').length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
-      fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
       expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
       expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
@@ -1624,7 +1648,7 @@ describe('No-regression checks', () => {
     expect(screen.getByText(/No export actions are available yet/)).toBeInTheDocument();
   });
 
-  it('ExportPage renders internal readiness disclosure', async () => {
+  it('ExportPage keeps a single writer-facing readiness model without internal disclosures', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph() as never);
@@ -1641,7 +1665,8 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Technical readiness details (internal)')).toBeInTheDocument();
+    expect(screen.queryByText('Technical readiness details (internal)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Release readiness summary')).not.toBeInTheDocument();
   });
 
   it('uses writer-facing blocked summary language and export verdict header', async () => {
@@ -1689,7 +1714,7 @@ describe('No-regression checks', () => {
     expect(screen.queryByText('Release Readiness')).not.toBeInTheDocument();
   });
 
-  it('explains layered status mismatch with one clear writer-facing verdict', async () => {
+  it('keeps mixed readiness states on one writer-facing verdict without mismatch disclosures', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
       export_blockers: ['Editorial review has unresolved findings'],
       blockers: [{ type: 'export', message: 'Editorial review has unresolved findings' }],
@@ -1725,18 +1750,12 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    const mismatchDisclosure = screen.getByRole('button', {
-      name: 'Why this verdict may differ from internal release signals',
-    });
-    expect(mismatchDisclosure).toBeInTheDocument();
+    expect(screen.queryByText('Why this verdict may differ from internal release signals')).not.toBeInTheDocument();
     expect(screen.queryByTestId('export-layered-status-note')).not.toBeInTheDocument();
-    fireEvent.click(mismatchDisclosure);
-    expect(screen.getByTestId('export-layered-status-note')).toHaveTextContent(
-      'The blocker list above is the source of truth for when export can run.',
-    );
+    expect(screen.getAllByText('Blocked').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('keeps internal technical details secondary under disclosure labels', async () => {
+  it('does not render internal technical readiness framing on Export', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph() as never);
@@ -1754,8 +1773,8 @@ describe('No-regression checks', () => {
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
     expect(screen.getByText('Export verdict')).toBeInTheDocument();
-    expect(screen.getByText('Technical readiness details (internal)')).toBeInTheDocument();
-    expect(screen.getByText('Release readiness summary')).toBeInTheDocument();
+    expect(screen.queryByText('Technical readiness details (internal)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Release readiness summary')).not.toBeInTheDocument();
   });
 
   it('ExportPage shows project context gate when no project', async () => {

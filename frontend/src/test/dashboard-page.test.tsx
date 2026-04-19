@@ -247,6 +247,44 @@ describe('dashboard project context behavior', () => {
     expect(screen.queryByText(/Current stage: Drafting\./)).not.toBeInTheDocument();
   });
 
+  it('keeps blocker messaging in one supporting status area without repeating it in Next step', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'TEST-001',
+      title: 'Test Project',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      run_id: 'RUN-001',
+      spec_id: 'SPEC-1',
+      workflow_status: 'completed',
+      spec_locked: false,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: false,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: ['Blueprint must be locked before drafting.'],
+      draft_ready: false,
+      draft_blockers: ['Blueprint must be locked before drafting.'],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [{ type: 'draft', message: 'Blueprint must be locked before drafting.' }],
+      is_workflow_complete: false,
+      is_export_ready: false,
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: { ...DEFAULT_TEST_PROJECT, title: 'Test Project' } },
+    );
+
+    const progressSummary = await screen.findByTestId('project-handoff-banner');
+    expect(progressSummary).toHaveTextContent('Needs attention: Blueprint must be locked before drafting.');
+    expect(screen.queryByText('Blocked: Blueprint must be locked before drafting.')).not.toBeInTheDocument();
+  });
+
   it('shows an explicit no-project state instead of loading project data implicitly', async () => {
     renderWithProviders(
       <Routes>

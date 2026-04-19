@@ -1,8 +1,8 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections: ["Blueprint implementation truth"]
+current_state_sections: []
 active_issues_changes: []
-justification: "This patch changes live product behavior for fresh projects and Blueprint/Guided Workflow separation: projects now provision an initial unlocked Blueprint shell, Blueprint offers an explicit on-surface create path, and Guided Workflow spec review now includes a true stop/return action. CURRENT_STATE was updated to reflect this implementation truth."
-related_code_paths: ["docs/CURRENT_STATE.md", "docs/status/DOC_IMPACT.yaml", "frontend/src/components/golden-path/SpecReviewStep.tsx", "frontend/src/pages/DashboardPage.tsx", "frontend/src/test/blueprint-fresh-project.test.tsx", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/golden-path.test.tsx", "src/novelwriter/web/app.py", "tests/test_web_app.py"]
-verification_summary: ["python -m pytest tests/test_web_app.py -q", "cd frontend && npx vitest run src/test/blueprint-fresh-project.test.tsx src/test/dashboard-page.test.tsx src/test/golden-path.test.tsx", "cd frontend && npx tsc -b --noEmit"]
+justification: "This patch resolves frontend UX/readiness consistency defects and strengthens existing tests without changing architecture canon, status-claim semantics in CURRENT_STATE, or ACTIVE_ISSUES ledger entries."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/pages/WorkstationPage.tsx", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/export-release-flow.test.tsx", "frontend/src/test/planning-hub-availability.test.tsx", "frontend/src/test/workstation-page.test.tsx"]
+verification_summary: []
