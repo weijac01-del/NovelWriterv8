@@ -8,7 +8,9 @@ related_code_paths:
   - "tests/test_phrase_pattern_pack.py"
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/seed_triage.json"
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/salvage_audit.json"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/pr22_to_pr23_carryover_audit.md"
 verification_summary:
   - "phrase_pattern_pack passes contract + phrase-specific anti-template validation"
   - "repo library build regenerates coherent promoted runtime outputs and promotion manifest"
   - "no runtime selector or user-facing flow was newly introduced"
+  - "PR22-to-PR23 carryover audit confirms no missing PR22 net-new artifact"
